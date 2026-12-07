@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   locks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -40,7 +40,7 @@ jobs:
     needs: locks
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
       postgres:
@@ -83,6 +83,8 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - run: npm run build
+      - run: npm run lint:check
+        if: ${{ !cancelled() }}
       - run: npx tsc --noEmit
         if: ${{ !cancelled() }}
       - run: npx prisma migrate deploy && npx prisma db seed
@@ -95,7 +97,7 @@ jobs:
   frontend:
     if: ${{ !cancelled() }}
     needs: locks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     defaults:
       run:
@@ -111,6 +113,8 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: npx eslint "src/**/*.{ts,tsx}" "e2e/**/*.ts" "mobile/**/*.tsx" --no-fix
+        if: ${{ !cancelled() }}
       - run: npm test -- --runInBand
         if: ${{ !cancelled() }}
       - run: npm run build
