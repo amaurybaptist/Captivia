@@ -579,11 +579,11 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
   it('does not mark a simulated email as delivered', async () => {
     const user = await createUser('email');
     const event = await createDueEvent(user.id);
-    sendCareReminder.mockResolvedValueOnce({
+    sendCareReminder.mockImplementation(async (recipient) => ({
       sent: true,
-      simulated: true,
+      simulated: recipient === user.email,
       attempts: 1,
-    });
+    }));
     await scheduler.runOnce(NOW);
     expect(mailsTo(user.email)).toHaveLength(1);
     const row = await prisma.notificationEvent.findUniqueOrThrow({
