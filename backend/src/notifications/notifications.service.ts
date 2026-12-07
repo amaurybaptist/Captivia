@@ -271,17 +271,20 @@ export class NotificationsService {
           { startDate?: unknown }
         > | null;
         updateData.typeSchedules = Object.fromEntries(
-          Object.entries(data.typeSchedules).map(([type, schedule]) => [
-            type,
-            {
-              ...schedule,
-              startDate:
-                schedule.startDate ??
-                (typeof previous?.[type]?.startDate === 'string'
-                  ? previous[type].startDate
-                  : anchor),
-            },
-          ] as const),
+          Object.entries(data.typeSchedules).map(
+            ([type, schedule]) =>
+              [
+                type,
+                {
+                  ...schedule,
+                  startDate:
+                    schedule.startDate ??
+                    (typeof previous?.[type]?.startDate === 'string'
+                      ? previous[type].startDate
+                      : anchor),
+                },
+              ] as const,
+          ),
         ) as Prisma.InputJsonValue;
       } else {
         updateData.typeSchedules = data.typeSchedules as Prisma.InputJsonValue;
