@@ -43,7 +43,7 @@ export class AnimalHealthService {
         title: dto.title,
         date: new Date(dto.date),
         notes: dto.notes ?? null,
-        details: dto.details ? dto.details : undefined,
+        details: dto.details ? (dto.details as object) : undefined,
       },
     });
   }
@@ -60,7 +60,7 @@ export class AnimalHealthService {
     if (dto.title !== undefined) data.title = dto.title;
     if (dto.date !== undefined) data.date = new Date(dto.date);
     if (dto.notes !== undefined) data.notes = dto.notes;
-    if (dto.details !== undefined) data.details = dto.details as object;
+    if (dto.details !== undefined) data.details = dto.details;
     return this.prisma.animalHealthRecord.update({
       where: { id: recordId },
       data,

@@ -724,7 +724,7 @@ export class SpeciesService {
 
     if (cachedMetrics) {
       this.logger.log(`Cache hit for metrics: ${id}`);
-      return cachedMetrics as GbifMetrics;
+      return cachedMetrics;
     }
 
     // If not in cache, fetch from GBIF

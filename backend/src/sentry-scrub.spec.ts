@@ -233,7 +233,7 @@ describe('scrubTransaction / scrubSpan / scrubBreadcrumb (traces)', () => {
         'http.target': `/users/me/agenda.ics?token=${SECRET}`,
         'http.query': `token=${SECRET}`,
       },
-    } as unknown as Span);
+    });
     expect(leaks(span)).toBe(false);
     expect(span.data?.['http.query']).toBe(`token=${FILTERED}`);
   });
@@ -247,12 +247,11 @@ describe('scrubTransaction / scrubSpan / scrubBreadcrumb (traces)', () => {
 });
 
 describe('échantillonnage des traces', () => {
-  const ctx = (over: Partial<SamplingCtx>): SamplingCtx =>
-    ({
-      name: 'GET',
-      inheritOrSampleWith: (rate: number) => rate,
-      ...over,
-    }) as SamplingCtx;
+  const ctx = (over: Partial<SamplingCtx>): SamplingCtx => ({
+    name: 'GET',
+    inheritOrSampleWith: (rate: number) => rate,
+    ...over,
+  });
   const sampler = makeTracesSampler(0.25);
 
   it.each<Partial<SamplingCtx>>([

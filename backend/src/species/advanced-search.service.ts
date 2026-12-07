@@ -1,8 +1,3 @@
-/**
- * Service de recherche avancée avec filtres contextuels
- * Source: plans/resource-improvement-plan.md
- */
-
 import { Injectable, Logger } from '@nestjs/common';
 import { SpeciesService, SpeciesSearchItem } from './species.service';
 import { SpeciesTransformerService } from '../transformers/species-transformer.service';

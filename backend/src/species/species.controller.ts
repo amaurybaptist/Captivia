@@ -17,7 +17,6 @@ import {
   ApiResponse,
 } from '@nestjs/swagger';
 import { SpeciesService } from './species.service';
-import { SpeciesFilter } from '../filters/species-filter.interface';
 import { SearchSpeciesDto, GetSpeciesDto } from '../dto/species.dto';
 import {
   isUpstreamNotFound,
@@ -87,7 +86,7 @@ export class SpeciesController {
         Object.entries(filters).filter(
           ([, v]) => v !== undefined && v !== null && v !== '',
         ),
-      ) as SpeciesFilter,
+      ),
     );
     return results;
   }
