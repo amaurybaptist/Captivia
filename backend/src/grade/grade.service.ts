@@ -396,7 +396,16 @@ export class GradeService {
 
       for (const [type, enabled] of Object.entries(types).slice(0, 100)) {
         if (!enabled) continue;
-        const sch = normalizeSchedule(rawSchedules[type]);
+        const value = rawSchedules[type];
+        const raw =
+          value && typeof value === 'object' && !Array.isArray(value)
+            ? (value as Record<string, unknown>)
+            : {};
+        // Preserve the local recurrence anchor of schedules created by the existing editor.
+        const sch = normalizeSchedule({
+          ...raw,
+          date: raw.date ?? raw.startDate,
+        });
         const time = sch.time ?? globalStart;
         const rec = sch.recurrence || 'daily';
         if (

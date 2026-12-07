@@ -562,7 +562,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     sendCareReminder.mockImplementation((to: string) =>
       to === user.email
         ? Promise.reject(new Error('SMTP down'))
-        : Promise.resolve({ sent: true, simulated: true, attempts: 1 }),
+        : Promise.resolve({ sent: true, simulated: false, attempts: 1 }),
     );
 
     const res = await scheduler.runOnce(NOW);

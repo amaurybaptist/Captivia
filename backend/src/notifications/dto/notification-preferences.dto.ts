@@ -65,6 +65,10 @@ export class TypeScheduleDto {
   date?: string;
 
   @IsOptional()
+  @Matches(DATE_REGEX, { message: 'startDate must be YYYY-MM-DD' })
+  startDate?: string;
+
+  @IsOptional()
   @IsInt()
   @Min(0)
   @Max(6)
@@ -98,6 +102,7 @@ const TYPE_SCHEDULE_KEYS = [
   'time',
   'recurrence',
   'date',
+  'startDate',
   'weekDay',
   'dayOfMonth',
   'intervalHours',

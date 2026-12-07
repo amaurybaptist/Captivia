@@ -1,3 +1,4 @@
+import { localDay } from '../common/timezone';
 import { createECDH } from 'crypto';
 import * as nodemailer from 'nodemailer';
 import { validTimeZone } from './notification-schedule';
@@ -262,8 +263,30 @@ export class NotificationsService {
     if (data.timeZone !== undefined) updateData.timeZone = data.timeZone;
     if (data.types !== undefined) updateData.types = data.types;
     // DTO validés (objets simples) : stockés tels quels dans les colonnes JSON.
-    if (data.typeSchedules !== undefined)
-      updateData.typeSchedules = data.typeSchedules as Prisma.InputJsonValue;
+    if (data.typeSchedules !== undefined) {
+      if (data.timeZone !== undefined) {
+        const anchor = localDay(new Date(), data.timeZone);
+        const previous = existing.typeSchedules as Record<
+          string,
+          { startDate?: unknown }
+        > | null;
+        updateData.typeSchedules = Object.fromEntries(
+          Object.entries(data.typeSchedules).map(([type, schedule]) => [
+            type,
+            {
+              ...schedule,
+              startDate:
+                schedule.startDate ??
+                (typeof previous?.[type]?.startDate === 'string'
+                  ? previous[type].startDate
+                  : anchor),
+            },
+          ] as const),
+        ) as Prisma.InputJsonValue;
+      } else {
+        updateData.typeSchedules = data.typeSchedules as Prisma.InputJsonValue;
+      }
+    }
     if (data.schedule !== undefined)
       updateData.schedule = data.schedule as Prisma.InputJsonValue;
     // Le DTO refuse null / NaN ; garde défensive : jamais d'entier invalide en base (500).
