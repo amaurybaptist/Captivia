@@ -232,6 +232,9 @@ jobs:
       - name: Install
         working-directory: backend
         run: npm ci
+      - name: Generate Prisma types
+        working-directory: backend
+        run: npx prisma generate
       - name: ESLint backend (src + test)
         working-directory: backend
         run: npm run lint:check

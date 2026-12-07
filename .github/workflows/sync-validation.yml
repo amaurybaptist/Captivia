@@ -76,9 +76,7 @@ jobs:
           node-version: 22
       - run: npm ci
       - name: Format backend according to the existing Prettier rules
-        run: |
-          npx eslint "{src,test}/**/*.ts" --fix
-          npx prettier --write "src/**/*.ts" "test/**/*.ts"
+        run: npx prettier --write "src/**/*.ts" "test/**/*.ts"
       - name: Save formatting fixes
         run: |
           git config user.name 'github-actions[bot]'
