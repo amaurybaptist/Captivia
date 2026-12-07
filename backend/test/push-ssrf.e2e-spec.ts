@@ -35,7 +35,7 @@ describe('Web Push — SSRF et oracle (constat 2)', () => {
     priv: process.env.VAPID_PRIVATE_KEY,
   };
   const tag = `${Date.now()}-${Math.floor(Math.random() * 1e5)}`;
-  const server = (): App => httpServer(app) as App;
+  const server = (): App => httpServer(app);
   const keys = {
     // Clé publique P-256 valide (65 octets) : le chiffrement web-push réussirait.
     p256dh: crypto

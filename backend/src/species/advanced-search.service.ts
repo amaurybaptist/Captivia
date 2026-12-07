@@ -303,7 +303,7 @@ export class AdvancedSearchService {
       Object.entries(filters).filter(
         ([, v]) => v !== undefined && v !== null && v !== '',
       ),
-    ) as SpeciesFilter;
+    );
   }
 
   /**
@@ -329,7 +329,7 @@ export class AdvancedSearchService {
       Object.entries(filters).filter(
         ([, v]) => v !== undefined && v !== null && v !== '',
       ),
-    ) as SpeciesFilter;
+    );
   }
 
   /**

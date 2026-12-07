@@ -43,7 +43,7 @@ export class AnimalHealthService {
         title: dto.title,
         date: new Date(dto.date),
         notes: dto.notes ?? null,
-        details: dto.details ? (dto.details as object) : undefined,
+        details: dto.details ? dto.details : undefined,
       },
     });
   }

@@ -33,7 +33,7 @@ describe('Auth E2E — vérification d’e-mail (W2-04)', () => {
   const PASSWORD = 'RefreshTok123!';
   const tag = `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
   const emailFor = (name: string) => `ev-${name}-${tag}@captivia.local`;
-  const server = (): App => httpServer(app) as App;
+  const server = (): App => httpServer(app);
 
   function register(email: string) {
     return request(server())

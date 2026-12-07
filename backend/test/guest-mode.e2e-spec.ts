@@ -74,7 +74,7 @@ describe('Mode invité (E2E)', () => {
   const tag = `${Date.now()}-${Math.floor(Math.random() * 100000)}`;
   const emailFor = (name: string) => `guest-${name}-${tag}@captivia.local`;
   const guestIds: string[] = [];
-  const server = (): App => httpServer(app) as App;
+  const server = (): App => httpServer(app);
   const bearer = (token: string) => ({ Authorization: `Bearer ${token}` });
 
   async function createGuest(): Promise<AuthBody> {

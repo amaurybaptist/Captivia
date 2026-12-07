@@ -143,7 +143,7 @@ export class FcmClient {
 
   constructor(
     private readonly account: FcmServiceAccount,
-    private readonly fetchImpl: FetchLike = fetch as unknown as FetchLike,
+    private readonly fetchImpl: FetchLike = fetch,
     private readonly now: () => number = Date.now,
   ) {}
 

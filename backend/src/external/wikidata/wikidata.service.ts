@@ -146,9 +146,7 @@ export class WikidataService {
 
       // Comportement historique conservé : une ligne SPARQL n'a pas la forme d'une
       // entité (les champs lus ci-dessous restent donc `undefined`).
-      return this.transformEntity(
-        response.data.results.bindings[0] as Partial<WikidataEntityRaw>,
-      );
+      return this.transformEntity(response.data.results.bindings[0]);
     } catch (error) {
       if (isUpstreamNotFound(error)) {
         return null;

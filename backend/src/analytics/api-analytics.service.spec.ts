@@ -8,8 +8,8 @@ import {
 /** Redis simulé : enregistre les commandes du pipeline. */
 function buildRedis() {
   const calls: [string, ...unknown[]][] = [];
-  const pipeline = new Proxy(
-    { exec: jest.fn(() => Promise.resolve([])) } as Record<string, unknown>,
+  const pipeline = new Proxy<Record<string, unknown>>(
+    { exec: jest.fn(() => Promise.resolve([])) },
     {
       get(target, prop: string) {
         if (prop in target) return target[prop];

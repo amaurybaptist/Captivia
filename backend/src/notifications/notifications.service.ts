@@ -285,7 +285,7 @@ export class NotificationsService {
                 },
               ] as const,
           ),
-        ) as Prisma.InputJsonValue;
+        );
       } else {
         updateData.typeSchedules = data.typeSchedules as Prisma.InputJsonValue;
       }

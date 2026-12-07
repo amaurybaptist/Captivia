@@ -329,7 +329,7 @@ describe('ExternalHttpService', () => {
 
     it('semi-ouvert après 30 s : une sonde ; succès → refermé', async () => {
       const t = setup([
-        ...Array.from({ length: 5 }, () => ({ status: 503 }) as Step),
+        ...Array.from({ length: 5 }, () => ({ status: 503 })),
         { ok: { back: true } },
       ]);
       const url = 'https://world.openpetfoodfacts.org/x';

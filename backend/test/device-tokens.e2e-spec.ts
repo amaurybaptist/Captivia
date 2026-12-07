@@ -136,7 +136,7 @@ describe('Jetons de push natif (E2E)', () => {
   let prisma: PrismaService;
   const tag = `${Date.now()}-${Math.floor(Math.random() * 1e5)}`;
   const userIds: string[] = [];
-  const server = (): App => httpServer(app) as App;
+  const server = (): App => httpServer(app);
   const bearer = (token: string) => ({ Authorization: `Bearer ${token}` });
 
   async function register(name: string): Promise<AuthBody> {
@@ -394,19 +394,19 @@ describe('Jetons de push natif (E2E)', () => {
       ...args: unknown[]
     ) => Promise<unknown>;
     let failed = false;
-    const spy = jest.spyOn(prisma, '$transaction').mockImplementation(((
-      ...args: unknown[]
-    ) => {
-      if (!failed && typeof args[0] === 'function') {
-        failed = true;
-        return Promise.reject(
-          Object.assign(new Error('Unique constraint failed'), {
-            code: 'P2002',
-          }),
-        );
-      }
-      return original(...args);
-    }) as unknown as typeof prisma.$transaction);
+    const spy = jest
+      .spyOn(prisma, '$transaction')
+      .mockImplementation((...args: unknown[]) => {
+        if (!failed && typeof args[0] === 'function') {
+          failed = true;
+          return Promise.reject(
+            Object.assign(new Error('Unique constraint failed'), {
+              code: 'P2002',
+            }),
+          );
+        }
+        return original(...args);
+      });
     try {
       await post(b.accessToken, {
         token: shared,
@@ -518,7 +518,7 @@ describe('Jetons de push natif (E2E)', () => {
 
   describe('avec FCM configuré (transport simulé)', () => {
     let fcmApp: INestApplication;
-    const fcmServer = (): App => httpServer(fcmApp) as App;
+    const fcmServer = (): App => httpServer(fcmApp);
 
     beforeAll(async () => {
       fcmApp = await buildApp(true);

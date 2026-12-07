@@ -40,7 +40,7 @@ describe('Auth E2E — rôles, emails normalisés, sessions, consentement', () =
   const OPERATOR_EMAIL = emailFor('op');
   const prevOperatorEmails = process.env.OPERATOR_EMAILS;
 
-  const server = (): App => httpServer(app) as App;
+  const server = (): App => httpServer(app);
 
   function register(email: string, extra: Record<string, unknown> = {}) {
     return request(server())
