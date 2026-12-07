@@ -66,5 +66,7 @@
   "engines": {
     "node": ">=22"
   },
-  "overrides": {}
+  "overrides": {
+    "tar": "^8.0.2"
+  }
 }
