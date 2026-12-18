@@ -1,0 +1,22 @@
+# Production : adopte le service existant, sans recréer de serveur ni de base.
+# Les secrets et variables omis restent configurés dans Render.
+services:
+  - type: web
+    name: Captiviacaptivia-api
+    runtime: docker
+    repo: https://github.com/amaurybaptist/Captivia
+    branch: main
+    plan: free
+    region: frankfurt
+    rootDir: backend/
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://captivia.net,https://www.captivia.net,https://captivia-app.netlify.app,capacitor://localhost,https://localhost
+      - key: FRONTEND_URL
+        value: https://captivia.net
+      - key: PUBLIC_WEB_URL
+        value: https://captivia.net
