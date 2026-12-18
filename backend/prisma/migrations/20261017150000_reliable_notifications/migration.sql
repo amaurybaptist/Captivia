@@ -2,24 +2,13 @@ ALTER TABLE "NotificationPreference" ADD COLUMN "timeZone" TEXT NOT NULL DEFAULT
 ALTER TABLE "NotificationEvent" ADD COLUMN "occurrenceKey" TEXT,
   ADD COLUMN "snoozedUntil" TIMESTAMPTZ(3),
   ADD COLUMN "deliveryVersion" INTEGER NOT NULL DEFAULT 0;
--- Les anciens horaires étaient des heures murales enregistrées comme de l'UTC.
--- Le fuseau historique par défaut est belge; on préserve statuts et points.
-UPDATE "NotificationEvent" SET "scheduledAt" = ("scheduledAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Europe/Brussels';
+-- La production issue de Quentin stocke déjà les instants en UTC.
+-- Conserver les horaires, les statuts et chaque rappel existant, sans dédoublonnage.
+UPDATE "NotificationPreference" AS p SET "timeZone" = u."timezone"
+FROM "User" AS u WHERE p."userId" = u."id";
 UPDATE "NotificationEvent" SET "occurrenceKey" = "userId" || ':' ||
-  CASE WHEN "routineId" IS NOT NULL THEN 'routine:' || "routineId"
-       WHEN "medicationId" IS NOT NULL THEN 'medication:' || "medicationId"
-       WHEN "appointmentId" IS NOT NULL THEN 'vet_appointment:' || "appointmentId"
-       WHEN "vaccinationId" IS NOT NULL THEN 'vaccination:' || "vaccinationId"
-       ELSE 'type:' || "type" END || ':' ||
+  COALESCE("sourceKey", 'event:' || "id") || ':' ||
   to_char("scheduledAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
--- Conserver en priorité la réalisation existante lorsque l'ancien générateur a doublonné.
-DELETE FROM "NotificationEvent" WHERE id IN (
-  SELECT id FROM (
-    SELECT id, row_number() OVER (PARTITION BY "occurrenceKey"
-      ORDER BY CASE status WHEN 'done' THEN 0 WHEN 'skipped' THEN 1 ELSE 2 END, "createdAt", id) AS rank
-    FROM "NotificationEvent"
-  ) AS duplicates WHERE rank > 1
-);
 CREATE UNIQUE INDEX "NotificationEvent_occurrenceKey_key" ON "NotificationEvent"("occurrenceKey");
 CREATE TABLE "NotificationDelivery" (
   "id" TEXT NOT NULL,
