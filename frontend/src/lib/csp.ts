@@ -110,7 +110,9 @@ export function cspDirectives(options: CspOptions = {}): Array<[string, string[]
   const self = mobile ? ["'self'", ...CAPACITOR_ORIGINS] : ["'self'"];
   const hashes = (options.scriptHashes ?? []).map((hash) => `'${hash}'`);
 
-  const scriptSrc = [...self, ...(hashes.length > 0 ? hashes : ["'unsafe-inline'"]), ...(dev ? ["'unsafe-eval'"] : [])];
+  // Le décodeur Meshopt de la scène 3D compile du WebAssembly. Cette permission ciblée
+  // ne permet ni eval() ni new Function() en production.
+  const scriptSrc = [...self, "'wasm-unsafe-eval'", ...(hashes.length > 0 ? hashes : ["'unsafe-inline'"]), ...(dev ? ["'unsafe-eval'"] : [])];
   const connectSrc = [...self, ...(api ? [api] : []), ...(sentry ? [sentry] : []), ...(dev ? DEV_API_ORIGINS : [])];
   const media = mediaOriginFor({ mediaBaseUrl: options.mediaBaseUrl, apiUrl: options.apiUrl });
   const imgSrc = [
