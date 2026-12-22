@@ -23,9 +23,9 @@ GitHub ─ push sur main ─► CI (tests, builds, smoke) ─► migrate-product
 | Render | API `backend/` (Blueprint `render.yaml`) | Push sur `main`, une fois **tous les checks GitHub verts** (`autoDeployTrigger: checksPass`) |
 | Neon | PostgreSQL | Migrations par le job `migrate-production` de `.github/workflows/ci.yml` |
 
-Ordre garanti sur `main` : la CI exécute ses jobs, puis `migrate-production` applique `prisma migrate deploy` sur Neon et contrôle que la base est à jour. Ce job tourne à **chaque** push sur `main` qui lance la CI, même sans changement du backend, et seulement si aucun autre job n'a échoué. Comme c'est un check du commit, Render ne déploie la nouvelle API **qu'après** la migration.
+Ordre garanti sur `main` : la CI exécute ses jobs, puis `migrate-production` applique `prisma migrate deploy` sur Neon et contrôle que la base est à jour. Ce job tourne à **chaque** push sur `main` qui lance la CI, même sans changement du backend, et seulement si aucun autre job n'a échoué et si les tests du backend ont réussi sur ce même commit (ils tournent toujours sur `main`). Comme c'est un check du commit, Render ne déploie la nouvelle API **qu'après** la migration.
 
-`migrate-production` est **rouge**, et Render ne déploie donc pas, si le secret `NEON_DATABASE_URL_DIRECT` manque, s'il désigne l'URL « pooled », ou si une migration ne s'applique pas. En dernier recours, l'API compare au démarrage ses migrations à celles de la base : en production, elle refuse de démarrer sur une base en retard, et Render garde la version précédente en service.
+`migrate-production` est **rouge**, et Render ne déploie donc pas, si le secret `NEON_DATABASE_URL_DIRECT` manque, si ce n'est pas une URL PostgreSQL, ou si une migration ne s'applique pas. En dernier recours, l'API compare au démarrage ses migrations à celles de la base : en production, elle refuse de démarrer sur une base en retard, et Render garde la version précédente en service.
 
 Adresse publique du site : **`https://captivia.net`**. `https://www.captivia.net` et l'ancienne `https://captivia-app.netlify.app` y renvoient en 301, chemin compris (`netlify.toml`). Détails : [`NETLIFY.md`](NETLIFY.md).
 
@@ -51,7 +51,7 @@ Adresse publique du site : **`https://captivia.net`**. `https://www.captivia.net
 
 | Secret | Valeur | Sans lui |
 |---|---|---|
-| `NEON_DATABASE_URL_DIRECT` | URL Neon **directe** | `migrate-production` et « Seed production » échouent ; Render ne déploie plus ; aucune sauvegarde |
+| `NEON_DATABASE_URL_DIRECT` | URL Neon **directe**. Collée par erreur avec `-pooler`, elle est convertie, et le journal le dit | `migrate-production` et « Seed production » échouent ; Render ne déploie plus ; aucune sauvegarde |
 | `BACKUP_AGE_RECIPIENT` | clé **publique** age (`age1…`), voir `docs/RUNBOOK.md` §3 | Aucune sauvegarde : ticket « Sauvegarde de la base absente » |
 | `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | bucket Cloudflare R2 **privé**, réservé aux sauvegardes, avec suppression après 30 jours (*Object lifecycle rules*) et un jeton limité à ce bucket | Facultatifs, tous les quatre ou aucun : à défaut, la sauvegarde chiffrée devient un artefact GitHub gardé 30 jours. Le dépôt étant public, tout compte GitHub peut télécharger cet artefact ; seule la clé privée age permet de le lire |
 
@@ -120,10 +120,10 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `TRUST_PROXY` | Render | `true` | Oui |
 | `HOST` | Render | `0.0.0.0` | Oui |
 | `CACHE_TYPE`, `REDIS_ENABLED`, `LOG_LEVEL` | Render | `memory`, `false`, `info` | Défauts du Blueprint |
-| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS` | Render | Brevo | Oui dès W3-01 ; `MAIL_USER` sans `MAIL_PASS` (ou l'inverse) empêche le démarrage |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS` | Render | Brevo | Oui dès W3-01. Sans `MAIL_FROM`, les rappels par e-mail ne partent pas |
 | `SENTRY_DSN` | Render | projet Sentry UE | Recommandé |
 | `OPERATOR_EMAILS` | Render | remplacé par `User.role` (W0-01) | — |
-| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Render (`sync: false` ; clé publique servie par `GET /notifications/vapid-public-key`, rien côté Netlify) | `npm run vapid:generate` (backend/) | Dès W3-03 : les trois ou aucune. Une clé seule, ou un `VAPID_SUBJECT` qui n'est ni `mailto:` ni `https:`, empêche le démarrage |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Render (`sync: false` ; clé publique servie par `GET /notifications/vapid-public-key`, rien côté Netlify) | `npm run vapid:generate` (backend/) | Dès W3-03 : les trois ou aucune. `VAPID_SUBJECT` commence par `mailto:` ou `https://` |
 | `FCM_SERVICE_ACCOUNT_JSON` | Render (`sync: false`, secret) | clé JSON du compte de service Firebase **encodée en base64** (`base64 -w0 captivia-firebase-adminsdk-xxxx.json` ; Firebase → Paramètres du projet → Comptes de service → Générer une nouvelle clé privée). Push natif de l'app (W6-07) : Android via FCM, iOS via le relais APNs de FCM | Non : sans elle, push natif désactivé (journal info au démarrage), rappels locaux et Web Push inchangés. Dès la publication des apps |
 | `FCM_PROJECT_ID` | Render (`sync: false`) | identifiant du projet Firebase (ex. `captivia-app`) | Non : `project_id` du JSON par défaut |
 | `IAP_ENABLED`, `REVENUECAT_WEBHOOK_SECRET`, `REVENUECAT_ENTITLEMENT_ID`, `GOOGLE_PLAY_PACKAGE_NAME` | Render (`sync: false`) | RevenueCat (achats in-app, pas de Stripe — voir `docs/PAYMENTS.md`) | Dès la publication sur les stores |
@@ -159,13 +159,15 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 ### API externes : résilience et intégrations (W1-04, W3-05)
 
 - **Client HTTP unique** (`backend/src/external/http/`) : timeout 5 s, 3 redirections max (https, hôtes publics), réponse ≤ 5 Mo, User-Agent `Captivia/1.0`. GBIF : 3 tentatives max (erreur réseau, 5xx ou 429) avec backoff + jitter, budget total 7,5 s.
-- **Disjoncteur par fournisseur** (GBIF, Wikipedia, Wikidata, Open Pet Food Facts, PubMed, Species+, iNaturalist, EOL) : 5 échecs consécutifs ouvrent le circuit 30 s ; les appels échouent alors sans toucher le réseau et l'API se replie sur les `SpeciesProfile` locaux ou le cache périmé (conservé 7 jours). Une recherche ne renvoie jamais 500 ; un échec n'est jamais mis en cache. `GET /health/diagnostics` dit quels services facultatifs sont réglés (e-mail, notifications, achats…), sans aucune valeur ; le journal du démarrage donne la même liste.
+- **Disjoncteur par fournisseur** (GBIF, Open Pet Food Facts, PubMed, Species+) : 5 échecs consécutifs ouvrent le circuit 30 s ; les appels échouent alors sans toucher le réseau et l'API se replie sur les `SpeciesProfile` locaux ou le cache périmé (conservé 7 jours). Une recherche ne renvoie jamais 500 ; un échec n'est jamais mis en cache. `GET /health/diagnostics` (opérateurs) donne l'état de chaque disjoncteur.
 - **Species+** : intégration réelle, active uniquement si `SPECIESPLUS_API_TOKEN` est défini. Elle alimente la fiche législation.
 - **Aucune route publique ne relaie ces API** : seules restent ouvertes les routes que le site ou l'app appellent. Les autres répondent 404 (`backend/test/closed-routes.e2e-spec.ts`).
 - **PubMed** : intégration réelle, sans clé obligatoire (références affichées sur la fiche santé d'une espèce).
 - **Amazon** : aucune intégration (décision D-09 : la PA-API 5 est remplacée par la Creators API, qui exige un compte Associates actif). La route `/amazon/*` est retirée (404) ; les liens d'affiliation viennent de la table `AffiliateStore`. À rouvrir quand le compte Associates est validé.
 
 (*) Obligatoires en production : l'API refuse de démarrer sans elles. Elles sont fournies par `render.yaml` ; ne pas les supprimer du Blueprint ni du Dashboard.
+
+**Réglage facultatif incomplet** (e-mails, notifications du navigateur) : l'API démarre, la fonction reste éteinte. Le journal du démarrage dit quoi corriger, sans citer de valeur (« Réglages à corriger : notifications du navigateur : VAPID_PRIVATE_KEY manque »), et `GET /health/diagnostics`, réservé aux opérateurs, donne la même liste.
 
 ### Communauté : stockage des médias (Cloudflare R2)
 
@@ -183,11 +185,21 @@ Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région ré
 
 1. Créer d'abord les secrets du § 3.2, puis fusionner la PR sur `main`. Observer *Actions → CI* : les jobs de test et de build, puis `migrate-production`.
 2. Une fois `migrate-production` vert, Render lance le build Docker (3 à 6 min) puis démarre l'API. Vérifier `https://<api>/health` (réponse 200). Le premier démarrage après une veille prend 30 à 60 s.
-3. Netlify construit le site en parallèle. Ouvrir `https://captivia.net`, puis `https://captivia-app.netlify.app/agenda` : la page s'affiche à la nouvelle adresse.
+3. Netlify construit le site en parallèle, sans attendre l'API (§ 6.1). Ouvrir `https://captivia.net`, puis `https://captivia-app.netlify.app/agenda` : la page s'affiche à la nouvelle adresse.
 4. **Seed du catalogue** (une seule fois, idempotent) : *Actions → « Seed production » → Run workflow*. Il applique `prisma migrate deploy` puis `prisma db seed` (espèces, races, magasins affiliés).
 5. Contrôles : recherche d'espèce, inscription d'un compte de test, ajout d'un animal. Vérifier dans les logs Render l'absence d'erreur CORS ou de connexion à la base.
 6. Créer un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API_URL>/health` : il garde l'API Render éveillée et alerte par e-mail en cas de panne. `/health` n'interroge pas la base, qui peut donc se mettre en veille. Le workflow « Uptime » le complète (adresse publique, base, notifications, version déployée), sans le remplacer.
 7. Lancer *Actions → « Database Backup » → Run workflow*, puis *« Uptime » → Run workflow* : aucun ticket ne doit rester ouvert.
+
+### 6.1 Livraison où le site a besoin de la nouvelle API
+
+Netlify publie le site quelques minutes après la fusion ; l'API, elle, attend la CI, la migration puis la construction de Render, soit une demi-heure environ. Entre les deux, le nouveau site parle à l'ancienne API. Sans importance pour un correctif ; pour une livraison qui ajoute des écrans et leurs routes, retenir le site :
+
+1. Avant la fusion, Netlify → *Deploys* → *Lock to stop auto publishing* : la version en ligne ne bouge plus, les suivantes sont construites sans être publiées.
+2. Fusionner. Attendre que `curl -s https://captiviacaptivia-api.onrender.com/health` renvoie dans `version` le commit fusionné.
+3. Netlify → *Deploys* → le déploiement de ce commit → *Publish deploy*, puis *Unlock to start auto publishing*.
+
+Les migrations restent compatibles avec la version précédente de l'API (§ 7) : l'ancien site et l'ancienne API continuent de fonctionner pendant l'attente.
 
 ## 7. Retour arrière (rollback)
 
@@ -195,7 +207,7 @@ Toujours commencer par **identifier si la base a changé** : un rollback de code
 
 **API (Render)** : service `Captiviacaptivia-api` → *Events / Deploys* → choisir le dernier déploiement sain → **Rollback**. Cela redémarre l'ancienne image sans rebuild et **désactive l'auto-déploiement** du service (comportement actuel de Render, à vérifier dans l'interface) : après correction sur `main`, réactiver l'auto-déploiement (*Settings → Auto-Deploy*) ou utiliser *Manual Deploy → Deploy latest commit*.
 
-**Site (Netlify)** : *Deploys* → choisir le déploiement précédent → **Publish deploy**. Cela verrouille la production sur ce déploiement (les nouveaux pushs ne sont plus publiés) ; cliquer sur **Unlock publishing** / « Auto publishing » une fois le correctif prêt.
+**Site (Netlify)** : *Deploys* → choisir le déploiement précédent → **Publish deploy**. Cela verrouille la production sur ce déploiement (les nouveaux pushs ne sont plus publiés) ; cliquer sur **Unlock to start auto publishing** une fois le correctif prêt.
 
 **Base de données** : les migrations Prisma ne se « dé-jouent » pas en production. Règle **expand / contract** : chaque migration doit rester compatible avec la version N-1 de l'API.
 - *Expand* (déploiement N) : ajouter colonnes/tables nullables ou avec valeur par défaut, nouveaux index ; ne rien supprimer ni renommer ; l'API N écrit dans l'ancien et le nouveau schéma si nécessaire.

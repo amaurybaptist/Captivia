@@ -46,4 +46,4 @@ node scripts/ci/check-production.mjs                                     # tout 
 ```
 
 Si la production correspond à un ancien commit : *Deploys → Retry deploy* sur le dernier commit, et
-vérifier que la publication n'est pas verrouillée (*Unlock publishing*).
+vérifier que la publication n'est pas verrouillée (*Unlock to start auto publishing*).

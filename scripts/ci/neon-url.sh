@@ -33,17 +33,22 @@ case "$url" in
     ;;
 esac
 
+# L'adresse du répartiteur ne diffère de l'adresse directe que par le suffixe « -pooler » de
+# l'hôte (documentation Neon). Migrations et sauvegardes exigent la seconde.
+case "$url" in
+  *@*-pooler.*)
+    host="${url##*@}"
+    url="${url%@*}@${host/-pooler./.}"
+    echo "::add-mask::$url"
+    echo "::notice title=URL directe utilisée::NEON_DATABASE_URL_DIRECT contient l'adresse « -pooler » : l'adresse directe, seule valable ici, est utilisée à la place."
+    ;;
+esac
+
 # Un message d'erreur de psql ou de Prisma cite l'hôte et l'utilisateur, pas l'URL entière.
 password="$(db_url_password "$url")"
 if [ -n "$password" ]; then echo "::add-mask::$password"; fi
 label="$(db_target_label "$url")"
 echo "::add-mask::${label%% / *}"
-
-case "$url" in
-  *-pooler.*)
-    echo "::warning title=URL poolée::NEON_DATABASE_URL_DIRECT pointe vers l'hôte « -pooler ». Utiliser l'URL directe (Connection pooling désactivé) : les migrations et les sauvegardes en ont besoin."
-    ;;
-esac
 
 echo "NEON_URL=$url" >> "${GITHUB_ENV:?GITHUB_ENV attendu (GitHub Actions)}"
 echo "Secret NEON_DATABASE_URL_DIRECT lu."

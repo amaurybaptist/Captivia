@@ -4,12 +4,12 @@
 #
 # Ne jamais afficher une URL de base de données : elle contient le mot de passe.
 
-# strip_schema_param URL
-#   Écrit sur stdout l'URL sans le paramètre de requête « schema=… ».
-#   Prisma ajoute ?schema=public aux URL ; libpq (pg_dump, pg_restore, psql) refuse ce
-#   paramètre (« invalid URI query parameter »). Tous les AUTRES paramètres sont conservés
-#   (sslmode=require et channel_binding=require sont exigés par Neon).
-strip_schema_param() {
+# strip_prisma_params URL
+#   Écrit sur stdout l'URL sans les paramètres propres à Prisma (schema=public, pgbouncer=true…) :
+#   libpq (pg_dump, pg_restore, psql) les refuse (« invalid URI query parameter »). Tous les
+#   AUTRES paramètres sont conservés (sslmode=require et channel_binding=require sont exigés par
+#   Neon).
+strip_prisma_params() {
   local url="$1"
   case "$url" in
     *\?*) ;;
@@ -34,7 +34,7 @@ strip_schema_param() {
         ;;
     esac
     case "$param" in
-      schema=* | "") ;;
+      schema=* | pgbouncer=* | connection_limit=* | pool_timeout=* | socket_timeout=* | statement_cache_size=* | "") ;;
       *) kept="${kept:+$kept&}$param" ;;
     esac
   done

@@ -27,6 +27,8 @@ concurrency:
 jobs:
   # Détecte ce qui a changé : chaque job ne tourne que si sa partie (ou un fichier que ses tests
   # lisent) a changé. Rien ne tourne tant qu'une PR est en brouillon.
+  # Sur main, le backend est toujours revérifié : `migrate-production` y applique aussi les
+  # migrations d'un push précédent resté rouge, même si celui-ci ne touche que le site.
   changes:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
@@ -36,7 +38,7 @@ jobs:
       pull-requests: read
     # Déclenchement manuel : tout est relancé, sans filtre.
     outputs:
-      backend: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.backend == 'true' }}
+      backend: ${{ github.event_name != 'pull_request' || steps.filter.outputs.backend == 'true' }}
       frontend: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.frontend == 'true' }}
       scripts: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.scripts == 'true' }}
     steps:
@@ -269,7 +271,8 @@ jobs:
   #
   # Tourne à CHAQUE push sur main, même sans changement du backend : la commande ne fait rien
   # quand la base est à jour, et rattrape un passage précédent resté en échec. Ne tourne que si
-  # rien n'a échoué, sinon la base serait migrée sans que la nouvelle API soit déployée.
+  # rien n'a échoué, sinon la base serait migrée sans que la nouvelle API soit déployée, et que si
+  # les migrations ont été jouées et testées sur CE commit (`test-backend` réussi, pas ignoré).
   # Secret absent, migration en échec ou incomplète : job ROUGE, donc pas de déploiement.
   #
   # Production inaccessible depuis une PR : la condition ci-dessous, et le secret rangé dans
@@ -278,6 +281,7 @@ jobs:
     if: >-
       always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
       && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+      && needs.test-backend.result == 'success' && needs.lint-backend.result == 'success'
     needs: [changes, scripts, test-backend, lint-backend, build-frontend, quality, e2e, docker-build]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

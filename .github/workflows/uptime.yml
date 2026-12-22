@@ -55,8 +55,9 @@ jobs:
           API_URL: ${{ vars.API_URL }}
           OUTPUT_DIR: ${{ runner.temp }}
         run: |
-          # Deux heures : le temps de la CI, de la migration et du déploiement.
-          EXPECTED_COMMIT="$(git log -1 --format=%H --before='2 hours ago' -- backend)"
+          # Deux heures : le temps de la CI, de la migration et du déploiement. `--first-parent` :
+          # c'est la date de la fusion qui compte, pas celle des commits de la branche fusionnée.
+          EXPECTED_COMMIT="$(git log -1 --first-parent --format=%H --before='2 hours ago' -- backend)"
           export EXPECTED_COMMIT
           node scripts/ci/check-production.mjs
       - name: Tickets

@@ -7,7 +7,9 @@ pousser sont dans [`../AGENTS.md`](../AGENTS.md) § 4 ; les secrets et l'ordre d
 ## `ci.yml` : bloquant
 
 Sur chaque PR prête (rien ne tourne en brouillon) et chaque push sur `main`. Un changement purement
-documentaire ne lance rien. Le job `changes` choisit les jobs utiles selon les fichiers modifiés.
+documentaire ne lance rien. Le job `changes` choisit les jobs utiles selon les fichiers modifiés ; sur
+`main`, ceux du backend tournent toujours, car une migration n'est appliquée qu'après leur réussite sur
+le même commit.
 
 | Job | Vérifie |
 |---|---|
@@ -18,7 +20,7 @@ documentaire ne lance rien. Le job `changes` choisit les jobs utiles selon les f
 | `quality` | ESLint du frontend, 0 erreur ; garde-fou du système visuel |
 | `e2e` | smoke Playwright : build de production face à une API simulée, sur ordinateur et téléphone. Accessibilité (axe), CSP, espèces, animaux, agenda et calendrier des soins, atelier d'habitat (avec et sans 3D), quiz, communauté, adresse publique et hreflang |
 | `docker-build` | les deux images se construisent (`main` et lancement manuel seulement) |
-| `migrate-production` | push sur `main` seulement, si rien n'a échoué : applique les migrations sur Neon et contrôle que la base est à jour. Rouge sans secret ou si une migration ne passe pas, et Render ne déploie alors pas |
+| `migrate-production` | push sur `main` seulement, si rien n'a échoué et si les tests du backend ont réussi : applique les migrations sur Neon et contrôle que la base est à jour. Rouge sans secret ou si une migration ne passe pas, et Render ne déploie alors pas |
 
 ## Autres workflows
 

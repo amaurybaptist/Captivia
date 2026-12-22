@@ -161,10 +161,26 @@ describe('neon-url.sh', () => {
     assert.match(res.stdout, /^::add-mask::ep-x\.neon\.tech$/m);
   });
 
-  it('prévient quand l’URL est poolée', () => {
-    const res = run('postgresql://user:p@ep-x-pooler.neon.tech/captivia');
-    assert.equal(res.status, 0);
-    assert.match(res.stdout, /::warning title=URL poolée::/);
+  it('remplace l’adresse « -pooler » par l’adresse directe, sans toucher au reste', () => {
+    const res = run('postgresql://user:a-pooler.b@ep-x-pooler.c-2.eu-central-1.aws.neon.tech/captivia?sslmode=require');
+    assert.equal(res.status, 0, res.stderr);
+    assert.equal(res.env, 'NEON_URL=postgresql://user:a-pooler.b@ep-x.c-2.eu-central-1.aws.neon.tech/captivia?sslmode=require\n');
+    assert.match(res.stdout, /::notice title=URL directe utilisée::/);
+  });
+});
+
+describe('db-url.sh', () => {
+  it('retire de l’URL ce que pg_dump refuse, et rien d’autre', () => {
+    const strip = (url) =>
+      execFileSync('bash', ['-c', 'source "$0"; strip_prisma_params "$1"', path.join(HERE, '../lib/db-url.sh'), url], {
+        encoding: 'utf8',
+      });
+    assert.equal(
+      strip('postgresql://u:p@h/db?sslmode=require&pgbouncer=true&schema=public&connect_timeout=15&channel_binding=require'),
+      'postgresql://u:p@h/db?sslmode=require&connect_timeout=15&channel_binding=require',
+    );
+    assert.equal(strip('postgresql://u:p@h/db?schema=public'), 'postgresql://u:p@h/db');
+    assert.equal(strip('postgresql://u:p@h/db'), 'postgresql://u:p@h/db');
   });
 });
 
@@ -252,5 +268,13 @@ describe('workflows : la production hors de portée d’une PR', () => {
     const ci = jobs.filter((job) => job.file === 'ci.yml');
     const needs = ci.find((job) => job.name === 'migrate-production').text.match(/needs: \[([^\]]+)\]/)[1].split(', ');
     assert.deepEqual(needs.sort(), ci.map((job) => job.name).filter((name) => name !== 'migrate-production').sort());
+  });
+
+  // Un push du site seul, après un push du backend resté rouge, appliquait des migrations jamais
+  // passées avec succès par les tests.
+  it('la migration exige les tests du backend réussis sur le même commit, donc toujours lancés sur main', () => {
+    const job = (name) => jobs.find((entry) => entry.file === 'ci.yml' && entry.name === name).text;
+    assert.match(job('migrate-production'), /needs\.test-backend\.result == 'success' && needs\.lint-backend\.result == 'success'/);
+    assert.match(job('changes'), /backend: \$\{\{ github\.event_name != 'pull_request' \|\|/);
   });
 });

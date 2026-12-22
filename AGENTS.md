@@ -99,7 +99,7 @@ backend/                      API NestJS 11 + Prisma 6 (PostgreSQL)
   src/agenda/                 agenda des soins, flux ICS
   src/subscription, entitlement/   webhook RevenueCat, droit Premium
   src/community/              volet social (404 tant que COMMUNITY_ENABLED != true)
-  src/species, external, gateway, health-content, legislation, food, equipment/   catalogue, API externes
+  src/species, external, health-content, legislation, food, equipment/   catalogue, API externes
   src/maintenance/            purges quotidiennes ; src/config/ validation des variables (Joi)
   prisma/schema.prisma, prisma/migrations/, prisma/seed-prod.ts (catalogue, idempotent)
   prisma/enrichment/          enrichissement sourcé des fiches (CONTRACT.md, check_quotes.py, out/, verify/)
@@ -203,9 +203,9 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
   - ne pas pousser commit par commit pour « voir si la CI passe » ; regrouper les corrections ;
   - avant de fusionner, vérifier le contenu de l'aperçu Netlify (lien direct du déploiement), pas
     seulement son statut, pour ne pas devoir rouvrir une PR de correctif ;
-  - la CI ne lance que les jobs concernés (backend ou frontend, job `changes`) ; Netlify ne
-    reconstruit que si `frontend/` change ; Dependabot n'ouvre plus de PR de version (seulement
-    les correctifs de sécurité) ;
+  - sur une PR, la CI ne lance que les jobs concernés (backend ou frontend, job `changes`) ;
+    Netlify construit un aperçu à chaque push ; Dependabot n'ouvre plus de PR de version
+    (seulement les correctifs de sécurité) ;
     release-please se lance à la main (Actions → Release).
 - **CI verte obligatoire** avant fusion (`test-backend`, `lint-backend`, `build-frontend`,
   `docker-build`, `quality`, `e2e`, audit `security.yml`).
