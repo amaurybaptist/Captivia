@@ -34,6 +34,14 @@ function readVariables(): Set<string> {
   return names;
 }
 
+/** Sans objet sur Render : développement, tests, ou service qui n'y existe pas. */
+const NOT_ON_RENDER = new Set([
+  'PORT',
+  'GIT_SHA',
+  'NOTIFICATIONS_SCHEDULER_ENABLED',
+  'MEDIA_LOCAL_DIR',
+]);
+
 const declaredIn = (text: string) =>
   new Set(
     [...text.matchAll(/^#? ?([A-Z][A-Z0-9_]+)=/gm)].map((match) => match[1]),
@@ -62,5 +70,31 @@ describe('variables d’environnement documentées', () => {
       ),
     );
     expect([...example].filter((name) => !passed.has(name)).sort()).toEqual([]);
+  });
+
+  it('render.yaml cite toute variable utile en production, sans second blueprint', () => {
+    const blueprint = readFileSync(join(ROOT, 'render.yaml'), 'utf8');
+    const keys = new Set(
+      [...blueprint.matchAll(/^ {6}- key: ([A-Z][A-Z0-9_]+)$/gm)].map(
+        (match) => match[1],
+      ),
+    );
+    const expected = [...example].filter(
+      (name) =>
+        !NOT_ON_RENDER.has(name) &&
+        !/^(REDIS_(?!ENABLED)|MEMCACHED_|CACHE_TTL)/.test(name),
+    );
+    expect(expected.filter((name) => !keys.has(name)).sort()).toEqual([]);
+    expect(
+      readdirSync(ROOT).filter((name) => /^render.*\.ya?ml$/.test(name)),
+    ).toEqual(['render.yaml']);
+  });
+
+  it('render.yaml ne contient aucun secret et ne régénère jamais une valeur', () => {
+    const blueprint = readFileSync(join(ROOT, 'render.yaml'), 'utf8');
+    expect(blueprint).not.toMatch(/^\s*generateValue:/m);
+    const secret =
+      /- key: (\w*(?:SECRET|PASS|PRIVATE|TOKEN|API_KEY|DATABASE_URL|ACCOUNT_JSON)\w*)\n\s+value:/;
+    expect(blueprint.match(secret)?.[1]).toBeUndefined();
   });
 });
