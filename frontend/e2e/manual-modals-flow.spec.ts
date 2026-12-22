@@ -89,8 +89,8 @@ test.describe('Vérification des modals (Carnet de santé + Modifier l\'animal)'
     }
 
     // --- Modal Modifier l'animal
-    const editAnimalBtn = page.getByRole('button', { name: /modifier l'animal|edit animal/i });
-    await editAnimalBtn.click();
+    await page.getByRole('button', { name: /autres actions pour|more actions for/i }).click();
+    await page.getByRole('menuitem', { name: /modifier l'animal|edit animal/i }).click();
 
     const editDialog = page.getByRole('dialog');
     await expect(editDialog).toBeVisible({ timeout: 5000 });

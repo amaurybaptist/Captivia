@@ -33,14 +33,11 @@ test.describe('Carnet de santé (health record)', () => {
     // Titre du modal
     await expect(dialog.getByRole('heading', { level: 2 })).toBeVisible();
 
-    // Texte d'intro
-    await expect(dialog.getByText(/renseignez|enter the health event/i)).toBeVisible();
-
-    // Type : légende + 4 options (radio)
+    // Type : légende + 3 options (radio)
     const typeLegend = dialog.getByText(/type d'entrée|entry type/i);
     await expect(typeLegend).toBeVisible();
     const radios = dialog.getByRole('radio');
-    await expect(radios).toHaveCount(4);
+    await expect(radios).toHaveCount(3);
 
     // Labels pour Titre, Date, Notes
     await expect(dialog.getByText(/titre de l'entrée|entry title/i)).toBeVisible();
@@ -73,18 +70,19 @@ test.describe('Carnet de santé (health record)', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
 
-    // Cocher "Vaccin" (premier radio)
-    await dialog.getByRole('radio', { name: /vaccin|vaccine/i }).check();
+    // Un vaccin se note dans « Vaccinations » : le type n'est plus proposé ici.
+    await expect(dialog.getByRole('radio', { name: /vaccin|vaccine/i })).toHaveCount(0);
+    await dialog.getByRole('radio', { name: /opération|surgery/i }).check();
 
     // Remplir le titre
-    await dialog.locator('#health-title').fill('Test vaccin rage');
+    await dialog.locator('#health-title').fill('Stérilisation');
 
     // Remplir la date (aujourd'hui)
     const today = new Date().toISOString().slice(0, 10);
     await dialog.locator('#health-date').fill(today);
 
     // Optionnel : notes
-    await dialog.locator('#health-notes').fill('Rappel annuel');
+    await dialog.locator('#health-notes').fill('Contrôle dans dix jours');
 
     // Enregistrer
     await dialog.getByRole('button', { name: /enregistrer|save/i }).click();

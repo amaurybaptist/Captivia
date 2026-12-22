@@ -157,21 +157,20 @@ test.describe('Mes animaux', () => {
     await expect(summary).toContainText('Prochain rendez-vous');
   });
 
-  test('détail : ajout d’une pesée depuis la barre d’actions (mobile) ou la section', async ({ page, api }) => {
+  test('détail : ajout d’une pesée depuis le menu « Ajouter » (barre sur mobile, en-tête sinon)', async ({ page, api }) => {
     api.animals = [fixture<MockAnimal>('animal')];
     await page.goto('/mes-animaux/animal-e2e-1');
     await expect(page.getByRole('heading', { level: 1, name: 'Kaa' })).toBeVisible();
 
-    const bar = page.getByRole('toolbar', { name: 'Actions pour Kaa' });
+    const bar = page.getByRole('group', { name: 'Actions pour Kaa' });
     const mobile = (page.viewportSize()?.width ?? 1280) < 1024;
-    if (mobile) {
-      await expect(bar).toBeInViewport();
-      await bar.getByRole('button', { name: 'Peser' }).click();
-    } else {
-      await expect(bar).toBeHidden();
-      await page.getByRole('region', { name: 'Poids & mesures' }).getByRole('button', { name: 'Ajouter une mesure' }).click();
-    }
+    if (mobile) await expect(bar).toBeInViewport();
+    else await expect(bar).toBeHidden();
+    // Un seul des deux boutons (barre ou en-tête) est exposé à la fois.
+    await page.getByRole('button', { name: 'Ajouter au carnet de Kaa' }).click();
+    await page.getByRole('menuitem', { name: 'Une pesée' }).click();
     await expect(page.getByRole('dialog', { name: 'Ajouter une mesure' })).toBeVisible();
+    await expect(page.getByLabel('Poids', { exact: true })).toBeFocused();
   });
 
   test('détail d’un animal inexistant : message « introuvable »', async ({ page }) => {
