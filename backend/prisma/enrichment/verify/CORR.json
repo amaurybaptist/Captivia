@@ -251,13 +251,13 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Bois clairs et zones semi-désertiques du Pakistan et de l’Inde, toujours près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
+    "value": "Bois clairs et zones semi-désertiques de l’Inde, de préférence près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
     "quote": "Blackbuck live on open woodlands and semi-desert areas",
     "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Bois clairs et zones semi-désertiques du Pakistan et de l’Inde, toujours près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
+    "value": "Bois clairs et zones semi-désertiques de l’Inde, de préférence près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
     "quote": "They like to stay near areas where grassland is available. On hot days blackbucks rest in the shade.",
     "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/"
    },
@@ -280,13 +280,13 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe presque tout son temps dans les arbres et y dort sur les branches.",
+    "value": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe la plus grande partie de son temps dans les arbres et y dort sur les branches.",
     "quote": "Binturongs are primarily arboreal and live in the canopies of tall, dense, tropical forests.",
     "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe presque tout son temps dans les arbres et y dort sur les branches.",
+    "value": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe la plus grande partie de son temps dans les arbres et y dort sur les branches.",
     "quote": "They spend most of their time climbing in trees and they even sleep in the branches",
     "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
    },
@@ -321,13 +321,13 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, il s’abrite dans un tronc creux, une cime ou une grotte.",
+    "value": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, elle s’abrite dans un tronc creux, en haut d’un arbre ou dans une grotte.",
     "quote": "prefers the lowland woodlands and coastal forests of Northern Australia as well as the more tropical rainforests of Papua New Guinea and Indonesia",
     "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, il s’abrite dans un tronc creux, une cime ou une grotte.",
+    "value": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, elle s’abrite dans un tronc creux, en haut d’un arbre ou dans une grotte.",
     "quote": "generally takes shelter in hollow logs, tree crowns, caves, or miscellaneous crevices during the day",
     "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
    },
@@ -356,7 +356,7 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Forêts, déserts chauds, montagnes et bords de rivière d’Europe, d’Asie et d’Afrique du Nord. Il préfère les paysages rocheux, surtout pour nicher.",
+    "value": "Forêts, déserts chauds, montagnes et bords de rivière d’Europe et d’Asie. Il préfère les paysages rocheux, surtout pour nicher.",
     "quote": "including wooded areas (coniferous forests), warm deserts, mountain ranges, and riverbeds. They prefer to live in rocky landscapes, especially when nesting.",
     "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
    },
@@ -374,7 +374,7 @@
    },
    {
     "field": "feeding.recommendedFoods",
-    "value": "Coléoptères, renards et faons, à l’occasion",
+    "value": "Coléoptères, et même des renards et des faons",
     "quote": "beetles and even large prey like deer fawns and foxes",
     "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
    },
@@ -606,13 +606,13 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Îles Galápagos. Aux heures fraîches, elle reste sur les terres de lave sèches des plaines ; quand il fait chaud, elle monte vers les hauteurs volcaniques, plus vertes, pour manger et se baigner.",
+    "value": "Îles Galápagos : plaines de lave sèches, et hauteurs volcaniques plus vertes où elle va manger et se baigner.",
     "quote": "It spends the cooler hours of its day in the warm, but completely dry, lava soils in the lowlands of the islands",
     "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Îles Galápagos. Aux heures fraîches, elle reste sur les terres de lave sèches des plaines ; quand il fait chaud, elle monte vers les hauteurs volcaniques, plus vertes, pour manger et se baigner.",
+    "value": "Îles Galápagos : plaines de lave sèches, et hauteurs volcaniques plus vertes où elle va manger et se baigner.",
     "quote": "travels along its beaten path to the volcanic highlands to swim and feed on the lush plantlife that grows there",
     "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
    },
@@ -740,26 +740,32 @@
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand la nourriture abonde, il enterre des noix du Brésil pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
     "quote": "When food is abundant, agoutis will bury these nuts to dig up later when food becomes scarce.",
     "url": "https://www.nationalzoo.si.edu/node/6925"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand la nourriture abonde, il enterre des noix du Brésil pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
     "quote": "They eat sitting up on their hind legs, holding food in their front limbs.",
     "url": "https://www.nationalzoo.si.edu/node/6925"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand la nourriture abonde, il enterre des noix du Brésil pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
     "quote": "agoutis typically forage in the morning and eat in the evening",
     "url": "https://www.nationalzoo.si.edu/node/6925"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand la nourriture abonde, il enterre des noix du Brésil pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
     "quote": "typically live in small family groups comprised of a mating pair and their offspring. They are quick to retreat to a hiding place if threatened",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "agoutis will consume other seeds, fruits, roots and leaves",
     "url": "https://www.nationalzoo.si.edu/node/6925"
    }
   ]
@@ -781,25 +787,25 @@
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe la saison froide enfouie dans la vase.",
     "quote": "these turtles bask with their bodies stretched out for long periods of time upon stones or banks lying motionless",
     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe la saison froide enfouie dans la vase.",
     "quote": "with just the nose and eyes emerged above the surface",
     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
-    "quote": "They hibernate during the cold season buried in the mud and do not reappear until late spring.",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe la saison froide enfouie dans la vase.",
+    "quote": "They hibernate during the cold season buried in the mud",
     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe la saison froide enfouie dans la vase.",
     "quote": "in their native habitats they are extremely shy and cautious",
     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
    },
@@ -909,7 +915,7 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Régions d’arbres proches de l’eau, en Afrique et dans le sud de l’Europe. Elle s’abrite dans un terrier, un tronc creux ou une fente de rocher.",
+    "value": "Régions boisées proches de l’eau, en Afrique et dans le sud de l’Europe. Elle s’abrite dans un terrier, un tronc creux ou une fente de rocher.",
     "quote": "prefer regions with trees near water. They hide and find shelter in burrows, hollow logs or trees, holes in the ground, and rock crevices",
     "url": "https://animaldiversity.org/accounts/Herpestes_ichneumon/"
    }
@@ -1165,8 +1171,8 @@
    },
    {
     "field": "feeding.recommendedFoods",
-    "value": "Poissons",
-    "quote": "Fish Other vertebrates Terrestrial amphibians and reptiles Small mammals Birds Snails Annelid worms",
+    "value": "Insectes, mille-pattes, escargots et vers",
+    "quote": "Invertebrates are the primary food source",
     "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
    },
    {
@@ -1177,14 +1183,14 @@
    },
    {
     "field": "feeding.recommendedFoods",
-    "value": "Amphibiens, reptiles, petits mammifères et oiseaux",
-    "quote": "Terrestrial amphibians and reptiles Small mammals Birds",
+    "value": "Poissons",
+    "quote": "Fish commonly consumed",
     "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
    },
    {
     "field": "feeding.recommendedFoods",
-    "value": "Escargots, vers et insectes",
-    "quote": "Snails Annelid worms Arthropods",
+    "value": "Amphibiens, reptiles, petits mammifères et oiseaux",
+    "quote": "Terrestrial amphibians and reptiles Small mammals Birds",
     "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
    }
   ]
@@ -1233,26 +1239,20 @@
     "url": "https://animaldiversity.org/accounts/Potos_flavus/"
    },
    {
-    "field": "feeding.recommendedFoods",
-    "value": "Fruits mûrs, dont beaucoup de figues",
-    "quote": "figs are an important part of the kinkajou diet and can make up as much as half of the diet",
-    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
-   },
-   {
     "field": "behavior.generalBehavior",
-    "value": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort souvent dans un creux ou à la fourche d’un arbre, en général avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
     "quote": "Kinkajous are strictly nocturnal and arboreal.",
     "url": "https://animaldiversity.org/accounts/Potos_flavus/"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort souvent dans un creux ou à la fourche d’un arbre, en général avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
     "quote": "Kinkajous spend the day sleeping in dens, often in the crotch or hole of a tree, and usually with members of their home group",
     "url": "https://animaldiversity.org/accounts/Potos_flavus/"
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort souvent dans un creux ou à la fourche d’un arbre, en général avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
     "quote": "At dusk members spend time allogrooming and socializing before separating to forage",
     "url": "https://animaldiversity.org/accounts/Potos_flavus/"
    },
@@ -1260,6 +1260,18 @@
     "field": "feeding.dietType",
     "value": "frugivore",
     "quote": "figs are an important part of the kinkajou diet and can make up as much as half of the diet",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits mûrs, dont beaucoup de figues",
+    "quote": "figs are an important part of the kinkajou diet and can make up as much as half of the diet",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, fleurs et nectar, en complément",
+    "quote": "will supplement their diet with insects, flowers, and nectar",
     "url": "https://animaldiversity.org/accounts/Potos_flavus/"
    }
   ]
@@ -1327,19 +1339,19 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+    "value": "Plaines sèches et ouvertes du sud de l’Afrique, avec des broussailles, de l’herbe et quelques arbres. Il y creuse des réseaux de terriers.",
     "quote": "arid or semi-arid open plains and rocky crevices near rivers",
     "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+    "value": "Plaines sèches et ouvertes du sud de l’Afrique, avec des broussailles, de l’herbe et quelques arbres. Il y creuse des réseaux de terriers.",
     "quote": "flat, open habitats covered by scrub, grasses, and sparse trees",
     "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+    "value": "Plaines sèches et ouvertes du sud de l’Afrique, avec des broussailles, de l’herbe et quelques arbres. Il y creuse des réseaux de terriers.",
     "quote": "they create complex burrow systems",
     "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
    }
@@ -1374,13 +1386,7 @@
    },
    {
     "field": "behavior.generalBehavior",
-    "value": "Il vit la nuit et dans les arbres. Il vit en couple, parfois en petit groupe de quatre au plus. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
-    "quote": "form only male female pairs. They occasionally associate in small groups of generally no more than four animals",
-    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
-   },
-   {
-    "field": "behavior.generalBehavior",
-    "value": "Il vit la nuit et dans les arbres. Il vit en couple, parfois en petit groupe de quatre au plus. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
     "quote": "When in danger, T. syrichta lets out a high pitched squeak. Tarsiers are arboreal and nocturnal. They spend the day hiding in dense vegetation and sleeping in trees.",
     "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
    },
@@ -1397,19 +1403,19 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent là où le lac est moins profond.",
     "quote": "Lake Titicaca is at an elevation of 3,812 m",
     "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent là où le lac est moins profond.",
     "quote": "The temperature is a constant 10°C in deep waters",
     "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent là où le lac est moins profond.",
     "quote": "found in deep waters closer to the bottom of the lake, especially adult frogs. However, juveniles are found exclusively in shallower areas of the lake.",
     "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
    }
@@ -1420,13 +1426,13 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent dans les arbres jusqu’à huit mois.",
+    "value": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent d’abord dans les arbres.",
     "quote": "Adult Komodo dragons live mainly in tropical savannah forests. They prefer open lowland areas with tall grasses and bushes",
     "url": "https://animaldiversity.org/accounts/Varanus_komodoensis/"
    },
    {
     "field": "habitat.minSpaceSize",
-    "value": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent dans les arbres jusqu’à huit mois.",
+    "value": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent d’abord dans les arbres.",
     "quote": "Young Komodo dragons are arboreal and live in forested regions until they are eight months old.",
     "url": "https://animaldiversity.org/accounts/Varanus_komodoensis/"
    }
@@ -1483,7 +1489,7 @@
   "evidence": [
    {
     "field": "habitat.minSpaceSize",
-    "value": "Hautes montagnes du centre et du nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
+    "value": "Hautes montagnes du centre-nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
     "quote": "High elevations in the mountains of northeast-central Taiwan, 2600 to 3200 m elevation.",
     "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Caudata/Hynobiidae/Hynobiinae/Hynobius/Hynobius-formosanus"
    }

@@ -108,5 +108,5 @@ minute, cache vidé, avant d'être jugée fausse.
 
 L'import n'écrase jamais une section sourcée. Une valeur fausse se corrige dans `corrections.json` :
 `was` (valeur attendue en base), `set` (nouvelle valeur et ses sources), et la citation dans
-`verify/CORR.json`. Si la base ne contient plus `was`, la correction est laissée de côté et signalée.
+`verify/CORR.json`. `set: null` retire la section, quand aucune source sérieuse ne la porte. Si la base ne contient plus `was`, la correction est laissée de côté et signalée.
 `vides.json` note pourquoi une section reste vide.

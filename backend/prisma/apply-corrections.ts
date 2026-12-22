@@ -20,7 +20,8 @@ export interface Correction {
   section: 'feeding' | 'habitat' | 'behavior' | 'health';
   reason: string;
   was: Values;
-  set: Values;
+  /** null : la section entière est retirée, faute de source sérieuse. */
+  set: Values | null;
 }
 export interface CorrectionReport {
   applied: number;
@@ -48,13 +49,18 @@ export async function applyCorrections(prisma: PrismaClient, corrections = readC
     }[section] as unknown as {
       findUnique(args: { where: typeof where }): Promise<Values | null>;
       update(args: { where: typeof where; data: Values }): Promise<unknown>;
+      delete(args: { where: typeof where }): Promise<unknown>;
     };
     const row = await table.findUnique({ where });
     const label = `[${speciesId}] ${section}`;
-    if (!row) report.skipped.push(`${label} : section absente`);
-    else if (matches(row, set)) report.already++;
+    if (!row && !set) report.already++;
+    else if (!row) report.skipped.push(`${label} : section absente`);
+    else if (set && matches(row, set)) report.already++;
     else if (!matches(row, was)) report.skipped.push(`${label} : valeur changée depuis, laissée telle quelle`);
-    else {
+    else if (!set) {
+      await table.delete({ where });
+      report.applied++;
+    } else {
       const next = { ...row, ...set } as { tempMin?: number | null; tempMax?: number | null };
       if (section === 'habitat' && !hasValidTemperatureRange(next.tempMin ?? null, next.tempMax ?? null)) {
         throw new Error(`${label} : plage de température invalide`);

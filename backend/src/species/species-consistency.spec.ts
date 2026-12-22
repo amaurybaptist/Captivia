@@ -225,6 +225,7 @@ describe('Lots de fiches et corrections du dépôt', () => {
       }>
     >('verify/CORR.json');
     for (const { speciesId, section, set, was } of readCorrections()) {
+      if (!set) continue; // section retirée : rien d’affirmé
       const evidence =
         proofs.find((p) => p.speciesId === speciesId)?.evidence ?? [];
       const urls = (set.sources as Array<{ url: string }>).map((s) => s.url);

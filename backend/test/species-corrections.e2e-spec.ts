@@ -72,6 +72,28 @@ describe('apply-corrections', () => {
     });
   });
 
+  it('retire une section sans source sérieuse, sauf si elle a été retouchée', async () => {
+    const removal: Correction = {
+      ...correction,
+      was: { tempMin: 10 },
+      set: null,
+    };
+    expect((await applyCorrections(prisma, [removal])).skipped).toHaveLength(1);
+    removal.was = { tempMin: 12 };
+    expect((await applyCorrections(prisma, [removal])).applied).toBe(1);
+    expect(await prisma.speciesHabitat.findUnique({ where })).toBeNull();
+    expect((await applyCorrections(prisma, [removal])).already).toBe(1);
+    await prisma.speciesHabitat.create({
+      data: {
+        speciesId,
+        locale: 'fr',
+        tempMin: 12,
+        tempMax: 21,
+        sources: [source],
+      },
+    });
+  });
+
   it('refuse une plage de température impossible', async () => {
     const wrong: Correction = {
       ...correction,

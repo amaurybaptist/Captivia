@@ -361,7 +361,7 @@
    "activityEnrichment": null,
    "hygieneNotes": null,
    "costEstimate": null,
-   "minSpaceSize": "Bois clairs et zones semi-désertiques du Pakistan et de l’Inde, toujours près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
+   "minSpaceSize": "Bois clairs et zones semi-désertiques de l’Inde, de préférence près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
    "sources": [
     {
      "type": "official",
@@ -388,7 +388,7 @@
    "activityEnrichment": null,
    "hygieneNotes": null,
    "costEstimate": null,
-   "minSpaceSize": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe presque tout son temps dans les arbres et y dort sur les branches.",
+   "minSpaceSize": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe la plus grande partie de son temps dans les arbres et y dort sur les branches.",
    "sources": [
     {
      "type": "official",
@@ -419,7 +419,7 @@
    "tempMax": null,
    "humidityMin": null,
    "humidityMax": null,
-   "minSpaceSize": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, il s’abrite dans un tronc creux, une cime ou une grotte.",
+   "minSpaceSize": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, elle s’abrite dans un tronc creux, en haut d’un arbre ou dans une grotte.",
    "lightNeeds": null,
    "activityEnrichment": null,
    "costEstimate": null,
@@ -446,7 +446,7 @@
   },
   "set": {
    "habitatType": "libre",
-   "minSpaceSize": "Forêts, déserts chauds, montagnes et bords de rivière d’Europe, d’Asie et d’Afrique du Nord. Il préfère les paysages rocheux, surtout pour nicher.",
+   "minSpaceSize": "Forêts, déserts chauds, montagnes et bords de rivière d’Europe et d’Asie. Il préfère les paysages rocheux, surtout pour nicher.",
    "lightNeeds": null,
    "activityEnrichment": null,
    "hygieneNotes": null,
@@ -689,7 +689,7 @@
    "activityEnrichment": null,
    "hygieneNotes": null,
    "costEstimate": null,
-   "minSpaceSize": "Îles Galápagos. Aux heures fraîches, elle reste sur les terres de lave sèches des plaines ; quand il fait chaud, elle monte vers les hauteurs volcaniques, plus vertes, pour manger et se baigner.",
+   "minSpaceSize": "Îles Galápagos : plaines de lave sèches, et hauteurs volcaniques plus vertes où elle va manger et se baigner.",
    "sources": [
     {
      "type": "official",
@@ -942,7 +942,7 @@
   },
   "set": {
    "habitatType": "libre",
-   "minSpaceSize": "Régions d’arbres proches de l’eau, en Afrique et dans le sud de l’Europe. Elle s’abrite dans un terrier, un tronc creux ou une fente de rocher.",
+   "minSpaceSize": "Régions boisées proches de l’eau, en Afrique et dans le sud de l’Europe. Elle s’abrite dans un terrier, un tronc creux ou une fente de rocher.",
    "lightNeeds": null,
    "activityEnrichment": null,
    "hygieneNotes": null,
@@ -1341,7 +1341,7 @@
   },
   "set": {
    "habitatType": "libre",
-   "minSpaceSize": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+   "minSpaceSize": "Plaines sèches et ouvertes du sud de l’Afrique, avec des broussailles, de l’herbe et quelques arbres. Il y creuse des réseaux de terriers.",
    "lightNeeds": null,
    "activityEnrichment": null,
    "hygieneNotes": null,
@@ -1395,7 +1395,7 @@
    "habitatType": "libre",
    "tempMin": null,
    "tempMax": null,
-   "minSpaceSize": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+   "minSpaceSize": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent là où le lac est moins profond.",
    "sources": [
     {
      "type": "official",
@@ -1419,7 +1419,7 @@
   },
   "set": {
    "habitatType": "libre",
-   "minSpaceSize": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent dans les arbres jusqu’à huit mois.",
+   "minSpaceSize": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent d’abord dans les arbres.",
    "lightNeeds": null,
    "activityEnrichment": null,
    "hygieneNotes": null,
@@ -1475,7 +1475,8 @@
     }
    ],
    "mealFrequency": "daily",
-   "specificNeeds": "Régime riche en fibres et pauvre en aliments gras ou sucrés. Les agoutis préfèrent les morceaux d'aliments de grande taille (étude sur D. leporina). Eau fraîche en permanence."
+   "specificNeeds": "Régime riche en fibres et pauvre en aliments gras ou sucrés. Les agoutis préfèrent les morceaux d'aliments de grande taille (étude sur D. leporina). Eau fraîche en permanence.",
+   "dietType": "frugivore"
   },
   "set": {
    "recommendedFoods": [
@@ -1497,7 +1498,8 @@
      "url": "https://www.nationalzoo.si.edu/node/6925",
      "title": "Red-rumped agouti — Smithsonian National Zoo"
     }
-   ]
+   ],
+   "dietType": "herbivore"
   }
  },
  {
@@ -2296,7 +2298,7 @@
   "set": {
    "recommendedFoods": [
     {
-     "name": "Poissons",
+     "name": "Insectes, mille-pattes, escargots et vers",
      "frequency": ""
     },
     {
@@ -2304,11 +2306,11 @@
      "frequency": ""
     },
     {
-     "name": "Amphibiens, reptiles, petits mammifères et oiseaux",
+     "name": "Poissons",
      "frequency": ""
     },
     {
-     "name": "Escargots, vers et insectes",
+     "name": "Amphibiens, reptiles, petits mammifères et oiseaux",
      "frequency": ""
     }
    ],
@@ -2495,7 +2497,7 @@
      "frequency": ""
     },
     {
-     "name": "Coléoptères, renards et faons, à l’occasion",
+     "name": "Coléoptères, et même des renards et des faons",
      "frequency": ""
     }
    ],
@@ -2604,6 +2606,10 @@
    "recommendedFoods": [
     {
      "name": "Fruits mûrs, dont beaucoup de figues",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, fleurs et nectar, en complément",
      "frequency": ""
     }
    ],
@@ -3235,7 +3241,7 @@
    "compatibilityWithOtherAnimals": "Vivent généralement en couples, peuvent être agressifs avec d'autres agoutis si non élevés ensemble. Risque de prédation avec petits carnivores."
   },
   "set": {
-   "generalBehavior": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+   "generalBehavior": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand la nourriture abonde, il enterre des noix du Brésil pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
    "difficultyLevel": null,
    "compatibilityWithChildren": null,
    "compatibilityWithOtherAnimals": null,
@@ -3259,7 +3265,7 @@
    "compatibilityWithOtherAnimals": "Agressivité probable à maturité ; ne pas cohabiter avec d'autres espèces"
   },
   "set": {
-   "generalBehavior": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+   "generalBehavior": "Il vit la nuit et dans les arbres. Le jour, il dort souvent dans un creux ou à la fourche d’un arbre, en général avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
    "difficultyLevel": null,
    "compatibilityWithChildren": null,
    "compatibilityWithOtherAnimals": null,
@@ -3283,7 +3289,7 @@
    "compatibilityWithOtherAnimals": "Couples monogames ou individus isolés uniquement. Très sensible au stress social. Cohabitation avec d'autres espèces déconseillée."
   },
   "set": {
-   "generalBehavior": "Il vit la nuit et dans les arbres. Il vit en couple, parfois en petit groupe de quatre au plus. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
+   "generalBehavior": "Il vit la nuit et dans les arbres. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
    "difficultyLevel": null,
    "compatibilityWithChildren": null,
    "compatibilityWithOtherAnimals": null,
@@ -3305,7 +3311,7 @@
    "difficultyLevel": "débutant"
   },
   "set": {
-   "generalBehavior": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+   "generalBehavior": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe la saison froide enfouie dans la vase.",
    "difficultyLevel": null,
    "sources": [
     {
@@ -3353,7 +3359,7 @@
   },
   "set": {
    "habitatType": "libre",
-   "minSpaceSize": "Hautes montagnes du centre et du nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
+   "minSpaceSize": "Hautes montagnes du centre-nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
    "activityEnrichment": null,
    "hygieneNotes": null,
    "costEstimate": null,
@@ -3369,7 +3375,7 @@
  {
   "speciesId": 156256182,
   "section": "habitat",
-  "reason": "Animal sauvage : terrarium retiré ; aucune source sérieuse ne décrit son milieu de vie.",
+  "reason": "Terrarium retiré d’un animal sauvage ; aucune source sérieuse ne décrit son milieu de vie.",
   "was": {
    "habitatType": "terrarium",
    "minSpaceSize": "Terrarium offrant des surfaces verticales : l'espèce se rencontre en milieu urbain, boisé et herbeux, sur les arbres, clôtures et murs",
@@ -3377,13 +3383,6 @@
    "hygieneNotes": "Nettoyage régulier du terrarium et des gamelles",
    "costEstimate": "moyen"
   },
-  "set": {
-   "habitatType": "libre",
-   "minSpaceSize": null,
-   "activityEnrichment": null,
-   "hygieneNotes": null,
-   "costEstimate": null,
-   "sources": []
-  }
+  "set": null
  }
 ]
