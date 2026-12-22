@@ -18,6 +18,7 @@ export const GUEST_ACCOUNT_CODE = 'GUEST_ACCOUNT';
 /** Actions refusées à un invité (champ `action` du corps de la 403, pour le client). */
 export type GuestRestrictedAction =
   | 'public_link'
+  | 'lost_notice'
   | 'calendar_feed'
   | 'publish'
   | 'subscription'
@@ -27,6 +28,7 @@ export type GuestRestrictedAction =
 
 const GUEST_MESSAGES: Record<GuestRestrictedAction, string> = {
   public_link: 'Create an account to share a public page for your animal.',
+  lost_notice: 'Create an account to publish a lost notice for your animal.',
   calendar_feed: 'Create an account to subscribe to your care calendar.',
   publish: 'Create an account to publish in the community.',
   subscription: 'Create an account before subscribing to Premium.',

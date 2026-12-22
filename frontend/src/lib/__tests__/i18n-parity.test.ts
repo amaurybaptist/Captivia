@@ -40,6 +40,7 @@ const inFrNamespace = (key: string) => frNamespaces.has(key.split('.')[0]);
  * - ALLOWED_PER_LOCALE : mots identiques (cognats ou emprunts) dans la langue cible.
  */
 const ALLOWED_EVERYWHERE = new Set([
+  'Hamster',
   'Captivia',
   'UVB',
   'pH',

@@ -516,6 +516,17 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 - **Page publique d'un animal** (`(marketing)/animal-public`, jamais indexée) : `Figure` (photo du
   propriétaire ou silhouette), binôme latin, faits en filets, vaccins datés en mono, lien discret vers
   l'essai sans compte. Cadre marketing : la personne qui reçoit un lien découvre le site.
+  Pendant un **avis de recherche**, l'ordre change : photo, « perdu depuis… », signes, message, contact.
+  Sur téléphone, le bouton de contact reste sous le pouce tant qu'il est plus bas que l'écran. Lien
+  inactif : page utile (que faire d'un animal trouvé), sans dire si l'animal existe. Le contact s'affiche
+  avant la photo, chargée ensuite : sur un mauvais réseau, on doit pouvoir appeler tout de suite.
+  `public/quick-contact.js` affiche le bouton avant même les polices ; le HTML, lui, ne contient rien de l'animal.
+- **Carte « Avis de recherche »** de la fiche : `#avis` y mène, `#signaler` ouvre le formulaire
+  (`requestLostNotice()`, `components/animal-share/useNoticeAnchor.ts`, pour un menu ou un raccourci).
+- **Affiche et étiquette à imprimer** (`mes-animaux/[id]/affiche`) : une page A4, cotes en `--u`
+  (1 mm imprimé, 1/210 de la largeur à l'écran), encre sur papier blanc sans aplat. Étiquettes de 30 et
+  35 mm : en 25 mm, le QR code ne se lit plus dès que la photo est un peu floue. La photo prend la
+  place que le texte laisse ; la densité du texte (`data-density`) évite la deuxième page.
 - **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton et trois pages
   ouvertes à tous, dans `MarketingFrame`. Lisible sans JavaScript, dans la langue de l'adresse.
 - **Accessibilité** (`/accessibilite`) : niveau visé, méthode, limites connues. On n'y écrit pas

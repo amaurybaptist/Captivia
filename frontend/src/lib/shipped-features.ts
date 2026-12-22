@@ -19,7 +19,7 @@ export const FEATURES = {
   /** Lien des soins du jour, pour la personne qui garde l'animal. */
   sitter: { shipped: false },
   /** Avis de recherche « animal perdu ». */
-  lost: { shipped: false },
+  lost: { shipped: true },
   quiz: { shipped: true, href: '/jeu' },
   /** Jeu « Qu'est-ce qui cloche ? ». */
   habitatGame: { shipped: true, href: '/jeu/habitat' },

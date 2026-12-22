@@ -44,6 +44,7 @@ const EXCLUDED = [
   'src/app/global-not-found.tsx', // 404 du site : lit la langue dans les en-têtes, donc un serveur
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
   'src/app/[locale]/(marketing)/page.tsx', // page d'accueil commerciale → l'overlay renvoie vers « Aujourd'hui »
+  'src/app/[locale]/(marketing)/animal-public/[slug]/layout.tsx', // aperçu de lien du site → remplacé par l'overlay
   // Routes de métadonnées web (SEO) : sans objet dans l'app, et refusées par l'export
   // tant qu'elles ne déclarent pas `dynamic = 'force-static'`.
   'src/app/robots.ts',

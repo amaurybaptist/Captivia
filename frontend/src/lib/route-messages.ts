@@ -17,7 +17,7 @@ export const FRAME_MESSAGES = ['common', 'emailVerification', 'errors', 'footer'
 export const MARKETING_MESSAGES = ['landing.search'];
 
 /** Page publique d'un animal. */
-export const ANIMAL_PUBLIC_MESSAGES = ['animals', 'apiErrors', 'guest', 'publicLink'];
+export const ANIMAL_PUBLIC_MESSAGES = ['animalPublic', 'animals.female', 'animals.male', 'apiErrors', 'guest.entryTry', 'publicLink'];
 
 /** Demande de suppression de compte. */
 export const ACCOUNT_DELETION_MESSAGES = ['account', 'apiErrors'];

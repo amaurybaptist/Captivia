@@ -11,6 +11,7 @@ import {
   RateLimiterMemory,
   RateLimiterRes,
 } from 'rate-limiter-flexible';
+import { isIPv6 } from 'net';
 import Redis from 'ioredis';
 import { Request, Response } from 'express';
 
@@ -46,6 +47,11 @@ class RedisRateLimiter {
   async consume(ip: string, points = 1): Promise<RateLimitResult> {
     return this.limiter.consume(ip, points);
   }
+
+  /** Rend un point pris pour une action qui n'a pas abouti. */
+  async reward(ip: string): Promise<RateLimitResult> {
+    return this.limiter.reward(ip, 1);
+  }
 }
 
 /**
@@ -65,6 +71,23 @@ class MemoryRateLimiter {
   async consume(ip: string, points = 1): Promise<RateLimitResult> {
     return this.limiter.consume(ip, points);
   }
+
+  /** Rend un point pris pour une action qui n'a pas abouti. */
+  async reward(ip: string): Promise<RateLimitResult> {
+    return this.limiter.reward(ip, 1);
+  }
+}
+
+/** Limiteur à clé libre (IP, animal…) : Redis si REDIS_ENABLED=true, sinon en mémoire. */
+export function createRateLimiter(
+  name: string,
+  points: number,
+  duration: number,
+): Pick<MemoryRateLimiter, 'consume' | 'reward'> {
+  const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
+  return process.env.REDIS_ENABLED === 'true'
+    ? new RedisRateLimiter(keyPrefix, points, duration)
+    : new MemoryRateLimiter(keyPrefix, points, duration);
 }
 
 /**
@@ -73,7 +96,7 @@ class MemoryRateLimiter {
  */
 abstract class BaseRateLimitGuard implements CanActivate {
   private readonly logger = new Logger('RateLimitGuard');
-  private readonly rateLimiter: RedisRateLimiter | MemoryRateLimiter;
+  private readonly rateLimiter: ReturnType<typeof createRateLimiter>;
 
   /**
    * @param name Identifiant du guard : sert de préfixe de clé. Deux guards de limites
@@ -85,11 +108,7 @@ abstract class BaseRateLimitGuard implements CanActivate {
     protected readonly points: number,
     protected readonly duration: number,
   ) {
-    const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
-    this.rateLimiter =
-      process.env.REDIS_ENABLED === 'true'
-        ? new RedisRateLimiter(keyPrefix, points, duration)
-        : new MemoryRateLimiter(keyPrefix, points, duration);
+    this.rateLimiter = createRateLimiter(name, points, duration);
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -139,6 +158,13 @@ abstract class BaseRateLimitGuard implements CanActivate {
     }
   }
 
+  /** Rend le point pris par une requête qui n'a rien produit. */
+  async refund(request: Request): Promise<void> {
+    await this.rateLimiter
+      .reward(this.getClientIp(request))
+      .catch(() => undefined);
+  }
+
   /**
    * Get client IP from request.
    *
@@ -149,7 +175,7 @@ abstract class BaseRateLimitGuard implements CanActivate {
    * On ne lit JAMAIS directement le header X-Forwarded-For fourni par le client :
    * un attaquant pourrait le forger pour contourner la limite.
    */
-  private getClientIp(request: Request): string {
+  protected getClientIp(request: Request): string {
     const ip =
       request.ip ||
       request.socket?.remoteAddress ||
@@ -206,5 +232,70 @@ export const GUEST_CREATION_WINDOW_SECONDS = 60 * 60;
 export class GuestCreationRateLimitGuard extends BaseRateLimitGuard {
   constructor() {
     super('guest', GUEST_CREATION_LIMIT, GUEST_CREATION_WINDOW_SECONDS);
+  }
+}
+
+/** Adresse IPv4 telle quelle ; IPv6 ramenée à son réseau /64. */
+export function visitorKey(ip: string): string {
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (mapped) return mapped[1];
+  if (!isIPv6(ip)) return ip;
+  const [head, tail] = ip.toLowerCase().split('%')[0].split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = Array<string>(Math.max(0, 8 - left.length - right.length)).fill(
+    '0',
+  );
+  const groups = tail === undefined ? left : [...left, ...zeros, ...right];
+  return `${groups
+    .slice(0, 4)
+    .map((group) => parseInt(group, 16).toString(16))
+    .join(':')}::/64`;
+}
+
+/** Messages « J'ai vu cet animal » acceptés par visiteur et par heure. */
+export const SIGHTING_LIMIT_PER_VISITOR = 5;
+export const SIGHTING_WINDOW_SECONDS = 60 * 60;
+
+/** Et par jour : une seule personne ne doit pas pouvoir épuiser la limite d'un animal. */
+export const SIGHTING_DAILY_LIMIT_PER_VISITOR = 10;
+
+class SightingDailyRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('sighting-day', SIGHTING_DAILY_LIMIT_PER_VISITOR, 24 * 60 * 60);
+  }
+
+  protected override getClientIp(request: Request): string {
+    return visitorKey(super.getClientIp(request));
+  }
+}
+
+/** Route anonyme qui envoie un e-mail au propriétaire d'un animal perdu : volontairement étroite. */
+@Injectable()
+export class SightingRateLimitGuard extends BaseRateLimitGuard {
+  private readonly daily = new SightingDailyRateLimitGuard();
+
+  constructor() {
+    super('sighting', SIGHTING_LIMIT_PER_VISITOR, SIGHTING_WINDOW_SECONDS);
+  }
+
+  override async canActivate(context: ExecutionContext): Promise<boolean> {
+    await super.canActivate(context);
+    await this.daily.canActivate(context);
+    // Panne d'envoi ou formulaire refusé : rien n'est parti, l'essai ne compte pas.
+    const http = context.switchToHttp();
+    const request = http.getRequest<Request>();
+    const response = http.getResponse<Response>();
+    response.once('finish', () => {
+      if (response.statusCode !== 400 && response.statusCode !== 503) return;
+      void this.refund(request);
+      void this.daily.refund(request);
+    });
+    return true;
+  }
+
+  /** Un abonné IPv6 reçoit un réseau /64 entier : il compte pour un seul visiteur. */
+  protected override getClientIp(request: Request): string {
+    return visitorKey(super.getClientIp(request));
   }
 }

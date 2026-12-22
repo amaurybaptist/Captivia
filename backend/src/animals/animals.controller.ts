@@ -16,7 +16,6 @@ import {
   ApiOperation,
   ApiResponse,
   ApiParam,
-  ApiQuery,
   ApiBearerAuth,
 } from '@nestjs/swagger';
 import { AnimalsService } from './animals.service';
@@ -110,18 +109,12 @@ export class AnimalsController {
       'Get the public sharing state of an animal (enabled, showHealth, slug, url). The URL is built server-side.',
   })
   @ApiParam({ name: 'id', description: 'Animal ID' })
-  @ApiQuery({
-    name: 'locale',
-    required: false,
-    description: 'Locale used in the public URL (fr, en, es, de, it, pt)',
-  })
   @ApiResponse({ status: 200, description: 'Public link state' })
   async getPublicLink(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,
-    @Query('locale') locale?: string,
   ) {
-    return this.animalsService.getPublicLink(id, req.user.id, locale);
+    return this.animalsService.getPublicLink(id, req.user.id);
   }
 
   @Patch(':id/public-link')
@@ -130,16 +123,14 @@ export class AnimalsController {
       'Enable/disable the public page (QR) and choose whether vaccinations are shown. Enabling requires premium.',
   })
   @ApiParam({ name: 'id', description: 'Animal ID' })
-  @ApiQuery({ name: 'locale', required: false })
   @ApiResponse({ status: 200, description: 'Updated public link state' })
   @ApiResponse({ status: 403, description: 'Premium required to enable' })
   async updatePublicLink(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,
     @Body() dto: UpdatePublicLinkDto,
-    @Query('locale') locale?: string,
   ) {
-    return this.animalsService.updatePublicLink(id, req.user.id, dto, locale);
+    return this.animalsService.updatePublicLink(id, req.user.id, dto);
   }
 
   @Post(':id/public-link/regenerate')
@@ -149,15 +140,12 @@ export class AnimalsController {
       'Regenerate the public slug. The previous link (printed QR) stops working immediately.',
   })
   @ApiParam({ name: 'id', description: 'Animal ID' })
-  @ApiQuery({ name: 'locale', required: false })
   @ApiResponse({ status: 200, description: 'New public link state' })
-  @ApiResponse({ status: 403, description: 'Premium required' })
   async regeneratePublicLink(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,
-    @Query('locale') locale?: string,
   ) {
-    return this.animalsService.regeneratePublicLink(id, req.user.id, locale);
+    return this.animalsService.regeneratePublicLink(id, req.user.id);
   }
 
   @Get(':id/offspring')

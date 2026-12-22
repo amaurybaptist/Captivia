@@ -59,6 +59,52 @@ describe('scrubText', () => {
   });
 });
 
+describe('ce que les gens écrivent', () => {
+  it('corps de requête absent, lien public masqué, dans les erreurs et les transactions', () => {
+    const event = () => ({
+      transaction: `POST /public/animal/${SECRET}/sightings`,
+      request: {
+        url: `https://api.captivia.app/public/animal/${SECRET}/sightings`,
+        data: JSON.stringify({ message: SECRET, contact: SECRET }),
+      },
+      spans: [{ description: `GET /fr/animal-public/${SECRET}?x=1`, data: {} }],
+    });
+    for (const out of [
+      scrubEvent(event() as unknown as ScrubbedEvent),
+      scrubTransaction(event() as unknown as ScrubbedTransaction),
+    ]) {
+      expect(leaks({ ...out, spans: [] })).toBe(false);
+      expect(out.request?.url).toBe(
+        `https://api.captivia.app/public/animal/${FILTERED}/sightings`,
+      );
+    }
+    expect(
+      leaks(scrubTransaction(event() as unknown as ScrubbedTransaction)),
+    ).toBe(false);
+    expect(scrubText('GET /public/animal/:slug')).toBe(
+      'GET /public/animal/:slug',
+    );
+  });
+
+  it('erreur Prisma : la raison, sans les valeurs de l’appel', () => {
+    expect(
+      scrubText(
+        `\nInvalid \`prisma.animal.update()\` invocation in\n/app/a.js:1:2\n\n  1 x({\n    lostPlace: "${SECRET}"\n  })\n\nUnique constraint failed`,
+      ),
+    ).toBe(
+      'Invalid `prisma.animal.update()` invocation: Unique constraint failed',
+    );
+    for (const detail of [
+      `Failing row contains (a1, Moka (dite "Mo"), ${SECRET}, null).`,
+      `Key (email)=(${SECRET}) already exists.`,
+    ]) {
+      const out = scrubText(`violates constraint, detail: Some("${detail}")`);
+      expect(leaks(out)).toBe(false);
+      expect(out).toContain('violates constraint');
+    }
+  });
+});
+
 describe('scrubEvent (erreurs)', () => {
   it('masks the ICS token in request.url, query_string (string, object, pairs), data, headers and breadcrumbs', () => {
     const consoleArgs = [`GET ${ICS_URL}`];
@@ -106,12 +152,7 @@ describe('scrubEvent (erreurs)', () => {
       `https://api.captivia.app/users/me/agenda.ics?token=${FILTERED}`,
     );
     expect(out.request?.query_string).toBe(`token=${FILTERED}`);
-    expect(out.request?.data).toEqual({
-      password: FILTERED,
-      code: FILTERED,
-      refreshToken: FILTERED,
-      ok: 1,
-    });
+    expect(out.request).not.toHaveProperty('data');
     expect(out.request?.headers).toEqual({
       referer: `https://api.captivia.app/users/me/agenda.ics?token=${FILTERED}`,
       'user-agent': 'ua',
@@ -165,9 +206,7 @@ describe('scrubEvent (erreurs)', () => {
       ],
     } as unknown as ScrubbedEvent);
     expect(leaks(out)).toBe(false);
-    expect(out.request?.data).toBe(
-      `{"token":"${FILTERED}","previousToken":"${FILTERED}","platform":"ios","fcm_token":"${FILTERED}"}`,
-    );
+    expect(out.request).not.toHaveProperty('data');
     expect(out.extra).toEqual({
       deviceToken: FILTERED,
       nested: { PreviousToken: FILTERED, fcmToken: FILTERED, tokens: 2 },

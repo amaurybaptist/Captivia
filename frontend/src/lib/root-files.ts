@@ -17,6 +17,7 @@ export const ROOT_FILES: readonly string[] = [
   'manifest-fr.webmanifest',
   'manifest-it.webmanifest',
   'manifest-pt.webmanifest',
+  'quick-contact.js',
   'robots.txt',
   'sitemap.xml',
   'sw.js',

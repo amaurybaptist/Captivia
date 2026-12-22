@@ -122,8 +122,9 @@ test.describe('Mode invité', () => {
     await page.goto('/mes-animaux/animal-e2e-1');
 
     await expect(page.getByRole('heading', { level: 1, name: 'Kaa' })).toBeVisible();
-    await expect(page.getByText(/La page publique de l'animal \(QR code\) demande un compte/)).toBeVisible();
+    await expect(page.getByText(/Avec un compte gratuit, vous pouvez publier un avis de recherche/)).toBeVisible();
     expect(api.callsTo('GET', '/users/me/animals/animal-e2e-1/public-link')).toHaveLength(0);
+    expect(api.callsTo('GET', '/users/me/animals/animal-e2e-1/lost-notice')).toHaveLength(0);
 
     const violations = await runAxe(page);
     expect(violations.filter((v) => v.impact === 'critical')).toEqual([]);

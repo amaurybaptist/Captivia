@@ -7,6 +7,7 @@ import {
   maintenanceCutoffs,
 } from './maintenance.constants';
 import { MaintenanceService } from './maintenance.service';
+import type { LostNoticeService } from '../animals/lost-notice.service';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const NOW = new Date('2027-06-15T03:41:00.000Z');
@@ -90,6 +91,28 @@ describe('MaintenanceService (Prisma simulé)', () => {
     expect(tx.$executeRaw).not.toHaveBeenCalled();
     expect(statements[0].sql).toContain('pg_try_advisory_xact_lock');
     expect(statements[0].values).toEqual([MAINTENANCE_LOCK_KEY]);
+  });
+
+  it('demande « Toujours perdu ? » sous verrou seulement, sans faire échouer la purge', async () => {
+    const run = (locked: boolean, askStillLost: jest.Mock) =>
+      new MaintenanceService(
+        buildPrisma({ locked }).prisma,
+        undefined,
+        undefined,
+        { askStillLost } as unknown as LostNoticeService,
+      ).runOnce(NOW);
+
+    const ask = jest.fn().mockResolvedValue(3);
+    expect((await run(false, ask)).lostNoticesAsked).toBe(0);
+    expect(ask).not.toHaveBeenCalled();
+    expect((await run(true, ask)).lostNoticesAsked).toBe(3);
+    expect(ask).toHaveBeenCalledWith(NOW);
+
+    const broken = jest.fn().mockRejectedValue(new Error('base coupée'));
+    expect(await run(true, broken)).toMatchObject({
+      locked: true,
+      lostNoticesAsked: 0,
+    });
   });
 
   it('purges each category with the simulated-date cutoffs, in batches', async () => {

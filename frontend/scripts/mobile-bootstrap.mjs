@@ -17,6 +17,7 @@ export const DYNAMIC_ROUTES = [
   ['mes-animaux/*', '/mes-animaux/detail/', 'id'],
   ['mes-animaux/*/carnet', '/mes-animaux/carnet/', 'id'],
   ['mes-animaux/*/releves', '/mes-animaux/releves/', 'id'],
+  ['mes-animaux/*/affiche', '/mes-animaux/affiche/', 'id'],
   ['species/*', '/species/', 'id'],
   ['animal-public/*', '/animal-public/', 'slug'],
   ['communaute/publication/*', '/communaute/publication/', 'id'],

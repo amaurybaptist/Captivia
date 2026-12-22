@@ -14,6 +14,8 @@ export interface AlertProps {
   action?: ReactNode;
   /** Mot de gravité lu avant le titre (« Urgent »), traduit par l'appelant. */
   severityLabel?: string;
+  /** Action toujours sous le texte : colonne étroite d'un grand écran. */
+  stacked?: boolean;
   className?: string;
 }
 
@@ -59,7 +61,7 @@ function SeverityMark({ severity }: { severity: AlertSeverity }) {
  *   Kaa — dernière visite il y a 11 mois.
  * </Alert>
  */
-export default function Alert({ severity = 'info', title, children, action, severityLabel, className }: AlertProps) {
+export default function Alert({ severity = 'info', title, children, action, severityLabel, stacked = false, className }: AlertProps) {
   const style = STYLES[severity];
   return (
     <div
@@ -77,7 +79,7 @@ export default function Alert({ severity = 'info', title, children, action, seve
         </p>
         {children ? <div className="mt-0.5 text-ui text-ink-2">{children}</div> : null}
       </div>
-      {action ? <div className="shrink-0 basis-full pl-7 sm:basis-auto sm:pl-0">{action}</div> : null}
+      {action ? <div className={cx('shrink-0 basis-full pl-7', !stacked && 'sm:basis-auto sm:pl-0')}>{action}</div> : null}
     </div>
   );
 }

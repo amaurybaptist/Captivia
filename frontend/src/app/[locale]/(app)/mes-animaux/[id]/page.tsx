@@ -13,6 +13,7 @@ import {
   FileText,
   House,
   ImageOff,
+  Megaphone,
   NotebookPen,
   Pencil,
   Pill,
@@ -22,6 +23,7 @@ import {
   Syringe,
   Trash2,
 } from 'lucide-react';
+import { requestLostNotice } from '@/components/animal-share/useNoticeAnchor';
 import { DangersLink } from '@/components/dangers/DangersLink';
 import AnimalExpensesLink from '@/components/expenses/AnimalExpensesLink';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
@@ -320,6 +322,8 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         ]
       : []),
     ...(habitatId && !archived ? [{ key: 'habitat', label: t('common.designHabitat'), icon: House, href: `/habitat?animal=${encodeURIComponent(animal.id)}` }] : []),
+    // Une personne inquiète n'a pas à chercher la carte, tout en bas de la fiche.
+    ...(archived || isGuestUser(user) ? [] : [{ key: 'lost', label: t('lostNotice.report'), icon: Megaphone, onSelect: requestLostNotice }]),
     ...(archived ? [{ key: 'archive-reason', label: t('animals.archive.changeReason'), icon: Archive, onSelect: () => setDialog({ kind: 'archive' }) }] : []),
     archived
       ? { key: 'reactivate', label: t('animals.archive.reactivate'), icon: ArchiveRestore, onSelect: () => void reactivate() }

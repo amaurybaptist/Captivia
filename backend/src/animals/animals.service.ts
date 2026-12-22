@@ -17,15 +17,13 @@ import { queueAccountWrites } from '../common/helpers/account-queue';
 import { rethrowGone } from '../common/helpers/record-gone';
 import { calendarDate } from '../common/dto/field-rules';
 import { ensureAnimalOwnership } from '../common/helpers/ownership.helper';
-import {
-  effectivePremium,
-  entitledSubscriptionsSelect,
-} from '../common/operators';
+import { effectivePremium } from '../common/operators';
 import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
 import { assertLineage, type LineageState } from './lineage';
+import { eraseLostNotice, forgetLostCheck } from './lost-notice.policy';
 
 /**
  * D-16 : le carnet de santé est complet pour tous ; la seule limite de l'offre gratuite est le
@@ -312,6 +310,8 @@ export class AnimalsService {
       .$transaction(async (tx) => {
         await queueAccountWrites(tx, userId);
         const { archivedAt } = await this.assertOwned(id, userId, tx);
+        // Sans cela, réactiver l'animal remettrait en ligne l'avis de recherche et son téléphone.
+        await eraseLostNotice(tx, id);
         return tx.animal.update({
           where: { id },
           data: {
@@ -565,32 +565,45 @@ export class AnimalsService {
   async remove(id: string, userId: string) {
     await ensureAnimalOwnership(this.prisma, id, userId);
 
-    return this.prisma.animal
-      .delete({
-        where: { id },
+    return this.prisma
+      .$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        // L'animal d'abord : le même ordre de verrous que l'avis de recherche.
+        const removed = await tx.animal.delete({ where: { id } });
+        await forgetLostCheck(tx, id);
+        return removed;
       })
       .catch(gone);
   }
 
-  private buildPublicUrl(slug: string, locale?: string): string {
-    return `${publicWebBaseUrl()}/${normalizePublicLocale(locale)}/animal-public/${slug}`;
+  /** URL absolue d'une page du site, construite côté serveur (partage, e-mails). */
+  buildAppUrl(path: string, locale?: string): string {
+    return `${publicWebBaseUrl()}/${normalizePublicLocale(locale)}${path}`;
   }
 
-  private toPublicLinkState(
-    animal: {
-      publicEnabled: boolean;
-      publicShowHealth: boolean;
-      publicSlug: string | null;
-    },
-    locale?: string,
-  ): PublicLinkState {
+  /**
+   * Lien partagé, imprimé ou gravé. Sans langue : le site sert celle de la personne qui l'ouvre,
+   * pas celle du propriétaire.
+   */
+  buildPublicUrl(slug: string): string {
+    return `${publicWebBaseUrl()}/animal-public/${slug}`;
+  }
+
+  /** Slug de la page publique, créé s'il n'existe pas (l'avis de recherche ne demande pas Premium). */
+  async ensurePublicSlug(animalId: string): Promise<void> {
+    await this.assignNewSlug(animalId, false);
+  }
+
+  private toPublicLinkState(animal: {
+    publicEnabled: boolean;
+    publicShowHealth: boolean;
+    publicSlug: string | null;
+  }): PublicLinkState {
     return {
       enabled: animal.publicEnabled,
       showHealth: animal.publicShowHealth,
       slug: animal.publicSlug,
-      url: animal.publicSlug
-        ? this.buildPublicUrl(animal.publicSlug, locale)
-        : null,
+      url: animal.publicSlug ? this.buildPublicUrl(animal.publicSlug) : null,
     };
   }
 
@@ -623,24 +636,22 @@ export class AnimalsService {
 
   private async readPublicLinkState(
     animalId: string,
-    locale?: string,
   ): Promise<PublicLinkState> {
     const fresh = await this.prisma.animal.findUnique({
       where: { id: animalId },
       select: { publicEnabled: true, publicShowHealth: true, publicSlug: true },
     });
     if (!fresh) throw new NotFoundException('Animal not found');
-    return this.toPublicLinkState(fresh, locale);
+    return this.toPublicLinkState(fresh);
   }
 
   /** État du lien public (sans effet de bord : ne crée jamais de slug). */
   async getPublicLink(
     animalId: string,
     userId: string,
-    locale?: string,
   ): Promise<PublicLinkState> {
     const animal = await ensureAnimalOwnership(this.prisma, animalId, userId);
-    return this.toPublicLinkState(animal, locale);
+    return this.toPublicLinkState(animal);
   }
 
   /**
@@ -652,7 +663,6 @@ export class AnimalsService {
     animalId: string,
     userId: string,
     input: { enabled?: boolean; showHealth?: boolean },
-    locale?: string,
   ): Promise<PublicLinkState> {
     const animal = await ensureAnimalOwnership(this.prisma, animalId, userId);
 
@@ -678,19 +688,20 @@ export class AnimalsService {
       await this.assignNewSlug(animalId, false);
     }
 
-    return this.readPublicLinkState(animalId, locale);
+    return this.readPublicLinkState(animalId);
   }
 
-  /** Génère un nouveau slug : l'ancien lien (QR imprimé) cesse immédiatement de fonctionner. */
+  /**
+   * Génère un nouveau slug : l'ancien lien (QR imprimé) cesse immédiatement de fonctionner.
+   * Ouvert à tous : une personne importunée après un avis de recherche doit pouvoir couper le lien.
+   */
   async regeneratePublicLink(
     animalId: string,
     userId: string,
-    locale?: string,
   ): Promise<PublicLinkState> {
     await this.assertWritable(animalId, userId);
-    await this.assertPremium(userId);
     await this.assignNewSlug(animalId, true);
-    return this.readPublicLinkState(animalId, locale);
+    return this.readPublicLinkState(animalId);
   }
 
   private async assignNewSlug(
@@ -712,91 +723,5 @@ export class AnimalsService {
           throw e;
       }
     }
-  }
-
-  /**
-   * Profil public (QR) — LISTE BLANCHE stricte. Jamais d'id interne, de notes, de details,
-   * d'identité du propriétaire, de numéro d'identification ni d'allergies. 404 si le lien est
-   * inexistant, désactivé, si l'animal est archivé ou si le premium du propriétaire a expiré.
-   */
-  async getPublicProfile(slug: string) {
-    if (!PUBLIC_SLUG_PATTERN.test(slug)) {
-      throw new NotFoundException('Animal not found');
-    }
-
-    const animal = await this.prisma.animal.findFirst({
-      where: { publicSlug: slug, publicEnabled: true, archivedAt: null },
-      select: {
-        name: true,
-        sex: true,
-        birthDate: true,
-        photos: true,
-        publicShowHealth: true,
-        user: {
-          select: {
-            isPremium: true,
-            role: true,
-            subscriptions: entitledSubscriptionsSelect(),
-          },
-        },
-        speciesProfile: {
-          select: { commonNameFr: true, scientificName: true },
-        },
-        vaccinations: {
-          select: { name: true, date: true },
-          orderBy: { date: 'desc' },
-          take: 50,
-        },
-        healthRecords: {
-          where: { type: 'vaccine' },
-          select: { title: true, date: true },
-          orderBy: { date: 'desc' },
-          take: 50,
-        },
-      },
-    });
-
-    if (!animal || !isEffectivelyPremium(animal.user)) {
-      throw new NotFoundException('Animal not found');
-    }
-
-    const result: {
-      name: string;
-      species: { commonName: string; scientificName: string } | null;
-      sex: string | null;
-      birthYear: number | null;
-      photo: string | null;
-      vaccinations?: { name: string; date: Date }[];
-    } = {
-      name: animal.name,
-      species: animal.speciesProfile
-        ? {
-            commonName: animal.speciesProfile.commonNameFr,
-            scientificName: animal.speciesProfile.scientificName,
-          }
-        : null,
-      sex: animal.sex,
-      birthYear: animal.birthDate ? animal.birthDate.getUTCFullYear() : null,
-      photo: animal.photos?.[0] ?? null,
-    };
-
-    if (animal.publicShowHealth) {
-      const merged = [
-        ...animal.vaccinations.map((v) => ({ name: v.name, date: v.date })),
-        ...animal.healthRecords.map((r) => ({ name: r.title, date: r.date })),
-      ];
-      // Dédoublonnage nom + jour (un vaccin saisi dans les deux carnets)
-      const seen = new Set<string>();
-      result.vaccinations = merged
-        .sort((a, b) => b.date.getTime() - a.date.getTime())
-        .filter((v) => {
-          const key = `${v.name.trim().toLowerCase()}|${v.date.toISOString().slice(0, 10)}`;
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        });
-    }
-
-    return result;
   }
 }

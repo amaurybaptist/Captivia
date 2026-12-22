@@ -206,6 +206,16 @@ export function animalReadingsPath(id: string | number): string {
   return IS_MOBILE_BUILD ? `/mes-animaux/releves?id=${enc(String(id))}` : `/mes-animaux/${enc(String(id))}/releves`;
 }
 
+/**
+ * Affiche ou étiquette imprimable : `/mes-animaux/<id>/affiche` (web) ou `/mes-animaux/affiche?id=<id>`
+ * (app) ; `modele=etiquette` ouvre l'étiquette de médaille.
+ */
+export function animalPosterPath(id: string | number, model: 'affiche' | 'etiquette' = 'affiche'): string {
+  const label = model === 'etiquette';
+  if (IS_MOBILE_BUILD) return `/mes-animaux/affiche?id=${enc(String(id))}${label ? '&modele=etiquette' : ''}`;
+  return `/mes-animaux/${enc(String(id))}/affiche${label ? '?modele=etiquette' : ''}`;
+}
+
 /** Fiche espèce : `/species/<id>` (web) ou `/species?id=<id>` (app). */
 export function speciesPath(id: string | number): string {
   return IS_MOBILE_BUILD ? `/species?id=${enc(String(id))}` : `/species/${enc(String(id))}`;

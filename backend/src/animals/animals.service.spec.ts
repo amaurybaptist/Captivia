@@ -57,6 +57,7 @@ describe('AnimalsService', () => {
       update: jest.fn(),
       findUniqueOrThrow: jest.fn(),
     },
+    notificationEvent: { deleteMany: jest.fn() },
   };
 
   const mockPrismaService = {
@@ -438,12 +439,20 @@ describe('AnimalsService', () => {
   describe('remove', () => {
     it('should delete animal successfully', async () => {
       mockPrismaService.animal.findUnique.mockResolvedValue(mockAnimal);
-      mockPrismaService.animal.delete.mockResolvedValue(mockAnimal);
+      const tx = {
+        $queryRaw: mockTx.$queryRaw,
+        animal: { delete: jest.fn().mockResolvedValue(mockAnimal) },
+        notificationEvent: { deleteMany: jest.fn() },
+      };
+      mockPrismaService.$transaction.mockImplementationOnce((callback) =>
+        callback(tx as unknown as typeof mockTx),
+      );
 
       const result = await service.remove(mockAnimalId, mockUserId);
 
       expect(result).toEqual(mockAnimal);
-      expect(mockPrismaService.animal.delete).toHaveBeenCalledWith({
+      expect(tx.notificationEvent.deleteMany).toHaveBeenCalledTimes(1);
+      expect(tx.animal.delete).toHaveBeenCalledWith({
         where: { id: mockAnimalId },
       });
     });
@@ -482,6 +491,22 @@ describe('AnimalsService', () => {
           data: { archiveReason: 'deceased', archivedAt: expect.any(Date) },
         }),
       );
+    });
+
+    it('archiver efface l’avis de recherche et son téléphone', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue(mockAnimal);
+      await service.archive(mockAnimalId, mockUserId, 'rehomed');
+      expect(mockTx.animal.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: {
+            lostSince: null,
+            lostPlace: null,
+            lostMessage: null,
+            lostContact: null,
+          },
+        }),
+      );
+      expect(mockTx.notificationEvent.deleteMany).toHaveBeenCalledTimes(1);
     });
 
     it('animal déjà archivé : le motif change, la date d’origine reste', async () => {
