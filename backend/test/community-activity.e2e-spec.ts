@@ -484,15 +484,16 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       expect(push).not.toHaveBeenCalled();
 
       await patch(ann, '/profile', { notifyPush: true }).expect(200);
-      // Toute heure acceptée : le test ne dépend pas de l'heure à laquelle il tourne.
+      // Plage choisie qui couvre les 24 h (elle passe minuit) : le test ne dépend pas de l'heure.
+      // « 00:00 → 23:59 » vaut absence de réglage, donc silence de 22 h à 8 h.
       await prisma.notificationPreference.upsert({
         where: { userId: ann.userId },
         create: {
           userId: ann.userId,
           types: {},
-          schedule: { start: '00:00', end: '23:59' },
+          schedule: { start: '00:01', end: '00:00' },
         },
-        update: { schedule: { start: '00:00', end: '23:59' } },
+        update: { schedule: { start: '00:01', end: '00:00' } },
       });
       await post(ann, '/me/notifications/read').expect(200);
       await reply(ben, q.id, 'Eine UVB-Lampe.');

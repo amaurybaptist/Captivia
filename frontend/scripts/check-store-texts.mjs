@@ -55,7 +55,7 @@ const BANNED = {
 const FEATURES = [
   { name: "atelier d'habitat", routes: ['habitat'] },
   { name: 'aliments et plantes dangereux', routes: ['dangers'] },
-  { name: 'avis « animal perdu »', routes: ['mes-animaux/[id]/avis', 'mes-animaux/[id]/perdu', 'avis', 'perdu'] },
+  { name: 'avis « animal perdu »', routes: ['mes-animaux/[id]/affiche'] },
   { name: 'quiz', routes: ['jeu'] },
   { name: 'carnet et agenda relus sans réseau', files: ['src/lib/offline/reads.ts'] },
 ];
