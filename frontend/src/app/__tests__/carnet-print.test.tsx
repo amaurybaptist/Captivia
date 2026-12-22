@@ -34,10 +34,10 @@ jest.mock('@/lib/platform', () => ({
   ...jest.requireActual('@/lib/platform'),
   isNative: () => mockNative,
 }));
-const shareCarnetFile = jest.fn();
-jest.mock('@/lib/carnet-share', () => ({
-  ...jest.requireActual('@/lib/carnet-share'),
-  shareCarnetFile: (...args: unknown[]) => shareCarnetFile(...args),
+const saveOrShareFile = jest.fn();
+jest.mock('@/lib/save-file', () => ({
+  ...jest.requireActual('@/lib/save-file'),
+  saveOrShareFile: (...args: unknown[]) => saveOrShareFile(...args),
 }));
 
 import CarnetPrintPage from '../[locale]/(app)/mes-animaux/[id]/carnet/page';
@@ -176,7 +176,7 @@ describe('carnet imprimable', () => {
   describe('app native (revue frontend, constat 8)', () => {
     beforeEach(() => {
       mockNative = true;
-      shareCarnetFile.mockReset().mockResolvedValue(undefined);
+      saveOrShareFile.mockReset().mockResolvedValue('shared');
     });
     afterEach(() => {
       mockNative = false;
@@ -191,20 +191,25 @@ describe('carnet imprimable', () => {
       expect(screen.getByText('carnetPrint.shareHint')).toBeInTheDocument();
       fireEvent.click(button);
 
-      await waitFor(() => expect(shareCarnetFile).toHaveBeenCalledTimes(1));
-      const arg = shareCarnetFile.mock.calls[0][0] as { fileName: string; html: string; title: string };
-      expect(arg.fileName).toMatch(/^carnet-rango-\d{4}-\d{2}-\d{2}\.html$/);
-      expect(arg.title).toBe('carnetPrint.title - Rango');
-      expect(arg.html).toContain('<!doctype html>');
-      expect(arg.html).toContain('size:A4');
-      expect(arg.html).toContain('250268500123456');
+      await waitFor(() => expect(saveOrShareFile).toHaveBeenCalledTimes(1));
+      const [blob, fileName, title] = saveOrShareFile.mock.calls[0] as [Blob, string, string];
+      const html = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsText(blob);
+      });
+      expect(fileName).toMatch(/^carnet-rango-\d{4}-\d{2}-\d{2}\.html$/);
+      expect(title).toBe('carnetPrint.title - Rango');
+      expect(html).toContain('<!doctype html>');
+      expect(html).toContain('size:A4');
+      expect(html).toContain('250268500123456');
       expect(print).not.toHaveBeenCalled();
       print.mockRestore();
     });
 
     it('échec du partage : message d’erreur ; fermeture de la feuille : silencieux', async () => {
       jest.spyOn(console, 'error').mockImplementation(() => {});
-      shareCarnetFile.mockRejectedValueOnce(new Error('Share canceled'));
+      saveOrShareFile.mockResolvedValueOnce('cancelled');
       render(<CarnetPrintPage />);
       const button = await screen.findByRole('button', { name: 'carnetPrint.share' });
 
@@ -212,7 +217,7 @@ describe('carnet imprimable', () => {
       await waitFor(() => expect(button).not.toBeDisabled());
       expect(screen.queryByText('carnetPrint.shareError')).not.toBeInTheDocument();
 
-      shareCarnetFile.mockRejectedValueOnce(new Error('disk full'));
+      saveOrShareFile.mockRejectedValueOnce(new Error('disk full'));
       fireEvent.click(button);
       expect(await screen.findByText('carnetPrint.shareError')).toBeInTheDocument();
       (console.error as jest.Mock).mockRestore();

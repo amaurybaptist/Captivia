@@ -427,7 +427,7 @@
     "print": "Imprimir / Guardar como PDF",
     "loading": "Preparando la cartilla de salud…",
     "loadError": "No se pudo cargar la cartilla de salud.",
-    "printHint": "En el cuadro de impresión, elija «Guardar como PDF» para obtener un archivo que entregar a su veterinario.",
+    "printHint": "En el cuadro de impresión, elige «Guardar como PDF» para obtener un archivo que entregar a tu veterinario.",
     "editedOn": "Emitido el {date}",
     "disclaimer": "Documento informativo; no sustituye el consejo de un veterinario.",
     "identity": "Identidad del animal",
@@ -3053,7 +3053,9 @@
       "heading": "{species}, recinto de {size}",
       "copied": "La lista y el enlace a este recinto se han copiado.",
       "copyFailed": "No se ha podido copiar. Imprime la lista o copia la dirección de la página.",
-      "imageFailed": "No se ha podido guardar la imagen. Inténtalo de nuevo cuando se vea la escena."
+      "imageFailed": "No se ha podido guardar la imagen. Inténtalo de nuevo cuando se vea la escena.",
+      "sheet": "Compartir plano y lista",
+      "sheetFailed": "No se han podido compartir el plano y la lista. Inténtalo de nuevo en un momento."
     },
     "editor": {
       "start": "Editar decoración",
@@ -3318,5 +3320,8 @@
     "habitat": "Taller de hábitat",
     "guides": "Guías",
     "quiz": "Quiz"
+  },
+  "files": {
+    "ready": "Archivo listo para compartir."
   }
 }

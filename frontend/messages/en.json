@@ -3053,7 +3053,9 @@
       "heading": "{species}, {size} enclosure",
       "copied": "The list and a link to this enclosure have been copied.",
       "copyFailed": "The list could not be copied. Print it, or copy the page address.",
-      "imageFailed": "The image could not be saved. Try again once the scene has loaded."
+      "imageFailed": "The image could not be saved. Try again once the scene has loaded.",
+      "sheet": "Share plan and list",
+      "sheetFailed": "The plan and list could not be shared. Try again in a moment."
     },
     "editor": {
       "start": "Edit layout",
@@ -3318,5 +3320,8 @@
     "habitat": "Habitat studio",
     "guides": "Guides",
     "quiz": "Quiz"
+  },
+  "files": {
+    "ready": "File ready to share."
   }
 }

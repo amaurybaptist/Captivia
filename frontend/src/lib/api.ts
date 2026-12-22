@@ -1057,7 +1057,7 @@ export const api = {
   },
 
   // Carnet de santé (export)
-  exportCarnet: async (animalId: string, token: string): Promise<string> => {
+  exportCarnet: async (animalId: string, token: string): Promise<Blob> => {
     // Export potentiellement volumineux : délai plus large que les appels JSON.
     const response = await safeFetch(
       `${API_URL}/users/me/animals/${animalId}/carnet/export`,
@@ -1070,8 +1070,7 @@ export const api = {
       const data = await readJson(response);
       throw new ApiError(response.status, errorMessage(data, response));
     }
-    const blob = await response.blob();
-    return URL.createObjectURL(blob);
+    return response.blob();
   },
 
   /** Carnet de santé (JSON) pour la mise en page imprimable (Premium : 403 sinon). */

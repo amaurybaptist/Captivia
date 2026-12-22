@@ -3053,7 +3053,9 @@
       "heading": "{species}, habitat da {size}",
       "copied": "L’elenco e il link a questo habitat sono stati copiati.",
       "copyFailed": "La copia non è riuscita. Stampa l’elenco o copia l’indirizzo della pagina.",
-      "imageFailed": "Non è stato possibile salvare l’immagine. Riprova quando la scena è visibile."
+      "imageFailed": "Non è stato possibile salvare l’immagine. Riprova quando la scena è visibile.",
+      "sheet": "Condividi pianta ed elenco",
+      "sheetFailed": "Non è stato possibile condividere la pianta e l’elenco. Riprova tra poco."
     },
     "editor": {
       "start": "Modifica l’arredo",
@@ -3318,5 +3320,8 @@
     "habitat": "Progetta l’habitat",
     "guides": "Guide",
     "quiz": "Quiz"
+  },
+  "files": {
+    "ready": "File pronto da condividere."
   }
 }

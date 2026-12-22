@@ -3053,7 +3053,9 @@
       "heading": "{species}, cuve de {size}",
       "copied": "La liste et le lien vers cette cuve sont copiés.",
       "copyFailed": "La copie n’a pas fonctionné. Imprimez la liste ou copiez l’adresse de la page.",
-      "imageFailed": "L’image n’a pas pu être enregistrée. Réessayez une fois la scène affichée."
+      "imageFailed": "L’image n’a pas pu être enregistrée. Réessayez une fois la scène affichée.",
+      "sheet": "Partager le plan et la liste",
+      "sheetFailed": "Le plan et la liste n’ont pas pu être partagés. Réessayez dans un instant."
     },
     "editor": {
       "start": "Modifier le décor",
@@ -3318,5 +3320,8 @@
     "habitat": "Atelier d’habitat",
     "guides": "Guides",
     "quiz": "Quiz"
+  },
+  "files": {
+    "ready": "Fichier prêt à partager."
   }
 }
