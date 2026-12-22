@@ -9,13 +9,12 @@
     "start": "next start",
     "lint": "eslint",
     "test": "jest",
-    "test:modals": "PLAYWRIGHT_SKIP_WEBSERVER=1 BASE_URL=http://localhost:3000 npx playwright test e2e/manual-modals-flow.spec.ts --project=chromium --headed",
+    "test:smoke": "playwright test",
     "build:mobile": "node scripts/build-mobile.mjs",
     "assets:mobile:sources": "node scripts/make-mobile-assets.mjs",
     "assets:mobile": "npx @capacitor/assets generate --assetPath mobile/assets --iosProject mobile/ios/App --androidProject mobile/android",
     "screenshots:store": "node scripts/store-screenshots.mjs",
-    "store:check": "node scripts/check-store-texts.mjs",
-    "test:notifications:local": "node scripts/check-notifications-local.mjs"
+    "store:check": "node scripts/check-store-texts.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.9",

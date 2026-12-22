@@ -72,43 +72,13 @@ fiche de l’animal. L’agenda ne fournit pas de recommandation de posologie.
 
 ## Rejouer les essais
 
-Créer une base jetable distincte :
-
-```sh
-docker run --rm --name captivia-agenda-verify -e POSTGRES_PASSWORD=local-agenda-tests -e POSTGRES_DB=captivia_agenda_test -p 127.0.0.1:55435:5432 -d postgres:15-alpine
-export DATABASE_URL=postgresql://postgres:local-agenda-tests@127.0.0.1:55435/captivia_agenda_test
-export JWT_SECRET=local-agenda-verification-secret
-export NODE_ENV=test REDIS_ENABLED=false NOTIFICATIONS_SCHEDULER_ENABLED=false
-```
-
-Depuis `backend` :
+L’API, sur une base de test dédiée (variables : `AGENTS.md` § 4), depuis `backend` :
 
 ```sh
 npx prisma migrate deploy
 npx jest --runInBand --runTestsByPath test/care-agenda.e2e-spec.ts
-npx ts-node scripts/seed-agenda-browser-local.ts
-npm run build
-CORS_ORIGIN=http://localhost:4318 PORT=3001 node dist/src/main.js
 ```
 
-Les fixtures refusent une autre base ou un autre secret. Leurs jetons sont écrits
-uniquement dans `/tmp/captivia-agenda-browser-users.json`, permissions 0600.
-
-Depuis `frontend`, dans un autre terminal :
-
-```sh
-npm test -- --runInBand
-npm run build
-npx next start -H localhost -p 4318
-```
-
-Puis avec les navigateurs Playwright installés :
-
-```sh
-node scripts/check-agenda-local.mjs
-AGENDA_BROWSER=webkit AGENDA_SMOKE=1 node scripts/check-agenda-local.mjs
-```
-
-Le contrôle complet modifie les fixtures : les recréer avant de rejouer ce contrôle.
-Captures : `/tmp/captivia-agenda-browser-results/`. Arrêter ensuite uniquement les
-serveurs et le conteneur de test, puis supprimer le fichier temporaire de jetons.
+L’écran, dans le smoke de la CI (API simulée, bureau et mobile, axe) : `/agenda/calendrier` dans
+`frontend/e2e/smoke/care-calendar.spec.ts` (mois, clavier, filtre par animal, ajout d’un soin), la frise
+`/agenda` dans `tools.spec.ts` et `routines.spec.ts`. Commandes : `AGENTS.md` § 4.

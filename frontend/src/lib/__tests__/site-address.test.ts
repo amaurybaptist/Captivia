@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
@@ -86,6 +86,12 @@ describe('cache des fichiers de public/', () => {
       .filter(([, value]) => value.includes('immutable'))
       .map(([folder]) => folder);
     expect(immutable).toEqual(['/quiz/images/*']);
+  });
+
+  it('chaque image du quiz porte l’empreinte de son contenu : changer l’image change son nom', () => {
+    const folder = path.resolve(__dirname, '../../../public/quiz/images');
+    const files = existsSync(folder) ? readdirSync(folder) : [];
+    expect(files.filter((name) => !/-[0-9a-f]{10}\.(avif|jpe?g|png|webp)$/.test(name))).toEqual([]);
   });
 
   it('le service worker est relu à chaque visite', () => {

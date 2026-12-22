@@ -66,37 +66,16 @@ Depuis `frontend/` :
 npm test -- --runInBand
 ./node_modules/.bin/eslint src/lib/quiz src/components/quiz 'src/app/[locale]/jeu/page.tsx' src/components/AppHeader.tsx
 npm run build
-./node_modules/.bin/next start -H localhost -p 4318
 ```
 
-Dans un autre terminal :
-
-```sh
-QUIZ_BASE_URL=http://localhost:4318 node scripts/check-quiz-local.mjs
-QUIZ_BROWSER=webkit QUIZ_BASE_URL=http://localhost:4318 node scripts/check-quiz-local.mjs
-```
-
-Installer préalablement les navigateurs Playwright et leurs bibliothèques système si nécessaires. `PLAYWRIGHT_BROWSERS_PATH` permet d’utiliser une installation temporaire. Le script refuse les URL autres que la boucle locale et utilise seulement une session factice interceptée pour vérifier la navigation connectée ; aucun compte réel, aucune écriture serveur.
-
-Le script couvre : catégories, six thèmes du mode aléatoire, réponses correctes et incorrectes, images chargées et créditées, chien, bilan, relecture, record, refus du stockage, clavier, appui tactile, temps additionnel, pause de lecture, expiration, thèmes clair/sombre, réduction des animations et largeurs de 320 à 1 920 px. Les captures sont placées dans `/tmp/captivia-quiz-browser-results`. Chromium et WebKit sont des vérifications de navigateurs ; elles ne remplacent pas un essai sur un téléphone Android ou un iPhone physique.
+Le parcours complet dans le navigateur (partie libre de 20 questions, explications, résultat, record
+gardé sur l’appareil, classement et panne du classement, axe, bureau et mobile) est dans le smoke de la
+CI : `frontend/e2e/smoke/quiz.spec.ts`, commandes dans `AGENTS.md` § 4. L’API du classement est
+couverte par `backend/src/quiz/quiz.service.spec.ts`.
 
 Ces vérifications sont locales. Les changements ne doivent pas être poussés, fusionnés ou déployés avant l’accord de l’utilisateur ; aucune CI n’est déclenchée par ce travail.
 
 Dernière validation locale : 205 tests frontend, 220 tests unitaires backend (dont 7 pour le classement) et 11 tests du collecteur réussis. Les compilations frontend/backend passent. Les parcours Chromium et WebKit couvrent les six langues et les trois niveaux, les images, les appuis tactiles et les dimensions de 320 à 1 920 px. Le test API avec PostgreSQL réel vérifie les réponses concurrentes, la confidentialité, les égalités, la sélection et l’expiration ; le parcours classé de 20 réponses est aussi vérifié depuis le navigateur, avec une erreur réseau suivie d’une reprise.
-
-## Rejouer les tests du classement en isolation
-
-Utiliser exclusivement une base PostgreSQL jetable locale, sur `127.0.0.1:55439`, nommée `captivia_quiz_test`. Les scripts refusent les autres destinations. Ne jamais leur fournir une base existante. Appliquer les migrations à cette base avec `DATABASE_URL` défini pour cette commande, puis lancer le backend compilé sur le port 4319 avec `NODE_ENV=test`, `NOTIFICATIONS_SCHEDULER_ENABLED=false`, `REDIS_ENABLED=false`, un `JWT_SECRET` de test et `CORS_ORIGIN=http://localhost:4318`.
-
-Depuis `backend/`, avec `QUIZ_TEST_DATABASE_URL` pointant explicitement vers cette base :
-
-```sh
-node scripts/check-quiz-api-local.mjs
-node scripts/check-quiz-ranked-browser-local.mjs
-QUIZ_BROWSER=webkit node scripts/check-quiz-ranked-browser-local.mjs
-```
-
-Le parcours navigateur nécessite aussi le frontend compilé sur `localhost:4318` et les navigateurs Playwright installés pour le frontend. Il redirige les appels quiz et profil vers le backend local de test. Les scripts créent leurs propres comptes de test puis les suppriment, avec leurs parties. Exécuter les deux parcours navigateur successivement sur une base vide pour garder leurs assertions de classement indépendantes. Arrêter les serveurs et retirer uniquement le conteneur de test créé pour cette vérification après usage.
 
 ## Nouveau jeu : reconnaître l’animal sur une photo
 
@@ -122,12 +101,3 @@ npm run build
 ```
 
 Le contrôle hors ligne vérifie les espèces uniques, les 200 associations d’images, les fichiers et SHA-256, les crédits, les distracteurs, les six langues et leurs empreintes de source. Les caractéristiques visibles et l’exactitude des anecdotes nécessitent toujours une relecture éditoriale.
-
-Avec le frontend compilé sur `localhost:4318`, les parcours suivants vérifient une partie de 20 réponses, les six langues et les trois niveaux, l’agrandissement et sa fermeture au clavier, les erreurs d’image, les records et la relecture, le toucher, le thème sombre et les largeurs de 320 à 1 440 px :
-
-```sh
-node scripts/check-photo-quiz-local.mjs
-QUIZ_BROWSER=webkit node scripts/check-photo-quiz-local.mjs
-```
-
-Les scripts refusent les hôtes distants et interceptent le classement public initial avec un tableau vide; aucun compte ni résultat serveur n’est créé par ces parcours photo. Aucune CI ni publication n’est autorisée sans nouveau feu vert de l’utilisateur.

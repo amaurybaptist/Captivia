@@ -118,7 +118,7 @@ frontend/                     Next.js 16 App Router + next-intl, Capacitor 7
   src/i18n/navigation.ts      Link, useRouter localisés ; i18n/routing.ts, i18n/request.ts : config next-intl
   messages/<locale>.json      textes de l'interface (6 langues)
   mobile/app/**               overlays de routes copiés dans src/app pendant `build:mobile`
-  e2e/smoke/                  Playwright sur API simulée (CI) ; e2e/integration/ : hors CI, backend réel
+  e2e/smoke/                  Playwright sur API simulée, bureau et mobile (CI)
   docs/DESIGN.md              système visuel
 docs/                         produit, message, plan, déploiement, exploitation, mobile, paiements,
                               legal/ (registre RGPD), store/ (fiches), archive/ (périmé, ne pas suivre)

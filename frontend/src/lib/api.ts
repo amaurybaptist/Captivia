@@ -385,28 +385,8 @@ export const api = {
     return request(`${API_URL}/species/${id}`);
   },
 
-  getVernacularNames: async (id: string) => {
-    return request(`${API_URL}/species/${id}/vernacular`);
-  },
-
-  getIucn: async (id: string) => {
-    return request(`${API_URL}/species/${id}/iucn`);
-  },
-
-  getDistributions: async (id: string) => {
-    return request(`${API_URL}/species/${id}/distributions`);
-  },
-
   getMedia: async (id: string) => {
     return request(`${API_URL}/species/${id}/media`);
-  },
-
-  getMetrics: async (id: string) => {
-    return request(`${API_URL}/species/${id}/metrics`);
-  },
-
-  countOccurrences: async (id: string) => {
-    return request(`${API_URL}/species/${id}/occurrences/count`);
   },
 
   // Health endpoints
@@ -424,14 +404,6 @@ export const api = {
   },
 
   // Food endpoints
-  searchFood: async (query: string, category?: string, species?: string) => {
-    const params = new URLSearchParams();
-    params.set('q', query);
-    if (category) params.set('category', category);
-    if (species) params.set('species', species);
-    return request(`${API_URL}/food/search?${params.toString()}`);
-  },
-
   getFoodBySpecies: async (species: string, type?: string) => {
     const encoded = encodeURIComponent(species);
     const params = type ? `?type=${type}` : '';
@@ -1095,20 +1067,6 @@ export const api = {
     );
   },
 
-  logAction: async (animalId: string, data: object, token: string) => {
-    return request(
-      `${API_URL}/users/me/animals/${animalId}/history`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(data),
-      }
-    );
-  },
-
   // Auth endpoints
   // consent : obligatoire côté backend (W2-03) — CGU/confidentialité + âge ≥ 15 ans
   register: async (
@@ -1182,15 +1140,6 @@ export const api = {
       // 401 = « mot de passe actuel incorrect » : ce n'est pas une session expirée.
       { logoutOn401: false }
     );
-  },
-
-  /** Renouvelle la paire de jetons (rotation). Préférer `refreshAccessToken` (lib/session). */
-  refreshSession: async (refreshToken: string) => {
-    return request<{ accessToken: string; refreshToken: string }>(`${API_URL}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken }),
-    });
   },
 
   /** Révoque la session courante (famille du refresh token). Idempotent. */
