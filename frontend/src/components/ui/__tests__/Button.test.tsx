@@ -85,3 +85,8 @@ it('autorise un libellé long sans conserver la classe qui empêche le retour à
   expect(screen.getByRole('button')).not.toHaveClass('whitespace-nowrap');
   expect(screen.getByRole('button')).not.toHaveAttribute('wrap');
 });
+
+it('sur téléphone, un libellé long passe à la ligne ; il ne s’étend sur une seule ligne qu’à partir de 640 px', () => {
+  expect(buttonClasses().split(' ')).toEqual(expect.arrayContaining(['max-w-full', 'whitespace-normal', 'sm:whitespace-nowrap']));
+  expect(buttonClasses().split(' ')).not.toContain('whitespace-nowrap');
+});

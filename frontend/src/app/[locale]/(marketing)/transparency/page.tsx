@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { SectionHeader } from '@/components/ui';
 import { Field } from '@/content/legal/ui';
+import { SHOP_ENABLED } from '@/lib/config';
 import { LEGAL, LEGAL_ROUTES, contactMailto } from '@/lib/legal';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -71,13 +72,15 @@ export default async function TransparencyPage({ params }: Props) {
                 <li>{t('affiliateSamePrice')}</li>
                 <li>{t('affiliateIndependence')}</li>
                 <li>
-                  {t.rich('affiliatePartners', {
-                    link: (chunks) => (
-                      <Link href="/magasin" className={linkClass}>
-                        {chunks}
-                      </Link>
-                    ),
-                  })}
+                  {SHOP_ENABLED
+                    ? t.rich('affiliatePartners', {
+                        link: (chunks) => (
+                          <Link href="/magasin" className={linkClass}>
+                            {chunks}
+                          </Link>
+                        ),
+                      })
+                    : t('affiliateNone')}
                 </li>
               </List>
             </Section>

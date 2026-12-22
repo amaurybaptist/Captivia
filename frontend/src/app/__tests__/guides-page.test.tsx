@@ -6,6 +6,13 @@ import { api } from '@/lib/api';
 import GuidesPage from '../[locale]/(app)/guides/page';
 
 const mockReplace = jest.fn();
+let mockShop = false;
+jest.mock('@/lib/config', () => ({
+  ...jest.requireActual('@/lib/config'),
+  get SHOP_ENABLED() {
+    return mockShop;
+  },
+}));
 jest.mock('next/navigation', () => ({ useSearchParams: jest.fn() }));
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: jest.fn() }));
 jest.mock('@/lib/api', () => ({ api: { getSpecies: jest.fn(), getRecommendedEquipment: jest.fn(), getMyAnimals: jest.fn(), searchSpecies: jest.fn() } }));
@@ -23,6 +30,7 @@ const species = { scientificName: 'Boa constrictor', class: 'Reptilia', profile:
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockShop = false;
   (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('species=1'));
   (useAuth as jest.Mock).mockReturnValue({ token: null });
   mocked.getSpecies.mockResolvedValue(species);
@@ -91,5 +99,15 @@ it('une erreur d’équipement conserve l’accès aux informations de l’espè
   render(<GuidesPage />);
   expect(await screen.findByRole('heading', { name: 'Boa constricteur' })).toBeInTheDocument();
   expect(screen.getByText('guides.noEquipment')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'guides.shopForAnimal' })).toHaveAttribute('href', '/magasin#store-category-filter');
+});
+
+// Le bouton menait à un magasin vide : il n'apparaît que si le magasin est ouvert.
+it('magasin fermé : aucun bouton vers une page vide ; ouvert : boutiques de la catégorie', async () => {
+  const { unmount } = render(<GuidesPage />);
+  await screen.findByRole('heading', { name: 'Boa constricteur' });
+  expect(screen.queryByRole('link', { name: 'guides.shopForAnimal' })).not.toBeInTheDocument();
+  unmount();
+  mockShop = true;
+  render(<GuidesPage />);
+  expect(await screen.findByRole('link', { name: 'guides.shopForAnimal' })).toHaveAttribute('href', '/magasin#store-category-filter');
 });

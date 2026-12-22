@@ -106,7 +106,7 @@ export function ThemePreference() {
             type="button"
             aria-pressed={choice === value}
             onClick={() => select(value)}
-            className="min-h-11 border border-line-strong bg-surface px-4 text-ui text-ink transition-colors hover:border-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-pressed:border-accent aria-pressed:bg-accent-soft"
+            className="min-h-11 rounded-control border border-line-field bg-surface px-4 text-ui text-ink transition-colors hover:border-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-pressed:border-accent aria-pressed:bg-accent-soft"
           >
             {value === 'system' ? t('themeSystem') : value === 'light' ? t('themeLight') : t('themeDark')}
           </button>

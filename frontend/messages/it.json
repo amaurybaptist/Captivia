@@ -524,13 +524,14 @@
   "nav": {
     "species": "Specie",
     "agenda": "Calendario",
-    "transparency": "Trasparenza",
     "account": "Profilo",
     "guest": "Ospite",
     "createAccount": "Crea un account",
     "community": "Comunità",
     "soon": "Presto",
-    "habitat": "Laboratorio habitat"
+    "habitat": "Laboratorio habitat",
+    "today": "Oggi",
+    "pricing": "Prezzi"
   },
   "grade": {
     "bronze": "Bronzo",
@@ -1378,7 +1379,8 @@
     "openDataBody": "Le schede si basano su GBIF, Wikipedia, Wikidata, Species+ (CITES), PubMed, Open Pet Food Facts, iNaturalist ed Encyclopedia of Life. Queste fonti non ricevono da noi alcun dato personale.",
     "openDataMore": "Vedi fonti e licenze",
     "openDataTitle": "Dati aperti",
-    "title": "Trasparenza e affiliazione"
+    "title": "Trasparenza e affiliazione",
+    "affiliateNone": "Oggi non viene mostrato alcun link di affiliazione e nessun negozio partner è presente."
   },
   "seo": {
     "accountDeletionDescription": "Come eliminare il tuo account Captivia e i tuoi dati personali, dall'app o via e-mail.",
@@ -3316,6 +3318,7 @@
     "sheets": "Schede delle specie",
     "habitat": "Laboratorio habitat",
     "guides": "Guide",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "dangers": "Pericoli"
   }
 }

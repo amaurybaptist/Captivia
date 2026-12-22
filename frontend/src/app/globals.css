@@ -1,3 +1,6 @@
+/* Avant l'import : l'ordre des couches est fixé à leur première mention, et `forms` suit `base`. */
+@layer theme, base, forms, components, utilities, fields;
+
 @import "tailwindcss";
 
 /*
@@ -8,12 +11,10 @@
  *   1. Jetons (variables CSS) — clair puis sombre (choix mémorisé / système)
  *   2. Couleurs — palette Tailwind par défaut retirée (remise à zéro avant les jetons)
  *   3. Pont Tailwind 4 — jetons sémantiques exposés en utilitaires (bg-paper, text-ink…)
- *   4. @layer base — typographie, champs de formulaire, focus, liens, impression
+ *   4. @layer base — typographie, focus, liens, impression ; @layer forms — champs de formulaire
  *   5. @layer components — conteneur, en-tête, pied de page, coquille de l'app, photos, texture papier
  *   6. @layer fields — bordures de champ (focus, erreur, plancher ≥ 3:1), après les utilitaires
  */
-
-@layer theme, base, components, utilities, fields;
 
 /* -------------------------------------------------------------------------- */
 /* 1. Jetons                                                                   */
@@ -218,17 +219,26 @@
 /* -------------------------------------------------------------------------- */
 
 @layer base {
+  /*
+   * `clip`, jamais `hidden` : `overflow-x: hidden` posé sur html ET body fait de body un conteneur
+   * de défilement et désactive tout `position: sticky` du site (rail, en-têtes, sommaires).
+   * Filet de sécurité seulement : un élément trop large se corrige (e2e/smoke/shell.spec.ts).
+   */
   html {
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 16px);
     -webkit-text-size-adjust: 100%;
+  }
+  /* App sur téléphone : un champ focalisé ne se cache pas derrière la barre d'onglets (WCAG 2.4.11). */
+  html:has(.app-shell__tabbar) {
+    scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -306,10 +316,23 @@
     font: inherit;
   }
 
+  /* Barres de défilement discrètes, accordées au papier. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer forms {
   /*
-   * Champs de formulaire. Dans @layer base : les utilitaires Tailwind (`hidden`, `w-24`, `px-3`…)
-   * l'emportent désormais — la règle non stratifiée d'avant écrasait `.hidden` et affichait
-   * « Choose File / No file chosen ». La bordure garde un plancher de contraste (couche `fields`).
+   * Champs de formulaire, dans leur propre couche : après `base`, dont la remise à zéro de Tailwind
+   * (`input { border-radius: 0; background: transparent }`) l'emportait sur ces `:where()`, et avant
+   * les utilitaires (`hidden`, `w-24`, `px-3`…), qui doivent garder le dernier mot.
+   * La bordure garde un plancher de contraste (couche `fields`).
    */
   :where(
       input:not(
@@ -398,16 +421,6 @@
     font: inherit;
     font-weight: 500;
     cursor: pointer;
-  }
-
-  /* Barres de défilement discrètes, accordées au papier. */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-  }
-
-  [hidden] {
-    display: none !important;
   }
 }
 
@@ -680,6 +693,7 @@
   /* Sélecteur de langue (LanguageSelector.tsx, logique inchangée). C'est un champ : sa bordure
      garde le plancher 3:1 de la couche `fields`. */
   .cv-language-select {
+    display: inline-block;
     width: auto;
     min-width: 0;
     max-width: 8.5rem;
@@ -855,18 +869,34 @@
     z-index: 30;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    min-height: calc(56px + env(safe-area-inset-top, 0px));
+    /* Une seule rangée de 56 px, sous l'encoche : la marque cède la place avant les actions. */
+    height: calc(56px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) max(var(--gutter), env(safe-area-inset-right, 0px)) 0
       max(var(--gutter), env(safe-area-inset-left, 0px));
     border-bottom: 1px solid var(--line-strong);
     background: var(--paper);
   }
+  .app-shell__topbar .site-brand {
+    min-width: 0;
+  }
+  .app-shell__topbar .app-shell__guest-cta {
+    white-space: nowrap;
+  }
+  /* Écran très bas (paysage, zoom à 200 %) : la barre défile avec la page au lieu d'en manger le quart. */
+  @media (max-height: 480px) {
+    .app-shell__topbar {
+      position: static;
+    }
+  }
 
   /* Sommaire de la rubrique « Espèces » : bande défilante sur mobile, page ouverte soulignée. */
   .learn-nav {
+    /* Au-dessus du fond fixe des planches d'espèces, comme le rail. */
+    position: relative;
+    z-index: 1;
     border-bottom: 1px solid var(--line);
+    background: var(--paper);
   }
   .learn-nav__list {
     display: flex;
@@ -875,7 +905,28 @@
     padding-block: 0;
     list-style: none;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 40px;
     scrollbar-width: none;
+  }
+  .learn-nav__list > li {
+    flex: none;
+  }
+  /* Rubriques hors champ : le bord de la bande s'estompe, seulement s'il reste à faire défiler. */
+  @supports (animation-timeline: scroll()) {
+    .learn-nav__list {
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--learn-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--learn-fade-end) 100% no-repeat no-clip;
+      animation:
+        learn-fade-start linear both,
+        learn-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 40px,
+        calc(100% - 40px) 100%;
+    }
   }
   .learn-nav__list::-webkit-scrollbar {
     display: none;
@@ -893,6 +944,10 @@
   }
   .learn-nav__link:hover {
     color: var(--ink);
+  }
+  /* L'anneau par défaut serait rogné par la bande défilante. */
+  .learn-nav__link:focus-visible {
+    outline-offset: -2px;
   }
   .learn-nav__link[aria-current='page'] {
     border-bottom-color: var(--accent);
@@ -932,8 +987,9 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
+    min-width: 0;
     min-height: var(--tabbar-h);
-    padding: 6px 4px;
+    padding: 6px 2px;
     color: var(--ink-2);
     font-size: 0.75rem;
     font-weight: 500;
@@ -990,6 +1046,9 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    width: 100%;
+    /* Sans plancher nul, une longue adresse élargit le bloc et pousse la déconnexion hors du rail. */
+    min-width: 0;
     padding-top: 12px;
     border-top: 1px solid var(--line);
   }
@@ -1011,6 +1070,7 @@
     background: var(--sunken);
   }
   .app-shell__profile-email {
+    min-width: 0;
     overflow: hidden;
     font-family: var(--font-mono);
     font-size: 0.8rem;
@@ -1053,9 +1113,12 @@
     .app-shell__rail {
       position: sticky;
       top: 0;
+      /* Au-dessus du contenu : une page peut poser un fond fixe (planches d'espèces). */
+      z-index: 20;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
+      min-width: 0;
       height: 100vh;
       height: 100dvh;
       padding: 20px 16px 16px;
@@ -1063,7 +1126,16 @@
       background: var(--paper);
     }
     .app-shell__brand {
+      flex: none;
       margin: 0 0 8px 8px;
+    }
+    /* Fenêtre basse : la liste défile, le compte et la déconnexion restent en vue. */
+    .app-shell__rail-nav {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      margin: -4px;
+      padding: 4px;
     }
     .app-shell__rail-list {
       display: grid;
@@ -1098,6 +1170,8 @@
     }
     .app-shell__rail-foot {
       display: grid;
+      flex: none;
+      grid-template-columns: minmax(0, 1fr);
       justify-items: start;
       gap: 12px;
       margin-top: auto;
@@ -1278,6 +1352,28 @@
   }
 }
 
+/* Bords estompés du sommaire « Espèces » : longueurs enregistrées, sinon elles ne s'interpolent pas. */
+@property --learn-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --learn-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes learn-fade-start {
+  to {
+    --learn-fade-start: 40px;
+  }
+}
+@keyframes learn-fade-end {
+  from {
+    --learn-fade-end: 40px;
+  }
+}
+
 /* Entrées de calques (Modal) : 150-180 ms, neutralisées sous prefers-reduced-motion. */
 @keyframes cv-fade-in {
   from {
@@ -1326,5 +1422,27 @@
   }
   :where(input, select, textarea)[aria-invalid='true'] {
     border-color: var(--danger);
+  }
+  /* iOS agrandit la page quand un champ de moins de 16 px reçoit le focus : plancher au doigt. */
+  @media (pointer: coarse) {
+    :where(
+        input:not(
+            [type='checkbox'],
+            [type='radio'],
+            [type='range'],
+            [type='file'],
+            [type='color'],
+            [type='hidden'],
+            [type='submit'],
+            [type='button'],
+            [type='reset'],
+            [type='image']
+          ),
+        select,
+        textarea
+      ) {
+      font-size: max(16px, 1em);
+      min-height: 2.75rem;
+    }
   }
 }

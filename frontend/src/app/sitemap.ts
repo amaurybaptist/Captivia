@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '../../i18n/routing';
+import { SHOP_ENABLED } from '@/lib/config';
 import { getSiteUrl, languageAlternates, localizedPath } from '@/lib/seo';
 
 /**
@@ -11,7 +12,7 @@ const PUBLIC_PATHS = [
   '/especes',
   '/habitat',
   '/guides',
-  '/magasin',
+  ...(SHOP_ENABLED ? ['/magasin'] : []),
   '/transparency',
   '/cgu',
   '/confidentialite',

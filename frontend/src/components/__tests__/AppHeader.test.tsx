@@ -20,6 +20,11 @@ jest.mock('@/components/LanguageSelector', () => ({
   LanguageSelector: () => <select aria-label="common.language" />,
 }));
 
+let mockAvailability: 'unknown' | 'available' | 'unavailable' = 'unknown';
+jest.mock('@/components/community/useCommunityAvailability', () => ({
+  useCommunityAvailability: () => mockAvailability,
+}));
+
 const mockedAuth = useAuth as jest.Mock;
 const mockedPathname = usePathname as jest.Mock;
 const logout = jest.fn();
@@ -32,12 +37,14 @@ function asUser() {
 }
 
 beforeEach(() => {
+  mockAvailability = 'unknown';
   logout.mockReset();
   mockedPathname.mockReturnValue('/');
 });
 
 describe('AppHeader', () => {
-  it('invité : navigation publique, connexion / inscription, un seul sélecteur de langue', () => {
+  // Le magasin vide et la transparence (au pied de page) ont quitté le menu.
+  it('visiteur : navigation publique, connexion / inscription, un seul sélecteur de langue', () => {
     asGuest();
     render(<AppHeader />);
     const banner = screen.getByRole('banner');
@@ -48,7 +55,8 @@ describe('AppHeader', () => {
     const labels = within(nav)
       .getAllByRole('link')
       .map((a) => a.textContent);
-    expect(labels).toEqual(['nav.species', 'common.animalGame', 'nav.habitat', 'common.shop', 'nav.transparency']);
+    expect(labels).toEqual(['nav.species', 'nav.habitat', 'learnNav.guides', 'learnNav.quiz', 'nav.pricing']);
+    expect(within(nav).queryByRole('link', { name: 'common.shop' })).not.toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: 'common.login' })).toHaveAttribute('href', '/login');
     expect(screen.getByRole('link', { name: 'common.register' })).toHaveAttribute('href', '/register');
@@ -56,7 +64,7 @@ describe('AppHeader', () => {
     expect(screen.getByRole('link', { name: 'home.skipToContent' })).toHaveAttribute('href', '#main-content');
   });
 
-  it('connecté : Mes animaux et Agenda (libellé court), compte et déconnexion', () => {
+  it('connecté : les destinations de l’app sous les mêmes noms, compte et déconnexion', () => {
     asUser();
     render(<AppHeader />);
     expect(screen.getByRole('banner')).toHaveAttribute('data-auth', 'user');
@@ -65,7 +73,7 @@ describe('AppHeader', () => {
     const labels = within(nav)
       .getAllByRole('link')
       .map((a) => a.textContent);
-    expect(labels).toEqual(['nav.species', 'common.animalGame', 'nav.habitat', 'common.shop', 'common.myAnimals', 'nav.agenda', 'nav.transparency']);
+    expect(labels).toEqual(['nav.today', 'nav.agenda', 'nav.species']);
 
     const account = screen.getByRole('link', { name: 'common.settings' });
     expect(account).toHaveAttribute('href', '/parametres');
@@ -76,7 +84,15 @@ describe('AppHeader', () => {
     expect(screen.queryByRole('link', { name: 'common.login' })).not.toBeInTheDocument();
   });
 
-  it('session invité : Mes animaux, « Créer un compte » vers la conversion, pas de déconnexion', () => {
+  it('connecté, communauté ouverte : une entrée de plus', () => {
+    asUser();
+    mockAvailability = 'available';
+    render(<AppHeader />);
+    const nav = screen.getByRole('navigation', { name: 'home.mainNavigation' });
+    expect(within(nav).getByRole('link', { name: 'nav.community' })).toHaveAttribute('href', '/communaute');
+  });
+
+  it('session invité : Aujourd’hui, « Créer un compte » vers la conversion, pas de déconnexion', () => {
     mockedAuth.mockReturnValue({
       user: { id: 'g1', email: null, isGuest: true, locale: 'fr', isPremium: false },
       isLoading: false,
@@ -84,7 +100,7 @@ describe('AppHeader', () => {
     });
     render(<AppHeader />);
     const nav = screen.getByRole('navigation', { name: 'home.mainNavigation' });
-    expect(within(nav).getByRole('link', { name: 'common.myAnimals' })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'nav.today' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'nav.createAccount' })).toHaveAttribute('href', '/sauvegarder');
     expect(screen.getByRole('link', { name: 'common.settings' })).toHaveAttribute('title', 'nav.guest');
     expect(screen.queryByRole('button', { name: 'common.logout' })).not.toBeInTheDocument();
@@ -95,7 +111,7 @@ describe('AppHeader', () => {
     mockedPathname.mockReturnValue('/mes-animaux/animal-1');
     render(<AppHeader />);
     const nav = screen.getByRole('navigation', { name: 'home.mainNavigation' });
-    expect(within(nav).getByRole('link', { name: 'common.myAnimals' })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav).getByRole('link', { name: 'nav.today' })).toHaveAttribute('aria-current', 'page');
     expect(within(nav).getByRole('link', { name: 'nav.species' })).not.toHaveAttribute('aria-current');
   });
 
@@ -135,7 +151,7 @@ describe('AppHeader', () => {
     fireEvent.click(screen.getByRole('button', { name: 'home.openMenu' }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByRole('link', { name: 'common.register' })).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole('link', { name: 'common.shop' }));
+    fireEvent.click(within(dialog).getByRole('link', { name: 'learnNav.guides' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 

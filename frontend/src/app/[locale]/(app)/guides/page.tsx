@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, type Animal } from '@/lib/api';
+import { SHOP_ENABLED } from '@/lib/config';
 import { GUIDE_CATEGORIES, guideCategoryForSpecies, guidePath, isGuideCategory } from '@/lib/guides';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 import { speciesPath } from '@/lib/platform';
@@ -152,9 +153,11 @@ function GuideView() {
         {current.species.behavior?.sources?.some((source) => source.url?.startsWith('https://')) ? <BehaviorSection behavior={current.species.behavior} /> : null}
         {current.species.feeding?.sources?.some((source) => source.url?.startsWith('https://')) ? <FeedingSection feeding={current.species.feeding} /> : null}
         {current.equipment ? <EquipmentSection equipment={current.equipment} /> : <p className="text-ink-2">{t('guides.noEquipment')}</p>}
-        <Link href={`/magasin${current.species.profile?.category ? `?category=${encodeURIComponent(current.species.profile.category)}` : ''}#store-category-filter`} className={buttonClasses({ variant: 'primary' })}>{t('guides.shopForAnimal')}</Link>
-        <p className="mt-2 text-meta text-ink-2">{t('guides.planShopHint')}</p>
-        <Link href={speciesPath(current.id)} className={buttonClasses({ variant: 'secondary' })}>{t('guides.fullSpecies')}</Link>
+        {SHOP_ENABLED ? <>
+          <Link href={`/magasin${current.species.profile?.category ? `?category=${encodeURIComponent(current.species.profile.category)}` : ''}#store-category-filter`} className={buttonClasses({ variant: 'primary' })}>{t('guides.shopForAnimal')}</Link>
+          <p className="mt-2 text-meta text-ink-2">{t('guides.planShopHint')}</p>
+        </> : null}
+        <Link href={speciesPath(current.id)} className={buttonClasses({ variant: SHOP_ENABLED ? 'secondary' : 'primary' })}>{t('guides.fullSpecies')}</Link>
       </Card> : null}
 
       {chosen && category ? <div className="grid gap-6" key={`${category}:${id ?? 'general'}`}>
