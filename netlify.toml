@@ -16,8 +16,8 @@
   package = "@netlify/plugin-nextjs"
 
 [build.environment]
-  # URL publique du site (canonical, hreflang, sitemap). À remplacer par le domaine définitif.
-  NEXT_PUBLIC_SITE_URL = "https://captivia-app.netlify.app"
+  # Adresse publique unique du site (canonical, hreflang, sitemap, robots.txt, liens partagés).
+  NEXT_PUBLIC_SITE_URL = "https://captivia.net"
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
 
@@ -33,9 +33,56 @@
 # Attention : l'origine d'une preview (https://deploy-preview-N--captivia-app.netlify.app)
 # doit aussi être autorisée par CORS_ORIGIN côté API pour que les appels réussissent.
 
+# L'ancienne adresse renvoie vers la nouvelle, chemin et paramètres compris (liens des e-mails et
+# QR codes déjà imprimés). `force` : sans lui, Netlify sert d'abord la page si elle existe. Les
+# aperçus de PR (deploy-preview-N--captivia-app.netlify.app) ont un autre hôte : ils restent
+# consultables, avec X-Robots-Tag: noindex (frontend/next.config.ts).
+[[redirects]]
+  from = "https://captivia-app.netlify.app/*"
+  to = "https://captivia.net/:splat"
+  status = 301
+  force = true
+
 # Fichiers statiques de Next.js : le nom contient un hash du contenu, donc cache longue
 # durée et immuable.
 [[headers]]
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Fichiers de public/ : mêmes durées que frontend/src/lib/http-headers.ts (vérifié par un test).
+[[headers]]
+  for = "/quiz/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/textures/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/badges/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Relu à chaque visite : une correction du service worker ne doit pas attendre un cache.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

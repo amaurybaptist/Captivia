@@ -20,6 +20,6 @@ const { publicKey, privateKey } = webPush.generateVAPIDKeys();
 console.log('# Clés VAPID générées — à copier dans les variables d’environnement du backend');
 console.log(`VAPID_PUBLIC_KEY=${publicKey}`);
 console.log(`VAPID_PRIVATE_KEY=${privateKey}`);
-console.log('VAPID_SUBJECT=mailto:contact@captivia.com');
+console.log('VAPID_SUBJECT=mailto:contact@captivia.net');
 console.log('');
 console.log('# La clé privée est un secret : ne la committez pas.');

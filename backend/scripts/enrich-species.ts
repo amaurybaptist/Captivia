@@ -23,7 +23,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 
-const UA = 'Captivia/1.0 (https://captivia.com)';
+const UA = 'Captivia/1.0 (https://captivia.net)';
 const GBIF_BASE = 'https://api.gbif.org/v1';
 const WIKI_BASE = 'https://fr.wikipedia.org/api/rest_v1/page/summary';
 

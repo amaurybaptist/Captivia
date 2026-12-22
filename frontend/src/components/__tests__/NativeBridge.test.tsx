@@ -12,7 +12,7 @@ const addListener = (name: string, fn: Listener) => {
 const mockApp = {
   addListener: jest.fn(addListener),
   exitApp: jest.fn(async () => undefined),
-  getLaunchUrl: jest.fn(async () => ({ url: 'https://captivia-app.netlify.app/en/animal-public/kaa-1' })),
+  getLaunchUrl: jest.fn(async () => ({ url: 'https://captivia.net/en/animal-public/kaa-1' })),
 };
 jest.mock('@capacitor/app', () => ({ App: mockApp }));
 jest.mock('@capacitor/local-notifications', () => ({
@@ -178,9 +178,9 @@ describe('NativeBridge', () => {
     render(<NativeBridgeEffects />);
     await flush();
     mockPush.mockClear();
-    fire('appUrlOpen', { url: 'https://captivia-app.netlify.app/mes-animaux/abc' });
+    fire('appUrlOpen', { url: 'https://captivia.net/mes-animaux/abc' });
     expect(mockPush).toHaveBeenLastCalledWith('/fr/mes-animaux/detail/?id=abc');
-    fire('appUrlOpen', { url: 'https://captivia-app.netlify.app/en/reset-password?token=t0k' });
+    fire('appUrlOpen', { url: 'https://captivia.net/en/reset-password?token=t0k' });
     expect(mockPush).toHaveBeenLastCalledWith('/en/reset-password/?token=t0k');
     mockPush.mockClear();
     fire('appUrlOpen', { url: 'https://evil.example/mes-animaux/abc' });

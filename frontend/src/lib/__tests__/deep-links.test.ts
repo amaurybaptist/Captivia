@@ -5,7 +5,7 @@ jest.mock('../../../i18n/routing', () => ({
 
 import { APP_HOME_PATH, appRoute, defaultAllowedHosts, mapWebUrlToAppRoute } from '../deep-links';
 
-const SITE = 'https://captivia-app.netlify.app';
+const SITE = 'https://captivia.net';
 const map = (path: string, locale?: string) => mapWebUrlToAppRoute(`${SITE}${path}`, { locale });
 
 it('le mock des locales suit i18n/routing.ts', () => {
@@ -36,8 +36,13 @@ describe('appRoute', () => {
 describe('defaultAllowedHosts', () => {
   it("contient l'hôte du site et sa variante www", () => {
     const hosts = defaultAllowedHosts();
-    expect(hosts).toContain('captivia-app.netlify.app');
-    expect(hosts).toContain('www.captivia-app.netlify.app');
+    expect(hosts).toContain('captivia.net');
+    expect(hosts).toContain('www.captivia.net');
+  });
+
+  it("garde l'ancienne adresse : elle figure dans des e-mails et des QR codes imprimés", () => {
+    expect(defaultAllowedHosts()).toContain('captivia-app.netlify.app');
+    expect(mapWebUrlToAppRoute('https://captivia-app.netlify.app/agenda')).toBe('/fr/agenda/');
   });
 });
 
@@ -159,8 +164,8 @@ describe('mapWebUrlToAppRoute — chemins inconnus', () => {
 describe('mapWebUrlToAppRoute — refus', () => {
   it('refuse les domaines étrangers', () => {
     expect(mapWebUrlToAppRoute('https://evil.example/mes-animaux/abc')).toBeNull();
-    expect(mapWebUrlToAppRoute('https://captivia-app.netlify.app.evil.example/agenda')).toBeNull();
-    expect(mapWebUrlToAppRoute('https://evil-captivia-app.netlify.app/agenda')).toBeNull();
+    expect(mapWebUrlToAppRoute('https://captivia.net.evil.example/agenda')).toBeNull();
+    expect(mapWebUrlToAppRoute('https://evil-captivia.net/agenda')).toBeNull();
   });
 
   it('refuse les schémas non http(s) et les URL invalides', () => {
@@ -172,11 +177,11 @@ describe('mapWebUrlToAppRoute — refus', () => {
   });
 
   it("refuse les URL avec identifiants d'accès", () => {
-    expect(mapWebUrlToAppRoute(`https://user:pw@captivia-app.netlify.app/agenda`)).toBeNull();
+    expect(mapWebUrlToAppRoute(`https://user:pw@captivia.net/agenda`)).toBeNull();
   });
 
   it("accepte la variante www et l'hôte en majuscules", () => {
-    expect(mapWebUrlToAppRoute('https://www.captivia-app.netlify.app/agenda')).toBe('/fr/agenda/');
+    expect(mapWebUrlToAppRoute('https://www.captivia.net/agenda')).toBe('/fr/agenda/');
     expect(mapWebUrlToAppRoute('https://CAPTIVIA-APP.netlify.app/agenda')).toBe('/fr/agenda/');
   });
 
