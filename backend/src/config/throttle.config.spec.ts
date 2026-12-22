@@ -1,10 +1,11 @@
 import 'reflect-metadata';
-import { AdvancedSearchController } from '../species/advanced-search.controller';
-import { ApiGatewayController } from '../gateway/api-gateway.controller';
 import { FoodController } from '../food/food.controller';
 import { OpenDataController } from '../external/open-data.controller';
 import { PubMedController } from '../health-content/health-content.controller';
-import { SpeciesPlusController } from '../legislation/legislation.controller';
+import {
+  LegislationController,
+  SpeciesPlusController,
+} from '../legislation/legislation.controller';
 import { OperatorGuard } from '../common/guards/operator.guard';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import {
@@ -41,12 +42,10 @@ describe('throttle.config', () => {
   });
 
   it.each([
-    ['ApiGatewayController', ApiGatewayController],
     ['FoodController', FoodController],
     ['SpeciesPlusController', SpeciesPlusController],
     ['PubMedController', PubMedController],
     ['OpenDataController', OpenDataController],
-    ['AdvancedSearchController', AdvancedSearchController],
   ])('%s porte un @Throttle strict', (_name, controller) => {
     expect(Reflect.getMetadata('THROTTLER:LIMITdefault', controller)).toBe(
       EXTERNAL_API_THROTTLE_LIMIT,
@@ -66,10 +65,10 @@ describe('throttle.config', () => {
     );
   });
 
-  it('POST /gateway/clear-cache/* exige JwtAuthGuard puis OperatorGuard', () => {
+  it('POST /species/:id/legislation exige JwtAuthGuard puis OperatorGuard', () => {
     const handler = Object.getOwnPropertyDescriptor(
-      ApiGatewayController.prototype,
-      'clearCache',
+      LegislationController.prototype,
+      'createOrUpdateLegislation',
     )?.value as object;
     const guards = Reflect.getMetadata('__guards__', handler) as unknown[];
     expect(guards).toEqual([JwtAuthGuard, OperatorGuard]);

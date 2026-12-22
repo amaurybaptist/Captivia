@@ -15,7 +15,6 @@ import { HealthModule } from './health/health.module';
 import { CommonModule } from './common/common.module';
 import { CacheModule } from './cache/cache.module';
 import { TransformerModule } from './transformers/transformer.module';
-import { FilterModule } from './filters/filter.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -103,7 +102,6 @@ const redisEnabled = process.env.REDIS_ENABLED === 'true';
     MaintenanceModule,
     CacheModule.registerAsync(),
     TransformerModule,
-    FilterModule,
     SpeciesModule,
     HealthModule,
     CommonModule,

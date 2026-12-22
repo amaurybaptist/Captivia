@@ -15,8 +15,6 @@ interface Payload {
   degraded?: boolean;
   speciesPlus: unknown;
   recommendations: object[];
-  services: Record<string, { status: string }>;
-  status: string;
   results: unknown[];
   name: string;
 }
@@ -170,16 +168,6 @@ describe('API externes — fixtures, validation, intégrations désactivées', (
       }
     });
   });
-
-  describe('GET /gateway/health', () => {
-    it('Wikipedia n’est plus « unhealthy » à tort ; statut global cohérent', async () => {
-      const res = await request(url).get('/gateway/health').expect(200);
-      expect(bodyOf<Payload>(res).services.wikipedia.status).toBe('healthy');
-      expect(bodyOf<Payload>(res).services.gbif.status).toBe('healthy');
-      expect(bodyOf<Payload>(res).services.wikidata.status).toBe('healthy');
-      expect(bodyOf<Payload>(res).status).toBe('healthy');
-    });
-  });
 });
 
 describe('API externes — pannes des fournisseurs (aucun 500, cache non pollué)', () => {
@@ -233,9 +221,9 @@ describe('API externes — pannes des fournisseurs (aucun 500, cache non pollué
   it('GBIF en panne : la recherche renvoie 200, le détail local reste servi (repli sur le SpeciesProfile)', async () => {
     outage.gbif = true;
 
-    // Recherche sans résultat local → fallback GBIF en échec : 200, pas de 500
+    // Recherche hors catalogue demandée, GBIF en échec : 200 « degraded », pas de 500
     const search = await request(url)
-      .get('/species/search?q=zzfallback')
+      .get('/species/search?q=zzfallback&source=gbif')
       .expect(200);
     expect(bodyOf<Payload>(search).results).toEqual([]);
     expect(bodyOf<Payload>(search).degraded).toBe(true);
@@ -257,24 +245,19 @@ describe('API externes — pannes des fournisseurs (aucun 500, cache non pollué
     outage.gbif = true;
     // Quelques requêtes supplémentaires pour franchir le seuil d'ouverture (5 échecs consécutifs)
     for (let i = 0; i < 3; i++) {
-      await request(url).get(`/species/search?q=zzfallback${i}`).expect(200);
+      await request(url)
+        .get(`/species/search?q=zzfallback${i}&source=gbif`)
+        .expect(200);
     }
     const before = fakeExternalCalls.length;
 
     const res = await request(url)
-      .get('/species/search?q=zzbreaker')
+      .get('/species/search?q=zzbreaker&source=gbif')
       .expect(200);
     expect(bodyOf<Payload>(res).degraded).toBe(true);
     const gbifCallsWhileOpen = fakeExternalCalls
       .slice(before)
       .filter((call) => call.startsWith('api.gbif.org'));
     expect(gbifCallsWhileOpen).toHaveLength(0);
-
-    const health = await request(url).get('/gateway/health').expect(200);
-    expect(bodyOf<Payload>(health).services.gbif).toMatchObject({
-      status: 'unhealthy',
-      circuit: 'open',
-    });
-    expect(bodyOf<Payload>(health).status).toBe('degraded');
   });
 });

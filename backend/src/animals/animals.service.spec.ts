@@ -167,6 +167,23 @@ describe('AnimalsService', () => {
       expect(mockSpeciesCatalog.ensureSpecies).toHaveBeenCalledWith(123);
     });
 
+    it('espèce d’une fiche retirée (doublon) : l’animal est rangé sur la fiche conservée', async () => {
+      mockTx.user.findUnique.mockResolvedValue({
+        ...mockUser,
+        _count: { animals: 0 },
+      });
+      mockTx.animal.create.mockResolvedValue(mockAnimal);
+
+      await service.create(mockUserId, { ...createDto, speciesId: 5296842 });
+
+      expect(mockSpeciesCatalog.ensureSpecies).toHaveBeenCalledWith(5296756);
+      expect(mockTx.animal.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ speciesId: 5296756 }) as unknown,
+        }),
+      );
+    });
+
     it('transforme un échec de clé étrangère (P2003) en 400 avec un code, jamais en 500', async () => {
       mockTx.user.findUnique.mockResolvedValue({
         ...mockUser,

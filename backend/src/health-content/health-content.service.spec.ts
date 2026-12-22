@@ -24,11 +24,12 @@ describe('HealthContentService', () => {
 
   const mockPrismaService = {
     speciesHealthContent: {
-      findUnique: jest.fn(),
+      findMany: jest.fn(),
       upsert: jest.fn(),
     },
     speciesProfile: {
       findUnique: jest.fn(),
+      findFirst: jest.fn(),
     },
   };
 
@@ -64,9 +65,9 @@ describe('HealthContentService', () => {
 
   describe('getSpeciesHealth', () => {
     it('should return health content with editorial data', async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([
         mockHealthContent,
-      );
+      ]);
 
       const result = await service.getSpeciesHealth(123, undefined, 'fr');
 
@@ -76,7 +77,7 @@ describe('HealthContentService', () => {
         editorial: {
           diseases: mockHealthContent.diseases,
           sources: mockHealthContent.sources,
-          updatedAt: mockHealthContent.updatedAt,
+          contentLocale: 'fr',
         },
         inheritedFrom: null,
         pubmed: [],
@@ -86,7 +87,7 @@ describe('HealthContentService', () => {
     });
 
     it("n'appelle pas PubMed sans profil local (pas de nom scientifique)", async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(null);
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([]);
 
       await service.getSpeciesHealth(999);
 
@@ -96,7 +97,7 @@ describe('HealthContentService', () => {
     });
 
     it("renvoie les références PubMed réelles de l'espèce (nom scientifique du profil)", async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(null);
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([]);
       mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
         scientificName: 'Boa constrictor',
       });
@@ -114,9 +115,9 @@ describe('HealthContentService', () => {
     });
 
     it('PubMed en panne : la fiche est servie (pas de 500), pubmedAvailable=false', async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([
         mockHealthContent,
-      );
+      ]);
       mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
         scientificName: 'Boa constrictor',
       });
@@ -132,7 +133,7 @@ describe('HealthContentService', () => {
     });
 
     it('should return null editorial if no content found', async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(null);
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([]);
 
       const result = await service.getSpeciesHealth(999, undefined, 'fr');
 
@@ -140,25 +141,62 @@ describe('HealthContentService', () => {
     });
 
     it('should use default locale "fr" if not provided', async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(null);
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([]);
 
       const result = await service.getSpeciesHealth(123);
 
       expect(result.locale).toEqual('fr');
       expect(
-        mockPrismaService.speciesHealthContent.findUnique,
+        mockPrismaService.speciesHealthContent.findMany,
       ).toHaveBeenCalledWith({
-        where: {
-          speciesId_locale: {
-            speciesId: 123,
-            locale: 'fr',
-          },
-        },
+        where: { speciesId: 123, locale: { in: ['fr'] } },
+      });
+    });
+
+    it('autre langue : prend sa version, sinon le français en le disant', async () => {
+      const german = { ...mockHealthContent, locale: 'de' };
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([
+        mockHealthContent,
+        german,
+      ]);
+      const own = await service.getSpeciesHealth(123, undefined, 'de');
+      expect(own.editorial?.contentLocale).toBe('de');
+
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([
+        mockHealthContent,
+      ]);
+      const fallback = await service.getSpeciesHealth(123, undefined, 'de');
+      expect(fallback.editorial?.contentLocale).toBe('fr');
+    });
+
+    it('race sans fiche : reprend celle de son espèce et dit laquelle, avec ses noms', async () => {
+      mockPrismaService.speciesHealthContent.findMany
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([mockHealthContent]);
+      mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
+        scientificName: 'Felis catus',
+      });
+      mockPrismaService.speciesProfile.findFirst.mockResolvedValue({
+        speciesId: 5281802,
+        commonNameFr: 'Chat domestique',
+        scientificName: 'Felis catus',
+        names: [{ locale: 'en', name: 'House cat' }],
+      });
+      mockPubmedService.searchBySpeciesAndDisease.mockResolvedValue([]);
+
+      const result = await service.getSpeciesHealth(2000000110);
+
+      expect(result.editorial).not.toBeNull();
+      expect(result.inheritedFrom).toEqual({
+        speciesId: 5281802,
+        commonNameFr: 'Chat domestique',
+        scientificName: 'Felis catus',
+        names: { en: 'House cat' },
       });
     });
 
     it('should include disclaimer in response', async () => {
-      mockPrismaService.speciesHealthContent.findUnique.mockResolvedValue(null);
+      mockPrismaService.speciesHealthContent.findMany.mockResolvedValue([]);
 
       const result = await service.getSpeciesHealth(123);
 

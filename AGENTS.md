@@ -99,7 +99,7 @@ backend/                      API NestJS 11 + Prisma 6 (PostgreSQL)
   src/agenda/                 agenda des soins, flux ICS
   src/subscription, entitlement/   webhook RevenueCat, droit Premium
   src/community/              volet social (404 tant que COMMUNITY_ENABLED != true)
-  src/species, external, gateway, health-content, legislation, food, equipment/   catalogue, API externes
+  src/species, external, health-content, legislation, food, equipment/   catalogue, API externes
   src/maintenance/            purges quotidiennes ; src/config/ validation des variables (Joi)
   prisma/schema.prisma, prisma/migrations/, prisma/seed-prod.ts (catalogue, idempotent)
   prisma/enrichment/          enrichissement sourcé des fiches (CONTRACT.md, check_quotes.py, out/, verify/)

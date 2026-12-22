@@ -284,24 +284,9 @@ describe('Hardening E2E — verrouillage des corrections sécurité/fonctionnell
   });
 
   // ============================================================
-  // 6. Gateway — query requise + clear-cache authentifié
+  // 6. Rate limit auth — DERNIER (laisse le limiter IP épuisé ~60s)
   // ============================================================
-  describe('6. Gateway', () => {
-    it('GET /gateway/enriched sans query → 400', () => {
-      return request(httpServer(app)).get('/gateway/enriched').expect(400);
-    });
-
-    it('POST /gateway/clear-cache/5212 sans token → 401', () => {
-      return request(httpServer(app))
-        .post('/gateway/clear-cache/5212')
-        .expect(401);
-    });
-  });
-
-  // ============================================================
-  // 7. Rate limit auth — DERNIER (laisse le limiter IP épuisé ~60s)
-  // ============================================================
-  describe('7. Rate limit auth (10/60s par IP)', () => {
+  describe('6. Rate limit auth (10/60s par IP)', () => {
     it('12 POST /auth/login rapides → au moins une 429', async () => {
       // Email inconnu : réponses 401 tant que le budget n'est pas épuisé,
       // puis 429 (AuthRateLimitGuard, 10/60s, IP fixe en test supertest).

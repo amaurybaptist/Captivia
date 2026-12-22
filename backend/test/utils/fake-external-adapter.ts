@@ -268,7 +268,7 @@ const routes: FakeRoute[] = [
     return { status: 404, data: {} };
   },
 
-  // --- Wikipedia / Wikidata (sondes de santé de /gateway/health) ---------------
+  // --- Wikipedia / Wikidata ----------------------------------------------------
   (url) => {
     if (url.hostname.endsWith('wikipedia.org')) {
       return url.pathname === '/api/rest_v1/page/summary/Panthera_leo'
