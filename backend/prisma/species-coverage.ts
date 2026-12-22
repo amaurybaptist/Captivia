@@ -3,7 +3,7 @@
  * fiches complètes, partielles ou vides, et ce qui manque à chacune. N'écrit rien en base.
  *
  * Une section compte seulement si elle a une source. Santé : non demandée à un animal sauvage, dont la
- * fiche ne donne aucun conseil de soin. Les raisons connues d'un vide sont dans enrichment/vides.json.
+ * fiche ne donne aucun conseil de soin. Son habitat compte s'il décrit la nature, pas un enclos. Les raisons connues d'un vide sont dans enrichment/vides.json.
  *
  * Usage : depuis backend/, base à jour : npx ts-node prisma/species-coverage.ts
  */
@@ -11,6 +11,7 @@ import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
 import { BREED_ID_MIN } from '../src/species/species-parent';
+import { readWild } from './species-consistency';
 
 export const SECTIONS = ['alimentation', 'habitat', 'comportement', 'santé'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -64,7 +65,8 @@ export function renderCoverage(rows: Row[], reasons: Record<string, string>): st
     '> relancer `npx ts-node prisma/species-coverage.ts` depuis `backend/`.',
     '',
     'Une section compte si elle a au moins une source. La santé n’est pas demandée aux animaux sauvages :',
-    'leur fiche décrit la nature, pas des soins. Les races ne sont pas comptées, elles reprennent leur espèce.',
+    'leur fiche décrit la nature, pas des soins, et leur habitat compte s’il est leur milieu de vie.',
+    'Les races ne sont pas comptées, elles reprennent leur espèce.',
     '',
     '| Groupe | Espèces | Complètes | Partielles | Vides | Avec photo |',
     '|---|---:|---:|---:|---:|---:|',
@@ -94,12 +96,13 @@ async function main(prisma: PrismaClient) {
   const [profiles, ...sections] = await Promise.all([
     prisma.speciesProfile.findMany({ where: { speciesId: { lt: BREED_ID_MIN } }, select: { speciesId: true, commonNameFr: true, scientificName: true, category: true } }),
     prisma.speciesFeeding.findMany({ where, select }),
-    prisma.speciesHabitat.findMany({ where, select }),
+    prisma.speciesHabitat.findMany({ where, select: { ...select, habitatType: true } }),
     prisma.speciesBehavior.findMany({ where, select }),
     prisma.speciesHealthContent.findMany({ where, select }),
   ]);
   const sourced = sections.map((list) => new Set(list.filter((s) => Array.isArray(s.sources) && s.sources.length).map((s) => s.speciesId)));
-  const wild = latinIn('wild-species.ts', /'([A-Z][a-z]+ [a-z]+(?: [a-z]+)?)'/g);
+  const wild = readWild();
+  const natural = new Set(sections[1].filter((h) => 'habitatType' in h && h.habitatType === 'libre').map((h) => h.speciesId));
   const photos = latinIn('species-photos.ts', /latin: '([^']+)'/g);
   const rows = profiles.map((p) => ({
     speciesId: p.speciesId,
@@ -108,7 +111,7 @@ async function main(prisma: PrismaClient) {
     category: p.category,
     wild: wild.has(p.scientificName.toLowerCase()),
     photo: photos.has(p.scientificName.toLowerCase()),
-    present: SECTIONS.filter((_, i) => sourced[i].has(p.speciesId)),
+    present: SECTIONS.filter((s, i) => sourced[i].has(p.speciesId) && (s !== 'habitat' || !wild.has(p.scientificName.toLowerCase()) || natural.has(p.speciesId))),
   }));
   const reasons = JSON.parse(fs.readFileSync(path.join(__dirname, 'enrichment/vides.json'), 'utf-8')) as Record<string, string>;
   fs.writeFileSync(path.join(REPO, 'docs/COUVERTURE-FICHES.md'), renderCoverage(rows, reasons));

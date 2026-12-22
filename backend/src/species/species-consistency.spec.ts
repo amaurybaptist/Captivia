@@ -5,6 +5,7 @@ import {
   checkFoods,
   checkSheets,
   checkStudio,
+  checkWild,
   dangerGroup,
   readAdultLengths,
   readSpace,
@@ -146,6 +147,40 @@ describe('Aliments conseillés et liste des dangers', () => {
   });
 });
 
+describe('Fiche d’un animal sauvage', () => {
+  const wild = (over: Partial<Sheet>) =>
+    checkWild(sheet({ scientificName: 'Caracal caracal', ...over }));
+
+  it('accepte la description de la nature', () => {
+    expect(
+      wild({
+        recommendedFoods: [{ name: 'Rongeurs' }],
+        habitat: { habitatType: 'libre', minSpaceSize: 'Savanes sèches.' },
+        behavior: { generalBehavior: 'Il chasse la nuit.' },
+      }),
+    ).toEqual([]);
+  });
+
+  it('refuse un enclos, un aliment du commerce et une remarque de captivité', () => {
+    expect(
+      wild({
+        recommendedFoods: [{ name: 'Régime complet du commerce' }],
+        habitat: { habitatType: 'enclos' },
+        behavior: { generalBehavior: 'Agressif en captivité.' },
+      }),
+    ).toHaveLength(3);
+  });
+
+  it('ne concerne que les espèces de la liste', () => {
+    const cat = sheet({ habitat: { habitatType: 'enclos' } });
+    const none = { species: [] };
+    expect(checkSheets([cat], none, [])).toEqual([]);
+    expect(
+      checkSheets([cat], none, [], new Set(['python regius'])),
+    ).toHaveLength(1);
+  });
+});
+
 describe('Lots de fiches et corrections du dépôt', () => {
   it('les 27 espèces de l’atelier ne sont contredites par aucun lot J', () => {
     const files = fs
@@ -194,7 +229,16 @@ describe('Lots de fiches et corrections du dépôt', () => {
         proofs.find((p) => p.speciesId === speciesId)?.evidence ?? [];
       const urls = (set.sources as Array<{ url: string }>).map((s) => s.url);
       expect(Object.keys(was).length).toBeGreaterThan(0);
-      for (const field of Object.keys(set).filter((k) => k !== 'sources')) {
+      // Une valeur retirée, « milieu de vie » et « variable » n'affirment rien : pas de preuve à donner.
+      const claims = Object.entries(set).filter(
+        ([k, v]) =>
+          k !== 'sources' &&
+          v !== null &&
+          v !== 'libre' &&
+          v !== 'variable' &&
+          !(Array.isArray(v) && !v.length),
+      );
+      for (const [field] of claims) {
         const found = evidence.filter((e) =>
           e.field.startsWith(`${section}.${field}`),
         );

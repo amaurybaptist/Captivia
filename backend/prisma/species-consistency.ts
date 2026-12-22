@@ -5,7 +5,9 @@
  *  - atelier (docs/HABITAT-SOURCES.json) : températures, volume et dimensions, compagnie, taille adulte ;
  *  - dangers (docs/DANGERS-SOURCES.json, lot « dangers ») : aucun aliment conseillé n'y est classé
  *    dangereux pour ce groupe d'animaux ; « prudence » donne un avertissement. Fichier absent :
- *    contrôle non fait, et dit.
+ *    contrôle non fait, et dit ;
+ *  - animaux sauvages (frontend/src/content/wild-species.ts) : ni enclos, ni aliment d'élevage, ni
+ *    remarque de captivité dans ce que leur fiche affiche.
  *
  * Usage : depuis backend/ : npx ts-node prisma/species-consistency.ts [--dangers <fichier>]
  * Code de sortie 1 s'il reste une contradiction.
@@ -48,7 +50,7 @@ export interface Sheet {
   category: string;
   description?: string | null;
   recommendedFoods?: Array<{ name?: string | null }> | null;
-  habitat?: { tempMin?: number | null; tempMax?: number | null; minSpaceSize?: string | null } | null;
+  habitat?: { habitatType?: string | null; tempMin?: number | null; tempMax?: number | null; minSpaceSize?: string | null } | null;
   behavior?: { sociability?: string | null; generalBehavior?: string | null } | null;
 }
 export interface Finding {
@@ -168,13 +170,31 @@ export function checkFoods(sheet: Sheet, dangers: DangerItem[]): Array<Pick<Find
   return found;
 }
 
-export function checkSheets(sheets: Sheet[], studio: { species: StudioSpecies[]; adultSizes?: AdultSize[] }, dangers: DangerItem[]): Finding[] {
+const CAPTIVE = /captivit|commerce|granul|surgel|congel|conserve|manipulation|terrarium|enclos|voliere|aquarium|vers? de farine|poussins? d'un jour|\bcuite?s?\b/;
+
+/** Ce que la fiche d'un animal sauvage affiche décrit la nature, jamais un élevage. */
+export function checkWild(sheet: Sheet): string[] {
+  const { habitat, behavior } = sheet;
+  const errors = habitat && habitat.habitatType !== 'libre' ? [`habitat « ${habitat.habitatType} » pour un animal sauvage`] : [];
+  for (const text of [...(sheet.recommendedFoods ?? []).map((f) => f.name), habitat?.habitatType === 'libre' ? habitat.minSpaceSize : null, behavior?.generalBehavior]) {
+    if (text && CAPTIVE.test(fold(text))) errors.push(`texte d'élevage pour un animal sauvage : « ${text} »`);
+  }
+  return errors;
+}
+
+export function checkSheets(
+  sheets: Sheet[],
+  studio: { species: StudioSpecies[]; adultSizes?: AdultSize[] },
+  dangers: DangerItem[],
+  wild: ReadonlySet<string> = new Set(),
+): Finding[] {
   const byName = new Map(studio.species.flatMap((s) => [s.scientificName, ...(s.synonyms ?? [])].map((n) => [n.toLowerCase(), s] as const)));
   return sheets.flatMap((sheet) => {
     const match = byName.get(sheet.scientificName.toLowerCase());
     const base = { speciesId: sheet.speciesId, name: sheet.commonNameFr };
     return [
       ...(match ? checkStudio(sheet, match, studio.adultSizes?.find((a) => a.id === match.id)) : []).map((message) => ({ ...base, level: 'error' as const, message })),
+      ...(wild.has(sheet.scientificName.toLowerCase()) ? checkWild(sheet) : []).map((message) => ({ ...base, level: 'error' as const, message })),
       ...checkFoods(sheet, dangers).map((f) => ({ ...base, ...f })),
     ];
   });
@@ -185,6 +205,12 @@ const DOCS = path.resolve(__dirname, '../../docs');
 export function readStudio(file = path.join(DOCS, 'HABITAT-SOURCES.json')) {
   return JSON.parse(fs.readFileSync(file, 'utf-8')) as { species: StudioSpecies[]; adultSizes: AdultSize[] };
 }
+
+/** Noms latins, en minuscules, des animaux que l'app présente comme sauvages. */
+export const readWild = () =>
+  new Set(
+    [...fs.readFileSync(path.join(DOCS, '../frontend/src/content/wild-species.ts'), 'utf-8').matchAll(/'([A-Z][a-z]+ [a-z]+(?: [a-z]+)?)'/g)].map((m) => m[1].toLowerCase()),
+  );
 
 /** null : la liste des dangers n'est pas encore dans le dépôt. */
 export function readDangers(file = path.join(DOCS, 'DANGERS-SOURCES.json')): DangerItem[] | null {
@@ -214,7 +240,7 @@ if (require.main === module) {
   const dangers = readDangers(i > 0 ? process.argv[i + 1] : undefined);
   loadSheets(prisma)
     .then((sheets) => {
-      const findings = checkSheets(sheets, readStudio(), dangers ?? []);
+      const findings = checkSheets(sheets, readStudio(), dangers ?? [], readWild());
       if (!dangers) console.log('Aliments dangereux : liste absente, contrôle non fait.');
       for (const x of findings) console.log(`${x.level === 'error' ? '✗' : '·'} [${x.speciesId}] ${x.name} : ${x.message}`);
       const errors = findings.filter((x) => x.level === 'error').length;

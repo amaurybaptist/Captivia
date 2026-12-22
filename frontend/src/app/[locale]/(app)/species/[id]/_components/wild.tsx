@@ -8,7 +8,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Alert } from '@/components/ui';
-import { ContentNotes, EditorialValue, FactList, InkList, SheetSection, SourceNote, useContentLang } from './parts';
+import { ContentNotes, EditorialValue, FactList, InkList, SheetSection, SourceNote, useContentLang, valueKey } from './parts';
 import type { ReproductionData, SpeciesBehavior, SpeciesFeeding, SpeciesHabitat } from './types';
 
 export function WildNotice() {
@@ -110,7 +110,13 @@ export function WildBehaviorSection({ behavior }: { behavior: SpeciesBehavior })
         </p>
       ) : null}
       <FactList
-        items={[behavior.sociability && { label: t('sociability'), value: <EditorialValue group="sociability" value={behavior.sociability} lang={lang} /> }]}
+        items={[
+          behavior.sociability && {
+            label: t('sociability'),
+            // « À garder seul » est un conseil d'élevage : ici, on dit qu'il vit seul.
+            value: valueKey(behavior.sociability) === 'solitaire' ? t('wild.solitary') : <EditorialValue group="sociability" value={behavior.sociability} lang={lang} />,
+          },
+        ]}
       />
       <SourceNote sources={behavior.sources} />
     </SheetSection>

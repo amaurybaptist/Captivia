@@ -1,263 +1,3389 @@
 [
-  {
-    "speciesId": 5210786,
-    "section": "habitat",
-    "reason": "40 litres ne suffisent pas à un adulte ; températures alignées sur la plage idéale.",
-    "was": {
-      "tempMin": 10,
-      "tempMax": 21,
-      "minSpaceSize": "Jamais un bocal : un aquarium filtré de plus de 40 litres, en comptant 2 litres par demi-centimètre de poisson."
-    },
-    "set": {
-      "tempMin": 15,
-      "tempMax": 23,
-      "minSpaceSize": "Jamais un bocal : un aquarium filtré d’au moins 100 litres pour un adulte, et 50 litres de plus par poisson adulte ajouté.",
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
-          "title": "Fish environment — RSPCA"
-        },
-        {
-          "type": "guide",
-          "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/",
-          "title": "How to look after goldfish in an aquarium — OATA"
-        },
-        {
-          "type": "guide",
-          "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/",
-          "title": "How to look after fancy goldfish — OATA"
-        }
-      ]
-    }
+ {
+  "speciesId": 5210786,
+  "section": "habitat",
+  "reason": "40 litres ne suffisent pas à un adulte ; températures alignées sur la plage idéale.",
+  "was": {
+   "tempMin": 10,
+   "tempMax": 21,
+   "minSpaceSize": "Jamais un bocal : un aquarium filtré de plus de 40 litres, en comptant 2 litres par demi-centimètre de poisson."
   },
-  {
-    "speciesId": 5289046,
-    "section": "habitat",
-    "reason": "Aucune surface n’était donnée, et 26 °C dépasse la plage conseillée.",
-    "was": {
-      "tempMin": 18,
-      "tempMax": 26,
-      "minSpaceSize": "Assez de place pour nicher, manger et courir, sur un sol plein ; 20 cm de haut ou plus, pour une litière épaisse."
+  "set": {
+   "tempMin": 15,
+   "tempMax": 23,
+   "minSpaceSize": "Jamais un bocal : un aquarium filtré d’au moins 100 litres pour un adulte, et 50 litres de plus par poisson adulte ajouté.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
     },
-    "set": {
-      "tempMax": 21,
-      "minSpaceSize": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
-      "sources": [
-        {
-          "type": "vet",
-          "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
-          "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
-        },
-        {
-          "type": "vet",
-          "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
-          "title": "The ideal home for your hamster — PDSA"
-        },
-        {
-          "type": "guide",
-          "url": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf",
-          "title": "Hamster Care Guide 2025 — Woodgreen"
-        }
-      ]
-    }
-  },
-  {
-    "speciesId": 5300016,
-    "section": "habitat",
-    "reason": "22–30 °C est la plage supportée, pas la température à maintenir.",
-    "was": {
-      "tempMin": 22,
-      "tempMax": 30
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/",
+     "title": "How to look after goldfish in an aquarium — OATA"
     },
-    "set": {
-      "tempMin": 24,
-      "tempMax": 26,
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://www.seriouslyfish.com/species/betta-splendens",
-          "title": "Betta splendens — Seriously Fish"
-        },
-        {
-          "type": "guide",
-          "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/",
-          "title": "How should I care for my Siamese fighting fish? — RSPCA Knowledgebase"
-        }
-      ]
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/",
+     "title": "How to look after fancy goldfish — OATA"
     }
-  },
-  {
-    "speciesId": 5300156,
-    "section": "habitat",
-    "reason": "17 °C est trop froid et 40 litres trop peu pour un groupe.",
-    "was": {
-      "tempMin": 17,
-      "tempMax": 28,
-      "minSpaceSize": "Au moins 45 × 30 × 30 cm (environ 40 litres), avec un filtre."
-    },
-    "set": {
-      "tempMin": 22,
-      "minSpaceSize": "Au moins 60 × 30 × 30 cm (54 litres), avec un filtre, pour un groupe de six à dix mâles.",
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://www.seriouslyfish.com/species/poecilia-reticulata",
-          "title": "Poecilia reticulata — Seriously Fish"
-        },
-        {
-          "type": "guide",
-          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
-          "title": "Fish environment — RSPCA"
-        },
-        {
-          "type": "guide",
-          "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies",
-          "title": "Guppy care guide — Practical Fishkeeping"
-        }
-      ]
-    }
-  },
-  {
-    "speciesId": 7587934,
-    "section": "habitat",
-    "reason": "40 cm de profondeur et de hauteur sont trop étroits.",
-    "was": {
-      "minSpaceSize": "Aussi long que le serpent : pour 120 cm, au moins 120 × 40 × 40 cm."
-    },
-    "set": {
-      "minSpaceSize": "Aussi long que le serpent : au moins 120 × 60 × 60 cm pour un adulte de 120 cm.",
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
-          "title": "Royal python — RSPCA"
-        },
-        {
-          "type": "guide",
-          "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf",
-          "title": "Recommended Minimum Enclosure Size — Federation of British Herpetologists"
-        }
-      ]
-    }
-  },
-  {
-    "speciesId": 104073224,
-    "section": "habitat",
-    "reason": "Dimensions données en pouces, sans conversion ; 29 °C dépasse le point chaud conseillé.",
-    "was": {
-      "tempMin": 18,
-      "tempMax": 29,
-      "minSpaceSize": "Base minimale : 18 × 18 × 36 pouces (L × l × H) pour les juvéniles et adultes de plus de 12 g; plus grand est préférable."
-    },
-    "set": {
-      "tempMax": 28,
-      "minSpaceSize": "Au moins 45 × 45 cm au sol et 60 cm de haut pour un adulte ; plus haut est préférable.",
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko",
-          "title": "Crested gecko — RSPCA"
-        },
-        {
-          "type": "guide",
-          "url": "https://reptifiles.com/crested-gecko-care/crested-gecko-terrarium-size-cohabitation/",
-          "title": "ReptiFiles — Crested Gecko Terrarium Size & Substrate"
-        },
-        {
-          "type": "guide",
-          "url": "https://reptifiles.com/crested-gecko-care/crested-gecko-temperatures-humidity/",
-          "title": "ReptiFiles — Crested Gecko Temperatures and Humidity"
-        }
-      ]
-    }
-  },
-  {
-    "speciesId": 2427694,
-    "section": "habitat",
-    "reason": "45 cm de profondeur au lieu de 60 ; la fiche reposait sur une boutique et sur Wikipédia.",
-    "was": {
-      "minSpaceSize": "60×45×60 cm minimum pour 1 adulte, terrarium vertical",
-      "lightNeeds": "Cycles jour/nuit réguliers 12h/12h, avec éclairage UVB selon le guide cité"
-    },
-    "set": {
-      "minSpaceSize": "Au moins 60 × 60 × 60 cm pour une rainette.",
-      "lightNeeds": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
-      "activityEnrichment": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
-      "hygieneNotes": "Vaporisez chaque jour avec une eau filtrée, jamais celle du robinet : le chlore peut lui nuire.",
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure",
-          "title": "Green tree frog enclosure — NSW Department of Education"
-        },
-        {
-          "type": "guide",
-          "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment",
-          "title": "Green tree frog environment — NSW Department of Education"
-        },
-        {
-          "type": "vet",
-          "url": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/",
-          "title": "Basic Information for White’s Tree Frog — LafeberVet"
-        },
-        {
-          "type": "guide",
-          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
-          "title": "2. Tierhaltungsverordnung (températures) — République d’Autriche"
-        }
-      ]
-    }
-  },
-  {
-    "speciesId": 104052822,
-    "section": "feeding",
-    "reason": "Un animal sauvage recevait un régime de captivité, raisin compris, d’après une boutique.",
-    "was": {
-      "recommendedFoods": [
-        {
-          "name": "Légumes frais (carotte, patate douce, légumes feuilles)",
-          "notes": "Base du régime captif, à côté de blocs spécifiques pour écureuils.",
-          "frequency": "quotidienne"
-        },
-        {
-          "name": "Fruits en quantité limitée (pomme, raisin, banane)",
-          "notes": "À limiter.",
-          "frequency": "occasionnelle"
-        },
-        {
-          "name": "Protéines : vers de farine ou grillons séchés",
-          "frequency": "en complément"
-        }
-      ]
-    },
-    "set": {
-      "dietType": "omnivore",
-      "recommendedFoods": [
-        {
-          "name": "Glands, noix, faînes et noisettes",
-          "frequency": ""
-        },
-        {
-          "name": "Bourgeons et fleurs d’arbres",
-          "frequency": ""
-        },
-        {
-          "name": "Champignons",
-          "frequency": ""
-        },
-        {
-          "name": "Insectes",
-          "frequency": "en été"
-        }
-      ],
-      "sources": [
-        {
-          "type": "guide",
-          "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
-          "title": "Sciurus carolinensis — Animal Diversity Web, University of Michigan"
-        }
-      ]
-    }
+   ]
   }
+ },
+ {
+  "speciesId": 5289046,
+  "section": "habitat",
+  "reason": "Aucune surface n’était donnée, et 26 °C dépasse la plage conseillée.",
+  "was": {
+   "tempMin": 18,
+   "tempMax": 26,
+   "minSpaceSize": "Assez de place pour nicher, manger et courir, sur un sol plein ; 20 cm de haut ou plus, pour une litière épaisse."
+  },
+  "set": {
+   "tempMax": 21,
+   "minSpaceSize": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
+     "title": "The ideal home for your hamster — PDSA"
+    },
+    {
+     "type": "guide",
+     "url": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf",
+     "title": "Hamster Care Guide 2025 — Woodgreen"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5300016,
+  "section": "habitat",
+  "reason": "22–30 °C est la plage supportée, pas la température à maintenir.",
+  "was": {
+   "tempMin": 22,
+   "tempMax": 30
+  },
+  "set": {
+   "tempMin": 24,
+   "tempMax": 26,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/betta-splendens",
+     "title": "Betta splendens — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/",
+     "title": "How should I care for my Siamese fighting fish? — RSPCA Knowledgebase"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5300156,
+  "section": "habitat",
+  "reason": "17 °C est trop froid et 40 litres trop peu pour un groupe.",
+  "was": {
+   "tempMin": 17,
+   "tempMax": 28,
+   "minSpaceSize": "Au moins 45 × 30 × 30 cm (environ 40 litres), avec un filtre."
+  },
+  "set": {
+   "tempMin": 22,
+   "minSpaceSize": "Au moins 60 × 30 × 30 cm (54 litres), avec un filtre, pour un groupe de six à dix mâles.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-reticulata",
+     "title": "Poecilia reticulata — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies",
+     "title": "Guppy care guide — Practical Fishkeeping"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 7587934,
+  "section": "habitat",
+  "reason": "40 cm de profondeur et de hauteur sont trop étroits.",
+  "was": {
+   "minSpaceSize": "Aussi long que le serpent : pour 120 cm, au moins 120 × 40 × 40 cm."
+  },
+  "set": {
+   "minSpaceSize": "Aussi long que le serpent : au moins 120 × 60 × 60 cm pour un adulte de 120 cm.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+     "title": "Royal python — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf",
+     "title": "Recommended Minimum Enclosure Size — Federation of British Herpetologists"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104073224,
+  "section": "habitat",
+  "reason": "Dimensions données en pouces, sans conversion ; 29 °C dépasse le point chaud conseillé.",
+  "was": {
+   "tempMin": 18,
+   "tempMax": 29,
+   "minSpaceSize": "Base minimale : 18 × 18 × 36 pouces (L × l × H) pour les juvéniles et adultes de plus de 12 g; plus grand est préférable."
+  },
+  "set": {
+   "tempMax": 28,
+   "minSpaceSize": "Au moins 45 × 45 cm au sol et 60 cm de haut pour un adulte ; plus haut est préférable.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko",
+     "title": "Crested gecko — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/crested-gecko-care/crested-gecko-terrarium-size-cohabitation/",
+     "title": "ReptiFiles — Crested Gecko Terrarium Size & Substrate"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/crested-gecko-care/crested-gecko-temperatures-humidity/",
+     "title": "ReptiFiles — Crested Gecko Temperatures and Humidity"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2427694,
+  "section": "habitat",
+  "reason": "45 cm de profondeur au lieu de 60 ; la fiche reposait sur une boutique et sur Wikipédia.",
+  "was": {
+   "minSpaceSize": "60×45×60 cm minimum pour 1 adulte, terrarium vertical",
+   "lightNeeds": "Cycles jour/nuit réguliers 12h/12h, avec éclairage UVB selon le guide cité"
+  },
+  "set": {
+   "minSpaceSize": "Au moins 60 × 60 × 60 cm pour une rainette.",
+   "lightNeeds": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
+   "activityEnrichment": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
+   "hygieneNotes": "Vaporisez chaque jour avec une eau filtrée, jamais celle du robinet : le chlore peut lui nuire.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure",
+     "title": "Green tree frog enclosure — NSW Department of Education"
+    },
+    {
+     "type": "guide",
+     "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment",
+     "title": "Green tree frog environment — NSW Department of Education"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/",
+     "title": "Basic Information for White’s Tree Frog — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (températures) — République d’Autriche"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104052822,
+  "section": "feeding",
+  "reason": "Un animal sauvage recevait un régime de captivité, raisin compris, d’après une boutique.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Légumes frais (carotte, patate douce, légumes feuilles)",
+     "notes": "Base du régime captif, à côté de blocs spécifiques pour écureuils.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Fruits en quantité limitée (pomme, raisin, banane)",
+     "notes": "À limiter.",
+     "frequency": "occasionnelle"
+    },
+    {
+     "name": "Protéines : vers de farine ou grillons séchés",
+     "frequency": "en complément"
+    }
+   ]
+  },
+  "set": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Glands, noix, faînes et noisettes",
+     "frequency": ""
+    },
+    {
+     "name": "Bourgeons et fleurs d’arbres",
+     "frequency": ""
+    },
+    {
+     "name": "Champignons",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes",
+     "frequency": "en été"
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
+     "title": "Sciurus carolinensis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104106412,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Enclos avec grand bassin et zone terrestre ; dimensions très importantes pour un adulte (plusieurs mètres de long)",
+   "lightNeeds": "Cycle jour/nuit régulier, zone chauffée permettant la thermorégulation",
+   "activityEnrichment": "Zone sèche et plate pour se réchauffer, eau suffisante pour nager, cachettes terrestres",
+   "hygieneNotes": "Eau douce filtrée, changements d'eau réguliers, retrait régulier des déchets organiques",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Marais, marécages, rivières, étangs et lagunes du sud-est des États-Unis, surtout en eau douce : il supporte mal le sel. Il creuse dans la vase un trou qui l’abrite pendant la sécheresse.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Alligator_mississippiensis/",
+     "title": "Alligator mississippiensis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 165617687,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "aquarium",
+   "minSpaceSize": "Très grand bassin (animal entièrement aquatique pouvant atteindre 1,5 m). Habitat naturel : cours d'eau de montagne rapides à eau claire et fraîche",
+   "lightNeeds": "Lumière indirecte (espèce presque exclusivement nocturne). Eau fraîche essentielle",
+   "activityEnrichment": "Courant simulant une rivière, roches, cachettes",
+   "hygieneNotes": "Filtration excellente et eau bien oxygénée, changements d'eau réguliers",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Torrents de montagne froids et rapides du Japon, entre 180 et 1 350 m d’altitude. Leur eau riche en oxygène lui permet de respirer par la peau.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Andrias_japonicus/",
+     "title": "Andrias japonicus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2468095,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Terrarium 80L minimum avec substrat profond (20cm) pour fouissement",
+   "lightNeeds": "Lumière naturelle ou UVB faible, préfère zones ombragées",
+   "activityEnrichment": "Cachettes souterraines, substrat pour creuser (galeries jusqu'à 70 cm de profondeur à l'état naturel), zones très humides",
+   "hygieneNotes": "Substrat humide (tourbe + mousse), contrôle d'humidité, nettoyage hebdomadaire des zones stagnantes",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Bois clairs, prairies et landes d’Europe, dans des endroits frais et humides. Il passe la plus grande partie de son temps sous terre, ou caché sous une pierre.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Anguis_fragilis/",
+     "title": "Anguis fragilis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104069250,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Luminosité naturelle complète (plaines herbeuses et zones peu boisées avec point d'eau permanent)",
+   "activityEnrichment": "Libre circulation, salt lick, zones de repos ombragées, accès eau perpétuel",
+   "hygieneNotes": "Nettoyage points d'eau régulier, gestion parasitaires (vers internes), brossage occasionnel",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Bois clairs et zones semi-désertiques du Pakistan et de l’Inde, toujours près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/",
+     "title": "Antilope cervicapra — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2434615,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Cycles jour/nuit naturels ou simulés. Zones d'ombre importantes (espèce à activité crépusculaire et nocturne)",
+   "activityEnrichment": "Aménagements verticaux pour grimper (espèce arboricole), branches robustes, cachettes. Stimulation nocturne. Enrichissement alimentaire régulier",
+   "hygieneNotes": "Nettoyage quotidien des zones de repos. Substrat absorbant. Eau fraîche en permanence",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe presque tout son temps dans les arbres et y dort sur les branches.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Arctictis_binturong/",
+     "title": "Arctictis binturong — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2457884,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "tempMin": 22,
+   "tempMax": 31,
+   "humidityMin": 60,
+   "humidityMax": 80,
+   "minSpaceSize": "Enclos vertical d'au moins 3 pieds (≈ 90 cm) de haut, 2 pieds de profondeur et 2 à 3 pieds de large pour un adulte (guide du genre Boiga) ; plus haut si possible.",
+   "lightNeeds": "Espèce strictement nocturne ; chauffage par panneaux radiants ou émetteurs céramiques plutôt que par lampes (aucune donnée UVB citée).",
+   "activityEnrichment": "Branches grimpantes, tubes d'écorce de liège, plantes vivantes ou artificielles à plusieurs hauteurs ; cachette humide surélevée.",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "humidityMin": null,
+   "humidityMax": null,
+   "minSpaceSize": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, il s’abrite dans un tronc creux, une cime ou une grotte.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Boiga_irregularis/",
+     "title": "Boiga irregularis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5959092,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "volière",
+   "minSpaceSize": "Très grande volière (très grand rapace). Zones rocheuses ou nid sur falaise simulée, perchoirs larges et robustes",
+   "lightNeeds": "Lumière naturelle. Cycles saisonniers importants pour la reproduction en captivité.",
+   "activityEnrichment": "Perchoirs variés, sites de nidification, espace libre vol si possible, enrichissement comportemental",
+   "hygieneNotes": "Nettoyage volière régulier. Proies données entières quand possible. Contrôles vétérinaires spécialisés réguliers.",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Forêts, déserts chauds, montagnes et bords de rivière d’Europe, d’Asie et d’Afrique du Nord. Il préfère les paysages rocheux, surtout pour nicher.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Bubo_bubo/",
+     "title": "Bubo bubo — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2476004,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "volière",
+   "minSpaceSize": "Très grande volière permettant le vol, idéalement plus spacieuse que le minimum",
+   "lightNeeds": "Lumière naturelle 12h/jour, sous-bois semi-ombragé imité",
+   "activityEnrichment": "Cavités arboricoles pour nidification, branches épaisses pour perchoirs, espace vol libre",
+   "hygieneNotes": "Bassin eau pour trempage, nettoyage régulier, substrat naturel débris",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Forêts tropicales d’Asie du Sud-Est, de 130 à 1 500 m d’altitude. Il lui faut de grands arbres âgés pour nicher et des arbres à fruits pour se nourrir.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/",
+     "title": "Buceros rhinoceros — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5217160,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "tempMin": 10,
+   "tempMax": 22,
+   "humidityMin": 50,
+   "humidityMax": 70,
+   "minSpaceSize": "Terrarium en verre ou en plastique d'au moins 90 cm de long pour un crapaud adulte.",
+   "lightNeeds": "Pas d'UVB indispensable (espèce nocturne), mais une ampoule UVB de faible puissance peut être bénéfique.",
+   "activityEnrichment": "Écorce, rondelles de liège, roches et plantes vivantes ou artificielles pour recréer un milieu naturel.",
+   "costEstimate": "faible"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "humidityMin": null,
+   "humidityMax": null,
+   "minSpaceSize": "Bois, broussailles et prairies à hautes herbes. Il se reproduit de préférence dans des eaux profondes.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.froglife.org/info-advice/amphibians-and-reptiles/common-toad/",
+     "title": "Common toad — Froglife"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104232708,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Terrarium horizontal avec abris (pierres). Habitat naturel : zones sèches et chaudes à végétation clairsemée, l'animal se cache sous les pierres durant la journée",
+   "lightNeeds": "Obscurité principalement, lumière naturelle indirecte acceptable",
+   "activityEnrichment": "Pierres et roches pour se cacher, substrat sec, abri sombre",
+   "hygieneNotes": "Eau peu profonde, nettoyage des abris, substrat sec, ventilation adéquate",
+   "costEstimate": "faible"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Garrigues et terrains rocailleux ouverts, à la végétation basse et clairsemée. Le jour, les scorpions se cachent souvent sous une pierre.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://cdnfiles1.biolovision.net/www.faune-paca.org/userfiles/Scorpions/CldedterminationsimplifiedesscorpionsV3.pdf",
+     "title": "Clé de détermination simplifiée des scorpions de PACA — LPO PACA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8953936,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "tempMin": 24,
+   "tempMax": 32,
+   "minSpaceSize": "Très grand bassin avec zone terrestre : l'adulte mesure 1,4 à 2,5 m (jusqu'à 40 kg ou plus)",
+   "lightNeeds": "Zone d'insolation chauffée à proximité de l'eau",
+   "activityEnrichment": "Zone nage profonde, roches basking émergeantes, cachettes subaquatiques, eau circulante",
+   "hygieneNotes": "Filtration excellente, changement eau 30% hebdomadaire minimum, décantage quotidien",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "minSpaceSize": "Rivières et zones humides d’Amérique centrale et du Sud, surtout là où l’eau coule lentement. L’eau peut être peu profonde : il lui suffit de pouvoir y plonger le corps.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/",
+     "title": "Caiman crocodilus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060854,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "cage",
+   "lightNeeds": "Cycles jour/nuit naturels ; activité surtout nocturne et par températures inférieures à 20 °C",
+   "activityEnrichment": "Enrichissement vertical, branches à grimper, cachettes, stimulation sensorielle",
+   "hygieneNotes": "Nettoyage régulier de l'enclos, accès quotidien à l'eau fraîche",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Bois, fourrés, plaines et collines rocheuses d’Afrique et d’Asie, surtout en lisière. Il aime les climats secs, mais s’installe rarement dans les déserts.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Caracal_caracal/",
+     "title": "Caracal caracal — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104101654,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Terrarium 80x40x60cm minimum",
+   "lightNeeds": "Cycles jour/nuit naturels, espèce nocturne/crépusculaire",
+   "activityEnrichment": "Litière de feuilles, troncs creux et cachettes multiples",
+   "hygieneNotes": "Substrat humide mais drainé, brumisations régulières, aération",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "L’île Ronde et le Coin de Mire, deux îlots au large de Maurice, jusqu’à 280 m d’altitude. Les jeunes et les mâles se tiennent surtout dans les arbres, les femelles au sol.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.edgeofexistence.org/wp-content/uploads/2017/06/Survival_Blueprint_Aurelie-Hector_Final.pdf",
+     "title": "Survival Blueprint, Casarea dussumieri — EDGE of Existence, ZSL"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2440954,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Cycle lumière naturel. L'animal s'adapte bien à divers milieux forestiers.",
+   "activityEnrichment": "Espace large pour le déplacement, broussailles et arbustes pour l'exploration, zones de repos ombragées",
+   "hygieneNotes": "Contrôle régulier des parasites externes (tiques), surveillance des sabots",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts d’Asie de l’Est au sous-bois dense. Il s’adapte aussi aux marais et aux prairies, et change d’altitude selon la saison.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Cervus_nippon/",
+     "title": "Cervus nippon — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5220266,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "tempMin": 18,
+   "tempMax": 32,
+   "humidityMin": 50,
+   "humidityMax": 80,
+   "lightNeeds": "Lumière solaire directe, UVB nécessaires, zone ombragée refuge",
+   "activityEnrichment": "Végétation naturelle à brouter, roches plates pour basking, point d'eau immersion, pentes variées",
+   "hygieneNotes": "Point d'eau changé quotidiennement, substrat humide maintenu (basking sec), nettoyage zone selles régulier",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "humidityMin": null,
+   "humidityMax": null,
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Îles Galápagos. Aux heures fraîches, elle reste sur les terres de lave sèches des plaines ; quand il fait chaud, elle monte vers les hauteurs volcaniques, plus vertes, pour manger et se baigner.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/",
+     "title": "Chelonoidis nigra — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104093507,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Terrarium 80x50x60cm pour individu adulte, substrat profond (écorce, sable)",
+   "lightNeeds": "Cycle naturel 12h/12h, refuge sombre nécessaire (milieux secs: garrigue, haies, terrains rocailleux)",
+   "activityEnrichment": "Caches multiples, substrat fouissable, zones fraîches et tièdes, hibernaculum optionnel",
+   "hygieneNotes": "Eau fraîche constante, nettoyage mensuel des zones souillées, change total substrat trimestriel",
+   "costEstimate": "faible"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Broussailles, bois clairs, haies sèches, terrains rocheux et vergers.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.uicnmed.org/web2007/cd_rep_amp/materials/reptile_summery/coronella_girondica.pdf",
+     "title": "Coronella girondica — UICN Méditerranée"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2482492,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "volière",
+   "lightNeeds": "Lumière naturelle, adaptée à la saison",
+   "activityEnrichment": "Jeux de résolution de problèmes (espèce très intelligente), manipulation d'objets, interactions sociales",
+   "hygieneNotes": "Nettoyage régulier, perchoirs variés, bains d'eau",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Paysages ouverts de l’hémisphère Nord : toundra, côtes, falaises, montagnes, plaines et déserts. Il dort sur une corniche ou dans un grand arbre.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+     "title": "Corvus corax — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 4263039,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Lumière tamisée, zones d'ombre (animal nocturne)",
+   "activityEnrichment": "Fouille sol, baignade régulière (bon nageur, peut rester immergé plusieurs minutes), broutage, exploration ; terrier avec sorties multiples dans la nature (environ 2 m sous la surface)",
+   "hygieneNotes": "Sol humide bien drainé, accès zone sèche, bain eau fraîche, nettoyage régulier enclos",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts tropicales d’Amérique, du Mexique à l’Argentine. Il creuse souvent son terrier près de l’eau.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Cuniculus_paca/",
+     "title": "Cuniculus paca — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2437577,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Lumière naturelle ou cycle jour/nuit régulier, éviter l'exposition directe prolongée au soleil",
+   "activityEnrichment": "Zones de creusement, cachettes (à l'état sauvage : troncs creux et terriers sous les racines), enrichissement olfactif, matériaux naturels variés",
+   "hygieneNotes": "Nettoyage régulier des zones souillées, litière absorbante naturelle",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts du nord de l’Amérique du Sud, et aussi fourrés, savanes ou cultures proches de l’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.nationalzoo.si.edu/node/6925",
+     "title": "Red-rumped agouti — Smithsonian National Zoo"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8909809,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "tempMin": 24,
+   "tempMax": 38,
+   "minSpaceSize": "Bassin extérieur en pleine terre ; enclos de 9 × 9 m avec une zone d'eau de 4,5 × 4,5 m pour un petit groupe d'adultes (profondeur d'eau de plus de 0,45 m) ; en intérieur, uniquement pour les jeunes (20 à 40 gallons).",
+   "lightNeeds": "Lumière naturelle idéale ; en intérieur, lampes à vapeur de mercure de 100-150 W (UVA et UVB) au-dessus d'une zone de bain de soleil sèche, allumées 12 à 14 h par jour.",
+   "activityEnrichment": "Rondins, bois flotté ou planches comme plateformes de bain de soleil ; végétation aquatique et terrestre indispensable ; zone de gravier ou de sable pour la ponte.",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "minSpaceSize": "Étangs, lacs et ruisseaux lents d’Europe, d’Afrique du Nord et d’Asie de l’Ouest. Elle pond à terre, dans un sol sableux, dégagé et surélevé.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/",
+     "title": "Emys orbicularis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060891,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "cage",
+   "lightNeeds": "Cycles jour/nuit naturels (espèce plutôt diurne)",
+   "activityEnrichment": "Point d'eau, cachettes, zones d'observation surélevées",
+   "hygieneNotes": "Accès constant à l'eau fraîche, nettoyage régulier du bassin ; espèce des zones humides (marais, berges à végétation dense)",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Hautes herbes, fourrés, marais et roselières proches de l’eau, de l’Égypte à l’Asie. Il fréquente aussi les cultures.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Felis_chaus/",
+     "title": "Felis chaus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 9198359,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Grand volume en hauteur avec nombreux supports (l'espèce effectue des bonds pouvant atteindre 5 m)",
+   "lightNeeds": "Espèce nocturne : cycle jour/nuit naturel, cachettes sombres",
+   "activityEnrichment": "Branches, cordes pour sauts, jeux nocturnes, terriers artificiels",
+   "hygieneNotes": "Nettoyage hebdomadaire, ventilation importante",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Savanes boisées d’Afrique, au sud du Sahara. Il est bien adapté aux régions sèches.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Galago_senegalensis/",
+     "title": "Galago senegalensis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5219362,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "tempMin": 15,
+   "tempMax": 28,
+   "humidityMin": 30,
+   "humidityMax": 70,
+   "lightNeeds": "Nuit/jour naturel ou cycle 12/12h, zones d'ombre appropriées",
+   "activityEnrichment": "Arbres, branches pour grimper, cachettes multiples, enrichissement nocturne",
+   "hygieneNotes": "Nettoyage hebdomadaire des zones de repos, substrat sec",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "humidityMin": null,
+   "humidityMax": null,
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts d’Afrique et d’Europe, où elle grimpe avec agilité. Elle préfère les régions plus sèches que les autres genettes.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Genetta_genetta/",
+     "title": "Genetta genetta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2434255,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Milieu d'origine : zones marécageuses près des cours d'eau, rivières et lacs, avec végétation dense ; évite les déserts",
+   "lightNeeds": "Espèce diurne",
+   "activityEnrichment": "Accès à l'eau, végétation dense, abris naturels",
+   "hygieneNotes": "Accès à l'eau propre, zones de repos sèches, nettoyage régulier",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Régions d’arbres proches de l’eau, en Afrique et dans le sud de l’Europe. Elle s’abrite dans un terrier, un tronc creux ou une fente de rocher.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Herpestes_ichneumon/",
+     "title": "Herpestes ichneumon — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5219888,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "tempMin": 15,
+   "tempMax": 25,
+   "lightNeeds": "Nuit/jour naturel, riche en végétation naturelle",
+   "activityEnrichment": "Bois à ronger, sol à creuser, roches, débris naturels, végétation dense",
+   "hygieneNotes": "Nettoyage mensuel des zones principales, litière naturelle (feuilles, paille)",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts, terrains rocheux, montagnes, cultures et déserts de sable, en Afrique et en Italie. Il s’abrite dans une grotte ou dans un terrier, souvent vaste et utilisé des années.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Hystrix_cristata/",
+     "title": "Hystrix cristata — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104087619,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "tempMin": 24,
+   "tempMax": 32,
+   "minSpaceSize": "Terrarium vertical très grand 150x150x180cm minimum ou serre",
+   "lightNeeds": "UVB 10-12h quotidien indispensable, lampe chauffante point chaud 28-30°C",
+   "activityEnrichment": "Branches robustes pour escalade, plantes vivantes non toxiques, cachettes arboricoles",
+   "hygieneNotes": "Brumisation régulière, aération, nettoyage végétation décomposée",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "minSpaceSize": "Petites Antilles : mangroves, broussailles sèches et forêts humides. Il change de milieu selon la saison et préfère les endroits où les arbres ne forment pas un couvert complet.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/",
+     "title": "Iguana delicatissima — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436412,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Lumière naturelle régulière. Les lémuriens catta font des bains de soleil tôt le matin quand la température est inférieure à 13 °C et se regroupent pour se réchauffer.",
+   "activityEnrichment": "Fourragement, enrichissement vertical, arbres et structures pour grimper et se reposer en groupe.",
+   "hygieneNotes": "Nettoyage régulier des zones de repos. Vérifier régulièrement la présence de parasites. Eau fraîche quotidienne.",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts du sud et du sud-ouest de Madagascar, surtout celles où les arbres se touchent. Il vit aussi dans les broussailles, plus sèches.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Lemur_catta/",
+     "title": "Lemur catta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060941,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "cage",
+   "lightNeeds": "Cycles jour/nuit naturels ; espèce nocturne",
+   "activityEnrichment": "Agilité verticale, branches, cachettes multiples ; milieu naturel : pampas, savanes, bois ouverts et fourrés avec couvert",
+   "hygieneNotes": "Eau fraîche quotidienne, nettoyage régulier des zones de repos",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Prairies, broussailles, savanes, zones humides et forêts sèches d’Amérique du Sud, toujours avec assez de végétation pour chasser à couvert.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/",
+     "title": "Leopardus geoffroyi — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2434982,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Cycles jour/nuit naturels ou simulés. Zones d'ombre importantes pour le repos diurne (espèce surtout nocturne)",
+   "activityEnrichment": "Aménagements verticaux pour grimper, cachettes multiples, stimulation nocturne. Jeux de chasse (balles, jouets mobiles). Enrichissement sensoriel régulier",
+   "hygieneNotes": "Nettoyage quotidien des zones de repos. Substrat absorbant. Bonne aération",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts tropicales, savanes, mangroves et fourrés épineux d’Amérique, en général sous 1 200 m d’altitude. Il lui faut une végétation dense.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/",
+     "title": "Leopardus pardalis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2435172,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Cycles naturels jour/nuit. Lumière naturelle ou simulée. Lumière douce crépusculaire pour une activité optimale",
+   "activityEnrichment": "Espaces ouverts pour courir et sauter (le serval saute sur plus d'un mètre de hauteur et quatre mètres de longueur). Herbes hautes pour mimer le comportement de chasse. Enrichissement olfactif régulier. Jeux de prédation avec jouets mobiles",
+   "hygieneNotes": "Nettoyage régulier de l'enclos. Zones herbeuses maintenues. Eau fraîche renouvelée quotidiennement. Bonne aération",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Roselières et prairies d’Afrique. Il fréquente aussi les fourrés, les bambous, les marais et les ruisseaux.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+     "title": "Leptailurus serval — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2433753,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Milieu aquatique naturel de grande taille (rivière, lac, étang) avec accès à la terre pour les gîtes diurnes",
+   "lightNeeds": "Cycles naturels jour/nuit, mœurs essentiellement nocturnes",
+   "activityEnrichment": "Zones de repos couvertes par une végétation dense, accès à l'eau pour nager et chasser",
+   "hygieneNotes": "Eau propre et bien renouvelée, zones de repos sèches et tranquilles, nettoyage régulier des zones de défécation",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Rivières, lacs, ruisseaux, marais, rizières et côtes d’Europe, d’Asie et d’Afrique du Nord. Elle cherche sa nourriture dans l’eau et fait son gîte à terre, dans une berge, des racines ou des rochers.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Lutra_lutra/",
+     "title": "Lutra lutra — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2441385,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "tempMin": 26,
+   "tempMax": 35,
+   "humidityMin": 70,
+   "humidityMax": 90,
+   "minSpaceSize": "Environ 20 m² dont deux tiers de surface en eau (profondeur max. d'environ 80 cm) pour un adulte",
+   "lightNeeds": "UVB modéré (UVI max. 2,7 en zone d'exposition) ; zones sombres et abritées essentielles",
+   "activityEnrichment": "Zones de refuge terrestres et aquatiques, cachettes ; décor naturel",
+   "hygieneNotes": "Filtration robuste de l'eau (eau entre 26 et 30°C) ; changements d'eau réguliers ; hygiène de l'enclos impérative",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "humidityMin": null,
+   "humidityMax": null,
+   "minSpaceSize": "Petites rivières, marais, mares et mangroves d’Afrique de l’Ouest et du Centre. Il évite les cours d’eau très larges et préfère la forêt, où les cachettes sont nombreuses.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://badoca.com/en/?p=93175",
+     "title": "Dwarf crocodile — Badoca Safari Park"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2441108,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Animal adapté à l'alternance extrême des saisons arctiques et aux variations de lumière",
+   "activityEnrichment": "Grands espaces pour le déplacement, terrain vallonné, végétation basse, accès à l'eau",
+   "hygieneNotes": "Inspection régulière du pelage (sous-poil qiviut épais) et des sabots. Espèce sensible à la chaleur : prévoir ombre et eau.",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Toundra arctique, au nord de la limite des arbres. L’été est court et vert, l’hiver long, très froid et venteux.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Ovibos_moschatus/",
+     "title": "Ovibos moschatus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2469188,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Terrarium vertical 60L+ avec pierres et cachettes multiples",
+   "lightNeeds": "Exposition solaire, préfère zones ensoleillées et abritées. UVB modéré à fort",
+   "activityEnrichment": "Murs de pierre, crevasses rocheuses, bois pour grimper, zones d'escalade verticales",
+   "hygieneNotes": "Substrat minéral (gravier, sable), accès à eau de boisson, nettoyage régulier",
+   "costEstimate": "faible"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Rochers, éboulis, broussailles, bois, vergers et vignes. Il vit aussi sur les murs de pierre et les bâtiments.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.uicnmed.org/web2007/cd_rep_amp/materials/reptile_summery/podarcis_muralis.pdf",
+     "title": "Podarcis muralis — UICN Méditerranée"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2433573,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Animal nocturne : repos diurne important, cycle jour/nuit naturel",
+   "activityEnrichment": "Arbres, lianes et branches épaisses pour grimper et se suspendre (espèce arboricole), nids surélevés, aliments cachés",
+   "hygieneNotes": "Nettoyage régulier de l'enclos, eau fraîche disponible en permanence",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts tropicales d’Amérique, du Mexique au Brésil, sèches ou humides.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Potos_flavus/",
+     "title": "Potos flavus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104061079,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Cycles jour/nuit naturels, zones végétalisées denses et ombragées (milieu de zones humides)",
+   "activityEnrichment": "Eau pour nager et chasser, roches pour observer, cachettes végétales",
+   "hygieneNotes": "Eau filtrée et renouvelée régulièrement, hygiène stricte du bassin",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Marais et marécages d’Asie du Sud et du Sud-Est. On le trouve aussi en forêt près des rivières, dans les roselières et les criques à marée.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Prionailurus_viverrinus/",
+     "title": "Prionailurus viverrinus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436469,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Lumière naturelle ou simulée avec un cycle jour/nuit régulier. Éviter l'exposition directe intensive au soleil.",
+   "activityEnrichment": "Branches épaisses pour sauter et grimper (espèce arboricole). Feuillage pour la nidification. Insectes vivants cachés (fourragement). Nid pour le repos.",
+   "hygieneNotes": "Nettoyage régulier des nids et du sol. Eau fraîche quotidienne.",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts tropicales, bois clairs et jeunes forêts du nord-ouest de la Colombie. Il supporte mal tout changement de son milieu.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Saguinus_oedipus/",
+     "title": "Saguinus oedipus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2434126,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Milieu d'origine : régions arides ouvertes, herbes courtes et arbustes, sol rocailleux souvent calcaire",
+   "lightNeeds": "Espèce diurne, cycles naturels jour/nuit",
+   "activityEnrichment": "Zones de terrier et d'abri, rochers et substrat à creuser, stimulation sociale en groupe",
+   "hygieneNotes": "Zones de défécation nettoyées régulièrement, eau propre accessible",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Suricata_suricatta/",
+     "title": "Suricata suricatta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436484,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "enclos",
+   "lightNeeds": "Espèce nocturne : lumière tamisée la journée, zones d'ombre et abris obscurs pour le repos diurne.",
+   "activityEnrichment": "Branches verticales fines pour les sauts (espèce arboricole). Insectes dispersés pour la chasse active. Zones de repos en hauteur.",
+   "hygieneNotes": "Eau fraîche. Nettoyage doux pour limiter le stress (espèce très sensible).",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "minSpaceSize": "Forêts tropicales des Philippines, parmi les hautes herbes, les buissons, les bambous et les petits arbres. Il se déplace en sautant de branche en branche.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/",
+     "title": "Tarsius syrichta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2424499,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "aquarium",
+   "tempMin": 8,
+   "tempMax": 17.5
+  },
+  "set": {
+   "habitatType": "libre",
+   "tempMin": null,
+   "tempMax": null,
+   "minSpaceSize": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/",
+     "title": "Telmatobius culeus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2470854,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Espèce de très grande taille, impossible en captivité standard",
+   "lightNeeds": "Exposition solaire naturelle (créature diurne)",
+   "activityEnrichment": "Chasse active, creusage de terriers (1 à 3 m de large), escalade chez les juvéniles",
+   "hygieneNotes": "Eau pour abreuvement et immersion",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent dans les arbres jusqu’à huit mois.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://animaldiversity.org/accounts/Varanus_komodoensis/",
+     "title": "Varanus komodoensis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2437577,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Fruits variés (pomme, poire, papaye, mangue, banane)",
+     "notes": "Base du régime : à l'état sauvage, fruits tombés au sol, feuilles et racines",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Légumes frais (carotte, patate douce, courge, légumes feuillus)",
+     "notes": "Riches en vitamines et minéraux. Au National Zoo : fruits, légumes, noix, verdures et granulés pour rongeurs",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Noix et graines (noix du Brésil, noisettes, graines de courge)",
+     "notes": "L'agouti sait ouvrir les noix du Brésil et les enterre pour les consommer plus tard",
+     "frequency": "2-3 fois par semaine"
+    },
+    {
+     "name": "Granulés de rongeur",
+     "notes": "Complément nutritionnel équilibré",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments trop sucrés ou transformés",
+     "reason": "Risque de surcharge glucidique et de troubles digestifs"
+    },
+    {
+     "name": "Aliments contenant du cacao ou de la caféine",
+     "reason": "Toxicité potentielle pour les rongeurs"
+    },
+    {
+     "name": "Fruits exotiques non identifiés",
+     "reason": "Risque de toxicité, préférer les fruits connus"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime riche en fibres et pauvre en aliments gras ou sucrés. Les agoutis préfèrent les morceaux d'aliments de grande taille (étude sur D. leporina). Eau fraîche en permanence."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Noix du Brésil et autres graines",
+     "frequency": ""
+    },
+    {
+     "name": "Fruits, racines et feuilles",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.nationalzoo.si.edu/node/6925",
+     "title": "Red-rumped agouti — Smithsonian National Zoo"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104069250,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Herbes et graminées basses",
+     "notes": "Fourrage principal, pâturage extensif",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Légumes verts, luzerne, trèfle",
+     "notes": "Complément riche en protéines",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Grains trop concentrés",
+     "reason": "Risque de surcharge ruminale"
+    },
+    {
+     "name": "Plantes toxiques (ifs, rhododendrons)",
+     "reason": "Empoisonnement"
+    },
+    {
+     "name": "Aliments moisissables",
+     "reason": "Infection digestive"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Pâturage continu ou fourrage de qualité, accès eau fraîche constant, minéraux (calcium, phosphore équilibré)"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Herbe rase",
+     "frequency": ""
+    },
+    {
+     "name": "Céréales cultivées",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/",
+     "title": "Antilope cervicapra — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2434615,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Figues fraîches ou séchées (Ficus spp.)",
+     "notes": "Ressource alimentaire essentielle à l'état sauvage (les figuiers étrangleurs, Ficus, sont très consommés). Le régime est composé d'environ 80 % de végétaux",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Fruits variés (papaye, banane)",
+     "notes": "Complément aux figues, source de vitamines",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Viande maigre cuite (poulet, bœuf)",
+     "notes": "Complément protéiné, sans sel ni épices",
+     "frequency": "hebdomadaire"
+    },
+    {
+     "name": "Insectes et petits animaux",
+     "notes": "Enrichissement naturel du régime (petits mammifères, oiseaux, poissons, insectes et œufs sont consommés à l'état sauvage)",
+     "frequency": "occasionnelle"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments trop gras ou salés",
+     "reason": "Perturbent la digestion adaptée à un régime à forte tendance frugivore"
+    },
+    {
+     "name": "Produits laitiers",
+     "reason": "Source d'inconfort digestif chez de nombreux carnivores adultes"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime à forte tendance frugivore (environ 80 % de végétaux) complété par des protéines animales. Accès à de l'eau fraîche quotidienne."
+  },
+  "set": {
+   "dietType": "frugivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits, dont les figues",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, oiseaux, poissons et rongeurs",
+     "frequency": ""
+    },
+    {
+     "name": "Charognes, œufs, pousses et feuilles",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Arctictis_binturong/",
+     "title": "Arctictis binturong — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104101654,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Petits lézards (geckos, scinques)",
+     "notes": "Proies principales en nature; en captivité, souris parfumées à la cuisse de poulet",
+     "frequency": "hebdomadaire"
+    },
+    {
+     "name": "Souris parfumées à la cuisse de poulet",
+     "notes": "Utilisées en captivité pour imiter la proie naturelle",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies trop grandes",
+     "reason": "Risque de régurgitation et d'étouffement"
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Proies mimant la prédation naturelle (lézards ou souris parfumées)"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Autres reptiles, surtout des lézards",
+     "frequency": ""
+    },
+    {
+     "name": "Petits oiseaux et poussins d’oiseaux de mer",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.edgeofexistence.org/wp-content/uploads/2017/06/Survival_Blueprint_Aurelie-Hector_Final.pdf",
+     "title": "Survival Blueprint, Casarea dussumieri — EDGE of Existence, ZSL"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2457884,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Rongeurs (souris ou rats) décongelés",
+     "notes": "Taille adaptée au serpent ; à l'état sauvage : oiseaux, lézards, chauves-souris, souris et petits rongeurs",
+     "frequency": "hebdomadaire"
+    },
+    {
+     "name": "Poussins ou œufs",
+     "notes": "Régime très varié : reptiles, œufs et oiseaux figurent parmi les proies principales",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Risque de blessures et de stress pour le serpent"
+    },
+    {
+     "name": "Proies de taille excessive",
+     "reason": "Risque de régurgitation"
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Prédateur généraliste s'adaptant à une grande variété de proies (reptiles, œufs, oiseaux, mammifères)."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Oiseaux",
+     "frequency": ""
+    },
+    {
+     "name": "Petits mammifères",
+     "frequency": ""
+    },
+    {
+     "name": "Amphibiens et autres reptiles",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Boiga_irregularis/",
+     "title": "Boiga irregularis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2476004,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Fruits variés (figues, papaye, mangue, baies)",
+     "notes": "Base de l'alimentation, préférence pour fruits tropicaux mûrs",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Insectes et petites proies animales (reptiles, rongeurs, petits oiseaux)",
+     "notes": "Apport protéique, complémente un régime dominé par les fruits",
+     "frequency": "3-4 fois/semaine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Fruits avocats, chocolat",
+     "reason": "Toxiques pour les oiseaux"
+    },
+    {
+     "name": "Aliments salés ou transformés",
+     "reason": "Déséquilibres nutritionnels et troubles digestifs"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime dominé par les fruits frais variés, avec complément de protéine animale. Eau fraîche en continu."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Figues, son premier aliment",
+     "frequency": ""
+    },
+    {
+     "name": "Autres fruits de la forêt",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, araignées et autres invertébrés",
+     "frequency": ""
+    },
+    {
+     "name": "Poissons, petits mammifères et petits reptiles",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/",
+     "title": "Buceros rhinoceros — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060854,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Régime complet du commerce pour félins exotiques (surgelé ou en conserve)",
+     "notes": "Les félins exotiques le préfèrent surgelé ou en conserve plutôt que sec ; régime utilisé par la plupart des zoos américains.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Souris, rats et poussins",
+     "notes": "Fréquemment inclus dans le régime des petits félins.",
+     "frequency": "régulière"
+    },
+    {
+     "name": "Os avec un peu de viande",
+     "notes": "À donner à tout félin nourri avec un régime mou.",
+     "frequency": "2 fois par semaine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Viande de porc fraîche ou décongelée, crue",
+     "reason": "Peut contenir le virus responsable de la pseudorage (maladie d'Aujeszky)."
+    },
+    {
+     "name": "Viande contaminée ou additionnée de médicaments, drogues ou bactéries",
+     "reason": "Ne doit pas être donnée ; la viande doit avoir la qualité d'une viande de consommation humaine."
+    },
+    {
+     "name": "Régime exclusivement mou (type hachis)",
+     "reason": "Dépôts de tartre excessifs et maladie parodontale si aucun élément dur n'est proposé."
+    }
+   ],
+   "specificNeeds": "Compléter la viande avec au minimum calcium, vitamine A, iode, taurine et vitamines B. Dans la nature : oiseaux, rongeurs et autres petits mammifères."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Damans, lièvres et rongeurs",
+     "frequency": ""
+    },
+    {
+     "name": "Antilopes et petits singes",
+     "frequency": ""
+    },
+    {
+     "name": "Oiseaux, comme les tourterelles et les perdrix",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Caracal_caracal/",
+     "title": "Caracal caracal — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8953936,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Poissons, crevettes, grillons et petits rongeurs de taille adaptée (jeunes)",
+     "frequency": "nouveau-nés : chaque jour ou un jour sur deux ; juvéniles : tous les 2-3 jours"
+    },
+    {
+     "name": "Proies entières plus grosses : poissons, rats, poussins, petits lapins (adultes)",
+     "notes": "Les proies entières apportent calcium (os) et vitamines (organes).",
+     "frequency": "adultes : une à deux fois par semaine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Suralimentation",
+     "reason": "Un caïman obèse développe une stéatose hépatique et d'autres troubles métaboliques."
+    },
+    {
+     "name": "Alimentation uniquement à base de poissons (thiaminase)",
+     "reason": "Varier les espèces de poissons et inclure des proies non piscicoles."
+    }
+   ],
+   "specificNeeds": "Saupoudrer les proies de calcium, surtout pour les juvéniles nourris de poisson ; multivitamines toutes les une à deux semaines."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Insectes, escargots, crevettes et crabes",
+     "frequency": ""
+    },
+    {
+     "name": "Poissons",
+     "frequency": ""
+    },
+    {
+     "name": "Reptiles, oiseaux et mammifères",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/",
+     "title": "Caiman crocodilus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060941,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Régime complet du commerce pour félins exotiques (surgelé ou en conserve)",
+     "notes": "Les félins exotiques le préfèrent surgelé ou en conserve plutôt que sec ; régime utilisé par la plupart des zoos américains.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Souris, rats et poussins",
+     "notes": "Fréquemment inclus dans le régime des petits félins.",
+     "frequency": "régulière"
+    },
+    {
+     "name": "Os avec un peu de viande",
+     "notes": "À donner à tout félin nourri avec un régime mou.",
+     "frequency": "2 fois par semaine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Viande de porc fraîche ou décongelée, crue",
+     "reason": "Peut contenir le virus responsable de la pseudorage (maladie d'Aujeszky)."
+    },
+    {
+     "name": "Viande contaminée ou additionnée de médicaments, drogues ou bactéries",
+     "reason": "Ne doit pas être donnée ; la viande doit avoir la qualité d'une viande de consommation humaine."
+    },
+    {
+     "name": "Régime exclusivement mou (type hachis)",
+     "reason": "Dépôts de tartre excessifs et maladie parodontale si aucun élément dur n'est proposé."
+    }
+   ],
+   "specificNeeds": "Compléter la viande avec au minimum calcium, vitamine A, iode, taurine et vitamines B. Dans la nature : rongeurs, lièvres, autres petits mammifères, oiseaux, serpents, petits lézards, insectes, occasionnellement grenouilles et poissons."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Petits mammifères, surtout des rongeurs",
+     "frequency": ""
+    },
+    {
+     "name": "Oiseaux",
+     "frequency": ""
+    },
+    {
+     "name": "Serpents, insectes, amphibiens et poissons",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/",
+     "title": "Leopardus geoffroyi — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104061079,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Poisson frais ou congelé",
+     "notes": "Environ 60 à 75 % du régime naturel selon la région",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Petits rongeurs, oiseaux, crabes, insectes",
+     "notes": "Complément carnivore diversifié",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Poisson cru sauvage",
+     "reason": "Risque de thiaminase et parasites"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Accès à l'eau pour la chasse, proies aquatiques encouragées, régime riche en protéines"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Poissons, ses proies principales",
+     "frequency": ""
+    },
+    {
+     "name": "Oiseaux, insectes et rongeurs",
+     "frequency": ""
+    },
+    {
+     "name": "Serpents, lézards et mollusques",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Prionailurus_viverrinus/",
+     "title": "Prionailurus viverrinus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060891,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Régime complet du commerce pour félins exotiques (surgelé ou en conserve)",
+     "notes": "Les félins exotiques le préfèrent surgelé ou en conserve plutôt que sec ; régime utilisé par la plupart des zoos américains.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Souris, rats et poussins",
+     "notes": "Fréquemment inclus dans le régime des petits félins.",
+     "frequency": "régulière"
+    },
+    {
+     "name": "Os avec un peu de viande",
+     "notes": "À donner à tout félin nourri avec un régime mou.",
+     "frequency": "2 fois par semaine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Viande de porc fraîche ou décongelée, crue",
+     "reason": "Peut contenir le virus responsable de la pseudorage (maladie d'Aujeszky)."
+    },
+    {
+     "name": "Viande contaminée ou additionnée de médicaments, drogues ou bactéries",
+     "reason": "Ne doit pas être donnée ; la viande doit avoir la qualité d'une viande de consommation humaine."
+    },
+    {
+     "name": "Régime exclusivement mou (type hachis)",
+     "reason": "Dépôts de tartre excessifs et maladie parodontale si aucun élément dur n'est proposé."
+    }
+   ],
+   "specificNeeds": "Compléter la viande avec au minimum calcium, vitamine A, iode, taurine et vitamines B. Dans la nature : essentiellement des rongeurs ; mange aussi des fruits, surtout en hiver."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Rongeurs, ses proies principales",
+     "frequency": ""
+    },
+    {
+     "name": "Lézards, serpents, grenouilles et poissons",
+     "frequency": ""
+    },
+    {
+     "name": "Oiseaux, lièvres et insectes",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Felis_chaus/",
+     "title": "Felis chaus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060633,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Aliment sec de qualité pour chien ou granulés pour omnivores, complétés de légumes",
+     "notes": "Aide à limiter l'obésité fréquente avec les régimes surgelés ou en conserve (consigne pour les procyonidés en zoo).",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Régime à base de viande adéquat",
+     "notes": "Alternative pour les procyonidés ; compléter en vitamines et minéraux.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Fruits, invertébrés, petits animaux et oeufs d'oiseaux (régime naturel)",
+     "notes": "Régime de l'espèce dans la nature.",
+     "frequency": "variable"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Régimes surgelés ou en conserve comme base",
+     "reason": "Sont à l'origine de problèmes d'obésité fréquents chez les procyonidés."
+    },
+    {
+     "name": "Viande de porc fraîche ou décongelée, crue",
+     "reason": "Peut contenir le virus responsable de la pseudorage (maladie d'Aujeszky)."
+    },
+    {
+     "name": "Viande contaminée ou additionnée de médicaments, drogues ou bactéries",
+     "reason": "Ne doit pas être donnée."
+    }
+   ],
+   "specificNeeds": "Compléter un régime à base de viande avec au minimum calcium, vitamine A, iode, taurine et vitamines B."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Fruits",
+     "frequency": ""
+    },
+    {
+     "name": "Larves de coléoptères, araignées, fourmis et autres invertébrés",
+     "frequency": ""
+    },
+    {
+     "name": "Œufs, lézards, petits mammifères et charognes",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Nasua_nasua/",
+     "title": "Nasua nasua — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2482492,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Viande (restes de viande maigre, poulet)",
+     "notes": "Cuite, sans épices ni sel",
+     "frequency": "régulière"
+    },
+    {
+     "name": "Insectes (crickets, sauterelles)",
+     "notes": "Insectes d'élevage recommandés",
+     "frequency": "régulière"
+    },
+    {
+     "name": "Graines et fruits (baies, céréales)",
+     "notes": "Complément nutritif",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments salés ou épicés",
+     "reason": "Dangereux pour l'équilibre métabolique"
+    },
+    {
+     "name": "Chocolat",
+     "reason": "Toxique"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime omnivore très opportuniste (charognes, insectes, graines, baies, petits animaux). Supplémentation en calcium à voir avec un vétérinaire."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Charognes",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, petits mammifères, oiseaux, amphibiens et reptiles",
+     "frequency": ""
+    },
+    {
+     "name": "Céréales, glands, fruits et bourgeons",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+     "title": "Corvus corax — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5217160,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Insectes variés (grillons, criquets, vers de farine)",
+     "notes": "Proies adaptées à la taille ; chasseur nocturne vorace (cloportes, limaces, coléoptères, chenilles, mouches, fourmis, araignées)",
+     "frequency": "plusieurs fois par semaine"
+    },
+    {
+     "name": "Vers de terre, petits arthropodes",
+     "notes": "Enrichissement nutritionnel",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies trop grosses",
+     "reason": "Risque d'étouffement"
+    }
+   ],
+   "mealFrequency": "every_2_days",
+   "specificNeeds": "Régime riche en protéines, avec suppléments en calcium et vitamine D3"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Fourmis, coléoptères et araignées",
+     "frequency": ""
+    },
+    {
+     "name": "Limaces et escargots",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.arc-trust.org/common-toad",
+     "title": "Common toad — Amphibian and Reptile Conservation"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2441385,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Poissons (frais ou congelés-décongelés)",
+     "notes": "Poissons entiers, taille adaptée à l'animal",
+     "frequency": "hebdomadaire"
+    },
+    {
+     "name": "Crustacés et autres invertébrés (écrevisses, crevettes, crabes)",
+     "notes": "Proies entières ; à l'état sauvage : poissons, crabes, crevettes, grenouilles, gastéropodes",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments de la table humaine",
+     "reason": "Mal équilibrés nutritionnellement"
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Régime carnivore généraliste ; en élevage zoologique les proies sont données entières (poisson, écrevisses, rongeurs, volaille), environ une fois par semaine, à réduire légèrement en saison fraîche. Accès constant à une eau propre."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Poissons",
+     "frequency": ""
+    },
+    {
+     "name": "Crabes et crevettes",
+     "frequency": ""
+    },
+    {
+     "name": "Amphibiens, reptiles, petits mammifères et oiseaux",
+     "frequency": ""
+    },
+    {
+     "name": "Escargots, vers et insectes",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet",
+     "title": "Dwarf crocodile, diet and feeding — San Diego Zoo Wildlife Alliance"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 9198359,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Insectes (coléoptères, grillons)",
+     "notes": "Aliments naturels préférés",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Gomme d'arbre (acacia) ou substitut végétal",
+     "notes": "Les gommes d'arbres font partie du régime naturel",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Fruits tropicaux non identifiés",
+     "reason": "Peuvent contenir des toxines ou substances nuisibles"
+    },
+    {
+     "name": "Aliments traités chimiquement",
+     "reason": "Risque toxicologique en captivité"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime omnivore riche en insectes (dont coléoptères), complété de gommes d'arbres, jeunes pousses, fleurs et fruits ; variété alimentaire importante"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Sauterelles et autres insectes",
+     "frequency": ""
+    },
+    {
+     "name": "Gomme d’acacia, seule nourriture en période de sécheresse",
+     "frequency": ""
+    },
+    {
+     "name": "Petits oiseaux, œufs, fruits, graines et fleurs",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Galago_senegalensis/",
+     "title": "Galago senegalensis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5219362,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Proies entières (souris, rats, poussins d'un jour, cailles)",
+     "notes": "Base de l'alimentation ; fournissent os, organes et poils/plumes.",
+     "frequency": "2 à 4 fois par semaine"
+    },
+    {
+     "name": "Viande crue (poulet, dinde, lapin, parfois bœuf)",
+     "notes": "Ne doit pas constituer l'alimentation exclusive ; la viande musculaire seule manque de nutriments essentiels.",
+     "frequency": "en complément"
+    },
+    {
+     "name": "Insectes (grillons, vers de farine, superworms, blattes dubia, criquets migrateurs)",
+     "notes": "Variété et enrichissement ; saupoudrer de calcium et de vitamines.",
+     "frequency": "2 à 3 fois par semaine"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Chocolat, raisins et raisins secs, oignons et ail, avocat",
+     "reason": "Toxiques ou potentiellement toxiques pour les carnivores."
+    },
+    {
+     "name": "Aliments humains transformés, additifs artificiels et produits laitiers",
+     "reason": "À éviter absolument ; la plupart des carnivores ne digèrent pas bien les produits laitiers."
+    },
+    {
+     "name": "Os cuits",
+     "reason": "Ils se brisent en éclats dangereux."
+    },
+    {
+     "name": "Nourriture pour chien",
+     "reason": "Les formulations ne couvrent pas les besoins d'un carnivore."
+    }
+   ],
+   "specificNeeds": "Aucun aliment commercial complet pour genettes n'existe ; saupoudrer les insectes de calcium et de vitamines."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Rats et souris",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, petits reptiles et oiseaux",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Genetta_genetta/",
+     "title": "Genetta genetta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5959092,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Souris et rats adultes",
+     "notes": "Meilleurs aliments pour les rapaces : profil nutritionnel plus complet.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Poussins d'un jour",
+     "notes": "Ne pas retirer le jaune d'oeuf, riche en vitamines et minéraux.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Cailles et pigeons (proies entières)",
+     "notes": "Proies couramment données aux rapaces selon l'espèce ; utiliser des proies d'élevage.",
+     "frequency": "selon la taille"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Animaux capturés dans la nature (rats, pigeons, lapins)",
+     "reason": "Peuvent porter des maladies, des toxines et des poisons."
+    },
+    {
+     "name": "Proies avec de gros os",
+     "reason": "Risque d'obstruction du gésier, qui empêche la régurgitation des parties indigestes (pelote)."
+    },
+    {
+     "name": "Poussins dont le jaune d'oeuf a été retiré",
+     "reason": "Perte des vitamines A et E, déséquilibre du rapport calcium/phosphore et appauvrissement en protéines et en énergie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Ajouter une petite quantité de complément vitaminique et minéral équilibré, surtout en période de stress ; décongeler les proies lentement au réfrigérateur, pas dans l'eau chaude."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Petits rongeurs, ses proies les plus fréquentes",
+     "frequency": ""
+    },
+    {
+     "name": "Oiseaux, comme les corneilles et les canards",
+     "frequency": ""
+    },
+    {
+     "name": "Coléoptères, renards et faons, à l’occasion",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Bubo_bubo/",
+     "title": "Bubo bubo — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104087619,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Feuillage frais (ronce, mûrier, hibiscus)",
+     "notes": "Plus de 100 espèces de plantes consommées en nature (feuilles, fleurs, graines, fruits, jeunes pousses)",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Fruits mûrs saisonniers",
+     "notes": "Complément énergétique (davantage de fruits en saison humide en nature)",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Laitue iceberg, pâtes blanches",
+     "reason": "Carence nutritionnelle, peu de fibres"
+    },
+    {
+     "name": "Fruits pesticides, végétaux toxiques",
+     "reason": "Empoisonnement potentiel"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Grande variété végétale cruciale, supplément calcium D3 recommandé, eau fraîche pulvérisée quotidienne"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Feuilles, surtout à la saison sèche",
+     "frequency": ""
+    },
+    {
+     "name": "Fruits, comme ceux de l’acérola et du mancenillier",
+     "frequency": ""
+    },
+    {
+     "name": "Graines",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/",
+     "title": "Iguana delicatissima — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2433573,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits mûrs (figues, mangues, papayes, goyaves, fruits de la passion)",
+     "notes": "Environ 90 % du régime naturel est constitué de fruits mûrs ; les figues sont la composante principale",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Insectes, fleurs et nectar, œufs d'oiseaux",
+     "notes": "Complément représentant environ 10 % du régime naturel",
+     "frequency": "occasionnelle"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Cacao et chocolat",
+     "reason": "Théobromine toxique pour de nombreux mammifères"
+    },
+    {
+     "name": "Aliments traités ou trop salés",
+     "reason": "Régime frugivore, risque de déséquilibre"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Frugivore opportuniste. Les régimes en captivité sont mal connus : surveiller obésité, diabète, pancréatite et maladies dentaires ; faire valider la ration par un vétérinaire NAC."
+  },
+  "set": {
+   "dietType": "frugivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits mûrs, dont beaucoup de figues",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Potos_flavus/",
+     "title": "Potos flavus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436412,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits et légumes frais variés (pomme, patate douce, banane)",
+     "notes": "À l'état sauvage : fruits, feuilles et fleurs (gousses de tamarinier / kily très appréciées). Varier l'apport et rester modéré sur les fruits sucrés.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Biscuits commerciaux pour primates et feuillage (browse)",
+     "notes": "En captivité : biscuits de qualité zoo, produits frais et feuillage frais pour le fourragement naturel.",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments très riches en fer",
+     "reason": "Les lémuriens captifs sont sujets à une surcharge en fer"
+    },
+    {
+     "name": "Fruits sucrés et transformés en excès",
+     "reason": "Une étude (JZAR) montre qu'un régime sans fruits réduit l'agressivité et les comportements autodirigés chez des lémuriens captifs, dont Lemur catta"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime proche de l'état sauvage : feuillage et fibres, fruits en quantité raisonnable. Enrichir l'enclos avec des aliments à chercher. Eau fraîche en permanence."
+  },
+  "set": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits, surtout ceux du tamarinier",
+     "frequency": ""
+    },
+    {
+     "name": "Feuilles, tiges, fleurs et sève",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, araignées, caméléons et petits oiseaux",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Lemur_catta/",
+     "title": "Lemur catta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2434982,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Petits rongeurs (souris, rats)",
+     "notes": "Proies de prédilection de l'ocelot à l'état sauvage",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Petits oiseaux (moineaux, tourterelles)",
+     "notes": "Complément protéiné. Proies naturelles en milieu sauvage",
+     "frequency": "2-3 fois/semaine"
+    },
+    {
+     "name": "Viande maigre crue ou légèrement cuite",
+     "notes": "Poulet ou bœuf, complément pour variété alimentaire",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Poisson cru en excès",
+     "reason": "Peut contenir des thiaminases et des parasites"
+    },
+    {
+     "name": "Chocolat et produits sucrés",
+     "reason": "Toxiques pour les félins"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Régime strictement carnivore avec proies variées (rongeurs, oiseaux, reptiles...). Accès à eau fraîche quotidienne. Enrichissement de chasse (prédation simulée) pour l'équilibre comportemental"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Petits rongeurs, ses proies principales",
+     "frequency": ""
+    },
+    {
+     "name": "Reptiles, oiseaux et mammifères de taille moyenne",
+     "frequency": ""
+    },
+    {
+     "name": "Crustacés et poissons",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/",
+     "title": "Leopardus pardalis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104048045,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Granulés secs du commerce pour ouistitis",
+     "notes": "Base de la ration, à compléter par d'autres aliments.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Fruits frais et secs, légumes, graines et noix",
+     "notes": "En complément des granulés ; quantités à rester dans la ration quotidienne normale.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Protéines animales (insectes, vers de farine, poulet bouilli, oeufs durs)",
+     "frequency": "en complément"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Nourriture d'enrichissement supplémentaire hors ration normale",
+     "reason": "Utiliser de la nourriture en plus peut conduire à l'obésité."
+    },
+    {
+     "name": "Aliments non lavés (pesticides)",
+     "reason": "La nourriture doit d'abord être lavée soigneusement pour éliminer les pesticides."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Compléments alimentaires nécessaires pour éviter la maladie osseuse métabolique ; vitamine D3 en supplément car le ouistiti ne peut pas la fabriquer lui-même. Régime naturel : exsudats (gomme, sève) et insectes."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Sève des arbres, son aliment principal",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, araignées, fruits, fleurs et nectar",
+     "frequency": ""
+    },
+    {
+     "name": "Petits lézards, œufs, oisillons et grenouilles, plus rarement",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/",
+     "title": "Callithrix jacchus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 4263039,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits tombés (mangues, avocats, noix), feuilles et tiges",
+     "notes": "Régime principal, varie selon la disponibilité en forêt tropicale",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Herbes, racines, tubercules et graines",
+     "notes": "Complément important, fouille active au sol",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Fruits exotiques traités au pesticide",
+     "reason": "Intoxication chronique"
+    },
+    {
+     "name": "Aliments salés",
+     "reason": "Inadaptés au régime herbivore naturel"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Variété fruits frais, herbes diverses, accès à fouille sol pour racines, eau fraîche"
+  },
+  "set": {
+   "dietType": "frugivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits tombés au sol",
+     "frequency": ""
+    },
+    {
+     "name": "Graines, feuilles et tubercules",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Cuniculus_paca/",
+     "title": "Cuniculus paca — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5219888,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Écorces et branches",
+     "notes": "Bois tendre, écorce fruitière, châtaignier",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Légumes variés",
+     "notes": "Carottes, courges, pommes, feuillage frais",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments toxiques pour rongeurs",
+     "reason": "Chocolat, avocat, aliments moisissants"
+    },
+    {
+     "name": "Aliments épicés ou salés",
+     "reason": "Troubles digestifs chez le porc-épic"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Accès constant à bois pour ronger et user les incisives, aliments fibreux abondants"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Écorces, racines, tubercules et bulbes",
+     "frequency": ""
+    },
+    {
+     "name": "Fruits tombés et plantes cultivées",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, petits vertébrés et charognes, à l’occasion",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Hystrix_cristata/",
+     "title": "Hystrix cristata — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104232708,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Petits grillons domestiques",
+     "frequency": "weekly"
+    },
+    {
+     "name": "Blattes",
+     "frequency": "weekly"
+    },
+    {
+     "name": "Larves de ténébrion",
+     "frequency": "weekly"
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Les jeunes se nourrissent plus souvent que les adultes; la source ne précise pas d'intervalle pour eux."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Insectes, araignées et autres arthropodes",
+     "frequency": ""
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://cdnfiles1.biolovision.net/www.faune-paca.org/userfiles/Scorpions/CldedterminationsimplifiedesscorpionsV3.pdf",
+     "title": "Clé de détermination simplifiée des scorpions de PACA — LPO PACA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2435172,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Rongeurs (souris, rats, musaraignes)",
+     "notes": "Plus de 90 % du régime naturel est constitué de petits mammifères. Proies de petite taille (moins de 200 g pour 90 % d'entre elles)",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Petits oiseaux",
+     "notes": "Environ 5 % du régime naturel. Complément protéiné",
+     "frequency": "2-3 fois/semaine"
+    },
+    {
+     "name": "Viande maigre cuite ou crue",
+     "notes": "Complément nutritionnel si proies naturelles insuffisantes",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments gras ou salés",
+     "reason": "Inadaptés au régime carnivore strict"
+    },
+    {
+     "name": "Produits laitiers",
+     "reason": "Intolérance digestive"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Carnivore avec un taux de succès de chasse d'environ 50 % à l'état sauvage (48 % selon Animal Diversity Web). Eau fraîche quotidienne. Enrichissement de chasse quotidien important pour l'équilibre physique et psychique"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Rats, souris et musaraignes, presque toutes ses proies",
+     "frequency": ""
+    },
+    {
+     "name": "Oiseaux",
+     "frequency": ""
+    },
+    {
+     "name": "Insectes, grenouilles et lézards, à l’occasion",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+     "title": "Leptailurus serval — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436469,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Insectes vivants (criquets, vers de farine, mouches des fruits)",
+     "notes": "Environ 40 % du régime naturel. Source protéique essentielle ; les insectes vivants favorisent le comportement de fourragement.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Fruits frais et gommes d'arbres (mangue, papaye, fruits rouges)",
+     "notes": "Fruits mûrs privilégiés (environ 38 % du régime naturel). Gommes et exsudats végétaux (environ 14 %) pour l'enrichissement.",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Apports déséquilibrés en calcium et phosphore",
+     "reason": "Le rapport calcium/phosphore doit rester équilibré chez les callitrichidés captifs"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Équilibre proche du régime naturel : environ 38 % de fruits, 40 % d'insectes, 14 % de gommes. Supplémentation vitaminique sur avis vétérinaire."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Insectes",
+     "frequency": ""
+    },
+    {
+     "name": "Fruits",
+     "frequency": ""
+    },
+    {
+     "name": "Gomme et sève des arbres",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Saguinus_oedipus/",
+     "title": "Saguinus oedipus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436484,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes vivants : criquets, grillons, sauterelles, insectes volants",
+     "notes": "Régime essentiellement insectivore. Les insectes vivants stimulent la chasse naturelle.",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Petits vertébrés occasionnels : lézards, oisillons",
+     "notes": "Complément naturel dans le régime sauvage (lézards, serpents, petits oiseaux).",
+     "frequency": "hebdomadaire"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments non vivants ou immobiles",
+     "reason": "Prédateur de proies actives : les aliments inertes peuvent être refusés"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Prédateur strictement carnivore/insectivore. Pas de fruits ni de végétaux. Dispositif de chasse (insectes vivants) essentiel."
+  },
+  "set": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes et araignées",
+     "frequency": ""
+    },
+    {
+     "name": "Lézards et petits oiseaux",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/",
+     "title": "Tarsius syrichta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5220266,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Cactus (feuilles et fruits)",
+     "notes": "Cactus, herbes et feuillage font partie du régime naturel",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Légumes variés et feuillage",
+     "notes": "Salades, courges, feuilles sombres, graminées, diversité essentielle",
+     "frequency": "quotidienne"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Toxiques pour tortues géantes"
+    },
+    {
+     "name": "Aliments trop protéinés",
+     "reason": "Risque de déformations de la carapace et de goutte"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Accès eau permanente pour boire et trempage corporel, richesse minérale (calcium, phosphore essentiels)"
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Herbes",
+     "frequency": ""
+    },
+    {
+     "name": "Feuilles des buissons",
+     "frequency": ""
+    },
+    {
+     "name": "Orties et fruits du mancenillier",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/",
+     "title": "Chelonoidis nigra — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8909809,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Bâtonnets Reptomin, truite séchée réhydratée, plantes de bassin flottantes ou salade",
+     "notes": "Aliments secs saupoudrés de calcium et D3 sans phosphore avant réhydratation.",
+     "frequency": ""
+    },
+    {
+     "name": "Poissons, crevettes, escargots, limaces, vers de terre, têtards, grenouilles entières",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Suralimentation",
+     "reason": "Ces tortues peuvent devenir obèses."
+    },
+    {
+     "name": "Croquettes pour chat en grande quantité",
+     "reason": "Croquettes pauvres en graisse, réhydratées, en quantité limitée seulement."
+    }
+   ],
+   "specificNeeds": "Fournir régulièrement des morceaux d'os de seiche à ronger."
+  },
+  "set": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Vers, insectes, grenouilles et poissons",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/",
+     "title": "Emys orbicularis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2437577,
+  "section": "behavior",
+  "reason": "Animal sauvage : ses mœurs dans la nature, sans remarque de captivité ni record non sourcé.",
+  "was": {
+   "generalBehavior": "Animaux timides à l'état sauvage mais pouvant devenir confiants en captivité. Forment des couples durables. Capables d'ouvrir des noix du Brésil grâce à leurs dents très tranchantes. Se réfugient dans des troncs creux ou des terriers.",
+   "difficultyLevel": "intermédiaire",
+   "compatibilityWithChildren": "Convient aux enfants sous supervision constante, risque de morsure si stressé ou manipulé brusquement",
+   "compatibilityWithOtherAnimals": "Vivent généralement en couples, peuvent être agressifs avec d'autres agoutis si non élevés ensemble. Risque de prédation avec petits carnivores."
+  },
+  "set": {
+   "generalBehavior": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+   "difficultyLevel": null,
+   "compatibilityWithChildren": null,
+   "compatibilityWithOtherAnimals": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.nationalzoo.si.edu/node/6925",
+     "title": "Red-rumped agouti — Smithsonian National Zoo"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2433573,
+  "section": "behavior",
+  "reason": "Animal sauvage : ses mœurs dans la nature, sans remarque de captivité ni record non sourcé.",
+  "was": {
+   "generalBehavior": "Mammifère strictement nocturne et arboricole, qui dort en groupe familial mais cherche sa nourriture surtout seul. Devient extrêmement agressif vers 2 ans en captivité. Longévité d'environ 23 ans en captivité (record 42 ans).",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Non recommandé : adultes agressifs, morsures dangereuses, risque de zoonoses (ascaris du raton laveur)",
+   "compatibilityWithOtherAnimals": "Agressivité probable à maturité ; ne pas cohabiter avec d'autres espèces"
+  },
+  "set": {
+   "generalBehavior": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+   "difficultyLevel": null,
+   "compatibilityWithChildren": null,
+   "compatibilityWithOtherAnimals": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Potos_flavus/",
+     "title": "Potos flavus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2436484,
+  "section": "behavior",
+  "reason": "Animal sauvage : ses mœurs dans la nature, sans remarque de captivité ni record non sourcé.",
+  "was": {
+   "generalBehavior": "Nocturne et arboricole. Territorial ; vit en couples monogames ou en petits groupes de quatre individus au maximum. Très sensible au stress en captivité : cas de comportements d'automutilation rapportés.",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Fortement déconseillé : espèce extrêmement sensible au stress en captivité (bruit, flash, manipulation).",
+   "compatibilityWithOtherAnimals": "Couples monogames ou individus isolés uniquement. Très sensible au stress social. Cohabitation avec d'autres espèces déconseillée."
+  },
+  "set": {
+   "generalBehavior": "Il vit la nuit et dans les arbres. Il vit en couple, parfois en petit groupe de quatre au plus. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
+   "difficultyLevel": null,
+   "compatibilityWithChildren": null,
+   "compatibilityWithOtherAnimals": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/",
+     "title": "Tarsius syrichta — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8909809,
+  "section": "behavior",
+  "reason": "Animal sauvage : ses mœurs dans la nature, sans remarque de captivité ni record non sourcé.",
+  "was": {
+   "generalBehavior": "Très vorace et agressive au moment des repas ; de nature craintive, la manipulation n'est pas recommandée.",
+   "difficultyLevel": "débutant"
+  },
+  "set": {
+   "generalBehavior": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+   "difficultyLevel": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Emys_orbicularis/",
+     "title": "Emys orbicularis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5959092,
+  "section": "behavior",
+  "reason": "Animal sauvage : ses mœurs dans la nature, sans remarque de captivité ni record non sourcé.",
+  "was": {
+   "generalBehavior": "Plus grand rapace nocturne du monde (75 cm). Prédateur apex nocturne. Plumage cryptique, yeux rouge-orangé distinctifs. Territorialité marquée, cris puissants. Longévité de plus de 20 ans.",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Absolument déconseillé. Rapace dangereux nécessitant expertise spécialisée et autorisation légale.",
+   "compatibilityWithOtherAnimals": "Territorial, chasse autres rapaces. Cohabitation impossible sauf partenaire reproducteur."
+  },
+  "set": {
+   "generalBehavior": "Ce grand hibou aux yeux orange passe le jour perché haut dans un arbre et chasse du crépuscule à la fin de la nuit. Il vit seul en dehors de la reproduction et défend son territoire contre les autres hiboux.",
+   "difficultyLevel": null,
+   "compatibilityWithChildren": null,
+   "compatibilityWithOtherAnimals": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Bubo_bubo/",
+     "title": "Bubo bubo — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104041498,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": null,
+   "activityEnrichment": "Substrat humide (mousse, terreau), cachettes multiples",
+   "hygieneNotes": "Substrat gardé humide mais non saturé, eau déchlorée, mains propres lors de toute manipulation (peau perméable)",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": "Hautes montagnes du centre et du nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Caudata/Hynobiidae/Hynobiinae/Hynobius/Hynobius-formosanus",
+     "title": "Hynobius formosanus — Amphibian Species of the World, American Museum of Natural History"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 156256182,
+  "section": "habitat",
+  "reason": "Animal sauvage : terrarium retiré ; aucune source sérieuse ne décrit son milieu de vie.",
+  "was": {
+   "habitatType": "terrarium",
+   "minSpaceSize": "Terrarium offrant des surfaces verticales : l'espèce se rencontre en milieu urbain, boisé et herbeux, sur les arbres, clôtures et murs",
+   "activityEnrichment": "Branches, écorce, cachettes multiples",
+   "hygieneNotes": "Nettoyage régulier du terrarium et des gamelles",
+   "costEstimate": "moyen"
+  },
+  "set": {
+   "habitatType": "libre",
+   "minSpaceSize": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": []
+  }
+ }
 ]

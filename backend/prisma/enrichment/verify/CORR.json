@@ -1,198 +1,1492 @@
 [
-  {
-    "speciesId": 5210786,
-    "evidence": [
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Jamais un bocal : un aquarium filtré d’au moins 100 litres pour un adulte, et 50 litres de plus par poisson adulte ajouté.",
-        "quote": "An adult goldfish should be kept in at least a 100 litre aquarium, allowing for an extra 50 litres per additional adult fish",
-        "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
-      },
-      {
-        "field": "habitat.tempMin",
-        "value": "15",
-        "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
-        "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
-      },
-      {
-        "field": "habitat.tempMax",
-        "value": "23",
-        "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
-        "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
-      }
-    ]
-  },
-  {
-    "speciesId": 5289046,
-    "evidence": [
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
-        "quote": "Syrian and Chinese hamsters: 100cm wide by 50cm deep by 50cm high",
-        "url": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf"
-      },
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
-        "quote": "Hamsters need a deep layer of bedding (no less than 25cm/10 inches) so they can burrow like they would in the wild.",
-        "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
-      },
-      {
-        "field": "habitat.tempMax",
-        "value": "21",
-        "quote": "Kept at a steady temperature between 18-21°C and away from draughts and direct sunlight.",
-        "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
-      }
-    ]
-  },
-  {
-    "speciesId": 5300016,
-    "evidence": [
-      {
-        "field": "habitat.tempMin",
-        "value": "24",
-        "quote": "pH 6.5 to 7.5 Temperature 24 to 26°C",
-        "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
-      },
-      {
-        "field": "habitat.tempMax",
-        "value": "26",
-        "quote": "pH 6.5 to 7.5 Temperature 24 to 26°C",
-        "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
-      }
-    ]
-  },
-  {
-    "speciesId": 5300156,
-    "evidence": [
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Au moins 60 × 30 × 30 cm (54 litres), avec un filtre, pour un groupe de six à dix mâles.",
-        "quote": "For a group of six to ten males I would be comfortable stocking them in a 54-litre (12 gal) 60x30x30cm (24x12x12\") aquarium.",
-        "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
-      },
-      {
-        "field": "habitat.tempMin",
-        "value": "22",
-        "quote": "Temperature: 22-28°C (72-83°F). Temperament: Peaceful towards other species",
-        "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
-      }
-    ]
-  },
-  {
-    "speciesId": 7587934,
-    "evidence": [
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Aussi long que le serpent : au moins 120 × 60 × 60 cm pour un adulte de 120 cm.",
-        "quote": "a 120 x 60 x 60cm (4’ x 2’ x 2’) vivarium would have a diagonal dimension of 135cm (4’6”) and so would meet the minimum requirements for a snake up to 135cm",
-        "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf"
-      }
-    ]
-  },
-  {
-    "speciesId": 104073224,
-    "evidence": [
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Au moins 45 × 45 cm au sol et 60 cm de haut pour un adulte ; plus haut est préférable.",
-        "quote": "An adult requires a 45cm wide by 60 cm tall and 45cm deep enclosure at minimum.",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
-      },
-      {
-        "field": "habitat.tempMax",
-        "value": "28",
-        "quote": "Adjust the thermostat temperature and manually check with a digital thermometer that the basking zone reaches 26 to 28 o C.",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
-      }
-    ]
-  },
-  {
-    "speciesId": 2427694,
-    "evidence": [
-      {
-        "field": "habitat.minSpaceSize",
-        "value": "Au moins 60 × 60 × 60 cm pour une rainette.",
-        "quote": "It is recommended to use an enclosure with a minimum size of a 60cm cube for a green tree frog.",
-        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
-      },
-      {
-        "field": "habitat.lightNeeds",
-        "value": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
-        "quote": "Daylight hours should be 10 – 12 hours.",
-        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
-      },
-      {
-        "field": "habitat.lightNeeds",
-        "value": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
-        "quote": "The UV light should be a specific light that is designed for reptiles and amphibians and emits UV-B",
-        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
-      },
-      {
-        "field": "habitat.activityEnrichment",
-        "value": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
-        "quote": "The furniture can include logs, real and artificial broad-leafed plants, ornamental rocks, branches, vines and other hiding places.",
-        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
-      },
-      {
-        "field": "habitat.activityEnrichment",
-        "value": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
-        "quote": "All furnishings must be smooth, clean and stable to prevent injuries",
-        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
-      },
-      {
-        "field": "habitat.hygieneNotes",
-        "value": "Vaporisez chaque jour avec une eau filtrée, jamais celle du robinet : le chlore peut lui nuire.",
-        "quote": "It is essential to use filtered water rather than tap water when misting or spraying to prevent frogs coming in contact with chlorine and other substances found in tap water which can be potentially harmful to them.",
-        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
-      },
-      {
-        "field": "habitat.tempMin",
-        "value": "22",
-        "quote": "Litoria caerulea 4 3 13 22-30 70",
-        "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
-      },
-      {
-        "field": "habitat.humidityMin",
-        "value": "60",
-        "quote": "Maintain humidity at 60-70%.",
-        "url": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
-      }
-    ]
-  },
-  {
-    "speciesId": 104052822,
-    "evidence": [
-      {
-        "field": "feeding.recommendedFoods[0]",
-        "value": "Glands, noix, faînes et noisettes",
-        "quote": "Sciurus carolinensis feeds mostly on nuts, flowers and buds of more than 24 species of oaks, 10 species of hickory, pecan, walnut and beech tree species.",
-        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
-      },
-      {
-        "field": "feeding.recommendedFoods[1]",
-        "value": "Bourgeons et fleurs d’arbres",
-        "quote": "Sciurus carolinensis feeds mostly on nuts, flowers and buds of more than 24 species of oaks",
-        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
-      },
-      {
-        "field": "feeding.recommendedFoods[2]",
-        "value": "Champignons",
-        "quote": "along with a variety of herbaceous plants and fungi",
-        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
-      },
-      {
-        "field": "feeding.recommendedFoods[3]",
-        "value": "Insectes, en été",
-        "quote": "Insects are eaten in the summer",
-        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
-      },
-      {
-        "field": "feeding.dietType",
-        "value": "omnivore",
-        "quote": "Primary Diet omnivore",
-        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
-      }
-    ]
-  }
+ {
+  "speciesId": 5210786,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Jamais un bocal : un aquarium filtré d’au moins 100 litres pour un adulte, et 50 litres de plus par poisson adulte ajouté.",
+    "quote": "An adult goldfish should be kept in at least a 100 litre aquarium, allowing for an extra 50 litres per additional adult fish",
+    "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": "15",
+    "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
+    "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": "23",
+    "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
+    "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5289046,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
+    "quote": "Syrian and Chinese hamsters: 100cm wide by 50cm deep by 50cm high",
+    "url": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
+    "quote": "Hamsters need a deep layer of bedding (no less than 25cm/10 inches) so they can burrow like they would in the wild.",
+    "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": "21",
+    "quote": "Kept at a steady temperature between 18-21°C and away from draughts and direct sunlight.",
+    "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+   }
+  ]
+ },
+ {
+  "speciesId": 5300016,
+  "evidence": [
+   {
+    "field": "habitat.tempMin",
+    "value": "24",
+    "quote": "pH 6.5 to 7.5 Temperature 24 to 26°C",
+    "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": "26",
+    "quote": "pH 6.5 to 7.5 Temperature 24 to 26°C",
+    "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5300156,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 60 × 30 × 30 cm (54 litres), avec un filtre, pour un groupe de six à dix mâles.",
+    "quote": "For a group of six to ten males I would be comfortable stocking them in a 54-litre (12 gal) 60x30x30cm (24x12x12\") aquarium.",
+    "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": "22",
+    "quote": "Temperature: 22-28°C (72-83°F). Temperament: Peaceful towards other species",
+    "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+   }
+  ]
+ },
+ {
+  "speciesId": 7587934,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Aussi long que le serpent : au moins 120 × 60 × 60 cm pour un adulte de 120 cm.",
+    "quote": "a 120 x 60 x 60cm (4’ x 2’ x 2’) vivarium would have a diagonal dimension of 135cm (4’6”) and so would meet the minimum requirements for a snake up to 135cm",
+    "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf"
+   }
+  ]
+ },
+ {
+  "speciesId": 104073224,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 45 × 45 cm au sol et 60 cm de haut pour un adulte ; plus haut est préférable.",
+    "quote": "An adult requires a 45cm wide by 60 cm tall and 45cm deep enclosure at minimum.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": "28",
+    "quote": "Adjust the thermostat temperature and manually check with a digital thermometer that the basking zone reaches 26 to 28 o C.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+   }
+  ]
+ },
+ {
+  "speciesId": 2427694,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 60 × 60 × 60 cm pour une rainette.",
+    "quote": "It is recommended to use an enclosure with a minimum size of a 60cm cube for a green tree frog.",
+    "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
+    "quote": "Daylight hours should be 10 – 12 hours.",
+    "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
+    "quote": "The UV light should be a specific light that is designed for reptiles and amphibians and emits UV-B",
+    "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
+    "quote": "The furniture can include logs, real and artificial broad-leafed plants, ornamental rocks, branches, vines and other hiding places.",
+    "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
+    "quote": "All furnishings must be smooth, clean and stable to prevent injuries",
+    "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Vaporisez chaque jour avec une eau filtrée, jamais celle du robinet : le chlore peut lui nuire.",
+    "quote": "It is essential to use filtered water rather than tap water when misting or spraying to prevent frogs coming in contact with chlorine and other substances found in tap water which can be potentially harmful to them.",
+    "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": "22",
+    "quote": "Litoria caerulea 4 3 13 22-30 70",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": "60",
+    "quote": "Maintain humidity at 60-70%.",
+    "url": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104052822,
+  "evidence": [
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Glands, noix, faînes et noisettes",
+    "quote": "Sciurus carolinensis feeds mostly on nuts, flowers and buds of more than 24 species of oaks, 10 species of hickory, pecan, walnut and beech tree species.",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Bourgeons et fleurs d’arbres",
+    "quote": "Sciurus carolinensis feeds mostly on nuts, flowers and buds of more than 24 species of oaks",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Champignons",
+    "quote": "along with a variety of herbaceous plants and fungi",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Insectes, en été",
+    "quote": "Insects are eaten in the summer",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "Primary Diet omnivore",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104106412,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Marais, marécages, rivières, étangs et lagunes du sud-est des États-Unis, surtout en eau douce : il supporte mal le sel. Il creuse dans la vase un trou qui l’abrite pendant la sécheresse.",
+    "quote": "The most common areas to observe the American alligator are in marshes, swamps, rivers, ponds, and lagoons.",
+    "url": "https://animaldiversity.org/accounts/Alligator_mississippiensis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Marais, marécages, rivières, étangs et lagunes du sud-est des États-Unis, surtout en eau douce : il supporte mal le sel. Il creuse dans la vase un trou qui l’abrite pendant la sécheresse.",
+    "quote": "This gator hole is created as a safe haven against drought and irregular weather patterns.",
+    "url": "https://animaldiversity.org/accounts/Alligator_mississippiensis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 165617687,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Torrents de montagne froids et rapides du Japon, entre 180 et 1 350 m d’altitude. Leur eau riche en oxygène lui permet de respirer par la peau.",
+    "quote": "These salamanders reside in and around the cold, swift, mountain streams of the Japanese islands.",
+    "url": "https://animaldiversity.org/accounts/Andrias_japonicus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Torrents de montagne froids et rapides du Japon, entre 180 et 1 350 m d’altitude. Leur eau riche en oxygène lui permet de respirer par la peau.",
+    "quote": "is found at elevations between 180 and 1,350 meters",
+    "url": "https://animaldiversity.org/accounts/Andrias_japonicus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2468095,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois clairs, prairies et landes d’Europe, dans des endroits frais et humides. Il passe la plus grande partie de son temps sous terre, ou caché sous une pierre.",
+    "quote": "It prefers a damp, cool environment, and its favored habitats include open woodland, grassland, and heath.",
+    "url": "https://animaldiversity.org/accounts/Anguis_fragilis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois clairs, prairies et landes d’Europe, dans des endroits frais et humides. Il passe la plus grande partie de son temps sous terre, ou caché sous une pierre.",
+    "quote": "The slow worm is semi-fossorial, spending the majority of its time underground.",
+    "url": "https://animaldiversity.org/accounts/Anguis_fragilis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104069250,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois clairs et zones semi-désertiques du Pakistan et de l’Inde, toujours près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
+    "quote": "Blackbuck live on open woodlands and semi-desert areas",
+    "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois clairs et zones semi-désertiques du Pakistan et de l’Inde, toujours près des herbages. Les jours de chaleur, elle se repose à l’ombre.",
+    "quote": "They like to stay near areas where grassland is available. On hot days blackbucks rest in the shade.",
+    "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Herbe rase",
+    "quote": "Blackbuck are grazers, they feed on short grass",
+    "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Céréales cultivées",
+    "quote": "various cultivated cereals",
+    "url": "https://animaldiversity.org/accounts/Antilope_cervicapra/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2434615,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe presque tout son temps dans les arbres et y dort sur les branches.",
+    "quote": "Binturongs are primarily arboreal and live in the canopies of tall, dense, tropical forests.",
+    "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Cime des grandes forêts tropicales denses d’Asie du Sud-Est. Il passe presque tout son temps dans les arbres et y dort sur les branches.",
+    "quote": "They spend most of their time climbing in trees and they even sleep in the branches",
+    "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits, dont les figues",
+    "quote": "are primarily frugivorous. They eat fruits such as those of the strangler fig tree",
+    "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, oiseaux, poissons et rongeurs",
+    "quote": "their prey consists of many small animals such as insects, birds, fish, and rodents",
+    "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Charognes, œufs, pousses et feuilles",
+    "quote": "binturongs will also eat carrion, eggs, tree shoots, and leaves",
+    "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "frugivore",
+    "quote": "are primarily frugivorous. They eat fruits such as those of the strangler fig tree",
+    "url": "https://animaldiversity.org/accounts/Arctictis_binturong/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2457884,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, il s’abrite dans un tronc creux, une cime ou une grotte.",
+    "quote": "prefers the lowland woodlands and coastal forests of Northern Australia as well as the more tropical rainforests of Papua New Guinea and Indonesia",
+    "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois de plaine et forêts côtières du nord de l’Australie, forêts tropicales de Nouvelle-Guinée et d’Indonésie. Le jour, il s’abrite dans un tronc creux, une cime ou une grotte.",
+    "quote": "generally takes shelter in hollow logs, tree crowns, caves, or miscellaneous crevices during the day",
+    "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux",
+    "quote": "eats a wide variety of prey ranging from birds, small mammals, amphibians",
+    "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits mammifères",
+    "quote": "eats a wide variety of prey ranging from birds, small mammals, amphibians",
+    "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Amphibiens et autres reptiles",
+    "quote": "amphibians,and other reptiles",
+    "url": "https://animaldiversity.org/accounts/Boiga_irregularis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5959092,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, déserts chauds, montagnes et bords de rivière d’Europe, d’Asie et d’Afrique du Nord. Il préfère les paysages rocheux, surtout pour nicher.",
+    "quote": "including wooded areas (coniferous forests), warm deserts, mountain ranges, and riverbeds. They prefer to live in rocky landscapes, especially when nesting.",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits rongeurs, ses proies les plus fréquentes",
+    "quote": "is most often small rodents",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux, comme les corneilles et les canards",
+    "quote": "They will also feed on other birds such as crows , ducks",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Coléoptères, renards et faons, à l’occasion",
+    "quote": "beetles and even large prey like deer fawns and foxes",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Ce grand hibou aux yeux orange passe le jour perché haut dans un arbre et chasse du crépuscule à la fin de la nuit. Il vit seul en dehors de la reproduction et défend son territoire contre les autres hiboux.",
+    "quote": "large, striking, orange eyes",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Ce grand hibou aux yeux orange passe le jour perché haut dans un arbre et chasse du crépuscule à la fin de la nuit. Il vit seul en dehors de la reproduction et défend son territoire contre les autres hiboux.",
+    "quote": "Eagle owls spend most of their days roosting high in trees remaining relatively inactive. They are nocturnal and become active at dusk and remain so throughout the night.",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Ce grand hibou aux yeux orange passe le jour perché haut dans un arbre et chasse du crépuscule à la fin de la nuit. Il vit seul en dehors de la reproduction et défend son territoire contre les autres hiboux.",
+    "quote": "Eagle owls are primarily solitary animals except during the mating period. They fiercely defend their territory against other owls",
+    "url": "https://animaldiversity.org/accounts/Bubo_bubo/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2476004,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales d’Asie du Sud-Est, de 130 à 1 500 m d’altitude. Il lui faut de grands arbres âgés pour nicher et des arbres à fruits pour se nourrir.",
+    "quote": "within elevations of 130 to 1500 meters",
+    "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales d’Asie du Sud-Est, de 130 à 1 500 m d’altitude. Il lui faut de grands arbres âgés pour nicher et des arbres à fruits pour se nourrir.",
+    "quote": "usually contains large, mature trees and fruit-bearing trees that are required for nesting and feeding",
+    "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Figues, son premier aliment",
+    "quote": "Figs, the fruit of the wild Ficus genus, are their main source of food",
+    "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Autres fruits de la forêt",
+    "quote": "fruit constituting the majority of their diet",
+    "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, araignées et autres invertébrés",
+    "quote": "will consume invertebrates such as beetles, centipedes, cicadas, worms, grasshoppers, millipedes, scorpions, spiders",
+    "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Poissons, petits mammifères et petits reptiles",
+    "quote": "They will also eat fish, small mammals, such as rats and bats, and small reptiles, such as snakes and lizards.",
+    "url": "https://animaldiversity.org/accounts/Buceros_rhinoceros/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5217160,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois, broussailles et prairies à hautes herbes. Il se reproduit de préférence dans des eaux profondes.",
+    "quote": "Prefer deep water bodies for breeding. Optimal terrestrial habitats include woodland, scrub and coarse grasslands.",
+    "url": "https://www.froglife.org/info-advice/amphibians-and-reptiles/common-toad/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fourmis, coléoptères et araignées",
+    "quote": "they hunt invertebrates including ants, beetles, snails, slugs and spiders",
+    "url": "https://www.arc-trust.org/common-toad"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Limaces et escargots",
+    "quote": "they hunt invertebrates including ants, beetles, snails, slugs and spiders",
+    "url": "https://www.arc-trust.org/common-toad"
+   }
+  ]
+ },
+ {
+  "speciesId": 104232708,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Garrigues et terrains rocailleux ouverts, à la végétation basse et clairsemée. Le jour, les scorpions se cachent souvent sous une pierre.",
+    "quote": "Garrigue ou zones ouvertes rocailleuses avec végétation basse et très peu dense",
+    "url": "https://cdnfiles1.biolovision.net/www.faune-paca.org/userfiles/Scorpions/CldedterminationsimplifiedesscorpionsV3.pdf"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Garrigues et terrains rocailleux ouverts, à la végétation basse et clairsemée. Le jour, les scorpions se cachent souvent sous une pierre.",
+    "quote": "Les scorpions se cachent fréquemment sous des pierres ou autres abris en journée.",
+    "url": "https://cdnfiles1.biolovision.net/www.faune-paca.org/userfiles/Scorpions/CldedterminationsimplifiedesscorpionsV3.pdf"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, araignées et autres arthropodes",
+    "quote": "Les scorpions consomment essentiellement divers arthropodes (araignées, insectes, crustacés",
+    "url": "https://cdnfiles1.biolovision.net/www.faune-paca.org/userfiles/Scorpions/CldedterminationsimplifiedesscorpionsV3.pdf"
+   }
+  ]
+ },
+ {
+  "speciesId": 8953936,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Rivières et zones humides d’Amérique centrale et du Sud, surtout là où l’eau coule lentement. L’eau peut être peu profonde : il lui suffit de pouvoir y plonger le corps.",
+    "quote": "Rivers and wetlands, usually slow moving water, are preferred.",
+    "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Rivières et zones humides d’Amérique centrale et du Sud, surtout là où l’eau coule lentement. L’eau peut être peu profonde : il lui suffit de pouvoir y plonger le corps.",
+    "quote": "they only need enough depth to submerge their bodies",
+    "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, escargots, crevettes et crabes",
+    "quote": "Prey can include insects, snails, shrimp, crabs, fish, lizards, snakes, turtles, birds, and mammals.",
+    "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Poissons",
+    "quote": "Prey can include insects, snails, shrimp, crabs, fish, lizards, snakes, turtles, birds, and mammals.",
+    "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Reptiles, oiseaux et mammifères",
+    "quote": "Prey can include insects, snails, shrimp, crabs, fish, lizards, snakes, turtles, birds, and mammals.",
+    "url": "https://animaldiversity.org/accounts/Caiman_crocodilus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104060854,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois, fourrés, plaines et collines rocheuses d’Afrique et d’Asie, surtout en lisière. Il aime les climats secs, mais s’installe rarement dans les déserts.",
+    "quote": "Caracals are typically found in woodlands, thickets, and scrub forest, plains and rocky hills are also common habitats.",
+    "url": "https://animaldiversity.org/accounts/Caracal_caracal/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Bois, fourrés, plaines et collines rocheuses d’Afrique et d’Asie, surtout en lisière. Il aime les climats secs, mais s’installe rarement dans les déserts.",
+    "quote": "they seldom inhabit deserts or tropical environments",
+    "url": "https://animaldiversity.org/accounts/Caracal_caracal/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Damans, lièvres et rongeurs",
+    "quote": "The bulk of the diet is made up of hyraxes , hares , rodents , antelopes , small monkeys , and birds.",
+    "url": "https://animaldiversity.org/accounts/Caracal_caracal/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Antilopes et petits singes",
+    "quote": "The bulk of the diet is made up of hyraxes , hares , rodents , antelopes , small monkeys , and birds.",
+    "url": "https://animaldiversity.org/accounts/Caracal_caracal/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux, comme les tourterelles et les perdrix",
+    "quote": "Doves and partridge in particular, are seasonally important.",
+    "url": "https://animaldiversity.org/accounts/Caracal_caracal/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104101654,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "L’île Ronde et le Coin de Mire, deux îlots au large de Maurice, jusqu’à 280 m d’altitude. Les jeunes et les mâles se tiennent surtout dans les arbres, les femelles au sol.",
+    "quote": "the species can be found in all habitat types across Round Island and Gunner’s Quoin up to 280 m above sea level",
+    "url": "https://www.edgeofexistence.org/wp-content/uploads/2017/06/Survival_Blueprint_Aurelie-Hector_Final.pdf"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "L’île Ronde et le Coin de Mire, deux îlots au large de Maurice, jusqu’à 280 m d’altitude. Les jeunes et les mâles se tiennent surtout dans les arbres, les femelles au sol.",
+    "quote": "Juvenile and male boas are mostly found in trees and vegetated habitats and females are mainly encountered on the ground.",
+    "url": "https://www.edgeofexistence.org/wp-content/uploads/2017/06/Survival_Blueprint_Aurelie-Hector_Final.pdf"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Autres reptiles, surtout des lézards",
+    "quote": "is a nocturnal species, which feed mainly feed on other reptiles",
+    "url": "https://www.edgeofexistence.org/wp-content/uploads/2017/06/Survival_Blueprint_Aurelie-Hector_Final.pdf"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits oiseaux et poussins d’oiseaux de mer",
+    "quote": "They can also predate on the smaller birds, as well as seabird chicks",
+    "url": "https://www.edgeofexistence.org/wp-content/uploads/2017/06/Survival_Blueprint_Aurelie-Hector_Final.pdf"
+   }
+  ]
+ },
+ {
+  "speciesId": 2440954,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Asie de l’Est au sous-bois dense. Il s’adapte aussi aux marais et aux prairies, et change d’altitude selon la saison.",
+    "quote": "primarily a forest-dwelling deer that particularly prefers forested areas with a dense understory",
+    "url": "https://animaldiversity.org/accounts/Cervus_nippon/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Asie de l’Est au sous-bois dense. Il s’adapte aussi aux marais et aux prairies, et change d’altitude selon la saison.",
+    "quote": "populations participate in seasonal altitudinal migrations",
+    "url": "https://animaldiversity.org/accounts/Cervus_nippon/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5220266,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Îles Galápagos. Aux heures fraîches, elle reste sur les terres de lave sèches des plaines ; quand il fait chaud, elle monte vers les hauteurs volcaniques, plus vertes, pour manger et se baigner.",
+    "quote": "It spends the cooler hours of its day in the warm, but completely dry, lava soils in the lowlands of the islands",
+    "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Îles Galápagos. Aux heures fraîches, elle reste sur les terres de lave sèches des plaines ; quand il fait chaud, elle monte vers les hauteurs volcaniques, plus vertes, pour manger et se baigner.",
+    "quote": "travels along its beaten path to the volcanic highlands to swim and feed on the lush plantlife that grows there",
+    "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Herbes",
+    "quote": "diet includes grasses, forbs, and leaves on bushes",
+    "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Feuilles des buissons",
+    "quote": "diet includes grasses, forbs, and leaves on bushes",
+    "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Orties et fruits du mancenillier",
+    "quote": "such as stinging nettles and crab-apple like fruits of the manzanillo tree",
+    "url": "https://animaldiversity.org/accounts/Chelonoidis_nigra/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104093507,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Broussailles, bois clairs, haies sèches, terrains rocheux et vergers.",
+    "quote": "This species is found in a variety of scrubland, open woodlands, dry hedgerows, rocky areas, orchards and plantations.",
+    "url": "https://www.uicnmed.org/web2007/cd_rep_amp/materials/reptile_summery/coronella_girondica.pdf"
+   }
+  ]
+ },
+ {
+  "speciesId": 2482492,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Paysages ouverts de l’hémisphère Nord : toundra, côtes, falaises, montagnes, plaines et déserts. Il dort sur une corniche ou dans un grand arbre.",
+    "quote": "Common ravens prefer open landscapes, such as treeless tundra, seacoasts, open riverbanks, rocky cliffs, mountain forests, plains, deserts, and scrubby woodlands.",
+    "url": "https://animaldiversity.org/accounts/Corvus_corax/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Paysages ouverts de l’hémisphère Nord : toundra, côtes, falaises, montagnes, plaines et déserts. Il dort sur une corniche ou dans un grand arbre.",
+    "quote": "Common ravens generally roost on cliff ledges or in large trees",
+    "url": "https://animaldiversity.org/accounts/Corvus_corax/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Charognes",
+    "quote": "Common ravens are mainly scavengers.",
+    "url": "https://animaldiversity.org/accounts/Corvus_corax/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, petits mammifères, oiseaux, amphibiens et reptiles",
+    "quote": "They eat a wide array of animal foods, including arthropods, amphibians, small mammals, birds, reptiles, and carrion.",
+    "url": "https://animaldiversity.org/accounts/Corvus_corax/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Céréales, glands, fruits et bourgeons",
+    "quote": "Vegetable foods include grains, acorns, fruits, and buds.",
+    "url": "https://animaldiversity.org/accounts/Corvus_corax/"
+   }
+  ]
+ },
+ {
+  "speciesId": 4263039,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales d’Amérique, du Mexique à l’Argentine. Il creuse souvent son terrier près de l’eau.",
+    "quote": "typically being found in tropical evergreen and tropical subdeciduous forests",
+    "url": "https://animaldiversity.org/accounts/Cuniculus_paca/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales d’Amérique, du Mexique à l’Argentine. Il creuse souvent son terrier près de l’eau.",
+    "quote": "often construct burrows around riparian zones near water",
+    "url": "https://animaldiversity.org/accounts/Cuniculus_paca/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits tombés au sol",
+    "quote": "feeding mainly on fallen fruits",
+    "url": "https://animaldiversity.org/accounts/Cuniculus_paca/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Graines, feuilles et tubercules",
+    "quote": "will eat a wide variety of plant material including seeds, leaves, and tubers",
+    "url": "https://animaldiversity.org/accounts/Cuniculus_paca/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "frugivore",
+    "quote": "feeding mainly on fallen fruits",
+    "url": "https://animaldiversity.org/accounts/Cuniculus_paca/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2437577,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts du nord de l’Amérique du Sud, et aussi fourrés, savanes ou cultures proches de l’eau.",
+    "quote": "Red-rumped agoutis prefer a forested environment, but can also inhabit thick brush, savannahs or agricultural areas near water.",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Noix du Brésil et autres graines",
+    "quote": "Red-rumped agoutis eat Brazil nuts.",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits, racines et feuilles",
+    "quote": "agoutis will consume other seeds, fruits, roots and leaves",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "quote": "When food is abundant, agoutis will bury these nuts to dig up later when food becomes scarce.",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "quote": "They eat sitting up on their hind legs, holding food in their front limbs.",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "quote": "agoutis typically forage in the morning and eat in the evening",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif surtout au petit matin et le soir, il mange assis sur ses pattes arrière. Quand les noix du Brésil abondent, il en enterre pour plus tard. Il vit en couple avec ses petits et court se cacher au moindre danger.",
+    "quote": "typically live in small family groups comprised of a mating pair and their offspring. They are quick to retreat to a hiding place if threatened",
+    "url": "https://www.nationalzoo.si.edu/node/6925"
+   }
+  ]
+ },
+ {
+  "speciesId": 8909809,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Étangs, lacs et ruisseaux lents d’Europe, d’Afrique du Nord et d’Asie de l’Ouest. Elle pond à terre, dans un sol sableux, dégagé et surélevé.",
+    "quote": "This species lives in freshwater areas, including ponds, lakes, slow-moving streams and other lentic regions. They select terrestrial locations with open, high, and sandy soil habitats for nesting.",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Vers, insectes, grenouilles et poissons",
+    "quote": "Worms, insects , frogs , and fishes comprise their main sources of sustenance",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "quote": "these turtles bask with their bodies stretched out for long periods of time upon stones or banks lying motionless",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "quote": "with just the nose and eyes emerged above the surface",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "quote": "They hibernate during the cold season buried in the mud and do not reappear until late spring.",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Très craintive, elle prend longtemps le soleil sur une pierre ou une berge. Elle guette ses proies depuis l’eau, seuls le nez et les yeux dehors. Elle passe l’hiver enfouie dans la vase et ne reparaît qu’à la fin du printemps.",
+    "quote": "in their native habitats they are extremely shy and cautious",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Worms, insects , frogs , and fishes comprise their main sources of sustenance",
+    "url": "https://animaldiversity.org/accounts/Emys_orbicularis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104060891,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Hautes herbes, fourrés, marais et roselières proches de l’eau, de l’Égypte à l’Asie. Il fréquente aussi les cultures.",
+    "quote": "prefer habitats near water with dense vegetative cover",
+    "url": "https://animaldiversity.org/accounts/Felis_chaus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Hautes herbes, fourrés, marais et roselières proches de l’eau, de l’Égypte à l’Asie. Il fréquente aussi les cultures.",
+    "quote": "They are commonly found in tall grass, thick brush, riverside swamps, and reed beds. They also adapt well to cultivated land",
+    "url": "https://animaldiversity.org/accounts/Felis_chaus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Rongeurs, ses proies principales",
+    "quote": "Rodents are its primary prey item",
+    "url": "https://animaldiversity.org/accounts/Felis_chaus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Lézards, serpents, grenouilles et poissons",
+    "quote": "commonly consume rodents, lizards, snakes, frogs, birds, hare, fish, insects, livestock, and even fruit during the winter",
+    "url": "https://animaldiversity.org/accounts/Felis_chaus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux, lièvres et insectes",
+    "quote": "commonly consume rodents, lizards, snakes, frogs, birds, hare, fish, insects, livestock, and even fruit during the winter",
+    "url": "https://animaldiversity.org/accounts/Felis_chaus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 9198359,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Savanes boisées d’Afrique, au sud du Sahara. Il est bien adapté aux régions sèches.",
+    "quote": "Lesser bush babies are well-adapted to living in drier areas.",
+    "url": "https://animaldiversity.org/accounts/Galago_senegalensis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Savanes boisées d’Afrique, au sud du Sahara. Il est bien adapté aux régions sèches.",
+    "quote": "savannah woodlands south of the Sahara",
+    "url": "https://animaldiversity.org/accounts/Galago_senegalensis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Sauterelles et autres insectes",
+    "quote": "Their favorite food is grasshoppers",
+    "url": "https://animaldiversity.org/accounts/Galago_senegalensis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Gomme d’acacia, seule nourriture en période de sécheresse",
+    "quote": "during drought they feed solely on the gum that flows out of some of the trees in the acacia-dominated woodlands",
+    "url": "https://animaldiversity.org/accounts/Galago_senegalensis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits oiseaux, œufs, fruits, graines et fleurs",
+    "quote": "they will also consume small birds, eggs, fruits, seeds and flowers",
+    "url": "https://animaldiversity.org/accounts/Galago_senegalensis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5219362,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Afrique et d’Europe, où elle grimpe avec agilité. Elle préfère les régions plus sèches que les autres genettes.",
+    "quote": "Common genets prefer drier areas than other members of the genus. They prefer forests, as they are excellent and agile climbers.",
+    "url": "https://animaldiversity.org/accounts/Genetta_genetta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Rats et souris",
+    "quote": "eat most small animals that they can catch, such as rats, mice, insects, small reptiles, and birds",
+    "url": "https://animaldiversity.org/accounts/Genetta_genetta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, petits reptiles et oiseaux",
+    "quote": "eat most small animals that they can catch, such as rats, mice, insects, small reptiles, and birds",
+    "url": "https://animaldiversity.org/accounts/Genetta_genetta/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2434255,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Régions d’arbres proches de l’eau, en Afrique et dans le sud de l’Europe. Elle s’abrite dans un terrier, un tronc creux ou une fente de rocher.",
+    "quote": "prefer regions with trees near water. They hide and find shelter in burrows, hollow logs or trees, holes in the ground, and rock crevices",
+    "url": "https://animaldiversity.org/accounts/Herpestes_ichneumon/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5219888,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, terrains rocheux, montagnes, cultures et déserts de sable, en Afrique et en Italie. Il s’abrite dans une grotte ou dans un terrier, souvent vaste et utilisé des années.",
+    "quote": "found in forests, rocky areas, mountains, croplands, and sandhill deserts",
+    "url": "https://animaldiversity.org/accounts/Hystrix_cristata/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts, terrains rocheux, montagnes, cultures et déserts de sable, en Afrique et en Italie. Il s’abrite dans une grotte ou dans un terrier, souvent vaste et utilisé des années.",
+    "quote": "Burrows are often extensive and used for many years",
+    "url": "https://animaldiversity.org/accounts/Hystrix_cristata/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Écorces, racines, tubercules et bulbes",
+    "quote": "is an herbivore that eats bark, roots, tubers, rhizomes, bulbs, fallen fruits and cultivated crops",
+    "url": "https://animaldiversity.org/accounts/Hystrix_cristata/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits tombés et plantes cultivées",
+    "quote": "is an herbivore that eats bark, roots, tubers, rhizomes, bulbs, fallen fruits and cultivated crops",
+    "url": "https://animaldiversity.org/accounts/Hystrix_cristata/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, petits vertébrés et charognes, à l’occasion",
+    "quote": "They occasionally consume insects, small vertebrates and carrion",
+    "url": "https://animaldiversity.org/accounts/Hystrix_cristata/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104087619,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petites Antilles : mangroves, broussailles sèches et forêts humides. Il change de milieu selon la saison et préfère les endroits où les arbres ne forment pas un couvert complet.",
+    "quote": "can thrive in a vast range of environments including mangroves, xeric scrubs, dry scrub woodlands, humid forests",
+    "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petites Antilles : mangroves, broussailles sèches et forêts humides. Il change de milieu selon la saison et préfère les endroits où les arbres ne forment pas un couvert complet.",
+    "quote": "They make use of different habitats seasonally.",
+    "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petites Antilles : mangroves, broussailles sèches et forêts humides. Il change de milieu selon la saison et préfère les endroits où les arbres ne forment pas un couvert complet.",
+    "quote": "patchy vegetation that does not form a complete canopy near open areas",
+    "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Feuilles, surtout à la saison sèche",
+    "quote": "lesser Antillean iguanas tend to consume more foliage than fruit",
+    "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits, comme ceux de l’acérola et du mancenillier",
+    "quote": "including Barbados cherry ( Malpighia emarginata ) and Manchineel",
+    "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Graines",
+    "quote": "are herbivorous and consume a wide variety of plants, fruits, and seeds",
+    "url": "https://animaldiversity.org/accounts/Iguana_delicatissima/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2436412,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts du sud et du sud-ouest de Madagascar, surtout celles où les arbres se touchent. Il vit aussi dans les broussailles, plus sèches.",
+    "quote": "found in three distinct habitats in south and southwestern Madagascar: continuous canopy forest, brush and scrub forests, and mixed forests",
+    "url": "https://animaldiversity.org/accounts/Lemur_catta/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts du sud et du sud-ouest de Madagascar, surtout celles où les arbres se touchent. Il vit aussi dans les broussailles, plus sèches.",
+    "quote": "they are most commonly found in the continuous canopy forests",
+    "url": "https://animaldiversity.org/accounts/Lemur_catta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits, surtout ceux du tamarinier",
+    "quote": "The most important food source in the fruit from the Tamarind tree.",
+    "url": "https://animaldiversity.org/accounts/Lemur_catta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Feuilles, tiges, fleurs et sève",
+    "quote": "including fruits, leaves, stems, flowers, exudates (resin, latex, sap)",
+    "url": "https://animaldiversity.org/accounts/Lemur_catta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, araignées, caméléons et petits oiseaux",
+    "quote": "spiders, spider webs, chameleons, caterpillars insects, small birds, and termite mounds",
+    "url": "https://animaldiversity.org/accounts/Lemur_catta/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "The most important food source in the fruit from the Tamarind tree.",
+    "url": "https://animaldiversity.org/accounts/Lemur_catta/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104060941,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Prairies, broussailles, savanes, zones humides et forêts sèches d’Amérique du Sud, toujours avec assez de végétation pour chasser à couvert.",
+    "quote": "These habitats include dry mountain grasslands and scrublands, coastal flooded grasslands, savannahs and wetlands, temperate grasslands, savannahs and scrublands, and dry broadleaf forests.",
+    "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Prairies, broussailles, savanes, zones humides et forêts sèches d’Amérique du Sud, toujours avec assez de végétation pour chasser à couvert.",
+    "quote": "still provide enough cover to allow",
+    "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits mammifères, surtout des rongeurs",
+    "quote": "they predominately prey on small mammals",
+    "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux",
+    "quote": "will prey on other organisms such as birds, snakes, insects, amphibians and fish",
+    "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Serpents, insectes, amphibiens et poissons",
+    "quote": "will prey on other organisms such as birds, snakes, insects, amphibians and fish",
+    "url": "https://animaldiversity.org/accounts/Leopardus_geoffroyi/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2434982,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales, savanes, mangroves et fourrés épineux d’Amérique, en général sous 1 200 m d’altitude. Il lui faut une végétation dense.",
+    "quote": "including tropical forests, savannah grasslands, mangrove forests and marshes, and thorn scrub regions. They generally live at elevations below 1,200 m",
+    "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales, savanes, mangroves et fourrés épineux d’Amérique, en général sous 1 200 m d’altitude. Il lui faut une végétation dense.",
+    "quote": "Their primary habitat requirement is dense vegetative cover.",
+    "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits rongeurs, ses proies principales",
+    "quote": "The diet of ocelots consists of 65 to 66% small rodents",
+    "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Reptiles, oiseaux et mammifères de taille moyenne",
+    "quote": "12 to 18% reptiles, 6 to 10% medium-sized mammals, 4 to 11% birds",
+    "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Crustacés et poissons",
+    "quote": "2 to 7% crustaceans and fish",
+    "url": "https://animaldiversity.org/accounts/Leopardus_pardalis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2435172,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Roselières et prairies d’Afrique. Il fréquente aussi les fourrés, les bambous, les marais et les ruisseaux.",
+    "quote": "African servals are most commonly found in reed beds and grasslands",
+    "url": "https://animaldiversity.org/accounts/Leptailurus_serval/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Roselières et prairies d’Afrique. Il fréquente aussi les fourrés, les bambous, les marais et les ruisseaux.",
+    "quote": "They also spend time in forest brush, bamboo thickets, marshes, and streams within their home range.",
+    "url": "https://animaldiversity.org/accounts/Leptailurus_serval/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Rats, souris et musaraignes, presque toutes ses proies",
+    "quote": "Their diet consists of 93.5% small mammals (rats, mice, and shrews ) and 5% birds",
+    "url": "https://animaldiversity.org/accounts/Leptailurus_serval/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux",
+    "quote": "Their diet consists of 93.5% small mammals (rats, mice, and shrews ) and 5% birds",
+    "url": "https://animaldiversity.org/accounts/Leptailurus_serval/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, grenouilles et lézards, à l’occasion",
+    "quote": "the remainder including occasional insects, frogs, lizards",
+    "url": "https://animaldiversity.org/accounts/Leptailurus_serval/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2433753,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Rivières, lacs, ruisseaux, marais, rizières et côtes d’Europe, d’Asie et d’Afrique du Nord. Elle cherche sa nourriture dans l’eau et fait son gîte à terre, dans une berge, des racines ou des rochers.",
+    "quote": "forage in water and nest on land. They inhabit rivers, lakes, streams, freshwater and peat swamp forests, ricefields, ocean shores",
+    "url": "https://animaldiversity.org/accounts/Lutra_lutra/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Rivières, lacs, ruisseaux, marais, rizières et côtes d’Europe, d’Asie et d’Afrique du Nord. Elle cherche sa nourriture dans l’eau et fait son gîte à terre, dans une berge, des racines ou des rochers.",
+    "quote": "Covered dens and dry resting sites are found in earth tunnnels, tree roots, boulder piles, shrubs, and banks.",
+    "url": "https://animaldiversity.org/accounts/Lutra_lutra/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2441385,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Petites rivières, marais, mares et mangroves d’Afrique de l’Ouest et du Centre. Il évite les cours d’eau très larges et préfère la forêt, où les cachettes sont nombreuses.",
+    "quote": "low and medium altitude areas, small rivers, swamps, pools, mangroves and tend to avoid very wide river sections. Their favorite places are forest areas with small rivers and many hiding places.",
+    "url": "https://badoca.com/en/?p=93175"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Poissons",
+    "quote": "Fish Other vertebrates Terrestrial amphibians and reptiles Small mammals Birds Snails Annelid worms",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Crabes et crevettes",
+    "quote": "Crabs and shrimp",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Amphibiens, reptiles, petits mammifères et oiseaux",
+    "quote": "Terrestrial amphibians and reptiles Small mammals Birds",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Escargots, vers et insectes",
+    "quote": "Snails Annelid worms Arthropods",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/dwarf_crocodile/diet"
+   }
+  ]
+ },
+ {
+  "speciesId": 2441108,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Toundra arctique, au nord de la limite des arbres. L’été est court et vert, l’hiver long, très froid et venteux.",
+    "quote": "lives north of the tree line on the arctic tundra",
+    "url": "https://animaldiversity.org/accounts/Ovibos_moschatus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Toundra arctique, au nord de la limite des arbres. L’été est court et vert, l’hiver long, très froid et venteux.",
+    "quote": "Winters are long and very cold with little precipitation and harsh winds.",
+    "url": "https://animaldiversity.org/accounts/Ovibos_moschatus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2469188,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Rochers, éboulis, broussailles, bois, vergers et vignes. Il vit aussi sur les murs de pierre et les bâtiments.",
+    "quote": "rocky and scree areas, scrubland, deciduous and coniferous woodland, orchards, vineyards, fields, stone walls, and on buildings",
+    "url": "https://www.uicnmed.org/web2007/cd_rep_amp/materials/reptile_summery/podarcis_muralis.pdf"
+   }
+  ]
+ },
+ {
+  "speciesId": 2433573,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales d’Amérique, du Mexique au Brésil, sèches ou humides.",
+    "quote": "Kinkajous live in a variety of forest habitats including tropical dry forest, secondary forest, Amazonian rainforest, Atlantic coastal forest, tropical evergreen forest",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales d’Amérique, du Mexique au Brésil, sèches ou humides.",
+    "quote": "Kinkajous are distributed in neotropical forest regions from southern Tamaulipas, Mexico to southern Brazil.",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits mûrs, dont beaucoup de figues",
+    "quote": "figs are an important part of the kinkajou diet and can make up as much as half of the diet",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+    "quote": "Kinkajous are strictly nocturnal and arboreal.",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+    "quote": "Kinkajous spend the day sleeping in dens, often in the crotch or hole of a tree, and usually with members of their home group",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit la nuit et dans les arbres. Le jour, il dort dans un creux d’arbre, le plus souvent avec son groupe. Au crépuscule, le groupe se toilette et se retrouve, puis chacun part chercher sa nourriture de son côté.",
+    "quote": "At dusk members spend time allogrooming and socializing before separating to forage",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "frugivore",
+    "quote": "figs are an important part of the kinkajou diet and can make up as much as half of the diet",
+    "url": "https://animaldiversity.org/accounts/Potos_flavus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104061079,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Marais et marécages d’Asie du Sud et du Sud-Est. On le trouve aussi en forêt près des rivières, dans les roselières et les criques à marée.",
+    "quote": "Fishing cats live primarily in wetland areas, both marshes and swamps. These cats can be found in heavily forested regions adjacent to rivers or near jungles. They can also be found in scrub areas, reed beds, and tidal creek areas.",
+    "url": "https://animaldiversity.org/accounts/Prionailurus_viverrinus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Poissons, ses proies principales",
+    "quote": "revealed that that they primarily feed on fish",
+    "url": "https://animaldiversity.org/accounts/Prionailurus_viverrinus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Oiseaux, insectes et rongeurs",
+    "quote": "39 contained birds, 31 contained grass, 18 contained insects, 13 contained rodents",
+    "url": "https://animaldiversity.org/accounts/Prionailurus_viverrinus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Serpents, lézards et mollusques",
+    "quote": "a mixture of snakes, lizards, mollusks, rabbits and cows",
+    "url": "https://animaldiversity.org/accounts/Prionailurus_viverrinus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2436469,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales, bois clairs et jeunes forêts du nord-ouest de la Colombie. Il supporte mal tout changement de son milieu.",
+    "quote": "Cotton-top tamarins inhabit tropical rainforests, open woodlands, and secondary growth. They are sensitive to any alteration in their habitat.",
+    "url": "https://animaldiversity.org/accounts/Saguinus_oedipus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes",
+    "quote": "insects being 40% of their diet",
+    "url": "https://animaldiversity.org/accounts/Saguinus_oedipus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits",
+    "quote": "They also eat a large amount of fruit which consists of 38.4% of their diet.",
+    "url": "https://animaldiversity.org/accounts/Saguinus_oedipus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Gomme et sève des arbres",
+    "quote": "Feeding on exudates, which is known as gum feeding, takes up 14.4% of their diet.",
+    "url": "https://animaldiversity.org/accounts/Saguinus_oedipus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2434126,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+    "quote": "arid or semi-arid open plains and rocky crevices near rivers",
+    "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+    "quote": "flat, open habitats covered by scrub, grasses, and sparse trees",
+    "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Plaines sèches et ouvertes du sud de l’Afrique, à l’herbe rase et aux arbres rares. Il y creuse des réseaux de terriers.",
+    "quote": "they create complex burrow systems",
+    "url": "https://animaldiversity.org/accounts/Suricata_suricatta/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2436484,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales des Philippines, parmi les hautes herbes, les buissons, les bambous et les petits arbres. Il se déplace en sautant de branche en branche.",
+    "quote": "found in areas of tall grasses, bushes, bamboo shoots, and small trees in tropical rainforests",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts tropicales des Philippines, parmi les hautes herbes, les buissons, les bambous et les petits arbres. Il se déplace en sautant de branche en branche.",
+    "quote": "leaping from limb to limb",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes et araignées",
+    "quote": "They eat insects, spiders, lizards, and small vertebrate animals such as birds.",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Lézards et petits oiseaux",
+    "quote": "They eat insects, spiders, lizards, and small vertebrate animals such as birds.",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit la nuit et dans les arbres. Il vit en couple, parfois en petit groupe de quatre au plus. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
+    "quote": "form only male female pairs. They occasionally associate in small groups of generally no more than four animals",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il vit la nuit et dans les arbres. Il vit en couple, parfois en petit groupe de quatre au plus. Le jour, il dort caché dans la végétation dense. En danger, il pousse un cri très aigu.",
+    "quote": "When in danger, T. syrichta lets out a high pitched squeak. Tarsiers are arboreal and nocturnal. They spend the day hiding in dense vegetation and sleeping in trees.",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "insectivore",
+    "quote": "They eat insects, spiders, lizards, and small vertebrate animals such as birds.",
+    "url": "https://animaldiversity.org/accounts/Tarsius_syrichta/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2424499,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+    "quote": "Lake Titicaca is at an elevation of 3,812 m",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+    "quote": "The temperature is a constant 10°C in deep waters",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lac Titicaca, entre le Pérou et la Bolivie, à 3 812 m d’altitude. Les adultes se tiennent plutôt au fond, où l’eau reste à 10 °C ; les jeunes vivent près de la surface, là où le lac est peu profond.",
+    "quote": "found in deep waters closer to the bottom of the lake, especially adult frogs. However, juveniles are found exclusively in shallower areas of the lake.",
+    "url": "https://animaldiversity.org/accounts/Telmatobius_culeus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2470854,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent dans les arbres jusqu’à huit mois.",
+    "quote": "Adult Komodo dragons live mainly in tropical savannah forests. They prefer open lowland areas with tall grasses and bushes",
+    "url": "https://animaldiversity.org/accounts/Varanus_komodoensis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Savanes boisées de quelques îles d’Indonésie, surtout les plaines ouvertes à hautes herbes. Les jeunes vivent dans les arbres jusqu’à huit mois.",
+    "quote": "Young Komodo dragons are arboreal and live in forested regions until they are eight months old.",
+    "url": "https://animaldiversity.org/accounts/Varanus_komodoensis/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104060633,
+  "evidence": [
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Fruits",
+    "quote": "coatis usually seek out fruits and invertebrates",
+    "url": "https://animaldiversity.org/accounts/Nasua_nasua/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Larves de coléoptères, araignées, fourmis et autres invertébrés",
+    "quote": "larval beetles, scorpions, centipedes, spiders, ants, termites",
+    "url": "https://animaldiversity.org/accounts/Nasua_nasua/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Œufs, lézards, petits mammifères et charognes",
+    "quote": "lizards, small mammals, rodents, and carrion when it is available",
+    "url": "https://animaldiversity.org/accounts/Nasua_nasua/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104048045,
+  "evidence": [
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Sève des arbres, son aliment principal",
+    "quote": "the common marmoset generally feeds on tree sap",
+    "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Insectes, araignées, fruits, fleurs et nectar",
+    "quote": "has also been found to eat insects, spiders, fruit, flowers, and nectar",
+    "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits lézards, œufs, oisillons et grenouilles, plus rarement",
+    "quote": "Less frequently, they have been observed feeding on small lizards, bird's eggs, nestlings, and frogs.",
+    "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104041498,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Hautes montagnes du centre et du nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
+    "quote": "High elevations in the mountains of northeast-central Taiwan, 2600 to 3200 m elevation.",
+    "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Caudata/Hynobiidae/Hynobiinae/Hynobius/Hynobius-formosanus"
+   }
+  ]
+ }
 ]

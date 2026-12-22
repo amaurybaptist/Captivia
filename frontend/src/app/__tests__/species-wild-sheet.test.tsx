@@ -22,7 +22,7 @@ import SpeciesDetailPage from '../[locale]/(app)/species/[id]/page';
 
 const source = [{ type: 'guide', title: 'Source', url: 'https://example.org/page' }];
 
-async function show(latin: string, name: string) {
+async function show(latin: string, name: string, sociability = 'grégaire') {
   (api.getSpecies as jest.Mock).mockResolvedValue({
     key: 42,
     scientificName: latin,
@@ -34,7 +34,7 @@ async function show(latin: string, name: string) {
       recommendedFoods: [{ name: 'Poissons', frequency: 'quotidienne', notes: '1 kg par jour' }], sources: source,
     },
     habitat: { habitatType: 'libre', minSpaceSize: 'Rivières et rizières d’Asie.', tempMin: 20, tempMax: 28, costEstimate: 'élevé', sources: source },
-    behavior: { generalBehavior: 'Vit en famille.', sociability: 'grégaire', difficultyLevel: 'expert', sources: source },
+    behavior: { generalBehavior: 'Vit en famille.', sociability, difficultyLevel: 'expert', sources: source },
   });
   (api.getSpeciesHealth as jest.Mock).mockResolvedValue({ editorial: { diseases: [{ name: 'Calculs rénaux', symptoms: 'Fatigue' }], sources: source } });
   (api.getRecommendedEquipment as jest.Mock).mockResolvedValue(null);
@@ -61,6 +61,12 @@ describe('fiche d’un animal sauvage', () => {
     expect(screen.queryByTestId('add-species-animal')).not.toBeInTheDocument();
     for (const text of [/1 kg par jour/, /Ration à compléter/, /20–28/, /Calculs rénaux/, /Nichoir/, fr.species.difficultyLevel, fr.species.cost, fr.species.mealFrequency])
       expect(screen.queryByText(text)).not.toBeInTheDocument();
+  });
+
+  it('dit qu’un solitaire vit seul, sans conseiller de le garder seul', async () => {
+    await show('Varanus komodoensis', 'Varan de Komodo', 'solitaire');
+    expect(screen.getByText(fr.species.wild.solitary)).toBeInTheDocument();
+    expect(screen.queryByText(fr.species.values.sociability.solitaire)).not.toBeInTheDocument();
   });
 
   it('garde la fiche complète et le bouton pour un animal de compagnie', async () => {
