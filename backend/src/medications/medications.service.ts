@@ -3,11 +3,12 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AnimalsService } from '../animals/animals.service';
 import { CreateMedicationDto, UpdateMedicationDto } from './dto/medication.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
-import { calendarDate } from '../common/dto/field-rules';
+import { calendarDate, dayKeyOf } from '../common/dto/field-rules';
 
 /** « Tous les N mois » : au-delà de cinq ans, c'est une faute de frappe. */
 const MAX_INTERVAL_MONTHS = 60;
@@ -54,6 +55,7 @@ function normalizeMedicationSchedule(input: ScheduleFields): ScheduleFields {
     times: everyHours ? times.slice(0, 1) : times,
   };
 }
+import { rethrowGone } from '../common/helpers/record-gone';
 
 @Injectable()
 export class MedicationsService {
@@ -71,9 +73,14 @@ export class MedicationsService {
     });
   }
 
-  async findOne(animalId: string, medicationId: string, userId: string) {
-    await this.animalsService.assertOwned(animalId, userId);
-    const medication = await this.prisma.medication.findFirst({
+  async findOne(
+    animalId: string,
+    medicationId: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ) {
+    await this.animalsService.assertOwned(animalId, userId, client);
+    const medication = await client.medication.findFirst({
       where: { id: medicationId, animalId },
     });
     if (!medication) {
@@ -84,7 +91,7 @@ export class MedicationsService {
 
   /** La date de fin ne peut pas précéder la date de début (même règle que les rappels de vaccin). */
   private assertEndDateValid(startDate: Date, endDate: Date | null) {
-    if (endDate && endDate.getTime() < startDate.getTime()) {
+    if (endDate && dayKeyOf(endDate) < dayKeyOf(startDate)) {
       throw new BadRequestException(
         'endDate must be greater than or equal to startDate.',
       );
@@ -122,66 +129,69 @@ export class MedicationsService {
     userId: string,
     dto: UpdateMedicationDto,
   ) {
-    await this.animalsService.assertWritable(animalId, userId);
-    const existing = await this.findOne(animalId, medicationId, userId);
-    const startDate =
-      dto.startDate !== undefined
-        ? calendarDate(dto.startDate)
-        : existing.startDate;
-    const endDate =
-      dto.endDate === undefined
-        ? existing.endDate
-        : dto.endDate
-          ? calendarDate(dto.endDate)
-          : null;
-    // Contrôle sur les valeurs finales (champ modifié, sinon valeur enregistrée ; null = effacée),
-    // seulement si une date change : arrêter un traitement ancien reste toujours possible.
-    if (dto.startDate !== undefined || dto.endDate !== undefined) {
-      this.assertEndDateValid(startDate, endDate);
-    }
-    const data: Record<string, unknown> = {};
-    if (dto.kind !== undefined) data.kind = dto.kind;
-    if (dto.name !== undefined) data.name = dto.name;
-    if (dto.dose !== undefined) data.dose = dto.dose;
-    if (dto.unit !== undefined) data.unit = dto.unit;
-    // Même principe pour le rythme : recalculé en entier dès qu'un de ses champs change.
-    if (
-      dto.frequency !== undefined ||
-      dto.intervalHours !== undefined ||
-      dto.intervalCount !== undefined ||
-      dto.times !== undefined
-    ) {
-      Object.assign(
+    return this.animalsService.editRecord(animalId, userId, async (tx) => {
+      const existing = await this.findOne(animalId, medicationId, userId, tx);
+      const startDate =
+        dto.startDate !== undefined
+          ? calendarDate(dto.startDate)
+          : existing.startDate;
+      const endDate =
+        dto.endDate === undefined
+          ? existing.endDate
+          : dto.endDate
+            ? calendarDate(dto.endDate)
+            : null;
+      // Contrôle sur les valeurs finales (champ modifié, sinon valeur enregistrée ; null = effacée),
+      // seulement si une date change : arrêter un traitement ancien reste toujours possible.
+      if (dto.startDate !== undefined || dto.endDate !== undefined) {
+        this.assertEndDateValid(startDate, endDate);
+      }
+      const data: Record<string, unknown> = {};
+      if (dto.kind !== undefined) data.kind = dto.kind;
+      if (dto.name !== undefined) data.name = dto.name;
+      if (dto.dose !== undefined) data.dose = dto.dose;
+      if (dto.unit !== undefined) data.unit = dto.unit;
+      // Même principe pour le rythme : recalculé en entier dès qu'un de ses champs change.
+      if (
+        dto.frequency !== undefined ||
+        dto.intervalHours !== undefined ||
+        dto.intervalCount !== undefined ||
+        dto.times !== undefined
+      ) {
+        Object.assign(
+          data,
+          normalizeMedicationSchedule({
+            frequency: dto.frequency ?? existing.frequency,
+            intervalHours:
+              dto.intervalHours !== undefined
+                ? dto.intervalHours
+                : existing.intervalHours,
+            intervalCount:
+              dto.intervalCount !== undefined
+                ? dto.intervalCount
+                : existing.intervalCount,
+            times: dto.times ?? existing.times ?? [],
+          }),
+        );
+      }
+      if (dto.startDate !== undefined) data.startDate = startDate;
+      if (dto.endDate !== undefined) data.endDate = endDate;
+      if (dto.notes !== undefined) data.notes = dto.notes;
+      if (dto.active !== undefined) data.active = dto.active;
+      return tx.medication.update({
+        where: { id: medicationId },
         data,
-        normalizeMedicationSchedule({
-          frequency: dto.frequency ?? existing.frequency,
-          intervalHours:
-            dto.intervalHours !== undefined
-              ? dto.intervalHours
-              : existing.intervalHours,
-          intervalCount:
-            dto.intervalCount !== undefined
-              ? dto.intervalCount
-              : existing.intervalCount,
-          times: dto.times ?? existing.times ?? [],
-        }),
-      );
-    }
-    if (dto.startDate !== undefined) data.startDate = startDate;
-    if (dto.endDate !== undefined) data.endDate = endDate;
-    if (dto.notes !== undefined) data.notes = dto.notes;
-    if (dto.active !== undefined) data.active = dto.active;
-    return this.prisma.medication.update({
-      where: { id: medicationId },
-      data,
+      });
     });
   }
 
   async remove(animalId: string, medicationId: string, userId: string) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, medicationId, userId);
-    return this.prisma.medication.delete({
-      where: { id: medicationId },
-    });
+    return this.prisma.medication
+      .delete({
+        where: { id: medicationId },
+      })
+      .catch(rethrowGone('Medication not found'));
   }
 }

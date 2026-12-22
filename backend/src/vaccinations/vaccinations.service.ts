@@ -3,6 +3,7 @@ import {
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AnimalsService } from '../animals/animals.service';
 import {
@@ -10,7 +11,8 @@ import {
   UpdateVaccinationDto,
 } from './dto/vaccination.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
-import { calendarDate } from '../common/dto/field-rules';
+import { calendarDate, dayKeyOf } from '../common/dto/field-rules';
+import { rethrowGone } from '../common/helpers/record-gone';
 
 @Injectable()
 export class VaccinationsService {
@@ -28,9 +30,14 @@ export class VaccinationsService {
     });
   }
 
-  async findOne(animalId: string, vaccinationId: string, userId: string) {
-    await this.animalsService.assertOwned(animalId, userId);
-    const vaccination = await this.prisma.vaccination.findFirst({
+  async findOne(
+    animalId: string,
+    vaccinationId: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ) {
+    await this.animalsService.assertOwned(animalId, userId, client);
+    const vaccination = await client.vaccination.findFirst({
       where: { id: vaccinationId, animalId },
     });
     if (!vaccination) {
@@ -41,7 +48,7 @@ export class VaccinationsService {
 
   /** Le rappel (nextDueDate) ne peut pas être antérieur à la date du vaccin. */
   private assertNextDueDateValid(date: Date, nextDueDate: Date | null) {
-    if (nextDueDate && nextDueDate.getTime() < date.getTime()) {
+    if (nextDueDate && dayKeyOf(nextDueDate) < dayKeyOf(date)) {
       throw new BadRequestException(
         'nextDueDate must be greater than or equal to the vaccination date.',
       );
@@ -72,39 +79,42 @@ export class VaccinationsService {
     userId: string,
     dto: UpdateVaccinationDto,
   ) {
-    await this.animalsService.assertWritable(animalId, userId);
-    const existing = await this.findOne(animalId, vaccinationId, userId);
-    const date =
-      dto.date !== undefined ? calendarDate(dto.date) : existing.date;
-    const nextDueDate =
-      dto.nextDueDate === undefined
-        ? existing.nextDueDate
-        : dto.nextDueDate
-          ? calendarDate(dto.nextDueDate)
-          : null;
-    // Seulement si une date change : corriger le nom d'une fiche ancienne reste possible.
-    if (dto.date !== undefined || dto.nextDueDate !== undefined) {
-      this.assertNextDueDateValid(date, nextDueDate);
-    }
+    return this.animalsService.editRecord(animalId, userId, async (tx) => {
+      const existing = await this.findOne(animalId, vaccinationId, userId, tx);
+      const date =
+        dto.date !== undefined ? calendarDate(dto.date) : existing.date;
+      const nextDueDate =
+        dto.nextDueDate === undefined
+          ? existing.nextDueDate
+          : dto.nextDueDate
+            ? calendarDate(dto.nextDueDate)
+            : null;
+      // Seulement si une date change : corriger le nom d'une fiche ancienne reste possible.
+      if (dto.date !== undefined || dto.nextDueDate !== undefined) {
+        this.assertNextDueDateValid(date, nextDueDate);
+      }
 
-    const data: Record<string, unknown> = {};
-    if (dto.name !== undefined) data.name = dto.name;
-    if (dto.date !== undefined) data.date = date;
-    if (dto.nextDueDate !== undefined) data.nextDueDate = nextDueDate;
-    if (dto.batchNumber !== undefined) data.batchNumber = dto.batchNumber;
-    if (dto.vetName !== undefined) data.vetName = dto.vetName;
-    if (dto.notes !== undefined) data.notes = dto.notes;
-    return this.prisma.vaccination.update({
-      where: { id: vaccinationId },
-      data,
+      const data: Record<string, unknown> = {};
+      if (dto.name !== undefined) data.name = dto.name;
+      if (dto.date !== undefined) data.date = date;
+      if (dto.nextDueDate !== undefined) data.nextDueDate = nextDueDate;
+      if (dto.batchNumber !== undefined) data.batchNumber = dto.batchNumber;
+      if (dto.vetName !== undefined) data.vetName = dto.vetName;
+      if (dto.notes !== undefined) data.notes = dto.notes;
+      return tx.vaccination.update({
+        where: { id: vaccinationId },
+        data,
+      });
     });
   }
 
   async remove(animalId: string, vaccinationId: string, userId: string) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, vaccinationId, userId);
-    return this.prisma.vaccination.delete({
-      where: { id: vaccinationId },
-    });
+    return this.prisma.vaccination
+      .delete({
+        where: { id: vaccinationId },
+      })
+      .catch(rethrowGone('Vaccination not found'));
   }
 }

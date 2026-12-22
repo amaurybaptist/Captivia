@@ -41,6 +41,8 @@ describe('AnimalsService', () => {
     updatedAt: new Date(),
   };
 
+  // Même lecture dans et hors transaction (archivage, écritures sous verrou).
+  const findAnimal = jest.fn();
   // Transaction context used by create() (prisma.$transaction(async (tx) => ...))
   const mockTx = {
     $queryRaw: jest.fn().mockResolvedValue([{ id: 'user-id-123' }]),
@@ -51,6 +53,7 @@ describe('AnimalsService', () => {
     },
     animal: {
       create: jest.fn(),
+      findUnique: findAnimal,
       update: jest.fn(),
       findUniqueOrThrow: jest.fn(),
     },
@@ -66,7 +69,7 @@ describe('AnimalsService', () => {
     animal: {
       create: jest.fn(),
       findMany: jest.fn(),
-      findUnique: jest.fn(),
+      findUnique: findAnimal,
       update: jest.fn(),
       delete: jest.fn(),
     },
@@ -433,11 +436,11 @@ describe('AnimalsService', () => {
   describe('archivage', () => {
     it('archive : pose la date et le motif, sans toucher au reste', async () => {
       mockPrismaService.animal.findUnique.mockResolvedValue(mockAnimal);
-      mockPrismaService.animal.update.mockResolvedValue({ id: mockAnimalId });
+      mockTx.animal.update.mockResolvedValue({ id: mockAnimalId });
 
       await service.archive(mockAnimalId, mockUserId, 'deceased');
 
-      expect(mockPrismaService.animal.update).toHaveBeenCalledWith(
+      expect(mockTx.animal.update).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: mockAnimalId },
           data: { archiveReason: 'deceased', archivedAt: expect.any(Date) },
@@ -451,7 +454,7 @@ describe('AnimalsService', () => {
         archivedAt: new Date('2026-01-01T00:00:00Z'),
       });
       await service.archive(mockAnimalId, mockUserId, 'rehomed');
-      expect(mockPrismaService.animal.update).toHaveBeenCalledWith(
+      expect(mockTx.animal.update).toHaveBeenCalledWith(
         expect.objectContaining({ data: { archiveReason: 'rehomed' } }),
       );
     });
@@ -531,7 +534,7 @@ describe('AnimalsService', () => {
       await expect(
         service.archive(mockAnimalId, mockUserId, 'other'),
       ).rejects.toThrow(ForbiddenException);
-      expect(mockPrismaService.animal.update).not.toHaveBeenCalled();
+      expect(mockTx.animal.update).not.toHaveBeenCalled();
     });
   });
 });

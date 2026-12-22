@@ -13,6 +13,7 @@ import {
   CreateAnimalDto,
   UpdateAnimalDto,
 } from './dto/animal.dto';
+import { rethrowGone } from '../common/helpers/record-gone';
 import { calendarDate } from '../common/dto/field-rules';
 import { ensureAnimalOwnership } from '../common/helpers/ownership.helper';
 import {
@@ -121,6 +122,8 @@ function rethrowForeignKeyError(error: unknown): never {
   }
   throw error;
 }
+
+const gone = rethrowGone('Animal not found');
 
 @Injectable()
 export class AnimalsService {
@@ -238,8 +241,9 @@ export class AnimalsService {
   async assertOwned(
     id: string,
     userId: string,
+    client: Prisma.TransactionClient = this.prisma,
   ): Promise<{ archivedAt: Date | null }> {
-    const animal = await this.prisma.animal.findUnique({
+    const animal = await client.animal.findUnique({
       where: { id },
       select: { userId: true, archivedAt: true },
     });
@@ -253,8 +257,12 @@ export class AnimalsService {
   }
 
   /** Comme `assertOwned`, et refuse d'écrire dans le carnet d'un animal archivé (409). */
-  async assertWritable(id: string, userId: string): Promise<void> {
-    const { archivedAt } = await this.assertOwned(id, userId);
+  async assertWritable(
+    id: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ): Promise<void> {
+    const { archivedAt } = await this.assertOwned(id, userId, client);
     if (archivedAt) {
       throw new ConflictException({
         statusCode: 409,
@@ -265,18 +273,37 @@ export class AnimalsService {
   }
 
   /**
+   * Modification d'une fiche dont la règle porte sur plusieurs champs : relue et écrite sous le
+   * verrou du compte, sinon deux modifications partielles se valident chacune sur l'ancien état.
+   */
+  async editRecord<T>(
+    id: string,
+    userId: string,
+    work: (tx: Prisma.TransactionClient) => Promise<T>,
+  ): Promise<T> {
+    return this.prisma.$transaction(async (tx) => {
+      await this.lockAccount(tx, userId);
+      await this.assertWritable(id, userId, tx);
+      return work(tx);
+    });
+  }
+
+  /**
    * Archive l'animal : il sort du quotidien (agenda, rappels, limite gratuite) et son carnet reste
    * lisible. Rejouable : un animal déjà archivé garde sa date, seul le motif change.
    */
   async archive(id: string, userId: string, reason: ArchiveReason) {
-    const { archivedAt } = await this.assertOwned(id, userId);
-    return this.prisma.animal.update({
-      where: { id },
-      data: {
-        archiveReason: reason,
-        ...(archivedAt ? {} : { archivedAt: new Date() }),
-      },
-      select: { id: true, archivedAt: true, archiveReason: true },
+    return this.prisma.$transaction(async (tx) => {
+      await this.lockAccount(tx, userId);
+      const { archivedAt } = await this.assertOwned(id, userId, tx);
+      return tx.animal.update({
+        where: { id },
+        data: {
+          archiveReason: reason,
+          ...(archivedAt ? {} : { archivedAt: new Date() }),
+        },
+        select: { id: true, archivedAt: true, archiveReason: true },
+      });
     });
   }
 
@@ -417,6 +444,10 @@ export class AnimalsService {
         updateData[field] = updateAnimalDto[field];
       }
     }
+    // Le type décrit le numéro : effacé avec lui.
+    if (updateData.identificationNumber === null) {
+      updateData.identificationType = null;
+    }
     if (updateAnimalDto.sterilized !== undefined) {
       updateData.sterilized = updateAnimalDto.sterilized;
     }
@@ -445,7 +476,7 @@ export class AnimalsService {
     const touchesLineage = LINEAGE_FIELDS.some(
       (field) => updateData[field] !== undefined,
     );
-    if (!touchesLineage) return write(this.prisma);
+    if (!touchesLineage) return write(this.prisma).catch(gone);
 
     // Filiation relue et vérifiée sous verrou : deux liens posés en même temps (A père de B, B père
     // de A) se valideraient sinon l'un et l'autre.
@@ -475,6 +506,7 @@ export class AnimalsService {
         );
         return write(tx);
       })
+      .catch(gone)
       .catch(rethrowForeignKeyError);
   }
 
@@ -501,9 +533,11 @@ export class AnimalsService {
   async remove(id: string, userId: string) {
     await ensureAnimalOwnership(this.prisma, id, userId);
 
-    return this.prisma.animal.delete({
-      where: { id },
-    });
+    return this.prisma.animal
+      .delete({
+        where: { id },
+      })
+      .catch(gone);
   }
 
   private buildPublicUrl(slug: string, locale?: string): string {
@@ -590,8 +624,11 @@ export class AnimalsService {
   ): Promise<PublicLinkState> {
     const animal = await ensureAnimalOwnership(this.prisma, animalId, userId);
 
-    if (input.enabled === true) {
+    // Archivé, l'animal n'a plus de page : rien ne s'y prépare, tout peut s'y couper.
+    if (input.enabled === true || input.showHealth === true) {
       await this.assertWritable(animalId, userId);
+    }
+    if (input.enabled === true) {
       await this.assertPremium(userId);
     }
 
@@ -618,7 +655,7 @@ export class AnimalsService {
     userId: string,
     locale?: string,
   ): Promise<PublicLinkState> {
-    await ensureAnimalOwnership(this.prisma, animalId, userId);
+    await this.assertWritable(animalId, userId);
     await this.assertPremium(userId);
     await this.assignNewSlug(animalId, true);
     return this.readPublicLinkState(animalId, locale);

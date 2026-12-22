@@ -68,6 +68,8 @@ export class AccountService {
 
     const mediaKeys = await this.community.mediaKeysOf(userId);
     await this.prisma.$transaction(async (tx) => {
+      // Le compte d'abord, comme les écritures du carnet : dans l'autre ordre, les deux se bloquent.
+      await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
       await this.community.deleteRows(tx, userId, true);
       const animalFilter = { animal: { userId } };
       await tx.notificationEvent.deleteMany({ where: { userId } });

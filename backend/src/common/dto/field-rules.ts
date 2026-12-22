@@ -5,10 +5,14 @@ import {
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 
+/** Octet nul et demi-caractères isolés : invisibles, et refusés par PostgreSQL (500). */
+const storable = (text: string) =>
+  text.replaceAll('\0', '').replace(/\p{Surrogate}/gu, '');
+
 /** Retire les espaces autour d'un texte (les autres valeurs passent telles quelles). */
 export function Trim() {
   return Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
+    typeof value === 'string' ? storable(value).trim() : value,
   );
 }
 
@@ -16,7 +20,7 @@ export function Trim() {
 export function TrimToNull() {
   return Transform(({ value }: { value: unknown }) => {
     if (typeof value !== 'string') return value;
-    return value.trim() || null;
+    return storable(value).trim() || null;
   });
 }
 

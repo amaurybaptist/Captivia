@@ -11,6 +11,7 @@ import {
 } from './dto/breeding-record.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
+import { rethrowGone } from '../common/helpers/record-gone';
 
 @Injectable()
 export class BreedingService {
@@ -104,8 +105,10 @@ export class BreedingService {
   async remove(animalId: string, recordId: string, userId: string) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, recordId, userId);
-    return this.prisma.breedingRecord.delete({
-      where: { id: recordId },
-    });
+    return this.prisma.breedingRecord
+      .delete({
+        where: { id: recordId },
+      })
+      .catch(rethrowGone('Breeding record not found'));
   }
 }

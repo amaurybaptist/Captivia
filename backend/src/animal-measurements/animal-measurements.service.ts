@@ -3,6 +3,7 @@ import {
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AnimalsService } from '../animals/animals.service';
 import {
@@ -11,6 +12,7 @@ import {
 } from './dto/measurement.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
+import { rethrowGone } from '../common/helpers/record-gone';
 
 @Injectable()
 export class AnimalMeasurementsService {
@@ -28,9 +30,14 @@ export class AnimalMeasurementsService {
     });
   }
 
-  async findOne(animalId: string, measurementId: string, userId: string) {
-    await this.animalsService.assertOwned(animalId, userId);
-    const measurement = await this.prisma.animalMeasurement.findFirst({
+  async findOne(
+    animalId: string,
+    measurementId: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ) {
+    await this.animalsService.assertOwned(animalId, userId, client);
+    const measurement = await client.animalMeasurement.findFirst({
       where: { id: measurementId, animalId },
     });
     if (!measurement) {
@@ -67,35 +74,38 @@ export class AnimalMeasurementsService {
     userId: string,
     dto: UpdateAnimalMeasurementDto,
   ) {
-    await this.animalsService.assertWritable(animalId, userId);
-    const existing = await this.findOne(animalId, measurementId, userId);
-    // Champ vidé (null) : effacé ; mais une mesure garde toujours un poids ou une taille.
-    const weightKg =
-      dto.weightKg !== undefined ? dto.weightKg : existing.weightKg;
-    const heightCm =
-      dto.heightCm !== undefined ? dto.heightCm : existing.heightCm;
-    if (weightKg == null && heightCm == null) {
-      throw new BadRequestException(
-        'At least one of weightKg or heightCm is required for a measurement.',
-      );
-    }
-    const data: Record<string, unknown> = {};
-    if (dto.weightKg !== undefined) data.weightKg = dto.weightKg;
-    if (dto.heightCm !== undefined) data.heightCm = dto.heightCm;
-    if (dto.measuredAt !== undefined)
-      data.measuredAt = calendarDate(dto.measuredAt);
-    if (dto.notes !== undefined) data.notes = dto.notes;
-    return this.prisma.animalMeasurement.update({
-      where: { id: measurementId },
-      data,
+    return this.animalsService.editRecord(animalId, userId, async (tx) => {
+      const existing = await this.findOne(animalId, measurementId, userId, tx);
+      // Champ vidé (null) : effacé ; mais une mesure garde toujours un poids ou une taille.
+      const weightKg =
+        dto.weightKg !== undefined ? dto.weightKg : existing.weightKg;
+      const heightCm =
+        dto.heightCm !== undefined ? dto.heightCm : existing.heightCm;
+      if (weightKg == null && heightCm == null) {
+        throw new BadRequestException(
+          'At least one of weightKg or heightCm is required for a measurement.',
+        );
+      }
+      const data: Record<string, unknown> = {};
+      if (dto.weightKg !== undefined) data.weightKg = dto.weightKg;
+      if (dto.heightCm !== undefined) data.heightCm = dto.heightCm;
+      if (dto.measuredAt !== undefined)
+        data.measuredAt = calendarDate(dto.measuredAt);
+      if (dto.notes !== undefined) data.notes = dto.notes;
+      return tx.animalMeasurement.update({
+        where: { id: measurementId },
+        data,
+      });
     });
   }
 
   async remove(animalId: string, measurementId: string, userId: string) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, measurementId, userId);
-    return this.prisma.animalMeasurement.delete({
-      where: { id: measurementId },
-    });
+    return this.prisma.animalMeasurement
+      .delete({
+        where: { id: measurementId },
+      })
+      .catch(rethrowGone('Measurement not found'));
   }
 }

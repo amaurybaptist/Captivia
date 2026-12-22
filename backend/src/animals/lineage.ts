@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { dayKeyOf } from '../common/dto/field-rules';
 
 /** Codes des 400 de parenté : le client affiche le message traduit correspondant. */
 export const PARENT_IS_DESCENDANT_CODE = 'PARENT_IS_DESCENDANT';
@@ -40,7 +41,7 @@ const refuse = (code: string, message: string) =>
   new BadRequestException({ statusCode: 400, code, message });
 
 function assertBornBefore(parent: Date | null, child: Date | null) {
-  if (parent && child && parent.getTime() > child.getTime()) {
+  if (parent && child && dayKeyOf(parent) > dayKeyOf(child)) {
     throw refuse(
       PARENT_BORN_AFTER_CHILD_CODE,
       'A parent cannot be born after its offspring.',
@@ -92,7 +93,9 @@ export async function assertLineage(
 ): Promise<void> {
   const speciesChanged = !!before && before.speciesId !== next.speciesId;
   const birthChanged =
-    !!before && before.birthDate?.getTime() !== next.birthDate?.getTime();
+    !!before &&
+    (before.birthDate && dayKeyOf(before.birthDate)) !==
+      (next.birthDate && dayKeyOf(next.birthDate));
 
   const sexChanged = !!before && before.sex !== next.sex;
 

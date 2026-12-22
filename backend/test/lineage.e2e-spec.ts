@@ -98,6 +98,21 @@ describe('Filiation (E2E)', () => {
     await patch(child, { name: 'Renommé', motherId: mother }).expect(200);
   });
 
+  it('une naissance ancienne enregistrée avec une heure se compare au jour', async () => {
+    const father = await add({});
+    const child = await add({});
+    const at = (id: string, birthDate: string) =>
+      prisma.animal.update({ where: { id }, data: { birthDate } });
+    await at(father, '2026-04-01T10:00:00.000Z');
+    await patch(child, { birthDate: '2026-04-01', fatherId: father }).expect(
+      200,
+    );
+    // Lien ancien et incohérent : renvoyer le même jour n'est pas un changement.
+    await at(father, '2026-05-01T00:00:00.000Z');
+    await at(child, '2026-04-01T10:00:00.000Z');
+    await patch(child, { name: 'Z', birthDate: '2026-04-01' }).expect(200);
+  });
+
   it(`${GENERATIONS} générations : la boucle est vue, et la vérification reste rapide`, async () => {
     const ids = Array.from({ length: GENERATIONS }, () => randomUUID());
     await prisma.animal.createMany({

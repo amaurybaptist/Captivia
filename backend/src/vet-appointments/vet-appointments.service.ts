@@ -6,6 +6,7 @@ import {
   UpdateVetAppointmentDto,
 } from './dto/vet-appointment.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
+import { rethrowGone } from '../common/helpers/record-gone';
 
 @Injectable()
 export class VetAppointmentsService {
@@ -79,8 +80,10 @@ export class VetAppointmentsService {
   async remove(animalId: string, appointmentId: string, userId: string) {
     await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, appointmentId, userId);
-    return this.prisma.vetAppointment.delete({
-      where: { id: appointmentId },
-    });
+    return this.prisma.vetAppointment
+      .delete({
+        where: { id: appointmentId },
+      })
+      .catch(rethrowGone('Vet appointment not found'));
   }
 }

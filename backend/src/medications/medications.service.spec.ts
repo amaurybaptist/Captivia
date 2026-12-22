@@ -25,6 +25,9 @@ describe('MedicationsService — dates', () => {
   const animals = {
     assertOwned: jest.fn().mockResolvedValue({ archivedAt: null }),
     assertWritable: jest.fn().mockResolvedValue(undefined),
+    editRecord: jest.fn(
+      (_a: string, _u: string, work: (tx: unknown) => unknown) => work(prisma),
+    ),
   };
   const service = new MedicationsService(
     prisma as unknown as PrismaService,

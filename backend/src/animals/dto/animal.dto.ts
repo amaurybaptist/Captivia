@@ -9,6 +9,7 @@ import {
   IsUUID,
   MinLength,
   MaxLength,
+  Max,
   Min,
   ArrayMaxSize,
 } from 'class-validator';
@@ -29,6 +30,9 @@ export const IDENTIFICATION_TYPES = [
   'ring',
   'other',
 ] as const;
+
+/** Plus grand entier de la colonne `speciesId`. */
+const MAX_INT4 = 2_147_483_647;
 
 export const ARCHIVE_REASONS = ['deceased', 'rehomed', 'other'] as const;
 export type ArchiveReason = (typeof ARCHIVE_REASONS)[number];
@@ -99,6 +103,7 @@ class AnimalIdentityDto {
 export class CreateAnimalDto extends AnimalIdentityDto {
   @IsInt()
   @Min(1)
+  @Max(MAX_INT4)
   @Type(() => Number)
   speciesId: number;
 
@@ -119,6 +124,7 @@ export class UpdateAnimalDto extends AnimalIdentityDto {
   @OptionalNotNull()
   @IsInt()
   @Min(1)
+  @Max(MAX_INT4)
   @Type(() => Number)
   speciesId?: number;
 

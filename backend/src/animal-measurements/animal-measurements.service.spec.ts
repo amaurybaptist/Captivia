@@ -48,6 +48,10 @@ describe('Mesures (poids / taille)', () => {
     const animals = {
       assertOwned: jest.fn().mockResolvedValue({ archivedAt: null }),
       assertWritable: jest.fn().mockResolvedValue(undefined),
+      editRecord: jest.fn(
+        (_a: string, _u: string, work: (tx: unknown) => unknown) =>
+          work(prisma),
+      ),
     };
     const service = new AnimalMeasurementsService(
       prisma as unknown as PrismaService,

@@ -244,6 +244,16 @@ describe('Carnet — accès et limite d’animaux (E2E)', () => {
         'ANIMAL_ARCHIVED',
       ]);
     }
+    // Sa page publique ne se prépare pas, elle se coupe.
+    for (const [method, path, body] of [
+      ['patch', `/${id}/public-link`, { showHealth: true }],
+      ['post', `/${id}/public-link/regenerate`, undefined],
+    ] as [Method, string, object?][]) {
+      await owner.call(method, path, body).expect(409);
+    }
+    await owner
+      .call('patch', `/${id}/public-link`, { enabled: false })
+      .expect(200);
     // L'identité se corrige encore (une photo, un nom mal écrit).
     await owner.call('patch', `/${id}`, { notes: 'Un bon chien' }).expect(200);
   });
