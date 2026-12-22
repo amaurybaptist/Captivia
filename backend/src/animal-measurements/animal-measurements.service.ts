@@ -23,7 +23,7 @@ export class AnimalMeasurementsService {
     await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.animalMeasurement.findMany({
       where: { animalId },
-      orderBy: [{ measuredAt: 'desc' }, { id: 'asc' }],
+      orderBy: [{ measuredAt: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
   }
@@ -92,6 +92,7 @@ export class AnimalMeasurementsService {
   }
 
   async remove(animalId: string, measurementId: string, userId: string) {
+    await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, measurementId, userId);
     return this.prisma.animalMeasurement.delete({
       where: { id: measurementId },

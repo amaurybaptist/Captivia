@@ -52,6 +52,7 @@ describe('AnimalsService', () => {
     animal: {
       create: jest.fn(),
       update: jest.fn(),
+      findUniqueOrThrow: jest.fn(),
     },
   };
 
@@ -460,6 +461,11 @@ describe('AnimalsService', () => {
         ...mockAnimal,
         archivedAt: new Date(),
       });
+      mockTx.animal.findUniqueOrThrow.mockResolvedValue({
+        id: mockAnimalId,
+        archivedAt: new Date(),
+        archiveReason: 'other',
+      });
       mockTx.user.findUnique.mockResolvedValue({
         ...mockUser,
         _count: { animals: 1 },
@@ -478,6 +484,11 @@ describe('AnimalsService', () => {
       mockPrismaService.animal.findUnique.mockResolvedValue({
         ...mockAnimal,
         archivedAt: new Date(),
+      });
+      mockTx.animal.findUniqueOrThrow.mockResolvedValue({
+        id: mockAnimalId,
+        archivedAt: new Date(),
+        archiveReason: 'other',
       });
       mockTx.user.findUnique.mockResolvedValue({
         ...mockUser,

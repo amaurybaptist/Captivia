@@ -42,28 +42,28 @@ export class CarnetExportService {
     ] = await Promise.all([
       this.prisma.animalHealthRecord.findMany({
         where: { animalId },
-        orderBy: { date: 'desc' },
+        orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
       }),
       this.prisma.animalMeasurement.findMany({
         where: { animalId },
-        orderBy: { measuredAt: 'desc' },
+        orderBy: [{ measuredAt: 'desc' }, { createdAt: 'desc' }],
       }),
       this.prisma.vaccination.findMany({
         where: { animalId },
-        orderBy: { date: 'desc' },
+        orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
       }),
       this.prisma.medication.findMany({
         where: { animalId },
-        orderBy: { startDate: 'desc' },
+        orderBy: [{ startDate: 'desc' }, { createdAt: 'desc' }],
       }),
       this.prisma.vetAppointment.findMany({
         where: { animalId },
-        orderBy: { date: 'desc' },
+        orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
       }),
       // Exporté même sans Premium : ces données restent celles du propriétaire.
       this.prisma.breedingRecord.findMany({
         where: { animalId },
-        orderBy: { date: 'desc' },
+        orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
       }),
       this.prisma.routine.findMany({
         where: { animalId },

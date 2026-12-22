@@ -66,7 +66,7 @@ export class MedicationsService {
     await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.medication.findMany({
       where: { animalId },
-      orderBy: [{ startDate: 'desc' }, { id: 'asc' }],
+      orderBy: [{ startDate: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
   }
@@ -178,6 +178,7 @@ export class MedicationsService {
   }
 
   async remove(animalId: string, medicationId: string, userId: string) {
+    await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, medicationId, userId);
     return this.prisma.medication.delete({
       where: { id: medicationId },

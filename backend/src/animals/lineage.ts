@@ -4,6 +4,8 @@ import { Prisma } from '@prisma/client';
 /** Codes des 400 de parenté : le client affiche le message traduit correspondant. */
 export const PARENT_IS_DESCENDANT_CODE = 'PARENT_IS_DESCENDANT';
 export const PARENT_BORN_AFTER_CHILD_CODE = 'PARENT_BORN_AFTER_CHILD';
+export const SAME_ANIMAL_BOTH_PARENTS_CODE = 'SAME_ANIMAL_BOTH_PARENTS';
+export const SEX_CONFLICTS_WITH_OFFSPRING_CODE = 'SEX_CONFLICTS_WITH_OFFSPRING';
 export const LINEAGE_SPECIES_MISMATCH_CODE = 'LINEAGE_SPECIES_MISMATCH';
 
 /** Ce qui décide de la cohérence d'une famille ; `animalId` absent : animal en cours de création. */
@@ -12,6 +14,7 @@ export interface LineageState {
   ownerId: string;
   speciesId: number;
   birthDate: Date | null;
+  sex: string | null;
   fatherId: string | null;
   motherId: string | null;
 }
@@ -91,6 +94,19 @@ export async function assertLineage(
   const birthChanged =
     !!before && before.birthDate?.getTime() !== next.birthDate?.getTime();
 
+  const sexChanged = !!before && before.sex !== next.sex;
+
+  if (
+    next.fatherId &&
+    next.fatherId === next.motherId &&
+    (before?.fatherId !== next.fatherId || before?.motherId !== next.motherId)
+  ) {
+    throw refuse(
+      SAME_ANIMAL_BOTH_PARENTS_CODE,
+      'The same animal cannot be both father and mother.',
+    );
+  }
+
   let category: Promise<string | undefined> | undefined;
   const ownCategory = () =>
     (category ??= prisma.speciesProfile
@@ -136,6 +152,27 @@ export async function assertLineage(
     }
     if (linked || speciesChanged) {
       assertSameClass(parent.speciesProfile?.category, await ownCategory());
+    }
+  }
+
+  if (sexChanged && next.animalId) {
+    const contradicted =
+      next.sex === 'female'
+        ? { fatherId: next.animalId }
+        : next.sex === 'male'
+          ? { motherId: next.animalId }
+          : null;
+    if (
+      contradicted &&
+      (await prisma.animal.findFirst({
+        where: contradicted,
+        select: { id: true },
+      }))
+    ) {
+      throw refuse(
+        SEX_CONFLICTS_WITH_OFFSPRING_CODE,
+        'This animal is linked as a parent in a role its new sex rules out.',
+      );
     }
   }
 

@@ -23,7 +23,7 @@ export class VaccinationsService {
     await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.vaccination.findMany({
       where: { animalId },
-      orderBy: [{ date: 'desc' }, { id: 'asc' }],
+      orderBy: [{ date: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
   }
@@ -101,6 +101,7 @@ export class VaccinationsService {
   }
 
   async remove(animalId: string, vaccinationId: string, userId: string) {
+    await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, vaccinationId, userId);
     return this.prisma.vaccination.delete({
       where: { id: vaccinationId },

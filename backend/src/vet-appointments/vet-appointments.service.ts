@@ -18,7 +18,7 @@ export class VetAppointmentsService {
     await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.vetAppointment.findMany({
       where: { animalId },
-      orderBy: [{ date: 'desc' }, { id: 'asc' }],
+      orderBy: [{ date: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
   }
@@ -77,6 +77,7 @@ export class VetAppointmentsService {
   }
 
   async remove(animalId: string, appointmentId: string, userId: string) {
+    await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, appointmentId, userId);
     return this.prisma.vetAppointment.delete({
       where: { id: appointmentId },

@@ -23,7 +23,7 @@ import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
-import { assertLineage } from './lineage';
+import { assertLineage, type LineageState } from './lineage';
 
 /**
  * D-16 : le carnet de santé est complet pour tous ; la seule limite de l'offre gratuite est le
@@ -86,6 +86,20 @@ const PARENT_SELECT = {
   photos: true,
 } as const;
 
+/** Champs qui décident de la cohérence d'une famille. */
+const LINEAGE_SELECT = {
+  speciesId: true,
+  birthDate: true,
+  sex: true,
+  fatherId: true,
+  motherId: true,
+} as const;
+type LineageFields = Pick<
+  LineageState,
+  'speciesId' | 'birthDate' | 'sex' | 'fatherId' | 'motherId'
+>;
+const LINEAGE_FIELDS = Object.keys(LINEAGE_SELECT) as (keyof LineageFields)[];
+
 /** Code de la 400 « référence inconnue » (espèce ou parent supprimé entre-temps). */
 export const ANIMAL_REFERENCE_CODE = 'SPECIES_NOT_FOUND';
 
@@ -122,6 +136,7 @@ export class AnimalsService {
     await this.speciesCatalog.ensureSpecies(createAnimalDto.speciesId);
     return this.prisma
       .$transaction(async (tx) => {
+        await this.lockAccount(tx, userId);
         await this.assertAnimalSlot(tx, userId);
 
         // Module F — parenté vérifiée avant écriture
@@ -133,6 +148,7 @@ export class AnimalsService {
             birthDate: createAnimalDto.birthDate
               ? calendarDate(createAnimalDto.birthDate)
               : null,
+            sex: createAnimalDto.sex ?? null,
             fatherId: createAnimalDto.fatherId ?? null,
             motherId: createAnimalDto.motherId ?? null,
           },
@@ -168,12 +184,8 @@ export class AnimalsService {
       .catch(rethrowForeignKeyError);
   }
 
-  /**
-   * Vérifie, sous verrou de la ligne du compte, qu'il reste une place d'animal (création et
-   * réactivation). Le verrou sérialise les demandes concurrentes : sans lui, deux requêtes
-   * parallèles liraient le même compteur et dépasseraient la limite gratuite.
-   */
-  private async assertAnimalSlot(
+  /** Verrou de la ligne du compte : met en file les écritures dont la règle porte sur tous ses animaux. */
+  private async lockAccount(
     tx: Prisma.TransactionClient,
     userId: string,
   ): Promise<void> {
@@ -183,7 +195,17 @@ export class AnimalsService {
     if (!locked || locked.length === 0) {
       throw new NotFoundException('User not found');
     }
+  }
 
+  /**
+   * Vérifie, sous verrou de la ligne du compte, qu'il reste une place d'animal (création et
+   * réactivation). Le verrou sérialise les demandes concurrentes : sans lui, deux requêtes
+   * parallèles liraient le même compteur et dépasseraient la limite gratuite.
+   */
+  private async assertAnimalSlot(
+    tx: Prisma.TransactionClient,
+    userId: string,
+  ): Promise<void> {
     const user = await tx.user.findUnique({
       where: { id: userId },
       include: {
@@ -270,6 +292,13 @@ export class AnimalsService {
       return this.prisma.animal.findUniqueOrThrow({ where: { id }, select });
     }
     return this.prisma.$transaction(async (tx) => {
+      await this.lockAccount(tx, userId);
+      // Relu sous verrou : un double appui réactive une fois, le second appel répond comme le premier.
+      const current = await tx.animal.findUniqueOrThrow({
+        where: { id },
+        select,
+      });
+      if (!current.archivedAt) return current;
       await this.assertAnimalSlot(tx, userId);
       return tx.animal.update({
         where: { id },
@@ -289,6 +318,14 @@ export class AnimalsService {
         },
         father: { select: PARENT_SELECT },
         mother: { select: PARENT_SELECT },
+        // Sert à proposer en parents les races et espèces proches, pas seulement la même fiche.
+        speciesProfile: {
+          select: {
+            commonNameFr: true,
+            scientificName: true,
+            subcategory: true,
+          },
+        },
         _count: {
           select: {
             routines: true,
@@ -329,7 +366,7 @@ export class AnimalsService {
   }
 
   async update(id: string, userId: string, updateAnimalDto: UpdateAnimalDto) {
-    const current = await ensureAnimalOwnership(this.prisma, id, userId);
+    await this.assertOwned(id, userId);
 
     const updateData: Partial<{
       speciesId: number;
@@ -395,36 +432,48 @@ export class AnimalsService {
       updateData.groupName = updateAnimalDto.groupName ?? null;
     }
 
-    const before = { ...current, animalId: id, ownerId: userId };
-    await assertLineage(
-      this.prisma,
-      {
-        ...before,
-        speciesId: updateData.speciesId ?? before.speciesId,
-        birthDate:
-          updateData.birthDate === undefined
-            ? before.birthDate
-            : updateData.birthDate,
-        fatherId:
-          updateData.fatherId === undefined
-            ? before.fatherId
-            : updateData.fatherId,
-        motherId:
-          updateData.motherId === undefined
-            ? before.motherId
-            : updateData.motherId,
-      },
-      before,
-    );
-
-    return this.prisma.animal
-      .update({
+    const write = (client: Prisma.TransactionClient) =>
+      client.animal.update({
         where: { id },
         data: updateData,
         include: {
           father: { select: PARENT_SELECT },
           mother: { select: PARENT_SELECT },
         },
+      });
+
+    const touchesLineage = LINEAGE_FIELDS.some(
+      (field) => updateData[field] !== undefined,
+    );
+    if (!touchesLineage) return write(this.prisma);
+
+    // Filiation relue et vérifiée sous verrou : deux liens posés en même temps (A père de B, B père
+    // de A) se valideraient sinon l'un et l'autre.
+    return this.prisma
+      .$transaction(async (tx) => {
+        await this.lockAccount(tx, userId);
+        const fresh = await tx.animal.findUniqueOrThrow({
+          where: { id },
+          select: LINEAGE_SELECT,
+        });
+        const before = { ...fresh, animalId: id, ownerId: userId };
+        const pick = <K extends keyof LineageFields>(
+          field: K,
+        ): LineageFields[K] =>
+          updateData[field] === undefined ? before[field] : updateData[field];
+        await assertLineage(
+          tx,
+          {
+            ...before,
+            speciesId: pick('speciesId'),
+            birthDate: pick('birthDate'),
+            sex: pick('sex'),
+            fatherId: pick('fatherId'),
+            motherId: pick('motherId'),
+          },
+          before,
+        );
+        return write(tx);
       })
       .catch(rethrowForeignKeyError);
   }
