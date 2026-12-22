@@ -1,0 +1,2745 @@
+[
+  {
+    "id": "dog",
+    "scientificName": "Canis familiaris",
+    "synonyms": [
+      "Canis lupus familiaris"
+    ],
+    "speciesId": 5287871,
+    "group": "mammal",
+    "photo": "dogRiver",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        500,
+        79000
+      ],
+      "lifespanYears": [
+        12,
+        20
+      ],
+      "social": "group",
+      "active": "variable",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "cat",
+    "scientificName": "Felis catus",
+    "synonyms": [
+      "Felis silvestris catus"
+    ],
+    "speciesId": 5281802,
+    "group": "mammal",
+    "photo": "catStraw",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        4100,
+        5400
+      ],
+      "lifespanYears": [
+        13,
+        14
+      ],
+      "social": "solitary",
+      "active": "variable",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "rabbit",
+    "scientificName": "Oryctolagus cuniculus",
+    "synonyms": [],
+    "speciesId": 5283399,
+    "group": "mammal",
+    "photo": "rabbitStraw",
+    "facts": {
+      "lengthCm": [
+        38,
+        50
+      ],
+      "heightCm": null,
+      "weightG": [
+        1500,
+        2500
+      ],
+      "lifespanYears": [
+        8,
+        12
+      ],
+      "social": "group",
+      "active": "twilight",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "guinea-pig",
+    "scientificName": "Cavia porcellus",
+    "synonyms": [],
+    "speciesId": 5281775,
+    "group": "mammal",
+    "photo": "guineaPig",
+    "facts": {
+      "lengthCm": [
+        20,
+        25
+      ],
+      "heightCm": null,
+      "weightG": [
+        700,
+        1100
+      ],
+      "lifespanYears": [
+        5,
+        6
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "syrian-hamster",
+    "scientificName": "Mesocricetus auratus",
+    "synonyms": [],
+    "speciesId": 5289046,
+    "group": "mammal",
+    "photo": "syrianHamster",
+    "facts": {
+      "lengthCm": [
+        17,
+        18
+      ],
+      "heightCm": null,
+      "weightG": [
+        110,
+        140
+      ],
+      "lifespanYears": [
+        2,
+        3
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "winter-white-hamster",
+    "scientificName": "Phodopus sungorus",
+    "synonyms": [],
+    "speciesId": 104054378,
+    "group": "mammal",
+    "photo": "russianHamster",
+    "facts": {
+      "lengthCm": [
+        7,
+        9
+      ],
+      "heightCm": null,
+      "weightG": [
+        19,
+        45
+      ],
+      "lifespanYears": [
+        1,
+        3
+      ],
+      "social": null,
+      "active": null,
+      "diet": null
+    }
+  },
+  {
+    "id": "roborovski-hamster",
+    "scientificName": "Phodopus roborovskii",
+    "synonyms": [],
+    "speciesId": 104054375,
+    "group": "mammal",
+    "photo": "roborovskiHamster",
+    "facts": {
+      "lengthCm": [
+        7,
+        10.6
+      ],
+      "heightCm": null,
+      "weightG": [
+        17.5,
+        27.2
+      ],
+      "lifespanYears": [
+        2,
+        4.8
+      ],
+      "social": null,
+      "active": "night",
+      "diet": null
+    }
+  },
+  {
+    "id": "mouse",
+    "scientificName": "Mus musculus domesticus",
+    "synonyms": [],
+    "speciesId": 5289002,
+    "group": "mammal",
+    "photo": "domesticMouse",
+    "facts": {
+      "lengthCm": [
+        6.5,
+        9.5
+      ],
+      "heightCm": null,
+      "weightG": [
+        12,
+        30
+      ],
+      "lifespanYears": [
+        2,
+        3
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "rat",
+    "scientificName": "Rattus norvegicus domesticus",
+    "synonyms": [],
+    "speciesId": 5289003,
+    "group": "mammal",
+    "photo": "domesticRat",
+    "facts": {
+      "lengthCm": [
+        40,
+        40
+      ],
+      "heightCm": null,
+      "weightG": [
+        140,
+        500
+      ],
+      "lifespanYears": [
+        2,
+        3
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "mongolian-gerbil",
+    "scientificName": "Meriones unguiculatus",
+    "synonyms": [],
+    "speciesId": 5289028,
+    "group": "mammal",
+    "photo": "mongolianGerbil",
+    "facts": {
+      "lengthCm": [
+        12,
+        12
+      ],
+      "heightCm": null,
+      "weightG": [
+        52,
+        133
+      ],
+      "lifespanYears": [
+        2,
+        4
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "chinchilla",
+    "scientificName": "Chinchilla lanigera",
+    "synonyms": [],
+    "speciesId": 5285159,
+    "group": "mammal",
+    "photo": "chinchilla",
+    "facts": {
+      "lengthCm": [
+        22.5,
+        38
+      ],
+      "heightCm": null,
+      "weightG": [
+        500,
+        800
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "degu",
+    "scientificName": "Octodon degus",
+    "synonyms": [],
+    "speciesId": 5285143,
+    "group": "mammal",
+    "photo": "chileanDegu",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        170,
+        300
+      ],
+      "lifespanYears": [
+        5,
+        8
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "ferret",
+    "scientificName": "Mustela putorius furo",
+    "synonyms": [
+      "Mustela furo"
+    ],
+    "speciesId": 5282447,
+    "group": "mammal",
+    "photo": "ferret",
+    "facts": {
+      "lengthCm": [
+        33,
+        40.6
+      ],
+      "heightCm": null,
+      "weightG": [
+        300,
+        2700
+      ],
+      "lifespanYears": [
+        6,
+        10
+      ],
+      "social": null,
+      "active": "twilight",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "african-pygmy-hedgehog",
+    "scientificName": "Atelerix albiventris",
+    "synonyms": [],
+    "speciesId": 2437140,
+    "group": "mammal",
+    "photo": "africanHedgehog",
+    "facts": {
+      "lengthCm": [
+        18,
+        23
+      ],
+      "heightCm": null,
+      "weightG": [
+        300,
+        600
+      ],
+      "lifespanYears": [
+        4,
+        6
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "horse",
+    "scientificName": "Equus caballus",
+    "synonyms": [],
+    "speciesId": 5288995,
+    "group": "mammal",
+    "photo": "horse",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        227000,
+        900000
+      ],
+      "lifespanYears": [
+        25,
+        30
+      ],
+      "social": "group",
+      "active": "variable",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "donkey",
+    "scientificName": "Equus asinus",
+    "synonyms": [],
+    "speciesId": 2440891,
+    "group": "mammal",
+    "photo": "donkey",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": [
+        110,
+        140
+      ],
+      "weightG": null,
+      "lifespanYears": [
+        30,
+        50
+      ],
+      "social": null,
+      "active": "variable",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "sheep",
+    "scientificName": "Ovis aries",
+    "synonyms": [],
+    "speciesId": 2441110,
+    "group": "mammal",
+    "photo": "sheep",
+    "facts": {
+      "lengthCm": [
+        120,
+        180
+      ],
+      "heightCm": [
+        65,
+        127
+      ],
+      "weightG": [
+        20000,
+        200000
+      ],
+      "lifespanYears": [
+        10,
+        12
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "alpaca",
+    "scientificName": "Vicugna pacos",
+    "synonyms": [
+      "Lama pacos"
+    ],
+    "speciesId": 5289389,
+    "group": "mammal",
+    "photo": "alpaca",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        55000,
+        65000
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "llama",
+    "scientificName": "Lama glama",
+    "synonyms": [],
+    "speciesId": 5220190,
+    "group": "mammal",
+    "photo": "llama",
+    "facts": {
+      "lengthCm": [
+        92,
+        160
+      ],
+      "heightCm": [
+        121,
+        121
+      ],
+      "weightG": [
+        130000,
+        155000
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "sugar-glider",
+    "scientificName": "Petaurus breviceps",
+    "synonyms": [],
+    "speciesId": 104072356,
+    "group": "mammal",
+    "photo": "sugarGlider",
+    "facts": {
+      "lengthCm": [
+        12,
+        32
+      ],
+      "heightCm": null,
+      "weightG": [
+        80,
+        160
+      ],
+      "lifespanYears": [
+        4,
+        15
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "capybara",
+    "scientificName": "Hydrochoerus hydrochaeris",
+    "synonyms": [],
+    "speciesId": 5786666,
+    "group": "mammal",
+    "photo": "capybara",
+    "facts": {
+      "lengthCm": [
+        106,
+        134
+      ],
+      "heightCm": [
+        60,
+        60
+      ],
+      "weightG": [
+        35000,
+        66000
+      ],
+      "lifespanYears": [
+        6,
+        12
+      ],
+      "social": "group",
+      "active": "twilight",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "meerkat",
+    "scientificName": "Suricata suricatta",
+    "synonyms": [],
+    "speciesId": 2434126,
+    "group": "mammal",
+    "photo": "meerkat",
+    "facts": {
+      "lengthCm": [
+        24.5,
+        29
+      ],
+      "heightCm": null,
+      "weightG": [
+        720,
+        731
+      ],
+      "lifespanYears": [
+        5,
+        15
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "red-squirrel",
+    "scientificName": "Sciurus vulgaris",
+    "synonyms": [],
+    "speciesId": 5289124,
+    "group": "mammal",
+    "photo": "redSquirrel",
+    "facts": {
+      "lengthCm": [
+        19,
+        23
+      ],
+      "heightCm": null,
+      "weightG": [
+        250,
+        340
+      ],
+      "lifespanYears": [
+        10,
+        12
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "raccoon",
+    "scientificName": "Procyon lotor",
+    "synonyms": [],
+    "speciesId": 5282524,
+    "group": "mammal",
+    "photo": "raccoon",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        1800,
+        10400
+      ],
+      "lifespanYears": [
+        5,
+        21
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "eurasian-otter",
+    "scientificName": "Lutra lutra",
+    "synonyms": [],
+    "speciesId": 2433753,
+    "group": "mammal",
+    "photo": "europeanOtter",
+    "facts": {
+      "lengthCm": [
+        57,
+        95
+      ],
+      "heightCm": null,
+      "weightG": [
+        7000,
+        12000
+      ],
+      "lifespanYears": [
+        4,
+        18.2
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "ring-tailed-lemur",
+    "scientificName": "Lemur catta",
+    "synonyms": [],
+    "speciesId": 2436412,
+    "group": "mammal",
+    "photo": "ringTailedLemur",
+    "facts": {
+      "lengthCm": [
+        39,
+        46
+      ],
+      "heightCm": null,
+      "weightG": [
+        2200,
+        2200
+      ],
+      "lifespanYears": [
+        16,
+        33
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "crested-porcupine",
+    "scientificName": "Hystrix cristata",
+    "synonyms": [],
+    "speciesId": 5219888,
+    "group": "mammal",
+    "photo": "crestedPorcupine",
+    "facts": {
+      "lengthCm": [
+        60,
+        93
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        28,
+        28
+      ],
+      "social": null,
+      "active": "night",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "budgerigar",
+    "scientificName": "Melopsittacus undulatus",
+    "synonyms": [],
+    "speciesId": 5347054,
+    "group": "bird",
+    "photo": "budgerigars",
+    "facts": {
+      "lengthCm": [
+        18,
+        20
+      ],
+      "heightCm": null,
+      "weightG": [
+        30,
+        40
+      ],
+      "lifespanYears": [
+        8,
+        12
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "cockatiel",
+    "scientificName": "Nymphicus hollandicus",
+    "synonyms": [],
+    "speciesId": 5347189,
+    "group": "bird",
+    "photo": "cockatiels",
+    "facts": {
+      "lengthCm": [
+        30,
+        33
+      ],
+      "heightCm": null,
+      "weightG": [
+        80,
+        80
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "canary",
+    "scientificName": "Serinus canaria domesticus",
+    "synonyms": [],
+    "speciesId": 5307065,
+    "group": "bird",
+    "photo": "canary",
+    "facts": {
+      "lengthCm": [
+        13,
+        15
+      ],
+      "heightCm": null,
+      "weightG": [
+        15,
+        20
+      ],
+      "lifespanYears": [
+        7,
+        15
+      ],
+      "social": "solitary",
+      "active": null,
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "african-grey",
+    "scientificName": "Psittacus erithacus",
+    "synonyms": [],
+    "speciesId": 5345889,
+    "group": "bird",
+    "photo": "africanGrey",
+    "facts": {
+      "lengthCm": [
+        33,
+        33
+      ],
+      "heightCm": null,
+      "weightG": [
+        400,
+        407
+      ],
+      "lifespanYears": [
+        40,
+        60
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "fischer-lovebird",
+    "scientificName": "Agapornis fischeri",
+    "synonyms": [],
+    "speciesId": 104145240,
+    "group": "bird",
+    "photo": "fischerLovebird",
+    "facts": {
+      "lengthCm": [
+        12,
+        15
+      ],
+      "heightCm": null,
+      "weightG": [
+        42,
+        58
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "rosy-faced-lovebird",
+    "scientificName": "Agapornis roseicollis",
+    "synonyms": [],
+    "speciesId": 5345021,
+    "group": "bird",
+    "photo": "rosyFacedLovebird",
+    "facts": {
+      "lengthCm": [
+        15,
+        18
+      ],
+      "heightCm": null,
+      "weightG": [
+        55,
+        55
+      ],
+      "lifespanYears": [
+        10,
+        15
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "ring-necked-parakeet",
+    "scientificName": "Psittacula krameri",
+    "synonyms": [],
+    "speciesId": 2479226,
+    "group": "bird",
+    "photo": "ringNeckedParakeet",
+    "facts": {
+      "lengthCm": [
+        37,
+        43
+      ],
+      "heightCm": null,
+      "weightG": [
+        104,
+        143
+      ],
+      "lifespanYears": [
+        20,
+        34
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "blue-yellow-macaw",
+    "scientificName": "Ara ararauna",
+    "synonyms": [],
+    "speciesId": 5959231,
+    "group": "bird",
+    "photo": "blueYellowMacaw",
+    "facts": {
+      "lengthCm": [
+        81,
+        91
+      ],
+      "heightCm": null,
+      "weightG": [
+        900,
+        1800
+      ],
+      "lifespanYears": [
+        30,
+        50
+      ],
+      "social": "variable",
+      "active": "day",
+      "diet": null
+    }
+  },
+  {
+    "id": "scarlet-macaw",
+    "scientificName": "Ara macao",
+    "synonyms": [],
+    "speciesId": 5959227,
+    "group": "bird",
+    "photo": "scarletMacaw",
+    "facts": {
+      "lengthCm": [
+        89,
+        89
+      ],
+      "heightCm": null,
+      "weightG": [
+        1040,
+        1200
+      ],
+      "lifespanYears": [
+        40,
+        50
+      ],
+      "social": "variable",
+      "active": null,
+      "diet": null
+    }
+  },
+  {
+    "id": "zebra-finch",
+    "scientificName": "Taeniopygia guttata",
+    "synonyms": [],
+    "speciesId": 5307210,
+    "group": "bird",
+    "photo": "zebraFinch",
+    "facts": {
+      "lengthCm": [
+        10,
+        11
+      ],
+      "heightCm": null,
+      "weightG": [
+        12,
+        12
+      ],
+      "lifespanYears": [
+        5,
+        9
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "gouldian-finch",
+    "scientificName": "Chloebia gouldiae",
+    "synonyms": [
+      "Erythrura gouldiae"
+    ],
+    "speciesId": 2493720,
+    "group": "bird",
+    "photo": "gouldianFinch",
+    "facts": {
+      "lengthCm": [
+        12,
+        15
+      ],
+      "heightCm": null,
+      "weightG": [
+        12,
+        16
+      ],
+      "lifespanYears": [
+        4,
+        10
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "hen",
+    "scientificName": "Gallus gallus domesticus",
+    "synonyms": [
+      "Gallus domesticus"
+    ],
+    "speciesId": 5228265,
+    "group": "bird",
+    "photo": "hen",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        2580,
+        2580
+      ],
+      "lifespanYears": [
+        5,
+        10
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "japanese-quail",
+    "scientificName": "Coturnix japonica",
+    "synonyms": [],
+    "speciesId": 2474162,
+    "group": "bird",
+    "photo": "japaneseQuail",
+    "facts": {
+      "lengthCm": null,
+      "heightCm": null,
+      "weightG": [
+        90,
+        120
+      ],
+      "lifespanYears": [
+        2,
+        6
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "mandarin-duck",
+    "scientificName": "Aix galericulata",
+    "synonyms": [],
+    "speciesId": 2498388,
+    "group": "bird",
+    "photo": "mandarinDuck",
+    "facts": {
+      "lengthCm": [
+        41,
+        49
+      ],
+      "heightCm": null,
+      "weightG": [
+        428,
+        693
+      ],
+      "lifespanYears": [
+        6,
+        10
+      ],
+      "social": "variable",
+      "active": "twilight",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "blue-peafowl",
+    "scientificName": "Pavo cristatus",
+    "synonyms": [],
+    "speciesId": 9451184,
+    "group": "bird",
+    "photo": "bluePeafowl",
+    "facts": {
+      "lengthCm": [
+        86,
+        212
+      ],
+      "heightCm": null,
+      "weightG": [
+        2700,
+        6000
+      ],
+      "lifespanYears": [
+        16,
+        23
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "golden-pheasant",
+    "scientificName": "Chrysolophus pictus",
+    "synonyms": [],
+    "speciesId": 5228034,
+    "group": "bird",
+    "photo": "goldenPheasant",
+    "facts": {
+      "lengthCm": [
+        60,
+        100
+      ],
+      "heightCm": null,
+      "weightG": [
+        350,
+        700
+      ],
+      "lifespanYears": [
+        5,
+        15
+      ],
+      "social": "variable",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "galah",
+    "scientificName": "Eolophus roseicapilla",
+    "synonyms": [],
+    "speciesId": 2479598,
+    "group": "bird",
+    "photo": "galah",
+    "facts": {
+      "lengthCm": [
+        35,
+        35
+      ],
+      "heightCm": null,
+      "weightG": [
+        270,
+        350
+      ],
+      "lifespanYears": [
+        40,
+        72
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "green-cheeked-conure",
+    "scientificName": "Pyrrhura molinae",
+    "synonyms": [],
+    "speciesId": 2479804,
+    "group": "bird",
+    "photo": "greenCheekedConure",
+    "facts": {
+      "lengthCm": [
+        25,
+        26
+      ],
+      "heightCm": null,
+      "weightG": [
+        62,
+        81
+      ],
+      "lifespanYears": [
+        10,
+        30
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": null
+    }
+  },
+  {
+    "id": "sulphur-crested-cockatoo",
+    "scientificName": "Cacatua galerita",
+    "synonyms": [],
+    "speciesId": 2479888,
+    "group": "bird",
+    "photo": "sulphurCrestedCockatoo",
+    "facts": {
+      "lengthCm": [
+        44,
+        55
+      ],
+      "heightCm": null,
+      "weightG": [
+        700,
+        950
+      ],
+      "lifespanYears": [
+        40,
+        70
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "senegal-parrot",
+    "scientificName": "Poicephalus senegalus",
+    "synonyms": [],
+    "speciesId": 2479964,
+    "group": "bird",
+    "photo": "senegalParrot",
+    "facts": {
+      "lengthCm": [
+        20,
+        25
+      ],
+      "heightCm": null,
+      "weightG": [
+        115,
+        170
+      ],
+      "lifespanYears": [
+        25,
+        40
+      ],
+      "social": "variable",
+      "active": null,
+      "diet": null
+    }
+  },
+  {
+    "id": "diamond-dove",
+    "scientificName": "Geopelia cuneata",
+    "synonyms": [],
+    "speciesId": 2495494,
+    "group": "bird",
+    "photo": "diamondDove",
+    "facts": {
+      "lengthCm": [
+        19,
+        21
+      ],
+      "heightCm": null,
+      "weightG": [
+        35,
+        45
+      ],
+      "lifespanYears": [
+        3,
+        10
+      ],
+      "social": "variable",
+      "active": null,
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "emu",
+    "scientificName": "Dromaius novaehollandiae",
+    "synonyms": [],
+    "speciesId": 2495134,
+    "group": "bird",
+    "photo": "emu",
+    "facts": {
+      "lengthCm": [
+        139,
+        164
+      ],
+      "heightCm": [
+        150,
+        190
+      ],
+      "weightG": [
+        18000,
+        60000
+      ],
+      "lifespanYears": [
+        5,
+        20
+      ],
+      "social": "variable",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "toco-toucan",
+    "scientificName": "Ramphastos toco",
+    "synonyms": [],
+    "speciesId": 2478765,
+    "group": "bird",
+    "photo": "tocoToucan",
+    "facts": {
+      "lengthCm": [
+        56,
+        61
+      ],
+      "heightCm": null,
+      "weightG": [
+        592,
+        760
+      ],
+      "lifespanYears": [
+        20,
+        26
+      ],
+      "social": "variable",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "european-eagle-owl",
+    "scientificName": "Bubo bubo",
+    "synonyms": [],
+    "speciesId": 5959092,
+    "group": "bird",
+    "photo": "europeanEagleOwl",
+    "facts": {
+      "lengthCm": [
+        56,
+        75
+      ],
+      "heightCm": null,
+      "weightG": [
+        1200,
+        4600
+      ],
+      "lifespanYears": [
+        20,
+        60
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "mute-swan",
+    "scientificName": "Cygnus olor",
+    "synonyms": [],
+    "speciesId": 2498343,
+    "group": "bird",
+    "photo": "muteSwan",
+    "facts": {
+      "lengthCm": [
+        140,
+        160
+      ],
+      "heightCm": null,
+      "weightG": [
+        7600,
+        14300
+      ],
+      "lifespanYears": [
+        19,
+        40
+      ],
+      "social": "pair",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "leopard-gecko",
+    "scientificName": "Eublepharis macularius",
+    "synonyms": [],
+    "speciesId": 5221172,
+    "group": "reptile",
+    "photo": "leopardGecko",
+    "facts": {
+      "lengthCm": [
+        17,
+        25
+      ],
+      "heightCm": null,
+      "weightG": [
+        45,
+        90
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "bearded-dragon",
+    "scientificName": "Pogona vitticeps",
+    "synonyms": [],
+    "speciesId": 2465641,
+    "group": "reptile",
+    "photo": "beardedDragon",
+    "facts": {
+      "lengthCm": [
+        45,
+        56
+      ],
+      "heightCm": null,
+      "weightG": [
+        250,
+        520
+      ],
+      "lifespanYears": [
+        10,
+        15
+      ],
+      "social": null,
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "ball-python",
+    "scientificName": "Python regius",
+    "synonyms": [],
+    "speciesId": 7587934,
+    "group": "reptile",
+    "photo": "ballPython",
+    "facts": {
+      "lengthCm": [
+        109,
+        136
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        15,
+        30
+      ],
+      "social": "solitary",
+      "active": "twilight",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "corn-snake",
+    "scientificName": "Pantherophis guttatus",
+    "synonyms": [
+      "Elaphe guttata"
+    ],
+    "speciesId": 2488955,
+    "group": "reptile",
+    "photo": "cornSnake",
+    "facts": {
+      "lengthCm": [
+        90,
+        150
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        10,
+        20
+      ],
+      "social": "solitary",
+      "active": "variable",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "boa-constrictor",
+    "scientificName": "Boa constrictor",
+    "synonyms": [],
+    "speciesId": 2448340,
+    "group": "reptile",
+    "photo": "boaConstrictor",
+    "facts": {
+      "lengthCm": [
+        150,
+        220
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        20,
+        30
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "green-iguana",
+    "scientificName": "Iguana iguana",
+    "synonyms": [],
+    "speciesId": 5220648,
+    "group": "reptile",
+    "photo": "greenIguana",
+    "facts": {
+      "lengthCm": [
+        120,
+        170
+      ],
+      "heightCm": null,
+      "weightG": [
+        1200,
+        6000
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "red-eared-slider",
+    "scientificName": "Trachemys scripta elegans",
+    "synonyms": [],
+    "speciesId": 551789,
+    "group": "reptile",
+    "photo": "redEaredSlider",
+    "facts": {
+      "lengthCm": [
+        20,
+        25
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        30,
+        40
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "veiled-chameleon",
+    "scientificName": "Chamaeleo calyptratus",
+    "synonyms": [],
+    "speciesId": 5218993,
+    "group": "reptile",
+    "photo": "veiledChameleon",
+    "facts": {
+      "lengthCm": [
+        35,
+        60
+      ],
+      "heightCm": null,
+      "weightG": [
+        85,
+        170
+      ],
+      "lifespanYears": [
+        3,
+        6
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "panther-chameleon",
+    "scientificName": "Furcifer pardalis",
+    "synonyms": [],
+    "speciesId": 104092709,
+    "group": "reptile",
+    "photo": "pantherChameleon",
+    "facts": {
+      "lengthCm": [
+        40,
+        51
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        5,
+        7
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "crested-gecko",
+    "scientificName": "Correlophus ciliatus",
+    "synonyms": [
+      "Rhacodactylus ciliatus"
+    ],
+    "speciesId": 104073224,
+    "group": "reptile",
+    "photo": "crestedGecko",
+    "facts": {
+      "lengthCm": [
+        17.8,
+        22.9
+      ],
+      "heightCm": null,
+      "weightG": [
+        35,
+        45
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "variable",
+      "active": "twilight",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "hermanns-tortoise",
+    "scientificName": "Testudo hermanni",
+    "synonyms": [],
+    "speciesId": 2441454,
+    "group": "reptile",
+    "photo": "hermannTortoise",
+    "facts": {
+      "lengthCm": [
+        12,
+        23
+      ],
+      "heightCm": null,
+      "weightG": [
+        2000,
+        2500
+      ],
+      "lifespanYears": [
+        30,
+        90
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "tokay-gecko",
+    "scientificName": "Gekko gecko",
+    "synonyms": [],
+    "speciesId": 2447367,
+    "group": "reptile",
+    "photo": "tokayGecko",
+    "facts": {
+      "lengthCm": [
+        25,
+        30
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        10,
+        20
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "western-hognose-snake",
+    "scientificName": "Heterodon nasicus",
+    "synonyms": [],
+    "speciesId": 5223725,
+    "group": "reptile",
+    "photo": "hognoseSnake",
+    "facts": {
+      "lengthCm": [
+        36,
+        61
+      ],
+      "heightCm": null,
+      "weightG": [
+        80,
+        350
+      ],
+      "lifespanYears": [
+        15,
+        20
+      ],
+      "social": "solitary",
+      "active": "twilight",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "milk-snake",
+    "scientificName": "Lampropeltis triangulum",
+    "synonyms": [],
+    "speciesId": 5224503,
+    "group": "reptile",
+    "photo": "milkSnake",
+    "facts": {
+      "lengthCm": [
+        35,
+        175
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        21,
+        21
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "green-anole",
+    "scientificName": "Anolis carolinensis",
+    "synonyms": [],
+    "speciesId": 2466939,
+    "group": "reptile",
+    "photo": "greenAnole",
+    "facts": {
+      "lengthCm": [
+        12.5,
+        20.3
+      ],
+      "heightCm": null,
+      "weightG": [
+        3,
+        7
+      ],
+      "lifespanYears": [
+        2,
+        8
+      ],
+      "social": "variable",
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "green-basilisk",
+    "scientificName": "Basiliscus plumifrons",
+    "synonyms": [],
+    "speciesId": 144096299,
+    "group": "reptile",
+    "photo": "greenBasilisk",
+    "facts": {
+      "lengthCm": [
+        70,
+        91
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        13,
+        13
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "argentine-tegu",
+    "scientificName": "Salvator merianae",
+    "synonyms": [
+      "Tupinambis merianae"
+    ],
+    "speciesId": 5227370,
+    "group": "reptile",
+    "photo": "argentineTegu",
+    "facts": {
+      "lengthCm": [
+        100,
+        140
+      ],
+      "heightCm": null,
+      "weightG": [
+        2500,
+        7000
+      ],
+      "lifespanYears": [
+        12,
+        20
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "komodo-dragon",
+    "scientificName": "Varanus komodoensis",
+    "synonyms": [],
+    "speciesId": 2470854,
+    "group": "reptile",
+    "photo": "komodoDragon",
+    "facts": {
+      "lengthCm": [
+        300,
+        300
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        25,
+        50
+      ],
+      "social": "solitary",
+      "active": "day",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "frilled-lizard",
+    "scientificName": "Chlamydosaurus kingii",
+    "synonyms": [],
+    "speciesId": 2466087,
+    "group": "reptile",
+    "photo": "frillNeckedLizard",
+    "facts": {
+      "lengthCm": [
+        85,
+        90
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        10,
+        10
+      ],
+      "social": null,
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "axolotl",
+    "scientificName": "Ambystoma mexicanum",
+    "synonyms": [],
+    "speciesId": 5209105,
+    "group": "amphibian",
+    "photo": "axolotl",
+    "facts": {
+      "lengthCm": [
+        23,
+        25
+      ],
+      "heightCm": null,
+      "weightG": [
+        130,
+        180
+      ],
+      "lifespanYears": [
+        10,
+        15
+      ],
+      "social": "solitary",
+      "active": "variable",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "american-bullfrog",
+    "scientificName": "Lithobates catesbeianus",
+    "synonyms": [
+      "Rana catesbeiana"
+    ],
+    "speciesId": 5209234,
+    "group": "amphibian",
+    "photo": "bullfrog",
+    "facts": {
+      "lengthCm": [
+        9,
+        20.3
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        7,
+        9
+      ],
+      "social": "solitary",
+      "active": "variable",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "red-eyed-tree-frog",
+    "scientificName": "Agalychnis callidryas",
+    "synonyms": [],
+    "speciesId": 104020622,
+    "group": "amphibian",
+    "photo": "redEyedTreeFrog",
+    "facts": {
+      "lengthCm": [
+        4,
+        7
+      ],
+      "heightCm": null,
+      "weightG": [
+        6,
+        15
+      ],
+      "lifespanYears": [
+        5,
+        8
+      ],
+      "social": "variable",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "whites-tree-frog",
+    "scientificName": "Litoria caerulea",
+    "synonyms": [
+      "Ranoidea caerulea"
+    ],
+    "speciesId": 2427694,
+    "group": "amphibian",
+    "photo": "whitesTreeFrog",
+    "facts": {
+      "lengthCm": [
+        7,
+        11.5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        16,
+        20
+      ],
+      "social": "variable",
+      "active": "night",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "dyeing-poison-frog",
+    "scientificName": "Dendrobates tinctorius",
+    "synonyms": [],
+    "speciesId": 104015330,
+    "group": "amphibian",
+    "photo": "dyeingPoisonFrog",
+    "facts": {
+      "lengthCm": [
+        3.7,
+        5.3
+      ],
+      "heightCm": null,
+      "weightG": [
+        3,
+        3
+      ],
+      "lifespanYears": [
+        10,
+        12
+      ],
+      "social": "variable",
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "ornate-horned-frog",
+    "scientificName": "Ceratophrys ornata",
+    "synonyms": [],
+    "speciesId": 2424454,
+    "group": "amphibian",
+    "photo": "ornateHornedFrog",
+    "facts": {
+      "lengthCm": [
+        11.5,
+        16.5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        6,
+        10
+      ],
+      "social": "solitary",
+      "active": null,
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "fire-salamander",
+    "scientificName": "Salamandra salamandra",
+    "synonyms": [],
+    "speciesId": 2431776,
+    "group": "amphibian",
+    "photo": "fireSalamander",
+    "facts": {
+      "lengthCm": [
+        15,
+        25
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        50,
+        50
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "tomato-frog",
+    "scientificName": "Dyscophus antongilii",
+    "synonyms": [],
+    "speciesId": 5216573,
+    "group": "amphibian",
+    "photo": "tomatoFrog",
+    "facts": {
+      "lengthCm": [
+        6,
+        10.5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        7,
+        12
+      ],
+      "social": "variable",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "common-toad",
+    "scientificName": "Bufo bufo",
+    "synonyms": [],
+    "speciesId": 5217160,
+    "group": "amphibian",
+    "photo": "commonToad",
+    "facts": {
+      "lengthCm": [
+        15,
+        15
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        10,
+        12
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "great-crested-newt",
+    "scientificName": "Triturus cristatus",
+    "synonyms": [],
+    "speciesId": 2431885,
+    "group": "amphibian",
+    "photo": "crestedNewt",
+    "facts": {
+      "lengthCm": [
+        13.5,
+        16
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        16,
+        28
+      ],
+      "social": null,
+      "active": null,
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "japanese-giant-salamander",
+    "scientificName": "Andrias japonicus",
+    "synonyms": [],
+    "speciesId": 165617687,
+    "group": "amphibian",
+    "photo": "japaneseGiantSalamander",
+    "facts": {
+      "lengthCm": [
+        150,
+        150
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        50,
+        55
+      ],
+      "social": null,
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "goldfish",
+    "scientificName": "Carassius auratus",
+    "synonyms": [],
+    "speciesId": 5210786,
+    "group": "fish",
+    "photo": "goldfish",
+    "facts": {
+      "lengthCm": [
+        10,
+        20
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        15,
+        30
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "betta",
+    "scientificName": "Betta splendens",
+    "synonyms": [],
+    "speciesId": 5300016,
+    "group": "fish",
+    "photo": "betta",
+    "facts": {
+      "lengthCm": [
+        6.4,
+        7.6
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        3,
+        5
+      ],
+      "social": "solitary",
+      "active": null,
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "guppy",
+    "scientificName": "Poecilia reticulata",
+    "synonyms": [],
+    "speciesId": 5300156,
+    "group": "fish",
+    "photo": "guppy",
+    "facts": {
+      "lengthCm": [
+        2.8,
+        5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        2,
+        3
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "neon-tetra",
+    "scientificName": "Paracheirodon innesi",
+    "synonyms": [],
+    "speciesId": 5299984,
+    "group": "fish",
+    "photo": "neonTetra",
+    "facts": {
+      "lengthCm": [
+        3.8,
+        3.8
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        2,
+        5
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "cardinal-tetra",
+    "scientificName": "Paracheirodon axelrodi",
+    "synonyms": [],
+    "speciesId": 103973942,
+    "group": "fish",
+    "photo": "cardinalTetra",
+    "facts": {
+      "lengthCm": [
+        2.5,
+        5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        1,
+        5
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "angelfish",
+    "scientificName": "Pterophyllum scalare",
+    "synonyms": [],
+    "speciesId": 5208518,
+    "group": "fish",
+    "photo": "angelfish",
+    "facts": {
+      "lengthCm": [
+        10.5,
+        15
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        5,
+        10
+      ],
+      "social": "group",
+      "active": null,
+      "diet": null
+    }
+  },
+  {
+    "id": "zebrafish",
+    "scientificName": "Danio rerio",
+    "synonyms": [],
+    "speciesId": 103996835,
+    "group": "fish",
+    "photo": "zebrafish",
+    "facts": {
+      "lengthCm": [
+        5,
+        5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        2,
+        5
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": null
+    }
+  },
+  {
+    "id": "discus",
+    "scientificName": "Symphysodon discus",
+    "synonyms": [],
+    "speciesId": 103952588,
+    "group": "fish",
+    "photo": "discus",
+    "facts": {
+      "lengthCm": [
+        12.3,
+        20
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        10,
+        15
+      ],
+      "social": null,
+      "active": null,
+      "diet": null
+    }
+  },
+  {
+    "id": "orange-clownfish",
+    "scientificName": "Amphiprion ocellaris",
+    "synonyms": [],
+    "speciesId": 5301256,
+    "group": "fish",
+    "photo": "orangeClownfish",
+    "facts": {
+      "lengthCm": [
+        8,
+        11
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        6,
+        10
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "koi",
+    "scientificName": "Cyprinus rubrofuscus",
+    "synonyms": [
+      "Cyprinus carpio"
+    ],
+    "speciesId": 2367196,
+    "group": "fish",
+    "photo": "koi",
+    "facts": {
+      "lengthCm": [
+        90,
+        90
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        25,
+        50
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "oscar",
+    "scientificName": "Astronotus ocellatus",
+    "synonyms": [],
+    "speciesId": 2370243,
+    "group": "fish",
+    "photo": "oscarCichlid",
+    "facts": {
+      "lengthCm": [
+        24,
+        45.7
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        8,
+        10
+      ],
+      "social": "solitary",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "swordtail",
+    "scientificName": "Xiphophorus hellerii",
+    "synonyms": [],
+    "speciesId": 103944444,
+    "group": "fish",
+    "photo": "swordtail",
+    "facts": {
+      "lengthCm": [
+        14,
+        16
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        3,
+        5
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "dwarf-gourami",
+    "scientificName": "Trichogaster lalius",
+    "synonyms": [
+      "Colisa lalia"
+    ],
+    "speciesId": 115383748,
+    "group": "fish",
+    "photo": "dwarfGourami",
+    "facts": {
+      "lengthCm": [
+        6,
+        8.8
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        2,
+        3
+      ],
+      "social": null,
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "glass-catfish",
+    "scientificName": "Kryptopterus vitreolus",
+    "synonyms": [],
+    "speciesId": 156261518,
+    "group": "fish",
+    "photo": "glassCatfish",
+    "facts": {
+      "lengthCm": [
+        6.5,
+        8
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        6,
+        8
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "banded-archerfish",
+    "scientificName": "Toxotes jaculatrix",
+    "synonyms": [],
+    "speciesId": 103899345,
+    "group": "fish",
+    "photo": "archerfish",
+    "facts": {
+      "lengthCm": [
+        20,
+        30
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        2,
+        10
+      ],
+      "social": "group",
+      "active": "day",
+      "diet": "insectivore"
+    }
+  },
+  {
+    "id": "elephantnose-fish",
+    "scientificName": "Gnathonemus petersii",
+    "synonyms": [],
+    "speciesId": 104008238,
+    "group": "fish",
+    "photo": "elephantnoseFish",
+    "facts": {
+      "lengthCm": [
+        22.5,
+        35
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        6,
+        10
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "ancistrus",
+    "scientificName": "Ancistrus cirrhosus",
+    "synonyms": [],
+    "speciesId": 5961447,
+    "group": "fish",
+    "photo": "ancistrus",
+    "facts": {
+      "lengthCm": [
+        9,
+        9.1
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        5,
+        10
+      ],
+      "social": null,
+      "active": "night",
+      "diet": null
+    }
+  },
+  {
+    "id": "bronze-corydoras",
+    "scientificName": "Corydoras aeneus",
+    "synonyms": [
+      "Osteogaster aenea"
+    ],
+    "speciesId": 2342606,
+    "group": "fish",
+    "photo": "bronzeCorydoras",
+    "facts": {
+      "lengthCm": [
+        6.5,
+        7.5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        3,
+        5
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "cherry-shrimp",
+    "scientificName": "Neocaridina davidi",
+    "synonyms": [
+      "Neocaridina heteropoda"
+    ],
+    "speciesId": 11689892,
+    "group": "invertebrate",
+    "photo": "cherryShrimp",
+    "facts": {
+      "lengthCm": [
+        2,
+        2.5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        0.8,
+        1.3
+      ],
+      "social": null,
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "indian-stick-insect",
+    "scientificName": "Carausius morosus",
+    "synonyms": [],
+    "speciesId": 5296756,
+    "group": "invertebrate",
+    "photo": "stickInsect",
+    "facts": {
+      "lengthCm": [
+        8,
+        10
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        1,
+        1
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "leaf-insect",
+    "scientificName": "Phyllium philippinicum",
+    "synonyms": [],
+    "speciesId": 1415423,
+    "group": "invertebrate",
+    "photo": "leafInsect",
+    "facts": {
+      "lengthCm": [
+        5.5,
+        8
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        1,
+        1
+      ],
+      "social": "variable",
+      "active": "night",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "hissing-cockroach",
+    "scientificName": "Gromphadorhina portentosa",
+    "synonyms": [],
+    "speciesId": 5296482,
+    "group": "invertebrate",
+    "photo": "hissingCockroach",
+    "facts": {
+      "lengthCm": [
+        5.1,
+        10.2
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        2,
+        5
+      ],
+      "social": "group",
+      "active": "night",
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "praying-mantis",
+    "scientificName": "Mantis religiosa",
+    "synonyms": [],
+    "speciesId": 5296821,
+    "group": "invertebrate",
+    "photo": "prayingMantis",
+    "facts": {
+      "lengthCm": [
+        5,
+        8
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        1,
+        1
+      ],
+      "social": "solitary",
+      "active": null,
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "emperor-scorpion",
+    "scientificName": "Pandinus imperator",
+    "synonyms": [],
+    "speciesId": 5299876,
+    "group": "invertebrate",
+    "photo": "emperorScorpion",
+    "facts": {
+      "lengthCm": [
+        15,
+        20
+      ],
+      "heightCm": null,
+      "weightG": [
+        28,
+        30
+      ],
+      "lifespanYears": [
+        5,
+        8
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "caribbean-hermit-crab",
+    "scientificName": "Coenobita clypeatus",
+    "synonyms": [],
+    "speciesId": 104247531,
+    "group": "invertebrate",
+    "photo": "caribbeanHermitCrab",
+    "facts": {
+      "lengthCm": [
+        10,
+        10
+      ],
+      "heightCm": null,
+      "weightG": [
+        15,
+        30
+      ],
+      "lifespanYears": [
+        12,
+        20
+      ],
+      "social": "group",
+      "active": null,
+      "diet": "omnivore"
+    }
+  },
+  {
+    "id": "burgundy-snail",
+    "scientificName": "Helix pomatia",
+    "synonyms": [],
+    "speciesId": 165504395,
+    "group": "invertebrate",
+    "photo": "burgundySnail",
+    "facts": {
+      "lengthCm": [
+        3,
+        5
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        5,
+        10
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "herbivore"
+    }
+  },
+  {
+    "id": "goliath-tarantula",
+    "scientificName": "Theraphosa blondi",
+    "synonyms": [],
+    "speciesId": 5170451,
+    "group": "invertebrate",
+    "photo": "goliathTarantula",
+    "facts": {
+      "lengthCm": [
+        13,
+        13
+      ],
+      "heightCm": null,
+      "weightG": [
+        175,
+        175
+      ],
+      "lifespanYears": [
+        3,
+        25
+      ],
+      "social": "solitary",
+      "active": "night",
+      "diet": "carnivore"
+    }
+  },
+  {
+    "id": "mexican-red-knee-tarantula",
+    "scientificName": "Brachypelma smithi",
+    "synonyms": [],
+    "speciesId": 104221620,
+    "group": "invertebrate",
+    "photo": "tarantulaMexicanRedKnee",
+    "facts": {
+      "lengthCm": [
+        4.4,
+        5.9
+      ],
+      "heightCm": null,
+      "weightG": null,
+      "lifespanYears": [
+        10,
+        30
+      ],
+      "social": "solitary",
+      "active": null,
+      "diet": "carnivore"
+    }
+  }
+]

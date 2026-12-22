@@ -1,0 +1,40 @@
+{
+  "title": "Qui suis-je ?",
+  "clues": {
+    "habitat": "Milieu",
+    "size": "Taille",
+    "lifespan": "Longévité",
+    "behaviour": "Comportement",
+    "feature": "Signe particulier",
+    "latin": "Nom latin",
+    "photo": "Photo"
+  },
+  "play": {
+    "prompt": "Votre réponse",
+    "guess": "Proposer",
+    "next": "Voir l’indice suivant",
+    "giveUp": "Donner la réponse",
+    "progress": "Indice {clues} sur {total}"
+  },
+  "verdict": {
+    "correct": "C’est bien ça.",
+    "close": "Bonne piste, soyez plus précis.",
+    "wrong": "Ce n’est pas cet animal. Voici un indice de plus.",
+    "lost": "Ce n’est pas cet animal."
+  },
+  "rank": {
+    "expert": "Vous le connaissez par cœur.",
+    "sharp": "Vous l’avez vite reconnu.",
+    "good": "Trouvé avant la photo.",
+    "photo": "Reconnu en photo.",
+    "missed": "Ce sera pour la prochaine fois."
+  },
+  "answer": "C’était : {name}",
+  "share": {
+    "title": "Captivia · Qui suis-je ? n° {number}",
+    "freeTitle": "Captivia · Qui suis-je ?",
+    "found": "Trouvé avec {clues} indices sur {total}",
+    "foundOne": "Trouvé dès le premier indice",
+    "missed": "Pas trouvé cette fois"
+  }
+}

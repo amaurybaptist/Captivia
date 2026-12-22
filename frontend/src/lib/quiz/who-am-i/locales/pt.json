@@ -1,0 +1,40 @@
+{
+  "title": "Quem sou eu?",
+  "clues": {
+    "habitat": "Meio",
+    "size": "Tamanho",
+    "lifespan": "Longevidade",
+    "behaviour": "Comportamento",
+    "feature": "Sinal particular",
+    "latin": "Nome em latim",
+    "photo": "Fotografia"
+  },
+  "play": {
+    "prompt": "A sua resposta",
+    "guess": "Responder",
+    "next": "Ver a pista seguinte",
+    "giveUp": "Mostrar a resposta",
+    "progress": "Pista {clues} de {total}"
+  },
+  "verdict": {
+    "correct": "É mesmo esse.",
+    "close": "Está no bom caminho. Seja um pouco mais específico.",
+    "wrong": "Não é esse animal. Aqui está mais uma pista.",
+    "lost": "Não é esse animal."
+  },
+  "rank": {
+    "expert": "Conhece-o de cor.",
+    "sharp": "Reconheceu-o depressa.",
+    "good": "Encontrado antes da fotografia.",
+    "photo": "Reconhecido na fotografia.",
+    "missed": "Fica para a próxima."
+  },
+  "answer": "Era: {name}",
+  "share": {
+    "title": "Captivia · Quem sou eu? n.º {number}",
+    "freeTitle": "Captivia · Quem sou eu?",
+    "found": "Encontrado com {clues} pistas em {total}",
+    "foundOne": "Encontrado logo à primeira pista",
+    "missed": "Desta vez não encontrei"
+  }
+}

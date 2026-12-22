@@ -1,0 +1,40 @@
+{
+  "title": "Wer bin ich?",
+  "clues": {
+    "habitat": "Lebensraum",
+    "size": "Größe",
+    "lifespan": "Lebenserwartung",
+    "behaviour": "Verhalten",
+    "feature": "Besonderes Merkmal",
+    "latin": "Lateinischer Name",
+    "photo": "Foto"
+  },
+  "play": {
+    "prompt": "Ihre Antwort",
+    "guess": "Antworten",
+    "next": "Nächsten Hinweis ansehen",
+    "giveUp": "Lösung zeigen",
+    "progress": "Hinweis {clues} von {total}"
+  },
+  "verdict": {
+    "correct": "Genau, das ist es.",
+    "close": "Gute Spur. Geht es noch genauer?",
+    "wrong": "Dieses Tier ist es nicht. Hier kommt ein weiterer Hinweis.",
+    "lost": "Dieses Tier ist es nicht."
+  },
+  "rank": {
+    "expert": "Dieses Tier kennen Sie in- und auswendig.",
+    "sharp": "Schnell erkannt.",
+    "good": "Noch vor dem Foto gefunden.",
+    "photo": "Auf dem Foto erkannt.",
+    "missed": "Vielleicht klappt es beim nächsten Mal."
+  },
+  "answer": "Die Lösung: {name}",
+  "share": {
+    "title": "Captivia · Wer bin ich? Nr. {number}",
+    "freeTitle": "Captivia · Wer bin ich?",
+    "found": "Mit {clues} von {total} Hinweisen gefunden",
+    "foundOne": "Gleich beim ersten Hinweis gefunden",
+    "missed": "Diesmal nicht gefunden"
+  }
+}
