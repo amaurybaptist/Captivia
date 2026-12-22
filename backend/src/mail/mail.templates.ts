@@ -670,7 +670,7 @@ const ACCOUNT_DELETED: Copy<{
     subject: 'Ihr Captivia-Konto wurde gelöscht',
     title: 'Ihr Konto wurde gelöscht',
     done: (when) =>
-      `Ihr Captivia-Konto, Ihre Tiere und deren Gesundheitsakten wurden am ${when} gelöscht. Das lässt sich nicht rückgängig machen.`,
+      `Ihr Captivia-Konto, Ihre Tiere und deren Gesundheitshefte wurden am ${when} gelöscht. Das lässt sich nicht rückgängig machen.`,
     store:
       'Ihr Abonnement wurde in einem App-Store abgeschlossen: Es wird weiter berechnet, bis Sie es im App Store oder bei Google Play kündigen.',
     footer: 'Dies ist die letzte E-Mail, die Sie von uns erhalten.',
@@ -751,7 +751,7 @@ const SUBSCRIPTION_ENDED: Copy<NoticeCopy> = {
     subject: 'Ihr Captivia-Premium-Abonnement ist beendet',
     title: 'Ihr Abonnement ist beendet',
     lines: (when) => [
-      `Premium endete am ${when}. Alle Ihre Tiere, ihre Gesundheitsakten und Erinnerungen sind weiterhin da, und Sie können die Pflege weiter eintragen.`,
+      `Premium endete am ${when}. Alle Ihre Tiere, ihre Gesundheitshefte und Erinnerungen sind weiterhin da, und Sie können die Pflege weiter eintragen.`,
       'Ihre Habitat-Projekte und Ihre Zuchtdokumentation können Sie weiterhin lesen, exportieren und löschen, aber nicht mehr ändern. Die dauerhafte Seite Ihrer Tiere und ihr QR-Code antworten nicht mehr. Um ein Tier hinzuzufügen, brauchen Sie wieder Premium.',
       'Wenn Sie erneut abonnieren, geht alles dort weiter, wo Sie aufgehört haben.',
     ],
@@ -827,7 +827,7 @@ const PAYMENT_PROBLEM: Copy<NoticeCopy> = {
     title: 'Ihre Zahlung ist fehlgeschlagen',
     lines: () => [
       'Der App-Store konnte Ihr Premium-Abonnement nicht verlängern. Er versucht es erneut: Prüfen Sie Ihre Zahlungsmethode.',
-      'Schlägt die Zahlung weiter fehl, endet Premium. Ihre Tiere und deren Gesundheitsakten bleiben erhalten.',
+      'Schlägt die Zahlung weiter fehl, endet Premium. Ihre Tiere und deren Gesundheitshefte bleiben erhalten.',
     ],
     button: 'Zahlungsmethode prüfen',
   },

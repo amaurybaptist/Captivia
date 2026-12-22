@@ -185,8 +185,16 @@ const variables = Joi.object({
     .min(1)
     .max(1000)
     .default(30),
-  /** Point de contact DSA cité dans les notifications de modération. */
-  COMMUNITY_CONTACT_EMAIL: Joi.string().trim().email().allow('').optional(),
+  /** Point de contact DSA cité dans les décisions de modération : exigé pour ouvrir la communauté. */
+  COMMUNITY_CONTACT_EMAIL: Joi.when('NODE_ENV', {
+    is: isProduction,
+    then: Joi.when('COMMUNITY_ENABLED', {
+      is: 'true',
+      then: Joi.string().trim().email().required(),
+      otherwise: Joi.string().trim().email().allow('').optional(),
+    }),
+    otherwise: Joi.string().trim().email().allow('').optional(),
+  }),
   /** Stockage des médias : `local` (dev/tests, MEDIA_LOCAL_DIR) ou `s3` (Cloudflare R2, S3…). */
   MEDIA_DRIVER: Joi.when('NODE_ENV', {
     is: isProduction,

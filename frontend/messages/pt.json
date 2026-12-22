@@ -316,7 +316,7 @@
     "medications": {
       "add": "Adicionar tratamento",
       "dose": "Dose",
-      "endDate": "Data de término",
+      "endDate": "Data de fim",
       "frequency": "Frequência",
       "frequencyDaily": "Todos os dias",
       "frequencyEveryXHours": "De … em … horas",
@@ -1770,7 +1770,7 @@
         "prohibited": "{country}: segundo os textos oficiais que lemos, um particular não pode deter este animal, salvo derrogação.",
         "authorisation": "{country}: segundo os textos oficiais que lemos, deter este animal exige uma autorização.",
         "declaration": "{country}: segundo os textos oficiais que lemos, a detenção deste animal é declarada.",
-        "note": "A confirmar. Pode mesmo assim adicioná-lo ao seu caderno.",
+        "note": "A confirmar. Pode mesmo assim adicioná-lo ao seu boletim.",
         "link": "Ler os textos",
         "acquisition": "{country}: segundo os textos oficiais que lemos, um particular não pode adquirir este animal.",
         "formality": "{country}: segundo os textos oficiais que lemos, a detenção deste animal exige uma declaração ou uma autorização."
@@ -2402,7 +2402,7 @@
     "disable": "Desativar os lembretes neste telemóvel",
     "syncError": "Não foi possível carregar os seus cuidados neste momento. Verifique a ligação e tente novamente.",
     "primerTitle": "Quer ser avisado à hora dos cuidados?",
-    "primerBody": "O Captivia pode enviar-lhe uma notificação quando se aproximar uma refeição, um tratamento, uma vacina ou uma consulta veterinária, mesmo com a app fechada. Pode desativar estes lembretes a qualquer momento nas definições.",
+    "primerBody": "A Captivia pode enviar-lhe uma notificação quando se aproximar uma refeição, um tratamento, uma vacina ou uma consulta veterinária, mesmo com a app fechada. Pode desativar estes lembretes a qualquer momento nas definições.",
     "primerAccept": "Ativar lembretes",
     "primerLater": "Mais tarde",
     "personal": "Lembrete pessoal",
@@ -2535,7 +2535,7 @@
       },
       "emailNotVerified": {
         "title": "Verifique o seu endereço de e-mail",
-        "body": "Abra o link que enviamos por e-mail para publicar na comunidade. Não recebeu nada? Podemos reenviá-lo."
+        "body": "Abra o link que enviámos por e-mail para publicar na comunidade. Não recebeu nada? Podemos reenviá-lo."
       },
       "ageRequired": {
         "title": "Confirme a sua idade",
@@ -4397,12 +4397,12 @@
   "offline": {
     "saved": "Sem ligação, dados de {date}.",
     "notice": "Sem ligação. O que já abriu continua legível.",
-    "unreachable": "O Captivia não responde, dados de {date}.",
+    "unreachable": "A Captivia não responde, dados de {date}.",
     "back": "De novo em linha. Dados apresentados: {date}.",
     "agendaUntil": "Agenda conhecida até {date}.",
     "refresh": "Atualizar",
     "pageTitle": "Página não disponível sem ligação",
-    "pageText": "O Captivia guarda neste dispositivo as páginas que já abriu. Esta será apresentada assim que a rede voltar.",
+    "pageText": "A Captivia guarda neste dispositivo as páginas que já abriu. Esta será apresentada assim que a rede voltar.",
     "pageLinks": "Para ler sem ligação"
   },
   "pwa": {
@@ -5239,7 +5239,7 @@
         "blocked": "Este navegador bloqueia as notificações da Captivia. Permita-as nas definições e recarregue a página.",
         "homeScreen": "No iPhone e no iPad, adicione primeiro a Captivia ao ecrã principal: botão Partilhar e depois «Adicionar ao ecrã principal». Em seguida, abra a Captivia pelo ícone e ative as notificações.",
         "email": "Confirme o seu endereço de e-mail e os lembretes chegarão lá. O link está na mensagem que recebeu ao registar-se.",
-        "account": "Este navegador não recebe notificações. Com uma conta, os lembretes chegam por e-mail e o caderno acompanha-o.",
+        "account": "Este navegador não recebe notificações. Com uma conta, os lembretes chegam por e-mail e o boletim acompanha-o.",
         "settings": "Nenhum dispositivo nem endereço os recebe. As suas definições mostram como resolver."
       },
       "result": {

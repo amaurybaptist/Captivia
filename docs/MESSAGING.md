@@ -160,6 +160,10 @@ Titre ≤ 30 caractères (App Store et Google Play), sous-titre ≤ 30 (App Stor
 | it | Captivia: salute animali (24) | Libretto, vaccini e promemoria (30) | Il libretto sanitario dei tuoi animali, con promemoria al momento giusto. (73) |
 | pt | Captivia: saúde dos animais (27) | Boletim, vacinas e lembretes (28) | O boletim de saúde dos seus animais, com lembretes na hora certa. (65) |
 
+Noms à garder partout, en allemand : le carnet est le **Gesundheitsheft** (« Heft » en rappel), la
+fiche espèce l'**Artenporträt** (pas « Steckbrief », qui désigne aussi un avis de recherche). En
+portugais, le carnet est le **boletim**.
+
 Description longue (Google Play / App Store), français :
 
 > Vous les aimez. Captivia se souvient du reste.

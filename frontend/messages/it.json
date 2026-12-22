@@ -521,7 +521,7 @@
       "vaccinationsBenefit": "Annoti la data e il prossimo richiamo: Captivia glielo segnala con un mese di anticipo.",
       "vetBenefit": "Aggiungi la data e il veterinario: Captivia te lo ricorda prima del giorno previsto.",
       "healthBenefit": "Interventi, anamnesi, alimentazione particolare: lo storico che il veterinario le chiederà.",
-      "routinesBenefit": "Pasti, pulizia, UVB: imposti l'ora una volta, poi ci pensa Captivia a ricordarglielo.",
+      "routinesBenefit": "Pasti, pulizia, UVB: imposta l'ora una volta, poi ci pensa Captivia a ricordartelo.",
       "breedingBenefit": "Calori, accoppiamenti, nascite: conserva le date esatte di ogni ciclo.",
       "vaccineOverdue": "Richiamo scaduto ({when})",
       "vaccineDue": "Richiamo {when}",
@@ -1284,7 +1284,7 @@
     "timeZoneHint": "I tuoi promemoria seguono l’ora di questo fuso."
   },
   "premiumLock": {
-    "goPremium": "Scopri l’abbonamento Premium"
+    "goPremium": "Vedi l’abbonamento Premium"
   },
   "profile": {
     "changePasswordError": "Non è stato possibile cambiare la password. Riprova tra un attimo.",

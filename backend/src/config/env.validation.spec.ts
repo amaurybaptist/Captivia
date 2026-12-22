@@ -90,12 +90,14 @@ describe('envValidationSchema', () => {
         'MEDIA_BUCKET',
         'S3_ACCESS_KEY_ID',
         'S3_SECRET_ACCESS_KEY',
+        'COMMUNITY_CONTACT_EMAIL',
       ]) {
         expect(missing).toContain(name);
       }
       const ok = validate({
         ...baseProd,
         COMMUNITY_ENABLED: 'true',
+        COMMUNITY_CONTACT_EMAIL: 'moderation@captivia.net',
         MEDIA_DRIVER: 's3',
         MEDIA_BUCKET: 'captivia-media',
         MEDIA_PUBLIC_BASE_URL: 'https://media.captivia.example',

@@ -1,12 +1,32 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import Script from 'next/script';
+
+/** L'erreur touche le cadre racine : ni next-intl ni ses messages ne sont disponibles ici. */
+const TEXTS = {
+  fr: { title: 'Une erreur est survenue', body: "Un problème inattendu s'est produit. Réessayez dans un instant.", retry: 'Réessayer', home: 'Accueil', ref: 'Réf.' },
+  en: { title: 'Something went wrong', body: 'An unexpected problem occurred. Try again in a moment.', retry: 'Try again', home: 'Home', ref: 'Ref.' },
+  de: { title: 'Es ist ein Fehler aufgetreten', body: 'Ein unerwartetes Problem ist aufgetreten. Versuchen Sie es gleich noch einmal.', retry: 'Erneut versuchen', home: 'Startseite', ref: 'Ref.' },
+  es: { title: 'Se ha producido un error', body: 'Ha surgido un problema inesperado. Inténtalo de nuevo dentro de un momento.', retry: 'Reintentar', home: 'Inicio', ref: 'Ref.' },
+  it: { title: 'Si è verificato un errore', body: 'Si è verificato un problema imprevisto. Riprova tra un momento.', retry: 'Riprova', home: 'Home', ref: 'Rif.' },
+  pt: { title: 'Ocorreu um erro', body: 'Ocorreu um problema inesperado. Tente novamente dentro de momentos.', retry: 'Tentar novamente', home: 'Início', ref: 'Ref.' },
+} as const;
+const noSubscription = () => () => {};
+type Lang = keyof typeof TEXTS;
+const isLang = (value: string | undefined): value is Lang => !!value && value in TEXTS;
+
+/** Langue de l'adresse, sinon celle du cookie de next-intl, sinon le français. */
+export function errorLang(pathname: string, cookie: string): Lang {
+  const fromPath = pathname.split('/')[1];
+  if (isLang(fromPath)) return fromPath;
+  const fromCookie = /(?:^|;\s*)NEXT_LOCALE=(\w+)/.exec(cookie)?.[1];
+  return isLang(fromCookie) ? fromCookie : 'fr';
+}
 
 /**
  * Dernier filet de sécurité : erreur dans le layout racine lui-même. Remplace tout le document,
- * donc <html>/<body> sont fournis ici, sans dépendre de next-intl ni de Tailwind (styles en ligne),
- * et le texte est bilingue FR/EN puisque la locale n'est pas disponible.
+ * donc <html>/<body> sont fournis ici, sans dépendre de next-intl ni de Tailwind (styles en ligne).
  */
 export default function GlobalError({
   error,
@@ -15,6 +35,13 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const lang = useSyncExternalStore(
+    noSubscription,
+    () => errorLang(window.location.pathname, document.cookie),
+    () => 'fr' as const,
+  );
+  const text = TEXTS[lang];
+
   useEffect(() => {
     import('@sentry/nextjs')
       .then((Sentry) => Sentry.captureException(error))
@@ -22,7 +49,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="fr">
+    <html lang={lang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,22 +73,20 @@ export default function GlobalError({
       </head>
       <body>
         <main role="alert">
-          <h1>
-            Une erreur est survenue <span lang="en">/ Something went wrong</span>
-          </h1>
-          <p>
-            Un problème inattendu s&apos;est produit. Réessayez dans un instant.
-          </p>
-          <p lang="en">An unexpected problem occurred. Please try again.</p>
-          {error.digest ? <p className="ref">Ref: {error.digest}</p> : null}
+          <h1>{text.title}</h1>
+          <p>{text.body}</p>
+          {error.digest ? (
+            <p className="ref">
+              {text.ref} {error.digest}
+            </p>
+          ) : null}
           <div className="actions">
             <button type="button" onClick={() => reset()}>
-              Réessayer / Try again
+              {text.retry}
             </button>
             {/* Lien natif : le routeur Next peut lui-même être la cause de l'erreur. */}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a className="btn" href="/">
-              Accueil / Home
+            <a className="btn" href={lang === 'fr' ? '/' : `/${lang}`}>
+              {text.home}
             </a>
           </div>
         </main>
