@@ -117,7 +117,7 @@ test.describe('Fiche espèce', () => {
 
     await expect(page.getByTestId('add-species-animal')).toHaveAttribute(
       'href',
-      '/mes-animaux?addSpecies=2435099&speciesName=Boa%20constrictor',
+      '/mes-animaux?addSpecies=2435099&speciesName=Boa%20constrictor&speciesLabel=Boa%20constricteur',
     );
 
     // Sections, chiffres et avertissements.

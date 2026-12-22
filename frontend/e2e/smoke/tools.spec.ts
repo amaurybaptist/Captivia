@@ -135,10 +135,10 @@ test.describe('Outils du compte', () => {
     // Le tarif vient des stores : aucun montant d'abonnement codé en dur, aucun achat sur le site.
     await expect(premium).not.toContainText(/\d+[,.]\d{2}\s?€|€\s?\d/);
     await expect(page.getByRole('button', { name: /s['’]abonner|acheter|payer|restaurer/i })).toHaveCount(0);
-    // L'abonnement se prend dans l'app : fiches des stores (marqueur tant qu'elles ne sont pas publiées).
-    const stores = premium.getByRole('list', { name: 'Télécharger l’application' });
-    await expect(stores).toContainText('App Store');
-    await expect(stores).toContainText('Google Play');
+    // L'abonnement se prend dans l'app : tant qu'elle n'est pas publiée, on le dit, sans marqueur ni lien mort.
+    await expect(premium.getByText(/pas encore publiée sur l’App Store/)).toBeVisible();
+    await expect(premium.getByRole('list', { name: 'Télécharger l’application' })).toHaveCount(0);
+    await expect(page.getByRole('main')).not.toContainText('À COMPLÉTER');
 
     // Comparatif : 1 animal en gratuit, illimité en Premium.
     const table = page.getByRole('table');
