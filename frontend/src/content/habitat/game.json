@@ -1,0 +1,1141 @@
+{
+ "betta": [
+  {
+   "fault": "size_small",
+   "text": "warnings.bowl_too_small",
+   "source": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+  },
+  {
+   "fault": "water_cold",
+   "text": "warnings.room_temperature_too_cold",
+   "source": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+  },
+  {
+   "fault": "company_many",
+   "text": "warnings.two_males_fight",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.jumps_out",
+   "source": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+  }
+ ],
+ "neon": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://www.petmd.com/fish/tetra-fish-care-sheet"
+  },
+  {
+   "fault": "company_few",
+   "text": "warnings.small_group_stress",
+   "source": "https://www.petmd.com/fish/tetra-fish-care-sheet"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.petmd.com/fish/tetra-fish-care-sheet"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.lid_essential",
+   "source": "https://www.petmd.com/fish/tetra-fish-care-sheet"
+  }
+ ],
+ "guppy": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+  },
+  {
+   "fault": "ph_low",
+   "text": "warnings.soft_water_unsuitable",
+   "source": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+  },
+  {
+   "fault": "company_few",
+   "text": "reasons.better_in_group",
+   "source": "https://www.petmd.com/fish/guppy-fish-care-sheet"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.petmd.com/fish/guppy-fish-care-sheet"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.jumps_out",
+   "source": "https://www.petmd.com/fish/guppy-fish-care-sheet"
+  }
+ ],
+ "corydoras": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.barbels_need_ground",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/",
+   "types": [
+    "bare"
+   ]
+  },
+  {
+   "fault": "company_few",
+   "text": "warnings.too_few_stress",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.seriouslyfish.com/species/corydoras-aeneus"
+  }
+ ],
+ "goldfish": [
+  {
+   "fault": "size_small",
+   "text": "warnings.bowl_too_small",
+   "source": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+  },
+  {
+   "fault": "water_hot",
+   "text": "warnings.not_tropical",
+   "source": "https://www.petmd.com/fish/goldfish-care-sheet"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.gravel_swallowed",
+   "source": "https://www.petmd.com/fish/goldfish-care-sheet",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://www.petmd.com/fish/goldfish-care-sheet"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.petmd.com/fish/goldfish-care-sheet"
+  }
+ ],
+ "zebrafish": [
+  {
+   "fault": "size_small",
+   "text": "warnings.needs_swimming_length",
+   "source": "https://www.seriouslyfish.com/species/danio-rerio"
+  },
+  {
+   "fault": "water_hot",
+   "text": "reasons.out_of_range",
+   "source": "https://www.seriouslyfish.com/species/danio-rerio"
+  },
+  {
+   "fault": "company_few",
+   "text": "warnings.small_group_nervous",
+   "source": "https://www.seriouslyfish.com/species/danio-rerio"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "warnings.jumps_out",
+   "source": "https://ccac.ca/Documents/Standards/Guidelines/CCAC_Guidelines-Zebrafish_and_other_small_warm-water_laboratory_fish.pdf"
+  }
+ ],
+ "angelfish": [
+  {
+   "fault": "size_small",
+   "text": "warnings.tall_tank_needed",
+   "source": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+  },
+  {
+   "fault": "company_few",
+   "text": "warnings.stress_if_single",
+   "source": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+  }
+ ],
+ "platy": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+  },
+  {
+   "fault": "water_hot",
+   "text": "reasons.out_of_range",
+   "source": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+  },
+  {
+   "fault": "ph_low",
+   "text": "warnings.soft_acidic_water",
+   "source": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+  },
+  {
+   "fault": "company_few",
+   "text": "reasons.better_in_group",
+   "source": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+  }
+ ],
+ "dwarfgourami": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://ornamentalfish.org/wp-content/uploads/Gouramis-and-paradise-fish-Sept-2022.pdf"
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+  }
+ ],
+ "shrimp": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+  },
+  {
+   "fault": "water_hot",
+   "text": "reasons.out_of_range",
+   "source": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+  },
+  {
+   "fault": "company_few",
+   "text": "reasons.better_in_group",
+   "source": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+  }
+ ],
+ "axolotl": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://lafeber.com/vet/wp-content/uploads/2021/04/Axolotl-Care-of-the-040821.pdf"
+  },
+  {
+   "fault": "water_hot",
+   "text": "warnings.heat_stress",
+   "source": "https://lafeber.com/vet/wp-content/uploads/2021/04/Axolotl-Care-of-the-040821.pdf"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "warnings.gravel_impaction",
+   "source": "https://www.axolotl.org/housing.htm",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "flow_strong",
+   "text": "warnings.strong_current",
+   "source": "https://reptilesmagazine.com/axolotl-care-sheet/"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.jumps_out",
+   "source": "https://www.axolotl.org/housing.htm"
+  }
+ ],
+ "clownfish": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+  },
+  {
+   "fault": "salinity_high",
+   "text": "warnings.salinity_drift",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+  },
+  {
+   "fault": "company_many",
+   "text": "warnings.group_bullying",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.petmd.com/fish/clownfish-care-sheet"
+  }
+ ],
+ "muskturtle": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+  },
+  {
+   "fault": "water_cold",
+   "text": "reasons.heater_needed",
+   "source": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.gravel_swallowed",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "flow_strong",
+   "text": "reasons.gentle_flow",
+   "source": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+  },
+  {
+   "fault": "platform_missing",
+   "text": "warnings.no_dry_basking_area",
+   "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "warnings.uvb_even_if_rarely_basking",
+   "source": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.feeding_injuries",
+   "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+  }
+ ],
+ "leopard": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_not_advised",
+   "source": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-substrate",
+   "types": [
+    "coco",
+    "aspen"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "shelter_one_end",
+   "text": "reasons.hide_each_end",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "shelter_no_humid",
+   "text": "items.hide_humid",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "heat_low",
+   "text": "reasons.no_warm_spot",
+   "source": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
+  },
+  {
+   "fault": "cool_high",
+   "text": "reasons.no_cool_side",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "humidity_high",
+   "text": "reasons.out_of_range",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "warnings.metabolic_bone_disease",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.bites_between_them",
+   "source": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-enclosure-size"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.stale_air",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  }
+ ],
+ "bearded": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://reptifiles.com/bearded-dragon/care-guide/bearded-dragon-substrate",
+   "types": [
+    "cypress",
+    "aspen"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "shelter_one_end",
+   "text": "reasons.hide_each_end",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "heat_low",
+   "text": "reasons.no_warm_spot",
+   "source": "https://reptifiles.com/bearded-dragon/care-guide/bearded-dragon-temperature-humidity"
+  },
+  {
+   "fault": "cool_high",
+   "text": "reasons.no_cool_side",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "humidity_high",
+   "text": "reasons.out_of_range",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "warnings.uvb_blocked_by_glass",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "company_many",
+   "text": "warnings.cohabitation_injuries",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.stale_air_breathing",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+  }
+ ],
+ "corn": [
+  {
+   "fault": "size_small",
+   "text": "warnings.enclosure_shorter_than_snake",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.sand_irritates",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+   "types": [
+    "sand"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://reptifiles.com/corn-snake/care-guide/corn-snake-substrate",
+   "types": [
+    "cypress"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "shelter_one_end",
+   "text": "reasons.hide_each_end",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "heat_low",
+   "text": "reasons.no_warm_spot",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "cool_high",
+   "text": "reasons.no_cool_side",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "humidity_high",
+   "text": "reasons.out_of_range",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "reasons.uvb_required",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.solitary",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "warnings.escape_artist",
+   "source": "https://reptifiles.com/corn-snake/care-guide/corn-snake-terrarium-size"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.stale_air",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+  }
+ ],
+ "python": [
+  {
+   "fault": "size_small",
+   "text": "warnings.enclosure_shorter_than_snake",
+   "source": "https://reptifiles.com/ball-python/care-guide/ball-python-terrarium-size"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.sand_irritates",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+   "types": [
+    "sand"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_too_dry",
+   "source": "https://reptifiles.com/ball-python/care-guide/ball-python-substrate",
+   "types": [
+    "aspen"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_too_dry",
+   "source": "https://reptifiles.com/ball-python/care-guide/ball-python-substrate",
+   "types": [
+    "paper_bedding"
+   ]
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+   "types": [
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "shelter_none",
+   "text": "warnings.bare_open_space_stress",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "shelter_one_end",
+   "text": "reasons.hide_each_end",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "heat_low",
+   "text": "reasons.no_warm_spot",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "cool_high",
+   "text": "reasons.no_cool_side",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "reasons.out_of_range",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "reasons.uvb_required",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.solitary_stress",
+   "source": "https://reptifiles.com/ball-python/care-guide/ball-python-terrarium-size"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "warnings.respiratory_infection",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+  }
+ ],
+ "hognose": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_not_advised",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate",
+   "types": [
+    "coco",
+    "fine_gravel"
+   ]
+  },
+  {
+   "fault": "ground_shallow",
+   "text": "reasons.ground_too_thin",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+  },
+  {
+   "fault": "shelter_one_end",
+   "text": "reasons.hide_each_end",
+   "source": "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/selling-animals-as-pets-licensing-statutory-guidance-for-local-authorities--2"
+  },
+  {
+   "fault": "heat_low",
+   "text": "reasons.no_warm_spot",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+  },
+  {
+   "fault": "cool_high",
+   "text": "reasons.no_cool_side",
+   "source": "https://reptifiles.com/hognose-snake/care-guide"
+  },
+  {
+   "fault": "humidity_high",
+   "text": "reasons.needs_dry_air",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-food"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.solitary_stress",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+  }
+ ],
+ "crested": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.ground_blocks_gut",
+   "source": "https://reptifiles.com/crested-gecko/care-guide/crested-gecko-substrate-options",
+   "types": [
+    "cypress"
+   ]
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "heat_high",
+   "text": "warnings.overheating",
+   "source": "https://reptifiles.com/crested-gecko/care-guide/crested-gecko-temperatures-humidity"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "reasons.out_of_range",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "reasons.uvb_required",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.best_alone",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.stale_air",
+   "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  }
+ ],
+ "daygecko": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://reptifiles.com/giant-day-gecko"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://reptifiles.com/giant-day-gecko"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+  },
+  {
+   "fault": "heat_high",
+   "text": "reasons.out_of_range",
+   "source": "https://reptifiles.com/giant-day-gecko"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "warnings.humidity_extremes",
+   "source": "https://reptifiles.com/giant-day-gecko"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "warnings.uvb_vital",
+   "source": "https://reptifiles.com/giant-day-gecko"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://reptifiles.com/giant-day-gecko"
+  }
+ ],
+ "chameleon": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://reptifiles.com/veiled-chameleon-care/"
+  },
+  {
+   "fault": "ground_avoid",
+   "text": "reasons.swallowed_while_hunting",
+   "source": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons",
+   "types": [
+    "coco",
+    "sand",
+    "topsoil_sand"
+   ]
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons"
+  },
+  {
+   "fault": "heat_high",
+   "text": "warnings.basking_lamp_burns",
+   "source": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "warnings.day_night_humidity",
+   "source": "https://reptifiles.com/veiled-chameleon-care/"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "reasons.uvb_calcium",
+   "source": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.territorial",
+   "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.stagnant_air",
+   "source": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+  }
+ ],
+ "dartfrog": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://download.dght.de/terraristik/Haltungsrichtlinien%20AG%20Anuren_dt.pdf"
+  },
+  {
+   "fault": "air_high",
+   "text": "reasons.out_of_range",
+   "source": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "reasons.out_of_range",
+   "source": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "reasons.uvb_bones",
+   "source": "https://www.merckvetmanual.com/all-other-pets/amphibians/housing-for-amphibians"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+  },
+  {
+   "fault": "company_many",
+   "text": "warnings.territorial_aggression",
+   "source": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+  }
+ ],
+ "treefrog": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.feels_exposed",
+   "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.needs_climbing",
+   "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+  },
+  {
+   "fault": "air_low",
+   "text": "reasons.out_of_range",
+   "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "reasons.out_of_range",
+   "source": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
+  },
+  {
+   "fault": "uvb_missing",
+   "text": "reasons.uvb_required",
+   "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-nutrition-and-water"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+  }
+ ],
+ "tarantula": [
+  {
+   "fault": "ground_shallow",
+   "text": "reasons.ground_too_thin",
+   "source": "https://entomology.mgcafe.uky.edu/content/exotic-bugs-care-and-feeding"
+  },
+  {
+   "fault": "shelter_none",
+   "text": "reasons.dark_shelter",
+   "source": "https://www.thebts.co.uk/basic-guide-to-keeping/"
+  },
+  {
+   "fault": "air_low",
+   "text": "reasons.cold_sluggish",
+   "source": "https://www.thebts.co.uk/basic-guide-to-keeping/"
+  },
+  {
+   "fault": "air_high",
+   "text": "warnings.sunlit_window_overheats",
+   "source": "https://www.thebts.co.uk/basic-guide-to-keeping/"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "reasons.out_of_range",
+   "source": "https://www.amentsoc.org/insects/caresheets/tarantula.html"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://entomology.mgcafe.uky.edu/content/exotic-bugs-care-and-feeding"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.eat_each_other",
+   "source": "https://www.thebts.co.uk/basic-guide-to-keeping/"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.thebts.co.uk/basic-guide-to-keeping/"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.mould",
+   "source": "https://entomology.mgcafe.uky.edu/content/exotic-bugs-care-and-feeding"
+  }
+ ],
+ "stickinsect": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://phasmatodea.com/extatosoma-tiaratum-innisfail"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.lives_on_branches",
+   "source": "https://www.keepinginsects.com/stick-insect/species/giant-prickly-stick-insect/"
+  },
+  {
+   "fault": "air_low",
+   "text": "reasons.out_of_range",
+   "source": "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
+  },
+  {
+   "fault": "humidity_low",
+   "text": "warnings.failed_moult",
+   "source": "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://australian.museum/learn/animals/insects/care-of-stick-insects/"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "warnings.stagnant_humid_air",
+   "source": "https://www.keepinginsects.com/stick-insect/species/giant-prickly-stick-insect/"
+  }
+ ],
+ "mantis": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://www.keepinginsects.com/praying-mantis/species/giant-asian-mantis/"
+  },
+  {
+   "fault": "branches_missing",
+   "text": "reasons.hangs_to_moult",
+   "source": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html"
+  },
+  {
+   "fault": "air_low",
+   "text": "reasons.out_of_range",
+   "source": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html"
+  },
+  {
+   "fault": "humidity_high",
+   "text": "warnings.excess_humidity_kills",
+   "source": "https://www.keepinginsects.com/praying-mantis/species/giant-asian-mantis/"
+  },
+  {
+   "fault": "company_many",
+   "text": "reasons.eat_each_other",
+   "source": "https://www.keepinginsects.com/praying-mantis/species/giant-asian-mantis/"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://www.keepinginsects.com/general-care/enclosure/"
+  },
+  {
+   "fault": "lid_airtight",
+   "text": "reasons.needs_fresh_air",
+   "source": "https://www.keepinginsects.com/praying-mantis/care/"
+  }
+ ],
+ "hamster": [
+  {
+   "fault": "size_small",
+   "text": "reasons.below_minimum",
+   "source": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf"
+  },
+  {
+   "fault": "ground_shallow",
+   "text": "reasons.cannot_burrow",
+   "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+  },
+  {
+   "fault": "air_low",
+   "text": "warnings.cold_torpor",
+   "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+  },
+  {
+   "fault": "wheel_small",
+   "text": "warnings.wheel_too_small",
+   "source": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf",
+   "atLeast": 30
+  },
+  {
+   "fault": "nest_missing",
+   "text": "items.nest_box",
+   "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+  },
+  {
+   "fault": "dish_missing",
+   "text": "reasons.fresh_water",
+   "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+  },
+  {
+   "fault": "company_many",
+   "text": "warnings.fights_can_kill",
+   "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+  },
+  {
+   "fault": "lid_missing",
+   "text": "reasons.escapes",
+   "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+  }
+ ]
+}

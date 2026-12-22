@@ -2,6 +2,7 @@
 /**
  * Données de l'atelier d'habitat : docs/HABITAT-SOURCES.json (citations complètes, relues) →
  * src/content/habitat/{species,rules,match}.json (valeurs et liens seulement, chargés par le navigateur).
+ * docs/HABITAT-JEU.json (erreurs que le jeu peut mettre en scène, chacune adossée à une citation) → game.json.
  *
  *   node scripts/build-habitat-data.mjs          écrit les fichiers
  *   node scripts/build-habitat-data.mjs --check  échoue s'ils ne sont pas à jour (test Jest)
@@ -11,11 +12,14 @@ import { fileURLToPath } from 'node:url';
 
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 const SOURCE = path('../../docs/HABITAT-SOURCES.json');
+const GAME_SOURCE = path('../../docs/HABITAT-JEU.json');
 const OUT = {
   species: path('../src/content/habitat/species.json'),
   rules: path('../src/content/habitat/rules.json'),
   // Correspondance nom scientifique → espèce de l'atelier, seule chargée par les fiches et les animaux.
   match: path('../src/content/habitat/match.json'),
+  // Jeu « Qu'est-ce qui cloche ? » : erreurs prouvées par espèce.
+  game: path('../src/content/habitat/game.json'),
 };
 
 const GROUPS = {
@@ -73,10 +77,46 @@ function species(entry, adult) {
   };
 }
 
+/** Citations d'une espèce : `[{ quote, url }]`, espaces normalisés. */
+function quotesOf(node, found = []) {
+  if (Array.isArray(node)) node.forEach((child) => quotesOf(child, found));
+  else if (node && typeof node === 'object') {
+    if (typeof node.url === 'string' && typeof node.quote === 'string') found.push({ quote: flat(node.quote), url: node.url });
+    else Object.values(node).forEach((child) => quotesOf(child, found));
+  }
+  return found;
+}
+const flat = (text) => text.replace(/\s+/g, ' ').trim();
+
+/** Une erreur du jeu sans citation retrouvée dans HABITAT-SOURCES.json arrête la construction. */
+function game(species) {
+  const { species: planned } = JSON.parse(readFileSync(GAME_SOURCE, 'utf8'));
+  const known = new Map(species.map((entry) => [entry.id, entry]));
+  return Object.fromEntries(
+    Object.entries(planned).map(([id, faults]) => {
+      const entry = known.get(id);
+      if (!entry) throw new Error(`HABITAT-JEU.json : espèce inconnue « ${id} »`);
+      const quotes = quotesOf(entry);
+      return [
+        id,
+        faults.map(({ fault, text, quote, types, atLeast }) => {
+          const [kind, code] = text.split('.');
+          const warning = kind === 'warnings' ? (entry.warnings ?? []).find((w) => w.code === code) : undefined;
+          if (kind === 'warnings' && !warning) throw new Error(`HABITAT-JEU.json : ${id}, avertissement inconnu « ${code} »`);
+          const source = quote ? quotes.find((q) => q.quote.includes(flat(quote)))?.url : url(warning?.evidence);
+          if (!source) throw new Error(`HABITAT-JEU.json : ${id} / ${fault}, citation introuvable : « ${quote ?? text} »`);
+          return { fault, text, source, ...(types ? { types } : {}), ...(atLeast ? { atLeast } : {}) };
+        }),
+      ];
+    }),
+  );
+}
+
 function build() {
   const data = JSON.parse(readFileSync(SOURCE, 'utf8'));
   const adults = new Map((data.adultSizes ?? []).map((a) => [a.id, a.adultLengthCm]));
   return {
+    game: game(data.species),
     match: data.species.map(({ id, scientificName, synonyms }) => [id, scientificName, ...(synonyms ?? [])]),
     species: data.species.map((entry) => species(entry, adults.get(entry.id))),
     rules: Object.fromEntries(
