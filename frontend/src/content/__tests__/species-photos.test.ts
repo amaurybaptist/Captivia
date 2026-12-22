@@ -349,6 +349,15 @@ describe('correspondance des photos d’espèces validées', () => {
   });
 });
 
+it('chaque largeur déclarée a son fichier AVIF et son repli WebP', () => {
+  const missing = Object.values(PHOTOS).flatMap(({ base, widths, webpWidths = widths }) =>
+    [...widths.map((width) => `${base}-${width}.avif`), ...webpWidths.map((width) => `${base}-${width}.webp`)].filter(
+      (file) => !existsSync(resolve(process.cwd(), 'public', file.slice(1))),
+    ),
+  );
+  expect(missing).toEqual([]);
+});
+
 describe('images de partage des fiches', () => {
   it('une image par photo, nommée d’après elle', () => {
     const taxa = speciesShareTaxa();

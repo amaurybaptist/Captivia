@@ -25,7 +25,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   if (!taxon) return new Response(null, { status: 404 });
 
   const { base, widths, credit } = PHOTOS[taxon.photo];
-  const photo = await readFile(path.join(process.cwd(), 'public', `${base}-${widths[widths.length - 1]}.webp`));
+  // L'AVIF existe à toutes les largeurs déclarées ; le WebP de repli s'arrête souvent à 800 px.
+  const photo = await readFile(path.join(process.cwd(), 'public', `${base}-${widths[widths.length - 1]}.avif`));
 
   return shareImageResponse({
     photo,
