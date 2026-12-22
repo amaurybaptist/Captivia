@@ -1,5 +1,5 @@
 /** Version courante des CGU / politique de confidentialité acceptée à l'inscription (W2-03). */
-export const CURRENT_TERMS_VERSION = '2026-10';
+export const CURRENT_TERMS_VERSION = '2026-12';
 
 /** Langues de l'interface (frontend/i18n/routing.ts) acceptées pour un compte. */
 export { APP_LOCALES } from '../mail/mail-locale';

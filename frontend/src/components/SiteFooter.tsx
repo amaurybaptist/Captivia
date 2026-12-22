@@ -76,17 +76,14 @@ export function SiteFooter() {
           <div className="grid gap-x-6 gap-y-8 min-[380px]:grid-cols-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <FooterNav id="site-footer-explore" title={t('exploreLabel')} links={labelled(OPEN_PAGES)} />
             <FooterNav id="site-footer-legal" title={t('navLabel')} links={labelled(LEGAL_PAGES)}>
-              <li>
-                {mailto ? (
+              {/* Sans adresse connue, un lien « Contact » ne mènerait à personne. */}
+              {mailto ? (
+                <li>
                   <a href={mailto} className="min-h-11">
                     {t('contact')}
                   </a>
-                ) : (
-                  <Link href={LEGAL_ROUTES.legalNotice} className="min-h-11">
-                    {t('contact')}
-                  </Link>
-                )}
-              </li>
+                </li>
+              ) : null}
             </FooterNav>
           </div>
         </div>

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { SectionHeader } from '@/components/ui';
-import { Field } from '@/content/legal/ui';
 import { SHOP_ENABLED } from '@/lib/config';
 import { LEGAL, LEGAL_ROUTES, contactMailto } from '@/lib/legal';
 
@@ -102,20 +101,16 @@ export default async function TransparencyPage({ params }: Props) {
               </p>
             </Section>
 
-            <Section id="transparency-contact" index={6} title={t('contactTitle')}>
-              <p className="m-0 max-w-prose">{t('contactBody')}</p>
-              <p className="m-0">
-                {mailto ? (
+            {mailto ? (
+              <Section id="transparency-contact" index={6} title={t('contactTitle')}>
+                <p className="m-0 max-w-prose">{t('contactBody')}</p>
+                <p className="m-0">
                   <a href={mailto} className={linkClass}>
                     {LEGAL.contactEmail}
                   </a>
-                ) : (
-                  <span lang="fr">
-                    <Field value={LEGAL.contactEmail} />
-                  </span>
-                )}
-              </p>
-            </Section>
+                </p>
+              </Section>
+            ) : null}
           </div>
         </article>
       </div>

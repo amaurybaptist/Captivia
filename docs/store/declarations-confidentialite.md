@@ -1,6 +1,6 @@
 # Déclarations de confidentialité — App Privacy (Apple) et Data safety (Google Play)
 
-> W6-11 (MOB-33, MOB-37). Établi le 2026-10-03 à partir de `docs/legal/registre-traitements.md` (T1 à T12) **et du code** de la branche `claude/zen-mendel-xq6nkb` (HEAD `5e0e69f`), pas à partir de la seule documentation.
+> W6-11 (MOB-33, MOB-37). Établi le 2026-10-03, mis à jour le 2026-12-22, à partir de `docs/legal/registre-traitements.md` (T1 à T18) **et du code**, pas à partir de la seule documentation.
 > Ces déclarations doivent rester identiques à la politique de confidentialité du site (`frontend/src/content/legal/`) et au registre. Toute évolution (nouvelle donnée, nouveau prestataire) se reporte ici, dans le registre et dans la politique.
 > Fichier compagnon pour iOS : `frontend/mobile/ios-template/PrivacyInfo.xcprivacy`.
 
@@ -12,7 +12,9 @@ Captivia ne contient **ni publicité, ni SDK d'analyse d'usage, ni identifiant p
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Adresse e-mail** (compte ; absente en mode invité) | `POST /auth/register`, `/auth/upgrade` (T1) ; envoi des e-mails de vérification, de réinitialisation et de rappel (Brevo) | Fonctionnement : compte, connexion, rappels par e-mail | Liée | Non | HTTPS (TLS) | Oui : suppression du compte (§ 5) |
 | 2 | **Identifiants** : identifiant interne du compte ou de l'invité (`User.id`), jetons de session (empreintes côté serveur) | T1, T2 ; `User.id` est aussi l'identifiant d'utilisateur RevenueCat | Fonctionnement : session, rattachement des données, droit Premium | Liée | Non | HTTPS | Oui : suppression du compte ; invité : purge à 90 jours d'inactivité |
-| 3 | **Données saisies sur les animaux** : nom, espèce, naissance, sexe, carnet de santé (vaccins, traitements, pesées, rendez-vous, comptes rendus), routines, notes libres | T3, T4 | Fonctionnement : carnet, agenda, rappels | Liée | Non | HTTPS | Oui : suppression du compte (cascade) ; modification et suppression à l'unité dans l'app |
+| 3 | **Données saisies sur les animaux** : nom, espèce, naissance, sexe, carnet de santé (vaccins, traitements, pesées, rendez-vous, comptes rendus), numéro d'identification, stérilisation, signes particuliers, allergies, routines, notes libres ; relevés et projets d'habitat ; dépenses (montant, catégorie, libellé) | T3, T4, T14 | Fonctionnement : carnet, agenda, rappels | Liée | Non | HTTPS | Oui : suppression du compte (cascade) ; modification et suppression à l'unité dans l'app |
+| 3 bis | **Nom et téléphone** saisis pour une garde ou un avis de recherche (prénom et numéro de l'utilisateur, nom et numéro du vétérinaire), consignes, mots et coches du gardien | T15, T16 | Fonctionnement : lien de garde, avis public | Liée | Non | HTTPS | Oui : effacement de la garde ou de l'avis, 90 jours après la garde, suppression du compte |
+| 3 ter | **Parties classées du quiz** : questions, réponses, score | T17 | Fonctionnement : classement sous pseudonyme | Liée | Non | HTTPS | Oui : 7 jours, 30 jours ou 12 mois ; suppression du compte |
 | 4 | **Photos** : photo de profil de l'animal, prise ou choisie par l'utilisateur | `usePhotoPicker` (Capacitor Camera) → envoyée à l'API avec l'animal (T3) | Fonctionnement : afficher l'animal | Liée | Non | HTTPS | Oui : retrait de la photo ou suppression du compte |
 | 5 | **Achats** : statut et historique de l'abonnement Premium (produit, échéance, identifiant de transaction) | Webhook RevenueCat → `Subscription`, `PaymentEvent` (T6). Aucune donnée de carte : Apple et Google encaissent | Fonctionnement : ouvrir et retirer le droit Premium | Liée | Non | HTTPS | Partielle : `Subscription` supprimée avec le compte ; `PaymentEvent` conservé sans lien au compte (`userId` mis à NULL), durée `[À COMPLÉTER : D-01, voir registre T6]` |
 | 6 | **Identifiant d'appareil** pour l'achat intégré ; **jeton de push** (W6-07) | SDK RevenueCat (IDFV sur iOS, identifiant d'installation sur Android) ; jeton FCM de l'installation (`DeviceToken`), seulement après l'autorisation des notifications | Fonctionnement : achats ; envoi des rappels en notification | Liée | Non | HTTPS | À la suppression du compte côté Captivia ; RevenueCat applique sa propre rétention (DPA à signer, registre § 7) ; jeton push : déconnexion, rappels coupés, refus FCM, 270 jours sans usage |
@@ -25,7 +27,7 @@ Aucune des données ci-dessus n'est **vendue, louée, ni utilisée pour de la pu
 
 ## 2. Ce qui n'est PAS collecté (ne rien cocher)
 
-Localisation (précise ou approximative), contacts, nom, téléphone, adresse postale, santé ou forme physique **de l'utilisateur**, messages, fichiers, historique de navigation, historique de recherche, données financières autres que l'achat intégré, identifiant publicitaire, données sensibles, données d'enfants.
+Localisation (précise ou approximative : le lieu d'une disparition est un texte saisi, pas une position), carnet de contacts, adresse postale, santé ou forme physique **de l'utilisateur**, messages, fichiers, historique de navigation, historique de recherche, données financières autres que l'achat intégré (les dépenses notées pour un animal sont un contenu saisi par l'utilisateur : ni compte bancaire, ni revenu, ni crédit ; à déclarer en contenu utilisateur), identifiant publicitaire, données sensibles, données d'enfants.
 
 - *La santé des animaux n'est pas une donnée de santé au sens des stores* : les catégories « Santé et forme » (Apple, Google) concernent la personne. Les données du carnet se déclarent en **contenu utilisateur** (§ 3, § 4). Les champs libres peuvent recevoir autre chose : la politique de confidentialité invite à ne pas y saisir d'informations sensibles (registre § 0).
 - *Pas de suivi* : aucune invite App Tracking Transparency, donc **aucune** clé `NSUserTrackingUsageDescription` dans l'`Info.plist`.
@@ -41,6 +43,8 @@ Localisation (précise ou approximative), contacts, nom, téléphone, adresse po
 | Catégorie Apple | Type | Utilisée pour le suivi ? | Liée à l'utilisateur ? | Finalité |
 | --- | --- | --- | --- | --- |
 | Coordonnées | Adresse e-mail | Non | **Oui** | Fonctionnalités de l'app |
+| Coordonnées | Nom | Non | **Oui** | Fonctionnalités de l'app |
+| Coordonnées | Numéro de téléphone | Non | **Oui** | Fonctionnalités de l'app |
 | Identifiants | ID utilisateur | Non | **Oui** | Fonctionnalités de l'app |
 | Identifiants | ID d'appareil | Non | **Oui** | Fonctionnalités de l'app |
 | Contenu de l'utilisateur | Photos ou vidéos | Non | **Oui** | Fonctionnalités de l'app |
@@ -51,10 +55,10 @@ Localisation (précise ou approximative), contacts, nom, téléphone, adresse po
 | Diagnostics | Autres données de diagnostic | Non | Non | Fonctionnalités de l'app |
 
 3. **Aucune** autre catégorie (Données d'utilisation, Localisation, Santé et forme, Informations financières, Informations sensibles, Historique de navigation, Recherche… : « Non collectées »).
-4. Résumé attendu sur la fiche : *Données liées à vous* (e-mail, identifiants, photos, contenu, achats) ; *Données non liées à vous* (diagnostics) ; **aucune donnée utilisée pour vous suivre**.
+4. Résumé attendu sur la fiche : *Données liées à vous* (e-mail, nom, téléphone, identifiants, photos, contenu, achats) ; *Données non liées à vous* (diagnostics) ; **aucune donnée utilisée pour vous suivre**.
 5. URL de la politique de confidentialité : `https://captivia.net/confidentialite`. Option « Choix de confidentialité de l'utilisateur » : facultative, laisser vide.
 
-Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`EmailAddress`, `UserID`, `DeviceID`, `PhotosorVideos`, `OtherUserContent`, `PurchaseHistory`, `CrashData`, `PerformanceData`, `OtherDiagnosticData`), avec `NSPrivacyTracking = false`.
+Cohérence avec `PrivacyInfo.xcprivacy` : les onze types ci-dessus y figurent (`EmailAddress`, `Name`, `PhoneNumber`, `UserID`, `DeviceID`, `PhotosorVideos`, `OtherUserContent`, `PurchaseHistory`, `CrashData`, `PerformanceData`, `OtherDiagnosticData`), avec `NSPrivacyTracking = false`.
 
 ### 3.1 Manifeste `PrivacyInfo.xcprivacy`
 
@@ -90,6 +94,8 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 | Catégorie Google | Type | Collectée | Partagée | Obligatoire ou facultative | Finalités |
 | --- | --- | --- | --- | --- | --- |
 | Infos personnelles | Adresse e-mail | Oui | Non | Facultative (mode invité sans compte) | Fonctionnement de l'app ; gestion du compte |
+| Infos personnelles | Nom | Oui | Non | Facultative (lien de garde) | Fonctionnement de l'app |
+| Infos personnelles | Numéro de téléphone | Oui | Non | Facultative (lien de garde, avis de recherche) | Fonctionnement de l'app |
 | Infos personnelles | ID utilisateur | Oui | Non | Obligatoire | Fonctionnement de l'app ; gestion du compte |
 | Infos financières | Historique des achats | Oui | Non | Facultative (Premium) | Fonctionnement de l'app |
 | Photos et vidéos | Photos | Oui | Non | Facultative | Fonctionnement de l'app |
@@ -98,20 +104,20 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 | Infos et performances de l'app | Diagnostics | Oui | Non | Obligatoire (si Sentry actif) | Analyse (diagnostic) |
 | ID de l'appareil ou autres ID | ID de l'appareil ou autres ID | Oui | Non | Obligatoire pour l'achat intégré | Fonctionnement de l'app |
 
-À ne **pas** cocher : Localisation, Santé et forme, Messages, Contacts, Agenda, Fichiers et documents, Audio, Historique de navigation, Historique de recherche, Applications installées, Nom, Adresse, Numéro de téléphone, Informations de paiement (Google encaisse : l'app ne reçoit aucune carte).
+À ne **pas** cocher : Localisation, Santé et forme, Messages, Contacts, Agenda, Fichiers et documents, Audio, Historique de navigation, Historique de recherche, Applications installées, Adresse, Informations de paiement (Google encaisse : l'app ne reçoit aucune carte).
 
 *Les journaux de sécurité du serveur (adresse IP, agent utilisateur) ne correspondent à aucune ligne du formulaire Google (l'adresse IP n'y est pas un type de données à part) ; ils sont décrits dans la politique de confidentialité.*
 
 ## 5. Suppression des données (exigence Apple 5.1.1(v) et Google Play)
 
 - **Dans l'app** : Compte → paramètres du compte (`/parametres/compte`) → « Supprimer mon compte » (`DELETE /users/me`, mot de passe exigé hors invité) ; export JSON préalable (`GET /users/me/export`).
-- **Sur le web, sans connexion** : `https://captivia.net/suppression-compte` (explique la voie dans l'app et la demande par e-mail). Nécessite le courriel de contact (D-01) pour que la voie « par e-mail » soit exploitable.
+- **Sur le web, sans connexion** : `https://captivia.net/suppression-compte` (explique la voie dans l'app et la demande par e-mail). La voie « par e-mail » n'apparaît qu'une fois `NEXT_PUBLIC_LEGAL_CONTACT_EMAIL` renseigné (D-01).
 - **Effet** : suppression immédiate en base en cascade ; les sauvegardes chiffrées disparaissent sous 30 jours ; `PaymentEvent` est conservé sans lien au compte (registre T6, durée à fixer).
 - **Invité** : aucune suppression manuelle requise, purge automatique à 90 jours d'inactivité ; le compte invité peut aussi être supprimé depuis l'app.
 
 ## 6. Points de vigilance avant la soumission
 
-1. **Politique de confidentialité** : elle doit citer les achats intégrés (RevenueCat, Apple, Google) — point encore ouvert dans le registre (§ 8) — et correspondre ligne à ligne aux § 3 et § 4. Elle contient encore des `[À COMPLÉTER]` (D-01) ; Apple et Google ouvrent le lien pendant la relecture.
+1. **Politique de confidentialité** : elle cite les achats intégrés (RevenueCat, Apple, Google) et doit correspondre ligne à ligne aux § 3 et § 4. L'identité de l'éditeur (D-01) doit y être : `npm run legal:check` ne doit rien signaler avant l'envoi ; Apple et Google ouvrent le lien pendant la relecture.
 2. **Sentry** : le projet doit rester en région UE avec « ne pas stocker les adresses IP » activé (réglage du projet) pour que la ligne 7 reste non liée à l'identité. Tenir la déclaration alignée sur la configuration finale du build : sans DSN, aucune donnée de diagnostic n'est collectée ; avec un DSN, les ligne 7 et les entrées `CrashData` / `PerformanceData` sont exactes.
 3. **Sauvegarde Android** : `allowBackup="false"` et règles d'extraction vides dans le projet versionné : ni la session ni le carnet ne partent dans la sauvegarde de Google ou le transfert vers un autre téléphone.
 4. **Notifications push distantes (W6-07)**, livrées (FCM, iOS via APNs) : le jeton d'enregistrement FCM est un **identifiant d'appareil lié au compte**, finalité Fonctionnement, non partagé (Google FCM agit en sous-traitant). Côté Google, la ligne « ID de l'appareil ou autres ID » existe déjà : passer sa colonne « Obligatoire / facultative » à **Facultative** (le push n'est enregistré qu'après l'autorisation des notifications) et ajouter la finalité dans la description. Côté Apple, `DeviceID` (Fonctionnalités de l'app, lié) couvre le jeton ; FirebaseMessaging embarque son propre manifeste de confidentialité (vérifier le rapport Xcode). Registre : T4 et § 3 mis à jour. Ne pas activer Google Analytics dans le projet Firebase (sinon collecte d'usage à déclarer).

@@ -1829,9 +1829,10 @@
   "legal": {
     "englishFallback": "In attesa della traduzione, fa fede la versione inglese.",
     "lastUpdated": "Ultimo aggiornamento: {date}",
-    "pendingInfo": "Alcune informazioni sull'editore sono ancora da completare; sono contrassegnate con «À COMPLÉTER» (da completare).",
+    "pendingInfo": "Alcune informazioni sull’editore non sono ancora pubblicate.",
     "reviewWarning": "Documento da far convalidare da un professionista legale",
-    "tableOfContents": "Indice"
+    "tableOfContents": "Indice",
+    "pendingValue": "(informazione in arrivo)"
   },
   "transparency": {
     "affiliateIndependence": "I consigli su accessori e alimentazione dipendono dalle esigenze della specie, non dall'importo delle commissioni.",
@@ -5807,8 +5808,8 @@
       "body": "Ha ingerito un alimento o una pianta: controlla se è pericoloso e chi chiamare.",
       "action": "Pericoli e numeri di emergenza"
     },
-    "sharedWith": "Ciò che spunti e scrivi arriva a {name}.",
-    "sharedWithOwner": "Ciò che spunti e scrivi arriva a chi ti affida gli animali.",
+    "sharedWith": "Ciò che spunti e scrivi arriva a {name}. I tuoi messaggi vengono cancellati 90 giorni dopo l’ultimo giorno.",
+    "sharedWithOwner": "Ciò che spunti e scrivi arriva a chi ti affida gli animali. I tuoi messaggi vengono cancellati 90 giorni dopo l’ultimo giorno.",
     "stale": {
       "offline": "Nessuna connessione: ecco l’ultima versione ricevuta.",
       "failed": "Non è stato possibile aggiornare la pagina.",
@@ -5850,6 +5851,7 @@
       "note": "Il messaggio non è partito. Riprova.",
       "noteOffline": "Nessuna connessione: il messaggio non è partito.",
       "notesLimit": "Oggi hai inviato molti messaggi. Chiama, o riprova domani."
-    }
+    },
+    "privacy": "Informativa sulla privacy"
   }
 }

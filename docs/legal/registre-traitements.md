@@ -1,6 +1,6 @@
 # Registre des activités de traitement — Captivia
 
-> Registre tenu au titre de l'article 30 du RGPD (W2-08, LEG-09). Établi le 2026-10-03 **à partir du code** de la branche `claude/zen-mendel-xq6nkb` : chaque durée de conservation renvoie au mécanisme qui l'applique réellement.
+> Registre tenu au titre de l'article 30 du RGPD (W2-08, LEG-09). Établi le 2026-10-03, mis à jour le 2026-12-22, **à partir du code** : chaque durée de conservation renvoie au mécanisme qui l'applique réellement.
 > Les mentions `[À COMPLÉTER]` relèvent du propriétaire (D-01). Ce document doit être relu par un professionnel du droit, comme les pages légales (W2-02).
 > **Règle de mise à jour** : toute nouvelle donnée, tout nouveau prestataire et toute modification d'une durée de conservation (constantes de `backend/src/maintenance/maintenance.constants.ts`, `GUEST_RETENTION_DAYS`, `retention-days` des workflows) doit être reportée ici, dans `docs/RUNBOOK.md` (« Purge et rétention ») et dans la politique de confidentialité (`frontend/src/content/legal/`).
 
@@ -12,8 +12,8 @@
 | Représentant légal | `[À COMPLÉTER]` |
 | Contact « données personnelles » | `[À COMPLÉTER : adresse e-mail dédiée]` |
 | Délégué à la protection des données (DPO) | `[À COMPLÉTER : désigné / non désigné — la désignation n'est pas obligatoire a priori : pas de suivi à grande échelle ni de données sensibles]` |
-| Service | Captivia : application web (Next.js, Netlify), API (NestJS, Render, Francfort), base PostgreSQL (Neon, Francfort), applications mobiles Capacitor (à venir, vague 6) |
-| Personnes concernées | Utilisateurs âgés d'au moins 15 ans (D-07), titulaires d'un compte ou invités ; opérateurs (administrateurs) |
+| Service | Captivia : application web (Next.js, Netlify), API (NestJS, Render, Francfort), base PostgreSQL (Neon, Francfort), applications mobiles Capacitor (non publiées) |
+| Personnes concernées | Utilisateurs âgés d'au moins 15 ans (D-07), titulaires d'un compte ou invités ; opérateurs (administrateurs) ; personnes sans compte qui ouvrent un lien de garde (T15) ou écrivent au sujet d'un animal perdu (T16) ; tiers nommés par l'utilisateur (vétérinaire, personne à appeler) |
 
 Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccins…) ne sont pas des données de santé au sens de l'article 9 du RGPD : elles concernent des animaux. Elles restent des données personnelles car rattachées au compte d'une personne. Les champs libres (notes, motifs) peuvent néanmoins recevoir des informations sensibles : la politique de confidentialité invite à ne pas en saisir.
 
@@ -34,15 +34,20 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 | T11 | Contenu encyclopédique (GBIF, PubMed, Species+) | — (aucune donnée personnelle transmise) | Sans objet |
 | T12 | Administration (rôle opérateur) | Intérêt légitime (6.1.f) | Durée du compte opérateur |
 | T13 | Communauté (profil public, publications, modération) — désactivée tant que `COMMUNITY_ENABLED` ≠ `true` | Contrat (6.1.b) : CGU + règles de communauté ; modération : obligation légale (6.1.c, DSA) et intérêt légitime (6.1.f) | Contenus : jusqu'à leur suppression, le départ de la communauté ou la suppression du compte ; journal de modération et signalements traités : 365 jours |
+| T14 | Habitat et dépenses (relevés, projets de l'atelier, dépenses) | Exécution du contrat (6.1.b) | Durée du compte |
+| T15 | Lien de garde | Exécution du contrat (6.1.b), à la demande de l'utilisateur ; gardien : intérêt légitime (6.1.f) à transmettre ce qu'il écrit | 90 jours après le dernier jour de garde |
+| T16 | Avis de recherche et message relayé | Consentement (6.1.a) ; message : intérêt légitime (6.1.f) à retrouver l'animal | Avis : jusqu'au retrait, public 90 jours au plus sans réponse ; message : non conservé |
+| T17 | Quiz classé | Exécution du contrat (6.1.b) | 7 jours, 30 jours ou 12 mois (§4) |
+| T18 | Données gardées sur l'appareil (lecture hors ligne, réglages, brouillons, jeux) | Stockage nécessaire au service demandé (loi Informatique et Libertés, art. 82) | 30 jours pour le carnet ; déconnexion pour le reste |
 
 ## 2. Fiches de traitement
 
 ### T1 — Comptes et authentification
 
-- **Finalité** : créer et gérer le compte, authentifier l'utilisateur, maintenir ses sessions, vérifier son adresse e-mail, réinitialiser son mot de passe.
-- **Données** (`User`, `RefreshToken`, `EmailVerificationToken`, `PasswordResetToken`) : adresse e-mail (normalisée), empreinte bcrypt du mot de passe, langue, fuseau horaire, rôle, indicateur premium, points et grade, version et date d'acceptation des CGU, date de vérification de l'e-mail, date de dernière activité (`lastActiveAt`), dates de création et de mise à jour. Pour chaque session : empreinte SHA-256 du refresh token (jamais le jeton en clair), famille de rotation, agent utilisateur (tronqué), dates d'expiration et de révocation. Jetons de vérification et de réinitialisation : empreinte SHA-256 et date d'expiration.
+- **Finalité** : créer et gérer le compte, authentifier l'utilisateur, maintenir ses sessions, vérifier son adresse e-mail, réinitialiser son mot de passe, changer d'adresse, voir et fermer ses sessions.
+- **Données** (`User`, `RefreshToken`, `EmailVerificationToken`, `EmailChangeToken`, `PasswordResetToken`) : adresse e-mail (normalisée), empreinte bcrypt du mot de passe, langue, fuseau horaire, rôle, indicateur premium, points et grade, version et date d'acceptation des CGU, date de vérification de l'e-mail, date de dernière activité (`lastActiveAt`), dates de création et de mise à jour. Pour chaque session : empreinte SHA-256 du refresh token (jamais le jeton en clair), famille de rotation, agent utilisateur (tronqué ; affiché à la personne sous la forme système et navigateur), dernière activité, dates d'expiration et de révocation. Jetons de vérification et de réinitialisation : empreinte SHA-256 et date d'expiration. Changement d'adresse : nouvelle adresse et empreinte du jeton (24 h de validité), avec un avis à l'ancienne adresse.
 - **Base légale** : exécution du contrat (CGU acceptées à l'inscription, `termsVersion`).
-- **Destinataires** : l'utilisateur ; hébergeurs (Render, Neon) ; prestataire e-mail pour les messages de vérification et de réinitialisation (Brevo, si `MAIL_HOST` est configuré ; sinon aucun e-mail n'est envoyé).
+- **Destinataires** : l'utilisateur ; hébergeurs (Render, Neon) ; prestataire e-mail pour les messages du compte : vérification, réinitialisation, changement d'adresse ou de mot de passe, suppression, fin ou incident d'abonnement (Brevo, si `MAIL_HOST` est configuré ; sinon aucun e-mail n'est envoyé).
 - **Conservation** : durée du compte. Jetons : §4.
 
 ### T2 — Mode invité
@@ -50,13 +55,14 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 - **Finalité** : permettre d'essayer le service sans compte (un animal), puis de convertir l'essai en compte sans perte (`POST /auth/upgrade`).
 - **Données** : celles de T3 pour un animal, jetons de session (empreintes), agent utilisateur, abonnements push (Web Push et jetons de push natif de l’app). Aucune donnée d'identification directe (ni e-mail ni mot de passe).
 - **Base légale** : exécution du service demandé.
-- **Conservation** : jusqu'à la conversion en compte, la suppression par l'utilisateur, ou **90 jours sans activité** (`GUEST_RETENTION_DAYS`, `GuestPurgeService`, chaque jour à 03:17 UTC) : suppression en cascade de toutes les données de l'invité.
+- **Conservation** : jusqu'à la conversion en compte, la suppression par l'utilisateur, ou **90 jours sans activité** (`GUEST_RETENTION_DAYS`, `GuestPurgeService`, chaque jour à 03:17 UTC) : suppression en cascade de toutes les données de l'invité. L'échéance est affichée dans l'app ; si l'invité a autorisé les notifications, il est prévenu 14 jours puis 2 jours avant (`GuestExpiryNoticeService`).
 
 ### T3 — Animaux et carnet de santé
 
-- **Finalité** : enregistrer et afficher les animaux de l'utilisateur et leur suivi (carnet de santé imprimable, routines, journal des actions, médicaments, vaccins, rendez-vous vétérinaires, mesures, reproduction, filiation, photos).
-- **Données** (`Animal`, `AnimalHealthRecord`, `Routine`, `ActionLog`, `Medication`, `VetAppointment`, `Vaccination`, `AnimalMeasurement`, `BreedingRecord`) : nom, espèce, sexe, date de naissance, photos (adresses ou images importées), notes, groupe ou enclos, parents ; actes, traitements, vaccins (lot, vétérinaire), rendez-vous (vétérinaire, lieu, motif), poids et tailles, événements de reproduction.
-- **Lien public / QR code** (D-08) : désactivé par défaut, activé et révocable par l'utilisateur (consentement) ; la page publique n'expose que les champs choisis, sans données de santé.
+- **Finalité** : enregistrer et afficher les animaux de l'utilisateur et leur suivi (carnet de santé imprimable, routines, journal des actions, médicaments, vaccins, rendez-vous vétérinaires, mesures, reproduction, filiation, photos), l'exporter et reprendre un carnet exporté.
+- **Données** (`Animal`, `AnimalHealthRecord`, `Routine`, `ActionLog`, `Medication`, `VetAppointment`, `Vaccination`, `AnimalMeasurement`, `BreedingRecord`) : nom, espèce, sexe, date de naissance, photos (adresses ou images importées), notes, groupe ou enclos, parents, type et numéro d'identification, stérilisation, signes particuliers, allergies, motif et date d'archivage ; actes, chaque soin coché (type, nom, heure), traitements, vaccins (lot, vétérinaire), rendez-vous (vétérinaire, lieu, motif), poids et tailles, événements de reproduction.
+- **Lien public / QR code** (D-08) : désactivé par défaut, activé et révocable par l'utilisateur (consentement) ; la page publique n'expose que les champs choisis, sans données de santé. Numéro d'identification, allergies et signes particuliers n'y figurent jamais. L'avis de recherche relève de T16.
+- **Export et reprise d'un carnet** : fichier JSON remis à l'utilisateur, sans identifiant de compte, lien public ni avis de recherche. Une personne à qui il le donne peut le reprendre dans son propre compte : c'est une nouvelle fiche, sans lien avec l'ancienne. Rien n'est échangé entre les deux comptes par Captivia.
 - **Base légale** : exécution du contrat ; lien public : consentement.
 - **Destinataires** : l'utilisateur ; toute personne disposant du lien public si l'utilisateur l'active ; hébergeurs.
 - **Conservation** : durée du compte ; suppression immédiate avec le compte (cascade SQL), puis disparition des sauvegardes au bout de leur cycle (T8).
@@ -64,7 +70,7 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 ### T4 — Rappels de soins (e-mail et push)
 
 - **Finalité** : rappeler à l'utilisateur les soins à effectuer (routines, médicaments, vaccins, rendez-vous), suivre les rappels faits ou non faits et attribuer les points.
-- **Données** : préférences de notification (`NotificationPreference` : types, horaires, canal), événements de rappel (`NotificationEvent` : type, libellé, date prévue, statut, points, date d'envoi), abonnements Web Push (`PushSubscription` : adresse du service push du navigateur, clés de chiffrement), jetons de push natif de l'app (`DeviceToken`, W6-07 : jeton d'enregistrement Firebase Cloud Messaging de l'installation, plateforme Android / iOS, langue, fin de la couverture des rappels déjà programmés sur l'appareil et instant de l'état des soins programmés, dates de création et de dernier enregistrement). Contenu d'une notification : libellé du soin et nom de l'animal, identifiants techniques (rappel, animal) pour ouvrir la bonne page. Le libellé peut contenir le **nom d'un médicament et sa dose** (rappel de traitement) ou le **nom du vétérinaire** (rappel de rendez-vous) : sur Android, ces notifications (rappels locaux et push) passent par un canal à visibilité privée, leur contenu est **masqué sur l'écran verrouillé** ; sur iOS, l'affichage des aperçus sur l'écran verrouillé relève du réglage de l'utilisateur (*Afficher les aperçus*).
+- **Données** : préférences de notification (`NotificationPreference` : types, horaires, canal), événements de rappel (`NotificationEvent` : type, libellé, date prévue, statut, points, date d'envoi), abonnements Web Push (`PushSubscription` : adresse du service push du navigateur, clés de chiffrement), jetons de push natif de l'app (`DeviceToken`, W6-07 : jeton d'enregistrement Firebase Cloud Messaging de l'installation, plateforme Android / iOS, langue, fin de la couverture des rappels déjà programmés sur l'appareil et instant de l'état des soins programmés, dates de création et de dernier enregistrement), état de chaque envoi (`NotificationDelivery`). Contenu d'une notification : libellé du soin et nom de l'animal, identifiants techniques (rappel, animal, type de soin, instants, langue) pour ouvrir la bonne page et éviter un doublon. Un e-mail de repli part seulement vers une adresse vérifiée. Le libellé peut contenir le **nom d'un médicament et sa dose** (rappel de traitement) ou le **nom du vétérinaire** (rappel de rendez-vous) : sur Android, ces notifications (rappels locaux et push) passent par un canal à visibilité privée, leur contenu est **masqué sur l'écran verrouillé** ; sur iOS, l'affichage des aperçus sur l'écran verrouillé relève du réglage de l'utilisateur (*Afficher les aperçus*).
 - **Base légale** : exécution du contrat ; notifications push : consentement donné par l'autorisation du navigateur ou du système du téléphone (demandée après une explication, jamais au lancement), retirable à tout moment (réglages du téléphone, « Couper les rappels sur ce téléphone », déconnexion). Exception : sur **Android 12 et versions antérieures**, l'autorisation d'afficher des notifications est accordée par défaut à l'installation de l'app : il n'y a ni boîte de dialogue système ni écran d'explication préalable, et le jeton de push est enregistré dès la première synchronisation des rappels d'un compte connecté. L'information passe alors par la politique de confidentialité et la carte « Sur cet appareil » des paramètres de notifications, d'où l'utilisateur peut couper les rappels (ou depuis les réglages Android).
 - **Destinataires** : prestataire e-mail (Brevo) pour les rappels par e-mail ; service push de l'éditeur du navigateur (Google FCM, Mozilla autopush, Apple…) qui achemine un message chiffré (VAPID, `web-push`) ; app native : **Google Firebase Cloud Messaging** (sous-traitant, §3), qui relaie vers **Apple Push Notification service** pour iOS. Le message transite en clair chez ces services (TLS en transit) : il ne contient ni e-mail ni donnée de santé détaillée au-delà du libellé du soin (qui peut citer un médicament et sa dose ou le nom d'un vétérinaire, voir « Données »).
 - **Conservation** : `NotificationEvent` : **90 jours après la date prévue** (job de maintenance, §4). Préférences : durée du compte. Abonnements push : jusqu'à la désinscription, la déconnexion de l'appareil, un refus du service push (404/410, supprimé aussitôt) ou la suppression du compte. Jetons de push natif : jusqu'à la déconnexion, la coupure des rappels sur l'appareil, le retrait de la permission, un refus de FCM (`UNREGISTERED`, jeton invalide : supprimé aussitôt), la suppression du compte ou la purge de l'invité, et au plus **270 jours** sans réenregistrement par l'app (job de maintenance). Export RGPD : section `appInstallations` (sans le jeton).
@@ -88,22 +94,22 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 ### T7 — Exercice des droits
 
 - **Finalité** : répondre aux demandes d'accès, de portabilité, de rectification et d'effacement.
-- **Mise en œuvre** : export JSON complet et gratuit (`GET /users/me/export`, format 4, sans empreintes de mots de passe ni jetons ; section `community` : profil public, publications et URL des images, commentaires, réactions, signalements émis, blocages, décisions de modération reçues) ; rectification dans le service ; suppression du compte en libre-service (`DELETE /users/me`, mot de passe exigé hors invité), en cascade sur toutes les données liées, sauf `PaymentEvent` (T6) et le journal de modération (T13, conservé sans lien vers le compte) ; les fichiers des images communautaires sont effacés du stockage juste après (un échec est repris par le job de maintenance).
+- **Mise en œuvre** : export JSON complet et gratuit (`GET /users/me/export`, format 5, sans empreintes de mots de passe ni jetons ; animaux et carnet, relevés, dépenses, projets d'habitat, parties de quiz, liens de garde, sessions, changements d'adresse, abonnement ; section `community` : profil public, publications et URL des images, commentaires, réactions, signalements émis, blocages, décisions de modération reçues) ; rectification dans le service ; suppression du compte en libre-service (`DELETE /users/me`, mot de passe exigé hors invité), en cascade sur toutes les données liées, sauf `PaymentEvent` (T6) et le journal de modération (T13, conservé sans lien vers le compte) ; les fichiers des images communautaires sont effacés du stockage juste après (un échec est repris par le job de maintenance).
 - **Conservation** : la suppression est immédiate en base ; les données subsistent dans les sauvegardes jusqu'à leur expiration (T8). Les demandes reçues par e-mail sont conservées `[À COMPLÉTER : durée, par ex. 1 an pour la preuve de la réponse]`.
 
 ### T8 — Sauvegardes chiffrées
 
 - **Finalité** : restaurer la base en cas d'incident.
-- **Mise en œuvre** : workflow GitHub Actions `Database Backup` (`.github/workflows/backup.yml`), chaque dimanche : `pg_dump` chiffré avec **age** (clé publique seule dans GitHub, clé privée hors ligne chez le propriétaire), déposé en artefact. Historique et restauration à un instant donné de Neon selon l'offre.
-- **Données** : toute la base (T1 à T6).
+- **Mise en œuvre** : workflow GitHub Actions `Database Backup` (`.github/workflows/backup.yml`), chaque jour à 03:17 UTC : `pg_dump` chiffré avec **age** (clé publique seule dans GitHub, clé privée hors ligne chez le propriétaire), déposé en artefact et, si les secrets `BACKUP_S3_*` sont posés, copié dans un bucket Cloudflare R2 privé. Historique et restauration à un instant donné de Neon selon l'offre.
+- **Données** : toute la base.
 - **Base légale** : intérêt légitime (continuité et intégrité du service).
-- **Destinataires** : GitHub (stockage d'un fichier chiffré qu'il ne peut pas lire) ; Neon.
+- **Destinataires** : GitHub et, le cas échéant, Cloudflare R2 (stockage d'un fichier chiffré qu'ils ne peuvent pas lire) ; Neon.
 - **Conservation** : artefacts **30 jours** (`retention-days: 30`) ; historique Neon : fenêtre de l'offre (`[À COMPLÉTER : durée de l'offre Neon souscrite]`). Une restauration réintroduit des données supprimées depuis : après restauration, rejouer les suppressions de comptes intervenues entre la sauvegarde et l'incident `[À COMPLÉTER : procédure à formaliser dans docs/RUNBOOK.md §3]`.
 
 ### T9 — Journaux techniques, sécurité et limitation de débit
 
 - **Finalité** : sécuriser le service, prévenir les abus, diagnostiquer les incidents.
-- **Données** : journaux HTTP JSON (pino) : méthode, chemin, statut, durée, identifiant de requête, adresse IP et agent utilisateur ; sont masqués l'en-tête `Authorization`, les cookies, les champs `password`, `token`, `email` et le paramètre `token` des URL. Compteurs de limitation de débit par adresse IP (en mémoire du processus, ou Redis s'il est activé), pendant la fenêtre de limitation. Mesure d'usage de l'API réservée aux opérateurs (`/analytics`, chargée seulement si Redis est activé — désactivé dans `render.yaml`) : compteurs par route et pseudonyme (SHA-256 tronqué) des opérateurs, clés journalières expirant après 90 jours ; l'identifiant d'utilisateur n'est jamais accepté en paramètre d'URL (LEG-06).
+- **Données** : journaux HTTP JSON (pino) : méthode, chemin, statut, durée, identifiant de requête, adresse IP et agent utilisateur ; sont masqués l'en-tête `Authorization`, les cookies, les champs `password`, `token`, `email` et le paramètre `token` des URL. Compteurs de limitation de débit par adresse IP (en mémoire du processus, ou Redis s'il est activé), pendant la fenêtre de limitation. Aucune mesure d'usage par personne n'est tenue.
 - **Base légale** : intérêt légitime.
 - **Destinataires** : Render (journaux du service), Netlify (journaux d'accès du site).
 - **Conservation** : compteurs de limitation : durée de la fenêtre (minutes à une heure) ; journaux Render et Netlify : rétention de l'offre souscrite (`[À COMPLÉTER : vérifier la durée de l'offre ; la politique annonce 12 mois au plus]`).
@@ -125,7 +131,7 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 
 ### T12 — Administration (rôle opérateur)
 
-- **Finalité** : modérer et administrer le service (statut premium manuel, contenus et file de modération de la communauté — T13 —, mesure d'usage). Les opérateurs voient le pseudo des auteurs et le contenu signalé, jamais leur adresse e-mail.
+- **Finalité** : modérer et administrer le service (statut premium manuel, contenus et file de modération de la communauté — T13). Les opérateurs voient le pseudo des auteurs et le contenu signalé, jamais leur adresse e-mail.
 - **Données** : compte opérateur (T1), rôle `OPERATOR` attribué uniquement en base par `npm run operator:set` ; e-mail vérifié obligatoire.
 - **Base légale** : intérêt légitime (gestion du service).
 - **Conservation** : durée du compte ; rétrogradation documentée (`docs/RUNBOOK.md` §5).
@@ -138,21 +144,63 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
   - profil public (`CommunityProfile`) : pseudo, avatar facultatif, version et date d'acceptation des règles, date de confirmation de l'âge, suspension éventuelle — **jamais l'adresse e-mail** ;
   - publications (`CommunityPost`) : type, texte (≤ 2 000 caractères), catégorie d'espèce, images, et **si l'auteur le choisit** l'animal montré : seuls son nom et son espèce sont affichés, **aucune donnée du carnet de santé** (séparation vérifiée par un test automatisé) ;
   - commentaires (`CommunityComment`), « j'aime » (`CommunityReaction`), blocages (`CommunityBlock`) ;
-  - images (`CommunityMedia`) : fichier ré-encodé en WebP, ≤ 1 600 px de large, **sans aucune métadonnée** (EXIF, dont la géolocalisation GPS, XMP, IPTC retirés avant stockage) ; clé aléatoire, dimensions, poids ;
+  - images (`CommunityMedia`) : fichier ré-encodé en WebP, 1 080 × 1 920 px au plus, **sans aucune métadonnée** (EXIF, dont la géolocalisation GPS, XMP, IPTC retirés avant stockage) ; clé aléatoire, dimensions, poids ;
   - signalements (`CommunityReport`) : auteur du signalement, contenu visé, motif (liste fermée), précisions facultatives (≤ 500 caractères), statut ;
-  - décisions de modération (`CommunityModerationAction`) : action, contenu ou compte visé, motif, exposé des motifs, caractère automatisé, opérateur, date de notification, recours (texte, issue).
+  - décisions de modération (`CommunityModerationAction`) : action, contenu ou compte visé, motif, exposé des motifs, caractère automatisé, opérateur, date de notification, recours (texte, issue) ;
+  - activité (`CommunityNotification` : réponses et « j'aime » reçus), préférences d'activité et, si le membre l'active, notification sur l'appareil ;
+  - signalements d'un membre (`CommunityUserReport`) : pseudo ou photo de profil visés, motif, précisions ;
+  - date de modification d'une publication.
 - **Base légale** : exécution du contrat (CGU et règles de communauté acceptées) pour le profil, les contenus, les réactions et les blocages ; obligation légale (DSA art. 16, 17 et 20 : traitement des signalements, exposé des motifs, recours interne) et intérêt légitime (sécurité de la communauté, lutte contre le spam) pour la modération et les limitations.
-- **Destinataires** : les membres connectés (contenus publiés : pseudo, avatar, texte, images, nom et espèce de l'animal montré) ; les opérateurs (T12) ; le stockage objet des images (Cloudflare R2, si `MEDIA_DRIVER=s3`) ; le prestataire e-mail (notifications de modération à l'auteur du contenu et à l'auteur du signalement) ; hébergeurs. Les images sont publiques pour qui connaît leur adresse (clé aléatoire non devinable).
+- **Destinataires** : les membres connectés (contenus publiés : pseudo, avatar, texte, images, nom et espèce de l'animal montré) ; les opérateurs (T12) ; le stockage objet des images (Cloudflare R2, si `MEDIA_DRIVER=s3`) ; le prestataire e-mail (notifications de modération à l'auteur du contenu et à l'auteur du signalement ; alerte aux opérateurs, sans contenu ni pseudo) ; Firebase et Web Push si le membre active les notifications ; hébergeurs. Les images sont publiques pour qui connaît leur adresse (clé aléatoire non devinable).
 - **Mesures** : modération décrite dans `docs/RUNBOOK.md` §9 ; masquage automatique au-delà de `COMMUNITY_HIDE_THRESHOLD` signalements distincts (défaut 3) de membres établis (e-mail vérifié, profil actif, compte d'au moins `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS` jours, défaut 7), toujours revu par une personne sur recours ; décision notifiée à l'auteur du signalement (DSA art. 16(5)) ; notification motivée de chaque décision défavorable avec point de contact (`COMMUNITY_CONTACT_EMAIL`), recours interne gratuit pendant 6 mois, mention du règlement extrajudiciaire et de la voie judiciaire ; blocage entre membres (contenus masqués dans les deux sens) ; limites par compte (publications par heure, commentaires par minute, images par heure, signalements par heure) ; liens interdits pendant les 7 premiers jours d'un compte ; contrôle du type réel des fichiers (signature binaire), taille maximale (`MEDIA_MAX_BYTES`, 8 Mo par défaut).
 - **Conservation** :
   - profil, publications, commentaires, réactions, blocages, images : jusqu'à leur suppression par l'utilisateur, son départ de la communauté (`DELETE /community/profile` : tout est effacé, fichiers compris), la suppression par un opérateur ou la suppression du compte ;
   - contenus masqués : conservés (visibles de leur seul auteur et des opérateurs) jusqu'à la décision de l'opérateur, la suppression par l'auteur ou celle du compte ;
   - images téléversées jamais rattachées à une publication ou un avatar : **24 heures** (job de maintenance, fichier compris) ;
-  - signalements : ouverts jusqu'à leur traitement ; traités : **365 jours** ; supprimés avec le compte de leur auteur ;
+  - signalements : ouverts jusqu'à leur traitement ; traités : **365 jours** ; supprimés avec le compte de leur auteur ; la cible d'un signalement est conservée après la suppression du contenu ;
+  - activité : **90 jours** sans nouveauté ;
   - suspension de publication (`User.communitySuspendedUntil`) : jusqu'à son terme ou sa levée, conservée au départ de la communauté, supprimée avec le compte ;
-  - pseudos abandonnés (`CommunityHandleHold`, clé du pseudo en minuscules) : **60 jours** (anti-usurpation), puis purgés par le job de maintenance ; après la suppression du compte, sans lien vers lui ;
-  - tentatives de téléversement d'images (`CommunityUploadAttempt` : compte et date, limite horaire) : **24 heures** ;
+  - pseudos abandonnés (`CommunityHandleHold`, clé du pseudo en minuscules) : **60 jours** (anti-usurpation), **183 jours** pour un pseudo retiré par un opérateur, puis purgés par le job de maintenance ; après la suppression du compte, sans lien vers lui ;
+  - tentatives de téléversement, de publication, de réponse, de signalement et de modification (`CommunityUploadAttempt` : compte et date, limites horaires) : **24 heures** ;
   - journal des décisions de modération : **365 jours** (exposé des motifs, recours ouvert 6 mois), conservé après la suppression du contenu ou du compte, sans lien vers le compte (`subjectId` → NULL) `[À VALIDER : durée, avec un professionnel du droit]`.
+
+### T14 — Habitat et dépenses
+
+- **Finalité** : suivre l'eau et l'air d'un aquarium ou d'un terrarium, garder les plans dessinés dans l'atelier, connaître ses dépenses.
+- **Données** : relevés (`EnvironmentReading` : date, mesures, part d'eau changée, note libre) ; projets (`HabitatProject` : nom, plan, animal facultatif) ; dépenses (`Expense` : montant, devise, catégorie, date, libellé libre, animal facultatif). Aucune donnée bancaire. Le brouillon de l'atelier et les plans essayés sans compte restent sur l'appareil (T18).
+- **Base légale** : exécution du contrat.
+- **Destinataires** : l'utilisateur ; hébergeurs. Rien n'est public.
+- **Conservation** : durée du compte, 90 jours d'inactivité pour un invité ; inclus dans l'export. Relevés effacés avec l'animal ; projets et dépenses gardés sans l'animal.
+
+### T15 — Lien de garde
+
+- **Finalité** : donner à la personne qui garde l'animal les consignes et les soins du séjour, et prévenir le propriétaire de ce qui a été fait.
+- **Données** (`CareShare`, `CareShareAnimal`, `CareShareEntry`) : nom de la garde, animaux et dates, consignes, prénom et téléphone du propriétaire, nom et téléphone du vétérinaire, soins cochés et mots du gardien, dernière ouverture, empreinte SHA-256 du jeton (jamais le lien en clair). Le nom du gardien n'est pas demandé.
+- **Base légale** : exécution du contrat pour le propriétaire ; intérêt légitime pour ce que le gardien écrit, dont il est informé sur la page.
+- **Destinataires** : toute personne ayant le lien, pendant les dates choisies ; le propriétaire (notification ou e-mail) ; hébergeurs. Le jeton est dans le fragment de l'adresse : il n'atteint ni les journaux de Netlify ni Sentry.
+- **Conservation** : effacé avec ses mots et ses coches 90 jours après le dernier jour (`CARE_SHARE_RETENTION_DAYS`), ou dès que le propriétaire l'efface. « Arrêter » et « Nouveau lien » ferment l'accès aussitôt. Chez le gardien, une copie vit dans l'onglet (`sessionStorage`) jusqu'à sa fermeture.
+
+### T16 — Avis de recherche et message relayé
+
+- **Finalité** : aider à retrouver un animal perdu.
+- **Données** : date et lieu de la disparition, message et moyen de contact choisis par le propriétaire, rendus publics à sa demande. Message d'une personne qui a vu l'animal : texte et, si elle le veut, un moyen de la joindre.
+- **Base légale** : consentement du propriétaire (il choisit ce qui paraît et le retire) ; intérêt légitime pour le relais du message.
+- **Destinataires** : toute personne ayant le lien ou le QR code ; le propriétaire et le prestataire e-mail pour le message.
+- **Conservation** : l'avis cesse d'être public après 90 jours sans réponse du propriétaire et reste en brouillon dans la fiche ; il est effacé quand l'animal est retrouvé ou l'avis retiré. Le message relayé n'est **pas conservé** par Captivia. L'adresse IP sert une heure à la limite de débit (5 par heure et par IP, 10 par heure et par animal).
+
+### T17 — Quiz classé
+
+- **Finalité** : corriger une partie et tenir un classement. Les parties libres et les autres jeux ne quittent pas l'appareil.
+- **Données** (`QuizRun`, `QuizRunAnswer`) : questions tirées, réponses, score, dates, compte. Publié : score, rang et pseudonyme dérivé de l'identifiant par HMAC (`QUIZ_ALIAS_SECRET`), sans nom ni e-mail.
+- **Base légale** : exécution du contrat, si la personne choisit d'y jouer (compte requis).
+- **Conservation** : §4 ; tout part avec le compte ; inclus dans l'export.
+
+### T18 — Données gardées sur l'appareil
+
+- **Finalité** : rester connecté, lire son carnet sans réseau, retrouver ses choix et ses brouillons.
+- **Données** : jetons de session et copie du profil ; base IndexedDB `captivia-offline` (carnets et soins, 30 jours au plus) ; pages publiques déjà ouvertes (Cache Storage) ; clés `captivia.*` et `captivia:*` (réglages, brouillons, jeux, liste de contrôle, adresse du flux d'agenda) ; app mobile : rappels programmés et photo en attente d'enregistrement.
+- **Conservation** : tout ce qui est personnel est effacé à la déconnexion et au changement de compte (`frontend/src/lib/device-data.ts`) ; restent le thème, la langue de l'app et l'invitation à installer. La liste est dans la politique de confidentialité, § « Cookies et stockage local ».
+- **Destinataires** : aucun. Une personne qui utilise le même appareil sans que la session soit fermée voit ces données, comme le reste du compte.
 
 ## 3. Sous-traitants et destinataires
 
@@ -164,7 +212,7 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 | Brevo (Sendinblue SAS) — si `MAIL_*` configuré (D-06) | E-mails transactionnels et rappels | E-mail, langue, contenu des messages (noms d'animaux, soins) | UE (France) | Sans transfert hors UE annoncé | À signer |
 | Functional Software, Inc. (Sentry) — si DSN configuré | Suivi des erreurs | Événements d'erreur nettoyés | Région UE du compte ; société aux États-Unis | CCT / DPF | À signer |
 | RevenueCat, Inc. — si `IAP_ENABLED` | Gestion des achats intégrés | Identifiant interne, achats, statut d'abonnement | États-Unis | CCT / DPF | À signer |
-| Cloudflare, Inc. (R2) — si `MEDIA_DRIVER=s3` (T13) | Stockage et diffusion des images de la communauté | Images ré-encodées sans métadonnées (clés aléatoires) | Juridiction UE du bucket si choisie `[À COMPLÉTER]` ; société aux États-Unis | CCT / DPF | À signer avant `COMMUNITY_ENABLED=true` |
+| Cloudflare, Inc. (R2) — si `MEDIA_DRIVER=s3` (T13) ou `BACKUP_S3_*` (T8) | Stockage et diffusion des images de la communauté | Images ré-encodées sans métadonnées (clés aléatoires) ; sauvegardes chiffrées si `BACKUP_S3_*` est posé (T8) | Juridiction UE du bucket si choisie `[À COMPLÉTER]` ; société aux États-Unis | CCT / DPF | À signer avant `COMMUNITY_ENABLED=true` |
 | GitHub, Inc. (Microsoft) | CI/CD, stockage des sauvegardes **chiffrées** | Dumps chiffrés (illisibles sans la clé privée), code | États-Unis | CCT / DPF | À accepter (DPA intégré aux conditions GitHub) |
 | Apple Inc., Google LLC | Vente des achats intégrés ; services push | Achat (identité du payeur chez le store) ; messages push chiffrés | Monde | Responsables distincts (stores) / éditeurs de navigateur | Sans objet (conditions des stores) |
 | Google LLC — Firebase Cloud Messaging, si `FCM_SERVICE_ACCOUNT_JSON` configuré (W6-07) | Acheminement des notifications de l'app (Android ; iOS via APNs d'Apple) | Jeton d'enregistrement de l'installation, titre et texte de la notification (libellé du soin, nom de l'animal), identifiants techniques | Monde ; société aux États-Unis | CCT / DPF (Firebase Data Processing and Security Terms) | À accepter dans la console Firebase (*Paramètres du projet → Confidentialité*) |
@@ -181,18 +229,22 @@ Aucune donnée n'est vendue, louée ni utilisée à des fins publicitaires. Pas 
 | Comptes **inactifs depuis plus de 36 mois** | Aucune suppression automatique | Procédure manuelle avec préavis par e-mail (§6) | Revue `[À COMPLÉTER : annuelle ?]` |
 | Invités inactifs | 90 jours sans activité (`GUEST_RETENTION_DAYS`) | `GuestPurgeService`, verrou consultatif `4731202611` | Quotidienne, 03:17 UTC |
 | Jetons de réinitialisation du mot de passe | Validité 1 h ; supprimés dès l'expiration | `MaintenanceService` (+ purge à chaque nouvelle demande) | Quotidienne, 03:41 UTC |
-| Jetons de vérification d'e-mail | Validité 24 h ; supprimés dès l'expiration (ou invalidation par un nouvel envoi) | `MaintenanceService` | Quotidienne, 03:41 UTC |
+| Jetons de vérification et de changement d'adresse e-mail | Validité 24 h ; supprimés **24 h après** leur usage ou leur expiration, pour répondre « déjà confirmée » à un lien ouvert deux fois | `MaintenanceService` | Quotidienne, 03:41 UTC |
 | Refresh tokens (empreintes) | Validité 30 jours (≥ 90 jours pour un invité), rotatifs ; supprimés **30 jours après expiration ou révocation** | `MaintenanceService` (tous comptes) + purge opportuniste des jetons expirés du compte à chaque rotation | Quotidienne, 03:41 UTC |
 | Événements de rappel (`NotificationEvent`) | **90 jours** après la date prévue | `MaintenanceService` | Quotidienne, 03:41 UTC |
 | Abonnements push | Jusqu'à désinscription, échec 404/410 ou suppression du compte | `WebPushSender`, cascade | À l'événement |
 | Jetons de push natif (`DeviceToken`, W6-07) | Jusqu'à déconnexion, coupure des rappels, refus FCM ou suppression du compte / de l'invité ; **270 jours** sans réenregistrement au plus | `DeviceTokensService`, `NativePushSender` (purge `UNREGISTERED`), cascade, `MaintenanceService` | À l'événement ; quotidienne, 03:41 UTC |
+| Liens de garde, mots et coches (T15) | **90 jours** après la fin de la garde (`CARE_SHARE_RETENTION_DAYS`) | `MaintenanceService` ; effacement par le propriétaire | Quotidienne, 03:41 UTC ; à l'événement |
+| Avis de recherche (T16) | Hors ligne après 90 jours sans réponse ; effacé au retrait | `lost-notice.policy.ts` | À la lecture ; à l'événement |
+| Parties classées du quiz (T17) | Non terminées : **7 jours** après leur clôture ; terminées : **30 jours** ; meilleure partie de chaque niveau : tant qu'elle compte, **12 mois** au plus | `MaintenanceService` | Quotidienne, 03:41 UTC |
+| Relevés, projets, dépenses (T14) | Durée du compte | Cascade SQL | Immédiate |
 | Jeton du flux ICS | Jusqu'à régénération, désactivation ou suppression du compte | Remplacement de `User.calendarToken` | À l'événement |
 | Communauté : contenus, profil, réactions, blocages (T13) | Jusqu'à suppression par l'utilisateur, départ de la communauté, décision d'un opérateur ou suppression du compte | `CommunityDataService` (départ, suppression du compte : fichiers compris), cascade SQL | Immédiate |
 | Communauté : images orphelines | 24 h (jamais rattachées) ; immédiat si le propriétaire est supprimé | `MaintenanceService` → `CommunityMediaService.purgeOrphans` (fichier puis ligne, 1 000 par exécution) | Quotidienne, 03:41 UTC |
 | Communauté : signalements traités, journal de modération | **365 jours** (`COMMUNITY_MODERATION_RETENTION_DAYS`) ; signalements ouverts : jusqu'à traitement | `MaintenanceService` | Quotidienne, 03:41 UTC |
+| Communauté : activité | **90 jours** sans nouveauté (`ACTIVITY_RETENTION_DAYS`) | `MaintenanceService` | Quotidienne, 03:41 UTC |
 | Journal de paiement (`PaymentEvent`) | `[À COMPLÉTER : 10 ans ?]` — **non purgé** | Aucun (obligations comptables) ; `userId` → NULL à la suppression du compte | — |
-| Sauvegardes chiffrées | 30 jours | `retention-days: 30` (`backup.yml`) | Hebdomadaire |
-| Compteurs de mesure d'usage (Redis, opérateurs) | 90 jours | `EXPIRE` sur les clés journalières (`ApiAnalyticsService`) | À l'écriture |
+| Sauvegardes chiffrées | 30 jours | `retention-days: 30` (`backup.yml`) | Quotidienne |
 | Compteurs de limitation de débit | Fenêtre de limitation | Expiration en mémoire / Redis | Continue |
 | Journaux Render / Netlify | Rétention de l'offre | Hébergeur | `[À COMPLÉTER]` |
 | Événements Sentry | 90 jours au plus | Réglage du projet Sentry | `[À COMPLÉTER]` |
@@ -203,7 +255,7 @@ Le job de maintenance (`backend/src/maintenance/`) supprime par lots de 1 000 li
 
 - **Transport** : HTTPS partout (Netlify, Render) ; en-têtes de sécurité `helmet` ; CORS limité aux origines déclarées.
 - **Authentification** : mots de passe bcrypt (10 tours, 10 à 128 caractères) ; jeton d'accès JWT HS256 de 30 minutes ; refresh tokens opaques, rotatifs, stockés hachés, détection de réutilisation (révocation de la famille), révocation globale par `tokenVersion` (déconnexion de tous les appareils, changement ou réinitialisation du mot de passe).
-- **Jetons à usage unique** (réinitialisation, vérification d'e-mail, flux ICS) : stockés uniquement sous forme d'empreinte SHA-256, durée de vie courte, purge quotidienne.
+- **Jetons à usage unique** (réinitialisation, vérification et changement d'e-mail, flux ICS, lien de garde) : stockés uniquement sous forme d'empreinte SHA-256, durée de vie courte, purge quotidienne.
 - **Cloisonnement** : chaque ressource est filtrée par propriétaire (protection BOLA) ; rôle opérateur attribué uniquement en base, e-mail vérifié exigé.
 - **Limitation de débit** : globale (throttler) et dédiée (connexion, réinitialisation, création d'invités : 5 par heure et par IP).
 - **Communauté (T13)** : images contrôlées par leur signature binaire (JPEG, PNG, WebP seulement), taille et nombre de pixels bornés, ré-encodées en WebP sans métadonnées (EXIF/GPS) ; aucune route communautaire ne lit le carnet de santé ni l'adresse e-mail (test automatisé) ; texte stocké brut et affiché comme texte ; limites par compte ; blocage ; volet désactivable instantanément (`COMMUNITY_ENABLED=false`).
@@ -239,11 +291,12 @@ La durée de 36 mois (référence CNIL pour une inactivité prolongée) est à c
 
 ## 8. Points à décider ou compléter par le propriétaire
 
-- Identité du responsable du traitement et contact (D-01).
+- Identité du responsable du traitement et contact (D-01) : variables `NEXT_PUBLIC_LEGAL_*`, contrôlées par `npm run legal:check` (`docs/DEPLOY.md` §5).
 - Durée de conservation de `PaymentEvent` (avec l'expert-comptable) et, le cas échéant, purge à mettre en place.
 - Confirmation des 36 mois d'inactivité, du délai de préavis et de la fréquence de revue des comptes inactifs ; mise à jour de la politique de confidentialité en conséquence.
 - Rétention réelle des journaux Render / Netlify et des événements Sentry (la politique annonce 12 mois et 90 jours au plus).
 - Durée de l'historique Neon (offre souscrite).
 - Signature des DPA (§7) et registre des violations.
-- Mention des achats intégrés (RevenueCat, Apple, Google) dans la politique de confidentialité avant la vague 6 (absente aujourd'hui).
-- **Communauté (T13), avant `COMMUNITY_ENABLED=true`** : publier les règles de communauté (version `2026-10`) et compléter les CGU (contenus des membres, licence d'affichage, modération, recours) ; ajouter T13 à la politique de confidentialité ; désigner le point de contact DSA (`COMMUNITY_CONTACT_EMAIL`) et le délai cible de traitement des signalements et des recours ; valider la durée de 365 jours du journal de modération ; signer le DPA Cloudflare (R2) et choisir la juridiction UE du bucket ; prévoir la procédure de signalement aux autorités des contenus manifestement illicites (`docs/RUNBOOK.md` §9.2).
+- Relecture par un professionnel du droit de la politique et des CGU du 2026-12-22 (achats intégrés, notifications de l'app, garde, avis de recherche et communauté y figurent désormais), puis `NEXT_PUBLIC_LEGAL_REVIEWED=true`.
+- Base légale retenue pour ce qu'écrivent les personnes sans compte (T15, T16).
+- **Communauté (T13), avant `COMMUNITY_ENABLED=true`** : faire relire les règles de communauté (version `2026-10`) et l'article 14 des CGU ; désigner le point de contact DSA (`COMMUNITY_CONTACT_EMAIL`) et le délai cible de traitement des signalements et des recours ; valider la durée de 365 jours du journal de modération ; signer le DPA Cloudflare (R2) et choisir la juridiction UE du bucket ; prévoir la procédure de signalement aux autorités des contenus manifestement illicites (`docs/RUNBOOK.md` §9.2).

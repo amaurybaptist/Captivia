@@ -1829,9 +1829,10 @@
   "legal": {
     "englishFallback": "Bis zur Übersetzung ist die englische Fassung maßgeblich.",
     "lastUpdated": "Zuletzt aktualisiert: {date}",
-    "pendingInfo": "Einige Angaben zum Anbieter fehlen noch; sie sind mit „À COMPLÉTER“ (zu ergänzen) gekennzeichnet.",
+    "pendingInfo": "Einige Angaben zum Anbieter sind noch nicht veröffentlicht.",
     "reviewWarning": "Dokument muss noch von einer juristischen Fachperson geprüft werden",
-    "tableOfContents": "Inhalt"
+    "tableOfContents": "Inhalt",
+    "pendingValue": "(Angabe folgt)"
   },
   "transparency": {
     "affiliateIndependence": "Empfehlungen für Zubehör und Futter richten sich nach den Bedürfnissen der Art, nicht nach der Höhe der Provision.",
@@ -5807,8 +5808,8 @@
       "body": "Futter oder Pflanze verschluckt: Prüfen Sie, ob es gefährlich ist und wen man anruft.",
       "action": "Gefahren und Notrufnummern"
     },
-    "sharedWith": "Ihre Haken und Nachrichten gehen an {name}.",
-    "sharedWithOwner": "Ihre Haken und Nachrichten gehen an die Person, die Ihnen die Tiere anvertraut.",
+    "sharedWith": "Ihre Haken und Nachrichten gehen an {name}. Ihre Nachrichten werden 90 Tage nach dem letzten Tag gelöscht.",
+    "sharedWithOwner": "Ihre Haken und Nachrichten gehen an die Person, die Ihnen die Tiere anvertraut. Ihre Nachrichten werden 90 Tage nach dem letzten Tag gelöscht.",
     "stale": {
       "offline": "Keine Verbindung: Dies ist der zuletzt empfangene Stand.",
       "failed": "Die Seite konnte nicht aktualisiert werden.",
@@ -5850,6 +5851,7 @@
       "note": "Die Nachricht wurde nicht gesendet. Versuchen Sie es erneut.",
       "noteOffline": "Keine Verbindung: Die Nachricht wurde nicht gesendet.",
       "notesLimit": "Sie haben heute viele Nachrichten gesendet. Rufen Sie an oder versuchen Sie es morgen."
-    }
+    },
+    "privacy": "Datenschutzerklärung"
   }
 }

@@ -424,7 +424,12 @@ function SharedCareScreen({ view, stale, notice, careError, onToggle, token, onN
         </Link>
       </section>
 
-      <p className="m-0 text-meta text-ink-2">{t(owner ? 'sharedWith' : 'sharedWithOwner', { name: owner ?? '' })}</p>
+      <p className="m-0 text-meta text-ink-2">
+        {t(owner ? 'sharedWith' : 'sharedWithOwner', { name: owner ?? '' })}{' '}
+        <Link href="/confidentialite" className="text-ink-2 underline underline-offset-[0.18em] hover:text-ink">
+          {t('privacy')}
+        </Link>
+      </p>
     </div>
   );
 }

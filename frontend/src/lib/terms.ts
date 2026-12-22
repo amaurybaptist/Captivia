@@ -4,4 +4,4 @@
  * deux. C'est elle que l'on renvoie en acceptant, jamais celle de l'API : on n'accepte que le texte
  * que l'on a sous les yeux.
  */
-export const TERMS_VERSION = '2026-10';
+export const TERMS_VERSION = '2026-12';

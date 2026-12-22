@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Alert, SectionHeader } from '@/components/ui';
-import { LEGAL, hasPendingLegalMarkers } from '@/lib/legal';
+import { LEGAL, LEGAL_REVIEWED, hasPendingLegalInfo } from '@/lib/legal';
 import { buildEnContent } from './en';
 import { buildFrContent } from './fr';
 import type { LegalContent, LegalDocKey } from './ui';
@@ -27,7 +27,7 @@ export async function LegalDocument({ locale, docKey }: { locale: string; docKey
   const t = await getTranslations({ locale, namespace: 'legal' });
   const doc = getLegalContent(locale)[docKey];
   const fallback = isTranslationFallback(locale);
-  const pending = hasPendingLegalMarkers();
+  const pending = hasPendingLegalInfo();
   const contentLang = locale === 'fr' ? 'fr' : 'en';
   const updated = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
     new Date(`${LEGAL.lastUpdated}T00:00:00Z`),
@@ -55,13 +55,13 @@ export async function LegalDocument({ locale, docKey }: { locale: string; docKey
         <article lang={contentLang} className="min-w-0 break-words lg:col-span-8">
           <SectionHeader title={doc.title} description={<span lang={locale}>{t('lastUpdated', { date: updated })}</span>} />
 
-          {fallback || pending ? (
+          {fallback || pending || !LEGAL_REVIEWED ? (
             <div className="mt-6 grid gap-3" lang={locale}>
               {fallback ? <Alert severity="info" title={t('englishFallback')} /> : null}
-              {pending ? (
+              {pending || !LEGAL_REVIEWED ? (
                 <div role="note">
-                  <Alert severity="warning" title={t('reviewWarning')}>
-                    {t('pendingInfo')}
+                  <Alert severity="warning" title={LEGAL_REVIEWED ? t('pendingInfo') : t('reviewWarning')}>
+                    {pending && !LEGAL_REVIEWED ? t('pendingInfo') : null}
                   </Alert>
                 </div>
               ) : null}

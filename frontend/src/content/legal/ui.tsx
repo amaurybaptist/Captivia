@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import ExternalLink from '@/components/ui/ExternalLink';
-import { isLegalMarker } from '@/lib/legal';
 
 /** Briques de mise en forme partagées par les contenus légaux FR et EN. */
 
@@ -46,18 +45,6 @@ export function P({ children }: { children: ReactNode }) {
 
 export function UL({ children }: { children: ReactNode }) {
   return <ul className="m-0 grid max-w-prose list-disc gap-2 pl-5 leading-relaxed marker:text-ink-3">{children}</ul>;
-}
-
-/** Valeur issue de `LEGAL` : un marqueur à compléter est mis en évidence. */
-export function Field({ value }: { value: string | number }) {
-  if (isLegalMarker(value)) {
-    return (
-      <mark className="rounded-control bg-warn-soft px-1 font-medium text-ink shadow-[inset_0_-1px_0_var(--warn)]">
-        {value}
-      </mark>
-    );
-  }
-  return <>{value}</>;
 }
 
 const linkClass =

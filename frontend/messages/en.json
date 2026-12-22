@@ -1251,9 +1251,10 @@
   "legal": {
     "englishFallback": "The English version is authoritative pending translation.",
     "lastUpdated": "Last updated: {date}",
-    "pendingInfo": "Some publisher details are still missing; they are marked “À COMPLÉTER” (to be completed).",
+    "pendingInfo": "Some information about the publisher has not been published yet.",
     "reviewWarning": "Document to be reviewed by a legal professional",
-    "tableOfContents": "Contents"
+    "tableOfContents": "Contents",
+    "pendingValue": "(not yet published)"
   },
   "notifications": {
     "addCustom": "New reminder",
@@ -5807,8 +5808,8 @@
       "body": "Food or a plant swallowed: check whether it is dangerous and who to call.",
       "action": "Dangers and emergency numbers"
     },
-    "sharedWith": "What you tick and write is sent to {name}.",
-    "sharedWithOwner": "What you tick and write is sent to the person who asked you to look after the animals.",
+    "sharedWith": "What you tick and write is sent to {name}. Your notes are erased 90 days after the last day.",
+    "sharedWithOwner": "What you tick and write is sent to the person who asked you to look after the animals. Your notes are erased 90 days after the last day.",
     "stale": {
       "offline": "No connection: this is the last version received.",
       "failed": "The page couldn’t be updated.",
@@ -5850,6 +5851,7 @@
       "note": "The note wasn’t sent. Try again.",
       "noteOffline": "No connection: the note wasn’t sent.",
       "notesLimit": "You’ve sent a lot of notes today. Call, or try again tomorrow."
-    }
+    },
+    "privacy": "Privacy policy"
   }
 }

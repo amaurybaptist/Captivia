@@ -1829,9 +1829,10 @@
   "legal": {
     "englishFallback": "A versão em inglês prevalece enquanto aguardamos a tradução.",
     "lastUpdated": "Última atualização: {date}",
-    "pendingInfo": "Algumas informações do editor ainda têm de ser preenchidas; estão assinaladas com «À COMPLÉTER» (a preencher).",
+    "pendingInfo": "Algumas informações sobre o editor ainda não foram publicadas.",
     "reviewWarning": "Documento por validar por um profissional do direito",
-    "tableOfContents": "Índice"
+    "tableOfContents": "Índice",
+    "pendingValue": "(informação a publicar)"
   },
   "transparency": {
     "affiliateIndependence": "As recomendações de equipamentos e alimentação dependem das necessidades da espécie, não do valor das comissões.",
@@ -5807,8 +5808,8 @@
       "body": "Engoliu um alimento ou uma planta: veja se é perigoso e a quem ligar.",
       "action": "Perigos e números de urgência"
     },
-    "sharedWith": "O que assinala e escreve chega a {name}.",
-    "sharedWithOwner": "O que assinala e escreve chega a quem lhe confia os animais.",
+    "sharedWith": "O que assinala e escreve chega a {name}. As suas mensagens são apagadas 90 dias depois do último dia.",
+    "sharedWithOwner": "O que assinala e escreve chega a quem lhe confia os animais. As suas mensagens são apagadas 90 dias depois do último dia.",
     "stale": {
       "offline": "Sem ligação: esta é a última versão recebida.",
       "failed": "Não foi possível atualizar a página.",
@@ -5850,6 +5851,7 @@
       "note": "A mensagem não seguiu. Tente novamente.",
       "noteOffline": "Sem ligação: a mensagem não seguiu.",
       "notesLimit": "Enviou muitas mensagens hoje. Telefone ou tente amanhã."
-    }
+    },
+    "privacy": "Política de privacidade"
   }
 }

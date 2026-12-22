@@ -1,47 +1,61 @@
 /**
- * Informations légales de l'éditeur de Captivia — SOURCE UNIQUE.
+ * Informations légales de l'éditeur de Captivia : source unique des pages légales, de la page
+ * Transparence et du pied de page.
  *
- * Toutes les pages légales (mentions légales, confidentialité, CGU, sources),
- * la page Transparence et le pied de page lisent ces constantes. Pour finaliser
- * les documents, il suffit de remplacer chaque valeur `[À COMPLÉTER : …]`
- * ci-dessous par l'information réelle. Tant qu'au moins un marqueur subsiste,
- * chaque page légale affiche le bandeau « Document à faire valider par un
- * professionnel du droit » (voir `hasPendingLegalMarkers`).
+ * L'identité se saisit dans les variables `NEXT_PUBLIC_LEGAL_*` (Netlify, lues au build), sans
+ * toucher au code. Une valeur absente vaut `LEGAL_PENDING` : les pages affichent alors « Information
+ * à venir » dans la langue du visiteur, et `npm run legal:check` la signale. Le build n'échoue pas :
+ * un correctif doit pouvoir partir avant que tout soit renseigné.
  *
- * Les documents doivent être relus par un professionnel du droit avant mise en
- * production, même une fois les marqueurs remplis.
+ * Les documents restent à relire par un professionnel du droit : `NEXT_PUBLIC_LEGAL_REVIEWED=true`
+ * se pose après cette relecture, et retire l'avertissement en tête des pages légales.
  */
 
-/** Préfixe de tous les marqueurs à remplir par le propriétaire. */
-export const LEGAL_MARKER_PREFIX = '[À COMPLÉTER';
+/** Valeur d'une information que le propriétaire n'a pas encore donnée. */
+export const LEGAL_PENDING = '[à venir]';
 
+function owner(value: string | undefined): string {
+  return value?.trim() || LEGAL_PENDING;
+}
+
+function ownerEmail(value: string | undefined): string {
+  const email = value?.trim() ?? '';
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : LEGAL_PENDING;
+}
+
+// Chaque variable est nommée en toutes lettres : Next.js ne remplace que `process.env.NOM` au build.
 export const LEGAL = {
   /** Nom commercial du service (affiché partout). */
   serviceName: 'Captivia',
   /** Dénomination sociale (ou nom et prénom pour un entrepreneur individuel). */
-  companyName: '[À COMPLÉTER : raison sociale]',
+  companyName: owner(process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME),
   /** Forme juridique et capital social (le cas échéant). */
-  legalForm: '[À COMPLÉTER : forme juridique et capital social]',
+  legalForm: owner(process.env.NEXT_PUBLIC_LEGAL_FORM),
   /** Numéro SIREN / RCS (ou RNE). */
-  siren: '[À COMPLÉTER : SIREN]',
-  /** Numéro de TVA intracommunautaire (ou mention « non assujetti »). */
-  vatNumber: '[À COMPLÉTER : numéro de TVA intracommunautaire]',
+  siren: owner(process.env.NEXT_PUBLIC_LEGAL_SIREN),
+  /** Numéro de TVA intracommunautaire ; ligne absente des mentions légales si l'éditeur n'en a pas. */
+  vatNumber: owner(process.env.NEXT_PUBLIC_LEGAL_VAT_NUMBER),
   /** Adresse du siège social. */
-  address: '[À COMPLÉTER : adresse]',
+  address: owner(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
   /** Téléphone de l'éditeur (exigé par l'article 6 III de la LCEN). */
-  phone: '[À COMPLÉTER : téléphone]',
+  phone: owner(process.env.NEXT_PUBLIC_LEGAL_PHONE),
   /** Directeur ou directrice de la publication. */
-  publicationDirector: '[À COMPLÉTER : directeur de publication]',
+  publicationDirector: owner(process.env.NEXT_PUBLIC_LEGAL_PUBLICATION_DIRECTOR),
   /** Adresse e-mail de contact (questions générales et demandes RGPD). */
-  contactEmail: '[À COMPLÉTER : email de contact]',
-  /** Prestataire d'envoi des e-mails transactionnels (ex. réinitialisation du mot de passe). */
-  emailProvider: '[À COMPLÉTER : prestataire e-mail]',
+  contactEmail: ownerEmail(process.env.NEXT_PUBLIC_LEGAL_CONTACT_EMAIL),
+  /** Prestataire d'envoi des e-mails : à nommer seulement s'il est réellement configuré (`MAIL_*`). */
+  emailProvider: owner(process.env.NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER),
+  /** Lieu de traitement des e-mails par ce prestataire. */
+  emailProviderLocation: owner(process.env.NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER_LOCATION),
 
   /** Date de dernière mise à jour des documents légaux (format ISO). */
-  lastUpdated: '2026-10-02',
+  lastUpdated: '2026-12-22',
   /** Âge minimum pour créer un compte (consentement numérique en France). */
   minimumAge: 15,
 } as const;
+
+/** Vrai quand le propriétaire atteste la relecture des documents par un professionnel du droit. */
+export const LEGAL_REVIEWED = process.env.NEXT_PUBLIC_LEGAL_REVIEWED === 'true';
 
 /** Hébergeurs et sous-traitants techniques (informations publiques des prestataires). */
 export const HOSTS = {
@@ -63,26 +77,19 @@ export const HOSTS = {
   },
 } as const;
 
-/** Vrai si la valeur est encore un marqueur à compléter. */
-export function isLegalMarker(value: unknown): boolean {
-  return typeof value === 'string' && value.startsWith(LEGAL_MARKER_PREFIX);
+/** Vrai si le propriétaire n'a pas encore donné cette information. */
+export function isLegalPending(value: unknown): boolean {
+  return value === LEGAL_PENDING;
 }
 
-/** Liste des champs restant à compléter (utile pour un contrôle avant mise en production). */
-export function pendingLegalMarkers(): string[] {
-  return (Object.values(LEGAL) as Array<string | number>).filter(
-    (value): value is string => isLegalMarker(value),
-  );
-}
-
-/** Vrai tant qu'au moins un marqueur `[À COMPLÉTER : …]` subsiste. */
-export function hasPendingLegalMarkers(): boolean {
-  return pendingLegalMarkers().length > 0;
+/** Vrai tant qu'une information obligatoire manque (la TVA est facultative). */
+export function hasPendingLegalInfo(): boolean {
+  return Object.entries(LEGAL).some(([key, value]) => key !== 'vatNumber' && isLegalPending(value));
 }
 
 /** Adresse e-mail de contact exploitable dans un lien `mailto:` (null tant qu'elle n'est pas renseignée). */
 export function contactMailto(): string | null {
-  return isLegalMarker(LEGAL.contactEmail) ? null : `mailto:${LEGAL.contactEmail}`;
+  return isLegalPending(LEGAL.contactEmail) ? null : `mailto:${LEGAL.contactEmail}`;
 }
 
 const DEFAULT_LOCALE = 'fr';

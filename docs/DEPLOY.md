@@ -77,7 +77,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
      postgresql://USER:PASS@ep-xxxx-pooler.eu-central-1.aws.neon.tech/captivia?sslmode=require&pgbouncer=true&connect_timeout=15
      ```
      Le mode pooled est indispensable sur Render : Prisma ouvre plusieurs connexions et Neon limite les connexions directes. `pgbouncer=true` désactive les requêtes préparées incompatibles avec le mode transaction de PgBouncer.
-   - `JWT_SECRET` = `openssl rand -base64 48` (32 caractères au moins). Le changer déconnecte tout le monde.
+   - `JWT_SECRET` = `openssl rand -base64 48` (32 caractères au moins). Le changer ne ferme pas les sessions : `docs/RUNBOOK.md` §4.1.
    - Facultatifs : `SENTRY_DSN`, `MAIL_HOST` (+ autres `MAIL_*`), les clés `VAPID_*`.
 3. Vérifier `CORS_ORIGIN`, `FRONTEND_URL` et `PUBLIC_WEB_URL` : ils valent `https://captivia.net` dans `render.yaml` (`CORS_ORIGIN` garde aussi l'ancienne adresse et les origines de l'app mobile).
 4. Le déploiement est piloté par `autoDeployTrigger: checksPass` : aucun Deploy Hook n'est nécessaire. Dans *Settings* du service, vérifier que le déclencheur est bien « After CI checks pass ».
@@ -142,10 +142,14 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `MEDIA_MAX_BYTES` | Render (`sync: false`) | défaut 8 Mo (plafond 20 Mo) | Non |
 | `NEXT_PUBLIC_API_URL` | Netlify | URL de l'API Render | Oui |
 | `NEXT_PUBLIC_SITE_URL` | `netlify.toml` | `https://captivia.net` | Oui |
+| `NEXT_PUBLIC_LEGAL_COMPANY_NAME`, `NEXT_PUBLIC_LEGAL_FORM`, `NEXT_PUBLIC_LEGAL_SIREN`, `NEXT_PUBLIC_LEGAL_ADDRESS`, `NEXT_PUBLIC_LEGAL_PHONE`, `NEXT_PUBLIC_LEGAL_PUBLICATION_DIRECTOR`, `NEXT_PUBLIC_LEGAL_CONTACT_EMAIL` | Netlify ; build mobile : GitHub Variables du même nom sans `NEXT_PUBLIC_` | identité de l'éditeur, telle qu'elle doit paraître dans les mentions légales | Oui avant l'ouverture : sans elles, les pages disent « information à venir », et le lien « Contact » disparaît |
+| `NEXT_PUBLIC_LEGAL_VAT_NUMBER` | Idem | numéro de TVA | Non : la ligne est masquée |
+| `NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER`, `NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER_LOCATION` | Idem | prestataire réellement réglé dans `MAIL_*` et lieu de traitement, par exemple `Brevo (Sendinblue SAS)` et `Union européenne` | Oui dès que `MAIL_*` est réglé |
+| `NEXT_PUBLIC_LEGAL_REVIEWED` | Idem | `true` après relecture des documents par un professionnel du droit | Non : sinon un avertissement reste en tête des pages légales |
 | `NEXT_PUBLIC_REVENUECAT_IOS_KEY`, `NEXT_PUBLIC_REVENUECAT_ANDROID_KEY` | Build mobile (GitHub Variables `REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY` → `mobile.yml`) ; inutiles sur Netlify | clés **publiques** RevenueCat (`appl_…`, `goog_…`) | Pour l'achat in-app : sans clé, l'app affiche « Abonnement indisponible » sur la plateforme concernée (voir `docs/PAYMENTS.md`) |
 | `NEXT_PUBLIC_REVENUECAT_ENTITLEMENT_ID` | Build mobile | `premium` (défaut) : identique à `REVENUECAT_ENTITLEMENT_ID` | Non |
 | `NEXT_PUBLIC_NATIVE_PUSH` | Build mobile (GitHub Variable `NATIVE_PUSH` → `mobile.yml`) ; inutile sur Netlify | `1` quand les projets natifs ont la configuration Firebase (secret `GOOGLE_SERVICES_JSON_BASE64`, `GoogleService-Info.plist`) | Non : sans elle, l'app n'enregistre aucun jeton push (rappels locaux seulement) ; ne **jamais** la poser sans Firebase (plantage Android, `docs/MOBILE.md` § 7.3) |
-| `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify | `[À COMPLÉTER]` : URL https des fiches App Store et Google Play | À la publication (sinon le site n'annonce aucune app et dit que Premium arrivera avec elle) |
+| `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify | URL https des fiches App Store et Google Play | À la publication (sinon le site n'annonce aucune app et dit que Premium arrivera avec elle) |
 | `NEXT_PUBLIC_SENTRY_DSN` | Netlify | projet Sentry UE | Recommandé |
 | `NEXT_PUBLIC_SHOP_ENABLED` | Netlify (et build mobile) | `true` quand le magasin a des produits : il revient dans le menu, le pied de page, les guides et le plan du site | Non : absent, le magasin n'est lié nulle part et sa page reste hors des moteurs de recherche |
 | `NEXT_PUBLIC_COMMUNITY_ENABLED` | Netlify (et build mobile) | `false` tant que la communauté est fermée (aucune requête de détection) ; `true` à l'ouverture (lien depuis la landing) | Non : absent, l'app interroge `GET /community/rules` et n'affiche la communauté que si l'API répond (404 = fermée) ; une ouverture est gardée 12 h, une fermeture 1 minute. L'app visible recontrôle automatiquement une fermeture expirée, ainsi qu'au retour dans l'onglet (le navigateur journalise ce 404 dans la console : le fixer à `false` supprime la sonde) |
@@ -158,6 +162,12 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `BACKUP_AGE_RECIPIENT` | GitHub, environnement `production` | clé publique age (`age1…`) | Oui (sinon aucune sauvegarde) |
 | `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | GitHub, environnement `production` | bucket R2 privé des sauvegardes (§ 3.2) | Recommandé |
 | `API_URL`, `SITE_URL` | GitHub Variables | URL de l'API et du site | Non (défauts dans `scripts/ci/check-production.mjs`) |
+
+Contrôler l'identité légale saisie dans Netlify, depuis `frontend/` :
+
+```bash
+netlify env:exec -- npm run legal:check
+```
 
 ### 5.1 IP du visiteur et limites de débit
 
@@ -202,7 +212,7 @@ Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région ré
 1. Créer d'abord les secrets du § 3.2, puis fusionner la PR sur `main`. Observer *Actions → CI* : les jobs de test et de build, puis `migrate-production`.
 2. Une fois `migrate-production` vert, Render lance le build Docker (3 à 6 min) puis démarre l'API. Vérifier `https://<api>/health` (réponse 200). Le premier démarrage après une veille prend 30 à 60 s.
 3. Netlify construit le site en parallèle, sans attendre l'API (§ 6.1). Ouvrir `https://captivia.net`, puis `https://captivia-app.netlify.app/agenda` : la page s'affiche à la nouvelle adresse.
-4. **Seed du catalogue** (une seule fois, idempotent) : *Actions → « Seed production » → Run workflow*. Il applique `prisma migrate deploy` puis `prisma db seed` (espèces, races, magasins affiliés).
+4. **Seed du catalogue** (idempotent ; à relancer après une livraison qui change les fiches, juste après la migration) : *Actions → « Seed production » → Run workflow*. Il applique `prisma migrate deploy` puis `prisma db seed` (espèces, races, magasins affiliés).
 5. Contrôles : recherche d'espèce, inscription d'un compte de test, ajout d'un animal. Vérifier dans les logs Render l'absence d'erreur CORS ou de connexion à la base.
 6. Créer un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API_URL>/health` : il garde l'API Render éveillée et alerte par e-mail en cas de panne. `/health` n'interroge pas la base ; mais une API toujours éveillée fait tourner en continu le planificateur de rappels, dont chaque lecture sort la base de veille. Deux jours plus tard, lire *Neon → Usage* : si les heures de calcul, rapportées au mois, dépassent l'offre (§ 8), supprimer ce monitor. Le workflow « Uptime » le complète (adresse publique, base, notifications, version déployée), sans le remplacer.
 7. Lancer *Actions → « Database Backup » → Run workflow*, puis *« Uptime » → Run workflow* : aucun ticket ne doit rester ouvert.

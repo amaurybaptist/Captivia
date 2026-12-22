@@ -1829,9 +1829,10 @@
   "legal": {
     "englishFallback": "La versión en inglés es la que da fe mientras se realiza la traducción.",
     "lastUpdated": "Última actualización: {date}",
-    "pendingInfo": "Algunos datos del editor están pendientes; aparecen marcados como «À COMPLÉTER» (por completar).",
+    "pendingInfo": "Algunos datos del editor todavía no se han publicado.",
     "reviewWarning": "Documento pendiente de validación por un profesional del derecho",
-    "tableOfContents": "Índice"
+    "tableOfContents": "Índice",
+    "pendingValue": "(información próximamente)"
   },
   "transparency": {
     "affiliateIndependence": "Las recomendaciones de material y alimentación dependen de las necesidades de la especie, no del importe de las comisiones.",
@@ -5807,8 +5808,8 @@
       "body": "Si ha tragado un alimento o una planta, mira si es peligroso y a quién llamar.",
       "action": "Peligros y teléfonos de urgencia"
     },
-    "sharedWith": "Lo que marcas y escribes le llega a {name}.",
-    "sharedWithOwner": "Lo que marcas y escribes le llega a quien te confía los animales.",
+    "sharedWith": "Lo que marcas y escribes le llega a {name}. Tus mensajes se borran 90 días después del último día.",
+    "sharedWithOwner": "Lo que marcas y escribes le llega a quien te confía los animales. Tus mensajes se borran 90 días después del último día.",
     "stale": {
       "offline": "Sin conexión: esta es la última versión recibida.",
       "failed": "No se ha podido actualizar la página.",
@@ -5850,6 +5851,7 @@
       "note": "El mensaje no ha salido. Vuelve a intentarlo.",
       "noteOffline": "Sin conexión: el mensaje no ha salido.",
       "notesLimit": "Has enviado muchos mensajes hoy. Llama o vuelve a intentarlo mañana."
-    }
+    },
+    "privacy": "Política de privacidad"
   }
 }

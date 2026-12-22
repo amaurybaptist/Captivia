@@ -62,6 +62,18 @@ jobs:
       NEXT_PUBLIC_SITE_URL: ${{ inputs.site_url }}
       # Suivi des erreurs et hôte des photos envoyées : facultatifs, mêmes valeurs que sur Netlify (ils
       # entrent dans la CSP de l'app). Le DSN Sentry est public par nature.
+      # Identité de l'éditeur, dans les pages légales embarquées (docs/DEPLOY.md § 5).
+      NEXT_PUBLIC_LEGAL_COMPANY_NAME: ${{ vars.LEGAL_COMPANY_NAME }}
+      NEXT_PUBLIC_LEGAL_FORM: ${{ vars.LEGAL_FORM }}
+      NEXT_PUBLIC_LEGAL_SIREN: ${{ vars.LEGAL_SIREN }}
+      NEXT_PUBLIC_LEGAL_VAT_NUMBER: ${{ vars.LEGAL_VAT_NUMBER }}
+      NEXT_PUBLIC_LEGAL_ADDRESS: ${{ vars.LEGAL_ADDRESS }}
+      NEXT_PUBLIC_LEGAL_PHONE: ${{ vars.LEGAL_PHONE }}
+      NEXT_PUBLIC_LEGAL_PUBLICATION_DIRECTOR: ${{ vars.LEGAL_PUBLICATION_DIRECTOR }}
+      NEXT_PUBLIC_LEGAL_CONTACT_EMAIL: ${{ vars.LEGAL_CONTACT_EMAIL }}
+      NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER: ${{ vars.LEGAL_EMAIL_PROVIDER }}
+      NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER_LOCATION: ${{ vars.LEGAL_EMAIL_PROVIDER_LOCATION }}
+      NEXT_PUBLIC_LEGAL_REVIEWED: ${{ vars.LEGAL_REVIEWED }}
       NEXT_PUBLIC_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
       NEXT_PUBLIC_MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
       # `false` tant que la communauté est fermée (docs/DEPLOY.md).

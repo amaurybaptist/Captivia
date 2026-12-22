@@ -1251,9 +1251,10 @@
   "legal": {
     "englishFallback": "Version anglaise faisant foi en attendant la traduction.",
     "lastUpdated": "Dernière mise à jour : {date}",
-    "pendingInfo": "Certaines informations sur l'éditeur restent à compléter ; elles sont signalées par la mention « À COMPLÉTER ».",
+    "pendingInfo": "Certaines informations sur l’éditeur ne sont pas encore publiées.",
     "reviewWarning": "Document à faire valider par un professionnel du droit",
-    "tableOfContents": "Sommaire"
+    "tableOfContents": "Sommaire",
+    "pendingValue": "(information à venir)"
   },
   "notifications": {
     "addCustom": "Nouveau rappel",
@@ -5807,8 +5808,8 @@
       "body": "Aliment ou plante avalés : voyez si c’est dangereux et qui appeler.",
       "action": "Dangers et numéros d’urgence"
     },
-    "sharedWith": "Vos coches et vos mots sont transmis à {name}.",
-    "sharedWithOwner": "Vos coches et vos mots sont transmis à la personne qui vous confie les animaux.",
+    "sharedWith": "Vos coches et vos mots sont transmis à {name}. Vos mots sont effacés 90 jours après la garde.",
+    "sharedWithOwner": "Vos coches et vos mots sont transmis à la personne qui vous confie les animaux. Vos mots sont effacés 90 jours après la garde.",
     "stale": {
       "offline": "Pas de connexion : voici la dernière version reçue.",
       "failed": "La page n’a pas pu être mise à jour.",
@@ -5850,6 +5851,7 @@
       "note": "Le mot n’est pas parti. Réessayez.",
       "noteOffline": "Pas de connexion : le mot n’est pas parti.",
       "notesLimit": "Vous avez envoyé beaucoup de mots aujourd’hui. Appelez, ou réessayez demain."
-    }
+    },
+    "privacy": "Politique de confidentialité"
   }
 }
