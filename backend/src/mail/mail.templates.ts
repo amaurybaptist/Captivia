@@ -448,8 +448,8 @@ const CHANGE_DONE: Copy<NoticeCopy> = {
     subject: 'Your Captivia account address has changed',
     title: 'Your account has a new address',
     lines: (to) => [
-      `Your Captivia account now uses ${to}. Sign in with it; your email reminders will go there too.`,
-      'The address receiving this message can no longer be used to sign in to that account.',
+      `Your Captivia account now uses ${to}. Log in with it; your email reminders will go there too.`,
+      'The address receiving this message can no longer be used to log in to that account.',
     ],
   },
   es: {
@@ -509,9 +509,9 @@ const ADDRESS_TAKEN: Copy<NoticeCopy> = {
     title: 'This address already has an account',
     lines: () => [
       'Someone asked to use this address on another Captivia account. As it already has its own, nothing has changed.',
-      'If it was you, sign in to that account with this address.',
+      'If it was you, log in to that account with this address.',
     ],
-    button: 'Sign in',
+    button: 'Log in',
   },
   es: {
     subject: 'Esta dirección ya tiene una cuenta de Captivia',
@@ -572,7 +572,7 @@ const PASSWORD_CHANGED: Copy<NoticeCopy> = {
     subject: 'Your Captivia password was changed',
     title: 'Your password was changed',
     lines: (when) => [
-      `Your account password was changed on ${when}. Other devices have been signed out.`,
+      `Your account password was changed on ${when}. Other devices have been logged out.`,
       'If this was you, there is nothing to do. If not, choose a new password right away.',
     ],
     button: 'This wasn’t me',

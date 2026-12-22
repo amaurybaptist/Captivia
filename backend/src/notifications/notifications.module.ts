@@ -4,6 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { NotificationsSchedulerService } from './notifications-scheduler.service';
+import { GuestExpiryNoticeService } from './guest-expiry-notice.service';
 import { PUSH_SENDER, WebPushSender } from './push-sender';
 import { NativePushSender } from './native-push-sender';
 import { PushDispatcher } from './push-dispatcher';
@@ -28,6 +29,7 @@ import { MailModule } from '../mail/mail.module';
     NativePushSender,
     PushDispatcher,
     DeviceTokensService,
+    GuestExpiryNoticeService,
     // Le scheduler et la notification de test passent par le dispatcher : Web Push + natif.
     { provide: PUSH_SENDER, useExisting: PushDispatcher },
   ],

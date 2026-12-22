@@ -16,6 +16,8 @@ import {
 import { HttpExceptionFilter } from '../src/common/filters/http-exception.filter';
 import { MailService } from '../src/mail/mail.service';
 import { GuestPurgeService } from '../src/auth/guest-purge.service';
+import { GuestExpiryNoticeService } from '../src/notifications/guest-expiry-notice.service';
+import { PushDispatcher } from '../src/notifications/push-dispatcher';
 
 jest.setTimeout(90000);
 
@@ -563,6 +565,48 @@ describe('Mode invité (E2E)', () => {
   });
 
   describe('Purge des invités inactifs', () => {
+    it('prévient 14 puis 2 jours avant, seulement un invité joignable qui a un animal', async () => {
+      const notices = app.get(GuestExpiryNoticeService);
+      const deliver = jest
+        .spyOn(app.get(PushDispatcher), 'deliver')
+        .mockResolvedValue({ sent: 1, failed: 0, removed: 0 });
+      const now = new Date();
+      const hour = Math.floor(now.getTime() / 3_600_000) * 3_600_000;
+      const visit = (days: number) => new Date(hour - 60_000 - days * DAY_MS);
+
+      const guest = async (days: number, animal: boolean, push: boolean) => {
+        const created = await createGuest();
+        const { id } = created.user;
+        if (animal) await createAnimal(created.accessToken, 'Kaa').expect(201);
+        if (push) {
+          await prisma.pushSubscription.create({
+            data: {
+              userId: id,
+              endpoint: `https://fcm.googleapis.com/fcm/send/${id}`,
+              keys: {},
+            },
+          });
+        }
+        await prisma.user.update({
+          where: { id },
+          data: { lastActiveAt: visit(days) },
+        });
+        return id;
+      };
+      const in14 = await guest(76, true, true);
+      const in2 = await guest(88, true, true);
+      await guest(76, true, false);
+      await guest(76, false, true);
+      await guest(80, true, true);
+
+      expect(await notices.runOnce(now, 90)).toBe(2);
+      expect(deliver.mock.calls.map(([id, { title }]) => [id, title])).toEqual([
+        [in14, 'Kaa: the record will be erased in 14 days'],
+        [in2, 'Kaa: the record will be erased in 2 days'],
+      ]);
+      deliver.mockRestore();
+    });
+
     it('supprime en cascade les invités inactifs depuis plus de 90 jours, et eux seuls', async () => {
       const purge = app.get(GuestPurgeService);
       const now = new Date();
