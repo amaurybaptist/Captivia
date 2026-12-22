@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
+import { copyText } from '@/lib/clipboard';
 import { tallyOf, type GameRound } from '@/lib/habitat/game/round';
 import { judge } from '@/lib/habitat/game/scenario';
 import type { Scenario } from '@/lib/habitat/game/types';
@@ -51,7 +52,7 @@ export function GameSummary({ round, scenarios, onNewRound, onResumeFree, onLeav
       }
     }
     try {
-      await navigator.clipboard.writeText(`${message}\n${url}`);
+      await copyText(`${message}\n${url}`);
       setNotice(t('share.copied'));
     } catch {
       setNotice(t('share.failed'));

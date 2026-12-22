@@ -2,6 +2,7 @@
  * Partager une page publique et son QR code. App native : feuille de partage du système
  * (@capacitor/share, chargé à la demande) ; web : `navigator.share` s'il existe, sinon copie du lien.
  */
+import { copyText as writeClipboard } from './clipboard';
 import { isShareCancelled } from './save-file';
 import { isNative } from './platform';
 
@@ -13,25 +14,10 @@ const cancelled = (err: unknown) => isShareCancelled(err) || (err as { name?: st
 /** Copie `text`. Faux si le navigateur refuse : l'appelant laisse le texte sélectionnable. */
 export async function copyText(text: string): Promise<boolean> {
   try {
-    await navigator.clipboard.writeText(text);
+    await writeClipboard(text);
     return true;
   } catch {
-    // Contexte non sécurisé ou permission refusée : ancienne voie.
-  }
-  const area = document.createElement('textarea');
-  area.value = text;
-  area.setAttribute('readonly', '');
-  area.style.position = 'fixed';
-  area.style.opacity = '0';
-  // Dans une modale, le focus est piégé : la zone est ajoutée à côté de l'élément actif.
-  (document.activeElement?.parentElement ?? document.body).appendChild(area);
-  area.select();
-  try {
-    return document.execCommand('copy');
-  } catch {
     return false;
-  } finally {
-    area.remove();
   }
 }
 

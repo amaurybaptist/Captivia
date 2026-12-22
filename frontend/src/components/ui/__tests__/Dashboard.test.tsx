@@ -116,7 +116,7 @@ describe('Offre : LockedSlot, GuestBanner, Steps', () => {
         title="Ajouter un deuxième animal"
         value="Chaque animal a son carnet, ses rappels et son agenda."
         badge={<PremiumBadge label="Premium" />}
-        action={<button type="button">Découvrir Premium</button>}
+        action={<button type="button">Voir Premium</button>}
       />,
     );
     expect(screen.getByText('Ajouter un deuxième animal')).toBeInTheDocument();

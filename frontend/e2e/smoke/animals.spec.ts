@@ -85,7 +85,7 @@ test.describe('Mes animaux', () => {
 
     // Carte de l'animal, et 2e animal verrouillé vers Premium sur un compte gratuit.
     await expect(page.getByRole('link', { name: 'Kaa', exact: true })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
-    await expect(page.getByRole('link', { name: 'Découvrir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
+    await expect(page.getByRole('link', { name: 'Voir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
     await expect(page.getByRole('button', { name: 'Ajouter un animal' })).toHaveCount(0);
   });
 
@@ -114,7 +114,7 @@ test.describe('Mes animaux', () => {
     // Compte gratuit : un seul animal ; l'ajout est remplacé par l'emplacement verrouillé (Premium).
     await expect(page.getByRole('button', { name: /Ajouter un animal/ })).toHaveCount(0);
     await expect(page.getByText('Ajouter un deuxième animal')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Découvrir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
+    await expect(page.getByRole('link', { name: 'Voir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
 
     await card.getByRole('heading', { name: 'Kaa' }).click();
     await expect(page).toHaveURL(/\/mes-animaux\/animal-e2e-1$/);

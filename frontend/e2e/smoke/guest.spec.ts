@@ -123,7 +123,7 @@ test.describe('Mode invité', () => {
     await expect(page.getByRole('link', { name: /Kaa/ }).first()).toBeVisible();
     await expect(page.getByRole('region', { name: 'Sauvegardez vos données' })).toHaveCount(0);
     // Compte gratuit : le 2e animal mène désormais à Premium.
-    await expect(page.getByRole('link', { name: 'Découvrir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
+    await expect(page.getByRole('link', { name: 'Voir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
   });
 
   test('actions réservées aux comptes : expliquées, jamais proposées à l’invité', async ({ page, api }) => {

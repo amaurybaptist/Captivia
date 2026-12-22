@@ -4,6 +4,7 @@ import { memo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, Link2 } from 'lucide-react';
 import { Button, ExternalLink } from '@/components/ui';
+import { copyText } from '@/lib/clipboard';
 import { DANGER_SOURCES, aboutWhom, breakdown, dangerLocale, isDisputed, levelFor, signsFor, sourceName, type DangerItem, type LevelGroups, type SignsFor } from '@/lib/dangers/data';
 import { dangersPath, type DangerGroup } from '@/lib/dangers/groups';
 import { webPageUrl } from '@/lib/site-url';
@@ -54,7 +55,7 @@ function ShareEntry({ item, selection }: { item: DangerItem; selection: readonly
       }
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await copyText(url);
       setNotice(t('copied'));
     } catch {
       setNotice(t('copyFailed', { url }));

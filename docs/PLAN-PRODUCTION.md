@@ -5,15 +5,17 @@
 
 ---
 
-## 0. Situation au 2026-10-03
+## 0. Situation au 2026-12-22
 
 ### 0.1 Résumé
 
-Les cinq constats bloquants de l'audit initial sont traités dans le code : l'élévation en opérateur est corrigée, l'URL d'API est unique, les rappels (scheduler, e-mail, Web Push, push natif, notifications locales) existent réellement, la conformité RGPD est en place (export, suppression, registre, purge, consentement) et l'application mobile existe sous forme de socle Capacitor 7 (projets natifs à générer). S'y ajoutent des chantiers hors plan initial : mode invité, refonte du design, agenda et abonnement calendrier, achats intégrés RevenueCat, communauté (fermée par défaut) et enrichissement de ≈ 1 500 fiches.
+Les cinq constats bloquants de l'audit initial sont traités dans le code : l'élévation en opérateur est corrigée, l'URL d'API est unique, les rappels (scheduler, e-mail, Web Push, push natif, notifications locales) existent réellement, la conformité RGPD est en place (export, suppression, registre, purge, consentement) et l'application mobile existe (Capacitor 7, projet Android versionné, iOS à générer sur un Mac).
 
-**Ce qui sépare l'application d'une mise en ligne publique n'est plus du code mais des actions du propriétaire** ([§0.3](#03-actions-du-propriétaire)) : la CI GitHub ne démarre plus (quota Actions du dépôt privé), le secret de migration Neon, les services Render et Netlify, un prestataire d'e-mail, les textes légaux (`[À COMPLÉTER]`, relecture juridique) et, pour les stores, les comptes développeurs, les produits RevenueCat, Firebase et APNs.
+La version du 2026-12-22 fait suite à un deuxième audit, plus sévère. Elle reprend le quotidien (soins, relevés d'habitat, dépenses, archivage, photos), ajoute l'atelier d'habitat en 3D, la page « Est-ce dangereux pour lui ? », les jeux, l'avis de recherche et le lien de garde, réécrit les fiches espèces à partir de sources citées, et revoit comptes, notifications, abonnement, communauté et exploitation. Le détail est au § 0.2, « Version du 2026-12-22 ».
 
-Dernier relevé des contrôles (exécutés localement, la CI étant bloquée ; non rejoués pour cette mise à jour documentaire) : backend 1 093/1 093 tests (commit `93e5bc9`), lint backend à 0 erreur sur `src/` **et** `test/` (bloquant en CI), lint frontend à 0 erreur, 480/480 tests jest frontend, smoke Playwright 172/172 avec axe bloquant, `npm audit` à 0 vulnérabilité, migrations sans drift.
+**Ce qui sépare l'application d'une mise en ligne publique n'est plus du code mais des actions du propriétaire** ([§0.3](#03-actions-du-propriétaire)) : le secret de migration Neon, les réglages Render et Netlify, un prestataire d'e-mail, l'identité de l'éditeur et la relecture juridique, la relecture des fiches par un vétérinaire et, pour les stores, les comptes développeurs, les produits RevenueCat, Firebase et APNs.
+
+Contrôles : la CI GitHub fonctionne (dépôt public) et rejoue tout sur chaque PR prête. Pour cette version, tout a aussi été exécuté en local ; les chiffres sont dans la description de la PR.
 
 Notes de l'audit initial, conservées comme historique (elles ne sont plus à jour) :
 
@@ -34,7 +36,7 @@ Notes de l'audit initial, conservées comme historique (elles ne sont plus à jo
 
 ### 0.2 État d'avancement (source unique)
 
-Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (le manque est indiqué) · ⏳ à faire · ✖ abandonné (raison indiquée) · 👤 action du propriétaire requise (voir §0.3). Un ✅ ne dit rien de la mise en service : tout ce qui touche Render, Netlify, Neon, les stores et les prestataires est à vérifier côté propriétaire. Aucun test sur appareil n'a eu lieu : les projets natifs n'existent pas encore.
+Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (le manque est indiqué) · ⏳ à faire · ✖ abandonné (raison indiquée) · 👤 action du propriétaire requise (voir §0.3). Un ✅ ne dit rien de la mise en service : tout ce qui touche Render, Netlify, Neon, les stores et les prestataires est à vérifier côté propriétaire. Aucun essai sur un appareil réel n'a encore eu lieu.
 
 | ID | Item | État | Détail, ce qui manque |
 |---|---|---|---|
@@ -42,33 +44,33 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | W0-01 | Rôles et e-mails normalisés | ✅ | `User.role`, e-mails en minuscules, index unique, CLI `operator:set`. Après la migration, **aucun compte n'est opérateur** (§0.5). |
 | W0-02 | URL d'API unique | ✅ | `frontend/src/lib/config.ts`, plus de branche LAN dans le bundle de production. |
 | W0-03 | Dépendances vulnérables | 🟡 | Correctifs compatibles appliqués pendant la synchronisation. L’audit complet reste bloqué par `braces` via l’outillage ESLint/fast-glob, sans version corrigée annoncée dans cet audit. Aucune rétrogradation forcée des outils. |
-| W0-04 | Secrets et valeurs par défaut de prod | 🟡 | Joi de production (`JWT_SECRET`, `CORS_ORIGIN`, `FRONTEND_URL`), jeton de reset haché, compose durci : fait. **`MAIL_HOST` n'est pas obligatoire en production** : sans SMTP, aucun e-mail ne part (reset, vérification, rappels par e-mail). À rendre obligatoire une fois le prestataire choisi (D-06). |
+| W0-04 | Secrets et valeurs par défaut de prod | 🟡 | Joi de production (`JWT_SECRET`, `CORS_ORIGIN`, `FRONTEND_URL`), jeton de reset haché, compose durci : fait. Une valeur illisible arrête le démarrage, un réglage facultatif incomplet est signalé dans le journal (« Réglages à corriger »). **`MAIL_HOST` reste facultatif** : sans SMTP, aucun e-mail ne part et l'interface le dit (D-06). |
 | W0-05 | Seed de prod propre | ✅ | Magasins factices retirés, gardes `NODE_ENV=production` sur les scripts de dev. Base déjà seedée avec les anciens magasins : requête de purge dans [RUNBOOK.md § 6.6](RUNBOOK.md#66-seed-du-catalogue--idempotence-et-nettoyage-dune-base-ancienne). |
-| W0-06 | Page QR publique sûre | ✅ | Opt-in (`publicEnabled`, `publicFields`), lien révocable, URL construite côté backend. |
+| W0-06 | Page QR publique sûre | ✅ | Opt-in (`publicEnabled`, `publicFields`), lien révocable, URL construite côté backend. Seule exception au Premium : l'avis de recherche d'un animal perdu, gratuit, limité dans le temps (`docs/PRODUCT.md`). |
 | W0-07 | DoS des notifications, farming de points | ✅ | DTO bornés, plafond d'événements, crédit atomique. |
 | W0-08 | Amplification, rate limiting, cache | ✅ | Throttler global (300 req/min/IP depuis le 2026-10-03 : une fiche animal fait ~17 requêtes et l'IP est souvent partagée ; l'auth garde 10/min), API externes 20/min, onglet Alimentation (`/food/species/:name`) 120/min, catalogue `/species/*` 300/min, limites `/gateway/search`, cache LRU borné. |
 | **Vague 1 — Fondations** | | | |
-| W1-01 | Sessions robustes | ✅ | Refresh tokens opaques rotatifs (familles, détection de réutilisation), access token de 30 min, `logout` / `logout-all`, `tokenVersion`. |
-| W1-02 | Client API frontend unique | 🟡 | `request<T>()` avec timeout, `ApiError`, refresh automatique : fait. `login` et `register` passent encore par `safeFetch`, hors de `request()`. |
+| W1-01 | Sessions robustes | ✅ | Refresh tokens opaques rotatifs (familles, détection de réutilisation), access token de 30 min, `logout` / `logout-all`, `tokenVersion`. Liste des appareils connectés, fermeture d'une session, changement d'adresse confirmé par e-mail. |
+| W1-02 | Client API frontend unique | ✅ | `request<T>()` partout, `login` et `register` compris : délai, `ApiError`, renouvellement automatique, écritures refusées hors ligne. ESLint interdit un `fetch` direct vers l'API. |
 | W1-03 | Observabilité | ✅ | Logs pino JSON expurgés, `x-request-id`, Sentry (backend et navigateur, release, scrub), `/health` + `/health/ready`, `HEALTHCHECK` Docker. Pas de tunnel Sentry (`withSentryConfig` non utilisé). DSN à fournir : 👤. |
 | W1-04 | Résilience des API externes | ✅ | Client HTTP unique, retry GBIF, disjoncteur par fournisseur (implémentation interne), replis locaux. |
-| W1-05 | Pagination et tri stable | 🟡 | Backend : `limit` ≤ 100 et tri stable. **Le frontend ne pagine pas** : au-delà de 100 éléments d'une liste, les suivants ne s'affichent pas. |
-| W1-06 | Tests stables et CI bloquante | ✅ | `ci.yml` : tests backend (e2e inclus), `tsc`, build, Docker, ESLint frontend, garde-fou des styles, smoke Playwright, audit ; CodeQL (`codeql.yml`) et Dependabot. CI ciblée depuis le 2026-10-03 (job `changes` : jobs backend ou frontend seulement si concernés, rien sur une PR en brouillon) pour économiser les minutes Actions. Protection de la branche `main` : à activer (non vérifiable depuis le dépôt) : 👤. |
+| W1-05 | Pagination et tri stable | ✅ | Backend : `limit` ≤ 100 et tri stable. Le site lit toutes les pages d'une liste (`api-lists.test.ts`). |
+| W1-06 | Tests stables et CI bloquante | ✅ | `ci.yml` : tests backend (e2e inclus), `tsc`, build, Docker, ESLint frontend, garde-fou des styles, smoke Playwright, audit ; CodeQL (`codeql.yml`) et Dependabot. CI ciblée depuis le 2026-10-03 (job `changes` : jobs backend ou frontend seulement si concernés, rien sur une PR en brouillon). Sur `main`, tests et lint du backend tournent toujours : la migration en dépend. Protection de la branche `main` : à activer (non vérifiable depuis le dépôt) : 👤. |
 | W1-07 | Dette lint et code mort | ✅ | Lint backend (`src/` + `test/`, `npm run lint:check`) à 0 erreur, **bloquant en CI** (`lint-backend`) ; lint frontend bloquant. Code mort retiré le 2026-10-03 : `frontend/src/i18n.ts` et `frontend/src/i18n/request.ts` (réexports dépréciés, aucun import), module backend `database-optimization` (statistiques jamais alimentées, chargé seulement avec Redis), dépendance frontend `axios` (aucun import). |
 | W1-08 | Corrections backend diverses | ✅ | Limite d'animaux sans course, abonnement push sûr, anti-énumération. |
-| W1-09 | Durcissement du schéma | 🟡 | CHECK, FK, index trigram (migration `20261003010000_schema_hardening`). La migration vers `prisma.config.ts` n'est pas faite (le bloc `prisma` de `backend/package.json` subsiste). |
+| W1-09 | Durcissement du schéma | ✅ | CHECK, FK, index trigram (migration `20261003010000_schema_hardening`), `backend/prisma.config.ts` à la place du bloc `prisma` de `package.json`. |
 | **Vague 2 — Légal et compte** | | | |
 | W2-01 | Suppression et export de compte | ✅ | `DELETE /users/me`, `GET /users/me/export`, boutons dans les paramètres, page publique `/suppression-compte`. |
-| W2-02 | Pages légales et footer | 🟡 | Mentions, confidentialité, CGU, sources et licences, transparence, footer global : faits en **FR et EN** ; les quatre autres langues reçoivent la version anglaise. **9 champs `[À COMPLÉTER]`** dans `frontend/src/lib/legal.ts`, relecture juridique à faire : 👤. La politique et les CGU ne mentionnent pas encore les achats intégrés (RevenueCat), le push natif (Firebase) ni la communauté. CGV : sans objet (pas de vente sur le web). |
-| W2-03 | Consentement à l'inscription | 🟡 | Cases CGU et âge ≥ 15 ans, `termsAcceptedAt` et `termsVersion` enregistrés. Pas de re-consentement quand la version change. |
-| W2-04 | Vérification d'e-mail | ✅ | Jeton haché, renvoi limité, bandeau, page `verifier-email` ; opérateur, lien public et modération réservés aux comptes vérifiés. L'envoi dépend d'un SMTP configuré (W0-04). |
+| W2-02 | Pages légales et footer | 🟡 | Mentions, confidentialité, CGU, sources et licences, transparence, accessibilité, pied de page. Textes du 2026-12-22 conformes à l'application (avis de recherche, garde, habitat, dépenses, notifications natives, jeux, services à venir). L'identité de l'éditeur vient des variables `NEXT_PUBLIC_LEGAL_*` ; tant qu'elle manque, la page affiche « information à venir » et `npm run legal:check` le signale. **Relecture juridique à faire** : 👤. CGV : sans objet (pas de vente sur le web). |
+| W2-03 | Consentement à l'inscription | ✅ | Cases CGU et âge ≥ 15 ans, `termsAcceptedAt` et `termsVersion` enregistrés. Quand la version change, un bandeau l'annonce dans l'application ; version actuelle `2026-12`. |
+| W2-04 | Vérification d'e-mail | ✅ | Jeton haché, renvoi limité, bandeau, page `verifier-email` ; opérateur, lien public et modération réservés aux comptes vérifiés. Message dans la langue du compte (six langues). L'envoi dépend d'un SMTP configuré (W0-04). |
 | W2-05 | Affiliation conforme | ✅ | `rel="sponsored"` sur les liens des magasins. La mention « Partenaire Amazon » est sans objet : Amazon est retiré (W3-05). |
 | W2-06 | Attributions et licences | 🟡 | Attribution Wikipédia (CC BY-SA 4.0), GBIF, ODbL (Open Food Facts) affichées. Le bloc Wikipédia ne s'affiche que si `sourceUrl` pointe vers wikipedia.org (Wikidata pour une part des fiches) : origine réelle des extraits à vérifier ; audit des licences GBIF à l'import non retrouvé. |
 | W2-07 | Page transparence véridique | ✅ | Alignée sur les fonctions réelles, traduite. |
-| W2-08 | Registre, rétention, purge | 🟡 | `docs/legal/registre-traitements.md` (T1 à T13), purge quotidienne (jetons, événements de rappel, invités, jetons d'appareil, journal de modération), analytics sans `userId` en query. Comptes inactifs de plus de 36 mois : procédure **manuelle** (`docs/RUNBOOK.md` §6.4). DPA non signés, durée de `PaymentEvent` non fixée : 👤. |
+| W2-08 | Registre, rétention, purge | 🟡 | `docs/legal/registre-traitements.md` (T1 à T18), purge quotidienne (jetons, rappels, invités prévenus puis effacés, appareils, gardes terminées, parties de quiz, journal de modération). Comptes inactifs de plus de 36 mois : procédure **manuelle** (`docs/RUNBOOK.md` §6.4). DPA non signés, durée de `PaymentEvent` non fixée : 👤. |
 | **Vague 3 — Fonctions cœur** | | | |
-| W3-01 | E-mails transactionnels | 🟡 | `MailService` (nodemailer, retry en ligne), gabarits **fr/en** seulement (les autres langues reçoivent l'anglais), pas de file. Aucun prestataire configuré, SPF/DKIM/DMARC à poser : 👤. |
-| W3-02 | Scheduler de rappels | ✅ | Cron 5 min, verrou consultatif Postgres, `User.timezone`, anti-doublon, `deliveryChannel`, fréquences ancrées sur la date de départ. |
+| W3-01 | E-mails transactionnels | 🟡 | `MailService` (nodemailer, nouvelles tentatives), gabarits dans les **six langues**. Aucun prestataire configuré, SPF/DKIM/DMARC à poser : 👤. |
+| W3-02 | Scheduler de rappels | ✅ | Vérification chaque minute, sans requête à la base quand rien n'est dû ; verrou consultatif Postgres, `User.timezone`, anti-doublon, `deliveryChannel`, fréquences ancrées sur la date de départ. Faire ou reporter un soin depuis la notification. Détails : [AGENDA-ET-RAPPELS.md](AGENDA-ET-RAPPELS.md). |
 | W3-03 | Web Push réel | ✅ | `web-push` + VAPID, purge 404/410, clé publique servie par l'API, `sw.js`. Sans clés VAPID, le push est désactivé : 👤. |
 | W3-04 | Paiement web Stripe | ✖ | Abandonné : le premium est vendu **uniquement par achats intégrés** (RevenueCat, voir W6-08 et `docs/PAYMENTS.md`). `POST /users/me/subscription` répond 501 ; aucune CGV. Décisions D-04 et D-05 révisées. |
 | W3-05 | Stubs externes | ✅ | Amazon retiré (route `/amazon/*` en 404) ; Species+ réel mais désactivé sans `SPECIESPLUS_API_TOKEN` ; PubMed réel. |
@@ -77,36 +79,36 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | W4-02 | Erreurs, 404, rendu statique | ✅ | `error.tsx`, `global-error.tsx`, `not-found.tsx`, rendu statique par locale. |
 | W4-03 | i18n complète | ✅ | 6 langues, test de parité (`i18n-parity.test.ts`) ; **pt = portugais européen (pt-PT, AO90)**. Hors documents légaux (voir W2-02). |
 | W4-04 | SEO | 🟡 | Métadonnées traduites, hreflang, canonical, image OpenGraph par langue, JSON-LD, `sitemap.ts`, `robots.ts`. **Le sitemap ne liste pas les fiches espèces** (TODO dans `sitemap.ts`, endpoint d'identifiants à créer). |
-| W4-05 | Accessibilité | 🟡 | Modales Radix (`ui/Modal`, plus de modale écrite à la main), lien d'évitement, contrastes, axe bloquant (« serious ») en CI. Déclaration d'accessibilité non rédigée. |
-| W4-06 | PWA et ergonomie mobile | 🟡 | Manifeste, icônes 192/512/maskable, `viewport`, safe-area, `dvh`. Page hors ligne et cache du shell (Serwist) non faits ; logo et icônes **provisoires** (D-15). |
+| W4-05 | Accessibilité | 🟡 | Modales Radix, lien d'évitement, contrastes, axe bloquant en CI, déclaration d'accessibilité (`/accessibilite`). Restent un audit externe et des essais avec VoiceOver, TalkBack et NVDA : 👤. |
+| W4-06 | PWA et ergonomie mobile | 🟡 | Manifeste, icônes, `viewport`, zones sûres. Service worker sans dépendance (`public/sw.js`) : page hors ligne, carnet lisible sans réseau, trois jeux et page Dangers gardés. Logo et icônes **provisoires** (D-15). |
 | W4-07 | Performance | 🟡 | Page animal découpée (4 699 → 719 lignes, sections chargées à la demande), compression des photos ; `public/` nettoyé (`themes/`, `badges/` et images du gabarit Next, sans référence, retirés le 2026-10-03). Budget JS ≤ 170 Ko et Lighthouse mobile ≥ 90 **non mesurés**. |
 | W4-08 | CSP stricte | ✅ | Sans `unsafe-eval` ni `wasm-unsafe-eval` (l’atelier 3D n’utilise plus de décodeur WebAssembly), `object-src 'none'`, `frame-ancestors 'none'`, HSTS ; hachages SHA-256 par page en export mobile ; `vercel.json` supprimé. Écart assumé et documenté : pas de nonce, `'unsafe-inline'` reste dans `script-src` du web (`docs/DEPLOY.md` §10). |
-| W4-09 | E2E Playwright fiables | 🟡 | Smoke déterministe (API mockée, axe), projets bureau et mobile, bloquant en CI. Scripts `frontend/e2e-*.js` supprimés (2026-10-03). Reste : suites héritées `e2e/integration/` (20 `waitForTimeout`, projets `chromium` / `Mobile Chrome` de `playwright.config.ts`, hors CI, backend réel) et `e2e/manual-modals-flow.spec.ts` (`npm run test:modals`) : à réécrire sur le modèle du smoke ou à supprimer. |
+| W4-09 | E2E Playwright fiables | ✅ | Smoke déterministe (API simulée, axe), projets bureau et mobile, bloquant en CI. Les suites hors CI (`e2e/integration/`, `manual-modals-flow`) sont retirées, leurs cas utiles repris dans le smoke. |
 | **Vague 5 — Contenu** | | | |
-| W5-01 | Seed complet et vérifiable | ✅ | Races dans le seed, `seed:breeds`, test de comptages, `semi-solitaire` corrigé. 2026-10-03 (B1) : les sections des races, recopiées d'un modèle générique parfois d'un autre animal (chats « herbivores » au modèle lapin), sont retirées de `breeds-data.json` et de la base (migration `20261003200000_breeds_template_sections_cleanup`) ; l'API sert à une race les sections de son espèce parente (même nom scientifique) ; l'import refuse une section non sourcée, générique ou incompatible avec l'espèce (`prisma/validation.ts`). |
-| W5-02 | Curation des fiches | 🟡 | Lots G900/I001–I004, I007/I008, I010/I011 et I013/I014 ajoutent des faits sourcés (dont une note de reproduction pour *Cryptoblepharus virgatus*, des éléments de santé documentés au niveau du groupe des lézards pour *Anguis fragilis* et l’alimentation partiellement documentée de *Buthus occitanus*); les citations des nouveaux lots passent `check_quotes.py`. Les consignes thermiques restent absentes quand les sources ne donnent pas de plage. Audit photo du catalogue (299 espèces) : 227 ont une photo exacte créditée et locale après quatre nouveaux lots de 15 espèces; 72 n’en ont toujours pas. Législation BE : 52 statuts historiques identifiés; le seed les marque `needsReview` et l’interface masque leurs affirmations tant que les autorités régionales n’ont pas été vérifiées. Dans l’audit initial, 104 sections de 103 fiches restent sans faits importables (101 législation, 2 santé, 1 alimentation); `enrichment/gaps.json` doit être recalculé après import. Curation et revue humaine restent à faire : 👤. |
-| W5-03 | Reproduction par espèce | 🟡 | L'import accepte désormais les notes sourcées même si la source ne donne pas de données numériques. Gecko à crête (ID 104073224) complété avec une ponte documentée de deux œufs et une note sourcée; les délais d’incubation restent absents car la source donne une plage alors que le champ historique n’accepte qu’une valeur. Couverture générale non mesurée. |
-| W5-04 | Date de vérification | ✅ | `lastReviewedAt` posé à l'import, « Fiche vérifiée le… » affiché. |
+| W5-01 | Seed complet et vérifiable | ✅ | Espèces et races posées par `prisma db seed` (Actions → Seed production), test de comptages. Une race reprend les sections de son espèce ; l'import refuse une section sans source, générique ou incompatible avec l'espèce (`prisma/validation.ts`). |
+| W5-02 | Curation des fiches | 🟡 | 296 espèces : 292 ont toutes leurs sections sourcées, 293 une photo créditée ; état et manques dans [COUVERTURE-FICHES.md](COUVERTURE-FICHES.md). Les textes sans source ont été retirés. Les citations sont contrôlées mécaniquement (`check_quotes.py`), ce qui ne dit pas que le résumé est juste : **aucune personne n'a relu ces fiches**. Législation : France, Belgique (trois Régions) et Union, chaque régime avec son extrait ([LEGISLATION.md](LEGISLATION.md)) ; les cas marqués `doubt` attendent un juriste. Relecture vétérinaire et juridique : 👤. |
+| W5-03 | Reproduction par espèce | 🟡 | Notes de reproduction sourcées, sans chiffre quand la source n'en donne pas. Manques dans [COUVERTURE-FICHES.md](COUVERTURE-FICHES.md). |
+| W5-04 | Date de vérification | ✅ | `lastReviewedAt` n'est posé qu'après une vraie relecture humaine. Aucune fiche n'en a, donc aucune date n'est affichée. |
 | **Vague 6 — Mobile (Capacitor 7)** | | | |
 | W6-01 | Comptes développeurs | 👤 | Apple Developer + Google Play en organisation (D-U-N-S), contrats et fiscalité. Chemin critique. |
 | W6-02 | Export statique `MOBILE_BUILD` | ✅ | `npm run build:mobile`, routes à query, `localePrefix: 'always'`, CSP en `<meta>`. |
-| W6-03 | Initialisation de Capacitor | 🟡 | Capacitor 7, `capacitor.config.ts`, plugins installés. **Projets natifs non générés** (`npx cap add android` / `ios` à faire, puis à versionner) . Origines `capacitor://localhost` et `https://localhost` ajoutées à `CORS_ORIGIN` dans `render.yaml` (à reporter à la main si le service Render n'a pas été créé par le Blueprint). |
+| W6-03 | Initialisation de Capacitor | 🟡 | Capacitor 7, `capacitor.config.ts`, plugins. **Android** : projet versionné (`frontend/mobile/android`). **iOS** : à générer sur un Mac (`npx cap add ios`, gabarits dans `frontend/mobile/ios-template`). Origines `capacitor://localhost` et `https://localhost` dans `CORS_ORIGIN` (`render.yaml`). |
 | W6-04 | Stockage sécurisé des jetons | ✅ | `tokenStorage` : Preferences sur natif, `localStorage` sur le web. |
 | W6-05 | Couche plateforme | 🟡 | `openExternal`, caméra / galerie, partage du carnet : code et tests jest. Non testé sur appareil ([MOBILE.md § 9](MOBILE.md#9-checklist-stores)). |
-| W6-06 | Rappels en notifications locales | 🟡 | `local-reminders.ts`, explication préalable, hors ligne. Non testé sur appareil ; `appRestoredResult` Android non géré (photo perdue si l'app est tuée pendant la prise de vue). |
+| W6-06 | Rappels en notifications locales | 🟡 | `local-reminders.ts`, explication préalable, hors ligne. Photo reprise si Android ferme l'app pendant la prise de vue. Non testé sur appareil. |
 | W6-07 | Push distant FCM / APNs | 🟡 | **Code livré le 2026-10-03** : `DeviceToken` (migration `20261003120000_device_tokens`), `POST/DELETE /users/me/device-tokens`, FCM HTTP v1 sans SDK, `PushDispatcher` (Web Push + natif) branché sur le scheduler avec anti-doublon des rappels locaux, purges (jeton invalide, déconnexion, suppression de compte, 270 jours), export RGPD, app (`native-push.ts`, `NotificationPrimer`, deep link). **Reste au propriétaire** : projet Firebase, `google-services.json`, `GoogleService-Info.plist`, clé APNs, capacités Xcode et `AppDelegate`, `FCM_SERVICE_ACCOUNT_JSON` sur Render, puis `NATIVE_PUSH=1` ; test sur appareil ([MOBILE.md § 7.3](MOBILE.md#73-push-natif-fcm--apns-w6-07)) : 👤. |
 | W6-08 | Achats intégrés (RevenueCat) | 🟡 | Backend : webhook idempotent `/webhooks/revenuecat`, `Subscription` / `PaymentEvent`, `EntitlementService` ; app : paywall conforme (restauration, prix lus dans le store), activation confirmée par le backend ; page abonnement web sans achat. **À faire** : produits et prix dans les stores et RevenueCat, clés, `IAP_ENABLED`, test Sandbox : 👤 ([PAYMENTS.md](PAYMENTS.md)). |
 | W6-09 | Universal Links / App Links | 🟡 | Routes `/.well-known/apple-app-site-association` et `assetlinks.json`, `deep-links.ts`. **À faire** : `APPLE_TEAM_ID` et `ANDROID_SHA256_CERT_FINGERPRINTS` sur Netlify, Associated Domains, `intent-filter` : 👤 ([MOBILE.md § 8](MOBILE.md#8-universal-links--app-links-w6-09)). |
 | W6-10 | Icônes, splash, fiches store | 🟡 | Sources d'icônes et de splash, fiches FR/EN, script de captures (`docs/store/`). Logo définitif (D-15) et graphique Play 1 024 × 500 manquants ; `npm run assets:mobile` à lancer après `cap add`. |
-| W6-11 | Déclarations de confidentialité et d'âge | 🟡 | Réponses rédigées (App Privacy, Data Safety, classification d'âge, `PrivacyInfo.xcprivacy`) dans `docs/store/`. Saisie dans les consoles : 👤. |
+| W6-11 | Déclarations de confidentialité et d'âge | 🟡 | Réponses rédigées (App Privacy, Data Safety, classification d'âge, `PrivacyInfo.xcprivacy`) dans `docs/store/`. Saisie dans les consoles : 👤. Le type « Nom » et « Numéro de téléphone » sont déclarés depuis l'ajout du lien de garde. |
 | W6-12 | CI mobile et crash reporting | 🟡 | `mobile.yml` (manuel) : export, APK de debug, AAB signé optionnel, iOS limité à `cap sync`. fastlane et `@sentry/capacitor` **non installés** ([MOBILE.md § 13](MOBILE.md#13-à-venir-non-installé--fastlane-et-sentrycapacitor)). |
 | W6-13 | Préparation de la relecture | ⏳ | Compte de démo, sandbox IAP, TestFlight, test fermé Play. |
 | W6-14 | Soumission aux stores | ⏳ | Dépend de W6-01, W6-08, W6-10, W6-11, W6-13. |
 | **Vague 7 — Infra et mise en ligne** | | | |
-| DEP-01 | Pipeline à build automatique | 🟡 | Dépôt prêt : `render.yaml` (`autoDeployTrigger: checksPass`), job `migrate-production` dans `ci.yml` (garde sur le secret), `deploy.yml` réduit au seed manuel, `netlify.toml`. **Liaison Render / Netlify, secret `NEON_DATABASE_URL_DIRECT` et CI : 👤** (non vérifiables depuis le dépôt). |
-| DEP-02 | Domaine et HTTPS | 👤 | Domaine non choisi (D-03) ; le site est prévu sur `https://captivia-app.netlify.app`. |
-| DEP-03 | Sauvegardes et PRA | 🟡 | `backup.yml` hebdomadaire (pg_dump chiffré `age`, artefact GitHub de 30 jours), scripts, `docs/RUNBOOK.md` §3. Pas de stockage externe (R2) ; secret `BACKUP_AGE_RECIPIENT` à créer ; test de restauration jamais fait : 👤. |
-| DEP-04 | Supervision | 👤 | `/health/ready` existe. Monitor UptimeRobot et alertes Sentry à créer à la main (`docs/RUNBOOK.md` §1.2). |
+| DEP-01 | Pipeline à build automatique | 🟡 | `render.yaml` (`autoDeployTrigger: checksPass`), job `migrate-production` dans `ci.yml` : il exige les tests du backend et **échoue sans son secret**, ce qui bloque Render. Seed séparé et manuel (`seed-production.yml`). `netlify.toml`. **Secret `NEON_DATABASE_URL_DIRECT` dans l'environnement GitHub `production`, liaison Render : 👤.** Netlify publie sans attendre la migration : verrouiller la publication avant la fusion ([DEPLOY.md § 6.1](DEPLOY.md)). |
+| DEP-02 | Domaine et HTTPS | 🟡 | `https://captivia.net` (D-03) ; l'ancienne adresse redirige. À confirmer comme domaine principal sur Netlify : 👤. |
+| DEP-03 | Sauvegardes et PRA | 🟡 | `backup.yml` quotidien : pg_dump chiffré `age`, **restauré et contrôlé à chaque passage**, artefact de 30 jours, R2 facultatif. Secret `BACKUP_AGE_RECIPIENT` à créer : 👤. Le dépôt étant public, R2 est préférable à l'artefact. |
+| DEP-04 | Supervision | 🟡 | `uptime.yml` (toutes les heures) ouvre un ticket en cas de panne, de version en retard ou de sauvegarde absente ; `GET /health/diagnostics` liste les réglages manquants. GitHub coupe ces passages après 60 jours sans activité : UptimeRobot et alertes Sentry à créer : 👤. |
 | DEP-05 | Staging | ⏳ | Aucune branche Neon `staging` ni API de staging. |
 | DEP-06 | Docker et compose | 🟡 | `HEALTHCHECK` backend, compose durci. Pas de `docker-compose.prod.yml` (P2). |
 | DEP-07 | Versionnage | ✅ | `release-please` (`release.yml`, manifeste), lancé **à la main** depuis le 2026-10-03 (Actions → Release) pour ne plus relancer la CI à chaque fusion. Réglage « Allow GitHub Actions to create and approve pull requests » : 👤. |
@@ -119,7 +121,7 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | WH-03 | README frontend | ✅ | `frontend/README.md` réécrit. |
 | WH-04 | Fichiers inutiles, ports | ✅ | `start.bat` et `.cursorindexingignore` supprimés, ports alignés. Le 2026-10-03 : `scripts/vercel-open.js` (et le script `vercel:open`), `scripts/start.js`, `start-db.sh`, `stop-db.sh`, `verify-implementation.js`, `api-functional-test.py`, `i18n_propagate.py`, `frontend/scripts/i18n_module_{a,c}.py` et `frontend/e2e-*.js` supprimés (aucune référence, obsolètes). |
 | WH-05 | `.nvmrc` et `engines` | ✅ | Node 22 ; `engines` dans les trois `package.json`. |
-| WH-06 | Fichier `LICENSE` | ⏳ | Absent (D-13) ; `backend/package.json` déclare `UNLICENSED`. À trancher avant tout passage du dépôt en public. |
+| WH-06 | Fichier `LICENSE` | ✅ | `LICENSE` : tous droits réservés. Remplacer « Captivia » par la raison sociale une fois D-01 tranchée. |
 | WH-07 | Issues du backlog | ⏳ | Aucune issue ouverte dans le dépôt GitHub. |
 | **Hors plan initial** | | | |
 | PRD-01 | Vision produit et message | ✅ | `docs/PRODUCT.md`, `docs/MESSAGING.md` ; **D-16 validée** (carnet complet pour l'animal unique de l'invité et du compte gratuit). |
@@ -129,52 +131,64 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | AGD-01 | Agenda des soins et carnet | ✅ | Agenda multi-animaux, abonnement calendrier ICS (jeton révocable), carnet de santé imprimable / partageable. Le filtre Animal charge les animaux du compte même sans soin dans la période. Période personnalisée par roulette : 1–24 heures à partir de maintenant, 1–30 jours ou 1–12 mois calendaires ; API bornée à 366 jours et 2 500 soins, alerte de troncature conservée. Tests bureau et mobile, clavier et défilement. |
 | ESP-02 | Catégories photographiques et textures réelles | ✅ | Six grandes cartes verticales avec photos HD 640/1200/1600 px, matières animales photographiées en 800 px, fond par catégorie, défilement natif et crédits vérifiés. Six langues et thèmes clair/sombre contrôlés dans Chromium/WebKit, ordinateur et 320 px ; 850 tests unitaires, 248 parcours navigateur, export mobile de 267 pages et cartes de cet export validés sur Android/iPhone simulés. |
 | ESP-03 | Carrousel horizontal du site web | ✅ | Six cartes en défilement horizontal avec aperçu de la carte suivante, accrochage léger, navigation clavier et toucher. Le navigateur mobile garde le site en horizontal ; la compilation Capacitor conserve les cartes verticales. Build web, build Capacitor (267 pages), 8 parcours navigateur ciblés et 850 tests unitaires réussis. |
-| GUI-01 | Guides d’aménagement par espèce | ✅ | Onglet Guides, 12 parcours en six langues, sélection individuelle des animaux et recherche d’espèces ; paramètres sourcés, matériel, préparation et entretien, plans cotés avec accessoires choisis et deux schémas aquarium libres crédités. 121 citations vérifiées sur 15 sources ; 843 tests unitaires, 242 parcours navigateur et export mobile de 267 pages validés. Clair/sombre et six langues contrôlés sur ordinateur et à 320 px. |
-| GUI-02 | Croquis enregistrés et accès magasin | 🟡 | Croquis sauvegardable sur l’appareil par espèce et catégorie, export JSON, dimensions préremplies uniquement depuis une mesure sourcée; le guide ouvre le magasin avec la catégorie filtrée. Le catalogue partenaire du seed est actuellement vide : aucun produit ni marchand n’est disponible pour commander. Les boutiques doivent être renseignées avant d’annoncer la commande en ligne. |
+| GUI-01 | Guides d’aménagement par espèce | ✅ | Guides ouverts depuis les fiches et la rubrique Espèces (plus d'onglet dédié). 27 espèces partagent tailles, réglages et liste avec l'atelier d'habitat ; cinq zones de vie pour le chien et le chat ; coches communes aux deux écrans. |
+| GUI-02 | Croquis enregistrés et accès magasin | 🟡 | Croquis gardé sur l'appareil. Le bouton du magasin est masqué tant que le catalogue partenaire est vide. |
 | EQP-01 | Matériel adapté à l'animal | ✅ | Matériel de terrarium réservé aux reptiles ; panier/coussin, gamelles et jouets pour les chiens, litière et griffoir pour les chats (races incluses). Pour les autres espèces, contenant et aménagements repris de leur habitat documenté. Sources et limites : [EQUIPMENT.md](EQUIPMENT.md). |
 | IMG-01 | Photos des espèces et du choix d'animal | ✅ | 51 espèces/races illustrées par des photos locales créditées (40 supplémentaires le 2026-10-03), identifiées exactement, dans le catalogue, la recherche d'ajout et la fiche espèce ; complétées par les médias externes dont la licence et le crédit sont valides. Pas de photo d'une autre race ; silhouette si aucune photo vérifiée n'est disponible. |
 | FIC-01 | Accès à la fiche espèce depuis un animal | ✅ | Bouton vert « Fiche de l'espèce » à côté du carnet, sur ordinateur et mobile ; chemin compatible avec l'export Capacitor. |
 | ROU-01 | Types de routines supplémentaires | ✅ | 13 types : ajout du changement d'eau, nettoyage de l'habitat, litière, promenade, exercice, brossage, hygiène, entraînement et contrôle du matériel. Validation API, contraintes SQL, agenda et libellés dans les six langues ; les fréquences restent choisies par le propriétaire. |
 | THE-01 | Choix clair / sombre | ✅ | Contrôle dans les en-têtes du site et de l'app, et choix système/clair/sombre dans les paramètres. Préférence persistante web et Capacitor, synchronisée entre onglets, appliquée au chargement ; accessibilité vérifiée dans les deux thèmes. |
-| COM-01 | Communauté (volet social) | 👤 | **Code livré, fermée par défaut** (`COMMUNITY_ENABLED=false`, routes en 404) : profils, publications, commentaires, réactions, signalements, modération DSA (seuil de masquage réservé aux membres établis, signalants informés, recours atomique), médias WebP sans EXIF sur stockage S3 / R2, RGPD, correctifs issus de la revue de sécurité ; interface du fil, de la modération et des recours ; règles de communauté dans l'app. Une fermeture mémorisée est recontrôlée après une minute pour rendre l'ouverture visible sans attendre 12 h. **À faire avant ouverture** : §0.3, bloc E ; accès Render et configuration du stockage non disponibles dans l'environnement Codex au 2026-10-03. |
+| COM-01 | Communauté (volet social) | 👤 | **Code livré, fermée par défaut** (`COMMUNITY_ENABLED=false`, routes en 404) : profils, publications, commentaires, réactions, signalements, modération DSA (seuil de masquage réservé aux membres établis, signalants informés, recours atomique), médias WebP sans EXIF sur stockage S3 / R2, RGPD, correctifs issus de la revue de sécurité ; interface du fil, de la modération et des recours ; règles de communauté dans l'app. Une fermeture mémorisée est recontrôlée après une minute pour rendre l'ouverture visible sans attendre 12 h. **À faire avant ouverture** : §0.3, bloc E ; accès Render et configuration du stockage non disponibles dans l'environnement Codex au 2026-10-03. Ajouts du 2026-12-22 : activité et notifications, membres à suivre ou signaler, partage d'une publication, déplacement des images masquées dans un second bucket privé (`MEDIA_PRIVATE_BUCKET`). |
 | CNT-01 | Contenu des espèces | 🟡 | Voir W5-02 et W5-03. |
+| **Version du 2026-12-22** | | | |
+| QUO-01 | Soins du jour | ✅ | Routines, traitements, vaccins et rendez-vous sur un seul agenda ; fait, reporté, annulé, y compris depuis la notification. |
+| QUO-02 | Relevés d'habitat et dépenses | ✅ | Température, hygrométrie, eau, avec repères sourcés de l'espèce quand ils existent ; dépenses par animal et par mois. |
+| QUO-03 | Vie de la fiche | ✅ | Archivage (décès, départ), filiation, correction d'espèce, identification, photos, export et reprise d'un carnet pour céder un animal. |
+| QUO-04 | Lien de garde | 🟡 | Lien temporaire pour la personne qui garde les animaux, sans compte. Reste : essai sur appareil (partage, appel, App Link avec fragment, notification) et nouvelle version des applications, le manifeste Android ayant changé. |
+| QUO-05 | Avis de recherche | ✅ | Page publique et affiche d'un animal perdu, message relayé, expiration à 90 jours. |
+| QUO-06 | Fin de Premium | ✅ | Tout reste lisible, exportable et supprimable ; expliqué sur chaque écran concerné. |
+| HAB-01 | Atelier d'habitat 3D | 🟡 | Aquarium et terrarium à l'échelle, conseils et liste selon l'animal et la taille, 27 espèces sourcées ([HABITAT-3D.md](HABITAT-3D.md)). Fluidité sur un téléphone modeste à mesurer. |
+| DGR-01 | « Est-ce dangereux pour lui ? » | 🟡 | Aliments, plantes, médicaments, maison ; numéro d'urgence du pays ; lisible hors ligne. Niveaux et numéros à faire valider par un vétérinaire : 👤. |
+| JEU-01 | Jeux | ✅ | Quiz, « Qu'est-ce qui cloche ? », « Dangereux ou pas ? », « Qui suis-je ? » ([JEU-ANIMAUX.md](JEU-ANIMAUX.md)). `QUIZ_ALIAS_SECRET` à poser avant l'ouverture : 👤. |
+| HL-01 | Lecture sans réseau | ✅ | Carnet, agenda et fiches déjà ouverts ; écritures refusées avec une explication. |
+| TRA-01 | Traductions | 🟡 | Six langues. Les textes en allemand, espagnol, italien et portugais n'ont pas été relus par des personnes dont c'est la langue : 👤. |
 
 ### 0.3 Actions du propriétaire
 
 Dans l'ordre. Les blocs A à C conditionnent la mise en ligne du web ; D conditionne les stores ; E l'ouverture de la communauté.
 
-**A. Débloquer la CI (bloquant)**
-1. **Quota ou facturation GitHub Actions** : la CI ne démarre plus (quota des 2 000 min/mois du dépôt privé). Soit régler la facturation ou relever le quota, soit passer le dépôt en **public** (minutes gratuites). Avant un passage en public : trancher la licence (D-13, `LICENSE` absent) et relire le dépôt (secrets, documents internes).
+**A. GitHub**
+1. Environnement **`production`** limité à la branche `main`, sans relecteur imposé ; y placer les secrets de déploiement et retirer ceux du même nom au niveau du dépôt. Le dépôt est public : aucun document interne ni secret ne doit y entrer.
 2. Activer la **protection de `main`** (PR obligatoire, checks requis : [DEPLOY.md § 3.5](DEPLOY.md#35-protection-de-main)) et le réglage « Allow GitHub Actions to create and approve pull requests » (release-please).
 
 **B. Mise en ligne (Neon, Render, Netlify)** — pas à pas dans [DEPLOY.md § 3](DEPLOY.md#3-mise-en-place-pas-à-pas)
-3. Secret GitHub **`NEON_DATABASE_URL_DIRECT`** : l'URL **directe, non poolée** (hôte sans `-pooler`), valeur seule sans `psql` ni guillemets. Sans lui, `migrate-production` s'arrête avec un avertissement et **aucune migration n'est appliquée**. Créer aussi l'environnement GitHub `production`.
-4. **Render** : Blueprint `render.yaml`, `DATABASE_URL` = URL Neon **poolée** + `pgbouncer=true`, déclencheur « After CI checks pass ». **Netlify** : projet relié au dépôt (site `https://captivia-app.netlify.app`), variable `NEXT_PUBLIC_API_URL` = URL de l'API Render pour les contextes Production et Deploy Previews. Puis lancer « Seed production » (Actions) et promouvoir le premier opérateur (§0.5).
+3. **Copie de la base Neon** avant la première fusion de cette version : la migration `20261222120000_species_reviews_and_search` supprime les fiches en double et les textes sans source. Secret **`NEON_DATABASE_URL_DIRECT`** (URL directe, hôte sans `-pooler`) dans l'environnement `production` : sans lui, `migrate-production` échoue et Render ne déploie pas.
+4. **Render** : Blueprint `render.yaml`, `DATABASE_URL` = URL Neon **poolée** + `pgbouncer=true`, déclencheur « After CI checks pass ». **Netlify** : projet relié au dépôt (domaine principal `https://captivia.net`), **publication verrouillée avant la fusion** puis relancée quand `/health` annonce le commit ([DEPLOY.md](DEPLOY.md) § 6.1), variable `NEXT_PUBLIC_API_URL` = URL de l'API Render pour les contextes Production et Deploy Previews. Sur Render, `CLIENT_IP_HEADER=cf-connecting-ip` après contrôle depuis deux réseaux (§ 5.1). Puis lancer « Seed production » (Actions) **juste après le déploiement** : il apporte les textes sourcés des fiches. Ensuite, promouvoir le premier opérateur (§0.5).
 5. **E-mail** (aujourd'hui aucun e-mail ne part) : choisir et configurer le prestataire (D-06, Brevo recommandé), variables `MAIL_*` sur Render, SPF / DKIM / DMARC sur le domaine d'envoi.
 6. **Web Push** : `npm run vapid:generate` (dossier `backend/`), puis `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` sur Render.
 7. **Observabilité et supervision (DEP-04)** : projets Sentry en région UE (`SENTRY_DSN` sur Render, `NEXT_PUBLIC_SENTRY_DSN` sur Netlify) et règles d'alerte ; monitor **UptimeRobot** sur `<API>/health` toutes les 5 minutes (alerte et maintien en éveil de Render Free) ; suivi des quotas Render, Neon et Netlify.
 8. **Sauvegardes** : générer la paire de clés `age`, secret `BACKUP_AGE_RECIPIENT`, conserver la clé privée hors du dépôt, puis faire un test de restauration ([RUNBOOK.md § 3.4](RUNBOOK.md#34-test-de-restauration-sur-une-branche-neon-jetable)).
-9. **Domaine (D-03)** : à choisir ; mettre à jour `CORS_ORIGIN`, `FRONTEND_URL`, `PUBLIC_WEB_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`.
+9. **Domaine** `captivia.net` : `CORS_ORIGIN`, `FRONTEND_URL`, `PUBLIC_WEB_URL`, `NEXT_PUBLIC_SITE_URL`. Un invité resté sur l'ancienne adresse n'y retrouve pas son animal ; retirer la redirection de `netlify.toml` si des invités s'y trouvent encore.
 
 **C. Légal et données**
-10. **Identité de l'éditeur (D-01)** : renseigner les 9 champs `[À COMPLÉTER]` de `frontend/src/lib/legal.ts` (raison sociale, forme et capital, SIREN, TVA, adresse, téléphone, directeur de publication, e-mail de contact, prestataire e-mail).
-11. **Relecture par un juriste** des pages légales (FR et EN ; les quatre autres langues affichent l'anglais) ; compléter la politique de confidentialité (achats intégrés RevenueCat / Apple / Google, push natif Firebase, communauté T13) et les CGU.
+10. **Identité de l'éditeur (D-01)** : variables `NEXT_PUBLIC_LEGAL_*` sur Netlify et `LEGAL_*` dans les variables GitHub (applications), liste dans [DEPLOY.md § 5](DEPLOY.md#5-matrice-des-variables-denvironnement) ; contrôle : `npm run legal:check` (`frontend/`).
+11. **Relecture par un juriste** des textes du 2026-12-22 (confidentialité, CGU, mentions) et des cas `doubt` de la législation, puis `NEXT_PUBLIC_LEGAL_REVIEWED=true`.
 12. **DPA des sous-traitants** ([registre § 7](legal/registre-traitements.md#7-accords-de-sous-traitance-dpa-à-signer)) : Neon, Render, Netlify, Brevo, Sentry, GitHub, RevenueCat (avant `IAP_ENABLED=true`), Cloudflare (avant la communauté) ; vérifier aussi la ligne Google (FCM) du registre.
 13. **Durée de conservation de `PaymentEvent`** (avec l'expert-comptable) ; confirmer les 36 mois d'inactivité, le préavis et la fréquence de revue ([registre § 8](legal/registre-traitements.md#8-points-à-décider-ou-compléter-par-le-propriétaire)).
-14. **Relecture humaine** (vétérinaire, juriste) des sections législation et santé des fiches avant mise en avant.
+14. **Relecture par un vétérinaire** : santé des fiches, page Dangers et numéros d'urgence, repères de poids et d'habitat. Environ 286 repères s'appuient sur VCA, dont les conditions d'utilisation restreignent la reprise : accord, autre source ou retrait. Nom de la race de pigeon 2000001252, blessant : à trancher.
 
 **D. Stores et mobile** (Jalon 2)
 15. **Comptes Apple Developer et Google Play en organisation** (D-12, D-U-N-S), contrats « Paid Apps » et fiscalité (W6-01).
 16. **RevenueCat et produits** ([PAYMENTS.md](PAYMENTS.md)) : abonnements mensuel et annuel dans App Store Connect et la Play Console, **prix à fixer par le propriétaire**, projet RevenueCat, entitlement `premium`, webhook ; variables Render `IAP_ENABLED`, `REVENUECAT_WEBHOOK_SECRET`, `REVENUECAT_ENTITLEMENT_ID`, `GOOGLE_PLAY_PACKAGE_NAME` ; variables GitHub `REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY` ; test Sandbox.
 17. **Firebase et APNs** ([MOBILE.md § 7.3](MOBILE.md#73-push-natif-fcm--apns-w6-07)) : projet Firebase, `google-services.json` (secret `GOOGLE_SERVICES_JSON_BASE64`), `GoogleService-Info.plist`, clé APNs `.p8`, capacités Xcode, `AppDelegate`, `FCM_SERVICE_ACCOUNT_JSON` sur Render ; poser `NATIVE_PUSH` seulement ensuite.
-18. **Projets natifs** : `npx cap add android` / `ios`, versionner, vérifier que `CORS_ORIGIN` sur Render contient `capacitor://localhost` et `https://localhost` ([MOBILE.md § 5](MOBILE.md#5-cors-backend)), `APPLE_TEAM_ID` et `ANDROID_SHA256_CERT_FINGERPRINTS` sur Netlify, Associated Domains et `intent-filter`.
+18. **Projets natifs** : Android est versionné ; iOS se génère sur un Mac (`npx cap add ios`, puis `npm run ios:prepare`, [MOBILE.md](MOBILE.md)). `APPLE_TEAM_ID` et `ANDROID_SHA256_CERT_FINGERPRINTS` sur Netlify, clé de signature Android et ses quatre secrets GitHub.
 19. **Logo définitif (D-15)** et graphique de présentation Play ; saisie des fiches et des déclarations dans les consoles ([store/README.md](store/README.md)) ; URL des fiches (`NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL`) ; compte de démo ; TestFlight et test fermé Play.
 
 **E. Ouverture de la communauté** (`COMMUNITY_ENABLED`, seulement une fois la modération prête)
-20. Publier les CGU complétées et la politique (T13) ; désigner le point de contact DSA (`COMMUNITY_CONTACT_EMAIL`) et le délai cible de traitement des signalements et des recours ; valider les 365 jours du journal de modération ; prévoir la procédure de signalement aux autorités ([RUNBOOK.md § 9](RUNBOOK.md#9-modération-de-la-communauté)) ; identifier les opérateurs (e-mail vérifié).
-21. Créer le bucket **Cloudflare R2** (juridiction UE), signer le DPA Cloudflare, renseigner `MEDIA_DRIVER=s3` et les variables `S3_*` / `MEDIA_*` ([DEPLOY.md](DEPLOY.md#communauté--stockage-des-médias-cloudflare-r2)), puis `COMMUNITY_ENABLED=true` (Render) et `NEXT_PUBLIC_COMMUNITY_ENABLED=true` + `NEXT_PUBLIC_MEDIA_BASE_URL` (Netlify).
+20. Publier les CGU complétées et la politique (T13) ; désigner le point de contact DSA (`COMMUNITY_CONTACT_EMAIL`) et le délai cible de traitement des signalements et des recours ; valider les 365 jours du journal de modération ; prévoir la procédure de signalement aux autorités ([RUNBOOK.md § 9](RUNBOOK.md#9-modération-de-la-communauté)) ; identifier **au moins deux** opérateurs (e-mail vérifié) : personne ne juge son propre contenu.
+21. Créer les deux buckets **Cloudflare R2** (juridiction UE), l'un public, l'autre privé pour les images masquées (`MEDIA_PRIVATE_BUCKET`), signer le DPA Cloudflare, renseigner `MEDIA_DRIVER=s3` et les variables `S3_*` / `MEDIA_*` ([DEPLOY.md](DEPLOY.md#communauté--stockage-des-médias-cloudflare-r2)), puis `COMMUNITY_ENABLED=true` (Render) et `NEXT_PUBLIC_COMMUNITY_ENABLED=true` + `NEXT_PUBLIC_MEDIA_BASE_URL` (Netlify).
 
-**Décisions encore ouvertes** : D-01, D-03, D-06, D-12, D-13, D-14, D-15 (§3).
+**Décisions encore ouvertes** : D-01, D-06, D-12, D-14, D-15 (§3).
 
 ### 0.4 Historique condensé
 
@@ -182,11 +196,11 @@ Dans l'ordre. Les blocs A à C conditionnent la mise en ligne du web ; D conditi
 - **Soirée du 2026-10-02, vague « niveau complet »** : refresh tokens, vérification d'e-mail, Web Push, modales Radix, découpe de la page animal, E2E fiables, socle Capacitor, agenda ICS, sauvegardes chiffrées, release-please. Enrichissement des fiches : ~70 agents rédacteurs, contre-vérification obligatoire par des agents Sonnet (nombreuses hallucinations corrigées ou retirées : statuts légaux inventés, espèces protégées présentées « sans restriction », maladies inexistantes, sources génériques) ; seuls les lots ayant un rapport `verify/<LOT>.json` sont importés, sources https obligatoires, législation marquée `needsReview`.
 - **Nuit du 2-3 octobre, vague « produit et design »** : revues Opus backend (12 constats) et frontend (15 constats) corrigées, produit (D-16), mode invité, refonte design, résilience des API externes, durcissement du schéma, purge RGPD, CSP stricte, rappels locaux et deep links, lots d'enrichissement H001-H011 (citations contrôlées mécaniquement).
 - **2026-10-03** : lint backend résorbé (1 908 → 0 erreur, bloquant, `test/` inclus), préparation des stores, achats intégrés RevenueCat (Stripe abandonné), communauté (backend, interface, modération DSA, correctifs de sécurité), pt-PT, suppression de `SiteChrome`, push natif FCM / APNs (W6-07) ; guide `AGENTS.md`, README réécrit, documents périmés archivés et code mort retiré (W1-07, WH-01, WH-04).
+- **2026-12-22** : deuxième audit et version complète (§ 0.2, « Version du 2026-12-22 ») : quotidien, atelier 3D, dangers, jeux, garde, avis de recherche, hors ligne, fiches et législation sourcées, comptes, notifications, abonnement, communauté, exploitation, textes légaux.
 
 ### 0.5 Points d'attention et changements de contrat
 
 **À traiter**
-- Listes API bornées à 100 éléments (W1-05) sans pagination côté interface.
 - Logo et icônes **provisoires** (`frontend/public/brand/`, D-15).
 - `SpeciesProfile.sourceUrl` pointe vers Wikidata (CC0) pour une part des fiches : vérifier l'origine des extraits (W2-06).
 - Sans SMTP, aucun e-mail (reset de mot de passe, vérification, rappels) ne part ; la vérification d'e-mail bloque alors l'accès aux fonctions réservées.
@@ -196,7 +210,7 @@ Dans l'ordre. Les blocs A à C conditionnent la mise en ligne du web ; D conditi
 - `/auth/register` exige `acceptTerms: true` et `ageConfirmed: true` ; mots de passe de 10 à 128 caractères ; `change-password` renvoie un nouvel `accessToken`.
 - En production, l'API **refuse de démarrer** sans `JWT_SECRET` (≥ 32 caractères, non-exemple), `CORS_ORIGIN` et `FRONTEND_URL` (https) ; avec `IAP_ENABLED=true` sans `REVENUECAT_WEBHOOK_SECRET` ; avec `COMMUNITY_ENABLED=true` sans stockage S3. Variables : [DEPLOY.md § 5](DEPLOY.md#5-matrice-des-variables-denvironnement).
 - Le lien public d'un animal est en opt-in (les liens existants restent actifs, sans données de santé).
-- Maintien en éveil de l'API Render : monitor **UptimeRobot** (le dépôt étant privé, pas de cron GitHub Actions).
+- Maintien en éveil de l'API Render : monitor **UptimeRobot**, en plus du passage horaire de `uptime.yml`.
 
 ---
 
@@ -280,21 +294,21 @@ Dans l'ordre. Les blocs A à C conditionnent la mise en ligne du web ; D conditi
 
 ## 3. Décisions du propriétaire
 
-| ID | Décision | Recommandation par défaut | Bloque | Statut au 2026-10-03 |
+| ID | Décision | Recommandation par défaut | Bloque | Statut au 2026-12-22 |
 |---|---|---|---|---|
-| D-01 | Structure juridique : raison sociale, SIREN, directeur de publication, TVA | — (à fournir) | W2-02 | Ouverte 👤 : les champs `[À COMPLÉTER]` de `legal.ts` attendent ces informations |
+| D-01 | Structure juridique : raison sociale, SIREN, directeur de publication, TVA | — (à fournir) | W2-02 | Ouverte 👤 : à saisir dans les variables `NEXT_PUBLIC_LEGAL_*` |
 | D-02 | Hébergement | **Netlify (front) + Render Free Frankfurt (API) + Neon Free Frankfurt (DB)**. Passer Render en Starter dès que le trafic le justifie (fin de la mise en veille) | §5 | Retenue : `render.yaml`, `netlify.toml`, jobs de migration (mise en service à vérifier côté propriétaire) |
-| D-03 | Nom de domaine | `captivia.<tld>` (front) + `api.captivia.<tld>` | DEP-02 | Ouverte 👤 : site prévu sur `https://captivia-app.netlify.app` |
+| D-03 | Nom de domaine | `captivia.<tld>` (front) + `api.captivia.<tld>` | DEP-02 | Tranchée : `captivia.net` |
 | D-04 | Monétisation au lancement web | **Lancer v1.0 sans premium payant** (page abonnement en « bientôt »), puis Stripe en v1.0.x. Évite CGV, rétractation et TVA au J0 | W3-04 | **Révisée** : pas de Stripe ; le premium passe par les achats intégrés des stores (voir D-05) ; le web n'a aucun achat |
 | D-05 | Prestataire de paiement | Stripe Billing (web) + RevenueCat (stores), ou Paddle / Lemon Squeezy comme *merchant of record* pour la TVA UE | W3-04, W6-08 | **Tranchée** : RevenueCat seul (achats intégrés Apple et Google), Stripe abandonné (W3-04 ✖) ; `docs/PAYMENTS.md` |
 | D-06 | Prestataire e-mail | Brevo (UE, offre gratuite de 300 mails/jour) avec SPF, DKIM et DMARC | W3-01 | Ouverte 👤 : aucun prestataire configuré, donc aucun e-mail envoyé |
 | D-07 | Âge minimum | 15 ans (consentement numérique en France) | W2-03 | Appliquée : 15 ans, case à l'inscription |
-| D-08 | Partage public des animaux (QR) | Garder, en **opt-in** avec champs choisis et lien révocable | W0-06 | Appliquée : opt-in, lien révocable |
+| D-08 | Partage public des animaux (QR) | Garder, en **opt-in** avec champs choisis et lien révocable | W0-06 | Appliquée : opt-in, lien révocable ; page permanente Premium, avis de recherche gratuit |
 | D-09 | Affiliation | Amazon.fr seul au lancement. Vérifier la migration PA-API 5 vers Creators API | W2-05, W3-05 | **Révisée** : Amazon retiré (W3-05) ; liens d'affiliation via `AffiliateStore` ; à rouvrir quand un compte Associates est validé |
 | D-10 | Textes Wikipédia | Garder avec attribution CC BY-SA visible (ou réécrire à terme) | W2-06 | Appliquée : attribution CC BY-SA affichée (réserve : W2-06) |
-| D-11 | Stratégie mobile | **PWA + Capacitor 7** (export statique embarqué, sans `server.url`). Expo est écarté (coût ×4) | Vague 6 | Appliquée (Capacitor 7, export statique embarqué) |
+| D-11 | Stratégie mobile | **PWA + Capacitor 7** (export statique embarqué, sans `server.url`). Expo est écarté (coût ×4) | Vague 6 | Appliquée (Capacitor 7, export statique embarqué) ; l'ancien `apps/mobile` (Expo) est supprimé |
 | D-12 | Comptes stores | Apple Developer (99 $/an) et Google Play (25 $) en **Organisation** (D-U-N-S) pour éviter la règle des 12 testeurs pendant 14 jours | W6-01 | Ouverte 👤 |
-| D-13 | Licence du code | Propriétaire (`UNLICENSED`) : ajouter un fichier `LICENSE` explicite | WH-06 | Ouverte : pas de `LICENSE` (WH-06) |
+| D-13 | Licence du code | Propriétaire (`UNLICENSED`) : ajouter un fichier `LICENSE` explicite | WH-06 | Tranchée : `LICENSE`, tous droits réservés |
 | D-14 | Staging | Oui : branche Neon `staging` + previews Netlify | DEP-05 | Ouverte : pas de staging (DEP-05) |
 | D-15 | Logo maître 1024×1024 et charte | À fournir (designer) | W4-06, W6-10 | Ouverte 👤 : logo et icônes provisoires |
 | D-16 | Carnet de santé complet pour l'animal unique (invité et compte gratuit) ; le Premium débloque plusieurs animaux | Validée le 2026-10-02 | Mode invité, offre | Appliquée (`docs/PRODUCT.md`) |
@@ -446,7 +460,7 @@ GitHub ─ push main ─► CI (tests + migrate) ─ checks verts ─► Render 
 ```
 
 **Limites de l'offre gratuite (à accepter) :**
-- Render Free met l'API en veille après 15 min sans trafic. Un monitor UptimeRobot gratuit (toutes les 5 min) la garde éveillée (≈ 744 h, sous le quota de 750 h/mois) ; pas de cron GitHub Actions (dépôt privé : quota de 2 000 min/mois). Instance de 512 Mo, pas de commande pre-deploy.
+- Render Free met l'API en veille après 15 min sans trafic. Un monitor UptimeRobot gratuit (toutes les 5 min) la garde éveillée (≈ 744 h, sous le quota de 750 h/mois). Instance de 512 Mo, pas de commande pre-deploy.
 - Neon Free : stockage et heures de calcul limités, le calcul se met en veille (réveil ≈ 1 s), historique PITR court.
 - Netlify Starter : quotas de builds et de bande passante mensuels.
 
@@ -527,7 +541,7 @@ Cases cochées = critère satisfait dans le code au 2026-10-03 (items ✅ du [§
 - [ ] Catalogue : 100 % des fiches avec alimentation, habitat et comportement sourcés (1 401 fiches complètes sur 1 510 au dernier relevé ; relecture humaine législation et santé à faire).
 
 **Qualité**
-- [ ] CI bloquante verte en conditions réelles : configurée (lint, `tsc`, tests, e2e, axe, Docker) mais la CI ne démarre plus (quota) ; contrôles passés localement seulement ; 3 runs consécutifs non constatés.
+- [ ] CI bloquante verte en conditions réelles : configurée (lint, `tsc`, tests, e2e, axe, Docker) ; 3 runs consécutifs non constatés.
 - [ ] Couverture backend ≥ 75 % lignes, ≥ 60 % branches ; scheduler, auth et paiement ≥ 90 % : non mesurée.
 - [ ] Lighthouse mobile ≥ 90 sur home, fiche espèce et connexion : non mesuré.
 - [ ] i18n : 6 locales complètes, aucun texte en dur, test de parité : fait pour l'application, mais documents légaux en FR et EN seulement.
@@ -539,7 +553,7 @@ Cases cochées = critère satisfait dans le code au 2026-10-03 (items ✅ du [§
 - [ ] Staging opérationnel, test de charge passé.
 
 **Légal**
-- [ ] Mentions légales, confidentialité, CGU, sources et licences, footer global : pages livrées, `[À COMPLÉTER]` et relecture juridique à faire (CGV sans objet : pas de vente sur le web).
+- [ ] Mentions légales, confidentialité, CGU, sources et licences, footer global : pages livrées ; identité (`NEXT_PUBLIC_LEGAL_*`) et relecture juridique à faire (CGV sans objet : pas de vente sur le web).
 - [x] Suppression et export de compte gratuits, consentement et âge à l'inscription, vérification d'e-mail.
 - [x] `rel="sponsored"` sur les liens d'affiliation (la mention Amazon est sans objet), attributions CC BY-SA / ODbL / GBIF affichées.
 - [ ] Registre des traitements fait ; DPA signés et durées de conservation entièrement appliquées par un job (comptes inactifs et `PaymentEvent` restent manuels ou à décider) : à faire.

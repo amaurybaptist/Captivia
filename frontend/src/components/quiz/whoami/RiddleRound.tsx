@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
+import { copyText } from '@/lib/clipboard';
 import { speciesPath } from '@/lib/platform';
 import type { QuizLocale } from '@/lib/quiz/types';
 import { giveUp, guess, resultOf, revealNext, totalOf, type Round } from '@/lib/quiz/who-am-i/engine';
@@ -140,7 +141,7 @@ function RiddleEnd({ riddle, copy, round, number, children }: Pick<RiddleRoundPr
       }
     }
     try {
-      await navigator.clipboard.writeText(`${text}\n${url}`);
+      await copyText(`${text}\n${url}`);
       setShared(t('copied'));
     } catch {
       setShared(t('copyFailed'));

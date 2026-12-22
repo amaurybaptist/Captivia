@@ -2,6 +2,7 @@
  * Partage d'une page du site : feuille de partage du téléphone (app native, puis navigateur), sinon
  * copie de l'adresse. L'adresse est celle du site public, jamais celle de la WebView.
  */
+import { copyText } from './clipboard';
 import { isShareCancelled } from './save-file';
 import { isNative } from './platform';
 import { webPageUrl } from './site-url';
@@ -26,7 +27,7 @@ export async function shareWebPage({ locale, path, title }: { locale: string; pa
     if (isShareCancelled(err) || (err instanceof DOMException && err.name === 'AbortError')) return 'cancelled';
   }
   try {
-    await navigator.clipboard.writeText(url);
+    await copyText(url);
     return 'copied';
   } catch {
     return 'failed';

@@ -17,7 +17,8 @@ export async function copyText(text: string): Promise<void> {
   field.setAttribute('aria-hidden', 'true');
   field.style.cssText = 'position:fixed;top:0;left:-9999px;font-size:16px';
   const focused = document.activeElement;
-  document.body.appendChild(field);
+  // Dans une modale, le focus est piégé : le champ est ajouté à côté de l'élément actif.
+  (focused?.parentElement ?? document.body).appendChild(field);
   field.select();
   field.setSelectionRange(0, text.length);
   const copied = typeof document.execCommand === 'function' && document.execCommand('copy');

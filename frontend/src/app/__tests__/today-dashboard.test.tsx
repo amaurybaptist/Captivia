@@ -232,7 +232,7 @@ describe('arrivée depuis une fiche d’espèce', () => {
     const name = await screen.findByRole('textbox', { name: /^Nom/ });
     fireEvent.change(name, { target: { value: 'Kaa' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
-    expect(await screen.findByRole('link', { name: 'Découvrir Premium' })).toHaveAttribute('href', '/parametres/abonnement');
+    expect(await screen.findByRole('link', { name: 'Voir Premium' })).toHaveAttribute('href', '/parametres/abonnement');
     expect(name).toHaveValue('Kaa');
   });
 });

@@ -8,7 +8,7 @@ export interface LockedSlotProps {
   title: ReactNode;
   /** Ce que débloque l'offre, concrètement (« Suivez jusqu'à 20 animaux, chacun avec son carnet. »). */
   value: ReactNode;
-  /** Une action (« Découvrir Premium » ou « Créer un compte » pour un invité). */
+  /** Une action (« Voir Premium » ou « Créer un compte » pour un invité). */
   action: ReactNode;
   /** Mention de l'offre (`<PremiumBadge>`). */
   badge?: ReactNode;
