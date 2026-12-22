@@ -7,8 +7,8 @@ import type { SpeciesHealthSheet, SpeciesSheet } from '@/lib/today';
 
 /** Fenêtre de la frise : aujourd'hui et les 7 jours suivants. */
 export const TIMELINE_DAYS = 8;
-/** Au-delà, le détail (pesées, vaccins, traitements) n'est chargé que pour les premiers animaux. */
-const DETAIL_LIMIT = 6;
+/** Le détail (pesées, vaccins, traitements) se charge par groupes : tous les animaux, sans rafale de requêtes. */
+const DETAIL_BATCH = 6;
 
 export interface AnimalDetail {
   /** `null` : non chargé (échec, section refusée) — aucune alerte n'en est tirée. */
@@ -19,7 +19,11 @@ export interface AnimalDetail {
 
 export interface TodayData {
   status: 'loading' | 'ready' | 'error';
+  /** Relecture ratée : ce qui est affiché reste, l'échec se dit à côté. */
+  refreshFailed: boolean;
+  /** Animaux du quotidien, sans ceux qui sont archivés. */
   animals: Animal[];
+  archived: Animal[];
   details: Record<string, AnimalDetail>;
   species: Record<number, SpeciesSheet | null>;
   speciesHealth: Record<number, SpeciesHealthSheet | null>;
@@ -37,10 +41,13 @@ const settledArray = <T,>(result: PromiseSettledResult<unknown>): T[] | null =>
  * existante), et pour chaque animal ses pesées, vaccins et traitements, plus la fiche de son
  * espèce (nom, binôme, conseil). Une section en échec reste `null` sans bloquer le reste ; un 401
  * est laissé à lib/api (refresh puis `auth:logout` si la session est révoquée), jamais de logout ici.
+ * `day` (AAAA-MM-JJ, jour local) : quand il change, tout est relu.
  */
-export function useTodayData(token: string | null, locale: string): TodayData {
+export function useTodayData(token: string | null, locale: string, day: string): TodayData {
   const [status, setStatus] = useState<TodayData['status']>('loading');
+  const [refreshFailed, setRefreshFailed] = useState(false);
   const [animals, setAnimals] = useState<Animal[]>([]);
+  const [archived, setArchived] = useState<Animal[]>([]);
   const [details, setDetails] = useState<Record<string, AnimalDetail>>({});
   const [species, setSpecies] = useState<Record<number, SpeciesSheet | null>>({});
   const [speciesHealth, setSpeciesHealth] = useState<Record<number, SpeciesHealthSheet | null>>({});
@@ -57,52 +64,52 @@ export function useTodayData(token: string | null, locale: string): TodayData {
     (async () => {
       let list: Animal[];
       try {
-        const data = await api.getMyAnimals(token);
+        const data = await api.getAllAnimals(token);
         if (stale()) return;
-        list = Array.isArray(data) ? (data as Animal[]) : [];
+        const all = Array.isArray(data) ? data : [];
+        list = all.filter((animal) => !animal.archivedAt);
         setAnimals(list);
+        setArchived(all.filter((animal) => animal.archivedAt));
         setStatus('ready');
+        setRefreshFailed(false);
       } catch (err) {
         if (stale()) return;
         if (!(err instanceof ApiError && err.status === 401)) console.error('Error fetching animals:', err);
-        setStatus('error');
+        setStatus((held) => (held === 'ready' ? held : 'error'));
+        setRefreshFailed(true);
         return;
       }
 
-      const shown = list.slice(0, DETAIL_LIMIT);
-      const speciesIds = [...new Set(shown.map((a) => a.speciesId))];
-      await Promise.all([
-        ...shown.map(async (animal) => {
-          const [m, v, d] = await Promise.allSettled([
-            api.getMeasurements(animal.id, token),
-            api.getVaccinations(animal.id, token),
-            api.getMedications(animal.id, token),
-          ]);
-          if (stale()) return;
-          setDetails((prev) => ({
-            ...prev,
-            [animal.id]: {
-              measurements: settledArray<AnimalMeasurement>(m),
-              vaccinations: settledArray<Vaccination>(v),
-              medications: settledArray<Medication>(d),
-            },
-          }));
-        }),
-        ...speciesIds.map(async (id) => {
-          const [sheet, health] = await Promise.allSettled([
-            api.getSpecies(String(id)),
-            api.getSpeciesHealth(String(id), undefined, locale),
-          ]);
+      // Fiches d'espèces : facultatives, une source lente ne retient ni les vaccins ni les pesées.
+      for (const id of new Set(list.map((a) => a.speciesId))) {
+        void Promise.allSettled([api.getSpecies(String(id)), api.getSpeciesHealth(String(id), undefined, locale)]).then(([sheet, health]) => {
           if (stale()) return;
           setSpecies((prev) => ({ ...prev, [id]: sheet.status === 'fulfilled' ? (sheet.value as SpeciesSheet) : null }));
-          setSpeciesHealth((prev) => ({
-            ...prev,
-            [id]: health.status === 'fulfilled' ? (health.value as SpeciesHealthSheet) : null,
-          }));
-        }),
-      ]);
+          setSpeciesHealth((prev) => ({ ...prev, [id]: health.status === 'fulfilled' ? (health.value as SpeciesHealthSheet) : null }));
+        });
+      }
+      for (let start = 0; start < list.length && !stale(); start += DETAIL_BATCH) {
+        await Promise.all(
+          list.slice(start, start + DETAIL_BATCH).map(async (animal) => {
+            const [m, v, d] = await Promise.allSettled([
+              api.getMeasurements(animal.id, token),
+              api.getVaccinations(animal.id, token),
+              api.getMedications(animal.id, token),
+            ]);
+            if (stale()) return;
+            setDetails((prev) => ({
+              ...prev,
+              [animal.id]: {
+                measurements: settledArray<AnimalMeasurement>(m),
+                vaccinations: settledArray<Vaccination>(v),
+                medications: settledArray<Medication>(d),
+              },
+            }));
+          }),
+        );
+      }
     })();
-  }, [token, locale, attempt]);
+  }, [token, locale, attempt, day]);
 
   useEffect(() => {
     if (!token) return;
@@ -124,7 +131,7 @@ export function useTodayData(token: string | null, locale: string): TodayData {
     return () => {
       cancelled = true;
     };
-  }, [token, agendaAttempt]);
+  }, [token, agendaAttempt, day]);
 
   const reload = useCallback(() => {
     setAttempt((n) => n + 1);
@@ -132,5 +139,5 @@ export function useTodayData(token: string | null, locale: string): TodayData {
   }, []);
   const reloadAgenda = useCallback(() => setAgendaAttempt((n) => n + 1), []);
 
-  return { status, animals, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
+  return { status, refreshFailed, animals, archived, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
 }

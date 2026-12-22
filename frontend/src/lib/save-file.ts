@@ -23,6 +23,7 @@ const SHARE_DIR = 'partage';
 
 /** true si l'utilisateur a simplement fermé la feuille de partage (pas une erreur). */
 export function isShareCancelled(err: unknown): boolean {
+  if (err instanceof Error && err.name === 'AbortError') return true;
   const message = err instanceof Error ? err.message : String(err ?? '');
   return /cancel/i.test(message);
 }

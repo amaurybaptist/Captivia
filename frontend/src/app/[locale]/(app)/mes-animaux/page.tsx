@@ -10,6 +10,8 @@ import { whenPhotoRecovered } from '@/lib/pending-photo';
 import { animalDetailPath } from '@/lib/platform';
 import { useDocumentTitle } from '@/lib/use-document-title';
 import { displayDay } from '@/lib/agenda';
+import { formatDay, localDayKey } from '@/lib/dates';
+import { useToday } from './_components/useToday';
 import {
   ageOf,
   animalAlerts,
@@ -48,6 +50,7 @@ import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import AddAnimalFlow from './_components/AddAnimalFlow';
+import ArchivedAnimals from './_components/ArchivedAnimals';
 import { useTodayData } from './_components/useTodayData';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
 
@@ -83,13 +86,12 @@ function TodayPageContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, token, isLoading: authLoading } = useAuth();
-  const data = useTodayData(user ? token : null, locale);
+  const now = useToday();
+  const data = useTodayData(user ? token : null, locale, localDayKey(now));
   const [addOpen, setAddOpen] = useState(false);
   const [addBusy, setAddBusy] = useState(false);
   const [preselected, setPreselected] = useState<{ id: number; name: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  // Horloge figée au montage : statuts et échéances cohérents pendant la visite.
-  const [now] = useState(() => new Date());
 
   const guest = isGuestUser(user);
   const { animals } = data;
@@ -106,9 +108,9 @@ function TodayPageContent() {
     if (Number.isNaN(id)) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
     setPreselected({ id, name: speciesName });
-    if (animals.length > 0) setAddOpen(true);
+    if (animals.length + data.archived.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
-  }, [searchParams, user, authLoading, data.status, animals.length, pathname, router]);
+  }, [searchParams, user, authLoading, data.status, animals.length, data.archived.length, pathname, router]);
 
   // App native : photo d'un nouvel animal reprise après un redémarrage, le formulaire l'attend.
   useEffect(() => {
@@ -169,9 +171,11 @@ function TodayPageContent() {
   // Sans session : « Essayer sans compte » ou connexion (jamais de redirection forcée).
   if (!authLoading && !user) return <GuestEntry />;
 
+  /** Il ne reste que des carnets archivés, peut-être après un deuil : pas d'accueil de débutant. */
+  const onlyArchived = animals.length === 0 && data.archived.length > 0;
+
   const dateLabel = new Intl.DateTimeFormat(locale, { weekday: 'short', day: '2-digit', month: 'short' }).format(now);
   const timeFormat = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' });
 
   const statusLabels = {
     done: t('today.status.done'),
@@ -187,14 +191,18 @@ function TodayPageContent() {
       marginNote={dateLabel}
       marginLabel={t('today.dateLabel')}
       actions={
-        animals.length > 0 && canAddAnimal ? <Button onClick={() => setAddOpen(true)}>{t('animals.addAnimal')}</Button> : undefined
+        animals.length + data.archived.length > 0 && canAddAnimal ? (
+          <Button variant={onlyArchived ? 'secondary' : 'primary'} onClick={() => setAddOpen(true)}>
+            {t('animals.addAnimal')}
+          </Button>
+        ) : undefined
       }
     />
   );
 
   if (authLoading || data.status === 'loading') {
     return (
-      <div className="cv-container grid gap-6 py-6 sm:py-8">
+      <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
         <TodaySkeleton label={t('today.loading')} />
       </div>
     );
@@ -202,7 +210,7 @@ function TodayPageContent() {
 
   if (data.status === 'error') {
     return (
-      <div className="cv-container grid gap-6 py-6 sm:py-8">
+      <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
         {header}
         <Alert
           severity="urgent"
@@ -219,7 +227,7 @@ function TodayPageContent() {
 
   const alertText = (alert: AnimalAlert) => {
     const when = alert.days !== undefined ? formatRelativeDays(alert.days, locale) : '';
-    const date = alert.date ? dateFormat.format(new Date(alert.date)) : '';
+    const date = formatDay(alert.date, locale, { day: 'numeric', month: 'long' }) ?? '';
     const values = { name: alert.animalName, subject: alert.subject ?? '', when, date };
     const key = alert.kind === 'treatment' && !alert.date ? 'treatmentOpen' : alert.kind === 'weighingStale' ? 'weighingOld' : alert.kind;
     return { title: t(`today.alerts.${key}.title`, values), body: t(`today.alerts.${key}.body`, values) };
@@ -229,11 +237,25 @@ function TodayPageContent() {
   const hiddenAlerts = view.alerts.length - shownAlerts.length;
 
   return (
-    <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+    <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
+      {onlyArchived ? null : <GuestSaveBanner animalName={animals[0]?.name} />}
       {header}
 
-      {animals.length === 0 ? (
+      {data.refreshFailed ? (
+        <Alert
+          severity="warning"
+          title={t('animals.sectionErrors.refreshFailed')}
+          action={
+            <Button variant="secondary" size="sm" onClick={data.reload}>
+              {t('common.retry')}
+            </Button>
+          }
+        />
+      ) : null}
+
+      {onlyArchived ? (
+        <ArchivedAnimals animals={data.archived} />
+      ) : animals.length === 0 ? (
         <section aria-labelledby="onboarding-title" className="grid gap-8 md:grid-cols-12">
           <Card padding="lg" className="md:col-span-7">
             <div className="mb-6 grid gap-2">
@@ -299,7 +321,7 @@ function TodayPageContent() {
               <h2 id="alerts-title" className="sr-only">
                 {t('today.alertsTitle')}
               </h2>
-              <ul className="m-0 grid list-none gap-2 p-0">
+              <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0">
                 {shownAlerts.map((alert) => {
                   const text = alertText(alert);
                   const severity = alert.level === 'urgent' ? 'urgent' : alert.level === 'warning' ? 'warning' : 'info';
@@ -311,7 +333,7 @@ function TodayPageContent() {
                         title={text.title}
                         action={
                           alert.level !== 'info' ? (
-                            <Link href={animalDetailPath(alert.animalId)} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                            <Link href={animalDetailPath(alert.animalId)} className={buttonClasses({ variant: 'secondary', size: 'sm', wrap: true, className: 'sm:max-w-xs' })}>
                               {t('today.openSheet', { name: alert.animalName })}
                             </Link>
                           ) : undefined
@@ -429,7 +451,7 @@ function TodayPageContent() {
                     key={animal.id}
                     name={animal.name}
                     latin={latin}
-                    kind={silhouetteKindOf(species?.class ?? species?.profile?.category)}
+                    kind={silhouetteKindOf(species?.class || species?.profile?.category)}
                     photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}

@@ -2,7 +2,8 @@
  * Carnet de santé imprimable : types de l'export backend (`GET /users/me/animals/:id/carnet/export`)
  * et petites fonctions pures utilisées par la page `mes-animaux/[id]/carnet`.
  */
-import type { Animal, AnimalMeasurement, Medication, VetAppointment, Vaccination } from './api';
+import type { Animal, AnimalMeasurement, BreedingRecord, Medication, VetAppointment, Vaccination } from './api';
+import { dayKey, localDayKey } from './dates';
 
 export interface CarnetHealthRecord {
   id: string;
@@ -12,18 +13,16 @@ export interface CarnetHealthRecord {
   notes?: string | null;
 }
 
-/** Animal tel que renvoyé dans l'export (`puce` : champ facultatif, absent du schéma actuel). */
-export type CarnetAnimal = Animal & { microchip?: string | null };
-
 export interface CarnetExport {
   exportedAt?: string;
-  animal: CarnetAnimal;
+  animal: Animal;
   sections: {
     healthRecords?: CarnetHealthRecord[];
     measurements?: AnimalMeasurement[];
     vaccinations?: Vaccination[];
     medications?: Medication[];
     vetAppointments?: VetAppointment[];
+    breedingRecords?: BreedingRecord[];
   };
 }
 
@@ -37,14 +36,45 @@ function time(value: string | null | undefined): number {
   return Number.isNaN(ms) ? 0 : ms;
 }
 
-/** Traitements en cours : actifs et sans date de fin dépassée. */
+/**
+ * Traitements en cours ou à venir : actifs et dont la date de fin n'est pas passée. Le jour de fin
+ * fait partie du traitement : « jusqu'au 12 » se donne encore le 12.
+ */
 export function currentMedications(medications: Medication[], now: Date = new Date()): Medication[] {
+  const today = localDayKey(now);
   return medications.filter((m) => {
     if (!m.active) return false;
-    if (!m.endDate) return true;
-    const end = time(m.endDate);
-    return end === 0 || end >= now.getTime();
+    const end = dayKey(m.endDate);
+    return !end || end >= today;
   });
+}
+
+/** « Rage », « rage » et « Ráge  » désignent le même vaccin. */
+function vaccineKey(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Une ligne par vaccin : l'injection la plus récente. C'est la seule dont l'échéance compte, une
+ * injection refaite remplace la précédente dans les alertes, le résumé, la frise et la liste.
+ */
+export function currentBoosters(vaccinations: Vaccination[]): Vaccination[] {
+  const latest = new Map<string, Vaccination>();
+  for (const v of vaccinations) {
+    const day = dayKey(v.date);
+    if (!day) continue;
+    const key = vaccineKey(v.name);
+    const previous = latest.get(key);
+    const previousDay = previous ? (dayKey(previous.date) ?? '') : '';
+    // Deux lignes le même jour (une saisie sans rappel, une avec) : celle qui porte un rappel.
+    if (!previous || day > previousDay || (day === previousDay && !previous.nextDueDate && !!v.nextDueDate)) latest.set(key, v);
+  }
+  return [...latest.values()];
 }
 
 /** Vétérinaires distincts (insensible à la casse) cités dans les vaccins et les rendez-vous. */

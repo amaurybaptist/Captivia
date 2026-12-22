@@ -3,10 +3,19 @@ import {
   NotFoundException,
   ForbiddenException,
   BadRequestException,
+  ConflictException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
-import { CreateAnimalDto, UpdateAnimalDto } from './dto/animal.dto';
+import {
+  ArchiveReason,
+  CreateAnimalDto,
+  UpdateAnimalDto,
+} from './dto/animal.dto';
+import { queueAccountWrites } from '../common/helpers/account-queue';
+import { rethrowGone } from '../common/helpers/record-gone';
+import { calendarDate } from '../common/dto/field-rules';
 import { ensureAnimalOwnership } from '../common/helpers/ownership.helper';
 import {
   effectivePremium,
@@ -16,15 +25,20 @@ import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
+import { assertLineage, type LineageState } from './lineage';
 
 /**
  * D-16 : le carnet de santé est complet pour tous ; la seule limite de l'offre gratuite est le
  * nombre d'animaux. Invité et compte gratuit : 1 animal ; Premium (compte + abonnement) : plusieurs.
+ * Un animal archivé (décédé, confié) ne compte pas : son carnet reste lisible sans prendre la place.
  */
 export const FREE_ANIMAL_LIMIT = 1;
 
 /** Code de la 403 « limite d'animaux atteinte » (le client propose compte et/ou Premium). */
 export const ANIMAL_LIMIT_CODE = 'ANIMAL_LIMIT';
+
+/** Code de la 409 « animal archivé » : son carnet se lit et s'exporte, on n'y ajoute plus rien. */
+export const ANIMAL_ARCHIVED_CODE = 'ANIMAL_ARCHIVED';
 
 /** Locales supportées pour construire l'URL publique (liste blanche, défaut : fr). */
 export const PUBLIC_LINK_LOCALES = [
@@ -67,15 +81,6 @@ function generatePublicSlug(): string {
   return randomBytes(18).toString('base64url');
 }
 
-/** Sous-ensemble de PrismaService/transaction exposant animal.findUnique (parenté). */
-type AnimalDelegate = {
-  animal: {
-    findUnique: (args: {
-      where: { id: string };
-    }) => Promise<{ userId: string; sex: string | null } | null>;
-  };
-};
-
 const PARENT_SELECT = {
   id: true,
   name: true,
@@ -101,6 +106,19 @@ const withLightParents = <
   ...(animal.father ? { father: withFirstPhoto(animal.father) } : {}),
   ...(animal.mother ? { mother: withFirstPhoto(animal.mother) } : {}),
 });
+/** Champs qui décident de la cohérence d'une famille. */
+const LINEAGE_SELECT = {
+  speciesId: true,
+  birthDate: true,
+  sex: true,
+  fatherId: true,
+  motherId: true,
+} as const;
+type LineageFields = Pick<
+  LineageState,
+  'speciesId' | 'birthDate' | 'sex' | 'fatherId' | 'motherId'
+>;
+const LINEAGE_FIELDS = Object.keys(LINEAGE_SELECT) as (keyof LineageFields)[];
 
 /** Code de la 400 « référence inconnue » (espèce ou parent supprimé entre-temps). */
 export const ANIMAL_REFERENCE_CODE = 'SPECIES_NOT_FOUND';
@@ -124,6 +142,8 @@ function rethrowForeignKeyError(error: unknown): never {
   throw error;
 }
 
+const gone = rethrowGone('Animal not found');
+
 @Injectable()
 export class AnimalsService {
   constructor(
@@ -138,69 +158,24 @@ export class AnimalsService {
     await this.speciesCatalog.ensureSpecies(createAnimalDto.speciesId);
     return this.prisma
       .$transaction(async (tx) => {
-        // Verrou de ligne sur l'utilisateur : sérialise les créations concurrentes du même
-        // compte, pour que la limite « 1 animal gratuit » ne puisse pas être contournée
-        // par des requêtes parallèles (lecture du compteur + insertion non atomiques).
-        const locked = await tx.$queryRaw<{ id: string }[]>`
-        SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE
-      `;
-        if (!locked || locked.length === 0) {
-          throw new NotFoundException('User not found');
-        }
+        await queueAccountWrites(tx, userId);
+        await this.assertAnimalSlot(tx, userId);
 
-        const user = await tx.user.findUnique({
-          where: { id: userId },
-          include: { _count: { select: { animals: true } } },
-        });
-
-        if (!user) {
-          throw new NotFoundException('User not found');
-        }
-
-        // Plusieurs animaux = compte ET Premium : un invité reste à 1 animal quoi qu'il arrive.
-        if (
-          user._count.animals >= FREE_ANIMAL_LIMIT &&
-          (user.isGuest ||
-            (!isEffectivelyPremium(user) &&
-              // Abonnement store (W6-08) : requête unique dans la transaction verrouillée.
-              !(await this.entitlement.isPremium(userId, tx))))
-        ) {
-          throw new ForbiddenException({
-            statusCode: 403,
-            code: ANIMAL_LIMIT_CODE,
-            message: user.isGuest
-              ? 'Free users can only have 1 animal. Create an account, then subscribe to Premium for more animals.'
-              : 'Free users can only have 1 animal. Upgrade to premium for unlimited animals.',
-          });
-        }
-
-        // Module F — validation parenté (existence, même propriétaire, sexe)
-        if (
-          createAnimalDto.fatherId !== undefined &&
-          createAnimalDto.fatherId !== null
-        ) {
-          await this.validateParent(
-            tx,
-            createAnimalDto.fatherId,
-            userId,
-            null,
-            'male',
-            'father',
-          );
-        }
-        if (
-          createAnimalDto.motherId !== undefined &&
-          createAnimalDto.motherId !== null
-        ) {
-          await this.validateParent(
-            tx,
-            createAnimalDto.motherId,
-            userId,
-            null,
-            'female',
-            'mother',
-          );
-        }
+        // Module F — parenté vérifiée avant écriture
+        await assertLineage(
+          tx,
+          {
+            ownerId: userId,
+            speciesId: createAnimalDto.speciesId,
+            birthDate: createAnimalDto.birthDate
+              ? calendarDate(createAnimalDto.birthDate)
+              : null,
+            sex: createAnimalDto.sex ?? null,
+            fatherId: createAnimalDto.fatherId ?? null,
+            motherId: createAnimalDto.motherId ?? null,
+          },
+          null,
+        );
 
         return tx.animal.create({
           data: {
@@ -208,11 +183,18 @@ export class AnimalsService {
             speciesId: createAnimalDto.speciesId,
             name: createAnimalDto.name,
             birthDate: createAnimalDto.birthDate
-              ? new Date(createAnimalDto.birthDate)
+              ? calendarDate(createAnimalDto.birthDate)
               : null,
             sex: createAnimalDto.sex || null,
             photos: createAnimalDto.photos || [],
             notes: createAnimalDto.notes || null,
+            identificationNumber: createAnimalDto.identificationNumber ?? null,
+            identificationType: createAnimalDto.identificationNumber
+              ? (createAnimalDto.identificationType ?? null)
+              : null,
+            sterilized: createAnimalDto.sterilized ?? null,
+            distinctiveMarks: createAnimalDto.distinctiveMarks ?? null,
+            allergies: createAnimalDto.allergies ?? null,
             fatherId: createAnimalDto.fatherId ?? null,
             motherId: createAnimalDto.motherId ?? null,
             groupName: createAnimalDto.groupName ?? null,
@@ -227,6 +209,151 @@ export class AnimalsService {
       .catch(rethrowForeignKeyError);
   }
 
+  /**
+   * Vérifie, sous verrou de la ligne du compte, qu'il reste une place d'animal (création et
+   * réactivation). Le verrou sérialise les demandes concurrentes : sans lui, deux requêtes
+   * parallèles liraient le même compteur et dépasseraient la limite gratuite.
+   */
+  private async assertAnimalSlot(
+    tx: Prisma.TransactionClient,
+    userId: string,
+  ): Promise<void> {
+    const locked = await tx.$queryRaw<{ id: string }[]>`
+        SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE
+      `;
+    if (!locked || locked.length === 0) {
+      throw new NotFoundException('User not found');
+    }
+    const user = await tx.user.findUnique({
+      where: { id: userId },
+      include: {
+        _count: { select: { animals: { where: { archivedAt: null } } } },
+      },
+    });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    // Plusieurs animaux = compte ET Premium : un invité reste à 1 animal quoi qu'il arrive.
+    if (
+      user._count.animals >= FREE_ANIMAL_LIMIT &&
+      (user.isGuest ||
+        (!isEffectivelyPremium(user) &&
+          // Abonnement store (W6-08) : requête unique dans la transaction verrouillée.
+          !(await this.entitlement.isPremium(userId, tx))))
+    ) {
+      throw new ForbiddenException({
+        statusCode: 403,
+        code: ANIMAL_LIMIT_CODE,
+        message: user.isGuest
+          ? 'Free users can only have 1 animal. Create an account, then subscribe to Premium for more animals.'
+          : 'Free users can only have 1 animal. Upgrade to premium for unlimited animals.',
+      });
+    }
+  }
+
+  /** Existence et appartenance, sans charger l'animal (ses photos peuvent peser plusieurs Mo). */
+  async assertOwned(
+    id: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ): Promise<{ archivedAt: Date | null }> {
+    const animal = await client.animal.findUnique({
+      where: { id },
+      select: { userId: true, archivedAt: true },
+    });
+    if (!animal) {
+      throw new NotFoundException('Animal not found');
+    }
+    if (animal.userId !== userId) {
+      throw new ForbiddenException('Access denied');
+    }
+    return { archivedAt: animal.archivedAt ?? null };
+  }
+
+  /** Comme `assertOwned`, et refuse d'écrire dans le carnet d'un animal archivé (409). */
+  async assertWritable(
+    id: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ): Promise<void> {
+    const { archivedAt } = await this.assertOwned(id, userId, client);
+    if (archivedAt) {
+      throw new ConflictException({
+        statusCode: 409,
+        code: ANIMAL_ARCHIVED_CODE,
+        message: 'This animal is archived: its record is read-only.',
+      });
+    }
+  }
+
+  /**
+   * Modification d'une fiche dont la règle porte sur plusieurs champs : relue et écrite dans la
+   * file du compte, sinon deux modifications partielles se valident chacune sur l'ancien état.
+   */
+  async editRecord<T>(
+    id: string,
+    userId: string,
+    work: (tx: Prisma.TransactionClient) => Promise<T>,
+  ): Promise<T> {
+    return this.prisma.$transaction(async (tx) => {
+      await queueAccountWrites(tx, userId);
+      await this.assertWritable(id, userId, tx);
+      return work(tx);
+    });
+  }
+
+  /**
+   * Archive l'animal : il sort du quotidien (agenda, rappels, limite gratuite) et son carnet reste
+   * lisible. Rejouable : un animal déjà archivé garde sa date, seul le motif change.
+   */
+  async archive(id: string, userId: string, reason: ArchiveReason) {
+    return this.prisma
+      .$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        const { archivedAt } = await this.assertOwned(id, userId, tx);
+        return tx.animal.update({
+          where: { id },
+          data: {
+            archiveReason: reason,
+            ...(archivedAt ? {} : { archivedAt: new Date() }),
+          },
+          select: { id: true, archivedAt: true, archiveReason: true },
+        });
+      })
+      .catch(gone);
+  }
+
+  /** Réactive l'animal, s'il reste une place (même règle et même verrou qu'à la création). */
+  async unarchive(id: string, userId: string) {
+    const { archivedAt } = await this.assertOwned(id, userId);
+    const select = {
+      id: true,
+      archivedAt: true,
+      archiveReason: true,
+    } as const;
+    if (!archivedAt) {
+      return this.prisma.animal.findUniqueOrThrow({ where: { id }, select });
+    }
+    return this.prisma
+      .$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        // Relu sous verrou : un double appui réactive une fois, le second appel répond comme le premier.
+        const current = await tx.animal.findUniqueOrThrow({
+          where: { id },
+          select,
+        });
+        if (!current.archivedAt) return current;
+        await this.assertAnimalSlot(tx, userId);
+        return tx.animal.update({
+          where: { id },
+          data: { archivedAt: null, archiveReason: null },
+          select,
+        });
+      })
+      .catch(gone);
+  }
+
   async findAll(userId: string, page?: PaginationQueryDto) {
     const animals = await this.prisma.animal.findMany({
       where: { userId },
@@ -237,6 +364,14 @@ export class AnimalsService {
         },
         father: { select: PARENT_SELECT },
         mother: { select: PARENT_SELECT },
+        // Sert à proposer en parents les races et espèces proches, pas seulement la même fiche.
+        speciesProfile: {
+          select: {
+            commonNameFr: true,
+            scientificName: true,
+            subcategory: true,
+          },
+        },
         _count: {
           select: {
             routines: true,
@@ -278,7 +413,7 @@ export class AnimalsService {
   }
 
   async update(id: string, userId: string, updateAnimalDto: UpdateAnimalDto) {
-    await ensureAnimalOwnership(this.prisma, id, userId);
+    await this.assertOwned(id, userId);
 
     const updateData: Partial<{
       speciesId: number;
@@ -290,6 +425,11 @@ export class AnimalsService {
       fatherId: string | null;
       motherId: string | null;
       groupName: string | null;
+      identificationNumber: string | null;
+      identificationType: string | null;
+      sterilized: boolean | null;
+      distinctiveMarks: string | null;
+      allergies: string | null;
     }> = {};
 
     if (updateAnimalDto.speciesId !== undefined) {
@@ -301,7 +441,7 @@ export class AnimalsService {
     }
     if (updateAnimalDto.birthDate !== undefined) {
       updateData.birthDate = updateAnimalDto.birthDate
-        ? new Date(updateAnimalDto.birthDate)
+        ? calendarDate(updateAnimalDto.birthDate)
         : null;
     }
     if (updateAnimalDto.sex !== undefined) {
@@ -314,47 +454,90 @@ export class AnimalsService {
       updateData.notes = updateAnimalDto.notes;
     }
 
-    // Module F — parenté : validation avant écriture (null = effacer le lien)
-    if (updateAnimalDto.fatherId !== undefined) {
-      if (updateAnimalDto.fatherId !== null) {
-        await this.validateParent(
-          this.prisma,
-          updateAnimalDto.fatherId,
-          userId,
-          id,
-          'male',
-          'father',
-        );
+    for (const field of [
+      'identificationNumber',
+      'identificationType',
+      'distinctiveMarks',
+      'allergies',
+    ] as const) {
+      if (updateAnimalDto[field] !== undefined) {
+        updateData[field] = updateAnimalDto[field];
       }
+    }
+    // Le type décrit le numéro : effacé avec lui, et jamais posé seul.
+    const typeAlone =
+      !!updateData.identificationType &&
+      updateData.identificationNumber === undefined &&
+      !(
+        await this.prisma.animal.findUnique({
+          where: { id },
+          select: { identificationNumber: true },
+        })
+      )?.identificationNumber;
+    if (updateData.identificationNumber === null || typeAlone) {
+      updateData.identificationType = null;
+    }
+    if (updateAnimalDto.sterilized !== undefined) {
+      updateData.sterilized = updateAnimalDto.sterilized;
+    }
+
+    // Module F — parenté (null = effacer le lien)
+    if (updateAnimalDto.fatherId !== undefined) {
       updateData.fatherId = updateAnimalDto.fatherId;
     }
     if (updateAnimalDto.motherId !== undefined) {
-      if (updateAnimalDto.motherId !== null) {
-        await this.validateParent(
-          this.prisma,
-          updateAnimalDto.motherId,
-          userId,
-          id,
-          'female',
-          'mother',
-        );
-      }
       updateData.motherId = updateAnimalDto.motherId;
     }
     if (updateAnimalDto.groupName !== undefined) {
       updateData.groupName = updateAnimalDto.groupName ?? null;
     }
 
-    return this.prisma.animal
-      .update({
-        where: { id },
-        data: updateData,
-        include: {
-          father: { select: PARENT_SELECT },
-          mother: { select: PARENT_SELECT },
-        },
+    const write = async (client: Prisma.TransactionClient) =>
+      withLightParents(
+        await client.animal.update({
+          where: { id },
+          data: updateData,
+          include: {
+            father: { select: PARENT_SELECT },
+            mother: { select: PARENT_SELECT },
+          },
+        }),
+      );
+
+    const touchesLineage = LINEAGE_FIELDS.some(
+      (field) => updateData[field] !== undefined,
+    );
+    if (!touchesLineage) return write(this.prisma).catch(gone);
+
+    // Filiation relue et vérifiée sous verrou : deux liens posés en même temps (A père de B, B père
+    // de A) se valideraient sinon l'un et l'autre.
+    return this.prisma
+      .$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        const fresh = await tx.animal.findUniqueOrThrow({
+          where: { id },
+          select: LINEAGE_SELECT,
+        });
+        const before = { ...fresh, animalId: id, ownerId: userId };
+        const pick = <K extends keyof LineageFields>(
+          field: K,
+        ): LineageFields[K] =>
+          updateData[field] === undefined ? before[field] : updateData[field];
+        await assertLineage(
+          tx,
+          {
+            ...before,
+            speciesId: pick('speciesId'),
+            birthDate: pick('birthDate'),
+            sex: pick('sex'),
+            fatherId: pick('fatherId'),
+            motherId: pick('motherId'),
+          },
+          before,
+        );
+        return write(tx);
       })
-      .then(withLightParents)
+      .catch(gone)
       .catch(rethrowForeignKeyError);
   }
 
@@ -379,54 +562,14 @@ export class AnimalsService {
     return offspring.map(withFirstPhoto);
   }
 
-  /**
-   * Module F — valide un parent potentiel :
-   * - ne doit pas être l'animal lui-même (400)
-   * - doit exister ET appartenir au même utilisateur (400)
-   * - cohérence de sexe : père → male, mère → female (400 si sexe connu et
-   *   différent ; 'unknown' / null accepté)
-   */
-  private async validateParent(
-    prisma: AnimalDelegate,
-    parentId: string,
-    ownerId: string,
-    animalId: string | null,
-    expectedSex: 'male' | 'female',
-    role: 'father' | 'mother',
-  ): Promise<void> {
-    if (animalId !== null && parentId === animalId) {
-      throw new BadRequestException('An animal cannot be its own parent');
-    }
-
-    const parent = await prisma.animal.findUnique({
-      where: { id: parentId },
-    });
-
-    if (!parent || parent.userId !== ownerId) {
-      throw new BadRequestException('Parent must belong to the same owner');
-    }
-
-    if (parent.sex && parent.sex !== 'unknown' && parent.sex !== expectedSex) {
-      throw new BadRequestException(
-        role === 'father'
-          ? 'Father must be a male animal'
-          : 'Mother must be a female animal',
-      );
-    }
-  }
-
   async remove(id: string, userId: string) {
     await ensureAnimalOwnership(this.prisma, id, userId);
 
-    return this.prisma.animal.delete({
-      where: { id },
-    });
-  }
-
-  async getAnimalCount(userId: string): Promise<number> {
-    return this.prisma.animal.count({
-      where: { userId },
-    });
+    return this.prisma.animal
+      .delete({
+        where: { id },
+      })
+      .catch(gone);
   }
 
   private buildPublicUrl(slug: string, locale?: string): string {
@@ -513,6 +656,10 @@ export class AnimalsService {
   ): Promise<PublicLinkState> {
     const animal = await ensureAnimalOwnership(this.prisma, animalId, userId);
 
+    // Archivé, l'animal n'a plus de page : rien ne s'y prépare, tout peut s'y couper.
+    if (input.enabled === true || input.showHealth === true) {
+      await this.assertWritable(animalId, userId);
+    }
     if (input.enabled === true) {
       await this.assertPremium(userId);
     }
@@ -540,7 +687,7 @@ export class AnimalsService {
     userId: string,
     locale?: string,
   ): Promise<PublicLinkState> {
-    await ensureAnimalOwnership(this.prisma, animalId, userId);
+    await this.assertWritable(animalId, userId);
     await this.assertPremium(userId);
     await this.assignNewSlug(animalId, true);
     return this.readPublicLinkState(animalId, locale);
@@ -569,8 +716,8 @@ export class AnimalsService {
 
   /**
    * Profil public (QR) — LISTE BLANCHE stricte. Jamais d'id interne, de notes, de details,
-   * d'identité du propriétaire. 404 si le lien est inexistant, désactivé ou si le premium
-   * du propriétaire a expiré.
+   * d'identité du propriétaire, de numéro d'identification ni d'allergies. 404 si le lien est
+   * inexistant, désactivé, si l'animal est archivé ou si le premium du propriétaire a expiré.
    */
   async getPublicProfile(slug: string) {
     if (!PUBLIC_SLUG_PATTERN.test(slug)) {
@@ -578,7 +725,7 @@ export class AnimalsService {
     }
 
     const animal = await this.prisma.animal.findFirst({
-      where: { publicSlug: slug, publicEnabled: true },
+      where: { publicSlug: slug, publicEnabled: true, archivedAt: null },
       select: {
         name: true,
         sex: true,

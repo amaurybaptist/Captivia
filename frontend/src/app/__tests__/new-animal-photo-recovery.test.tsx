@@ -12,7 +12,7 @@ jest.mock('@/lib/platform', () => ({ ...jest.requireActual('@/lib/platform'), is
 jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
   api: new Proxy({}, {
-    get: (_target, name) => async () => (name === 'getMyAnimals' ? [{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }] : []),
+    get: (_target, name) => async () => (name === 'getAllAnimals' ? [{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }] : []),
   }),
 }));
 jest.mock('@/lib/agenda', () => ({ ...jest.requireActual('@/lib/agenda'), fetchAgenda: async () => ({ items: [] }) }));

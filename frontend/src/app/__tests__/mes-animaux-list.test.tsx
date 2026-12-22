@@ -1,23 +1,19 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
-const getMyAnimals = jest.fn();
+const getAllAnimals = jest.fn();
 jest.mock('@/lib/api', () => ({
   ...jest.requireActual('@/lib/api'),
   api: {
-    getMyAnimals: (...args: unknown[]) => getMyAnimals(...args),
+    getAllAnimals: (...args: unknown[]) => getAllAnimals(...args),
+    getSpecies: () => Promise.resolve(null),
     searchSpecies: jest.fn(),
   },
 }));
 
 const logout = jest.fn();
-jest.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({
-    user: { id: 'u1', isPremium: true },
-    token: 'tok',
-    isLoading: false,
-    logout,
-  }),
-}));
+// Objet stable : comme dans l'app, `user` ne change pas d'identité à chaque rendu.
+const mockSession = { user: { id: 'u1', isPremium: true }, token: 'tok', isLoading: false, logout };
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => mockSession }));
 
 jest.mock('@/i18n/navigation', () => ({
   __esModule: true,
@@ -30,12 +26,13 @@ jest.mock('@/i18n/navigation', () => ({
   ),
 }));
 
+import { setFlash } from '@/lib/flash';
 import MyAnimalsPage from '../[locale]/(app)/mes-animaux/liste/page';
 
 /** Revue frontend, constat 10 : plus de bouton ni de lien imbriqué dans le lien de la carte. */
 describe('mes-animaux : cartes', () => {
   beforeEach(() => {
-    getMyAnimals.mockReset().mockResolvedValue([
+    getAllAnimals.mockReset().mockResolvedValue([
       { id: 'a1', name: 'Rango', speciesId: 1, photos: [] },
       { id: 'a2', name: 'Nala', speciesId: 2, photos: ['data:image/png;base64,xx'] },
     ]);
@@ -65,5 +62,61 @@ describe('mes-animaux : cartes', () => {
     expect(container.querySelectorAll('a a, a button, button a, button button')).toHaveLength(0);
     expect(container.querySelectorAll('article')).toHaveLength(2);
     expect(logout).not.toHaveBeenCalled();
+  });
+
+  it('CARNET-05 : une liste qui ne charge pas le dit et se relit, au lieu d’annoncer « aucun animal »', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    getAllAnimals.mockReset().mockRejectedValueOnce(new Error('down')).mockResolvedValue([{ id: 'a1', name: 'Rango', speciesId: 1, photos: [] }]);
+    render(<MyAnimalsPage />);
+
+    expect(await screen.findByText('animals.list.loadError')).toBeInTheDocument();
+    expect(screen.queryByText('animals.noAnimals')).not.toBeInTheDocument();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'common.retry' })));
+    expect(await screen.findByRole('link', { name: 'Rango' })).toBeInTheDocument();
+    (console.error as jest.Mock).mockRestore();
+  });
+
+  it('CARNET-19 : un animal archivé sort des cartes mais son carnet reste à portée', async () => {
+    getAllAnimals.mockReset().mockResolvedValue([
+      { id: 'a1', name: 'Rango', speciesId: 1, photos: [] },
+      { id: 'a3', name: 'Moka', speciesId: 1, photos: [], archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'deceased' },
+    ]);
+    const { container } = render(<MyAnimalsPage />);
+
+    const region = await screen.findByRole('region', { name: 'animals.archive.listTitle' });
+    expect(within(region).getByRole('link', { name: /Moka/ })).toHaveAttribute('href', '/mes-animaux/a3');
+    expect(within(region).getByText(/animals\.archive\.status\.deceased/)).toBeInTheDocument();
+    expect(container.querySelectorAll('article')).toHaveLength(1);
+  });
+
+  it('plus que des carnets archivés : ni accueil de débutant, ni illustration, un ajout discret', async () => {
+    getAllAnimals.mockReset().mockResolvedValue([
+      { id: 'a3', name: 'Moka', speciesId: 1, photos: [], archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'deceased' },
+    ]);
+    render(<MyAnimalsPage />);
+    expect(await screen.findByRole('link', { name: /Moka/ })).toBeInTheDocument();
+    expect(screen.queryByText('animals.noAnimals')).not.toBeInTheDocument();
+    expect(screen.queryByText('animals.list.emptyBenefit')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'animals.addAnimal' })).toBeInTheDocument();
+  });
+
+  it('vingt animaux : une ligne chacun, qui mène à la fiche', async () => {
+    getAllAnimals.mockReset().mockResolvedValue(Array.from({ length: 20 }, (_, i) => ({ id: `n${i}`, name: `Diamant ${i}`, speciesId: 1, photos: [], groupName: 'Volière' })));
+    const { container } = render(<MyAnimalsPage />);
+    expect(await screen.findByRole('link', { name: /Diamant 7/ })).toHaveAttribute('href', '/mes-animaux/n7');
+    expect(screen.getAllByRole('link', { name: /Diamant/ })).toHaveLength(20);
+    expect(container.querySelectorAll('article')).toHaveLength(0);
+  });
+
+  it('CARNET-21 : la confirmation d’une suppression survit au retour à la liste', async () => {
+    setFlash('Le carnet de Kaa a été supprimé.');
+    render(<MyAnimalsPage />);
+    expect(await screen.findByText('Le carnet de Kaa a été supprimé.')).toBeInTheDocument();
+  });
+
+  it('PARCOURS-27 : un sexe inconnu n’occupe pas de ligne', async () => {
+    render(<MyAnimalsPage />);
+    await screen.findByRole('link', { name: 'Rango' });
+    expect(screen.queryByText('animals.sex')).not.toBeInTheDocument();
   });
 });

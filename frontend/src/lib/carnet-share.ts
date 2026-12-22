@@ -42,3 +42,14 @@ export function buildCarnetHtml({
 export function carnetFileName(animalName: string, day: string, extension: 'html' | 'json' = 'html'): string {
   return `carnet-${fileSlug(animalName, 'animal')}-${day}.${extension}`;
 }
+
+const htmlFile = (fileName: string, html: string) => new File([html], fileName, { type: 'text/html' });
+
+/** Le navigateur sait-il confier un fichier HTML à une autre application (messagerie, courriel) ? */
+export function canShareCarnetOnWeb(): boolean {
+  return typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [htmlFile('carnet.html', '')] });
+}
+
+export async function shareCarnetOnWeb({ fileName, html, title }: { fileName: string; html: string; title: string }): Promise<void> {
+  await navigator.share({ title, files: [htmlFile(fileName, html)] });
+}

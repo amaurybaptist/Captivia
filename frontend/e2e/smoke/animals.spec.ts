@@ -84,7 +84,8 @@ test.describe('Mes animaux', () => {
     // Carte de l'animal : lien étiré vers la fiche, dernière pesée en grammes.
     const card = page.locator('article').filter({ has: page.getByRole('link', { name: 'Kaa' }) });
     await expect(card).toContainText('Boa constrictor');
-    await expect(card).toContainText(/2\s340\sg/);
+    // Au-delà d'un kilogramme, le poids se lit en kg.
+    await expect(card).toContainText(/2,34\skg/);
     await expect(card.getByRole('link', { name: 'Kaa' })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
 
     // Conseil tiré de la fiche espèce, et offre : 2e animal verrouillé vers Premium.
@@ -157,27 +158,28 @@ test.describe('Mes animaux', () => {
     await expect(summary).toContainText('Prochain rendez-vous');
   });
 
-  test('détail : ajout d’une pesée depuis la barre d’actions (mobile) ou la section', async ({ page, api }) => {
+  test('détail : ajout d’une pesée depuis le menu « Ajouter » (barre sur mobile, en-tête sinon)', async ({ page, api }) => {
     api.animals = [fixture<MockAnimal>('animal')];
     await page.goto('/mes-animaux/animal-e2e-1');
     await expect(page.getByRole('heading', { level: 1, name: 'Kaa' })).toBeVisible();
 
-    const bar = page.getByRole('toolbar', { name: 'Actions pour Kaa' });
+    const bar = page.getByRole('group', { name: 'Actions pour Kaa' });
     const mobile = (page.viewportSize()?.width ?? 1280) < 1024;
-    if (mobile) {
-      await expect(bar).toBeInViewport();
-      await bar.getByRole('button', { name: 'Peser' }).click();
-    } else {
-      await expect(bar).toBeHidden();
-      await page.getByRole('region', { name: 'Poids & mesures' }).getByRole('button', { name: 'Ajouter une mesure' }).click();
-    }
+    if (mobile) await expect(bar).toBeInViewport();
+    else await expect(bar).toBeHidden();
+    // Un seul des deux boutons (barre ou en-tête) est exposé à la fois.
+    await page.getByRole('button', { name: 'Ajouter au carnet de Kaa' }).click();
+    await page.getByRole('menuitem', { name: 'Une pesée' }).click();
     await expect(page.getByRole('dialog', { name: 'Ajouter une mesure' })).toBeVisible();
+    await expect(page.getByLabel('Poids', { exact: true })).toBeFocused();
   });
 
   test('détail d’un animal inexistant : message « introuvable »', async ({ page }) => {
     await page.goto('/mes-animaux/inconnu');
 
+    // Une fiche absente n'est pas une panne : rien à réessayer, on revient à la liste.
     await expect(page.getByText('Animal introuvable')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Réessayer' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Retour à mes animaux' })).toBeVisible();
   });
 });

@@ -1,10 +1,13 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Pencil } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { Animal, AnimalParent } from '@/lib/api';
 import { animalDetailPath } from '@/lib/platform';
-import { AnimalSilhouette, Badge, Card } from '@/components/ui';
+import { AnimalSilhouette, Badge, Button, Card } from '@/components/ui';
+import { SectionError, SectionLoading } from './parts';
+import type { Records } from './useRecords';
 
 /** Vignette ronde : la photo de l'animal, sinon la silhouette au trait (jamais d'initiale). */
 function Avatar({ animal }: { animal: Pick<AnimalParent, 'photos'> }) {
@@ -21,18 +24,38 @@ function Avatar({ animal }: { animal: Pick<AnimalParent, 'photos'> }) {
 const linkClass =
   'flex min-h-11 items-center gap-3 rounded-control border border-line px-3 py-1.5 no-underline transition-colors hover:border-line-field hover:bg-sunken';
 
-/** Famille & groupe (module F) : parents, groupe et petits. */
-export default function FamilySection({ animal, offspring }: { animal: Animal; offspring: Animal[] }) {
+/** Famille & groupe (module F) : parents, groupe et petits. Vide, elle dit où les renseigner. */
+export default function FamilySection({ animal, offspring: records, onEdit }: { animal: Animal; offspring: Records<Animal>; onEdit: () => void }) {
   const t = useTranslations();
-  if (!(animal.father || animal.mother || animal.groupName || offspring.length > 0)) return null;
+  const offspring = records.items;
+  const failed = records.status === 'error' || records.status === 'missing';
   const parents = [
     animal.father ? { role: t('animals.family.father'), parent: animal.father } : null,
     animal.mother ? { role: t('animals.family.mother'), parent: animal.mother } : null,
   ].filter((p): p is { role: string; parent: AnimalParent } => p !== null);
+  const empty = parents.length === 0 && !animal.groupName && offspring.length === 0;
 
   return (
-    <Card as="section" id="famille" title={t('animals.family.title')} titleId="family-title" className="scroll-mt-20">
-      <div className="flex flex-wrap items-center gap-2">
+    <Card
+      as="section"
+      id="famille"
+      title={t('animals.family.title')}
+      titleId="family-title"
+      className="scroll-mt-20"
+      actions={
+        <Button variant="quiet" size="sm" onClick={onEdit} iconStart={<Pencil size={16} strokeWidth={1.75} />}>
+          {t(empty ? 'animals.family.fill' : 'common.edit')}
+        </Button>
+      }
+    >
+      {empty && records.status === 'loading' ? <SectionLoading rows={1} /> : null}
+      {empty && records.status === 'ready' ? <p className="m-0 text-ui text-ink-2">{t('animals.family.empty')}</p> : null}
+      {failed ? (
+        <div className={empty ? undefined : 'mb-4'}>
+          <SectionError message={t('animals.sectionErrors.loadFailed')} onRetry={records.reload} />
+        </div>
+      ) : null}
+      <div className="flex flex-wrap items-center gap-2 empty:hidden">
         {parents.map(({ role, parent }) => (
           <Link key={parent.id} href={animalDetailPath(parent.id)} className={linkClass}>
             <Avatar animal={parent} />
@@ -54,7 +77,7 @@ export default function FamilySection({ animal, offspring }: { animal: Animal; o
                   <Avatar animal={kid} />
                   <span className="grid min-w-0">
                     <span className="truncate text-ui font-medium text-ink">{kid.name}</span>
-                    {kid.sex ? <span className="text-meta text-ink-2">{t(`animals.${kid.sex}`)}</span> : null}
+                    {kid.sex === 'male' || kid.sex === 'female' ? <span className="text-meta text-ink-2">{t(`animals.${kid.sex}`)}</span> : null}
                   </span>
                 </Link>
               </li>

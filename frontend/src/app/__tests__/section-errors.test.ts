@@ -16,6 +16,7 @@ describe('sectionErrors', () => {
     [new ApiError(422, 'x'), 'animals.sectionErrors.invalid'],
     [new ApiError(404, 'Not Found'), 'animals.sectionErrors.notFound'],
     [new ApiError(401, 'Unauthorized'), 'common.sessionExpired'],
+    [new ApiError(409, 'Conflict', 'ANIMAL_ARCHIVED'), 'animals.sectionErrors.archived'],
     [new ApiError(500, 'Internal server error'), 'animals.sectionErrors.saveFailed'],
     [new Error(BACKEND_UNAVAILABLE_MESSAGE), 'animals.sectionErrors.unavailable'],
     ['boom', 'animals.sectionErrors.saveFailed'],
@@ -24,7 +25,7 @@ describe('sectionErrors', () => {
   });
 
   it('chaque clé existe dans les 6 langues', () => {
-    const keys = ['loadFailed', 'saveFailed', 'invalid', 'notFound', 'unavailable'];
+    const keys = ['loadFailed', 'refreshFailed', 'saveFailed', 'deleteFailed', 'archived', 'invalid', 'notFound', 'unavailable'];
     for (const locale of ['fr', 'en', 'es', 'de', 'it', 'pt']) {
       const messages = JSON.parse(
         fs.readFileSync(path.join(__dirname, '..', '..', '..', 'messages', `${locale}.json`), 'utf8'),

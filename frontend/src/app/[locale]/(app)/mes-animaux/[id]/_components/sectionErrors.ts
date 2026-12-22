@@ -10,15 +10,16 @@ export function isPremiumLocked(err: unknown): boolean {
   return err instanceof ApiError && err.status === 403;
 }
 
-/** Clé i18n du message à afficher dans le formulaire d'une section après un échec d'enregistrement. */
-export function sectionErrorKey(err: unknown): string {
+/** Clé i18n du message à afficher après l'échec d'une action sur une entrée du carnet. */
+export function sectionErrorKey(err: unknown, fallback = 'animals.sectionErrors.saveFailed'): string {
   return errorKey(err, {
+    codes: { ANIMAL_ARCHIVED: 'animals.sectionErrors.archived' },
     statuses: {
       400: 'animals.sectionErrors.invalid',
       422: 'animals.sectionErrors.invalid',
       404: 'animals.sectionErrors.notFound',
     },
     unavailable: 'animals.sectionErrors.unavailable',
-    fallback: 'animals.sectionErrors.saveFailed',
+    fallback,
   });
 }

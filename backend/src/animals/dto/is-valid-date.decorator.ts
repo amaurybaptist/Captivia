@@ -8,7 +8,8 @@ import { registerDecorator, ValidationOptions } from 'class-validator';
  * valide, valeur absurde). Ce validateur contrôle que :
  *  - `new Date(value)` ne produit pas une date invalide (NaN) ;
  *  - les composantes sont cohérentes : mois 1-12, jour valide pour le mois
- *    (certains parseurs normalisent silencieusement '2026-02-30' en mars).
+ *    (certains parseurs normalisent silencieusement '2026-02-30' en mars) ;
+ *  - l'année est plausible (1900 à 2199) : « 0026 » vient d'une année en cours de frappe.
  */
 export function IsValidDate(validationOptions?: ValidationOptions) {
   return function (object: object, propertyName: string) {
@@ -34,7 +35,7 @@ export function IsValidDate(validationOptions?: ValidationOptions) {
           const year = Number(match[1]);
           const month = Number(match[2]);
           const day = Number(match[3]);
-          if (month < 1 || month > 12) {
+          if (year < 1900 || year > 2199 || month < 1 || month > 12) {
             return false;
           }
           const daysInMonth = new Date(year, month, 0).getDate();

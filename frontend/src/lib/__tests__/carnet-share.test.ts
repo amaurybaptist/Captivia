@@ -1,4 +1,4 @@
-import { buildCarnetHtml, carnetFileName } from '../carnet-share';
+import { buildCarnetHtml, canShareCarnetOnWeb, carnetFileName, shareCarnetOnWeb } from '../carnet-share';
 
 /** Revue frontend, constat 8 : partage natif du carnet (window.print() inopérant en WebView). */
 describe('carnet-share', () => {
@@ -22,5 +22,15 @@ describe('carnet-share', () => {
     expect(carnetFileName('Rängo le Gecko !', '2026-10-02')).toBe('carnet-rango-le-gecko-2026-10-02.html');
     expect(carnetFileName('../..', '2026-10-02')).toBe('carnet-animal-2026-10-02.html');
     expect(carnetFileName('Rango', '2026-10-02', 'json')).toBe('carnet-rango-2026-10-02.json');
+  });
+
+  it('web : le partage n’est proposé que si le navigateur accepte un fichier', async () => {
+    expect(canShareCarnetOnWeb()).toBe(false);
+    const webShare = jest.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { canShare: jest.fn(() => true), share: webShare });
+    expect(canShareCarnetOnWeb()).toBe(true);
+    await shareCarnetOnWeb({ fileName: 'carnet-rango.html', html: '<html></html>', title: 'Carnet' });
+    expect(webShare).toHaveBeenCalledWith({ title: 'Carnet', files: [expect.objectContaining({ name: 'carnet-rango.html', type: 'text/html' })] });
+    Object.assign(navigator, { canShare: undefined, share: undefined });
   });
 });

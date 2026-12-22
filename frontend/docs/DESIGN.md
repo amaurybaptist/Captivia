@@ -401,12 +401,33 @@ créditée + trois raisons numérotées.
 
 ### 6.3 Fiche animal et carnet
 
-En-tête planche (photo, `SectionHeader`, binôme latin lié à la fiche espèce, n° GBIF en marge),
-bandeau de synthèse (âge, pesée, rendez-vous, traitement, rappel) visible sans défiler à
-1440 px, frise des derniers repères et prochaines échéances, sections en `Card` avec listes datées
-au format long court, formulaires en `Modal` + `Field`. Sous 1024 px, barre d'actions collante.
+La fiche se lit dans l'ordre où l'on en a besoin, d'abord sur téléphone : en-tête planche compact
+(photo à côté du nom, binôme latin lié à la fiche espèce), **allergies** en alerte, ce qui réclame un
+geste (rappel, pesée ancienne), synthèse (âge, pesée, rendez-vous, traitement, rappel), frise,
+**sommaire** ancré avec le nombre d'entrées, puis les rubriques en `Card`. Un soin passé porte la
+mention « Noté », pas « Fait » : le carnet consigne, il ne valide pas.
+
+- **Données** : `useAnimalSheet` demande toutes les rubriques en parallèle ; chacune a son squelette,
+  son erreur et son « Réessayer » (`RecordSection`). Une rubrique en panne ne passe jamais pour vide.
+- **Rubriques** : cinq entrées, la suite à la demande ; note longue repliée ; un seul menu par entrée
+  (`RecordMenu` : modifier, action directe, supprimer). Suppression toujours confirmée, échec dit dans
+  la fenêtre. Formulaires en `FormDialog` : champs vérifiés à l'envoi, message sous le champ, premier
+  champ en erreur atteint au clavier.
+- **Actions** : « Ajouter » (menu de toutes les saisies), « Carnet », « ⋯ » (modifier, photo, archiver,
+  supprimer) ; dans l'en-tête en bureau, en barre collante d'une rangée sous 1024 px.
+- **Archivé** : lecture seule, bandeau selon la raison (« En mémoire de Moka » pour un décès, photo en
+  gris), ni rappel, ni conseil, ni QR, rubriques vides retirées. Dans la liste, un groupe « Carnets
+  archivés » sans vignette. La date affichée est celle de l'archivage, et le dit.
+- **Liste** : une carte illustrée par animal jusqu'à six, une ligne par animal au-delà.
+- **Reproduction** : événements selon la classe (`lib/breeding.ts`), ponte en tête hors mammifères.
+- **Poids** : unité de l'animal (`lib/weight.ts`). `WeightChart` : axe des dates à l'échelle réelle,
+  graduations rondes, valeur écrite sur la dernière pesée, lecture au doigt, à la souris et aux
+  flèches ; la liste des pesées tient lieu de tableau.
+
 Le **carnet imprimable** (`carnet/`) ne lit aucun jeton : palette papier / encre en valeurs fixes,
-reste clair en sombre, masque la coquille à l'impression.
+reste clair en sombre, masque la coquille à l'impression. Allergies avant l'identité. Une colonne
+vide de bout en bout n'est pas imprimée. Sous 640 px, à l'écran seulement, chaque ligne de tableau
+devient un bloc intitulé / valeur (rôles ARIA explicites) ; le papier garde le tableau.
 
 **Paramètres de vie** (`releves/`, aquariums et terrariums) : saisie sur toute la largeur (deux champs
 par ligne au téléphone ; sous chacun, la dernière valeur à reprendre d'un appui ou la plage ; comparaison

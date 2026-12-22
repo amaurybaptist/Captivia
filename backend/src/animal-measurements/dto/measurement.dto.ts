@@ -9,55 +9,46 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { IsValidDate } from '../../animals/dto/is-valid-date.decorator';
+import {
+  IsNotInFuture,
+  OptionalNotNull,
+  TrimToNull,
+} from '../../common/dto/field-rules';
 
 /** Poids et taille : strictement positifs (un poids de 0 ou négatif est une erreur de saisie). */
-export class CreateAnimalMeasurementDto {
+class MeasurementValuesDto {
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
   @IsPositive()
   @Max(10000)
-  weightKg?: number;
+  weightKg?: number | null;
 
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
   @IsPositive()
   @Max(10000)
-  heightCm?: number;
-
-  @IsDateString()
-  @IsValidDate()
-  measuredAt: string;
+  heightCm?: number | null;
 
   @IsOptional()
+  @TrimToNull()
   @IsString()
   @MaxLength(500)
-  notes?: string;
+  notes?: string | null;
 }
 
-export class UpdateAnimalMeasurementDto {
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  @IsPositive()
-  @Max(10000)
-  weightKg?: number;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  @IsPositive()
-  @Max(10000)
-  heightCm?: number;
-
-  @IsOptional()
+export class CreateAnimalMeasurementDto extends MeasurementValuesDto {
   @IsDateString()
   @IsValidDate()
-  measuredAt?: string;
+  @IsNotInFuture()
+  measuredAt: string;
+}
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(500)
-  notes?: string;
+export class UpdateAnimalMeasurementDto extends MeasurementValuesDto {
+  @OptionalNotNull()
+  @IsDateString()
+  @IsValidDate()
+  @IsNotInFuture()
+  measuredAt?: string;
 }

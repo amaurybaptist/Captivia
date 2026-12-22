@@ -6,7 +6,7 @@
 **L'application indispensable dès qu'on a un ou plusieurs animaux.** On y consigne tout, on est guidé et renseigné, on est prévenu des rendez-vous à prendre, et on en apprend plus sur ses animaux.
 
 ## Piliers
-1. **Tout consigner** : carnet de santé (vaccins, traitements, pesées, rendez-vous vétérinaires, notes, photos), historique, carnet imprimable / partageable avec le vétérinaire.
+1. **Tout consigner** : carnet de santé (vaccins, traitements, pesées, rendez-vous vétérinaires, notes, photos), historique, carnet imprimable / partageable avec le vétérinaire. Un animal décédé ou confié s'archive : il quitte le quotidien et la limite de l'offre gratuite, son carnet reste lisible.
 2. **Être guidé et averti** : rappels (soins, traitements, vaccins, rendez-vous à prendre), agenda des soins, abonnement calendrier, notifications.
 3. **Apprendre** : fiches espèces et races sourcées (alimentation, habitat, comportement, santé, reproduction, réglementation).
 4. **Partager (à venir)** : volet réseau social — photos de ses animaux, questions à la communauté, commentaires et réponses.

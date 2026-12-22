@@ -87,6 +87,7 @@ describe('saveOrShareFile', () => {
 
 it('isShareCancelled : fermeture de la feuille de partage ≠ erreur', () => {
   expect(isShareCancelled(new Error('Share canceled'))).toBe(true);
+  expect(isShareCancelled(new DOMException('fermé', 'AbortError'))).toBe(true);
   expect(isShareCancelled(new Error('Write failed'))).toBe(false);
 });
 

@@ -1,4 +1,5 @@
 // Types partagés par la page détail animal et ses composants.
+import type { CarnetHealthRecord } from '@/lib/carnet';
 
 export interface RoutineSchedule {
   time?: string;
@@ -65,15 +66,7 @@ export interface Routine {
   active: boolean;
 }
 
-export interface HealthRecord {
-  id: string;
-  type: string;
-  title: string;
-  date: string;
-  notes?: string | null;
-  details?: Record<string, unknown> | null;
-  createdAt: string;
-}
+export type HealthRecord = CarnetHealthRecord;
 
 export interface Species {
   key: number;

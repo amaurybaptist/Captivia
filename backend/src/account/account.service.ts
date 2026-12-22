@@ -2,6 +2,8 @@ import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import * as bcryptjs from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
 import { CommunityDataService } from '../community/community-data.service';
+import { queueAccountWrites } from '../common/helpers/account-queue';
+import { retryOnConflict } from '../common/helpers/retry-conflict';
 
 // bcryptjs 2.x est livré sans types : on type localement la seule fonction utilisée.
 const bcrypt = bcryptjs as unknown as {
@@ -71,27 +73,33 @@ export class AccountService {
     }
 
     const mediaKeys = await this.community.mediaKeysOf(userId);
-    await this.prisma.$transaction(async (tx) => {
-      await this.community.deleteRows(tx, userId, true);
-      const animalFilter = { animal: { userId } };
-      await tx.notificationEvent.deleteMany({ where: { userId } });
-      await tx.routine.deleteMany({ where: animalFilter });
-      await tx.actionLog.deleteMany({ where: animalFilter });
-      await tx.animalHealthRecord.deleteMany({ where: animalFilter });
-      await tx.medication.deleteMany({ where: animalFilter });
-      await tx.vetAppointment.deleteMany({ where: animalFilter });
-      await tx.animalMeasurement.deleteMany({ where: animalFilter });
-      await tx.vaccination.deleteMany({ where: animalFilter });
-      await tx.breedingRecord.deleteMany({ where: animalFilter });
-      await tx.environmentReading.deleteMany({ where: animalFilter });
-      await tx.expense.deleteMany({ where: { userId } });
-      await tx.animal.deleteMany({ where: { userId } });
-      await tx.pushSubscription.deleteMany({ where: { userId } });
-      await tx.deviceToken.deleteMany({ where: { userId } });
-      await tx.notificationPreference.deleteMany({ where: { userId } });
-      await tx.passwordResetToken.deleteMany({ where: { userId } });
-      await tx.user.delete({ where: { id: userId } });
-    });
+    await retryOnConflict(() =>
+      this.prisma.$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        await this.community.deleteRows(tx, userId, true);
+        const animalFilter = { animal: { userId } };
+        await tx.notificationEvent.deleteMany({ where: { userId } });
+        await tx.routine.deleteMany({ where: animalFilter });
+        await tx.actionLog.deleteMany({ where: animalFilter });
+        await tx.animalHealthRecord.deleteMany({ where: animalFilter });
+        await tx.medication.deleteMany({ where: animalFilter });
+        await tx.vetAppointment.deleteMany({ where: animalFilter });
+        await tx.animalMeasurement.deleteMany({ where: animalFilter });
+        await tx.vaccination.deleteMany({ where: animalFilter });
+        await tx.breedingRecord.deleteMany({ where: animalFilter });
+        await tx.environmentReading.deleteMany({ where: animalFilter });
+        await tx.expense.deleteMany({ where: { userId } });
+        await tx.animal.deleteMany({ where: { userId } });
+        // Ordre voulu : un soin noté fait prend l'événement puis le compte ; l'inscription d'un appareil
+        // prend le compte puis ses lignes. Le compte se verrouille donc entre les deux.
+        await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+        await tx.pushSubscription.deleteMany({ where: { userId } });
+        await tx.deviceToken.deleteMany({ where: { userId } });
+        await tx.notificationPreference.deleteMany({ where: { userId } });
+        await tx.passwordResetToken.deleteMany({ where: { userId } });
+        await tx.user.delete({ where: { id: userId } });
+      }),
+    );
     await this.community.purgeMedia(mediaKeys);
 
     // Pas d'e-mail dans les logs : donnée personnelle.

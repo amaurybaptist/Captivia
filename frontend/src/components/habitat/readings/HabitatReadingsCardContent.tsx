@@ -16,7 +16,7 @@ import { StatusBadge, useFieldLabel } from './shared';
 /** Relevés lus pour retrouver la dernière valeur de chaque mesure. */
 const RECENT = 100;
 
-export default function HabitatReadingsCardContent({ animalId, scientificName, animalClass }: { animalId: string; scientificName?: string; animalClass?: string }) {
+export default function HabitatReadingsCardContent({ animalId, scientificName, animalClass, readOnly }: { animalId: string; scientificName?: string; animalClass?: string; readOnly?: boolean }) {
   const t = useTranslations('habitatReadings');
   const locale = useLocale();
   const { token } = useAuth();
@@ -42,7 +42,7 @@ export default function HabitatReadingsCardContent({ animalId, scientificName, a
   }, [animalId, token]);
 
   const profile = habitatProfile(scientificName, animalClass);
-  if (!profile) return null;
+  if (!profile || (readOnly && !readings?.length)) return null;
   const kind = kindOf(profile, storedKind(animalId));
   const { main, more } = fieldsFor(kind, profile);
   const latest = readings

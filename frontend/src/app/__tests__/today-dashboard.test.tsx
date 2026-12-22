@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 const apiMock: Record<string, jest.Mock> = {};
 jest.mock('@/lib/api', () => {
@@ -65,7 +65,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
   });
 
   it('sans animal : le parcours du premier animal en trois étapes', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([]));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve([]));
     render(<TodayPage />);
 
     expect(await screen.findByRole('heading', { level: 2, name: 'onboarding.title' })).toBeInTheDocument();
@@ -75,8 +75,77 @@ describe('tableau de bord « Aujourd’hui »', () => {
     expect(screen.getByRole('button', { name: 'common.next' })).toBeDisabled();
   });
 
+  it('plus que des carnets archivés : ils restent à portée, sans parcours du premier animal', async () => {
+    apiMock.getAllAnimals = jest.fn(() =>
+      Promise.resolve([{ id: 'a3', name: 'Moka', speciesId: 7, photos: [], archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'deceased' }]),
+    );
+    render(<TodayPage />);
+    expect(await screen.findByRole('link', { name: /Moka/ })).toHaveAttribute('href', '/mes-animaux/a3');
+    expect(screen.queryByText('onboarding.title')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'animals.addAnimal' })).toBeInTheDocument();
+  });
+
+  it('sept animaux : le vaccin dépassé du septième s’affiche comme les autres', async () => {
+    mockSession = { ...mockSession, user: { id: 'u1', isPremium: true } };
+    const seven = Array.from({ length: 7 }, (_, i) => ({ id: `a${i}`, name: `Animal ${i}`, speciesId: 7, photos: [] }));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve(seven));
+    apiMock.getSpecies = jest.fn(() => Promise.resolve({ scientificName: 'Boa constrictor', class: 'Reptilia' }));
+    apiMock.getVaccinations = jest.fn((id: string) =>
+      Promise.resolve(id === 'a6' ? [{ id: 'v1', name: 'Rage', date: '2024-01-01T00:00:00.000Z', nextDueDate: at(12, -40).toISOString() }] : []),
+    );
+    render(<TodayPage />);
+    expect(await screen.findByText('today.alerts.vaccineOverdue.title')).toBeInTheDocument();
+    expect(apiMock.getVaccinations).toHaveBeenCalledTimes(7);
+    expect(apiMock.getSpecies).toHaveBeenCalledTimes(1);
+  });
+
+  it('fiche d’espèce qui ne répond pas : les alertes de tous les animaux arrivent quand même', async () => {
+    mockSession = { ...mockSession, user: { id: 'u1', isPremium: true } };
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve(Array.from({ length: 7 }, (_, i) => ({ id: `a${i}`, name: `Animal ${i}`, speciesId: 7, photos: [] }))));
+    apiMock.getSpeciesHealth = jest.fn(() => new Promise(() => {}));
+    render(<TodayPage />);
+    await waitFor(() => expect(apiMock.getVaccinations).toHaveBeenCalledTimes(7));
+  });
+
+  it('relecture ratée au changement de jour : les animaux et la saisie en cours restent, l’échec se dit', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.useFakeTimers({ now: new Date('2026-06-15T10:00:00'), doNotFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'queueMicrotask', 'nextTick', 'setImmediate', 'performance', 'requestAnimationFrame', 'cancelAnimationFrame'] });
+    try {
+      apiMock.getAllAnimals = jest.fn().mockResolvedValueOnce([]).mockRejectedValue(new ApiError(503, 'down'));
+      render(<TodayPage />);
+      const field = await screen.findByRole('combobox');
+      fireEvent.change(field, { target: { value: 'geck' } });
+      jest.setSystemTime(new Date('2026-06-16T08:00:00'));
+      await act(async () => void document.dispatchEvent(new Event('visibilitychange')));
+      expect(await screen.findByText('animals.sectionErrors.refreshFailed')).toBeInTheDocument();
+      expect(screen.getByRole('combobox')).toHaveValue('geck');
+      expect(screen.queryByText('today.loadError')).not.toBeInTheDocument();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('app laissée ouverte jusqu’au lendemain : le jour, les animaux et l’agenda sont relus au retour', async () => {
+    jest.useFakeTimers({ now: new Date('2026-06-15T10:00:00'), doNotFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'queueMicrotask', 'nextTick', 'setImmediate', 'performance', 'requestAnimationFrame', 'cancelAnimationFrame'] });
+    try {
+      apiMock.getAllAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+      render(<TodayPage />);
+      await screen.findByRole('heading', { level: 1, name: 'today.title' });
+      await waitFor(() => expect(fetchAgenda).toHaveBeenLastCalledWith('tok', '2026-06-15', expect.anything()));
+      jest.setSystemTime(new Date('2026-06-15T18:00:00'));
+      await act(async () => void document.dispatchEvent(new Event('visibilitychange')));
+      expect(fetchAgenda).toHaveBeenCalledTimes(1);
+      jest.setSystemTime(new Date('2026-06-16T08:00:00'));
+      await act(async () => void document.dispatchEvent(new Event('visibilitychange')));
+      await waitFor(() => expect(fetchAgenda).toHaveBeenLastCalledWith('tok', '2026-06-16', expect.anything()));
+      expect(apiMock.getAllAnimals).toHaveBeenCalledTimes(2);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('un animal : agenda des 8 jours, frise, alertes, carte et emplacement verrouillé (compte gratuit)', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
     apiMock.getVaccinations = jest.fn(() =>
       Promise.resolve([{ id: 'v1', name: 'Rage', date: '2025-01-01T00:00:00.000Z', nextDueDate: at(12, -2).toISOString() }]),
     );
@@ -117,7 +186,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
   });
 
   it('échec de l’agenda : la frise propose de réessayer, le reste s’affiche', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
     fetchAgenda.mockRejectedValue(new Error('network'));
     jest.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -130,7 +199,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
   });
 
   it('un 401 au chargement ne déconnecte pas (lib/api gère la session)', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.reject(new ApiError(401, 'Unauthorized')));
+    apiMock.getAllAnimals = jest.fn(() => Promise.reject(new ApiError(401, 'Unauthorized')));
     render(<TodayPage />);
 
     expect(await screen.findByText('today.loadError')).toBeInTheDocument();
@@ -142,7 +211,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
     render(<TodayPage />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'entryTitle' })).toBeInTheDocument();
-    expect(apiMock.getMyAnimals).toBeUndefined();
+    expect(apiMock.getAllAnimals).toBeUndefined();
     expect(fetchAgenda).not.toHaveBeenCalled();
   });
 });

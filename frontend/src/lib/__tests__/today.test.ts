@@ -85,6 +85,16 @@ describe('alertes graduées', () => {
     ]);
   });
 
+  it('constat CARNET-04 : une injection refaite sans nouvelle échéance éteint l’ancien rappel', () => {
+    const vaccinations = [
+      { id: 'v1', name: 'Rage', date: '2025-09-01T00:00:00.000Z', nextDueDate: '2026-09-01T00:00:00.000Z' },
+      { id: 'v2', name: ' râge ', date: '2026-08-30T00:00:00.000Z', nextDueDate: null },
+    ];
+    expect(animalAlerts({ animal, vaccinations }, NOW)).toEqual([]);
+    const events = sheetTimeline({ vetAppointments: [], vaccinations, measurements: [], healthRecords: [], medications: [] }, NOW);
+    expect(events.map((e) => e.kind)).toEqual(['vaccine', 'vaccine']);
+  });
+
   it('traitement en cours → information (pas ceux terminés, arrêtés ou à venir)', () => {
     const alerts = animalAlerts(
       {
@@ -125,11 +135,15 @@ describe('mesures, âge, espèce', () => {
     expect(lastWeighing(measurements)?.id).toBe('3');
     expect(weightTrend(measurements)).toBeCloseTo(0.06);
     expect(weightTrend(measurements.slice(0, 2))).toBeNull();
+    // Un insecte ou une rainette se pèse au dixième de gramme : +0,7 g ne devient pas +1 g.
+    const tiny = [2.4, 3.1].map((grams, i) => ({ id: `t${i}`, weightKg: grams / 1000, measuredAt: `2026-0${i + 1}-01T00:00:00.000Z` }));
+    expect(weightTrend(tiny as unknown as typeof measurements)).toBeCloseTo(0.0007, 6);
   });
 
-  it('poids : grammes sous 10 kg, kilogrammes au-delà, dans la locale', () => {
-    expect(formatWeight(2.34, 'fr').replace(/\s/g, ' ')).toBe('2 340 g');
-    expect(formatWeight(12.46, 'fr').replace(/\s/g, ' ')).toBe('12,5 kg');
+  // Un chat de 4,2 kg ne se lit pas « 4 200 g » : la bascule est à 1 kg (détail dans weight.test.ts).
+  it('poids : grammes sous 1 kg, kilogrammes au-delà, dans la locale', () => {
+    expect(formatWeight(0.54, 'fr').replace(/\s/g, ' ')).toBe('540 g');
+    expect(formatWeight(4.2, 'fr').replace(/\s/g, ' ')).toBe('4,2 kg');
     expect(formatWeight(0.06, 'en', true)).toBe('+60 g');
   });
 
@@ -138,6 +152,12 @@ describe('mesures, âge, espèce', () => {
     expect(ageOf('2026-03-20T00:00:00.000Z', NOW)).toEqual({ value: 6, unit: 'month' });
     expect(ageOf(undefined, NOW)).toBeNull();
     expect(ageOf('2030-01-01', NOW)).toBeNull();
+  });
+
+  it('âge d’un nouveau-né : en semaines puis en jours, jamais « 0 mois »', () => {
+    expect(ageOf('2026-09-11T00:00:00.000Z', NOW)).toEqual({ value: 3, unit: 'week' });
+    expect(ageOf('2026-09-29T00:00:00.000Z', NOW)).toEqual({ value: 3, unit: 'day' });
+    expect(ageOf('2026-10-02T00:00:00.000Z', NOW)).toEqual({ value: 0, unit: 'day' });
   });
 
   it('binôme latin sans autorité, nom commun dans la langue de l’utilisateur', () => {
@@ -196,5 +216,16 @@ describe('frise de la fiche', () => {
     ]);
     // Date sans heure : midi local du jour (aucun glissement à la veille selon le fuseau).
     expect(events[3].date).toBe('2026-10-06T12:00:00');
+  });
+
+  it('une ponte figure dans la frise, nommée par la fiche', () => {
+    const laying = { id: 'b1', eventType: 'laying' as const, date: '2026-01-05T00:00:00.000Z', partnerName: 'Mangue' };
+    const events = sheetTimeline(
+      { vetAppointments: [], vaccinations: [], measurements: [], healthRecords: [], medications: [], breeding: [laying] },
+      new Date('2026-01-20T10:00:00'),
+      undefined,
+      () => 'Ponte',
+    );
+    expect(events).toEqual([expect.objectContaining({ kind: 'breeding', title: 'Ponte', detail: 'Mangue', status: 'done', date: '2026-01-05T12:00:00' })]);
   });
 });
