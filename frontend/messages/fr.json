@@ -2937,14 +2937,14 @@
         "sudden_changes": "Une hausse soudaine de température ou une variation brusque de la qualité de l’eau est souvent fatale, surtout en petit volume."
       },
       "axolotl": {
-        "heat_stress": "Au-dessus de 24 °C, un axolotl a une forte probabilité de tomber malade.",
+        "heat_stress": "L’idéal se situe vers 17 à 18 °C ; au-dessus de 24 °C, un axolotl a une forte probabilité de tomber malade.",
         "gravel_impaction": "Il lui arrive d’avaler le gravier du fond ; l’occlusion intestinale peut être mortelle.",
         "strong_current": "Un courant marqué pendant quelques mois lui fait perdre l’appétit et provoque des maladies de stress.",
         "medication_sensitivity": "Sans écailles, il est sensible aux traitements d’aquarium dosés pour les poissons."
       },
       "clownfish": {
         "anemone_not_required": "Une anémone n’est pas nécessaire pour maintenir ce poisson en aquarium.",
-        "group_bullying": "En groupe, certains individus se font harceler ; la femelle domine et malmène souvent le mâle.",
+        "group_bullying": "En groupe, certains individus se font harceler ; dans un couple, la femelle domine et malmène souvent le mâle.",
         "stocking_too_fast": "Un bac peuplé trop vite accumule ammoniac et nitrites, qui peuvent rendre malades ou tuer les poissons.",
         "salinity_drift": "L’eau perdue par évaporation se remplace par de l’eau osmosée, et la salinité se contrôle régulièrement."
       },
@@ -2993,7 +2993,7 @@
       "daygecko": {
         "uvb_vital": "Sans éclairage UVB, ce gecko diurne ne survit pas durablement.",
         "territorial_males": "Deux mâles adultes dans le même terrarium se disputent le territoire.",
-        "delicate_skin": "La peau, extrêmement délicate, supporte mal d’être saisie à la main.",
+        "delicate_skin": "Même s’il est assez grand pour être manipulé, ce gecko garde une peau extrêmement délicate.",
         "humidity_extremes": "Une humidité constamment trop haute ou trop basse peut provoquer des problèmes de santé."
       },
       "chameleon": {
@@ -3003,8 +3003,8 @@
         "day_night_humidity": "L’humidité qui lui convient varie : 40 à 50 % le jour, 80 à 100 % la nuit ; constamment trop haute ou trop basse, elle peut le rendre malade."
       },
       "dartfrog": {
-        "radiant_heat_dries_out": "Une source de chaleur rayonnante dessèche le terrarium, alors que l’espèce demande une humidité de 80 à 100 %.",
-        "territorial_aggression": "L’espèce est territoriale : la source la décrit mieux en couple ou seule qu’en groupe.",
+        "radiant_heat_dries_out": "Une source de chaleur rayonnante tend à dessécher le terrarium, alors que l’espèce demande une humidité de 80 à 100 %.",
+        "territorial_aggression": "L’espèce est territoriale et peut se montrer agressive : la vie en couple ou en solitaire lui convient mieux que la vie en groupe.",
         "skin_absorbs_toxins": "La peau absorbe les toxiques dissous : chlore, ammoniac, nitrites, pesticides et métaux lourds de l’eau passent dans l’organisme.",
         "skin_alkaloids": "Considérez que toute dendrobate porte des alcaloïdes toxiques sur la peau tant que le contraire n’est pas démontré."
       },
@@ -3017,14 +3017,14 @@
       "tarantula": {
         "fall_is_often_fatal": "Une chute entraîne souvent la mort : l’animal est extrêmement fragile.",
         "live_prey_during_moult": "Des grillons laissés dans le terrarium pendant la mue peuvent blesser ou tuer la mygale.",
-        "moult_on_back": "Couchée sur le dos, la mygale est en train de muer : elle n’est pas morte, et la moindre perturbation la met en danger.",
+        "moult_on_back": "Une mygale couchée sur le dos est généralement en pleine mue : la retourner ou la déranger la met en danger.",
         "sunlit_window_overheats": "Près d’une fenêtre, le soleil peut vite surchauffer le terrarium et tuer l’animal."
       },
       "stickinsect": {
         "failed_moult": "Un manque d’espace ou un air trop sec peut empêcher une mue complète : l’insecte reste prisonnier de son ancienne peau.",
         "stagnant_humid_air": "Un milieu trop humide, où l’air circule peu, est une cause de mort fréquente.",
         "nymphs_drown_in_vase": "Les jeunes peuvent tomber et se noyer dans le récipient d’eau qui garde les feuilles fraîches.",
-        "overcrowding_leg_loss": "En surpopulation, les phasmes se mordent ou s’arrachent les pattes entre eux."
+        "overcrowding_leg_loss": "En surpopulation, les phasmes se mordent ou se font perdre des pattes entre eux."
       },
       "mantis": {
         "excess_humidity_kills": "Un air trop humide est l’une des premières causes de mort chez cette espèce.",

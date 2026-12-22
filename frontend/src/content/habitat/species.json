@@ -775,7 +775,7 @@
    "es": "Escalar",
    "de": "Skalar",
    "it": "Scalare",
-   "pt": "Acará-bandeira"
+   "pt": "Escalar"
   },
   "group": "fish",
   "layout": "freshwater",
@@ -825,7 +825,7 @@
    {
     "code": "vertical_cover",
     "required": false,
-    "source": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+    "source": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
    },
    {
     "code": "live_plants",
@@ -1111,7 +1111,7 @@
   "names": {
    "fr": "Crevette Neocaridina davidi",
    "en": "Cherry shrimp",
-   "es": "Gamba Neocaridina davidi",
+   "es": "Gamba cereza",
    "de": "Rückenstrichgarnele",
    "it": "Gambero rosso di Taiwan",
    "pt": "Camarão Neocaridina davidi"
@@ -1460,7 +1460,7 @@
    "en": "Common musk turtle",
    "es": "Tortuga almizclada",
    "de": "Gewöhnliche Moschusschildkröte",
-   "it": "Testuggine muschiata occidentale",
+   "it": "Tartaruga muschiata",
    "pt": "Tartaruga-almiscarada"
   },
   "group": "reptile",
@@ -1493,10 +1493,10 @@
    "heater": "required"
   },
   "air": {
-   "baskingMin": 28,
+   "baskingMin": 32,
    "baskingMax": 32,
-   "warmMin": null,
-   "warmMax": null,
+   "warmMin": 28,
+   "warmMax": 32,
    "coolMin": null,
    "coolMax": null,
    "nightMin": null,
@@ -1535,17 +1535,17 @@
    {
     "code": "driftwood",
     "required": true,
-    "source": "https://www.tortoisetrust.org/articles/musk.html"
+    "source": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
    },
    {
     "code": "smooth_rocks",
     "required": false,
-    "source": "https://www.tortoisetrust.org/articles/musk.html"
+    "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
    },
    {
     "code": "live_plants",
     "required": false,
-    "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+    "source": "https://www.tortoisetrust.org/articles/musk.html"
    },
    {
     "code": "floating_plants",
@@ -2533,11 +2533,11 @@
    "Phelsuma madagascariensis grandis"
   ],
   "names": {
-   "fr": "Gecko Phelsuma grandis",
+   "fr": "Gecko diurne géant de Madagascar",
    "en": "Giant day gecko",
-   "es": "Gecko diurno gigante de Madagascar",
+   "es": "Geco diurno gigante de Madagascar",
    "de": "Großer Madagaskar-Taggecko",
-   "it": "Geco Phelsuma grandis",
+   "it": "Geco diurno gigante del Madagascar",
    "pt": "Osga Phelsuma grandis"
   },
   "group": "reptile",
@@ -2587,7 +2587,7 @@
     "leaf_litter"
    ],
    "avoid": [],
-   "depthMinCm": 5,
+   "depthMinCm": null,
    "source": "https://reptifiles.com/giant-day-gecko"
   },
   "furnishings": [
@@ -2633,7 +2633,7 @@
    }
   ],
   "cohabitation": {
-   "mode": "alone",
+   "mode": "same_species",
    "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
   },
   "warnings": [
@@ -2829,11 +2829,7 @@
    "source": "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/"
   },
   "recommended": null,
-  "extraPerAnimal": {
-   "litres": null,
-   "floorCm2": 200,
-   "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
-  },
+  "extraPerAnimal": null,
   "social": {
    "mode": "pair",
    "groupMin": null,
@@ -2851,7 +2847,7 @@
    "nightMax": 21,
    "humidityMin": 80,
    "humidityMax": 100,
-   "uvb": "recommended"
+   "uvb": "required"
   },
   "light": {
    "hoursMin": 12,
@@ -2943,11 +2939,11 @@
   },
   "sources": [
    "https://reptilesmagazine.com/beginners-guide-to-poison-frog-care/",
-   "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
    "https://lafeber.com/vet/basic-information-poison-dart-frogs/",
    "https://www.merckvetmanual.com/all-other-pets/amphibians/housing-for-amphibians",
    "https://jzar.org/jzar/article/download/150/89#baines-2016.pdf",
-   "https://download.dght.de/terraristik/Haltungsrichtlinien%20AG%20Anuren_dt.pdf"
+   "https://download.dght.de/terraristik/Haltungsrichtlinien%20AG%20Anuren_dt.pdf",
+   "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
   ]
  },
  {
@@ -3101,7 +3097,7 @@
   "names": {
    "fr": "Mygale mexicaine à genoux orange",
    "en": "Mexican red knee tarantula",
-   "es": "Tarántula mexicana de rodillas rojas",
+   "es": "Tarántula mexicana de rodillas anaranjadas",
    "de": "Mexikanische Rotknie-Vogelspinne",
    "it": "Tarantola messicana dalle ginocchia rosse",
    "pt": "Tarântula Brachypelma hamorii"
@@ -3224,7 +3220,7 @@
    "es": "Insecto palo Extatosoma tiaratum",
    "de": "Australische Gespenstschrecke",
    "it": "Insetto foglia secca",
-   "pt": "Bicho-pau Extatosoma tiaratum"
+   "pt": "Bicho-pau-espinhoso"
   },
   "group": "invertebrate",
   "layout": "arboreal",
@@ -3293,6 +3289,11 @@
     "code": "secure_lid",
     "required": true,
     "source": "https://australian.museum/learn/animals/insects/care-of-stick-insects/"
+   },
+   {
+    "code": "anchor_points",
+    "required": true,
+    "source": "https://www.keepinginsects.com/stick-insect/species/giant-prickly-stick-insect/"
    }
   ],
   "cohabitation": {
@@ -3516,7 +3517,7 @@
    {
     "code": "water_dish",
     "required": true,
-    "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+    "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
    },
    {
     "code": "secure_lid",
@@ -3563,8 +3564,8 @@
   "sources": [
    "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf",
    "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
-   "https://www.blv.admin.ch/blv/de/home/tiere/tierschutz/heim-und-wildtierhaltung/goldhamster.html",
-   "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+   "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+   "https://www.blv.admin.ch/blv/de/home/tiere/tierschutz/heim-und-wildtierhaltung/goldhamster.html"
   ]
  }
 ]

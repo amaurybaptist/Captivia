@@ -106,7 +106,7 @@ export function buildChecklist(species: HabitatSpecies, sizing: Sizing, rules: R
 
   // Lumière
   if (species.air?.uvb === 'required' || species.air?.uvb === 'recommended') {
-    add({ code: 'uvb', group: 'light', required: species.air.uvb === 'required', ...(sizing.uvbLengthCm ? { quantity: sizing.uvbLengthCm } : {}), source: firstSource(rules, 'uvb_coverage_fraction') ?? species.sources[0] });
+    add({ code: 'uvb', group: 'light', required: species.air.uvb === 'required', ...(sizing.uvbLengthCm ? { quantity: sizing.uvbLengthCm } : {}), source: (sizing.uvbLengthCm ? firstSource(rules, 'uvb_coverage_fraction') : undefined) ?? species.sources[0] });
   }
   if (isAquatic(species)) add({ code: 'led', group: 'light', required: species.furnishings.some((f) => f.code === 'live_plants' && f.required), source: firstSource(rules, 'lighting_hours_aquarium') });
   if (sizing.lightHours) add({ code: 'timer', group: 'light', required: true, quantity: sizing.lightHours, source: species.light?.source ?? firstSource(rules, 'lighting_hours_aquarium') });

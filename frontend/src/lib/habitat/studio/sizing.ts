@@ -203,7 +203,8 @@ export function computeSizing(species: HabitatSpecies, d: Dimensions, rules: Rul
     ? rules.water_change_percent_week_marine ?? rules.water_change_percent_week
     : rules.water_change_percent_week;
   const heated = species.water?.heater === 'required' || species.water?.heater === 'room_dependent';
-  const uvb = species.air?.uvb === 'required' || species.air?.uvb === 'recommended';
+  // La part de longueur à éclairer n'est publiée que pour les vivariums au sol, pas pour ceux en hauteur.
+  const uvb = (species.air?.uvb === 'required' || species.air?.uvb === 'recommended') && (species.layout === 'terrestrial' || species.layout === 'burrowing');
   const drainage = species.furnishings.some((f) => f.code === 'drainage_layer') ? rules.drainage_layer_cm : undefined;
 
   return {

@@ -2937,14 +2937,14 @@
         "sudden_changes": "Una subida repentina de temperatura o un cambio brusco en la calidad del agua es a menudo mortal, sobre todo en volúmenes pequeños."
       },
       "axolotl": {
-        "heat_stress": "Por encima de 24 °C, un ajolote tiene una probabilidad alta de enfermar.",
+        "heat_stress": "Lo ideal son 17-18 °C; por encima de 24 °C, un ajolote tiene una probabilidad alta de enfermar.",
         "gravel_impaction": "A veces se traga la grava del fondo; la obstrucción intestinal puede ser mortal.",
         "strong_current": "Una corriente apreciable durante unos meses le hace perder el apetito y le provoca enfermedades relacionadas con el estrés.",
         "medication_sensitivity": "Como no tiene escamas, es sensible a los tratamientos de acuario dosificados para peces."
       },
       "clownfish": {
         "anemone_not_required": "No hace falta una anémona para mantener a este pez en acuario.",
-        "group_bullying": "En grupo, algunos ejemplares sufren acoso; la hembra domina y a menudo maltrata al macho.",
+        "group_bullying": "En grupo, algunos ejemplares sufren acoso; en pareja, la hembra domina y a menudo maltrata al macho.",
         "stocking_too_fast": "Un acuario poblado demasiado rápido acumula amoníaco y nitritos, que pueden enfermar o matar a los peces.",
         "salinity_drift": "El agua que se pierde por evaporación se repone con agua de ósmosis, y la salinidad se controla con regularidad."
       },
@@ -2993,7 +2993,7 @@
       "daygecko": {
         "uvb_vital": "Sin iluminación UVB, este gecko diurno no sobrevive a largo plazo.",
         "territorial_males": "Dos machos adultos en el mismo terrario se disputan el territorio.",
-        "delicate_skin": "Tiene la piel extremadamente delicada y no tolera bien que lo sujeten con la mano.",
+        "delicate_skin": "Aunque es lo bastante grande para manipularlo, este geco tiene la piel extremadamente delicada.",
         "humidity_extremes": "Una humedad constantemente demasiado alta o demasiado baja puede provocar problemas de salud."
       },
       "chameleon": {
@@ -3004,7 +3004,7 @@
       },
       "dartfrog": {
         "radiant_heat_dries_out": "Una fuente de calor radiante tiende a resecar el terrario, y esta especie necesita una humedad del 80 al 100 %.",
-        "territorial_aggression": "La especie es territorial: según la fuente, está mejor en pareja o sola que en grupo.",
+        "territorial_aggression": "La especie es territorial y puede ser agresiva: está mejor en pareja o sola que en grupo.",
         "skin_absorbs_toxins": "La piel absorbe los tóxicos disueltos: el cloro, el amoníaco, los nitritos, los pesticidas y los metales pesados del agua pasan al organismo.",
         "skin_alkaloids": "Toda rana flecha se considera portadora de alcaloides tóxicos en la piel mientras no se demuestre lo contrario."
       },
@@ -3017,19 +3017,19 @@
       "tarantula": {
         "fall_is_often_fatal": "Una caída causa a menudo la muerte: el animal es extremadamente frágil.",
         "live_prey_during_moult": "Los grillos que quedan en el terrario durante la muda pueden herir o matar a la tarántula.",
-        "moult_on_back": "Si está boca arriba, la tarántula está mudando: no está muerta, y la menor molestia la pone en peligro.",
+        "moult_on_back": "Una tarántula boca arriba suele estar mudando: darle la vuelta o molestarla la pone en peligro.",
         "sunlit_window_overheats": "Cerca de una ventana, el sol puede recalentar rápidamente el terrario y matar al animal."
       },
       "stickinsect": {
         "failed_moult": "La falta de espacio o un aire demasiado seco pueden impedir una muda completa: el insecto queda atrapado en su antigua piel.",
         "stagnant_humid_air": "Un ambiente demasiado húmedo y sin circulación de aire es una causa de muerte frecuente.",
         "nymphs_drown_in_vase": "Los ejemplares jóvenes pueden caer y ahogarse en el recipiente de agua que mantiene frescas las hojas.",
-        "overcrowding_leg_loss": "Cuando hay demasiados, los insectos palo se muerden o se arrancan las patas entre sí."
+        "overcrowding_leg_loss": "Cuando hay demasiados, los insectos palo se muerden o se hacen perder patas entre sí."
       },
       "mantis": {
         "excess_humidity_kills": "El aire demasiado húmedo es una de las principales causas de muerte en esta especie.",
         "moult_height": "La mantis muda colgada: la distancia entre la parte alta del soporte y el suelo debe ser al menos cuatro veces la longitud del insecto.",
-        "uneaten_prey_bites": "Las presas que no se come, sobre todo grillos y saltamontes, pueden roerle las patas o las alas.",
+        "uneaten_prey_bites": "Las presas que no se come, sobre todo grillos, saltamontes y cucarachas, pueden roerle las patas o las alas: retíralas.",
         "large_droplets_drown_young": "Las gotas de agua grandes pueden atrapar y ahogar a las mantis jóvenes."
       },
       "hamster": {

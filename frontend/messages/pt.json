@@ -2937,14 +2937,14 @@
         "sudden_changes": "Uma subida súbita da temperatura ou uma alteração brusca da água é muitas vezes fatal, sobretudo em volumes pequenos."
       },
       "axolotl": {
-        "heat_stress": "Acima dos 24 °C, um axolote tem grande probabilidade de adoecer.",
+        "heat_stress": "O ideal são 17 a 18 °C; acima dos 24 °C, um axolote tem grande probabilidade de adoecer.",
         "gravel_impaction": "Por vezes engole o areão do fundo; a obstrução intestinal pode ser mortal.",
         "strong_current": "Uma corrente percetível durante alguns meses tira-lhe o apetite e provoca doenças ligadas ao stress.",
         "medication_sensitivity": "Como não tem escamas, é sensível aos tratamentos de aquário doseados para peixes."
       },
       "clownfish": {
         "anemone_not_required": "Não é preciso ter uma anémona para manter este peixe em aquário.",
-        "group_bullying": "Em grupo, alguns peixes são perseguidos pelos outros; a fêmea domina e maltrata muitas vezes o macho.",
+        "group_bullying": "Em grupo, alguns peixes são perseguidos pelos outros; num casal, a fêmea domina e maltrata muitas vezes o macho.",
         "stocking_too_fast": "Um aquário povoado demasiado depressa acumula amoníaco e nitritos, que podem pôr os peixes doentes ou matá-los.",
         "salinity_drift": "A água perdida por evaporação repõe-se com água de osmose inversa, e a salinidade controla-se regularmente."
       },
@@ -2993,7 +2993,7 @@
       "daygecko": {
         "uvb_vital": "Sem iluminação UVB, este gecko diurno não sobrevive a longo prazo.",
         "territorial_males": "Dois machos adultos no mesmo terrário disputam o território.",
-        "delicate_skin": "A pele é extremamente delicada e tolera mal ser agarrada com a mão.",
+        "delicate_skin": "Apesar de ser grande o suficiente para ser manuseada, esta osga tem uma pele extremamente delicada.",
         "humidity_extremes": "Uma humidade constantemente demasiado alta ou demasiado baixa pode provocar problemas de saúde."
       },
       "chameleon": {
@@ -3003,8 +3003,8 @@
         "day_night_humidity": "A humidade que lhe convém varia: 40 a 50% de dia, 80 a 100% de noite; se for constantemente demasiado alta ou demasiado baixa, pode pô-lo doente."
       },
       "dartfrog": {
-        "radiant_heat_dries_out": "Uma fonte de calor radiante seca o terrário, e esta espécie precisa de uma humidade de 80 a 100%.",
-        "territorial_aggression": "A espécie é territorial: segundo a fonte, fica melhor em casal ou sozinha do que em grupo.",
+        "radiant_heat_dries_out": "Uma fonte de calor radiante tende a secar o terrário, e esta espécie precisa de uma humidade de 80 a 100%.",
+        "territorial_aggression": "A espécie é territorial e pode ser agressiva: fica melhor em casal ou sozinha do que em grupo.",
         "skin_absorbs_toxins": "A pele absorve as substâncias tóxicas dissolvidas: o cloro, o amoníaco, os nitritos, os pesticidas e os metais pesados da água passam para o organismo.",
         "skin_alkaloids": "Qualquer rã dendrobata é considerada portadora de alcaloides tóxicos na pele até prova em contrário."
       },
@@ -3017,19 +3017,19 @@
       "tarantula": {
         "fall_is_often_fatal": "Uma queda leva muitas vezes à morte: o animal é extremamente frágil.",
         "live_prey_during_moult": "Os grilos deixados no terrário durante a muda podem ferir ou matar a tarântula.",
-        "moult_on_back": "Deitada de costas, a tarântula está a fazer a muda: não está morta, e a mínima perturbação põe-na em perigo.",
+        "moult_on_back": "Uma tarântula deitada de costas está geralmente a fazer a muda: virá-la ou perturbá-la põe-na em perigo.",
         "sunlit_window_overheats": "Perto de uma janela, o sol pode sobreaquecer rapidamente o terrário e matar o animal."
       },
       "stickinsect": {
         "failed_moult": "A falta de espaço ou o ar demasiado seco podem impedir uma muda completa: o inseto fica preso na pele antiga.",
         "stagnant_humid_air": "Um ambiente demasiado húmido, sem circulação de ar, é uma causa de morte frequente.",
         "nymphs_drown_in_vase": "Os mais jovens podem cair e afogar-se no recipiente de água que mantém as folhas frescas.",
-        "overcrowding_leg_loss": "Em sobrelotação, os bichos-pau mordem-se ou arrancam as patas uns aos outros."
+        "overcrowding_leg_loss": "Em sobrelotação, os bichos-pau mordem-se ou fazem cair as patas uns dos outros."
       },
       "mantis": {
         "excess_humidity_kills": "O ar demasiado húmido é uma das principais causas de morte nesta espécie.",
         "moult_height": "O louva-a-deus faz a muda pendurado: a distância entre o topo do suporte e o chão deve ser de, pelo menos, quatro vezes o comprimento do inseto.",
-        "uneaten_prey_bites": "As presas que ficam por comer, sobretudo grilos e gafanhotos, podem roer as patas ou as asas do louva-a-deus.",
+        "uneaten_prey_bites": "As presas que ficam por comer, sobretudo grilos, gafanhotos e baratas, podem roer as patas ou as asas do louva-a-deus: retira-as.",
         "large_droplets_drown_young": "As gotas de água grandes podem prender e afogar os louva-a-deus jovens."
       },
       "hamster": {

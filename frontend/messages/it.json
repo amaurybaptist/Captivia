@@ -2937,14 +2937,14 @@
         "sudden_changes": "Un aumento improvviso della temperatura o un cambiamento brusco dei valori dell’acqua è spesso fatale, soprattutto in piccoli volumi."
       },
       "axolotl": {
-        "heat_stress": "Sopra i 24 °C un axolotl ha un’alta probabilità di ammalarsi.",
+        "heat_stress": "L’ideale è 17-18 °C; sopra i 24 °C un axolotl ha un’alta probabilità di ammalarsi.",
         "gravel_impaction": "Gli capita di ingoiare la ghiaia del fondo; l’occlusione intestinale può essere mortale.",
         "strong_current": "Una corrente percepibile per qualche mese gli fa perdere l’appetito e provoca malattie da stress.",
         "medication_sensitivity": "Privo di squame, è sensibile ai trattamenti per acquario dosati per i pesci."
       },
       "clownfish": {
         "anemone_not_required": "Non serve un anemone per tenere questo pesce in acquario.",
-        "group_bullying": "In gruppo alcuni esemplari vengono presi di mira; la femmina domina e spesso maltratta il maschio.",
+        "group_bullying": "In gruppo alcuni esemplari vengono presi di mira; in coppia la femmina domina e spesso maltratta il maschio.",
         "stocking_too_fast": "Una vasca popolata troppo in fretta accumula ammoniaca e nitriti, che possono far ammalare o uccidere i pesci.",
         "salinity_drift": "L’acqua persa per evaporazione si reintegra con acqua d’osmosi, e la salinità si controlla regolarmente."
       },
@@ -2993,7 +2993,7 @@
       "daygecko": {
         "uvb_vital": "Senza illuminazione UVB questo geco diurno non sopravvive a lungo.",
         "territorial_males": "Due maschi adulti nello stesso terrario si contendono il territorio.",
-        "delicate_skin": "La pelle è estremamente delicata e sopporta male la presa delle mani.",
+        "delicate_skin": "Anche se è abbastanza grande da poter essere maneggiato, questo geco ha la pelle estremamente delicata.",
         "humidity_extremes": "Un’umidità costantemente troppo alta o troppo bassa provoca problemi di salute."
       },
       "chameleon": {
@@ -3003,8 +3003,8 @@
         "day_night_humidity": "L’umidità adatta varia: dal 40 al 50% di giorno, dall’80 al 100% di notte; se è costantemente troppo alta o troppo bassa, può farlo ammalare."
       },
       "dartfrog": {
-        "radiant_heat_dries_out": "Una fonte di calore radiante asciuga il terrario, mentre la specie richiede un’umidità dall’80 al 100%.",
-        "territorial_aggression": "La specie è territoriale: secondo la fonte sta meglio in coppia o da sola che in gruppo.",
+        "radiant_heat_dries_out": "Una fonte di calore radiante tende ad asciugare il terrario, mentre la specie richiede un’umidità dall’80 al 100%.",
+        "territorial_aggression": "La specie è territoriale e può essere aggressiva: sta meglio in coppia o da sola che in gruppo.",
         "skin_absorbs_toxins": "La pelle assorbe le sostanze tossiche disciolte: cloro, ammoniaca, nitriti, pesticidi e metalli pesanti passano dall’acqua all’organismo.",
         "skin_alkaloids": "Ogni dendrobate va considerata portatrice di alcaloidi cutanei tossici finché non è dimostrato il contrario."
       },
@@ -3017,19 +3017,19 @@
       "tarantula": {
         "fall_is_often_fatal": "Una caduta porta spesso alla morte: l’animale è estremamente fragile.",
         "live_prey_during_moult": "I grilli lasciati nel terrario durante la muta possono ferire o uccidere la tarantola.",
-        "moult_on_back": "Se è sdraiata sul dorso, la tarantola sta facendo la muta: non è morta, e il minimo disturbo la mette in pericolo.",
+        "moult_on_back": "Una tarantola sdraiata sul dorso di solito sta facendo la muta: girarla o disturbarla la mette in pericolo.",
         "sunlit_window_overheats": "Vicino a una finestra il sole può surriscaldare rapidamente il terrario e uccidere l’animale."
       },
       "stickinsect": {
         "failed_moult": "La mancanza di spazio o l’aria troppo secca possono impedire una muta completa: l’insetto resta prigioniero della vecchia pelle.",
         "stagnant_humid_air": "Un ambiente troppo umido senza circolazione d’aria è una causa frequente di morte.",
         "nymphs_drown_in_vase": "I piccoli possono cadere e annegare nel recipiente d’acqua che mantiene fresche le foglie.",
-        "overcrowding_leg_loss": "Se sono in troppi, gli insetti stecco si mordono o si staccano le zampe a vicenda."
+        "overcrowding_leg_loss": "Se sono in troppi, gli insetti stecco si mordono o si fanno perdere le zampe a vicenda."
       },
       "mantis": {
         "excess_humidity_kills": "L’aria troppo umida è una delle prime cause di morte in questa specie.",
         "moult_height": "La mantide fa la muta appesa: tra la cima del supporto e il suolo serve una distanza di almeno quattro volte la lunghezza dell’insetto.",
-        "uneaten_prey_bites": "Le prede non mangiate, soprattutto grilli e cavallette, possono rosicchiare le zampe o le ali della mantide.",
+        "uneaten_prey_bites": "Le prede non mangiate, soprattutto grilli, cavallette e blatte, possono rosicchiare le zampe o le ali della mantide: rimuovile.",
         "large_droplets_drown_young": "Le grosse gocce d’acqua possono intrappolare e annegare le giovani mantidi."
       },
       "hamster": {

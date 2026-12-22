@@ -2937,14 +2937,14 @@
         "sudden_changes": "Ein plötzlicher Temperaturanstieg oder eine abrupte Änderung der Wasserwerte ist oft tödlich, vor allem in kleinen Becken."
       },
       "axolotl": {
-        "heat_stress": "Über 24 °C wird ein Axolotl mit hoher Wahrscheinlichkeit krank.",
+        "heat_stress": "Ideal sind 17 bis 18 °C; über 24 °C wird ein Axolotl mit hoher Wahrscheinlichkeit krank.",
         "gravel_impaction": "Gelegentlich verschluckt er Kies vom Boden; ein dadurch verursachter Darmverschluss kann tödlich sein.",
         "strong_current": "Eine spürbare Strömung über einige Monate nimmt ihm den Appetit und führt zu stressbedingten Krankheiten.",
         "medication_sensitivity": "Da er keine Schuppen hat, reagiert er empfindlich auf Aquarienmedikamente, die für Fische dosiert sind."
       },
       "clownfish": {
         "anemone_not_required": "Für die Haltung dieses Fisches im Aquarium ist keine Anemone nötig.",
-        "group_bullying": "In der Gruppe werden manche Tiere drangsaliert; das Weibchen dominiert und setzt dem Männchen oft zu.",
+        "group_bullying": "In der Gruppe werden manche Tiere drangsaliert; beim Paar dominiert das Weibchen und setzt dem Männchen oft zu.",
         "stocking_too_fast": "In einem zu schnell besetzten Becken reichern sich Ammoniak und Nitrit an, die Fische krank machen oder töten können.",
         "salinity_drift": "Verdunstetes Wasser wird durch Osmosewasser ersetzt, und der Salzgehalt wird regelmäßig kontrolliert."
       },
@@ -2993,7 +2993,7 @@
       "daygecko": {
         "uvb_vital": "Ohne UVB-Beleuchtung überlebt dieser tagaktive Gecko auf Dauer nicht.",
         "territorial_males": "Zwei ausgewachsene Männchen im selben Terrarium machen sich das Revier streitig.",
-        "delicate_skin": "Seine Haut ist äußerst empfindlich und verträgt es schlecht, wenn man ihn mit der Hand greift.",
+        "delicate_skin": "Er ist zwar groß genug, um in die Hand genommen zu werden, doch seine Haut bleibt äußerst empfindlich.",
         "humidity_extremes": "Eine dauerhaft zu hohe oder zu niedrige Luftfeuchtigkeit kann gesundheitliche Probleme verursachen."
       },
       "chameleon": {
@@ -3003,8 +3003,8 @@
         "day_night_humidity": "Die passende Luftfeuchtigkeit wechselt: 40 bis 50 % am Tag, 80 bis 100 % in der Nacht; ist sie dauerhaft zu hoch oder zu niedrig, kann das Tier krank werden."
       },
       "dartfrog": {
-        "radiant_heat_dries_out": "Strahlungswärme trocknet das Terrarium aus; diese Art braucht aber 80 bis 100 % Luftfeuchtigkeit.",
-        "territorial_aggression": "Die Art ist territorial: Laut Quelle hält man sie besser paarweise oder einzeln als in der Gruppe.",
+        "radiant_heat_dries_out": "Strahlungswärme trocknet das Terrarium leicht aus; diese Art braucht aber 80 bis 100 % Luftfeuchtigkeit.",
+        "territorial_aggression": "Die Art ist territorial und kann aggressiv werden: Paar- oder Einzelhaltung passt besser zu ihr als eine Gruppe.",
         "skin_absorbs_toxins": "Die Haut nimmt gelöste Giftstoffe auf: Chlor, Ammoniak, Nitrit, Pestizide und Schwermetalle aus dem Wasser gelangen in den Körper.",
         "skin_alkaloids": "Bei jedem Pfeilgiftfrosch geht man von giftigen Alkaloiden auf der Haut aus, solange das Gegenteil nicht belegt ist."
       },
@@ -3017,19 +3017,19 @@
       "tarantula": {
         "fall_is_often_fatal": "Ein Sturz endet oft tödlich: Das Tier ist extrem verletzlich.",
         "live_prey_during_moult": "Grillen, die während der Häutung im Terrarium bleiben, können die Vogelspinne verletzen oder töten.",
-        "moult_on_back": "Liegt die Vogelspinne auf dem Rücken, häutet sie sich gerade: Sie ist nicht tot, und jede Störung bringt sie in Gefahr.",
+        "moult_on_back": "Liegt eine Vogelspinne auf dem Rücken, häutet sie sich meist gerade: Umdrehen oder Stören bringt sie in Gefahr.",
         "sunlit_window_overheats": "In Fensternähe kann die Sonne das Terrarium schnell überhitzen und das Tier töten."
       },
       "stickinsect": {
         "failed_moult": "Zu wenig Platz oder zu trockene Luft kann eine vollständige Häutung verhindern: Das Insekt bleibt dann in der alten Haut stecken.",
         "stagnant_humid_air": "Eine zu feuchte Umgebung ohne Luftzirkulation ist eine häufige Todesursache.",
         "nymphs_drown_in_vase": "Jungtiere können in das Wassergefäß fallen, das die Blätter frisch hält, und darin ertrinken.",
-        "overcrowding_leg_loss": "Bei Überbesatz beißen oder reißen sich die Gespenstschrecken gegenseitig Beine ab."
+        "overcrowding_leg_loss": "Bei Überbesatz beißen sich die Gespenstschrecken oder verlieren durch einander Beine."
       },
       "mantis": {
         "excess_humidity_kills": "Zu feuchte Luft ist bei dieser Art eine der häufigsten Todesursachen.",
         "moult_height": "Die Gottesanbeterin häutet sich hängend: Vom oberen Ende des Astes bis zum Boden braucht sie mindestens das Vierfache ihrer Körperlänge.",
-        "uneaten_prey_bites": "Nicht gefressene Futtertiere, vor allem Grillen und Heuschrecken, können Beine oder Flügel der Gottesanbeterin annagen.",
+        "uneaten_prey_bites": "Nicht gefressene Futtertiere, vor allem Grillen, Heuschrecken und Schaben, können Beine oder Flügel der Gottesanbeterin annagen: Entfernen Sie sie.",
         "large_droplets_drown_young": "In großen Wassertropfen können junge Gottesanbeterinnen hängen bleiben und ertrinken."
       },
       "hamster": {

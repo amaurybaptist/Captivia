@@ -2937,14 +2937,14 @@
         "sudden_changes": "A sudden rise in temperature or an abrupt change in water quality is often fatal, especially in small volumes."
       },
       "axolotl": {
-        "heat_stress": "Above 24 °C, an axolotl is very likely to become ill.",
+        "heat_stress": "17–18 °C is ideal; above 24 °C, an axolotl is very likely to become ill.",
         "gravel_impaction": "It sometimes swallows gravel from the bottom, and the resulting gut blockage can be fatal.",
         "strong_current": "After a few months in a noticeable current, it goes off its food and develops stress-related diseases.",
         "medication_sensitivity": "It has no scales, which makes it sensitive to aquarium treatments dosed for fish."
       },
       "clownfish": {
         "anemone_not_required": "This fish can be kept in an aquarium without an anemone.",
-        "group_bullying": "In a group, some individuals get bullied. The female is dominant and often bullies the male.",
+        "group_bullying": "In a group, some individuals get bullied. In a pair, the female is dominant and often bullies the male.",
         "stocking_too_fast": "A tank stocked too quickly builds up ammonia and nitrite, which can make fish ill or kill them.",
         "salinity_drift": "Replace water lost to evaporation with reverse osmosis water, and check salinity regularly."
       },
@@ -2993,7 +2993,7 @@
       "daygecko": {
         "uvb_vital": "Without UVB lighting, this day-active gecko does not survive in the long term.",
         "territorial_males": "Two adult males in the same terrarium will compete for territory.",
-        "delicate_skin": "Its skin is extremely delicate and does not stand up well to being handled.",
+        "delicate_skin": "Although it is large enough to be handled, this gecko still has extremely delicate skin.",
         "humidity_extremes": "Humidity that is constantly too high or too low can cause health problems."
       },
       "chameleon": {
@@ -3003,8 +3003,8 @@
         "day_night_humidity": "The humidity it needs varies: 40–50% by day, 80–100% at night. If it is constantly too high or too low, the animal can become ill."
       },
       "dartfrog": {
-        "radiant_heat_dries_out": "A radiant heat source dries out the terrarium, while this species needs 80–100% humidity.",
-        "territorial_aggression": "This species is territorial. The source says it is better kept in a pair or alone than in a group.",
+        "radiant_heat_dries_out": "A radiant heat source tends to dry out the terrarium, while this species needs 80–100% humidity.",
+        "territorial_aggression": "This species is territorial and can be aggressive: it does better in a pair or alone than in a group.",
         "skin_absorbs_toxins": "The skin absorbs dissolved toxins: chlorine, ammonia, nitrite, pesticides and heavy metals in the water pass into the body.",
         "skin_alkaloids": "Any dart frog should be assumed to carry toxic alkaloids on its skin until shown otherwise."
       },
@@ -3017,19 +3017,19 @@
       "tarantula": {
         "fall_is_often_fatal": "A fall is often fatal: the animal is extremely fragile.",
         "live_prey_during_moult": "Crickets left in the terrarium during a moult can injure or kill the tarantula.",
-        "moult_on_back": "A tarantula lying on its back is moulting: it is not dead, and the slightest disturbance puts it in danger.",
+        "moult_on_back": "A tarantula lying on its back is usually moulting: turning it over or disturbing it puts it in danger.",
         "sunlit_window_overheats": "Near a window, the sun can quickly overheat the terrarium and kill the animal."
       },
       "stickinsect": {
         "failed_moult": "A lack of space or overly dry air can prevent a complete moult, leaving the insect trapped in its old skin.",
         "stagnant_humid_air": "An enclosure that is too humid, with little air flow, is a common cause of death.",
         "nymphs_drown_in_vase": "Young stick insects can fall into the water container that keeps the leaves fresh and drown.",
-        "overcrowding_leg_loss": "When overcrowded, stick insects bite or pull off each other’s legs."
+        "overcrowding_leg_loss": "When overcrowded, stick insects bite each other or knock off each other’s legs."
       },
       "mantis": {
         "excess_humidity_kills": "Air that is too humid is one of the leading causes of death in this species.",
         "moult_height": "The mantis hangs down to moult: the distance from the top of its support to the floor must be at least four times the length of the insect.",
-        "uneaten_prey_bites": "Uneaten prey, especially crickets and grasshoppers, can chew the mantis’s legs or wings.",
+        "uneaten_prey_bites": "Uneaten prey, especially crickets, grasshoppers and cockroaches, can chew the mantis’s legs or wings: remove it.",
         "large_droplets_drown_young": "Large water droplets can trap and drown young mantises."
       },
       "hamster": {
