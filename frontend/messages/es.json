@@ -1421,7 +1421,9 @@
     "habitatGameTitle": "¿Qué falla aquí? Encuentra los errores del hábitat",
     "habitatGameDescription": "Un acuario o terrario en 3D contiene errores frecuentes. Encuéntralos, lee la explicación con su fuente y mira el hábitat corregido. No hace falta cuenta.",
     "dangersTitle": "¿Es tóxico para mi animal? Alimentos, plantas, medicamentos",
-    "dangersDescription": "Chocolate, azucenas, uvas, ibuprofeno: lo que dicen las fuentes sobre perros, gatos, conejos y otros animales, los síntomas posibles y el número al que llamar."
+    "dangersDescription": "Chocolate, azucenas, uvas, ibuprofeno: lo que dicen las fuentes sobre perros, gatos, conejos y otros animales, los síntomas posibles y el número al que llamar.",
+    "dangerGameTitle": "¿Peligroso o no? El juego de alimentos y plantas",
+    "dangerGameDescription": "Clasifica alimentos, plantas y productos de casa para tu perro, gato o conejo. Cada respuesta cita su fuente."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -4279,5 +4281,71 @@
         "cost": "99 USD por caso, seguimiento incluido"
       }
     }
+  },
+  "dangerGame": {
+    "title": "¿Peligroso o no?",
+    "intro": "Diez alimentos, plantas y productos de casa para clasificar según tu animal.",
+    "loading": "Preparando las cartas…",
+    "leave": "Salir",
+    "setupTitle": "Una partida",
+    "animal": "¿Para qué animal?",
+    "rules3": "Cada carta va en una de estas tres respuestas. La corrección explica por qué, con su fuente.",
+    "rules2": "Para este animal, los casos comprobados se reparten en dos respuestas. La corrección explica por qué, con su fuente.",
+    "start": "Empezar",
+    "saved": "Hay una partida en curso",
+    "resume": "Continuar",
+    "replaces": "Una partida nueva sustituye a la que está en curso.",
+    "notEnough": "Hay muy pocos casos comprobados para hacer un juego para {animal}. La página de peligros muestra lo que dicen las fuentes.",
+    "openDangers": "Ver la página de peligros",
+    "progress": "Carta {position} de {total}",
+    "playingFor": "para {who}",
+    "question": "Para {who}, es…",
+    "kinds": {
+      "food": "Alimento",
+      "plant": "Planta",
+      "medicine": "Medicamento",
+      "household": "Producto de casa",
+      "other": "Otro"
+    },
+    "levels": {
+      "dangerous": "Peligroso",
+      "caution": "Evitar o limitar",
+      "safe_small": "Admitido en poca cantidad"
+    },
+    "answers": {
+      "dangerous": "Peligroso para {animal}",
+      "caution": "Mejor evitar o limitar para {animal}",
+      "safe_small": "Admitido en poca cantidad para {animal}"
+    },
+    "swipeHint": "También puedes deslizar la carta: a la izquierda «{left}», a la derecha «{right}».",
+    "keyboard3": "Con el teclado: teclas 1 a 3.",
+    "keyboard2": "Con el teclado: teclas 1 y 2.",
+    "verdict": {
+      "right": "Bien visto",
+      "over": "Más prudente de lo necesario",
+      "under": "Para recordar: es más arriesgado"
+    },
+    "yourAnswer": "Tu respuesta: {level}",
+    "why": {
+      "named": "Signos descritos {among}: {signs}.",
+      "general": "Signos que describe la fuente: {signs}.",
+      "dangerous": "La fuente citada lo señala como un peligro para {animal}.",
+      "caution": "Según la fuente citada, es mejor no dejarlo al alcance de {animal}, o solo muy poco.",
+      "safe_small": "La fuente citada lo admite en poca cantidad para {animal}, no como comida."
+    },
+    "source": "Fuente: {name}",
+    "sheet": "Ver la ficha",
+    "next": "Carta siguiente",
+    "seeSummary": "Ver qué recordar",
+    "result": "{right, plural, =0 {Ninguna carta bien clasificada} one {# carta bien clasificada} other {# cartas bien clasificadas}} de {total}",
+    "resultUnder": "{count, plural, one {Una es más arriesgada de lo que pensabas: aparece primero.} other {# son más arriesgadas de lo que pensabas: aparecen primero.}}",
+    "remember": "Para recordar para {who}",
+    "reading": "La diferencia entre «peligroso» y «evitar o limitar» es nuestra lectura de las fuentes. Este juego solo muestra casos comprobados: que un producto no aparezca no significa que sea inofensivo.",
+    "further": "Para saber más",
+    "allSheets": "Todas las fichas para {animal}",
+    "again": "Jugar otra vez",
+    "changeAnimal": "Cambiar de animal",
+    "urgency": "¿Un animal ha tragado algo?",
+    "urgencyClose": "Ocultar el número de urgencia"
   }
 }

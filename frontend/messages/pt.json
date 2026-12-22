@@ -1421,7 +1421,9 @@
     "habitatGameTitle": "O que está errado aqui? Encontre os erros do habitat",
     "habitatGameDescription": "Um aquário ou terrário em 3D contém erros frequentes. Encontre-os, leia a explicação com a fonte e veja o habitat corrigido. Acesso livre, sem conta.",
     "dangersTitle": "É tóxico para o meu animal? Alimentos, plantas, medicamentos",
-    "dangersDescription": "Chocolate, lírios, uvas, ibuprofeno: o que dizem as fontes sobre cães, gatos, coelhos e outros animais, os sinais possíveis e o número a que ligar."
+    "dangersDescription": "Chocolate, lírios, uvas, ibuprofeno: o que dizem as fontes sobre cães, gatos, coelhos e outros animais, os sinais possíveis e o número a que ligar.",
+    "dangerGameTitle": "Perigoso ou não? O jogo de alimentos e plantas",
+    "dangerGameDescription": "Classifique alimentos, plantas e produtos de casa para o seu cão, gato ou coelho. Cada resposta indica a fonte."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -4279,5 +4281,71 @@
         "cost": "99 USD por caso, acompanhamento incluído"
       }
     }
+  },
+  "dangerGame": {
+    "title": "Perigoso ou não?",
+    "intro": "Dez alimentos, plantas e produtos de casa para classificar para o seu animal.",
+    "loading": "A preparar as cartas…",
+    "leave": "Sair",
+    "setupTitle": "Uma partida",
+    "animal": "Para que animal?",
+    "rules3": "Cada carta vai para uma destas três respostas. A correção explica porquê, com a fonte.",
+    "rules2": "Para este animal, os casos estabelecidos repartem-se por duas respostas. A correção explica porquê, com a fonte.",
+    "start": "Começar",
+    "saved": "Há uma partida em curso",
+    "resume": "Retomar",
+    "replaces": "Uma nova partida substitui a que está em curso.",
+    "notEnough": "Há poucos casos estabelecidos para fazer um jogo para {animal}. A página dos perigos mostra o que dizem as fontes.",
+    "openDangers": "Ver a página dos perigos",
+    "progress": "Carta {position} de {total}",
+    "playingFor": "para {who}",
+    "question": "Para {who}, é…",
+    "kinds": {
+      "food": "Alimento",
+      "plant": "Planta",
+      "medicine": "Medicamento",
+      "household": "Produto de casa",
+      "other": "Outro"
+    },
+    "levels": {
+      "dangerous": "Perigoso",
+      "caution": "Evitar ou limitar",
+      "safe_small": "Permitido em pequena quantidade"
+    },
+    "answers": {
+      "dangerous": "Perigoso para {animal}",
+      "caution": "A evitar ou limitar para {animal}",
+      "safe_small": "Permitido em pequena quantidade para {animal}"
+    },
+    "swipeHint": "Também pode deslizar a carta: para a esquerda «{left}», para a direita «{right}».",
+    "keyboard3": "No teclado: teclas 1 a 3.",
+    "keyboard2": "No teclado: teclas 1 e 2.",
+    "verdict": {
+      "right": "Bem visto",
+      "over": "Mais cauteloso do que o necessário",
+      "under": "A reter: é mais arriscado"
+    },
+    "yourAnswer": "A sua resposta: {level}",
+    "why": {
+      "named": "Sinais descritos {among}: {signs}.",
+      "general": "Sinais descritos pela fonte: {signs}.",
+      "dangerous": "A fonte citada assinala-o como um perigo para {animal}.",
+      "caution": "Segundo a fonte citada, é melhor não o deixar ao alcance de {animal}, ou dar muito pouco.",
+      "safe_small": "A fonte citada admite-o em pequena quantidade para {animal}, não como refeição."
+    },
+    "source": "Fonte: {name}",
+    "sheet": "Ver a ficha",
+    "next": "Carta seguinte",
+    "seeSummary": "Ver o que reter",
+    "result": "{right, plural, =0 {Nenhuma carta bem classificada} one {# carta bem classificada} other {# cartas bem classificadas}} em {total}",
+    "resultUnder": "{count, plural, one {Uma é mais arriscada do que pensava: aparece primeiro.} other {# são mais arriscadas do que pensava: aparecem primeiro.}}",
+    "remember": "A reter para {who}",
+    "reading": "A diferença entre «perigoso» e «evitar ou limitar» é a nossa leitura das fontes. Este jogo mostra apenas casos estabelecidos: um produto ausente não é necessariamente inofensivo.",
+    "further": "Para saber mais",
+    "allSheets": "Todas as fichas para {animal}",
+    "again": "Jogar de novo",
+    "changeAnimal": "Mudar de animal",
+    "urgency": "Um animal engoliu alguma coisa?",
+    "urgencyClose": "Ocultar o número de urgência"
   }
 }

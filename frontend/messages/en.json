@@ -1421,7 +1421,9 @@
     "habitatGameTitle": "What’s wrong here? Spot the habitat mistakes",
     "habitatGameDescription": "A 3D aquarium or terrarium contains common mistakes. Spot them, read the sourced explanation, then see the habitat fixed. No account needed.",
     "dangersTitle": "Is it toxic for my pet? Foods, plants and medicines",
-    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call."
+    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call.",
+    "dangerGameTitle": "Dangerous or not? A foods and plants game",
+    "dangerGameDescription": "Sort foods, plants and household products for your dog, cat or rabbit. Every answer names its source."
   },
   "agenda": {
     "title": "Care agenda",
@@ -4279,5 +4281,71 @@
         "cost": "99 USD per incident, follow-up included"
       }
     }
+  },
+  "dangerGame": {
+    "title": "Dangerous or not?",
+    "intro": "Ten foods, plants and household products to sort for your pet.",
+    "loading": "Getting the cards ready…",
+    "leave": "Leave",
+    "setupTitle": "A round",
+    "animal": "Which animal?",
+    "rules3": "Each card goes into one of these three answers. The correction says why, with its source.",
+    "rules2": "For this animal, the established cases fall into two answers. The correction says why, with its source.",
+    "start": "Start",
+    "saved": "A round is in progress",
+    "resume": "Resume",
+    "replaces": "A new round replaces the current one.",
+    "notEnough": "Too few established cases to make a game for {animal}. The dangers page shows what the sources say.",
+    "openDangers": "Open the dangers page",
+    "progress": "Card {position} of {total}",
+    "playingFor": "for {who}",
+    "question": "For {who}, it is…",
+    "kinds": {
+      "food": "Food",
+      "plant": "Plant",
+      "medicine": "Medicine",
+      "household": "Household product",
+      "other": "Other"
+    },
+    "levels": {
+      "dangerous": "Dangerous",
+      "caution": "Avoid or limit",
+      "safe_small": "Fine in small amounts"
+    },
+    "answers": {
+      "dangerous": "Dangerous for {animal}",
+      "caution": "Best avoided or limited for {animal}",
+      "safe_small": "Fine in small amounts for {animal}"
+    },
+    "swipeHint": "You can also swipe the card: left for “{left}”, right for “{right}”.",
+    "keyboard3": "Keyboard: keys 1 to 3.",
+    "keyboard2": "Keyboard: keys 1 and 2.",
+    "verdict": {
+      "right": "Well spotted",
+      "over": "More cautious than needed",
+      "under": "Worth remembering: it is riskier"
+    },
+    "yourAnswer": "Your answer: {level}",
+    "why": {
+      "named": "Signs described {among}: {signs}.",
+      "general": "Signs described by the source: {signs}.",
+      "dangerous": "The source flags it as a danger for {animal}.",
+      "caution": "According to the source, it is best kept away from {animal}, or given very sparingly.",
+      "safe_small": "The source allows it in small amounts for {animal}, not as a meal."
+    },
+    "source": "Source: {name}",
+    "sheet": "See the full entry",
+    "next": "Next card",
+    "seeSummary": "See what to remember",
+    "result": "{right, plural, one {# card} other {# cards}} sorted correctly out of {total}",
+    "resultUnder": "{count, plural, one {One is riskier than you thought: it comes first.} other {# are riskier than you thought: they come first.}}",
+    "remember": "To remember for {who}",
+    "reading": "The line between “dangerous” and “avoid or limit” is our reading of the sources. This game only shows established cases: a product that is missing is not necessarily safe.",
+    "further": "Go further",
+    "allSheets": "All entries for {animal}",
+    "again": "Play again",
+    "changeAnimal": "Change animal",
+    "urgency": "Has a pet swallowed something?",
+    "urgencyClose": "Hide the emergency number"
   }
 }

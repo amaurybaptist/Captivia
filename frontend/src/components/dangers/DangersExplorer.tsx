@@ -4,12 +4,10 @@ import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 're
 import { useLocale } from 'next-intl';
 import { ChevronDown, Printer, Share2, X } from 'lucide-react';
 import { Alert, Button, Field, SectionHeader, buttonClasses } from '@/components/ui';
-import { buildCarnetHtml } from '@/lib/carnet-share';
 import { DANGER_ITEMS, DANGER_KINDS, SHOWN_LEVELS, breakdown, dangerLocale, worstLevel, type DangerItem, type DangerKind, type ShownLevel } from '@/lib/dangers/data';
 import { DANGER_GROUPS, dangersPath, isDangerGroup, parseGroups, type DangerGroup } from '@/lib/dangers/groups';
 import { buildIndex, searchDangers } from '@/lib/dangers/search';
 import { useIsNative } from '@/lib/platform';
-import { saveOrShareFile } from '@/lib/save-file';
 import { DangerAnswer, DangerRow } from './DangerEntry';
 import { EmergencyCall } from './EmergencyCall';
 import { FridgeList } from './FridgeList';
@@ -17,6 +15,7 @@ import { LevelMark } from './LevelMark';
 import { FRIDGE_CSS, FRIDGE_PAGE_CSS } from './fridge-styles';
 import type { DangerTexts } from './texts';
 import { onScreen } from './early';
+import { shareFridgeList } from './print';
 import { DangerWords, useDangerWords, useMakeDangerWords } from './useDangerWords';
 import { useMyDangerAnimals } from './useMyDangerAnimals';
 import './dangers.css';
@@ -176,8 +175,7 @@ function Explorer({ texts }: { texts: DangerTexts }) {
     setSharing(true);
     setShareFailed(false);
     try {
-      const html = buildCarnetHtml({ lang: locale, title, css: FRIDGE_CSS + FRIDGE_PAGE_CSS, bodyHtml: fridge.current.outerHTML });
-      await saveOrShareFile(new Blob([html], { type: 'text/html;charset=utf-8' }), `captivia-${selection.join('-')}.html`, title);
+      await shareFridgeList(fridge.current, { lang: locale, title, filename: `captivia-${selection.join('-')}.html` });
     } catch {
       setShareFailed(true);
     } finally {

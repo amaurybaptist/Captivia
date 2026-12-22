@@ -1421,7 +1421,9 @@
     "habitatGameTitle": "Was stimmt hier nicht? Fehler im Habitat finden",
     "habitatGameDescription": "In einem 3D-Aquarium oder -Terrarium stecken häufige Fehler. Finden Sie sie, lesen Sie die Erklärung mit Quelle und sehen Sie die Lösung. Ohne Konto spielbar.",
     "dangersTitle": "Ist das giftig für mein Tier? Futter, Pflanzen, Medikamente",
-    "dangersDescription": "Schokolade, Lilien, Weintrauben, Ibuprofen: Was die Quellen für Hunde, Katzen, Kaninchen und andere Tiere sagen, mögliche Anzeichen und die Nummer für den Notfall."
+    "dangersDescription": "Schokolade, Lilien, Weintrauben, Ibuprofen: Was die Quellen für Hunde, Katzen, Kaninchen und andere Tiere sagen, mögliche Anzeichen und die Nummer für den Notfall.",
+    "dangerGameTitle": "Gefährlich oder nicht? Spiel zu Lebensmitteln und Pflanzen",
+    "dangerGameDescription": "Ordnen Sie Lebensmittel, Pflanzen und Haushaltsprodukte für Hund, Katze oder Kaninchen ein. Jede Antwort nennt ihre Quelle."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -4279,5 +4281,71 @@
         "cost": "99 USD pro Fall, einschließlich Nachbetreuung"
       }
     }
+  },
+  "dangerGame": {
+    "title": "Gefährlich oder nicht?",
+    "intro": "Zehn Lebensmittel, Pflanzen und Haushaltsprodukte, die Sie für Ihr Tier einordnen.",
+    "loading": "Karten werden vorbereitet…",
+    "leave": "Beenden",
+    "setupTitle": "Eine Runde",
+    "animal": "Für welches Tier?",
+    "rules3": "Jede Karte passt zu einer dieser drei Antworten. Die Auflösung nennt den Grund und die Quelle.",
+    "rules2": "Bei diesem Tier verteilen sich die belegten Fälle auf zwei Antworten. Die Auflösung nennt den Grund und die Quelle.",
+    "start": "Starten",
+    "saved": "Eine Runde läuft noch",
+    "resume": "Fortsetzen",
+    "replaces": "Eine neue Runde ersetzt die laufende.",
+    "notEnough": "Für {animal} sind zu wenige Fälle belegt, um daraus ein Spiel zu machen. Die Gefahrenseite zeigt, was die Quellen sagen.",
+    "openDangers": "Zur Gefahrenseite",
+    "progress": "Karte {position} von {total}",
+    "playingFor": "für {who}",
+    "question": "Für {who} ist das …",
+    "kinds": {
+      "food": "Lebensmittel",
+      "plant": "Pflanze",
+      "medicine": "Medikament",
+      "household": "Haushaltsprodukt",
+      "other": "Sonstiges"
+    },
+    "levels": {
+      "dangerous": "Gefährlich",
+      "caution": "Meiden oder begrenzen",
+      "safe_small": "In kleinen Mengen erlaubt"
+    },
+    "answers": {
+      "dangerous": "Gefährlich für {animal}",
+      "caution": "Für {animal} meiden oder begrenzen",
+      "safe_small": "Für {animal} in kleinen Mengen erlaubt"
+    },
+    "swipeHint": "Sie können die Karte auch wischen: nach links „{left}“, nach rechts „{right}“.",
+    "keyboard3": "Mit der Tastatur: Tasten 1 bis 3.",
+    "keyboard2": "Mit der Tastatur: Tasten 1 und 2.",
+    "verdict": {
+      "right": "Gut erkannt",
+      "over": "Vorsichtiger als nötig",
+      "under": "Gut zu merken: Das ist riskanter"
+    },
+    "yourAnswer": "Ihre Antwort: {level}",
+    "why": {
+      "named": "Beschriebene Anzeichen {among}: {signs}.",
+      "general": "Von der Quelle beschriebene Anzeichen: {signs}.",
+      "dangerous": "Die genannte Quelle stuft das als Gefahr für {animal} ein.",
+      "caution": "Laut der genannten Quelle sollte {animal} nicht oder nur sehr wenig davon bekommen.",
+      "safe_small": "Die genannte Quelle erlaubt es für {animal} in kleinen Mengen, nicht als Mahlzeit."
+    },
+    "source": "Quelle: {name}",
+    "sheet": "Zum Eintrag",
+    "next": "Nächste Karte",
+    "seeSummary": "Das Wichtigste ansehen",
+    "result": "{right, plural, =0 {Keine Karte} one {# Karte} other {# Karten}} von {total} richtig eingeordnet",
+    "resultUnder": "{count, plural, one {Eine ist riskanter als gedacht: Sie steht oben.} other {# sind riskanter als gedacht: Sie stehen oben.}}",
+    "remember": "Das sollten Sie für {who} wissen",
+    "reading": "Die Grenze zwischen „gefährlich“ und „meiden oder begrenzen“ ist unsere Lesart der Quellen. Das Spiel zeigt nur belegte Fälle: Was hier fehlt, ist nicht unbedingt harmlos.",
+    "further": "Mehr dazu",
+    "allSheets": "Alle Einträge für {animal}",
+    "again": "Noch eine Runde",
+    "changeAnimal": "Anderes Tier",
+    "urgency": "Hat ein Tier etwas verschluckt?",
+    "urgencyClose": "Notrufnummer ausblenden"
   }
 }

@@ -1421,7 +1421,9 @@
     "habitatGameTitle": "Qu’est-ce qui cloche ? Trouvez les erreurs de l’habitat",
     "habitatGameDescription": "Un aquarium ou un terrarium en 3D contient des erreurs courantes. Repérez-les, lisez l’explication et sa source, puis voyez l’habitat réparé. Ouvert sans compte.",
     "dangersTitle": "Est-ce dangereux pour mon animal ? Aliments, plantes, médicaments",
-    "dangersDescription": "Chocolat, lis, raisin, ibuprofène : ce que disent les sources pour le chien, le chat, le lapin et d’autres animaux, les signes possibles et le numéro à appeler."
+    "dangersDescription": "Chocolat, lis, raisin, ibuprofène : ce que disent les sources pour le chien, le chat, le lapin et d’autres animaux, les signes possibles et le numéro à appeler.",
+    "dangerGameTitle": "Dangereux ou pas ? Le jeu des aliments et plantes",
+    "dangerGameDescription": "Classez aliments, plantes et produits de la maison pour votre chien, chat ou lapin. Chaque réponse cite sa source."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -4279,5 +4281,71 @@
         "cost": "99 USD par cas, suivi compris"
       }
     }
+  },
+  "dangerGame": {
+    "title": "Dangereux ou pas ?",
+    "intro": "Dix aliments, plantes et produits de la maison à classer pour votre animal.",
+    "loading": "Préparation des cartes…",
+    "leave": "Quitter",
+    "setupTitle": "Une partie",
+    "animal": "Pour quel animal ?",
+    "rules3": "Chaque carte se range dans une de ces trois réponses. La correction dit pourquoi, avec sa source.",
+    "rules2": "Pour cet animal, les cas établis se répartissent en deux réponses. La correction dit pourquoi, avec sa source.",
+    "start": "Commencer",
+    "saved": "Une partie est en cours",
+    "resume": "Reprendre",
+    "replaces": "Une nouvelle partie remplace celle en cours.",
+    "notEnough": "Trop peu de cas sont établis pour en faire un jeu pour {animal}. La page des dangers montre ce que disent les sources.",
+    "openDangers": "Voir la page des dangers",
+    "progress": "Carte {position} sur {total}",
+    "playingFor": "pour {who}",
+    "question": "Pour {who}, c’est…",
+    "kinds": {
+      "food": "Aliment",
+      "plant": "Plante",
+      "medicine": "Médicament",
+      "household": "Produit de la maison",
+      "other": "Autre"
+    },
+    "levels": {
+      "dangerous": "Dangereux",
+      "caution": "À éviter ou limiter",
+      "safe_small": "Admis en petite quantité"
+    },
+    "answers": {
+      "dangerous": "Dangereux pour {animal}",
+      "caution": "À éviter ou limiter pour {animal}",
+      "safe_small": "Admis en petite quantité pour {animal}"
+    },
+    "swipeHint": "Vous pouvez aussi balayer la carte : à gauche « {left} », à droite « {right} ».",
+    "keyboard3": "Au clavier : touches 1 à 3.",
+    "keyboard2": "Au clavier : touches 1 et 2.",
+    "verdict": {
+      "right": "Bien vu",
+      "over": "Plus prudent que nécessaire",
+      "under": "À retenir : c’est plus risqué"
+    },
+    "yourAnswer": "Votre réponse : {level}",
+    "why": {
+      "named": "Signes décrits {among} : {signs}.",
+      "general": "Signes décrits par la source : {signs}.",
+      "dangerous": "La source citée le signale comme un danger pour {animal}.",
+      "caution": "D’après la source citée, mieux vaut ne pas en laisser à la portée de {animal}, ou très peu.",
+      "safe_small": "La source citée l’admet en petite quantité pour {animal}, pas comme un repas."
+    },
+    "source": "Source : {name}",
+    "sheet": "Voir la fiche",
+    "next": "Carte suivante",
+    "seeSummary": "Voir ce qu’il faut retenir",
+    "result": "{right, plural, =0 {Aucune carte bien classée} one {# carte bien classée} other {# cartes bien classées}} sur {total}",
+    "resultUnder": "{count, plural, one {Une est plus risquée que vous ne le pensiez : elle vient en premier.} other {# sont plus risquées que vous ne le pensiez : elles viennent en premier.}}",
+    "remember": "À retenir pour {who}",
+    "reading": "La différence entre « dangereux » et « à éviter ou limiter » est notre lecture des sources. Ce jeu ne montre que des cas établis : un produit absent n’est pas forcément sans danger.",
+    "further": "Pour aller plus loin",
+    "allSheets": "Toutes les fiches pour {animal}",
+    "again": "Rejouer",
+    "changeAnimal": "Changer d’animal",
+    "urgency": "Un animal a avalé quelque chose ?",
+    "urgencyClose": "Masquer le numéro d’urgence"
   }
 }
