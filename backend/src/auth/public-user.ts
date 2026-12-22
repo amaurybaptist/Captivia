@@ -1,6 +1,6 @@
 import type { User } from '@prisma/client';
 import { effectivePremium } from '../common/operators';
-import { CURRENT_TERMS_VERSION } from './auth.constants';
+import { CURRENT_TERMS_VERSION, guestRetentionDays } from './auth.constants';
 
 type UserRow = Pick<
   User,
@@ -33,6 +33,8 @@ export function toPublicUser(user: UserRow) {
     /** Les CGU ont changé depuis l'accord de ce compte (W2-03). Un invité n'a rien accepté encore. */
     termsOutdated: !user.isGuest && user.termsVersion !== CURRENT_TERMS_VERSION,
     createdAt: user.createdAt,
+    /** Sans compte, le carnet est effacé après ce nombre de jours sans utilisation : à annoncer. */
+    ...(user.isGuest ? { guestRetentionDays: guestRetentionDays() } : {}),
   };
 }
 

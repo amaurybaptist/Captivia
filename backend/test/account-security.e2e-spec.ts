@@ -145,6 +145,7 @@ describe('Sécurité du compte (e2e)', () => {
 
       const visitor = await guest({ timezone: 'America/Montreal' });
       expect(visitor.user.timezone).toBe('America/Montreal');
+      expect(visitor.user).toMatchObject({ guestRetentionDays: 90 });
       // Fuseau inconnu du serveur : ignoré, l'inscription passe.
       const odd = await guest({ timezone: 'Mars/Olympus' });
       expect(odd.user.timezone).toBe('Europe/Paris');
