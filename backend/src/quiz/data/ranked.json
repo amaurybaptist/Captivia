@@ -56,7 +56,7 @@
     "explanation": "Il maschio adulto è nero, con becco e contorno dell’occhio giallo arancio. La femmina è bruna, becco compreso."
    },
    "pt": {
-    "prompt": "De que cor é o bico do melro macho?",
+    "prompt": "De que cor é o bico do melro-preto macho?",
     "options": [
      "Amarelo-alaranjado",
      "Azul-celeste",
@@ -189,7 +189,7 @@
      "Gemme",
      "Chiocciole"
     ],
-    "explanation": "Le cattura in volo e le strofina su un ramo per svuotare il veleno e togliere il pungiglione prima di inghiottirle."
+    "explanation": "Le cattura in volo e le strofina su un ramo per far uscire il veleno e togliere il pungiglione prima di inghiottirle."
    },
    "pt": {
     "prompt": "Qual é o alimento preferido do abelharuco?",
@@ -312,8 +312,8 @@
     "options": [
      "Mit der Zunge",
      "Mit den Krallen",
-     "Durch die Nasenlöcher",
-     "Mit den Flügeln"
+     "Nur mit dem Schnabel",
+     "Mit dem Kehlsack"
     ],
     "explanation": "Seine lange, gespaltene Zunge schnellt mehr als zehnmal pro Sekunde in die Blüte und holt den Nektar heraus."
    },
@@ -366,7 +366,7 @@
     "explanation": "Young swans are grey, then grey-brown. They take more than a year to turn fully white."
    },
    "es": {
-    "prompt": "¿De qué color es el plumón de los jóvenes cisnes vulgares?",
+    "prompt": "¿De qué color es el plumón de las crías del cisne vulgar?",
     "options": [
      "Gris",
      "Amarillo vivo",
@@ -399,7 +399,7 @@
     "prompt": "De que cor é a penugem dos jovens cisnes-mudos?",
     "options": [
      "Cinzenta",
-     "Amarela viva",
+     "Amarelo-viva",
      "Preta",
      "Arruivada"
     ],
@@ -464,7 +464,7 @@
     "explanation": "Scava una galleria nell’erba delle scogliere, o occupa la tana di un coniglio, e vi porta il becco pieno di pesci."
    },
    "pt": {
-    "prompt": "Onde cria o papagaio-do-mar a sua cria?",
+    "prompt": "Onde cuida o papagaio-do-mar da sua cria?",
     "options": [
      "Numa toca",
      "No topo de um abeto",
@@ -509,7 +509,7 @@
      "De México",
      "De Noruega"
     ],
-    "explanation": "Esta águila pescadora figura en el escudo de Estados Unidos desde 1782. La cabeza no se le vuelve blanca hasta los cinco años."
+    "explanation": "Esta águila, que come sobre todo peces, figura en el sello de Estados Unidos desde 1782. La cabeza no se le vuelve blanca hasta los cinco años."
    },
    "de": {
     "prompt": "Welches Land hat den Weißkopfseeadler als Wappentier?",
@@ -532,7 +532,7 @@
     "explanation": "Quest’aquila pescatrice compare sul sigillo degli Stati Uniti dal 1782. La testa diventa bianca solo verso i cinque anni."
    },
    "pt": {
-    "prompt": "De que país é símbolo a águia-careca?",
+    "prompt": "De que país é símbolo a águia-de-cabeça-branca?",
     "options": [
      "Dos Estados Unidos",
      "Do Canadá",
@@ -675,7 +675,7 @@
      "No deserto",
      "Em ilhotas de coral"
     ],
-    "explanation": "Vive nos Alpes do Sul, por vezes na neve. Curioso, arranca de bom grado as borrachas dos carros estacionados."
+    "explanation": "Vive nos Alpes do Sul, por vezes na neve. Curioso, gosta de arrancar as borrachas dos carros estacionados."
    }
   }
  },
@@ -703,10 +703,10 @@
      "Nearly two thousand",
      "None in the wild"
     ],
-    "explanation": "The last ones were captured for a rescue breeding programme. Released since 1992, they again number several hundred."
+    "explanation": "The last ones were taken into a conservation breeding programme. Released since 1992, they again number several hundred."
    },
    "es": {
-    "prompt": "¿Cuántos cóndores de California quedaban en 1982?",
+    "prompt": "¿Cuántos cóndores californianos quedaban en 1982?",
     "options": [
      "Una veintena",
      "Unos doscientos",
@@ -859,7 +859,7 @@
      "Zähne",
      "Giftstacheln"
     ],
-    "explanation": "Bei Gefahr springen sie aus dem Nest ins Wasser und klettern mit den Krallen wieder auf den Baum. Später verschwinden sie."
+    "explanation": "Bei Gefahr springen sie aus dem Nest ins Wasser und klettern mit den Krallen wieder auf den Baum. Später bilden sich die Krallen zurück."
    },
    "it": {
     "prompt": "Che cosa hanno sulle ali i pulcini di hoazin?",
@@ -900,12 +900,12 @@
     "explanation": "Il noue des bandes d’herbe et de palme, puis se suspend dessous pour attirer une femelle. Si le nid lui déplaît, il en refait un."
    },
    "en": {
-    "prompt": "Who weaves the nest in the village weaver?",
+    "prompt": "Among village weavers, who weaves the nest?",
     "options": [
      "The male",
      "The female",
      "The whole colony",
-     "Last year’s young"
+     "This year’s young"
     ],
     "explanation": "He knots strips of grass and palm, then hangs beneath to attract a female. If she turns it down, he builds another."
    },
@@ -927,10 +927,10 @@
      "Die ganze Kolonie",
      "Die Jungvögel"
     ],
-    "explanation": "Es verknotet Gras- und Palmstreifen und hängt sich dann darunter, um ein Weibchen anzulocken. Gefällt es nicht, baut es neu."
+    "explanation": "Es verknotet Gras- und Palmstreifen und hängt sich dann darunter, um ein Weibchen anzulocken. Gefällt diesem das Nest nicht, baut das Männchen ein neues."
    },
    "it": {
-    "prompt": "Chi intreccia il nido nel tessitore dei villaggi?",
+    "prompt": "Chi intreccia il nido tra i tessitori dei villaggi?",
     "options": [
      "Il maschio",
      "La femmina",
@@ -998,7 +998,7 @@
     "explanation": "Das Männchen ist leuchtend grün. Der Unterschied ist so groß, dass man beide lange für verschiedene Arten hielt."
    },
    "it": {
-    "prompt": "Nel pappagallo ecletto, quale uccello è rosso e blu?",
+    "prompt": "Nel pappagallo eclettico, quale uccello è rosso e blu?",
     "options": [
      "La femmina",
      "Il maschio",
@@ -1036,7 +1036,7 @@
     "explanation": "Le sac gonflé comme un ballon, il renverse la tête, claque du bec et fait trembler ses ailes au passage des femelles."
    },
    "en": {
-    "prompt": "What does the male magnificent frigatebird inflate to court?",
+    "prompt": "What does the male magnificent frigatebird inflate to attract a mate?",
     "options": [
      "A red throat pouch",
      "A ridge of skin on its back",
@@ -1063,7 +1063,7 @@
      "Seine blauen Wangen",
      "Zwei gelbe Säcke an den Seiten"
     ],
-    "explanation": "Mit dem Sack wie ein Ballon wirft er den Kopf zurück, klappert mit dem Schnabel und lässt die Flügel zittern."
+    "explanation": "Ist der Sack prall wie ein Ballon, wirft er den Kopf zurück, klappert mit dem Schnabel und lässt die Flügel zittern, sobald Weibchen vorbeifliegen."
    },
    "it": {
     "prompt": "Che cosa gonfia il maschio di fregata magnifica per corteggiare?",
@@ -1076,7 +1076,7 @@
     "explanation": "Con la sacca gonfia come un palloncino rovescia la testa, batte il becco e fa tremare le ali al passaggio delle femmine."
    },
    "pt": {
-    "prompt": "O que enche de ar a fragata-magnífica macho para cortejar?",
+    "prompt": "O que enche de ar a fragata-magnífica macho para cortejar as fêmeas?",
     "options": [
      "Uma bolsa vermelha na garganta",
      "Uma crista de pele no dorso",
@@ -1141,7 +1141,7 @@
      "In Giappone",
      "In Iran"
     ],
-    "explanation": "Superano l’Himalaya. Nel villaggio di Khichan, in Rajasthan, ogni inverno se ne nutrono migliaia."
+    "explanation": "Superano l’Himalaya. Nel villaggio di Khichan, in Rajasthan, ogni inverno ne vengono nutrite migliaia."
    },
    "pt": {
     "prompt": "Onde passa o inverno a maioria dos grous-pequenos da Ásia Central?",
@@ -1151,7 +1151,7 @@
      "No Japão",
      "No Irão"
     ],
-    "explanation": "Atravessam os Himalaias. Na aldeia de Khichan, no Rajastão, alimentam-se milhares deles todos os invernos."
+    "explanation": "Atravessam os Himalaias. Na aldeia de Khichan, no Rajastão, milhares deles são alimentados pelos habitantes todos os invernos."
    }
   }
  },
@@ -1169,7 +1169,7 @@
      "Au Pérou",
      "Au Venezuela"
     ],
-    "explanation": "Il avait disparu de la nature vers 2000. Des oiseaux nés en captivité ont été relâchés dans la caatinga, la savane sèche du Nordeste."
+    "explanation": "Il avait disparu de la nature vers 2000. Des oiseaux nés en captivité ont été relâchés dans la caatinga, la forêt sèche et épineuse du Nordeste."
    },
    "en": {
     "prompt": "In which country was Spix’s macaw reintroduced in 2022?",
@@ -1335,7 +1335,7 @@
      "Eicheln",
      "Einen Schlafplatz"
     ],
-    "explanation": "Er leckt den Saft und die Insekten auf, die er anlockt. Auch Kolibris trinken aus denselben Löchern."
+    "explanation": "Er leckt den Saft auf und auch die Insekten, die davon angelockt werden. Auch Kolibris trinken aus denselben Löchern."
    },
    "it": {
     "prompt": "Che cosa cerca il picchio panciagialla quando pratica file di piccoli fori?",
@@ -1549,7 +1549,7 @@
      "Di forbice",
      "Di fiore"
     ],
-    "explanation": "Le barbe fragili cadono lungo il rachide e restano solo in punta. Davanti a un predatore oscilla la coda come un pendolo."
+    "explanation": "Le barbe fragili cadono lungo il rachide e restano solo in punta. Davanti a un predatore fa oscillare la coda come un pendolo."
    },
    "pt": {
     "prompt": "Que forma têm as penas centrais da cauda do udu-de-sobrancelha-azul?",
@@ -1570,62 +1570,62 @@
   "taxon": "Puffinus puffinus",
   "text": {
    "fr": {
-    "prompt": "Quel âge a dépassé un puffin des Anglais bagué ?",
+    "prompt": "Quel âge ont atteint les puffins des Anglais bagués les plus vieux ?",
     "options": [
-     "Cinquante ans",
-     "Dix ans",
-     "Vingt ans",
-     "Cent vingt ans"
+     "Plus de cinquante ans",
+     "Environ dix ans",
+     "Environ vingt ans",
+     "Environ cent vingt ans"
     ],
     "explanation": "Certains ont été repris plus de cinquante ans après leur baguage. Chaque automne, l’espèce rejoint les eaux d’Amérique du Sud."
    },
    "en": {
-    "prompt": "What age has a ringed Manx shearwater exceeded?",
+    "prompt": "How old were the oldest ringed Manx shearwaters?",
     "options": [
-     "Fifty years",
-     "Ten years",
-     "Twenty years",
-     "A hundred and twenty years"
+     "More than fifty years",
+     "About ten years",
+     "About twenty years",
+     "About a hundred and twenty years"
     ],
-    "explanation": "Some have been recaught more than fifty years after ringing. Every autumn the species heads for the waters off South America."
+    "explanation": "Some have been recaptured more than fifty years after ringing. Every autumn the species heads for the waters off South America."
    },
    "es": {
-    "prompt": "¿Qué edad ha superado una pardela pichoneta anillada?",
+    "prompt": "¿Qué edad han alcanzado las pardelas pichonetas anilladas más viejas?",
     "options": [
-     "Cincuenta años",
-     "Diez años",
-     "Veinte años",
-     "Ciento veinte años"
+     "Más de cincuenta años",
+     "Unos diez años",
+     "Unos veinte años",
+     "Unos ciento veinte años"
     ],
     "explanation": "Algunas se han recapturado más de cincuenta años después de anillarlas. Cada otoño la especie viaja a aguas de Sudamérica."
    },
    "de": {
-    "prompt": "Welches Alter hat ein beringter Atlantiksturmtaucher übertroffen?",
+    "prompt": "Wie alt wurden die ältesten beringten Atlantiksturmtaucher?",
     "options": [
-     "Fünfzig Jahre",
-     "Zehn Jahre",
-     "Zwanzig Jahre",
-     "Hundertzwanzig Jahre"
+     "Über fünfzig Jahre",
+     "Etwa zehn Jahre",
+     "Etwa zwanzig Jahre",
+     "Etwa hundertzwanzig Jahre"
     ],
     "explanation": "Manche wurden mehr als fünfzig Jahre nach der Beringung wiedergefangen. Jeden Herbst zieht die Art in die Gewässer vor Südamerika."
    },
    "it": {
-    "prompt": "Quale età ha superato una berta minore atlantica inanellata?",
+    "prompt": "Che età hanno raggiunto le berte minori atlantiche inanellate più vecchie?",
     "options": [
-     "Cinquant’anni",
-     "Dieci anni",
-     "Vent’anni",
-     "Centoventi anni"
+     "Più di cinquant’anni",
+     "Circa dieci anni",
+     "Circa vent’anni",
+     "Circa centoventi anni"
     ],
     "explanation": "Alcune sono state ricatturate più di cinquant’anni dopo l’inanellamento. Ogni autunno la specie raggiunge le acque del Sud America."
    },
    "pt": {
-    "prompt": "Que idade ultrapassou um fura-bucho-do-atlântico anilhado?",
+    "prompt": "Que idade atingiram os fura-buchos-do-atlântico anilhados mais velhos?",
     "options": [
-     "Cinquenta anos",
-     "Dez anos",
-     "Vinte anos",
-     "Cento e vinte anos"
+     "Mais de cinquenta anos",
+     "Cerca de dez anos",
+     "Cerca de vinte anos",
+     "Cerca de cento e vinte anos"
     ],
     "explanation": "Alguns foram recapturados mais de cinquenta anos depois de anilhados. Todos os outonos a espécie segue para as águas da América do Sul."
    }
@@ -1645,7 +1645,7 @@
      "La tortue d’Hermann",
      "La tortue alligator"
     ],
-    "explanation": "Elle dépasse souvent 400 kg. Sa carapace n’a pas de plaques dures : une peau épaisse, comme du cuir, la recouvre."
+    "explanation": "Elle pèse souvent plus de 300 kg. Sa carapace n’a pas de plaques dures : une peau épaisse, comme du cuir, la recouvre."
    },
    "en": {
     "prompt": "What is the largest living turtle?",
@@ -1655,7 +1655,7 @@
      "Hermann’s tortoise",
      "The alligator snapping turtle"
     ],
-    "explanation": "It often weighs more than 400 kg. Its shell has no hard plates: it is covered in thick, leathery skin."
+    "explanation": "It often weighs more than 300 kg. Its shell has no hard plates: it is covered in thick, leathery skin."
    },
    "es": {
     "prompt": "¿Cuál es la tortuga actual más grande?",
@@ -1665,17 +1665,17 @@
      "La tortuga mediterránea",
      "La tortuga caimán"
     ],
-    "explanation": "Suele superar los 400 kg. Su caparazón no tiene placas duras: lo cubre una piel gruesa, parecida al cuero."
+    "explanation": "A menudo pesa más de 300 kg. Su caparazón no tiene placas duras: lo cubre una piel gruesa, parecida al cuero."
    },
    "de": {
     "prompt": "Welche ist die größte lebende Schildkröte?",
     "options": [
-     "Lederschildkröte",
-     "Suppenschildkröte",
-     "Griechische Landschildkröte",
-     "Geierschildkröte"
+     "Die Lederschildkröte",
+     "Die Grüne Meeresschildkröte",
+     "Die Griechische Landschildkröte",
+     "Die Geierschildkröte"
     ],
-    "explanation": "Sie wiegt oft mehr als 400 kg. Ihr Panzer hat keine harten Hornschilde, sondern eine dicke, lederartige Haut."
+    "explanation": "Sie wiegt oft mehr als 300 kg. Ihr Panzer hat keine harten Hornschilde, sondern eine dicke, lederartige Haut."
    },
    "it": {
     "prompt": "Qual è la tartaruga vivente più grande?",
@@ -1685,7 +1685,7 @@
      "La testuggine di Hermann",
      "La tartaruga alligatore"
     ],
-    "explanation": "Supera spesso i 400 kg. Il suo carapace non ha scudi duri: è coperto da una pelle spessa, simile al cuoio."
+    "explanation": "Supera spesso i 300 kg. Il suo carapace non ha scudi duri: è coperto da una pelle spessa, simile al cuoio."
    },
    "pt": {
     "prompt": "Qual é a maior tartaruga atual?",
@@ -1695,7 +1695,7 @@
      "A tartaruga-de-hermann",
      "A tartaruga-aligátor"
     ],
-    "explanation": "Pesa muitas vezes mais de 400 kg. A carapaça não tem placas duras: está coberta por uma pele espessa, parecida com couro."
+    "explanation": "Pesa muitas vezes mais de 300 kg. A carapaça não tem placas duras: está coberta por uma pele espessa, parecida com couro."
    }
   }
  },
@@ -1824,7 +1824,7 @@
     "explanation": "Allarga le costole del collo e la pelle si tende. Sembra più grande e avverte prima di mordere."
    },
    "pt": {
-    "prompt": "O que abre a cobra-capelo-indiana quando se ergue?",
+    "prompt": "O que abre a cobra-indiana quando se ergue?",
     "options": [
      "Um capelo",
      "Umas asas",
@@ -1852,7 +1852,7 @@
     "explanation": "Il ouvre grand la gueule et déploie un repli de peau autour du cou. Si cela ne suffit pas, il s’enfuit sur deux pattes."
    },
    "en": {
-    "prompt": "What does the frilled lizard do in front of a predator?",
+    "prompt": "What does the frilled lizard do when faced with a predator?",
     "options": [
      "It opens its frill",
      "It rolls into a ball",
@@ -1869,10 +1869,10 @@
      "Se pega al techo",
      "Silba una melodía"
     ],
-    "explanation": "Abre mucho la boca y despliega un pliegue de piel alrededor del cuello. Si no basta, huye sobre dos patas."
+    "explanation": "Abre mucho la boca y extiende la piel que le rodea el cuello. Si no basta, huye sobre dos patas."
    },
    "de": {
-    "prompt": "Was tut die Kragenechse vor einem Feind?",
+    "prompt": "Was tut die Kragenechse, wenn sich ein Feind nähert?",
     "options": [
      "Sie öffnet ihren Kragen",
      "Sie rollt sich zur Kugel",
@@ -1960,7 +1960,7 @@
     "explanation": "Il pezzo staccato continua a muoversi e distrae l’aggressore. La coda ricresce, più corta e sostenuta da cartilagine."
    },
    "pt": {
-    "prompt": "O que pode perder uma lagartixa-ágil para escapar a um predador?",
+    "prompt": "O que pode perder um lagarto-ágil para escapar a um predador?",
     "options": [
      "A cauda",
      "Uma pata",
@@ -2028,7 +2028,7 @@
     "explanation": "Una squama trasparente protegge ogni occhio. Prima della muta diventa bluastra, poi si stacca con la vecchia pelle."
    },
    "pt": {
-    "prompt": "Porque nunca pisca os olhos uma pitão?",
+    "prompt": "Porque nunca pisca os olhos um pitão?",
     "options": [
      "Não tem pálpebras",
      "Tem medo da luz",
@@ -2096,7 +2096,7 @@
     "explanation": "La sua temperatura dipende dall’ambiente. Il sole la aiuta a digerire, asciuga il guscio e fornisce gli UVB utili per la vitamina D."
    },
    "pt": {
-    "prompt": "Porque fica uma tartaruga-da-flórida ao sol num ramo?",
+    "prompt": "Porque fica uma tartaruga-da-florida ao sol num ramo?",
     "options": [
      "Para aquecer o corpo",
      "Para pôr os ovos",
@@ -2147,7 +2147,7 @@
     "prompt": "Wonach sieht die Fransenschildkröte aus Amazonien aus?",
     "options": [
      "Nach welkem Laub",
-     "Nach weißem Kiesel",
+     "Nach einem weißen Kiesel",
      "Nach einer roten Blüte",
      "Nach einem Seestern"
     ],
@@ -2345,7 +2345,7 @@
      "Dentro de un coral",
      "Sobre un alga"
     ],
-    "explanation": "Caza anguilas en el mar, pero vuelve a tierra para digerir, mudar la piel y poner."
+    "explanation": "Caza anguilas en el mar, pero vuelve a tierra para digerir, mudar la piel y poner los huevos."
    },
    "de": {
     "prompt": "Wo legt der Nattern-Plattschwanz seine Eier ab?",
@@ -2355,7 +2355,7 @@
      "In einer Koralle",
      "Auf einer Alge"
     ],
-    "explanation": "Die Seeschlange jagt Aale im Meer, kommt aber zum Verdauen, Häuten und zur Eiablage an Land."
+    "explanation": "Die Seeschlange jagt aalartige Fische im Meer, kommt aber zum Verdauen, Häuten und zur Eiablage an Land."
    },
    "it": {
     "prompt": "Dove depone le uova il serpente di mare dalle labbra gialle?",
@@ -2375,7 +2375,7 @@
      "Dentro de um coral",
      "Sobre uma alga"
     ],
-    "explanation": "Caça enguias no mar, mas volta a terra para digerir, mudar a pele e pôr os ovos."
+    "explanation": "Caça enguias no mar, mas volta a terra para digerir, mudar de pele e pôr os ovos."
    }
   }
  },
@@ -2426,7 +2426,7 @@
     "explanation": "Ihre Beine gleichen denen der Meeresschildkröten. Zum Atmen streckt sie die schweineähnliche Nase aus dem Wasser."
    },
    "it": {
-    "prompt": "Che cosa distingue la tartaruga dal naso di porco dalle altre d’acqua dolce?",
+    "prompt": "Che cosa distingue la tartaruga dal naso di porco dalle altre tartarughe d’acqua dolce?",
     "options": [
      "Le zampe simili a pinne",
      "L’assenza di carapace",
@@ -2466,7 +2466,7 @@
    "en": {
     "prompt": "Why was the crested gecko thought extinct until 1994?",
     "options": [
-     "Nobody had seen it again",
+     "Nobody had seen one for decades",
      "A volcano had destroyed its island",
      "It had been renamed",
      "It was taken for a frog"
@@ -2486,7 +2486,7 @@
    "de": {
     "prompt": "Warum galt der Kronengecko bis 1994 als ausgestorben?",
     "options": [
-     "Niemand hatte ihn gesehen",
+     "Niemand hatte ihn wiedergesehen",
      "Ein Vulkan hatte seine Insel zerstört",
      "Er hatte einen neuen Namen",
      "Man hielt ihn für einen Frosch"
@@ -2642,7 +2642,7 @@
    "pt": {
     "prompt": "O que abre o macho do anole-verde quando se exibe?",
     "options": [
-     "Uma prega rosa na garganta",
+     "Uma prega cor-de-rosa na garganta",
      "Uma asa de pele",
      "Uma cauda em leque",
      "Uma crista de penas"
@@ -2811,7 +2811,7 @@
      "Detecting salt",
      "Breaking ice"
     ],
-    "explanation": "Called the ghara, it makes a buzz resonate that attracts females. It gave the species its name."
+    "explanation": "Called the ghara, it amplifies a buzzing sound that attracts females. It gave the species its name."
    },
    "es": {
     "prompt": "¿Para qué sirve el bulto del hocico del gavial macho?",
@@ -2892,7 +2892,7 @@
     "explanation": "Durante episodios de El Niño, algunos adultos perdieron hasta un 20 % de su longitud y luego volvieron a crecer."
    },
    "de": {
-    "prompt": "Was kann die Meerechse, wenn lange Futter fehlt?",
+    "prompt": "Was kann die Meerechse tun, wenn die Nahrung lange knapp ist?",
     "options": [
      "Schrumpfen",
      "Zum Festland schwimmen",
@@ -2937,7 +2937,7 @@
      "L’âge de la mère",
      "La couleur de la coquille"
     ],
-    "explanation": "Il n’a pas de chromosomes sexuels. Autour de 32 °C naissent surtout des mâles ; plus bas, surtout des femelles."
+    "explanation": "Il n’a pas de chromosomes sexuels. Autour de 32 °C naissent surtout des mâles ; plus bas ou nettement plus haut, surtout des femelles."
    },
    "en": {
     "prompt": "What decides the sex of Nile crocodile hatchlings?",
@@ -2947,7 +2947,7 @@
      "The mother’s age",
      "The colour of the eggshell"
     ],
-    "explanation": "They have no sex chromosomes. Around 32 °C mostly males hatch; lower temperatures give mostly females."
+    "explanation": "They have no sex chromosomes. Around 32 °C mostly males hatch; lower or much higher temperatures give mostly females."
    },
    "es": {
     "prompt": "¿Qué decide el sexo de las crías del cocodrilo del Nilo?",
@@ -2957,7 +2957,7 @@
      "La edad de la madre",
      "El color de la cáscara"
     ],
-    "explanation": "No tiene cromosomas sexuales. En torno a 32 °C nacen sobre todo machos; más abajo, sobre todo hembras."
+    "explanation": "No tiene cromosomas sexuales. En torno a 32 °C nacen sobre todo machos; más abajo o bastante más arriba, sobre todo hembras."
    },
    "de": {
     "prompt": "Was bestimmt das Geschlecht der Jungen beim Nilkrokodil?",
@@ -2967,7 +2967,7 @@
      "Das Alter der Mutter",
      "Die Farbe der Schale"
     ],
-    "explanation": "Es hat keine Geschlechtschromosomen. Um 32 °C schlüpfen vor allem Männchen, darunter vor allem Weibchen."
+    "explanation": "Es hat keine Geschlechtschromosomen. Um 32 °C schlüpfen vor allem Männchen, darunter oder deutlich darüber vor allem Weibchen."
    },
    "it": {
     "prompt": "Che cosa decide il sesso dei piccoli nel coccodrillo del Nilo?",
@@ -2977,7 +2977,7 @@
      "L’età della madre",
      "Il colore del guscio"
     ],
-    "explanation": "Non ha cromosomi sessuali. Intorno ai 32 °C nascono soprattutto maschi, più in basso soprattutto femmine."
+    "explanation": "Non ha cromosomi sessuali. Intorno ai 32 °C nascono soprattutto maschi, più in basso o molto più in alto soprattutto femmine."
    },
    "pt": {
     "prompt": "O que decide o sexo das crias do crocodilo-do-nilo?",
@@ -2987,7 +2987,7 @@
      "A idade da mãe",
      "A cor da casca"
     ],
-    "explanation": "Não tem cromossomas sexuais. Por volta de 32 °C nascem sobretudo machos; abaixo disso, sobretudo fêmeas."
+    "explanation": "Não tem cromossomas sexuais. Por volta de 32 °C nascem sobretudo machos; abaixo ou bastante acima disso, sobretudo fêmeas."
    }
   }
  },
@@ -3048,7 +3048,7 @@
     "explanation": "Se disturbata può svuotare questa riserva e non superare la siccità. Per questo non bisogna mai sollevarla."
    },
    "pt": {
-    "prompt": "Onde guarda água para os meses secos a tartaruga-do-deserto-de-mojave?",
+    "prompt": "Onde guarda a tartaruga-do-deserto água para os meses secos?",
     "options": [
      "Na bexiga",
      "Na carapaça",
@@ -3116,7 +3116,7 @@
     "explanation": "I fianchi verdi segnalano a femmine e rivali un maschio in buone condizioni. La femmina resta bruna."
    },
    "pt": {
-    "prompt": "Porque ficam verdes na primavera os machos de lagartixa-ágil?",
+    "prompt": "Porque ficam verdes na primavera alguns machos de lagarto-ágil?",
     "options": [
      "É a libré nupcial",
      "Comem mais erva",
@@ -3562,7 +3562,7 @@
     "explanation": "Mated at the end of summer, they dig in alone. In spring each one founds a new colony."
    },
    "es": {
-    "prompt": "¿Quién pasa el invierno en el abejorro común?",
+    "prompt": "¿Qué abejorros comunes sobreviven al invierno?",
     "options": [
      "Las reinas jóvenes",
      "Toda la colonia",
@@ -3582,7 +3582,7 @@
     "explanation": "Im Spätsommer begattet, graben sie sich einzeln ein. Im Frühjahr gründet jede ein neues Volk."
    },
    "it": {
-    "prompt": "Chi passa l’inverno nel bombo terrestre?",
+    "prompt": "Tra i bombi terrestri, chi supera l’inverno?",
     "options": [
      "Le giovani regine",
      "Tutta la colonia",
@@ -3592,7 +3592,7 @@
     "explanation": "Fecondate a fine estate, si interrano da sole. In primavera ognuna fonda una nuova colonia."
    },
    "pt": {
-    "prompt": "Quem passa o inverno no abelhão-terrestre?",
+    "prompt": "Entre os abelhões-terrestres, quem sobrevive ao inverno?",
     "options": [
      "As jovens rainhas",
      "Toda a colónia",
@@ -3622,7 +3622,7 @@
    "en": {
     "prompt": "What pattern does the peacock butterfly have on its wings?",
     "options": [
-     "Large eyes",
+     "Large eyespots",
      "Zebra stripes",
      "Letters",
      "Hearts"
@@ -3647,10 +3647,10 @@
      "Buchstaben",
      "Herzen"
     ],
-    "explanation": "Es klappt die Flügel ruckartig auf und zeigt Vögeln diese „Augen“, die oft zurückweichen. Die Raupen leben an Brennnesseln."
+    "explanation": "Es klappt die Flügel ruckartig auf und zeigt diese „Augen“ den Vögeln, die oft zurückweichen. Die Raupen leben an Brennnesseln."
    },
    "it": {
-    "prompt": "Quale disegno porta sulle ali la vanessa occhio di pavone?",
+    "prompt": "Quale disegno porta sulle ali la vanessa io?",
     "options": [
      "Grandi occhi",
      "Strisce da zebra",
@@ -3705,7 +3705,7 @@
      "Vuelan de noche",
      "Duermen en las flores"
     ],
-    "explanation": "Chupan la savia de las raíces, salen una tarde de verano, mudan en un tronco y echan a volar."
+    "explanation": "Chupan la savia de las raíces, salen un anochecer de verano, mudan en un tronco y echan a volar."
    },
    "de": {
     "prompt": "Was tun Zikadenlarven mehrere Jahre lang?",
@@ -3735,7 +3735,7 @@
      "Voam de noite",
      "Dormem nas flores"
     ],
-    "explanation": "Sugam a seiva das raízes, saem numa noite de verão, mudam num tronco e voam."
+    "explanation": "Sugam a seiva das raízes, saem numa noite de verão, mudam de pele num tronco e voam."
    }
   }
  },
@@ -3906,7 +3906,7 @@
     "options": [
      "Para respirar",
      "Para picar a sus presas",
-     "Para poner",
+     "Para poner huevos",
      "Para nadar"
     ],
     "explanation": "Este insecto acecha bajo la superficie con el tubo asomado al aire, como un tubo de buceo."
@@ -3926,7 +3926,7 @@
     "options": [
      "A respirare",
      "A pungere le prede",
-     "A deporre",
+     "A deporre le uova",
      "A nuotare"
     ],
     "explanation": "Questo insetto sta in agguato sotto la superficie con il tubo fuori dall’acqua, come un boccaglio."
@@ -3990,7 +3990,7 @@
     "explanation": "Sie klebt Blätter, Sandkörner oder kleine Schneckenhäuser um sich und schleppt diese Hülle überallhin mit."
    },
    "it": {
-    "prompt": "Con che cosa si costruisce un astuccio la larva di frigana?",
+    "prompt": "Con che cosa si costruisce un astuccio la larva di tricottero?",
     "options": [
      "Con rametti e seta",
      "Con cera e miele",
@@ -4030,7 +4030,7 @@
    "en": {
     "prompt": "How do rose aphids multiply so fast in summer?",
     "options": [
-     "They are born without mating",
+     "They breed without mating",
      "They split in two",
      "They lay a hundred eggs an hour",
      "They hatch in the soil"
@@ -4050,15 +4050,15 @@
    "de": {
     "prompt": "Wie vermehren sich Rosenblattläuse im Sommer so schnell?",
     "options": [
-     "Ohne jede Paarung",
+     "Sie gebären ohne Paarung",
      "Sie teilen sich in zwei Hälften",
-     "Mit hundert Eiern pro Stunde",
+     "Sie legen hundert Eier pro Stunde",
      "Sie schlüpfen im Boden"
     ],
     "explanation": "Die Weibchen bringen direkt Töchter zur Welt, die schon eigene Embryonen in sich tragen."
    },
    "it": {
-    "prompt": "Come si moltiplicano così in fretta in estate gli afidi della rosa?",
+    "prompt": "Come fanno gli afidi della rosa a moltiplicarsi così in fretta in estate?",
     "options": [
      "Nascono senza accoppiamento",
      "Si dividono in due",
@@ -4232,7 +4232,7 @@
     "explanation": "Leur développement prend environ trois ans. Laisser du bois mort en forêt aide ce longicorne bleu protégé."
    },
    "en": {
-    "prompt": "Where do Alpine longhorn beetle larvae grow?",
+    "prompt": "Where do Rosalia longicorn larvae grow?",
     "options": [
      "In dead beech wood",
      "Under summit snow",
@@ -4242,7 +4242,7 @@
     "explanation": "Their development takes about three years. Leaving dead wood in forests helps this protected blue beetle."
    },
    "es": {
-    "prompt": "¿Dónde crecen las larvas de la rosalia alpina?",
+    "prompt": "¿Dónde crecen las larvas de la rosalía alpina?",
     "options": [
      "En madera muerta de haya",
      "Bajo la nieve de las cumbres",
@@ -4272,7 +4272,7 @@
     "explanation": "Il loro sviluppo dura circa tre anni. Lasciare legno morto nel bosco aiuta questo coleottero azzurro protetto."
    },
    "pt": {
-    "prompt": "Onde crescem as larvas da rosália-alpina?",
+    "prompt": "Onde crescem as larvas da rosália?",
     "options": [
      "Em madeira morta de faia",
      "Sob a neve dos cumes",
@@ -4302,7 +4302,7 @@
    "en": {
     "prompt": "How does the tsetse fly produce its young?",
     "options": [
-     "One well-fed larva at a time",
+     "One larva at a time",
      "A thousand eggs laid in water",
      "Eggs laid in fruit",
      "It splits in two"
@@ -4312,25 +4312,25 @@
    "es": {
     "prompt": "¿Cómo tiene sus crías la mosca tse-tsé?",
     "options": [
-     "Una sola larva cada vez",
-     "Con mil huevos en el agua",
-     "Con huevos en la fruta",
-     "Se divide en dos"
+     "Pariendo una sola larva cada vez",
+     "Poniendo mil huevos en el agua",
+     "Poniendo huevos en la fruta",
+     "Dividiéndose en dos"
     ],
     "explanation": "La larva crece dentro de la madre, alimentada con una especie de leche, y se entierra nada más nacer."
    },
    "de": {
     "prompt": "Wie bekommt die Tsetsefliege Nachwuchs?",
     "options": [
-     "Eine einzelne Larve pro Mal",
-     "Tausend Eier im Wasser",
-     "Eier in reifen Früchten",
-     "Sie teilt sich in zwei"
+     "Sie gebärt immer nur eine Larve",
+     "Sie legt tausend Eier ins Wasser",
+     "Sie legt Eier in reife Früchte",
+     "Sie teilt sich in zwei Hälften"
     ],
     "explanation": "Die Larve wächst im Bauch der Mutter, ernährt von einer Art Milch, und gräbt sich nach der Geburt sofort ein."
    },
    "it": {
-    "prompt": "Come fa i piccoli la mosca tse-tse?",
+    "prompt": "Come si riproduce la mosca tse-tse?",
     "options": [
      "Una larva alla volta",
      "Mille uova nell’acqua",
@@ -4521,7 +4521,7 @@
      "Debajo de los élitros",
      "En el estómago"
     ],
-    "explanation": "Los reactivos pasan de un depósito a una cámara de paredes gruesas, donde unas enzimas inician la reacción a pequeñas ráfagas."
+    "explanation": "Los reactivos pasan de un depósito a una cámara de paredes gruesas, donde unas enzimas inician la reacción en pequeñas ráfagas."
    },
    "de": {
     "prompt": "Wo mischt der Bombardierkäfer die Stoffe für seinen Strahl?",
@@ -4592,7 +4592,7 @@
     "explanation": "Largo y fino, se tumba en los surcos de las plumas del ala, donde el pico no puede atraparlo."
    },
    "de": {
-    "prompt": "Wie entgeht der Flügelfederling der Taube dem Schnabel?",
+    "prompt": "Wie entgeht der Taubenfederling dem Schnabel seines Wirts?",
     "options": [
      "Er legt sich in Federrillen",
      "Er springt auf andere Tauben",
@@ -4607,12 +4607,12 @@
      "Si infila tra le barbe",
      "Salta su un altro piccione",
      "Imita una penna",
-     "Si interra nella pelle"
+     "Penetra sotto la pelle"
     ],
     "explanation": "Lungo e sottile, si distende nei solchi delle penne dell’ala, dove il becco non può prenderlo."
    },
    "pt": {
-    "prompt": "Como escapa ao bico do hospedeiro o piolho-dos-pombos?",
+    "prompt": "Como escapa ao bico do hospedeiro o piolho-do-pombo?",
     "options": [
      "Enfia-se entre as barbas",
      "Salta para outro pombo",
@@ -4650,7 +4650,7 @@
     "explanation": "Its caterpillar eats milkweed and keeps the toxins. The bright orange warns birds that have tasted one before."
    },
    "es": {
-    "prompt": "¿Por qué evitan muchas aves la mariposa monarca?",
+    "prompt": "¿Por qué muchas aves evitan a la mariposa monarca?",
     "options": [
      "Acumula un veneno vegetal",
      "Pica con la trompa",
@@ -4816,7 +4816,7 @@
     "explanation": "Il maschio tiene la femmina dietro la testa e lei curva l’addome. Questa «ruota» può durare diverse ore."
    },
    "pt": {
-    "prompt": "O que formam macho e fêmea da libelinha Ischnura elegans ao acasalar?",
+    "prompt": "O que formam o macho e a fêmea da libelinha Ischnura elegans ao acasalar?",
     "options": [
      "Um coração",
      "Uma cruz",
@@ -4906,7 +4906,7 @@
     "options": [
      "Il leur crache de l’eau",
      "Il secoue les branches",
-     "Il saute hors de l’eau",
+     "Il les frappe avec sa queue",
      "Il souffle des bulles"
     ],
     "explanation": "Son jet peut atteindre un insecte à plus d’un mètre. Il corrige même l’effet trompeur de la surface de l’eau."
@@ -4916,7 +4916,7 @@
     "options": [
      "It spits water at them",
      "It shakes branches",
-     "It flies out of the water",
+     "It hits them with its tail",
      "It blows bubbles at them"
     ],
     "explanation": "Its jet can hit an insect more than a metre away. It even corrects for the way the water surface bends light."
@@ -4926,7 +4926,7 @@
     "options": [
      "Les escupe agua",
      "Sacude las ramas",
-     "Sale volando del agua",
+     "Los golpea con la cola",
      "Les lanza burbujas"
     ],
     "explanation": "Su chorro alcanza a un insecto a más de un metro. Incluso corrige el efecto engañoso de la superficie del agua."
@@ -4936,7 +4936,7 @@
     "options": [
      "Er bespuckt sie mit Wasser",
      "Er schüttelt mit dem Maul Zweige",
-     "Er fliegt aus dem Wasser",
+     "Er schlägt sie mit dem Schwanz",
      "Er pustet Blasen"
     ],
     "explanation": "Sein Strahl trifft ein Insekt in über einem Meter Entfernung. Er gleicht sogar aus, dass die Wasseroberfläche das Licht bricht."
@@ -4946,7 +4946,7 @@
     "options": [
      "Sputa loro acqua",
      "Scuote i rami con la bocca",
-     "Vola fuori dall’acqua",
+     "Li colpisce con la coda",
      "Soffia bolle"
     ],
     "explanation": "Il getto può colpire un insetto a più di un metro. Corregge perfino l’effetto ingannevole della superficie dell’acqua."
@@ -4956,7 +4956,7 @@
     "options": [
      "Cospe-lhes água",
      "Sacode os ramos com a boca",
-     "Sai da água a voar",
+     "Bate-lhes com a cauda",
      "Sopra-lhes bolhas"
     ],
     "explanation": "O jato atinge um inseto a mais de um metro. Até corrige o efeito enganador da superfície da água."
@@ -5221,7 +5221,7 @@
      "Scavando nel fango",
      "Agitando un’esca"
     ],
-    "explanation": "Immobile tra le erbe, scatta con un colpo di coda e spesso inghiotte la preda dalla testa."
+    "explanation": "Immobile tra le erbe, scatta con un colpo di coda e spesso inghiotte la preda a partire dalla testa."
    },
    "pt": {
     "prompt": "Como caça o lúcio?",
@@ -5340,7 +5340,7 @@
     "explanation": "Estos largos filamentos palpan y saborean el agua, útiles de noche y en aguas turbias. La especie puede superar los 2 m."
    },
    "de": {
-    "prompt": "Was trägt der Flusswels am Maul?",
+    "prompt": "Was trägt der Europäische Wels am Maul?",
     "options": [
      "Barteln",
      "Saugnäpfe",
@@ -5357,7 +5357,7 @@
      "Corna",
      "Piume"
     ],
-    "explanation": "Questi lunghi filamenti toccano e assaggiano l’acqua, utili di notte e in acque torbide. La specie può superare i 2 m."
+    "explanation": "Questi lunghi filamenti sentono e assaggiano l’acqua: sono utili di notte e in acque torbide. La specie può superare i 2 m."
    },
    "pt": {
     "prompt": "O que tem o siluro à volta da boca?",
@@ -5622,7 +5622,7 @@
     "explanation": "Im Dunkeln orientieren sie sich an Wasserbewegungen. Ihre Verwandten im Fluss sehen normal."
    },
    "it": {
-    "prompt": "Che cosa hanno perso i tetra che vivono in grotte del Messico?",
+    "prompt": "Che cosa hanno perso i tetra che vivono nelle grotte del Messico?",
     "options": [
      "Gli occhi",
      "Le pinne",
@@ -5663,7 +5663,7 @@
     "prompt": "Why does the Mediterranean moray often keep its mouth open?",
     "options": [
      "To breathe",
-     "To threaten nonstop",
+     "To threaten all comers",
      "To taste the sand",
      "To cool down its teeth"
     ],
@@ -5680,7 +5680,7 @@
     "explanation": "Así bombea agua hacia las branquias. No es forzosamente señal de agresividad."
    },
    "de": {
-    "prompt": "Warum hält die Mittelmeermuräne oft das Maul offen?",
+    "prompt": "Warum hält die Mittelmeer-Muräne oft das Maul offen?",
     "options": [
      "Sie atmet so",
      "Sie droht ständig",
@@ -5738,7 +5738,7 @@
     "explanation": "Covered in electrical sensors, it detects prey, then slashes sideways. The sawfish is a ray, not a shark."
    },
    "es": {
-    "prompt": "¿Para qué sirve el largo rostro dentado del pez sierra?",
+    "prompt": "¿Para qué sirve el largo hocico dentado del pez sierra?",
     "options": [
      "Para hallar y golpear peces",
      "Para cortar algas para el nido",
@@ -5843,7 +5843,7 @@
      "Longos espinhos",
      "Uma camada espessa de gordura"
     ],
-    "explanation": "As placas soldadas formam uma caixa de onde só saem a boca, os olhos e as barbatanas. Em stress, também liberta um muco tóxico."
+    "explanation": "As placas soldadas formam uma caixa de onde só saem a boca, os olhos e as barbatanas. Sob stress, também liberta um muco tóxico."
    }
   }
  },
@@ -6166,7 +6166,7 @@
     "explanation": "Seine Barteln tasten den Schlamm ab, das Maul unter dem Kopf stülpt sich vor und saugt Würmer und Krebse ein. Er steht kurz vor dem Aussterben."
    },
    "it": {
-    "prompt": "Che cosa mangia lo storione europeo?",
+    "prompt": "Che cosa mangia lo storione comune?",
     "options": [
      "Piccole prede del fondo",
      "Giovani foche della costa",
@@ -6176,7 +6176,7 @@
     "explanation": "I barbigli tastano il fango e la bocca, sotto la testa, si protende per aspirare vermi e crostacei. È sull’orlo dell’estinzione."
    },
    "pt": {
-    "prompt": "O que come o esturjão-europeu?",
+    "prompt": "O que come o esturjão?",
     "options": [
      "Pequenas presas do fundo",
      "Focas jovens da costa",
@@ -6224,7 +6224,7 @@
     "explanation": "Sus aletas unidas forman una bolsa. En sus parientes los caballitos de mar, es el macho quien lleva los huevos."
    },
    "de": {
-    "prompt": "Wo trägt das Weibchen des Harlekin-Geisterpfeifenfischs die Eier?",
+    "prompt": "Wo trägt das Weibchen des Geisterpfeifenfischs die Eier?",
     "options": [
      "Zwischen den Bauchflossen",
      "Im Maul",
@@ -6241,7 +6241,7 @@
      "In una spugna della barriera",
      "Nella tasca del maschio"
     ],
-    "explanation": "Le pinne unite formano una tasca. Nei suoi parenti cavallucci marini è il maschio a portare le uova."
+    "explanation": "Le pinne unite formano una tasca. Tra i cavallucci marini, suoi parenti, è il maschio a portare le uova."
    },
    "pt": {
     "prompt": "Onde guarda os ovos a fêmea do peixe-cachimbo-fantasma?",
@@ -6476,7 +6476,7 @@
     "explanation": "Ses nageoires sont portées par des os et des muscles, comme celles des ancêtres des animaux à quatre pattes."
    },
    "en": {
-    "prompt": "What does the coelacanth have that is also found, changed, in our arms?",
+    "prompt": "What does the coelacanth have that is also found, in a different form, in our arms?",
     "options": [
      "Fleshy fins with bones",
      "Claws that can be drawn in",
@@ -6690,14 +6690,14 @@
     "explanation": "While the others dig, the sentry looks out for birds of prey and jackals, and gives different calls for different dangers."
    },
    "es": {
-    "prompt": "¿Qué hace un suricato de pie sobre un montículo?",
+    "prompt": "¿Qué hace una suricata de pie sobre un montículo?",
     "options": [
      "Vigila el cielo y la llanura",
      "Espera la lluvia",
      "Canta para las hembras del grupo",
      "Se seca las patas"
     ],
-    "explanation": "Mientras los demás cavan, el centinela busca rapaces y chacales, y lanza un grito distinto según el peligro."
+    "explanation": "Mientras las demás cavan, la centinela vigila a rapaces y chacales, y lanza un grito distinto según el peligro."
    },
    "de": {
     "prompt": "Was macht ein Erdmännchen, das aufrecht auf einem Hügel steht?",
@@ -6891,7 +6891,7 @@
      "Seals",
      "Baleen whales"
     ],
-    "explanation": "It is the largest dolphin. Orcas live in groups led by an older female, and each has its own hunting techniques."
+    "explanation": "It is the largest dolphin. Orcas live in groups led by an older female, and each group has its own hunting techniques."
    },
    "es": {
     "prompt": "¿A qué familia pertenece la orca?",
@@ -7050,7 +7050,7 @@
     "explanation": "Eng zusammengedrängt im verschlossenen Bau verbringt die Familie rund sechs Monate, mit nur wenigen Herzschlägen pro Minute."
    },
    "it": {
-    "prompt": "Che cosa fa la marmotta delle Alpi in inverno?",
+    "prompt": "Che cosa fa la marmotta alpina in inverno?",
     "options": [
      "Va in letargo in famiglia",
      "Scende a valle",
@@ -7060,14 +7060,14 @@
     "explanation": "Strette in una tana tappata, le marmotte passano circa sei mesi con il cuore che batte solo poche volte al minuto."
    },
    "pt": {
-    "prompt": "O que faz a marmota-dos-alpes no inverno?",
+    "prompt": "O que faz a marmota-alpina no inverno?",
     "options": [
      "Hiberna em família",
      "Desce para o vale",
      "Caça na neve",
      "Migra para o mar"
     ],
-    "explanation": "Apertadas numa toca tapada, passam cerca de seis meses com o coração a bater apenas algumas vezes por minuto."
+    "explanation": "Apertadas numa toca tapada, as marmotas passam cerca de seis meses com o coração a bater apenas algumas vezes por minuto."
    }
   }
  },
@@ -7125,7 +7125,7 @@
      "A scavare una tana",
      "A chiamare i piccoli"
     ],
-    "explanation": "Le hanno maschi e femmine. Indicano anche il rango; per mangiare aspira molluschi con le labbra."
+    "explanation": "Le hanno maschi e femmine. Indicano anche il rango; per mangiare, il tricheco aspira molluschi con le labbra."
    },
    "pt": {
     "prompt": "Para que servem as presas da morsa?",
@@ -7135,7 +7135,7 @@
      "Para escavar uma toca",
      "Para chamar as crias"
     ],
-    "explanation": "Machos e fêmeas têm-nas. Também mostram o estatuto; para comer, suga moluscos com os lábios."
+    "explanation": "Machos e fêmeas têm-nas. Também mostram o estatuto; para comer, a morsa suga moluscos com os lábios."
    }
   }
  },
@@ -7173,7 +7173,7 @@
      "Cabras",
      "Solo escorpiones"
     ],
-    "explanation": "Caza de noche en el Sáhara. Sus grandes orejas localizan presas bajo la arena y pierden calor."
+    "explanation": "Caza de noche en el Sáhara. Sus grandes orejas localizan presas bajo la arena y disipan el calor."
    },
    "de": {
     "prompt": "Was frisst der Fennek, der kleinste Fuchs der Welt?",
@@ -7264,7 +7264,7 @@
     "explanation": "Il suo morso è il più potente tra i grandi felini in rapporto alla taglia: ha ragione di tartarughe e caimani."
    },
    "pt": {
-    "prompt": "Como mata muitas vezes a presa o jaguar?",
+    "prompt": "Como costuma o jaguar matar a presa?",
     "options": [
      "Perfurando-lhe o crânio",
      "Sufocando-a com o seu peso",
@@ -7292,7 +7292,7 @@
     "explanation": "La femelle garde l’œuf dans un repli de son ventre. Il attrape fourmis et termites avec une langue collante."
    },
    "en": {
-    "prompt": "What does the short-beaked echidna share with the platypus?",
+    "prompt": "In what way is the short-beaked echidna like the platypus?",
     "options": [
      "It lays eggs",
      "It lives in water",
@@ -7382,9 +7382,9 @@
    "de": {
     "prompt": "Wie festigen Affen wie der Mantelpavian ihre Bindungen?",
     "options": [
-     "Durch Fellpflege",
+     "Durch gegenseitige Fellpflege",
      "Sie tauschen Steine",
-     "Sie schlafen weit entfernt",
+     "Sie schlafen weit voneinander entfernt",
      "Sie singen abwechselnd"
     ],
     "explanation": "Das Lausen entfernt Parasiten und beruhigt. Mantelpaviane leben in Harems, die sich zu großen Trupps vereinen."
@@ -7518,12 +7518,12 @@
    "de": {
     "prompt": "Warum badet die Chinchilla in Sand?",
     "options": [
-     "Das Fell bleibt sauber und trocken",
-     "Sie kühlt sich im Sommer damit ab",
-     "Sie vergräbt dort Futter",
-     "Sie kürzt so die Krallen"
+     "Damit das Fell sauber und trocken bleibt",
+     "Um sich im Sommer abzukühlen",
+     "Um dort Futter zu vergraben",
+     "Um die Krallen zu kürzen"
     ],
-    "explanation": "Ihr Fell ist so dicht, dass es sehr schlecht trocknet. Sand nimmt Fett auf. Waschen Sie sie nie mit Wasser."
+    "explanation": "Ihr Fell ist so dicht, dass es sehr schlecht trocknet. Sand nimmt Fett auf. Waschen Sie das Tier nie mit Wasser."
    },
    "it": {
     "prompt": "Perché il cincillà fa i bagni di sabbia?",
@@ -7571,7 +7571,7 @@
      "They change colour",
      "They fold back over its shoulders"
     ],
-    "explanation": "New antlers grow beneath a furry skin, at up to more than a centimetre a day. The stag rubs it off on trees in summer."
+    "explanation": "New antlers grow beneath a furry skin, sometimes by more than a centimetre a day. The stag rubs it off on trees in summer."
    },
    "es": {
     "prompt": "¿Qué pasa con las astas del ciervo común al final del invierno?",
@@ -7730,7 +7730,7 @@
     "explanation": "Seine Backenzähne greifen ineinander und bilden ein Sieb, das diese kleinen Krebse zurückhält. Er lebt in der Antarktis."
    },
    "it": {
-    "prompt": "Che cosa mangia ancora la foca leopardo, cacciatrice di pinguini e foche?",
+    "prompt": "Che cosa mangia anche la foca leopardo, cacciatrice di pinguini e foche?",
     "options": [
      "Krill",
      "Alghe marine",
@@ -7740,7 +7740,7 @@
     "explanation": "I molari si incastrano e formano un setaccio che trattiene questi piccoli crostacei. Vive nelle acque antartiche."
    },
    "pt": {
-    "prompt": "O que mais come a foca-leopardo, caçadora de pinguins e focas?",
+    "prompt": "Além de pinguins e focas, o que come a foca-leopardo?",
     "options": [
      "Krill",
      "Algas",
@@ -7883,7 +7883,7 @@
      "O arau-gigante",
      "O mamute-lanudo"
     ],
-    "explanation": "Este gigante de quase 8 m foi exterminado até 1768, vinte e sete anos depois de os europeus o descobrirem."
+    "explanation": "Este gigante de quase 8 m foi exterminado em 1768, vinte e sete anos depois de os europeus o descobrirem."
    }
   }
  },
@@ -7904,7 +7904,7 @@
     "explanation": "Couchée sur le côté, elle filtre la vase et garde les petits crustacés. Elle migre entre l’Arctique et le Mexique."
    },
    "en": {
-    "prompt": "How does the gray whale usually feed?",
+    "prompt": "How does the grey whale usually feed?",
     "options": [
      "By sucking up sea-bed mud",
      "By hunting seals near the ice",
@@ -7919,7 +7919,7 @@
      "Aspirando el fango del fondo",
      "Cazando focas junto al hielo",
      "Pastando algas",
-     "Saltando sobre los bancos"
+     "Tragando bancos de peces"
     ],
     "explanation": "Tumbada de lado, filtra el fango y retiene los pequeños crustáceos. Migra entre el Ártico y México."
    },
@@ -7929,7 +7929,7 @@
      "Er saugt Bodenschlamm ein",
      "Er jagt Robben am Eisrand",
      "Er weidet Algen ab",
-     "Er springt in Schwärme"
+     "Er schnappt nach Fischschwärmen"
     ],
     "explanation": "Auf der Seite liegend filtert er den Schlamm und behält kleine Krebse zurück. Er wandert zwischen Arktis und Mexiko."
    },
@@ -7939,12 +7939,12 @@
      "Aspirando il fango del fondo",
      "Cacciando foche vicino al ghiaccio",
      "Brucando alghe",
-     "Saltando sui banchi"
+     "Ingoiando banchi di pesci"
     ],
     "explanation": "Sdraiata su un fianco, filtra il fango e trattiene i piccoli crostacei. Migra tra l’Artico e il Messico."
    },
    "pt": {
-    "prompt": "Como se alimenta quase sempre a baleia-cinzenta?",
+    "prompt": "Como se alimenta na maior parte das vezes a baleia-cinzenta?",
     "options": [
      "Sugando o lodo do fundo",
      "Caçando focas junto ao gelo",
@@ -8062,7 +8062,7 @@
    "de": {
     "prompt": "Wie findet das Schnabeltier unter Wasser mit geschlossenen Augen Beute?",
     "options": [
-     "Es spürt ihren Strom",
+     "Es spürt ihre elektrischen Signale",
      "Es folgt ihren Luftblasen",
      "Es hört ihre Rufe",
      "Es ertastet sie mit den Füßen"
@@ -8082,9 +8082,9 @@
    "pt": {
     "prompt": "Como encontra o ornitorrinco as presas debaixo de água de olhos fechados?",
     "options": [
-     "Sente a sua eletricidade",
+     "Sente a eletricidade delas",
      "Segue o rasto de bolhas",
-     "Ouve os seus gritos",
+     "Ouve os gritos delas",
      "Toca-lhes com as patas traseiras"
     ],
     "explanation": "Dezenas de milhares de sensores cobrem-lhe o bico. O macho tem ainda um esporão venenoso nas patas traseiras."
@@ -8178,7 +8178,7 @@
    "en": {
     "prompt": "Which group do ticks belong to?",
     "options": [
-     "Mites",
+     "Arachnids",
      "Insects",
      "Worms",
      "Crustaceans"
@@ -8223,7 +8223,7 @@
      "Aos vermes",
      "Aos crustáceos"
     ],
-    "explanation": "Em adulta tem oito patas, como as aranhas. Depois de um passeio, examine o seu animal e retire logo as carraças com um gancho."
+    "explanation": "Em adulta tem oito patas, como as aranhas. Depois de um passeio, examine o seu animal e retire logo as carraças com um gancho próprio."
    }
   }
  },
@@ -8271,7 +8271,7 @@
      "Es vergräbt sie ein Jahr lang",
      "Es überlässt sie dem Männchen"
     ],
-    "explanation": "Sie werden lebend geboren, weiß und weich, und bleiben dort bis zur ersten Häutung."
+    "explanation": "Sie werden lebend geboren, weiß und weich, und bleiben bis zur ersten Häutung auf ihrem Rücken."
    },
    "it": {
     "prompt": "Che cosa fa la femmina dello scorpione imperatore con i piccoli?",
@@ -8281,7 +8281,7 @@
      "Li sotterra per un anno",
      "Li affida al maschio"
     ],
-    "explanation": "Nascono vivi, bianchi e molli, e restano lì fino alla prima muta."
+    "explanation": "Nascono vivi, bianchi e molli, e restano sul suo dorso fino alla prima muta."
    },
    "pt": {
     "prompt": "O que faz a fêmea do escorpião-imperador às crias?",
@@ -8346,7 +8346,7 @@
     "options": [
      "Alghe",
      "Pesci",
-     "Ricci",
+     "Ricci di mare",
      "Sabbia"
     ],
     "explanation": "Se disturbata rilascia una nube viola. I suoi grandi neuroni hanno aiutato a capire la memoria, un lavoro premiato con il Nobel."
@@ -8820,7 +8820,7 @@
    "it": {
     "prompt": "Come cattura le prede il ragno saltatore zebrato?",
     "options": [
-     "Saltandoci sopra",
+     "Saltando loro addosso",
      "Tessendo una rete",
      "Sputando loro della colla",
      "Scavando una botola"
@@ -8964,7 +8964,7 @@
     "explanation": "Cieco e pallido, vive nell’acqua fredda delle grotte dei Balcani e può superare i 60 anni."
    },
    "pt": {
-    "prompt": "Quanto tempo pode jejuar o proteu-das-grutas?",
+    "prompt": "Quanto tempo pode jejuar o proteu?",
     "options": [
      "Vários anos",
      "Dois dias",
@@ -8992,7 +8992,7 @@
     "explanation": "La mère les dépose un par un dans l’eau de plantes creuses et revient les nourrir pendant plusieurs semaines."
    },
    "en": {
-    "prompt": "How does the strawberry poison frog feed her tadpoles?",
+    "prompt": "How does the strawberry poison-dart frog feed her tadpoles?",
     "options": [
      "With unfertilised eggs",
      "With milk from her skin",
@@ -9082,7 +9082,7 @@
    "de": {
     "prompt": "Worin unterscheidet sich ein Weberknecht von einer Spinne?",
     "options": [
-     "Keine Seide, kein Gift",
+     "Er hat weder Seide noch Gift",
      "Er hat zehn Beine",
      "Er hat Fühler wie Insekten",
      "Er lebt nur im Wasser"
@@ -9094,7 +9094,7 @@
     "options": [
      "Non ha né seta né veleno",
      "Ha dieci zampe",
-     "Porta antenne",
+     "Ha le antenne",
      "Vive soltanto nell’acqua dolce"
     ],
     "explanation": "Il corpo sembra fatto di un solo pezzo. Non morde e mangia piccoli insetti e detriti."
@@ -9104,7 +9104,7 @@
     "options": [
      "Não tem seda nem veneno",
      "Tem dez patas",
-     "Usa antenas",
+     "Tem antenas",
      "Vive apenas na água doce"
     ],
     "explanation": "O corpo parece feito de uma só peça. Não morde e come pequenos insetos e detritos."
@@ -9132,7 +9132,7 @@
     "options": [
      "It removes its parasites",
      "It drives it out of its cave",
-     "It serves as its bait for small fish",
+     "It lures small fish for it",
      "It guards its eggs"
     ],
     "explanation": "It waves its white antennae to advertise its service, then walks into the open mouth without being eaten."
@@ -9168,7 +9168,7 @@
     "explanation": "Agita le antenne bianche per annunciare il suo «servizio», poi entra nella bocca aperta senza essere mangiato."
    },
    "pt": {
-    "prompt": "O que faz a uma moreia o camarão-limpador-do-pacífico?",
+    "prompt": "O que faz a uma moreia o camarão-limpador?",
     "options": [
      "Tira-lhe os parasitas",
      "Expulsa-a da gruta",
@@ -9220,7 +9220,7 @@
     "options": [
      "Damit ihre Algen Licht bekommen",
      "Damit ihre Eier im Schlamm verborgen sind",
-     "Damit sie tagsüber schläft",
+     "Damit sie tagsüber schlafen kann",
      "Wegen der Strömung"
     ],
     "explanation": "Algen in ihren Armen bilden mit Licht Zucker und ernähren so die Qualle."
@@ -9712,7 +9712,7 @@
     "explanation": "Raschia il fango, separa il cibo nella bocca e lascia palline di sabbia sulla spiaggia."
    },
    "pt": {
-    "prompt": "O que come a boca-cava Afruca tangeri na maré baixa?",
+    "prompt": "O que come o caranguejo-cava-terra Afruca tangeri na maré baixa?",
     "options": [
      "Pequenas algas do lodo",
      "Peixes deixados pela maré",

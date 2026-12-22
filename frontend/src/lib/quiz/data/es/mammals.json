@@ -17,10 +17,10 @@
    "La gacela saltarina",
    "El caballo"
   ],
-  "explanation": "Se acerca a los 100 km/h, pero solo durante unos cientos de metros. Sus garras medio salidas se agarran al suelo."
+  "explanation": "Se acerca a los 100 km/h, pero solo durante unos cientos de metros. Sus garras, siempre algo salidas, se agarran al suelo."
  },
  "mammals-easy-03": {
-  "prompt": "¿Qué hace el ornitorrinco que no hacen otros mamíferos, salvo los equidnas?",
+  "prompt": "¿Qué hace el ornitorrinco que no hacen los demás mamíferos, salvo los equidnas?",
   "options": [
    "Pone huevos",
    "Da leche a sus crías",
@@ -190,17 +190,17 @@
   "explanation": "Un solo óvulo fecundado se divide en cuatro. Por eso las crías son todas del mismo sexo."
  },
  "mammals-medium-04": {
-  "prompt": "¿De qué animales terrestres es más cercano el manatí?",
+  "prompt": "¿Con qué animales terrestres está más emparentado el manatí?",
   "options": [
-   "De los elefantes",
-   "De las vacas",
-   "De los hipopótamos",
-   "De los osos"
+   "Con los elefantes",
+   "Con las vacas",
+   "Con los hipopótamos",
+   "Con los osos"
   ],
-  "explanation": "Compartían antepasados hace más de 50 millones de años. Come plantas acuáticas hasta ocho horas al día."
+  "explanation": "Tienen antepasados comunes de hace más de 50 millones de años. Come plantas acuáticas hasta ocho horas al día."
  },
  "mammals-medium-05": {
-  "prompt": "¿Quién canta largo rato en la ballena jorobada?",
+  "prompt": "Entre las ballenas jorobadas, ¿quién canta durante largo rato?",
   "options": [
    "El macho",
    "La hembra",
@@ -233,7 +233,7 @@
   "prompt": "¿Qué enfermedad diezma a los demonios de Tasmania?",
   "options": [
    "Un cáncer contagioso",
-   "La gripe de las aves",
+   "La gripe aviar",
    "La rabia",
    "La mixomatosis"
   ],
@@ -254,7 +254,7 @@
   "options": [
    "Se enrolla en una bola",
    "Dispara sus escamas",
-   "Embiste con el cuerno",
+   "Embiste con la cabeza baja",
    "Se lanza al agua"
   ],
   "explanation": "Sus escamas son de queratina, como nuestras uñas. Esta defensa no lo protege de los furtivos."
@@ -350,12 +350,12 @@
   "explanation": "Unos conductos situados detrás de los incisivos llevan al órgano vomeronasal, que capta los mensajes químicos de otros gatos. Este gesto se llama flehmen."
  },
  "mammals-hard-04": {
-  "prompt": "¿Qué edad puede superar una ballena de Groenlandia?",
+  "prompt": "¿Cuánto puede vivir una ballena de Groenlandia?",
   "options": [
-   "200 años",
-   "40 años",
-   "80 años",
-   "110 años"
+   "Más de 200 años",
+   "Unos 40 años",
+   "Unos 80 años",
+   "Unos 110 años"
   ],
   "explanation": "En una de ellas se halló una punta de arpón fabricada hacia 1880. Es el mamífero más longevo."
  },
@@ -377,7 +377,7 @@
    "En una reserva de Kenia",
    "En el norte de Australia"
   ],
-  "explanation": "El parque de Ujung Kulon alberga unas decenas. El último de Vietnam murió hacia 2010."
+  "explanation": "El parque de Ujung Kulon alberga unas decenas. El último de Vietnam fue abatido hacia 2010."
  },
  "mammals-hard-07": {
   "prompt": "¿Para qué sirve la gran nariz del saiga?",
@@ -385,7 +385,7 @@
    "Para filtrar y calentar el aire",
    "Para guardar agua en la estación seca",
    "Para cavar en la nieve",
-   "Para triturar"
+   "Para triturar semillas"
   ],
   "explanation": "Retiene el polvo de la estepa en verano y templa el aire helado en invierno."
  },
@@ -410,7 +410,7 @@
   "explanation": "Las amontona bajo las rocas y las come bajo la nieve. Este pariente del conejo soporta mal el calor."
  },
  "mammals-hard-10": {
-  "prompt": "¿Qué puede hacer la cabeza del delfín rosado del Amazonas, a diferencia de otros delfines?",
+  "prompt": "¿Qué puede hacer la cabeza del delfín rosado del Amazonas, a diferencia de la de otros delfines?",
   "options": [
    "Girar a los lados",
    "Meterse en el cuerpo",
@@ -440,7 +440,7 @@
   "explanation": "Cada ojo es tan grande como su cerebro y no se mueve. Lo compensa girando la cabeza casi hasta la espalda."
  },
  "mammals-hard-13": {
-  "prompt": "En el mar, ¿qué parte del cerebro duerme el oso marino ártico?",
+  "prompt": "En el mar, ¿qué parte del cerebro del oso marino ártico duerme?",
   "options": [
    "Una mitad cada vez",
    "Ninguna, nunca duerme",
@@ -472,7 +472,7 @@
  "mammals-hard-16": {
   "prompt": "¿Cómo protegen los bueyes almizcleros a sus crías de los lobos?",
   "options": [
-   "En círculo, cuernos afuera",
+   "En círculo, con los cuernos hacia fuera",
    "Escondiéndolas bajo la nieve",
    "Huyendo a nado por el fiordo",
    "Imitando al oso"

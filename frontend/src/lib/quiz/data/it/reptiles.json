@@ -20,7 +20,7 @@
   "explanation": "La lancia oltre la lunghezza del proprio corpo in una frazione di secondo. La punta, appiccicosa e cava, afferra la preda."
  },
  "reptiles-easy-03": {
-  "prompt": "Come uccide la preda un boa constrictor?",
+  "prompt": "Come uccide la preda un boa costrittore?",
   "options": [
    "Stringendola",
    "Avvelenandola",
@@ -127,7 +127,7 @@
    "Lascia il fiume",
    "Le porta sul dorso"
   ],
-  "explanation": "Sorveglia il nido per circa tre mesi, risponde ai richiami dei piccoli, li dissotterra e li porta in acqua in bocca."
+  "explanation": "Sorveglia il nido per circa tre mesi, risponde ai richiami dei piccoli, li dissotterra e li porta in acqua tenendoli in bocca."
  },
  "reptiles-easy-14": {
   "prompt": "Dove caccia spesso la biscia dal collare?",
@@ -190,7 +190,7 @@
   "explanation": "Tra le squame, sottili canali attirano rugiada e pioggia. Gli basta deglutire."
  },
  "reptiles-medium-04": {
-  "prompt": "Che cosa schizza il lucertolone cornuto del Texas quando lo attacca un coyote?",
+  "prompt": "Che cosa schizza la lucertola cornuta del Texas quando la attacca un coyote?",
   "options": [
    "Sangue dagli occhi",
    "Acqua dalla bocca",
@@ -220,17 +220,17 @@
   "explanation": "Con la bocca aperta sul fondo, muove una piccola appendice rosa che sembra un verme."
  },
  "reptiles-medium-07": {
-  "prompt": "Che cosa mangia il serpente mangiauova africano?",
+  "prompt": "Come rompe il guscio il serpente mangiauova africano?",
   "options": [
-   "Solo uova di uccelli",
-   "Soprattutto uova di pesce",
-   "Pulcini e topi",
-   "Uova di serpente"
+   "Con le vertebre",
+   "Con le zanne",
+   "Stringendo le spire",
+   "Contro una pietra"
   ],
-  "explanation": "Quasi senza denti, inghiotte l’uovo intero, lo rompe con sporgenze delle vertebre e poi rigetta il guscio."
+  "explanation": "Quasi senza denti, inghiotte intero l’uovo di uccello, lo rompe in gola contro sporgenze ossee e poi rigetta il guscio."
  },
  "reptiles-medium-08": {
-  "prompt": "Di che colore nasce il pitone arboricolo verde?",
+  "prompt": "Di che colore nasce il pitone verde arboricolo?",
   "options": [
    "Giallo o rosso",
    "Già verde acceso",
@@ -310,12 +310,12 @@
   "explanation": "Questo scinco tiene le zampe lungo il corpo e nuota nella sabbia. Le squame lisce riducono l’attrito."
  },
  "reptiles-medium-16": {
-  "prompt": "Che cosa mostra lo scinco dalla lingua blu per sorprendere un predatore?",
+  "prompt": "Che cosa fa lo scinco dalla lingua blu quando si avvicina un predatore?",
   "options": [
-   "La lingua blu",
-   "Il ventre rosso",
-   "Denti a sega",
-   "Un corno nascosto"
+   "Gli mostra la lingua",
+   "Gli sputa veleno",
+   "Si arrampica su un albero",
+   "Si arrotola a palla"
   ],
   "explanation": "Spalanca la bocca e appiattisce la lingua. La sorpresa gli dà il tempo di allontanarsi."
  },
@@ -327,7 +327,7 @@
    "Nasce senza zampe",
    "Respira con la pelle"
   ],
-  "explanation": "Le femmine depongono senza fecondazione e le figlie sono copie di loro stesse."
+  "explanation": "Le femmine depongono senza fecondazione e le figlie sono copie delle madri."
  },
  "reptiles-hard-02": {
   "prompt": "Che cos’è l’occhio parietale del tuatara?",
@@ -444,13 +444,13 @@
   "options": [
    "Gonfia il corpo",
    "Chiude l’ingresso con un sasso",
-   "Lascia la coda",
+   "Si stacca la coda",
    "Si copre di sabbia"
   ],
   "explanation": "Pieno d’aria, si incastra così bene che un predatore non riesce a tirarlo fuori."
  },
  "reptiles-hard-14": {
-  "prompt": "Da dove viene l’iguana fasciata?",
+  "prompt": "Da dove viene l’iguana fasciata Brachylophus fasciatus?",
   "options": [
    "Da isole del Pacifico",
    "Dalla costa del Cile",

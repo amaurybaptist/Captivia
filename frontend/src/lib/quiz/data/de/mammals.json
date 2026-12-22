@@ -67,7 +67,7 @@
    "Oberhalb der Ohren",
    "An beiden Körperseiten"
   ],
-  "explanation": "Seine seitlichen Augen sehen fast rundum, nur nicht unter die Schnauze. Nähern Sie die Hand von der Seite und nicht direkt vor der Nase."
+  "explanation": "Seine seitlichen Augen sehen fast rundum, nur nicht unter die Schnauze. Nähern Sie sich mit der Hand von der Seite und nicht direkt vor der Nase."
  },
  "mammals-easy-08": {
   "prompt": "Wozu dienen die großen Ohren des Afrikanischen Elefanten vor allem?",
@@ -117,7 +117,7 @@
    "Vom Schakal",
    "Von der Hyäne"
   ],
-  "explanation": "Die Domestikation begann vor mindestens 15 000 Jahren. Alle Rassen, vom Chihuahua bis zur Dogge, sind eine einzige Art."
+  "explanation": "Die Domestikation begann vor mindestens 15 000 Jahren. Alle Rassen, vom Chihuahua bis zur Dogge, gehören zu einer einzigen Art."
  },
  "mammals-easy-13": {
   "prompt": "Was sollte man einem durstigen Igel im Garten geben?",
@@ -132,10 +132,10 @@
  "mammals-easy-14": {
   "prompt": "Wie findet die Zwergfledermaus nachts Insekten?",
   "options": [
-   "Am Echo ihrer Rufe",
-   "Nur an ihrem Geruch",
-   "Am Mondlicht auf den Flügeln",
-   "Sie tastet Blätter ab"
+   "Über das Echo der eigenen Rufe",
+   "Nur über den Geruch",
+   "Im hellen Mondlicht",
+   "Durch Abtasten von Blättern"
   ],
   "explanation": "Ihre Rufe sind für unser Ohr zu hoch. Pro Nacht kann sie Hunderte Mücken fangen."
  },
@@ -172,12 +172,12 @@
  "mammals-medium-02": {
   "prompt": "Wozu dienen dem Eurasischen Luchs im Winter die breiten Pfoten?",
   "options": [
-   "Er sinkt im Schnee kaum ein",
-   "Er gleitet damit über das Eis",
-   "Er fischt damit unter Wasser",
-   "Er gräbt Tunnel"
+   "Zum Laufen auf tiefem Schnee",
+   "Zum Gleiten über das Eis",
+   "Zum Fischen unter Wasser",
+   "Zum Graben von Tunneln"
   ],
-  "explanation": "Das dichte Fell daran verteilt sein Gewicht. Er jagt allein auf der Lauer, vor allem Rehe."
+  "explanation": "Das dichte Fell daran verteilt sein Gewicht. Er jagt allein aus dem Hinterhalt, vor allem Rehe."
  },
  "mammals-medium-03": {
   "prompt": "Was bringt das Weibchen des Neunbinden-Gürteltiers fast immer zur Welt?",
@@ -207,7 +207,7 @@
    "Die Kälber",
    "Die ganze Gruppe zugleich"
   ],
-  "explanation": "Männchen einer Region teilen einen Gesang, der sich von Saison zu Saison verändert."
+  "explanation": "Die Männchen einer Region singen denselben Gesang, der sich von Saison zu Saison verändert."
  },
  "mammals-medium-06": {
   "prompt": "Wie leben Nacktmulle?",
@@ -233,7 +233,7 @@
   "prompt": "Welche Krankheit rafft Beutelteufel dahin?",
   "options": [
    "Ein ansteckender Krebs",
-   "Die Geflügelpest der Hühner",
+   "Die Geflügelpest",
    "Die Tollwut",
    "Die Myxomatose"
   ],
@@ -254,7 +254,7 @@
   "options": [
    "Es rollt sich zusammen",
    "Es verschießt seine Schuppen",
-   "Es stößt mit dem Horn zu",
+   "Es greift mit gesenktem Kopf an",
    "Es springt ins Wasser"
   ],
   "explanation": "Seine Schuppen bestehen aus Keratin, wie unsere Nägel. Vor Wilderern schützt diese Abwehr nicht."
@@ -275,7 +275,7 @@
    "Blau und Gelb",
    "Rot und Grün",
    "Rot und Orange",
-   "Keine, er sieht nur Grau"
+   "Keine, er sieht nur Grautöne"
   ],
   "explanation": "Seine Augen haben zwei Arten von Farbsinneszellen, unsere drei. Ein rotes Spielzeug verschwindet im Gras, ein blaues fällt auf."
  },
@@ -350,12 +350,12 @@
   "explanation": "Kleine Gänge hinter den Schneidezähnen führen zum Jacobson-Organ, das chemische Botschaften anderer Katzen wahrnimmt. Diese Grimasse heißt Flehmen."
  },
  "mammals-hard-04": {
-  "prompt": "Welches Alter kann ein Grönlandwal überschreiten?",
+  "prompt": "Wie alt kann ein Grönlandwal werden?",
   "options": [
-   "200 Jahre",
-   "40 Jahre",
-   "80 Jahre",
-   "110 Jahre"
+   "Über 200 Jahre",
+   "Etwa 40 Jahre",
+   "Etwa 80 Jahre",
+   "Etwa 110 Jahre"
   ],
   "explanation": "In einem Tier fand man eine um 1880 gefertigte Harpunenspitze. Kein anderes Säugetier wird so alt."
  },
@@ -403,18 +403,18 @@
   "prompt": "Was macht der Amerikanische Pfeifhase im Sommer für den Winter?",
   "options": [
    "Er trocknet Kräuter",
-   "Er frisst sich dick und schläft",
+   "Er frisst sich Fett an und hält Winterschlaf",
    "Er zieht in die Ebene",
    "Er gräbt sich ins Eis"
   ],
   "explanation": "Er schichtet sie unter Felsen auf und frisst sie unter dem Schnee. Der Verwandte des Kaninchens verträgt Hitze schlecht."
  },
  "mammals-hard-10": {
-  "prompt": "Was kann der Kopf des Amazonasdelfins anders als bei anderen Delfinen?",
+  "prompt": "Was kann der Kopf des Amazonasdelfins im Gegensatz zu dem anderer Delfine?",
   "options": [
    "Sich zur Seite drehen",
-   "Sich in den Körper einziehen",
-   "Licht aussenden",
+   "Sich in den Körper zurückziehen",
+   "Licht abgeben",
    "Sich aufblähen"
   ],
   "explanation": "Seine Halswirbel sind nicht verwachsen. So jagt er zwischen den Bäumen des überfluteten Waldes."
@@ -467,7 +467,7 @@
    "Es spannt alle Muskeln an",
    "Es lehnt sich an einen Baum"
   ],
-  "explanation": "Sehnen und Bänder halten die Beine fast ohne Kraft. Für den REM-Schlaf muss es sich trotzdem hinlegen und braucht dafür genug Platz."
+  "explanation": "Sehnen und Bänder halten die Beine fast ohne Kraftaufwand. Für den REM-Schlaf muss es sich trotzdem hinlegen und braucht dafür genug Platz."
  },
  "mammals-hard-16": {
   "prompt": "Wie schützen Moschusochsen ihre Kälber vor Wölfen?",

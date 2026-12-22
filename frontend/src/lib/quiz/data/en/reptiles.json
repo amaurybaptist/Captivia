@@ -150,7 +150,7 @@
   "explanation": "Shell shape varies between islands: domed where grass is plentiful, raised at the front where they have to stretch up for food."
  },
  "reptiles-easy-16": {
-  "prompt": "What does an eastern box turtle do when it is frightened?",
+  "prompt": "What does a common box turtle do when it is frightened?",
   "options": [
    "It shuts its shell",
    "It spits water",
@@ -220,14 +220,14 @@
   "explanation": "It lies on the bottom with its mouth open and wiggles a small pink growth that looks like a worm."
  },
  "reptiles-medium-07": {
-  "prompt": "What does the rhombic egg-eater snake eat?",
+  "prompt": "How does the common egg eater, an African snake, break the shell?",
   "options": [
-   "Only birds’ eggs",
-   "Mostly fish eggs",
-   "Chicks and mice",
-   "Other snakes’ eggs"
+   "With its backbone",
+   "With its fangs",
+   "By squeezing its coils",
+   "Against a stone"
   ],
-  "explanation": "It has almost no teeth. It swallows the egg whole, cracks it with spurs on its backbone, then spits out the shell."
+  "explanation": "It has almost no teeth. It swallows the bird’s egg whole, cracks it on bony spurs in its throat, then spits out the shell."
  },
  "reptiles-medium-08": {
   "prompt": "What colour is a green tree python when it hatches?",
@@ -245,7 +245,7 @@
    "Skin stretched over its ribs",
    "Feathers on its legs",
    "A parachute-like tail",
-   "Huge webbed toes on its feet"
+   "Huge webbed toes"
   ],
   "explanation": "It spreads very long ribs that open out a coloured membrane. It can cover several tens of metres."
  },
@@ -310,12 +310,12 @@
   "explanation": "This skink folds its legs against its body and swims through sand. Its smooth scales reduce friction."
  },
  "reptiles-medium-16": {
-  "prompt": "What does the blue-tongued skink show to startle a predator?",
+  "prompt": "What does the blue-tongued skink do when a predator comes close?",
   "options": [
-   "Its blue tongue",
-   "Its red belly",
-   "Saw-like teeth",
-   "A hidden horn"
+   "It shows its tongue",
+   "It spits venom at it",
+   "It climbs up a tree",
+   "It rolls into a ball"
   ],
   "explanation": "It opens its mouth wide and flattens out its tongue. The surprise gives it time to get away."
  },
@@ -383,7 +383,7 @@
   "prompt": "Why can the adder live further north than any other snake?",
   "options": [
    "Its eggs hatch inside its body",
-   "Its blood contains alcohol to stop freezing",
+   "Its blood contains alcohol",
    "It grows fur in winter",
    "It migrates south"
   ],
@@ -450,7 +450,7 @@
   "explanation": "Filled with air, it wedges in so tightly that a predator cannot pull it out."
  },
  "reptiles-hard-14": {
-  "prompt": "Where is the banded iguana found?",
+  "prompt": "Where is the banded iguana Brachylophus fasciatus found?",
   "options": [
    "On Pacific islands",
    "On the coast of Chile",
@@ -472,7 +472,7 @@
  "reptiles-hard-16": {
   "prompt": "What has been observed in captive female boa constrictors?",
   "options": [
-   "Young born without a male",
+   "Young born without mating",
    "Songs for their young",
    "Eggs laid under water",
    "Nests built from branches"

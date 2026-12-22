@@ -67,7 +67,7 @@
    "Zwischen Algen",
    "Am Meeresgrund"
   ],
-  "explanation": "Das Weibchen kehrt oft in die Gegend zurück, in der es schlüpfte. Es gräbt nachts, verscharrt rund hundert Eier und geht wieder ins Meer."
+  "explanation": "Das Weibchen kehrt oft in die Gegend zurück, in der es geschlüpft ist. Es gräbt nachts, verscharrt rund hundert Eier und geht wieder ins Meer."
  },
  "reptiles-easy-08": {
   "prompt": "Wozu dient die Rassel der Klapperschlange?",
@@ -110,7 +110,7 @@
   "explanation": "Die Kornnatter reibt die Schnauze an einer rauen Fläche und kriecht aus der alten Haut, die sich wie eine Socke umstülpt."
  },
  "reptiles-easy-12": {
-  "prompt": "Woran erkennt man einen Alligator im Vergleich zum Krokodil?",
+  "prompt": "Woran unterscheidet man einen Alligator von einem Krokodil?",
   "options": [
    "An der breiten, runden Schnauze",
    "Am viel kürzeren Schwanz",
@@ -207,7 +207,7 @@
    "Auf Borneo",
    "In Südafrika"
   ],
-  "explanation": "Sie sieht aus wie eine Echse, doch ihre Linie trennte sich schon vor rund 250 Millionen Jahren von ihr."
+  "explanation": "Sie sieht aus wie eine Echse, doch ihre Linie trennte sich schon vor rund 250 Millionen Jahren von jener der Echsen."
  },
  "reptiles-medium-06": {
   "prompt": "Wie lockt die Geierschildkröte Fische an?",
@@ -220,14 +220,14 @@
   "explanation": "Mit offenem Maul liegt sie am Grund und bewegt einen kleinen rosa Fortsatz, der wie ein Wurm aussieht."
  },
  "reptiles-medium-07": {
-  "prompt": "Was frisst die Afrikanische Eierschlange?",
+  "prompt": "Wie bricht die Afrikanische Eierschlange die Schale auf?",
   "options": [
-   "Nur Vogeleier",
-   "Vor allem Fischeier",
-   "Küken und Mäuse",
-   "Eier von Schlangen"
+   "Mit den Wirbeln",
+   "Mit den Giftzähnen",
+   "Durch Umschlingen",
+   "An einem Stein"
   ],
-  "explanation": "Sie hat kaum Zähne. Sie schluckt das Ei ganz, bricht es mit Fortsätzen der Wirbel auf und würgt die Schale wieder aus."
+  "explanation": "Sie hat kaum Zähne. Sie schluckt das Vogelei ganz, bricht es im Schlund an Knochenfortsätzen auf und würgt die Schale wieder aus."
  },
  "reptiles-medium-08": {
   "prompt": "Welche Farbe hat ein Grüner Baumpython beim Schlüpfen?",
@@ -262,10 +262,10 @@
  "reptiles-medium-11": {
   "prompt": "Warum bewegt sich die Seitenwinder-Klapperschlange seitwärts?",
   "options": [
-   "Sie rutscht so nicht im Sand ab",
-   "Sie versteckt so ihren Kopf",
-   "Sie sieht so nach hinten",
-   "Sie kühlt so ihr Gift"
+   "So rutscht sie im Sand nicht ab",
+   "So versteckt sie ihren Kopf",
+   "So sieht sie auch nach hinten",
+   "So kühlt sie ihr Gift"
   ],
   "explanation": "Nur zwei oder drei Stellen des Körpers berühren gleichzeitig den Boden. So findet sie im lockeren, heißen Sand Halt."
  },
@@ -302,20 +302,20 @@
  "reptiles-medium-15": {
   "prompt": "Wie bewegt sich der Apothekerskink unter dem Sand?",
   "options": [
-   "Er schlängelt wie ein Fisch",
+   "Er schlängelt sich wie ein Fisch",
    "Er gräbt mit der Nase",
    "Er schiebt mit der Zunge",
-   "Er rollt um sich selbst"
+   "Er dreht sich um sich selbst"
   ],
   "explanation": "Er legt die Beine an den Körper und schwimmt durch den Sand. Glatte Schuppen verringern die Reibung."
  },
  "reptiles-medium-16": {
-  "prompt": "Was zeigt der Blauzungenskink einem Angreifer zum Erschrecken?",
+  "prompt": "Was tut der Blauzungenskink, wenn sich ein Angreifer nähert?",
   "options": [
-   "Seine blaue Zunge",
-   "Seinen roten Bauch",
-   "Zähne wie eine Säge",
-   "Ein verstecktes Horn"
+   "Er zeigt ihm die Zunge",
+   "Er bespuckt ihn mit Gift",
+   "Er klettert auf einen Baum",
+   "Er rollt sich zur Kugel"
   ],
   "explanation": "Er reißt das Maul auf und macht die Zunge breit. Die Überraschung verschafft ihm Zeit zur Flucht."
  },
@@ -367,7 +367,7 @@
    "Der Hornschnabel",
    "Der luftgefüllte Muskelmagen"
   ],
-  "explanation": "Andere Reptilien haben meist ein dreikammeriges Herz. Krokodile und Vögel teilen einen Vorfahren aus der Verwandtschaft der Dinosaurier."
+  "explanation": "Andere Reptilien haben meist ein dreikammeriges Herz. Krokodile und Vögel haben einen gemeinsamen Vorfahren aus der Verwandtschaft der Dinosaurier."
  },
  "reptiles-hard-06": {
   "prompt": "Was tut die Spaltenschildkröte bei Gefahr?",
@@ -382,7 +382,7 @@
  "reptiles-hard-07": {
   "prompt": "Warum lebt die Kreuzotter weiter nördlich als jede andere Schlange?",
   "options": [
-   "Ihre Eier reifen im Körper",
+   "Ihre Jungen schlüpfen im Mutterleib",
    "Ihr Blut enthält Alkohol",
    "Sie trägt im Winter ein Fell",
    "Sie zieht im Herbst nach Süden"
@@ -450,7 +450,7 @@
   "explanation": "Mit Luft gefüllt klemmt er sich so fest, dass ihn kein Räuber herausziehen kann."
  },
  "reptiles-hard-14": {
-  "prompt": "Woher stammt der Fidschi-Leguan mit den hellen Bändern?",
+  "prompt": "Woher stammt der gebänderte Leguan Brachylophus fasciatus?",
   "options": [
    "Von Pazifikinseln",
    "Von der Küste Chiles",
@@ -470,7 +470,7 @@
   "explanation": "Ohne harte Hornschilde ist sie flach, leicht und schwimmt schnell. Unter Wasser atmet sie zum Teil über die Haut."
  },
  "reptiles-hard-16": {
-  "prompt": "Was wurde bei weiblichen Abgottschlangen in Haltung beobachtet?",
+  "prompt": "Was wurde bei weiblichen Abgottschlangen in Gefangenschaft beobachtet?",
   "options": [
    "Junge ohne Männchen",
    "Gesang für die Jungen",

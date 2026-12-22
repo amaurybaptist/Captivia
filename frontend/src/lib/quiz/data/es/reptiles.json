@@ -107,7 +107,7 @@
    "Para perder peso",
    "Para atraer insectos"
   ],
-  "explanation": "La serpiente del maíz frota el hocico en algo rugoso y sale de la piel vieja, vuelta del revés como un calcetín."
+  "explanation": "La culebra del maíz frota el hocico contra algo rugoso y sale de la piel vieja, vuelta del revés como un calcetín."
  },
  "reptiles-easy-12": {
   "prompt": "¿Cómo se distingue un aligátor de un cocodrilo?",
@@ -150,7 +150,7 @@
   "explanation": "La forma del caparazón varía según la isla: en cúpula donde abunda la hierba, levantado por delante donde hay que estirar el cuello."
  },
  "reptiles-easy-16": {
-  "prompt": "¿Qué hace la tortuga de caja de Carolina cuando se asusta?",
+  "prompt": "¿Qué hace la tortuga de caja común cuando se asusta?",
   "options": [
    "Cierra el caparazón",
    "Escupe agua",
@@ -220,14 +220,14 @@
   "explanation": "Con la boca abierta en el fondo, mueve un pequeño apéndice rosado que parece un gusano."
  },
  "reptiles-medium-07": {
-  "prompt": "¿Qué come la serpiente comedora de huevos africana?",
+  "prompt": "¿Cómo rompe la cáscara la serpiente comedora de huevos africana?",
   "options": [
-   "Solo huevos de ave",
-   "Sobre todo huevas de pez",
-   "Pollitos y ratones",
-   "Huevos de serpiente"
+   "Con las vértebras",
+   "Con los colmillos",
+   "Apretando sus anillos",
+   "Contra una piedra"
   ],
-  "explanation": "Casi sin dientes, traga el huevo entero, lo rompe con unos salientes de las vértebras y escupe la cáscara."
+  "explanation": "Casi sin dientes, traga entero el huevo de ave, lo rompe en la garganta contra unos salientes óseos y escupe la cáscara."
  },
  "reptiles-medium-08": {
   "prompt": "¿De qué color nace una pitón arborícola verde?",
@@ -310,12 +310,12 @@
   "explanation": "Este eslizón pega las patas al cuerpo y nada en la arena. Sus escamas lisas reducen el roce."
  },
  "reptiles-medium-16": {
-  "prompt": "¿Qué enseña el eslizón de lengua azul para sorprender a un depredador?",
+  "prompt": "¿Qué hace el eslizón de lengua azul cuando se le acerca un depredador?",
   "options": [
-   "La lengua azul",
-   "El vientre rojo",
-   "Dientes de sierra",
-   "Un cuerno oculto"
+   "Le enseña la lengua",
+   "Le escupe veneno",
+   "Trepa a un árbol",
+   "Se enrolla como una bola"
   ],
   "explanation": "Abre mucho la boca y extiende la lengua. La sorpresa le da tiempo para alejarse."
  },
@@ -390,12 +390,12 @@
   "explanation": "La hembra toma el sol con las crías dentro y pare viboreznos formados. La especie rebasa el círculo polar."
  },
  "reptiles-hard-08": {
-  "prompt": "¿Cómo guarda la cabeza la tortuga australiana de cuello largo?",
+  "prompt": "¿Cómo esconde la cabeza la tortuga australiana de cuello largo?",
   "options": [
    "Doblándola hacia un lado",
    "Tirando de ella hacia atrás",
    "Metiéndola bajo una pata",
-   "No puede guardarla"
+   "No puede esconderla"
   ],
   "explanation": "Las tortugas pleurodiras pliegan así el cuello bajo el borde del caparazón. La mayoría de las demás lo recogen en forma de S."
  },
@@ -450,7 +450,7 @@
   "explanation": "Lleno de aire, se encaja tan bien que un depredador no puede sacarlo."
  },
  "reptiles-hard-14": {
-  "prompt": "¿De dónde es la iguana de bandas?",
+  "prompt": "¿De dónde es la iguana de bandas Brachylophus fasciatus?",
   "options": [
    "De islas del Pacífico",
    "De la costa de Chile",

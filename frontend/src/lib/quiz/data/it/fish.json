@@ -20,14 +20,14 @@
   "explanation": "Può superare i 12 m e si nutre di plancton e piccoli pesci filtrando l’acqua."
  },
  "fish-easy-03": {
-  "prompt": "Chi porta le uova nei cavallucci marini?",
+  "prompt": "Chi porta le uova tra i cavallucci marini?",
   "options": [
    "Il maschio",
    "La femmina",
    "Entrambi i genitori",
    "Nessuno, galleggiano"
   ],
-  "explanation": "La femmina le depone nella sua tasca ventrale. Qualche settimana dopo lui partorisce cavallucci in miniatura."
+  "explanation": "La femmina le depone nella tasca ventrale del maschio, che qualche settimana dopo partorisce cavallucci in miniatura."
  },
  "fish-easy-04": {
   "prompt": "Che cosa fa un pesce istrice minacciato?",
@@ -223,7 +223,7 @@
   "prompt": "Quale vantaggio dà la testa al grande squalo martello?",
   "options": [
    "Un campo visivo molto ampio",
-   "Nuotare veloce all’indietro",
+   "La capacità di nuotare all’indietro",
    "Un riparo per i piccoli",
    "Una bocca più grande"
   ],
@@ -240,14 +240,14 @@
   "explanation": "Si interra nel fango, indurisce un involucro attorno a sé e respira aria. Può aspettare la pioggia per mesi."
  },
  "fish-medium-09": {
-  "prompt": "Che cosa permettono gli occhi del pesce quattrocchi?",
+  "prompt": "Che cosa permettono di fare gli occhi del pesce quattrocchi?",
   "options": [
    "Vedere in aria e in acqua",
    "Vedere attraverso il fango",
    "Cambiare colore",
    "Dormire con un occhio aperto"
   ],
-  "explanation": "Ogni occhio è diviso in due dalla linea dell’acqua. Il pesce sorveglia insieme gli insetti sopra e i pericoli sotto."
+  "explanation": "Ogni occhio è diviso in due dalla linea dell’acqua. Il pesce sorveglia allo stesso tempo gli insetti sopra e i pericoli sotto."
  },
  "fish-medium-10": {
   "prompt": "In quale posizione nuota il pesce rasoio?",
@@ -310,12 +310,12 @@
   "explanation": "Dopo una ferita il muscolo cardiaco ricresce in poche settimane. Il nostro cicatrizza senza ricostruirsi."
  },
  "fish-medium-16": {
-  "prompt": "Quale età può superare lo squalo della Groenlandia?",
+  "prompt": "Quanto può vivere lo squalo della Groenlandia?",
   "options": [
-   "250 anni",
-   "25 anni",
-   "60 anni",
-   "100 anni"
+   "Più di 250 anni",
+   "Circa 25 anni",
+   "Circa 60 anni",
+   "Circa 100 anni"
   ],
   "explanation": "Lo studio del cristallino indica una vita di almeno 272 anni. Cresce di circa un centimetro l’anno."
  },
@@ -383,9 +383,9 @@
   "prompt": "Che cosa hanno gli squali sega che i pesci sega non hanno?",
   "options": [
    "Due lunghi barbigli",
-   "Due vere ali",
+   "Un muso dentato",
    "Una coda doppia",
-   "I polmoni"
+   "Uno scheletro osseo"
   ],
   "explanation": "Pendono a metà del rostro e saggiano il fondo. Altra differenza: le fessure branchiali dello squalo sega sono ai lati."
  },
@@ -410,12 +410,12 @@
   "explanation": "Decine di migliaia di sensori percepiscono i minimi campi elettrici dei piccoli crostacei."
  },
  "fish-hard-10": {
-  "prompt": "Come si distingue un luccio americano da un luccio comune?",
+  "prompt": "Come si distingue un luccio muskellunge da un luccio comune?",
   "options": [
-   "Segni scuri su fondo chiaro",
-   "Una coda rotonda",
-   "Tre pinne dorsali invece di una",
-   "Una bocca sotto il ventre"
+   "Dai segni scuri su fondo chiaro",
+   "Dalla coda rotonda",
+   "Dalle tre pinne dorsali invece di una",
+   "Dalla bocca sotto il ventre"
   ],
   "explanation": "Il luccio comune ha il contrario: macchie chiare su corpo scuro. Entrambi cacciano all’agguato."
  },
@@ -437,7 +437,7 @@
    "A scavare nella sabbia",
    "A trasportare i piccoli"
   ],
-  "explanation": "La frusta sopra la testa e stordisce diverse sardine in un colpo. È lunga quasi quanto il resto del corpo."
+  "explanation": "La fa schioccare come una frusta sopra la testa e stordisce diverse sardine in un colpo. È lunga quasi quanto il resto del corpo."
  },
  "fish-hard-13": {
   "prompt": "Con chi divide la tana il ghiozzo Cryptocentrus cinctus?",
@@ -472,7 +472,7 @@
  "fish-hard-16": {
   "prompt": "Di quali animali è parente la chimera maculata?",
   "options": [
-   "Di squali e razze",
+   "Degli squali e delle razze",
    "Degli storioni",
    "Delle anguille",
    "Dei tonni e delle spigole"

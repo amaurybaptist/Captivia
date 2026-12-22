@@ -125,7 +125,7 @@
    "Vigia o ninho",
    "Come os ovos",
    "Abandona o rio",
-   "Leva-os às costas"
+   "Leva os ovos às costas"
   ],
   "explanation": "Vigia o ninho cerca de três meses, responde aos chamamentos das crias, desenterra-as e leva-as na boca até à água."
  },
@@ -220,22 +220,22 @@
   "explanation": "De boca aberta no fundo, mexe um pequeno apêndice cor-de-rosa que parece uma minhoca."
  },
  "reptiles-medium-07": {
-  "prompt": "O que come a cobra-comedora-de-ovos-africana?",
+  "prompt": "Como parte a casca a cobra-comedora-de-ovos-africana?",
   "options": [
-   "Só ovos de aves",
-   "Sobretudo ovas de peixe",
-   "Pintos e ratos",
-   "Ovos de cobra"
+   "Com as vértebras",
+   "Com as presas",
+   "Apertando os anéis",
+   "Contra uma pedra"
   ],
-  "explanation": "Quase sem dentes, engole o ovo inteiro, parte-o com saliências das vértebras e depois cospe a casca."
+  "explanation": "Quase sem dentes, engole inteiro o ovo de ave, parte-o na garganta contra saliências ósseas e depois cospe a casca."
  },
  "reptiles-medium-08": {
-  "prompt": "De que cor nasce a pitão-verde-arborícola?",
+  "prompt": "De que cor nasce o pitão-verde?",
   "options": [
-   "Amarela ou vermelha",
-   "Já verde-viva",
-   "Azul-escura",
-   "Toda branca"
+   "Amarelo ou vermelho",
+   "Já verde-vivo",
+   "Azul-escuro",
+   "Todo branco"
   ],
   "explanation": "As crias são amarelas ou vermelho-tijolo. Ficam verdes ao crescer, passados alguns meses ou anos."
  },
@@ -282,15 +282,15 @@
  "reptiles-medium-13": {
   "prompt": "Qual é o maior réptil vivo?",
   "options": [
-   "O crocodilo-marinho",
+   "O crocodilo-de-água-salgada",
    "A tartaruga-de-couro",
-   "A pitão-birmanesa",
+   "O pitão-birmanês",
    "O dragão-de-komodo"
   ],
   "explanation": "Os maiores machos ultrapassam 6 m e aproximam-se de uma tonelada. A espécie nada no mar, da Índia à Austrália."
  },
  "reptiles-medium-14": {
-  "prompt": "Com que defende a toca o lagarto-de-cauda-espinhosa-do-egito?",
+  "prompt": "Com que defende a toca o lagarto-de-cauda-espinhosa-egípcio?",
   "options": [
    "Com a cauda espinhosa",
    "Com um jato de veneno",
@@ -300,7 +300,7 @@
   "explanation": "Tapa a entrada com a cauda coberta de espinhos e dá fortes chicotadas. Alimenta-se sobretudo de plantas."
  },
  "reptiles-medium-15": {
-  "prompt": "Como se desloca sob a areia o peixe-das-areias?",
+  "prompt": "Como se desloca sob a areia o peixe-da-areia?",
   "options": [
    "Ondula como um peixe",
    "Escava com o nariz",
@@ -310,12 +310,12 @@
   "explanation": "Este escinco encosta as patas ao corpo e nada na areia. As escamas lisas reduzem o atrito."
  },
  "reptiles-medium-16": {
-  "prompt": "O que mostra o escinco-de-língua-azul para surpreender um predador?",
+  "prompt": "O que faz o escinco-de-língua-azul quando um predador se aproxima?",
   "options": [
-   "A língua azul",
-   "O ventre vermelho",
-   "Dentes de serra",
-   "Um corno escondido"
+   "Mostra-lhe a língua",
+   "Cospe-lhe veneno",
+   "Trepa a uma árvore",
+   "Enrola-se numa bola"
   ],
   "explanation": "Abre muito a boca e estende a língua. A surpresa dá-lhe tempo para se afastar."
  },
@@ -350,7 +350,7 @@
   "explanation": "Cristais de guanina na pele refletem cores diferentes conforme a distância entre eles. Um macho excitado afasta-os."
  },
  "reptiles-hard-04": {
-  "prompt": "O que acontece no corpo de uma pitão-birmanesa após uma grande refeição?",
+  "prompt": "O que acontece no corpo de um pitão-birmanês após uma grande refeição?",
   "options": [
    "O coração cresce",
    "O sangue fica azul",
@@ -450,7 +450,7 @@
   "explanation": "Cheio de ar, entala-se tão bem que um predador não o consegue tirar."
  },
  "reptiles-hard-14": {
-  "prompt": "De onde é a iguana-de-faixas?",
+  "prompt": "De onde é a iguana-de-faixas Brachylophus fasciatus?",
   "options": [
    "De ilhas do Pacífico",
    "Da costa do Chile",

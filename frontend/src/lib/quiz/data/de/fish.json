@@ -134,7 +134,7 @@
   "options": [
    "Wie eine Scheibe ohne Schwanz",
    "Wie ein langes Band",
-   "Wie ein Seestern mit Augen",
+   "Wie ein Seestern",
    "Wie ein Algenblatt"
   ],
   "explanation": "Er ist mit über einer Tonne einer der schwersten Knochenfische. Nach dem Tauchen wärmt er sich seitlich liegend an der Oberfläche."
@@ -190,7 +190,7 @@
   "explanation": "Beim Aufstieg wandern Farbstoffe aus dem Fleisch in die Haut. Kurz nach dem Laichen stirbt er."
  },
  "fish-medium-04": {
-  "prompt": "Wie lockt das Weibchen des Schwarzen Tiefseeanglers Beute an?",
+  "prompt": "Wie lockt das Weibchen des Schwarzen Anglerfischs Beute an?",
   "options": [
    "Mit einem Leuchtköder",
    "Mit Garnelenduft im Wasser",
@@ -212,7 +212,7 @@
  "fish-medium-06": {
   "prompt": "Warum begleitet der Lotsenfisch Haie?",
   "options": [
-   "Wegen Resten und Schutz",
+   "Er findet Reste und Schutz",
    "Er zeigt ihnen den Weg",
    "Er frisst ihre Jungen",
    "Er wärmt sich an ihnen"
@@ -223,14 +223,14 @@
   "prompt": "Welchen Vorteil bringt dem Großen Hammerhai sein Kopf?",
   "options": [
    "Ein sehr weites Sichtfeld",
-   "Er kann schnell rückwärts schwimmen",
+   "Schnelles Rückwärtsschwimmen",
    "Schutz für die Jungen",
    "Ein größeres Maul"
   ],
   "explanation": "Die weit auseinanderliegenden Augen sehen fast rundum. Sensoren an der Unterseite spüren Rochen im Sand auf."
  },
  "fish-medium-08": {
-  "prompt": "Wie übersteht der Afrikanische Lungenfisch die Trockenzeit?",
+  "prompt": "Wie übersteht der Westafrikanische Lungenfisch die Trockenzeit?",
   "options": [
    "In einer Hülle aus Schleim",
    "Er schwimmt ins Meer",
@@ -245,7 +245,7 @@
    "In Luft und Wasser sehen",
    "Durch dichten Schlamm sehen",
    "Die Farbe wechseln",
-   "Einzeln offen schlafen"
+   "Abwechselnd schlafen"
   ],
   "explanation": "Jedes Auge ist an der Wasserlinie zweigeteilt. Der Fisch beobachtet gleichzeitig Insekten oben und Gefahren unten."
  },
@@ -280,7 +280,7 @@
   "explanation": "Bei fast allen Tieren entsteht Blau durch die Struktur von Haut oder Federn. Hier ist es ein echter Farbstoff, was selten ist."
  },
  "fish-medium-13": {
-  "prompt": "Warum kommt der Blaue Fadenfisch oft an die Oberfläche?",
+  "prompt": "Warum kommt der Punktierte Fadenfisch oft an die Oberfläche?",
   "options": [
    "Er atmet dort Luft",
    "Er beobachtet Vögel",
@@ -310,12 +310,12 @@
   "explanation": "Nach einer Verletzung wächst der Herzmuskel binnen Wochen nach. Unserer vernarbt nur."
  },
  "fish-medium-16": {
-  "prompt": "Welches Alter kann der Grönlandhai überschreiten?",
+  "prompt": "Wie alt kann der Grönlandhai werden?",
   "options": [
-   "250 Jahre",
-   "25 Jahre",
-   "60 Jahre",
-   "100 Jahre"
+   "Über 250 Jahre",
+   "Etwa 25 Jahre",
+   "Etwa 60 Jahre",
+   "Etwa 100 Jahre"
   ],
   "explanation": "Untersuchungen der Augenlinsen ergaben eine Lebensdauer von mindestens 272 Jahren. Er wächst etwa einen Zentimeter im Jahr."
  },
@@ -370,7 +370,7 @@
   "explanation": "Muskeln lassen sie fast zweihundertmal pro Sekunde schwingen, eine der schnellsten Muskelbewegungen bei Wirbeltieren. So ruft das Männchen Weibchen herbei."
  },
  "fish-hard-06": {
-  "prompt": "Wo kann der Bullenhai anders als die meisten Haie leben?",
+  "prompt": "Wo kann der Bullenhai leben, anders als die meisten Haie?",
   "options": [
    "Im Süßwasser",
    "Im Polareis",
@@ -383,19 +383,19 @@
   "prompt": "Was haben Sägehaie, das Sägefischen fehlt?",
   "options": [
    "Zwei lange Barteln",
-   "Zwei echte Flügel",
+   "Eine gezähnte Schnauze",
    "Einen Doppelschwanz",
-   "Lungen"
+   "Ein Skelett aus Knochen"
   ],
   "explanation": "Sie hängen in der Mitte der Säge und tasten den Grund ab. Ein weiterer Unterschied: Die Kiemenspalten des Sägehais liegen seitlich."
  },
  "fish-hard-08": {
   "prompt": "Was muss der Viperfisch tun, um trotz langer Zähne zu schlucken?",
   "options": [
-   "Er wirft den Kopf zurück",
-   "Er zieht die Zähne ein",
-   "Er bricht die Beute entzwei",
-   "Er steigt zur Oberfläche auf"
+   "Den Kopf zurückwerfen",
+   "Die Zähne einziehen",
+   "Die Beute entzweibrechen",
+   "Zur Oberfläche aufsteigen"
   ],
   "explanation": "Seine vorderen Wirbel bilden ein Gelenk. Bei geschlossenem Maul reichen die unteren Zähne bis über die Augen."
  },
@@ -410,12 +410,12 @@
   "explanation": "Zehntausende Sensoren nehmen die winzigen elektrischen Felder kleiner Krebstiere wahr."
  },
  "fish-hard-10": {
-  "prompt": "Wie unterscheidet man einen Muskellunge von einem Hecht?",
+  "prompt": "Woran unterscheidet man einen Muskellunge von einem Hecht?",
   "options": [
-   "Dunkle Muster auf hellem Grund",
-   "Eine runde Schwanzflosse",
-   "Drei Rückenflossen statt einer einzigen",
-   "Ein Maul am Bauch"
+   "An dunklen Mustern auf hellem Grund",
+   "An einer runden Schwanzflosse",
+   "An drei Rückenflossen statt einer",
+   "An einem Maul am Bauch"
   ],
   "explanation": "Beim Hecht ist es umgekehrt: helle Flecken auf dunklem Körper. Beide sind Lauerjäger."
  },
@@ -440,7 +440,7 @@
   "explanation": "Er schlägt sie wie eine Peitsche über den Kopf und betäubt mehrere Sardinen auf einmal. Sie ist fast so lang wie der übrige Körper."
  },
  "fish-hard-13": {
-  "prompt": "Mit wem teilt sich die Gelbe Symbiosegrundel ihre Höhle?",
+  "prompt": "Mit wem teilt sich die Gelbe Wächtergrundel ihre Höhle?",
   "options": [
    "Mit einem fast blinden Krebs",
    "Mit einer Winkerkrabbe vom Strand",

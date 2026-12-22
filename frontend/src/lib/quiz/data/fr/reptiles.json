@@ -220,14 +220,14 @@
   "explanation": "Gueule ouverte au fond de l’eau, elle fait bouger un petit appendice rose qui ressemble à un ver."
  },
  "reptiles-medium-07": {
-  "prompt": "Que mange le serpent mangeur d’œufs d’Afrique ?",
+  "prompt": "Comment le serpent mangeur d’œufs d’Afrique casse-t-il la coquille ?",
   "options": [
-   "Seulement des œufs d’oiseaux",
-   "Des œufs de poisson surtout",
-   "Des poussins et des souris",
-   "Des œufs de serpent"
+   "Avec ses vertèbres",
+   "Avec ses crocs",
+   "En serrant ses anneaux",
+   "Contre une pierre"
   ],
-  "explanation": "Presque sans dents, il avale l’œuf entier, le casse avec des saillies de ses vertèbres, puis recrache la coquille."
+  "explanation": "Presque sans dents, il avale l’œuf d’oiseau entier, le fend dans sa gorge contre des saillies osseuses, puis recrache la coquille."
  },
  "reptiles-medium-08": {
   "prompt": "De quelle couleur naît un python vert ?",
@@ -310,12 +310,12 @@
   "explanation": "Ce scinque plaque ses pattes contre son corps et nage dans le sable. Ses écailles lisses réduisent le frottement."
  },
  "reptiles-medium-16": {
-  "prompt": "Que montre le scinque à langue bleue pour surprendre un prédateur ?",
+  "prompt": "Que fait le scinque à langue bleue quand un prédateur l’approche ?",
   "options": [
-   "Sa langue bleue",
-   "Son ventre rouge",
-   "Des dents de scie",
-   "Une corne cachée"
+   "Il lui montre sa langue",
+   "Il lui crache du venin",
+   "Il grimpe dans un arbre",
+   "Il se roule en boule"
   ],
   "explanation": "Il ouvre grand la gueule et étale sa langue. La surprise lui laisse le temps de s’éloigner."
  },
@@ -450,7 +450,7 @@
   "explanation": "Rempli d’air, il se coince si bien qu’un prédateur ne peut plus l’en tirer."
  },
  "reptiles-hard-14": {
-  "prompt": "D’où vient l’iguane à bandes des Fidji ?",
+  "prompt": "D’où vient l’iguane à bandes Brachylophus fasciatus ?",
   "options": [
    "D’îles du Pacifique",
    "De la côte du Chili",

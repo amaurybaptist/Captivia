@@ -20,7 +20,7 @@
   "explanation": "Pode ultrapassar 12 m e alimenta-se de plâncton e pequenos peixes, filtrando a água."
  },
  "fish-easy-03": {
-  "prompt": "Quem transporta os ovos nos cavalos-marinhos?",
+  "prompt": "Nos cavalos-marinhos, quem transporta os ovos?",
   "options": [
    "O macho",
    "A fêmea",
@@ -40,7 +40,7 @@
   "explanation": "Engole água até ficar uma bola de espinhos eriçados. Assustá-lo para uma fotografia esgota-o: deixe-o em paz."
  },
  "fish-easy-05": {
-  "prompt": "Onde regressa o salmão-do-atlântico para desovar?",
+  "prompt": "Aonde regressa o salmão-do-atlântico para desovar?",
   "options": [
    "Ao rio onde nasceu",
    "Ao alto-mar",
@@ -140,7 +140,7 @@
   "explanation": "É um dos peixes ósseos mais pesados: mais de uma tonelada. Depois de mergulhar, aquece-se deitado à superfície."
  },
  "fish-easy-15": {
-  "prompt": "Porque se chama assim o cirurgião-azul?",
+  "prompt": "Porque se chama assim o peixe-cirurgião-azul?",
   "options": [
    "Tem lâminas junto à cauda",
    "Trata dos corais",
@@ -212,7 +212,7 @@
  "fish-medium-06": {
   "prompt": "Porque acompanha o peixe-piloto os tubarões?",
   "options": [
-   "Por restos e proteção",
+   "Pelos restos e pela proteção",
    "Para lhes mostrar o caminho",
    "Para comer as crias deles",
    "Para se aquecer"
@@ -223,7 +223,7 @@
   "prompt": "Que vantagem dá a cabeça ao tubarão-martelo-gigante?",
   "options": [
    "Um campo de visão muito largo",
-   "Nadar depressa para trás",
+   "Um nado rápido para trás",
    "Um abrigo para as crias",
    "Uma boca maior"
   ],
@@ -310,17 +310,17 @@
   "explanation": "Depois de uma lesão, o músculo do coração volta a crescer em poucas semanas. O nosso cicatriza sem se reconstruir."
  },
  "fish-medium-16": {
-  "prompt": "Que idade pode ultrapassar o tubarão-da-gronelândia?",
+  "prompt": "Quanto tempo pode viver o tubarão-da-gronelândia?",
   "options": [
-   "250 anos",
-   "25 anos",
-   "60 anos",
-   "100 anos"
+   "Mais de 250 anos",
+   "Cerca de 25 anos",
+   "Cerca de 60 anos",
+   "Cerca de 100 anos"
   ],
   "explanation": "O estudo do cristalino dos olhos indica uma vida de pelo menos 272 anos. Cresce cerca de um centímetro por ano."
  },
  "fish-hard-01": {
-  "prompt": "O que falta ao sangue do peixe-gelo-antártico?",
+  "prompt": "O que falta ao sangue do peixe-do-gelo-antártico?",
   "options": [
    "Hemoglobina",
    "Sal dissolvido",
@@ -383,14 +383,14 @@
   "prompt": "O que têm os tubarões-serra que os peixes-serra não têm?",
   "options": [
    "Dois barbilhos compridos",
-   "Duas asas verdadeiras",
+   "Um focinho com dentes",
    "Uma cauda dupla",
-   "Pulmões"
+   "Um esqueleto ósseo"
   ],
   "explanation": "Pendem a meio do rostro e tateiam o fundo. Outra diferença: as fendas branquiais do tubarão-serra ficam nos lados."
  },
  "fish-hard-08": {
-  "prompt": "O que faz o peixe-víbora-de-sloane para engolir apesar dos dentes compridos?",
+  "prompt": "O que faz o peixe-víbora para engolir apesar dos dentes compridos?",
   "options": [
    "Atira a cabeça para trás",
    "Recolhe os dentes nas gengivas",
@@ -412,15 +412,15 @@
  "fish-hard-10": {
   "prompt": "Como se distingue um lúcio-almiscarado de um lúcio-europeu?",
   "options": [
-   "Marcas escuras em fundo claro",
-   "Uma cauda redonda",
-   "Três barbatanas dorsais em vez de uma",
-   "Uma boca sob o ventre"
+   "Pelas marcas escuras em fundo claro",
+   "Pela cauda redonda",
+   "Pelas três barbatanas dorsais",
+   "Pela boca sob o ventre"
   ],
   "explanation": "O lúcio-europeu tem o contrário: manchas claras num corpo escuro. Ambos caçam à espreita."
  },
  "fish-hard-11": {
-  "prompt": "O que consegue fazer o tubarão-dragona na maré baixa?",
+  "prompt": "O que consegue fazer o tubarão-de-dragonas na maré baixa?",
   "options": [
    "Andar sobre o recife",
    "Respirar pela pele",
@@ -450,7 +450,7 @@
   "explanation": "O camarão escava e cuida do abrigo; o góbio fica de guarda e avisa-o com um movimento da cauda."
  },
  "fish-hard-14": {
-  "prompt": "O que come sobretudo o peixe-unicórnio-de-espinhos-azuis?",
+  "prompt": "O que come sobretudo o peixe-unicórnio?",
   "options": [
    "Algas castanhas",
    "Camarões",

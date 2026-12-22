@@ -32,7 +32,7 @@
  "unusual-easy-04": {
   "prompt": "Was ist am Axolotl erstaunlich?",
   "options": [
-   "Er bleibt wie eine Larve",
+   "Er behält seine Larvengestalt",
    "Er lebt in heißem Sand",
    "Er singt unter Wasser",
    "Er legt Eier in Bäume"
@@ -112,7 +112,7 @@
  "unusual-easy-12": {
   "prompt": "Wofür nutzt die Medizin Blutegel noch heute?",
   "options": [
-   "Damit Transplantate anwachsen",
+   "Zum Einheilen von Transplantaten",
    "Als Ersatz für eine Impfung",
    "Zum Messen des Blutdrucks",
    "Zum Nähen von Wunden"
@@ -187,7 +187,7 @@
    "Ein Plattfisch",
    "Ein Riesenkalmar"
   ],
-  "explanation": "Jedes hat seine Aufgabe: treiben, fangen, verdauen oder fortpflanzen. Berühren Sie sie auch am Strand nicht: Sie nesselt noch."
+  "explanation": "Jedes hat seine Aufgabe: treiben, fangen, verdauen oder sich fortpflanzen. Berühren Sie sie auch am Strand nicht: Sie nesselt noch."
  },
  "unusual-medium-04": {
   "prompt": "Wofür nutzt man das blaue Blut des Pfeilschwanzkrebses?",
@@ -202,7 +202,7 @@
  "unusual-medium-05": {
   "prompt": "Wie steigt oder sinkt das Perlboot im Wasser?",
   "options": [
-   "Es regelt Wasser in den Kammern",
+   "Es regelt das Wasser in seinen Kammern",
    "Es schlägt mit großen Flügeln",
    "Es schluckt Steine",
    "Es hält sich an vorbeiziehenden Fischen fest"
@@ -257,7 +257,7 @@
    "Mit Steinen",
    "Mit dem Schwanz"
   ],
-  "explanation": "Der Schlag ist so schnell, dass im Wasser Blasen entstehen und implodieren. Er zielt auf die schwächste Stelle."
+  "explanation": "Der Schlag ist so schnell, dass im Wasser Blasen entstehen und implodieren. Der Krebs zielt auf die schwächste Stelle."
  },
  "unusual-medium-11": {
   "prompt": "Was frisst der Japanische Riesensalamander, der über 1 m lang werden kann?",
@@ -292,7 +292,7 @@
  "unusual-medium-14": {
   "prompt": "Wozu dient die riesige Schere der männlichen Winkerkrabbe?",
   "options": [
-   "Zum Winken für Weibchen",
+   "Zum Herbeiwinken von Weibchen",
    "Zum Fällen von kleinen Bäumen",
    "Zum Schöpfen von Wasser",
    "Zum Zerquetschen von Fischen"
@@ -312,12 +312,12 @@
  "unusual-medium-16": {
   "prompt": "Wie umwirbt das Männchen des Bergmolchs ein Weibchen?",
   "options": [
-   "Es wedelt mit dem Schwanz",
+   "Es wedelt unter Wasser mit dem Schwanz",
    "Es singt die ganze Nacht am Ufer",
    "Es schenkt ihm eine Schnecke",
    "Es bläst einen roten Sack auf"
   ],
-  "explanation": "Der leuchtend orange Bauch und der kleine Kamm sind nur zur Paarungszeit im Teich am kräftigsten."
+  "explanation": "Der leuchtend orange Bauch und der kleine Kamm sind zur Paarungszeit im Teich am auffälligsten."
  },
  "unusual-hard-01": {
   "prompt": "Was behält die Meeresschnecke Elysia chlorotica von den Algen, die sie frisst?",
@@ -347,7 +347,7 @@
    "Mit einem in der Nacht gesponnenen Netz",
    "Mit einem schrillen Schrei"
   ],
-  "explanation": "Der Klebstoff schießt aus zwei Papillen neben dem Mund und härtet beim Trocknen aus. Dann frisst er in Ruhe."
+  "explanation": "Der Klebstoff schießt aus zwei Papillen neben dem Mund und härtet beim Trocknen aus. Dann beißt er zu und spritzt verdauenden Speichel ein."
  },
  "unusual-hard-04": {
   "prompt": "Was hält die Boxerkrabbe Lybia tessellata in den Scheren?",
@@ -387,12 +387,12 @@
    "Eine Tintenwolke, die die Beute blendet",
    "Ein Netz aus klebriger Seide"
   ],
-  "explanation": "Beim Zerfallen gibt die Blase einen sehr lauten Knall und einen Lichtblitz ab. Die betäubte Beute zieht er in den Bau."
+  "explanation": "Wenn die Blase zusammenfällt, entstehen ein sehr lauter Knall und ein Lichtblitz. Die betäubte Beute zieht er in den Bau."
  },
  "unusual-hard-08": {
   "prompt": "Was ist am Wurm Lineus longissimus besonders?",
   "options": [
-   "Er wird über 30 m lang",
+   "Er kann 30 m lang werden",
    "Er leuchtet im Dunkeln der Tiefsee",
    "Er lebt im Eis",
    "Er hat zwei Köpfe"
@@ -430,7 +430,7 @@
   "explanation": "Acht Reihen kammförmiger Wimpern brechen das Licht in Regenbogenfarben. Nesselzellen hat sie nicht."
  },
  "unusual-hard-12": {
-  "prompt": "Was tun die weißen Borsten des Feuerwurms bei Berührung?",
+  "prompt": "Was tun die weißen Borsten des Feuerborstenwurms bei Berührung?",
   "options": [
    "Sie stechen ein und brennen",
    "Sie leuchten im Dunkeln grünlich auf",
@@ -475,7 +475,7 @@
    "In einer Tasche am Rücken",
    "Im Maul",
    "Unter einem warmen Stein am Bach",
-   "Hinter dem Ohr des Männchens"
+   "In einem Schaumnest"
   ],
   "explanation": "Das Männchen schiebt sie mit den Füßen hinein. Wochen später öffnet das Weibchen die Tasche im Wasser und entlässt die Kaulquappen."
  }

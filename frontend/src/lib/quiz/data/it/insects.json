@@ -40,7 +40,7 @@
   "explanation": "Sembra pregare, ma le zampe sono pronte a scattare in una frazione di secondo per afferrare un insetto."
  },
  "insects-easy-05": {
-  "prompt": "Che animale è la lucciola comune?",
+  "prompt": "Che animale è la lucciola lampiride?",
   "options": [
    "Un coleottero",
    "Un lombrico",
@@ -280,7 +280,7 @@
   "explanation": "Larghe e dentate, ricordano quelle della talpa. Il maschio canta da una galleria a forma di corno, che amplifica il suono."
  },
  "insects-medium-13": {
-  "prompt": "Come soffia la blatta fischiante del Madagascar?",
+  "prompt": "Come fischia la blatta del Madagascar?",
   "options": [
    "Espellendo aria",
    "Sfregando le ali",
@@ -297,7 +297,7 @@
    "A un sassolino",
    "A un fungo del bosco"
   ],
-  "explanation": "Imita persino le nervature e i bordi rosicchiati. La femmina vola male, il maschio, più snello, ha vere ali."
+  "explanation": "Imita persino le nervature e i bordi rosicchiati. La femmina non vola; il maschio, più snello, ha vere ali."
  },
  "insects-medium-15": {
   "prompt": "Che cosa mangia il pesciolino d’argento in una casa?",
@@ -407,7 +407,7 @@
    "Nasce dall’elettricità",
    "La filtrano le ali"
   ],
-  "explanation": "Una molecola, la luciferina, reagisce con l’ossigeno. Quasi tutta l’energia diventa luce."
+  "explanation": "Una molecola, la luciferina, reagisce con l’ossigeno. Gran parte dell’energia diventa luce, pochissima calore."
  },
  "insects-hard-10": {
   "prompt": "Che cosa coltivano le termiti Macrotermes nel cuore del termitaio?",
@@ -442,7 +442,7 @@
  "insects-hard-13": {
   "prompt": "Perché la formica argentina forma immense colonie nell’Europa del Sud?",
   "options": [
-   "I suoi nidi non si combattono",
+   "I suoi nidi non si combattono tra loro",
    "Scaccia le altre con il veleno",
    "Accumula cibo per due anni",
    "Le sue regine volano molto lontano"

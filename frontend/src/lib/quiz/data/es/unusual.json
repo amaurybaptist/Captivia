@@ -35,7 +35,7 @@
    "Conserva su aspecto de larva",
    "Vive en la arena caliente",
    "Canta bajo el agua por la noche",
-   "Pone en los árboles"
+   "Pone los huevos en los árboles"
   ],
   "explanation": "Se reproduce sin perder nunca sus branquias plumosas. Solo sobrevive en los canales de Xochimilco, en Ciudad de México."
  },
@@ -97,7 +97,7 @@
    "Gusanos",
    "Arañas"
   ],
-  "explanation": "Son parientes de los camarones que viven en tierra. Respiran mejor con humedad y reciclan hojas y madera muerta."
+  "explanation": "Son parientes de los camarones, pero viven en tierra. Respiran mejor con humedad y reciclan hojas y madera muerta."
  },
  "unusual-easy-11": {
   "prompt": "¿Cómo se sujeta el mejillón a las rocas pese a las olas?",
@@ -110,9 +110,9 @@
   "explanation": "Fabrica esos hilos, el biso, con el pie. Han inspirado pegamentos que fraguan bajo el agua."
  },
  "unusual-easy-12": {
-  "prompt": "¿Para qué usa aún la medicina la sanguijuela?",
+  "prompt": "¿Para qué se usa todavía en medicina la sanguijuela?",
   "options": [
-   "Para ayudar a los injertos",
+   "Para que prendan los injertos",
    "Para sustituir una vacuna",
    "Para medir la tensión",
    "Para coser heridas"
@@ -270,7 +270,7 @@
   "explanation": "Casi ciega, nota los movimientos del agua y aspira la presa. Respira por la piel en arroyos frescos."
  },
  "unusual-medium-12": {
-  "prompt": "¿Qué puede hacer la medusa Turritopsis dohrnii si pasa hambre o se hiere?",
+  "prompt": "¿Qué puede hacer la medusa Turritopsis dohrnii si pasa hambre o está herida?",
   "options": [
    "Volver a ser un pólipo",
    "Dividirse en dos medusas",
@@ -347,7 +347,7 @@
    "Con una tela de seda",
    "Con un grito agudo"
   ],
-  "explanation": "El pegamento sale de dos papilas junto a la boca y se endurece al secarse. Después se pone a comer."
+  "explanation": "El pegamento sale de dos papilas junto a la boca y se endurece al secarse. Después muerde a la presa y le inyecta una saliva que la digiere."
  },
  "unusual-hard-04": {
   "prompt": "¿Qué lleva en las pinzas el cangrejo boxeador Lybia tessellata?",
@@ -377,7 +377,7 @@
    "Con un ruido de alas",
    "Con gotas de néctar"
   ],
-  "explanation": "Hace girar un hilo con una bola pegajosa en la punta y atrapa a la polilla que se acerca."
+  "explanation": "Balancea un hilo con una bola pegajosa en la punta y atrapa a la polilla que se acerca."
  },
  "unusual-hard-07": {
   "prompt": "¿Qué produce el camarón pistola al cerrar su pinza?",
@@ -392,7 +392,7 @@
  "unusual-hard-08": {
   "prompt": "¿Qué tiene de particular el gusano Lineus longissimus?",
   "options": [
-   "Puede superar los 30 m de largo",
+   "Puede alcanzar los 30 m de largo",
    "Brilla en la oscuridad del fondo del mar",
    "Vive en el hielo",
    "Tiene dos cabezas"
@@ -475,7 +475,7 @@
    "En una bolsa del dorso",
    "En la boca",
    "Bajo una piedra caliente junto al arroyo",
-   "Tras la oreja del macho"
+   "En un nido de espuma"
   ],
   "explanation": "El macho los empuja con las patas. Semanas después la hembra abre la bolsa en el agua y suelta los renacuajos."
  }

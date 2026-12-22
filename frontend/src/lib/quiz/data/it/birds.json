@@ -157,7 +157,7 @@
    "Chiocciole",
    "Monete lucide"
   ],
-  "explanation": "Ne sotterra centinaia per l’inverno. Quelle che non ritrova germogliano: così la ghiandaia pianta le querce."
+  "explanation": "Ne sotterra migliaia per l’inverno. Quelle che non ritrova germogliano: così la ghiandaia pianta le querce."
  },
  "birds-medium-01": {
   "prompt": "Quante dita ha lo struzzo a ogni piede?",
@@ -184,7 +184,7 @@
   "options": [
    "Dorme",
    "Depone le uova",
-   "Cambia tutte le penne",
+   "Cambia tutte le penne insieme",
    "Nutre il suo piccolo"
   ],
   "explanation": "Fuori dal periodo di nidificazione alcuni rondoni restano in aria quasi dieci mesi. Dormono a brevi intervalli, ad alta quota."
@@ -227,10 +227,10 @@
    "Su una pietra al sole",
    "Incollate sotto un ramo"
   ],
-  "explanation": "Le foglie si scaldano marcendo, come un compost. Il maschio ne aggiunge o ne toglie per restare intorno ai 34 °C."
+  "explanation": "Le foglie si scaldano marcendo, come un compost. Il maschio ne aggiunge o ne toglie per mantenere circa 34 °C."
  },
  "birds-medium-08": {
-  "prompt": "Per che cosa è nota l’uccello lira superba?",
+  "prompt": "Per che cosa è noto l’uccello lira superbo?",
   "options": [
    "Imita i suoni che sente",
    "Vive senza mai bere",
@@ -300,17 +300,17 @@
   "explanation": "Appena nati si arrampicano tra le penne di un genitore, al caldo e lontano dai lucci."
  },
  "birds-medium-15": {
-  "prompt": "Come difendono il nido i giovani di upupa?",
+  "prompt": "Come difendono il nido le giovani upupe?",
   "options": [
    "Con un odore ripugnante",
    "Con scariche elettriche",
-   "Fingendosi morti a lungo",
+   "Fingendosi morte a lungo",
    "A colpi di artigli"
   ],
   "explanation": "Producono una secrezione maleodorante, schizzano gli escrementi e sibilano come un serpente."
  },
  "birds-medium-16": {
-  "prompt": "Di che cosa si nutre quasi solo il falco pescatore?",
+  "prompt": "Di che cosa si nutre quasi esclusivamente il falco pescatore?",
   "options": [
    "Di pesci",
    "Di conigli",
@@ -432,10 +432,10 @@
  "birds-hard-12": {
   "prompt": "Con che cosa tiene il ritmo il cacatua delle palme maschio nella parata?",
   "options": [
-   "Un bastone che ha tagliato",
-   "Due conchiglie",
-   "Una pietra piatta",
-   "Una noce vuota"
+   "Con un bastone che ha tagliato",
+   "Con due conchiglie",
+   "Con una pietra piatta",
+   "Con una noce vuota"
   ],
   "explanation": "Lo batte contro un tronco, e ogni uccello ha il suo ritmo. Pochi animali fabbricano uno strumento per fare suoni."
  },

@@ -45,7 +45,7 @@
    "The river it was born in",
    "The open sea",
    "A salt lake",
-   "A sandy beach near the coast"
+   "A sandy beach"
   ],
   "explanation": "It recognises the smell of its home water and swims upstream, leaping the falls it can clear."
  },
@@ -75,7 +75,7 @@
    "On the same side of its body",
    "One on each side",
    "Under its belly",
-   "At the tip of its tail, facing back"
+   "At the tip of its tail"
   ],
   "explanation": "Young fish are symmetrical. Then one eye migrates, and the fish spends its life lying on the sea bed."
  },
@@ -140,7 +140,7 @@
   "explanation": "It is one of the heaviest bony fish, at over a tonne. After diving it lies on its side at the surface to warm up."
  },
  "fish-easy-15": {
-  "prompt": "Why is the blue tang also called a surgeonfish?",
+  "prompt": "Why is the palette surgeonfish, or blue tang, called a surgeon?",
   "options": [
    "It has blades by its tail",
    "It looks after corals",
@@ -280,7 +280,7 @@
   "explanation": "In almost all animals, blue comes from the structure of skin or feathers. Here it is a true pigment, which is rare."
  },
  "fish-medium-13": {
-  "prompt": "Why does the blue gourami often come to the surface?",
+  "prompt": "Why does the three-spot gourami often come to the surface?",
   "options": [
    "To breathe air",
    "To look out for birds",
@@ -310,12 +310,12 @@
   "explanation": "After an injury the heart muscle grows back within weeks. Ours scars over without rebuilding itself."
  },
  "fish-medium-16": {
-  "prompt": "What age can the Greenland shark exceed?",
+  "prompt": "How long can the Greenland shark live?",
   "options": [
-   "250 years",
-   "25 years",
-   "60 years",
-   "100 years"
+   "More than 250 years",
+   "About 25 years",
+   "About 60 years",
+   "About 100 years"
   ],
   "explanation": "Studies of its eye lenses point to a lifespan of at least 272 years. It grows by about one centimetre a year."
  },
@@ -383,9 +383,9 @@
   "prompt": "What do sawsharks have that sawfish lack?",
   "options": [
    "Two long barbels",
-   "Wings",
+   "A toothed snout",
    "A double tail",
-   "Lungs"
+   "A bony skeleton"
   ],
   "explanation": "They hang halfway along the snout and feel the sea bed. Another difference: a sawshark’s gill slits are on its sides."
  },

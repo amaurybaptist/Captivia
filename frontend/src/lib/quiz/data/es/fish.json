@@ -110,7 +110,7 @@
   "explanation": "Sus descargas aturden a la presa. También usa impulsos débiles para orientarse en el agua turbia."
  },
  "fish-easy-12": {
-  "prompt": "¿Qué fabrica un macho de pez luchador de Siam en la superficie del agua?",
+  "prompt": "¿Qué fabrica un macho de pez luchador siamés en la superficie del agua?",
   "options": [
    "Un nido de burbujas",
    "Un refugio de algas",
@@ -140,7 +140,7 @@
   "explanation": "Es uno de los peces óseos más pesados: más de una tonelada. Tras bucear, se calienta tumbado en la superficie."
  },
  "fish-easy-15": {
-  "prompt": "¿Por qué al pez azul Paracanthurus hepatus lo llaman cirujano?",
+  "prompt": "¿Por qué se llama así el pez cirujano azul?",
   "options": [
    "Tiene cuchillas en la cola",
    "Cuida de los corales",
@@ -187,7 +187,7 @@
    "Azul con manchas amarillas",
    "Negro con la cola blanca"
   ],
-  "explanation": "Los pigmentos de su carne pasan a la piel durante la remontada. Muere poco después de desovar."
+  "explanation": "Los pigmentos de su carne pasan a la piel mientras remonta el río. Muere poco después de desovar."
  },
  "fish-medium-04": {
   "prompt": "¿Cómo atrae a sus presas la hembra del rape abisal?",
@@ -212,7 +212,7 @@
  "fish-medium-06": {
   "prompt": "¿Por qué acompaña el pez piloto a los tiburones?",
   "options": [
-   "Por restos y protección",
+   "Por los restos y la protección",
    "Para enseñarles el camino",
    "Para comerse a sus crías",
    "Para darse calor"
@@ -240,7 +240,7 @@
   "explanation": "Se entierra en el fango, endurece una envoltura a su alrededor y respira aire. Puede esperar la lluvia durante meses."
  },
  "fish-medium-09": {
-  "prompt": "¿Qué permiten los ojos del pez cuatro ojos?",
+  "prompt": "¿Qué permiten los ojos del pez de cuatro ojos?",
   "options": [
    "Ver en el aire y en el agua",
    "Ver a través del fango espeso",
@@ -257,7 +257,7 @@
    "Con la cola abajo",
    "En círculos"
   ],
-  "explanation": "En pequeños grupos apretados se cuela entre las púas de los erizos de mar, a las que casi se parece."
+  "explanation": "En pequeños grupos apretados se cuela entre las púas de los erizos de mar, con las que casi se confunde."
  },
  "fish-medium-11": {
   "prompt": "¿Qué río alberga un pez gato gigante que puede superar los 2,50 m?",
@@ -310,12 +310,12 @@
   "explanation": "Tras una herida, el músculo del corazón vuelve a crecer en unas semanas. El nuestro cicatriza sin reconstruirse."
  },
  "fish-medium-16": {
-  "prompt": "¿Qué edad puede superar el tiburón de Groenlandia?",
+  "prompt": "¿Cuánto puede vivir el tiburón de Groenlandia?",
   "options": [
-   "250 años",
-   "25 años",
-   "60 años",
-   "100 años"
+   "Más de 250 años",
+   "Unos 25 años",
+   "Unos 60 años",
+   "Unos 100 años"
   ],
   "explanation": "El estudio del cristalino de sus ojos le da una vida de al menos 272 años. Crece alrededor de un centímetro al año."
  },
@@ -370,7 +370,7 @@
   "explanation": "Unos músculos la hacen vibrar casi doscientas veces por segundo, uno de los movimientos musculares más rápidos entre los vertebrados. Así llama el macho a las hembras."
  },
  "fish-hard-06": {
-  "prompt": "¿Dónde puede vivir el tiburón toro, a diferencia de la mayoría?",
+  "prompt": "¿Dónde puede vivir el tiburón toro Carcharhinus leucas, a diferencia de la mayoría de los tiburones?",
   "options": [
    "En agua dulce",
    "Entre los hielos polares",
@@ -383,11 +383,11 @@
   "prompt": "¿Qué tienen los tiburones sierra que no tienen los peces sierra?",
   "options": [
    "Dos barbillones largos",
-   "Dos alas verdaderas",
+   "Un hocico con dientes",
    "Una cola doble",
-   "Pulmones"
+   "Un esqueleto óseo"
   ],
-  "explanation": "Cuelgan a mitad del rostro y palpan el fondo. Otra diferencia: las hendiduras branquiales del tiburón sierra están a los lados."
+  "explanation": "Cuelgan a mitad del hocico y palpan el fondo. Otra diferencia: las hendiduras branquiales del tiburón sierra están a los lados."
  },
  "fish-hard-08": {
   "prompt": "¿Qué hace el pez víbora de Sloane para tragar pese a sus largos dientes?",
@@ -410,12 +410,12 @@
   "explanation": "Decenas de miles de sensores perciben los mínimos campos eléctricos de los pequeños crustáceos."
  },
  "fish-hard-10": {
-  "prompt": "¿Cómo se distingue un lucio americano de un lucio común?",
+  "prompt": "¿Cómo se distingue un lucio masquinongy de un lucio común?",
   "options": [
-   "Marcas oscuras sobre fondo claro",
-   "Una cola redonda",
-   "Tres aletas dorsales en vez de una sola",
-   "Una boca ventral"
+   "Por sus marcas oscuras sobre fondo claro",
+   "Por su cola redonda",
+   "Por sus tres aletas dorsales en vez de una",
+   "Por su boca ventral"
   ],
   "explanation": "El lucio común tiene lo contrario: manchas claras en un cuerpo oscuro. Los dos cazan al acecho."
  },
@@ -472,7 +472,7 @@
  "fish-hard-16": {
   "prompt": "¿De qué animales es pariente la quimera manchada?",
   "options": [
-   "De tiburones y rayas",
+   "De los tiburones y las rayas",
    "De los esturiones",
    "De las anguilas",
    "De los atunes y las lubinas"

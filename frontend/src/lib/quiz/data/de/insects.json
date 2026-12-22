@@ -60,7 +60,7 @@
   "explanation": "Es sind Oberkiefer. Zwei Männchen versuchen, sich vom Ast zu hebeln, meist ohne Verletzungen."
  },
  "insects-easy-07": {
-  "prompt": "Was wird aus der Raupe des Schwalbenschwanzes vor dem Falter?",
+  "prompt": "Was wird aus der Raupe des Schwalbenschwanzes, bevor sie zum Falter wird?",
   "options": [
    "Eine Puppe",
    "Ein Ei",
@@ -160,21 +160,21 @@
   "explanation": "Ein großer Schwarm kann Hunderte Quadratkilometer bedecken und an einem Tag die Nahrung Tausender Familien fressen."
  },
  "insects-medium-01": {
-  "prompt": "Was teilt eine Biene mit dem Schwänzeltanz mit?",
+  "prompt": "Was teilt eine Biene durch den Schwänzeltanz mit?",
   "options": [
    "Wo es Blüten gibt",
    "Dass ein Gewitter naht",
    "Dass eine Königin schlüpft",
    "Dass die Arbeiterinnen müde sind"
   ],
-  "explanation": "Der Winkel zeigt die Richtung zur Sonne an, die Dauer des Schwänzelns die Entfernung."
+  "explanation": "Der Winkel zeigt die Richtung im Verhältnis zur Sonne an, die Dauer des Schwänzelns die Entfernung."
  },
  "insects-medium-02": {
   "prompt": "Was schießt der Bombardierkäfer auf seine Feinde?",
   "options": [
    "Einen heißen Strahl",
    "Ein klebriges Netz",
-   "Körner aus Sand",
+   "Sandkörner",
    "Schwarze Tinte"
   ],
   "explanation": "Zwei Stoffe mischen sich im Hinterleib und reagieren bei fast 100 °C, mit einem hörbaren Knall."
@@ -195,7 +195,7 @@
    "Ein junges Insekt",
    "Vogelspeichel",
    "Ein Pilz",
-   "Schneckeneier im Gelee"
+   "Schneckeneier"
   ],
   "explanation": "Die Larve der Wiesenschaumzikade bläst Luft in ihre Flüssigkeit und lebt darin, kühl und versteckt. Sie schadet kaum."
  },
@@ -223,14 +223,14 @@
   "prompt": "Warum rollt der Heilige Pillendreher eine Dungkugel?",
   "options": [
    "Er frisst sie in Ruhe",
-   "Er verschließt Baue",
+   "Er verschließt damit Gänge",
    "Er übt für Kämpfe",
    "Er lockt damit Fliegen an"
   ],
   "explanation": "Er vergräbt sie fern von Konkurrenten. Das Weibchen legt auch ein Ei hinein, und die Larve wächst in ihrer Nahrung auf."
  },
  "insects-medium-08": {
-  "prompt": "Warum sollten Hunde Pinien-Prozessionsspinnern fernbleiben?",
+  "prompt": "Warum sollte man Hunde von Pinien-Prozessionsspinnern fernhalten?",
   "options": [
    "Ihre Haare reizen stark",
    "Ihr Biss überträgt Tollwut",
@@ -297,7 +297,7 @@
    "Wie ein Kieselstein",
    "Wie ein Pilz"
   ],
-  "explanation": "Es ahmt sogar Blattadern und angefressene Ränder nach. Weibchen fliegen kaum, die schlankeren Männchen haben richtige Flügel."
+  "explanation": "Es ahmt sogar Blattadern und angefressene Ränder nach. Weibchen fliegen nicht, die schlankeren Männchen haben richtige Flügel."
  },
  "insects-medium-15": {
   "prompt": "Was frisst ein Silberfischchen im Haus?",
@@ -332,10 +332,10 @@
  "insects-hard-02": {
   "prompt": "Wie ernährt sich der Windenschwärmer, ganz wie ein Kolibri?",
   "options": [
-   "Nektar im Schwirrflug",
-   "Honig aus Bienenstöcken",
-   "Samen von Getreideähren",
-   "Spinnen aus ihren Netzen"
+   "Er trinkt Nektar im Schwirrflug",
+   "Er plündert Honig aus Bienenstöcken",
+   "Er pflückt Samen von Ähren",
+   "Er fängt Spinnen in ihren Netzen"
   ],
   "explanation": "Sein Rüssel ist länger als sein Körper. In der Dämmerung besucht er langröhrige Blüten."
  },
@@ -407,7 +407,7 @@
    "Es entsteht durch Strom",
    "Die Flügel filtern es"
   ],
-  "explanation": "Das Molekül Luciferin reagiert mit Sauerstoff. Fast die gesamte Energie wird zu Licht."
+  "explanation": "Das Molekül Luciferin reagiert mit Sauerstoff. Ein großer Teil der Energie wird zu Licht, nur sehr wenig zu Wärme."
  },
  "insects-hard-10": {
   "prompt": "Was züchten Macrotermes-Termiten in ihrem Bau?",
@@ -450,7 +450,7 @@
   "explanation": "Eine „Superkolonie“ zieht sich über Tausende Kilometer Küste, von Italien bis Portugal."
  },
  "insects-hard-14": {
-  "prompt": "Warum sind die Larven der Zuckmücke rot?",
+  "prompt": "Warum sind die Larven der Federmücke rot?",
   "options": [
    "Sie enthalten Hämoglobin",
    "Sie trinken Blut",
@@ -472,7 +472,7 @@
  "insects-hard-16": {
   "prompt": "Warum zieht Zucker Deutsche Wespen im Spätsommer an?",
   "options": [
-   "Larven geben ihnen keinen mehr",
+   "Die Larven geben ihnen keinen mehr",
    "Sie machen Honig für den Winter",
    "Sie füttern Ameisen",
    "Sie wollen ein neues Nest bauen"

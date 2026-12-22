@@ -67,7 +67,7 @@
    "Por cima das orelhas",
    "De ambos os lados do corpo"
   ],
-  "explanation": "Os olhos, colocados de lado, veem quase tudo à volta, exceto debaixo do focinho. Aproxime a mão de lado e não a direito ao nariz."
+  "explanation": "Os olhos, colocados de lado, veem quase tudo à volta, exceto debaixo do focinho. Aproxime a mão de lado, em vez de a apontar ao nariz."
  },
  "mammals-easy-08": {
   "prompt": "Para que servem sobretudo as grandes orelhas do elefante-africano?",
@@ -180,7 +180,7 @@
   "explanation": "Cobertas de pelo, distribuem o peso. Caça sobretudo corços, sozinho e à espreita."
  },
  "mammals-medium-03": {
-  "prompt": "O que tem quase sempre a fêmea do tatu-galinha?",
+  "prompt": "O que nasce quase sempre de uma fêmea de tatu-galinha?",
   "options": [
    "Quadrigémeos idênticos",
    "Uma única cria",
@@ -200,14 +200,14 @@
   "explanation": "Tinham antepassados comuns há mais de 50 milhões de anos. Pasta plantas aquáticas até oito horas por dia."
  },
  "mammals-medium-05": {
-  "prompt": "Quem canta durante muito tempo na baleia-de-bossa?",
+  "prompt": "Entre as baleias-de-bossa, quem canta durante muito tempo?",
   "options": [
    "O macho",
    "A fêmea",
    "A cria",
    "Todo o grupo ao mesmo tempo"
   ],
-  "explanation": "Os machos de uma mesma região partilham um canto, que vai mudando com as épocas."
+  "explanation": "Os machos de uma mesma região partilham um canto, que vai mudando de época para época."
  },
  "mammals-medium-06": {
   "prompt": "Como vivem os ratos-toupeira-nus?",
@@ -240,7 +240,7 @@
   "explanation": "Transmite-se por mordedura e deforma o focinho. Criam-se populações saudáveis isoladas para salvar a espécie."
  },
  "mammals-medium-09": {
-  "prompt": "De que animal é o ocapi parente mais próximo?",
+  "prompt": "De que animal é o ocapi o parente mais próximo?",
   "options": [
    "Da girafa",
    "Da zebra",
@@ -254,7 +254,7 @@
   "options": [
    "Enrola-se numa bola",
    "Dispara as escamas",
-   "Investe com o corno",
+   "Investe de cabeça baixa",
    "Mergulha na água"
   ],
   "explanation": "As escamas são de queratina, como as nossas unhas. Esta defesa não o protege dos caçadores furtivos."
@@ -287,7 +287,7 @@
    "Com um cheiro na água",
    "Com uma batida da cauda"
   ],
-  "explanation": "Cada golfinho inventa em jovem a sua «assinatura» sonora. Os outros imitam-na para o chamar."
+  "explanation": "Cada golfinho inventa, ainda jovem, a sua «assinatura» sonora. Os outros imitam-na para o chamar."
  },
  "mammals-medium-14": {
   "prompt": "Quem lidera um clã de hienas-malhadas?",
@@ -350,12 +350,12 @@
   "explanation": "Pequenos canais atrás dos incisivos levam ao órgão vomeronasal, que capta as mensagens químicas de outros gatos. Esta careta chama-se flehmen."
  },
  "mammals-hard-04": {
-  "prompt": "Que idade pode ultrapassar uma baleia-da-gronelândia?",
+  "prompt": "Quanto tempo pode viver uma baleia-da-gronelândia?",
   "options": [
-   "200 anos",
-   "40 anos",
-   "80 anos",
-   "110 anos"
+   "Mais de 200 anos",
+   "Cerca de 40 anos",
+   "Cerca de 80 anos",
+   "Cerca de 110 anos"
   ],
   "explanation": "Numa delas encontrou-se uma ponta de arpão fabricada por volta de 1880. É o mamífero que vive mais tempo."
  },
@@ -412,12 +412,12 @@
  "mammals-hard-10": {
   "prompt": "O que consegue fazer a cabeça do boto-cor-de-rosa, ao contrário da de outros golfinhos?",
   "options": [
-   "Virar para o lado",
+   "Virar-se para o lado",
    "Recolher-se no corpo",
    "Emitir luz",
    "Inchar como um balão"
   ],
-  "explanation": "As vértebras do pescoço não estão unidas. Assim caça entre as árvores da floresta inundada."
+  "explanation": "As vértebras do pescoço não estão fundidas entre si. Assim caça entre as árvores da floresta inundada."
  },
  "mammals-hard-11": {
   "prompt": "Até que profundidade já mergulhou o elefante-marinho-do-sul?",

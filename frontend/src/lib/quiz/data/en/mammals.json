@@ -4,7 +4,7 @@
   "options": [
    "The blue whale",
    "The whale shark",
-   "The African bush elephant",
+   "The African savanna elephant",
    "The sperm whale"
   ],
   "explanation": "It can exceed 30 m and 150 tonnes, yet it feeds almost entirely on krill, small shrimp-like animals."
@@ -44,7 +44,7 @@
   "options": [
    "They cannot make enough taurine",
    "They only like the taste of salt",
-   "They can only digest raw food",
+   "They can only digest raw meat",
    "They keep growing all their lives"
   ],
   "explanation": "This amino acid protects the heart and eyes. It is found in animal tissue and in complete cat food."
@@ -57,7 +57,7 @@
    "To keep themselves warm",
    "To drive otters away"
   ],
-  "explanation": "The entrance to their home stays under water, out of predators’ reach. Beavers are plant-eaters: bark and vegetation."
+  "explanation": "The entrance to their home stays under water, out of predators’ reach. Beavers are herbivores: they eat bark and plants."
  },
  "mammals-easy-07": {
   "prompt": "Where is a rabbit’s blind spot?",
@@ -185,7 +185,7 @@
    "Identical quadruplets",
    "A single pup",
    "About ten pups",
-   "Soft-shelled eggs that hatch"
+   "Soft-shelled eggs"
   ],
   "explanation": "A single fertilised egg splits into four, so all the pups are of the same sex."
  },
@@ -254,7 +254,7 @@
   "options": [
    "It curls into a ball",
    "It shoots out its scales",
-   "It charges with its horn",
+   "It charges head down",
    "It dives into water"
   ],
   "explanation": "Its scales are made of keratin, like our nails. This defence is no protection against poachers."
@@ -285,7 +285,7 @@
    "With its own whistle",
    "With a backward leap",
    "With a scent in the water",
-   "With a slap of its tail on land"
+   "With a slap of its tail"
   ],
   "explanation": "Each dolphin invents its sound “signature” when young. Others copy it to call that dolphin."
  },
@@ -325,12 +325,12 @@
    "By rough patches on the head",
    "By the colour of their eyes",
    "By the shape of their teeth",
-   "By counting their ribs on photographs"
+   "By the number of their ribs"
   ],
   "explanation": "These patches of rough skin form a unique pattern. Fewer than 400 whales remain."
  },
  "mammals-hard-02": {
-  "prompt": "Where does the vaquita, the world’s most endangered porpoise, live?",
+  "prompt": "Where does the vaquita, the world’s most endangered cetacean, live?",
   "options": [
    "The Gulf of California",
    "The Baltic Sea",
@@ -340,7 +340,7 @@
   "explanation": "About ten remain. They drown in nets set for a fish called the totoaba."
  },
  "mammals-hard-03": {
-  "prompt": "What is a cat doing when it holds its mouth half open after sniffing a smell?",
+  "prompt": "What is a cat doing when it holds its mouth half open after sniffing something?",
   "options": [
    "Analysing it with a second organ",
    "Cooling itself down on a warm day",
@@ -350,12 +350,12 @@
   "explanation": "Small ducts behind its incisors lead to the vomeronasal organ, which picks up chemical messages from other cats. This grimace is called flehmen."
  },
  "mammals-hard-04": {
-  "prompt": "What age can a bowhead whale exceed?",
+  "prompt": "How long can a bowhead whale live?",
   "options": [
-   "200 years",
-   "40 years",
-   "80 years",
-   "110 years"
+   "More than 200 years",
+   "About 40 years",
+   "About 80 years",
+   "About 110 years"
   ],
   "explanation": "One was found with a harpoon tip made around 1880 still inside it. No other mammal lives as long."
  },
@@ -445,7 +445,7 @@
    "One half at a time",
    "None, it never sleeps",
    "Both halves together, for hours",
-   "Only the memory"
+   "Only the part for memory"
   ],
   "explanation": "One flipper keeps paddling meanwhile. On land it mostly sleeps with its whole brain."
  },

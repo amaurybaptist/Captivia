@@ -72,7 +72,7 @@
  "birds-easy-08": {
   "prompt": "Was macht der Pfau mit seiner langen Schleppe?",
   "options": [
-   "Er wirbt um Weibchen",
+   "Er wirbt damit um Weibchen",
    "Er schwimmt damit",
    "Er versteckt darin Eier",
    "Er fegt damit sein Nest"
@@ -120,9 +120,9 @@
   "explanation": "Er lauert auf einem Ansitz, taucht kopfüber ein und schlägt die Beute vor dem Schlucken gegen einen Ast."
  },
  "birds-easy-13": {
-  "prompt": "Von welchem Kontinent stammt der Wellensittich?",
+  "prompt": "Aus welchem Erdteil stammt der Wellensittich?",
   "options": [
-   "Aus Ozeanien",
+   "Aus Australien",
    "Aus Südamerika",
    "Aus Afrika",
    "Aus Asien"
@@ -157,7 +157,7 @@
    "Schnecken",
    "Glänzende Münzen"
   ],
-  "explanation": "Er vergräbt Hunderte davon für den Winter. Was er nicht wiederfindet, keimt: So pflanzt der Häher Eichen."
+  "explanation": "Er vergräbt Tausende davon für den Winter. Was er nicht wiederfindet, keimt: So pflanzt der Häher Eichen."
  },
  "birds-medium-01": {
   "prompt": "Wie viele Zehen hat ein Strauß an jedem Fuß?",
@@ -172,19 +172,19 @@
  "birds-medium-02": {
   "prompt": "Mit welchem Sinn findet der Truthahngeier Aas unter Bäumen?",
   "options": [
-   "Geruch",
-   "Gehör",
-   "Geschmack",
-   "Tastsinn"
+   "Mit dem Geruchssinn",
+   "Mit dem Gehör",
+   "Mit dem Geschmackssinn",
+   "Mit dem Tastsinn"
   ],
-  "explanation": "Kaum ein Vogel riecht so gut. Er nimmt die Gase eines Kadavers von Weitem wahr, selbst unter dem Blätterdach."
+  "explanation": "Kaum ein Vogel hat einen so guten Geruchssinn. Er nimmt die Gase eines Kadavers von Weitem wahr, selbst unter dem Blätterdach."
  },
  "birds-medium-03": {
   "prompt": "Was tut der Mauersegler im Flug außer fressen und trinken?",
   "options": [
    "Er schläft",
    "Er legt Eier",
-   "Er mausert auf einmal",
+   "Er wechselt alle Federn auf einmal",
    "Er füttert sein Junges"
   ],
   "explanation": "Außerhalb der Brutzeit bleiben manche Mauersegler fast zehn Monate in der Luft. Sie schlafen in kurzen Phasen in großer Höhe."
@@ -192,10 +192,10 @@
  "birds-medium-04": {
   "prompt": "Welche Reise macht die Küstenseeschwalbe jedes Jahr?",
   "options": [
-   "Arktis bis Antarktis",
-   "Europa bis in die Sahara",
-   "Sibirien bis nach Indien",
-   "Kanada bis nach Mexiko"
+   "Von der Arktis bis zur Antarktis",
+   "Von Europa bis in die Sahara",
+   "Von Sibirien bis nach Indien",
+   "Von Kanada bis nach Mexiko"
   ],
   "explanation": "Hin und zurück legt sie oft mehr als 70 000 km im Jahr zurück. Sie erlebt zwei Sommer und mehr Tageslicht als jedes andere Tier."
  },
@@ -210,7 +210,7 @@
   "explanation": "Sie sehen aus wie große Avocados und werden mit der Zeit dunkler. Der Hahn brütet sie allein aus, rund acht Wochen lang und fast ohne zu fressen."
  },
  "birds-medium-06": {
-  "prompt": "Was macht das Weibchen des Rhinozeroshornvogels beim Brüten?",
+  "prompt": "Was macht das Weibchen des Rhinozerosvogels beim Brüten?",
   "options": [
    "Es mauert sich ein",
    "Es brütet am Strand",
@@ -257,7 +257,7 @@
    "Sie wirft sie ins Wasser",
    "Sie durchbohrt das Haus mit dem Fuß"
   ],
-  "explanation": "Oft nutzt sie immer denselben Stein, ihre „Drosselschmiede“. Rundherum liegen dann zerbrochene Schneckenhäuser."
+  "explanation": "Oft nutzt sie denselben Stein immer wieder, ihre „Drosselschmiede“. Rundherum liegen dann zerbrochene Schneckenhäuser."
  },
  "birds-medium-11": {
   "prompt": "Wie weit kann eine Schneeeule den Kopf drehen?",
@@ -362,10 +362,10 @@
  "birds-hard-05": {
   "prompt": "Wozu dient der große Schnabel des Riesentukans außer zum Fressen?",
   "options": [
-   "Er gibt Wärme ab",
-   "Er speichert Wasser",
-   "Er hilft beim Schwimmen",
-   "Er erkennt Gerüche"
+   "Zum Abgeben von Wärme",
+   "Zum Speichern von Wasser",
+   "Zum schnelleren Schwimmen",
+   "Zum Erkennen von Gerüchen"
   ],
   "explanation": "Indem er die Blutgefäße im Schnabel öffnet oder schließt, steuert der Tukan seine Temperatur. Zum Schlafen steckt er ihn ins Gefieder."
  },
@@ -390,12 +390,12 @@
   "explanation": "Er steckt den Schnabel in den Boden und riecht Würmer, die er nicht sieht. Andere Vögel haben die Nasenlöcher an der Schnabelwurzel."
  },
  "birds-hard-08": {
-  "prompt": "In wessen Nest legt der Häherkuckuck in Europa oft?",
+  "prompt": "In das Nest welches Vogels legt der Häherkuckuck in Europa oft seine Eier?",
   "options": [
-   "Elster",
-   "Amsel",
-   "Ringeltaube",
-   "Weißstorch"
+   "Der Elster",
+   "Der Amsel",
+   "Der Ringeltaube",
+   "Des Weißstorchs"
   ],
   "explanation": "Werfen Elstern das Ei hinaus, verwüsten die Kuckucke manchmal das Nest. Viele ziehen den Eindringling daher auf."
  },

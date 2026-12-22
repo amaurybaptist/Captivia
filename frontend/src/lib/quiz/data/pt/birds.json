@@ -82,10 +82,10 @@
  "birds-easy-09": {
   "prompt": "Em que ilha vivia o dodó?",
   "options": [
-   "Maurícia",
-   "Madagáscar",
-   "Zanzibar",
-   "Santa Helena"
+   "Na Maurícia",
+   "Em Madagáscar",
+   "Em Zanzibar",
+   "Em Santa Helena"
   ],
   "explanation": "Esta ave incapaz de voar desapareceu no século XVII, menos de cem anos depois da chegada dos marinheiros com os seus ratos e porcos."
  },
@@ -147,7 +147,7 @@
    "Vermelha",
    "Preta e branca"
   ],
-  "explanation": "As penas verdes e brilhantes só se veem durante parte do ano. No verão, o macho muda e fica parecido com a fêmea, castanha."
+  "explanation": "As penas verdes e brilhantes só se veem durante parte do ano. No verão, o macho muda de penas e fica parecido com a fêmea, castanha."
  },
  "birds-easy-16": {
   "prompt": "O que esconde o gaio no outono?",
@@ -157,7 +157,7 @@
    "Caracóis",
    "Moedas brilhantes"
   ],
-  "explanation": "Enterra centenas delas para o inverno. As que não volta a encontrar germinam: assim o gaio planta carvalhos."
+  "explanation": "Enterra milhares delas para o inverno. As que não volta a encontrar germinam: assim o gaio planta carvalhos."
  },
  "birds-medium-01": {
   "prompt": "Quantos dedos tem uma avestruz em cada pata?",
@@ -184,7 +184,7 @@
   "options": [
    "Dorme",
    "Põe ovos",
-   "Muda todas as penas",
+   "Muda as penas de uma só vez",
    "Alimenta a cria"
   ],
   "explanation": "Fora da época de nidificação, alguns andorinhões passam quase dez meses sem pousar. Dormem por períodos curtos, a grande altitude."
@@ -203,7 +203,7 @@
   "prompt": "De que cor são os ovos de emu?",
   "options": [
    "Verde-escuros",
-   "Branco-puros",
+   "Brancos",
    "Amarelo-claros",
    "Cor-de-rosa"
   ],
@@ -247,12 +247,12 @@
    "Cobre-se de musgo",
    "Tinge-se com lama"
   ],
-  "explanation": "Muda várias vezes por ano: castanho-acinzentado entre as pedras no verão, branco na neve. As patas com penas servem-lhe de raquetes."
+  "explanation": "Muda de plumagem várias vezes por ano: castanho-acinzentado entre as pedras no verão, branco na neve. As patas com penas servem-lhe de raquetes de neve."
  },
  "birds-medium-10": {
   "prompt": "Como abre um caracol o tordo-pinto?",
   "options": [
-   "Batendo-o numa pedra",
+   "Batendo com ele numa pedra",
    "Deixando-o secar ao sol",
    "Atirando-o à água",
    "Furando a concha com a pata"
@@ -280,7 +280,7 @@
   "explanation": "Esta ave de rapina andarilha bate com uma força várias vezes superior ao seu peso. As patas longas e escamosas protegem-na das mordeduras."
  },
  "birds-medium-13": {
-  "prompt": "Para que serve o bico cruzado do cruza-bico-comum?",
+  "prompt": "Para que serve o bico cruzado do cruza-bico?",
   "options": [
    "Para abrir pinhas",
    "Para beber em fendas",
@@ -297,7 +297,7 @@
    "Debaixo de um nenúfar",
    "No bico do pai"
   ],
-  "explanation": "Mal nascem, trepam para as penas de um dos pais, no quente e fora do alcance dos lúcios."
+  "explanation": "Mal nascem, trepam para as penas de um dos pais, ao quente e fora do alcance dos lúcios."
  },
  "birds-medium-15": {
   "prompt": "Como defendem o ninho as jovens poupas?",
@@ -392,10 +392,10 @@
  "birds-hard-08": {
   "prompt": "No ninho de que ave põe muitas vezes o cuco-rabilongo na Europa?",
   "options": [
-   "A pega-rabuda",
-   "O melro-preto",
-   "O pombo-torcaz",
-   "A cegonha-branca"
+   "Da pega-rabuda",
+   "Do melro-preto",
+   "Do pombo-torcaz",
+   "Da cegonha-branca"
   ],
   "explanation": "As pegas que expulsam o ovo veem por vezes o ninho destruído pelos cucos. Muitas acabam por criar o intruso."
  },
@@ -430,12 +430,12 @@
   "explanation": "Toda a colónia mantém este telhado de palha comum, cheio de câmaras. Alguns ninhos são usados há décadas."
  },
  "birds-hard-12": {
-  "prompt": "Com que marca o ritmo a cacatua-das-palmeiras macho na parada?",
+  "prompt": "Com que marca o ritmo a cacatua-das-palmeiras macho na parada nupcial?",
   "options": [
-   "Um pau que ele talhou",
-   "Duas conchas",
-   "Uma pedra lisa",
-   "Uma noz oca"
+   "Com um pau que talhou",
+   "Com duas conchas",
+   "Com uma pedra lisa",
+   "Com uma noz oca"
   ],
   "explanation": "Bate com ele num tronco, e cada ave tem o seu próprio ritmo. Poucos animais fabricam uma ferramenta para fazer sons."
  },
@@ -452,12 +452,12 @@
  "birds-hard-14": {
   "prompt": "Porque é o calau-de-capacete alvo de caça furtiva?",
   "options": [
-   "O casco pode ser esculpido",
+   "O capacete pode ser esculpido",
    "Os ovos são uma iguaria",
    "As patas são de corno",
    "O canto é muito procurado"
   ],
-  "explanation": "Ao contrário do de outros calaus, o seu casco é maciço. Com ele esculpem-se ornamentos, e as populações caíram a pique."
+  "explanation": "Ao contrário do de outros calaus, o seu capacete é maciço. Com ele esculpem-se ornamentos, e as populações caíram a pique."
  },
  "birds-hard-15": {
   "prompt": "Onde passam o inverno, desde os anos 60, algumas toutinegras-de-barrete da Europa Central?",
@@ -470,13 +470,13 @@
   "explanation": "Os invernos amenos e os comedouros dos jardins favoreceram uma nova rota migratória, transmitida geneticamente."
  },
  "birds-hard-16": {
-  "prompt": "Como produz a narceja-comum o seu balido em voo?",
+  "prompt": "Como produz a narceja o seu balido em voo?",
   "options": [
    "Com as penas da cauda",
    "Soprando pelo bico",
    "Esfregando as patas",
    "Com um saco na garganta"
   ],
-  "explanation": "O macho pica com a cauda aberta e o ar faz vibrar as duas penas exteriores. Ao anoitecer ouve-se de longe."
+  "explanation": "O macho desce a pique com a cauda aberta e o ar faz vibrar as duas penas exteriores. Ao anoitecer ouve-se de longe."
  }
 }

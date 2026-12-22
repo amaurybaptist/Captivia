@@ -30,7 +30,7 @@
   "explanation": "I piccoli leccano il latte che trasuda dalla pelle della madre, priva di capezzoli."
  },
  "mammals-easy-04": {
-  "prompt": "Che cosa mangia quasi soltanto il panda gigante?",
+  "prompt": "Che cosa mangia quasi esclusivamente il panda gigante?",
   "options": [
    "Bambù",
    "Pesce",
@@ -102,7 +102,7 @@
  "mammals-easy-11": {
   "prompt": "Dove cresce il piccolo del canguro rosso dopo la nascita?",
   "options": [
-   "In una tasca",
+   "Nel marsupio",
    "In una tana",
    "In un nido",
    "Sul dorso del padre"
@@ -200,7 +200,7 @@
   "explanation": "Avevano antenati comuni più di 50 milioni di anni fa. Bruca piante acquatiche fino a otto ore al giorno."
  },
  "mammals-medium-05": {
-  "prompt": "Chi canta a lungo nella megattera?",
+  "prompt": "Chi canta a lungo tra le megattere?",
   "options": [
    "Il maschio",
    "La femmina",
@@ -240,7 +240,7 @@
   "explanation": "Si trasmette con i morsi e deforma il muso. Popolazioni sane sono allevate in isolamento per salvare la specie."
  },
  "mammals-medium-09": {
-  "prompt": "Di quale animale è parente più stretto l’okapi?",
+  "prompt": "Di quale animale l’okapi è il parente più stretto?",
   "options": [
    "Della giraffa",
    "Della zebra",
@@ -254,7 +254,7 @@
   "options": [
    "Si appallottola",
    "Lancia le squame",
-   "Carica con il corno",
+   "Carica a testa bassa",
    "Si tuffa in acqua"
   ],
   "explanation": "Le squame sono di cheratina, come le nostre unghie. Questa difesa non lo protegge dai bracconieri."
@@ -297,7 +297,7 @@
    "Il corridore migliore",
    "Nessuno, vivono sole"
   ],
-  "explanation": "Le femmine dominano e trasmettono il rango ai piccoli. Queste iene cacciano da sole la maggior parte delle prede."
+  "explanation": "Le femmine dominano e trasmettono il rango ai piccoli. Queste iene uccidono da sé la maggior parte delle prede che mangiano."
  },
  "mammals-medium-15": {
   "prompt": "Come vive il criceto dorato in natura?",
@@ -350,12 +350,12 @@
   "explanation": "Piccoli condotti dietro gli incisivi portano all’organo vomeronasale, che capta i messaggi chimici di altri gatti. Questa smorfia si chiama flehmen."
  },
  "mammals-hard-04": {
-  "prompt": "Quale età può superare una balena della Groenlandia?",
+  "prompt": "Quanto può vivere una balena della Groenlandia?",
   "options": [
-   "200 anni",
-   "40 anni",
-   "80 anni",
-   "110 anni"
+   "Più di 200 anni",
+   "Circa 40 anni",
+   "Circa 80 anni",
+   "Circa 110 anni"
   ],
   "explanation": "In una di esse è stata trovata una punta d’arpione fabbricata verso il 1880. È il mammifero più longevo."
  },
@@ -410,9 +410,9 @@
   "explanation": "Le ammucchia sotto le rocce e le mangia sotto la neve. Questo parente del coniglio sopporta male il caldo."
  },
  "mammals-hard-10": {
-  "prompt": "Che cosa può fare la testa del delfino rosa delle Amazzoni, a differenza di altri delfini?",
+  "prompt": "Che cosa può fare la testa del delfino rosa delle Amazzoni, a differenza di quella degli altri delfini?",
   "options": [
-   "Girare di lato",
+   "Girarsi di lato",
    "Rientrare nel corpo",
    "Emettere luce",
    "Gonfiarsi come un pallone"

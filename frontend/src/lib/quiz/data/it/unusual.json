@@ -317,7 +317,7 @@
    "Le offre una lumaca",
    "Gonfia un sacco rosso"
   ],
-  "explanation": "Il ventre arancione vivo e la piccola cresta sono al massimo solo nella stagione riproduttiva, passata negli stagni."
+  "explanation": "Il ventre arancione e la piccola cresta sono più vistosi nella stagione riproduttiva, passata negli stagni."
  },
  "unusual-hard-01": {
   "prompt": "Che cosa conserva la lumaca di mare Elysia chlorotica dalle alghe che mangia?",
@@ -347,13 +347,13 @@
    "Con una tela tessuta di notte",
    "Con un grido acuto"
   ],
-  "explanation": "La colla esce da due papille vicino alla bocca e si indurisce asciugandosi. Poi comincia a mangiare."
+  "explanation": "La colla esce da due papille vicino alla bocca e si indurisce asciugandosi. Poi morde la preda e vi inietta una saliva che la digerisce."
  },
  "unusual-hard-04": {
   "prompt": "Che cosa tiene tra le chele il granchio pugile Lybia tessellata?",
   "options": [
    "Piccoli anemoni",
-   "Ricci",
+   "Ricci di mare",
    "Conchiglie vuote di lumache",
    "Spugne"
   ],
@@ -377,7 +377,7 @@
    "Con un rumore d’ali",
    "Con gocce di nettare"
   ],
-  "explanation": "Fa ruotare un filo con in fondo una pallina appiccicosa e cattura la falena che si avvicina."
+  "explanation": "Fa oscillare un filo con in fondo una pallina appiccicosa e cattura la falena che si avvicina."
  },
  "unusual-hard-07": {
   "prompt": "Che cosa produce il gambero pistola quando chiude la chela?",
@@ -392,7 +392,7 @@
  "unusual-hard-08": {
   "prompt": "Che cosa ha di particolare il verme Lineus longissimus?",
   "options": [
-   "Può superare i 30 m",
+   "Può raggiungere i 30 m",
    "Brilla nel buio del fondo marino",
    "Vive nel ghiaccio",
    "Ha due teste"
@@ -410,7 +410,7 @@
   "explanation": "Queste piccole pinze, aperte come fiori, iniettano un veleno pericoloso per l’uomo. Non va mai toccato."
  },
  "unusual-hard-10": {
-  "prompt": "Come nutre i piccoli la madre della cecilia Boulengerula taitana?",
+  "prompt": "Come nutre i piccoli la femmina della cecilia Boulengerula taitana?",
   "options": [
    "Con la propria pelle",
    "Con i lombrichi",
@@ -475,7 +475,7 @@
    "In una tasca sul dorso",
    "In bocca",
    "Sotto una pietra calda vicino al ruscello",
-   "Dietro l’orecchio del maschio"
+   "In un nido di schiuma"
   ],
   "explanation": "Il maschio le spinge dentro con le zampe. Settimane dopo la femmina apre la tasca nell’acqua e libera i girini."
  }

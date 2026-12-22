@@ -34,6 +34,8 @@ Page `/jeu`, ouverte sans compte, dans les six langues. Deux façons de jouer :
   précédente.
 - Une réponse enregistrée ne change plus ; renvoyer la même est sans effet, deux envois simultanés ne
   comptent qu'une fois (verrou de ligne).
+- La partie se joue sur plusieurs écrans : si elle a avancé ailleurs, le site relit son état et montre
+  la question en cours ; si elle est terminée ou remplacée, il le dit.
 - Le classement garde le meilleur score de chaque joueur sur douze mois. Les cinquante premiers sont
   publics ; un joueur connecté voit aussi son rang.
 - Limite connue : un joueur patient peut noter les réponses au fil de ses parties, ou chercher
@@ -55,6 +57,9 @@ secret utilisé renomme tous les joueurs**.
 | `POST /quiz/runs/:id/answers` | compte | enregistre une réponse, renvoie la correction et la suite |
 | `GET /quiz/leaderboard?difficulty=` | public | cinquante premiers, nombre de joueurs |
 | `GET /quiz/leaderboard/me?difficulty=` | compte | code public et rang du joueur |
+
+`locale` est facultative (français par défaut) ; une langue inconnue est refusée. Une partie inconnue
+ou d'un autre joueur reçoit `404`.
 
 Un compte invité reçoit `403` (`quiz_ranking`). Codes à traduire : `QUIZ_DAILY_LIMIT`,
 `QUIZ_TOO_FAST`, `QUIZ_RUN_EXPIRED`.
@@ -88,6 +93,8 @@ Règles d'écriture, vérifiées par `src/lib/quiz/__tests__/content.test.ts` et
 - les six langues portent les mêmes questions ; aucune n'est traduite à la volée ;
 - quatre réponses distinctes, une seule juste, sans « toutes ces réponses » ;
 - la bonne réponse n'est la plus longue ni plus souvent ni moins souvent que le hasard ne le veut ;
+- au jeu photo, les autres propositions ressemblent à l'animal : une au moins en facile, deux en moyen
+  et en difficile, sans deux espèces qu'une photo ne départage pas (à relire à la main) ;
 - portugais du Portugal ; ni point d'exclamation, ni superlatif de réclame ;
 - une question classée n'existe pas dans la banque libre.
 
