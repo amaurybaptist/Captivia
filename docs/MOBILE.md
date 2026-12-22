@@ -102,6 +102,7 @@ La navigation côté client (RSC `*.txt` exportés, qui ont une extension) n'est
 | --- | --- |
 | `/mes-animaux/<id>` | `/mes-animaux/detail?id=<id>` |
 | `/species/<id>` | `/species?id=<id>` |
+| `/mes-animaux/<id>/affiche` | `/mes-animaux/affiche?id=<id>` (étiquette de médaille : `&modele=etiquette`) |
 | `/animal-public/<slug>` | `/animal-public?slug=<slug>` |
 | `/communaute/publication/<id>` | `/communaute/publication?id=<id>` |
 | `/communaute/u/<pseudo>` | `/communaute/u?handle=<pseudo>` |
@@ -144,7 +145,7 @@ importés dynamiquement (`import('@capacitor/…')`), donc absents du bundle web
 | `@capacitor/local-notifications` | 7.0.x | rappels de soins (`src/lib/local-reminders.ts`) |
 | `@capacitor/push-notifications` | 7.0.x | push natif FCM / APNs (`src/lib/native-push.ts`, § 7.3) |
 | `@capacitor/preferences` | 7.0.x | session (`tokenStorage`), réglage et dernière liste des rappels |
-| `@capacitor/filesystem`, `@capacitor/share` | 7.1.x, 7.0.x | partage du carnet (`src/lib/carnet-share.ts`) |
+| `@capacitor/filesystem`, `@capacitor/share` | 7.1.x, 7.0.x | partage du carnet et de l'affiche (`src/lib/carnet-share.ts`), du lien et du QR code (`src/lib/share.ts`) |
 | `@revenuecat/purchases-capacitor` | 11.x | achats intégrés (W6-08) |
 
 Versions vérifiées avec `npm view <plugin>@7 version` (dernières 7.x). Après tout ajout : `npx cap sync`.
@@ -572,6 +573,7 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | --- | --- |
 | `/mes-animaux/<id>`, `/en/mes-animaux/<id>` | `/fr/mes-animaux/detail/?id=<id>`, `/en/…` |
 | `/mes-animaux/<id>/carnet` | `/<locale>/mes-animaux/carnet/?id=<id>` |
+| `/mes-animaux/<id>/affiche` | `/<locale>/mes-animaux/affiche/?id=<id>` |
 | `/species/<id>` | `/<locale>/species/?id=<id>` |
 | `/animal-public/<slug>` (QR) | `/<locale>/animal-public/?slug=<slug>` |
 | `/reset-password?token=…`, `/verifier-email?token=…` | même page, seul `token` conservé |

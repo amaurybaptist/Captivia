@@ -32,11 +32,16 @@ jest.mock('@/app/[locale]/(app)/mes-animaux/[id]/carnet/CarnetPrintView', () => 
   __esModule: true,
   default: makePage('carnet'),
 }));
+jest.mock('@/app/[locale]/(app)/mes-animaux/[id]/affiche/PosterView', () => ({
+  __esModule: true,
+  default: makePage('affiche'),
+}));
 
 import MobileAnimalDetailPage from '../../../mobile/app/[locale]/(app)/mes-animaux/detail/page';
 import MobileSpeciesPage from '../../../mobile/app/[locale]/(app)/species/page';
 import MobilePublicAnimalPage from '../../../mobile/app/[locale]/(marketing)/animal-public/page';
 import MobileCarnetPage from '../../../mobile/app/[locale]/(app)/mes-animaux/carnet/page';
+import MobilePosterPage from '../../../mobile/app/[locale]/(app)/mes-animaux/affiche/page';
 import MobileCommunityPostPage from '../../../mobile/app/[locale]/(app)/communaute/publication/page';
 import MobileCommunityMemberPage from '../../../mobile/app/[locale]/(app)/communaute/u/page';
 
@@ -50,6 +55,7 @@ describe('overlays mobile : une fiche par id', () => {
     ['species', MobileSpeciesPage, 'id'],
     ['public', MobilePublicAnimalPage, 'slug'],
     ['carnet', MobileCarnetPage, 'id'],
+    ['affiche', MobilePosterPage, 'id'],
     ['post', MobileCommunityPostPage, 'id'],
     ['member', MobileCommunityMemberPage, 'handle'],
   ] as const)('%s : changer de %s remonte la page', (label, Page, param) => {

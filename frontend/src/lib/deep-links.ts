@@ -124,15 +124,15 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
   const [first, second, third] = segments;
 
   if (first === 'mes-animaux' && segments.length >= 2 && second !== 'liste') {
-    // Formes de l'app déjà converties : /mes-animaux/detail?id= et /mes-animaux/carnet?id=
-    if ((second === 'detail' || second === 'carnet') && segments.length === 2) {
+    // Formes de l'app déjà converties : /mes-animaux/detail?id=, /carnet?id= et /affiche?id=
+    if ((second === 'detail' || second === 'carnet' || second === 'affiche') && segments.length === 2) {
       const id = params.get('id');
       if (!id || !SAFE_SEGMENT.test(id)) return null;
       return `/mes-animaux/${second}?id=${enc(id)}`;
     }
     if (!SAFE_SEGMENT.test(second)) return null;
     if (segments.length === 2) return `/mes-animaux/detail?id=${enc(second)}`;
-    if (segments.length === 3 && third === 'carnet') return `/mes-animaux/carnet?id=${enc(second)}`;
+    if (segments.length === 3 && (third === 'carnet' || third === 'affiche')) return `/mes-animaux/${third}?id=${enc(second)}`;
     return null;
   }
 

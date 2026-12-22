@@ -1,0 +1,127 @@
+'use client';
+
+import type { Ref } from 'react';
+import Image from 'next/image';
+import { useLocale, useTranslations } from 'next-intl';
+import { AnimalSilhouette } from '@/components/ui';
+import { QrCode } from '@/components/animal-share/QrCode';
+import { formatDay, sexKey, speciesLabel } from '@/components/animal-share/format';
+import type { PublicAnimalProfile, PublicLostNotice } from '@/lib/api';
+import { speciesGroupOf } from '@/lib/species';
+
+const STRIPS = 9;
+/** Tailles usuelles d'une médaille (mm) ; en dessous de 25 mm, un module du QR code devient trop fin. */
+const LABEL_SIZES = [25, 35] as const;
+
+function contactLength(value: string): 'short' | 'medium' | 'long' {
+  if (value.length <= 16) return 'short';
+  return value.length <= 24 ? 'medium' : 'long';
+}
+
+/** Affiche A4 d'un avis de recherche : la photo prend la place que le texte laisse, sur une seule page. */
+export function PosterSheet({ profile, lost, url, strips, ref }: { profile: PublicAnimalProfile; lost: PublicLostNotice; url: string; strips: boolean; ref?: Ref<HTMLElement> }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const sex = sexKey(profile.sex);
+  const title = t('poster.lost', { sex });
+  const facts = [
+    speciesLabel(profile.species, locale, (key) => t(key)),
+    sex === 'other' ? null : t(sex === 'male' ? 'animals.male' : 'animals.female'),
+    lost.sterilized ? t('animalPublic.sterilized', { sex }) : null,
+    lost.identified ? t('animalPublic.identified') : null,
+  ].filter(Boolean);
+  const length = (lost.distinctiveMarks?.length ?? 0) + (lost.message?.length ?? 0) + (lost.place?.length ?? 0);
+  const phone = lost.contact?.kind === 'phone' ? lost.contact.value : null;
+
+  return (
+    <article ref={ref} className="poster-sheet" data-density={length > 520 ? 'high' : length > 240 ? 'medium' : 'low'}>
+      <h2 className="poster-title" data-long={title.length > 8 || undefined}>
+        {title}
+      </h2>
+      <div className="poster-photo">
+        <div>
+          {profile.photo ? (
+            // Chargée d'emblée : une image différée manquerait à l'impression.
+            <Image src={profile.photo} alt={profile.name} fill unoptimized loading="eager" />
+          ) : (
+            <AnimalSilhouette kind={speciesGroupOf({ category: profile.species?.category })?.silhouette ?? 'other'} size={200} />
+          )}
+        </div>
+      </div>
+      <div>
+        <p className="poster-name" data-long={profile.name.length > 16 || undefined}>
+          {profile.name}
+        </p>
+        {facts.length > 0 ? <p className="poster-facts">{facts.join(' · ')}</p> : null}
+      </div>
+      <div>
+        <p className="poster-since">{t('animalPublic.lostSince', { sex, date: formatDay(lost.since, locale) })}</p>
+        {lost.place ? <p className="poster-place">{lost.place}</p> : null}
+      </div>
+      {lost.distinctiveMarks || lost.message ? (
+        <div className="poster-text">
+          {lost.distinctiveMarks ? (
+            <p>
+              <strong>{t('animalPublic.marks')}</strong>
+              {'\n'}
+              {lost.distinctiveMarks}
+            </p>
+          ) : null}
+          {lost.message ? <p>{lost.message}</p> : null}
+        </div>
+      ) : null}
+      <div className="poster-contact">
+        <div>
+          {lost.contact ? (
+            <>
+              <p className="poster-contact-label">{t(phone ? 'poster.call' : 'poster.write')}</p>
+              <p className="poster-contact-value" data-length={contactLength(lost.contact.value)}>
+                {lost.contact.value}
+              </p>
+            </>
+          ) : null}
+          <p className="poster-scan" data-alone={!lost.contact || undefined}>
+            {t('poster.scan')}
+          </p>
+        </div>
+        <QrCode url={url} label={t('animals.sheet.qrAlt', { name: profile.name })} />
+      </div>
+      {strips && phone ? (
+        <div className="poster-strips" aria-hidden="true">
+          {Array.from({ length: STRIPS }, (_, i) => (
+            <span key={i} data-length={contactLength(phone)}>
+              {phone}
+              <small>{profile.name}</small>
+            </span>
+          ))}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+/** Étiquettes à découper : le QR code de la page permanente, en deux tailles, quelques exemplaires. */
+export function LabelSheet({ name, url, ref }: { name: string; url: string; ref?: Ref<HTMLElement> }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const millimetres = new Intl.NumberFormat(locale, { style: 'unit', unit: 'millimeter' });
+
+  return (
+    <article ref={ref} className="poster-sheet label-sheet">
+      {LABEL_SIZES.map((size) => (
+        <section key={size} className="label-group">
+          <h2 className="label-size">{millimetres.format(size)}</h2>
+          <div className="label-row">
+            {Array.from({ length: size === 25 ? 5 : 4 }, (_, i) => (
+              <div key={i} className="label-tag" data-size={size} aria-hidden={i > 0 || undefined}>
+                <strong>{name}</strong>
+                <QrCode url={url} label={t('animals.sheet.qrAlt', { name })} className="label-qr" />
+                <span>{t('poster.labelText')}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </article>
+  );
+}

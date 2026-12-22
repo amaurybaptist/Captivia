@@ -1,0 +1,204 @@
+import { TextEncoder } from 'node:util';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+
+// jsdom ne fournit pas TextEncoder, dont la bibliothèque de QR code a besoin (tous les navigateurs l'ont).
+Object.assign(globalThis, { TextEncoder });
+
+jest.unmock('next-intl');
+jest.mock('@/i18n/navigation', () => ({
+  Link: ({ href, children, ...props }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
+let mockUser: Record<string, unknown> = {};
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser }) }));
+const shareLink = jest.fn();
+jest.mock('@/lib/share', () => ({ ...jest.requireActual('@/lib/share'), shareLink: (...args: unknown[]) => shareLink(...args) }));
+
+import { NextIntlClientProvider } from 'next-intl';
+import { api, type Animal, type LostNoticeInput, type LostNoticeState, type PublicLinkState } from '@/lib/api';
+import { localDayKey } from '@/lib/dates';
+import ShareQrSection from '@/app/[locale]/(app)/mes-animaux/[id]/_components/ShareQrSection';
+import fr from '../../../messages/fr.json';
+
+const animal = { id: 'a1', name: 'Moka', speciesId: 1, sex: 'female', birthDate: '2021-06-15T00:00:00.000Z', photos: ['data:image/png;base64,AA'] } as Animal;
+const none: LostNoticeState = {
+  active: false,
+  online: false,
+  slug: null,
+  url: null,
+  since: null,
+  place: null,
+  message: null,
+  contact: null,
+  distinctiveMarks: 'Oreille fendue',
+  sterilized: false,
+  identified: true,
+  relay: true,
+  species: { commonName: 'Chat domestique', scientificName: 'Felis catus', category: 'mammifère', names: {} },
+};
+const active: LostNoticeState = {
+  ...none,
+  active: true,
+  online: true,
+  slug: 'abc',
+  url: 'https://app.example.test/fr/animal-public/abc',
+  since: '2026-12-01',
+  place: 'Montreuil',
+  message: 'Craintive',
+  contact: { kind: 'phone', value: '06 12 34 56 78' },
+};
+const linkOff: PublicLinkState = { enabled: false, showHealth: false, slug: null, url: null };
+const linkOn: PublicLinkState = { enabled: true, showHealth: false, slug: 'abc', url: active.url };
+
+const renderSection = () =>
+  render(
+    <NextIntlClientProvider locale="fr" messages={fr} timeZone="Europe/Paris">
+      <ShareQrSection animal={animal} token="t" locale="fr" />
+    </NextIntlClientProvider>,
+  );
+
+describe('ShareQrSection', () => {
+  const getLost = jest.spyOn(api, 'getLostNotice');
+  const getLink = jest.spyOn(api, 'getAnimalPublicLink');
+  const publish = jest.spyOn(api, 'publishLostNotice');
+  const close = jest.spyOn(api, 'closeLostNotice');
+  const regenerate = jest.spyOn(api, 'regenerateAnimalPublicLink');
+
+  beforeEach(() => {
+    mockUser = { email: 'compte@example.test', isPremium: false, isGuest: false };
+    getLost.mockReset().mockResolvedValue(none);
+    getLink.mockReset().mockResolvedValue(linkOff);
+    publish.mockReset().mockResolvedValue(active);
+    close.mockReset().mockResolvedValue(none);
+    regenerate.mockReset().mockResolvedValue({ ...linkOn, slug: 'new' });
+    shareLink.mockReset().mockResolvedValue('shared');
+  });
+
+  it('compte gratuit : avis ouvert, page permanente annoncée comme Premium, sans case à cocher', async () => {
+    renderSection();
+    expect(await screen.findByRole('button', { name: 'Signaler sa disparition' })).toBeEnabled();
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Premium/ })).toHaveAttribute('href', '/parametres/abonnement');
+  });
+
+  it('invité : le compte est expliqué, aucune requête refusée', async () => {
+    mockUser = { email: null, isGuest: true, isPremium: false };
+    renderSection();
+    expect(screen.getByText(/Tout ce que vous avez déjà saisi est conservé/)).toBeInTheDocument();
+    expect(getLost).not.toHaveBeenCalled();
+  });
+
+  it('avis : l’adresse du compte n’est jamais remplie d’office, l’aperçu précède la publication', async () => {
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Signaler sa disparition' }));
+    const dialog = await screen.findByRole('dialog');
+    const inDialog = within(dialog);
+    expect(inDialog.getByLabelText(/Perdue depuis le/)).toHaveValue(localDayKey(new Date()));
+    expect(inDialog.getByLabelText('Signes particuliers')).toHaveValue('Oreille fendue');
+
+    fireEvent.click(inDialog.getByLabelText('Par e-mail'));
+    const email = inDialog.getByLabelText(/Adresse affichée sur l’avis/);
+    expect(email).toHaveValue('');
+    expect(dialog.innerHTML).not.toContain('compte@example.test');
+    fireEvent.click(inDialog.getByRole('button', { name: 'Voir l’aperçu' }));
+    expect(inDialog.getByText('Indiquez un moyen de vous joindre.')).toBeInTheDocument();
+    fireEvent.click(inDialog.getByRole('button', { name: 'Utiliser l’adresse de mon compte' }));
+    expect(email).toHaveValue('compte@example.test');
+
+    fireEvent.click(inDialog.getByLabelText('Par téléphone'));
+    fireEvent.change(inDialog.getByLabelText(/Numéro affiché/), { target: { value: 'abc' } });
+    fireEvent.click(inDialog.getByRole('button', { name: 'Voir l’aperçu' }));
+    expect(inDialog.getByText(/Vérifiez ce numéro/)).toBeInTheDocument();
+    fireEvent.change(inDialog.getByLabelText(/Numéro affiché/), { target: { value: '06 12 34 56 78' } });
+    fireEvent.change(inDialog.getByLabelText('Dernier lieu connu'), { target: { value: 'Montreuil' } });
+    fireEvent.click(inDialog.getByRole('button', { name: 'Voir l’aperçu' }));
+
+    expect(publish).not.toHaveBeenCalled();
+    expect(inDialog.getByText('Ce que les gens verront')).toBeInTheDocument();
+    expect(inDialog.getByText('Appeler le 06 12 34 56 78')).toBeInTheDocument();
+    expect(inDialog.getByText('Montreuil')).toBeInTheDocument();
+    // Aperçu inerte : aucun appel ne part de la modale.
+    expect(dialog.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(dialog.innerHTML).not.toContain('compte@example.test');
+
+    fireEvent.click(inDialog.getByRole('button', { name: 'Publier l’avis' }));
+    expect(await screen.findByText('L’avis est en ligne. Partagez-le autour de vous.')).toBeInTheDocument();
+    expect(publish).toHaveBeenCalledWith(
+      'a1',
+      't',
+      expect.objectContaining<LostNoticeInput>({ since: localDayKey(new Date()), place: 'Montreuil', contact: '06 12 34 56 78', distinctiveMarks: 'Oreille fendue' }),
+      'fr',
+    );
+  });
+
+  it('e-mail du compte non confirmé : le message transmis est expliqué et indisponible', async () => {
+    getLost.mockResolvedValue({ ...none, relay: false });
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Signaler sa disparition' }));
+    expect(await screen.findByRole('radio', { name: /transmis par Captivia/ })).toBeDisabled();
+    expect(screen.getByText(/une fois l’adresse e-mail de votre compte confirmée/)).toBeInTheDocument();
+  });
+
+  it('« retrouvée » en un geste, puis remise en ligne avec les mêmes informations', async () => {
+    getLost.mockResolvedValue(active);
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Moka est retrouvée' }));
+    expect(await screen.findByText(/Bon retour à la maison, Moka/)).toBeInTheDocument();
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Partager l’avis' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remettre l’avis en ligne' }));
+    await screen.findByRole('button', { name: 'Partager l’avis' });
+    expect(publish).toHaveBeenCalledWith(
+      'a1',
+      't',
+      { since: '2026-12-01', place: 'Montreuil', message: 'Craintive', distinctiveMarks: 'Oreille fendue', contact: '06 12 34 56 78' },
+      'fr',
+    );
+  });
+
+  it('clôture refusée : l’avis reste affiché en ligne', async () => {
+    getLost.mockResolvedValue(active);
+    close.mockRejectedValue(new Error('boom'));
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Moka est retrouvée' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('L’avis est toujours en ligne. Réessayez.');
+    expect(screen.getByRole('button', { name: 'Partager l’avis' })).toBeInTheDocument();
+  });
+
+  it('partage : le lien vient de l’API et le texte ne contient pas le contact', async () => {
+    getLost.mockResolvedValue(active);
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Partager l’avis' }));
+    await waitFor(() => expect(shareLink).toHaveBeenCalledTimes(1));
+    const content = shareLink.mock.calls[0][0];
+    expect(content.url).toBe(active.url);
+    expect(content.text).toContain('Moka est perdue depuis le 1 décembre 2026');
+    expect(JSON.stringify(content)).not.toContain('06 12');
+  });
+
+  it('Premium : QR code, et confirmation dans une modale (jamais window.confirm) avant un nouveau lien', async () => {
+    mockUser = { email: 'compte@example.test', isPremium: true, isGuest: false };
+    getLink.mockResolvedValue(linkOn);
+    const confirm = jest.spyOn(window, 'confirm');
+    renderSection();
+    expect(await screen.findByRole('img', { name: 'QR code de la page publique de Moka' })).toBeInTheDocument();
+    expect(screen.getAllByRole('switch')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Créer un nouveau lien' }));
+    const dialog = await screen.findByRole('alertdialog');
+    expect(regenerate).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Créer un nouveau lien' }));
+    await waitFor(() => expect(regenerate).toHaveBeenCalledTimes(1));
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it('chargement en échec : réessayer, au lieu d’un interrupteur muet', async () => {
+    getLost.mockRejectedValueOnce(new Error('réseau')).mockResolvedValue(none);
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Réessayer' }));
+    expect(await screen.findByRole('button', { name: 'Signaler sa disparition' })).toBeInTheDocument();
+  });
+});

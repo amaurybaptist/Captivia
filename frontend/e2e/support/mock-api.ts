@@ -556,6 +556,24 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     if (method === 'GET' && /^\/users\/me\/animals\/[^/]+\/public-link$/.test(pathname)) {
       return json(route, 200, { enabled: false, showHealth: false, slug: null, url: null });
     }
+    // Avis de recherche : aucun avis en cours.
+    if (method === 'GET' && /^\/users\/me\/animals\/[^/]+\/lost-notice$/.test(pathname)) {
+      return json(route, 200, {
+        active: false,
+        online: false,
+        slug: null,
+        url: null,
+        since: null,
+        place: null,
+        message: null,
+        contact: null,
+        distinctiveMarks: null,
+        sterilized: false,
+        identified: false,
+        relay: true,
+        species: null,
+      });
+    }
 
     // --- Outils (agenda, paramètres, abonnement, magasin) : états par défaut d'un compte gratuit ---
     if (method === 'GET' && pathname === '/users/me/agenda/calendar-token') return json(route, 200, { active: false });

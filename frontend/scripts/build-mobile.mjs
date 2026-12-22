@@ -42,6 +42,7 @@ const EXCLUDED = [
   'src/app/.well-known', // fichiers d'association Universal Links / App Links : servis par le site, pas par l'app
   'src/app/[locale]/[...rest]', // catch-all 404 en force-dynamic
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
+  'src/app/[locale]/(marketing)/animal-public/[slug]/layout.tsx', // aperçu de lien du site → remplacé par l'overlay
   // Routes de métadonnées web (SEO / PWA) : sans objet dans l'app, et refusées par l'export
   // tant qu'elles ne déclarent pas `dynamic = 'force-static'`.
   'src/app/manifest.ts',

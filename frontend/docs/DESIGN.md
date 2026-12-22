@@ -433,6 +433,12 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
 - **Page publique d'un animal** (`(marketing)/animal-public`, jamais indexée) : `Figure` (photo du
   propriétaire ou silhouette), binôme latin, faits en filets, vaccins datés en mono, lien discret vers
   l'essai sans compte. Cadre marketing : la personne qui reçoit un lien découvre le site.
+  Pendant un **avis de recherche**, l'ordre change : photo, « perdu depuis… », signes, message, contact.
+  Sur téléphone, le bouton de contact reste sous le pouce tant qu'il est plus bas que l'écran. Lien
+  inactif : page utile (que faire d'un animal trouvé), sans dire si l'animal existe.
+- **Affiche et étiquette à imprimer** (`mes-animaux/[id]/affiche`) : une page A4, cotes en `--u`
+  (1 mm imprimé, 1/210 de la largeur à l'écran), encre sur papier blanc sans aplat. La photo prend la
+  place que le texte laisse ; la densité du texte (`data-density`) évite la deuxième page.
 - **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton, dans
   `MarketingFrame`.
 

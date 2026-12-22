@@ -65,6 +65,11 @@ describe('mapWebUrlToAppRoute — fiches et pages dynamiques', () => {
     expect(map('/it/mes-animaux/abc/carnet')).toBe('/it/mes-animaux/carnet/?id=abc');
   });
 
+  it('affiche et étiquette à imprimer', () => {
+    expect(map('/mes-animaux/abc/affiche')).toBe('/fr/mes-animaux/affiche/?id=abc');
+    expect(map('/fr/mes-animaux/affiche?id=abc')).toBe('/fr/mes-animaux/affiche/?id=abc');
+  });
+
   it("formes déjà converties de l'app", () => {
     expect(map('/fr/mes-animaux/detail?id=abc')).toBe('/fr/mes-animaux/detail/?id=abc');
     expect(map('/mes-animaux/carnet/?id=abc')).toBe('/fr/mes-animaux/carnet/?id=abc');

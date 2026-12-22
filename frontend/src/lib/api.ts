@@ -31,13 +31,74 @@ export interface PublicLinkState {
 /** W0-06 — profil public (liste blanche renvoyée par GET /public/animal/:slug). */
 export interface PublicAnimalProfile {
   name: string;
-  species: { commonName: string; scientificName: string } | null;
+  species: PublicSpecies | null;
   sex: string | null;
   birthYear: number | null;
   photo: string | null;
   /** Présent uniquement si le propriétaire a activé « Afficher les vaccins ». */
   vaccinations?: Array<{ name: string; date: string }>;
+  /** Présent uniquement pendant un avis de recherche. */
+  lost?: PublicLostNotice;
 }
+
+export interface PublicSpecies {
+  /** Nom courant français. */
+  commonName: string;
+  scientificName: string;
+  /** Groupe du catalogue (« mammifère », « reptile »…) : silhouette et libellé traduit. */
+  category?: string | null;
+  /** Noms courants sourcés, par langue (hors français). */
+  names?: Record<string, string>;
+}
+
+/** Contact choisi par le propriétaire et rendu public par un avis de recherche. */
+export interface PublicContact {
+  kind: 'phone' | 'email';
+  value: string;
+}
+
+export interface PublicLostNotice {
+  /** Jour de la disparition (AAAA-MM-JJ). */
+  since: string;
+  place: string | null;
+  message: string | null;
+  contact: PublicContact | null;
+  distinctiveMarks: string | null;
+  sterilized: boolean;
+  /** Identification enregistrée ; le numéro n'est jamais publié. */
+  identified: boolean;
+  /** Un message « J'ai vu cet animal » peut arriver au propriétaire. */
+  relay: boolean;
+}
+
+/** Avis de recherche vu par le propriétaire (GET / PUT / DELETE …/lost-notice). */
+export interface LostNoticeState {
+  active: boolean;
+  /** La page publique répond en ce moment. */
+  online: boolean;
+  slug: string | null;
+  url: string | null;
+  since: string | null;
+  place: string | null;
+  message: string | null;
+  contact: PublicContact | null;
+  distinctiveMarks: string | null;
+  sterilized: boolean;
+  identified: boolean;
+  relay: boolean;
+  species: PublicSpecies | null;
+}
+
+export interface LostNoticeInput {
+  since: string;
+  place?: string;
+  message?: string;
+  contact?: string;
+  distinctiveMarks?: string;
+}
+
+const lostNoticeUrl = (animalId: string, locale?: string) =>
+  `${API_URL}/users/me/animals/${encodeURIComponent(animalId)}/lost-notice${locale ? `?locale=${encodeURIComponent(locale)}` : ''}`;
 
 /** Délai maximal d'une requête vers l'API (le navigateur n'en impose pas de raisonnable). */
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -1290,5 +1351,34 @@ export const api = {
 
   getPublicAnimal: async (slug: string): Promise<PublicAnimalProfile> => {
     return request<PublicAnimalProfile>(`${API_URL}/public/animal/${encodeURIComponent(slug)}`);
+  },
+
+  /** « J'ai vu cet animal » : message relayé par e-mail au propriétaire, sans compte. */
+  sendSighting: async (slug: string, body: { message: string; contact?: string; website?: string }): Promise<{ status: string }> => {
+    return request<{ status: string }>(`${API_URL}/public/animal/${encodeURIComponent(slug)}/sightings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  },
+
+  getLostNotice: async (animalId: string, token: string, locale?: string): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(lostNoticeUrl(animalId, locale), { headers: { Authorization: `Bearer ${token}` } });
+  },
+
+  publishLostNotice: async (animalId: string, token: string, body: LostNoticeInput, locale?: string): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(lostNoticeUrl(animalId, locale), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+  },
+
+  /** « Il est retrouvé » : les informations publiques sont effacées aussitôt. */
+  closeLostNotice: async (animalId: string, token: string, locale?: string): Promise<LostNoticeState> => {
+    return request<LostNoticeState>(lostNoticeUrl(animalId, locale), {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
   },
 };
