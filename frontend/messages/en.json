@@ -4390,5 +4390,11 @@
     "copied": "Result copied, without the answer.",
     "copyFailed": "The result could not be copied.",
     "allClues": "Read the clues again"
+  },
+  "dailyQuestion": {
+    "title": "A question about {name}",
+    "close": "Hide the question for today",
+    "right": "That’s right.",
+    "answer": "The right answer: {answer}"
   }
 }

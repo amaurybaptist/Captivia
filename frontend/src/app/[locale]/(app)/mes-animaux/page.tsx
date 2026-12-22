@@ -47,6 +47,7 @@ import {
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
+import DailyPetQuestion, { type PetForQuestion } from '@/components/quiz/DailyPetQuestion';
 import AddAnimalFlow from './_components/AddAnimalFlow';
 import { useTodayData } from './_components/useTodayData';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
@@ -224,6 +225,16 @@ function TodayPageContent() {
     const key = alert.kind === 'treatment' && !alert.date ? 'treatmentOpen' : alert.kind === 'weighingStale' ? 'weighingOld' : alert.kind;
     return { title: t(`today.alerts.${key}.title`, values), body: t(`today.alerts.${key}.body`, values) };
   };
+
+  // Seulement les animaux dont la fiche est arrivée : le tirage ne change pas en cours de route.
+  const pets: PetForQuestion[] = animals.every((animal, index) => index >= 6 || animal.speciesId in data.species)
+    ? animals.flatMap((animal) => {
+        const sheet = data.species[animal.speciesId];
+        if (!sheet) return [];
+        const { id, name, speciesId } = animal;
+        return [{ id, name, speciesId, scientificName: latinName(sheet), class: sheet.class, category: sheet.profile?.category }];
+      })
+    : [];
 
   const shownAlerts = view.alerts.slice(0, MAX_ALERTS);
   const hiddenAlerts = view.alerts.length - shownAlerts.length;
@@ -476,6 +487,8 @@ function TodayPageContent() {
               </div>
             ) : null}
           </div>
+
+          {user ? <DailyPetQuestion pets={pets} owner={String(user.id)} /> : null}
         </>
       )}
 

@@ -4390,5 +4390,11 @@
     "copied": "Ergebnis kopiert, ohne die Lösung.",
     "copyFailed": "Das Ergebnis konnte nicht kopiert werden.",
     "allClues": "Hinweise noch einmal lesen"
+  },
+  "dailyQuestion": {
+    "title": "Eine Frage zu {name}",
+    "close": "Frage für heute ausblenden",
+    "right": "Genau so ist es.",
+    "answer": "Richtig ist: {answer}"
   }
 }
