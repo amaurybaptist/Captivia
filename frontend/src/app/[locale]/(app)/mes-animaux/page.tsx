@@ -19,6 +19,7 @@ import { CareFeedback } from '@/components/care/CareFeedback';
 import { DayNote } from '@/components/care/DayNote';
 import { MissedCares } from '@/components/care/MissedCares';
 import { ReachabilityNotice } from '@/components/care/ReachabilityNotice';
+import { SitterBanner } from '@/components/care-share/SitterBanner';
 import { useCareActions } from '@/components/care/useCareActions';
 import { useCareDialogs, useSnoozeMinutes } from '@/components/care/useCareDialogs';
 import DailyPetQuestion, { type PetForQuestion } from '@/components/quiz/DailyPetQuestion';
@@ -239,6 +240,7 @@ function TodayPageContent() {
       ) : (
         <div className="grid gap-6 md:grid-cols-12 md:items-start *:min-w-0">
           <div className="grid gap-6 *:min-w-0 md:col-span-7">
+            {guest ? null : <SitterBanner token={session} />}
             <DayCard
               status={data.agendaStatus}
               items={view.todayItems}

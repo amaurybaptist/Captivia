@@ -25,7 +25,8 @@ export function useChangeLanguage({ confirm = false }: { confirm?: boolean } = {
 
   const navigate = useCallback(
     (target: Locale) => {
-      const search = typeof window !== 'undefined' ? window.location.search : '';
+      // Le fragment suit : la page de garde y porte son lien, sans lequel elle ne s'ouvre plus.
+      const search = typeof window !== 'undefined' ? window.location.search + window.location.hash : '';
       if (IS_MOBILE_BUILD) {
         // App (export statique, `localePrefix: 'always'`) : pas de middleware, la navigation client suffit.
         router.replace(`${pathname}${search}`, { locale: target });

@@ -1889,7 +1889,10 @@
     "dangerGameTitle": "Pericoloso o no? Il gioco su alimenti e piante",
     "dangerGameDescription": "Classifica alimenti, piante e prodotti di casa per cane, gatto o coniglio. Ogni risposta cita la fonte.",
     "whoAmITitle": "Chi sono? L’indovinello animale del giorno",
-    "whoAmIDescription": "Indovina l’animale con al massimo sette indizi. Un indovinello al giorno, uguale per tutti, e partite libere."
+    "whoAmIDescription": "Indovina l’animale con al massimo sette indizi. Un indovinello al giorno, uguale per tutti, e partite libere.",
+    "gardeTitle": "Animali in custodia",
+    "gardeDescription": "Le cure di oggi e le istruzioni per chi si occupa degli animali.",
+    "careShareTitle": "Affidare i miei animali"
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -5169,7 +5172,8 @@
       "snooze": "Posticipa di {minutes} min",
       "cancelAppointment": "Annulla l’appuntamento",
       "skip": "Salta questa volta",
-      "restore": "Rimetti da fare"
+      "restore": "Rimetti da fare",
+      "bySitter": "Fatto da chi li accudisce · {time}"
     },
     "missed": {
       "title": "Dimenticati?",
@@ -5575,5 +5579,239 @@
     "close": "Nascondi la domanda per oggi",
     "right": "È proprio così.",
     "answer": "La risposta giusta: {answer}"
+  },
+  "careShare": {
+    "title": "Affidali a qualcuno",
+    "lead": "Parti? Manda un link a chi si occupa dei tuoi animali: cure di oggi, istruzioni e numeri. Non serve un account.",
+    "entry": "Affidali",
+    "entryHint": "Un link per chi si occupa dei tuoi animali mentre sei via.",
+    "new": "Prepara un affidamento",
+    "empty": {
+      "title": "Ancora nessun affidamento",
+      "body": "Chi li accudisce vede le cure di oggi e le tue istruzioni, spunta ciò che è fatto e ti lascia un messaggio. Il resto del libretto resta a te."
+    },
+    "noAnimal": {
+      "title": "Aggiungi prima un animale",
+      "body": "Un affidamento richiede almeno un animale."
+    },
+    "groups": {
+      "active": "In corso",
+      "upcoming": "In programma",
+      "past": "Passati"
+    },
+    "pastHint": "Cancellati 90 giorni dopo l’ultimo giorno.",
+    "phase": {
+      "active": "In corso",
+      "upcoming": "In programma",
+      "ended": "Terminato",
+      "revoked": "Interrotto"
+    },
+    "period": "Dal {start} al {end}",
+    "opened": "Ultima apertura",
+    "notOpened": "Non ancora aperto",
+    "checks": "Cure spuntate",
+    "readOnlyShare": "Sola lettura",
+    "notes": "{count, plural, one {# messaggio ricevuto} other {# messaggi ricevuti}}",
+    "allNotes": "Tutti i messaggi ({count})",
+    "fewerNotes": "Meno messaggi",
+    "edit": "Modifica o prolunga",
+    "extend": "Prolunga",
+    "renew": "Nuovo link",
+    "stop": "Interrompi",
+    "delete": "Elimina",
+    "done": {
+      "revoked": "Affidamento interrotto.",
+      "deleted": "Affidamento eliminato."
+    },
+    "confirm": {
+      "revoke": {
+        "title": "Interrompere «{label}»?",
+        "body": "Il link smette subito di funzionare. I messaggi ricevuti restano qui.",
+        "action": "Interrompi l’affidamento"
+      },
+      "delete": {
+        "title": "Eliminare «{label}»?",
+        "body": "I messaggi ricevuti vengono rimossi. Le cure spuntate restano fatte nel libretto.",
+        "action": "Elimina"
+      },
+      "renew": {
+        "title": "Nuovo link per «{label}»?",
+        "body": "Il vecchio link smette subito di funzionare. Manda quello nuovo a chi li accudisce.",
+        "action": "Crea un nuovo link"
+      }
+    },
+    "form": {
+      "title": "Prepara un affidamento",
+      "editTitle": "Modifica l’affidamento",
+      "animals": "Animali affidati",
+      "startsOn": "Primo giorno",
+      "endsOn": "Ultimo giorno",
+      "instructions": "Istruzioni (facoltative)",
+      "instructionsHint": "Pasti, abitudini, dove trovare l’occorrente.",
+      "contactName": "Il tuo nome",
+      "contactNameHint": "Lo vede chi li accudisce.",
+      "contactPhone": "Il tuo numero",
+      "contactPhoneHint": "Per chiamarti con un tocco.",
+      "canCheck": "Può spuntare le cure",
+      "canCheckHint": "Ciò che spunta viene annotato nel libretto.",
+      "vetAdd": "Aggiungi il veterinario",
+      "vetFilled": "Veterinario: {name}",
+      "vetName": "Nome del veterinario",
+      "vetPhone": "Numero del veterinario",
+      "label": "Nome dell’affidamento",
+      "labelHint": "Lo vede anche chi li accudisce.",
+      "defaultLabel": "In custodia: {names}",
+      "defaultLabelShort": "Animali in custodia",
+      "preview": "Vedi l’anteprima",
+      "save": "Salva"
+    },
+    "preview": {
+      "title": "Cosa vedrà questa persona",
+      "cares": "Cure di {day}",
+      "loading": "Lettura delle cure…",
+      "unavailable": "Le cure di quel giorno compariranno sulla pagina.",
+      "none": "Nessuna cura prevista quel giorno.",
+      "rights": "Spunta le cure e ti lascia messaggi. Salute, peso, spese, documenti e account non sono mostrati.",
+      "rightsReadOnly": "Legge le cure e ti lascia messaggi. Salute, peso, spese, documenti e account non sono mostrati.",
+      "create": "Crea il link",
+      "back": "Modifica"
+    },
+    "link": {
+      "title": "Il link da inviare",
+      "body": "Invialo adesso: viene mostrato una sola volta. Chiunque lo abbia può aprire la pagina.",
+      "share": "Condividi",
+      "copy": "Copia il link",
+      "shareText": "Ecco le cure e le istruzioni per i miei animali.",
+      "qrLabel": "Codice QR del link di affidamento",
+      "qrHint": "Di persona, può anche inquadrarlo.",
+      "done": "Fine"
+    },
+    "today": {
+      "one": "In corso: {label}",
+      "many": "{count} affidamenti in corso",
+      "note": "Ultimo messaggio: «{note}»",
+      "open": "Vedi l’affidamento"
+    },
+    "errors": {
+      "load": "Non riusciamo a caricare gli affidamenti.",
+      "save": "L’affidamento non è stato salvato. Riprova.",
+      "label": "Dai un nome a questo affidamento.",
+      "animals": "Scegli almeno un animale.",
+      "dates": "Indica il primo e l’ultimo giorno.",
+      "order": "L’ultimo giorno viene prima del primo.",
+      "long": "Un affidamento dura al massimo 60 giorni.",
+      "past": "Scegli giorni a partire da oggi.",
+      "far": "Si può preparare al massimo con un anno di anticipo.",
+      "period": "Controlla le date: al massimo 60 giorni, da oggi e con non più di un anno di anticipo.",
+      "limit": "Hai già 20 affidamenti aperti. Interrompine uno per prepararne un altro.",
+      "revoked": "Questo affidamento è stato interrotto. Preparane uno nuovo.",
+      "guest": "Crea un account per inviare un link di affidamento: è gratis e il libretto viene conservato."
+    }
+  },
+  "careGuest": {
+    "title": "Animali in custodia",
+    "loading": "Caricamento…",
+    "footer": "Captivia, il libretto sanitario degli animali.",
+    "labelLabel": "Nome dell’affidamento",
+    "retry": "Riprova",
+    "heading": "Ti occupi di {names}",
+    "headingEmpty": "Non ci sono più animali da accudire",
+    "period": "Fino a {end}.",
+    "periodFor": "Per {name}, fino a {end}.",
+    "periodUpcoming": "Da {start} a {end}.",
+    "periodUpcomingFor": "Per {name}, da {start} a {end}.",
+    "timeZone": "Gli orari sono quelli di {city}, non quelli del tuo telefono.",
+    "call": "Chiama {name}",
+    "callOwner": "Chiama il proprietario",
+    "callVet": "Chiama il veterinario",
+    "vet": "Veterinario",
+    "allergies": "Allergie",
+    "instructions": "Istruzioni",
+    "showAll": "Leggi tutto",
+    "showLess": "Mostra meno",
+    "notStarted": "L’affidamento inizia {day}. Le cure si spuntano da quel giorno.",
+    "readOnly": "Puoi leggere le cure. Spuntarle spetta a chi ti affida gli animali.",
+    "yesterday": "Rimasto da ieri",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "nothingToday": "Nessuna cura prevista oggi.",
+    "left": "{count, plural, one {# cura da fare} other {# cure da fare}}",
+    "allDone": "Per oggi è tutto fatto.",
+    "state": {
+      "done": "Fatto",
+      "doneAlready": "Già segnato come fatto",
+      "skipped": "Stavolta non serve",
+      "visit": "Visita dal veterinario",
+      "late": "Da fare"
+    },
+    "announce": {
+      "done": "{title}: spuntato.",
+      "undone": "{title}: spunta tolta."
+    },
+    "animals": "{count, plural, one {L’animale} other {Gli animali}}",
+    "photoAlt": "Foto di {name}",
+    "speciesLink": "Scheda della specie",
+    "speciesLinkFor": "Scheda della specie di {name}",
+    "note": {
+      "title": "Lascia un messaggio",
+      "titleFor": "Lascia un messaggio a {name}",
+      "label": "Il tuo messaggio",
+      "hint": "Una novità, una domanda, un dubbio.",
+      "about": "Riguarda",
+      "everyone": "Tutti gli animali",
+      "send": "Invia messaggio",
+      "sent": "Messaggio inviato.",
+      "empty": "Scrivi qualche parola.",
+      "history": "Messaggi inviati"
+    },
+    "doubt": {
+      "title": "Un dubbio o un’emergenza?",
+      "body": "Ha ingerito un alimento o una pianta: controlla se è pericoloso e chi chiamare.",
+      "action": "Pericoli e numeri di emergenza"
+    },
+    "sharedWith": "Ciò che spunti e scrivi arriva a {name}.",
+    "sharedWithOwner": "Ciò che spunti e scrivi arriva a chi ti affida gli animali.",
+    "stale": {
+      "offline": "Nessuna connessione: ecco l’ultima versione ricevuta.",
+      "failed": "Non è stato possibile aggiornare la pagina.",
+      "since": "Ricevuta il {time}."
+    },
+    "states": {
+      "missing": {
+        "title": "Manca la fine del link",
+        "body": "Riapri il link ricevuto, per intero."
+      },
+      "unknown": {
+        "title": "Questo link non funziona più",
+        "body": "È stato interrotto o sostituito, oppure è incompleto. Chiedi un nuovo link a chi ti affida i suoi animali."
+      },
+      "ended": {
+        "title": "L’affidamento è terminato",
+        "body": "Grazie per esserti preso cura di loro. Per prolungarlo basta cambiare la data: lo stesso link tornerà a funzionare."
+      },
+      "offline": {
+        "title": "Nessuna connessione",
+        "body": "La pagina comparirà appena torna la rete."
+      },
+      "busy": {
+        "title": "Troppe richieste di seguito",
+        "body": "Aspetta un minuto e riprova."
+      },
+      "error": {
+        "title": "La pagina non si carica",
+        "body": "Riprova tra un momento."
+      }
+    },
+    "errors": {
+      "check": "La spunta non è stata salvata. Riprova.",
+      "checkOffline": "Nessuna connessione: la spunta non è stata salvata.",
+      "busy": "Troppe richieste di seguito. Aspetta un minuto.",
+      "changed": "Questa cura è cambiata. L’elenco è aggiornato.",
+      "notStarted": "L’affidamento non è ancora iniziato.",
+      "readOnly": "La pagina è ora in sola lettura.",
+      "note": "Il messaggio non è partito. Riprova.",
+      "noteOffline": "Nessuna connessione: il messaggio non è partito.",
+      "notesLimit": "Oggi hai inviato molti messaggi. Chiama, o riprova domani."
+    }
   }
 }

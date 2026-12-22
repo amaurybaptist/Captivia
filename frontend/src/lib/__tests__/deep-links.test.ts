@@ -273,3 +273,16 @@ describe('internalPath (page à retrouver après la connexion)', () => {
     }
   });
 });
+
+describe('lien de garde', () => {
+  const token = 'T'.repeat(43);
+
+  it('le lien partagé garde son fragment, avec ou sans préfixe de langue', () => {
+    expect(map(`/garde#${token}`, 'fr')).toBe(`/fr/garde/#${token}`);
+    expect(map(`/de/garde#${token}`)).toBe(`/de/garde/#${token}`);
+  });
+
+  it('« /mes-animaux/garde » est la page des gardes, pas un animal nommé « garde »', () => {
+    expect(map('/mes-animaux/garde', 'fr')).toBe('/fr/mes-animaux/garde/');
+  });
+});

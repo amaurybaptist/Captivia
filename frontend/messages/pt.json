@@ -1889,7 +1889,10 @@
     "dangerGameTitle": "Perigoso ou não? O jogo de alimentos e plantas",
     "dangerGameDescription": "Classifique alimentos, plantas e produtos de casa para o seu cão, gato ou coelho. Cada resposta indica a fonte.",
     "whoAmITitle": "Quem sou eu? A adivinha animal do dia",
-    "whoAmIDescription": "Adivinhe o animal com sete pistas no máximo. Uma adivinha por dia, igual para todos, e partidas livres."
+    "whoAmIDescription": "Adivinhe o animal com sete pistas no máximo. Uma adivinha por dia, igual para todos, e partidas livres.",
+    "gardeTitle": "Animais ao cuidado",
+    "gardeDescription": "Os cuidados de hoje e as instruções para quem cuida dos animais.",
+    "careShareTitle": "Deixar os meus animais ao cuidado de alguém"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -5169,7 +5172,8 @@
       "snooze": "Adiar {minutes} min",
       "cancelAppointment": "Cancelar a consulta",
       "skip": "Ignorar desta vez",
-      "restore": "Voltar a pôr por fazer"
+      "restore": "Voltar a pôr por fazer",
+      "bySitter": "Feito por quem cuida · {time}"
     },
     "missed": {
       "title": "Esquecidos?",
@@ -5575,5 +5579,239 @@
     "close": "Ocultar a pergunta por hoje",
     "right": "É isso mesmo.",
     "answer": "A resposta certa: {answer}"
+  },
+  "careShare": {
+    "title": "Deixar ao cuidado",
+    "lead": "Vai de viagem? Envie uma ligação a quem cuida dos seus animais: cuidados de hoje, instruções e números. Não é preciso conta.",
+    "entry": "Deixar ao cuidado",
+    "entryHint": "Uma ligação para quem trata dos seus animais na sua ausência.",
+    "new": "Preparar uma estadia",
+    "empty": {
+      "title": "Ainda sem estadias",
+      "body": "Quem cuida vê os cuidados de hoje e as suas instruções, assinala o que está feito e deixa-lhe uma mensagem. O resto da ficha fica consigo."
+    },
+    "noAnimal": {
+      "title": "Adicione primeiro um animal",
+      "body": "Uma estadia precisa de pelo menos um animal."
+    },
+    "groups": {
+      "active": "A decorrer",
+      "upcoming": "Previstas",
+      "past": "Passadas"
+    },
+    "pastHint": "Apagadas 90 dias depois do último dia.",
+    "phase": {
+      "active": "A decorrer",
+      "upcoming": "Prevista",
+      "ended": "Terminada",
+      "revoked": "Interrompida"
+    },
+    "period": "De {start} a {end}",
+    "opened": "Última abertura",
+    "notOpened": "Ainda não foi aberta",
+    "checks": "Cuidados assinalados",
+    "readOnlyShare": "Só leitura",
+    "notes": "{count, plural, one {# mensagem recebida} other {# mensagens recebidas}}",
+    "allNotes": "Todas as mensagens ({count})",
+    "fewerNotes": "Menos mensagens",
+    "edit": "Alterar ou prolongar",
+    "extend": "Prolongar",
+    "renew": "Nova ligação",
+    "stop": "Parar",
+    "delete": "Apagar",
+    "done": {
+      "revoked": "Estadia interrompida.",
+      "deleted": "Estadia apagada."
+    },
+    "confirm": {
+      "revoke": {
+        "title": "Parar «{label}»?",
+        "body": "A ligação deixa de funcionar de imediato. As mensagens recebidas ficam aqui.",
+        "action": "Parar a estadia"
+      },
+      "delete": {
+        "title": "Apagar «{label}»?",
+        "body": "As mensagens recebidas são removidas. Os cuidados assinalados continuam feitos na ficha.",
+        "action": "Apagar"
+      },
+      "renew": {
+        "title": "Nova ligação para «{label}»?",
+        "body": "A ligação antiga deixa de funcionar de imediato. Envie a nova a quem cuida.",
+        "action": "Criar nova ligação"
+      }
+    },
+    "form": {
+      "title": "Preparar uma estadia",
+      "editTitle": "Alterar a estadia",
+      "animals": "Animais entregues",
+      "startsOn": "Primeiro dia",
+      "endsOn": "Último dia",
+      "instructions": "Instruções (opcional)",
+      "instructionsHint": "Refeições, hábitos, onde estão as coisas.",
+      "contactName": "O seu nome próprio",
+      "contactNameHint": "Quem cuida vê-o.",
+      "contactPhone": "O seu número",
+      "contactPhoneHint": "Para lhe ligarem com um toque.",
+      "canCheck": "Pode assinalar os cuidados",
+      "canCheckHint": "O que assinalar fica registado na ficha.",
+      "vetAdd": "Adicionar o veterinário",
+      "vetFilled": "Veterinário: {name}",
+      "vetName": "Nome do veterinário",
+      "vetPhone": "Número do veterinário",
+      "label": "Nome da estadia",
+      "labelHint": "Quem cuida também o vê.",
+      "defaultLabel": "Estadia de {names}",
+      "defaultLabelShort": "Estadia dos animais",
+      "preview": "Ver como fica",
+      "save": "Guardar"
+    },
+    "preview": {
+      "title": "O que essa pessoa vai ver",
+      "cares": "Cuidados de {day}",
+      "loading": "A ler os cuidados…",
+      "unavailable": "Os cuidados desse dia aparecem na página.",
+      "none": "Sem cuidados previstos nesse dia.",
+      "rights": "Assinala os cuidados e deixa-lhe mensagens. Saúde, peso, despesas, documentos e a sua conta não são mostrados.",
+      "rightsReadOnly": "Lê os cuidados e deixa-lhe mensagens. Saúde, peso, despesas, documentos e a sua conta não são mostrados.",
+      "create": "Criar a ligação",
+      "back": "Alterar"
+    },
+    "link": {
+      "title": "A ligação a enviar",
+      "body": "Envie-a agora: só é mostrada uma vez. Quem a tiver pode abrir a página.",
+      "share": "Partilhar",
+      "copy": "Copiar ligação",
+      "shareText": "Aqui estão os cuidados e as instruções para os meus animais.",
+      "qrLabel": "Código QR da ligação",
+      "qrHint": "No local, também a podem digitalizar.",
+      "done": "Concluído"
+    },
+    "today": {
+      "one": "A decorrer: {label}",
+      "many": "{count} estadias a decorrer",
+      "note": "Última mensagem: «{note}»",
+      "open": "Ver a estadia"
+    },
+    "errors": {
+      "load": "As suas estadias não carregam.",
+      "save": "A estadia não foi guardada. Tente novamente.",
+      "label": "Dê um nome a esta estadia.",
+      "animals": "Escolha pelo menos um animal.",
+      "dates": "Indique o primeiro e o último dia.",
+      "order": "O último dia é anterior ao primeiro.",
+      "long": "Uma estadia dura no máximo 60 dias.",
+      "past": "Escolha dias a partir de hoje.",
+      "far": "Uma estadia prepara-se no máximo com um ano de antecedência.",
+      "period": "Verifique as datas: no máximo 60 dias, a partir de hoje e com um ano de antecedência no máximo.",
+      "limit": "Já tem 20 estadias abertas. Pare uma para preparar outra.",
+      "revoked": "Esta estadia foi interrompida. Prepare uma nova.",
+      "guest": "Crie uma conta para enviar uma ligação: é gratuita e a sua ficha é conservada."
+    }
+  },
+  "careGuest": {
+    "title": "Animais ao cuidado",
+    "loading": "A carregar…",
+    "footer": "Captivia, o boletim de saúde dos animais.",
+    "labelLabel": "Nome da estadia",
+    "retry": "Tentar novamente",
+    "heading": "Está a cuidar de {names}",
+    "headingEmpty": "Já não há animais para cuidar",
+    "period": "Até {end}.",
+    "periodFor": "Para {name}, até {end}.",
+    "periodUpcoming": "De {start} a {end}.",
+    "periodUpcomingFor": "Para {name}, de {start} a {end}.",
+    "timeZone": "As horas são as de {city}, não as do seu telemóvel.",
+    "call": "Ligar a {name}",
+    "callOwner": "Ligar ao dono",
+    "callVet": "Ligar ao veterinário",
+    "vet": "Veterinário",
+    "allergies": "Alergias",
+    "instructions": "Instruções",
+    "showAll": "Ler tudo",
+    "showLess": "Mostrar menos",
+    "notStarted": "A estadia começa {day}. Os cuidados assinalam-se a partir desse dia.",
+    "readOnly": "Pode ler os cuidados. Assiná-los cabe a quem lhe confia os animais.",
+    "yesterday": "Ficou por fazer ontem",
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "nothingToday": "Sem cuidados previstos hoje.",
+    "left": "{count, plural, one {# cuidado por fazer} other {# cuidados por fazer}}",
+    "allDone": "Está tudo feito por hoje.",
+    "state": {
+      "done": "Feito",
+      "doneAlready": "Já registado como feito",
+      "skipped": "Desta vez não é preciso",
+      "visit": "Consulta no veterinário",
+      "late": "Por fazer"
+    },
+    "announce": {
+      "done": "{title}: assinalado.",
+      "undone": "{title}: desmarcado."
+    },
+    "animals": "{count, plural, one {O animal} other {Os animais}}",
+    "photoAlt": "Fotografia de {name}",
+    "speciesLink": "Ficha da espécie",
+    "speciesLinkFor": "Ficha da espécie de {name}",
+    "note": {
+      "title": "Deixar uma mensagem",
+      "titleFor": "Deixar uma mensagem a {name}",
+      "label": "A sua mensagem",
+      "hint": "Uma novidade, uma pergunta, uma dúvida.",
+      "about": "Sobre",
+      "everyone": "Todos os animais",
+      "send": "Enviar mensagem",
+      "sent": "Mensagem enviada.",
+      "empty": "Escreva algumas palavras.",
+      "history": "Mensagens enviadas"
+    },
+    "doubt": {
+      "title": "Uma dúvida ou uma urgência?",
+      "body": "Engoliu um alimento ou uma planta: veja se é perigoso e a quem ligar.",
+      "action": "Perigos e números de urgência"
+    },
+    "sharedWith": "O que assinala e escreve chega a {name}.",
+    "sharedWithOwner": "O que assinala e escreve chega a quem lhe confia os animais.",
+    "stale": {
+      "offline": "Sem ligação: esta é a última versão recebida.",
+      "failed": "Não foi possível atualizar a página.",
+      "since": "Recebida a {time}."
+    },
+    "states": {
+      "missing": {
+        "title": "Falta o final da ligação",
+        "body": "Abra novamente a ligação que recebeu, por inteiro."
+      },
+      "unknown": {
+        "title": "Esta ligação já não funciona",
+        "body": "Foi interrompida ou substituída, ou está incompleta. Peça uma nova ligação a quem lhe confia os animais."
+      },
+      "ended": {
+        "title": "A estadia terminou",
+        "body": "Obrigado por ter cuidado deles. Para prolongar, basta mudar a data: a mesma ligação volta a funcionar."
+      },
+      "offline": {
+        "title": "Sem ligação",
+        "body": "A página aparece assim que a rede voltar."
+      },
+      "busy": {
+        "title": "Demasiados pedidos seguidos",
+        "body": "Espere um minuto e tente novamente."
+      },
+      "error": {
+        "title": "A página não carrega",
+        "body": "Tente novamente daqui a pouco."
+      }
+    },
+    "errors": {
+      "check": "A marca não foi guardada. Tente novamente.",
+      "checkOffline": "Sem ligação: a marca não foi guardada.",
+      "busy": "Demasiados pedidos seguidos. Espere um minuto.",
+      "changed": "Este cuidado mudou. A lista está atualizada.",
+      "notStarted": "A estadia ainda não começou.",
+      "readOnly": "A página passou a só leitura.",
+      "note": "A mensagem não seguiu. Tente novamente.",
+      "noteOffline": "Sem ligação: a mensagem não seguiu.",
+      "notesLimit": "Enviou muitas mensagens hoje. Telefone ou tente amanhã."
+    }
   }
 }

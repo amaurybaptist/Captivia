@@ -71,7 +71,9 @@ export function CareRow({
     else void actions.mark([item], done ? 'pending' : 'done');
   };
 
-  const state = !pending ? (
+  const state = done && item.sitter ? (
+    <span className="font-medium text-ok">{t('care.row.bySitter', { time: formatTime(item.sitter.at, locale, timeZone) })}</span>
+  ) : !pending ? (
     <span className={cx('font-medium', done ? 'text-ok' : 'text-ink-2')}>{t(`agenda.status.${item.status}`)}</span>
   ) : item.snoozedUntil ? (
     <span className="font-medium text-info">{t('care.row.snoozed', { time: formatTime(item.snoozedUntil, locale, timeZone) })}</span>

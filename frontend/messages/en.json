@@ -1889,7 +1889,10 @@
     "dangerGameTitle": "Dangerous or not? A foods and plants game",
     "dangerGameDescription": "Sort foods, plants and household products for your dog, cat or rabbit. Every answer names its source.",
     "whoAmITitle": "Who am I? The daily animal riddle",
-    "whoAmIDescription": "Guess the animal in seven clues at most. One riddle a day, the same for everyone, plus free play."
+    "whoAmIDescription": "Guess the animal in seven clues at most. One riddle a day, the same for everyone, plus free play.",
+    "gardeTitle": "Pet sitting",
+    "gardeDescription": "Today’s care and instructions for the person looking after the animals.",
+    "careShareTitle": "Pet sitting"
   },
   "agenda": {
     "title": "Care agenda",
@@ -5169,7 +5172,8 @@
       "snooze": "Snooze for {minutes} min",
       "cancelAppointment": "Cancel the appointment",
       "skip": "Skip this time",
-      "restore": "Mark as to do"
+      "restore": "Mark as to do",
+      "bySitter": "Done by the pet sitter · {time}"
     },
     "missed": {
       "title": "Missed?",
@@ -5575,5 +5579,239 @@
     "close": "Hide the question for today",
     "right": "That’s right.",
     "answer": "The right answer: {answer}"
+  },
+  "careShare": {
+    "title": "Pet sitting",
+    "lead": "Going away? Send a link to the person looking after your animals: today’s care, instructions and phone numbers. They don’t need an account.",
+    "entry": "Pet sitting",
+    "entryHint": "A link for whoever looks after your animals while you’re away.",
+    "new": "Set up a sitting",
+    "empty": {
+      "title": "No sittings yet",
+      "body": "Your sitter sees today’s care and your instructions, ticks off what’s done and leaves you a note. The rest of the records stays with you."
+    },
+    "noAnimal": {
+      "title": "Add an animal first",
+      "body": "A sitting needs at least one animal."
+    },
+    "groups": {
+      "active": "Now",
+      "upcoming": "Coming up",
+      "past": "Past"
+    },
+    "pastHint": "Deleted 90 days after their last day.",
+    "phase": {
+      "active": "Under way",
+      "upcoming": "Coming up",
+      "ended": "Over",
+      "revoked": "Stopped"
+    },
+    "period": "{start} to {end}",
+    "opened": "Last opened",
+    "notOpened": "Not opened yet",
+    "checks": "Care ticked off",
+    "readOnlyShare": "Read only",
+    "notes": "{count, plural, one {# note received} other {# notes received}}",
+    "allNotes": "All notes ({count})",
+    "fewerNotes": "Fewer notes",
+    "edit": "Edit or extend",
+    "extend": "Extend",
+    "renew": "New link",
+    "stop": "Stop",
+    "delete": "Delete",
+    "done": {
+      "revoked": "Sitting stopped.",
+      "deleted": "Sitting deleted."
+    },
+    "confirm": {
+      "revoke": {
+        "title": "Stop “{label}”?",
+        "body": "The link stops working straight away. The notes you received stay here.",
+        "action": "Stop the sitting"
+      },
+      "delete": {
+        "title": "Delete “{label}”?",
+        "body": "The notes you received are removed. Care ticked off stays done in the records.",
+        "action": "Delete"
+      },
+      "renew": {
+        "title": "New link for “{label}”?",
+        "body": "The old link stops working straight away. Send the new one to your sitter.",
+        "action": "Create a new link"
+      }
+    },
+    "form": {
+      "title": "Set up a sitting",
+      "editTitle": "Edit the sitting",
+      "animals": "Animals in their care",
+      "startsOn": "First day",
+      "endsOn": "Last day",
+      "instructions": "Instructions (optional)",
+      "instructionsHint": "Meals, habits, where to find things.",
+      "contactName": "Your first name",
+      "contactNameHint": "Shown to your sitter.",
+      "contactPhone": "Your number",
+      "contactPhoneHint": "So they can call you in one tap.",
+      "canCheck": "The sitter can tick off care",
+      "canCheckHint": "What they tick is written in the records.",
+      "vetAdd": "Add the vet",
+      "vetFilled": "Vet: {name}",
+      "vetName": "Vet’s name",
+      "vetPhone": "Vet’s number",
+      "label": "Name of the sitting",
+      "labelHint": "Your sitter sees it too.",
+      "defaultLabel": "Looking after {names}",
+      "defaultLabelShort": "Looking after the animals",
+      "preview": "Preview",
+      "save": "Save"
+    },
+    "preview": {
+      "title": "What your sitter will see",
+      "cares": "Care on {day}",
+      "loading": "Reading the care list…",
+      "unavailable": "That day’s care will appear on the page.",
+      "none": "No care planned that day.",
+      "rights": "They tick off care and leave you notes. Health, weight, expenses, documents and your account are not shown.",
+      "rightsReadOnly": "They read the care list and leave you notes. Health, weight, expenses, documents and your account are not shown.",
+      "create": "Create the link",
+      "back": "Edit"
+    },
+    "link": {
+      "title": "The link to send",
+      "body": "Send it now: it is only shown once. Anyone who has it can open the page.",
+      "share": "Share",
+      "copy": "Copy link",
+      "shareText": "Here are the care and instructions for my animals.",
+      "qrLabel": "QR code of the sitting link",
+      "qrHint": "In person, your sitter can also scan it.",
+      "done": "Done"
+    },
+    "today": {
+      "one": "Under way: {label}",
+      "many": "{count} sittings under way",
+      "note": "Latest note: “{note}”",
+      "open": "See the sitting"
+    },
+    "errors": {
+      "load": "Your sittings aren’t loading.",
+      "save": "The sitting wasn’t saved. Try again.",
+      "label": "Give this sitting a name.",
+      "animals": "Choose at least one animal.",
+      "dates": "Enter the first and last day.",
+      "order": "The last day is before the first.",
+      "long": "A sitting lasts 60 days at most.",
+      "past": "Choose days from today onwards.",
+      "far": "A sitting can be set up one year ahead at most.",
+      "period": "Check the dates: 60 days at most, from today, no more than a year ahead.",
+      "limit": "You already have 20 open sittings. Stop one to set up another.",
+      "revoked": "This sitting has been stopped. Set up a new one.",
+      "guest": "Create an account to send a sitting link: it’s free and your records are kept."
+    }
+  },
+  "careGuest": {
+    "title": "Pet sitting",
+    "loading": "Loading the sitting…",
+    "footer": "Captivia, health records for animals.",
+    "labelLabel": "Name of the sitting",
+    "retry": "Try again",
+    "heading": "You’re looking after {names}",
+    "headingEmpty": "No animals left to look after",
+    "period": "Until {end}.",
+    "periodFor": "For {name}, until {end}.",
+    "periodUpcoming": "From {start} to {end}.",
+    "periodUpcomingFor": "For {name}, from {start} to {end}.",
+    "timeZone": "Times shown are {city} time, not your phone’s.",
+    "call": "Call {name}",
+    "callOwner": "Call the owner",
+    "callVet": "Call the vet",
+    "vet": "Vet",
+    "allergies": "Known allergies",
+    "instructions": "Instructions",
+    "showAll": "Read all",
+    "showLess": "Show less",
+    "notStarted": "The sitting starts on {day}. Care can be ticked off from that day.",
+    "readOnly": "You can read the care list. Ticking it off is up to the person who asked you.",
+    "yesterday": "Left over from yesterday",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "nothingToday": "No care planned today.",
+    "left": "{count, plural, one {# task to do} other {# tasks to do}}",
+    "allDone": "Everything is done for today.",
+    "state": {
+      "done": "Done",
+      "doneAlready": "Already marked as done",
+      "skipped": "Not needed this time",
+      "visit": "Vet appointment",
+      "late": "To do"
+    },
+    "announce": {
+      "done": "{title}: ticked.",
+      "undone": "{title}: unticked."
+    },
+    "animals": "{count, plural, one {The animal} other {The animals}}",
+    "photoAlt": "Photo of {name}",
+    "speciesLink": "Species guide",
+    "speciesLinkFor": "Species guide for {name}",
+    "note": {
+      "title": "Leave a note",
+      "titleFor": "Leave {name} a note",
+      "label": "Your note",
+      "hint": "News, a question, something you’re unsure about.",
+      "about": "About",
+      "everyone": "All the animals",
+      "send": "Send note",
+      "sent": "Note sent.",
+      "empty": "Write a few words.",
+      "history": "Notes sent"
+    },
+    "doubt": {
+      "title": "Unsure, or an emergency?",
+      "body": "Food or a plant swallowed: check whether it is dangerous and who to call.",
+      "action": "Dangers and emergency numbers"
+    },
+    "sharedWith": "What you tick and write is sent to {name}.",
+    "sharedWithOwner": "What you tick and write is sent to the person who asked you to look after the animals.",
+    "stale": {
+      "offline": "No connection: this is the last version received.",
+      "failed": "The page couldn’t be updated.",
+      "since": "Received {time}."
+    },
+    "states": {
+      "missing": {
+        "title": "The end of the link is missing",
+        "body": "Open the link you were sent again, in full."
+      },
+      "unknown": {
+        "title": "This link no longer works",
+        "body": "It has been stopped or replaced, or it is incomplete. Ask the owner of the animals for a new link."
+      },
+      "ended": {
+        "title": "The sitting is over",
+        "body": "Thank you for looking after them. To extend it, the owner can change the date: the same link will work again."
+      },
+      "offline": {
+        "title": "No connection",
+        "body": "The page will appear once you’re back online."
+      },
+      "busy": {
+        "title": "Too many requests in a row",
+        "body": "Wait a minute, then try again."
+      },
+      "error": {
+        "title": "The page isn’t loading",
+        "body": "Try again in a moment."
+      }
+    },
+    "errors": {
+      "check": "The tick wasn’t saved. Try again.",
+      "checkOffline": "No connection: the tick wasn’t saved.",
+      "busy": "Too many requests in a row. Wait a minute.",
+      "changed": "This task has changed. The list is up to date.",
+      "notStarted": "The sitting hasn’t started yet.",
+      "readOnly": "The page is now read only.",
+      "note": "The note wasn’t sent. Try again.",
+      "noteOffline": "No connection: the note wasn’t sent.",
+      "notesLimit": "You’ve sent a lot of notes today. Call, or try again tomorrow."
+    }
   }
 }

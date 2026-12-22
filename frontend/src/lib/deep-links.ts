@@ -19,6 +19,8 @@ export const APP_HOME_PATH = '/mes-animaux';
 const STATIC_ROUTES = new Set([
   '/mes-animaux',
   '/mes-animaux/liste',
+  '/mes-animaux/garde',
+  '/garde',
   '/agenda',
   '/depenses',
   '/agenda/calendrier',
@@ -151,7 +153,7 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
   const page = `/${segments.join('/')}`;
   const [first, second, third] = segments;
 
-  if (first === 'mes-animaux' && segments.length >= 2 && second !== 'liste') {
+  if (first === 'mes-animaux' && segments.length >= 2 && second !== 'liste' && !(second === 'garde' && segments.length === 2)) {
     // Formes de l'app déjà converties : /mes-animaux/detail?id=, /carnet?id=, /releves?id= et /affiche?id=
     if (['detail', 'carnet', 'releves', 'affiche'].includes(second) && segments.length === 2) {
       const id = params.get('id');

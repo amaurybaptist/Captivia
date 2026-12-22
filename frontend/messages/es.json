@@ -1889,7 +1889,10 @@
     "dangerGameTitle": "¿Peligroso o no? El juego de alimentos y plantas",
     "dangerGameDescription": "Clasifica alimentos, plantas y productos de casa para tu perro, gato o conejo. Cada respuesta cita su fuente.",
     "whoAmITitle": "¿Quién soy? El acertijo animal del día",
-    "whoAmIDescription": "Adivina el animal con siete pistas como máximo. Un acertijo al día, igual para todos, y partidas libres."
+    "whoAmIDescription": "Adivina el animal con siete pistas como máximo. Un acertijo al día, igual para todos, y partidas libres.",
+    "gardeTitle": "Cuidado de animales",
+    "gardeDescription": "Los cuidados del día y las indicaciones para quien cuida de los animales.",
+    "careShareTitle": "Dejar a mis animales al cuidado de alguien"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -5169,7 +5172,8 @@
       "snooze": "Aplazar {minutes} min",
       "cancelAppointment": "Cancelar la cita",
       "skip": "Omitir esta vez",
-      "restore": "Volver a pendiente"
+      "restore": "Volver a pendiente",
+      "bySitter": "Hecho por quien cuida · {time}"
     },
     "missed": {
       "title": "¿Olvidados?",
@@ -5575,5 +5579,239 @@
     "close": "Ocultar la pregunta por hoy",
     "right": "Así es.",
     "answer": "La respuesta correcta: {answer}"
+  },
+  "careShare": {
+    "title": "Que los cuiden",
+    "lead": "¿Te vas? Envía un enlace a quien cuida de tus animales: cuidados del día, indicaciones y teléfonos. No necesita cuenta.",
+    "entry": "Que los cuiden",
+    "entryHint": "Un enlace para quien se ocupa de tus animales mientras no estás.",
+    "new": "Preparar un cuidado",
+    "empty": {
+      "title": "Todavía no hay ningún cuidado",
+      "body": "Esa persona ve los cuidados del día y tus indicaciones, marca lo hecho y te deja un mensaje. El resto del historial se queda contigo."
+    },
+    "noAnimal": {
+      "title": "Añade antes un animal",
+      "body": "Un cuidado se prepara para al menos un animal."
+    },
+    "groups": {
+      "active": "En curso",
+      "upcoming": "Próximos",
+      "past": "Pasados"
+    },
+    "pastHint": "Se borran 90 días después de su último día.",
+    "phase": {
+      "active": "En curso",
+      "upcoming": "Próximo",
+      "ended": "Terminado",
+      "revoked": "Detenido"
+    },
+    "period": "Del {start} al {end}",
+    "opened": "Última apertura",
+    "notOpened": "Aún sin abrir",
+    "checks": "Cuidados marcados",
+    "readOnlyShare": "Solo lectura",
+    "notes": "{count, plural, one {# mensaje recibido} other {# mensajes recibidos}}",
+    "allNotes": "Todos los mensajes ({count})",
+    "fewerNotes": "Menos mensajes",
+    "edit": "Modificar o ampliar",
+    "extend": "Ampliar",
+    "renew": "Enlace nuevo",
+    "stop": "Detener",
+    "delete": "Borrar",
+    "done": {
+      "revoked": "Cuidado detenido.",
+      "deleted": "Cuidado borrado."
+    },
+    "confirm": {
+      "revoke": {
+        "title": "¿Detener «{label}»?",
+        "body": "El enlace deja de funcionar al instante. Los mensajes recibidos se quedan aquí.",
+        "action": "Detener el cuidado"
+      },
+      "delete": {
+        "title": "¿Borrar «{label}»?",
+        "body": "Los mensajes recibidos desaparecen. Los cuidados marcados siguen hechos en el historial.",
+        "action": "Borrar"
+      },
+      "renew": {
+        "title": "¿Enlace nuevo para «{label}»?",
+        "body": "El enlace anterior deja de funcionar al instante. Envía el nuevo a quien cuida.",
+        "action": "Crear un enlace nuevo"
+      }
+    },
+    "form": {
+      "title": "Preparar un cuidado",
+      "editTitle": "Modificar el cuidado",
+      "animals": "Animales a su cargo",
+      "startsOn": "Primer día",
+      "endsOn": "Último día",
+      "instructions": "Indicaciones (opcional)",
+      "instructionsHint": "Comidas, costumbres, dónde está cada cosa.",
+      "contactName": "Tu nombre",
+      "contactNameHint": "Se muestra a quien cuida.",
+      "contactPhone": "Tu teléfono",
+      "contactPhoneHint": "Para llamarte con un toque.",
+      "canCheck": "Puede marcar los cuidados",
+      "canCheckHint": "Lo que marque queda anotado en el historial.",
+      "vetAdd": "Añadir el veterinario",
+      "vetFilled": "Veterinario: {name}",
+      "vetName": "Nombre del veterinario",
+      "vetPhone": "Teléfono del veterinario",
+      "label": "Nombre del cuidado",
+      "labelHint": "Quien cuida también lo ve.",
+      "defaultLabel": "Cuidado de {names}",
+      "defaultLabelShort": "Cuidado de los animales",
+      "preview": "Ver cómo queda",
+      "save": "Guardar"
+    },
+    "preview": {
+      "title": "Lo que verá esa persona",
+      "cares": "Cuidados del {day}",
+      "loading": "Cargando los cuidados…",
+      "unavailable": "Los cuidados de ese día aparecerán en la página.",
+      "none": "No hay cuidados previstos ese día.",
+      "rights": "Marca los cuidados y te deja mensajes. Salud, peso, gastos, documentos y tu cuenta no se muestran.",
+      "rightsReadOnly": "Lee los cuidados y te deja mensajes. Salud, peso, gastos, documentos y tu cuenta no se muestran.",
+      "create": "Crear el enlace",
+      "back": "Modificar"
+    },
+    "link": {
+      "title": "El enlace para enviar",
+      "body": "Envíalo ahora: solo se muestra una vez. Cualquiera que lo tenga puede abrir la página.",
+      "share": "Compartir",
+      "copy": "Copiar enlace",
+      "shareText": "Aquí tienes los cuidados y las indicaciones para mis animales.",
+      "qrLabel": "Código QR del enlace de cuidado",
+      "qrHint": "En persona, también puede escanearlo.",
+      "done": "Listo"
+    },
+    "today": {
+      "one": "En curso: {label}",
+      "many": "{count} cuidados en curso",
+      "note": "Último mensaje: «{note}»",
+      "open": "Ver el cuidado"
+    },
+    "errors": {
+      "load": "Tus cuidados no se cargan.",
+      "save": "El cuidado no se ha guardado. Vuelve a intentarlo.",
+      "label": "Pon un nombre a este cuidado.",
+      "animals": "Elige al menos un animal.",
+      "dates": "Indica el primer y el último día.",
+      "order": "El último día es anterior al primero.",
+      "long": "Un cuidado dura 60 días como máximo.",
+      "past": "Elige días a partir de hoy.",
+      "far": "Un cuidado se prepara con un año de antelación como máximo.",
+      "period": "Revisa las fechas: 60 días como máximo, desde hoy y con un año de antelación como máximo.",
+      "limit": "Ya tienes 20 cuidados abiertos. Detén uno para preparar otro.",
+      "revoked": "Este cuidado se ha detenido. Prepara uno nuevo.",
+      "guest": "Crea una cuenta para enviar un enlace de cuidado: es gratis y se conserva tu historial."
+    }
+  },
+  "careGuest": {
+    "title": "Cuidado de animales",
+    "loading": "Cargando el cuidado…",
+    "footer": "Captivia, el historial de salud de los animales.",
+    "labelLabel": "Nombre del cuidado",
+    "retry": "Reintentar",
+    "heading": "Cuidas de {names}",
+    "headingEmpty": "Ya no hay animales que cuidar",
+    "period": "Hasta el {end}.",
+    "periodFor": "Para {name}, hasta el {end}.",
+    "periodUpcoming": "Del {start} al {end}.",
+    "periodUpcomingFor": "Para {name}, del {start} al {end}.",
+    "timeZone": "Las horas son las de {city}, no las de tu teléfono.",
+    "call": "Llamar a {name}",
+    "callOwner": "Llamar al dueño o dueña",
+    "callVet": "Llamar al veterinario",
+    "vet": "Veterinario",
+    "allergies": "Alergias",
+    "instructions": "Indicaciones",
+    "showAll": "Leer todo",
+    "showLess": "Ver menos",
+    "notStarted": "El cuidado empieza el {day}. Los cuidados se marcan a partir de ese día.",
+    "readOnly": "Puedes leer los cuidados. Marcarlos le corresponde a quien te confía los animales.",
+    "yesterday": "Pendiente de ayer",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "nothingToday": "Hoy no hay cuidados previstos.",
+    "left": "{count, plural, one {# cuidado por hacer} other {# cuidados por hacer}}",
+    "allDone": "Todo lo de hoy está hecho.",
+    "state": {
+      "done": "Hecho",
+      "doneAlready": "Ya anotado como hecho",
+      "skipped": "Esta vez no hace falta",
+      "visit": "Cita con el veterinario",
+      "late": "Por hacer"
+    },
+    "announce": {
+      "done": "{title}: marcado.",
+      "undone": "{title}: desmarcado."
+    },
+    "animals": "{count, plural, one {El animal} other {Los animales}}",
+    "photoAlt": "Foto de {name}",
+    "speciesLink": "Ficha de la especie",
+    "speciesLinkFor": "Ficha de la especie de {name}",
+    "note": {
+      "title": "Dejar un mensaje",
+      "titleFor": "Dejar un mensaje a {name}",
+      "label": "Tu mensaje",
+      "hint": "Una novedad, una pregunta, una duda.",
+      "about": "Sobre",
+      "everyone": "Todos los animales",
+      "send": "Enviar mensaje",
+      "sent": "Mensaje enviado.",
+      "empty": "Escribe unas palabras.",
+      "history": "Mensajes enviados"
+    },
+    "doubt": {
+      "title": "¿Una duda o una urgencia?",
+      "body": "Si ha tragado un alimento o una planta, mira si es peligroso y a quién llamar.",
+      "action": "Peligros y teléfonos de urgencia"
+    },
+    "sharedWith": "Lo que marcas y escribes le llega a {name}.",
+    "sharedWithOwner": "Lo que marcas y escribes le llega a quien te confía los animales.",
+    "stale": {
+      "offline": "Sin conexión: esta es la última versión recibida.",
+      "failed": "No se ha podido actualizar la página.",
+      "since": "Recibida el {time}."
+    },
+    "states": {
+      "missing": {
+        "title": "Falta el final del enlace",
+        "body": "Vuelve a abrir el enlace que te enviaron, completo."
+      },
+      "unknown": {
+        "title": "Este enlace ya no funciona",
+        "body": "Se ha detenido o sustituido, o está incompleto. Pide un enlace nuevo a quien te confía sus animales."
+      },
+      "ended": {
+        "title": "El cuidado ha terminado",
+        "body": "Gracias por cuidar de ellos. Para ampliarlo, quien te los confió puede cambiar la fecha: el mismo enlace volverá a funcionar."
+      },
+      "offline": {
+        "title": "Sin conexión",
+        "body": "La página aparecerá en cuanto vuelva la red."
+      },
+      "busy": {
+        "title": "Demasiadas peticiones seguidas",
+        "body": "Espera un minuto y vuelve a intentarlo."
+      },
+      "error": {
+        "title": "La página no se carga",
+        "body": "Vuelve a intentarlo en un momento."
+      }
+    },
+    "errors": {
+      "check": "La marca no se ha guardado. Vuelve a intentarlo.",
+      "checkOffline": "Sin conexión: la marca no se ha guardado.",
+      "busy": "Demasiadas peticiones seguidas. Espera un minuto.",
+      "changed": "Este cuidado ha cambiado. La lista está al día.",
+      "notStarted": "El cuidado todavía no ha empezado.",
+      "readOnly": "La página ha pasado a solo lectura.",
+      "note": "El mensaje no ha salido. Vuelve a intentarlo.",
+      "noteOffline": "Sin conexión: el mensaje no ha salido.",
+      "notesLimit": "Has enviado muchos mensajes hoy. Llama o vuelve a intentarlo mañana."
+    }
   }
 }

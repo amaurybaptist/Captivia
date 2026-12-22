@@ -33,6 +33,7 @@
                 <data android:host="captivia.net" />
                 <data android:path="/mes-animaux" />
                 <data android:pathPrefix="/mes-animaux/" />
+                <data android:path="/garde" />
                 <data android:pathPrefix="/animal-public/" />
                 <data android:pathPrefix="/species/" />
                 <data android:path="/especes" />
@@ -57,6 +58,7 @@
                 <!-- Avec préfixe de langue (/en/…) -->
                 <data android:pathPattern="/../mes-animaux" />
                 <data android:pathPattern="/../mes-animaux/.*" />
+                <data android:pathPattern="/../garde" />
                 <data android:pathPattern="/../animal-public/.*" />
                 <data android:pathPattern="/../species/.*" />
                 <data android:pathPattern="/../especes" />

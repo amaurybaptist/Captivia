@@ -416,7 +416,7 @@ réglages.
   le compte qui le reprend reste plafonné à 10 installations (les moins récemment vues partent).
 
 **Notification touchée** : `pushNotificationActionPerformed` → `data.communityPostId` → publication
-de la communauté (`communityPostPath`), sinon le soin dans l'agenda (`pushNotificationRoute`). Au premier
+de la communauté (`communityPostPath`), `data.careShareId` → `/mes-animaux/garde`, sinon le soin dans l'agenda (`pushNotificationRoute`). Au premier
 plan, la notification est affichée aussi
 (`presentationOptions` de `capacitor.config.ts`).
 
@@ -517,7 +517,7 @@ Route handlers `src/app/.well-known/apple-app-site-association/route.ts` et
 - Sinon : **200** `application/json`, `Cache-Control: public, max-age=3600`, sans redirection (exigé
   par Apple). `src/proxy.ts` laisse passer `/.well-known/*` sans préfixe de locale.
 - Chemins confiés à l'app (`APP_LINK_PATHS` de `src/lib/app-links.ts`, chacun avec et sans préfixe de
-  langue) : `/mes-animaux`, `/mes-animaux/*`, `/animal-public/*`, `/species/*`, `/especes`, `/agenda`,
+  langue) : `/mes-animaux`, `/mes-animaux/*`, `/garde`, `/animal-public/*`, `/species/*`, `/especes`, `/agenda`,
   `/agenda/*`, `/depenses`, `/habitat`, `/guide`, `/dangers`, `/guides`, `/jeu`, `/jeu/habitat`, `/jeu/dangers`, `/jeu/qui-suis-je`, `/parametres/notifications`, `/communaute`,
   `/communaute/*`, `/community/decisions/*`, `/reset-password`, `/verifier-email`, `/confirmer-adresse`.
   L'accueil du site, les pages légales, la connexion et l'abonnement réglé sur le site restent dans le navigateur.
@@ -588,6 +588,7 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | `/mes-animaux/<id>/releves` | `/<locale>/mes-animaux/releves/?id=<id>` |
 | `/mes-animaux/<id>/affiche` | `/<locale>/mes-animaux/affiche/?id=<id>` |
 | `/species/<id>` | `/<locale>/species/?id=<id>` |
+| `/garde#<jeton>` (lien de garde) | `/<locale>/garde/`, fragment conservé |
 | `/animal-public/<slug>` (QR) | `/<locale>/animal-public/?slug=<slug>` |
 | `/reset-password?token=…`, `/verifier-email?token=…`, `/confirmer-adresse?token=…` | même page, seul `token` conservé |
 | `/especes?q=…&groupe=…`, `/agenda`, `/depenses?animal=…`, `/parametres/…`, `/login`… | même page |

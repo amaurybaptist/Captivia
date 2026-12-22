@@ -313,4 +313,9 @@ describe('pushNotificationRoute', () => {
     expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: '../x' })).toBe('/communaute/publication?id=..%2Fx');
     expect(pushNotificationRoute({ kind: 'autre', communityPostId: 'p1' })).toBeNull();
   });
+
+  it('nouvelles de la garde : la page des gardes, quelle que soit la valeur reçue', () => {
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, careShareId: '../x' })).toBe('/mes-animaux/garde');
+    expect(pushNotificationRoute({ kind: 'autre', careShareId: 's1' })).toBeNull();
+  });
 });

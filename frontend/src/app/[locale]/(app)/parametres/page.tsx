@@ -67,6 +67,7 @@ export default function ParametresPage() {
       description: premium ? t('settings.subscriptionDescriptionPremium') : t('settings.subscriptionDescription'),
       status: premium ? <PremiumBadge label={t('guest.premium')} /> : <Badge>{t('settings.planFree')}</Badge>,
     },
+    { href: '/mes-animaux/garde', title: t('careShare.entry'), description: t('careShare.entryHint') },
     { href: '/depenses', title: t('settings.expensesTitle'), description: t('settings.expensesDescription') },
     { href: '/parametres/grade', title: t('settings.gradeTitle'), description: t('settings.gradeDescription') },
     // Écrans hérités, à réunir avec « Notifications » : seuls accès en attendant.
