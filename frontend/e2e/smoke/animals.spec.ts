@@ -84,7 +84,8 @@ test.describe('Mes animaux', () => {
     // Carte de l'animal : lien étiré vers la fiche, dernière pesée en grammes.
     const card = page.locator('article').filter({ has: page.getByRole('link', { name: 'Kaa' }) });
     await expect(card).toContainText('Boa constrictor');
-    await expect(card).toContainText(/2\s340\sg/);
+    // Au-delà d'un kilogramme, le poids se lit en kg.
+    await expect(card).toContainText(/2,34\skg/);
     await expect(card.getByRole('link', { name: 'Kaa' })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
 
     // Conseil tiré de la fiche espèce, et offre : 2e animal verrouillé vers Premium.
@@ -176,7 +177,9 @@ test.describe('Mes animaux', () => {
   test('détail d’un animal inexistant : message « introuvable »', async ({ page }) => {
     await page.goto('/mes-animaux/inconnu');
 
-    await expect(page.getByText("Erreur lors du chargement des données de l'animal")).toBeVisible();
+    // Une fiche absente n'est pas une panne : rien à réessayer, on revient à la liste.
+    await expect(page.getByText('Animal introuvable')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Réessayer' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Retour à mes animaux' })).toBeVisible();
   });
 });
