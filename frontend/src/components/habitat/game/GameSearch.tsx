@@ -1,6 +1,6 @@
 'use client';
 
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, SyntheticEvent } from 'react';
 import { Lightbulb } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button, cx } from '@/components/ui';
@@ -19,8 +19,8 @@ interface GameSearchProps {
   described: boolean;
   onDescribe: (described: boolean) => void;
   onToggle: (topic: Topic) => void;
-  onHint: () => void;
-  onCheck: () => void;
+  onHint: (event: SyntheticEvent) => void;
+  onCheck: (event: SyntheticEvent) => void;
 }
 
 /** Entrée sur une case la coche, au lieu de valider la réponse encore incomplète. */
@@ -46,7 +46,7 @@ export function GameSearch({ scenario, picks, hints, pictured, described, onDesc
       className="grid gap-5"
       onSubmit={(event) => {
         event.preventDefault();
-        onCheck();
+        onCheck(event);
       }}
     >
       <fieldset className="m-0 min-w-0 border-0 p-0" aria-describedby="habitat-game-hint">

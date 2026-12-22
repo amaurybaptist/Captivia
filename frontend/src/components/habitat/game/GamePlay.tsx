@@ -80,22 +80,23 @@ export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave 
   useEffect(() => {
     if (phase !== initial.phase || answers.length !== initial.answers.length) changedAt.current = performance.now();
   }, [answers.length, initial, phase]);
-  const tooSoon = () => performance.now() - changedAt.current < SETTLE_MS;
+  // L'heure du geste, pas celle de son traitement : une scène qui se construit peut le retarder.
+  const tooSoon = (event: { timeStamp: number }) => event.timeStamp - changedAt.current < SETTLE_MS;
   /** Si la scène a défilé hors de vue, elle revient : c'est elle qui change. */
   const showStage = () => {
     const box = stage.current?.querySelector('figure')?.getBoundingClientRect();
     if (box && box.bottom < box.height * 0.6) stage.current?.querySelector('figure')?.scrollIntoView?.({ block: 'start' });
   };
   /** Garde l'image d'avant le temps du fondu, puis change la scène. */
-  const compare = async () => {
-    if (tooSoon()) return;
+  const compare = async (event: { timeStamp: number }) => {
+    if (tooSoon(event)) return;
     showStage();
     await hold.current?.();
     setStep(null);
     act({ type: 'compare' });
   };
-  const repair = () => {
-    if (tooSoon()) return;
+  const repair = (event: { timeStamp: number }) => {
+    if (tooSoon(event)) return;
     showStage();
     setStep(motionAllowed && supported && !plan ? 0 : null);
     act({ type: 'repair' });
@@ -146,8 +147,8 @@ export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave 
     row?.scrollIntoView?.({ block: 'start' });
   };
   const nextButton = (variant: 'primary' | 'secondary') => (
-    <Button size="lg" variant={variant} wrap className="flex-1 lg:flex-none" onClick={() => {
-        if (tooSoon()) return;
+    <Button size="lg" variant={variant} wrap className="flex-1 lg:flex-none" onClick={(event) => {
+        if (tooSoon(event)) return;
         setStep(null);
         act({ type: 'next', total: scenarios.length });
       }}>
@@ -209,8 +210,8 @@ export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave 
               described={described}
               onDescribe={setDescribed}
               onToggle={(topic) => act({ type: 'toggle', topic })}
-              onHint={() => tooSoon() || act({ type: 'hint', scenario })}
-              onCheck={() => tooSoon() || act({ type: 'check' })}
+              onHint={(event) => tooSoon(event) || act({ type: 'hint', scenario })}
+              onCheck={(event) => tooSoon(event) || act({ type: 'check' })}
             />
           ) : (
             <>
@@ -230,7 +231,7 @@ export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave 
                   </>
                 ) : (
                   <>
-                    <Button size="lg" variant="secondary" wrap className="flex-1 lg:flex-none" onClick={() => void compare()}>
+                    <Button size="lg" variant="secondary" wrap className="flex-1 lg:flex-none" onClick={(event) => void compare(event)}>
                       {t('compare')}
                     </Button>
                     {nextButton('primary')}

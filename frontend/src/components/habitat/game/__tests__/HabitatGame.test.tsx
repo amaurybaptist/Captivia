@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, createEvent, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import de from '../../../../../messages/de.json';
 import en from '../../../../../messages/en.json';
@@ -64,7 +64,10 @@ let clock = 0;
 const press = async (name: string | RegExp, hurried = false) => {
   if (!hurried) clock += 1000;
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name }));
+    const button = screen.getByRole('button', { name });
+    const click = createEvent.click(button);
+    Object.defineProperty(click, 'timeStamp', { value: clock });
+    fireEvent(button, click);
   });
 };
 const today = dayOf(new Date());
