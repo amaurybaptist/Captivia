@@ -8,9 +8,10 @@ import { api, type SubscriptionStatusView } from '@/lib/api';
 import { isGuestUser } from '@/lib/guest';
 import { useIsNative } from '@/lib/platform';
 import { isPendingStoreLink, storeLinks } from '@/lib/store-links';
+import { loginHref } from '@/lib/return-path';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { NativePaywall } from '@/components/purchases/NativePaywall';
-import { Alert, Badge, Card, ExternalLink, PremiumBadge, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
+import { Alert, Badge, Button, Card, ExternalLink, PremiumBadge, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import { SettingsHeader } from '../_components/SettingsHeader';
 
 /** Lignes du comparatif : ce que chaque formule comprend (API : limite d'animaux, page publique, reproduction). */
@@ -105,27 +106,21 @@ function PlanCard({ name, audience, price, priceNote, points, current, currentLa
   );
 }
 
-/** Fiches de l'app sur les stores (web) ; marqueur `[À COMPLÉTER]` tant que l'app n'est pas publiée. */
+/** Fiches de l'app sur les stores (web). Tant qu'aucune n'est publiée, on le dit. */
 function StoreLinks({ label }: { label: string }) {
+  const t = useTranslations('plans');
+  const published = storeLinks().filter((link) => !isPendingStoreLink(link));
+  if (published.length === 0) return <p className="m-0 text-ui text-ink-2">{t('storesPending')}</p>;
   return (
-    <ul aria-label={label} className="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-ui">
-      {storeLinks().map((link) => (
+    <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-ui">
+      {published.map((link) => (
         <li key={link.key}>
-          {isPendingStoreLink(link) ? (
-            <span className="text-ink">
-              {link.name}{' '}
-              <mark className="rounded-control bg-warn-soft px-1 font-medium text-ink shadow-[inset_0_-1px_0_var(--warn)]">
-                {link.href}
-              </mark>
-            </span>
-          ) : (
-            <ExternalLink
-              href={link.href}
-              className="font-medium text-accent-text underline decoration-1 underline-offset-[0.18em] hover:text-ink"
-            >
-              {link.name}
-            </ExternalLink>
-          )}
+          <ExternalLink
+            href={link.href}
+            className="inline-flex min-h-11 items-center font-medium text-accent-text underline decoration-1 underline-offset-[0.18em] hover:text-ink"
+          >
+            {link.name}
+          </ExternalLink>
         </li>
       ))}
     </ul>
@@ -146,24 +141,29 @@ export default function AbonnementPage() {
   const { user, token, isLoading: authLoading } = useAuth();
   const native = useIsNative();
   const [status, setStatus] = useState<SubscriptionStatusView | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/login');
+    if (!authLoading && !user) router.push(loginHref());
   }, [user, authLoading, router]);
 
   const loadStatus = useCallback(() => {
     if (!token) return;
     api
       .getSubscription(token)
-      .then(setStatus)
-      .catch(() => setStatus({ premium: false, isPremium: false }));
+      .then((next) => {
+        setStatus(next);
+        setLoadFailed(false);
+      })
+      // Une panne n'est pas une fin d'abonnement : on s'en tient au profil, et on le dit.
+      .catch(() => setLoadFailed(true));
   }, [token]);
 
   useEffect(() => {
     loadStatus();
   }, [loadStatus]);
 
-  if (authLoading || (token && status === null)) {
+  if (authLoading || !user || (token && status === null && !loadFailed)) {
     return (
       <div className="cv-container py-6 sm:py-8">
         <SkeletonGroup label={t('common.loading')} className="grid gap-6">
@@ -178,7 +178,7 @@ export default function AbonnementPage() {
   }
 
   const guest = isGuestUser(user);
-  const premium = Boolean(status?.premium ?? status?.isPremium);
+  const premium = Boolean(status?.premium ?? status?.isPremium ?? user.isPremium);
   const periodEnd = status?.currentPeriodEnd
     ? new Date(status.currentPeriodEnd).toLocaleDateString(locale, { dateStyle: 'long' })
     : null;
@@ -221,6 +221,18 @@ export default function AbonnementPage() {
         marginNote={premium ? t('guest.premium') : t('settings.planFreeShort')}
         marginLabel={t('plans.currentPlanLabel')}
       />
+
+      {loadFailed ? (
+        <Alert
+          severity="warning"
+          title={t('plans.statusUnavailable')}
+          action={
+            <Button variant="secondary" size="sm" onClick={loadStatus}>
+              {t('plans.retry')}
+            </Button>
+          }
+        />
+      ) : null}
 
       {/* Abonnement store connu : état, échéance, gestion. */}
       {status?.source ? (

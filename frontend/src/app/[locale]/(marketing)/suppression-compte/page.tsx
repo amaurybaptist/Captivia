@@ -80,11 +80,19 @@ export default function SuppressionComptePage() {
               </ul>
             </Section>
 
-            <Section id="delete-backups" index={4} title={t('backupTitle')}>
+            <Section id="delete-subscription" index={4} title={t('subscriptionInfoTitle')}>
+              <p className="m-0 max-w-prose">{t('subscriptionInfoBody')}</p>
+            </Section>
+
+            <Section id="delete-guest" index={5} title={t('guestInfoTitle')}>
+              <p className="m-0 max-w-prose">{t('guestInfoBody')}</p>
+            </Section>
+
+            <Section id="delete-backups" index={6} title={t('backupTitle')}>
               <p className="m-0 max-w-prose">{t('backupBody')}</p>
             </Section>
 
-            <Section id="delete-export" index={5} title={t('exportInfoTitle')}>
+            <Section id="delete-export" index={7} title={t('exportInfoTitle')}>
               <p className="m-0 max-w-prose">{t('exportInfoBody')}</p>
             </Section>
           </div>
