@@ -76,6 +76,20 @@ describe('jeu photo', () => {
 });
 
 describe('animaux et photos', () => {
+  it('une question classée reste corrigée quand les noms et les photos ne se chargent pas', async () => {
+    const offline = () => {
+      throw new Error('réseau');
+    };
+    jest.resetModules();
+    jest.doMock('../data/fr/taxa.json', offline);
+    jest.doMock('../images/birds.json', offline);
+    const { loadAnimal } = await import('../content');
+    await expect(loadAnimal('Struthio camelus', 'birds', 'fr')).resolves.toMatchObject({ name: 'Struthio camelus', image: null });
+    jest.dontMock('../data/fr/taxa.json');
+    jest.dontMock('../images/birds.json');
+    jest.resetModules();
+  });
+
   const taxa = new Set([...Object.values(banks).flat(), ...photos].map(({ taxon }) => taxon));
 
   it.each(QUIZ_LOCALES)('chaque animal a un nom courant en %s', (locale) => {

@@ -83,6 +83,8 @@ function Quiz({ owner }: { owner: string }) {
     [leave],
   );
 
+  const rankedOpened = useCallback(() => setRanked(null), []);
+
   const account = user && token && !isGuestUser(user) ? token : null;
   const playingFree = opened === 'libre';
   const playingRanked = opened === 'classee' && account !== null;
@@ -116,7 +118,7 @@ function Quiz({ owner }: { owner: string }) {
         </div>
       ) : playingRanked ? (
         <div className="mx-auto w-full max-w-2xl">
-          <RankedRound token={account} locale={locale} initial={ranked} onLeave={leaveRanked} />
+          <RankedRound token={account} locale={locale} initial={ranked} onOpened={rankedOpened} onLeave={leaveRanked} />
         </div>
       ) : (
         <QuizHome

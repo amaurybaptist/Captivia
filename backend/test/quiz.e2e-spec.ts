@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
+import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { rankedQuestion } from '../src/quiz/quiz.bank';
 import {
@@ -74,6 +75,9 @@ describe('Quiz — parties classées et classement', () => {
     return { id: user.id, auth: `Bearer ${accessToken}` };
   }
   type Player = Awaited<ReturnType<typeof player>>;
+  /** Joueur partagé par les tests qui n'ont pas besoin d'un compte neuf : les inscriptions sont limitées par minute. */
+  let shared: Promise<Player> | undefined;
+  const anyPlayer = () => (shared ??= player('commun'));
 
   const start = (who: Player, difficulty = 'easy', locale = 'fr') =>
     request(url)
@@ -123,7 +127,7 @@ describe('Quiz — parties classées et classement', () => {
   }
 
   it('ne livre qu’une question à la fois, et la bonne réponse seulement après le choix', async () => {
-    const who = await player('secret');
+    const who = await anyPlayer();
     const res = await start(who).expect(201);
     const run = bodyOf<RunState>(res);
     expect(run).toMatchObject({
@@ -178,7 +182,7 @@ describe('Quiz — parties classées et classement', () => {
   });
 
   it('refuse une cadence de script, le désordre et le changement d’avis ; un nouvel envoi identique ne compte pas deux fois', async () => {
-    const who = await player('cadence');
+    const who = await anyPlayer();
     const run = bodyOf<RunState>(await start(who).expect(201));
     const first = run.question!;
     const fast = await send(who, run.id, first.id, 0).expect(429);
@@ -236,7 +240,10 @@ describe('Quiz — parties classées et classement', () => {
     const stranger = await player('autre');
     const run = bodyOf<RunState>(await start(owner).expect(201));
     clock += MIN_ANSWER_MS;
-    await send(stranger, run.id, run.question!.id, 0).expect(403);
+    // Même réponse que pour une partie inconnue.
+    await send(stranger, run.id, run.question!.id, 0).expect(404);
+    await send(owner, randomUUID(), run.question!.id, 0).expect(404);
+    expect((await current(owner))!.answers).toEqual([]);
     await request(url)
       .post('/quiz/runs')
       .send({ difficulty: 'easy', locale: 'fr' })
@@ -253,6 +260,69 @@ describe('Quiz — parties classées et classement', () => {
       code: 'GUEST_ACCOUNT',
       action: 'quiz_ranking',
     });
+  });
+
+  it('se joue sur deux appareils : une question ne reçoit qu’une réponse', async () => {
+    const who = await anyPlayer();
+    const run = bodyOf<RunState>(await start(who).expect(201));
+    const first = run.question!;
+    clock += MIN_ANSWER_MS;
+    const statuses = await Promise.all(
+      [0, 1, 2, 3].map((choice) =>
+        send(who, run.id, first.id, choice).then(({ status }) => status),
+      ),
+    );
+    expect(statuses.sort()).toEqual([200, 409, 409, 409]);
+    const resumed = (await current(who))!;
+    expect(resumed.answers).toHaveLength(1);
+    expect(resumed.score).toBe(resumed.answers[0].correct ? 1 : 0);
+  });
+
+  it('un compte supprimé en cours de partie ne laisse ni partie ni erreur interne', async () => {
+    const who = await player('supprime');
+    const run = bodyOf<RunState>(await start(who).expect(201));
+    clock += MIN_ANSWER_MS;
+    const service = app.get(QuizService);
+    await prisma.user.delete({ where: { id: who.id } });
+    expect(await prisma.quizRun.count({ where: { id: run.id } })).toBe(0);
+    // Jeton encore valable, puis suppression survenue juste après sa vérification.
+    await send(who, run.id, run.question!.id, 0).expect(401);
+    await start(who).expect(401);
+    await expect(
+      service.submitAnswer(who.id, run.id, {
+        questionId: run.question!.id,
+        selected: 0,
+        locale: 'fr',
+      }),
+    ).rejects.toMatchObject({ status: 404 });
+    await expect(
+      service.createRun(who.id, 'easy', 'fr'),
+    ).rejects.toMatchObject({ status: 401 });
+  });
+
+  it('sans langue indiquée, répond en français ; une langue inconnue reste refusée', async () => {
+    const who = await anyPlayer();
+    const post = (path: string, body: object) =>
+      request(url).post(path).set('Authorization', who.auth).send(body);
+    const run = bodyOf<RunState>(
+      await post('/quiz/runs', { difficulty: 'easy' }).expect(201),
+    );
+    const { id, prompt } = run.question!;
+    expect(prompt).toBe(rankedQuestion(id)!.text.fr.prompt);
+    clock += MIN_ANSWER_MS;
+    const outcome = bodyOf<Outcome>(
+      await post(`/quiz/runs/${run.id}/answers`, {
+        questionId: id,
+        selected: 0,
+      }).expect(200),
+    );
+    expect(outcome.answer.prompt).toBe(prompt);
+    await request(url)
+      .get('/quiz/runs/current')
+      .set('Authorization', who.auth)
+      .expect(200);
+    for (const locale of ['xx', null, ''])
+      await post('/quiz/runs', { difficulty: 'easy', locale }).expect(400);
   });
 
   it('limite le nombre de parties classées par jour, même lancées ensemble', async () => {

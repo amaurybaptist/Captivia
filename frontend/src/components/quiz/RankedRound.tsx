@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Alert, Button } from '@/components/ui';
 import { ApiError } from '@/lib/api';
@@ -34,6 +34,8 @@ interface RankedRoundProps {
   locale: QuizLocale;
   /** Partie qui vient d'être créée ; sinon la partie en cours est relue sur le serveur. */
   initial: RankedRun | null;
+  /** La partie créée est prise en charge : revenir sur cet écran la relit sur le serveur, où elle a avancé. */
+  onOpened: () => void;
   /** Le niveau joué, pour montrer le bon classement au retour. */
   onLeave: (difficulty?: Difficulty) => void;
 }
@@ -42,7 +44,7 @@ type View =
   | { step: 'loading' }
   | { step: 'none' }
   | { step: 'failed' }
-  | { step: 'question'; question: RankedQuestion; since: number; sending: number | null; error: string | null }
+  | { step: 'question'; question: RankedQuestion; since: number; sending: number | null; error: string | null; moved?: boolean }
   | { step: 'correction'; answered: AnsweredQuestion; next: RankedQuestion | null }
   | { step: 'finished'; answers: AnsweredQuestion[]; me: MyRank | null };
 
@@ -50,20 +52,25 @@ const viewOf = (run: RankedRun | null): View =>
   run?.question ? { step: 'question', question: run.question, since: Date.now(), sending: null, error: null } : { step: 'none' };
 
 /** Partie classée : chaque réponse est corrigée par le serveur, qui garde la partie en cours. */
-export default function RankedRound({ token, locale, initial, onLeave }: RankedRoundProps) {
+export default function RankedRound({ token, locale, initial: created, onOpened, onLeave }: RankedRoundProps) {
   const t = useTranslations('quiz');
+  const [initial] = useState(created);
   const [run, setRun] = useState(initial);
   const [view, setView] = useState<View>(() => (initial ? viewOf(initial) : { step: 'loading' }));
   const [attempt, setAttempt] = useState(0);
+  const moved = useRef(false);
+
+  useEffect(onOpened, [onOpened]);
 
   useEffect(() => {
-    if (initial) return;
+    if (initial && attempt === 0) return;
     let active = true;
     currentRankedRun(locale, token).then(
       (current) => {
         if (!active) return;
         setRun(current);
-        setView(viewOf(current));
+        const view = viewOf(current);
+        setView(view.step === 'question' ? { ...view, moved: moved.current } : view);
       },
       () => active && setView({ step: 'failed' }),
     );
@@ -75,7 +82,7 @@ export default function RankedRound({ token, locale, initial, onLeave }: RankedR
   const theme = view.step === 'question' ? view.question.category : null;
   useEffect(() => {
     // La photo et le nom de l'animal sont prêts quand la correction arrive.
-    if (theme) loadAnimal('', theme, locale).catch(() => undefined);
+    if (theme) void loadAnimal('', theme, locale);
   }, [locale, theme]);
 
   const answer = useCallback(
@@ -89,8 +96,12 @@ export default function RankedRound({ token, locale, initial, onLeave }: RankedR
         setRun({ ...run, score: outcome.score, completed: outcome.completed, question: outcome.question, answers: [...run.answers, outcome.answer] });
         setView({ step: 'correction', answered, next: outcome.question });
       } catch (error) {
-        const expired = error instanceof ApiError && error.code === 'QUIZ_RUN_EXPIRED';
-        setView(expired ? { step: 'none' } : { ...view, sending: null, error: t('answerFailed') });
+        // Refusée par le serveur, et non perdue en route : la partie a avancé ailleurs, ou elle est close.
+        if (error instanceof ApiError && (error.status === 409 || error.status === 404)) {
+          moved.current = true;
+          setView({ step: 'loading' });
+          setAttempt((n) => n + 1);
+        } else setView({ ...view, sending: null, moved: false, error: t('answerFailed') });
       }
     },
     [locale, run, t, token, view],
@@ -142,6 +153,11 @@ export default function RankedRound({ token, locale, initial, onLeave }: RankedR
   const correction = view.step === 'correction';
   return (
     <div className="grid gap-4">
+      {view.step === 'question' && view.moved ? (
+        <p role="status" className="m-0 text-ui text-ink-2">
+          {t('rankedMoved')}
+        </p>
+      ) : null}
       <QuestionBoard
         game="questions"
         difficulty={run.difficulty}

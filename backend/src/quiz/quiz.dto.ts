@@ -6,6 +6,7 @@ import {
   Max,
   MaxLength,
   Min,
+  ValidateIf,
 } from 'class-validator';
 import {
   QUIZ_CATEGORIES,
@@ -16,8 +17,10 @@ import {
 } from './quiz.bank';
 
 export class QuizLocaleQueryDto {
+  /** Absente des versions antérieures de l'app : le français, langue d'origine des questions. */
+  @ValidateIf((_, value) => value !== undefined)
   @IsIn(QUIZ_LOCALES)
-  locale!: QuizLocale;
+  locale: QuizLocale = 'fr';
 }
 
 export class CreateQuizRunDto extends QuizLocaleQueryDto {

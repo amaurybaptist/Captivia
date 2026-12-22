@@ -52,7 +52,8 @@ export default function QuestionBoard(props: QuestionBoardProps) {
   const handleKey = useCallback(
     (event: KeyboardEvent<HTMLElement>) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-      const choice = ['1', '2', '3', '4'].indexOf(event.key);
+      // La touche physique compte aussi : sur un clavier français, « 1 » demande la majuscule.
+      const choice = ['1', '2', '3', '4'].findIndex((digit) => event.key === digit || event.code === `Digit${digit}`);
       if (selected === null && choice >= 0) {
         event.preventDefault();
         onAnswer(choice);

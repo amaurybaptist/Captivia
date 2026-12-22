@@ -1,10 +1,10 @@
 import {
   ConflictException,
-  ForbiddenException,
   HttpException,
   HttpStatus,
   Injectable,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { createHmac, randomInt } from 'node:crypto';
@@ -92,9 +92,11 @@ export class QuizService {
     const createdAt = new Date(this.now());
     const run = await this.prisma.$transaction(async (tx) => {
       // Une création à la fois par compte : la limite quotidienne ne se contourne pas en rafale.
-      await tx.$queryRaw(
+      const account = await tx.$queryRaw<unknown[]>(
         Prisma.sql`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`,
       );
+      // Compte supprimé depuis un autre appareil entre la vérification du jeton et ici.
+      if (!account.length) throw new UnauthorizedException();
       const today = await tx.quizRun.count({
         where: {
           userId,
@@ -163,14 +165,13 @@ export class QuizService {
     return this.prisma.$transaction(async (tx) => {
       // Une réponse à la fois par partie : deux envois simultanés ne comptent qu'une fois.
       await tx.$queryRaw(
-        Prisma.sql`SELECT "id" FROM "QuizRun" WHERE "id" = ${runId} FOR UPDATE`,
+        Prisma.sql`SELECT "id" FROM "QuizRun" WHERE "id" = ${runId} AND "userId" = ${userId} FOR UPDATE`,
       );
-      const run = await tx.quizRun.findUnique({
-        where: { id: runId },
+      const run = await tx.quizRun.findFirst({
+        where: { id: runId, userId },
         include: { answers: { orderBy: { position: 'asc' } } },
       });
       if (!run) throw new NotFoundException('Quiz run not found.');
-      if (run.userId !== userId) throw new ForbiddenException();
       const question = rankedQuestion(questionId);
       if (!question || !run.questionIds.includes(questionId))
         throw new ConflictException('Question outside of this run.');

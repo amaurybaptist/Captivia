@@ -94,6 +94,7 @@ export async function loadPhotoQuestions(locale: QuizLocale, prompt: string): Pr
 
 /** Animal d'une question classée : le serveur n'envoie que le nom scientifique et le thème. */
 export async function loadAnimal(taxon: string, theme: Theme, locale: QuizLocale): Promise<QuizAnimal> {
-  const [names, images] = await Promise.all([taxonNames(locale), imagesOf(theme)]);
+  // Hors ligne, la correction reste lisible : sans photo, sous le nom scientifique.
+  const [names, images] = await Promise.all([taxonNames(locale).catch(() => ({})), imagesOf(theme).catch(() => ({}))]);
   return animal(taxon, locale, names, images);
 }

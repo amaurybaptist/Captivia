@@ -22,8 +22,8 @@ import sharp from 'sharp';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifestFile = path.join(root, 'src/lib/quiz/image-assets.json');
 const MAX_SIDE = 800;
-/** Première qualité dont le résultat tient dans le budget (une texture fine pèse lourd). */
-const QUALITIES = [72, 62, 52, 42];
+/** Première taille et première qualité dont le résultat tient dans le budget (une texture fine pèse lourd). */
+const STEPS = [[MAX_SIDE, 72], [MAX_SIDE, 62], [MAX_SIDE, 52], [MAX_SIDE, 42], [640, 42]];
 const BUDGET = 110 * 1024;
 
 const { values: options, positionals } = parseArgs({
@@ -102,10 +102,13 @@ if (!/^(?:CC0 1\.0|CC BY(?:-SA)? [0-9.]+|Public domain)$/i.test(found.licenseNam
 if (!found.creator) throw new Error('Auteur absent : la photo ne peut pas être créditée.');
 
 const source = Buffer.from(await (await get(download)).arrayBuffer());
-const resized = sharp(source).rotate().resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' });
 let result;
-for (const quality of QUALITIES) {
-  result = await resized.clone().webp({ quality, effort: 6 }).toBuffer({ resolveWithObject: true });
+for (const [side, quality] of STEPS) {
+  result = await sharp(source)
+    .rotate()
+    .resize({ width: side, height: side, fit: 'inside', withoutEnlargement: true })
+    .flatten({ background: '#ffffff' })
+    .webp({ quality, effort: 6 }).toBuffer({ resolveWithObject: true });
   if (result.data.length <= BUDGET) break;
 }
 const digest = sha256(result.data);

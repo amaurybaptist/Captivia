@@ -162,6 +162,9 @@ describe('partie libre', () => {
     const verdict = screen.getByRole('heading', { level: 3 });
     fireEvent.keyDown(verdict, { key: 'Enter' });
     expect(await screen.findByText('Question 2 sur 10')).toBeInTheDocument();
+    // Clavier français : la touche du « 1 » écrit « & » sans la majuscule.
+    fireEvent.keyDown(screen.getByRole('heading', { level: 2 }), { key: '&', code: 'Digit1' });
+    expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument();
   });
 
   it('au chronomètre : attend le signal, se met en pause quand la page est masquée, puis s’arrête à zéro', async () => {
@@ -250,6 +253,45 @@ describe('partie classée', () => {
     fireEvent.click(await button('Voir le résultat'));
     expect(await screen.findByRole('heading', { name: '1 bonne réponse sur 20' })).toBeInTheDocument();
     expect(screen.getByText('Vous êtes au rang 3 du classement, avec un meilleur score de 12 sur 20.')).toBeInTheDocument();
+  });
+
+  it('revient à la question en cours quand la partie a avancé sur un autre appareil', async () => {
+    signIn();
+    api.startRankedRun.mockResolvedValue(run);
+    api.submitRankedAnswer.mockRejectedValueOnce(new ApiError(409, 'This answer is already recorded.'));
+    api.currentRankedRun.mockResolvedValue({ ...run, score: 1, answers: [corrected(1, 1), corrected(2, 0)], question: question(3) });
+    open();
+    fireEvent.click(await button('Commencer une partie classée'));
+    fireEvent.click(await choice('A'));
+    expect(await screen.findByRole('heading', { name: 'Classée 3' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('La partie a avancé sur un autre écran');
+    expect(screen.getByText('Question 3 sur 20')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('dit que la partie est close quand elle a été terminée ou remplacée ailleurs', async () => {
+    signIn();
+    api.startRankedRun.mockResolvedValue(run);
+    api.submitRankedAnswer.mockRejectedValueOnce(new ApiError(409, 'x', 'QUIZ_RUN_EXPIRED'));
+    open();
+    fireEvent.click(await button('Commencer une partie classée'));
+    fireEvent.click(await choice('A'));
+    expect(await screen.findByText(/est terminée ou n’est plus ouverte/)).toBeInTheDocument();
+  });
+
+  it('relit la partie sur le serveur quand on y revient par l’historique, au lieu de la reprendre au début', async () => {
+    signIn();
+    api.startRankedRun.mockResolvedValue(run);
+    api.submitRankedAnswer.mockResolvedValue({ score: 1, completed: false, answer: corrected(1, 1), question: question(2) });
+    open();
+    fireEvent.click(await button('Commencer une partie classée'));
+    fireEvent.click(await choice('B'));
+    fireEvent.click(await button('Question suivante'));
+    api.currentRankedRun.mockResolvedValue({ ...run, score: 1, answers: [corrected(1, 1)], question: question(2) });
+    act(() => navigate('/jeu'));
+    act(() => navigate('/jeu?partie=classee'));
+    expect(await screen.findByRole('heading', { name: 'Classée 2' })).toBeInTheDocument();
+    expect(screen.getByText('Question 2 sur 20')).toBeInTheDocument();
   });
 
   it.each([
