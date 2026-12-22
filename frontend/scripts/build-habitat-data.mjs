@@ -78,9 +78,9 @@ function species(entry, adult) {
 /** Le nombre est écrit dans la citation : « 7 », « 7.0 », mais pas « 17 » ni « 7.5 ». */
 const states = (quote, value) => new RegExp(`(?<![\\d.])${String(value).replace('.', '\\.')}(?:\\.?0+)?(?!\\d|\\.\\d)`).test(quote);
 
-/** Ajoute en °C les valeurs qu'une citation ne donne qu'en °F (« 70–75°F » → « 21–24 »). */
+/** Ajoute en °C les valeurs d'une citation qui n'est écrite qu'en °F (« 70–75°F » → « 21–24 »). */
 const celsius = (quote) =>
-  `${quote} ${[...quote.matchAll(/(\d+)(?:\s?[-–]\s?(\d+))?\s?°\s?F/g)].flatMap(([, ...f]) => f.filter(Boolean).map((v) => Math.round(((v - 32) * 5) / 9))).join(' ')}`;
+  /°\s?C/.test(quote) ? quote : `${quote} ${[...quote.matchAll(/(\d+)(?:\s?[-–]\s?(\d+))?\s?°\s?F/g)].flatMap(([, ...f]) => f.filter(Boolean).map((v) => Math.round(((v - 32) * 5) / 9))).join(' ')}`;
 
 /**
  * Plage et pages qui la publient : une seule quand une même page écrit les deux bornes, sinon une par
@@ -92,7 +92,7 @@ function range(section, min, max, { unit, prefer = /./ } = {}) {
   // Une valeur unique est un plafond (« 29 °C maximum »), pas une plage d'un seul degré.
   if (low === high) low = null;
   const quotes = list(section.evidence)
-    .map((e) => ({ url: e.url, text: celsius(e.quote) }))
+    .map((e) => ({ url: e.url, text: celsius(/°F$/.test(e.converted ?? '') ? `${e.quote} ${e.converted}` : e.quote) }))
     .filter(({ text }) => unit.test(text));
   const best = (test) => (quotes.find(({ text }) => prefer.test(text) && test(text)) ?? quotes.find(({ text }) => test(text)))?.url;
   const bounds = [low, high].filter((v) => v !== null);
@@ -113,13 +113,46 @@ function ceiling(section, label) {
   return null;
 }
 
+/**
+ * Bornes élargies : deux publications citées ne donnent pas la même plage. Un relevé que l'une d'elles
+ * admet n'est pas signalé hors plage (28 °C au point chaud du gecko léopard : la RSPCA l'écrit).
+ */
+const ALSO_PUBLISHED = {
+  muskturtle: { temperature: [22, 26] },
+  leopard: { basking: [28, 36] },
+  bearded: { basking: [38, 45] },
+  corn: { basking: [28, 32], cool: [20, 27] },
+  python: { cool: [22, 27] },
+  hognose: { basking: [28, 35] },
+};
+/** Limites que la source dit supportées, autour de la plage qu'elle recommande. */
+const TOLERATED = { goldfish: { temperature: [4, 25] }, shrimp: { temperature: [17, 27] }, stickinsect: { warm: [18, 26] } };
+
+/** Humidité publiée en deux temps : « 40-50% during the day, and 80-100% at night ». */
+function humidityByDay(air) {
+  for (const { quote, url: source } of list(air.evidence)) {
+    const found = /(\d+)-(\d+)% during the day, and (\d+)-(\d+)% at night/.exec(quote);
+    if (!found) continue;
+    const [dayMin, dayMax, nightMin, nightMax] = found.slice(1).map(Number);
+    return { humidity: { min: dayMin, max: dayMax, sources: [source] }, humidityNight: { min: nightMin, max: nightMax, sources: [source] } };
+  }
+  return null;
+}
+
 /** Plages d'une espèce, par mesure d'un relevé. */
 function readingNeeds({ id, water, air }) {
+  const wider = (key, min, max) => ALSO_PUBLISHED[id]?.[key] ?? [min, max];
+  const tolerated = (section, key) => {
+    const bounds = TOLERATED[id]?.[key];
+    return bounds ? { tolerated: range(section, ...bounds, { unit: TEMPERATURE }) } : {};
+  };
+  // « Nighttime temperature: 13-18°C » est une plage ; « may drop to 18°C » n'est qu'un plancher.
+  const nightMax = list(air?.evidence).some(({ quote }) => /Nighttime temperature: /.test(quote)) ? air.nightMax : null;
   try {
     return {
       ...(water && {
         water: {
-          temperature: range(water, water.tempMin, water.tempMax, { unit: TEMPERATURE }),
+          temperature: { ...range(water, ...wider('temperature', water.tempMin, water.tempMax), { unit: TEMPERATURE }), ...tolerated(water, 'temperature') },
           ph: range(water, water.phMin, water.phMax, { unit: /pH|range/ }),
           gh: range(water, water.hardnessMinDgh, water.hardnessMaxDgh, { unit: /hardness|dGH|dH/i }),
           salinity: range(water, water.salinityMin, water.salinityMax, { unit: /salinity/i }),
@@ -130,12 +163,12 @@ function readingNeeds({ id, water, air }) {
       }),
       ...(air && {
         air: {
-          basking: range(air, air.baskingMin, air.baskingMax, { unit: TEMPERATURE, prefer: air.baskingMin === air.baskingMax ? /maximum/i : /bask|warm hide/i }),
-          cool: range(air, air.coolMin, air.coolMax, { unit: TEMPERATURE, prefer: /cool|general/i }),
-          warm: range(air, air.warmMin, air.warmMax, { unit: TEMPERATURE }),
-          // Seul le plancher de nuit sert : la plage de jour reste bonne la nuit, elle descend plus bas.
-          night: range(air, air.nightMin, null, { unit: TEMPERATURE, prefer: /night/i }),
+          basking: range(air, ...wider('basking', air.baskingMin, air.baskingMax), { unit: TEMPERATURE, prefer: air.baskingMin === air.baskingMax ? /maximum/i : /bask|warm hide/i }),
+          cool: range(air, ...wider('cool', air.coolMin, air.coolMax), { unit: TEMPERATURE, prefer: /cool|general/i }),
+          warm: air.warmMin == null ? null : { ...range(air, air.warmMin, air.warmMax, { unit: TEMPERATURE }), ...tolerated(air, 'warm') },
+          night: range(air, air.nightMin, nightMax, { unit: TEMPERATURE, prefer: /night/i }),
           humidity: range(air, air.humidityMin, air.humidityMax, { unit: /humid|misting|mist|percent|%/i }),
+          ...humidityByDay(air),
         },
       }),
     };
@@ -155,7 +188,7 @@ function readings(data) {
   const weekly = data.rules.find((r) => r.code === 'water_change_percent_week');
   return {
     species: Object.fromEntries(
-      data.species.filter(({ id }) => GROUPS[id] !== 'mammal').map((entry) => [entry.id, { layout: entry.layout, ...readingNeeds(entry) }]),
+      data.species.filter(({ id }) => GROUPS[id] !== 'mammal').map((entry) => [entry.id, { group: GROUPS[entry.id], layout: entry.layout, ...readingNeeds(entry) }]),
     ),
     rules: {
       ammonia: rule('ammonia_max'),

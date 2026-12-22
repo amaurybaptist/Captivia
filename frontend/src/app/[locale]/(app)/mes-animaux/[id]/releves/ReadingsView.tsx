@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from '@/i18n/navigation';
@@ -13,12 +13,17 @@ import { Alert, AnimalSilhouette, Card, EmptyState, Field, Modal, SectionHeader,
 import { ApiError, api, type Animal } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { MAX_READINGS, createReading, deleteReading, loadReadings, readingInputOf, updateReading, type Reading, type ReadingField, type ReadingInput } from '@/lib/habitat/readings/api';
-import { HABITAT_KINDS, assess, fieldsFor, habitatProfile, holdsWater, rangeFor, type HabitatKind } from '@/lib/habitat/readings/metrics';
+import { HABITAT_KINDS, assess, fieldsFor, habitatProfile, holdsWater, isOutside, rangeFor, type HabitatKind } from '@/lib/habitat/readings/metrics';
 import { identityOf, type IdentifiableSpecies } from '@/lib/habitat/readings/identity';
 import { kindOf, storeKind, storedKind } from '@/lib/habitat/readings/kind';
 import { PERIODS, inPeriod, latestOf, periodStart, seriesOf, sortReadings, type Period } from '@/lib/habitat/readings/series';
+import { newId } from '@/lib/new-id';
 import { animalDetailPath } from '@/lib/platform';
+import { daysFrom } from '@/lib/today';
 import ReadingHistory from './ReadingHistory';
+
+/** Au-delà, une mesure hors plage ne dit plus rien d'aujourd'hui : elle reste dans sa courbe, sans alerte. */
+const ALERT_DAYS = 30;
 
 type AnimalRecord = Animal & { archivedAt?: string | null };
 type Status = 'loading' | 'ready' | 'notFound' | 'error';
@@ -43,6 +48,8 @@ export default function ReadingsView({ id }: { id: string }) {
   const [period, setPeriod] = useState<Period>('month');
   /** Change après chaque enregistrement : le formulaire repart vide. */
   const [formKey, setFormKey] = useState(0);
+  /** Le même relevé renvoyé après une réponse perdue garde son identifiant : pas de doublon. */
+  const draftId = useRef<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [message, setMessage] = useState('');
@@ -69,7 +76,7 @@ export default function ReadingsView({ id }: { id: string }) {
             setKindChoice(storedKind(id));
             setStatus('ready');
           }
-          setReadings((all) => (first ? items : [...all, ...items]));
+          setReadings((all) => (first ? items : sortReadings([...all, ...items.filter((item) => !all.some((known) => known.id === item.id))])));
           return true;
         });
         if (!cancelled) setTruncated(!complete);
@@ -89,6 +96,15 @@ export default function ReadingsView({ id }: { id: string }) {
   const kind = profile ? kindOf(profile, kindChoice) : null;
 
   const refreshNow = useCallback(() => setNow(new Date()), []);
+  // Page laissée ouverte : « aujourd'hui » et la plage de nuit suivent l'heure.
+  useEffect(() => {
+    const timer = setInterval(refreshNow, 60_000);
+    document.addEventListener('visibilitychange', refreshNow);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refreshNow);
+    };
+  }, [refreshNow]);
 
   if (!authLoading && !user) return <GuestEntry />;
 
@@ -98,10 +114,8 @@ export default function ReadingsView({ id }: { id: string }) {
         <SkeletonGroup label={t('common.loading')} className="grid gap-6">
           <Skeleton width={220} />
           <Skeleton width="45%" height={40} />
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-            <Skeleton shape="block" height={420} />
-            <Skeleton shape="block" height={420} />
-          </div>
+          <Skeleton shape="block" height={300} />
+          <Skeleton shape="block" height={360} />
         </SkeletonGroup>
       </div>
     );
@@ -178,11 +192,27 @@ export default function ReadingsView({ id }: { id: string }) {
     const latest = latestOf(readings, field);
     return latest ? [{ field, latest, range: rangeFor(field, kind, profile) }] : [];
   });
-  const outside = panels.filter(({ latest, range }) => ['above', 'below'].includes(assess(latest.value, range, latest.at) ?? ''));
+  const outside = panels.filter(({ latest, range }) => daysFrom(latest.at, now) >= -ALERT_DAYS && isOutside(assess(latest.value, range, latest.at)));
 
   const chooseKind = (value: HabitatKind) => {
     setKindChoice(value);
     storeKind(animal.id, value);
+  };
+
+  /** Ce que le relevé apprend, tout de suite : ce qui sort de sa plage, sinon que tout y est. */
+  const savedMessage = (created: Reading, first: boolean): string => {
+    const at = new Date(created.takenAt);
+    const compared = everyField.flatMap((field) => {
+      const value = created[field];
+      const found = value === null ? null : assess(value, rangeFor(field, kind, profile), at);
+      return found ? [{ field, found }] : [];
+    });
+    const out = compared.filter(({ found }) => isOutside(found));
+    const parts = [r(first ? 'savedFirst' : 'saved')];
+    if (out.length > 0) parts.push(r('savedOutside', { metrics: out.map(({ field }) => fieldLabel(field, kind, profile)).join(', ') }));
+    else if (compared.length > 0 && compared.every(({ found }) => found === 'within')) parts.push(r('savedWithin', { count: compared.length }));
+    if (first) parts.push(r('savedNext'));
+    return parts.join(' ');
   };
 
   const save = async (input: ReadingInput) => {
@@ -191,11 +221,13 @@ export default function ReadingsView({ id }: { id: string }) {
     setFormError('');
     setMessage('');
     try {
-      const created = await createReading(animal.id, token, input);
-      setReadings((all) => sortReadings([created, ...all]));
+      draftId.current ??= newId();
+      const created = await createReading(animal.id, token, { ...input, id: draftId.current });
+      draftId.current = null;
+      setReadings((all) => sortReadings([created, ...all.filter((item) => item.id !== created.id)]));
       refreshNow();
       setFormKey((n) => n + 1);
-      setMessage(r('saved'));
+      setMessage(savedMessage(created, readings.length === 0));
     } catch (err) {
       setFormError(t(errorKey(err, API_ERRORS)));
     } finally {
@@ -227,6 +259,8 @@ export default function ReadingsView({ id }: { id: string }) {
       await deleteReading(animal.id, reading.id, token);
       setRemoved(reading);
     } catch (err) {
+      // Déjà supprimé (réponse perdue, autre appareil) : le résultat voulu est là.
+      if (err instanceof ApiError && err.status === 404) return setRemoved(reading);
       setReadings((all) => sortReadings([...all, reading]));
       setListError(t(errorKey(err, API_ERRORS)));
     }
@@ -236,10 +270,13 @@ export default function ReadingsView({ id }: { id: string }) {
     if (!token || !removed) return;
     const reading = removed;
     setRemoved(null);
+    setListError('');
     try {
-      const restored = await createReading(animal.id, token, readingInputOf(reading));
-      setReadings((all) => sortReadings([...all, restored]));
+      const restored = await createReading(animal.id, token, { ...readingInputOf(reading), id: reading.id });
+      setReadings((all) => sortReadings([...all.filter((item) => item.id !== restored.id), restored]));
     } catch (err) {
+      // Le relevé n'est pas perdu : « Rétablir » reste proposé, sans risque de doublon.
+      setRemoved(reading);
       setListError(t(errorKey(err, API_ERRORS)));
     }
   };
@@ -253,14 +290,14 @@ export default function ReadingsView({ id }: { id: string }) {
         description={r(profile.speciesId ? 'leadKnown' : 'leadUnknown', { name: animal.name, kind: r(`kinds.${kind}`) })}
       />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
-        <div className="grid gap-4">
+      <div className="grid min-w-0 gap-8">
+        <div className="grid min-w-0 gap-4">
           {archived ? (
             <Alert severity="info" title={r('archived', { name: animal.name })} />
           ) : (
             <Card as="section" title={r('formTitle')} titleId="reading-form-title" className="grid gap-1">
               {!profile.certain ? (
-                <Field label={r('kindLabel')} hint={r('kindHint')} className="mb-5">
+                <Field label={r('kindLabel')} hint={r('kindHint')} className="mb-5 max-w-sm">
                   <select value={kind} onChange={(e) => chooseKind(e.target.value as HabitatKind)} className="w-full">
                     {HABITAT_KINDS.map((value) => (
                       <option key={value} value={value}>
@@ -280,7 +317,7 @@ export default function ReadingsView({ id }: { id: string }) {
 
         <div className="grid min-w-0 gap-8">
           {readings.length === 0 ? (
-            <EmptyState title={r('emptyTitle')} benefit={r(holdsWater(kind) ? 'emptyWater' : 'emptyAir')} headingLevel={2} />
+            archived ? null : <EmptyState title={r('emptyTitle')} benefit={r(holdsWater(kind) ? 'emptyWater' : 'emptyAir')} headingLevel={2} />
           ) : (
             <>
               {outside.length > 0 ? (
@@ -312,13 +349,14 @@ export default function ReadingsView({ id }: { id: string }) {
                     ))}
                   </div>
                 </div>
-                <div className="grid items-start gap-4 xl:grid-cols-2">
+                <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {panels.map(({ field, latest, range }) => (
                     <MetricPanel
                       key={field}
                       field={field}
                       label={fieldLabel(field, kind, profile)}
                       kind={kind}
+                      fish={profile.fish}
                       range={range}
                       latest={latest}
                       points={seriesOf(visible, field)}

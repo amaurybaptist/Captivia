@@ -3325,7 +3325,7 @@
   },
   "habitatReadings": {
     "title": "Parametri dell’habitat",
-    "leadKnown": "{kind} di {name}: ogni misura è confrontata con l’intervallo pubblicato per la sua specie.",
+    "leadKnown": "{kind} di {name}: ogni misura è confrontata con l’intervallo pubblicato, quando esiste.",
     "leadUnknown": "{kind} di {name}: ciò che misuri e come cambia nel tempo.",
     "kindLabel": "Tipo di habitat",
     "kindHint": "Determina le misure proposte. La tua scelta resta su questo dispositivo.",
@@ -3353,17 +3353,18 @@
     },
     "moreFields": "Altre misure",
     "waterChangeOther": "Cambio d’acqua, altra percentuale",
-    "last": "Ultimo valore:",
     "expected": "Intervallo: {range}",
     "status": {
       "within": "Nell’intervallo",
       "above": "Sopra",
-      "below": "Sotto"
+      "below": "Sotto",
+      "tolerated": "Tollerato"
     },
     "hint": {
       "within": "Nell’intervallo ({range})",
       "above": "Sopra l’intervallo ({range})",
-      "below": "Sotto l’intervallo ({range})"
+      "below": "Sotto l’intervallo ({range})",
+      "tolerated": "Fuori dall’ideale ({range}), ancora tollerato ({tolerated})"
     },
     "takenAt": "Data e ora della misurazione",
     "changeDate": "Adesso · modifica",
@@ -3376,7 +3377,8 @@
       "unreadable": "Scrivi un numero, per esempio 7,2.",
       "outOfBounds": "Tra {min} e {max}.",
       "future": "Scegli una data passata.",
-      "archived": "Questo animale è archiviato: le sue misurazioni non si modificano più."
+      "archived": "Questo animale è archiviato: le sue misurazioni non si modificano più.",
+      "density": "Inserisci la densità, per esempio 1,025, non la salinità in g/L."
     },
     "emptyTitle": "Ancora nessuna misurazione",
     "emptyWater": "Annota ciò che indicano il termometro e i test dell’acqua. Dalla seconda misurazione, una curva mostra che cosa cambia.",
@@ -3396,7 +3398,7 @@
     "dayOnly": "Una misurazione notturna (dalle 20 alle 8) non si confronta: la lampada è spenta.",
     "tapWater": "Questo riferimento si aggiunge ai nitrati già presenti nell’acqua del rubinetto.",
     "noRange": "Nessun intervallo pubblicato per questa misura: è mostrata senza valutazione.",
-    "weeklyRule": "Riferimento generale: {range} del volume ogni settimana.",
+    "weeklyRule": "Riferimento generale per acquari: {range} del volume ogni settimana.",
     "advice": {
       "halfDaily": "Finché questo valore non torna a zero, la RSPCA consiglia di cambiare metà dell’acqua ogni giorno e ripetere il test.",
       "weekly": "I cambi d’acqua parziali aiutano a eliminare questi scarti. Riferimento: {range} del volume ogni settimana."
@@ -3428,7 +3430,15 @@
     "cardAdd": "Annota una misurazione",
     "cardOpen": "Vedi e aggiungi",
     "cardLast": "Ultima misurazione: {when}.",
-    "cardEmpty": "Temperatura, umidità, pH: conserva le tue misure in un unico posto e confrontale con gli intervalli pubblicati, quando esistono."
+    "cardEmpty": "Temperatura, umidità, pH: conserva le tue misure in un unico posto e confrontale con gli intervalli pubblicati, quando esistono.",
+    "rangeTolerated": "Ancora tollerato: {range}.",
+    "nightRange": "Di notte (dalle 20 alle 8), l’intervallo pubblicato è {range}.",
+    "reuse": "{metric}: riprendi l’ultimo valore, {value}",
+    "lastWaterChange": "Ultimo cambio d’acqua: {when} ({value}).",
+    "savedWithin": "{count, plural, one {La misura confrontata è nel suo intervallo} other {Le # misure confrontate sono nel loro intervallo}}.",
+    "savedOutside": "Fuori dall’intervallo: {metrics}.",
+    "savedFirst": "Prima misurazione salvata.",
+    "savedNext": "La prossima volta ogni valore si riprende con un tocco e una curva mostra che cosa cambia."
   },
   "expenses": {
     "title": "Spese",

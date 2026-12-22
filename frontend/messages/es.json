@@ -3325,7 +3325,7 @@
   },
   "habitatReadings": {
     "title": "Parámetros del hábitat",
-    "leadKnown": "{kind} de {name}: cada medida se compara con el rango publicado para su especie.",
+    "leadKnown": "{kind} de {name}: cada medida se compara con el rango publicado, cuando existe.",
     "leadUnknown": "{kind} de {name}: lo que mides y cómo evoluciona.",
     "kindLabel": "Tipo de hábitat",
     "kindHint": "Determina las medidas que se proponen. Tu elección se guarda en este dispositivo.",
@@ -3353,17 +3353,18 @@
     },
     "moreFields": "Otras medidas",
     "waterChangeOther": "Cambio de agua, otro porcentaje",
-    "last": "Último valor:",
     "expected": "Rango: {range}",
     "status": {
       "within": "Dentro del rango",
       "above": "Por encima",
-      "below": "Por debajo"
+      "below": "Por debajo",
+      "tolerated": "Tolerado"
     },
     "hint": {
       "within": "Dentro del rango ({range})",
       "above": "Por encima del rango ({range})",
-      "below": "Por debajo del rango ({range})"
+      "below": "Por debajo del rango ({range})",
+      "tolerated": "Fuera de lo ideal ({range}), todavía tolerado ({tolerated})"
     },
     "takenAt": "Fecha y hora de la medición",
     "changeDate": "Ahora · cambiar",
@@ -3376,7 +3377,8 @@
       "unreadable": "Escribe un número, por ejemplo 7,2.",
       "outOfBounds": "Entre {min} y {max}.",
       "future": "Elige una fecha pasada.",
-      "archived": "Este animal está archivado: sus mediciones ya no se pueden modificar."
+      "archived": "Este animal está archivado: sus mediciones ya no se pueden modificar.",
+      "density": "Anota la densidad, por ejemplo 1,025, y no la salinidad en g/L."
     },
     "emptyTitle": "Todavía no hay mediciones",
     "emptyWater": "Anota lo que marcan tu termómetro y tus test de agua. Desde la segunda medición, una curva muestra lo que cambia.",
@@ -3396,7 +3398,7 @@
     "dayOnly": "Una medición nocturna (de 20 h a 8 h) no se compara: la lámpara está apagada.",
     "tapWater": "Esta referencia se suma a los nitratos que ya contiene tu agua del grifo.",
     "noRange": "No hay rango publicado para esta medida: se muestra sin valoración.",
-    "weeklyRule": "Referencia general: {range} del volumen cada semana.",
+    "weeklyRule": "Referencia general de acuario: {range} del volumen cada semana.",
     "advice": {
       "halfDaily": "Hasta que este valor vuelva a cero, la RSPCA aconseja cambiar la mitad del agua cada día y repetir el test.",
       "weekly": "Los cambios parciales de agua ayudan a eliminar estos residuos. Referencia: {range} del volumen cada semana."
@@ -3428,7 +3430,15 @@
     "cardAdd": "Anotar una medición",
     "cardOpen": "Ver y añadir",
     "cardLast": "Última medición: {when}.",
-    "cardEmpty": "Temperatura, humedad, pH: guarda tus medidas en un mismo lugar y compáralas con los rangos publicados cuando existan."
+    "cardEmpty": "Temperatura, humedad, pH: guarda tus medidas en un mismo lugar y compáralas con los rangos publicados cuando existan.",
+    "rangeTolerated": "Todavía tolerado: {range}.",
+    "nightRange": "De noche (de 20 h a 8 h), el rango publicado es {range}.",
+    "reuse": "{metric}: repetir el último valor, {value}",
+    "lastWaterChange": "Último cambio de agua: {when} ({value}).",
+    "savedWithin": "{count, plural, one {La medida comparada está dentro de su rango} other {Las # medidas comparadas están dentro de su rango}}.",
+    "savedOutside": "Fuera del rango: {metrics}.",
+    "savedFirst": "Primera medición guardada.",
+    "savedNext": "La próxima vez, cada valor se repite con un toque y una curva muestra lo que cambia."
   },
   "expenses": {
     "title": "Gastos",

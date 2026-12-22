@@ -1,6 +1,7 @@
 {
  "species": {
   "betta": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -31,6 +32,7 @@
    }
   },
   "neon": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -61,6 +63,7 @@
    }
   },
   "guppy": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -91,6 +94,7 @@
    }
   },
   "corydoras": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -121,6 +125,7 @@
    }
   },
   "goldfish": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -128,7 +133,14 @@
      "max": 23,
      "sources": [
       "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
-     ]
+     ],
+     "tolerated": {
+      "min": 4,
+      "max": 25,
+      "sources": [
+       "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+      ]
+     }
     },
     "ph": {
      "min": 6,
@@ -151,6 +163,7 @@
    }
   },
   "zebrafish": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -181,6 +194,7 @@
    }
   },
   "angelfish": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -211,6 +225,7 @@
    }
   },
   "platy": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -241,6 +256,7 @@
    }
   },
   "dwarfgourami": {
+   "group": "fish",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -271,6 +287,7 @@
    }
   },
   "shrimp": {
+   "group": "invertebrate",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -278,7 +295,14 @@
      "max": 26,
      "sources": [
       "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
-     ]
+     ],
+     "tolerated": {
+      "min": 17,
+      "max": 27,
+      "sources": [
+       "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+      ]
+     }
     },
     "ph": {
      "min": 6.5,
@@ -319,6 +343,7 @@
    }
   },
   "axolotl": {
+   "group": "amphibian",
    "layout": "freshwater",
    "water": {
     "temperature": {
@@ -367,6 +392,7 @@
    }
   },
   "clownfish": {
+   "group": "fish",
    "layout": "marine",
    "water": {
     "temperature": {
@@ -403,13 +429,14 @@
    }
   },
   "muskturtle": {
+   "group": "reptile",
    "layout": "paludarium",
    "water": {
     "temperature": {
      "min": 22,
-     "max": 25,
+     "max": 26,
      "sources": [
-      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+      "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
      ]
     },
     "ph": {
@@ -464,13 +491,14 @@
    }
   },
   "leopard": {
+   "group": "reptile",
    "layout": "terrestrial",
    "air": {
     "basking": {
-     "min": 32,
+     "min": 28,
      "max": 36,
      "sources": [
-      "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf",
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
       "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
      ]
     },
@@ -505,13 +533,15 @@
    }
   },
   "bearded": {
+   "group": "reptile",
    "layout": "terrestrial",
    "air": {
     "basking": {
-     "min": 40,
+     "min": 38,
      "max": 45,
      "sources": [
-      "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf"
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon",
+      "https://reptifiles.com/bearded-dragon/care-guide/bearded-dragon-temperature-humidity"
      ]
     },
     "cool": {
@@ -539,21 +569,23 @@
    }
   },
   "corn": {
+   "group": "reptile",
    "layout": "terrestrial",
    "air": {
     "basking": {
-     "min": 31,
+     "min": 28,
      "max": 32,
      "sources": [
-      "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf",
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
       "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity"
      ]
     },
     "cool": {
      "min": 20,
-     "max": 24,
+     "max": 27,
      "sources": [
-      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+      "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity"
      ]
     },
     "warm": {
@@ -580,6 +612,7 @@
    }
   },
   "python": {
+   "group": "reptile",
    "layout": "terrestrial",
    "air": {
     "basking": {
@@ -590,10 +623,10 @@
      ]
     },
     "cool": {
-     "min": 24,
-     "max": 26,
+     "min": 22,
+     "max": 27,
      "sources": [
-      "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+      "https://reptifiles.com/ball-python/care-guide/ball-python-humidity-temperatures"
      ]
     },
     "warm": {
@@ -605,7 +638,7 @@
     },
     "night": {
      "min": 21,
-     "max": null,
+     "max": 26,
      "sources": [
       "https://reptifiles.com/ball-python/care-guide/ball-python-humidity-temperatures"
      ]
@@ -620,12 +653,14 @@
    }
   },
   "hognose": {
+   "group": "reptile",
    "layout": "burrowing",
    "air": {
     "basking": {
-     "min": 32,
+     "min": 28,
      "max": 35,
      "sources": [
+      "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf",
       "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
      ]
     },
@@ -654,6 +689,7 @@
    }
   },
   "crested": {
+   "group": "reptile",
    "layout": "arboreal",
    "air": {
     "basking": {
@@ -688,6 +724,7 @@
    }
   },
   "daygecko": {
+   "group": "reptile",
    "layout": "arboreal",
    "air": {
     "basking": {
@@ -707,7 +744,7 @@
     "warm": null,
     "night": {
      "min": 23,
-     "max": null,
+     "max": 25,
      "sources": [
       "https://reptifiles.com/giant-day-gecko"
      ]
@@ -722,6 +759,7 @@
    }
   },
   "chameleon": {
+   "group": "reptile",
    "layout": "arboreal",
    "air": {
     "basking": {
@@ -741,13 +779,20 @@
     "warm": null,
     "night": {
      "min": 13,
-     "max": null,
+     "max": 18,
      "sources": [
       "https://reptifiles.com/veiled-chameleon-care/"
      ]
     },
     "humidity": {
      "min": 40,
+     "max": 50,
+     "sources": [
+      "https://reptifiles.com/veiled-chameleon-care/"
+     ]
+    },
+    "humidityNight": {
+     "min": 80,
      "max": 100,
      "sources": [
       "https://reptifiles.com/veiled-chameleon-care/"
@@ -756,6 +801,7 @@
    }
   },
   "dartfrog": {
+   "group": "amphibian",
    "layout": "terrestrial",
    "air": {
     "basking": null,
@@ -784,6 +830,7 @@
    }
   },
   "treefrog": {
+   "group": "amphibian",
    "layout": "arboreal",
    "air": {
     "basking": {
@@ -818,6 +865,7 @@
    }
   },
   "tarantula": {
+   "group": "invertebrate",
    "layout": "burrowing",
    "air": {
     "basking": null,
@@ -840,6 +888,7 @@
    }
   },
   "stickinsect": {
+   "group": "invertebrate",
    "layout": "arboreal",
    "air": {
     "basking": null,
@@ -849,7 +898,14 @@
      "max": 26,
      "sources": [
       "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
-     ]
+     ],
+     "tolerated": {
+      "min": 18,
+      "max": 26,
+      "sources": [
+       "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
+      ]
+     }
     },
     "night": null,
     "humidity": {
@@ -862,6 +918,7 @@
    }
   },
   "mantis": {
+   "group": "invertebrate",
    "layout": "arboreal",
    "air": {
     "basking": null,

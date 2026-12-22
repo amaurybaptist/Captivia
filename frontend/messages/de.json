@@ -3325,7 +3325,7 @@
   },
   "habitatReadings": {
     "title": "Habitatwerte",
-    "leadKnown": "{kind} von {name}: Jeder Messwert wird mit dem für die Art veröffentlichten Bereich verglichen.",
+    "leadKnown": "{kind} von {name}: Jeder Messwert wird mit dem veröffentlichten Bereich verglichen, sofern es einen gibt.",
     "leadUnknown": "{kind} von {name}: was Sie messen und wie es sich entwickelt.",
     "kindLabel": "Art des Habitats",
     "kindHint": "Danach richten sich die angebotenen Messwerte. Ihre Wahl bleibt auf diesem Gerät gespeichert.",
@@ -3353,17 +3353,18 @@
     },
     "moreFields": "Weitere Messwerte",
     "waterChangeOther": "Wasserwechsel, anderer Prozentsatz",
-    "last": "Letzter Wert:",
     "expected": "Bereich: {range}",
     "status": {
       "within": "Im Bereich",
       "above": "Darüber",
-      "below": "Darunter"
+      "below": "Darunter",
+      "tolerated": "Toleriert"
     },
     "hint": {
       "within": "Im Bereich ({range})",
       "above": "Über dem Bereich ({range})",
-      "below": "Unter dem Bereich ({range})"
+      "below": "Unter dem Bereich ({range})",
+      "tolerated": "Außerhalb des Idealbereichs ({range}), noch toleriert ({tolerated})"
     },
     "takenAt": "Datum und Uhrzeit der Messung",
     "changeDate": "Jetzt · ändern",
@@ -3376,7 +3377,8 @@
       "unreadable": "Geben Sie eine Zahl ein, zum Beispiel 7,2.",
       "outOfBounds": "Zwischen {min} und {max}.",
       "future": "Wählen Sie ein vergangenes Datum.",
-      "archived": "Dieses Tier ist archiviert: Seine Messungen lassen sich nicht mehr ändern."
+      "archived": "Dieses Tier ist archiviert: Seine Messungen lassen sich nicht mehr ändern.",
+      "density": "Tragen Sie die Dichte ein, zum Beispiel 1,025, nicht den Salzgehalt in g/L."
     },
     "emptyTitle": "Noch keine Messungen",
     "emptyWater": "Notieren Sie, was Thermometer und Wassertests anzeigen. Ab der zweiten Messung zeigt eine Kurve, was sich verändert.",
@@ -3396,7 +3398,7 @@
     "dayOnly": "Nachts (20 bis 8 Uhr) wird nicht verglichen: Die Lampe ist aus.",
     "tapWater": "Dieser Richtwert gilt zusätzlich zum Nitrat, das Ihr Leitungswasser schon enthält.",
     "noRange": "Für diesen Messwert ist kein Bereich veröffentlicht, daher steht er ohne Bewertung.",
-    "weeklyRule": "Allgemeiner Richtwert: {range} des Volumens pro Woche.",
+    "weeklyRule": "Allgemeiner Richtwert für Aquarien: {range} des Volumens pro Woche.",
     "advice": {
       "halfDaily": "Bis dieser Wert wieder bei null liegt, rät die RSPCA, täglich die Hälfte des Wassers zu wechseln und erneut zu testen.",
       "weekly": "Teilwasserwechsel helfen, diese Abbauprodukte zu entfernen. Richtwert: {range} des Volumens pro Woche."
@@ -3428,7 +3430,15 @@
     "cardAdd": "Messung eintragen",
     "cardOpen": "Ansehen und ergänzen",
     "cardLast": "Letzte Messung: {when}.",
-    "cardEmpty": "Temperatur, Luftfeuchtigkeit, pH-Wert: Bewahren Sie Ihre Messwerte an einem Ort auf und vergleichen Sie sie mit veröffentlichten Bereichen, sofern es welche gibt."
+    "cardEmpty": "Temperatur, Luftfeuchtigkeit, pH-Wert: Bewahren Sie Ihre Messwerte an einem Ort auf und vergleichen Sie sie mit veröffentlichten Bereichen, sofern es welche gibt.",
+    "rangeTolerated": "Noch toleriert: {range}.",
+    "nightRange": "Nachts (20 bis 8 Uhr) gilt der veröffentlichte Bereich {range}.",
+    "reuse": "{metric}: letzten Wert übernehmen, {value}",
+    "lastWaterChange": "Letzter Wasserwechsel: {when} ({value}).",
+    "savedWithin": "{count, plural, one {Der verglichene Wert liegt in seinem Bereich} other {Alle # verglichenen Werte liegen in ihrem Bereich}}.",
+    "savedOutside": "Außerhalb des Bereichs: {metrics}.",
+    "savedFirst": "Erste Messung gespeichert.",
+    "savedNext": "Beim nächsten Mal übernehmen Sie jeden Wert mit einem Tippen, und eine Kurve zeigt, was sich ändert."
   },
   "expenses": {
     "title": "Ausgaben",

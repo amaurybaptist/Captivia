@@ -20,7 +20,7 @@ jest.mock('@/lib/habitat/readings/api', () => ({
   deleteReading: jest.fn(),
 }));
 
-import { api } from '@/lib/api';
+import { ApiError, api } from '@/lib/api';
 import * as readingsApi from '@/lib/habitat/readings/api';
 import type { Reading } from '@/lib/habitat/readings/api';
 import HabitatReadingsCardContent from '@/components/habitat/readings/HabitatReadingsCardContent';
@@ -50,6 +50,7 @@ const show = (node = <ReadingsView id="a1" />) =>
       {node}
     </NextIntlClientProvider>,
   );
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const field = (name: RegExp) => screen.findByRole('textbox', { name });
 
 beforeEach(() => {
@@ -70,8 +71,8 @@ describe('page « Paramètres de vie »', () => {
     fireEvent.click(screen.getByRole('button', { name: /^20\s%$/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le relevé' }));
 
-    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledWith('a1', 'jeton', { temperatureC: 27.5, waterChangePercent: 20 }));
-    expect(await screen.findByText('Relevé enregistré.')).toBeInTheDocument();
+    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledWith('a1', 'jeton', { temperatureC: 27.5, waterChangePercent: 20, id: expect.stringMatching(UUID) }));
+    expect(await screen.findByText('Relevé enregistré. Hors de la plage : Température de l’eau.')).toBeInTheDocument();
     // Le formulaire repart vide, la nouvelle valeur est rappelée.
     const fresh = await field(/Température de l’eau/);
     expect(fresh).toHaveValue('');
@@ -143,8 +144,61 @@ describe('page « Paramètres de vie »', () => {
     show();
     fireEvent.click(await screen.findByRole('button', { name: /^Supprimer le relevé/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'Rétablir' }));
-    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledWith('a1', 'jeton', expect.objectContaining({ ph: 7, notes: 'Filtre rincé', takenAt: kept.takenAt })));
+    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledWith('a1', 'jeton', expect.objectContaining({ id: 'r1', ph: 7, notes: 'Filtre rincé', takenAt: kept.takenAt })));
     expect(await screen.findByText('Filtre rincé')).toBeInTheDocument();
+  });
+
+  it('réponse perdue : le second envoi porte le même identifiant, le relevé suivant un autre', async () => {
+    setup();
+    mocked.createReading.mockRejectedValueOnce(new Error('délai dépassé')).mockImplementation(async (_a, _t, input: Reading) => ({ ...reading('x', 0, {}), ...input }));
+    show();
+    const submit = async (value: string) => {
+      fireEvent.change(await field(/^pH/), { target: { value } });
+      fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le relevé' }));
+    };
+    await submit('7');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    await submit('7');
+    expect(await screen.findByText(/^Premier relevé enregistré\. La mesure comparée est dans sa plage\. Au prochain/)).toBeInTheDocument();
+    await submit('7,1');
+    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledTimes(3));
+    const ids = mocked.createReading.mock.calls.map(([, , input]) => input.id);
+    expect(ids[1]).toBe(ids[0]);
+    expect(ids[2]).not.toBe(ids[0]);
+  });
+
+  it('« Rétablir » qui échoue reste proposé', async () => {
+    setup({ readings: [reading('r1', 0, { ph: 7 })] });
+    mocked.deleteReading.mockRejectedValue(new ApiError(404, 'Reading not found'));
+    mocked.createReading.mockRejectedValueOnce(new Error('hors ligne')).mockResolvedValue(reading('r1', 0, { ph: 7 }));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /^Supprimer le relevé/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Rétablir' }));
+    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledTimes(1));
+    fireEvent.click(await screen.findByRole('button', { name: 'Rétablir' }));
+    expect(await screen.findAllByRole('button', { name: /^Supprimer le relevé/ })).toHaveLength(1);
+  });
+
+  it('une valeur inchangée se reprend d’un appui ; le dernier changement d’eau est rappelé', async () => {
+    setup({ readings: [reading('r1', 9, { temperatureC: 25.5, waterChangePercent: 30 })] });
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /^Température de l’eau : reprendre la dernière valeur, 25,5/ }));
+    expect(await field(/Température de l’eau/)).toHaveValue('25,5');
+    expect(screen.getByText(/^Dernier changement d’eau : il y a 9 jours \(30\s%\)\.$/)).toBeInTheDocument();
+  });
+
+  it('une mesure hors plage vieille de plusieurs mois n’alerte plus', async () => {
+    setup({ readings: [reading('r1', 90, { ammonia: 1 })] });
+    show();
+    expect(await screen.findByRole('heading', { name: 'Ammoniac' })).toBeInTheDocument();
+    expect(screen.queryByText(/appelez votre vétérinaire/)).toBeNull();
+  });
+
+  it('crevettes : la consigne écrite pour des poissons (moitié de l’eau chaque jour) n’est pas donnée', async () => {
+    setup({ species: { scientificName: 'Neocaridina davidi', class: '', profile: { category: 'insecte' } }, readings: [reading('r1', 0, { ammonia: 1 })] });
+    show();
+    expect(await screen.findByText(/Les changements d’eau partiels/)).toBeInTheDocument();
+    expect(screen.queryByText(/changer la moitié de l’eau/)).toBeNull();
   });
 
   it('animal archivé : lecture seule', async () => {
@@ -164,10 +218,11 @@ describe('page « Paramètres de vie »', () => {
 
 describe('carte de la fiche animal', () => {
   it('met en tête ce qui sort de la plage et mène à la page', async () => {
-    mocked.listReadings.mockResolvedValue({ items: [reading('r1', 0, { temperatureC: 25, ph: 7, nitrite: 1 })], nextCursor: null });
+    mocked.listReadings.mockResolvedValue({ items: [reading('r1', 0, { temperatureC: 25, ph: 7, nitrite: 1 }), reading('r0', 8, { waterChangePercent: 20 })], nextCursor: null });
     show(<HabitatReadingsCardContent animalId="a1" scientificName="Betta splendens" animalClass="poisson" />);
     expect(await screen.findByText('Au-dessus')).toBeInTheDocument();
     expect(screen.getAllByRole('term')[0]).toHaveTextContent('Nitrites');
+    expect(screen.getByText(/Dernier changement d’eau : il y a 8 jours \(20\s%\)/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Voir et ajouter' })).toHaveAttribute('href', '/mes-animaux/a1/releves');
   });
 

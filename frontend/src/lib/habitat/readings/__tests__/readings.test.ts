@@ -3,7 +3,7 @@ import data from '@/content/habitat/readings.json';
 import type { Reading } from '../api';
 import { MAX_READINGS, loadReadings } from '../api';
 import { identityOf } from '../identity';
-import { METRICS, assess, fieldsFor, formatRangeText, formatReading, habitatProfile, parseReading, rangeFor, type SourcedRange } from '../metrics';
+import { METRICS, assess, boundsAt, fieldsFor, formatRangeText, formatReading, habitatProfile, parseReading, rangeFor, type SourcedRange } from '../metrics';
 import { inPeriod, latestOf, periodStart, seriesOf } from '../series';
 
 const NOON = new Date(2026, 9, 1, 12);
@@ -11,17 +11,17 @@ const NIGHT = new Date(2026, 9, 1, 23);
 const profile = (name: string | null, cls: string | null) => habitatProfile(name, cls)!;
 
 describe('plages comparées aux relevés', () => {
-  interface Evidence { url: string; quote: string }
+  interface Evidence { url: string; quote: string; converted?: string }
   const species = sources.species as unknown as Array<{ id: string; water?: { evidence?: Evidence | Evidence[] }; air?: { evidence?: Evidence | Evidence[] } }>;
-  const entries = Object.entries(data.species as unknown as Record<string, Record<'water' | 'air', Record<string, SourcedRange | null> | undefined>>).flatMap(([id, needs]) =>
+  const entries = Object.entries(data.species as unknown as Record<string, Record<'water' | 'air', Record<string, (SourcedRange & { tolerated?: SourcedRange }) | null> | undefined>>).flatMap(([id, needs]) =>
     (['water', 'air'] as const).flatMap((part) =>
-      Object.entries(needs[part] ?? {}).flatMap(([name, range]) => (range ? [[`${id} ${part}.${name}`, id, part, range] as const] : [])),
+      Object.entries(needs[part] ?? {}).flatMap(([name, range]) => (range ? [[`${id} ${part}.${name}`, id, part, range] as const, ...(range.tolerated ? [[`${id} ${part}.${name} (toléré)`, id, part, range.tolerated] as const] : [])] : [])),
     ),
   );
 
   it.each(entries)('%s : chaque borne est écrite par une page citée', (_label, id, part, range) => {
     const own = [species.find((s) => s.id === id)![part]!.evidence!].flat();
-    const quotes = own.filter((e) => range.sources.includes(e.url)).map((e) => e.quote.replace(/(\d+)(?:[-–](\d+))?\s?°\s?F/g, (_, a, b) => [a, b].filter(Boolean).map((f) => Math.round(((f - 32) * 5) / 9)).join(' ')));
+    const quotes = own.filter((e) => range.sources.includes(e.url)).map((e) => (/°\s?C/.test(e.quote) ? e.quote : `${e.quote} ${e.converted ?? ''}`).replace(/(\d+)(?:[-–](\d+))?\s?°\s?F/g, (_, a, b) => [a, b].filter(Boolean).map((f) => Math.round(((f - 32) * 5) / 9)).join(' ')));
     expect(range.sources.length).toBeGreaterThan(0);
     for (const bound of [range.min, range.max]) {
       if (bound === null) continue;
@@ -42,7 +42,8 @@ describe('habitatProfile', () => {
   it('sinon la classe propose un type, que l’on peut changer', () => {
     expect(profile('Zebrasoma flavescens', 'Actinopterygii')).toMatchObject({ kind: 'freshwater', certain: false });
     expect(profile('Iguana iguana', 'Squamata')).toMatchObject({ kind: 'terrarium', certain: false, hotspot: true });
-    expect(profile('Caridina multidentata', 'Malacostraca')).toMatchObject({ kind: 'freshwater', certain: false });
+    expect(profile('Caridina multidentata', 'insecte')).toMatchObject({ kind: 'freshwater', certain: false });
+    expect(profile('Xenopus laevis', 'amphibien')).toMatchObject({ kind: 'freshwater', certain: false });
   });
 
   it('mammifères et oiseaux ne sont pas concernés, y compris le hamster de l’atelier', () => {
@@ -91,6 +92,60 @@ describe('appréciation', () => {
     expect(rangeFor('nitrate', 'aquaterrarium', turtle)).toMatchObject({ max: 40, general: false });
   });
 
+  /** Appréciations attendues, relues une à une dans docs/HABITAT-SOURCES.json. */
+  const NAMES = Object.fromEntries((sources.species as unknown as Array<{ id: string; scientificName: string }>).map((s) => [s.id, s.scientificName]));
+  it.each([
+    // Deux sources citées : ce que l'une admet n'est pas hors plage.
+    ['leopard', 'hotspotC', 28, NOON, 'within'],
+    ['leopard', 'hotspotC', 27.9, NOON, 'below'],
+    ['leopard', 'hotspotC', 36.1, NOON, 'above'],
+    ['bearded', 'hotspotC', 38, NOON, 'within'],
+    ['corn', 'hotspotC', 28, NOON, 'within'],
+    ['corn', 'temperatureC', 27, NOON, 'within'],
+    ['python', 'temperatureC', 22, NOON, 'within'],
+    ['python', 'temperatureC', 21, NIGHT, 'within'],
+    ['hognose', 'hotspotC', 28, NOON, 'within'],
+    ['muskturtle', 'temperatureC', 26, NOON, 'within'],
+    // Idéal et toléré, écrits par la même fiche.
+    ['goldfish', 'temperatureC', 12, NOON, 'tolerated'],
+    ['goldfish', 'temperatureC', 24, NOON, 'tolerated'],
+    ['goldfish', 'temperatureC', 3.9, NOON, 'below'],
+    ['goldfish', 'temperatureC', 25.1, NOON, 'above'],
+    ['shrimp', 'temperatureC', 18, NOON, 'tolerated'],
+    ['stickinsect', 'temperatureC', 19, NOON, 'tolerated'],
+    ['stickinsect', 'temperatureC', 27, NOON, 'above'],
+    // Caméléon : 40–50 % le jour, 80–100 % la nuit ; entre les deux, le soir, on ne se prononce pas.
+    ['chameleon', 'humidity', 45, NOON, 'within'],
+    ['chameleon', 'humidity', 70, NOON, 'above'],
+    ['chameleon', 'humidity', 90, NIGHT, 'within'],
+    ['chameleon', 'humidity', 60, NIGHT, null],
+    ['chameleon', 'humidity', 30, NIGHT, 'below'],
+    // Plage de nuit publiée (13–18 °C) : 23 °C le soir n'est ni « dans la plage » ni une alerte.
+    ['chameleon', 'temperatureC', 15, NIGHT, 'within'],
+    ['chameleon', 'temperatureC', 23, NIGHT, null],
+    ['chameleon', 'temperatureC', 12, NIGHT, 'below'],
+    ['chameleon', 'temperatureC', 26, NIGHT, 'above'],
+    // Seul le maximum du point chaud est écrit : 15 °C n'est pas « dans la plage ».
+    ['chameleon', 'hotspotC', 15, NOON, null],
+    ['chameleon', 'hotspotC', 30, NOON, 'above'],
+    ['treefrog', 'hotspotC', 20, NOON, null],
+  ] as const)('%s, %s à %s', (id, field, value, at, expected) => {
+    const animal = profile(NAMES[id], null);
+    expect(assess(value, rangeFor(field, animal.kind, animal), at)).toBe(expected);
+  });
+
+  it('les bornes écrites à l’écran sont celles de l’heure du relevé', () => {
+    const cool = rangeFor('temperatureC', 'terrarium', gecko)!;
+    expect(boundsAt(cool, NOON)).toMatchObject({ min: 24, max: 26 });
+    expect(boundsAt(cool, NIGHT)).toEqual({ min: 18, max: 26 });
+    expect(boundsAt(rangeFor('hotspotC', 'terrarium', gecko)!, NIGHT)).toBeNull();
+  });
+
+  it('nitrates : le repère marin ne s’ajoute pas à l’eau du robinet', () => {
+    expect(rangeFor('nitrate', 'freshwater', betta)?.aboveTap).toBe(true);
+    expect(rangeFor('nitrate', 'marine', profile('Amphiprion ocellaris', null))?.aboveTap).toBeUndefined();
+  });
+
   it('sans plage publiée, aucune appréciation', () => {
     const unknown = profile('Iguana iguana', 'Squamata');
     for (const field of ['temperatureC', 'hotspotC', 'humidity', 'ammonia'] as const) expect(rangeFor(field, 'terrarium', unknown)).toBeNull();
@@ -118,6 +173,7 @@ describe('saisie et affichage', () => {
     ['salinity', '1025', 1.025],
     ['salinity', '1,023', 1.023],
     ['ph', '', null],
+    ['temperatureC', '26,04', 26],
   ] as const)('%s « %s » → %s', (field, raw, value) => {
     expect(parseReading(field, raw)).toEqual({ value });
   });
@@ -126,7 +182,8 @@ describe('saisie et affichage', () => {
     ['ph', 'sept', 'unreadable'],
     ['ph', '7,2,1', 'unreadable'],
     ['ph', '15', 'outOfBounds'],
-    ['salinity', '35', 'outOfBounds'],
+    ['salinity', '35', 'gramsPerLitre'],
+    ['salinity', '2', 'outOfBounds'],
     ['waterChangePercent', '0', 'outOfBounds'],
     ['waterChangePercent', '12,5', 'outOfBounds'],
   ] as const)('%s « %s » refusé (%s)', (field, raw, error) => {

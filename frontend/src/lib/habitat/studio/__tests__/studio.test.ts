@@ -198,5 +198,14 @@ describe('correspondance avec les fiches', () => {
     expect(habitatSpeciesId('Eublepharis macularius (Blyth, 1854)')).toBe('leopard');
     expect(habitatSpeciesId('Felis catus')).toBeUndefined();
     expect(habitatSpeciesId('')).toBeUndefined();
+    expect(habitatSpeciesId('Elaphe guttata guttata (Linnaeus, 1766)')).toBe('corn');
+    expect(habitatSpeciesId('Danio rerio de Vos')).toBe('zebrafish');
+  });
+
+  it('ni une autre sous-espèce, ni un hybride', () => {
+    // Ces noms désignent aujourd'hui d'autres espèces, aux besoins différents.
+    for (const other of ['Elaphe guttata emoryi', 'Heterodon nasicus gloydi', 'Carassius auratus gibelio', 'Amphiprion ocellaris × percula', 'Pogona vitticeps x henrylawsoni']) {
+      expect(habitatSpeciesId(other)).toBeUndefined();
+    }
   });
 });

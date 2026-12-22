@@ -3325,7 +3325,7 @@
   },
   "habitatReadings": {
     "title": "Paramètres de vie",
-    "leadKnown": "{kind} de {name} : chaque mesure est comparée à la plage publiée pour son espèce.",
+    "leadKnown": "{kind} de {name} : chaque mesure est comparée à la plage publiée, quand il en existe une.",
     "leadUnknown": "{kind} de {name} : ce que vous mesurez, et comment cela évolue.",
     "kindLabel": "Type d’habitat",
     "kindHint": "Il règle les mesures proposées. Votre choix est gardé sur cet appareil.",
@@ -3353,17 +3353,18 @@
     },
     "moreFields": "Autres mesures",
     "waterChangeOther": "Changement d’eau, autre pourcentage",
-    "last": "Dernière valeur :",
     "expected": "Plage : {range}",
     "status": {
       "within": "Dans la plage",
       "above": "Au-dessus",
-      "below": "En dessous"
+      "below": "En dessous",
+      "tolerated": "Toléré"
     },
     "hint": {
       "within": "Dans la plage ({range})",
       "above": "Au-dessus de la plage ({range})",
-      "below": "En dessous de la plage ({range})"
+      "below": "En dessous de la plage ({range})",
+      "tolerated": "Hors de l’idéal ({range}), encore toléré ({tolerated})"
     },
     "takenAt": "Date et heure du relevé",
     "changeDate": "Maintenant · changer",
@@ -3376,7 +3377,8 @@
       "unreadable": "Écrivez un nombre, par exemple 7,2.",
       "outOfBounds": "Entre {min} et {max}.",
       "future": "Choisissez une date passée.",
-      "archived": "Cet animal est archivé : ses relevés ne se modifient plus."
+      "archived": "Cet animal est archivé : ses relevés ne se modifient plus.",
+      "density": "Notez la densité, par exemple 1,025, et non la salinité en g/L."
     },
     "emptyTitle": "Aucun relevé pour l’instant",
     "emptyWater": "Notez ce que donnent votre thermomètre et vos tests d’eau. Dès le deuxième relevé, une courbe montre ce qui change.",
@@ -3396,7 +3398,7 @@
     "dayOnly": "Un relevé de nuit (de 20 h à 8 h) n’est pas comparé : la lampe est éteinte.",
     "tapWater": "Ce repère s’ajoute aux nitrates déjà présents dans votre eau du robinet.",
     "noRange": "Aucune plage publiée pour cette mesure : elle s’affiche sans appréciation.",
-    "weeklyRule": "Repère général : {range} du volume chaque semaine.",
+    "weeklyRule": "Repère général d’aquarium : {range} du volume chaque semaine.",
     "advice": {
       "halfDaily": "Tant que cette valeur n’est pas revenue à zéro, la RSPCA conseille de changer la moitié de l’eau chaque jour et de refaire le test.",
       "weekly": "Les changements d’eau partiels aident à éliminer ces déchets. Repère : {range} du volume chaque semaine."
@@ -3428,7 +3430,15 @@
     "cardAdd": "Noter un relevé",
     "cardOpen": "Voir et ajouter",
     "cardLast": "Dernier relevé : {when}.",
-    "cardEmpty": "Température, humidité, pH : gardez vos mesures au même endroit et comparez-les aux plages publiées quand elles existent."
+    "cardEmpty": "Température, humidité, pH : gardez vos mesures au même endroit et comparez-les aux plages publiées quand elles existent.",
+    "rangeTolerated": "Encore toléré : {range}.",
+    "nightRange": "La nuit (de 20 h à 8 h), la plage publiée est {range}.",
+    "reuse": "{metric} : reprendre la dernière valeur, {value}",
+    "lastWaterChange": "Dernier changement d’eau : {when} ({value}).",
+    "savedWithin": "{count, plural, one {La mesure comparée est dans sa plage} other {Les # mesures comparées sont dans leur plage}}.",
+    "savedOutside": "Hors de la plage : {metrics}.",
+    "savedFirst": "Premier relevé enregistré.",
+    "savedNext": "Au prochain, chaque valeur se reprendra d’un appui et une courbe montrera ce qui change."
   },
   "expenses": {
     "title": "Dépenses",

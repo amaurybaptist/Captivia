@@ -3325,7 +3325,7 @@
   },
   "habitatReadings": {
     "title": "Habitat readings",
-    "leadKnown": "{name}’s home ({kind}): each reading is compared with the range published for the species.",
+    "leadKnown": "{name}’s home ({kind}): each reading is compared with the published range, when there is one.",
     "leadUnknown": "{name}’s home ({kind}): what you measure, and how it changes over time.",
     "kindLabel": "Type of habitat",
     "kindHint": "It sets which readings are offered. Your choice is kept on this device.",
@@ -3353,17 +3353,18 @@
     },
     "moreFields": "More readings",
     "waterChangeOther": "Water change, other percentage",
-    "last": "Latest value:",
     "expected": "Range: {range}",
     "status": {
       "within": "Within range",
       "above": "Above range",
-      "below": "Below range"
+      "below": "Below range",
+      "tolerated": "Tolerated"
     },
     "hint": {
       "within": "Within range ({range})",
       "above": "Above the range ({range})",
-      "below": "Below the range ({range})"
+      "below": "Below the range ({range})",
+      "tolerated": "Outside the ideal ({range}), still tolerated ({tolerated})"
     },
     "takenAt": "Date and time of the reading",
     "changeDate": "Now · change",
@@ -3376,7 +3377,8 @@
       "unreadable": "Enter a number, for example 7.2.",
       "outOfBounds": "Between {min} and {max}.",
       "future": "Choose a date in the past.",
-      "archived": "This animal is archived: its readings can no longer be changed."
+      "archived": "This animal is archived: its readings can no longer be changed.",
+      "density": "Enter specific gravity, for example 1.025, not salinity in g/L."
     },
     "emptyTitle": "No readings yet",
     "emptyWater": "Note what your thermometer and water tests show. From the second reading on, a chart shows what is changing.",
@@ -3396,7 +3398,7 @@
     "dayOnly": "A night reading (8 pm to 8 am) is not compared: the lamp is off.",
     "tapWater": "This guideline comes on top of the nitrate already in your tap water.",
     "noRange": "No published range for this reading, so it is shown without a rating.",
-    "weeklyRule": "General guideline: {range} of the volume each week.",
+    "weeklyRule": "General aquarium guideline: {range} of the volume each week.",
     "advice": {
       "halfDaily": "Until this value is back to zero, the RSPCA advises changing half of the water every day and testing again.",
       "weekly": "Partial water changes help remove this waste. Guideline: {range} of the volume each week."
@@ -3428,7 +3430,15 @@
     "cardAdd": "Add a reading",
     "cardOpen": "View and add",
     "cardLast": "Latest reading: {when}.",
-    "cardEmpty": "Temperature, humidity, pH: keep your readings in one place and compare them with published ranges where they exist."
+    "cardEmpty": "Temperature, humidity, pH: keep your readings in one place and compare them with published ranges where they exist.",
+    "rangeTolerated": "Still tolerated: {range}.",
+    "nightRange": "At night (8 pm to 8 am), the published range is {range}.",
+    "reuse": "{metric}: use the last value again, {value}",
+    "lastWaterChange": "Last water change: {when} ({value}).",
+    "savedWithin": "{count, plural, one {The value we could compare is within range} other {All # values we could compare are within range}}.",
+    "savedOutside": "Out of range: {metrics}.",
+    "savedFirst": "First reading saved.",
+    "savedNext": "Next time, one tap brings back each value and a chart shows what has changed."
   },
   "expenses": {
     "title": "Expenses",

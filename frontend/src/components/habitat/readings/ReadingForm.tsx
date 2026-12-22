@@ -1,14 +1,16 @@
 'use client';
 
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronDown, Clock, NotebookPen } from 'lucide-react';
+import { ChevronDown, Clock, CopyCheck, NotebookPen } from 'lucide-react';
 import { Button, Field, cx } from '@/components/ui';
 import { READING_FIELDS, type Reading, type ReadingField, type ReadingInput, type ReadingValues } from '@/lib/habitat/readings/api';
 import {
+  GRAMS_PER_LITRE,
   METRICS,
   OUT_OF_BOUNDS,
   assess,
+  boundsAt,
   fieldsFor,
   formatNumber,
   formatRangeText,
@@ -32,10 +34,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const toLocalInput = (date: Date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
+/** Valeur entière, sans séparateur de milliers : elle doit se relire à l'identique. */
+const toDraft = (locale: string, value: number) => new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 4 }).format(value);
+
 type Draft = Record<ReadingField, string>;
 
 /**
- * Saisie d'un relevé, pensée pour le pouce : clavier numérique, dernière valeur sous chaque champ,
+ * Saisie d'un relevé, pensée pour le pouce : clavier numérique, dernière valeur reprise d'un appui,
  * comparaison à la plage dès la frappe, date « maintenant » sauf avis contraire. Rien n'est
  * obligatoire, sauf une mesure au moins.
  */
@@ -69,11 +74,9 @@ export default function ReadingForm({
   const formRef = useRef<HTMLFormElement>(null);
   const waterId = useId();
 
-  const [draft, setDraft] = useState<Draft>(() => {
-    // Valeur entière, sans séparateur de milliers : elle doit se relire à l'identique.
-    const plain = new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 4 });
-    return Object.fromEntries(READING_FIELDS.map((f) => [f, initial?.[f] == null ? '' : plain.format(initial[f])])) as Draft;
-  });
+  const [draft, setDraft] = useState<Draft>(
+    () => Object.fromEntries(READING_FIELDS.map((f) => [f, initial?.[f] == null ? '' : toDraft(locale, initial[f])])) as Draft,
+  );
   const [takenAt, setTakenAt] = useState(() => (initial ? toLocalInput(new Date(initial.takenAt)) : ''));
   const [notes, setNotes] = useState(initial?.notes ?? '');
   const [showDate, setShowDate] = useState(Boolean(initial));
@@ -93,6 +96,16 @@ export default function ReadingForm({
     setErrors((e) => ({ ...e, [field]: undefined, form: undefined }));
   };
 
+  /** Au doigt, la touche « Suivant » du clavier passe à la mesure suivante ; au clavier d'ordinateur, Entrée enregistre. */
+  const nextOnEnter = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== 'Enter' || !window.matchMedia?.('(pointer: coarse)').matches) return;
+    const inputs = [...(formRef.current?.querySelectorAll<HTMLInputElement>('input[inputmode]') ?? [])];
+    const next = inputs[inputs.indexOf(event.currentTarget) + 1];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const found: typeof errors = {};
@@ -104,7 +117,7 @@ export default function ReadingForm({
         found[field] =
           parsed.error === OUT_OF_BOUNDS
             ? t('errors.outOfBounds', { min: formatNumber(locale, field, min), max: formatReading(locale, field, max) })
-            : t('errors.unreadable');
+            : t(parsed.error === GRAMS_PER_LITRE ? 'errors.density' : 'errors.unreadable');
       } else if (parsed.value !== null) values[field] = parsed.value;
       // Champ vidé lors d'une modification : la mesure est retirée.
       else if (initial && initial[field] !== null) values[field] = null;
@@ -127,37 +140,47 @@ export default function ReadingForm({
     });
   };
 
+  const lastWaterChange = initial ? undefined : latestOf(readings, 'waterChangePercent');
+
   /** Sous le champ : la comparaison pendant la frappe, sinon la dernière valeur connue. */
   const hintFor = (field: ReadingField) => {
     const parsed = parseReading(field, draft[field]);
     const range = rangeFor(field, kind, profile);
     if ('value' in parsed && parsed.value !== null) {
       const status = assess(parsed.value, range, at);
-      if (!status || !range) return undefined;
+      const bounds = range && boundsAt(range, at);
+      if (!status || !bounds) return undefined;
       return (
         <span className="inline-flex items-start gap-1">
           <span className="pt-0.5">
             <StatusIcon status={status} />
           </span>
-          {t(`hint.${status}`, { range: formatRangeText(locale, field, range) })}
+          {t(`hint.${status}`, { range: formatRangeText(locale, field, bounds), tolerated: range.tolerated ? formatRangeText(locale, field, range.tolerated) : '' })}
         </span>
       );
     }
     const last = initial ? undefined : latestOf(readings, field);
     if (last) {
+      const text = `${formatReading(locale, field, last.value)}, ${formatRelativeDays(daysFrom(last.at, now), locale)}`;
       return (
-        <>
-          <span className="sr-only">{t('last')} </span>
-          {`${formatReading(locale, field, last.value)}, ${formatRelativeDays(daysFrom(last.at, now), locale)}`}
-        </>
+        <button
+          type="button"
+          aria-label={t('reuse', { metric: fieldLabel(field, kind, profile), value: text })}
+          onClick={() => set(field, toDraft(locale, last.value))}
+          className="inline-flex min-h-11 w-full items-center gap-1.5 rounded-control text-left text-accent-text hover:underline"
+        >
+          <CopyCheck size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+          {text}
+        </button>
       );
     }
-    return range ? t('expected', { range: formatRangeText(locale, field, range) }) : undefined;
+    const bounds = range && boundsAt(range, at);
+    return bounds ? t('expected', { range: formatRangeText(locale, field, bounds) }) : undefined;
   };
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate className="grid gap-5">
-      <div className="grid grid-cols-2 items-start gap-x-3 gap-y-4">
+      <div className="grid grid-cols-2 items-start gap-x-3 gap-y-3 sm:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] sm:gap-x-4">
         {shown.map((field) => {
           const { unit } = METRICS[field];
           return (
@@ -179,6 +202,8 @@ export default function ReadingForm({
                     name={field}
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="next"
+                    onKeyDown={nextOnEnter}
                     autoComplete="off"
                     maxLength={8}
                     value={draft[field]}
@@ -204,7 +229,7 @@ export default function ReadingForm({
       ) : null}
 
       {holdsWater(kind) || initial?.waterChangePercent != null ? (
-        <fieldset className="m-0 grid min-w-0 gap-1.5 border-0 p-0" aria-describedby={errors.waterChangePercent ? `${waterId}-error` : undefined}>
+        <fieldset className="m-0 grid w-full max-w-md min-w-0 gap-1.5 border-0 p-0" aria-describedby={errors.waterChangePercent ? `${waterId}-error` : undefined}>
           <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t('fields.waterChangePercent')}</legend>
           <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_minmax(5rem,1.3fr)] gap-2">
             {WATER_CHANGES.map((percent) => {
@@ -242,6 +267,14 @@ export default function ReadingForm({
               </span>
             </span>
           </div>
+          {lastWaterChange ? (
+            <p className="m-0 text-meta text-ink-2">
+              {t('lastWaterChange', {
+                when: formatRelativeDays(daysFrom(lastWaterChange.at, now), locale),
+                value: formatReading(locale, 'waterChangePercent', lastWaterChange.value),
+              })}
+            </p>
+          ) : null}
           {errors.waterChangePercent ? (
             <p id={`${waterId}-error`} className="m-0 text-meta font-medium text-danger">
               {errors.waterChangePercent}

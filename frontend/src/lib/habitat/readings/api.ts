@@ -25,7 +25,7 @@ export interface Reading extends Record<ReadingField, number | null> {
   notes: string | null;
 }
 
-export type ReadingInput = ReadingValues & { takenAt?: string; notes?: string | null };
+export type ReadingInput = ReadingValues & { id?: string; takenAt?: string; notes?: string | null };
 
 interface ReadingsPage {
   items: Reading[];

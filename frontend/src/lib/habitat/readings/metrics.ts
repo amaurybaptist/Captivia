@@ -15,10 +15,14 @@ export interface SourcedRange {
   sources: string[];
 }
 
+/** `tolerated` : limites que la source dit supportées, autour de la plage qu'elle recommande. */
+type SpeciesRange = SourcedRange & { tolerated?: SourcedRange };
+
 interface SpeciesNeeds {
+  group: string;
   layout: string;
-  water?: Partial<Record<'temperature' | 'ph' | 'gh' | 'salinity' | 'ammonia' | 'nitrite' | 'nitrate', SourcedRange | null>>;
-  air?: Partial<Record<'basking' | 'cool' | 'warm' | 'night' | 'humidity', SourcedRange | null>>;
+  water?: Partial<Record<'temperature' | 'ph' | 'gh' | 'salinity' | 'ammonia' | 'nitrite' | 'nitrate', SpeciesRange | null>>;
+  air?: Partial<Record<'basking' | 'cool' | 'warm' | 'night' | 'humidity' | 'humidityNight', SpeciesRange | null>>;
 }
 
 const SPECIES = data.species as unknown as Record<string, SpeciesNeeds>;
@@ -76,6 +80,9 @@ export interface HabitatProfile {
 
 const KIND_OF_LAYOUT: Record<string, HabitatKind> = { freshwater: 'freshwater', marine: 'marine', paludarium: 'aquaterrarium' };
 
+/** Crevettes, écrevisses et grenouilles aquatiques du catalogue : leur classe n'y dit pas qu'elles vivent dans l'eau. */
+const AQUATIC_GENERA = /^(caridina|neocaridina|cherax|procambarus|hymenochirus|xenopus)\b/i;
+
 /**
  * Habitat d'un animal d'après son espèce, sinon d'après sa classe. `null` : mammifère ou oiseau, les
  * relevés ne le concernent pas. L'eau douce n'est qu'une proposition : la classe ne dit pas la salinité.
@@ -86,11 +93,11 @@ export function habitatProfile(scientificName?: string | null, animalClass?: str
   const group = silhouetteKindOf(animalClass);
   if (id && known) {
     const kind = KIND_OF_LAYOUT[known.layout] ?? 'terrarium';
-    return { speciesId: id, kind, certain: true, fish: group === 'fish', hotspot: Boolean(known.air?.basking) };
+    return { speciesId: id, kind, certain: true, fish: known.group === 'fish', hotspot: Boolean(known.air?.basking) };
   }
   // Un animal de l'atelier sans plage de relevé est un mammifère (hamster).
   if (id || group === 'mammal' || group === 'bird') return null;
-  const aquatic = group === 'fish' || /^(malacostraca|gastropoda|bivalvia|crust)/i.test(animalClass ?? '');
+  const aquatic = group === 'fish' || /^(malacostraca|gastropoda|bivalvia|crust)/i.test(animalClass ?? '') || AQUATIC_GENERA.test(scientificName ?? '');
   return { kind: aquatic ? 'freshwater' : 'terrarium', certain: false, fish: group === 'fish', hotspot: group === 'reptile' };
 }
 
@@ -100,21 +107,23 @@ export function fieldsFor(kind: HabitatKind, profile: Pick<HabitatProfile, 'hots
   return { main: main.filter((f) => f !== 'hotspotC'), more: [...more, ...main.filter((f) => f === 'hotspotC')] };
 }
 
-export interface MetricRange extends SourcedRange {
+export interface MetricRange extends SpeciesRange {
   /** Repère général d'aquarium, et non plage propre à l'espèce. */
   general: boolean;
-  /** Plancher admis la nuit, quand une source en publie un plus bas. */
+  /** La nuit : plage publiée, ou plancher seul (`max` nul) quand la source dit « peut descendre à ». */
   night?: SourcedRange;
   /** Sans objet la nuit : la lampe du point chaud est éteinte. */
   dayOnly?: boolean;
+  /** Repère qui s'ajoute aux nitrates de l'eau du robinet. */
+  aboveTap?: boolean;
 }
 
 /** Plage publiée d'une mesure pour cet animal, ou `null` : aucune appréciation. */
 export function rangeFor(field: ReadingField, kind: HabitatKind, profile: HabitatProfile): MetricRange | null {
   const needs = profile.speciesId ? SPECIES[profile.speciesId] : undefined;
-  const own = (range: SourcedRange | null | undefined, extra: Partial<MetricRange> = {}): MetricRange | null =>
+  const own = (range: SpeciesRange | null | undefined, extra: Partial<MetricRange> = {}): MetricRange | null =>
     range ? { ...range, general: false, ...extra } : null;
-  const rule = (range: SourcedRange): MetricRange | null => (holdsWater(kind) ? { ...range, general: true } : null);
+  const rule = (range: SourcedRange, extra: Partial<MetricRange> = {}): MetricRange | null => (holdsWater(kind) ? { ...range, general: true, ...extra } : null);
 
   switch (field) {
     case 'temperatureC':
@@ -122,7 +131,7 @@ export function rangeFor(field: ReadingField, kind: HabitatKind, profile: Habita
     case 'hotspotC':
       return own(needs?.air?.basking, { dayOnly: true });
     case 'humidity':
-      return own(needs?.air?.humidity);
+      return own(needs?.air?.humidity, { night: needs?.air?.humidityNight ?? undefined });
     case 'ph':
     case 'gh':
     case 'salinity':
@@ -131,33 +140,56 @@ export function rangeFor(field: ReadingField, kind: HabitatKind, profile: Habita
     case 'nitrite':
       return own(needs?.water?.[field]) ?? rule(READING_RULES[field]);
     case 'nitrate':
-      if (needs?.water?.nitrate) return own(needs.water.nitrate);
+      if (needs?.water?.nitrate) return own(needs.water.nitrate, { aboveTap: true });
       // En eau de mer, le repère publié ne vaut que pour un bac de poissons : coraux et crevettes demandent moins.
       if (kind === 'marine') return profile.fish ? rule(READING_RULES.nitrateMarine) : null;
-      return rule(READING_RULES.nitrateFreshwater);
+      return rule(READING_RULES.nitrateFreshwater, { aboveTap: true });
     default:
       return null;
   }
 }
 
-export type ReadingStatus = 'within' | 'above' | 'below';
+/** `tolerated` : hors de la plage recommandée, dans les limites que la même source dit supportées. */
+export type ReadingStatus = 'within' | 'tolerated' | 'above' | 'below';
+export const isOutside = (status: ReadingStatus | null | undefined): boolean => status === 'above' || status === 'below';
 
 /** Nuit au sens des plages de nuit : relevé pris entre 20 h et 8 h, heure de l'appareil. */
 export const isNight = (at: Date) => at.getHours() >= 20 || at.getHours() < 8;
 
+type Bounds = Pick<SourcedRange, 'min' | 'max'>;
+
+/** Bornes qui valent à cette heure : ce sont elles que l'écran écrit à côté de l'appréciation. */
+export function boundsAt(range: MetricRange, at: Date): Bounds | null {
+  if (!isNight(at)) return range;
+  if (range.dayOnly) return null;
+  if (range.night?.min == null) return range;
+  if (range.night.max !== null) return range.night;
+  return { min: range.min === null ? null : Math.min(range.night.min, range.min), max: range.max };
+}
+
 export function assess(value: number, range: MetricRange | null, at: Date): ReadingStatus | null {
-  if (!range) return null;
-  const night = isNight(at);
-  if (night && range.dayOnly) return null;
-  const min = night && range.night?.min != null && range.min !== null ? Math.min(range.night.min, range.min) : range.min;
-  if (min !== null && value < min) return 'below';
-  if (range.max !== null && value > range.max) return 'above';
-  return 'within';
+  const bounds = range && boundsAt(range, at);
+  if (!range || !bounds) return null;
+  const inside = ({ min, max }: Bounds) => (min === null || value >= min) && (max === null || value <= max);
+  if (inside(bounds)) {
+    // Un point chaud dont la source n'écrit que le maximum : plus bas, rien ne dit s'il chauffe assez.
+    return range.dayOnly && bounds.min === null ? null : 'within';
+  }
+  if (range.tolerated && inside(range.tolerated)) return 'tolerated';
+  // Au crépuscule, l'habitat passe d'une plage à l'autre : entre les deux, on ne se prononce pas.
+  if (bounds !== range && range.night?.max != null) {
+    const lows = [bounds.min, range.min].filter((v) => v !== null);
+    const highs = [bounds.max, range.max].filter((v) => v !== null);
+    if (inside({ min: Math.min(...lows), max: Math.max(...highs) })) return null;
+  }
+  return bounds.min !== null && value < bounds.min ? 'below' : 'above';
 }
 
 export const UNREADABLE = 'unreadable';
 export const OUT_OF_BOUNDS = 'outOfBounds';
-export type ParsedReading = { value: number | null } | { error: typeof UNREADABLE | typeof OUT_OF_BOUNDS };
+/** Salinité en g/L (« 35 ») tapée à la place d'une densité (« 1,025 »). */
+export const GRAMS_PER_LITRE = 'gramsPerLitre';
+export type ParsedReading = { value: number | null } | { error: typeof UNREADABLE | typeof OUT_OF_BOUNDS | typeof GRAMS_PER_LITRE };
 
 /** Saisie au clavier : « 7,2 », « -3 », vide (non mesuré) ; une densité « 1025 » se lit 1,025. */
 export function parseReading(field: ReadingField, raw: string): ParsedReading {
@@ -166,9 +198,11 @@ export function parseReading(field: ReadingField, raw: string): ParsedReading {
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(text)) return { error: UNREADABLE };
   let value = Number(text);
   if (field === 'salinity' && /^\d{4}$/.test(text)) value /= 1000;
-  const { min, max } = METRICS[field];
+  if (field === 'salinity' && value >= 5 && value <= 50) return { error: GRAMS_PER_LITRE };
+  const { min, max, decimals } = METRICS[field];
   if (value < min || value > max || (field === 'waterChangePercent' && !Number.isInteger(value))) return { error: OUT_OF_BOUNDS };
-  return { value: Number(value.toFixed(4)) };
+  // La valeur gardée est celle qui s'affiche : « 26 °C » ne peut pas être « au-dessus de 24–26 ».
+  return { value: Number(value.toFixed(decimals)) };
 }
 
 const NBSP = '\u00a0';

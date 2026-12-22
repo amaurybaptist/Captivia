@@ -13,6 +13,7 @@ import {
   formatRangeText,
   formatReading,
   holdsWater,
+  isOutside,
   type HabitatKind,
   type MetricRange,
   type ReadingStatus,
@@ -25,11 +26,12 @@ import { Note, Sources, StatusBadge, StatusIcon } from './shared';
 const unbroken = (range: string) => range.replace('–', '–\u2060');
 
 /** Ce que disent les règles publiées quand un composé azoté dépasse son repère ; rien d'autre. */
-function WaterAdvice({ field, kind }: { field: ReadingField; kind: HabitatKind }) {
+function WaterAdvice({ field, kind, fish }: { field: ReadingField; kind: HabitatKind; fish: boolean }) {
   const t = useTranslations('habitatReadings.advice');
   const locale = useLocale();
   const weekly = READING_RULES[kind === 'marine' ? 'waterChangeMarine' : 'waterChangeFreshwater'];
-  const half = field !== 'nitrate' && kind !== 'marine';
+  // Consigne écrite pour des poissons d'eau douce : ni une crevette ni une tortue ne la reçoit.
+  const half = field !== 'nitrate' && kind === 'freshwater' && fish;
   const rule = half ? READING_RULES.halfWaterDaily : weekly;
   return (
     <p className="m-0 rounded-control bg-warn-soft px-3 py-2.5 text-ui text-ink">
@@ -43,6 +45,7 @@ export default function MetricPanel({
   field,
   label,
   kind,
+  fish,
   range,
   latest,
   points,
@@ -52,6 +55,7 @@ export default function MetricPanel({
   field: ReadingField;
   label: string;
   kind: HabitatKind;
+  fish: boolean;
   range: MetricRange | null;
   latest: SeriesPoint;
   /** Points de la période, du plus ancien au plus récent. */
@@ -97,13 +101,18 @@ export default function MetricPanel({
             <span aria-hidden="true" className="mr-2 inline-block h-3 w-4 translate-y-px border-y-[1.5px] border-dashed border-ink-2 bg-accent-soft" />
             {t(range.general ? 'rangeGeneral' : 'rangeSpecies', { range: unbroken(formatRangeText(locale, field, range)) })} <Sources urls={range.sources} />
           </Note>
+          {range.tolerated ? (
+            <Note>
+              {t('rangeTolerated', { range: unbroken(formatRangeText(locale, field, range.tolerated)) })} <Sources urls={range.tolerated.sources} />
+            </Note>
+          ) : null}
           {range.night?.min != null ? (
             <Note>
-              {t('night', { value: format(range.night.min) })} <Sources urls={range.night.sources} />
+              {range.night.max === null ? t('night', { value: format(range.night.min) }) : t('nightRange', { range: unbroken(formatRangeText(locale, field, range.night)) })} <Sources urls={range.night.sources} />
             </Note>
           ) : null}
           {range.dayOnly ? <Note>{t('dayOnly')}</Note> : null}
-          {field === 'nitrate' ? <Note>{t('tapWater')}</Note> : null}
+          {range.aboveTap ? <Note>{t('tapWater')}</Note> : null}
         </div>
       ) : events && weekly ? (
         <Note>
@@ -113,12 +122,12 @@ export default function MetricPanel({
         <Note>{t('noRange')}</Note>
       )}
 
-      {status === 'above' && (field === 'ammonia' || field === 'nitrite' || field === 'nitrate') ? <WaterAdvice field={field} kind={kind} /> : null}
+      {status === 'above' && (field === 'ammonia' || field === 'nitrite' || field === 'nitrate') ? <WaterAdvice field={field} kind={kind} fish={fish} /> : null}
 
       {points.length >= 2 ? (
         <>
           <TimeChart
-            points={points.map((p): TimePoint => ({ ...p, outside: ['above', 'below'].includes(statusOf(p) ?? '') }))}
+            points={points.map((p): TimePoint => ({ ...p, outside: isOutside(statusOf(p)) }))}
             from={from ?? points[0].at}
             to={from ? now : points[points.length - 1].at}
             band={range}

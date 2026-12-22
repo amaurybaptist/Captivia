@@ -6,7 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Link } from '@/i18n/navigation';
 import { Card, Skeleton, buttonClasses } from '@/components/ui';
 import { listReadings, type Reading } from '@/lib/habitat/readings/api';
-import { assess, fieldsFor, formatReading, habitatProfile, rangeFor } from '@/lib/habitat/readings/metrics';
+import { assess, fieldsFor, formatReading, habitatProfile, holdsWater, isOutside, rangeFor } from '@/lib/habitat/readings/metrics';
 import { kindOf, storedKind } from '@/lib/habitat/readings/kind';
 import { latestOf } from '@/lib/habitat/readings/series';
 import { animalReadingsPath } from '@/lib/platform';
@@ -14,7 +14,7 @@ import { daysFrom, formatRelativeDays } from '@/lib/today';
 import { StatusBadge, useFieldLabel } from './shared';
 
 /** Relevés lus pour retrouver la dernière valeur de chaque mesure. */
-const RECENT = 20;
+const RECENT = 100;
 
 export default function HabitatReadingsCardContent({ animalId, scientificName, animalClass }: { animalId: string; scientificName?: string; animalClass?: string }) {
   const t = useTranslations('habitatReadings');
@@ -52,7 +52,9 @@ export default function HabitatReadingsCardContent({ animalId, scientificName, a
       })
     : [];
   // Ce qui sort de la plage passe devant ; quatre valeurs au plus, la page a le reste.
-  const shown = [...latest].sort((a, b) => Number(['above', 'below'].includes(b.status ?? '')) - Number(['above', 'below'].includes(a.status ?? ''))).slice(0, 4);
+  const shown = [...latest].sort((a, b) => Number(isOutside(b.status)) - Number(isOutside(a.status))).slice(0, 4);
+
+  const waterChange = readings && holdsWater(kind) ? latestOf(readings, 'waterChangePercent') : undefined;
 
   return (
     <Card
@@ -67,8 +69,9 @@ export default function HabitatReadingsCardContent({ animalId, scientificName, a
     >
       {readings === null && !failed ? (
         <Skeleton width="60%" />
-      ) : shown.length > 0 && readings ? (
+      ) : readings?.length ? (
         <div className="grid gap-3">
+          {shown.length > 0 ? (
           <dl className="m-0 grid gap-2">
             {shown.map(({ field, point, status }) => (
               <div key={field} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -80,7 +83,11 @@ export default function HabitatReadingsCardContent({ animalId, scientificName, a
               </div>
             ))}
           </dl>
-          <p className="m-0 text-meta text-ink-2">{t('cardLast', { when: formatRelativeDays(daysFrom(readings[0].takenAt, now), locale) })}</p>
+          ) : null}
+          <p className="m-0 text-meta text-ink-2">
+            {t('cardLast', { when: formatRelativeDays(daysFrom(readings[0].takenAt, now), locale) })}
+            {waterChange ? <> {t('lastWaterChange', { when: formatRelativeDays(daysFrom(waterChange.at, now), locale), value: formatReading(locale, 'waterChangePercent', waterChange.value) })}</> : null}
+          </p>
         </div>
       ) : (
         <p className="m-0 text-ui text-ink-2">{t('cardEmpty')}</p>
