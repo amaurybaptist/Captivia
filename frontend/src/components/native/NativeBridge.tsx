@@ -20,7 +20,7 @@ import {
   type SyncResult,
 } from '@/lib/local-reminders';
 import { forgetNativePushSession, pushNotificationRoute, syncNativePush } from '@/lib/native-push';
-import { IS_MOBILE_BUILD, animalDetailPath, isNative } from '@/lib/platform';
+import { animalDetailPath, isNative } from '@/lib/platform';
 import { syncPurchasesUser } from '@/lib/purchases';
 import { NotificationPrimer } from './NotificationPrimer';
 import { useReminderTexts } from './useReminderTexts';
@@ -84,7 +84,7 @@ async function mayOfferPermission(): Promise<boolean> {
 let launchUrlHandled = false;
 
 /**
- * Pont avec le système, monté une seule fois (layout racine), actif seulement dans l'app native :
+ * Pont avec le système, monté une seule fois (`NativeMount`, layout racine), actif seulement dans l'app native :
  * - Universal Links / App Links (`appUrlOpen`) → route de l'app (W6-09) ;
  * - rappels locaux (W6-06) et push natif (W6-07) : synchronisés après la connexion (invité compris),
  *   à chaque retour au premier plan et après la création d'un soin ; annulés à la déconnexion ; une
@@ -247,10 +247,3 @@ export function NativeBridgeEffects() {
 
   return <NotificationPrimer open={primerOpen} busy={primerBusy} onAccept={() => void acceptPrimer()} onLater={laterPrimer} />;
 }
-
-/** Monté dans le layout racine ; rien sur le web (hors export mobile). */
-export function NativeBridge() {
-  return IS_MOBILE_BUILD ? <NativeBridgeEffects /> : null;
-}
-
-export default NativeBridge;

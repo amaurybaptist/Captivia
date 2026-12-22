@@ -16,7 +16,12 @@ export default function proxy(request: NextRequest) {
   // Exception : un pseudo de la communauté peut contenir un point (`/communaute/u/gecko.lea`).
   const isMemberProfile = /^(\/[a-z]{2})?\/communaute\/u\/[^/]+\/?$/.test(pathname);
   if (pathname.startsWith('/.well-known/') || (/\.[a-zA-Z0-9]+$/.test(pathname) && !isMemberProfile)) {
-    return NextResponse.next();
+    // Fichier inconnu sous une langue (`/en/x.png`) : la 404 parle la langue de l'adresse.
+    const locale = routing.locales.find((code) => pathname.startsWith(`/${code}/`));
+    if (!locale) return NextResponse.next();
+    const headers = new Headers(request.headers);
+    headers.set('x-next-intl-locale', locale);
+    return NextResponse.next({ request: { headers } });
   }
   // Images Open Graph (`/<locale>/opengraph-image-…`) : servies telles quelles, y compris pour la
   // locale par défaut — sans quoi `og:image` répondrait par une redirection 307 vers l'URL sans
@@ -25,7 +30,12 @@ export default function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+  // L'adaptateur Netlify oublie les en-têtes de requête du middleware quand l'adresse ne change pas
+  // (`/de/…`) et que la réponse n'a aucun en-tête à elle : la 404 y perdrait sa langue.
+  const locale = response.headers.get('x-middleware-request-x-next-intl-locale');
+  if (locale) response.headers.set('Content-Language', locale);
+  return response;
 }
 
 // Match all pathnames except api, _next, _vercel (path-to-regexp compatible for Next.js 16/Turbopack)

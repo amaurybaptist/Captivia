@@ -38,7 +38,7 @@ function AccountHeader() {
       </a>
       <header className="site-header noprint">
         <div className="cv-container site-header__bar">
-          <Link href="/" className="site-brand">
+          <Link href="/" prefetch={false} className="site-brand">
             <BrandMark className="site-brand__mark" />
             <span className="site-brand__name">{t('common.appName')}</span>
           </Link>

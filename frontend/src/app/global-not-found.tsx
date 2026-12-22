@@ -5,7 +5,7 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { MarketingFrame } from '@/components/frames/MarketingFrame';
 import { NotFoundContent } from '@/components/NotFoundContent';
-import { frameMessages } from '@/lib/frame-messages';
+import { FRAME_MESSAGES, pickMessages } from '@/lib/route-messages';
 import { getSiteUrl, SITE_NAME } from '@/lib/seo';
 import { bodyClasses, fontVariables } from './fonts';
 import './globals.css';
@@ -19,6 +19,9 @@ import './globals.css';
  * Next contourne ici les layouts : le document (langue, polices, thème, session) est complet.
  * La langue est celle de l'adresse, transmise par le middleware next-intl (`getLocale`).
  * Écartée du build mobile (scripts/build-mobile.mjs) : l'app n'a pas de serveur.
+ *
+ * Repli si Next retire l'option : supprimer ce fichier et `globalNotFound`, puis créer
+ * `[locale]/[...rest]/page.tsx` qui appelle `notFound()` ; `[locale]/not-found.tsx` affiche la page.
  */
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,7 +48,7 @@ export const viewport: Viewport = {
 
 export default async function GlobalNotFound() {
   const locale = await getLocale();
-  const messages = frameMessages(await getMessages({ locale }));
+  const messages = pickMessages(await getMessages({ locale }), FRAME_MESSAGES);
 
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>

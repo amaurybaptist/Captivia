@@ -71,7 +71,8 @@ type AuthState = { user: { id: string; isGuest?: boolean } | null; token: string
 let mockAuth: AuthState = { user: null, token: null, isLoading: true };
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => mockAuth }));
 
-import { NativeBridge, NativeBridgeEffects, handleBackButton } from '../native/NativeBridge';
+import { NativeMount } from '../native/NativeMount';
+import { NativeBridgeEffects, handleBackButton } from '../native/NativeBridge';
 import { REMINDER_KIND } from '@/lib/local-reminders';
 
 const flush = () => act(async () => {
@@ -129,7 +130,7 @@ describe('handleBackButton', () => {
 
 describe('NativeBridge', () => {
   it('ne fait rien sur le web (hors export mobile)', async () => {
-    const { container } = render(<NativeBridge />);
+    const { container } = render(<NativeMount />);
     await flush();
     expect(container.innerHTML).toBe('');
     expect(mockApp.addListener).not.toHaveBeenCalled();

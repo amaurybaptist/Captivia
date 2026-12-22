@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { setRequestLocale } from 'next-intl/server';
 import { MarketingFrame } from '@/components/frames/MarketingFrame';
+import { RouteMessages } from '@/components/i18n/RouteMessages';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import { MARKETING_MESSAGES } from '@/lib/route-messages';
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
@@ -17,8 +19,10 @@ export default async function MarketingLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <MarketingFrame>
-      <ErrorBoundary>{children}</ErrorBoundary>
-    </MarketingFrame>
+    <RouteMessages locale={locale} names={MARKETING_MESSAGES}>
+      <MarketingFrame>
+        <ErrorBoundary>{children}</ErrorBoundary>
+      </MarketingFrame>
+    </RouteMessages>
   );
 }

@@ -123,7 +123,7 @@ export function AppHeader() {
       </a>
       <header className="site-header noprint" data-auth={authState}>
         <div className="cv-container site-header__bar">
-          <Link href="/" className="site-brand" onClick={closeMenu}>
+          <Link href="/" prefetch={false} className="site-brand" onClick={closeMenu}>
             <BrandMark className="site-brand__mark" />
             <span className="site-brand__name">{t('common.appName')}</span>
           </Link>

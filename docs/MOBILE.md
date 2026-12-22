@@ -185,8 +185,8 @@ qu'avec `saveToGallery: true`. Ne **pas** déclarer `android.permission.CAMERA` 
 
 ### 4.4 Pont natif (`src/components/native/NativeBridge.tsx`)
 
-Monté **une fois** dans `src/app/[locale]/layout.tsx`, rendu seulement dans l'export mobile, actif
-seulement si `isNative()` :
+Monté **une fois** par `NativeMount` (`src/app/[locale]/layout.tsx`), chargé seulement dans l'export mobile,
+actif seulement si `isNative()` :
 
 - `appUrlOpen` et `App.getLaunchUrl()` (lien ouvert à froid, traité une seule fois) →
   `mapWebUrlToAppRoute` → `router.push` (§ 8.5) ;

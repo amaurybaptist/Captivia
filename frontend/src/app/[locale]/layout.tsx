@@ -6,9 +6,9 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { routing } from '../../../i18n/routing';
 import { buildPageMetadata, defaultShareImage, getSiteUrl, SITE_NAME } from '@/lib/seo';
 import { AuthProvider } from '@/contexts/AuthContext';
-import { NativeWelcome } from '@/components/guest/NativeWelcome';
-import { NativeBridge } from '@/components/native/NativeBridge';
+import { NativeMount } from '@/components/native/NativeMount';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import { FRAME_MESSAGES, NATIVE_MESSAGES, pickMessages } from '@/lib/route-messages';
 import { bodyClasses, fontVariables } from '../fonts';
 import '../globals.css';
 
@@ -64,12 +64,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  // Les textes de la landing sont rendus côté serveur : seuls `landing.search` (composant client
-  // de recherche) et `landing.photos` (textes alternatifs de `CommonsPhoto`, écrans de compte et
-  // essai) sont transmis au navigateur, pour ne pas alourdir chaque page de ~11 Ko.
-  const { landing, ...shared } = await getMessages({ locale });
-  const landingMessages = landing as Record<string, unknown> | undefined;
-  const messages = { ...shared, landing: { search: landingMessages?.search, photos: landingMessages?.photos } };
+  // Cadre seulement : chaque groupe de routes ajoute ses textes (lib/route-messages).
+  // Variable lue ici : `lib/platform` contient des hooks, réservés au navigateur.
+  const names = process.env.NEXT_PUBLIC_MOBILE_BUILD === '1' ? [...FRAME_MESSAGES, ...NATIVE_MESSAGES] : FRAME_MESSAGES;
+  const messages = pickMessages(await getMessages({ locale }), names);
 
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>
@@ -81,10 +79,8 @@ export default async function LocaleLayout({
             {/* Aucun cadre ici : chaque groupe de routes apporte le sien — (app) AppShell, (marketing)
                 MarketingFrame, (auth) AccountFrame — ; error.tsx et not-found.tsx portent MarketingFrame. */}
             <ErrorBoundary>{children}</ErrorBoundary>
-            {/* App mobile : premier lancement sans session → essai sans compte proposé. */}
-            <NativeWelcome />
-            {/* App mobile : liens universels, rappels locaux, bouton retour Android (rien sur le web). */}
-            <NativeBridge />
+            {/* App installée : premier lancement, liens universels, rappels, bouton retour (rien sur le site). */}
+            <NativeMount />
           </AuthProvider>
         </NextIntlClientProvider>
       </body>

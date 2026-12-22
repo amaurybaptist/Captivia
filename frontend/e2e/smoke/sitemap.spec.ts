@@ -83,3 +83,18 @@ for (const { path, lang, heading } of [
 test('adresse inconnue avec une extension : 404, pas une erreur du serveur', async ({ request }) => {
   expect((await request.get('/fichier-inconnu.png')).status()).toBe(404);
 });
+
+test('404 : la langue de l’adresse voyage aussi dans l’en-tête, que l’hébergeur transmet', async ({ request }) => {
+  for (const [path, language] of [['/adresse-inconnue', 'fr'], ['/de/xx', 'de'], ['/pt/guide/x', 'pt']]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(404);
+    expect(response.headers()['content-language']).toBe(language);
+    expect(await response.text()).toContain(`<html lang="${language}"`);
+  }
+});
+
+test('404 d’un fichier inconnu sous une langue : dans cette langue', async ({ request }) => {
+  const response = await request.get('/en/x.png');
+  expect(response.status()).toBe(404);
+  expect(await response.text()).toContain('<html lang="en"');
+});
