@@ -20,6 +20,8 @@ import { useGameText } from './useGameText';
 
 /** Temps laissé à chaque réparation : le fondu, puis de quoi voir ce qui a changé. */
 const REPAIR_MS = 1500;
+/** Les boutons se remplacent au même endroit : un double toucher ne doit pas déclencher l'action suivante. */
+const SETTLE_MS = 450;
 
 function marksOf(scenario: Scenario, round: GameRound, repaired: number, status: (key: 'found' | 'missed' | 'wrong') => string): StageMark[] {
   const number = (topic: Topic) => scenario.rows.indexOf(topic) + 1;
@@ -27,7 +29,7 @@ function marksOf(scenario: Scenario, round: GameRound, repaired: number, status:
     return scenario.rows.map((topic) => ({ topic, number: number(topic), state: round.picks.includes(topic) ? 'picked' : 'open' }));
   }
   // Chaque erreur réparée passe au vert ; une fois tout réparé, il ne reste que des points réglés.
-  if (round.phase === 'repaired') return scenario.faults.map(({ topic }, i) => ({ topic, number: number(topic), state: i < repaired ? 'found' : 'missed' }));
+  if (round.phase === 'repaired') return scenario.faults.map(({ topic }, i) => ({ topic, number: number(topic), state: i < repaired ? 'found' : 'open' }));
   const { found, missed, wrong } = judge(scenario, round.answers[round.answers.length - 1] ?? []);
   return (['found', 'missed', 'wrong'] as const).flatMap((state) => ({ found, missed, wrong })[state].map((topic) => ({ topic, number: number(topic), state, status: status(state) })));
 }
@@ -36,10 +38,11 @@ interface GamePlayProps {
   initial: GameRound;
   onChange: (round: GameRound) => void;
   onNewRound: () => void;
+  onResumeFree: (() => void) | null;
   onLeave: () => void;
 }
 
-export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayProps) {
+export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave }: GamePlayProps) {
   const t = useTranslations('habitatGame');
   const text = useGameText();
   const [round, setRound] = useState(initial);
@@ -73,6 +76,11 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
     },
     [onChange],
   );
+  const changedAt = useRef(-SETTLE_MS);
+  useEffect(() => {
+    if (phase !== initial.phase || answers.length !== initial.answers.length) changedAt.current = performance.now();
+  }, [answers.length, initial, phase]);
+  const tooSoon = () => performance.now() - changedAt.current < SETTLE_MS;
   /** Si la scène a défilé hors de vue, elle revient : c'est elle qui change. */
   const showStage = () => {
     const box = stage.current?.querySelector('figure')?.getBoundingClientRect();
@@ -80,12 +88,14 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
   };
   /** Garde l'image d'avant le temps du fondu, puis change la scène. */
   const compare = async () => {
+    if (tooSoon()) return;
     showStage();
     await hold.current?.();
     setStep(null);
     act({ type: 'compare' });
   };
   const repair = () => {
+    if (tooSoon()) return;
     showStage();
     setStep(motionAllowed && supported && !plan ? 0 : null);
     act({ type: 'repair' });
@@ -121,7 +131,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
     // Réparer ou revoir l'habitat de départ ne déplace rien ; changer d'habitat, si.
   }, [index, searching, finished]);
 
-  if (finished) return <GameSummary round={round} scenarios={scenarios} onNewRound={onNewRound} onLeave={onLeave} />;
+  if (finished) return <GameSummary round={round} scenarios={scenarios} onNewRound={onNewRound} onResumeFree={onResumeFree} onLeave={onLeave} />;
 
   const species = speciesOf(scenario.speciesId);
   const adult = text.adult(species);
@@ -137,6 +147,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
   };
   const nextButton = (variant: 'primary' | 'secondary') => (
     <Button size="lg" variant={variant} wrap className="flex-1 lg:flex-none" onClick={() => {
+        if (tooSoon()) return;
         setStep(null);
         act({ type: 'next', total: scenarios.length });
       }}>
@@ -162,7 +173,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
         ) : null}
       </div>
       <div className="grid gap-1">
-        <h2 id="habitat-game-species" ref={heading} tabIndex={-1} className="m-0 scroll-mt-10 font-display text-h3 font-semibold text-ink outline-none">
+        <h2 id="habitat-game-species" ref={heading} tabIndex={-1} aria-describedby="habitat-game-count" className="m-0 scroll-mt-10 font-display text-h3 font-semibold text-ink outline-none">
           {text.name(species.id)}
         </h2>
         <p className="m-0 text-ui text-ink-2">
@@ -171,7 +182,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
           </i>
           {adult ? ` · ${t('adult', { size: adult })}` : null}
         </p>
-        <p className="m-0 mt-1 text-body text-ink">{scenario.announced ? t('count', { count: scenario.faults.length }) : t('countHidden', { most: MOST_FAULTS })}</p>
+        <p id="habitat-game-count" className="m-0 mt-1 text-body text-ink">{scenario.announced ? t('count', { count: scenario.faults.length }) : t('countHidden', { most: MOST_FAULTS })}</p>
       </div>
 
       <div className="habitat-studio-bench habitat-game-bench">
@@ -198,8 +209,8 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
               described={described}
               onDescribe={setDescribed}
               onToggle={(topic) => act({ type: 'toggle', topic })}
-              onHint={() => act({ type: 'hint', scenario })}
-              onCheck={() => act({ type: 'check' })}
+              onHint={() => tooSoon() || act({ type: 'hint', scenario })}
+              onCheck={() => tooSoon() || act({ type: 'check' })}
             />
           ) : (
             <>

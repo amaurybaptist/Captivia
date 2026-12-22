@@ -16,11 +16,13 @@ interface GameSummaryProps {
   round: GameRound;
   scenarios: Scenario[];
   onNewRound: () => void;
+  /** Partie libre laissée en cours pendant l'habitat du jour. */
+  onResumeFree: (() => void) | null;
   onLeave: () => void;
 }
 
 /** Fin de partie : ce qui a été vu, ce qu'il reste à retenir, et un résultat à partager sans rien dévoiler. */
-export function GameSummary({ round, scenarios, onNewRound, onLeave }: GameSummaryProps) {
+export function GameSummary({ round, scenarios, onNewRound, onResumeFree, onLeave }: GameSummaryProps) {
   const t = useTranslations('habitatGame');
   const locale = useLocale();
   const text = useGameText();
@@ -67,7 +69,7 @@ export function GameSummary({ round, scenarios, onNewRound, onLeave }: GameSumma
           <p className="m-0 text-body text-ink-2">{[t('summary.wrong', { count: wrong }), round.hinted ? t('summary.hints', { count: round.hinted }) : null].filter(Boolean).join(' ')}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button onClick={onNewRound}>{t(daily ? 'summary.tryFree' : 'summary.again')}</Button>
+          {onResumeFree ? <Button onClick={onResumeFree}>{t('summary.resumeFree')}</Button> : <Button onClick={onNewRound}>{t(daily ? 'summary.tryFree' : 'summary.again')}</Button>}
           <Button variant="secondary" iconStart={<Share2 size={18} aria-hidden="true" />} onClick={() => void share()}>
             {t('share.action')}
           </Button>

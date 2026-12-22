@@ -1,5 +1,6 @@
 'use client';
 
+import type { KeyboardEvent } from 'react';
 import { Lightbulb } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button, cx } from '@/components/ui';
@@ -21,6 +22,13 @@ interface GameSearchProps {
   onHint: () => void;
   onCheck: () => void;
 }
+
+/** Entrée sur une case la coche, au lieu de valider la réponse encore incomplète. */
+const onEnter = (toggle: () => void) => (event: KeyboardEvent) => {
+  if (event.key !== 'Enter') return;
+  event.preventDefault();
+  if (!event.repeat) toggle();
+};
 
 /** Chercher : une ligne par élément, à cocher ici ou dans l'image. */
 export function GameSearch({ scenario, picks, hints, pictured, described, onDescribe, onToggle, onHint, onCheck }: GameSearchProps) {
@@ -59,7 +67,7 @@ export function GameSearch({ scenario, picks, hints, pictured, described, onDesc
                     checked ? 'border-accent bg-accent-soft' : 'border-line-field bg-surface hover:border-accent hover:bg-sunken',
                   )}
                 >
-                  <span aria-hidden="true" className={cx('w-4 shrink-0 text-center font-mono text-ui', checked ? 'text-accent-text' : 'text-ink-2')}>
+                  <span className={cx('w-4 shrink-0 text-center font-mono text-ui', checked ? 'text-accent-text' : 'text-ink-2')}>
                     {i + 1}
                   </span>
                   <span className="grid min-w-0 flex-1">
@@ -72,7 +80,7 @@ export function GameSearch({ scenario, picks, hints, pictured, described, onDesc
                     <span className={hidden ? 'sr-only' : 'text-ui text-ink-2'}>{text.value(found, topic)}</span>
                     {hints.includes(topic) ? <span className="mt-1 text-ui font-medium text-accent-text">{t('hintNeed', { value: text.expected(right, topic) })}</span> : null}
                   </span>
-                  <input type="checkbox" className="habitat-game-anchor size-5 shrink-0 accent-accent" checked={checked} onChange={() => onToggle(topic)} />
+                  <input type="checkbox" className="habitat-game-anchor size-5 shrink-0 accent-accent" checked={checked} onKeyDown={onEnter(() => onToggle(topic))} onChange={() => onToggle(topic)} />
                 </label>
               </li>
             );
@@ -81,7 +89,7 @@ export function GameSearch({ scenario, picks, hints, pictured, described, onDesc
       </fieldset>
       {pictured ? (
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-ui text-ink">
-          <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={described} onChange={(event) => onDescribe(event.target.checked)} />
+          <input type="checkbox" className="habitat-game-anchor size-5 shrink-0 accent-accent" checked={described} onKeyDown={onEnter(() => onDescribe(!described))} onChange={(event) => onDescribe(event.target.checked)} />
           {t('describe')}
         </label>
       ) : null}

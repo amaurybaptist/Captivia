@@ -16,6 +16,12 @@ import { useGameText } from './useGameText';
 import '../studio/studio.css';
 import './game.css';
 
+/** La scène n'a pas pu se charger ou s'est arrêtée : toute la partie passe au plan. */
+function Fallen({ onFailure, children }: { onFailure: () => void; children: ReactNode }) {
+  useEffect(() => onFailure(), [onFailure]);
+  return children;
+}
+
 const StudioScene = dynamic(() => import('../studio/StudioScene'), { ssr: false, loading: SceneLoading });
 
 export interface StageMark {
@@ -124,15 +130,23 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
   }, [veil]);
 
   const measures = { width: text.centimetres(dimensions.width), depth: text.centimetres(dimensions.depth), height: text.centimetres(dimensions.height) };
+  const [pixels, setPixels] = useState<number | undefined>();
+  const frame = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!frame.current || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([entry]) => setPixels(Math.round(entry.contentRect.width) - 32));
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, []);
   const drawing: ReactNode = (
-    <StudioPlan dimensions={dimensions} items={items} markers={markers} measures={measures} onSelect={touch} title={studio('plan.title', { species: text.name(species.id), size: formatDimensions(locale, dimensions) })} />
+    <StudioPlan pixels={pixels} dimensions={dimensions} items={items} markers={markers} measures={measures} onSelect={touch} title={studio('plan.title', { species: text.name(species.id), size: formatDimensions(locale, dimensions) })} />
   );
 
   return (
     <div className="habitat-studio-stage">
-      <figure className="habitat-studio-frame habitat-game-frame m-0" data-layout={species.layout}>
+      <figure ref={frame} className="habitat-studio-frame habitat-game-frame m-0" data-layout={species.layout}>
         {sceneOn ? (
-          <ErrorBoundary fallback={<div className="habitat-game-plan">{drawing}</div>}>
+          <ErrorBoundary fallback={<Fallen onFailure={onFailure}><div className="habitat-game-plan">{drawing}</div></Fallen>}>
             <StudioScene
               species={species}
               dimensions={dimensions}
@@ -158,9 +172,10 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
         )}
         {veil ? <div aria-hidden="true" className="habitat-game-veil" style={{ backgroundImage: `url(${veil})` }} /> : null}
       </figure>
-      {!supported ? (
-        <p className="noprint m-0 text-meta text-ink-2">{t('planHint')}</p>
-      ) : (
+      <p role="status" className="noprint m-0 text-meta text-ink-2">
+        {supported ? null : t('planHint')}
+      </p>
+      {!supported ? null : (
         <div className="habitat-game-tools noprint" role="group" aria-label={studio('scene.toolbar')}>
           {sceneOn ? (
             <>

@@ -84,7 +84,7 @@ export function GameAnswer({ scenario, picks, repair, verdictRef }: GameAnswerPr
             {t('repairing', { topic: t(`topics.${repair.next}`) })}
           </p>
         ) : null}
-        <p role="status" className="m-0 flex items-center gap-1.5 text-ui font-medium text-ok empty:hidden">
+        <p role="status" className="m-0 flex items-center gap-1.5 text-ui font-medium text-ok">
           {repair && !repair.next ? (
             <>
               <Check size={16} aria-hidden="true" />

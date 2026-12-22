@@ -3359,7 +3359,7 @@
     "hintNeed": "Necesita: {value}",
     "hintPair": "Compara las líneas {a} y {b}: una de las dos no está bien.",
     "hintOne": "Mira con más atención la línea {a}.",
-    "planHint": "La vista 3D no funciona en este dispositivo. El plano muestra el mismo hábitat y la lista recoge todas las mediciones.",
+    "planHint": "La vista 3D no está disponible por el momento. El plano muestra el mismo hábitat y la lista recoge todas las mediciones.",
     "pickFirst": "Marca al menos una línea para comprobar.",
     "picked": "{count, plural, one {# línea marcada} other {# líneas marcadas}}",
     "pickedMore": "{count, plural, one {# línea marcada} other {# líneas marcadas}} para {total, plural, one {un error} other {# errores}}",
@@ -3397,6 +3397,7 @@
       "score": "{found} de {total}",
       "again": "Nueva partida",
       "tryFree": "Jugar una partida libre",
+      "resumeFree": "Continuar la partida libre",
       "back": "Volver al juego"
     },
     "share": {

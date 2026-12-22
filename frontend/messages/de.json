@@ -3359,10 +3359,10 @@
     "hintNeed": "Das braucht das Tier: {value}",
     "hintPair": "Vergleichen Sie die Zeilen {a} und {b}: Eine von beiden stimmt nicht.",
     "hintOne": "Sehen Sie sich Zeile {a} genauer an.",
-    "planHint": "Die 3D-Ansicht funktioniert auf diesem Gerät nicht. Der Grundriss zeigt dasselbe Habitat, und die Liste nennt alle Messwerte.",
+    "planHint": "Die 3D-Ansicht ist im Moment nicht verfügbar. Der Grundriss zeigt dasselbe Habitat, und die Liste nennt alle Messwerte.",
     "pickFirst": "Haken Sie mindestens eine Zeile an, um zu prüfen.",
     "picked": "{count, plural, one {# Zeile angehakt} other {# Zeilen angehakt}}",
-    "pickedMore": "{count, plural, one {# Zeile markiert} other {# Zeilen markiert}} bei {total, plural, one {einem Fehler} other {# Fehlern}}",
+    "pickedMore": "{count, plural, one {# Zeile angehakt} other {# Zeilen angehakt}} bei {total, plural, one {einem Fehler} other {# Fehlern}}",
     "check": "Prüfen",
     "verdict": {
       "perfect": "{total, plural, one {Fehler gefunden, ohne Fehlalarm} other {Alle # Fehler gefunden, ohne Fehlalarm}}",
@@ -3397,6 +3397,7 @@
       "score": "{found} von {total}",
       "again": "Neue Runde",
       "tryFree": "Freie Runde spielen",
+      "resumeFree": "Freie Runde fortsetzen",
       "back": "Zurück zum Spiel"
     },
     "share": {

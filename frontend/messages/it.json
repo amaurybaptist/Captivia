@@ -3359,10 +3359,10 @@
     "hintNeed": "Gli serve: {value}",
     "hintPair": "Confronta le righe {a} e {b}: una delle due non va bene.",
     "hintOne": "Guarda meglio la riga {a}.",
-    "planHint": "La vista 3D non funziona su questo dispositivo. La pianta mostra lo stesso habitat e l’elenco riporta tutte le misurazioni.",
+    "planHint": "La vista 3D non è disponibile al momento. La pianta mostra lo stesso habitat e l’elenco riporta tutte le misurazioni.",
     "pickFirst": "Spunta almeno una riga per confermare.",
     "picked": "{count, plural, one {# riga spuntata} other {# righe spuntate}}",
-    "pickedMore": "{count, plural, one {# riga selezionata} other {# righe selezionate}} per {total, plural, one {un errore} other {# errori}}",
+    "pickedMore": "{count, plural, one {# riga spuntata} other {# righe spuntate}} per {total, plural, one {un errore} other {# errori}}",
     "check": "Conferma",
     "verdict": {
       "perfect": "{total, plural, one {Hai trovato l’errore, senza falsi allarmi} other {Hai trovato tutti e # gli errori, senza falsi allarmi}}",
@@ -3397,6 +3397,7 @@
       "score": "{found} su {total}",
       "again": "Nuova partita",
       "tryFree": "Gioca una partita libera",
+      "resumeFree": "Riprendi la partita libera",
       "back": "Torna al gioco"
     },
     "share": {

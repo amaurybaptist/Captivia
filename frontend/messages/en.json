@@ -3359,7 +3359,7 @@
     "hintNeed": "It needs: {value}",
     "hintPair": "Compare lines {a} and {b}: one of them is wrong.",
     "hintOne": "Take a closer look at line {a}.",
-    "planHint": "The 3D view does not work on this device. The plan shows the same habitat, and the list gives every measurement.",
+    "planHint": "The 3D view is not available right now. The plan shows the same habitat, and the list gives every measurement.",
     "pickFirst": "Tick at least one line to check your answer.",
     "picked": "{count, plural, one {# line ticked} other {# lines ticked}}",
     "pickedMore": "{count, plural, one {# line ticked} other {# lines ticked}} for {total, plural, one {one mistake} other {# mistakes}}",
@@ -3397,6 +3397,7 @@
       "score": "{found} of {total}",
       "again": "New round",
       "tryFree": "Play a free round",
+      "resumeFree": "Resume the free round",
       "back": "Back to the game"
     },
     "share": {

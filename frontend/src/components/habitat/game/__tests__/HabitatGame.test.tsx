@@ -22,7 +22,7 @@ const mockGo = (href: string) => {
   mockAddress.search = href.split('?')[1] ?? '';
   mockAddress.listeners.forEach((listener) => listener());
 };
-const mockRouter = { push: jest.fn(mockGo), replace: jest.fn(mockGo) };
+const mockRouter = { push: jest.fn(mockGo), replace: jest.fn(mockGo), back: jest.fn(() => mockGo('/jeu/habitat')) };
 
 // Les vrais textes : le test joue comme une personne, pluriels et mesures compris.
 jest.unmock('next-intl');
@@ -59,7 +59,10 @@ const open = () =>
     </NextIntlClientProvider>,
   );
 const line = (topic: Topic) => screen.getByRole('checkbox', { name: new RegExp(`^(\\d )?${TOPIC[topic]}`) });
-const press = async (name: string | RegExp) => {
+/** Une personne laisse passer un instant entre deux gestes ; `hurried` imite un double toucher. */
+let clock = 0;
+const press = async (name: string | RegExp, hurried = false) => {
+  if (!hurried) clock += 1000;
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name }));
   });
@@ -71,6 +74,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   // jsdom n'a pas de WebGL : la partie se joue sur le plan et la liste.
   jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  jest.spyOn(performance, 'now').mockImplementation(() => clock);
   localStorage.clear();
   (useAuth as jest.Mock).mockReturnValue({ user: null, token: null, isLoading: false });
 });
@@ -215,9 +219,59 @@ describe('Qu’est-ce qui cloche ?', () => {
     fireEvent.click(screen.getAllByRole('checkbox')[0]);
     await press('Valider');
     await press('Voir le bilan');
-    await press(messages.habitatGame.summary.tryFree);
-    expect(screen.getByText('Une partie est en cours')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Faire une partie libre' })).not.toBeInTheDocument();
+    await press('Reprendre la partie libre');
+    expect(screen.getByText('Habitat 1 sur 5')).toBeInTheDocument();
     expect(readRound('free', 'appareil', today)?.seed).toBe('abc');
+  });
+
+  it('un double toucher ne déclenche pas l’action qui prend la place du bouton', async () => {
+    saveRound('free', 'appareil', newRound('free', 'abc'));
+    mockGo('/jeu/habitat?partie=libre');
+    open();
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+    await press('Valider');
+    await press('Réparer l’habitat', true);
+    expect(readRound('free', 'appareil', today)?.phase).toBe('answer');
+    await press('Réparer l’habitat');
+    await press('Revoir les erreurs', true);
+    expect(readRound('free', 'appareil', today)?.phase).toBe('repaired');
+    await press('Habitat suivant');
+    await press('Un indice', true);
+    expect(readRound('free', 'appareil', today)).toMatchObject({ phase: 'search', hinted: 0 });
+  });
+
+  it('Entrée coche la ligne au lieu de valider une réponse incomplète', () => {
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    const boxes = screen.getAllByRole('checkbox');
+    fireEvent.click(boxes[0]);
+    expect(fireEvent.keyDown(boxes[1], { key: 'Enter' })).toBe(false);
+    expect(boxes[1]).toBeChecked();
+    expect(screen.getByRole('button', { name: 'Valider' })).toBeInTheDocument();
+  });
+
+  it('quitter une partie ouverte depuis l’accueil revient en arrière, focus sur le titre', async () => {
+    open();
+    await press('Commencer');
+    await press('Quitter');
+    expect(mockRouter.back).toHaveBeenCalledTimes(1);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+  });
+
+  it('une page restée ouverte la nuit propose l’habitat du nouveau jour', () => {
+    jest.useFakeTimers({ now: new Date(2026, 11, 22, 23, 58), doNotFake: ['performance'] });
+    try {
+      const title = () => screen.getByRole('img', { name: /^Plan vu de dessus/ }).getAttribute('aria-label');
+      open();
+      const evening = title();
+      jest.setSystemTime(new Date(2026, 11, 23, 9, 0));
+      act(() => void document.dispatchEvent(new Event('visibilitychange')));
+      expect(title()).not.toBe(evening);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('n’envoie rien sur le réseau', async () => {

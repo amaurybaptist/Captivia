@@ -9,6 +9,8 @@ export interface StudioPlanProps {
   title: string;
   measures: { width: string; depth: string };
   activeItemId?: string | null;
+  /** Largeur affichée, en pixels : les repères du jeu gardent une taille lisible et touchable sur un téléphone. */
+  pixels?: number;
   /** Toucher un repère libre (jeu). Le plan reste une image pour les lecteurs d'écran : la liste fait la même chose. */
   onSelect?: (itemId: string) => void;
 }
@@ -19,9 +21,9 @@ const r = (n: number) => Math.round(n * 100) / 100;
 const FILL: Record<MarkerState, string> = { open: 'var(--surface)', picked: 'var(--accent)', found: 'var(--ok)', missed: 'var(--warn)', wrong: 'var(--surface)' };
 
 /** Repères du jeu, posés librement : ils s'écartent les uns des autres et restent dans la cuve. */
-function spread(markers: SceneMarker[], d: Dimensions, unit: number) {
-  const edge = unit * 0.032;
-  const gap = unit * 0.06;
+function spread(markers: SceneMarker[], d: Dimensions, radius: number) {
+  const edge = radius * 1.2;
+  const gap = radius * 2.3;
   const list = markers.flatMap((marker) => (marker.position && marker.state ? [{ marker, x: marker.position[0] * 100 + d.width / 2, y: marker.position[2] * 100 + d.depth / 2 }] : []));
   for (let pass = 0; pass < 12; pass += 1) {
     list.forEach((a, i) => {
@@ -46,9 +48,13 @@ function spread(markers: SceneMarker[], d: Dimensions, unit: number) {
 }
 
 /** Plan coté vu du dessus : imprimable, et solution de repli quand la 3D n'est pas disponible. */
-export function StudioPlan({ dimensions: d, items, markers, title, measures, activeItemId, onSelect }: StudioPlanProps) {
+export function StudioPlan({ dimensions: d, items, markers, title, measures, activeItemId, pixels, onSelect }: StudioPlanProps) {
   const pad = Math.max(9, d.width * 0.07);
   const unit = Math.max(d.width, d.depth);
+  const px = pixels && pixels > 0 ? (d.width + pad * 1.6) / pixels : 0;
+  const radius = Math.max(unit * 0.026, px * 12);
+  const reach = Math.max(unit * 0.05, px * 22);
+  const placed = spread(markers, d, radius);
   const numbers = new Map(markers.map((m) => [m.itemId, m]));
   const flat = items.filter((item) => !OUTSIDE.has(item.kind));
   const above = items.filter((item) => OUTSIDE.has(item.kind));
@@ -77,11 +83,12 @@ export function StudioPlan({ dimensions: d, items, markers, title, measures, act
       <rect x={0} y={0} width={d.width} height={d.depth} fill="var(--surface)" stroke="var(--ink)" strokeWidth={r(unit * 0.006)} />
       {flat.map((item) => shape(item, false))}
       {above.map((item) => shape(item, true))}
-      {spread(markers, d, unit).map(({ marker, x, y }) => (
+      {/* Les zones à toucher dessous : elles se chevauchent sans jamais couvrir le numéro voisin. */}
+      {onSelect ? placed.map(({ marker, x, y }) => <circle key={marker.itemId} cx={x} cy={y} r={r(reach)} fill="transparent" className="cursor-pointer" onClick={() => onSelect(marker.itemId)} />) : null}
+      {placed.map(({ marker, x, y }) => (
         <g key={marker.itemId} data-state={marker.state} className={onSelect && 'cursor-pointer'} onClick={onSelect && (() => onSelect(marker.itemId))}>
-          <circle cx={x} cy={y} r={r(unit * 0.05)} fill="transparent" />
-          <circle cx={x} cy={y} r={r(unit * 0.026)} fill={FILL[marker.state!]} stroke={marker.state === 'open' || marker.state === 'wrong' ? 'var(--accent)' : 'var(--surface)'} strokeWidth={r(unit * 0.004)} strokeDasharray={marker.state === 'wrong' ? `${r(unit * 0.008)} ${r(unit * 0.006)}` : undefined} />
-          <text x={x} y={y} fill={marker.state === 'open' || marker.state === 'wrong' ? 'var(--ink)' : 'var(--on-accent)'} fontSize={r(unit * 0.03)} textAnchor="middle" dominantBaseline="central" fontFamily="var(--font-mono)">
+          <circle cx={x} cy={y} r={r(radius)} fill={FILL[marker.state!]} stroke={marker.state === 'open' || marker.state === 'wrong' ? 'var(--accent)' : 'var(--surface)'} strokeWidth={r(unit * 0.004)} strokeDasharray={marker.state === 'wrong' ? `${r(unit * 0.008)} ${r(unit * 0.006)}` : undefined} />
+          <text x={x} y={y} fill={marker.state === 'open' || marker.state === 'wrong' ? 'var(--ink)' : 'var(--on-accent)'} fontSize={r(radius * 1.15)} textAnchor="middle" dominantBaseline="central" fontFamily="var(--font-mono)">
             {marker.number}
           </text>
         </g>

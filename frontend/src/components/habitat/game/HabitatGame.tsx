@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
@@ -38,47 +38,65 @@ function Game({ owner }: { owner: string }) {
   // Change à chaque partie ouverte : la précédente laisse la place, même depuis son bilan.
   const [draw, setDraw] = useState(0);
 
-  const leave = useCallback(() => router.replace(GAME_PATH), [router]);
+  // Ouverte depuis l'accueil du jeu : quitter revient en arrière, sans laisser deux fois l'accueil dans l'historique.
+  const pushed = useRef(false);
+  const leave = useCallback(() => {
+    if (pushed.current) router.back();
+    else router.replace(GAME_PATH);
+    pushed.current = false;
+  }, [router]);
   const open = useCallback(
     (kind: RoundKind, round?: GameRound) => {
       if (round) saveRound(kind, owner, round);
+      setToday(dayOf(new Date()));
       setDraw((n) => n + 1);
-      if (opened === null) router.push(PLAY_HREF[kind]);
-      else if (opened !== kind) router.replace(PLAY_HREF[kind]);
+      if (opened === null) {
+        pushed.current = true;
+        router.push(PLAY_HREF[kind]);
+      }
+      if (opened !== null && opened !== kind) router.replace(PLAY_HREF[kind]);
     },
     [opened, owner, router],
   );
   const startFree = useCallback((scope: Scope) => open('free', drawFreeRound(scope, readRound('free', owner, today))), [open, owner, today]);
-  // Depuis le bilan du jour, une partie libre en cours ne s'efface pas sans prévenir : l'accueil propose de la reprendre.
-  const again = useCallback(
-    (scope: Scope) => {
-      const pending = opened === 'daily' ? readRound('free', owner, today) : null;
-      if (pending && pending.phase !== 'finished') leave();
-      else startFree(scope);
-    },
-    [leave, opened, owner, startFree, today],
-  );
+
+  // De retour à l'accueil du jeu, le clavier et le lecteur d'écran repartent du titre.
+  const page = useRef<HTMLDivElement>(null);
+  const before = useRef(opened);
+  useEffect(() => {
+    if (before.current && !opened) {
+      const title = page.current?.querySelector('h1');
+      title?.setAttribute('tabindex', '-1');
+      title?.focus({ preventScroll: true });
+    }
+    before.current = opened;
+  }, [opened]);
 
   return (
-    <div className="cv-container grid grid-cols-[minmax(0,1fr)] gap-6 py-6 sm:py-8">
+    <div ref={page} className="cv-container grid grid-cols-[minmax(0,1fr)] gap-6 py-6 sm:py-8 [&_h1]:outline-none">
       <SectionHeader title={t('title')} description={opened ? undefined : t('intro')} />
       {opened ? (
-        <OpenRound key={`${opened}-${draw}`} kind={opened} owner={owner} today={today} onNewRound={again} onLeave={leave} />
+        <OpenRound key={`${opened}-${draw}`} kind={opened} owner={owner} today={today} onNewRound={startFree} onResumeFree={() => open('free')} onLeave={leave} />
       ) : (
-        <GameHome owner={owner} today={today} onDaily={() => open('daily')} onStart={startFree} onResume={() => open('free')} />
+        <GameHome key={today} owner={owner} today={today} onDaily={() => open('daily')} onStart={startFree} onResume={() => open('free')} />
       )}
     </div>
   );
 }
 
 /** Reprend la partie enregistrée ; l'habitat du jour commence tout seul, une partie libre se choisit à l'accueil. */
-function OpenRound({ kind, owner, today, onNewRound, onLeave }: { kind: RoundKind; owner: string; today: string; onNewRound: (scope: Scope) => void; onLeave: () => void }) {
+function OpenRound({ kind, owner, today, onNewRound, onResumeFree, onLeave }: { kind: RoundKind; owner: string; today: string; onNewRound: (scope: Scope) => void; onResumeFree: () => void; onLeave: () => void }) {
   const [initial] = useState(() => readRound(kind, owner, today) ?? (kind === 'daily' ? newRound('daily', today) : null));
+  // Depuis le bilan du jour, une partie libre en cours se reprend : elle ne s'efface pas sans prévenir.
+  const [pending] = useState(() => {
+    const free = kind === 'daily' ? readRound('free', owner, today) : null;
+    return free !== null && free.phase !== 'finished';
+  });
   const change = useCallback((round: GameRound) => saveRound(kind, owner, round), [kind, owner]);
   useEffect(() => {
     if (!initial) onLeave();
   }, [initial, onLeave]);
-  return initial ? <GamePlay initial={initial} onChange={change} onNewRound={() => onNewRound(initial.scope)} onLeave={onLeave} /> : <GameSkeleton />;
+  return initial ? <GamePlay initial={initial} onChange={change} onNewRound={() => onNewRound(initial.scope)} onResumeFree={pending ? onResumeFree : null} onLeave={onLeave} /> : <GameSkeleton />;
 }
 
 function GameSkeleton() {

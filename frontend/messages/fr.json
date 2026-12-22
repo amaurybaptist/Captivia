@@ -3359,7 +3359,7 @@
     "hintNeed": "Il lui faut : {value}",
     "hintPair": "Comparez les lignes {a} et {b} : l’une des deux ne va pas.",
     "hintOne": "Regardez de plus près la ligne {a}.",
-    "planHint": "La vue 3D ne fonctionne pas sur cet appareil. Le plan montre le même habitat, et la liste donne toutes les mesures.",
+    "planHint": "La vue 3D n’est pas disponible pour le moment. Le plan montre le même habitat, et la liste donne toutes les mesures.",
     "pickFirst": "Cochez au moins une ligne pour valider.",
     "picked": "{count, plural, one {# ligne cochée} other {# lignes cochées}}",
     "pickedMore": "{count, plural, one {# ligne cochée} other {# lignes cochées}} pour {total, plural, one {une erreur} other {# erreurs}}",
@@ -3397,6 +3397,7 @@
       "score": "{found} sur {total}",
       "again": "Nouvelle partie",
       "tryFree": "Faire une partie libre",
+      "resumeFree": "Reprendre la partie libre",
       "back": "Retour au jeu"
     },
     "share": {
