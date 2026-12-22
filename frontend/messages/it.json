@@ -3350,7 +3350,7 @@
     "progress": "Habitat {position} su {total}",
     "adult": "Dimensioni da adulto: {size}",
     "count": "{count, plural, one {C’è un errore da trovare.} other {Ci sono # errori da trovare.}}",
-    "countHidden": "Ci sono da uno a {most} errori.",
+    "countHidden": "Ci sono da 1 a {most} errori.",
     "question": "Che cosa va corretto?",
     "hint": "Tocca un numero nell’immagine o spunta le righe interessate.",
     "planHint": "La vista 3D non funziona su questo dispositivo. La pianta mostra lo stesso habitat e l’elenco riporta tutte le misurazioni.",
@@ -3363,7 +3363,6 @@
       "none": "{total, plural, one {L’errore era altrove} other {Gli errori erano altrove}}"
     },
     "status": {
-      "picked": "selezionato",
       "found": "Trovato",
       "missed": "Non notato",
       "wrong": "Falso allarme"

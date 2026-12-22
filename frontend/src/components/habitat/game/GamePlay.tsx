@@ -14,13 +14,10 @@ import { GameSummary } from './GameSummary';
 import { studioHref } from './links';
 import { useGameText } from './useGameText';
 
-function marksOf(scenario: Scenario, round: GameRound, status: (key: 'picked' | 'found' | 'missed' | 'wrong') => string): StageMark[] {
+function marksOf(scenario: Scenario, round: GameRound, status: (key: 'found' | 'missed' | 'wrong') => string): StageMark[] {
   const number = (topic: Topic) => scenario.rows.indexOf(topic) + 1;
   if (round.phase === 'search') {
-    return scenario.rows.map((topic) => {
-      const picked = round.picks.includes(topic);
-      return { topic, number: number(topic), state: picked ? 'picked' : 'open', status: picked ? status('picked') : undefined };
-    });
+    return scenario.rows.map((topic) => ({ topic, number: number(topic), state: round.picks.includes(topic) ? 'picked' : 'open' }));
   }
   // Une fois réparé, l'habitat n'a plus que des points réglés.
   if (round.phase === 'repaired') return scenario.faults.map(({ topic }) => ({ topic, number: number(topic), state: 'found' }));
@@ -62,13 +59,17 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
   const index = indexOf(round);
   const scenario = scenarios[index];
 
+  // La capture avant réparation prend un instant : l'action part toujours de l'état le plus récent.
+  const latest = useRef(initial);
   const act = useCallback(
     (action: RoundAction) => {
-      const next = reduceRound(round, action);
+      const next = reduceRound(latest.current, action);
+      if (next === latest.current) return;
+      latest.current = next;
       setRound(next);
       onChange(next);
     },
-    [onChange, round],
+    [onChange],
   );
   /** Garde l'image d'avant le temps du fondu, puis change la scène. */
   const change = async (action: RoundAction) => {
@@ -83,7 +84,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
     if (finished) return;
     const target = searching ? heading.current : verdict.current;
     target?.focus({ preventScroll: true });
-    target?.scrollIntoView?.({ block: searching ? 'center' : 'start' });
+    target?.scrollIntoView?.({ block: 'start' });
     // Réparer ou revoir l'habitat de départ ne déplace rien ; changer d'habitat, si.
   }, [index, searching, finished]);
 
@@ -108,11 +109,16 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
   );
 
   return (
-    <section aria-labelledby="habitat-game-species" className="grid gap-5">
-      <div className="grid gap-2">
-        <p className="m-0 text-ui font-medium text-ink">
-          {round.kind === 'daily' ? t('daily.label', { date: text.day(round.seed) }) : t('progress', { position: index + 1, total: scenarios.length })}
-        </p>
+    <section aria-labelledby="habitat-game-species" className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+      <div className="grid gap-1">
+        <div className="flex items-center justify-between gap-4">
+          <p className="m-0 min-w-0 text-ui font-medium text-ink">
+            {round.kind === 'daily' ? t('daily.label', { date: text.day(round.seed) }) : t('progress', { position: index + 1, total: scenarios.length })}
+          </p>
+          <Button variant="quiet" size="sm" className="-mr-3" onClick={onLeave}>
+            {t('leave')}
+          </Button>
+        </div>
         {round.kind === 'free' ? (
           <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-sunken">
             <div className="h-full bg-accent transition-[width] duration-200" style={{ width: `${(answers.length / scenarios.length) * 100}%` }} />
@@ -120,7 +126,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
         ) : null}
       </div>
       <div className="grid gap-1">
-        <h2 id="habitat-game-species" ref={heading} tabIndex={-1} className="m-0 scroll-mt-28 font-display text-h3 font-semibold text-ink outline-none">
+        <h2 id="habitat-game-species" ref={heading} tabIndex={-1} className="m-0 scroll-mt-10 font-display text-h3 font-semibold text-ink outline-none">
           {text.name(species.id)}
         </h2>
         <p className="m-0 text-ui text-ink-2">
@@ -167,7 +173,7 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
                             <span className="text-body font-medium text-ink">{t(`topics.${topic}`)}</span>
                             <span className="text-ui text-ink-2">{text.value(scenario.found, topic)}</span>
                           </span>
-                          <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={checked} onChange={() => act({ type: 'toggle', topic })} />
+                          <input type="checkbox" className="habitat-game-anchor size-5 shrink-0 accent-accent" checked={checked} onChange={() => act({ type: 'toggle', topic })} />
                         </label>
                       </li>
                     );
@@ -185,14 +191,11 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
             </form>
           ) : (
             <>
-              <GameAnswer scenario={scenario} picks={answers[index]} verdictRef={verdict} />
+              <GameAnswer scenario={scenario} picks={answers[index]} repaired={phase === 'repaired'} verdictRef={verdict} />
               <p className="m-0 text-ui">
                 <Link href={studioHref(scenario)} className={buttonClasses({ variant: 'quiet', size: 'sm', wrap: true, className: '-ml-3' })}>
                   {t('openStudio')}
                 </Link>
-              </p>
-              <p role="status" className="sr-only">
-                {phase === 'repaired' ? t('repaired') : ''}
               </p>
               <ActionBar>
                 {phase === 'answer' ? (

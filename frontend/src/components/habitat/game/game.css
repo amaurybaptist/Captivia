@@ -10,14 +10,24 @@
   }
 }
 
-/* La suite de la partie se place sous la scène, collée en haut des petits écrans. */
+/* Ce qui reçoit le focus se place sous la scène, collée en haut des petits écrans, et au-dessus de la barre d'action. */
 .habitat-game-anchor {
-  scroll-margin-top: 24px;
-  scroll-margin-bottom: 160px;
+  scroll-margin-block: 8px 24px;
+}
+@media (max-width: 1023px) {
+  .habitat-game-bench {
+    --scene-h: clamp(13rem, 36svh, 24rem);
+  }
+  .habitat-game-bench .habitat-studio-canvas {
+    height: var(--scene-h);
+  }
+  .habitat-game-anchor {
+    scroll-margin-bottom: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom, 0px) + 88px);
+  }
 }
 @media (max-width: 1023px) and (min-height: 600px) {
   .habitat-game-anchor {
-    scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px) + clamp(15rem, 40svh, 26rem) + 24px);
+    scroll-margin-top: calc(var(--scene-h) + 12px);
   }
 }
 

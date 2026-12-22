@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Button, SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
+import { SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from '@/i18n/navigation';
 import { newRound, type GameRound, type RoundKind } from '@/lib/habitat/game/round';
@@ -45,18 +45,8 @@ function Game({ owner }: { owner: string }) {
   const startFree = useCallback((scope: Scope) => open('free', newRound('free', Math.random().toString(36).slice(2, 12) || 'partie', scope)), [open]);
 
   return (
-    <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <SectionHeader
-        title={t('title')}
-        description={opened ? undefined : t('intro')}
-        actions={
-          opened ? (
-            <Button variant="quiet" size="sm" onClick={leave}>
-              {t('leave')}
-            </Button>
-          ) : undefined
-        }
-      />
+    <div className="cv-container grid grid-cols-[minmax(0,1fr)] gap-6 py-6 sm:py-8">
+      <SectionHeader title={t('title')} description={opened ? undefined : t('intro')} />
       {opened ? (
         <OpenRound key={`${opened}-${draw}`} kind={opened} owner={owner} today={today} onNewRound={startFree} onLeave={leave} />
       ) : (

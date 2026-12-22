@@ -30,7 +30,7 @@ describe('déroulé d’une partie', () => {
       round = reduceRound(round, { type: 'next', total: scenarios.length });
     });
     expect(round.phase).toBe('finished');
-    expect(tallyOf(scenarios, round.answers)).toEqual({ found: 12, total: 12, wrong: 0, clean: 5 });
+    expect(tallyOf(scenarios, round.answers)).toEqual({ found: 12, total: 12, wrong: 0 });
   });
 
   it('l’habitat du jour tient en un seul habitat', () => {
@@ -39,7 +39,7 @@ describe('déroulé d’une partie', () => {
     round = play(round, [scenario.faults[0].topic]);
     round = reduceRound(round, { type: 'next', total: 1 });
     expect(round.phase).toBe('finished');
-    expect(tallyOf([scenario], round.answers)).toMatchObject({ found: 1, total: scenario.faults.length, clean: 0 });
+    expect(tallyOf([scenario], round.answers)).toMatchObject({ found: 1, total: scenario.faults.length });
   });
 });
 

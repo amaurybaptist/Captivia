@@ -7,7 +7,7 @@ import fr from '../../../../../messages/fr.json';
 import it_ from '../../../../../messages/it.json';
 import pt from '../../../../../messages/pt.json';
 import { buildChecklist } from '../checklist';
-import { DECOR_CATALOG, buildScene, clampItem, footprint, overlaps } from '../layout';
+import { DECOR_CATALOG, buildScene, clampItem, footprint, overlaps, restingSpot } from '../layout';
 import { habitatSpeciesId } from '../match';
 import { computeSizing, dimensionsFor, fitOf, heatSource, heaterChoice, holdsWater, isAquatic, meetsReference, speciesFitting, startingDimensions } from '../sizing';
 import { MAX_ITEMS, fromQuery, newSnapshot, parseSnapshot, toQuery } from '../snapshot';
@@ -137,6 +137,29 @@ describe('scène', () => {
     const d = SIZES[1];
     expect(buildScene(species('betta'), d, HABITAT_RULES, 3)).toEqual(buildScene(species('betta'), d, HABITAT_RULES, 3));
     expect(buildScene(species('betta'), d, HABITAT_RULES, 3)).not.toEqual(buildScene(species('betta'), d, HABITAT_RULES, 4));
+  });
+
+  it('dessine la grotte citée par les sources quand rien d’autre n’en tient lieu', () => {
+    for (const id of ['dartfrog', 'tarantula']) {
+      const one = species(id);
+      expect(buildScene(one, startingDimensions(one), HABITAT_RULES).items.some((item) => item.code === 'caves')).toBe(true);
+    }
+  });
+
+  it('les animaux arboricoles se tiennent sur leurs branches, dans la cuve et sans se superposer', () => {
+    const frog = species('treefrog');
+    const size = startingDimensions(frog);
+    const { items, sizing } = buildScene(frog, size, HABITAT_RULES);
+    const spots = [0, 1, 2].map((index) => restingSpot(frog, size, sizing, items, index)!.position);
+    for (const [x, y, z] of spots) {
+      expect(y).toBeGreaterThan(0.1);
+      expect(y).toBeLessThan(size.height / 100);
+      expect(Math.abs(x)).toBeLessThan(size.width / 200);
+      expect(Math.abs(z)).toBeLessThan(size.depth / 200);
+    }
+    expect(new Set(spots.map(String)).size).toBe(3);
+    // Sans branche, seul le premier a une place à lui.
+    expect(restingSpot(frog, size, sizing, [], 1)).toBeNull();
   });
 
   it('ramène un élément déplacé hors de la cuve et signale deux décors superposés', () => {

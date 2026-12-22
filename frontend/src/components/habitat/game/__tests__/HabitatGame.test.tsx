@@ -129,6 +129,27 @@ describe('Qu’est-ce qui cloche ?', () => {
     expect(plan()).toContain(`${scenario.right.dimensions.width} × ${scenario.right.dimensions.depth}`);
   });
 
+  it('toucher un numéro du plan coche la ligne correspondante', () => {
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    const number = within(screen.getByRole('img', { name: /^Plan vu de dessus/ })).getByText('3');
+    fireEvent.click(number);
+    expect(screen.getAllByRole('checkbox')[2]).toBeChecked();
+    fireEvent.click(number);
+    expect(screen.getAllByRole('checkbox')[2]).not.toBeChecked();
+  });
+
+  it('deux gestes dans le même instant comptent tous les deux', () => {
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    const boxes = screen.getAllByRole('checkbox');
+    act(() => {
+      boxes[0].click();
+      boxes[1].click();
+    });
+    expect(screen.getByText('2 lignes cochées')).toBeInTheDocument();
+  });
+
   it('une partie libre reprend au même endroit après un rechargement', async () => {
     const view = open();
     fireEvent.click(screen.getByRole('radio', { name: 'Au sec' }));

@@ -59,15 +59,21 @@ export function clampItem(item: SceneItem, d: Dimensions): SceneItem {
 }
 
 /** Où se tient l'animal posé : sur sa plateforme, sa branche, sinon au centre dégagé. */
-export function restingSpot(species: HabitatSpecies, d: Dimensions, sizing: Pick<Sizing, 'substrateCm'>, items: SceneItem[]): { position: Vec3; rotation: Vec3 } {
+export function restingSpot(species: HabitatSpecies, d: Dimensions, sizing: Pick<Sizing, 'substrateCm'>, items: SceneItem[], index = 0): { position: Vec3; rotation: Vec3 } | null {
   const platform = items.find((item) => item.kind === 'platform');
-  const branch = species.layout === 'arboreal' ? items.find((item) => item.kind === 'branch') : undefined;
-  if (branch) {
+  const branches = species.layout === 'arboreal' ? items.filter((item) => item.kind === 'branch') : [];
+  if (branches.length) {
+    const branch = branches[index % branches.length];
+    // Le premier au milieu de chaque branche, les suivants plus haut puis plus bas.
+    const along = [0, 0.24, -0.24][Math.floor(index / branches.length)];
+    if (along === undefined) return null;
+    const [w, h] = branch.size;
     return {
-      position: [branch.position[0], branch.position[1] + branch.size[1] * 0.5 + 0.012, branch.position[2]],
-      rotation: [0, branch.rotation, Math.atan2(branch.size[1], branch.size[0]) * 0.92],
+      position: [branch.position[0] + along * w * Math.cos(branch.rotation), branch.position[1] + h * (0.5 + along) + 0.012, branch.position[2] - along * w * Math.sin(branch.rotation)],
+      rotation: [0, branch.rotation, Math.atan2(h, w) * 0.92],
     };
   }
+  if (index > 0) return null;
   if (platform) return { position: [platform.position[0], platform.position[1] + platform.size[1], platform.position[2]], rotation: [0, 0.5, 0] };
   const pz = (d.depth / 100) * 0.24;
   return { position: [(d.width / 100) * 0.06, groundHeight(sizing, species, d, pz) + 0.002, pz], rotation: [0, 0.5, 0] };

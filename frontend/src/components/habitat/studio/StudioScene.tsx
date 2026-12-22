@@ -768,7 +768,8 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
   const w = d.width / 100;
   const z = d.depth / 100;
   const spots: { position: Vec3; rotation: Vec3 }[] = Array.from({ length: Math.min(count, 6) }, (_, i) => {
-    if (i === 0) return restingSpot(species, d, sizing, items);
+    const spot = restingSpot(species, d, sizing, items, i);
+    if (spot) return spot;
     const r = randomFrom(i * 53 + 5);
     const pz = (r() - 0.3) * z * 0.6;
     const px = (r() - 0.5) * w * 0.7;
@@ -1138,7 +1139,7 @@ export default function StudioScene(props: StudioSceneProps) {
             className="habitat-studio-marker"
             aria-label={`${marker.number}. ${marker.label}`}
             title={marker.label}
-            aria-pressed={marker.state ? marker.state === 'picked' : activeItemId === marker.itemId}
+            aria-pressed={marker.state === undefined ? activeItemId === marker.itemId : marker.state === 'open' || marker.state === 'picked' ? marker.state === 'picked' : undefined}
             data-state={marker.state}
             onClick={() => onSelect(activeItemId === marker.itemId ? null : marker.itemId)}
           >

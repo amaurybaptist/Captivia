@@ -23,7 +23,7 @@ export interface StageMark {
   topic: Topic;
   number: number;
   state: MarkerState;
-  /** Mot qui dit l'état, lu avec le nom : « 3. Le sol, choisi ». */
+  /** Mot qui dit le résultat, lu avec le nom : « 3. Le sol, trouvée ». */
   status?: string;
 }
 
@@ -118,7 +118,7 @@ export function GameStage({ habitat, marks, onTouch, onReady }: GameStageProps) 
 
   const measures = { width: text.centimetres(dimensions.width), depth: text.centimetres(dimensions.depth), height: text.centimetres(dimensions.height) };
   const drawing: ReactNode = (
-    <StudioPlan dimensions={dimensions} items={items} markers={markers} measures={measures} title={studio('plan.title', { species: text.name(species.id), size: formatDimensions(locale, dimensions) })} />
+    <StudioPlan dimensions={dimensions} items={items} markers={markers} measures={measures} onSelect={touch} title={studio('plan.title', { species: text.name(species.id), size: formatDimensions(locale, dimensions) })} />
   );
 
   return (

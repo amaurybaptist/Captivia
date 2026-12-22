@@ -264,6 +264,6 @@ export function anchorOf(scene: GameScene, topic: Topic): Vec3 {
   if (topic === 'lid') return [w * 0.26, h, z * 0.3];
   if (topic === 'ph') return [w * 0.36, level * 0.86, z / 2];
   if (topic === 'salinity') return [-w * 0.36, level * 0.86, z / 2];
-  if (topic === 'company') return isAquatic(species) ? [w * 0.04, level * 0.52, z * 0.2] : restingSpot(species, d, sizing, items).position;
+  if (topic === 'company') return isAquatic(species) ? [w * 0.04, level * 0.52, z * 0.2] : restingSpot(species, d, sizing, items)!.position;
   return [0, h * 0.5, 0];
 }

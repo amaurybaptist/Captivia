@@ -48,18 +48,15 @@ export interface Tally {
   found: number;
   total: number;
   wrong: number;
-  /** Habitats dont toutes les erreurs ont été trouvées, sans fausse alerte. */
-  clean: number;
 }
 
 export function tallyOf(scenarios: readonly Scenario[], answers: readonly Topic[][]): Tally {
   return answers.reduce<Tally>(
     (sum, picks, i) => {
       const verdict: Judgement = judge(scenarios[i], picks);
-      const whole = verdict.missed.length === 0 && verdict.wrong.length === 0;
-      return { found: sum.found + verdict.found.length, total: sum.total + scenarios[i].faults.length, wrong: sum.wrong + verdict.wrong.length, clean: sum.clean + (whole ? 1 : 0) };
+      return { found: sum.found + verdict.found.length, total: sum.total + scenarios[i].faults.length, wrong: sum.wrong + verdict.wrong.length };
     },
-    { found: 0, total: 0, wrong: 0, clean: 0 },
+    { found: 0, total: 0, wrong: 0 },
   );
 }
 

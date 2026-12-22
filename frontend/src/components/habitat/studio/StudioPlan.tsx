@@ -9,6 +9,8 @@ export interface StudioPlanProps {
   title: string;
   measures: { width: string; depth: string };
   activeItemId?: string | null;
+  /** Toucher un repère libre (jeu). Le plan reste une image pour les lecteurs d'écran : la liste fait la même chose. */
+  onSelect?: (itemId: string) => void;
 }
 
 /** Deux décimales : le même texte côté serveur et côté navigateur. */
@@ -44,7 +46,7 @@ function spread(markers: SceneMarker[], d: Dimensions, unit: number) {
 }
 
 /** Plan coté vu du dessus : imprimable, et solution de repli quand la 3D n'est pas disponible. */
-export function StudioPlan({ dimensions: d, items, markers, title, measures, activeItemId }: StudioPlanProps) {
+export function StudioPlan({ dimensions: d, items, markers, title, measures, activeItemId, onSelect }: StudioPlanProps) {
   const pad = Math.max(9, d.width * 0.07);
   const unit = Math.max(d.width, d.depth);
   const numbers = new Map(markers.map((m) => [m.itemId, m]));
@@ -76,7 +78,8 @@ export function StudioPlan({ dimensions: d, items, markers, title, measures, act
       {flat.map((item) => shape(item, false))}
       {above.map((item) => shape(item, true))}
       {spread(markers, d, unit).map(({ marker, x, y }) => (
-        <g key={marker.itemId} data-state={marker.state}>
+        <g key={marker.itemId} data-state={marker.state} className={onSelect && 'cursor-pointer'} onClick={onSelect && (() => onSelect(marker.itemId))}>
+          <circle cx={x} cy={y} r={r(unit * 0.05)} fill="transparent" />
           <circle cx={x} cy={y} r={r(unit * 0.026)} fill={FILL[marker.state!]} stroke={marker.state === 'open' || marker.state === 'wrong' ? 'var(--accent)' : 'var(--surface)'} strokeWidth={r(unit * 0.004)} strokeDasharray={marker.state === 'wrong' ? `${r(unit * 0.008)} ${r(unit * 0.006)}` : undefined} />
           <text x={x} y={y} fill={marker.state === 'open' || marker.state === 'wrong' ? 'var(--ink)' : 'var(--on-accent)'} fontSize={r(unit * 0.03)} textAnchor="middle" dominantBaseline="central" fontFamily="var(--font-mono)">
             {marker.number}

@@ -21,9 +21,9 @@ export function useGameText() {
     const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
     const unit = (value: number, symbol: string) => `${nf.format(value)}${NBSP}${symbol}`;
     const upper = (text: string) => text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
-    // Les noms communs gardent leur majuscule en allemand au milieu d'une énumération.
-    const inner = (text: string) => (locale === 'de' ? text : text.charAt(0).toLocaleLowerCase(locale) + text.slice(1));
-    const enumerate = (names: string[]) => upper(new Intl.ListFormat(locale, { type: 'unit', style: 'short' }).format(names.map(inner)));
+    // Au milieu d'une phrase : minuscule, sauf les noms allemands et les sigles (« UVB »).
+    const inner = (text: string) => (locale === 'de' || /^\p{Lu}{2}/u.test(text) ? text : text.charAt(0).toLocaleLowerCase(locale) + text.slice(1));
+    const list = (names: string[]) => new Intl.ListFormat(locale, { type: 'conjunction' }).format(names.map(inner));
     const yesNo = (state: HabitatState, code: string, yes: string, no: string) => t(`values.${state.missing.includes(code) ? no : yes}`);
 
     const value = (state: HabitatState, topic: Topic): string => {
@@ -39,7 +39,7 @@ export function useGameText() {
         }
         case 'shelter': {
           const codes = sheltersIn(sceneOf(state));
-          return codes.length ? enumerate(codes.map((code) => studio(`items.${code}.name`))) : t('values.noShelter');
+          return codes.length ? upper(list(codes.map((code) => studio(`items.${code}.name`)))) : t('values.noShelter');
         }
         case 'branches':
           return yesNo(state, 'climbing_branches', 'branches', 'noBranches');
@@ -151,7 +151,6 @@ export function useGameText() {
     });
 
     const day = (key: string) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${key}T12:00:00Z`));
-    const list = (names: string[]) => enumerate(names);
     const name = (speciesId: string) => habitatSpeciesName(speciesOf(speciesId), locale);
     const centimetres = (value: number) => unit(value, 'cm');
 

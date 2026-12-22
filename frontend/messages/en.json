@@ -3350,7 +3350,7 @@
     "progress": "Habitat {position} of {total}",
     "adult": "Adult size: {size}",
     "count": "{count, plural, one {There is one mistake to find.} other {There are # mistakes to find.}}",
-    "countHidden": "There are between one and {most} mistakes.",
+    "countHidden": "There are 1 to {most} mistakes.",
     "question": "What needs fixing?",
     "hint": "Tap a number in the picture or tick the lines concerned.",
     "planHint": "The 3D view does not work on this device. The plan shows the same habitat, and the list gives every measurement.",
@@ -3363,7 +3363,6 @@
       "none": "{total, plural, one {The mistake was elsewhere} other {The mistakes were elsewhere}}"
     },
     "status": {
-      "picked": "selected",
       "found": "Found",
       "missed": "Not spotted",
       "wrong": "False alarm"
