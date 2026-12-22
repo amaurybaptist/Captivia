@@ -303,34 +303,26 @@ Android, cet appel fait planter l'app si `google-services.json` manque (Firebase
 **Ce qui part en push** : les mêmes rappels que le Web Push (scheduler W3-02 : routines, médicaments,
 vaccins, rendez-vous, types personnalisés) et la notification de test. `PushDispatcher` envoie sur
 tous les canaux actifs du compte (navigateurs abonnés **et** installations de l'app), une fois par
-appareil ; les préférences existantes s'appliquent (`deliveryChannel` « e-mail seul » : aucun push ;
-types désactivés : aucun rappel généré). Il n'existe pas d'heures calmes réglables aujourd'hui (la
-fenêtre `schedule` des préférences n'est pas exposée ni appliquée, y compris au Web Push).
+appareil. Canaux, heures calmes et repli par e-mail : [AGENDA-ET-RAPPELS.md](AGENDA-ET-RAPPELS.md).
 
 **Anti-doublon avec les rappels locaux (§ 7.1)** : un rappel n'est retenu côté serveur que si l'app
 programme **réellement ce rappel-là, à cet instant-là** (revue de sécurité W6-07, constat 1). Après
 chaque synchronisation réussie depuis le réseau, l'app envoie `localRemindersUntil` (fin de
 l'horizon de 30 jours, ou instant du 64ᵉ rappel si la limite iOS est atteinte) et
-`localRemindersAsOf` (`generatedAt` de l'Agenda programmé, horloge serveur). Le serveur ne pousse
+`localRemindersAsOf` (`generatedAt` de l'agenda programmé, horloge serveur). Le serveur ne pousse
 **pas** à cet appareil un rappel qui remplit toutes ces conditions (`localReminderFor`,
 `coveredLocally`) :
 
-- c'est une **routine** ou un **médicament** dont l'Agenda contient une occurrence **au même instant**
-  (mêmes fonctions de calcul : `agenda-occurrences.ts`) ; un médicament hebdomadaire un autre jour ou
-  une prise « toutes les N heures » qui ne tombe pas à 08:00 n'est donc pas couvert ;
-- l'instant précède `localRemindersUntil` ;
-- la routine / le médicament n'a **pas été modifié depuis** `localRemindersAsOf` (sinon, par exemple
-  une routine créée depuis le site pendant que l'app est en arrière-plan, le push part).
+- il figure dans la liste `reminders` de `GET /users/me/agenda?reminders=1`, que l'app programme
+  telle quelle : même calcul que le serveur, pour les cinq sources (rendez-vous à J-N, vaccins à J-30,
+  rappels personnels compris), reports et heures calmes appliqués ;
+- l'instant où il sonne précède `localRemindersUntil` ;
+- ni le soin, ni les réglages de rappel n'ont **changé depuis** `localRemindersAsOf` (une routine
+  créée depuis le site pendant que l'app est en arrière-plan part donc en push).
 
-Ne sont **jamais** couverts, donc toujours poussés : les **RDV vétérinaires** (l'app ne programme
-qu'une notification à l'heure du RDV, le serveur envoie les rappels J-N et celui du jour à 08:00),
-les **vaccins** (l'app rappelle à 9 h heure du téléphone, le serveur à 08:00 heure du compte : deux
-notifications ce jour-là), les types personnalisés (absents de l'agenda). Sans `localRemindersAsOf`,
-ou si l'Agenda a été tronqué par l'API, aucune couverture n'est retenue (anti-perte avant
-anti-doublon). Valeur bornée à 31 jours côté serveur. L'app demande l'Agenda de J-2 à J+31 (jours du
-téléphone) pour que tous les soins de la couverture y figurent même si le téléphone n'est pas dans
-le fuseau du compte. Limite connue : après un changement de fuseau du compte, les rappels locaux
-suivent au prochain retour au premier plan.
+Sans `localRemindersAsOf`, aucune couverture n'est retenue : un doublon vaut mieux qu'un oubli.
+Valeur bornée à 31 jours côté serveur. L'app se resynchronise après un changement de fuseau ou de
+réglages.
 
 **Cycle de vie du jeton** (`src/lib/native-push.ts`) :
 
