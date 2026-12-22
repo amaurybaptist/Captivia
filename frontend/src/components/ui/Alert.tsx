@@ -67,19 +67,22 @@ export default function Alert({ severity = 'info', title, children, action, seve
     <div
       role={severity === 'urgent' ? 'alert' : 'status'}
       data-severity={severity}
-      className={cx('flex flex-wrap items-start gap-x-3 gap-y-2 rounded-control py-3 pr-4 pl-4 text-ink', style.box, className)}
+      className={cx('flex items-start gap-x-3 rounded-control py-3 pr-4 pl-4 text-ink', style.box, className)}
     >
       <span className={style.mark}>
         <SeverityMark severity={severity} />
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="m-0 font-medium">
-          {severityLabel ? <><span className={style.mark}>{severityLabel} ·</span>{' '}</> : null}
-          {title}
-        </p>
-        {children ? <div className="mt-0.5 text-ui text-ink-2">{children}</div> : null}
+      {/* Selon la place réelle, pas selon l'écran : l'action passe sous le texte quand il n'a plus sa largeur de lecture. */}
+      <div className="flex min-w-0 flex-1 flex-wrap items-start gap-x-3 gap-y-2">
+        <div className="min-w-0 flex-[1_1_15rem]">
+          <p className="m-0 font-medium">
+            {severityLabel ? <><span className={style.mark}>{severityLabel} ·</span>{' '}</> : null}
+            {title}
+          </p>
+          {children ? <div className="mt-0.5 text-ui text-ink-2">{children}</div> : null}
+        </div>
+        {action ? <div className={cx('max-w-full shrink-0', stacked && 'basis-full')}>{action}</div> : null}
       </div>
-      {action ? <div className={cx('shrink-0 basis-full pl-7', !stacked && 'sm:basis-auto sm:pl-0')}>{action}</div> : null}
     </div>
   );
 }

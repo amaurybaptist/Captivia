@@ -18,6 +18,7 @@
     "ios:prepare": "node scripts/prepare-ios.mjs",
     "screenshots:pwa": "node scripts/store-screenshots.mjs --pwa && node scripts/make-web-app.mjs --manifests",
     "legal:check": "node scripts/check-legal.mjs",
+    "tablet:check": "node scripts/tablet-check.mjs",
     "store:check": "node scripts/check-store-texts.mjs"
   },
   "dependencies": {

@@ -624,6 +624,9 @@ la barre finale de l'export statique (`trailingSlash`).
 
 ### À vérifier sur appareil réel (non couvert par jest / Playwright)
 
+**Android : suivre [TEST-TABLETTE.md](TEST-TABLETTE.md)**, qui prépare l'ordinateur, lance `npm run tablet:check`
+(parcours, pages, 3D, jeux, retour, rotation, liens, hors ligne) et liste ce qui se vérifie à l'œil.
+
 - Liens sortants (source GBIF, crédit photo, boutique) : ouverture dans Safari / Chrome, retour à
   l'app intact ; CGU depuis l'inscription : page du site, formulaire conservé.
 - Photo : feuille « Prendre une photo / Choisir dans la galerie », refus puis autorisation dans les

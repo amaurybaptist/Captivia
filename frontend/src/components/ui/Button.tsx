@@ -29,7 +29,7 @@ export interface ButtonStyleOptions {
 const BASE =
   'inline-flex max-w-full items-center justify-center gap-2 text-center rounded-control border font-medium no-underline select-none ' +
   'transition-[background-color,border-color,color] duration-150 ease-out ' +
-  'disabled:cursor-not-allowed disabled:opacity-55 aria-busy:cursor-progress';
+  'disabled:cursor-not-allowed disabled:opacity-55 aria-busy:cursor-progress [&>svg]:shrink-0';
 
 const SIZES: Record<ButtonSize, string> = {
   // 36 px en bureau ; la zone tactile remonte à 44 px sur pointeur grossier.
