@@ -510,5 +510,9 @@ describe('Module B E2E — suivi reproduction & fiche espèce', () => {
           expect([400, 404]).toContain(res.status);
         });
     });
+
+    it('GET id au-delà d’un entier PostgreSQL → 400, pas une erreur 500', () => {
+      return request(httpServer(app)).get('/species/999999999999').expect(400);
+    });
   });
 });

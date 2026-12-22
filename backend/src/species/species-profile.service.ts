@@ -382,6 +382,7 @@ export class SpeciesProfileService {
     return (
       rows.find((r) => r.locale === locale) ??
       rows.find((r) => r.locale === 'fr') ??
+      rows[0] ??
       null
     );
   }

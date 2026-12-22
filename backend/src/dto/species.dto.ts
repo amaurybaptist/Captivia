@@ -8,6 +8,7 @@ import {
   IsString,
   Matches,
   MaxLength,
+  ValidateBy,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
@@ -60,6 +61,14 @@ export class GetSpeciesDto {
   // centralise ici la regex qui n'était appliquée que sur une seule route.
   @Matches(/^[1-9]\d*$/, {
     message: 'id must be a positive numeric string',
+  })
+  // Au-delà d'un entier PostgreSQL, la lecture échouait en erreur 500.
+  @ValidateBy({
+    name: 'isSpeciesId',
+    validator: {
+      validate: (value: unknown) => Number(value) <= 2_147_483_647,
+      defaultMessage: () => 'id is out of range',
+    },
   })
   id: string;
 }
