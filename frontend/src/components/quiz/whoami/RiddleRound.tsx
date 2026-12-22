@@ -67,7 +67,7 @@ export default function RiddleRound({ riddle, riddles, copy, locale, round, numb
     if (!over && round.revealed > 1) status.current?.scrollIntoView?.({ block: 'nearest' });
   }, [over, round.revealed]);
 
-  if (over) return <RiddleEnd riddle={riddle} copy={copy} locale={locale} round={round} number={number}>{children}</RiddleEnd>;
+  if (over) return <RiddleEnd riddle={riddle} copy={copy} round={round} number={number}>{children}</RiddleEnd>;
 
   return (
     <div className="grid gap-5">
@@ -109,7 +109,7 @@ export default function RiddleRound({ riddle, riddles, copy, locale, round, numb
   );
 }
 
-function RiddleEnd({ riddle, copy, locale, round, number, children }: Pick<RiddleRoundProps, 'riddle' | 'copy' | 'locale' | 'round' | 'number' | 'children'>) {
+function RiddleEnd({ riddle, copy, round, number, children }: Pick<RiddleRoundProps, 'riddle' | 'copy' | 'round' | 'number' | 'children'>) {
   const t = useTranslations('whoAmI');
   const ui = useLocale();
   const heading = useRef<HTMLHeadingElement>(null);
