@@ -228,7 +228,7 @@ export default function PhotoViewer({
             if (event.key === 'ArrowRight') step(1);
             if (event.key === 'ArrowLeft') step(-1);
           }}
-          className="pt-safe pb-safe fixed inset-0 z-50 grid grid-rows-[auto_minmax(0,1fr)_auto] bg-paper text-ink motion-safe:animate-[cv-fade-in_150ms_ease-out]"
+          className="pt-safe pb-safe fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] bg-paper text-ink motion-safe:animate-[cv-fade-in_150ms_ease-out]"
         >
           <div className="flex items-center gap-2 px-4 py-2">
             <Dialog.Title className={cx('m-0 font-mono text-meta font-normal text-ink-2', total === 1 && 'sr-only')} aria-live="polite">
@@ -241,7 +241,7 @@ export default function PhotoViewer({
               <X size={22} aria-hidden="true" />
             </Dialog.Close>
           </div>
-          <div className="min-h-0 px-2 sm:px-16">
+          <div className="min-h-0 min-w-0 px-2 sm:px-16">
             {photo && index !== null ? (
               <ZoomablePhoto
                 key={photo.id}

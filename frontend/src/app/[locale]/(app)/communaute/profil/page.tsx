@@ -169,7 +169,7 @@ function ActivationForm() {
               />
               <span>
                 {t('profile.acceptRules')}{' '}
-                <span className="font-mono text-meta text-ink-2">{t('profile.rulesVersion', { version: formatRulesVersion(me.currentRulesVersion, locale) })}</span>
+                <span className="block font-mono text-meta text-ink-2">{t('profile.rulesVersion', { version: formatRulesVersion(me.currentRulesVersion, locale) })}</span>
               </span>
             </label>
             <Link href="/communaute/regles" className="ml-7 justify-self-start text-ui text-accent-text underline underline-offset-2">

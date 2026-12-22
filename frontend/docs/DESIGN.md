@@ -448,7 +448,8 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
 - **Fil** : `SectionHeader` + un seul bouton plein « Publier » ; filtres type (contrôle segmenté
   `aria-pressed`), recherche et espèce (`Field`), reflétés dans l'URL ; sur téléphone, recherche et
   espèce se replient derrière « Rechercher » pour laisser la première publication à l'écran ; colonne
-  latérale (profil, règles en bref, pages personnelles). Pagination : bouton « Voir plus » toujours présent, chargement
+  latérale (profil, règles en bref, pages personnelles). Au retour d'une publication, la liste, les
+  filtres et la position sont repris (mémoire vive, dix minutes). Pagination : bouton « Voir plus » toujours présent, chargement
   automatique en option (case mémorisée), annonce du nombre d'éléments.
 - **Carte de publication** : surface + filet + rayon 10 comme `MediaCard` ; avatar rond (photo ou
   patte au trait, jamais d'initiales), pseudo, date relative en mono ; photos en `Figure userPhoto`
@@ -456,10 +457,13 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
   `PlainText` (texte brut, aucun lien cliquable) ; question en Fraunces ; animal montré : nom,
   espèce (nom français en français, nom latin dans les autres langues), rien d'autre. Pied :
   « j'aime » (`aria-pressed`, cœur qui se remplit en 180 ms, coupé sous mouvement réduit), réponses,
-  partage, signalement. « modifié » suit la date d'un texte corrigé.
+  signalement ; sur la page de la publication s'y ajoutent partager, modifier, supprimer et bloquer
+  (pictogrammes de 44 px nommés au téléphone, avec leur libellé sur grand écran). « modifié » suit la
+  date d'un texte corrigé. Au-delà de 240 caractères, une question passe en texte courant.
 - **Photos** (`Photos.tsx`) : une photo seule prend le cadre le plus proche de son format
   (`closestRatio`, de 3/4 à 16/9) ; à plusieurs, une grille régulière. Sur la publication, chaque
-  vignette ouvre la photo entière en plein écran : Échap, flèches, glissement, retour du focus.
+  vignette ouvre la photo entière en plein écran (`PhotoViewer`) : Échap, flèches, glissement, retour
+  du focus ; agrandissement par bouton, double appui ou pincement, et la photo agrandie se parcourt.
 - **Activité** : une ligne = une phrase complète (« @lea et 2 autres personnes aiment… »), avatar et
   petit pictogramme, extrait, date. Non lu : fond `accent-soft`, filet à gauche, texte en gras et
   « Non lu : » lu par les lecteurs d'écran.
@@ -698,4 +702,8 @@ Les plans d’aménagement s’enregistrent à la demande dans le stockage local
   l'équipe annoncent qu'un contenu supprimé ne reviendra pas. « Masquer » reste la première action.
 - **Retour après connexion** : `?next=` (`lib/return-path.ts`) rouvre la page demandée. Seuls les
   chemins connus de l'app sont suivis.
+- **Le verbe d'une action n'est jamais celui du bouton de sortie** : « Revenir sur la décision » à côté
+  d'« Annuler », pas « Annuler la décision ». Ce que l'équipe écrit s'appelle « exposé des motifs »
+  quand elle reproche, « votre réponse » quand elle répond, « note » quand personne ne la reçoit.
+- **Un contenu masqué ne se classe pas sans suite** : il se rétablit ou reste masqué, avec un motif.
 - **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.

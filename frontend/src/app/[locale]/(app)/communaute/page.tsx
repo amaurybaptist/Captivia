@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { Suspense, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { PenLine, Search, X } from 'lucide-react';
@@ -66,24 +66,32 @@ function Feed() {
   const fetchPage = useCallback((cursor: string | null) => communityApi.feed(token, { type, category, q }, cursor), [token, type, category, q]);
   const list = useCursorList<CommunityPost>(query, fetchPage, left);
 
+  // Retenu à chaque changement, et pas seulement en partant : la page suivante se dessine avant que
+  // celle-ci ne s'efface, et son « Retour au fil » doit déjà connaître les filtres.
+  const scrollY = useRef(left?.scrollY ?? 0);
   const shown = useRef({ query, items: list.items, cursor: list.cursor });
+  const remember = useCallback(() => {
+    if (shown.current.items.length > 0) rememberFeed({ token, ...shown.current, scrollY: scrollY.current });
+  }, [token]);
   useEffect(() => {
     shown.current = { query, items: list.items, cursor: list.cursor };
-  });
-  useEffect(() => {
-    let scrollY = left?.scrollY ?? 0;
+    remember();
+  }, [query, list.items, list.cursor, remember]);
+  // Effet de mise en page : le défilement cesse d'être suivi avant que la page suivante ne remonte en haut.
+  useLayoutEffect(() => {
     // Après la remise en haut de page que fait toute navigation.
-    const frame = scrollY > 0 ? requestAnimationFrame(() => window.scrollTo(0, scrollY)) : 0;
+    const target = scrollY.current;
+    const frame = target > 0 ? requestAnimationFrame(() => window.scrollTo(0, target)) : 0;
     const onScroll = () => {
-      scrollY = window.scrollY;
+      scrollY.current = window.scrollY;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
-      if (shown.current.items.length > 0) rememberFeed({ token, ...shown.current, scrollY });
+      remember();
     };
-  }, [token, left]);
+  }, [remember]);
 
   const applyFilters = (next: Partial<FeedFilters>) => {
     const merged = { ...filters, ...next };

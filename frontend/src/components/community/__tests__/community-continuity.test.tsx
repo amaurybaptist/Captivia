@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactElement, ReactNode } from 'react';
-import { Suspense } from 'react';
+import { Suspense, useLayoutEffect } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import fr from '../../../../messages/fr.json';
 import CommunityFeedPage from '@/app/[locale]/(app)/communaute/page';
@@ -10,6 +10,7 @@ import { communityApi, type CommunityPost, type PostDetail } from '@/lib/communi
 import { prepareCommunityImage } from '@/lib/image';
 import { Social, comment, media, post, session } from '../__fixtures__/social';
 import { feedPath, recallFeed, rememberFeed, resetCommunityMemoryForTests } from '../communityMemory';
+import { FeedBackLink } from '../CommunityNav';
 import { resetCommunityStatusForTests } from '../communityStatus';
 import { LoadMore } from '../useCursorList';
 
@@ -85,6 +86,30 @@ describe('retour au fil', () => {
     expect(screen.getByText('Le lapin du soir')).toBeInTheDocument();
     expect(feed).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(window.scrollTo).toHaveBeenCalledWith(0, 640));
+  });
+
+  it('la publication se dessine avant que le fil ne s’efface : elle en connaît déjà les filtres, et la remontée en haut de page ne compte pas', async () => {
+    search = 'type=questions';
+    jest.spyOn(communityApi, 'feed').mockResolvedValue({ items: two, nextCursor: null });
+    const { rerender } = show(<CommunityFeedPage />);
+    await screen.findByText('Le lapin du soir');
+    Object.defineProperty(window, 'scrollY', { value: 640, configurable: true });
+    fireEvent.scroll(window);
+    // Le cadriciel remonte en haut de page dès la pose du nouvel écran.
+    function NextScreen() {
+      useLayoutEffect(() => {
+        Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+        window.dispatchEvent(new Event('scroll'));
+      }, []);
+      return <FeedBackLink>Retour au fil</FeedBackLink>;
+    }
+    rerender(
+      <Social messages={fr}>
+        <NextScreen />
+      </Social>,
+    );
+    expect(screen.getByRole('link', { name: 'Retour au fil' })).toHaveAttribute('href', '/communaute?type=questions');
+    expect(recallFeed('t', '?type=questions')?.scrollY).toBe(640);
   });
 
   it('un autre compte, d’autres filtres ou dix minutes plus tard : rien n’est repris', () => {
