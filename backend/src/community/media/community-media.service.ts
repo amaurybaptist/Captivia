@@ -50,10 +50,6 @@ export class CommunityMediaService {
     @Inject(MEDIA_STORAGE) private readonly storage: MediaStorage,
   ) {}
 
-  get driver(): MediaStorage['driver'] {
-    return this.storage.driver;
-  }
-
   url(key: string): string {
     return this.storage.publicUrl(key);
   }
@@ -74,13 +70,8 @@ export class CommunityMediaService {
     };
   }
 
-  /** Lecture d'un objet (pilote local : `GET /community/media/:key`). */
-  read(key: string): Promise<Buffer | null> {
-    return this.storage.read(key);
-  }
-
   /**
-   * Image lisible par `viewer` (pilote local) :
+   * Image lisible par `viewer` :
    * - aucune ligne `CommunityMedia` (fichier résiduel) : null ;
    * - image d'une publication masquée : seulement son auteur ou un opérateur (e-mail vérifié),
    *   `isPublic: false` (jamais mise en cache) ; sinon null (404) ;
@@ -105,6 +96,8 @@ export class CommunityMediaService {
       if (!allowed) return null;
       isPublic = false;
     }
+    // Stockage objet : une image publique se lit sur son domaine, pas à travers l'API.
+    if (isPublic && this.storage.driver !== 'local') return null;
     const data = await this.storage.read(key);
     return data ? { data, isPublic } : null;
   }
@@ -121,13 +114,10 @@ export class CommunityMediaService {
     await this.access.withRateLimit(
       userId,
       'uploads',
-      (tx, since) =>
-        tx.communityUploadAttempt.count({
-          where: { userId, createdAt: { gt: since } },
-        }),
       uploadsPerHour(),
       HOUR_MS,
-      (tx) => tx.communityUploadAttempt.create({ data: { userId } }),
+      // L'essai est inscrit par `withRateLimit` : rien d'autre à écrire avant le traitement.
+      () => Promise.resolve(),
     );
     const image = await processImage(file.buffer, mediaMaxBytes());
     const key = `${randomUUID()}.webp`;
@@ -149,6 +139,55 @@ export class CommunityMediaService {
       await this.deleteFiles([key]);
       throw error;
     }
+  }
+
+  /** Publication masquée : ses images quittent l'accès public. */
+  withdraw(postId: string): Promise<void> {
+    return this.moveImages(postId, 'hide');
+  }
+
+  /** Publication rétablie : ses images redeviennent publiques. */
+  republish(postId: string): Promise<void> {
+    return this.moveImages(postId, 'publish');
+  }
+
+  /**
+   * Un échec du stockage n'annule pas la décision : il est journalisé, et `reconcile` (maintenance)
+   * remet chaque image à sa place.
+   */
+  private async moveImages(
+    postId: string,
+    move: 'hide' | 'publish',
+  ): Promise<void> {
+    const rows = await this.prisma.communityMedia.findMany({
+      where: { postId },
+      select: { key: true },
+    });
+    for (const { key } of rows) {
+      try {
+        await this.storage[move](key);
+      } catch (error) {
+        this.logger.error(
+          `Image ${key} : ${move === 'hide' ? 'retrait' : 'remise'} en échec, nouvel essai par la maintenance : ${
+            error instanceof Error ? error.message : 'erreur inconnue'
+          }`,
+        );
+      }
+    }
+  }
+
+  /** Images des publications masquées depuis `since` : retrait rejoué (sans effet s'il a réussi). */
+  async reconcile(since: Date): Promise<void> {
+    if (this.storage.driver === 'local') return;
+    const posts = await this.prisma.communityPost.findMany({
+      where: {
+        status: { not: 'VISIBLE' },
+        hiddenAt: { gte: since },
+        media: { some: {} },
+      },
+      select: { id: true },
+    });
+    for (const post of posts) await this.withdraw(post.id);
   }
 
   /**

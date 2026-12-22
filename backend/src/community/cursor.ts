@@ -32,17 +32,21 @@ export function decodeCursor(raw: string | undefined): CursorValue | null {
   return { createdAt: date, id };
 }
 
-/** Condition Prisma « après le curseur » pour un tri (createdAt, id) décroissant ou croissant. */
+/**
+ * Condition Prisma « après le curseur » pour un tri (date, id) décroissant ou croissant. `field` :
+ * date de tri (`updatedAt` pour l'activité, qui remonte à chaque nouvelle action).
+ */
 export function afterCursor(
   cursor: CursorValue | null,
   direction: 'desc' | 'asc' = 'desc',
+  field: 'createdAt' | 'updatedAt' = 'createdAt',
 ) {
   if (!cursor) return {};
   const op = direction === 'desc' ? 'lt' : 'gt';
   return {
     OR: [
-      { createdAt: { [op]: cursor.createdAt } },
-      { createdAt: cursor.createdAt, id: { [op]: cursor.id } },
+      { [field]: { [op]: cursor.createdAt } },
+      { [field]: cursor.createdAt, id: { [op]: cursor.id } },
     ],
   };
 }

@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { CommunityActivityService } from './community-activity.service';
+import { closeOrphanReports } from './community-reports';
 import { holdHandle } from './handle-hold';
 import { CommunityMediaService } from './media/community-media.service';
 
@@ -36,7 +38,8 @@ export class CommunityDataService {
    * `CommunityMedia` restent, détachées, jusqu'à `purgeMedia` (suppression des fichiers).
    * `includeIncomingBlocks` : supprimer aussi les blocages posés par d'autres membres sur ce compte
    * (suppression du compte : oui ; simple départ de la communauté : non, ils appartiennent à leurs
-   * auteurs).
+   * auteurs). Même règle pour les signalements reçus : un départ ne fait pas disparaître ce que
+   * d'autres ont signalé.
    * Le pseudo est réservé 60 jours (anti-usurpation) : à son titulaire après un départ, à
    * personne après la suppression du compte (`userId` passe à NULL avec le compte).
    */
@@ -47,6 +50,8 @@ export class CommunityDataService {
   ): Promise<void> {
     await db.communityReaction.deleteMany({ where: { userId } });
     await db.communityReport.deleteMany({ where: { reporterId: userId } });
+    await db.communityUserReport.deleteMany({ where: { reporterId: userId } });
+    await CommunityActivityService.deleteRows(db, userId);
     await db.communityBlock.deleteMany({
       where: includeIncomingBlocks
         ? { OR: [{ blockerId: userId }, { blockedId: userId }] }
@@ -54,6 +59,24 @@ export class CommunityDataService {
     });
     await db.communityComment.deleteMany({ where: { authorId: userId } });
     await db.communityPost.deleteMany({ where: { authorId: userId } });
+    await closeOrphanReports(db);
+    if (includeIncomingBlocks) {
+      // Le journal garde la décision, plus l'ancien pseudo d'un compte supprimé.
+      await db.communityModerationAction.updateMany({
+        where: {
+          subjectId: userId,
+          targetType: 'USER',
+          action: { in: ['HIDE', 'RESTORE'] },
+        },
+        data: { targetId: 'deleted' },
+      });
+    } else {
+      // Plus de profil à examiner : la file ne garde pas un membre parti.
+      await db.communityUserReport.updateMany({
+        where: { profileUserId: userId, status: 'OPEN' },
+        data: { status: 'DISMISSED', resolvedAt: new Date() },
+      });
+    }
     const profile = await db.communityProfile.findUnique({
       where: { userId },
       select: { handleKey: true },
@@ -71,7 +94,7 @@ export class CommunityDataService {
     return this.media.purgeKeys(keys);
   }
 
-  /** Départ de la communauté : profil, contenus, réactions, signalements émis, images. */
+  /** Départ de la communauté : profil, contenus, réactions, activité, signalements émis, images. */
   async leaveCommunity(userId: string): Promise<void> {
     const keys = await this.mediaKeysOf(userId);
     await this.prisma.$transaction((tx) => this.deleteRows(tx, userId, false));
@@ -90,6 +113,8 @@ export class CommunityDataService {
       decisions,
       media,
       suspension,
+      memberReports,
+      activity,
     ] = await Promise.all([
       this.prisma.communityProfile.findUnique({
         where: { userId },
@@ -98,6 +123,9 @@ export class CommunityDataService {
           rulesVersion: true,
           rulesAcceptedAt: true,
           ageConfirmedAt: true,
+          notifyReplies: true,
+          notifyReactions: true,
+          notifyPush: true,
           createdAt: true,
           updatedAt: true,
           avatar: { select: { key: true } },
@@ -116,6 +144,7 @@ export class CommunityDataService {
           hiddenAt: true,
           helpfulCommentId: true,
           createdAt: true,
+          editedAt: true,
           updatedAt: true,
           media: {
             orderBy: { position: 'asc' },
@@ -133,6 +162,7 @@ export class CommunityDataService {
           body: true,
           status: true,
           createdAt: true,
+          editedAt: true,
         },
       }),
       this.prisma.communityReaction.findMany({
@@ -144,6 +174,8 @@ export class CommunityDataService {
         where: { reporterId: userId },
         orderBy: { createdAt: 'asc' },
         select: {
+          targetType: true,
+          targetId: true,
           postId: true,
           commentId: true,
           reason: true,
@@ -200,6 +232,33 @@ export class CommunityDataService {
         where: { id: userId },
         select: { communitySuspendedUntil: true },
       }),
+      this.prisma.communityUserReport.findMany({
+        where: { reporterId: userId },
+        orderBy: { createdAt: 'asc' },
+        select: {
+          reason: true,
+          details: true,
+          status: true,
+          createdAt: true,
+          resolvedAt: true,
+          profile: {
+            select: { communityProfile: { select: { handle: true } } },
+          },
+        },
+      }),
+      this.prisma.communityNotification.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'asc' },
+        select: {
+          kind: true,
+          count: true,
+          postId: true,
+          commentId: true,
+          readAt: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      }),
     ]);
 
     const url = (key: string) => this.media.url(key);
@@ -211,6 +270,9 @@ export class CommunityDataService {
             rulesVersion: profile.rulesVersion,
             rulesAcceptedAt: profile.rulesAcceptedAt,
             ageConfirmedAt: profile.ageConfirmedAt,
+            notifyReplies: profile.notifyReplies,
+            notifyReactions: profile.notifyReactions,
+            notifyPush: profile.notifyPush,
             suspendedUntil: suspension?.communitySuspendedUntil ?? null,
             createdAt: profile.createdAt,
             updatedAt: profile.updatedAt,
@@ -228,6 +290,11 @@ export class CommunityDataService {
       comments,
       reactions,
       reportsFiled: reports,
+      memberReportsFiled: memberReports.map(({ profile, ...r }) => ({
+        ...r,
+        handle: profile.communityProfile?.handle ?? null,
+      })),
+      activity,
       suspendedUntil: suspension?.communitySuspendedUntil ?? null,
       blocks: blocks.map((b) => ({
         handle: b.blocked.communityProfile?.handle ?? null,

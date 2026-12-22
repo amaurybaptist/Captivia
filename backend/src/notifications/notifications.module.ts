@@ -31,6 +31,10 @@ import { MailModule } from '../mail/mail.module';
     // Le scheduler et la notification de test passent par le dispatcher : Web Push + natif.
     { provide: PUSH_SENDER, useExisting: PushDispatcher },
   ],
-  exports: [NotificationsService, NotificationsSchedulerService],
+  exports: [
+    NotificationsService,
+    NotificationsSchedulerService,
+    PushDispatcher,
+  ],
 })
 export class NotificationsModule {}

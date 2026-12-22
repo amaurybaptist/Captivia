@@ -27,6 +27,13 @@ describe('curseur des fils', () => {
       ],
     });
     expect(JSON.stringify(afterCursor(c, 'asc'))).toContain('"gt"');
+    // Activité : triée par date de dernière nouveauté.
+    expect(afterCursor(c, 'desc', 'updatedAt')).toEqual({
+      OR: [
+        { updatedAt: { lt: c.createdAt } },
+        { updatedAt: c.createdAt, id: { lt: ID } },
+      ],
+    });
   });
 
   it('paginate découpe la page et donne le curseur suivant', () => {

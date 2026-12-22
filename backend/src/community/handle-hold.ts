@@ -10,15 +10,17 @@ type Db = Prisma.TransactionClient | PrismaService;
 /**
  * Réservation des pseudos libérés (anti-usurpation) : un pseudo abandonné (changement de pseudo,
  * départ de la communauté, suppression du compte) reste réservé HANDLE_HOLD_DAYS jours à son
- * ancien titulaire, qui peut le reprendre ; personne d'autre ne le peut avant l'expiration.
+ * ancien titulaire, qui peut le reprendre ; personne d'autre ne le peut avant l'expiration. Sans
+ * titulaire (`userId` null : pseudo remplacé par la modération), personne ne peut le reprendre.
  */
 export async function holdHandle(
   db: Db,
   handleKey: string,
-  userId: string,
+  userId: string | null,
   now: Date = new Date(),
+  days: number = HANDLE_HOLD_DAYS,
 ): Promise<void> {
-  const expiresAt = new Date(now.getTime() + HANDLE_HOLD_DAYS * DAY_MS);
+  const expiresAt = new Date(now.getTime() + days * DAY_MS);
   await db.communityHandleHold.upsert({
     where: { handleKey },
     create: { handleKey, userId, releasedAt: now, expiresAt },

@@ -52,6 +52,14 @@ export class LocalMediaStorage implements MediaStorage {
     }
   }
 
+  hide(): Promise<void> {
+    return Promise.resolve();
+  }
+
+  publish(): Promise<void> {
+    return Promise.resolve();
+  }
+
   publicUrl(key: string): string {
     return `${mediaPublicBaseUrl()}/${key}`;
   }

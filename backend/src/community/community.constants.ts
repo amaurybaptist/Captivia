@@ -44,8 +44,24 @@ export const COMMENTS_PAGE_SIZE = 50;
 /** Réponses renvoyées par commentaire racine (un seul niveau). */
 export const REPLIES_PER_COMMENT = 50;
 
+/** Recherche dans le fil : longueur de la saisie et nombre de mots pris en compte. */
+export const SEARCH_MIN_LENGTH = 2;
+export const SEARCH_MAX_LENGTH = 80;
+export const SEARCH_MAX_TERMS = 5;
+
 /** Signalements émis par compte et par heure (anti-abus des signalements). */
 export const REPORTS_PER_HOUR = 30;
+
+/** Modifications (publications et réponses) par compte et par heure. */
+export const EDITS_PER_HOUR = 30;
+
+/** Activité (réponses, « j'aime ») : conservation (jours) avant purge par la maintenance. */
+export const ACTIVITY_RETENTION_DAYS = 90;
+
+/** Alertes aux opérateurs : une au plus par type d'événement et par fenêtre (minutes). */
+export const OPERATOR_ALERT_WINDOW_MINUTES = 30;
+/** Rappel quotidien aux opérateurs : seulement si un élément attend depuis ce nombre d'heures. */
+export const OPERATOR_REMINDER_MIN_AGE_HOURS = 12;
 
 /**
  * Pseudo libéré (changement, départ, suppression du compte) : réservé à son ancien titulaire
@@ -130,6 +146,7 @@ export const CommunityErrorCode = {
   SUSPENDED: 'COMMUNITY_SUSPENDED',
   HANDLE_INVALID: 'HANDLE_INVALID',
   HANDLE_RESERVED: 'HANDLE_RESERVED',
+  HANDLE_OFFENSIVE: 'HANDLE_OFFENSIVE',
   HANDLE_TAKEN: 'HANDLE_TAKEN',
   RATE_LIMITED: 'COMMUNITY_RATE_LIMITED',
   LINKS_NOT_ALLOWED: 'COMMUNITY_LINKS_NOT_ALLOWED',
@@ -138,6 +155,10 @@ export const CommunityErrorCode = {
   MEDIA_TOO_LARGE: 'MEDIA_TOO_LARGE',
   MEDIA_INVALID_IMAGE: 'MEDIA_INVALID_IMAGE',
   CANNOT_REPORT_OWN: 'COMMUNITY_CANNOT_REPORT_OWN',
+  EDIT_LOCKED: 'COMMUNITY_EDIT_LOCKED',
+  OWN_CASE: 'COMMUNITY_OWN_CASE',
+  APPEAL_SAME_OPERATOR: 'COMMUNITY_APPEAL_SAME_OPERATOR',
+  STATEMENT_REQUIRED: 'COMMUNITY_STATEMENT_REQUIRED',
   CANNOT_BLOCK_SELF: 'COMMUNITY_CANNOT_BLOCK_SELF',
   BLOCKED: 'COMMUNITY_BLOCKED',
   APPEAL_NOT_ALLOWED: 'COMMUNITY_APPEAL_NOT_ALLOWED',

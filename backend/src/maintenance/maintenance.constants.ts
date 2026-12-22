@@ -4,6 +4,8 @@
  * `docs/RUNBOOK.md` (§ « Purge et rétention ») et la politique de confidentialité.
  */
 
+import { ACTIVITY_RETENTION_DAYS } from '../community/community.constants';
+
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
@@ -56,6 +58,8 @@ export interface MaintenanceCutoffs {
   moderationBefore: Date;
   /** Tentatives de téléversement communautaires antérieures à cette date (24 h). */
   uploadAttemptsBefore: Date;
+  /** Activité de la communauté sans nouveauté depuis cette date. */
+  communityNotificationsBefore: Date;
   /** Jetons de push natif dont le dernier enregistrement est antérieur à cette date. */
   deviceTokensBefore: Date;
 }
@@ -74,6 +78,9 @@ export function maintenanceCutoffs(now: Date): MaintenanceCutoffs {
     ),
     uploadAttemptsBefore: new Date(
       t - UPLOAD_ATTEMPT_RETENTION_HOURS * HOUR_MS,
+    ),
+    communityNotificationsBefore: new Date(
+      t - ACTIVITY_RETENTION_DAYS * DAY_MS,
     ),
     deviceTokensBefore: new Date(t - DEVICE_TOKEN_RETENTION_DAYS * DAY_MS),
   };

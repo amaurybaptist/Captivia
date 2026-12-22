@@ -2,6 +2,8 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { CommunityAlertsService } from '../community/community-alerts.service';
+import { NOTIFICATION_RETRY_DAYS } from '../community/community.constants';
 import { CommunityMediaService } from '../community/media/community-media.service';
 import {
   CommunityModerationService,
@@ -26,6 +28,10 @@ export interface MaintenanceCounts {
   communityModerationActions: number;
   /** Communauté : signalements traités de plus de 365 jours. */
   communityReports: number;
+  /** Communauté : signalements de membres traités de plus de 365 jours. */
+  communityUserReports: number;
+  /** Communauté : activité (réponses, « j'aime ») sans nouveauté depuis 90 jours. */
+  communityNotifications: number;
   /** Communauté : images orphelines (fichier + ligne). */
   communityMedia: number;
   /** Communauté : réservations de pseudos libérés arrivées à expiration (60 jours). */
@@ -40,10 +46,14 @@ export interface MaintenanceResult {
   deleted: MaintenanceCounts;
   /** Notifications de modération relancées (DSA art. 16(5) et 17), après la purge. */
   retried: NotificationRetryCounts;
+  /** Rappels envoyés aux opérateurs : la file de modération attend depuis plus de 12 h. */
+  operatorReminders: number;
   durationMs: number;
 }
 
 type Tx = Prisma.TransactionClient;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const EMPTY_COUNTS: MaintenanceCounts = {
   passwordResetTokens: 0,
@@ -53,6 +63,8 @@ const EMPTY_COUNTS: MaintenanceCounts = {
   deviceTokens: 0,
   communityModerationActions: 0,
   communityReports: 0,
+  communityUserReports: 0,
+  communityNotifications: 0,
   communityMedia: 0,
   communityHandleHolds: 0,
   communityUploadAttempts: 0,
@@ -72,10 +84,12 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
  * - communauté : décisions de modération (sauf recours en attente) et signalements traités de plus
  *   de 365 jours, images orphelines (ni publication ni avatar ; propriétaire supprimé ou
  *   téléversées depuis plus de 24 h), fichier compris (1 000 au plus par exécution), réservations
- *   de pseudos expirées, tentatives de téléversement de plus de 24 h.
+ *   de pseudos expirées, tentatives de téléversement de plus de 24 h ;
+ * - communauté : activité sans nouveauté depuis 90 jours.
  *
  * Puis, hors transaction, relance les notifications de modération en échec de moins de 7 jours
- * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL).
+ * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL),
+ * rejoue le retrait des images de contenus masqués et rappelle aux opérateurs ce qui attend.
  *
  * Ne touche JAMAIS à `PaymentEvent` : journal des notifications de paiement des stores, conservé
  * au titre des obligations comptables et de la preuve des transactions (cf. registre).
@@ -95,6 +109,7 @@ export class MaintenanceService {
     @Optional() private readonly communityMedia?: CommunityMediaService,
     @Optional()
     private readonly communityModeration?: CommunityModerationService,
+    @Optional() private readonly communityAlerts?: CommunityAlertsService,
   ) {}
 
   get enabled(): boolean {
@@ -122,9 +137,11 @@ export class MaintenanceService {
           `${d.refreshTokens} refresh token(s), ${d.notificationEvents} événement(s) de rappel, ` +
           `${d.deviceTokens} jeton(s) de push natif inactif(s), ` +
           `${d.communityModerationActions} décision(s) de modération, ${d.communityReports} signalement(s) ` +
-          `traité(s), ${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
+          `traité(s), ${d.communityUserReports} signalement(s) de membre, ${d.communityNotifications} ligne(s) d'activité, ` +
+          `${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
           `${d.communityUploadAttempts} tentative(s) de téléversement supprimé(s) ; ` +
-          `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s) en ${res.durationMs} ms.`,
+          `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s), ` +
+          `${res.operatorReminders} rappel(s) aux opérateurs en ${res.durationMs} ms.`,
       );
     } catch (error) {
       this.logger.error(
@@ -182,6 +199,16 @@ export class MaintenanceService {
             Prisma.sql`"CommunityReport"`,
             Prisma.sql`"status" <> 'OPEN' AND "createdAt" < ${cutoffs.moderationBefore}`,
           ),
+          communityUserReports: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CommunityUserReport"`,
+            Prisma.sql`"status" <> 'OPEN' AND "createdAt" < ${cutoffs.moderationBefore}`,
+          ),
+          communityNotifications: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CommunityNotification"`,
+            Prisma.sql`"updatedAt" < ${cutoffs.communityNotificationsBefore}`,
+          ),
           communityMedia: this.communityMedia
             ? await this.communityMedia.purgeOrphans(now, tx)
             : 0,
@@ -206,7 +233,21 @@ export class MaintenanceService {
       result.locked && this.communityModeration
         ? await this.communityModeration.retryNotifications(now)
         : { ...NO_RETRY };
-    return { ...result, retried, durationMs: Date.now() - started };
+    if (result.locked) {
+      await this.communityMedia?.reconcile(
+        new Date(now.getTime() - NOTIFICATION_RETRY_DAYS * DAY_MS),
+      );
+    }
+    const operatorReminders =
+      result.locked && this.communityAlerts
+        ? await this.communityAlerts.remind(now)
+        : 0;
+    return {
+      ...result,
+      retried,
+      operatorReminders,
+      durationMs: Date.now() - started,
+    };
   }
 
   /**

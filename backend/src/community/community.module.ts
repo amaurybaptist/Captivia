@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
 import { MailModule } from '../mail/mail.module';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { CommunityAccessService } from './community-access.service';
+import { CommunityActivityService } from './community-activity.service';
+import { CommunityAlertsService } from './community-alerts.service';
 import { CommunityDataService } from './community-data.service';
 import { CommunityEnabledGuard } from './community-enabled.guard';
 import { CommunityModerationController } from './community-moderation.controller';
@@ -30,7 +33,7 @@ export function createMediaStorage(): MediaStorage {
  * communautaires et la purge des médias orphelins.
  */
 @Module({
-  imports: [MailModule],
+  imports: [MailModule, NotificationsModule],
   controllers: [
     CommunityController,
     CommunityModerationController,
@@ -40,6 +43,8 @@ export function createMediaStorage(): MediaStorage {
     { provide: MEDIA_STORAGE, useFactory: createMediaStorage },
     CommunityEnabledGuard,
     CommunityAccessService,
+    CommunityActivityService,
+    CommunityAlertsService,
     CommunityMediaService,
     CommunityPostsService,
     CommunityProfileService,
@@ -47,6 +52,7 @@ export function createMediaStorage(): MediaStorage {
     CommunityDataService,
   ],
   exports: [
+    CommunityAlertsService,
     CommunityDataService,
     CommunityMediaService,
     CommunityModerationService,
