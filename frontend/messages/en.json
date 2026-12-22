@@ -3272,6 +3272,7 @@
       "text": {
         "phone": "Allow notifications on this phone: it will ring at the time of each task, even offline.",
         "browser": "Turn on notifications in this browser, or choose email in your settings.",
+        "browserOnly": "Turn on notifications in this browser: your reminders will arrive here, even when Captivia is closed.",
         "blocked": "This browser blocks notifications from Captivia. Allow them in its settings, then reload the page.",
         "homeScreen": "On iPhone and iPad, first add Captivia to your Home Screen: Share button, then “Add to Home Screen”. Then open Captivia from its icon and turn on notifications.",
         "email": "Confirm your email address and your reminders will arrive there. The link is in the message you received when signing up.",

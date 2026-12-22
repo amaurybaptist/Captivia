@@ -3272,6 +3272,7 @@
       "text": {
         "phone": "Autorisez les notifications sur ce téléphone : il sonnera à l’heure de chaque soin, même sans connexion.",
         "browser": "Activez les notifications de ce navigateur, ou choisissez l’e-mail dans vos réglages.",
+        "browserOnly": "Activez les notifications de ce navigateur : vos rappels y arriveront, même quand Captivia est fermé.",
         "blocked": "Ce navigateur bloque les notifications de Captivia. Autorisez-les dans ses réglages, puis rechargez la page.",
         "homeScreen": "Sur iPhone et iPad, ajoutez d’abord Captivia à l’écran d’accueil : bouton Partager, puis « Sur l’écran d’accueil ». Ouvrez ensuite Captivia depuis son icône et activez les notifications.",
         "email": "Confirmez votre adresse e-mail et vos rappels y arriveront. Le lien est dans le message reçu à l’inscription.",

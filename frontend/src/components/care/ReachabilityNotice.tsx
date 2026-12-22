@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { api, ApiError } from '@/lib/api';
 import { subscribeToPush } from '@/lib/web-push';
 import { Alert, Button, buttonClasses } from '@/components/ui';
-import { useReachability } from './useReachability';
+import { reachText, useReachability } from './useReachability';
 
 const HIDDEN_KEY = 'captivia:reach-notice-hidden';
 /** Qui préfère s'en passer n'est pas relancé avant un mois. */
@@ -106,7 +106,7 @@ export function ReachabilityNotice({ token }: { token: string | null }) {
         </div>
       }
     >
-      {result ? t(`result.${result}`) : t(`text.${fix}`)}
+      {result ? t(`result.${result}`) : t(`text.${reachText(fix, capabilities)}`)}
     </Alert>
   );
 }

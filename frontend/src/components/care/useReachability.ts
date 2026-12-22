@@ -43,6 +43,10 @@ export function reachFix(
   return 'settings';
 }
 
+/** Texte de `care.reach.text` : l'e-mail n'est cité que s'il peut servir. */
+export const reachText = (fix: ReachFix, capabilities: NotificationCapabilities | null) =>
+  fix === 'browser' && !(capabilities?.email && capabilities.reachability.email === 'verified') ? 'browserOnly' : fix;
+
 /** Ce qui peut prévenir la personne, vu du serveur et de l'appareil. `token` null : rien à lire. */
 export function useReachability(token: string | null): ReachabilityState {
   const [state, setState] = useState<Omit<ReachabilityState, 'refresh'>>({

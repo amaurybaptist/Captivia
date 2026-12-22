@@ -355,8 +355,8 @@
     "photoUrlInsecure": "Esta dirección de imagen no es segura. Usa una dirección que empiece por https:// o elige un archivo.",
     "photoUrlInvalid": "Esta dirección de imagen no es válida. Pega la dirección completa (https://…) o elige un archivo.",
     "photoUpdateError": "No se ha podido guardar la foto. Vuelve a intentarlo.",
-    "speciesUnavailable": "No se puede añadir esta especie. Elija otra de la lista.",
-    "speciesLookupUnavailable": "No podemos comprobar esta especie ahora mismo. Vuelva a intentarlo en unos minutos."
+    "speciesUnavailable": "No se puede añadir esta especie. Elige otra de la lista.",
+    "speciesLookupUnavailable": "No podemos comprobar esta especie ahora mismo. Vuelve a intentarlo en unos minutos."
   },
   "attribution": {
     "wikipediaPrefix": "Fuente:",
@@ -1567,7 +1567,7 @@
     "careText": "Los cuidados recomendados para su especie, ya configurados. Quédate con los que te convengan y ajusta la hora: aparecen en «Hoy».",
     "careCount": "{checked} de {total} elegidos",
     "careLater": "Más tarde",
-    "perksTitle": "Lo que le espera",
+    "perksTitle": "Lo que te espera",
     "perk1Title": "Cada cuidado, a su hora",
     "perk1": "Comidas, nebulización, tratamientos: un recordatorio en el momento justo y la semana de un vistazo.",
     "perk2Title": "Una cartilla de salud completa",
@@ -3272,6 +3272,7 @@
       "text": {
         "phone": "Permite las notificaciones en este teléfono: sonará a la hora de cada cuidado, incluso sin conexión.",
         "browser": "Activa las notificaciones de este navegador o elige el correo en tus ajustes.",
+        "browserOnly": "Activa las notificaciones de este navegador: tus recordatorios llegarán aquí, aunque Captivia esté cerrado.",
         "blocked": "Este navegador bloquea las notificaciones de Captivia. Permítelas en sus ajustes y recarga la página.",
         "homeScreen": "En iPhone y iPad, añade primero Captivia a la pantalla de inicio: botón Compartir y luego «Añadir a pantalla de inicio». Después abre Captivia desde su icono y activa las notificaciones.",
         "email": "Confirma tu dirección de correo y tus recordatorios llegarán ahí. El enlace está en el mensaje que recibiste al registrarte.",

@@ -77,6 +77,16 @@ describe('ReachabilityNotice', () => {
     expect(mockSubscribe).toHaveBeenCalledWith('jwt', 'key');
   });
 
+  it('ne propose l’e-mail que s’il peut servir', async () => {
+    const { unmount } = start();
+    expect(await screen.findByText(/choisissez l’e-mail/)).toBeInTheDocument();
+    unmount();
+    resetReminderSettingsCache();
+    start(caps({ email: 'none' }));
+    expect(await screen.findByText(/vos rappels y arriveront/)).toBeInTheDocument();
+    expect(screen.queryByText(/choisissez l’e-mail/)).not.toBeInTheDocument();
+  });
+
   it('un refus du navigateur explique où l’autoriser', async () => {
     mockSubscribe.mockResolvedValue({ status: 'denied' });
     start();

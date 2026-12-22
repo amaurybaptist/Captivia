@@ -691,6 +691,7 @@ Les plans d’aménagement s’enregistrent à la demande dans le stockage local
 
 ### 10.17 — Soins du quotidien (décembre 2026)
 
-« Aujourd'hui » s'ouvre sur les soins à cocher. Les pastilles chiffrées et les alertes passaient avant :
-elles obligeaient à défiler pour voir un repas, et la frise ne se cochait pas. L'agenda et le calendrier, les deux pages de réglages des rappels et les deux pages
-de grade montraient les mêmes données avec des règles différentes : chaque sujet n'a plus qu'une page.
+« Aujourd'hui » s'ouvre sur les soins à cocher. Les pastilles chiffrées et les alertes passaient
+avant : elles obligeaient à défiler pour voir un repas, et la frise ne se cochait pas. L'agenda et
+le calendrier, les deux pages de réglages des rappels et les deux pages de grade montraient les
+mêmes données avec des règles différentes : chaque sujet n'a plus qu'une page.

@@ -11,7 +11,7 @@ import { needsHomeScreen } from '@/lib/web-app';
 import { subscribeToPush, unsubscribeFromPush } from '@/lib/web-push';
 import { Alert, Button, Card, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
 import { NativeRemindersCard } from '@/components/native/NativeRemindersCard';
-import type { ReachabilityState } from '@/components/care/useReachability';
+import { reachText, type ReachabilityState } from '@/components/care/useReachability';
 
 interface Props {
   token: string;
@@ -137,7 +137,7 @@ export function DeliveryCard({ token, native, reach }: Props) {
         <div className="grid gap-4">
           {unreachable && fix ? (
             <Alert severity="warning" title={tReach('title')}>
-              {tReach(`text.${fix}`)}
+              {tReach(`text.${reachText(fix, capabilities)}`)}
             </Alert>
           ) : null}
           <ul className="m-0 grid list-none p-0">
