@@ -44,9 +44,9 @@ beforeEach(() => {
 });
 
 describe('une seule source pour le guide et pour l’atelier', () => {
-  it.each(['neon', 'axolotl', 'bearded', 'treefrog', 'hamster'])('%s : mêmes réglages et même liste, quantités comprises', async (id) => {
+  it.each(HABITAT_SPECIES.map((species) => species.id))('%s : mêmes réglages et même liste, quantités comprises', async (id) => {
     inFrench(<WorkshopGuide species={getHabitatSpecies(id)!} />);
-    const guide = { conditions: rows(screen.getByRole('region', { name: 'Les réglages à viser' })), list: lines() };
+    const guide = { conditions: rows(screen.getByRole('region', { name: 'Les réglages à viser' })), list: lines(), text: document.body.textContent!.replace(/\s/g, '') };
     cleanup();
     mockSearch = `espece=${id}`;
     inFrench(<HabitatStudio />);
@@ -54,6 +54,10 @@ describe('une seule source pour le guide et pour l’atelier', () => {
     expect(guide.conditions.length).toBeGreaterThan(0);
     expect(guide.conditions).toEqual(rows(screen.getByRole('region', { name: 'Les réglages à viser' })));
     expect([...guide.list].sort()).toEqual(lines().sort());
+    // La taille pour laquelle le guide compte le matériel est celle sur laquelle l'atelier s'ouvre.
+    const size = screen.getAllByRole('spinbutton').slice(0, 3).map((input) => (input as HTMLInputElement).value);
+    expect(size.every(Boolean)).toBe(true);
+    expect(guide.text).toContain(`${size.join('×')}cm`);
   });
 
   it('ce qui est coché dans le guide l’est aussi dans l’atelier', async () => {

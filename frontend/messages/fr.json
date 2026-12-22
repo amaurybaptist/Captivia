@@ -2805,7 +2805,6 @@
       "right": "À droite"
     },
     "planSave": "Enregistrer ce croquis sur cet appareil",
-    "planExport": "Télécharger le croquis",
     "planSaved": "Croquis enregistré sur cet appareil.",
     "planSaveError": "Enregistrement indisponible dans ce navigateur."
   },
@@ -3511,13 +3510,13 @@
     "unknownAdvice": "Cela ne prouve pas qu’il n’y a pas de danger. Gardez-le hors de sa portée et demandez l’avis de votre vétérinaire.",
     "notes": {
       "rabbitPlants": "Pour un lapin, la Rabbit Welfare Association conseille de considérer toutes les plantes d’intérieur comme toxiques.",
-      "safePlants": "Cela vaut pour de petites quantités et une plante non traitée. Un même nom désigne parfois une plante dangereuse : comparez le nom latin avec l’étiquette.",
+      "safePlants": "Cela vaut pour de petites quantités et une plante non traitée. Un même nom désigne parfois une plante dangereuse : comparez le nom latin avec l’étiquette.",
       "rodents": "La source parle des rongeurs ou des petits animaux en général. Un cobaye, un hamster et un rat peuvent réagir autrement.",
-      "rodentSpecies": "Espèce dont parle la source : {species}. Un autre rongeur peut réagir autrement.",
-      "small": "La source fixe la quantité et la préparation : lisez-la avant d’en donner.",
+      "rodentSpecies": "Espèce dont parle la source : {species}. Un autre rongeur peut réagir autrement.",
+      "small": "La source fixe la quantité et la préparation : lisez-la avant d’en donner.",
       "rabbitRule": "Pour cette plante, la source du lapin donne seulement une règle générale.",
-      "rabbitFloor": "Elle est dangereuse pour d’autres animaux : ici, « prudence » est un minimum.",
-      "disputed": "Les sources se contredisent pour {animal}. Dans le doute, traitez-le comme un danger : gardez-le hors de portée et appelez s’il en a avalé.",
+      "rabbitFloor": "Elle est dangereuse pour d’autres animaux : ici, « prudence » est un minimum.",
+      "disputed": "Les sources se contredisent pour {animal}. Dans le doute, traitez-le comme un danger : gardez-le hors de portée et appelez s’il en a avalé.",
       "doubted": "Pour {animal}, la source le dit sans danger, mais ce point reste discuté et nous n’avons pas trouvé de seconde source. Dans le doute, gardez-le hors de portée."
     },
     "details": {
@@ -3549,7 +3548,7 @@
       "none": "Nous n’avons pas de fiche sur « {query} »",
       "noneInKind": "Aucune fiche dans cette rubrique.",
       "browse": "Toutes les fiches",
-      "ambiguous": "Ce mot peut désigner plusieurs fiches. Les plus graves sont en premier : trouvez la vôtre avant de vous rassurer.",
+      "ambiguous": "Ce mot peut désigner plusieurs fiches. Les plus graves sont en premier : trouvez la vôtre avant de vous rassurer.",
       "closeAdvice": "Si ce n’est aucune de ces fiches et qu’il en a avalé, appelez sans attendre.",
       "noneAdvice": "Cela ne prouve pas qu’il n’y a pas de danger. S’il en a avalé, appelez sans attendre, avec l’emballage ou la plante sous les yeux."
     },

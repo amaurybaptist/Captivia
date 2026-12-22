@@ -13,6 +13,8 @@ import type { DangerTexts } from './texts';
 /** Page belge qui porte la consigne : ne pas faire vomir, ne rien faire prendre. */
 const NEVER_SOURCE = 'https://www.centreantipoisons.be/animaux/';
 
+/** Hauteur de la barre du haut sur téléphone, en pixels. */
+const TOPBAR = 56;
 const currentMinute = () => Math.floor(Date.now() / 60_000);
 function everyMinute(callback: () => void) {
   const timer = setInterval(callback, 20_000);
@@ -94,19 +96,21 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Le numéro reste sous la main quand le bloc a défilé hors de l'écran.
-  useEffect(() => {
-    if (!block.current || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      const seen = entries[entries.length - 1];
-      setOut(!seen.isIntersecting && seen.boundingClientRect.top < 0);
-    });
-    observer.observe(block.current);
-    return () => observer.disconnect();
-  }, []);
-
   // La nuit, sans centre ouvert, la consigne reste sous les yeux : le numéro d'urgence vétérinaire s'il existe, sinon les mots.
   const quick = lead?.service ?? entry?.vetPhone ?? null;
+  // Le numéro reste sous la main dès qu'il a défilé hors de l'écran, même si le bas du bloc se voit encore.
+  useEffect(() => {
+    const number = block.current?.querySelector('.danger-call__button, .danger-call__vet');
+    if (!number || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      const seen = entries[entries.length - 1];
+      setOut(!seen.isIntersecting && seen.boundingClientRect.top < TOPBAR);
+      // Caché derrière la barre du haut, il n'est déjà plus lisible.
+    }, { rootMargin: `-${TOPBAR}px 0px 0px 0px` });
+    observer.observe(number);
+    return () => observer.disconnect();
+  }, [quick?.dial]);
+
   const vet = texts.vets[entry ? code : OTHER_COUNTRY];
   const vetLink = entry ? <ExternalLink href={entry.vetUrl}>{sourceName(entry.vetUrl)}</ExternalLink> : null;
   const neverSource = (
@@ -118,6 +122,15 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
 
   return (
     <>
+      {/* Avant le bloc : collé en haut, il ne descend jamais sur le champ de recherche. */}
+      {out ? (
+        <aside aria-label={t('strip')} className="danger-strip noprint">
+          <div>
+            <span>{t(quick ? 'strip' : 'titleVet')}</span>
+            {quick ? <CallButton service={quick} className="min-h-11" /> : null}
+          </div>
+        </aside>
+      ) : null}
       <section ref={block} aria-labelledby="danger-call" className="danger-call noprint">
         <div className="danger-call__head">
           <h2 id="danger-call">{t(lead ? 'title' : 'titleVet')}</h2>
@@ -188,14 +201,6 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
           neverSource
         )}
       </section>
-      {out ? (
-        <aside aria-label={t('strip')} className="danger-strip noprint">
-          <div>
-            <span>{t(quick ? 'strip' : 'titleVet')}</span>
-            {quick ? <CallButton service={quick} className="min-h-11" /> : null}
-          </div>
-        </aside>
-      ) : null}
     </>
   );
 }

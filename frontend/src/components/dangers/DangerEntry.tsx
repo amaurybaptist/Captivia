@@ -88,7 +88,7 @@ function LevelLine({ item, level, groups, size }: LevelGroups & { item: DangerIt
 }
 
 /** Signes, délai, autres animaux et sources : le même contenu dans la réponse et dans la liste. */
-function EntryBody({ item, selection, texts, via, answered = false }: DangerEntryProps & { answered?: boolean }) {
+function EntryBody({ item, selection, texts, via, answered = false, share = true }: DangerEntryProps & { answered?: boolean; share?: boolean }) {
   const t = useTranslations('dangers');
   const { and, among } = useDangerWords();
   const shown = breakdown(item, selection);
@@ -184,23 +184,25 @@ function EntryBody({ item, selection, texts, via, answered = false }: DangerEntr
           </ExternalLink>
         ))}
       </p>
-      <ShareEntry item={item} selection={selection} />
+      {share ? <ShareEntry item={item} selection={selection} /> : null}
     </div>
   );
 }
 
 /** Une ligne de la liste. `<details>` natif : lisible sans script, par les moteurs et par la recherche du navigateur. */
-export const DangerRow = memo(function DangerRow(props: DangerEntryProps & { anchored?: boolean; opened?: boolean }) {
-  const { item, selection, anchored, opened } = props;
+export const DangerRow = memo(function DangerRow(props: DangerEntryProps & { anchored?: boolean }) {
+  const { item, selection, anchored } = props;
   const t = useTranslations('dangers');
   const { answer, dispute } = useDangerWords();
+  // Le partage a besoin du script : il arrive à l'ouverture, plutôt que 252 boutons et zones annoncées d'avance.
+  const [open, setOpen] = useState(false);
   const [worst, ...rest] = breakdown(item, selection);
   const disputed = dispute(item, selection.length > 0 ? selection : worst.groups);
   // Le niveau seul suffit pour un animal choisi, sauf quand la source ne parle que d'une espèce de rongeur.
   const short = selection.length === 1 && !(selection[0] === 'rodent' && item.subjects && worst.level.startsWith('safe'));
   return (
     <li>
-      <details id={anchored ? item.id : undefined} className="danger-row" open={opened}>
+      <details id={anchored ? item.id : undefined} className="danger-row" onToggle={(event) => setOpen(event.currentTarget.open)}>
         <summary>
           <LevelMark level={worst.level} />
           <span className="danger-row__name">
@@ -213,7 +215,7 @@ export const DangerRow = memo(function DangerRow(props: DangerEntryProps & { anc
           </span>
           <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" className="danger-row__chevron" />
         </summary>
-        <EntryBody {...props} />
+        <EntryBody {...props} share={open} />
       </details>
     </li>
   );

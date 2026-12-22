@@ -157,7 +157,8 @@
 .danger-form {
   display: grid;
   gap: 14px;
-  scroll-margin-top: calc(128px + env(safe-area-inset-top, 0px));
+  /* Le champ monte juste sous le bandeau d'appel : la réponse tient au-dessus du clavier. */
+  scroll-margin-top: 36px;
 }
 .danger-form__box {
   position: relative;
@@ -202,6 +203,7 @@
 /* --------------------------------------------------------------- Résultats */
 .danger-results {
   display: grid;
+  align-content: start;
   gap: 24px;
   scroll-margin-top: calc(120px + env(safe-area-inset-top, 0px));
 }

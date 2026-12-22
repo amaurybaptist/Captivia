@@ -62,15 +62,6 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
     } catch { setSaveState('error'); }
   }
 
-  function exportPlan() {
-    const data = { version: 1, dimensionsCm: { length, width, height }, equipment: equipment.slice(0, 5).map((name, index) => ({ name, position: positions[index] ?? 'none' })) };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url; anchor.download = `captivia-plan-${storageKey.replace(/[^a-z0-9_-]/gi, '-')}.json`;
-    anchor.click(); URL.revokeObjectURL(url);
-  }
-
   function view(vertical: number, label: string, dimension: number, topView = false) {
     const scale = Math.min(280 / dimensions[0], 140 / vertical);
     const w = dimensions[0] * scale;
@@ -148,7 +139,6 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
     </details>
     <div className="flex flex-wrap items-center gap-3">
       <Button type="button" variant="secondary" onClick={savePlan}>{t('planSave')}</Button>
-      <Button type="button" variant="quiet" onClick={exportPlan}>{t('planExport')}</Button>
       <span role="status" className="text-meta text-ink-2">{saveState === 'saved' ? t('planSaved') : saveState === 'error' ? t('planSaveError') : ''}</span>
     </div>
     </div>

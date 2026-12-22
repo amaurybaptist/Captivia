@@ -71,6 +71,34 @@ describe("l'appel, en tête de page", () => {
     expect(block.querySelector('.danger-call__button')).toBeNull();
   });
 
+  it('garde le numéro à l’écran dès qu’il a défilé, et la consigne quand aucun centre ne répond', async () => {
+    let seen: IntersectionObserverCallback = () => {};
+    const watched: Element[] = [];
+    const original = window.IntersectionObserver;
+    window.IntersectionObserver = class {
+      constructor(callback: IntersectionObserverCallback) {
+        seen = callback;
+      }
+      observe(element: Element) {
+        watched.push(element);
+      }
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+    try {
+      jest.setSystemTime(new Date('2026-12-22T01:00:00Z'));
+      await open();
+      // Le numéro lui-même, ou la consigne : pas le bloc entier, dont le bas reste visible quand le numéro ne l'est plus.
+      expect(watched.at(-1)).toHaveClass('danger-call__vet');
+      act(() => seen([{ isIntersecting: false, boundingClientRect: { top: -40 } } as IntersectionObserverEntry], {} as IntersectionObserver));
+      expect(document.querySelector('.danger-strip')).toHaveTextContent('En cas d’ingestion, appelez un vétérinaire');
+      fireEvent.change(screen.getByRole('combobox', { name: 'Pays' }), { target: { value: 'AT' } });
+      expect(watched.at(-1)).toHaveClass('danger-call__button');
+      expect(document.querySelector('.danger-strip a')).toHaveAttribute('href', 'tel:+431250775555');
+    } finally {
+      window.IntersectionObserver = original;
+    }
+  });
+
   it('retient le pays choisi, et reste honnête pour un pays sans centre connu', async () => {
     await open();
     fireEvent.change(screen.getByRole('combobox', { name: 'Pays' }), { target: { value: 'BE' } });
@@ -102,6 +130,52 @@ describe('la réponse', () => {
     expect(answer()).toHaveTextContent('Cela ne prouve pas qu’il n’y a pas de danger.');
     search('trottinette');
     expect((await screen.findByText('Nous n’avons pas de fiche sur « trottinette »')).parentElement).toHaveTextContent('Cela ne prouve pas qu’il n’y a pas de danger.');
+  });
+
+  it('ne prête pas au lapin les signes décrits chez le chat', async () => {
+    await open('/dangers?groupe=rabbit&q=lily');
+    expect(answer()).toHaveTextContent('Prudence pour le lapin');
+    expect(answer()).toHaveTextContent('Signes décrits chez le chat. La source n’en décrit pas chez le lapin');
+    expect(answer()).not.toHaveTextContent('Signes possibles chez le lapin');
+  });
+
+  it('affiche le désaccord des sources, avec les deux sources à lire', async () => {
+    await open('/dangers?groupe=cat&q=spider-plant');
+    expect(answer()).toHaveTextContent('Sources en désaccord pour le chat');
+    expect(answer()).toHaveTextContent('Les sources se contredisent pour le chat.');
+    expect(within(answer()).getByRole('link', { name: /merckvetmanual\.com/ })).toBeInTheDocument();
+    expect(within(answer()).getAllByRole('link', { name: /aspca\.org/ }).length).toBeGreaterThan(0);
+  });
+
+  it('nomme le rongeur dont parle la source, au lieu de tous les rassurer', async () => {
+    await open('/dangers?groupe=rodent&q=carrot');
+    expect(answer()).toHaveTextContent('Petite quantité admise pour le cobaye');
+    expect(answer()).not.toHaveTextContent('admise pour les rongeurs');
+    expect(document.querySelector('#carrot .danger-row__level')).toHaveTextContent('Petite quantité admise pour le cobaye');
+  });
+
+  it('dit que « prudence » est un minimum quand le lapin n’a qu’une règle générale', async () => {
+    await open('/dangers?groupe=rabbit&q=sago-palm');
+    expect(answer()).toHaveTextContent('« prudence » est un minimum');
+  });
+
+  it('un mot à plusieurs sens ne donne pas de verdict seul : la plus grave d’abord, et la raison', async () => {
+    await open('/dangers?groupe=dog');
+    search('palmier');
+    expect(await screen.findByText(/Ce mot peut désigner plusieurs fiches/)).toBeInTheDocument();
+    expect(screen.queryByRole('article')).toBeNull();
+    const shown = within(screen.getByRole('region', { name: /Résultats pour/ })).getAllByRole('listitem');
+    expect(shown[0]).toHaveTextContent('Cycas');
+    expect(shown[0]).toHaveTextContent('Dangereux');
+  });
+
+  it('annonce le verdict au lecteur d’écran, et quoi faire quand le mot est inconnu', async () => {
+    await open('/dangers?groupe=dog');
+    const live = document.querySelector('.danger-results > [role="status"]')!;
+    search('chocolat');
+    await waitFor(() => expect(live).toHaveTextContent('Chocolat et cacao. Dangereux pour le chien'));
+    search('trottinette');
+    await waitFor(() => expect(live).toHaveTextContent(/Nous n’avons pas de fiche.*appelez sans attendre/));
   });
 
   it('un filtre de rubrique ne cache pas la réponse cherchée', async () => {
@@ -136,7 +210,9 @@ describe('la réponse', () => {
     animal().value = 'cat';
     (screen.getByRole('searchbox') as HTMLInputElement).value = 'lys';
     render(page(), { container, hydrate: true });
-    await waitFor(() => expect(answer()).toHaveTextContent('Dangereux pour le chat'));
+    // Attente sur un sélecteur, pas par rôle : relire 252 fiches toutes les 50 ms affame le rendu qu'on attend.
+    await waitFor(() => expect(document.querySelector('.danger-results article')).not.toBeNull());
+    expect(answer()).toHaveTextContent('Dangereux pour le chat');
     expect(animal()).toHaveValue('cat');
     expect(screen.getByRole('link', { name: /070 245 245/ })).toHaveAttribute('href', 'tel:+3270245245');
     await waitFor(() => expect(window.location.search).toBe('?q=lys&groupe=cat'));
