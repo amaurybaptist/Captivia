@@ -219,7 +219,7 @@ export default function AnimalsListPage() {
                           size="sm"
                           className="relative z-10 ml-auto"
                           loading={uploading}
-                          onClick={() => void openCardPhotoPicker(animal.id)}
+                          onClick={() => void openCardPhotoPicker(animal.id, { kind: 'animal', id: animal.id })}
                         >
                           {t('animals.changePhoto')}
                         </Button>

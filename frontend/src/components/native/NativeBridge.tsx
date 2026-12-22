@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { PluginListenerHandle } from '@capacitor/core';
 import { useAuth } from '@/contexts/AuthContext';
 import { CARE_SCHEDULED_EVENT } from '@/lib/care-events';
@@ -22,7 +22,9 @@ import {
 } from '@/lib/local-reminders';
 import { forgetNativePushSession, pushNotificationRoute, syncNativePush } from '@/lib/native-push';
 import { IS_MOBILE_BUILD, animalDetailPath, isNative } from '@/lib/platform';
+import { dropRecoveredPhoto, recoverPhoto, type RestoredResult } from '@/lib/pending-photo';
 import { syncPurchasesUser } from '@/lib/purchases';
+import { Toast } from '@/components/ui';
 import { NotificationPrimer } from './NotificationPrimer';
 import { useReminderTexts } from './useReminderTexts';
 
@@ -95,6 +97,7 @@ let launchUrlHandled = false;
  *   au premier soin créé ou juste après une connexion s'il y a des soins à rappeler (une fois) ;
  * - achats intégrés (W6-08) : compte connecté → RevenueCat `configure` / `logIn` (appUserID = id du
  *   compte) ; invité ou déconnexion → `logOut` ;
+ * - photo prise pendant qu'Android fermait l'app (`appRestoredResult`) → l'écran qui l'attendait ;
  * - bouton retour Android ;
  * - barres du système accordées au thème de l'app (`native-appearance.ts`).
  */
@@ -103,10 +106,13 @@ export function NativeBridgeEffects() {
   const locale = useLocale();
   const { user, token, isLoading } = useAuth();
   const texts = useReminderTexts();
+  const t = useTranslations('photoPicker');
   const userId = user?.id ?? null;
   const isGuest = user?.isGuest === true;
   const [primerOpen, setPrimerOpen] = useState(false);
   const [primerBusy, setPrimerBusy] = useState(false);
+  const [restored, setRestored] = useState<RestoredResult | null>(null);
+  const [photoRecovered, setPhotoRecovered] = useState(false);
 
   const state = useRef<BridgeState | null>(null);
   useEffect(() => {
@@ -148,6 +154,8 @@ export function NativeBridgeEffects() {
           if (isActive && state.current) void syncDevice(state.current);
         }),
       );
+      // Émis une fois au démarrage si Android avait fermé l'app pendant une prise de vue.
+      keep(await App.addListener('appRestoredResult', (result) => setRestored(result as RestoredResult)));
       keep(
         await App.addListener('backButton', ({ canGoBack }) => {
           handleBackButton(canGoBack, { leaveApp: () => void App.minimizeApp() });
@@ -218,6 +226,7 @@ export function NativeBridgeEffects() {
     if (!userId) {
       sawSignedOut.current = true;
       forgetNativePushSession();
+      dropRecoveredPhoto();
       if (previous) void clearLocalReminders();
       return;
     }
@@ -229,6 +238,21 @@ export function NativeBridgeEffects() {
       }
     });
   }, [isLoading, userId]);
+
+  // Photo prise juste avant la fermeture de l'app : rendue à son écran, une fois la session connue.
+  useEffect(() => {
+    if (!restored || isLoading) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- résultat consommé une seule fois
+    setRestored(null);
+    void recoverPhoto(restored, userId)
+      .then((path) => {
+        const current = state.current;
+        if (!path || !current) return;
+        setPhotoRecovered(true);
+        current.push(appRoute(current.locale, path));
+      })
+      .catch(() => undefined);
+  }, [restored, isLoading, userId]);
 
   // Achats intégrés : identité RevenueCat alignée sur la session (jamais pour un invité).
   useEffect(() => {
@@ -246,12 +270,18 @@ export function NativeBridgeEffects() {
     }
   };
 
+  const closePhotoToast = useCallback(() => setPhotoRecovered(false), []);
   const laterPrimer = () => {
     setPrimerOpen(false);
     void markReminderPermissionAsked();
   };
 
-  return <NotificationPrimer open={primerOpen} busy={primerBusy} onAccept={() => void acceptPrimer()} onLater={laterPrimer} />;
+  return (
+    <>
+      <NotificationPrimer open={primerOpen} busy={primerBusy} onAccept={() => void acceptPrimer()} onLater={laterPrimer} />
+      {photoRecovered ? <Toast message={t('recovered')} type="success" onClose={closePhotoToast} /> : null}
+    </>
+  );
 }
 
 /** Monté dans le layout racine ; rien sur le web (hors export mobile). */

@@ -1772,7 +1772,8 @@
     "library": "Choose from gallery",
     "cancel": "Cancel",
     "accessDenied": "Captivia can’t access the camera or your photos. Allow access in your phone’s settings, then try again.",
-    "error": "This photo couldn’t be loaded. Try another image."
+    "error": "This photo couldn’t be loaded. Try another image.",
+    "recovered": "The app closed while you were taking a photo. Your photo has been recovered."
   },
   "nativeReminders": {
     "body": "{type}: {title}",

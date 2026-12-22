@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { isGuestUser } from '@/lib/guest';
+import { hasRecoveredPhoto } from '@/lib/pending-photo';
 import { animalDetailPath } from '@/lib/platform';
 import { displayDay } from '@/lib/agenda';
 import {
@@ -106,6 +107,13 @@ function TodayPageContent() {
     if (animals.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
   }, [searchParams, user, authLoading, data.status, animals.length, pathname, router]);
+
+  // App native : photo d'un nouvel animal reprise après un redémarrage, le formulaire l'attend.
+  useEffect(() => {
+    if (!user || data.status !== 'ready' || animals.length === 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par la photo reprise
+    if (hasRecoveredPhoto(user.id, { kind: 'new-animal' })) setAddOpen(true);
+  }, [user, data.status, animals.length]);
 
   const onCreated = useCallback(
     (name: string) => {

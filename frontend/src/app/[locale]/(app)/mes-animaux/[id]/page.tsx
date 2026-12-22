@@ -463,7 +463,7 @@ export default function AnimalDetailPage({
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
-  const { inputRef: avatarPhotoInputRef, open: openAvatarPhotoPicker, onChange: onAvatarPhotoInputChange } = usePhotoPicker({ onFile: handleAvatarPhotoFile, onError: setToast });
+  const { inputRef: avatarPhotoInputRef, open: openAvatarPhotoPicker, onChange: onAvatarPhotoInputChange } = usePhotoPicker({ onFile: handleAvatarPhotoFile, onError: setToast, target: animal ? { kind: 'animal', id: animal.id } : undefined });
 
   if (authLoading || loading || !resolvedParams) {
     return (

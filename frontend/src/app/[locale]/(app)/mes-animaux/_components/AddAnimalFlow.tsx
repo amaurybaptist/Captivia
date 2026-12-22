@@ -196,7 +196,7 @@ export default function AddAnimalFlow({
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
-  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handlePhotoFile, onError: setFormError });
+  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handlePhotoFile, onError: setFormError, target: { kind: 'new-animal' } });
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();

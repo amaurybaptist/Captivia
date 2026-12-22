@@ -165,6 +165,7 @@ describe('NativeBridge', () => {
     await flush();
     expect([...listeners.keys()].sort()).toEqual(
       [
+        'appRestoredResult',
         'appStateChange',
         'appUrlOpen',
         'backButton',

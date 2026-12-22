@@ -1772,7 +1772,8 @@
     "library": "Scegli dalla galleria",
     "cancel": "Annulla",
     "accessDenied": "Captivia non ha accesso alla fotocamera o alle tue foto. Consenti l’accesso nelle impostazioni del telefono, poi riprova.",
-    "error": "Impossibile caricare questa foto. Prova con un’altra immagine."
+    "error": "Impossibile caricare questa foto. Prova con un’altra immagine.",
+    "recovered": "L’app si è chiusa durante lo scatto. La tua foto è stata recuperata."
   },
   "nativeReminders": {
     "body": "{type}: {title}",

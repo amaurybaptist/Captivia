@@ -120,6 +120,7 @@ function Composer() {
   };
 
   const picker = usePhotoPicker({
+    target: { kind: 'post' },
     onFile: (file) => addFiles([file]),
     onError: (message) => setPhotoErrors([message]),
   });

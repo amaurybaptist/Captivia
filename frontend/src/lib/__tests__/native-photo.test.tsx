@@ -8,6 +8,7 @@ jest.mock('@capacitor/camera', () => ({
 }));
 
 const mockIsNative = jest.fn(() => false);
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null }) }));
 jest.mock('@/lib/platform', () => ({ isNative: () => mockIsNative() }));
 
 import {

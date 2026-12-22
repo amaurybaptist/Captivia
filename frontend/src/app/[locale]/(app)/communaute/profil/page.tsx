@@ -50,6 +50,7 @@ function ActivationForm() {
   const [avatarWarning, setAvatarWarning] = useState(false);
 
   const picker = usePhotoPicker({
+    target: { kind: 'community-avatar' },
     onFile: async (file) => {
       setAvatarError(null);
       try {
@@ -261,6 +262,7 @@ function ProfileSettings() {
   };
 
   const picker = usePhotoPicker({
+    target: { kind: 'community-avatar' },
     onFile: async (file) => {
       setAvatarError(null);
       let prepared: PreparedImage;
