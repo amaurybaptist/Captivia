@@ -22,6 +22,14 @@ describe('UpdateNotificationPreferencesDto', () => {
     expect(errorsFor({ snooze })).toEqual(['snooze']);
   });
 
+  it('octet nul dans le nom d’un rappel : refusé en 400, jamais une erreur 500 de la base', () => {
+    const key = 'Mue\u0000';
+    expect(errorsFor({ types: { [key]: true } })).toEqual(['types']);
+    expect(errorsFor({ typeSchedules: { [key]: { time: '08:00' } } })).toEqual([
+      'typeSchedules',
+    ]);
+  });
+
   it('snooze entier dans les bornes : accepté', () => {
     expect(errorsFor({ snooze: 15 })).toEqual([]);
   });

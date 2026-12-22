@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { api, type Medication, type Vaccination, type VetAppointment } from '@/lib/api';
+import { api, ApiError, type Medication, type Vaccination, type VetAppointment } from '@/lib/api';
 import type { AgendaItem } from '@/lib/agenda';
 import { errorKey } from '@/lib/api-errors';
 import { animalDetailPath } from '@/lib/platform';
@@ -101,27 +101,39 @@ export function CareFormDialog({ request, token, animals, today, timeZone, onClo
   const editing = Boolean(item);
   const firstDay = request.day ?? today;
 
-  const [kind, setKind] = useState<CareFormKind>(item ? (item.type as CareFormKind) : (request.kind ?? 'routine'));
+  const firstKind = item ? (item.type as CareFormKind) : (request.kind ?? 'routine');
+  const [kind, setKind] = useState<CareFormKind>(firstKind);
   const [animalId, setAnimalId] = useState(item?.animalId ?? request.animalId ?? animals[0]?.id ?? '');
   const [draft, setDraft] = useState<RoutineDraft>(() =>
     newRoutineDraft(firstDay, { frequency: request.day ? 'once' : 'daily', startDate: firstDay > today ? firstDay : '' }),
   );
-  const [values, setValues] = useState<Values>({
-    title: '',
-    date: request.kind === 'vet_appointment' && !request.day ? '' : firstDay,
-    time: '',
-    reason: request.reason ?? '',
-    location: '',
-    dose: '',
-    unit: '',
-    frequency: 'daily',
-    interval: '8',
-    endDate: '',
-    nextDueDate: '',
+  /** Un jour à venir est celui du prochain rappel d'un vaccin, jamais celui d'une injection. */
+  const datesFor = (option: CareFormKind, { date, nextDueDate }: Pick<Values, 'date' | 'nextDueDate'>) => {
+    if (option === 'vaccination') return date > today ? { date: '', nextDueDate: nextDueDate || date } : {};
+    return !date && request.day ? { date: request.day } : {};
+  };
+  const [values, setValues] = useState<Values>(() => {
+    const date = firstKind === 'vet_appointment' && !request.day ? '' : firstDay;
+    return {
+      title: '',
+      date,
+      time: '',
+      reason: request.reason ?? '',
+      location: '',
+      dose: '',
+      unit: '',
+      frequency: 'daily',
+      interval: '8',
+      endDate: '',
+      nextDueDate: '',
+      ...datesFor(firstKind, { date, nextDueDate: '' }),
+    };
   });
   const [source, setSource] = useState<Source | null>(null);
   const [loading, setLoading] = useState(editing);
   const [missing, setMissing] = useState(false);
+  const [unread, setUnread] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [checked, setChecked] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -170,15 +182,22 @@ export function CareFormDialog({ request, token, animals, today, timeZone, onClo
         }
         setLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
         if (cancelled) return;
-        setMissing(true);
+        if (err instanceof ApiError && err.status === 404) setMissing(true);
+        else setUnread(errorKey(err));
         setLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [item, token, locale, timeZone]);
+  }, [item, token, locale, timeZone, attempt]);
+
+  const retry = () => {
+    setUnread(null);
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  };
 
   /** Champs à revoir, avec leur message ; vide : prêt à envoyer. */
   const validate = (): Partial<Record<keyof Values, string>> => {
@@ -327,6 +346,16 @@ export function CareFormDialog({ request, token, animals, today, timeZone, onClo
           <Skeleton height={44} />
           <Skeleton height={44} width="60%" />
         </SkeletonGroup>
+      ) : unread ? (
+        <Alert
+          severity="urgent"
+          title={t(unread)}
+          action={
+            <Button size="sm" variant="secondary" className="min-h-11" onClick={retry}>
+              {t('common.retry')}
+            </Button>
+          }
+        />
       ) : missing && item ? (
         <Alert
           severity="warning"
@@ -360,6 +389,7 @@ export function CareFormDialog({ request, token, animals, today, timeZone, onClo
                       checked={kind === option}
                       onChange={() => {
                         setKind(option);
+                        setValues((previous) => ({ ...previous, ...datesFor(option, previous) }));
                         setErrors({});
                         setChecked(false);
                         setFailure(null);

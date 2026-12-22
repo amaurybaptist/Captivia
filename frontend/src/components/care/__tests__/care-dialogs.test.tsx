@@ -94,6 +94,16 @@ describe('modifier un soin régulier', () => {
     expect(await screen.findByText(/Ce soin n’est plus modifiable d’ici/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Voir la fiche de Kaa' })).toBeInTheDocument();
   });
+
+  it('un soin illisible (réseau coupé) n’est pas dit supprimé, et se relit', async () => {
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    open({ item: careItem() });
+    const retry = await screen.findByRole('button', { name: 'Réessayer' });
+    expect(screen.queryByText(/a été supprimé/)).not.toBeInTheDocument();
+    fetchMock.mockImplementation(async () => jsonResponse([{ id: 'r1', ...monthly }]));
+    fireEvent.click(retry);
+    expect(await screen.findByLabelText('Nom de la routine (facultatif)')).toHaveValue('Repas');
+  });
 });
 
 describe('ajouter un soin', () => {
@@ -147,11 +157,25 @@ describe('ajouter un soin', () => {
   });
 
   it('un vaccin ne se note pas à l’avance', () => {
-    open({ kind: 'vaccination', day: '2026-12-30' });
+    open({ kind: 'vaccination' });
     type(/^Vaccin/, 'Rage');
+    type(/^Date de l’injection/, '2026-12-30');
     save();
     expect(screen.getByText(/Une injection se note une fois faite/)).toBeInTheDocument();
     expect(writes()).toEqual([]);
+  });
+
+  it('depuis un jour à venir, un vaccin y place son prochain rappel, sans inventer d’injection', async () => {
+    open({ day: '2026-12-30' });
+    fireEvent.click(screen.getByRole('radio', { name: 'Vaccin' }));
+    expect(screen.getByLabelText(/^Date de l’injection/)).toHaveValue('');
+    expect(screen.getByLabelText(/^Prochain rappel/)).toHaveValue('2026-12-30');
+    type(/^Vaccin/, 'Rage');
+    save();
+    expect(screen.getByLabelText(/^Date de l’injection/)).toHaveAttribute('aria-invalid', 'true');
+    expect(writes()).toEqual([]);
+    fireEvent.click(screen.getByRole('radio', { name: 'Traitement' }));
+    expect(screen.getByLabelText(/^Première prise/)).toHaveValue('2026-12-30');
   });
 });
 

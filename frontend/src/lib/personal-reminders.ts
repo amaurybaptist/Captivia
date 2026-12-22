@@ -6,6 +6,7 @@ import { MAX_REMINDER_LABEL_LENGTH } from './notification-preferences';
 import type { ReminderSchedule, ReminderSettings } from './reminder-settings';
 import { reminderLabelKey } from './reminder-labels';
 import { draftFromRoutine, type RoutineDraft } from './routines';
+import { isDayKey } from './zoned-time';
 
 /** Idées proposées ; ces textes sont aussi les identifiants enregistrés. */
 export const SUGGESTED_REMINDERS = [
@@ -34,10 +35,21 @@ export type RemindersPatch = Pick<ReminderSettings, 'types' | 'typeSchedules'>;
 
 type Tables = Pick<ReminderSettings, 'types' | 'typeSchedules'>;
 
-/** Rappels enregistrés, chacun avec un rythme complet : une entrée incomplète ferait refuser l'envoi. */
+/** Rythmes acceptés par l'API ; un rappel ponctuel exige sa date. */
+const RECURRENCES = ['daily', 'every_2_days', 'every_3_days', 'weekly', 'monthly', 'hourly', 'once'];
+
+/**
+ * Rappels enregistrés, chacun avec un rythme complet : une seule entrée refusée bloquerait
+ * l'enregistrement de toutes les autres. Un ancien rythme illisible, qui ne sonnait jamais, est
+ * rendu en pause.
+ */
 export function personalReminders({ types, typeSchedules }: Tables): PersonalReminder[] {
   return [...new Set([...Object.keys(types), ...Object.keys(typeSchedules)])].map((key) => {
     const raw = typeSchedules[key];
+    const recurrence = raw?.recurrence;
+    if (recurrence && (!RECURRENCES.includes(recurrence) || (recurrence === 'once' && !isDayKey(raw.date)))) {
+      return { key, enabled: false, schedule: DEFAULT_SCHEDULE };
+    }
     // Ancien format « 8:00 » : complété, seul « 08:00 » est accepté par l'API.
     const time = raw?.time && /^\d:[0-5]\d$/.test(raw.time) ? `0${raw.time}` : raw?.time;
     return { key, enabled: types[key] === true, schedule: { ...DEFAULT_SCHEDULE, ...raw, ...(time ? { time } : {}) } };

@@ -43,6 +43,8 @@ function isSafeTypeKey(key: string): boolean {
   return (
     key.length >= 1 &&
     key.length <= MAX_TYPE_KEY_LENGTH &&
+    // PostgreSQL refuse l'octet nul dans du JSON : 400 plutôt que 500.
+    !key.includes('\u0000') &&
     !FORBIDDEN_KEYS.has(key)
   );
 }

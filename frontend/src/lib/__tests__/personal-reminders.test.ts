@@ -23,6 +23,19 @@ describe('rappels personnels', () => {
     ]);
   });
 
+  it('un ancien rythme que l’API refuse ne bloque pas les autres rappels', () => {
+    const old = {
+      types: { Mue: true, Lampe: true, Gaz: true },
+      typeSchedules: { Mue: { time: '08:00', recurrence: 'once' }, Lampe: { time: '08:00', recurrence: 'custom' }, Gaz: { time: '08:00', recurrence: 'once', date: '2027-01-02' } },
+    };
+    const paused = { enabled: false, schedule: { time: '08:00', recurrence: 'daily' } };
+    expect(personalReminders(old)).toEqual([
+      { key: 'Mue', ...paused },
+      { key: 'Lampe', ...paused },
+      { key: 'Gaz', enabled: true, schedule: old.typeSchedules.Gaz },
+    ]);
+  });
+
   it('modifie un rappel sans perdre ni déplacer les autres', () => {
     const [mue] = personalReminders(tables);
     const next = putReminder(tables, 'Mue', { ...mue, enabled: false });
