@@ -107,6 +107,12 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
     if (theme) void loadAnimal('', theme, locale);
   }, [locale, theme]);
 
+  const resend = useRef<HTMLDivElement>(null);
+  const unconfirmed = view.step === 'question' && view.unconfirmed !== null;
+  useEffect(() => {
+    if (unconfirmed) resend.current?.scrollIntoView?.({ block: 'nearest' }); // au-dessus de la barre d'onglets
+  }, [unconfirmed]);
+
   const answer = useCallback(
     async (selected: number) => {
       if (!run || view.step !== 'question' || view.sending !== null) return;
@@ -194,7 +200,7 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
         onNext={next}
       />
       {view.step === 'question' && view.unconfirmed !== null ? (
-        <div className="grid justify-items-start gap-3">
+        <div ref={resend} className="grid scroll-mb-28 justify-items-start gap-3 lg:scroll-mb-6">
           <p role="alert" className="m-0 text-ui font-medium text-danger">
             {t('answerFailed')}
           </p>
