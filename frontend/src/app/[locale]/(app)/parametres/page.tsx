@@ -69,8 +69,8 @@ export default function ParametresPage() {
     },
     { href: '/parametres/grade', title: t('settings.gradeTitle'), description: t('settings.gradeDescription') },
     // Écrans hérités, à réunir avec « Notifications » : seuls accès en attendant.
-    { href: '/parametres/notifications/avance', title: t('notifications.timeZone'), description: t('notifications.snoozeHint') },
-    { href: '/parametres/grade/rapports', title: t('grade.remindersToday'), description: t('notifications.snoozeHint') },
+    { href: '/parametres/notifications/avance', title: t('notifications.timeZone'), description: t('notifications.timeZoneHint') },
+    { href: '/parametres/grade/rapports', title: t('grade.remindersToday'), description: t('grade.remindersIntro') },
   ];
 
   return (

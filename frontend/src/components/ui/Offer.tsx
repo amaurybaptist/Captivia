@@ -70,7 +70,8 @@ export function GuestBanner({ title, description, action, dismissLabel, onDismis
       aria-label={typeof title === 'string' ? title : undefined}
       className={cx('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-sunken px-4 py-3', className)}
     >
-      <div className="min-w-0 flex-1">
+      {/* Sous 14 rem de texte, les boutons passent à la ligne : pas de colonne étroite sur téléphone. */}
+      <div className="min-w-0 flex-[1_1_14rem]">
         <p className="m-0 font-medium text-ink">{title}</p>
         {description ? <p className="m-0 text-ui text-ink-2">{description}</p> : null}
       </div>
