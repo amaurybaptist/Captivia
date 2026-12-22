@@ -149,8 +149,9 @@ export function CareRow({
       <div className={cx('flex gap-1', lead ? 'mt-4 items-stretch gap-2' : 'items-start')}>
         {lead ? (
           <>
-            <label className={buttonClasses({ size: 'lg', className: 'flex-1 cursor-pointer sm:flex-none sm:px-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus' })}>
-              <input type="checkbox" checked={done} onChange={toggle} aria-labelledby={`${doneId} ${titleId}`} className="sr-only" />
+            <label className={buttonClasses({ size: 'lg', className: 'relative flex-1 cursor-pointer sm:flex-none sm:px-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus' })}>
+              {/* La case couvre tout le bouton : au doigt comme avec TalkBack, la cible est ce que l'on voit. */}
+              <input type="checkbox" checked={done} onChange={toggle} aria-labelledby={`${doneId} ${titleId}`} className="absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0" />
               <Check size={20} strokeWidth={2.25} aria-hidden="true" />
               <span id={doneId}>{t('care.row.itIsDone')}</span>
             </label>

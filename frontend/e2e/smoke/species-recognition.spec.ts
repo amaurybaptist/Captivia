@@ -55,10 +55,10 @@ test.describe('Reconnaître les espèces', () => {
     if ((page.viewportSize()?.width ?? 1280) < 1024) await page.setViewportSize({ width: 320, height: 740 });
     await page.goto('/mes-animaux/animal-e2e-1');
     await expect(page.getByRole('heading', { level: 1, name: 'Kaa' })).toBeVisible();
-    // Ordinateur : bouton de l'en-tête. Téléphone : menu « Plus » de la barre d'actions.
+    // Ordinateur : binôme latin de l'en-tête, lien nommé en entier. Téléphone : menu « Plus » de la barre d'actions.
     const mobile = (page.viewportSize()?.width ?? 1280) < 1024;
     if (mobile) await page.getByRole('button', { name: 'Autres actions pour Kaa' }).locator('visible=true').click();
-    const guide = page.getByRole(mobile ? 'menuitem' : 'link', { name: 'Fiche de l’espèce', exact: true }).locator('visible=true');
+    const guide = (mobile ? page.getByRole('menuitem', { name: 'Fiche de l’espèce', exact: true }) : page.getByRole('link', { name: 'Fiche de l’espèce : Boa constrictor' })).locator('visible=true');
     await expect(guide).toBeVisible();
     await expect(guide).toHaveAttribute('href', '/species/2435099');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

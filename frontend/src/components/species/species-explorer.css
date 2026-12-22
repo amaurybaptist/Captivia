@@ -54,7 +54,11 @@
   font-size: var(--text-meta);
 }
 .species-explorer__texture-credit a { color: var(--accent-text); text-decoration: underline; }
-.species-explorer__results { scroll-margin-top: 24px; }
+/* Au téléphone, la carte de recherche sort entièrement sous la barre haute : rien n'en dépasse. */
+.species-explorer__results { scroll-margin-top: 0; }
+@media (min-width: 1024px) {
+  .species-explorer__results { scroll-margin-top: 24px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .species-explorer__texture { transition: none; }
 }

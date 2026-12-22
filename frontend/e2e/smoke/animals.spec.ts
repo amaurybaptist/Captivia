@@ -84,7 +84,7 @@ test.describe('Mes animaux', () => {
     await expect(watch.getByRole('button', { name: 'Noter une pesée' })).toBeVisible();
 
     // Carte de l'animal, et 2e animal verrouillé vers Premium sur un compte gratuit.
-    await expect(page.getByRole('link', { name: 'Kaa', exact: true })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
+    await expect(page.getByRole('region', { name: 'Vos animaux' }).getByRole('link', { name: 'Kaa', exact: true })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
     await expect(page.getByRole('link', { name: 'Voir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
     await expect(page.getByRole('button', { name: 'Ajouter un animal' })).toHaveCount(0);
   });

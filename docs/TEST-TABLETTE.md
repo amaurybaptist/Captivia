@@ -133,6 +133,7 @@ faire une partie depuis l'ordinateur. Pour le reste, demander à la personne qui
 | 19 | Créer un compte `essai@example.com` depuis l'app, puis se déconnecter et se reconnecter | Rubis suit le compte ; après la déconnexion, rien de Rubis ne reste à l'écran |
 | 20 | Supprimer le compte dans l'app | Retour à l'accueil, données absentes, la reconnexion est refusée |
 | 21 | Bouton retour depuis « Aujourd'hui » | L'app passe en arrière-plan, sans se fermer ni boucler |
+| 22 | Fiche d'un animal sans photo, thème clair puis sombre ; ajouter une photo | Le décor passe du jour à la nuit sans trou blanc ; la photo le remplace, tête entière, bord à bord en portrait |
 
 **Ne peuvent pas réussir avec cette app** : achat Premium (produits et clés RevenueCat), notifications envoyées par le
 serveur (Firebase), ouverture directe des liens `captivia.net` sans choisir l'app (empreinte de signature à publier),
@@ -140,7 +141,7 @@ e-mails (pas de SMTP local). Les noter « non testé », avec la raison.
 
 ## 6. Rapport
 
-Compléter `rapport.md` avec les 21 lignes de l'étape 5 (réussi, échoué, non testé) et finir par :
+Compléter `rapport.md` avec les 22 lignes de l'étape 5 (réussi, échoué, non testé) et finir par :
 
 1. le modèle, la version d'Android et celle de la WebView ;
 2. les défauts, du plus gênant au plus léger, chacun avec sa capture et la façon de le reproduire ;

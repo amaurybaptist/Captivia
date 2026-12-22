@@ -64,7 +64,7 @@
   --category-photo-scrim: #10201a;
   --category-photo-shadow: 0 8px 24px -8px rgb(18 23 20 / 0.25);
   --category-photo-shadow-selected: 0 14px 32px -9px rgb(18 23 20 / 0.36);
-  --category-texture-opacity: 0.38;
+  --category-texture-opacity: 0.16;
 
   /* Teinte du sol sous un décor (`data-place`), et la lampe : ce qui est en retard, rien d'autre. */
   --tint: var(--surface);
@@ -136,7 +136,7 @@
   --elevation-overlay: 0 0 0 1px var(--line-strong), 0 18px 40px -18px rgb(0 0 0 / 0.6);
   --category-photo-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --category-photo-shadow-selected: 0 14px 32px -9px rgb(0 0 0 / 0.65);
-  --category-texture-opacity: 0.27;
+  --category-texture-opacity: 0.12;
 
   --lamp: #f2b950;
 }

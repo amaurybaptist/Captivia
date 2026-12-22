@@ -151,6 +151,7 @@ Légende : ✅ fait (code présent, vérifié dans le dépôt) · 🟡 partiel (
 | DGR-01 | « Est-ce dangereux pour lui ? » | 🟡 | Aliments, plantes, médicaments, maison ; numéro d'urgence du pays ; lisible hors ligne. Niveaux et numéros à faire valider par un vétérinaire : 👤. |
 | JEU-01 | Jeux | ✅ | Quiz, « Qu'est-ce qui cloche ? », « Dangereux ou pas ? », « Qui suis-je ? » ([JEU-ANIMAUX.md](JEU-ANIMAUX.md)). `QUIZ_ALIAS_SECRET` à poser avant l'ouverture : 👤. |
 | HL-01 | Lecture sans réseau | ✅ | Carnet, agenda et fiches déjà ouverts ; écritures refusées avec une explication. |
+| DES-03 | L'animal et son milieu | ✅ | Photo de l'animal ou décor de son milieu, sur une teinte par milieu, sur tous les écrans qui parlent d'un animal, d'une espèce ou d'un lieu de vie ; écrans de travail laissés calmes. Clair et sombre, six langues, dès 320 px. Règles : [DESIGN.md § 3.1 et § 10.20](../frontend/docs/DESIGN.md). |
 | TRA-01 | Traductions | 🟡 | Six langues. Les textes en allemand, espagnol, italien et portugais n'ont pas été relus par des personnes dont c'est la langue : 👤. |
 
 ### 0.3 Actions du propriétaire

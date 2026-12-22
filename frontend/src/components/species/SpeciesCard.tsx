@@ -51,7 +51,7 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
       ref={ref}
       data-testid="species-card"
       data-place={placeOf(species.silhouette)}
-      className="relative grid grid-cols-[7rem_minmax(0,1fr)] overflow-hidden rounded-card bg-tint text-ink sm:grid-cols-1 sm:content-start"
+      className="relative grid grid-cols-[7rem_minmax(0,1fr)] overflow-hidden rounded-card bg-tint text-ink has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-focus sm:grid-cols-1 sm:content-start"
     >
       <SpeciesPhotoFigure
         state={photo}
@@ -66,7 +66,7 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
         <h3 className="m-0 text-h4 leading-snug">
           <Link
             href={speciesPath(species.id)}
-            className="text-ink no-underline hover:underline after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
+            className="text-ink no-underline hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
           >
             <SpeciesName display={display} />
           </Link>
@@ -86,7 +86,7 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
           </div>
         ) : null}
         {ready ? (
-          <p className="relative z-10 m-0 mt-1 font-mono text-meta break-words text-ink-2">
+          <p className="relative z-10 m-0 mt-1 text-meta leading-6 break-words text-ink-2">
             {t('speciesSearch.photoBy')} <PhotoCreditLinks photo={ready} />
           </p>
         ) : null}
