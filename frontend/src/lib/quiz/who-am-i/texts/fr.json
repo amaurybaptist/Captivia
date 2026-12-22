@@ -374,7 +374,7 @@
         "mangouste"
       ],
       "clues": {
-        "habitat": "Je vis dans le sud de l’Afrique, dans des plaines ouvertes et sèches couvertes d’herbes et de buissons.",
+        "habitat": "Je vis dans des plaines ouvertes et sèches, couvertes d’herbes et de buissons.",
         "size": "Je mesure de 24,5 à 29 cm sans la queue et je pèse un peu plus de 700 g, moins qu’une brique de lait pleine.",
         "lifespan": "Dans la nature, je vis de 5 à 15 ans. En captivité, le record est de 20,6 ans.",
         "behaviour": "Je vis en groupe, parfois jusqu’à 50. Je creuse le sol pour trouver mes proies, même des scorpions.",
@@ -538,7 +538,7 @@
         "perroquet"
       ],
       "clues": {
-        "habitat": "Mon milieu habituel est la forêt humide de plaine, sous les tropiques. On me voit aussi en lisière, dans les mangroves et les jardins.",
+        "habitat": "Mon milieu habituel est la forêt humide de plaine, sous les tropiques. On me voit aussi dans les mangroves et les jardins.",
         "size": "Je mesure environ 33 cm de la tête à la queue, à peine plus qu’une règle d’écolier, pour environ 400 g.",
         "lifespan": "En captivité, je vis en moyenne 45 ans, et je peux atteindre 60 ans : m’accueillir, c’est s’engager pour des décennies.",
         "behaviour": "Je dors en grandes bandes bruyantes, dans les arbres. J’imite les sons, et mes capacités dépassent de loin la simple répétition de mots.",
@@ -756,7 +756,10 @@
       "name": "Cacatoès rosalbin",
       "aliases": [
         "rosalbin",
-        "galah"
+        "galah",
+        "cacatoès rose",
+        "cacatoès rose et gris",
+        "cacatoès gris et rose"
       ],
       "broad": [
         "cacatoès",
@@ -766,7 +769,7 @@
         "habitat": "Je vis presque partout en Australie, dans les milieux ouverts avec quelques arbres, et jusque dans les grandes villes.",
         "size": "Je mesure environ 35 cm et je pèse entre 270 et 350 g, à peu près comme une canette de boisson pleine.",
         "lifespan": "Dans la nature, j’atteins rarement 20 ans. En captivité, l’un de nous a vécu 40 ans, et l’on cite même 72 ans, sans certitude.",
-        "behaviour": "Je me nourris de graines au sol, matin et fin d’après-midi, en bandes de 10 à 1 000 oiseaux. Pour passer le temps, j’effeuille les arbres.",
+        "behaviour": "Je me nourris de graines au sol, matin et fin d’après-midi, en bandes de 10 à 1 000 oiseaux. Pour passer le temps, j’arrache les feuilles des arbres.",
         "feature": "Mon dos est gris argenté. Mon visage et ma poitrine ont la couleur d’un bonbon à la fraise, sous une courte huppe plus pâle que je peux dresser."
       }
     },
@@ -1137,7 +1140,9 @@
         "hétérodon",
         "serpent à groin",
         "serpent à groin de l’Ouest",
-        "serpent à nez retroussé"
+        "serpent à nez retroussé",
+        "serpent à nez de cochon",
+        "couleuvre à nez de cochon"
       ],
       "broad": [
         "couleuvre",
@@ -1597,7 +1602,7 @@
         "habitat": "Je viens d’Asie du Sud. Ruisseaux, fossés, étangs, rizières : je vis en eau douce, calme ou peu agitée.",
         "size": "Je reste petit : environ 5 cm en aquarium.",
         "lifespan": "Élevé par l’être humain, je vis en moyenne 3 ans et demi. Le record connu est de 5 ans et demi.",
-        "behaviour": "Actif le jour, je vis en banc, où s’établit une hiérarchie. Des laboratoires m’élèvent aussi pour la recherche.",
+        "behaviour": "Actif le jour, je vis en banc, où chacun a son rang. Des laboratoires m’élèvent aussi pour la recherche.",
         "feature": "Cinq rayures horizontales bien régulières courent sur mes flancs, jusqu’au bout de ma queue."
       }
     },
@@ -1758,7 +1763,7 @@
         "size": "Je peux atteindre 35 cm sans compter la queue. En aquarium, on me voit souvent plus petit.",
         "lifespan": "Je vis environ 6 à 10 ans.",
         "behaviour": "Je sors surtout la nuit. Je me repère dans le noir grâce à un faible champ électrique que je produis moi-même.",
-        "feature": "Ma mâchoire du bas se prolonge en un long appendice. Je m’en sers pour fouiller le sable et trouver des vers."
+        "feature": "Ma mâchoire du bas se prolonge en une longue pointe. Je m’en sers pour fouiller le sable et trouver des vers."
       }
     },
     "ancistrus": {
@@ -1972,7 +1977,10 @@
       "aliases": [
         "mygale à genoux rouges du Mexique",
         "tarentule mexicaine à genoux rouges",
-        "mygale mexicaine à genoux rouges"
+        "mygale mexicaine à genoux rouges",
+        "mygale à genoux orange",
+        "mygale à pattes orange",
+        "mygale à pattes rouges"
       ],
       "broad": [
         "mygale",

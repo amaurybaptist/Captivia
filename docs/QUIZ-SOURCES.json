@@ -2,7 +2,7 @@
   "_note": "Thème de quiz « Comprendre son animal » : citations exactes des pages consultées, au moins une pour la réponse et une pour l’anecdote ; falseBecause dit pourquoi les autres choix sont faux. Toute question modifiée se relit avec ses citations, puis python3 frontend/scripts/check-companions.py --online.",
   "verified": {
     "date": "2026-12-22",
-    "sha256": "6f35ab4d2bfd0611576c657072eb020140e792aca24a1c8cd402a18be437a104"
+    "sha256": "35fbb4936c6cb343b7348ddd2999e93e637b07efea28c0eb9e37e98f01ea4ad1"
   },
   "questions": {
     "companions-001": {
@@ -181,6 +181,11 @@
           "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
           "quote": "Normal body temperature for a dog tends to sit between 38-39°C (100.4-102.2°F), this can rise a bit if they are unwell with a fever. If your dog’s body temperature goes above 40°C (104°F) they are at risk of heatstroke",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+          "quote": "Call your vet as soon as possible",
+          "for": "explanation"
         }
       ],
       "falseBecause": "La serviette mouillée retient la chaleur ; partir sans refroidir fait perdre du temps ; il ne faut pas forcer un chien à boire."
@@ -2066,9 +2071,14 @@
           "url": "https://www.petmd.com/exotic/10-pet-rat-behaviors-and-what-they-mean",
           "quote": "However, chattering is typically louder, stronger, and with more pops or cracking noises.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.petmd.com/exotic/what-is-rat-boggling",
+          "quote": "Rats also chatter with some illnesses",
+          "for": "didYouKnow"
         }
       ],
-      "falseBecause": "La menace s’accompagne d’un claquement fort et non d’un grincement doux ; ni la faim ni la chaleur ne s’expriment ainsi."
+      "falseBecause": "La menace s’accompagne d’un claquement fort et de craquements ; ni la faim ni la chaleur ne s’expriment ainsi."
     },
     "companions-075": {
       "sources": [
@@ -2193,7 +2203,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Milieu de journée, midi et début d’après-midi tombent pendant leur sommeil."
+      "falseBecause": "Midi, l’après-midi et une bonne partie de la journée tombent pendant leur sommeil."
     },
     "companions-080": {
       "sources": [
@@ -2773,7 +2783,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Mangue, banane et fraise figurent parmi les fruits que VCA propose pour les perruches, en petites quantités."
+      "falseBecause": "Mangue, banane et fraise figurent parmi les fruits que des vétérinaires proposent pour les perruches, en petites quantités."
     },
     "companions-103": {
       "sources": [
@@ -3001,6 +3011,16 @@
           "url": "https://www.worcestershirets.gov.uk/news/apha-warning.aspx",
           "quote": "not to feed catering or kitchen waste to livestock such as pigs and poultry, even if they are being kept as pets.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.worcestershirets.gov.uk/news/apha-warning.aspx",
+          "quote": "EU-wide animal by-product legislation says that the feeding of farmed animals with catering waste",
+          "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.worcestershirets.gov.uk/news/apha-warning.aspx",
+          "quote": "This includes farm animals which are kept only as pets.",
+          "for": "didYouKnow"
         }
       ],
       "falseBecause": "Ces grains sont comestibles et ne rendent pas les œufs toxiques ; ils n’épaississent pas la coquille et sont au contraire pauvres en protéines."
@@ -3036,6 +3056,12 @@
           "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens",
           "quote": "Provide overhead cover, such as small trees or purpose-built shelters, to give protection from the sun, bad weather and wild animals, and to encourage them to explore.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens",
+          "quote": "at least 6ft tall, sloping outwards, to stop foxes climbing over it",
+          "for": "explanation",
+          "converted": "6 ft = environ 1,80 m"
         }
       ],
       "falseBecause": "Le grillage à poules se perce, un renard passe à travers une haie, et un filet souple se mord ou se soulève."
@@ -3313,7 +3339,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Les crocs peuvent percer la carapace ; les accidents viennent justement du chien de la maison ; aucune odeur ne protège la tortue, que les chiens aiment mâchonner."
+      "falseBecause": "Les crocs peuvent percer la carapace ; les accidents viennent justement du chien de la maison ; l’odeur de la tortue ne le rend pas malade, le danger est pour elle."
     },
     "companions-123": {
       "sources": [
@@ -4681,6 +4707,11 @@
           "url": "https://lafeber.com/vet/wp-content/uploads/2021/04/Axolotl-Care-of-the-040821.pdf",
           "quote": "maintains its external gills and paddle-like tail fin into adulthood",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://lafeber.com/vet/basic-information-sheet-axolotl/",
+          "quote": "Caused by bacterial/fungal infection, poor water quality/temperature and foreign body ingestion",
+          "for": "explanation"
         }
       ],
       "falseBecause": "Il préfère justement une eau calme, une lumière très faible et un grand volume."
@@ -4748,7 +4779,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Un petit poisson est mangé ou pince les branchies ; un jeune axolotl risque d’être dévoré ; une tortue d’eau est un prédateur et vit dans une eau plus chaude."
+      "falseBecause": "Un petit poisson est mangé ou pince les branchies ; l’hiver ne le rend pas plus sociable ; une tortue d’eau est un prédateur et vit dans une eau plus chaude."
     },
     "companions-175": {
       "sources": [
@@ -4963,7 +4994,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Sans proies toxiques, il n’y a pas de poison, quels que soient l’âge ou la température."
+      "falseBecause": "La dendrobate ne fabrique pas son poison, ni jeune ni adulte ; il vient de ses proies et ne dépend pas de la mue."
     },
     "companions-182": {
       "sources": [

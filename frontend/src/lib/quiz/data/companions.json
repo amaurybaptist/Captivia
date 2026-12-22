@@ -148,7 +148,7 @@
       "Le forcer à boire beaucoup d’eau"
     ],
     "answer": 2,
-    "explanation": "Plus un chien reste trop chaud, plus le danger grandit : on le met à l’ombre et on le refroidit d’abord, puis on l’emmène sans tarder chez le vétérinaire. L’eau du robinet convient ; évitez le nez et la bouche. Une serviette mouillée posée sur lui garderait la chaleur. Proposez à boire, sans forcer.",
+    "explanation": "Plus un chien reste trop chaud, plus le danger grandit : refroidissez-le d’abord, appelez le vétérinaire, puis emmenez-le sans tarder. L’eau du robinet convient ; évitez le nez et la bouche. Une serviette mouillée posée sur lui garderait la chaleur. Proposez à boire, sans forcer.",
     "didYouKnow": "La température normale d’un chien se situe en général entre 38 et 39 °C. Au-dessus de 40 °C, il risque le coup de chaleur.",
     "difficulty": "hard",
     "topic": "warning",
@@ -908,7 +908,7 @@
     ],
     "answer": 2,
     "explanation": "Taper du pied sert à prévenir les autres d’un danger possible. Le lapin peut aussi montrer ainsi sa peur ou son agacement. Cherchez ce qui le dérange, un bruit, une odeur, un geste, et laissez-lui un abri où se réfugier.",
-    "didYouKnow": "Un lapin dont le museau frétille sans arrêt est en général bien dans ses pattes. S’il reste immobile, menton rentré et nez arrêté, c’est qu’il est mal à l’aise.",
+    "didYouKnow": "Un lapin dont le museau frétille sans arrêt est en général bien dans ses pattes. S’il reste immobile, menton rentré et nez arrêté, c’est souvent qu’il est mal à l’aise.",
     "difficulty": "easy",
     "topic": "behaviour",
     "species": [
@@ -1106,7 +1106,7 @@
   {
     "id": "companions-049",
     "animal": "Lapin",
-    "prompt": "Votre lapin est prostré et grince fort des dents. Que faut-il comprendre ?",
+    "prompt": "Votre lapin reste recroquevillé, sans bouger, et grince fort des dents. Que faut-il comprendre ?",
     "options": [
       "Il ronronne de plaisir",
       "Il use ses dents",
@@ -1253,7 +1253,7 @@
     ],
     "answer": 2,
     "explanation": "Beaucoup de ses prédateurs naturels sont des oiseaux : une main qui descend du ciel l’inquiète vite. Arrivez de face et bas, sans geste brusque. Pour le porter, soutenez sa poitrine et son arrière-train, et restez près du sol.",
-    "didYouKnow": "Les yeux du cochon d’Inde, placés sur les côtés, surveillent un large horizon, mais il peut mal voir ce qui est juste devant son nez.",
+    "didYouKnow": "Les yeux du cochon d’Inde, placés sur les côtés, surveillent un large horizon, mais il peut mal voir ce qui est juste devant son nez : avancez la main lentement.",
     "difficulty": "easy",
     "topic": "behaviour",
     "species": [
@@ -1344,7 +1344,7 @@
       "Au-dessus de 40 °C"
     ],
     "answer": 2,
-    "explanation": "Dès que l’air dépasse 26 °C, le cochon d’Inde peut avoir un coup de chaleur. Gardez-le à l’ombre, dans un lieu aéré, loin des fenêtres ensoleillées et des radiateurs. S’il paraît abattu par forte chaleur, joignez tout de suite un vétérinaire.",
+    "explanation": "Dès que l’air dépasse 26 °C, le cochon d’Inde peut avoir un coup de chaleur. Gardez-le à l’ombre, dans un lieu aéré, loin des fenêtres ensoleillées et des radiateurs. S’il paraît abattu par forte chaleur, mettez-le au frais et appelez aussitôt un vétérinaire.",
     "didYouKnow": "Le froid lui pèse aussi : en dessous de 15 °C, mieux vaut le rentrer. Une pièce entre 17 et 20 °C lui convient très bien.",
     "difficulty": "medium",
     "topic": "danger",
@@ -1359,7 +1359,7 @@
   {
     "id": "companions-060",
     "animal": "Cochon d’Inde",
-    "prompt": "Pourquoi ne pas compléter la gamelle de granulés du cochon d’Inde sans la vider ?",
+    "prompt": "Pourquoi faut-il vider la gamelle de granulés du cochon d’Inde avant d’en remettre ?",
     "options": [
       "Leur sucre augmente à l’air",
       "Leurs fibres deviennent trop dures à l’air",
@@ -1690,7 +1690,7 @@
     ],
     "answer": 2,
     "explanation": "Ce grincement accompagne souvent le bien-être, un peu comme le ronronnement du chat. Les yeux bougent parce qu’un muscle de la mâchoire passe derrière eux. Mais le stress ou la douleur peuvent aussi faire grincer des dents : si votre rat ne mange plus ou se comporte de façon inhabituelle, joignez un vétérinaire.",
-    "didYouKnow": "Un claquement de dents plus fort, avec des craquements, signale plutôt l’agacement ou une dispute proche avec un autre rat.",
+    "didYouKnow": "Un claquement de dents plus fort, avec des craquements, signale plutôt l’agacement ou une dispute proche avec un autre rat. Il accompagne aussi certaines maladies.",
     "difficulty": "medium",
     "topic": "behaviour",
     "species": [
@@ -1798,9 +1798,9 @@
     "animal": "Rat",
     "prompt": "À quels moments vaut-il mieux nourrir vos rats et jouer avec eux ?",
     "options": [
-      "En milieu de journée",
-      "À midi précis",
-      "En début d’après-midi",
+      "Seulement à midi",
+      "Toutes les heures du jour",
+      "L’après-midi, une seule fois",
       "Le matin et le soir"
     ],
     "answer": 3,
@@ -2038,7 +2038,7 @@
     "animal": "Hamster",
     "prompt": "Vous nettoyez toute la cage. Pourquoi y remettre un peu de l’ancienne litière propre ?",
     "options": [
-      "Pour nourrir ses bactéries utiles",
+      "Pour lui servir de repas",
       "Pour tenir la cage au chaud",
       "Pour garder son odeur familière",
       "Pour lui éviter les parasites"
@@ -2132,7 +2132,7 @@
   {
     "id": "companions-093",
     "animal": "Perroquets et perruches",
-    "prompt": "Pourquoi installer des perchoirs de plusieurs épaisseurs dans la cage ?",
+    "prompt": "Pourquoi installer des perchoirs de plusieurs épaisseurs dans la cage d’un perroquet ?",
     "options": [
       "Pour remplacer ses sorties de cage",
       "Pour lui éviter de faire sa mue",
@@ -2383,7 +2383,7 @@
     ],
     "answer": 3,
     "explanation": "Cette queue qui bat au rythme du souffle montre qu’il peine à respirer. N’attendez pas : un vétérinaire doit le voir immédiatement. Pendant ce temps, évitez de le manipuler ou de le faire voler, et éloignez-le des fumées et des aérosols.",
-    "didYouKnow": "Selon les vétérinaires de VCA, un simple courant d’air ne suffit pas à rendre un oiseau malade. Évitez quand même de placer sa cage juste sous une bouche d’aération.",
+    "didYouKnow": "Selon les vétérinaires de VCA, un réseau de cliniques américain, un simple courant d’air ne suffit pas à rendre un oiseau malade. Évitez quand même de placer sa cage juste sous une bouche d’aération.",
     "difficulty": "medium",
     "topic": "warning",
     "species": [
@@ -2470,7 +2470,7 @@
     "prompt": "Une perruche ondulée a-t-elle besoin de petits cailloux pour digérer ses graines ?",
     "options": [
       "Oui, comme un pigeon",
-      "Oui, surtout pendant la mue",
+      "Non, sauf pendant la mue",
       "Non, elle décortique ses graines",
       "Oui, si elle vit en cage"
     ],
@@ -2637,7 +2637,7 @@
     ],
     "answer": 1,
     "explanation": "Ces grains apportent beaucoup d’énergie, mais peu de protéines. Une poule qui s’en remplit mange moins de son aliment complet. Une petite poignée à chercher au sol reste un bon jeu : elle l’invite à gratter.",
-    "didYouKnow": "Au Royaume-Uni, donner des restes de cuisine aux poules est interdit, même à des poules de compagnie. Les règles varient selon les pays : vérifiez la vôtre.",
+    "didYouKnow": "Dans l’Union européenne et au Royaume-Uni, donner des restes de cuisine aux poules est interdit, même à des poules de compagnie : ils peuvent transmettre des maladies.",
     "difficulty": "hard",
     "topic": "food",
     "species": [
@@ -2659,7 +2659,7 @@
       "Un treillis soudé, enfoncé dans le sol"
     ],
     "answer": 3,
-    "explanation": "Malgré son nom, le grillage à poules ne résiste pas : un renard peut le percer avec ses dents. Un treillis métallique soudé, enterré d’environ 30 cm, l’empêche de mordre et de creuser. Enfermez aussi vos poules chaque soir.",
+    "explanation": "Malgré son nom, le grillage à poules ne résiste pas : un renard peut le percer avec ses dents. Un treillis métallique soudé, enterré d’environ 30 cm et haut d’au moins 1,80 m, l’empêche de mordre, de creuser et de grimper. Enfermez aussi vos poules chaque soir.",
     "didYouKnow": "Le danger peut venir du ciel comme du sol : des arbustes ou un abri couvert rassurent les poules.",
     "difficulty": "hard",
     "topic": "danger",
@@ -2846,7 +2846,7 @@
       "Oui, sa carapace perçoit des vibrations"
     ],
     "answer": 3,
-    "explanation": "La carapace est reliée au système nerveux : des chercheurs y ont mesuré des réactions aux vibrations. Sous sa couche dure se trouve de l’os vivant. Évitez donc de la peindre, de la percer ou de tapoter dessus.",
+    "explanation": "La carapace est reliée au système nerveux : des chercheurs y ont mesuré des réactions aux vibrations. Sous sa couche dure se trouve de l’os vivant. Par prudence, évitez de la peindre, de la percer ou de tapoter dessus.",
     "didYouKnow": "La carapace fait partie du squelette et elle est attachée à la colonne vertébrale : une tortue ne peut pas en sortir.",
     "difficulty": "medium",
     "topic": "myth",
@@ -2935,7 +2935,7 @@
       "Oui, sa carapace résiste bien aux crocs",
       "Non, il pourrait ronger la tortue",
       "Oui, si le chien la connaît bien",
-      "Oui, l’odeur de la tortue le repousse"
+      "Non, l’odeur de la tortue le rend malade"
     ],
     "answer": 1,
     "explanation": "Les blessures de la carapace viennent le plus souvent d’un chien de la maison : il la mâchonne, la perce ou en casse des morceaux. Séparez-les dès que vous ne regardez pas. Toute blessure de la carapace demande un vétérinaire sans attendre.",
@@ -3219,7 +3219,7 @@
       "Oui, sinon il s’ennuie",
       "Non, il vit bien seul",
       "Oui, pour se tenir au chaud",
-      "Oui, surtout la nuit"
+      "Non, sauf pendant la nuit"
     ],
     "answer": 1,
     "explanation": "Le gecko léopard n’a pas besoin de compagnie et peut même attaquer un autre gecko. Gardez-le seul, et rendez son terrarium intéressant : plusieurs cachettes, des branches basses et des pierres stables où grimper.",
@@ -3268,7 +3268,7 @@
       "La poire"
     ],
     "answer": 1,
-    "explanation": "Les agrumes, comme l’orange et le citron, gênent l’absorption du calcium, selon la RSPCA. Elle déconseille aussi la banane, que d’autres guides acceptent. Papaye, mangue, poire ou myrtilles conviennent, écrasées et variées, avec des insectes vivants et des compléments adaptés.",
+    "explanation": "Selon la RSPCA, une association britannique de protection animale, les agrumes comme l’orange et le citron gênent l’absorption du calcium. Elle déconseille aussi la banane, que d’autres guides acceptent. Papaye, mangue ou poire conviennent, écrasées, avec des insectes vivants et des compléments adaptés.",
     "didYouKnow": "Si l’air est trop sec, les doigts du gecko à crête peuvent perdre leur pouvoir de coller aux parois.",
     "difficulty": "medium",
     "topic": "food",
@@ -4139,7 +4139,7 @@
       "Une lumière trop faible"
     ],
     "answer": 1,
-    "explanation": "L’axolotl aime une eau calme ou très lente. Un courant marqué le stresse, et ce stress finit par favoriser des maladies. Orientez la sortie du filtre vers une paroi ou un décor, ou répartissez le débit. S’il refuse toujours de manger, joignez un vétérinaire.",
+    "explanation": "L’axolotl aime une eau calme ou très lente : un courant marqué le stresse et peut finir par le rendre malade. Orientez la sortie du filtre vers une paroi ou un décor. Contrôlez aussi la qualité et la température de l’eau, et joignez un vétérinaire s’il mange toujours moins le lendemain.",
     "didYouKnow": "L’axolotl garde ses branchies plumeuses toute sa vie, alors que beaucoup d’autres salamandres se transforment en animaux terrestres.",
     "difficulty": "hard",
     "topic": "warning",
@@ -4181,7 +4181,7 @@
     "options": [
       "Oui, un petit poisson",
       "Non, il vit bien seul",
-      "Oui, un jeune axolotl",
+      "Non, sauf pendant l’hiver",
       "Oui, une tortue d’eau"
     ],
     "answer": 1,
@@ -4257,7 +4257,7 @@
       "De l’eau du robinet traitée contre le chlore"
     ],
     "answer": 3,
-    "explanation": "L’amphibien absorbe l’eau par la peau, avec les produits qu’elle contient. Utilisez un produit anti-chlore adapté aux amphibiens. Si votre eau contient de la chloramine, il faut aussi la filtrer ensuite : demandez conseil à un vétérinaire. L’eau distillée est à éviter.",
+    "explanation": "L’amphibien absorbe l’eau par la peau, avec les produits qu’elle contient. Utilisez un produit anti-chlore adapté aux amphibiens. Certaines eaux du robinet contiennent un autre désinfectant, la chloramine : il faut alors aussi filtrer l’eau. Demandez au service des eaux ou à un vétérinaire.",
     "didYouKnow": "Même un amphibien qui vit sur la terre ferme a besoin d’une coupelle d’eau peu profonde.",
     "difficulty": "medium",
     "topic": "needs",
@@ -4349,7 +4349,7 @@
       "Non, son poison vient de ses proies sauvages",
       "Oui, elle fabrique elle-même son poison",
       "Oui, dès qu’elle devient adulte",
-      "Oui, mais seulement par temps chaud"
+      "Non, son poison disparaît à chaque mue"
     ],
     "answer": 0,
     "explanation": "La dendrobate ne fabrique pas ses toxines : dans la nature, elle les tire surtout des fourmis et d’autres petites proies. Avec des insectes d’élevage, elle n’en a pas. Sa peau reste fragile : évitez de la toucher, et prenez des précautions si vous ignorez d’où elle vient.",
