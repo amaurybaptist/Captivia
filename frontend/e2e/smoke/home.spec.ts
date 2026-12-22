@@ -108,4 +108,27 @@ test.describe('Accueil et langue', () => {
     await expect(page).toHaveURL(/\/habitat\?espece=leopard$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Atelier d’habitat');
   });
+
+  for (const [path, width] of [['/', 390], ['/de', 320], ['/pt', 320]] as const) {
+    test(`rien ne dépasse de l’écran : ${path} à ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const outside = await page.evaluate((limit) => {
+        // Sections hors écran comprises, que le navigateur ne met pas en page d'emblée.
+        document.head.insertAdjacentHTML('beforeend', '<style>*{content-visibility:visible!important}</style>');
+        return [...document.querySelectorAll('header *, main *, footer *')]
+          .filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > limit + 1)
+          .map((el) => `${el.tagName} ${el.textContent?.slice(0, 40)}`);
+      }, width);
+      expect(outside).toEqual([]);
+    });
+  }
+
+  test('la page n’embarque que ses propres textes', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    // Repères : un texte de l'atelier et un de la communauté, jamais affichés par l'accueil.
+    expect(html).not.toContain('habitatStudio');
+    expect(html).not.toContain('premiumLock');
+    expect(html.length).toBeLessThan(260_000);
+  });
 });

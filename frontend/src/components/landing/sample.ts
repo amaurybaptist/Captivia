@@ -8,6 +8,9 @@ import type { CareStatus } from '@/components/ui';
 export const SAMPLE_TIME_ZONE = 'UTC';
 
 export const SAMPLE_DOG = 'Moka';
+export const SAMPLE_GECKO = 'Pixel';
+/** Au-delà de `WEIGHING_OLD_DAYS` (90 jours), l'app signale la pesée. */
+export const GECKO_LAST_WEIGHING_MONTHS = -4;
 
 type CareKey = 'deworm' | 'feed' | 'terrarium' | 'weigh' | 'water' | 'vet' | 'molt';
 type KindKey = 'medication' | 'feeding' | 'cleaning' | 'weighing' | 'vet';

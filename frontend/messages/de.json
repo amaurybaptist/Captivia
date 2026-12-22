@@ -520,7 +520,7 @@
     "navLabel": "Rechtliche Informationen",
     "sources": "Quellen und Lizenzen",
     "tagline": "Sie lieben sie, wir merken uns den Rest.",
-    "description": "Gesundheitspass, Pflegeerinnerungen und belegte Artenprofile Ihrer Tiere an einem Ort.",
+    "description": "Gesundheitsheft, Pflegeerinnerungen und Artenporträts mit Quellen, an einem Ort.",
     "exploreLabel": "Frei zugänglich",
     "species": "Artenporträts",
     "habitat": "Habitatplaner",
@@ -613,7 +613,7 @@
     "hero": {
       "titleLead": "Sie lieben sie.",
       "titleRest": "Captivia merkt sich den Rest.",
-      "lead": "Impfungen, Entwurmungen, Wiegen, Wasserwechsel: einmal eintragen, und Captivia erinnert Sie, wenn es so weit ist. Für einen Hund, eine Katze, ein Aquarium … oder einen Leopardgecko.",
+      "lead": "Gesundheitsheft und Erinnerungen für Ihre Tiere. Sie notieren Impfung, Behandlung oder Wasserwechsel einmal; Captivia meldet sich, wenn es wieder so weit ist.",
       "ctaPrimary": "Kostenlos starten",
       "ctaSecondary": "Ich habe schon ein Konto",
       "reassurance": "Ohne Konto, ohne Kreditkarte. Kostenlos für ein Tier.",
@@ -621,11 +621,54 @@
       "photoAlt": "Hund mit rehbraunem Fell, bis zum Hals im Wasser, blickt im Abendlicht in die Kamera",
       "previewCaption": "Der Bildschirm „Heute“ von Captivia, mit Beispieltieren."
     },
+    "profiles": {
+      "title": "Ein Gecko, ein Aquarium, ein alter Hund: Wer lebt bei Ihnen?",
+      "gecko": {
+        "title": "Ein Leopardgecko",
+        "settings": "{basking} unter der Lampe, {cool} auf der kühlen Seite: die Werte für sein Terrarium, mit Quellen.",
+        "reminders": "Eine Erinnerung ans Füttern und ans Reinigen.",
+        "weight": "Sein Gewicht als Kurve, Wiegen für Wiegen.",
+        "cta": "Sein Terrarium in 3D ansehen"
+      },
+      "aquarium": {
+        "title": "Ein Aquarium",
+        "size": "Das passende Becken, bevor Sie es kaufen: {count} Neonsalmler brauchen mindestens {litres} L.",
+        "water": "Eine Erinnerung am Tag des Wasserwechsels.",
+        "settings": "Wasser mit {temperature}, Sand, Pflanzen: die Liste dessen, was die Art braucht.",
+        "cta": "Das Aquarium in 3D ansehen"
+      },
+      "dog": {
+        "title": "Ein alter Hund",
+        "treatment": "Eine Erinnerung an jede Gabe seines Medikaments.",
+        "vaccines": "Der nächste Impftermin, angekündigt, bevor er verstreicht.",
+        "print": "Impfungen, Dosen und Gewicht auf einem Blatt, zum Ausdrucken vor dem Tierarzttermin.",
+        "cta": "Sein Heft öffnen"
+      }
+    },
+    "paper": {
+      "title": "Warum nicht einfach ein Heft aus Papier?",
+      "silent": {
+        "title": "Es erinnert nicht",
+        "body": "Captivia schickt Ihnen am richtigen Tag eine Benachrichtigung."
+      },
+      "drawer": {
+        "title": "Es liegt in der Schublade",
+        "body": "Captivia öffnen Sie auf dem Smartphone, beim Tierarzt wie im Urlaub."
+      },
+      "answers": {
+        "title": "Es antwortet nicht",
+        "body": "Hier hat jede Art ihr Porträt: Temperatur, Ernährung, Gesundheit, mit Quellen."
+      },
+      "lost": {
+        "title": "Es geht verloren",
+        "body": "Mit einem kostenlosen Konto ist alles gesichert und auch auf einem anderen Gerät da."
+      },
+      "note": "Und wenn Sie Papier mögen: Das Heft lässt sich ausdrucken."
+    },
     "sample": {
       "today": "Heute",
       "dueToday": "{count, plural, one {Aufgabe heute} other {Aufgaben heute}}",
       "overdue": "{count, plural, one {überfällig} other {überfällig}}",
-      "alertAction": "Termin vereinbaren",
       "markDone": "Als erledigt markieren",
       "timelineLabel": "Pflege heute",
       "weekLabel": "Demnächst",
@@ -668,8 +711,6 @@
       "vaccineUpToDate": "Aktuell",
       "weightTitle": "Gewicht",
       "weightChart": "Gewichtskurve von Moka: von {from} auf {to} in einem Jahr",
-      "appointmentTitle": "Jahres-Check-up für Pixel einplanen",
-      "appointmentBody": "Letzter Besuch vor 11 Monaten.",
       "geckoStatus": "IUCN-Status",
       "geckoLc": "Nicht gefährdet",
       "geckoTipLabel": "Gut zu wissen",
@@ -679,18 +720,18 @@
     },
     "tour": {
       "title": "Habitat, Gesundheitsheft, Erinnerungen.",
-      "intro": "Moka der Hund, Pixel der Leopardgecko und die Neonsalmler sind Beispiele. Ihre Bildschirme dagegen stammen direkt aus der App.",
+      "intro": "Bildschirme aus der App mit Beispieltieren: Moka der Hund, Pixel der Leopardgecko und ein Schwarm Neonsalmler.",
       "previewNote": "App-Vorschau, Beispieldaten",
       "soon": "Demnächst",
       "record": {
         "label": "Gesundheitsheft",
         "title": "Alles, was der Tierarzt wissen will, schon notiert.",
-        "body": "Impfungen, Behandlungen, Wiegen und Befunde, datiert und geordnet. Die Gewichtskurve wächst mit jedem Wiegen, und das Heft lässt sich vor dem Termin drucken."
+        "body": "Impfungen, Behandlungen, Gewicht und Tierarztbesuche, datiert und geordnet. Die Gewichtskurve wächst mit jedem Wiegen, und das Heft lässt sich vor dem Termin drucken."
       },
       "reminders": {
         "label": "Erinnerungen und Kalender",
         "title": "Die richtige Erinnerung, genau zur rechten Zeit.",
-        "body": "Entwurmung alle drei Monate, Fütterung jeden zweiten Tag, Wasserwechsel jede Woche: Captivia führt den Kalender und benachrichtigt Sie. Mit einem kostenlosen Konto auch per E-Mail und im Kalender Ihres Smartphones."
+        "body": "Jeden Tag eine Tablette, jeden zweiten Tag Futter, jede Woche ein Wasserwechsel: Captivia führt den Kalender und benachrichtigt Sie. Mit einem kostenlosen Konto auch per E-Mail und im Kalender Ihres Smartphones."
       },
       "species": {
         "label": "Artenporträts",
@@ -721,11 +762,31 @@
         },
         "quiz": {
           "title": "Kennen Sie seine Bedürfnisse?",
-          "body": "Fragen und eine Fotorunde, mit einer Erklärung nach jeder Antwort."
+          "body": "Fragen und Fotos, mit einer Erklärung nach jeder Antwort."
         },
         "community": {
           "title": "Die Community",
           "body": "Fotos, Fragen und Antworten unter Tierfreunden. Das Gesundheitsheft bleibt privat."
+        },
+        "readings": {
+          "title": "Stimmt das Wasser?",
+          "body": "Notieren Sie Temperatur, pH-Wert oder Luftfeuchtigkeit und vergleichen Sie sie mit dem, was Ihr Tier braucht."
+        },
+        "expenses": {
+          "title": "Und die Kosten?",
+          "body": "Futter, Streu, Tierarzt: die Summe für Monat und Jahr."
+        },
+        "habitatGame": {
+          "title": "Was stimmt hier nicht?",
+          "body": "Ein Habitat in 3D enthält häufige Fehler. Finden Sie sie und sehen Sie, warum es Fehler sind."
+        },
+        "dangerSort": {
+          "title": "Gefährlich oder nicht?",
+          "body": "Ein Lebensmittel, eine Pflanze, ein Tier: Sie sortieren, die Antwort folgt mit Quelle."
+        },
+        "whoAmI": {
+          "title": "Wer bin ich?",
+          "body": "Ein Tier zum Erraten, Hinweis für Hinweis."
         }
       }
     },
@@ -755,22 +816,6 @@
       "neonTetra": "Neonsalmler",
       "horse": "Pferd",
       "hen": "Huhn"
-    },
-    "steps": {
-      "title": "Drei Schritte, und los geht’s.",
-      "one": {
-        "title": "Stellen Sie uns Ihr Tier vor",
-        "body": "Art, Name, Geburtsdatum. Und ein Foto, wenn Sie mögen."
-      },
-      "two": {
-        "title": "Notieren Sie, was zählt",
-        "body": "Die letzte Impfung, die laufende Behandlung, das heutige Gewicht. Der Rest kommt mit den Wochen."
-      },
-      "three": {
-        "title": "Lassen Sie sich erinnern",
-        "body": "Eine Benachrichtigung oder eine E-Mail vor jedem Termin, und die Besuche in Ihrem Kalender."
-      },
-      "cta": "Mein erstes Tier hinzufügen"
     },
     "offer": {
       "title": "Kostenlos für ein Tier. Premium, wenn die Familie wächst.",
@@ -832,17 +877,13 @@
       "title": "Was man uns oft fragt",
       "free": {
         "q": "Ist das wirklich kostenlos?",
-        "a": "Ja, für ein Tier: Gesundheitsheft, Erinnerungen, Ausgaben, Messwerte, Artenporträts und Habitatplaner inklusive. Premium lohnt sich, wenn Sie mehrere Tiere betreuen.",
+        "a": "Ja, für ein Tier: Gesundheitsheft, Erinnerungen, Artenporträts und Habitatplaner inklusive. Premium lohnt sich, wenn Sie mehrere Tiere betreuen.",
         "premium": "Sie schließen es in der mobilen App ab, wo der Preis vor jedem Kauf angezeigt wird.",
         "premiumLater": "Es kommt mit der mobilen App, die noch nicht erschienen ist."
       },
       "account": {
         "q": "Brauche ich ein Konto?",
         "a": "Nein. Sie legen sofort los, ohne Konto. Ein kostenloses Konto sichert Ihre Daten, damit Sie sie auf einem anderen Gerät wiederfinden."
-      },
-      "upgrade": {
-        "q": "Verliere ich meine Einträge, wenn ich später ein Konto anlege?",
-        "a": "Nein. Ihr Tier und sein Heft werden Ihrem neuen Konto zugeordnet, ohne dass Sie etwas neu eingeben müssen."
       },
       "animals": {
         "q": "Welche Tiere kann ich erfassen?",
@@ -1720,7 +1761,7 @@
     "freePriceNote": "Ohne zeitliche Begrenzung, ohne Kreditkarte.",
     "freePoint1": "Das vollständige Gesundheitsheft Ihres Tieres",
     "freePoint2": "Erinnerungen, Pflegekalender und Kalenderabo",
-    "freePoint3": "Habitatplaner, Messwerte, Ausgaben und Suchmeldung",
+    "freePoint3": "Der Habitatplaner in 3D und die Artenporträts, mit Quellen",
     "premiumTag": "Mehrere Tiere",
     "premiumAudience": "Für alle Ihre Tiere",
     "premiumPrice": "Monats- oder Jahresabo",
@@ -1735,15 +1776,18 @@
       "record": "Gesundheitsheft: Impfungen, Behandlungen, Wiegungen, Besuche",
       "reminders": "Erinnerungen und Pflegekalender",
       "print": "Druckbares Heft für den Tierarzt",
-      "species": "Artenporträts und Gefahren, mit Quellen",
+      "species": "Artenporträts, mit Quellen",
       "export": "Export all Ihrer Daten",
       "publicPage": "Öffentliche Seite und QR-Code des Tieres",
       "breeding": "Zuchtdokumentation",
-      "tracking": "Ausgaben und Habitatwerte",
       "habitat": "Habitatplaner in 3D",
       "sync": "Sicherung, mehrere Geräte, Smartphone-Kalender",
-      "safety": "Betreuungslink und Suchmeldung",
-      "habitatProjects": "Planer: Einrichtung umstellen, Projekte speichern"
+      "habitatProjects": "Planer: Einrichtung umstellen, Projekte speichern",
+      "dangers": "Gefahren: Lebensmittel, Pflanzen und Produkte",
+      "readings": "Messwerte für Aquarium oder Terrarium",
+      "expenses": "Ausgabenübersicht",
+      "sitter": "Link für die Tierbetreuung",
+      "lost": "Suchmeldung für vermisste Tiere"
     },
     "included": "Enthalten",
     "notIncluded": "Nicht enthalten",

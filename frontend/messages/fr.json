@@ -613,7 +613,7 @@
     "hero": {
       "titleLead": "Vous les aimez.",
       "titleRest": "Captivia se souvient du reste.",
-      "lead": "Vaccins, vermifuges, pesées, changements d’eau : notez-les une fois, Captivia vous prévient le moment venu. Pour un chien, un chat, un aquarium… ou un gecko léopard.",
+      "lead": "Le carnet de santé et les rappels de vos animaux. Vous notez une fois le vaccin, le traitement ou le changement d’eau ; Captivia vous prévient quand la date revient.",
       "ctaPrimary": "Commencer gratuitement",
       "ctaSecondary": "J’ai déjà un compte",
       "reassurance": "Sans compte, sans carte bancaire. Gratuit pour un animal.",
@@ -621,11 +621,54 @@
       "photoAlt": "Chien au pelage fauve, dans l’eau jusqu’au cou, qui regarde l’objectif à la lumière du soir",
       "previewCaption": "L’écran « Aujourd’hui » de Captivia, avec des animaux d’exemple."
     },
+    "profiles": {
+      "title": "Un gecko, un aquarium, un vieux chien : et chez vous ?",
+      "gecko": {
+        "title": "Un gecko léopard",
+        "settings": "{basking} sous la lampe, {cool} côté frais : les réglages de son terrarium, avec leurs sources.",
+        "reminders": "Un rappel pour ses repas et pour le nettoyage.",
+        "weight": "Son poids sur une courbe, pesée après pesée.",
+        "cta": "Voir son terrarium en 3D"
+      },
+      "aquarium": {
+        "title": "Un aquarium",
+        "size": "La bonne cuve avant de l’acheter : pour {count} néons, comptez au moins {litres} L.",
+        "water": "Un rappel le jour du changement d’eau.",
+        "settings": "Une eau à {temperature}, du sable, des plantes : la liste de ce qu’il faut à l’espèce.",
+        "cta": "Voir l’aquarium en 3D"
+      },
+      "dog": {
+        "title": "Un vieux chien",
+        "treatment": "Un rappel pour chaque prise de son traitement.",
+        "vaccines": "La date du prochain vaccin, annoncée avant qu’elle ne passe.",
+        "print": "Vaccins, doses et pesées sur une feuille à imprimer avant la consultation.",
+        "cta": "Ouvrir son carnet"
+      }
+    },
+    "paper": {
+      "title": "Et pourquoi pas un carnet papier ?",
+      "silent": {
+        "title": "Il ne prévient pas",
+        "body": "Captivia vous envoie une notification le jour venu."
+      },
+      "drawer": {
+        "title": "Il reste dans un tiroir",
+        "body": "Captivia s’ouvre sur votre téléphone, chez le vétérinaire comme en vacances."
+      },
+      "answers": {
+        "title": "Il ne répond pas",
+        "body": "Ici, chaque espèce a sa fiche : température, alimentation, santé, sources citées."
+      },
+      "lost": {
+        "title": "Il se perd",
+        "body": "Avec un compte gratuit, tout est sauvegardé et vous suit sur un autre appareil."
+      },
+      "note": "Et si vous aimez le papier, le carnet s’imprime."
+    },
     "sample": {
       "today": "Aujourd’hui",
       "dueToday": "{count, plural, one {soin aujourd’hui} other {soins aujourd’hui}}",
       "overdue": "{count, plural, one {en retard} other {en retard}}",
-      "alertAction": "Prendre rendez-vous",
       "markDone": "Marquer comme fait",
       "timelineLabel": "Soins du jour",
       "weekLabel": "Soins à venir",
@@ -668,8 +711,6 @@
       "vaccineUpToDate": "À jour",
       "weightTitle": "Poids",
       "weightChart": "Courbe de poids de Moka : de {from} à {to} en un an",
-      "appointmentTitle": "Bilan annuel de Pixel à prévoir",
-      "appointmentBody": "Dernière visite il y a 11 mois.",
       "geckoStatus": "Statut UICN",
       "geckoLc": "Préoccupation mineure",
       "geckoTipLabel": "Bon à savoir",
@@ -679,18 +720,18 @@
     },
     "tour": {
       "title": "Son habitat, son carnet, ses rappels.",
-      "intro": "Moka le chien, Pixel le gecko léopard et le banc de néons sont des exemples. Leurs écrans, eux, sont bien ceux de l’app.",
+      "intro": "Des écrans de l’app avec des animaux d’exemple : Moka le chien, Pixel le gecko léopard et un banc de néons.",
       "previewNote": "Aperçu de l’app, données d’exemple",
       "soon": "Bientôt",
       "record": {
         "label": "Carnet de santé",
         "title": "Tout ce que le vétérinaire vous demandera, déjà noté.",
-        "body": "Vaccins, traitements, pesées et comptes rendus de visite, datés et rangés. La courbe de poids se trace à chaque pesée, et le carnet s’imprime avant la consultation."
+        "body": "Vaccins, traitements, pesées et visites, datés et rangés. La courbe de poids se trace à chaque pesée, et le carnet s’imprime avant la consultation."
       },
       "reminders": {
         "label": "Rappels et agenda",
         "title": "Le bon rappel, au bon moment.",
-        "body": "Vermifuge tous les trois mois, nourrissage tous les deux jours, changement d’eau chaque semaine : Captivia tient le calendrier et vous prévient par notification. Avec un compte gratuit, aussi par e-mail et dans l’agenda de votre téléphone."
+        "body": "Un comprimé chaque jour, un repas tous les deux jours, un changement d’eau chaque semaine : Captivia tient le calendrier et vous prévient par notification. Avec un compte gratuit, aussi par e-mail et dans l’agenda de votre téléphone."
       },
       "species": {
         "label": "Fiches espèces",
@@ -721,11 +762,31 @@
         },
         "quiz": {
           "title": "Connaissez-vous ses besoins ?",
-          "body": "Des questions et un défi photo, avec une explication après chaque réponse."
+          "body": "Des questions et des photos, avec une explication après chaque réponse."
         },
         "community": {
           "title": "La communauté",
           "body": "Des photos, des questions et des réponses entre passionnés. Le carnet de santé, lui, reste privé."
+        },
+        "readings": {
+          "title": "L’eau est-elle bonne ?",
+          "body": "Notez la température, le pH ou l’humidité, et comparez-les à ce qu’il faut à votre animal."
+        },
+        "expenses": {
+          "title": "Et le budget ?",
+          "body": "Croquettes, litière, vétérinaire : le total du mois et de l’année."
+        },
+        "habitatGame": {
+          "title": "Qu’est-ce qui cloche ?",
+          "body": "Un habitat en 3D contient des erreurs courantes. Trouvez-les, puis voyez pourquoi."
+        },
+        "dangerSort": {
+          "title": "Dangereux ou pas ?",
+          "body": "Un aliment, une plante, un animal : à vous de trier, la réponse suit avec sa source."
+        },
+        "whoAmI": {
+          "title": "Qui suis-je ?",
+          "body": "Un animal à deviner, indice après indice."
         }
       }
     },
@@ -755,22 +816,6 @@
       "neonTetra": "Néon",
       "horse": "Cheval",
       "hen": "Poule"
-    },
-    "steps": {
-      "title": "Trois étapes, et c’est parti.",
-      "one": {
-        "title": "Présentez-nous votre animal",
-        "body": "Son espèce, son nom, sa date de naissance. Une photo si vous voulez."
-      },
-      "two": {
-        "title": "Notez ce qui compte",
-        "body": "Le dernier vaccin, le traitement en cours, le poids du jour. Le reste viendra au fil des semaines."
-      },
-      "three": {
-        "title": "Laissez-vous prévenir",
-        "body": "Une notification ou un e-mail avant chaque échéance, et les rendez-vous dans votre agenda."
-      },
-      "cta": "Ajouter mon premier animal"
     },
     "offer": {
       "title": "Gratuit pour un animal. Premium quand la famille s’agrandit.",
@@ -832,17 +877,13 @@
       "title": "Les questions qu’on nous pose",
       "free": {
         "q": "C’est vraiment gratuit ?",
-        "a": "Oui, pour un animal : carnet de santé, rappels, dépenses, relevés, fiches et atelier d’habitat compris. Premium devient utile quand vous suivez plusieurs animaux.",
+        "a": "Oui, pour un animal : carnet de santé, rappels, fiches et atelier d’habitat compris. Premium devient utile quand vous suivez plusieurs animaux.",
         "premium": "Il se souscrit dans l’application mobile, et son tarif y est affiché avant tout achat.",
         "premiumLater": "Il arrivera avec l’application mobile, qui n’est pas encore publiée."
       },
       "account": {
         "q": "Faut-il créer un compte ?",
         "a": "Non. Vous commencez tout de suite, sans compte. Un compte gratuit sert à sauvegarder vos données et à les retrouver sur un autre appareil."
-      },
-      "upgrade": {
-        "q": "Si je crée un compte plus tard, je perds ce que j’ai noté ?",
-        "a": "Non. Votre animal et son carnet sont rattachés à votre nouveau compte, sans rien ressaisir."
       },
       "animals": {
         "q": "Quels animaux puis-je suivre ?",
@@ -1720,7 +1761,7 @@
     "freePriceNote": "Sans limite de durée, sans carte bancaire.",
     "freePoint1": "Le carnet de santé complet de votre animal",
     "freePoint2": "Les rappels, l’agenda des soins et l’abonnement calendrier",
-    "freePoint3": "L’atelier d’habitat, les relevés, les dépenses et l’avis « animal perdu »",
+    "freePoint3": "L’atelier d’habitat en 3D et les fiches espèces, avec leurs sources",
     "premiumTag": "Plusieurs animaux",
     "premiumAudience": "Pour tous vos animaux",
     "premiumPrice": "Abonnement mensuel ou annuel",
@@ -1735,15 +1776,18 @@
       "record": "Carnet de santé : vaccins, traitements, pesées, visites",
       "reminders": "Rappels et agenda des soins",
       "print": "Carnet imprimable pour le vétérinaire",
-      "species": "Fiches espèces et dangers, avec leurs sources",
+      "species": "Fiches espèces, avec leurs sources",
       "export": "Export de toutes vos données",
       "publicPage": "Page publique et QR code de l’animal",
       "breeding": "Suivi de la reproduction",
-      "tracking": "Dépenses et paramètres de l’habitat",
       "habitat": "Atelier d’habitat en 3D",
       "sync": "Sauvegarde, plusieurs appareils, agenda du téléphone",
-      "safety": "Lien de garde et avis « animal perdu »",
-      "habitatProjects": "Atelier : déplacer le décor et garder ses projets"
+      "habitatProjects": "Atelier : déplacer le décor et garder ses projets",
+      "dangers": "Dangers : aliments, plantes et produits",
+      "readings": "Relevés de l’aquarium ou du terrarium",
+      "expenses": "Suivi des dépenses",
+      "sitter": "Lien pour la personne qui garde l’animal",
+      "lost": "Avis « animal perdu »"
     },
     "included": "Inclus",
     "notIncluded": "Non inclus",

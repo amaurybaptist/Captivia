@@ -39,7 +39,7 @@ avant chaque échéance et vous explique, sources à l'appui, ce que chaque esp�
 | Usage | Texte |
 | --- | --- |
 | Titre principal (landing) | **Vous les aimez. Captivia se souvient du reste.** |
-| Sous-titre | Vaccins, vermifuges, pesées, changements d'eau : notez-les une fois, Captivia vous prévient le moment venu. Pour un chien, un chat, un aquarium… ou un gecko léopard. |
+| Sous-titre | Le carnet de santé et les rappels de vos animaux. Vous notez une fois le vaccin, le traitement ou le changement d’eau ; Captivia vous prévient quand la date revient. |
 | Ligne de réassurance sous le bouton | Sans compte, sans carte bancaire. Gratuit pour un animal. |
 | Variante courte (bannière, réseaux) | Leur santé, leurs rendez-vous, leurs habitudes. Au même endroit. |
 
@@ -55,15 +55,28 @@ L'ordre est celui de la visite : d'abord ce qu'on ne trouve pas ailleurs, et qu'
 | « Sur les forums, chacun dit le contraire. » | **Des réponses sourcées, pas des on-dit.** | Aperçu d'une fiche espèce : statut Liste rouge UICN, besoins chiffrés, sources citées. |
 
 Le reste tient en une ligne chacun, sous « Et aussi », avec ce qu'il faut pour s'en servir (« Sans
-compte » ou « Compte gratuit ») :
+compte » ou « Compte gratuit »). Une ligne n'apparaît que si la fonction est livrée : un interrupteur
+chacune, dans `frontend/src/lib/shipped-features.ts`, qui commande aussi le tableau de l'offre et le pied
+de page. Un test refuse un interrupteur ouvert sans sa page, et l'inverse.
 
-| Titre | Texte | Accès |
-| --- | --- | --- |
-| **Est-ce dangereux pour lui ?** | Chocolat, raisin, lis : cherchez un aliment ou une plante, voyez quoi faire et qui appeler. | sans compte, `/dangers` |
-| **Vous partez quelques jours ?** | Un lien montre les soins du jour à la personne qui garde votre animal. Elle les coche, sans créer de compte. | compte gratuit |
-| **Et s'il se perd ?** | Un avis avec sa photo, le dernier lieu connu et le moyen de vous joindre : une page à partager, une affiche à imprimer. | compte gratuit |
-| **Connaissez-vous ses besoins ?** | Des questions et un défi photo, avec une explication après chaque réponse. | sans compte, `/jeu` |
-| **La communauté** | Des photos, des questions et des réponses entre passionnés. Le carnet de santé, lui, reste privé. | « Bientôt » tant que `NEXT_PUBLIC_COMMUNITY_ENABLED` n'est pas `true`, un lien ensuite |
+| Titre | Texte | Interrupteur | Accès |
+| --- | --- | --- | --- |
+| **Est-ce dangereux pour lui ?** | Chocolat, raisin, lis : cherchez un aliment ou une plante, voyez quoi faire et qui appeler. | `dangers` | sans compte, `/dangers` |
+| **Vous partez quelques jours ?** | Un lien montre les soins du jour à la personne qui garde votre animal. Elle les coche, sans créer de compte. | `sitter` | compte gratuit |
+| **Et s’il se perd ?** | Un avis avec sa photo, le dernier lieu connu et le moyen de vous joindre : une page à partager, une affiche à imprimer. | `lost` | compte gratuit |
+| **Connaissez-vous ses besoins ?** | Des questions et des photos, avec une explication après chaque réponse. | `quiz` | sans compte, `/jeu` |
+| **Qu’est-ce qui cloche ?** | Un habitat en 3D contient des erreurs courantes. Trouvez-les, puis voyez pourquoi. | `habitatGame` | sans compte, `/jeu/habitat` |
+| **Dangereux ou pas ?** | Un aliment, une plante, un animal : à vous de trier, la réponse suit avec sa source. | `dangerSort` | sans compte |
+| **Qui suis-je ?** | Un animal à deviner, indice après indice. | `whoAmI` | sans compte |
+| **L’eau est-elle bonne ?** | Notez la température, le pH ou l’humidité, et comparez-les à ce qu’il faut à votre animal. | `readings` | sans compte |
+| **Et le budget ?** | Croquettes, litière, vétérinaire : le total du mois et de l’année. | `expenses` | sans compte |
+| **La communauté** | Des photos, des questions et des réponses entre passionnés. Le carnet de santé, lui, reste privé. | `NEXT_PUBLIC_COMMUNITY_ENABLED` | « Bientôt » tant qu'il n'est pas `true`, un lien ensuite |
+
+### Trois foyers, puis le papier
+
+Juste sous l'accroche, la personne se reconnaît : un gecko, un aquarium, un vieux chien, trois faits
+chacun (`landing.profiles`). Puis l'objection la plus courante, « un carnet papier me suffit », en quatre
+réponses (`landing.paper`) : il ne prévient pas, il reste dans un tiroir, il ne répond pas, il se perd.
 
 ### Ce qu'on n'annonce pas
 
@@ -85,24 +98,22 @@ compte » ou « Compte gratuit ») :
 
 ## 5. FAQ (landing)
 
-1. **C'est vraiment gratuit ?** — Oui, pour un animal : carnet de santé, rappels, dépenses, relevés,
-   fiches et atelier d'habitat compris. Premium devient utile quand vous suivez plusieurs animaux.
+1. **C'est vraiment gratuit ?** — Oui, pour un animal : carnet de santé, rappels, fiches
+   et atelier d'habitat compris. Premium devient utile quand vous suivez plusieurs animaux.
    *App publiée* : il se souscrit dans l'application mobile, et son tarif y est affiché avant tout
    achat. *Sinon* : il arrivera avec l'application mobile, qui n'est pas encore publiée.
 2. **Faut-il créer un compte ?** — Non. Vous commencez tout de suite, sans compte. Un compte gratuit
    sert à sauvegarder vos données et à les retrouver sur un autre appareil.
-3. **Si je crée un compte plus tard, je perds ce que j'ai noté ?** — Non. Votre animal et son carnet
-   sont rattachés à votre nouveau compte, sans rien ressaisir.
-4. **Quels animaux puis-je suivre ?** — Chiens, chats, lapins et rongeurs, oiseaux, reptiles,
+3. **Quels animaux puis-je suivre ?** — Chiens, chats, lapins et rongeurs, oiseaux, reptiles,
    amphibiens, poissons, chevaux, volailles… Les fiches s'appuient sur GBIF, la base mondiale de
    la biodiversité, et s'enrichissent régulièrement.
-5. **Captivia remplace-t-il mon vétérinaire ?** — Non, et ce n'est pas son rôle. Captivia vous aide
+4. **Captivia remplace-t-il mon vétérinaire ?** — Non, et ce n'est pas son rôle. Captivia vous aide
    à ne rien oublier et à arriver en consultation avec un historique complet. Les fiches santé
    indiquent ce qui doit vous amener à consulter.
-6. **Où sont stockées les données de mon animal ?** — Sur un serveur et une base de données situés
+5. **Où sont stockées les données de mon animal ?** — Sur un serveur et une base de données situés
    à Francfort, en Allemagne. Elles ne sont ni vendues ni louées, et vous pouvez les supprimer à
    tout moment.
-7. **Sur quels appareils fonctionne Captivia ?** — Sur ordinateur, tablette et téléphone, dans le
+6. **Sur quels appareils fonctionne Captivia ?** — Sur ordinateur, tablette et téléphone, dans le
    navigateur. *Par store en ligne* : l'app existe aussi pour Android et iOS, avec le même compte.
 
 ## 6. Micro-copies des boutons et liens
@@ -110,7 +121,7 @@ compte » ou « Compte gratuit ») :
 | Contexte | Texte | Destination |
 | --- | --- | --- |
 | Bouton principal (haut de page, offre) | **Commencer gratuitement** | `/mes-animaux` (l'app propose l'essai sans compte) |
-| Bouton principal (bas de page, étapes) | **Ajouter mon premier animal** | `/mes-animaux` |
+| Bouton principal (bas de page) | **Ajouter mon premier animal** | `/mes-animaux` |
 | Lien secondaire | J'ai déjà un compte | `/login` |
 | Sous le bouton principal | Sans compte, sans carte bancaire. Gratuit pour un animal. | — |
 | Offre, colonne Premium | Tarif affiché dans l'app avant tout achat ; sans app publiée : À venir, avec l'application mobile | — |
@@ -123,21 +134,22 @@ compte » ou « Compte gratuit ») :
 | Ordre | Titre affiché | Rôle (note interne, jamais affichée) |
 | --- | --- | --- |
 | 1 | Vous les aimez. Captivia se souvient du reste. | accroche + aperçu réel de l'écran « Aujourd'hui » |
-| 2 | Son habitat, son carnet, ses rappels. | atelier d'habitat, 3 aperçus réels (carnet, agenda, fiche), puis « Et aussi » |
-| 3 | Du chat du salon au gecko du terrarium. | diversité des espèces, photos |
-| 4 | Trois étapes, et c'est parti. | mise en route |
-| 5 | Gratuit pour un animal. Premium quand la famille s'agrandit. | offre Sans compte / Gratuit / Premium ; lignes de `src/lib/offer.ts`, les mêmes que la page Abonnement |
-| 6 | Le carnet de votre animal ne regarde que vous. | confiance : vie privée, Europe, sources |
-| 7 | Une espèce en tête ? | recherche de fiches (fonction réelle, secondaire) |
-| 8 | Les questions qu'on nous pose | FAQ |
-| 9 | Commencez par celui qui dort sur le canapé. | dernier appel à l'action |
+| 2 | Un gecko, un aquarium, un vieux chien : et chez vous ? | trois foyers : on s'y reconnaît |
+| 3 | Et pourquoi pas un carnet papier ? | pourquoi pas le papier |
+| 4 | Son habitat, son carnet, ses rappels. | atelier d'habitat, 3 aperçus réels (carnet, agenda, fiche), puis « Et aussi » |
+| 5 | Du chat du salon au gecko du terrarium. | diversité des espèces, photos |
+| 6 | Gratuit pour un animal. Premium quand la famille s'agrandit. | offre Sans compte / Gratuit / Premium ; lignes de `src/lib/offer.ts`, les mêmes que la page Abonnement |
+| 7 | Le carnet de votre animal ne regarde que vous. | confiance : vie privée, Europe, sources |
+| 8 | Une espèce en tête ? | recherche de fiches (fonction réelle, secondaire) |
+| 9 | Les questions qu'on nous pose | FAQ |
+| 10 | Commencez par celui qui dort sur le canapé. | dernier appel à l'action |
 
 ## 8. Fiches stores (même idée, formats contraints)
 
 Titre ≤ 30 caractères (App Store et Google Play), sous-titre ≤ 30 (App Store), description courte
 ≤ 80 (Google Play). Longueurs comptées en caractères Unicode.
 
-| Langue | Titre | Sous-titre | Description courte |
+| Langue | Titre | Sous-titre | Le carnet de santé et les rappels de vos animaux. Vous notez une fois le vaccin, le traitement ou le changement d’eau ; Captivia vous prévient quand la date revient. |
 | --- | --- | --- | --- |
 | fr | Captivia : santé des animaux (28) | Carnet, vaccins et rappels (26) | Le carnet de santé de vos animaux, avec les rappels au bon moment. (66) |
 | en | Captivia: Pet Health Log (24) | Vaccines, care and reminders (28) | Your pets' health record, with reminders right when they're due. (64) |
@@ -169,8 +181,7 @@ Description longue (Google Play / App Store), français :
 - **One-liner** — Captivia remembers everything that matters for your pets and tells you when it's
   time.
 - **Headline** — You love them. Captivia remembers the rest.
-- **Sub-headline** — Vaccines, dewormers, weigh-ins, water changes: log them once and Captivia
-  reminds you when they're due. For a dog, a cat, an aquarium… or a leopard gecko.
+- **Sub-headline** — Your pets’ health record and reminders. Write down a vaccine, a treatment or a water change once; Captivia tells you when it’s due again.
 - **Under the button** — No account, no credit card. Free for one pet.
 - **Four reasons** — See the terrarium or the aquarium before you buy it. / Everything your vet will
   ask for, already written down. / The right reminder, right on time. / Sourced answers, not hearsay.
@@ -183,9 +194,13 @@ Description longue (Google Play / App Store), français :
   time. *Yet another app?* One app for all your pets and all their care, and you can try it
   without signing up.
 - **Buttons** — Start for free · Add my first pet · I already have an account.
-- **Sections** — Their home, their record, their reminders. / From the sofa cat to the terrarium
-  gecko. / Three steps and you're set. / Free for one pet. Premium when the family grows. / Your
+- **Sections** — A gecko, an aquarium, an old dog: who lives with you? /
+  Why not a paper notebook? / Their home, their record, their reminders. / From the sofa cat to the
+  terrarium gecko. / Free for one pet. Premium when the family grows. / Your
   pet's record is nobody's business but yours. / Got a species in mind? / Questions people ask us
   / Start with the one asleep on the sofa.
+
+En portugais, le carnet de santé d'un animal est un **boletim** (« boletim de saúde »), le mot des
+documents vétérinaires au Portugal ; « caderno » ne désigne que le cahier de papier.
 
 Les traductions complètes (es, de, it, pt) des textes publiés sont dans `frontend/messages/`.

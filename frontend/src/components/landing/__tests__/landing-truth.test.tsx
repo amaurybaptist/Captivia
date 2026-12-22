@@ -18,6 +18,8 @@ jest.mock('@/i18n/navigation', () => ({
     </a>
   ),
 }));
+// Aperçus montés à l'approche de l'écran : rendus d'emblée ici.
+jest.mock('../DeferredMount', () => ({ DeferredMount: ({ children }: { children: React.ReactNode }) => children }));
 jest.mock('../SpeciesSearch', () => ({ SpeciesSearch: () => null }));
 
 let communityFlag = 'auto';
@@ -27,8 +29,11 @@ jest.mock('@/lib/community-flag', () => ({
   },
 }));
 
-import { Faq, Offer, TourMore } from '../LandingSections';
-import { SpeciesPreview } from '../AppPreviews';
+import { Faq, Offer, Paper, Profiles, TourMore } from '../LandingSections';
+import { RemindersPreview, SpeciesPreview } from '../AppPreviews';
+import { NextIntlClientProvider } from 'next-intl';
+import { WEIGHING_OLD_DAYS } from '@/lib/today';
+import { GECKO_LAST_WEIGHING_MONTHS } from '../sample';
 import { HabitatShowcase } from '../HabitatShowcase';
 
 const STORE_WORDS = /android|\bios\b|app store|google play/i;
@@ -87,7 +92,6 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
     await show(TourMore({ locale: 'fr' }));
     expect(screen.getByText('Bientôt')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /communauté/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /dangereux/ })).toHaveAttribute('href', '/dangers');
   });
 
   it('communauté ouverte : un lien, plus de « Bientôt »', async () => {
@@ -111,5 +115,36 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
   it('fiche d’exemple : nom et espèce viennent des données de l’atelier', async () => {
     await show(SpeciesPreview({ locale: 'en' }));
     expect(screen.getByText(/Leopard gecko, Eublepharis macularius/)).toBeInTheDocument();
+  });
+
+  it('trois foyers : chaque chiffre vient des données de l’atelier, chaque lien ouvre la bonne espèce', async () => {
+    await show(Profiles({ locale: 'fr' }));
+    expect(screen.getByText(/32–36 °C sous la lampe, 24–26 °C côté frais/)).toBeInTheDocument();
+    expect(screen.getByText(/pour 8 néons, comptez au moins 54 L/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /terrarium en 3D/ })).toHaveAttribute('href', '/habitat?espece=leopard');
+    expect(screen.getByRole('link', { name: /aquarium en 3D/ })).toHaveAttribute('href', '/habitat?espece=neon');
+    expect(screen.getByRole('link', { name: /Ouvrir son carnet/ })).toHaveAttribute('href', '/mes-animaux');
+  });
+
+  it.each(['fr', 'en', 'es', 'de', 'it', 'pt'])('%s : aucune valeur manquante dans les foyers et le papier', async (locale) => {
+    render(
+      <>
+        {await Profiles({ locale })}
+        {await Paper({ locale })}
+      </>,
+    );
+    expect(document.body).not.toHaveTextContent(/[{}]|undefined|landing\.|\b0 L\b/);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2);
+  });
+
+  it('l’alerte de l’aperçu est une alerte que l’app affiche vraiment', async () => {
+    expect(Math.abs(GECKO_LAST_WEIGHING_MONTHS) * 30).toBeGreaterThan(WEIGHING_OLD_DAYS);
+    const messages = JSON.parse(readFileSync(path.join(process.cwd(), 'messages', 'fr.json'), 'utf8'));
+    render(
+      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+        {await RemindersPreview({ locale: 'fr' })}
+      </NextIntlClientProvider>,
+    );
+    expect(document.body).toHaveTextContent('Dernière pesée de Pixel il y a 4 mois');
   });
 });

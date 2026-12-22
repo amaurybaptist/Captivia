@@ -520,7 +520,7 @@
     "navLabel": "Información legal",
     "sources": "Fuentes y licencias",
     "tagline": "Tú los quieres, nosotros recordamos lo demás.",
-    "description": "La cartilla sanitaria, los recordatorios de cuidados y las fichas de especies con fuentes de tus animales, en un solo lugar.",
+    "description": "La cartilla de salud, los avisos de cuidados y las fichas de especies con fuentes de tus animales, en un solo lugar.",
     "exploreLabel": "De consulta libre",
     "species": "Fichas de especies",
     "habitat": "Taller de hábitat",
@@ -613,7 +613,7 @@
     "hero": {
       "titleLead": "Tú los quieres.",
       "titleRest": "Captivia recuerda lo demás.",
-      "lead": "Vacunas, desparasitaciones, pesajes, cambios de agua: anótalos una vez y Captivia te avisa cuando toca. Para un perro, un gato, un acuario… o un gecko leopardo.",
+      "lead": "La cartilla de salud y los avisos de tus animales. Anotas una vez la vacuna, el tratamiento o el cambio de agua; Captivia te avisa cuando vuelve a tocar.",
       "ctaPrimary": "Empezar gratis",
       "ctaSecondary": "Ya tengo una cuenta",
       "reassurance": "Sin cuenta y sin tarjeta. Gratis para un animal.",
@@ -621,11 +621,54 @@
       "photoAlt": "Perro de pelo leonado en el agua hasta el cuello, mirando a la cámara con la luz del atardecer",
       "previewCaption": "La pantalla «Hoy» de Captivia, con animales de ejemplo."
     },
+    "profiles": {
+      "title": "Un gecko, un acuario, un perro mayor: ¿quién vive contigo?",
+      "gecko": {
+        "title": "Un gecko leopardo",
+        "settings": "{basking} bajo la lámpara, {cool} en la zona fresca: los ajustes de su terrario, con sus fuentes.",
+        "reminders": "Un aviso para sus comidas y para la limpieza.",
+        "weight": "Su peso en una curva, pesaje a pesaje.",
+        "cta": "Ver su terrario en 3D"
+      },
+      "aquarium": {
+        "title": "Un acuario",
+        "size": "El acuario adecuado antes de comprarlo: para {count} neones, calcula al menos {litres} L.",
+        "water": "Un aviso el día del cambio de agua.",
+        "settings": "Agua a {temperature}, arena, plantas: la lista de lo que necesita la especie.",
+        "cta": "Ver el acuario en 3D"
+      },
+      "dog": {
+        "title": "Un perro mayor",
+        "treatment": "Un aviso para cada toma de su tratamiento.",
+        "vaccines": "La fecha de la próxima vacuna, avisada antes de que se pase.",
+        "print": "Vacunas, dosis y pesajes en una hoja para imprimir antes de la consulta.",
+        "cta": "Abrir su cartilla"
+      }
+    },
+    "paper": {
+      "title": "¿Y por qué no una libreta de papel?",
+      "silent": {
+        "title": "No avisa",
+        "body": "Captivia te envía una notificación cuando llega el día."
+      },
+      "drawer": {
+        "title": "Se queda en un cajón",
+        "body": "Captivia se abre en tu móvil, en el veterinario o de vacaciones."
+      },
+      "answers": {
+        "title": "No responde",
+        "body": "Aquí cada especie tiene su ficha: temperatura, alimentación, salud, con las fuentes citadas."
+      },
+      "lost": {
+        "title": "Se pierde",
+        "body": "Con una cuenta gratuita, todo queda guardado y te sigue a otro dispositivo."
+      },
+      "note": "Y si te gusta el papel, la cartilla se imprime."
+    },
     "sample": {
       "today": "Hoy",
       "dueToday": "{count, plural, one {cuidado hoy} other {cuidados hoy}}",
       "overdue": "{count, plural, one {atrasado} other {atrasados}}",
-      "alertAction": "Pedir cita",
       "markDone": "Marcar como hecho",
       "timelineLabel": "Cuidados del día",
       "weekLabel": "Próximos cuidados",
@@ -668,8 +711,6 @@
       "vaccineUpToDate": "Al día",
       "weightTitle": "Peso",
       "weightChart": "Curva de peso de Moka: de {from} a {to} en un año",
-      "appointmentTitle": "Toca la revisión anual de Pixel",
-      "appointmentBody": "Última visita hace 11 meses.",
       "geckoStatus": "Estado UICN",
       "geckoLc": "Preocupación menor",
       "geckoTipLabel": "Conviene saber",
@@ -679,18 +720,18 @@
     },
     "tour": {
       "title": "Su hábitat, su cartilla, sus avisos.",
-      "intro": "Moka el perro, Pixel el gecko leopardo y el banco de neones son ejemplos. Sus pantallas, en cambio, son las de la app.",
+      "intro": "Pantallas de la app con animales de ejemplo: Moka el perro, Pixel el gecko leopardo y un banco de neones.",
       "previewNote": "Vista de la app, datos de ejemplo",
       "soon": "Muy pronto",
       "record": {
         "label": "Cartilla de salud",
         "title": "Todo lo que te preguntará el veterinario, ya anotado.",
-        "body": "Vacunas, tratamientos, pesajes e informes de visita, fechados y ordenados. La curva de peso se dibuja con cada pesaje, y la cartilla se imprime antes de la consulta."
+        "body": "Vacunas, tratamientos, pesajes y visitas, con fecha y en orden. La curva de peso se dibuja con cada pesaje, y la cartilla se imprime antes de la consulta."
       },
       "reminders": {
         "label": "Avisos y agenda",
         "title": "El aviso justo, en el momento justo.",
-        "body": "Desparasitación cada tres meses, comida cada dos días, cambio de agua cada semana: Captivia lleva el calendario y te avisa con una notificación. Con una cuenta gratuita, también por correo y en la agenda del móvil."
+        "body": "Un comprimido cada día, una comida cada dos días, un cambio de agua cada semana: Captivia lleva el calendario y te avisa con una notificación. Con una cuenta gratuita, también por correo y en la agenda del móvil."
       },
       "species": {
         "label": "Fichas de especies",
@@ -721,11 +762,31 @@
         },
         "quiz": {
           "title": "¿Conoces sus necesidades?",
-          "body": "Preguntas y un reto fotográfico, con una explicación después de cada respuesta."
+          "body": "Preguntas y fotos, con una explicación después de cada respuesta."
         },
         "community": {
           "title": "La comunidad",
           "body": "Fotos, preguntas y respuestas entre apasionados. La cartilla de salud sigue siendo privada."
+        },
+        "readings": {
+          "title": "¿Está bien el agua?",
+          "body": "Anota la temperatura, el pH o la humedad y compáralos con lo que necesita tu animal."
+        },
+        "expenses": {
+          "title": "¿Y el presupuesto?",
+          "body": "Pienso, arena, veterinario: el total del mes y del año."
+        },
+        "habitatGame": {
+          "title": "¿Qué falla aquí?",
+          "body": "Un hábitat en 3D contiene errores habituales. Encuéntralos y mira por qué lo son."
+        },
+        "dangerSort": {
+          "title": "¿Peligroso o no?",
+          "body": "Un alimento, una planta, un animal: tú clasificas y la respuesta llega con su fuente."
+        },
+        "whoAmI": {
+          "title": "¿Quién soy?",
+          "body": "Un animal por adivinar, pista a pista."
         }
       }
     },
@@ -755,22 +816,6 @@
       "neonTetra": "Tetra neón",
       "horse": "Caballo",
       "hen": "Gallina"
-    },
-    "steps": {
-      "title": "Tres pasos y listo.",
-      "one": {
-        "title": "Preséntanos a tu animal",
-        "body": "Su especie, su nombre, su fecha de nacimiento. Una foto si quieres."
-      },
-      "two": {
-        "title": "Anota lo que importa",
-        "body": "La última vacuna, el tratamiento en curso, el peso de hoy. Lo demás llegará con las semanas."
-      },
-      "three": {
-        "title": "Deja que te avisemos",
-        "body": "Una notificación o un correo antes de cada fecha, y las citas en tu agenda."
-      },
-      "cta": "Añadir mi primer animal"
     },
     "offer": {
       "title": "Gratis para un animal. Premium cuando la familia crece.",
@@ -832,17 +877,13 @@
       "title": "Lo que más nos preguntan",
       "free": {
         "q": "¿De verdad es gratis?",
-        "a": "Sí, para un animal: cartilla de salud, avisos, gastos, mediciones, fichas y taller de hábitat incluidos. Premium resulta útil cuando cuidas de varios animales.",
+        "a": "Sí, para un animal: cartilla de salud, avisos, fichas y taller de hábitat incluidos. Premium resulta útil cuando cuidas de varios animales.",
         "premium": "Se contrata en la app móvil, donde el precio se indica antes de cualquier compra.",
         "premiumLater": "Llegará con la app móvil, que todavía no está publicada."
       },
       "account": {
         "q": "¿Hace falta crear una cuenta?",
         "a": "No. Empiezas al momento, sin cuenta. Una cuenta gratuita sirve para guardar tus datos y recuperarlos en otro dispositivo."
-      },
-      "upgrade": {
-        "q": "Si creo una cuenta más adelante, ¿pierdo lo que he anotado?",
-        "a": "No. Tu animal y su cartilla se vinculan a tu nueva cuenta, sin tener que volver a escribir nada."
       },
       "animals": {
         "q": "¿Qué animales puedo seguir?",
@@ -1720,7 +1761,7 @@
     "freePriceNote": "Sin límite de tiempo, sin tarjeta bancaria.",
     "freePoint1": "La cartilla de salud completa de tu animal",
     "freePoint2": "Los recordatorios, la agenda de cuidados y la suscripción de calendario",
-    "freePoint3": "El taller de hábitat, las mediciones, los gastos y el aviso de animal perdido",
+    "freePoint3": "El taller de hábitat en 3D y las fichas de especies, con sus fuentes",
     "premiumTag": "Varios animales",
     "premiumAudience": "Para todos tus animales",
     "premiumPrice": "Suscripción mensual o anual",
@@ -1735,15 +1776,18 @@
       "record": "Cartilla de salud: vacunas, tratamientos, pesajes, visitas",
       "reminders": "Avisos y agenda de cuidados",
       "print": "Cartilla imprimible para el veterinario",
-      "species": "Fichas de especies y peligros, con sus fuentes",
+      "species": "Fichas de especies, con sus fuentes",
       "export": "Exportación de todos tus datos",
       "publicPage": "Página pública y código QR del animal",
       "breeding": "Seguimiento de la reproducción",
-      "tracking": "Gastos y parámetros del hábitat",
       "habitat": "Taller de hábitat en 3D",
       "sync": "Copia de seguridad, varios dispositivos, agenda del móvil",
-      "safety": "Enlace para quien lo cuida y aviso de animal perdido",
-      "habitatProjects": "Taller: mover la decoración y guardar proyectos"
+      "habitatProjects": "Taller: mover la decoración y guardar proyectos",
+      "dangers": "Peligros: alimentos, plantas y productos",
+      "readings": "Mediciones del acuario o del terrario",
+      "expenses": "Control de gastos",
+      "sitter": "Enlace para quien cuida de tu animal",
+      "lost": "Aviso de animal perdido"
     },
     "included": "Incluido",
     "notIncluded": "No incluido",

@@ -1,42 +1,71 @@
 import type { ReactNode } from 'react';
-import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { LEGAL_ROUTES } from '@/lib/legal';
-import { COMMUNITY_BUILD_FLAG } from '@/lib/community-flag';
-import { OFFER_FEATURES, type OfferCell } from '@/lib/offer';
-import { publishedStoreLinks } from '@/lib/store-links';
-import type { SilhouetteKind } from '@/components/ui/AnimalSilhouette';
+import { IntentLink } from '@/components/IntentLink';
+import type { OfferCell } from '@/lib/offer';
 import Badge from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
 import { cx } from '@/components/ui/cx';
 import Figure from '@/components/ui/Figure';
 import { PremiumBadge } from '@/components/ui/Pills';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { photoSources, type PhotoKey } from '@/content/photos';
+import { photoSources } from '@/content/photos';
 import { HealthRecordPreview, RemindersPreview, SpeciesPreview, TodayPreview } from './AppPreviews';
+import {
+  faqContent,
+  finalContent,
+  galleryContent,
+  heroContent,
+  moreContent,
+  offerContent,
+  paperContent,
+  profilesContent,
+  searchContent,
+  tourContent,
+  trustContent,
+  type Action,
+  type TrustKey,
+} from './content';
 import { HabitatShowcase } from './HabitatShowcase';
 import { SpeciesSearch } from './SpeciesSearch';
 
 /*
- * Sections de la landing, dans l'ordre de lecture : accroche et aperçu réel → atelier d'habitat,
- * carnet, rappels, fiches, puis le reste en une ligne chacun → espèces → mise en route → offre →
- * confiance → recherche → questions → dernier appel. Textes : namespace `landing`
- * (docs/MESSAGING.md).
+ * Mise en forme de l'accueil, section par section ; ce qui est dit vient de `content.ts`. Ordre de
+ * lecture : accroche et aperçu réel → « et chez moi ? » (gecko, aquarium, vieux chien) → pourquoi pas
+ * du papier → atelier d'habitat, carnet, rappels, fiches, puis le reste en une ligne chacun →
+ * espèces → offre → confiance → recherche → questions → dernier appel.
  *
  * Composants importés fichier par fichier, ici et dans les aperçus : un import du barillet
  * `@/components/ui` depuis un composant serveur envoie au navigateur tous ses composants client.
  */
 
-/** Entrée de l'app : elle propose l'essai sans compte (mode invité). */
-export const APP_ENTRY = '/mes-animaux';
-/** Jamais préchargée : on vient ici pour commencer, pas pour se connecter. */
-const LOGIN = '/login';
+type Props = { locale: string };
 
 /** Bouton-lien de la landing : le libellé peut passer à la ligne sur 320 px (de, pt). */
 const cta = (variant: 'primary' | 'secondary' = 'primary') =>
   buttonClasses({ variant, size: 'lg', className: 'text-center whitespace-normal!' });
 
-type Props = { locale: string };
+/** Entrée de l'app (préchargée quand on s'en approche) et connexion (jamais). */
+function Actions({ primary, secondary }: { primary: Action; secondary: Action }) {
+  return (
+    <div className="mt-8 flex flex-wrap gap-3">
+      <IntentLink href={primary.href} className={cta()}>
+        {primary.label}
+      </IntentLink>
+      <Link href={secondary.href} prefetch={false} className={cta('secondary')}>
+        {secondary.label}
+      </Link>
+    </div>
+  );
+}
+
+function ArrowLink({ href, label, className }: Action & { className?: string }) {
+  return (
+    <Link href={href} prefetch={false} className={cx('inline-flex min-h-11 items-center gap-2 text-accent-text no-underline hover:text-ink', className)}>
+      <span className="underline decoration-1 underline-offset-4">{label}</span>
+      <span aria-hidden="true">→</span>
+    </Link>
+  );
+}
 
 function Section({
   id,
@@ -70,34 +99,26 @@ function Section({
 /* -------------------------------------------------------------------------------------------- */
 
 export async function Hero({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const dog = photoSources('dogRiver');
+  const hero = await heroContent(locale);
 
   return (
     <section aria-labelledby="landing-title" className="overflow-hidden">
       <div className="cv-container grid gap-x-12 gap-y-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-12 lg:items-center lg:pt-16 lg:pb-28">
         <div className="lg:col-span-5">
           <h1 id="landing-title" className="m-0 text-display text-ink">
-            <span className="block">{t('hero.titleLead')}</span>
-            <span className="block italic text-accent-text">{t('hero.titleRest')}</span>
+            <span className="block">{hero.titleLead}</span>
+            <span className="block italic text-accent-text">{hero.titleRest}</span>
           </h1>
-          <p className="mt-6 mb-0 max-w-[34rem] text-body text-ink-2 sm:text-[1.125rem] sm:leading-relaxed">{t('hero.lead')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={APP_ENTRY} className={cta()}>
-              {t('hero.ctaPrimary')}
-            </Link>
-            <Link href={LOGIN} prefetch={false} className={cta('secondary')}>
-              {t('hero.ctaSecondary')}
-            </Link>
-          </div>
-          <p className="mt-3 mb-0 text-ui text-ink-2">{t('hero.reassurance')}</p>
-          <p className="mt-8 mb-0 border-t border-line pt-3 font-mono text-meta text-ink-2">{t('hero.species')}</p>
+          <p className="mt-6 mb-0 max-w-[34rem] text-body text-ink-2 sm:text-[1.125rem] sm:leading-relaxed">{hero.lead}</p>
+          <Actions primary={hero.primary} secondary={hero.secondary} />
+          <p className="mt-3 mb-0 text-ui text-ink-2">{hero.reassurance}</p>
+          <p className="mt-8 mb-0 border-t border-line pt-3 font-mono text-meta text-ink-2">{hero.species}</p>
         </div>
 
         <div className="relative lg:col-span-7">
           <Figure
-            {...dog}
-            alt={t('hero.photoAlt')}
+            {...photoSources(hero.photo.key)}
+            alt={hero.photo.alt}
             ratio="4/3"
             treatment="grain"
             priority
@@ -114,6 +135,52 @@ export async function Hero({ locale }: Props) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* -------------------------------------------------------------------------------------------- */
+
+export async function Profiles({ locale }: Props) {
+  const { title, items } = await profilesContent(locale);
+  return (
+    <Section labelledBy="landing-profiles" tone="surface">
+      <SectionHeader level={2} id="landing-profiles" title={title} />
+      <ul className="m-0 mt-8 grid list-none gap-10 p-0 md:grid-cols-3 md:gap-8">
+        {items.map((item) => (
+          <li key={item.key} className="grid content-start gap-3">
+            <h3 className="m-0 text-h3 text-ink">{item.title}</h3>
+            <ul className="m-0 grid list-none gap-0 p-0">
+              {item.points.map((point) => (
+                <li key={point} className="border-t border-line py-3 text-body text-ink-2">
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <ArrowLink {...item.action} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/* -------------------------------------------------------------------------------------------- */
+
+export async function Paper({ locale }: Props) {
+  const { title, items, note } = await paperContent(locale);
+  return (
+    <Section labelledBy="landing-paper">
+      <SectionHeader level={2} id="landing-paper" title={title} />
+      <ul className="m-0 mt-8 grid list-none gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item) => (
+          <li key={item.key} className="grid content-start gap-2">
+            <h3 className="m-0 text-h4 text-ink">{item.title}</h3>
+            <p className="m-0 text-body text-ink-2">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 mb-0 text-body text-ink">{note}</p>
+    </Section>
   );
 }
 
@@ -149,68 +216,48 @@ function TourRow({
   );
 }
 
-/** Ce que l'app fait aussi, en une ligne ; `account` : ce qu'il faut pour s'en servir. */
-const MORE: { key: 'dangers' | 'sitter' | 'lost' | 'quiz' | 'community'; href?: string; access: 'free' | 'account' }[] = [
-  { key: 'dangers', href: '/dangers', access: 'free' },
-  { key: 'sitter', access: 'account' },
-  { key: 'lost', access: 'account' },
-  { key: 'quiz', href: '/jeu', access: 'free' },
-  { key: 'community', href: '/communaute', access: 'account' },
-];
-
 export async function TourMore({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing.tour' });
+  const { title, items } = await moreContent(locale);
   return (
     <div className="mt-12 sm:mt-18">
       <h3 id="landing-more" className="m-0 border-t-2 border-ink pt-4 text-h3 text-ink">
-        {t('more.title')}
+        {title}
       </h3>
       <ul aria-labelledby="landing-more" className="m-0 mt-2 grid list-none gap-x-12 p-0 lg:grid-cols-2">
-        {MORE.map(({ key, href, access }) => {
-          // La communauté n'est ouverte, donc reliée, qu'avec NEXT_PUBLIC_COMMUNITY_ENABLED=true.
-          const soon = key === 'community' && COMMUNITY_BUILD_FLAG !== 'on';
-          return (
-            <li key={key} className="grid content-start gap-1 border-b border-line py-4 lg:last:odd:col-span-2">
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                <h4 className="m-0 font-display text-h4 font-semibold text-ink">
-                  {href && !soon ? (
-                    <Link href={href} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-accent-text no-underline hover:text-ink">
-                      <span className="underline decoration-1 underline-offset-4">{t(`more.${key}.title`)}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : (
-                    <span className="inline-flex min-h-11 items-center">{t(`more.${key}.title`)}</span>
-                  )}
-                </h4>
-                {soon ? (
-                  <Badge tone="accent" dot>
-                    {t('soon')}
-                  </Badge>
-                ) : (
-                  <span className="font-mono text-meta text-ink-2">{t(`more.${access}`)}</span>
-                )}
-              </div>
-              <p className="m-0 text-body text-ink-2">{t(`more.${key}.body`)}</p>
-            </li>
-          );
-        })}
+        {items.map((item) => (
+          <li key={item.key} className="grid content-start gap-1 border-b border-line py-4 lg:last:odd:col-span-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <h4 className="m-0 font-display text-h4 font-semibold text-ink">
+                {item.href ? <ArrowLink href={item.href} label={item.title} /> : <span className="inline-flex min-h-11 items-center">{item.title}</span>}
+              </h4>
+              {item.soon ? (
+                <Badge tone="accent" dot>
+                  {item.soon}
+                </Badge>
+              ) : (
+                <span className="font-mono text-meta text-ink-2">{item.access}</span>
+              )}
+            </div>
+            <p className="m-0 text-body text-ink-2">{item.body}</p>
+          </li>
+        ))}
       </ul>
     </div>
   );
 }
 
 export async function Tour({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
+  const tour = await tourContent(locale);
   return (
     <Section labelledBy="landing-tour" tone="surface">
-      <SectionHeader level={2} id="landing-tour" title={t('tour.title')} description={t('tour.intro')} />
+      <SectionHeader level={2} id="landing-tour" title={tour.title} description={tour.intro} />
       <ol className="m-0 mt-12 grid list-none gap-12 p-0 sm:gap-18">
         <li>
           <HabitatShowcase locale={locale} />
         </li>
-        <TourRow index={2} label={t('tour.record.label')} title={t('tour.record.title')} body={t('tour.record.body')} preview={<HealthRecordPreview locale={locale} />} />
-        <TourRow index={3} reverse label={t('tour.reminders.label')} title={t('tour.reminders.title')} body={t('tour.reminders.body')} preview={<RemindersPreview locale={locale} />} />
-        <TourRow index={4} label={t('tour.species.label')} title={t('tour.species.title')} body={t('tour.species.body')} preview={<SpeciesPreview locale={locale} />} />
+        <TourRow index={2} {...tour.record} preview={<HealthRecordPreview locale={locale} />} />
+        <TourRow index={3} reverse {...tour.reminders} preview={<RemindersPreview locale={locale} />} />
+        <TourRow index={4} {...tour.species} preview={<SpeciesPreview locale={locale} />} />
       </ol>
       <TourMore locale={locale} />
     </Section>
@@ -219,29 +266,18 @@ export async function Tour({ locale }: Props) {
 
 /* -------------------------------------------------------------------------------------------- */
 
-const GALLERY: { key: PhotoKey; kind: SilhouetteKind; position?: string }[] = [
-  { key: 'dogGoldenRetriever', kind: 'mammal', position: '40% 50%' },
-  { key: 'catTabby', kind: 'mammal', position: '50% 30%' },
-  { key: 'rabbitStraw', kind: 'mammal' },
-  { key: 'budgerigars', kind: 'bird' },
-  { key: 'beardedDragon', kind: 'reptile' },
-  { key: 'neonTetra', kind: 'fish' },
-  { key: 'horse', kind: 'mammal', position: '60% 50%' },
-  { key: 'hen', kind: 'bird', position: '45% 50%' },
-];
-
 export async function Gallery({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
+  const { title, body, items } = await galleryContent(locale);
   return (
     <Section labelledBy="landing-gallery">
-      <SectionHeader level={2} id="landing-gallery" title={t('gallery.title')} description={t('gallery.body')} />
+      <SectionHeader level={2} id="landing-gallery" title={title} description={body} />
       <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 md:grid-cols-4">
-        {GALLERY.map(({ key, kind, position }) => (
+        {items.map(({ key, kind, position, name, alt }) => (
           <li key={key}>
             <Figure
               {...photoSources(key)}
-              alt={t(`photos.${key}`)}
-              caption={t(`galleryNames.${key}`)}
+              alt={alt}
+              caption={name}
               ratio="4/3"
               fallbackKind={kind}
               objectPosition={position}
@@ -250,38 +286,6 @@ export async function Gallery({ locale }: Props) {
           </li>
         ))}
       </ul>
-    </Section>
-  );
-}
-
-/* -------------------------------------------------------------------------------------------- */
-
-export async function HowItWorks({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const steps = (['one', 'two', 'three'] as const).map((key) => ({ title: t(`steps.${key}.title`), body: t(`steps.${key}.body`) }));
-  const grass = photoSources('grassDroplets');
-  return (
-    <Section labelledBy="landing-steps" tone="surface" className="relative">
-      <SectionHeader level={2} id="landing-steps" title={t('steps.title')} />
-      <ol className="m-0 mt-8 grid list-none gap-8 p-0 md:grid-cols-3 md:gap-6">
-        {steps.map((step, i) => (
-          <li key={step.title} className="grid content-start gap-2 border-t-2 border-ink pt-4">
-            <span aria-hidden="true" className="font-display text-h1 leading-none text-accent-text">
-              {i + 1}
-            </span>
-            <h3 className="m-0 text-h4 text-ink">{step.title}</h3>
-            <p className="m-0 text-body text-ink-2">{step.body}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link href={APP_ENTRY} className={cta()}>
-          {t('steps.cta')}
-        </Link>
-      </div>
-      <div className="mt-12 h-36 sm:h-44">
-        <Figure {...grass} alt="" ratio="fill" treatment="grain" creditPlacement="overlay" sizes="(min-width: 1200px) 1200px, 100vw" className="h-full" />
-      </div>
     </Section>
   );
 }
@@ -301,56 +305,32 @@ function Mark({ included, label }: { included: boolean; label: string }) {
 }
 
 export async function Offer({ locale }: Props) {
-  const [t, tp] = await Promise.all([getTranslations({ locale, namespace: 'landing' }), getTranslations({ locale, namespace: 'plans' })]);
-  // Premium s'achète dans l'application mobile : sans app publiée, on le dit, sans date ni prix.
-  const onSale = publishedStoreLinks().length > 0;
+  const offer = await offerContent(locale);
+  const { labels } = offer;
   const cell = (value: OfferCell): ReactNode => {
     if (value === 'one') return <span className="font-mono">1</span>;
-    if (value === 'unlimited') return tp('unlimited');
-    return <Mark included={value} label={t(value ? 'offer.included' : 'offer.notIncluded')} />;
+    if (value === 'unlimited') return labels.unlimited;
+    return <Mark included={value} label={value ? labels.included : labels.notIncluded} />;
   };
-  const rows = OFFER_FEATURES.filter((feature) => !feature.detail).map((feature) => ({
-    key: feature.key,
-    label: tp(`features.${feature.key}`),
-    cells: [cell(feature.guest), cell(feature.free), cell(feature.premium)],
-  }));
-  const premiumHint = t(onSale ? 'offer.premiumHint' : 'offer.premiumHintLater');
-  const plans = [
-    { name: t('offer.guest'), price: t('offer.guestPrice'), hint: t('offer.guestHint') },
-    { name: t('offer.free'), price: t('offer.freePrice'), hint: t('offer.freeHint') },
-    {
-      name: (
-        <>
-          <span className="sm:hidden">{t('offer.premium')}</span>
-          <span className="hidden sm:inline">
-            <PremiumBadge label={t('offer.premium')} />
-          </span>
-        </>
-      ),
-      price: t(onSale ? 'offer.premiumPrice' : 'offer.premiumPriceLater'),
-      hint: premiumHint,
-    },
-  ];
-
   return (
     <Section labelledBy="landing-offer" tone="sunken">
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="landing-offer" className="m-0 text-h2 text-ink">
-            {t('offer.title')}
+            {offer.title}
           </h2>
           <p className="mt-4 mb-0 text-body text-ink-2">
-            {t('offer.intro')} {t(onSale ? 'offer.introPremium' : 'offer.introPremiumLater')}
+            {offer.intro}
           </p>
-          <p className="mt-4 mb-0 border-l border-line-strong pl-4 text-ui text-ink">{t('offer.keepData')}</p>
-          <Link href={APP_ENTRY} className={cx(cta(), 'mt-8')}>
-            {t('offer.cta')}
-          </Link>
+          <p className="mt-4 mb-0 border-l border-line-strong pl-4 text-ui text-ink">{offer.keepData}</p>
+          <IntentLink href={offer.action.href} className={cx(cta(), 'mt-8')}>
+            {offer.action.label}
+          </IntentLink>
         </div>
         <div className="min-w-0 lg:col-span-8">
           <div className="rounded-card border border-line bg-surface">
-            <table className="w-full table-fixed border-collapse text-ui">
-              <caption className="sr-only">{t('offer.caption')}</caption>
+            <table className="w-full table-fixed border-collapse text-ui wrap-break-word hyphens-auto">
+              <caption className="sr-only">{offer.caption}</caption>
               <colgroup>
                 <col className="w-[34%] sm:w-[40%]" />
                 <col />
@@ -360,11 +340,22 @@ export async function Offer({ locale }: Props) {
               <thead>
                 <tr className="border-b border-line-strong align-top">
                   <th scope="col" className="p-3 text-left font-normal sm:p-4">
-                    <span className="sr-only">{t('offer.feature')}</span>
+                    <span className="sr-only">{offer.featureColumn}</span>
                   </th>
-                  {plans.map((plan, i) => (
-                    <th key={i} scope="col" className="px-1 py-3 text-center font-normal last:pr-2 sm:p-4 sm:last:pr-4">
-                      <span className="block font-display text-ui font-semibold text-ink sm:text-h4">{plan.name}</span>
+                  {offer.plans.map((plan) => (
+                    <th key={plan.key} scope="col" className="px-1 py-3 text-center font-normal last:pr-2 sm:p-4 sm:last:pr-4">
+                      <span className="block font-display text-ui font-semibold text-ink sm:text-h4">
+                        {plan.key === 'premium' ? (
+                          <>
+                            <span className="sm:hidden">{plan.name}</span>
+                            <span className="hidden sm:inline">
+                              <PremiumBadge label={plan.name} />
+                            </span>
+                          </>
+                        ) : (
+                          plan.name
+                        )}
+                      </span>
                       <span className="mt-1 block text-meta font-medium text-ink">{plan.price}</span>
                       <span className="mt-0.5 hidden text-meta text-ink-2 sm:block">{plan.hint}</span>
                     </th>
@@ -372,14 +363,14 @@ export async function Offer({ locale }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
+                {offer.rows.map((row) => (
                   <tr key={row.key} className="border-b border-line last:border-0">
                     <th scope="row" className="py-3 pr-2 pl-3 text-left text-meta font-normal text-ink sm:p-4 sm:text-ui">
                       {row.label}
                     </th>
-                    {row.cells.map((cell, i) => (
+                    {row.cells.map((value, i) => (
                       <td key={i} className="px-1 py-2 text-center text-meta text-ink sm:p-4 sm:text-ui">
-                        {cell}
+                        {cell(value)}
                       </td>
                     ))}
                   </tr>
@@ -388,7 +379,7 @@ export async function Offer({ locale }: Props) {
             </table>
           </div>
           {/* L'en-tête n'a pas la place de ce détail sur téléphone ; sans app publiée, l'introduction le dit déjà. */}
-          {onSale ? <p className="mt-3 mb-0 text-meta text-ink-2 sm:hidden">{premiumHint}</p> : null}
+          {offer.onSale ? <p className="mt-3 mb-0 text-meta text-ink-2 sm:hidden">{offer.plans[2].hint}</p> : null}
         </div>
       </div>
     </Section>
@@ -397,7 +388,7 @@ export async function Offer({ locale }: Props) {
 
 /* -------------------------------------------------------------------------------------------- */
 
-const TRUST_ICONS: Record<'private' | 'europe' | 'sources' | 'noAds', ReactNode> = {
+const TRUST_ICONS: Record<TrustKey, ReactNode> = {
   private: (
     <>
       <rect x="5" y="10.5" width="14" height="10" rx="1.5" />
@@ -425,15 +416,10 @@ const TRUST_ICONS: Record<'private' | 'europe' | 'sources' | 'noAds', ReactNode>
 };
 
 export async function Trust({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const items = (['private', 'europe', 'sources', 'noAds'] as const).map((key) => ({
-    key,
-    title: t(`trust.${key}.title`),
-    body: t(`trust.${key}.body`),
-  }));
+  const { title, items, action } = await trustContent(locale);
   return (
     <Section labelledBy="landing-trust">
-      <SectionHeader level={2} id="landing-trust" title={t('trust.title')} />
+      <SectionHeader level={2} id="landing-trust" title={title} />
       <ul className="m-0 mt-8 grid list-none gap-x-8 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <li key={item.key} className="grid content-start gap-2">
@@ -446,8 +432,8 @@ export async function Trust({ locale }: Props) {
         ))}
       </ul>
       <p className="mt-8 mb-0 text-ui">
-        <Link href={LEGAL_ROUTES.privacy} className="text-accent-text underline decoration-1 underline-offset-2">
-          {t('trust.privacyLink')}
+        <Link href={action.href} prefetch={false} className="text-accent-text underline decoration-1 underline-offset-2">
+          {action.label}
         </Link>
       </p>
     </Section>
@@ -457,55 +443,40 @@ export async function Trust({ locale }: Props) {
 /* -------------------------------------------------------------------------------------------- */
 
 export async function SearchSection({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const leaves = photoSources('lemonBalm');
+  const { title, body } = await searchContent(locale);
   return (
-    <section aria-labelledby="landing-search" className="cv-deferred relative isolate border-t border-line py-12 sm:py-18">
-      <div className="absolute inset-0 -z-10">
-        <Figure {...leaves} alt="" ratio="fill" treatment="duotone" creditPlacement="overlay" sizes="100vw" className="h-full [&_.cv-photo]:rounded-none" />
+    <Section labelledBy="landing-search" tone="surface">
+      <div className="max-w-3xl">
+        <h2 id="landing-search" className="m-0 text-h2 text-ink">
+          {title}
+        </h2>
+        <p className="mt-3 mb-6 text-body text-ink-2">{body}</p>
+        <SpeciesSearch />
       </div>
-      <div className="cv-container">
-        <div className="mx-auto max-w-3xl rounded-card border border-line-strong bg-paper p-4 sm:p-8">
-          <h2 id="landing-search" className="m-0 text-h2 text-ink">
-            {t('search.title')}
-          </h2>
-          <p className="mt-3 mb-6 text-body text-ink-2">{t('search.body')}</p>
-          <SpeciesSearch />
-        </div>
-      </div>
-    </section>
+    </Section>
   );
 }
 
 /* -------------------------------------------------------------------------------------------- */
 
-const FAQ_KEYS = ['free', 'account', 'upgrade', 'animals', 'vet', 'data', 'devices'] as const;
-
 export async function Faq({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const stores = publishedStoreLinks();
-  // Une app n'est nommée qu'une fois sa fiche en ligne (`src/lib/store-links.ts`).
-  const platforms = new Intl.ListFormat(locale, { type: 'conjunction' }).format(stores.map((store) => store.platform));
-  const complement: Partial<Record<(typeof FAQ_KEYS)[number], string>> = {
-    free: t(stores.length > 0 ? 'faq.free.premium' : 'faq.free.premiumLater'),
-    devices: stores.length > 0 ? t('faq.devices.apps', { platforms }) : undefined,
-  };
+  const { title, items } = await faqContent(locale);
   return (
     <Section labelledBy="landing-faq">
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
         <h2 id="landing-faq" className="m-0 text-h2 text-ink lg:col-span-4">
-          {t('faq.title')}
+          {title}
         </h2>
         <div className="border-t-2 border-ink lg:col-span-8">
-          {FAQ_KEYS.map((key) => (
+          {items.map(({ key, question, answer }) => (
             <details key={key} className="group border-b border-line">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-h4 text-ink [&::-webkit-details-marker]:hidden">
-                {t(`faq.${key}.q`)}
+                {question}
                 <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-ink-2 transition-transform group-open:rotate-45" aria-hidden="true">
                   <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </summary>
-              <p className="m-0 max-w-prose pb-5 text-body text-ink-2">{[t(`faq.${key}.a`), complement[key]].filter(Boolean).join(' ')}</p>
+              <p className="m-0 max-w-prose pb-5 text-body text-ink-2">{answer}</p>
             </details>
           ))}
         </div>
@@ -517,29 +488,16 @@ export async function Faq({ locale }: Props) {
 /* -------------------------------------------------------------------------------------------- */
 
 export async function FinalCta({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const moss = photoSources('mossForest');
+  const { title, body, primary, secondary } = await finalContent(locale);
   return (
-    <section aria-labelledby="landing-final" className="cv-deferred relative isolate border-t border-line py-18 sm:py-24">
-      <div className="absolute inset-0 -z-10">
-        <Figure {...moss} alt="" ratio="fill" treatment="duotone" creditPlacement="overlay" sizes="100vw" className="h-full [&_.cv-photo]:rounded-none" />
+    <Section labelledBy="landing-final" tone="sunken">
+      <div className="max-w-xl">
+        <h2 id="landing-final" className="m-0 text-h1 text-ink">
+          {title}
+        </h2>
+        <p className="mt-4 mb-0 text-body text-ink-2">{body}</p>
+        <Actions primary={primary} secondary={secondary} />
       </div>
-      <div className="cv-container">
-        <div className="max-w-xl rounded-card border border-line-strong bg-paper p-6 sm:p-8">
-          <h2 id="landing-final" className="m-0 text-h1 text-ink">
-            {t('final.title')}
-          </h2>
-          <p className="mt-4 mb-0 text-body text-ink-2">{t('final.body')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={APP_ENTRY} className={cta()}>
-              {t('final.cta')}
-            </Link>
-            <Link href={LOGIN} prefetch={false} className={cta('secondary')}>
-              {t('final.secondary')}
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
+    </Section>
   );
 }

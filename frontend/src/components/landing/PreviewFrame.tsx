@@ -29,7 +29,7 @@ export interface PreviewFrameProps {
  */
 export function PreviewFrame({ description, note, credits = [], children, deferred, className }: PreviewFrameProps) {
   return (
-    <figure className={cx('m-0 grid min-w-0 gap-2', className)}>
+    <figure className={cx('m-0 grid min-w-0 gap-2 wrap-break-word hyphens-auto', className)}>
       <div className="overflow-hidden rounded-card border border-line-strong bg-paper">
         <div aria-hidden="true" className="flex items-center gap-2 border-b border-line bg-surface px-4 py-2">
           <BrandMark size={16} className="text-accent-text" />

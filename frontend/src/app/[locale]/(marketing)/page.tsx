@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '../../../../i18n/routing';
 import { publishedStoreLinks } from '@/lib/store-links';
 import { buildPageMetadata, defaultShareImage, getSiteUrl, localizedPath, SITE_NAME } from '@/lib/seo';
-import { Faq, FinalCta, Gallery, Hero, HowItWorks, Offer, SearchSection, Tour, Trust } from '@/components/landing/LandingSections';
+import { Faq, FinalCta, Gallery, Hero, Offer, Paper, Profiles, SearchSection, Tour, Trust } from '@/components/landing/LandingSections';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -71,9 +71,10 @@ export default async function LandingPage({ params }: Props) {
     <>
       <StructuredData locale={locale} description={t('meta.description')} offer={t('hero.reassurance')} />
       <Hero locale={locale} />
+      <Profiles locale={locale} />
+      <Paper locale={locale} />
       <Tour locale={locale} />
       <Gallery locale={locale} />
-      <HowItWorks locale={locale} />
       <Offer locale={locale} />
       <Trust locale={locale} />
       <SearchSection locale={locale} />

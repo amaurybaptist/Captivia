@@ -1,6 +1,7 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import { SiteFooter } from '../SiteFooter';
+import { isShipped } from '@/lib/shipped-features';
 
 jest.mock('next-intl', () => ({
   useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}`,
@@ -58,7 +59,7 @@ describe('SiteFooter', () => {
   it('pages ouvertes à tous, dans une zone à part', () => {
     renderFooter();
     const nav = screen.getByRole('navigation', { name: 'footer.exploreLabel' });
-    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/especes', '/habitat', '/dangers', '/guides', '/jeu']);
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/especes', '/habitat', ...(isShipped('dangers') ? ['/dangers'] : []), '/guides', '/jeu']);
   });
 
   it('marque, description et copyright de l’année, sans mention d’affiliation (aucun lien affilié affiché)', () => {

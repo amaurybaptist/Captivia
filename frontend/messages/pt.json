@@ -613,7 +613,7 @@
     "hero": {
       "titleLead": "Gosta deles.",
       "titleRest": "A Captivia lembra-se do resto.",
-      "lead": "Vacinas, desparasitações, pesagens, mudanças de água: registe-as uma vez e a Captivia avisa-o quando chegar a hora. Para um cão, um gato, um aquário… ou uma osga-leopardo.",
+      "lead": "O boletim de saúde e os lembretes dos seus animais. Regista uma vez a vacina, o tratamento ou a mudança de água; a Captivia avisa-o quando voltar a ser altura.",
       "ctaPrimary": "Começar grátis",
       "ctaSecondary": "Já tenho conta",
       "reassurance": "Sem conta, sem cartão. Grátis para um animal.",
@@ -621,11 +621,54 @@
       "photoAlt": "Cão de pelo fulvo dentro de água até ao pescoço, a olhar para a câmara à luz do fim da tarde",
       "previewCaption": "O ecrã «Hoje» da Captivia, com animais de exemplo."
     },
+    "profiles": {
+      "title": "Uma osga, um aquário, um cão velhote: e em sua casa?",
+      "gecko": {
+        "title": "Uma osga-leopardo",
+        "settings": "{basking} debaixo da lâmpada, {cool} na zona fresca: os valores para o terrário, com as fontes.",
+        "reminders": "Um lembrete para as refeições e para a limpeza.",
+        "weight": "O peso numa curva, pesagem após pesagem.",
+        "cta": "Ver o terrário em 3D"
+      },
+      "aquarium": {
+        "title": "Um aquário",
+        "size": "O aquário certo antes de o comprar: para {count} néons, conte com pelo menos {litres} L.",
+        "water": "Um lembrete no dia da mudança de água.",
+        "settings": "Água a {temperature}, areia, plantas: a lista do que a espécie precisa.",
+        "cta": "Ver o aquário em 3D"
+      },
+      "dog": {
+        "title": "Um cão velhote",
+        "treatment": "Um lembrete para cada toma do tratamento.",
+        "vaccines": "A data da próxima vacina, avisada antes de passar.",
+        "print": "Vacinas, doses e pesagens numa folha para imprimir antes da consulta.",
+        "cta": "Abrir o boletim dele"
+      }
+    },
+    "paper": {
+      "title": "E porque não um caderno de papel?",
+      "silent": {
+        "title": "Não avisa",
+        "body": "A Captivia envia-lhe uma notificação quando chega o dia."
+      },
+      "drawer": {
+        "title": "Fica na gaveta",
+        "body": "A Captivia abre-se no telemóvel, no veterinário ou nas férias."
+      },
+      "answers": {
+        "title": "Não responde",
+        "body": "Aqui, cada espécie tem a sua ficha: temperatura, alimentação, saúde, fontes citadas."
+      },
+      "lost": {
+        "title": "Perde-se",
+        "body": "Com uma conta gratuita, fica tudo guardado e acompanha-o noutro dispositivo."
+      },
+      "note": "E se gosta de papel, o boletim imprime-se."
+    },
     "sample": {
       "today": "Hoje",
       "dueToday": "{count, plural, one {cuidado hoje} other {cuidados hoje}}",
       "overdue": "{count, plural, one {em atraso} other {em atraso}}",
-      "alertAction": "Marcar consulta",
       "markDone": "Marcar como feito",
       "timelineLabel": "Cuidados do dia",
       "weekLabel": "Próximos cuidados",
@@ -668,8 +711,6 @@
       "vaccineUpToDate": "Em dia",
       "weightTitle": "Peso",
       "weightChart": "Curva de peso do Moka: de {from} para {to} num ano",
-      "appointmentTitle": "Check-up anual da Pixel por marcar",
-      "appointmentBody": "Última consulta há 11 meses.",
       "geckoStatus": "Estado UICN",
       "geckoLc": "Pouco preocupante",
       "geckoTipLabel": "Bom saber",
@@ -679,18 +720,18 @@
     },
     "tour": {
       "title": "O habitat, o boletim, os lembretes.",
-      "intro": "O cão Moka, a osga-leopardo Pixel e o cardume de néons são exemplos. Os ecrãs, esses, são mesmo os da app.",
+      "intro": "Ecrãs da app com animais de exemplo: o cão Moka, a osga-leopardo Pixel e um cardume de néons.",
       "previewNote": "Pré-visualização da app, dados de exemplo",
       "soon": "Em breve",
       "record": {
         "label": "Boletim de saúde",
         "title": "Tudo o que o veterinário lhe vai perguntar, já registado.",
-        "body": "Vacinas, tratamentos, pesagens e relatórios de consulta, datados e arrumados. A curva de peso desenha-se a cada pesagem, e o boletim imprime-se antes da consulta."
+        "body": "Vacinas, tratamentos, pesagens e consultas, com data e por ordem. A curva de peso desenha-se a cada pesagem, e o boletim imprime-se antes da consulta."
       },
       "reminders": {
         "label": "Lembretes e agenda",
         "title": "O lembrete certo, na hora certa.",
-        "body": "Desparasitação de três em três meses, refeição dia sim, dia não, mudança de água todas as semanas: a Captivia gere o calendário e avisa-o por notificação. Com uma conta gratuita, também por e-mail e na agenda do telemóvel."
+        "body": "Um comprimido por dia, uma refeição dia sim, dia não, uma mudança de água por semana: a Captivia gere o calendário e avisa-o por notificação. Com uma conta gratuita, também por e-mail e na agenda do telemóvel."
       },
       "species": {
         "label": "Fichas de espécies",
@@ -721,16 +762,36 @@
         },
         "quiz": {
           "title": "Conhece as necessidades dele?",
-          "body": "Perguntas e um desafio fotográfico, com uma explicação depois de cada resposta."
+          "body": "Perguntas e fotografias, com uma explicação depois de cada resposta."
         },
         "community": {
           "title": "A comunidade",
           "body": "Fotografias, perguntas e respostas entre apaixonados por animais. O boletim de saúde continua privado."
+        },
+        "readings": {
+          "title": "A água está boa?",
+          "body": "Registe a temperatura, o pH ou a humidade e compare-os com o que o seu animal precisa."
+        },
+        "expenses": {
+          "title": "E o orçamento?",
+          "body": "Ração, areia, veterinário: o total do mês e do ano."
+        },
+        "habitatGame": {
+          "title": "O que está mal aqui?",
+          "body": "Um habitat em 3D contém erros comuns. Encontre-os e veja porque o são."
+        },
+        "dangerSort": {
+          "title": "Perigoso ou não?",
+          "body": "Um alimento, uma planta, um animal: separe-os, e a resposta vem com a fonte."
+        },
+        "whoAmI": {
+          "title": "Quem sou eu?",
+          "body": "Um animal para adivinhar, pista a pista."
         }
       }
     },
     "gallery": {
-      "title": "Do gato do sofá ao gecko do terrário.",
+      "title": "Do gato do sofá à osga do terrário.",
       "body": "Cães, gatos, coelhos, aves, répteis, peixes, cavalos ou galinhas: cada espécie tem a sua ficha, cada animal tem o seu boletim."
     },
     "photos": {
@@ -755,22 +816,6 @@
       "neonTetra": "Tetra-néon",
       "horse": "Cavalo",
       "hen": "Galinha"
-    },
-    "steps": {
-      "title": "Três passos e está feito.",
-      "one": {
-        "title": "Apresente-nos o seu animal",
-        "body": "A espécie, o nome, a data de nascimento. Uma fotografia, se quiser."
-      },
-      "two": {
-        "title": "Registe o que importa",
-        "body": "A última vacina, o tratamento em curso, o peso de hoje. O resto vem com as semanas."
-      },
-      "three": {
-        "title": "Deixe que o avisemos",
-        "body": "Uma notificação ou um e-mail antes de cada prazo, e as consultas na sua agenda."
-      },
-      "cta": "Adicionar o meu primeiro animal"
     },
     "offer": {
       "title": "Grátis para um animal. Premium quando a família cresce.",
@@ -832,17 +877,13 @@
       "title": "As perguntas que nos fazem",
       "free": {
         "q": "É mesmo grátis?",
-        "a": "Sim, para um animal: boletim de saúde, lembretes, despesas, medições, fichas e oficina de habitats incluídos. O Premium faz sentido quando acompanha vários animais.",
+        "a": "Sim, para um animal: boletim de saúde, lembretes, fichas e oficina de habitats incluídos. O Premium faz sentido quando acompanha vários animais.",
         "premium": "Subscreve-se na app móvel, onde o preço é indicado antes de qualquer compra.",
         "premiumLater": "Chegará com a app móvel, que ainda não foi publicada."
       },
       "account": {
         "q": "É preciso criar conta?",
         "a": "Não. Pode começar logo, sem conta. Uma conta gratuita serve para guardar os seus dados e encontrá-los noutro dispositivo."
-      },
-      "upgrade": {
-        "q": "Se criar conta mais tarde, perco o que registei?",
-        "a": "Não. O seu animal e o boletim ficam associados à nova conta, sem ter de voltar a escrever nada."
       },
       "animals": {
         "q": "Que animais posso acompanhar?",
@@ -1702,8 +1743,8 @@
     "point3": "Fichas de espécies com fontes para compreender melhor quem partilha o seu dia a dia."
   },
   "plans": {
-    "title": "Um caderno para cada um dos seus animais",
-    "lead": "A Captivia é grátis para um animal, com o caderno de saúde completo. O Premium permite acompanhar quantos quiser.",
+    "title": "Um boletim para cada um dos seus animais",
+    "lead": "A Captivia é grátis para um animal, com o boletim de saúde completo. O Premium permite acompanhar quantos quiser.",
     "currentPlanLabel": "O seu plano",
     "yourPlan": "O seu plano",
     "freeFooter": "É o seu plano atual: nada a pagar, sem limite de tempo.",
@@ -1718,32 +1759,35 @@
     "freeAudience": "Para um animal",
     "freePrice": "0 €",
     "freePriceNote": "Sem limite de tempo, sem cartão bancário.",
-    "freePoint1": "O caderno de saúde completo do seu animal",
+    "freePoint1": "O boletim de saúde completo do seu animal",
     "freePoint2": "Os lembretes, a agenda de cuidados e a subscrição do calendário",
-    "freePoint3": "A oficina de habitats, as medições, as despesas e o aviso de animal perdido",
+    "freePoint3": "A oficina de habitats em 3D e as fichas de espécies, com fontes",
     "premiumTag": "Vários animais",
     "premiumAudience": "Para todos os seus animais",
     "premiumPrice": "Subscrição mensal ou anual",
     "premiumPriceNote": "Preço apresentado na app antes de qualquer compra.",
-    "premiumPoint1": "Todos os animais que quiser, cada um com o seu caderno e os seus lembretes",
+    "premiumPoint1": "Todos os animais que quiser, cada um com o seu boletim e os seus lembretes",
     "premiumPoint2": "Uma página pública e um código QR para cada animal",
     "premiumPoint3": "Os projetos de habitat guardados e o acompanhamento da reprodução",
     "compareTitle": "O que está incluído",
     "featureColumn": "Função",
     "features": {
       "animals": "Animais acompanhados",
-      "record": "Caderno de saúde: vacinas, tratamentos, pesagens, consultas",
+      "record": "Boletim de saúde: vacinas, tratamentos, pesagens, consultas",
       "reminders": "Lembretes e agenda de cuidados",
-      "print": "Caderno para imprimir para o veterinário",
-      "species": "Fichas de espécies e perigos, com fontes",
+      "print": "Boletim para imprimir para o veterinário",
+      "species": "Fichas de espécies, com fontes",
       "export": "Exportação de todos os seus dados",
       "publicPage": "Página pública e código QR do animal",
       "breeding": "Acompanhamento da reprodução",
-      "tracking": "Despesas e parâmetros do habitat",
       "habitat": "Oficina de habitats em 3D",
       "sync": "Cópia de segurança, vários dispositivos, agenda do telemóvel",
-      "safety": "Ligação para quem o cuida e aviso de animal perdido",
-      "habitatProjects": "Oficina: mover a decoração e guardar projetos"
+      "habitatProjects": "Oficina: mover a decoração e guardar projetos",
+      "dangers": "Perigos: alimentos, plantas e produtos",
+      "readings": "Medições do aquário ou do terrário",
+      "expenses": "Controlo de despesas",
+      "sitter": "Ligação para quem cuida do animal",
+      "lost": "Aviso de animal perdido"
     },
     "included": "Incluído",
     "notIncluded": "Não incluído",
@@ -1754,7 +1798,7 @@
     "faq2Q": "Como cancelar?",
     "faq2A": "A qualquer momento, na gestão de subscrições da sua loja. O Premium fica ativo até ao fim do período já pago.",
     "faq3Q": "E sem conta?",
-    "faq3A": "A experiência sem conta abrange um animal. Para o Premium, crie primeiro uma conta: o seu animal e o caderno são mantidos.",
+    "faq3A": "A experiência sem conta abrange um animal. Para o Premium, crie primeiro uma conta: o seu animal e o boletim são mantidos.",
     "storeLinksLabel": "Transferir a aplicação",
     "premiumPriceNoteLater": "Disponível com a aplicação móvel, ainda por publicar.",
     "whereTitleLater": "O Premium chegará com a aplicação móvel",

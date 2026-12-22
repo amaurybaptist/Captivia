@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { OFFER_FEATURES } from '../offer';
+import { OFFER_FEATURES, OFFER_KEYS } from '../offer';
+import { isShipped } from '../shipped-features';
 
 const rank = { false: 0, one: 1, true: 1, unlimited: 2 } as const;
 
@@ -11,8 +12,8 @@ describe('offre', () => {
     expect(byKey.animals).toMatchObject({ guest: 'one', free: 'one', premium: 'unlimited' });
   });
 
-  it('carnet, rappels, relevés, dépenses, fiches, dangers et atelier : ouverts sans compte', () => {
-    for (const key of ['record', 'reminders', 'tracking', 'species', 'habitat']) expect(byKey[key].guest).toBe(true);
+  it('carnet, rappels, fiches et atelier : ouverts sans compte', () => {
+    for (const key of ['record', 'reminders', 'species', 'habitat']) expect(byKey[key].guest).toBe(true);
   });
 
   it('page publique, projets d’habitat et reproduction : Premium seulement', () => {
@@ -27,8 +28,12 @@ describe('offre', () => {
     }
   });
 
+  it.each(['dangers', 'readings', 'expenses', 'sitter', 'lost'] as const)('%s : annoncée seulement une fois livrée', (key) => {
+    expect(key in byKey).toBe(isShipped(key));
+  });
+
   it.each(['fr', 'en', 'es', 'de', 'it', 'pt'])('%s : chaque ligne a son libellé, sans libellé en trop', (locale) => {
     const { plans } = JSON.parse(readFileSync(path.join(process.cwd(), 'messages', `${locale}.json`), 'utf8'));
-    expect(Object.keys(plans.features).sort()).toEqual(OFFER_FEATURES.map((feature) => feature.key).sort());
+    expect(Object.keys(plans.features).sort()).toEqual([...OFFER_KEYS].sort());
   });
 });

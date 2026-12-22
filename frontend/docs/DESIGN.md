@@ -294,7 +294,7 @@ toutes les vignettes « dégradé + initiale » et les icônes dans des carrés 
 `credit`, sauf `userPhoto` : photo de l'animal prise par son propriétaire), repli en silhouette.
 `creditPlacement` : `caption` (défaut) | `overlay` | `external`. Photos de `public/images/` :
 `photoSources(clé)` (`src/content/photos.ts`) ou directement `CommonsPhoto` (`src/components`),
-dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur par le layout.
+dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur dans `(app)` et `(auth)` (§ 6.1).
 
 ### 5.11 Composants du quotidien — `ui/AnimalCard`, `Pills`, `Alert`, `Tip`, `Offer`, `MediaCard`
 
@@ -323,7 +323,7 @@ valeurs fixes (il remplace tout le document).
 ### 6.1 Trois cadres, un par groupe de routes
 
 Le layout `src/app/[locale]/layout.tsx` ne pose aucun cadre : polices, fournisseurs (`AuthProvider`,
-next-intl), `ErrorBoundary`, `NativeWelcome` et `NativeBridge` seulement. Chaque groupe de routes
+next-intl), `ErrorBoundary` et `NativeMount` (app installée) seulement. Chaque groupe de routes
 apporte le sien (les groupes ne changent pas les URL) :
 
 | Groupe | Cadre | Pages |
@@ -332,6 +332,11 @@ apporte le sien (les groupes ne changent pas les URL) :
 | `(auth)` | `AccountFrame` (`components/frames`) | connexion, inscription, mot de passe oublié / nouveau, vérification d'e-mail, `/sauvegarder` |
 | `(app)` | `AppShell` | mes animaux, agenda, espèces, fiche espèce, paramètres, abonnement, magasin, communauté |
 | (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx`, `not-found.tsx` (`notFound()` appelé par une page), `src/app/global-not-found.tsx` (toute adresse inconnue, rendue côté serveur) |
+
+**Textes envoyés au navigateur** : le layout racine n'envoie que ceux du cadre ; chaque groupe ajoute les
+siens (`RouteMessages`, listes dans `src/lib/route-messages.ts`). Un composant client qui lit un nouvel espace
+de noms hors de `(app)` l'ajoute à la liste de son groupe : `route-messages.test.tsx` suit les imports
+et nomme le texte manquant. Le cadre de `(app)` est `components/frames/AppFrame.tsx`.
 
 `error.tsx` et `not-found.tsx` de `[locale]` remplacent le layout du groupe où l'erreur survient et
 sont rendus directement dans le layout `[locale]` : ils importent donc eux-mêmes `MarketingFrame`
@@ -417,14 +422,19 @@ formulaire sur le papier à gauche (`Field`, `Button`, `Alert`) ; dès 1024 px, 
 
 ### 6.7 Landing (`(marketing)/page.tsx`, `src/components/landing/`)
 
-Accroche + aperçu réel de l'écran « Aujourd'hui » → atelier d'habitat (`HabitatShowcase`) → trois
-aperçus (carnet, agenda, fiche) → « Et aussi », une ligne par fonction → espèces en photos → trois
-étapes → offre (Sans compte / Gratuit / Premium) → confiance → recherche de fiches → FAQ → dernier
+Accroche + aperçu réel de l'écran « Aujourd'hui » → trois foyers (gecko, aquarium, vieux chien) →
+pourquoi pas un carnet papier → atelier d'habitat (`HabitatShowcase`) → trois
+aperçus (carnet, agenda, fiche) → « Et aussi », une ligne par fonction → espèces en photos →
+offre (Sans compte / Gratuit / Premium) → confiance → recherche de fiches → FAQ → dernier
 appel. Aperçus composés avec les vrais composants et les données d'exemple de `landing/sample.ts` dans
 `PreviewFrame` (illustration `aria-hidden`, légende et crédits). Sections sous la ligne de
 flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: auto`. Textes :
 `docs/MESSAGING.md`.
 
+- **Contenu et présentation séparés** : `landing/content.ts` compose les textes, chiffres, liens et l'ordre
+  de chaque section ; `LandingSections.tsx` ne fait que les mettre en page. Une nouvelle direction
+  artistique ne touche que le second.
+- **Fonctions annoncées** : un interrupteur par fonction (`src/lib/shipped-features.ts`).
 - **Jours relatifs** (`CareTimeline` `dayLabel`, `Intl.RelativeTimeFormat`) : la page est produite au
   build, une date écrite y vieillirait.
 - **Atelier** : vues prises une fois dans la vraie scène, sur fond transparent
@@ -432,8 +442,8 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   ou la taille proposée change : un test compare les dimensions aux données. Les chiffres affichés sont
   lus dans `content/habitat/species.json`.
 - **Offre** : `src/lib/offer.ts`, commun à la page Abonnement.
-- **Liens vers l'atelier, le quiz, la connexion et le pied de page** : `prefetch={false}`, sinon leur code se
-  télécharge au défilement.
+- **Liens** : `IntentLink` précharge à l'approche (souris, doigt, clavier), jamais à l'affichage ; pied de
+  page et marque : `prefetch={false}`.
 
 ### 6.8 Pages légales, transparence, page publique, 404
 
@@ -582,7 +592,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
 - **Pont « mode sombre », palette remappée, alias `--captivia-*`, `tailwind.config.ts` supprimés** ;
   palette Tailwind remise à zéro (`--color-*: initial`) ; garde-fou grep en CI (§ 9).
 - **Photos Commons sur les écrans de compte et l'essai** (`CommonsPhoto`), crédit en légende ;
-  `landing.photos` transmis au navigateur par le layout.
+  `landing.photos` transmis au navigateur dans ces deux groupes.
 - **« Bon à savoir »** : lecture des champs réels de l'API (`tempMin/tempMax`,
   `humidityMin/humidityMax`) via `formatRange` partagé (`lib/units.ts`) ; le jeu d'essai suit.
 - **Dates** : format long court partout dans la fiche animal ; colonne de frise élargie.
@@ -612,7 +622,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
 
 - **`SiteChrome` supprimé**, ainsi que `APP_ROUTE_GROUP` / `MARKETING_ROUTE_GROUP` : plus de cadre
   deviné d'après le segment actif. Le layout racine ne garde que `<html>`, polices, fournisseurs,
-  `ErrorBoundary`, `NativeWelcome` et `NativeBridge` ; chaque groupe pose son cadre (§ 6.1).
+  `ErrorBoundary` et `NativeMount` ; chaque groupe pose son cadre (§ 6.1).
 - **Groupe `(auth)` plutôt que `(marketing)`** pour les six écrans de compte. Le cadre marketing
   affichait « Connexion » et « S'inscrire » au-dessus d'un formulaire de connexion ou d'inscription,
   une navigation complète qui détourne d'une tâche à une seule issue, et un pied de six liens plus une

@@ -520,7 +520,7 @@
     "tagline": "You love them, we remember the rest.",
     "terms": "Terms of use",
     "transparency": "Transparency & affiliation",
-    "description": "Your animals' health record, care reminders and sourced species profiles, in one place.",
+    "description": "Your pets’ health record, care reminders and sourced species guides, in one place.",
     "exploreLabel": "Open to everyone",
     "species": "Species guides",
     "habitat": "Habitat studio",
@@ -613,7 +613,7 @@
     "hero": {
       "titleLead": "You love them.",
       "titleRest": "Captivia remembers the rest.",
-      "lead": "Vaccines, dewormers, weigh-ins, water changes: log them once and Captivia reminds you when they’re due. For a dog, a cat, an aquarium… or a leopard gecko.",
+      "lead": "Your pets’ health record and reminders. Write down a vaccine, a treatment or a water change once; Captivia tells you when it’s due again.",
       "ctaPrimary": "Start for free",
       "ctaSecondary": "I already have an account",
       "reassurance": "No account, no credit card. Free for one pet.",
@@ -621,11 +621,54 @@
       "photoAlt": "Tan dog up to its neck in water, looking at the camera in the evening light",
       "previewCaption": "Captivia’s “Today” screen, with sample pets."
     },
+    "profiles": {
+      "title": "A gecko, an aquarium, an old dog: who lives with you?",
+      "gecko": {
+        "title": "A leopard gecko",
+        "settings": "{basking} under the lamp, {cool} on the cool side: the right settings for the terrarium, with their sources.",
+        "reminders": "A reminder for feeding and for cleaning.",
+        "weight": "Weight on a curve, weigh-in after weigh-in.",
+        "cta": "See the terrarium in 3D"
+      },
+      "aquarium": {
+        "title": "An aquarium",
+        "size": "The right tank before you buy it: {count} neon tetras need at least {litres} L.",
+        "water": "A reminder on water change day.",
+        "settings": "Water at {temperature}, sand, plants: the list of what the species needs.",
+        "cta": "See the aquarium in 3D"
+      },
+      "dog": {
+        "title": "An old dog",
+        "treatment": "A reminder for every dose of medication.",
+        "vaccines": "The next vaccine date, flagged before it goes by.",
+        "print": "Vaccines, doses and weigh-ins on a sheet to print before the appointment.",
+        "cta": "Open the record"
+      }
+    },
+    "paper": {
+      "title": "Why not a paper notebook?",
+      "silent": {
+        "title": "It doesn’t remind you",
+        "body": "Captivia sends you a notification on the day."
+      },
+      "drawer": {
+        "title": "It stays in a drawer",
+        "body": "Captivia opens on your phone, at the vet’s or on holiday."
+      },
+      "answers": {
+        "title": "It has no answers",
+        "body": "Here, every species has its guide: temperature, diet, health, sources cited."
+      },
+      "lost": {
+        "title": "It gets lost",
+        "body": "With a free account, everything is backed up and follows you to another device."
+      },
+      "note": "And if you like paper, the record prints."
+    },
     "sample": {
       "today": "Today",
       "dueToday": "{count, plural, one {task today} other {tasks today}}",
       "overdue": "{count, plural, one {overdue} other {overdue}}",
-      "alertAction": "Book an appointment",
       "markDone": "Mark as done",
       "timelineLabel": "Today’s care",
       "weekLabel": "Coming up",
@@ -668,8 +711,6 @@
       "vaccineUpToDate": "Up to date",
       "weightTitle": "Weight",
       "weightChart": "Moka’s weight curve: from {from} to {to} over a year",
-      "appointmentTitle": "Pixel’s yearly check-up is due",
-      "appointmentBody": "Last visit 11 months ago.",
       "geckoStatus": "IUCN status",
       "geckoLc": "Least Concern",
       "geckoTipLabel": "Good to know",
@@ -679,18 +720,18 @@
     },
     "tour": {
       "title": "Their home, their record, their reminders.",
-      "intro": "Moka the dog, Pixel the leopard gecko and the neon tetras are examples. Their screens, though, are the real app.",
+      "intro": "Screens from the app, with example animals: Moka the dog, Pixel the leopard gecko and a shoal of neon tetras.",
       "previewNote": "App preview, sample data",
       "soon": "Coming soon",
       "record": {
         "label": "Health record",
         "title": "Everything your vet will ask for, already written down.",
-        "body": "Vaccines, treatments, weigh-ins and visit notes, dated and in order. The weight curve updates with every weigh-in, and the record prints before the appointment."
+        "body": "Vaccines, treatments, weigh-ins and visits, dated and in order. The weight curve updates with every weigh-in, and the record prints before the appointment."
       },
       "reminders": {
         "label": "Reminders and calendar",
         "title": "The right reminder, right on time.",
-        "body": "Dewormer every three months, feeding every other day, a water change each week: Captivia keeps the schedule and sends you a notification. With a free account, also by email and in your phone’s calendar."
+        "body": "A tablet every day, a meal every other day, a water change every week: Captivia keeps the schedule and sends you a notification. With a free account, also by email and in your phone’s calendar."
       },
       "species": {
         "label": "Species guides",
@@ -721,11 +762,31 @@
         },
         "quiz": {
           "title": "Do you know what they need?",
-          "body": "Questions and a photo challenge, with an explanation after every answer."
+          "body": "Questions and photos, with an explanation after every answer."
         },
         "community": {
           "title": "The community",
           "body": "Photos, questions and answers between pet people. The health record stays private."
+        },
+        "readings": {
+          "title": "Is the water right?",
+          "body": "Log temperature, pH or humidity, and compare them with what your pet needs."
+        },
+        "expenses": {
+          "title": "What about the budget?",
+          "body": "Food, litter, vet: the total for the month and the year."
+        },
+        "habitatGame": {
+          "title": "What’s wrong here?",
+          "body": "A 3D habitat contains common mistakes. Find them, then see why they matter."
+        },
+        "dangerSort": {
+          "title": "Dangerous or not?",
+          "body": "A food, a plant, an animal: you sort them, and the answer comes with its source."
+        },
+        "whoAmI": {
+          "title": "Who am I?",
+          "body": "An animal to guess, one clue at a time."
         }
       }
     },
@@ -755,22 +816,6 @@
       "neonTetra": "Neon tetra",
       "horse": "Horse",
       "hen": "Hen"
-    },
-    "steps": {
-      "title": "Three steps and you’re set.",
-      "one": {
-        "title": "Introduce your pet",
-        "body": "Species, name, date of birth. A photo if you like."
-      },
-      "two": {
-        "title": "Log what matters",
-        "body": "The last vaccine, the current treatment, today’s weight. The rest will follow week by week."
-      },
-      "three": {
-        "title": "Let us remind you",
-        "body": "A notification or an email before every due date, and appointments in your calendar."
-      },
-      "cta": "Add my first pet"
     },
     "offer": {
       "title": "Free for one pet. Premium when the family grows.",
@@ -832,17 +877,13 @@
       "title": "Questions people ask us",
       "free": {
         "q": "Is it really free?",
-        "a": "Yes, for one pet: health record, reminders, expenses, readings, species guides and habitat studio included. Premium is for when you look after several pets.",
+        "a": "Yes, for one pet: health record, reminders, species guides and habitat studio included. Premium is for when you look after several pets.",
         "premium": "You subscribe in the mobile app, and the price is shown there before any purchase.",
         "premiumLater": "It will arrive with the mobile app, which isn’t out yet."
       },
       "account": {
         "q": "Do I need an account?",
         "a": "No. You can start right away, without an account. A free account backs up your data so you can find it on another device."
-      },
-      "upgrade": {
-        "q": "If I create an account later, will I lose what I’ve logged?",
-        "a": "No. Your pet and its record are attached to your new account, with nothing to re-enter."
       },
       "animals": {
         "q": "Which animals can I keep track of?",
@@ -1720,7 +1761,7 @@
     "freePriceNote": "No time limit, no credit card.",
     "freePoint1": "Your animal’s full health record",
     "freePoint2": "Reminders, the care agenda and calendar subscription",
-    "freePoint3": "The habitat studio, readings, expenses and the lost-pet notice",
+    "freePoint3": "The 3D habitat studio and species guides, with sources",
     "premiumTag": "Several animals",
     "premiumAudience": "For all your animals",
     "premiumPrice": "Monthly or yearly subscription",
@@ -1735,15 +1776,18 @@
       "record": "Health record: vaccines, treatments, weigh-ins, visits",
       "reminders": "Reminders and care calendar",
       "print": "Printable record for the vet",
-      "species": "Species guides and hazards, with sources",
+      "species": "Species guides, with sources",
       "export": "Export of all your data",
       "publicPage": "Public page and QR code for the animal",
       "breeding": "Breeding records",
-      "tracking": "Expenses and habitat readings",
       "habitat": "3D habitat studio",
       "sync": "Backup, several devices, phone calendar",
-      "safety": "Sitter link and lost-pet notice",
-      "habitatProjects": "Studio: move the decor and keep your projects"
+      "habitatProjects": "Studio: move the decor and keep your projects",
+      "dangers": "Hazards: foods, plants and products",
+      "readings": "Aquarium or terrarium readings",
+      "expenses": "Expense tracking",
+      "sitter": "Link for your pet sitter",
+      "lost": "Lost-pet notice"
     },
     "included": "Included",
     "notIncluded": "Not included",

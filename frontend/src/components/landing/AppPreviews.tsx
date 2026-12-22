@@ -18,9 +18,11 @@ import { WeightCurve } from './WeightCurve';
 import {
   DOG_VACCINES,
   DOG_WEIGHTS,
+  GECKO_LAST_WEIGHING_MONTHS,
   LAST_WEIGHING_DAYS,
   NEXT_VACCINE_DAYS,
   SAMPLE_DOG,
+  SAMPLE_GECKO,
   SAMPLE_TIME_ZONE,
   TODAY_CARE,
   UPCOMING_CARE,
@@ -156,18 +158,20 @@ export async function HealthRecordPreview({ locale }: Props) {
   );
 }
 
-/** Agenda : rendez-vous à prendre, frise des soins à venir. */
+/** Agenda : alerte de pesée, frise des soins à venir. */
 export async function RemindersPreview({ locale }: Props) {
-  const { t, statusLabels, toItems } = await loadSample(locale);
+  const [{ t, statusLabels, toItems }, today] = await Promise.all([loadSample(locale), getTranslations({ locale, namespace: 'today' })]);
+  // Alerte telle que l'écran « Aujourd'hui » l'écrit : mêmes textes, même niveau.
+  const alertTitle = today('alerts.weighingOld.title', { name: SAMPLE_GECKO, when: relative(locale, GECKO_LAST_WEIGHING_MONTHS, 'month') });
   return (
     <PreviewFrame
       note={t('tour.previewNote')}
-      description={`${t('sample.appointmentTitle')}. ${t('tour.reminders.title')}`}
+      description={`${alertTitle}. ${t('tour.reminders.title')}`}
       deferred="min-h-[41rem] sm:min-h-[32rem]"
     >
       <div className="grid gap-4">
-        <Alert severity="info" title={t('sample.appointmentTitle')} action={<span className={drawnButton}>{t('sample.alertAction')}</span>}>
-          {t('sample.appointmentBody')}
+        <Alert severity="warning" title={alertTitle} action={<span className={drawnButton}>{today('openSheet', { name: SAMPLE_GECKO })}</span>}>
+          {today('alerts.weighingOld.body')}
         </Alert>
         <Card title={t('sample.weekLabel')} headingLevel={4} padding="sm">
           <CareTimeline

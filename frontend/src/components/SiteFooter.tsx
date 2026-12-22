@@ -2,13 +2,14 @@ import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { LEGAL, LEGAL_ROUTES, contactMailto } from '@/lib/legal';
+import { isShipped } from '@/lib/shipped-features';
 import { BrandMark } from '@/components/ui/BrandMark';
 
 /** Pages ouvertes à tous, sans compte ni animal enregistré. */
 const OPEN_PAGES = [
   { key: 'species', path: '/especes' },
   { key: 'habitat', path: '/habitat' },
-  { key: 'dangers', path: '/dangers' },
+  ...(isShipped('dangers') ? ([{ key: 'dangers', path: '/dangers' }] as const) : []),
   { key: 'guides', path: '/guides' },
   { key: 'quiz', path: '/jeu' },
 ] as const;
@@ -30,7 +31,7 @@ function FooterNav({ id, title, links, children }: { id: string; title: string; 
       <h2 id={id} className="site-footer__heading">
         {title}
       </h2>
-      <ul className="site-footer__links">
+      <ul className="site-footer__links max-sm:grid-cols-1">
         {links.map((link) => (
           <li key={link.path}>
             {/* Rarement suivis : les précharger ferait télécharger l'atelier et le quiz à qui lit un pied de page. */}
@@ -65,7 +66,7 @@ export function SiteFooter() {
         <div className="site-footer__top">
           <div className="site-footer__brand">
             {/* Le Link next-intl ajoute lui-même le préfixe de locale. */}
-            <Link href="/" className="site-brand">
+            <Link href="/" prefetch={false} className="site-brand">
               <BrandMark className="site-brand__mark" />
               <span className="site-brand__name">{tc('appName')}</span>
             </Link>
