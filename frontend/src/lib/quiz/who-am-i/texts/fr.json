@@ -36,7 +36,8 @@
       "aliases": [
         "lapin domestique",
         "lapin de garenne",
-        "lapin européen"
+        "lapin européen",
+        "lapin nain"
       ],
       "broad": [],
       "clues": {
@@ -58,7 +59,7 @@
       ],
       "clues": {
         "habitat": "Mes ancêtres vivaient dans des prairies. Aujourd’hui, je vis auprès des humains.",
-        "size": "Adulte, je pèse de 700 à 1 100 g et mesure de 20 à 25 cm : à peu près la longueur d’une règle d’écolier, en bien plus dodu.",
+        "size": "Adulte, je pèse de 700 à 1 100 g et mesure de 20 à 25 cm : à peine plus qu’une règle de 20 cm, en bien plus dodu.",
         "lifespan": "Je vis en général 5 à 6 ans, parfois davantage.",
         "behaviour": "Je recherche le contact de mes semblables. Si un bruit inconnu m’inquiète, je me fige sur place jusqu’à ce que le danger soit passé.",
         "feature": "Je suis un rongeur trapu, sans queue, aux petites oreilles en forme de pétale. Je siffle et je gazouille quand il y a à manger."
@@ -209,7 +210,7 @@
         "size": "Je pèse en général de 170 à 300 g : au plus le poids d’un pamplemousse.",
         "lifespan": "En laboratoire, je vis en général de 5 à 8 ans.",
         "behaviour": "Surtout actif le jour, je vis en petit groupe. Nous creusons ensemble de vastes terriers et les femelles s’entraident pour élever les petits.",
-        "feature": "Je suis un rongeur brun-jaune avec un cercle pâle autour de l’œil et un toupet bien visible au bout de la queue. Mes molaires dessinent un huit."
+        "feature": "Je suis un rongeur brun-jaune avec un cercle pâle autour de l’œil et un toupet bien visible au bout de la queue. Mes pieds sont couleur crème."
       }
     },
     "ferret": {
@@ -244,13 +245,15 @@
         "size": "Adulte, je mesure environ 18 à 23 cm et je pèse de 300 à 600 g, moins qu’un litre de lait.",
         "lifespan": "En moyenne, je vis de 4 à 6 ans.",
         "behaviour": "Solitaire, je peux parcourir plusieurs kilomètres en une nuit. Je mange surtout des insectes et des araignées.",
-        "feature": "Je me roule en boule en dressant mes piquants, bruns ou gris à pointe crème. Ma face et mon ventre sont couverts d’une douce fourrure blanche."
+        "feature": "Je me roule en boule en dressant mes piquants, bruns ou gris à pointe crème. Ma face et le dessous de mon corps portent une douce fourrure claire."
       }
     },
     "horse": {
       "name": "Cheval",
       "aliases": [
-        "cheval domestique"
+        "cheval domestique",
+        "jument",
+        "étalon"
       ],
       "broad": [
         "équidé",
@@ -345,7 +348,7 @@
         "habitat": "Je viens d’Australie et de Nouvelle-Guinée, où je vis dans toutes sortes de forêts.",
         "size": "Mon corps mesure de 12 à 32 cm, et ma queue de 15 à 48 cm.",
         "lifespan": "Je pèse au plus 160 g environ, mais je peux vivre de 4 à 15 ans.",
-        "behaviour": "Je sors la nuit et je vis dans les arbres, en famille : jusqu’à sept adultes et leurs petits partagent le même nid. Je raffole de la sève sucrée.",
+        "behaviour": "Je sors la nuit et je vis dans les arbres, en famille : jusqu’à sept adultes et leurs petits partagent le même nid. Je raffole de la sève d’eucalyptus.",
         "feature": "Une fine membrane relie mes pattes avant à mes pattes arrière : je plane jusqu’à 45 m. Chez nous, la femelle a une poche ventrale pour ses petits."
       }
     },
@@ -397,15 +400,17 @@
         "size": "Je pèse de 250 à 340 g, à peu près comme une petite boîte de conserve. Ma queue est presque aussi longue que mon corps.",
         "lifespan": "En captivité, je peux vivre de 10 à 12 ans. Dans la nature, la plupart d’entre nous vivent bien moins longtemps.",
         "behaviour": "Je passe presque tout mon temps dans les arbres et je n’hiberne pas. J’enterre des glands et des noix pour en faire des réserves.",
-        "feature": "J’ai une longue queue touffue et des pinceaux de poils au bout des oreilles. Mon dos va du roux clair au noir, mon ventre est blanc ou crème."
+        "feature": "J’ai une longue queue touffue et des pinceaux de poils au bout des oreilles. Mon dos va du fauve clair au noir, et le dessous est blanc ou crème."
       }
     },
     "raccoon": {
       "name": "Raton laveur",
       "aliases": [
+        "raton laveur commun"
+      ],
+      "broad": [
         "raton"
       ],
-      "broad": [],
       "clues": {
         "habitat": "J’aime les bois humides, mais je m’adapte à beaucoup d’autres endroits, jusqu’à ceux où vivent les humains.",
         "size": "Je pèse en général de 6 à 7 kg, à peu près comme une grosse pastèque. Les mâles sont souvent plus lourds.",
@@ -437,7 +442,8 @@
       "aliases": [
         "lémur catta",
         "lémurien à queue annelée",
-        "maki à queue annelée"
+        "maki à queue annelée",
+        "maki mococo"
       ],
       "broad": [
         "lémurien",
@@ -449,7 +455,7 @@
         "size": "Mon corps mesure de 39 à 46 cm et ma queue, plus longue encore, de 56 à 63 cm. Je pèse environ 2,2 kg.",
         "lifespan": "Je vis en général jusqu’à 16 ans, et le plus âgé d’entre nous a atteint 33 ans en captivité.",
         "behaviour": "Je vis en troupe de 15 à 20. Chez nous, toutes les femelles commandent aux mâles.",
-        "feature": "Ma queue porte des anneaux noirs et blancs bien nets. Pour me mesurer à un rival, je la parfume et je l’agite vers lui."
+        "feature": "De la base au bout, ma queue alterne bandes noires et bandes blanches. Pour me mesurer à un rival, je la parfume et je l’agite vers lui."
       }
     },
     "crested-porcupine": {
@@ -483,7 +489,7 @@
         "size": "Je mesure 18 à 20 cm avec la queue, et mes cousins sauvages ne pèsent que 30 à 40 g.",
         "lifespan": "Le record signalé en captivité est de 21 ans, un âge que la plupart d’entre nous n’atteignent pas.",
         "behaviour": "Je voyage en grandes troupes, au gré de la nourriture. Je grignote des graines, et je peux apprendre à imiter la voix humaine.",
-        "feature": "Dans la nature, je suis vert et jaune, avec des festons noirs sur la nuque, le dos et les ailes. Au-dessus du bec, ma peau est souvent bleue chez le mâle."
+        "feature": "Dans la nature, je suis verte et jaune, avec des festons noirs sur la nuque, le dos et les ailes. Au-dessus du bec, ma peau est souvent bleue chez le mâle."
       }
     },
     "cockatiel": {
@@ -539,7 +545,7 @@
       ],
       "clues": {
         "habitat": "Mon milieu habituel est la forêt humide de plaine, sous les tropiques. On me voit aussi dans les mangroves et les jardins.",
-        "size": "Je mesure environ 33 cm de la tête à la queue, à peine plus qu’une règle d’écolier, pour environ 400 g.",
+        "size": "Je mesure environ 33 cm de la tête à la queue, un peu plus qu’une grande règle d’écolier, pour environ 400 g.",
         "lifespan": "En captivité, je vis en moyenne 45 ans, et je peux atteindre 60 ans : m’accueillir, c’est s’engager pour des décennies.",
         "behaviour": "Je dors en grandes bandes bruyantes, dans les arbres. J’imite les sons, et mes capacités dépassent de loin la simple répétition de mots.",
         "feature": "Mon plumage a la couleur de la cendre, mon visage est blanc et nu, et ma queue rouge tranche sur tout le reste."
@@ -579,10 +585,10 @@
       ],
       "clues": {
         "habitat": "Je viens de régions sèches du sud-ouest de l’Afrique, parfois en bordure de désert, mais jamais loin de l’eau.",
-        "size": "Je mesure 15 à 18 cm environ, bien moins qu’une règle d’écolier, et je pèse à peu près 55 g.",
+        "size": "Je mesure 15 à 18 cm environ, bien moins qu’une grande règle d’écolier, et je pèse à peu près 55 g.",
         "lifespan": "Un âge de 34 ans a été rapporté en captivité, sans être confirmé. C’est bien au-delà de ce que vivent la plupart d’entre nous.",
         "behaviour": "Je sors le jour en petites bandes de 5 à 20 et je grimpe aux murs avec le bec et les pattes. S’il fait froid, on se serre les uns contre les autres.",
-        "feature": "Mes joues et ma gorge sont couleur pêche, mon croupion est bleu vif. La femelle glisse des lanières d’écorce dans ses plumes pour les porter au nid."
+        "feature": "J’ai le visage couleur pêche et le croupion bleu vif. La femelle glisse des lanières d’écorce dans ses plumes pour les porter au nid."
       }
     },
     "ring-necked-parakeet": {
@@ -636,7 +642,7 @@
         "size": "Je mesure environ 89 cm, dont un tiers à la moitié de queue, et je pèse à peu près 1,2 kg.",
         "lifespan": "Je vis généralement 40 à 50 ans. En captivité, les plus grands de ma famille peuvent atteindre 75 ans.",
         "behaviour": "Je reste avec le même partenaire toute ma vie. Pour montrer notre affection, nous nous léchons la face et nous lissons les plumes.",
-        "feature": "Ma tête et mes épaules sont écarlates. Une bande jaune traverse mes ailes, et leur pointe est bleue."
+        "feature": "Ma tête et mes épaules sont vermillon. Une bande jaune traverse mes ailes, et leur pointe est bleue."
       }
     },
     "zebra-finch": {
@@ -676,11 +682,14 @@
     "hen": {
       "name": "Poule domestique",
       "aliases": [
-        "poule"
+        "poule",
+        "poule pondeuse"
       ],
       "broad": [
         "volaille",
-        "oiseau de basse-cour"
+        "oiseau de basse-cour",
+        "coq",
+        "poulet"
       ],
       "clues": {
         "habitat": "Mon ancêtre sauvage vit dans les forêts d’Asie du Sud et du Sud-Est. Moi, je partage la vie des humains presque partout dans le monde.",
@@ -704,7 +713,7 @@
         "size": "À l’état sauvage, je pèse 90 à 100 g, autant qu’une tablette de chocolat. Domestiquée, je suis souvent un peu plus lourde.",
         "lifespan": "Ma vie est assez courte : en captivité, la durée moyenne citée est de 6 ans.",
         "behaviour": "Je vis au sol, cachée dans la végétation dense. Je prends de nombreux bains de poussière chaque jour, puis je secoue mes plumes.",
-        "feature": "Petite boule brune tachetée, on m’élève pour mes œufs marbrés d’environ 10 g. À la belle saison, le mâle a la gorge rousse, pas mon cousin d’Europe."
+        "feature": "Petite boule brune tachetée, on m’élève pour mes œufs marbrés d’environ 10 g. À la belle saison, le mâle a la gorge rousse, à la différence de ma cousine d’Europe."
       }
     },
     "mandarin-duck": {
@@ -792,7 +801,7 @@
         "size": "Je mesure 25 à 26 cm et je pèse 62 à 81 g : moins qu’une tablette de chocolat.",
         "lifespan": "Bien suivie, je peux vivre 25 à 30 ans en captivité. Trop souvent, la moyenne tombe vers 10 ans, faute de soins et de bonne alimentation.",
         "behaviour": "Je vis en bandes de 10 à 20 et l’on me voit rarement seule. Active le jour, je passe le plus clair de mon temps en haut des grands arbres.",
-        "feature": "Front brun ou gris, cercle blanc autour des yeux, longue queue rouge : je passe pour la plus calme de ma famille de petits perroquets."
+        "feature": "Front brun ou gris, cercle blanc autour des yeux, longue queue rouge : je passe pour la moins bruyante de ma famille de petits perroquets."
       }
     },
     "sulphur-crested-cockatoo": {
@@ -1152,8 +1161,8 @@
         "habitat": "Je viens d’Amérique du Nord, du sud du Canada au nord du Mexique : prairies d’herbe courte et terrains secs et sableux.",
         "size": "Je mesure environ 50 cm en moyenne et je pèse de 80 à 350 g.",
         "lifespan": "En captivité, je vis habituellement de 15 à 20 ans.",
-        "behaviour": "Je suis surtout actif tôt le matin et tard le soir. Je creuse le sable pour trouver à manger et je dors l’hiver, de septembre à mars.",
-        "feature": "Mon museau relevé me sert de pelle. Menacé, j’aplatis le cou et je siffle très fort. Si cela ne suffit pas, je me renverse sur le dos et je fais le mort."
+        "behaviour": "Je suis surtout active tôt le matin et tard le soir. Je creuse le sable pour trouver à manger et je dors l’hiver, de septembre à mars.",
+        "feature": "Mon museau relevé me sert de pelle. Menacée, j’aplatis le cou et je siffle très fort. Si cela ne suffit pas, je me renverse sur le dos et je fais la morte."
       }
     },
     "milk-snake": {
@@ -1175,7 +1184,7 @@
         "habitat": "Je vis en Amérique, du Canada à l’Amérique centrale : lisières de forêt, prairies, collines rocheuses, et jusque dans les fermes.",
         "size": "Ma taille dépend beaucoup de ma région : de 35 cm à 1,75 m. Les plus grands des miens vivent sous les tropiques.",
         "lifespan": "L’un des miens, attrapé déjà adulte, a encore vécu 21 ans en captivité.",
-        "behaviour": "On me voit peu le jour, car je sors plutôt la nuit. Inquiet, je fais vibrer ma queue, et on croirait entendre un serpent à sonnette.",
+        "behaviour": "On me voit peu le jour, car je sors plutôt la nuit. Inquiète, je fais vibrer ma queue, et on croirait entendre un serpent à sonnette.",
         "feature": "Je suis sans venin, mais mes couleurs imitent souvent celles de serpents venimeux. Une vieille fable raconte que je tète les vaches : c’est faux."
       }
     },
@@ -1262,7 +1271,6 @@
     "frilled-lizard": {
       "name": "Lézard à collerette",
       "aliases": [
-        "dragon d’Australie",
         "dragon à collerette",
         "agame à collerette"
       ],
@@ -1326,7 +1334,7 @@
       "clues": {
         "habitat": "Je vis dans des régions tropicales d’Amérique, dans des forêts très humides, près d’une mare.",
         "size": "Je suis plutôt petite : de 4 à 7 cm. Les femelles sont souvent plus grandes que les mâles.",
-        "lifespan": "Dans la nature, je vis environ 5 ans. En captivité, certaines auraient dépassé 8 ans.",
+        "lifespan": "Dans la nature, je vis environ 5 ans en moyenne. On cite aussi des âges de plus de 8 ans.",
         "behaviour": "Je suis active la nuit. Pour envoyer un message à mes voisines, je secoue les branches et je les fais vibrer.",
         "feature": "Endormie, je me confonds avec une feuille. Dérangée, je montre d’un coup un regard écarlate, des pieds orange et des flancs rayés de bleu et de jaune."
       }
@@ -1365,10 +1373,10 @@
       ],
       "clues": {
         "habitat": "Je vis dans des forêts du nord-est de l’Amérique du Sud, le plus souvent au sol.",
-        "size": "Je pèse environ 3 g et je mesure à peu près 5 cm.",
+        "size": "Je mesure à peu près 5 cm, du museau au bas du dos.",
         "lifespan": "En captivité, je vis en moyenne environ 10 ans, et je peux aller jusqu’à 12 ans.",
-        "behaviour": "Je suis active en plein jour et je bouge sans arrêt, par petits bonds. Je défends mon territoire en poursuivant et en luttant.",
-        "feature": "Mes couleurs vives annoncent un poison dans ma peau. Parmi mes cousines, je suis l’une des plus grandes, et l’on me connaît plus de 30 habits différents."
+        "behaviour": "Je suis actif en plein jour et je bouge sans arrêt, par petits bonds. Je défends mon territoire en poursuivant et en luttant.",
+        "feature": "Mes couleurs vives annoncent un poison dans ma peau. Parmi mes cousins, je suis l’un des plus grands, et l’on me connaît plus de 30 habits différents."
       }
     },
     "ornate-horned-frog": {
@@ -1512,7 +1520,7 @@
         "size": "Adulte, mon corps mesure environ 6 à 8 cm. Avec mes nageoires, je peux paraître plus grand.",
         "lifespan": "Avec de bons soins, je vis 3 à 5 ans.",
         "behaviour": "Je monte régulièrement à la surface pour respirer de l’air. Le mâle y construit un nid de bulles et attrape les œufs avec sa bouche pour les y déposer.",
-        "feature": "Mâle d’élevage, j’ai de longues nageoires et des couleurs vives. Je ne supporte pas un autre mâle : nous nous battons."
+        "feature": "Mâle d’élevage, j’ai de longues nageoires et des couleurs vives. Face à un autre mâle, la rencontre tourne au duel."
       }
     },
     "guppy": {
@@ -1547,7 +1555,7 @@
         "size": "Je mesure en moyenne 3,8 cm une fois adulte.",
         "lifespan": "En aquarium, je vis souvent 2 à 5 ans. Dans la nature, j’ai de la chance si j’atteins un an.",
         "behaviour": "Je me déplace en groupe avec mes semblables et je ne m’épanouis qu’en leur compagnie.",
-        "feature": "Une bande bleue brille sur mon flanc. La bande rouge, plus bas, ne commence qu’au milieu du corps. Chez mon proche cousin, le rouge est plus étendu."
+        "feature": "Une ligne turquoise brille sur mon flanc. La bande rouge, plus bas, ne commence qu’au milieu du corps. Chez mon proche cousin, le rouge est plus étendu."
       }
     },
     "cardinal-tetra": {
@@ -1568,7 +1576,7 @@
         "size": "Dans la nature, le mâle atteint environ 2,5 cm. En aquarium, je peux aller jusqu’à 5 cm.",
         "lifespan": "Dans la nature, je vis environ un an. En aquarium, plutôt 5 ans, et certains atteignent 10 ans.",
         "behaviour": "Actif le jour, je nage en bancs de plusieurs milliers d’individus dans mon milieu naturel.",
-        "feature": "Une ligne bleu-vert scintille sur mon flanc. Au-dessous, ma bande rouge est plus longue que celle de mon proche cousin, avec qui on me confond."
+        "feature": "Une ligne bleu-vert scintille sur mon flanc. Au-dessous, ma bande écarlate est plus longue que celle de mon proche cousin, avec qui on me confond."
       }
     },
     "angelfish": {
@@ -1593,7 +1601,9 @@
       "aliases": [
         "poisson-zèbre",
         "petit danio",
-        "danio rerio"
+        "danio rerio",
+        "danio rayé",
+        "poisson pyjama"
       ],
       "broad": [
         "danio"
@@ -1698,8 +1708,7 @@
     "dwarf-gourami": {
       "name": "Gourami nain",
       "aliases": [
-        "colisa lalia",
-        "gourami nain rayé"
+        "colisa lalia"
       ],
       "broad": [
         "gourami"
@@ -1839,7 +1848,7 @@
       ],
       "clues": {
         "habitat": "Je viens du sud de l’Inde. Je vis sur les plantes dont je me nourris.",
-        "size": "La femelle adulte mesure environ 10 cm de long, à peu près comme une craie de tableau.",
+        "size": "La femelle adulte peut atteindre 10 cm de long, à peu près comme une craie de tableau.",
         "lifespan": "Ma vie dure en général autour d’un an.",
         "behaviour": "Le jour, je reste immobile. Je mange surtout entre le crépuscule et l’aube. Les mâles sont très rares : la femelle se reproduit seule.",
         "feature": "Mince et sans ailes, je ressemble à une brindille et je me balance comme sous le vent. Des taches rouges se cachent à la base de mes pattes avant."
@@ -1908,7 +1917,7 @@
       ],
       "clues": {
         "habitat": "Je viens d’Afrique de l’Ouest. Je vis dans des forêts chaudes et humides, et aussi dans la savane.",
-        "size": "Je mesure environ 20 cm de long, à peu près une règle d’écolier. Je suis parmi les plus grands de ma famille.",
+        "size": "Je mesure environ 20 cm de long, bien plus que la largeur d’une main. Je suis parmi les plus grands de ma famille.",
         "lifespan": "En captivité, je vis en général 5 à 8 ans.",
         "behaviour": "Je creuse des terriers, parfois dans une termitière, et je sors la nuit. Les termites comptent beaucoup dans mes repas.",
         "feature": "Je suis noir et brillant, avec deux énormes pinces et un aiguillon au bout de la queue. Sous une lampe à ultraviolets, je deviens bleu-vert."
@@ -1949,7 +1958,7 @@
         "size": "Au repos, bien à l’abri, je mesure 3 à 5 cm de large.",
         "lifespan": "Dans la nature, je vis souvent autour de cinq ans. En captivité, je peux dépasser dix ans.",
         "behaviour": "Je mange surtout entre le coucher du soleil et minuit. Je laisse derrière moi une trace de mucus, que je peux suivre pour rentrer.",
-        "feature": "Ma coquille va du blanc crème au brun clair. Avant l’hiver, je m’enterre et j’en ferme l’entrée avec un bouchon calcaire."
+        "feature": "Ma coquille va du crème au brun clair. Avant l’hiver, je m’enterre et j’en ferme l’entrée avec un bouchon calcaire."
       }
     },
     "goliath-tarantula": {
@@ -1957,7 +1966,8 @@
       "aliases": [
         "mygale de Leblond",
         "tarentule Goliath",
-        "mygale géante"
+        "mygale géante",
+        "araignée Goliath"
       ],
       "broad": [
         "mygale",

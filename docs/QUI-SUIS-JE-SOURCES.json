@@ -2,7 +2,7 @@
   "_note": "« Qui suis-je ? » : une ou plusieurs citations exactes par indice, plus celle du nom scientifique. converted détaille les conversions d’unités. Après une modification : python3 frontend/scripts/check-companions.py --online.",
   "verified": {
     "date": "2026-12-22",
-    "sha256": "4afda346fd0b2a9baadea4f5515a5ef38eca696cfe73d158d96b48fcb40e34b6"
+    "sha256": "d6e6cd453a87c330041756d4d1fc27df5c00f337a4889216fd640e60e6864a26"
   },
   "riddles": {
     "dog": {
@@ -4483,10 +4483,6 @@
         }
       ],
       "size": [
-        {
-          "url": "https://animaldiversity.org/accounts/Dendrobates_tinctorius/",
-          "quote": "frog weighing about 3 grams"
-        },
         {
           "url": "https://en.wikipedia.org/wiki/Dyeing_poison_dart_frog",
           "quote": "typically reaching snout–vent lengths of about 50 mm",
