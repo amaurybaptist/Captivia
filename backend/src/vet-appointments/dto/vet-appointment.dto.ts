@@ -1,4 +1,6 @@
 import {
+  ArrayMaxSize,
+  ArrayUnique,
   IsString,
   IsNotEmpty,
   IsOptional,
@@ -10,8 +12,12 @@ import {
   Max,
   IsIn,
 } from 'class-validator';
-import { Transform } from 'class-transformer';
 import { IsValidDate } from '../../animals/dto/is-valid-date.decorator';
+import {
+  OptionalNotNull,
+  Trim,
+  TrimToNull,
+} from '../../common/dto/field-rules';
 
 export const VET_APPOINTMENT_STATUSES = [
   'scheduled',
@@ -20,78 +26,71 @@ export const VET_APPOINTMENT_STATUSES = [
 ] as const;
 export type VetAppointmentStatus = (typeof VET_APPOINTMENT_STATUSES)[number];
 
-export class CreateVetAppointmentDto {
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+/** Champs facultatifs communs (`null` = effacé). */
+class VetAppointmentOptionsDto {
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(200)
+  reason?: string | null;
+
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(200)
+  location?: string | null;
+
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(1000)
+  notes?: string | null;
+
+  /** Rappels N jours avant ; tableau vide : aucun. */
+  @OptionalNotNull()
+  @IsArray()
+  @ArrayMaxSize(10)
+  @ArrayUnique()
+  @IsInt({ each: true })
+  @Min(0, { each: true })
+  @Max(30, { each: true })
+  reminderDays?: number[];
+
+  /** Rappel N heures avant l'heure du rendez-vous ; `null` : aucun. Absent : 2 heures. */
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(24)
+  reminderHours?: number | null;
+}
+
+export class CreateVetAppointmentDto extends VetAppointmentOptionsDto {
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   vetName: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(200)
-  reason?: string;
-
   @IsDateString()
   @IsValidDate()
   date: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(200)
-  location?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(1000)
-  notes?: string;
-
-  @IsOptional()
-  @IsArray()
-  @IsInt({ each: true })
-  @Min(0, { each: true })
-  @Max(30, { each: true })
-  reminderDays?: number[];
 }
 
-export class UpdateVetAppointmentDto {
-  @IsOptional()
+export class UpdateVetAppointmentDto extends VetAppointmentOptionsDto {
+  @OptionalNotNull()
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   vetName?: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(200)
-  reason?: string;
-
-  @IsOptional()
+  @OptionalNotNull()
   @IsDateString()
   @IsValidDate()
   date?: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(200)
-  location?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(1000)
-  notes?: string;
-
-  @IsOptional()
+  @OptionalNotNull()
   @IsString()
   @IsIn(VET_APPOINTMENT_STATUSES)
   status?: VetAppointmentStatus;
-
-  @IsOptional()
-  @IsArray()
-  @IsInt({ each: true })
-  @Min(0, { each: true })
-  @Max(30, { each: true })
-  reminderDays?: number[];
 }

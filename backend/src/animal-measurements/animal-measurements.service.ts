@@ -10,6 +10,7 @@ import {
   UpdateAnimalMeasurementDto,
 } from './dto/measurement.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
+import { calendarDate } from '../common/dto/field-rules';
 
 @Injectable()
 export class AnimalMeasurementsService {
@@ -19,7 +20,7 @@ export class AnimalMeasurementsService {
   ) {}
 
   async findAll(animalId: string, userId: string, page?: PaginationQueryDto) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.animalMeasurement.findMany({
       where: { animalId },
       orderBy: [{ measuredAt: 'desc' }, { id: 'asc' }],
@@ -28,7 +29,7 @@ export class AnimalMeasurementsService {
   }
 
   async findOne(animalId: string, measurementId: string, userId: string) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     const measurement = await this.prisma.animalMeasurement.findFirst({
       where: { id: measurementId, animalId },
     });
@@ -43,7 +44,7 @@ export class AnimalMeasurementsService {
     userId: string,
     dto: CreateAnimalMeasurementDto,
   ) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertWritable(animalId, userId);
     if (dto.weightKg == null && dto.heightCm == null) {
       throw new BadRequestException(
         'At least one of weightKg or heightCm is required for a measurement.',
@@ -54,7 +55,7 @@ export class AnimalMeasurementsService {
         animalId,
         weightKg: dto.weightKg ?? null,
         heightCm: dto.heightCm ?? null,
-        measuredAt: new Date(dto.measuredAt),
+        measuredAt: calendarDate(dto.measuredAt),
         notes: dto.notes ?? null,
       },
     });
@@ -66,6 +67,7 @@ export class AnimalMeasurementsService {
     userId: string,
     dto: UpdateAnimalMeasurementDto,
   ) {
+    await this.animalsService.assertWritable(animalId, userId);
     const existing = await this.findOne(animalId, measurementId, userId);
     // Champ vidé (null) : effacé ; mais une mesure garde toujours un poids ou une taille.
     const weightKg =
@@ -81,7 +83,7 @@ export class AnimalMeasurementsService {
     if (dto.weightKg !== undefined) data.weightKg = dto.weightKg;
     if (dto.heightCm !== undefined) data.heightCm = dto.heightCm;
     if (dto.measuredAt !== undefined)
-      data.measuredAt = new Date(dto.measuredAt);
+      data.measuredAt = calendarDate(dto.measuredAt);
     if (dto.notes !== undefined) data.notes = dto.notes;
     return this.prisma.animalMeasurement.update({
       where: { id: measurementId },

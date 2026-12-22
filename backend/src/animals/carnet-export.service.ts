@@ -36,6 +36,7 @@ export class CarnetExportService {
       vaccinations,
       medications,
       vetAppointments,
+      breedingRecords,
       routines,
       actionLogs,
     ] = await Promise.all([
@@ -56,6 +57,11 @@ export class CarnetExportService {
         orderBy: { startDate: 'desc' },
       }),
       this.prisma.vetAppointment.findMany({
+        where: { animalId },
+        orderBy: { date: 'desc' },
+      }),
+      // Exporté même sans Premium : ces données restent celles du propriétaire.
+      this.prisma.breedingRecord.findMany({
         where: { animalId },
         orderBy: { date: 'desc' },
       }),
@@ -82,6 +88,7 @@ export class CarnetExportService {
           vaccinations,
           medications,
           vetAppointments,
+          breedingRecords,
           routines,
           actionLogs,
         },

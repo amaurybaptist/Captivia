@@ -5,13 +5,42 @@ import {
   MaxLength,
   IsDateString,
 } from 'class-validator';
-import { Transform } from 'class-transformer';
 import { IsValidDate } from '../../animals/dto/is-valid-date.decorator';
+import {
+  IsNotInFuture,
+  OptionalNotNull,
+  Trim,
+  TrimToNull,
+} from '../../common/dto/field-rules';
 
-export class CreateVaccinationDto {
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+/** Champs facultatifs communs (`null` = effacé). */
+class VaccinationOptionsDto {
+  @IsOptional()
+  @IsDateString()
+  @IsValidDate()
+  nextDueDate?: string | null;
+
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(100)
+  batchNumber?: string | null;
+
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(100)
+  vetName?: string | null;
+
+  @IsOptional()
+  @TrimToNull()
+  @IsString()
+  @MaxLength(500)
+  notes?: string | null;
+}
+
+export class CreateVaccinationDto extends VaccinationOptionsDto {
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
@@ -19,73 +48,21 @@ export class CreateVaccinationDto {
 
   @IsDateString()
   @IsValidDate()
+  @IsNotInFuture()
   date: string;
-
-  @IsOptional()
-  @IsDateString()
-  @IsValidDate()
-  nextDueDate?: string;
-
-  @IsOptional()
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
-  @IsString()
-  @MaxLength(100)
-  batchNumber?: string;
-
-  @IsOptional()
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
-  @IsString()
-  @MaxLength(100)
-  vetName?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(500)
-  notes?: string;
 }
 
-export class UpdateVaccinationDto {
-  @IsOptional()
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+export class UpdateVaccinationDto extends VaccinationOptionsDto {
+  @OptionalNotNull()
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   name?: string;
 
-  @IsOptional()
+  @OptionalNotNull()
   @IsDateString()
   @IsValidDate()
+  @IsNotInFuture()
   date?: string;
-
-  @IsOptional()
-  @IsDateString()
-  @IsValidDate()
-  nextDueDate?: string;
-
-  @IsOptional()
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
-  @IsString()
-  @MaxLength(100)
-  batchNumber?: string;
-
-  @IsOptional()
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
-  @IsString()
-  @MaxLength(100)
-  vetName?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(500)
-  notes?: string;
 }

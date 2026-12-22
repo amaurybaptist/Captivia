@@ -10,6 +10,7 @@ import {
   UpdateVaccinationDto,
 } from './dto/vaccination.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
+import { calendarDate } from '../common/dto/field-rules';
 
 @Injectable()
 export class VaccinationsService {
@@ -19,7 +20,7 @@ export class VaccinationsService {
   ) {}
 
   async findAll(animalId: string, userId: string, page?: PaginationQueryDto) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.vaccination.findMany({
       where: { animalId },
       orderBy: [{ date: 'desc' }, { id: 'asc' }],
@@ -28,7 +29,7 @@ export class VaccinationsService {
   }
 
   async findOne(animalId: string, vaccinationId: string, userId: string) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     const vaccination = await this.prisma.vaccination.findFirst({
       where: { id: vaccinationId, animalId },
     });
@@ -39,8 +40,8 @@ export class VaccinationsService {
   }
 
   /** Le rappel (nextDueDate) ne peut pas être antérieur à la date du vaccin. */
-  private assertNextDueDateValid(date: Date, nextDueDate?: string | null) {
-    if (nextDueDate && new Date(nextDueDate).getTime() < date.getTime()) {
+  private assertNextDueDateValid(date: Date, nextDueDate: Date | null) {
+    if (nextDueDate && nextDueDate.getTime() < date.getTime()) {
       throw new BadRequestException(
         'nextDueDate must be greater than or equal to the vaccination date.',
       );
@@ -48,15 +49,16 @@ export class VaccinationsService {
   }
 
   async create(animalId: string, userId: string, dto: CreateVaccinationDto) {
-    await this.animalsService.findOne(animalId, userId);
-    const date = new Date(dto.date);
-    this.assertNextDueDateValid(date, dto.nextDueDate);
+    await this.animalsService.assertWritable(animalId, userId);
+    const date = calendarDate(dto.date);
+    const nextDueDate = dto.nextDueDate ? calendarDate(dto.nextDueDate) : null;
+    this.assertNextDueDateValid(date, nextDueDate);
     return this.prisma.vaccination.create({
       data: {
         animalId,
         name: dto.name,
         date,
-        nextDueDate: dto.nextDueDate ? new Date(dto.nextDueDate) : null,
+        nextDueDate,
         batchNumber: dto.batchNumber ?? null,
         vetName: dto.vetName ?? null,
         notes: dto.notes ?? null,
@@ -70,21 +72,25 @@ export class VaccinationsService {
     userId: string,
     dto: UpdateVaccinationDto,
   ) {
+    await this.animalsService.assertWritable(animalId, userId);
     const existing = await this.findOne(animalId, vaccinationId, userId);
-    const date = dto.date !== undefined ? new Date(dto.date) : existing.date;
-    this.assertNextDueDateValid(
-      date,
-      dto.nextDueDate ??
-        (dto.nextDueDate === undefined
-          ? existing.nextDueDate?.toISOString()
-          : undefined),
-    );
+    const date =
+      dto.date !== undefined ? calendarDate(dto.date) : existing.date;
+    const nextDueDate =
+      dto.nextDueDate === undefined
+        ? existing.nextDueDate
+        : dto.nextDueDate
+          ? calendarDate(dto.nextDueDate)
+          : null;
+    // Seulement si une date change : corriger le nom d'une fiche ancienne reste possible.
+    if (dto.date !== undefined || dto.nextDueDate !== undefined) {
+      this.assertNextDueDateValid(date, nextDueDate);
+    }
 
     const data: Record<string, unknown> = {};
     if (dto.name !== undefined) data.name = dto.name;
-    if (dto.date !== undefined) data.date = new Date(dto.date);
-    if (dto.nextDueDate !== undefined)
-      data.nextDueDate = dto.nextDueDate ? new Date(dto.nextDueDate) : null;
+    if (dto.date !== undefined) data.date = date;
+    if (dto.nextDueDate !== undefined) data.nextDueDate = nextDueDate;
     if (dto.batchNumber !== undefined) data.batchNumber = dto.batchNumber;
     if (dto.vetName !== undefined) data.vetName = dto.vetName;
     if (dto.notes !== undefined) data.notes = dto.notes;

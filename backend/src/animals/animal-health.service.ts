@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AnimalsService } from './animals.service';
 import {
@@ -6,6 +7,7 @@ import {
   UpdateHealthRecordDto,
 } from './dto/health-record.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
+import { calendarDate } from '../common/dto/field-rules';
 
 @Injectable()
 export class AnimalHealthService {
@@ -15,7 +17,7 @@ export class AnimalHealthService {
   ) {}
 
   async findAll(animalId: string, userId: string, page?: PaginationQueryDto) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.animalHealthRecord.findMany({
       where: { animalId },
       orderBy: [{ date: 'desc' }, { id: 'asc' }],
@@ -24,7 +26,7 @@ export class AnimalHealthService {
   }
 
   async findOne(animalId: string, recordId: string, userId: string) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     const record = await this.prisma.animalHealthRecord.findFirst({
       where: { id: recordId, animalId },
     });
@@ -35,13 +37,13 @@ export class AnimalHealthService {
   }
 
   async create(animalId: string, userId: string, dto: CreateHealthRecordDto) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertWritable(animalId, userId);
     return this.prisma.animalHealthRecord.create({
       data: {
         animalId,
         type: dto.type,
         title: dto.title,
-        date: new Date(dto.date),
+        date: calendarDate(dto.date),
         notes: dto.notes ?? null,
         details: dto.details ? (dto.details as object) : undefined,
       },
@@ -54,13 +56,14 @@ export class AnimalHealthService {
     userId: string,
     dto: UpdateHealthRecordDto,
   ) {
+    await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, recordId, userId);
     const data: Record<string, unknown> = {};
     if (dto.type !== undefined) data.type = dto.type;
     if (dto.title !== undefined) data.title = dto.title;
-    if (dto.date !== undefined) data.date = new Date(dto.date);
+    if (dto.date !== undefined) data.date = calendarDate(dto.date);
     if (dto.notes !== undefined) data.notes = dto.notes;
-    if (dto.details !== undefined) data.details = dto.details;
+    if (dto.details !== undefined) data.details = dto.details ?? Prisma.DbNull;
     return this.prisma.animalHealthRecord.update({
       where: { id: recordId },
       data,

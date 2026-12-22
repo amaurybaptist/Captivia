@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
@@ -50,6 +51,7 @@ describe('AnimalsService', () => {
     },
     animal: {
       create: jest.fn(),
+      update: jest.fn(),
     },
   };
 
@@ -66,7 +68,6 @@ describe('AnimalsService', () => {
       findUnique: jest.fn(),
       update: jest.fn(),
       delete: jest.fn(),
-      count: jest.fn(),
     },
   };
 
@@ -428,24 +429,98 @@ describe('AnimalsService', () => {
     });
   });
 
-  describe('getAnimalCount', () => {
-    it('should return the count of animals for a user', async () => {
-      mockPrismaService.animal.count.mockResolvedValue(3);
+  describe('archivage', () => {
+    it('archive : pose la date et le motif, sans toucher au reste', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue(mockAnimal);
+      mockPrismaService.animal.update.mockResolvedValue({ id: mockAnimalId });
 
-      const result = await service.getAnimalCount(mockUserId);
+      await service.archive(mockAnimalId, mockUserId, 'deceased');
 
-      expect(result).toEqual(3);
-      expect(mockPrismaService.animal.count).toHaveBeenCalledWith({
-        where: { userId: mockUserId },
+      expect(mockPrismaService.animal.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: mockAnimalId },
+          data: { archiveReason: 'deceased', archivedAt: expect.any(Date) },
+        }),
+      );
+    });
+
+    it('animal déjà archivé : le motif change, la date d’origine reste', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue({
+        ...mockAnimal,
+        archivedAt: new Date('2026-01-01T00:00:00Z'),
+      });
+      await service.archive(mockAnimalId, mockUserId, 'rehomed');
+      expect(mockPrismaService.animal.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: { archiveReason: 'rehomed' } }),
+      );
+    });
+
+    it('réactiver sans place libre : 403 ANIMAL_LIMIT, rien n’est écrit', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue({
+        ...mockAnimal,
+        archivedAt: new Date(),
+      });
+      mockTx.user.findUnique.mockResolvedValue({
+        ...mockUser,
+        _count: { animals: 1 },
+      });
+      const error = await service
+        .unarchive(mockAnimalId, mockUserId)
+        .catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(ForbiddenException);
+      expect((error as ForbiddenException).getResponse()).toMatchObject({
+        code: 'ANIMAL_LIMIT',
+      });
+      expect(mockTx.animal.update).not.toHaveBeenCalled();
+    });
+
+    it('la limite ne compte que les animaux non archivés, sous verrou', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue({
+        ...mockAnimal,
+        archivedAt: new Date(),
+      });
+      mockTx.user.findUnique.mockResolvedValue({
+        ...mockUser,
+        _count: { animals: 0 },
+      });
+      await service.unarchive(mockAnimalId, mockUserId);
+      expect(mockTx.$queryRaw).toHaveBeenCalledTimes(1);
+      expect(mockTx.user.findUnique).toHaveBeenCalledWith({
+        where: { id: mockUserId },
+        include: {
+          _count: { select: { animals: { where: { archivedAt: null } } } },
+        },
+      });
+      expect(mockTx.animal.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: { archivedAt: null, archiveReason: null },
+        }),
+      );
+    });
+
+    it('écrire dans le carnet d’un animal archivé : 409 ANIMAL_ARCHIVED', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue({
+        ...mockAnimal,
+        archivedAt: new Date(),
+      });
+      const error = await service
+        .assertWritable(mockAnimalId, mockUserId)
+        .catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(ConflictException);
+      expect((error as ConflictException).getResponse()).toMatchObject({
+        code: 'ANIMAL_ARCHIVED',
       });
     });
 
-    it('should return 0 if user has no animals', async () => {
-      mockPrismaService.animal.count.mockResolvedValue(0);
-
-      const result = await service.getAnimalCount(mockUserId);
-
-      expect(result).toEqual(0);
+    it('archiver l’animal d’un autre : 403', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue({
+        ...mockAnimal,
+        userId: 'other-user-id',
+      });
+      await expect(
+        service.archive(mockAnimalId, mockUserId, 'other'),
+      ).rejects.toThrow(ForbiddenException);
+      expect(mockPrismaService.animal.update).not.toHaveBeenCalled();
     });
   });
 });

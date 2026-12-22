@@ -45,7 +45,10 @@ describe('Mesures (poids / taille)', () => {
         }),
       },
     };
-    const animals = { findOne: jest.fn().mockResolvedValue({ id: 'a1' }) };
+    const animals = {
+      assertOwned: jest.fn().mockResolvedValue({ archivedAt: null }),
+      assertWritable: jest.fn().mockResolvedValue(undefined),
+    };
     const service = new AnimalMeasurementsService(
       prisma as unknown as PrismaService,
       animals as unknown as AnimalsService,
@@ -60,7 +63,7 @@ describe('Mesures (poids / taille)', () => {
       await expect(
         service.create('a1', 'u1', {
           measuredAt: '2026-10-01',
-          weightKg: null as unknown as number,
+          weightKg: null,
         }),
       ).rejects.toThrow(BadRequestException);
     });
@@ -68,11 +71,11 @@ describe('Mesures (poids / taille)', () => {
     it('modification : effacer le seul poids → 400 ; effacer la taille vide → accepté', async () => {
       await expect(
         service.update('a1', 'm1', 'u1', {
-          weightKg: null as unknown as number,
+          weightKg: null,
         }),
       ).rejects.toThrow(BadRequestException);
       await service.update('a1', 'm1', 'u1', {
-        heightCm: null as unknown as number,
+        heightCm: null,
       });
       expect(prisma.animalMeasurement.update).toHaveBeenCalledWith({
         where: { id: 'm1' },

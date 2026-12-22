@@ -15,7 +15,7 @@ export class VetAppointmentsService {
   ) {}
 
   async findAll(animalId: string, userId: string, page?: PaginationQueryDto) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     return this.prisma.vetAppointment.findMany({
       where: { animalId },
       orderBy: [{ date: 'desc' }, { id: 'asc' }],
@@ -24,7 +24,7 @@ export class VetAppointmentsService {
   }
 
   async findOne(animalId: string, appointmentId: string, userId: string) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertOwned(animalId, userId);
     const appointment = await this.prisma.vetAppointment.findFirst({
       where: { id: appointmentId, animalId },
     });
@@ -35,7 +35,7 @@ export class VetAppointmentsService {
   }
 
   async create(animalId: string, userId: string, dto: CreateVetAppointmentDto) {
-    await this.animalsService.findOne(animalId, userId);
+    await this.animalsService.assertWritable(animalId, userId);
     return this.prisma.vetAppointment.create({
       data: {
         animalId,
@@ -45,6 +45,10 @@ export class VetAppointmentsService {
         location: dto.location ?? null,
         notes: dto.notes ?? null,
         reminderDays: dto.reminderDays ?? [7, 1],
+        // Absent : défaut de la base (2 heures) ; null : aucun rappel le jour même.
+        ...(dto.reminderHours !== undefined
+          ? { reminderHours: dto.reminderHours }
+          : {}),
       },
     });
   }
@@ -55,6 +59,7 @@ export class VetAppointmentsService {
     userId: string,
     dto: UpdateVetAppointmentDto,
   ) {
+    await this.animalsService.assertWritable(animalId, userId);
     await this.findOne(animalId, appointmentId, userId);
     const data: Record<string, unknown> = {};
     if (dto.vetName !== undefined) data.vetName = dto.vetName;
@@ -64,6 +69,7 @@ export class VetAppointmentsService {
     if (dto.notes !== undefined) data.notes = dto.notes;
     if (dto.status !== undefined) data.status = dto.status;
     if (dto.reminderDays !== undefined) data.reminderDays = dto.reminderDays;
+    if (dto.reminderHours !== undefined) data.reminderHours = dto.reminderHours;
     return this.prisma.vetAppointment.update({
       where: { id: appointmentId },
       data,
