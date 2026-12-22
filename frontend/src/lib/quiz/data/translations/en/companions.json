@@ -1,0 +1,2554 @@
+{
+  "sourceSha256": "dfa8bfd69a0ca1669535beb0b1b7310f0c26535a8066cded1d7c65fd214fd9b5",
+  "locale": "en",
+  "questions": [
+    {
+      "id": "companions-001",
+      "animal": "Dog",
+      "prompt": "Someone hugs a dog. It turns its head away, flattens its ears and yawns. What is it showing?",
+      "options": [
+        "That the hug makes it uncomfortable",
+        "That it would like a longer hug",
+        "That it is blissfully nodding off",
+        "That it is asking for its dinner"
+      ],
+      "explanation": "Held in someone’s arms, a dog can no longer move away, and many dislike that. Turning the head and flattening the ears are signs of this; yawning is more often a way of releasing tension than a sign of tiredness. Open your arms and offer a stroke or a game instead.",
+      "didYouKnow": "Licking its nose can also be a sign of stress: the dog may be trying to calm itself, a little like a child sucking its thumb.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-002",
+      "animal": "Dog",
+      "prompt": "A dog you don’t know is wagging its tail. What does that tell you?",
+      "options": [
+        "That it is happy and wants to play",
+        "That it is willing to be stroked",
+        "That it may be happy, or worried",
+        "That it has met you before"
+      ],
+      "explanation": "A dog wags its tail when it is excited, but also when it is worried. The tail alone is not enough, so look at the whole body, the face and what is going on around it. A loose body and a relaxed face are reassuring; a low tail with a small wag usually means the dog is anxious.",
+      "didYouKnow": "A tail that spins round like a propeller is usually reserved for people and dogs the animal knows well.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-003",
+      "animal": "Dog",
+      "prompt": "Your dog growls when someone comes near its bed. What is the right response?",
+      "options": [
+        "Tell it off so it won’t dare do it again",
+        "Keep walking closer so it gets used to it",
+        "Stare at it until it goes quiet",
+        "Stop and give it some space"
+      ],
+      "explanation": "A growl is a warning: the dog feels uncomfortable or afraid and is asking for space. Punishing it may teach it to stop warning you and go straight to a bite. Move away, work out what bothered it, and talk to a vet if it keeps happening.",
+      "didYouKnow": "Between dogs, a direct, fixed stare is a threat or a challenge. It is best not to stare a dog in the eyes.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-004",
+      "animal": "Dog",
+      "prompt": "You come home to a torn cushion and raise your voice. Your dog lowers its head, ears back. Why?",
+      "options": [
+        "It is sorry for ruining the cushion",
+        "It is reacting to your annoyance",
+        "It is pretending so you’ll forgive it",
+        "It is owning up to what it did"
+      ],
+      "explanation": "This ‘guilty’ look is a way of appeasing someone who seems cross. The dog does not connect your anger with what it did earlier: telling it off when you get home only makes it more anxious next time. Clear up without comment and look for the cause.",
+      "didYouKnow": "In a study of 14 dogs, the guilty look appeared more often when the owner told them off, and this effect was stronger in the dogs that had been obedient.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-005",
+      "animal": "Dog",
+      "prompt": "It is 22°C and you are driving off to run an errand. Where will your dog be safe?",
+      "options": [
+        "In the car, parked in the shade",
+        "In the car, with the windows ajar",
+        "At home, somewhere cool",
+        "In the car, with the air con on"
+      ],
+      "explanation": "Even when it is 22°C outside, the inside of a car can reach 47°C within an hour. Neither shade nor open windows are enough, and the air conditioning can fail without you knowing. In mild or hot weather, never leave your dog alone in a car, even for a few minutes.",
+      "didYouKnow": "Cars are not the only trap: conservatories, caravans, garden sheds and tents heat up quickly too.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-006",
+      "animal": "Dog",
+      "prompt": "In what situation do most cases of heatstroke in dogs occur?",
+      "options": [
+        "In a closed car",
+        "During a nap in the sun",
+        "During exercise or play",
+        "In a stuffy room"
+      ],
+      "explanation": "Cars come to mind first, but in the UK nearly three out of four cases of heatstroke start during play or exercise. Dogs sweat very little and may keep running even when they are too hot. On hot days, go out early in the morning or in the evening, and end the game before your dog does.",
+      "didYouKnow": "Flat-faced dogs, such as pugs and bulldogs, are at greater risk of heatstroke because panting cools them less well.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-007",
+      "animal": "Dog",
+      "prompt": "Your dog has heatstroke. You have moved it into the shade. What should you do next?",
+      "options": [
+        "Wrap it in a wet towel",
+        "Drive off without cooling it",
+        "Pour cold water over its body",
+        "Force it to drink lots of water"
+      ],
+      "explanation": "The longer a dog stays too hot, the greater the danger: cool it first, call the vet, then take it in without delay. Tap water is fine; avoid the nose and mouth. A wet towel laid over the dog would trap the heat. Offer water to drink, but don’t force it.",
+      "didYouKnow": "A dog’s normal temperature is usually between 38 and 39°C. Above 40°C, it is at risk of heatstroke.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-008",
+      "animal": "Dog",
+      "prompt": "Your dog has swallowed a few raisins and seems perfectly well. What should you do?",
+      "options": [
+        "Wait and see if it falls ill",
+        "Call the vet straight away",
+        "Make it vomit yourself",
+        "Give it a big meal"
+      ],
+      "explanation": "Grapes and raisins can damage a dog’s kidneys, sometimes in very small amounts. Some dogs show few signs while others become seriously ill, and there is no way to predict which. Call before any symptoms appear: it is for the vet to decide whether the dog should be made to vomit.",
+      "didYouKnow": "Having eaten grapes before without trouble is no protection: a dog can become seriously ill the next time.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-009",
+      "animal": "Dog",
+      "prompt": "Which of these products may contain xylitol, which is highly toxic to dogs?",
+      "options": [
+        "Plain boiled white rice",
+        "Cooked chicken breast",
+        "Sugar-free chewing gum",
+        "Raw carrot pieces"
+      ],
+      "explanation": "Xylitol replaces sugar in some chewing gums, sweets, cakes and toothpastes. In dogs, even a small amount can make blood sugar plummet and damage the liver. Keep bags and packets out of reach; if your dog swallows any, call a vet or an animal poison helpline straight away.",
+      "didYouKnow": "On some labels, xylitol goes by another name: ‘birch sugar’.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-010",
+      "animal": "Dog",
+      "prompt": "Weight for weight, which chocolate is usually the most dangerous for a dog?",
+      "options": [
+        "Milk chocolate",
+        "White chocolate",
+        "Praline milk chocolate",
+        "Dark chocolate"
+      ],
+      "explanation": "The danger comes mainly from theobromine, a substance in cocoa that dogs cope with badly. Dark chocolate, cooking chocolate and cocoa powder usually contain more of it than milk chocolate. No chocolate is safe for dogs: if yours eats any, even a little, call your vet.",
+      "didYouKnow": "At Christmas, a dog may tear through wrapping paper to get at chocolates, so keep those presents out of its reach.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-011",
+      "animal": "Dog",
+      "prompt": "A dog has eaten a dish containing onion. When do signs of poisoning usually show?",
+      "options": [
+        "After a few days",
+        "Within ten minutes",
+        "Within the first hour",
+        "After several months"
+      ],
+      "explanation": "Onions, garlic, chives and leeks can damage red blood cells, which carry oxygen. Signs are possible from the first day, but they often take a few days to appear. A dog that seems fine this evening is therefore not out of danger: call the vet without waiting.",
+      "didYouKnow": "Unusual tiredness, pale gums or difficulty breathing can point to this shortage of red blood cells, known as anaemia.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-012",
+      "animal": "Dog",
+      "prompt": "While you are out, your dog doesn’t bark or destroy anything. What does that prove?",
+      "options": [
+        "Nothing: it may be hiding its distress",
+        "That it sleeps until you get back",
+        "That it has got used to being alone",
+        "That it is old enough to be left alone"
+      ],
+      "explanation": "According to the RSPCA, a major British charity, eight out of ten dogs struggle when left alone and half of them show no obvious sign of it. Film your dog now and then while you are out. If it paces, pants or ignores a treat it loves, it needs help learning to be on its own.",
+      "didYouKnow": "The RSPCA recommends not leaving a dog alone for more than four hours, and a puppy for far less.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-013",
+      "animal": "Dog",
+      "prompt": "A dog is chewing a bone. You reach out: it freezes, stiff all over, and stares at you. What does this mean?",
+      "options": [
+        "It feels threatened and may bite",
+        "It is obedient and awaiting a command",
+        "It is offering to share its bone",
+        "It is relaxing as you come closer"
+      ],
+      "explanation": "A frozen body and a fixed stare are signs of very high stress. If the threat stays put, the dog may growl, snap or bite. Calmly withdraw your hand, move away and let it finish. Teach children not to disturb a dog that is eating.",
+      "didYouKnow": "Before it gets to this point, a dog often gives subtle signals: it turns its head away, shows the whites of its eyes or walks off.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-014",
+      "animal": "Dog",
+      "prompt": "According to animal welfare charities, how much sleep do most dogs need every 24 hours?",
+      "options": [
+        "About 4 hours",
+        "About 6 hours",
+        "About 8 hours",
+        "At least 12 hours"
+      ],
+      "explanation": "These charities suggest 12 to 16 hours a day, and even more for puppies and older dogs. One study measured a little less, about 10 hours. Give your dog several quiet spots and don’t disturb it while it is resting there. If its sleep changes, talk to your vet.",
+      "didYouKnow": "According to a British survey, dogs that sleep less than ten hours a day may growl or bite more often.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-015",
+      "animal": "Dog",
+      "prompt": "On a walk, your dog stops for a long time to sniff a bush. What is it doing?",
+      "options": [
+        "Disobeying you on purpose",
+        "Showing that it is hungry",
+        "Telling you it wants to go home",
+        "Finding out about its surroundings"
+      ],
+      "explanation": "Sniffing is natural behaviour, and one of the main ways a dog gets to know its environment. Being pulled away at every stop can be very frustrating. Give your dog time, vary your routes and regularly plan a walk where it gets to choose the smells.",
+      "didYouKnow": "Sniffing exercises the mind too: a walk where the dog can sniff at its own pace is good mental stimulation.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-016",
+      "animal": "Dog",
+      "prompt": "Which sign in a large dog could point to a bloated, twisted stomach, a life-threatening emergency?",
+      "options": [
+        "Retching without bringing anything up",
+        "Brief hiccups straight after a meal",
+        "A burp after having a drink",
+        "Snoring during a nap"
+      ],
+      "explanation": "In this condition, the stomach fills with gas and then twists. The dog is restless and retches but brings up nothing, or just a little froth. Its belly may swell, but this is not always visible. Don’t wait for it to improve: call a vet immediately, day or night.",
+      "didYouKnow": "Any dog can be affected, but above all giant or deep-chested breeds such as the Great Dane and the German Shepherd.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-017",
+      "animal": "Dog",
+      "prompt": "Your elderly dog is slowing down and is stiff when it gets up. What is the best decision?",
+      "options": [
+        "Make it run for longer",
+        "Have a vet look at it",
+        "Put it down to old age",
+        "Stop all its walks"
+      ],
+      "explanation": "People often assume a dog slows down because it is getting old. Sometimes that is true, but there may be pain behind it, such as the pain of osteoarthritis, wear and tear in the joints. An examination can tell you and help your dog. In the meantime, avoid sudden exertion.",
+      "didYouKnow": "Some dogs hide their pain very well: even stiffness that looks mild deserves a check-up.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-018",
+      "animal": "Dog",
+      "prompt": "Your dog eats with a good appetite. What does that tell you about its teeth?",
+      "options": [
+        "They are healthy, or it wouldn’t eat",
+        "They don’t need to be checked",
+        "They clean themselves",
+        "They may still be hurting"
+      ],
+      "explanation": "Most dogs with dental problems carry on eating, even when they are in pain. A good appetite therefore proves nothing. Look in your dog’s mouth regularly, have it checked at least once a year, and brush its teeth every day if you can, using dog toothpaste.",
+      "didYouKnow": "Human toothpaste can be toxic to dogs. There are toothpastes made for them, flavoured with chicken or liver.",
+      "imageCaption": "Dog"
+    },
+    {
+      "id": "companions-019",
+      "animal": "Cat",
+      "prompt": "A cat walks up to you with its tail straight up and its body relaxed. What is it saying?",
+      "options": [
+        "That it is about to attack",
+        "That it is afraid of you",
+        "That it is greeting you as a friend",
+        "That it is defending its territory"
+      ],
+      "explanation": "A tail held upright usually signals friendly intentions, towards a person or another cat. Let the cat come to you and gently hold out your hand so that it can choose to make contact. Don’t confuse this with a puffed-up tail with the fur on end: that cat needs space.",
+      "didYouKnow": "When a cat rubs its head or cheek against you, it leaves its scent there: it is marking you as someone safe.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-020",
+      "animal": "Cat",
+      "prompt": "Your cat looks at you, then slowly closes and opens its eyes. How should you reply?",
+      "options": [
+        "Blink slowly back at it",
+        "Stare at it without blinking",
+        "Blow gently on its nose",
+        "Go ‘psst psst’ close to its ear"
+      ],
+      "explanation": "This slow blink shows that the cat is relaxed in your company. You can tell it the same thing: blink slowly and turn your head slightly. Avoid staring, which it may see as a threat, and ‘sss’ sounds, which resemble hissing.",
+      "didYouKnow": "In one study, cats were more willing to approach a stranger after an exchange of slow blinks than after a neutral expression.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-021",
+      "animal": "Cat",
+      "prompt": "Your cat rolls onto its back in front of you and shows its belly. What is it most often saying?",
+      "options": [
+        "‘I trust you, hello’",
+        "‘Stroke my belly’",
+        "‘I give in, you’re the boss’",
+        "‘I’ve got tummy ache’"
+      ],
+      "explanation": "The belly is a very vulnerable area. Showing it is often a sign of trust and a greeting, and rarely a request to be stroked there. Respond by stroking its head. If it grabs your hand when you touch its belly, it is not betraying you: it is protecting itself.",
+      "didYouKnow": "An unspayed female may also roll on the ground when she is in season.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-022",
+      "animal": "Cat",
+      "prompt": "At the vet’s, your cat is tense and purring. What should you make of it?",
+      "options": [
+        "It is happy, since it is purring",
+        "It is hungry and asking for food",
+        "It is falling asleep in its carrier",
+        "It may be stressed or in pain"
+      ],
+      "explanation": "Cats often purr because they are content, but they can also do it when they are stressed or in pain. The rest of the picture helps you decide: muscles, ears, posture and the situation. A cat that purrs while hiding or eating less needs to see a vet.",
+      "didYouKnow": "A mother cat may purr to reassure her young, and kittens sometimes purr while suckling.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-023",
+      "animal": "Cat",
+      "prompt": "According to the charity iCatCare, what is the minimum number of litter trays for two cats?",
+      "options": [
+        "Three trays",
+        "Just one tray",
+        "Two trays",
+        "Five trays"
+      ],
+      "explanation": "iCatCare recommends one tray per cat, plus one. For two cats, that makes three. A tray that is dirty, occupied or watched over by the other cat may drive one of them to go elsewhere. Scoop out the waste at least once a day, or better still twice.",
+      "didYouKnow": "Many shop-bought trays are too small. The ideal length is one and a half times that of the cat, from its nose to the base of its tail.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-024",
+      "animal": "Cat",
+      "prompt": "All your cats’ litter trays are lined up side by side. What is the problem?",
+      "options": [
+        "The cats go in the wrong tray",
+        "The cats dirty more litter",
+        "The cats play in them instead",
+        "The cats see one big tray"
+      ],
+      "explanation": "Trays pushed up against each other count as one: a cat can block another’s access without you noticing. Spread them around several quiet places, away from food bowls, busy areas and a noisy washing machine.",
+      "didYouKnow": "Cats often shun a tray placed near a cat flap or a large window: they feel exposed to whatever is going on outside.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-025",
+      "animal": "Cat",
+      "prompt": "Your male cat keeps going to the litter tray and straining, but hardly anything comes out. What should you do?",
+      "options": [
+        "Call a vet urgently",
+        "Wait until tomorrow to see",
+        "Change the brand of litter",
+        "Give it more dry food"
+      ],
+      "explanation": "Its bladder may be blocked. Urine builds up, and the cat can die if it is not treated in time. Don’t wait to see if it passes: call immediately, even at night. Checking the tray every day helps you spot this change very early.",
+      "didYouKnow": "Males are affected far more often than females: their urethra, the tube that carries urine out, is longer and narrower.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-026",
+      "animal": "Cat",
+      "prompt": "Which drink is all a healthy adult cat needs?",
+      "options": [
+        "Cow’s milk",
+        "Diluted cream",
+        "Lactose-free milk",
+        "Fresh water"
+      ],
+      "explanation": "The cat with its saucer of milk belongs in cartoons. Most adult cats have trouble digesting lactose, the sugar in milk, which can give them diarrhoea. Lactose-free milk avoids that problem but is very high in calories. Keep clean water available day and night.",
+      "didYouKnow": "Kittens digest their mother’s milk well thanks to a substance called lactase, which their bodies often produce less of as they grow.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-027",
+      "animal": "Cat",
+      "prompt": "Which part of a true lily is dangerous to cats?",
+      "options": [
+        "Only the bulb hidden in the soil",
+        "The whole plant, and the vase water",
+        "Only the wilted flowers",
+        "Only the cut stems"
+      ],
+      "explanation": "Stem, leaves, flowers, pollen, vase water: all of it is toxic. A few grains of pollen licked off the fur can cause fatal kidney failure in less than three days. Don’t keep true lilies or daylilies if you live with a cat. After even the slightest contact, call a vet straight away.",
+      "didYouKnow": "Lily of the valley is not a true lily, but it too is very dangerous to cats and dogs: it disrupts the heartbeat.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-028",
+      "animal": "Cat",
+      "prompt": "An adult cat has stopped eating altogether. When should you call the vet, at the latest?",
+      "options": [
+        "After one day",
+        "After three days",
+        "After one week",
+        "After two weeks"
+      ],
+      "explanation": "A cat does not stop eating for no reason. After a few days without food, its body fat can flood the liver and stop it working, which can be fatal. Call after 24 hours, and sooner if the cat is vomiting or seems listless, or if it is a kitten.",
+      "didYouKnow": "Overweight cats are more prone to this liver disease: their fat reserves do not protect them when they stop eating.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-029",
+      "animal": "Cat",
+      "prompt": "Fireworks go off and your cat bolts under the bed. What should you do?",
+      "options": [
+        "Leave it in its hiding place",
+        "Pull it out to comfort it",
+        "Block off its hiding place for next time",
+        "Keep calling until it comes out"
+      ],
+      "explanation": "Hiding helps a cat feel safe. Dragging it out would only add a second fright to the first. Let it come out when it is ready, and always keep several refuges available: a cardboard box on its side or a wardrobe left ajar will do nicely.",
+      "didYouKnow": "A cat that hides more than usual, for no obvious reason, may be in pain: this is a sign to have checked by a vet.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-030",
+      "animal": "Cat",
+      "prompt": "Why do cats like to settle on top of a wardrobe?",
+      "options": [
+        "They want to dominate you",
+        "They are sulking after a row",
+        "They are watching for mealtime",
+        "They feel safer up there"
+      ],
+      "explanation": "From up there, a cat can watch what is going on around it, which is reassuring, especially if it is anxious. Offer it a sturdy shelf, a windowsill or the top of a wardrobe with a blanket. A stool placed alongside will help it climb up, particularly if it is elderly.",
+      "didYouKnow": "A cat that hesitates before a jump it used to manage easily may be in pain: talk to your vet about it.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-031",
+      "animal": "Cat",
+      "prompt": "Which upright scratching post suits most adult cats?",
+      "options": [
+        "A tall, very stable one",
+        "A short, very stable one",
+        "A tall one that wobbles",
+        "A short one made for kittens"
+      ],
+      "explanation": "When a cat scratches, it stretches out to its full length and leans with its full weight. It needs a post that is tall enough, about 60 cm for an average cat, and that does not move. Place it near where the cat sleeps or by the furniture it scratches. If it prefers carpets, try a flat scratcher.",
+      "didYouKnow": "Scratching keeps the claws in good condition and also leaves a message: glands between the toes deposit the cat’s scent.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-032",
+      "animal": "Cat",
+      "prompt": "Your two cats never fight. Which sign shows that they really get on?",
+      "options": [
+        "They lick each other",
+        "They live on different floors",
+        "They take turns in the living room",
+        "They eat without looking at each other"
+      ],
+      "explanation": "A lack of fighting is no proof of friendship. Bonded cats sleep curled up together, rub against each other and groom one another. Those that divide up the rooms or the hours merely tolerate each other, sometimes with some stress. Give each cat its own bowls, trays and beds, in separate places.",
+      "didYouKnow": "Even cats from the same family can drift apart as they become adults, between 18 months and 4 years old, or after a house move.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-033",
+      "animal": "Cat",
+      "prompt": "Your cat sleeps more, plays less and no longer jumps on the sofa, but isn’t limping. What should you think?",
+      "options": [
+        "It isn’t in pain, since it isn’t limping",
+        "It is sulking, and will get over it",
+        "It has grown lazy with age",
+        "It may be in pain and needs a vet"
+      ],
+      "explanation": "Cats hide their pain. Rather than limping, they often change their habits: they jump less, play less, sleep more or are less willing to be touched. Note what has changed, film your cat if you can and take it to the vet. Relieving the pain can transform its daily life.",
+      "didYouKnow": "An unkempt or matted coat, especially in hard-to-reach places, can also be a sign of pain.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-034",
+      "animal": "Cat",
+      "prompt": "Where is the best place for a cat’s water bowl?",
+      "options": [
+        "Right up against its food bowl",
+        "Right next to its litter tray",
+        "Well away from its food bowl",
+        "Between its food and its litter tray"
+      ],
+      "explanation": "Cats generally prefer not to drink where they eat. Put the water in another part of the home, away from the litter tray too, and change it often. This matters even more if your cat eats dry food, which contains far less water than wet food. A double bowl is therefore not ideal.",
+      "didYouKnow": "Cats like to eat little and often: several small meals a day are better than a single big one.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-035",
+      "animal": "Cat",
+      "prompt": "Your dog has just been given a flea treatment containing permethrin. What should you do about your cat?",
+      "options": [
+        "Give it half a dose of the product",
+        "Prevent any contact between them",
+        "Nothing, only the dog was treated",
+        "Let them sleep together"
+      ],
+      "explanation": "Permethrin, found in some flea treatments for dogs, is highly toxic to cats, even in tiny amounts. Rubbing against the dog or sharing its sofa can be enough. The charity iCatCare advises keeping them apart for 72 hours. If there is any contact, call a vet right away.",
+      "didYouKnow": "A cat’s liver cannot make certain substances harmless, so a product that is safe for a dog can poison a cat.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-036",
+      "animal": "Cat",
+      "prompt": "You are bringing home a second cat. Once it has settled in its own room, what is the next step?",
+      "options": [
+        "Shut them in together for an hour",
+        "Swap a blanket between them",
+        "Feed them from the same bowl",
+        "Hold them up nose to nose"
+      ],
+      "explanation": "Cats recognise each other first by smell. Swapping a blanket lets each one get used to the other before they meet. If one hisses at the fabric or avoids it, slow down. Cats brought face to face too quickly may stay in conflict for life.",
+      "didYouKnow": "Cats are solitary by nature and many prefer to be the only pet in the home: a second cat is not always a gift.",
+      "imageCaption": "Cat"
+    },
+    {
+      "id": "companions-037",
+      "animal": "Rabbit",
+      "prompt": "What should a rabbit mainly eat, every day?",
+      "options": [
+        "Hay and grass",
+        "Pellets",
+        "Carrots and fruit",
+        "A seed mix"
+      ],
+      "explanation": "Hay and grass should make up about 85% of what a rabbit eats. Chewing it for hours wears down its teeth, which grow throughout its life. Provide unlimited clean, sweet-smelling hay, and keep pellets to a small ration.",
+      "didYouKnow": "To judge how much hay to give, allow a bundle each day at least as big as the rabbit itself.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-038",
+      "animal": "Rabbit",
+      "prompt": "In cartoons, rabbits live on nothing but carrots. What place should carrots have in real life?",
+      "options": [
+        "A whole carrot every day",
+        "A small piece now and then",
+        "Carrots every day, without hay",
+        "Cooked carrots only"
+      ],
+      "explanation": "Carrots are very sugary: in large amounts, they harm a rabbit’s teeth and make it put on weight. A small piece should remain an occasional treat. For everyday meals, rely on hay and fresh greens.",
+      "didYouKnow": "Carrot tops, on the other hand, make a much better treat than the root.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-039",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit leaps up, twists in the air and lands on its feet. What is it feeling?",
+      "options": [
+        "Joy",
+        "Fear",
+        "Anger",
+        "Pain"
+      ],
+      "explanation": "This twisting jump is called a ‘binky’, and it is the sign of a very happy rabbit. It needs room and a non-slip floor to take off. Let your rabbit do it in its own time, without trying to trigger the jump.",
+      "didYouKnow": "A contented rabbit may also grind its teeth very gently, making a soft sound a bit like a cat’s purr.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-040",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit freezes, then thumps the ground with its hind feet. What is it saying?",
+      "options": [
+        "‘I’d like a nice long stroke’",
+        "‘I’m really happy’",
+        "‘Something is worrying me’",
+        "‘I feel like sleeping’"
+      ],
+      "explanation": "Thumping warns others of possible danger. A rabbit may also do it to show fear or annoyance. Look for what is bothering it, whether a noise, a smell or a movement, and make sure it has a shelter to retreat to.",
+      "didYouKnow": "A rabbit whose nose twitches constantly is usually at ease. If it stays still, chin tucked in and nose motionless, it is often uncomfortable.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-041",
+      "animal": "Rabbit",
+      "prompt": "What is the best company for a rabbit?",
+      "options": [
+        "A guinea pig",
+        "Another rabbit",
+        "A calm cat",
+        "A tame rat"
+      ],
+      "explanation": "Rabbits are very social animals, and even plenty of attention from you cannot replace another rabbit. A neutered male and a spayed female often get on well. Introduce them gradually, with advice from a vet.",
+      "didYouKnow": "A rabbit living alone can suffer so much that it develops abnormal behaviour. Yet in the UK, 42% of pet rabbits were living without another rabbit in 2024.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-042",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit rubs its chin against a table leg. Why?",
+      "options": [
+        "It is scratching a tooth",
+        "It is asking for its evening meal",
+        "It is leaving its scent there",
+        "It is too hot"
+      ],
+      "explanation": "Rabbits have small glands under the chin that leave their scent. By rubbing against objects, a rabbit marks them as its own, and the place becomes familiar and reassuring. After cleaning, put back a little used litter so that it recognises its surroundings.",
+      "didYouKnow": "Rabbits also mark their territory with droppings and urine.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-043",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit is crouched low, muscles tense, ears flat, pupils wide. What should you do?",
+      "options": [
+        "Pick it up to comfort it",
+        "Stroke it for longer",
+        "Give it some space",
+        "Turn it onto its back"
+      ],
+      "explanation": "This posture shows a very worried rabbit that does not want to be approached. Step back, reduce the noise and leave it somewhere to hide. If it stays like this or its behaviour changes, ask your vet. Putting it on its back would frighten it even more.",
+      "didYouKnow": "A relaxed rabbit may also lie stretched right out. The difference is that its body is loose and its eyes are sometimes half closed.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-044",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit hasn’t touched its hay since this morning and has stopped producing droppings. What should you do?",
+      "options": [
+        "Wait until tomorrow for its appetite to return",
+        "Call the vet without delay",
+        "Offer it a whole carrot",
+        "Take its hay away until evening"
+      ],
+      "explanation": "In rabbits, not eating is an emergency. After more than six hours without food, the gut can stop moving, which can be fatal. Call the vet straight away, even if your rabbit just seems a little quiet.",
+      "didYouKnow": "Rabbits are prey animals: they often hide pain so as not to look weak. A change in appetite or droppings is therefore a valuable clue.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-045",
+      "animal": "Rabbit",
+      "prompt": "According to the RSPCA, what is the minimum floor space for two medium-sized rabbits, day and night?",
+      "options": [
+        "2 m by 1 m",
+        "1.5 m by 60 cm",
+        "3 m by 2 m",
+        "1 m by 50 cm"
+      ],
+      "explanation": "The RSPCA, a British animal welfare charity, asks for at least 3 m by 2 m, and 1 m in height, shelter included. Rabbits need to be able to run, jump and stand up without touching the roof. A hutch alone is too small: keep it permanently connected to a run.",
+      "didYouKnow": "Rabbits are most active early in the morning, in the late afternoon and at night: that is when they need their run the most.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-046",
+      "animal": "Rabbit",
+      "prompt": "In warm weather, what should you check twice a day on a rabbit?",
+      "options": [
+        "Its rear end",
+        "Its whiskers",
+        "Its feet",
+        "Its claws"
+      ],
+      "explanation": "Urine or droppings stuck to the fur attract flies. They lay eggs there, and the maggots can seriously damage the skin in a single day. Keep the litter clean and, if you see eggs or maggots, contact a vet immediately.",
+      "didYouKnow": "Don’t use ordinary insect repellent: many are unsuitable for rabbits and can kill them. Your vet knows which products are safe.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-047",
+      "animal": "Rabbit",
+      "prompt": "Which sign should make you suspect heatstroke in a rabbit on a summer’s day?",
+      "options": [
+        "Red, burning hot ears",
+        "Cold, pale ears",
+        "Paws covered in sweat",
+        "Repeated twisting leaps"
+      ],
+      "explanation": "Rabbits lose heat mainly through their skin and ears. Red, burning hot ears, rapid breathing or a rabbit with no strength should set off alarm bells. Move it into the shade at once, wet its ears with cold water, then call the vet right away.",
+      "didYouKnow": "Wild rabbits escape the heat by staying in their burrows. In your home, 10 to 20°C is ideal.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-048",
+      "animal": "Rabbit",
+      "prompt": "Placed on its back, a rabbit stops moving. What is really happening?",
+      "options": [
+        "It is playing dead out of fear",
+        "It is relaxing at last, trusting you",
+        "It has fallen asleep at once",
+        "It is asking to be stroked"
+      ],
+      "explanation": "This stillness is the reflex of prey seized by a predator. The rabbit looks calm, but it is still alert and its body is under stress. Don’t turn it over: if you have to carry it, support its chest and hindquarters and hold it close to you.",
+      "didYouKnow": "Never lift a rabbit by its ears or by the scruff of its neck: it is very stressful and can injure it.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-049",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit stays hunched up and still, grinding its teeth loudly. What does this mean?",
+      "options": [
+        "It is purring with pleasure",
+        "It is wearing down its teeth",
+        "It is calling a friend",
+        "It may be in pain"
+      ],
+      "explanation": "Loud grinding can be a sign of pain and calls for a vet’s advice without delay. Don’t confuse it with the very soft grinding of a relaxed rabbit. Also check whether it is eating, moving about and passing droppings.",
+      "didYouKnow": "A rabbit’s front teeth grow by 2 to 3 mm a week. Chewing hay all day long is what helps to wear them down.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-050",
+      "animal": "Rabbit",
+      "prompt": "Your rabbit eats soft, shiny droppings, taken straight from under its body. What should you do?",
+      "options": [
+        "Stop it doing so",
+        "Nothing, it needs them",
+        "Change its litter",
+        "Cut down on hay"
+      ],
+      "explanation": "Rabbits produce two kinds of droppings: dry pellets, and others that are soft, shiny and rich in nutrients. They eat the latter, and this is a normal part of their diet. If the soft ones stay stuck to the fur, mention it to your vet.",
+      "didYouKnow": "Guinea pigs do the same: they too eat some of their droppings, the softest ones, to get all the nutrients out of them.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-051",
+      "animal": "Rabbit",
+      "prompt": "Why avoid colourful muesli-style mixes for a rabbit?",
+      "options": [
+        "It can’t smell or taste them",
+        "They contain too much hay",
+        "They wear its teeth down too fast",
+        "It picks out the sweetest bits"
+      ],
+      "explanation": "Given a mix, a rabbit often chooses the sugary pieces and leaves the rest. Over time, it may put on weight and develop tooth and tummy trouble. Choose pellets that are all identical, and switch from one food to the other gradually.",
+      "didYouKnow": "Even good pellets should be given in small amounts: when the bowl is always full, a rabbit may neglect its hay.",
+      "imageCaption": "Rabbit"
+    },
+    {
+      "id": "companions-052",
+      "animal": "Guinea pig",
+      "prompt": "Your guinea pig lets out loud ‘wheek, wheek’ calls when the fridge door opens. Why?",
+      "options": [
+        "It is hoping for food",
+        "It is very frightened",
+        "It is angry",
+        "It wants to sleep"
+      ],
+      "explanation": "This high-pitched call often follows a sound that announces food or play. It is a good moment to serve the day’s greens. A shorter, more piercing cry, on the other hand, can mean fear or pain: go and see what is happening.",
+      "didYouKnow": "This call seems to be aimed mainly at humans: it has only rarely been heard in wild guinea pigs.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-053",
+      "animal": "Guinea pig",
+      "prompt": "Your guinea pig lives alone. Which companion would suit it best?",
+      "options": [
+        "A dwarf rabbit",
+        "A hamster",
+        "A guinea pig",
+        "A ferret"
+      ],
+      "explanation": "Guinea pigs prefer the company of their own kind, who speak the same language. A rabbit may knock one about or injure it, even without meaning to. Introduce the two guinea pigs gradually, with enough hiding places for each of them.",
+      "didYouKnow": "A healthy rabbit can carry a bacterium that is harmless to itself but can give a guinea pig a serious respiratory disease.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-054",
+      "animal": "Guinea pig",
+      "prompt": "Your guinea pig suddenly jumps on the spot like a kernel of popcorn. What is going on?",
+      "options": [
+        "It is excited and happy",
+        "It is trying to bite you",
+        "It is cold and trying to warm up",
+        "It is trying to scratch itself"
+      ],
+      "explanation": "These little leaps, sometimes with a twist, are normal behaviour for a happy guinea pig. Give it enough space and headroom to enjoy them. If the jumping doesn’t stop or your guinea pig seems to have lost control of its body, call the vet.",
+      "didYouKnow": "In its wild ancestors, this jump may have served to confuse a predator during an escape.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-055",
+      "animal": "Guinea pig",
+      "prompt": "How should you approach a guinea pig without frightening it?",
+      "options": [
+        "From above, with a quick movement",
+        "From behind, without a sound",
+        "From the front, hand near the ground",
+        "By tapping on its cage"
+      ],
+      "explanation": "Many of its natural predators are birds, so a hand coming down from above soon worries it. Approach from the front and keep low, with no sudden movements. To carry it, support its chest and hindquarters, and stay close to the ground.",
+      "didYouKnow": "A guinea pig’s eyes, set on the sides of its head, take in a wide view, but it may not see well right in front of its nose: move your hand forward slowly.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-056",
+      "animal": "Guinea pig",
+      "prompt": "Your guinea pig chatters its teeth at its companion. What is it saying?",
+      "options": [
+        "‘Back off’",
+        "‘Come and play’",
+        "‘I’m cold’",
+        "‘I’m hungry’"
+      ],
+      "explanation": "Teeth chattering is a warning: it is annoyed and wants some distance. Check that each animal has its own shelter, water and feeding spot. If the sound comes back often or the fur stands on end, a check-up at the vet’s can rule out a health problem.",
+      "didYouKnow": "A guinea pig can send you the same message: if it chatters its teeth while you are stroking it, stop.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-057",
+      "animal": "Guinea pig",
+      "prompt": "There is a loud noise and your guinea pig goes as stiff as a statue. Why?",
+      "options": [
+        "It has just fallen asleep",
+        "It senses danger",
+        "It is sulking in its corner",
+        "It is enjoying the sound"
+      ],
+      "explanation": "Faced with danger, a guinea pig freezes or suddenly bolts. Don’t pick it up at that moment: reduce the noise and wait until it moves again. A hiding place for each guinea pig, plus one to spare, helps it feel safe.",
+      "didYouKnow": "Sometimes novelty is enough: when it meets an unfamiliar smell or object, its first reflex is also to keep still.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-058",
+      "animal": "Guinea pig",
+      "prompt": "Why give a guinea pig greens rich in vitamin C every day?",
+      "options": [
+        "Its body cannot make any",
+        "It replaces the morning hay",
+        "It removes the need to drink",
+        "It slows its tooth growth"
+      ],
+      "explanation": "Most mammals make their own vitamin C, but guinea pigs do not: it has to come from their food. A guinea pig that lacks it may be tired, lose weight or have swollen joints. Give it greens and suitable pellets, and see a vet if you are in any doubt.",
+      "didYouKnow": "Peppers and parsley are rich in vitamin C and can be on the menu often. Broccoli contains it too, but should be given in small amounts, a few times a week.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-059",
+      "animal": "Guinea pig",
+      "prompt": "Above what temperature is a guinea pig at risk of heatstroke?",
+      "options": [
+        "Above 32°C",
+        "Above 36°C",
+        "Above 26°C",
+        "Above 40°C"
+      ],
+      "explanation": "As soon as the air temperature rises above 26°C, a guinea pig can get heatstroke. Keep it in the shade, in an airy place, away from sunny windows and radiators. If it seems listless in hot weather, move it somewhere cool and call a vet straight away.",
+      "didYouKnow": "Cold is hard on it too: below 15°C, it is best to bring it indoors. A room between 17 and 20°C suits it very well.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-060",
+      "animal": "Guinea pig",
+      "prompt": "Why should you empty old pellets out of a guinea pig’s bowl before adding more?",
+      "options": [
+        "Their sugar increases in the air",
+        "Their fibre gets too hard in the air",
+        "Their vitamin C is lost in the air",
+        "Their salt rises to the surface"
+      ],
+      "explanation": "The vitamin C in pellets breaks down over time, and faster when exposed to air. So serve a fresh portion each day after removing the leftovers. Check the date on the packet too.",
+      "didYouKnow": "Putting vitamin C in its water is not a good idea: it breaks down quickly there, and the taste may put your guinea pig off drinking.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-061",
+      "animal": "Guinea pig",
+      "prompt": "Your guinea pig sways its hips and rumbles softly in front of a newcomer. What is it doing?",
+      "options": [
+        "Calling it to dinner",
+        "Trying to assert itself",
+        "Shivering with cold",
+        "Getting ready to sleep"
+      ],
+      "explanation": "This low rumble, along with a swaying walk, is used to settle who ranks where, or to court a mate. It is often seen when two guinea pigs are getting to know each other. Stay nearby, and provide space and several hiding places so that each can move away.",
+      "didYouKnow": "Females rumble too, particularly to signal that they are in season.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-062",
+      "animal": "Guinea pig",
+      "prompt": "You are stroking your guinea pig: it stiffens and gives a short, high-pitched purr. What should you do?",
+      "options": [
+        "Carry on, it loves it",
+        "Hug it close to you",
+        "Stroke it more firmly",
+        "Stop, it is uneasy"
+      ],
+      "explanation": "With guinea pigs, not every purr is a thank you. Deep and soft, with a loose body, it usually means contentment. Short and high-pitched, with a tense body, it can mean annoyance: stop, or stroke it somewhere else.",
+      "didYouKnow": "The soft, repeated little sound it makes as it wanders about, however, is usually a sign of contentment.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-063",
+      "animal": "Guinea pig",
+      "prompt": "Your guinea pig makes little crackling sounds as it breathes. What should you make of it?",
+      "options": [
+        "It is purring with pleasure",
+        "It is calling its neighbour",
+        "It is digesting its meal",
+        "It may be ill"
+      ],
+      "explanation": "Noisy breathing is not a way of talking. Wheezing, crackling, sneezing or a runny nose can point to a respiratory infection. Call the vet promptly, without waiting to see if it passes.",
+      "didYouKnow": "Guinea pigs are good at hiding that they are unwell. Listening to their usual sounds, at rest and at mealtimes, helps you spot a change quickly.",
+      "imageCaption": "Guinea pig"
+    },
+    {
+      "id": "companions-064",
+      "animal": "Ferret",
+      "prompt": "Your ferret hops in all directions, back arched, making clucking noises. What is it doing?",
+      "options": [
+        "Getting ready to attack you",
+        "Showing its tummy hurts",
+        "Looking for a place to sleep",
+        "Playing, full of excitement"
+      ],
+      "explanation": "This ‘war dance’ is badly named: it is play, and the clucking is the sound of an excited ferret. It may bump into furniture as it bounces about. Clear some space, then join in the game.",
+      "didYouKnow": "A continuous, high-pitched scream is nothing like clucking: it means the ferret is alarmed by some danger.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-065",
+      "animal": "Ferret",
+      "prompt": "What should a ferret’s meals mainly consist of?",
+      "options": [
+        "Meat",
+        "Vegetables",
+        "Cereals",
+        "Fruit"
+      ],
+      "explanation": "Ferrets are strict carnivores, so their meals must be meat-based. They digest fibre, bread and cereals poorly. A complete ferret food, chosen with your vet, is the safest option.",
+      "didYouKnow": "Ferrets burn energy fast and eat little at a time, but often. They need food available all day long.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-066",
+      "animal": "Ferret",
+      "prompt": "Which companion suits a ferret best?",
+      "options": [
+        "A rabbit",
+        "A guinea pig",
+        "A parakeet",
+        "Another ferret"
+      ],
+      "explanation": "Most ferrets are sociable and enjoy having a friend of their own species. Provide each one with its own food, water and hiding place. A ferret that lives alone needs you to play with it every day.",
+      "didYouKnow": "The smell of a ferret can be enough to stress a rabbit or a rodent: the British charity Blue Cross advises against keeping them in the same home.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-067",
+      "animal": "Ferret",
+      "prompt": "Your ferret is so fast asleep that it doesn’t respond. Which sign is reassuring?",
+      "options": [
+        "It is warm and breathing steadily",
+        "It is cold and barely breathing",
+        "Its mouth is pale and dry",
+        "It is breathing fast, mouth wide open"
+      ],
+      "explanation": "A ferret, especially a young one, can sleep so deeply that it seems to have passed out. If it is warm, its mouth pink and moist, its breathing slow and regular, it is asleep. If it is cold, pale or struggling to breathe, call a vet straight away.",
+      "didYouKnow": "On waking, a ferret may tremble for a while: this is usual for them and nothing serious.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-068",
+      "animal": "Ferret",
+      "prompt": "Which objects is it most important to keep out of a ferret’s reach?",
+      "options": [
+        "Ones made of thick cardboard",
+        "Ones made of soft rubber",
+        "Ones made of heavy metal",
+        "Ones made of thick glass"
+      ],
+      "explanation": "Ferrets explore with their mouths and often swallow small pieces of rubber, foam or plastic, which can block the intestine. Put away erasers, stoppers, earphones and squashy toys. If your ferret has swallowed one, call the vet without waiting for signs.",
+      "didYouKnow": "Before you start a machine, look inside: ferrets love to sleep in dark, enclosed places, washing machines and tumble dryers included.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-069",
+      "animal": "Ferret",
+      "prompt": "Why does a ferret quickly suffer when it is very hot?",
+      "options": [
+        "It cannot sweat",
+        "It refuses to drink when hot",
+        "It sleeps too little in summer",
+        "It loses all its fur"
+      ],
+      "explanation": "Ferrets do not sweat to cool down: they cope badly above 26°C and can die from 30°C upwards. Give yours shade, water and a cool spot. If it pants or collapses, call the vet immediately.",
+      "didYouKnow": "A ferret that is too hot will often flatten itself full length on a cool surface.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-070",
+      "animal": "Ferret",
+      "prompt": "Your neutered ferret still smells a little strong. What helps the most?",
+      "options": [
+        "Bathing it every week",
+        "Perfuming its coat",
+        "Washing its bedding often",
+        "Giving it less water"
+      ],
+      "explanation": "The smell usually comes from blankets and hammocks. Wash them every week and clean the litter tray daily. Frequent baths, on the other hand, dry out the skin and make it itch; and water must always be freely available.",
+      "didYouKnow": "The smell is strongest in unneutered males. Neutering or a hormone implant, to be discussed with your vet, reduces it.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-071",
+      "animal": "Ferret",
+      "prompt": "An unspayed female ferret stays in season without mating. What is the risk?",
+      "options": [
+        "Weight gain",
+        "Severe anaemia",
+        "Failing eyesight",
+        "Overgrown teeth"
+      ],
+      "explanation": "A female ferret, or jill, can stay in season for as long as she does not mate. The hormones produced can then cause anaemia, a shortage of red blood cells that is sometimes fatal. Talk to your vet before the season starts: there are several solutions to choose from together.",
+      "didYouKnow": "When a jill is in season, her vulva is swollen. This visible sign is worth a call to the vet.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-072",
+      "animal": "Ferret",
+      "prompt": "Your ferret is very listless, eats little and passes few droppings, but isn’t vomiting. What might be wrong?",
+      "options": [
+        "An object stuck in its gut",
+        "A simple bout of laziness",
+        "A lack of fruit and vegetables",
+        "The start of a summer moult"
+      ],
+      "explanation": "In ferrets, a swallowed object can block the intestine without causing vomiting. Marked listlessness, little appetite and few droppings should therefore ring alarm bells. Contact a vet without delay: when operated on early, most ferrets recover well.",
+      "didYouKnow": "A healthy ferret can sleep 18 to 20 hours a day. So it is how lively it is once awake that you should watch.",
+      "imageCaption": "Ferret"
+    },
+    {
+      "id": "companions-073",
+      "animal": "Rat",
+      "prompt": "What company does a pet rat need every day?",
+      "options": [
+        "That of a hamster",
+        "That of a dwarf rabbit",
+        "That of a human only",
+        "That of other rats"
+      ],
+      "explanation": "Rats live in groups. Alone, a rat can become withdrawn and behave abnormally, even if you spend a lot of time with it. Plan for a pair or a small group of the same sex: rats that live together still stay close to humans.",
+      "didYouKnow": "A rat remembers being helped by another rat, and is then more helpful to others of its kind.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-074",
+      "animal": "Rat",
+      "prompt": "Your rat is calm on your lap, grinding its teeth in quick little bursts, and its eyes seem to vibrate. What is it most often telling you?",
+      "options": [
+        "It is about to bite",
+        "It is hungry and wants food",
+        "It is relaxed and content",
+        "It is too hot against you"
+      ],
+      "explanation": "This grinding often goes with contentment, a little like a cat’s purr. The eyes move because a jaw muscle passes behind them. But stress or pain can also make a rat grind its teeth: if yours stops eating or behaves unusually, contact a vet.",
+      "didYouKnow": "Louder teeth chattering, with cracking sounds, is more a sign of annoyance or of a looming quarrel with another rat. It also occurs with some illnesses.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-075",
+      "animal": "Rat",
+      "prompt": "Red marks keep appearing around your rat’s eyes and nose. What might they reveal?",
+      "options": [
+        "Dye running from its coat",
+        "A spring moult",
+        "Stress or illness",
+        "A meal of coloured food"
+      ],
+      "explanation": "These coloured marks appear when a rat is stressed, by its surroundings or by a health problem. A small one-off mark is worth keeping an eye on. If it returns, or if there is a lot of it, see a vet quickly: it may reveal a serious problem.",
+      "didYouKnow": "These red tears look like dried blood, but their colour comes from a pigment called porphyrin.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-076",
+      "animal": "Rat",
+      "prompt": "Researchers tickled rats to find out whether they liked it. Which clue gave the best answer?",
+      "options": [
+        "Calls too high-pitched for us",
+        "How fast they came to the hand",
+        "Their silence during the game",
+        "Their fur standing on end"
+      ],
+      "explanation": "The more ultrasonic calls the rats made while being tickled, the more they enjoyed the experience. How quickly they came to the hand, by contrast, showed no clear link. Every rat reacts in its own way: offer a short hand game, and stop if yours moves away.",
+      "didYouKnow": "The researchers’ tickling imitates the play-fighting of young rats.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-077",
+      "animal": "Rat",
+      "prompt": "Your adult rat’s front teeth are yellow-orange. What should you make of it?",
+      "options": [
+        "It is their normal colour",
+        "They are decayed",
+        "They need brushing",
+        "It eats too much sugar"
+      ],
+      "explanation": "In rats, yellow-orange incisors are normal, and they may darken with age. Look at their shape instead: they should wear against each other without growing crooked. If they seem too long, see a vet and don’t cut them yourself, as the tooth may split.",
+      "didYouKnow": "Mice have yellow front teeth too.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-078",
+      "animal": "Rat",
+      "prompt": "Why is even a small amount of something toxic so serious for a rat?",
+      "options": [
+        "It has no sense of smell",
+        "It digests in one minute",
+        "It cannot vomit",
+        "It never drinks water"
+      ],
+      "explanation": "A rat cannot bring up what it has swallowed, so a small dose is sometimes enough to kill it. Before each outing from the cage, move plants, cleaning products and medicines out of the way. If your rat has touched or eaten something dangerous, call a vet without delay.",
+      "didYouKnow": "Onions, citrus fruit, walnuts, rhubarb, grapes and chocolate are among the foods you should not give to rats.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-079",
+      "animal": "Rat",
+      "prompt": "When is it best to feed your rats and play with them?",
+      "options": [
+        "Only at midday",
+        "Every hour of the day",
+        "Once, in the afternoon",
+        "In the morning and evening"
+      ],
+      "explanation": "Rats sleep mostly by day and are active at night, at dawn and at dusk. Meals, cleaning and games therefore belong in the morning or evening. Keep their cage away from the bustle during the day so that they can rest.",
+      "didYouKnow": "Rats drink mostly at night: check their water bottles morning and evening.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-080",
+      "animal": "Rat",
+      "prompt": "How should you pick up your rat without hurting it?",
+      "options": [
+        "By the tail, in one quick movement",
+        "By the scruff, gripped firmly",
+        "One hand under its body, one on its back",
+        "By the front paws, at arm’s length"
+      ],
+      "explanation": "Let it sniff your hand first, then support its whole body. Grabbing a rat by the tail or the scruff is stressful and can injure it. Stay close to a stable surface: a fall from a height is dangerous.",
+      "didYouKnow": "A rat’s tail helps it keep its balance and regulate its body temperature.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-081",
+      "animal": "Rat",
+      "prompt": "Why choose a ceramic bowl over a metal one for rats?",
+      "options": [
+        "Metal attracts fleas",
+        "Metal gives off ultrasound",
+        "Ceramic wears down their teeth",
+        "Ceramic keeps water lukewarm"
+      ],
+      "explanation": "A metal bowl can make sounds too high-pitched for our ears, but which rats can hear. Keep their cage away from loudspeakers, vacuum cleaners and sinks where water drips onto metal, too.",
+      "didYouKnow": "To be properly nourished, a rat needs to eat some of its fresh droppings: this behaviour is natural.",
+      "imageCaption": "Rat"
+    },
+    {
+      "id": "companions-082",
+      "animal": "Syrian hamster",
+      "prompt": "How many Syrian hamsters can live in the same cage?",
+      "options": [
+        "Two sisters",
+        "A male and a female",
+        "Just one",
+        "Three youngsters"
+      ],
+      "explanation": "The Syrian hamster, also called the golden hamster, lives alone in the wild. If it meets another, a fight breaks out, with injuries that are sometimes fatal. One hamster per cage is not a punishment: it does not suffer from loneliness.",
+      "didYouKnow": "Even in two separate cages, hamsters that don’t know each other can find it stressful to be neighbours.",
+      "imageCaption": "Syrian hamster"
+    },
+    {
+      "id": "companions-083",
+      "animal": "Hamster",
+      "prompt": "Your hamster is asleep in the middle of the afternoon and you’d like to play. What should you do?",
+      "options": [
+        "Wake it with a gentle stroke",
+        "Wait until it wakes by itself",
+        "Lift it out with its nest",
+        "Shake its bag of seeds"
+      ],
+      "explanation": "Hamsters sleep for much of the day and are mostly active at night. If woken, yours may take fright and bite. Wait until the evening, when it comes out by itself, and never slip your hand into its nest.",
+      "didYouKnow": "In the wild, a hamster can cover up to eight kilometres a day, mainly at dusk and at night.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-084",
+      "animal": "Hamster",
+      "prompt": "What are a hamster’s big cheeks mainly for?",
+      "options": [
+        "Storing water for the night",
+        "Carrying its food",
+        "Puffing at a rival",
+        "Chewing faster"
+      ],
+      "explanation": "Its cheeks hide two pouches. It fills them, goes back to its nest, then empties them to eat in safety or build up a store. If one cheek stays swollen all the time, food may be stuck: have it examined by a vet.",
+      "didYouKnow": "When full, the cheek pouches can more than double the width of the hamster’s head and shoulders.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-085",
+      "animal": "Hamster",
+      "prompt": "Hamsters love to dig. What is the minimum depth of bedding they need, according to the charity PDSA?",
+      "options": [
+        "About 3 cm",
+        "About 25 cm",
+        "About 6 cm",
+        "About 10 cm"
+      ],
+      "explanation": "With at least 25 cm, a hamster can dig a burrow in which to sleep, hide and store its food. Choose paper bedding that holds its shape well. For a Syrian hamster, the Merck Veterinary Manual even recommends 40 to 80 cm.",
+      "didYouKnow": "Ordinary wood shavings and sawdust are best avoided: they are very dusty and can affect a hamster’s breathing.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-086",
+      "animal": "Hamster",
+      "prompt": "Your hamster is running in its wheel. How can you tell it is big enough?",
+      "options": [
+        "It turns without a sound",
+        "The hamster fits in curled up",
+        "The hamster gets out without jumping",
+        "The hamster’s back stays straight"
+      ],
+      "explanation": "In a wheel that is too small, a hamster runs with its back arched, which can become painful over time. It will use the wheel all the same, so it is up to you to watch its posture. Choose a solid surface, without bars where a foot could get caught.",
+      "didYouKnow": "A wheel is not enough to keep a hamster busy: it also needs things to dig, forage in, gnaw and hide under.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-087",
+      "animal": "Hamster",
+      "prompt": "Which of these nesting materials puts your hamster in danger?",
+      "options": [
+        "Thin toilet paper",
+        "Good-quality hay",
+        "Cotton wool",
+        "Torn white paper"
+      ],
+      "explanation": "The fine fibres of cotton wool wrap around the legs and can cut off the blood supply. If swallowed, they can block the intestine. Even if it is sold for hamsters, leave it in the shop: unscented, ink-free paper to shred is all it needs.",
+      "didYouKnow": "Scented bedding can irritate a hamster’s nose and airways.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-088",
+      "animal": "Syrian hamster",
+      "prompt": "One winter morning, your hamster is cold and limp but breathing very slowly. What should you do?",
+      "options": [
+        "Warm it up gradually and call the vet",
+        "Let it sleep like that until spring",
+        "Put it in a lukewarm bath",
+        "Place it directly on a radiator"
+      ],
+      "explanation": "Too much cold can send a hamster into torpor, a sluggish, sleep-like state that can be fatal. Move it to a warmer room, with no direct contact with a heat source, and never put it in water. Have a vet see it as soon as possible, even if it wakes up.",
+      "didYouKnow": "A hamster in torpor may take only one breath every two minutes: people sometimes think it is dead.",
+      "imageCaption": "Syrian hamster"
+    },
+    {
+      "id": "companions-089",
+      "animal": "Hamster",
+      "prompt": "You are cleaning out the whole cage. Why put back some of the old, clean bedding?",
+      "options": [
+        "To give it something to eat",
+        "To keep the cage warm",
+        "To keep its familiar scent",
+        "To protect it from parasites"
+      ],
+      "explanation": "Hamsters find their way by smell and feel safe among scents they know. Keep about a third of the bedding, as long as it isn’t soiled. Clean when your hamster is awake, never while it is asleep during the day.",
+      "didYouKnow": "A big clean once or twice a month is usually enough, if you remove soiled bedding every few days.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-090",
+      "animal": "Hamster",
+      "prompt": "Why is a low, spacious cage better for a hamster than a tall one with several levels?",
+      "options": [
+        "It is afraid of climbing",
+        "It sees poorly and may fall",
+        "It breathes badly up high",
+        "It sleeps better in the light"
+      ],
+      "explanation": "Hamsters have poor eyesight and are bad at judging distances, so yours could fall from a high level and get hurt. Give it plenty of floor space instead. The same risk exists on a table or in your hands: always stay very close to a stable surface.",
+      "didYouKnow": "A German veterinary association sets the minimum size of a hamster cage at 100 × 50 cm of floor space.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-091",
+      "animal": "Budgerigar",
+      "prompt": "Who does a budgie like to live with?",
+      "options": [
+        "Alone with a mirror",
+        "With a large parrot",
+        "With a hamster",
+        "With other budgies"
+      ],
+      "explanation": "Budgies live in large flocks: one or two companions of their own species suit them well. You will then need a bigger cage, where they can all fly and get away from each other. Your company matters too, with games every day.",
+      "didYouKnow": "A mirror is not always a friend: some birds like it, while others become upset or aggressive.",
+      "imageCaption": "Budgerigar"
+    },
+    {
+      "id": "companions-092",
+      "animal": "Budgerigar",
+      "prompt": "A budgie eats nothing but seeds. What is the problem?",
+      "options": [
+        "It is short of fat",
+        "It is short of vitamins",
+        "It gets too many vitamins",
+        "It eats too many vegetables"
+      ],
+      "explanation": "Seed mixes are fatty and low in vitamins and minerals, and birds pick out their favourites. Pellets for small birds, fresh vegetables and a few seeds make a better menu. Change over gradually, with a vet’s advice, as a bird may refuse the new food.",
+      "didYouKnow": "Honey sticks are seeds stuck together with sugar: they do not balance out the diet.",
+      "imageCaption": "Budgerigar"
+    },
+    {
+      "id": "companions-093",
+      "animal": "Parrots and parakeets",
+      "prompt": "Why put perches of different thicknesses in a parrot’s cage?",
+      "options": [
+        "To replace its time out of the cage",
+        "To stop it from moulting",
+        "To help it lose weight",
+        "To rest and exercise its feet"
+      ],
+      "explanation": "On identical perches, a bird always puts its weight on the same spots and can develop sores under its feet. Vary the diameters, using branches of non-toxic wood that have been washed and disinfected. The toes should reach about three quarters of the way round.",
+      "didYouKnow": "Sandpaper perch covers irritate the feet and don’t really wear down the claws.",
+      "imageCaption": "Parrots and parakeets"
+    },
+    {
+      "id": "companions-094",
+      "animal": "Budgerigar",
+      "prompt": "In the evening, your budgie dozes and softly grinds its beak. What does this mean?",
+      "options": [
+        "It is comfortable and ready to sleep",
+        "Its overgrown beak is bothering it",
+        "It is asking for seeds",
+        "It is threatening its neighbour"
+      ],
+      "explanation": "Many healthy birds rub the two halves of their beak together just before falling asleep. It is a sign of comfort. Dim the lights, keep the noise down and let it rest.",
+      "didYouKnow": "Short naps during the day are normal, especially if the bird sleeps perched on one leg. On both legs with its feathers fluffed up, it may be cold or ill.",
+      "imageCaption": "Budgerigar"
+    },
+    {
+      "id": "companions-095",
+      "animal": "Budgerigar",
+      "prompt": "Your budgie lives in the living room, where the lights stay on late every evening. What effect can these long days have?",
+      "options": [
+        "Sharper eyesight",
+        "Shorter claws",
+        "Loss of appetite",
+        "Excessive moulting"
+      ],
+      "explanation": "Too many hours of light can trigger excessive moulting and stimulate breeding. Follow the natural length of the day: at sunset, cover the cage and move it to a dark, quiet room.",
+      "didYouKnow": "Birds often sleep at the same time as we do, but they need naps as well.",
+      "imageCaption": "Budgerigar"
+    },
+    {
+      "id": "companions-096",
+      "animal": "Budgerigar",
+      "prompt": "Your budgie is limping on one leg without having knocked it. Why see a vet?",
+      "options": [
+        "An internal tumour may press on a nerve",
+        "One leg may grow more slowly than the other",
+        "A claw comes loose at every moult",
+        "Its feet wear down on the perches"
+      ],
+      "explanation": "In budgies, a tumour of the kidney or the reproductive organs can press on a nerve and cause lameness on one side only. People often assume the leg is injured. Only an examination can tell, so make an appointment without delay.",
+      "didYouKnow": "A female budgie can lay eggs without a male, and even when she lives alone.",
+      "imageCaption": "Budgerigar"
+    },
+    {
+      "id": "companions-097",
+      "animal": "Parrot",
+      "prompt": "Your parrot’s pupils are shrinking and widening very quickly. What should you do?",
+      "options": [
+        "Scratch its head",
+        "Turn off the light",
+        "Keep your fingers away",
+        "Put drops in its eyes"
+      ],
+      "explanation": "This rapid change in the pupils signals strong excitement, happy or not. A parrot in this state may nip, even if it is not angry. Let it calm down, then look at the rest: fanned tail, raised feathers, open beak.",
+      "didYouKnow": "A fanned-out tail is a serious warning, even though it is sometimes part of a courtship display.",
+      "imageCaption": "Parrot"
+    },
+    {
+      "id": "companions-098",
+      "animal": "Parrot",
+      "prompt": "Your parrot, in perfect health, bobs its head and then regurgitates a little food in front of you. What is it showing?",
+      "options": [
+        "Disgust at its last meal",
+        "A strong attachment to you",
+        "A wish to be left alone",
+        "A fear of your hand"
+      ],
+      "explanation": "This is how an adult bird feeds its partner or its young. If it has chosen you, calmly walk away rather than encourage the behaviour. Don’t confuse this with vomiting, which leaves the head feathers sticky: that bird is ill and needs to see a vet.",
+      "didYouKnow": "Stroking a parrot’s back can trigger breeding behaviour and leave the bird frustrated.",
+      "imageCaption": "Parrot"
+    },
+    {
+      "id": "companions-099",
+      "animal": "Parrots and parakeets",
+      "prompt": "Your parakeet sits hunched, feathers fluffed up, all day long. What might this mean?",
+      "options": [
+        "Too much sleep",
+        "Too much play",
+        "An illness",
+        "A fit of temper"
+      ],
+      "explanation": "A bird fluffs up its feathers for a moment after preening or when it is cold. If it stays fluffed up, it may be ill and trying to keep warm. Contact a vet quickly, especially if it is listless.",
+      "didYouKnow": "A bird that no longer preens its feathers may be ill, or very unhappy with its living conditions.",
+      "imageCaption": "Parrots and parakeets"
+    },
+    {
+      "id": "companions-100",
+      "animal": "Parrots and parakeets",
+      "prompt": "Your parrot is plucking out its feathers. Where should you start?",
+      "options": [
+        "A firm ‘no’ every time",
+        "A second bird in the cage",
+        "An examination by a vet",
+        "A bitter spray on its feathers"
+      ],
+      "explanation": "Boredom and loneliness can explain it, but so can illness or a poor diet. A physical cause must therefore be ruled out first. After that, help your bird with games, company and good sleep. Don’t tell it off: your attention may reinforce the habit.",
+      "didYouKnow": "A feather shed during a moult is whole; one that has been plucked may be torn or chewed.",
+      "imageCaption": "Parrots and parakeets"
+    },
+    {
+      "id": "companions-101",
+      "animal": "Parrots and parakeets",
+      "prompt": "At rest, your bird’s tail bobs up and down with every breath. What should you do?",
+      "options": [
+        "Wait for the end of the moult",
+        "Make it fly to build up its stamina",
+        "Give it more seeds",
+        "Contact a vet right away"
+      ],
+      "explanation": "A tail that bobs in time with the breath shows that the bird is struggling to breathe. Don’t wait: a vet must see it immediately. Meanwhile, avoid handling it or making it fly, and keep it away from smoke and aerosols.",
+      "didYouKnow": "According to the vets at VCA, an American network of clinics, a simple draught is not enough to make a bird ill. Even so, avoid placing its cage right under an air vent.",
+      "imageCaption": "Parrots and parakeets"
+    },
+    {
+      "id": "companions-102",
+      "animal": "Parrots and parakeets",
+      "prompt": "Which fruit should you never give to a parrot or a parakeet?",
+      "options": [
+        "Mango",
+        "Banana",
+        "Avocado",
+        "Strawberry"
+      ],
+      "explanation": "Avocado is highly toxic to these birds: it can damage their heart. The whole plant is to blame: the fruit, even mashed into guacamole, the stone, the stems and the leaves. If your bird has eaten any, call a vet or an animal poison helpline without delay.",
+      "didYouKnow": "The leaves are the most toxic part of the avocado tree.",
+      "imageCaption": "Parrots and parakeets"
+    },
+    {
+      "id": "companions-103",
+      "animal": "Cockatiel",
+      "prompt": "Your cockatiel suddenly raises its crest. What does it mean?",
+      "options": [
+        "It is falling asleep",
+        "It is about to moult",
+        "Something is exciting it",
+        "It is thirsty"
+      ],
+      "explanation": "The crest goes up with any strong emotion, pleasant or not: a toy, your return, a sudden noise. Look at what has just happened and at the rest of its body before you bring your hand closer.",
+      "didYouKnow": "A frightened bird stretches up straight and flattens its feathers against its body: it suddenly looks very thin.",
+      "imageCaption": "Cockatiel"
+    },
+    {
+      "id": "companions-104",
+      "animal": "Budgerigar",
+      "prompt": "Does a budgie need grit to digest its seeds?",
+      "options": [
+        "Yes, just like a pigeon",
+        "No, except when moulting",
+        "No, it removes the husks",
+        "Yes, if it lives in a cage"
+      ],
+      "explanation": "Grit helps birds that swallow their seeds whole, such as pigeons. A budgie removes the husk before eating. Some budgies swallow too much grit, which can block the intestine. You will still come across the opposite advice, so talk to a vet before offering any.",
+      "didYouKnow": "In the wild, budgies eat on or very near the ground: yours may enjoy having its pellets scattered on a flat surface.",
+      "imageCaption": "Budgerigar"
+    },
+    {
+      "id": "companions-105",
+      "animal": "Chicken",
+      "prompt": "Your hen is rolling in dry soil and covering its feathers with it. What is it doing?",
+      "options": [
+        "Having a fainting fit",
+        "Making a nest to lay in",
+        "Hiding some seeds",
+        "Cleaning itself"
+      ],
+      "explanation": "This dust bath helps it get rid of parasites and keeps its skin and feathers in good condition. All year round, give your hens a patch of dry soil or wood shavings, sheltered from the rain.",
+      "didYouKnow": "A hen with no access to dust still goes through the motions of bathing, with nothing there.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-106",
+      "animal": "Chicken",
+      "prompt": "Where does a hen prefer to spend the night?",
+      "options": [
+        "On a perch, with the others",
+        "Alone, in the grass",
+        "Lying on the ground, near water",
+        "In a hole it has dug"
+      ],
+      "explanation": "In the wild, perching at night gives protection from predators and helps birds keep warm. Fit perches with rounded edges, 3 to 5 cm wide, with enough room for all the hens to use them at the same time.",
+      "didYouKnow": "Hens go to their perch about half an hour before dusk, and earlier when the sky is grey.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-107",
+      "animal": "Chicken",
+      "prompt": "You want to adopt some hens. What is the minimum number for them to live well?",
+      "options": [
+        "Just one",
+        "Three",
+        "One and a duck",
+        "One and a rabbit"
+      ],
+      "explanation": "Hens forage, perch and take dust baths together. With three hens, none is left alone if one of them dies. If possible, choose hens that already get on.",
+      "didYouKnow": "Before laying, some hens visit several nests before choosing their own.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-108",
+      "animal": "Chicken",
+      "prompt": "A new, healthy hen arrives and gets pecked. What is the most common reason?",
+      "options": [
+        "The others think it is ill",
+        "The others take it for a cockerel",
+        "The flock is short of water",
+        "The flock is settling its ranking"
+      ],
+      "explanation": "Hens have a social order, and every new arrival forces the flock to rework it. First let them see each other without touching, then spend a little time together each day. If the attacks continue and the skin bleeds, separate them.",
+      "didYouKnow": "Hens recognise one another: that is how they know who goes before whom.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-109",
+      "animal": "Chicken",
+      "prompt": "After almost a year of laying, your healthy hen loses its feathers and stops laying. What is most likely happening?",
+      "options": [
+        "It will never lay again",
+        "It is moulting",
+        "It is secretly brooding",
+        "It is too hot"
+      ],
+      "explanation": "At the end of a laying cycle, a hen replaces its feathers and takes a break before starting again. Leave it in peace, with a complete feed. If it is listless, eats less or loses its feathers at another time, ask a vet for advice.",
+      "didYouKnow": "As the days get shorter, many hens also stop laying in autumn and winter.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-110",
+      "animal": "Chicken",
+      "prompt": "A young hen is restless and pokes its head into every nest box in the coop. What is it looking for?",
+      "options": [
+        "Some leftover grain",
+        "A rival to chase off the nest",
+        "A place to lay an egg",
+        "A corner to moult in"
+      ],
+      "explanation": "Before laying, a hen becomes restless and inspects the nests, often an hour or two ahead. Provide an enclosed, quiet nest lined with straw or wood shavings. Allow one box for every five hens, and at least two in total.",
+      "didYouKnow": "If a dominant hen blocks the way to the nests, another may end up laying on the ground.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-111",
+      "animal": "Chicken",
+      "prompt": "Why limit the maize and wheat you scatter for hens on top of their complete feed?",
+      "options": [
+        "They make the eggs toxic",
+        "They unbalance their diet",
+        "They make the shell too thick",
+        "They contain too much protein"
+      ],
+      "explanation": "These grains provide plenty of energy but little protein. A hen that fills up on them eats less of its complete feed. A small handful to look for on the ground is still a good game: it encourages scratching.",
+      "didYouKnow": "In the European Union and the UK, it is illegal to feed kitchen scraps to hens, even pet ones: they can transmit diseases.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-112",
+      "animal": "Chicken",
+      "prompt": "Which fence best protects your hens from a fox?",
+      "options": [
+        "Chicken wire, stretched tight",
+        "A thick hedge, trimmed every month",
+        "Soft netting, hung on stakes",
+        "Welded mesh, sunk into the ground"
+      ],
+      "explanation": "Despite its name, chicken wire doesn’t hold up: a fox can bite through it. Welded metal mesh, buried to a depth of about 30 cm and at least 1.80 m high, stops it from biting, digging and climbing. Shut your hens in every evening too.",
+      "didYouKnow": "Danger can come from the sky as well as the ground: shrubs or a covered shelter make hens feel safer.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-113",
+      "animal": "Chicken",
+      "prompt": "You suspect there are red mites in the coop. Where should you look for them in broad daylight?",
+      "options": [
+        "In the soil of the run",
+        "In the drinking water",
+        "At the bottom of the feeder",
+        "In the cracks in the wood"
+      ],
+      "explanation": "These tiny parasites bite the hens at night, then hide in the coop by day. Inspect the cracks and the ends of the perches: a whitish powder may give them away. If a hen has a pale comb or seems tired, call a vet, because the mites can cause anaemia, a shortage of red blood cells.",
+      "didYouKnow": "Red mites can survive for six months without feeding: a coop that has stood empty is not necessarily free of them.",
+      "imageCaption": "Chicken"
+    },
+    {
+      "id": "companions-114",
+      "animal": "Rodents",
+      "prompt": "Why does a rodent need to gnaw every day?",
+      "options": [
+        "Its teeth never stop growing",
+        "Its teeth fall out every winter",
+        "It has to sharpen its claws",
+        "It is mainly trying to drink"
+      ],
+      "explanation": "The incisors, its front teeth, grow throughout its life and wear down as it gnaws. If they get too long, they stop it from eating. Give it untreated wood or other safe things to gnaw, and have a vet check its teeth if they look long or crooked.",
+      "didYouKnow": "Gnawing makes the incisors self-sharpening: the back, which is softer, wears away before the front.",
+      "imageCaption": "Rodents"
+    },
+    {
+      "id": "companions-115",
+      "animal": "Rodents",
+      "prompt": "Someone gives you a closed exercise ball for your small rodent. What should you do with it?",
+      "options": [
+        "Use it in the evening",
+        "Use it on the stairs",
+        "Not use it at all",
+        "Use it for ten minutes"
+      ],
+      "explanation": "Shut inside the ball, the animal can no longer touch or explore what is around it, and the stress can be intense. Let it out under supervision in a safe room or a pen instead, with tunnels, hiding places and food to search for.",
+      "didYouKnow": "As prey animals in the wild, rodents show pain or illness only very late: make a note of any small change.",
+      "imageCaption": "Rodents"
+    },
+    {
+      "id": "companions-116",
+      "animal": "Birds",
+      "prompt": "An empty non-stick pan is heating on the hob. Why is this serious for a bird in the home?",
+      "options": [
+        "It makes a shrill noise",
+        "It dries out its feathers",
+        "It gives off a toxic gas",
+        "It attracts insects"
+      ],
+      "explanation": "When overheated, the coating known as PTFE releases odourless, colourless gases that can kill a bird suddenly, even in another room. The safest thing is to have none in your home. If in doubt, take the bird out into fresh air and call a vet or an animal poison helpline straight away.",
+      "didYouKnow": "Irons, waffle makers and heat lamps can also contain PTFE.",
+      "imageCaption": "Birds"
+    },
+    {
+      "id": "companions-117",
+      "animal": "Birds",
+      "prompt": "Your bird seems fine as soon as you come near. Why watch it from a distance as well?",
+      "options": [
+        "It hides its signs of illness",
+        "It doesn’t hear you coming",
+        "It sees poorly close up",
+        "It only breathes well when alone"
+      ],
+      "explanation": "In the wild, a weakened bird attracts predators, so it pretends to be well, even in front of you. Most cannot keep this up for more than a few minutes. Watch it quietly, without disturbing it, and contact a vet at the first unusual sign.",
+      "didYouKnow": "Weighing your bird regularly is a good way to detect a problem before it becomes visible.",
+      "imageCaption": "Birds"
+    },
+    {
+      "id": "companions-118",
+      "animal": "Hermann’s tortoise",
+      "prompt": "Can a tortoise feel anything through its shell?",
+      "options": [
+        "No, its shell is dead matter",
+        "No, only its legs have nerves",
+        "Yes, but only when it sheds",
+        "Yes, its shell senses vibrations"
+      ],
+      "explanation": "The shell is connected to the nervous system: researchers have measured its responses to vibrations. Beneath its hard layer is living bone. To be on the safe side, don’t paint it, drill it or tap on it.",
+      "didYouKnow": "The shell is part of the skeleton and is attached to the spine: a tortoise cannot climb out of it.",
+      "imageCaption": "Hermann’s tortoise"
+    },
+    {
+      "id": "companions-119",
+      "animal": "Hermann’s tortoise",
+      "prompt": "What should you mainly feed a Hermann’s tortoise?",
+      "options": [
+        "A big helping of lettuce every day",
+        "Peas and green beans",
+        "Dry cat food, softened in water",
+        "Well-washed dandelions and clover"
+      ],
+      "explanation": "Its diet should be low in fat and protein but rich in fibre and minerals. Vary the safe wild plants you offer and wash them to remove fertiliser and pesticides. Lettuce is mostly water, and peas contain too much protein.",
+      "didYouKnow": "Cuttlebone grated over the plants provides the tortoise with calcium.",
+      "imageCaption": "Hermann’s tortoise"
+    },
+    {
+      "id": "companions-120",
+      "animal": "Hermann’s tortoise",
+      "prompt": "Why must a tortoise have finished digesting before it hibernates?",
+      "options": [
+        "A full stomach would keep it awake",
+        "The food inside it could ferment",
+        "It would be too heavy to bury itself",
+        "Its shell would grow too fast in the cold"
+      ],
+      "explanation": "In the cold, undigested food can ferment in its stomach and make it very ill. How long it must go without food depends on its size: ask your vet, who will also check that the tortoise is fit to hibernate.",
+      "didYouKnow": "During hibernation, a tortoise should be weighed at least once a month: losing more than 1% of its weight in a month is a reason to wake it early.",
+      "imageCaption": "Hermann’s tortoise"
+    },
+    {
+      "id": "companions-121",
+      "animal": "Hermann’s tortoise",
+      "prompt": "Do all tortoises hibernate?",
+      "options": [
+        "No, it depends on the species",
+        "Yes, all of them, every winter",
+        "No, none do in captivity",
+        "Yes, once it gets dark early"
+      ],
+      "explanation": "Some species never hibernate. And even among those that do, a tortoise that is ill or too thin must not hibernate. Check which species yours is, then ask your vet for a health check before deciding.",
+      "didYouKnow": "Even a very large tortoise should not hibernate for more than 16 weeks, and a small one for more like 8 to 10 weeks.",
+      "imageCaption": "Hermann’s tortoise"
+    },
+    {
+      "id": "companions-122",
+      "animal": "Hermann’s tortoise",
+      "prompt": "Can a tortoise be left alone in the garden with the family dog?",
+      "options": [
+        "Yes, its shell can withstand teeth",
+        "No, the dog might gnaw it",
+        "Yes, if the dog knows it well",
+        "No, its smell makes the dog ill"
+      ],
+      "explanation": "Shell injuries are most often caused by a dog in the household, which chews the shell, punctures it or breaks bits off. Separate them whenever you are not watching. Any shell injury needs a vet without delay.",
+      "didYouKnow": "Tortoises can climb and dig, so the barrier around the enclosure must also go down into the ground.",
+      "imageCaption": "Hermann’s tortoise"
+    },
+    {
+      "id": "companions-123",
+      "animal": "Hermann’s tortoise",
+      "prompt": "A tortoise’s UVB lamp still shines brightly. When should you replace it?",
+      "options": [
+        "When it stops giving light",
+        "When its light turns yellow",
+        "On the date advised by the manufacturer",
+        "When the tortoise starts eating less"
+      ],
+      "explanation": "UVB rays are invisible and decrease as the bulb ages, even if it still gives light. Depending on the lamp, vets suggest replacing it every 6 to 12 months. Put the installation date in your diary.",
+      "didYouKnow": "UVB allows a reptile’s skin to make vitamin D3, which it needs to absorb the calcium in its food.",
+      "imageCaption": "Hermann’s tortoise"
+    },
+    {
+      "id": "companions-124",
+      "animal": "Red-eared terrapin",
+      "prompt": "Why does a red-eared terrapin need a dry basking area under a lamp?",
+      "options": [
+        "To swallow its meals in the dry",
+        "To take refuge when it is afraid",
+        "To drink cleaner water there",
+        "To warm up out of the water"
+      ],
+      "explanation": "A red-eared terrapin spends long hours warming itself out of the water. Coming out often also helps its skin and shell to shed, and prevents fungal infections. The basking area must support its whole body, with a ramp to climb onto it.",
+      "didYouKnow": "Terrapins swallow their food with their head under water: they do not eat on land.",
+      "imageCaption": "Red-eared terrapin"
+    },
+    {
+      "id": "companions-125",
+      "animal": "Red-eared terrapin",
+      "prompt": "Your red-eared terrapin’s eyes are swollen and stay closed. What should you do?",
+      "options": [
+        "Wait until it finishes shedding",
+        "Give it some vitamin A",
+        "See a reptile vet",
+        "Dim the light over the tank"
+      ],
+      "explanation": "Swollen, closed eyes often point to dehydration, or a lack of food or vitamin A. Dirty water may also be to blame. Only an examination can settle the matter. Don’t give vitamin A without advice, as an overdose is possible.",
+      "didYouKnow": "Sweet potato contains beta-carotene, which helps red-eared terrapins avoid a vitamin A deficiency.",
+      "imageCaption": "Red-eared terrapin"
+    },
+    {
+      "id": "companions-126",
+      "animal": "Red-eared terrapin",
+      "prompt": "The water in a red-eared terrapin’s tank quickly gets dirty. What is the main cause?",
+      "options": [
+        "Too much food",
+        "Too little light",
+        "Water that is too deep",
+        "Too many live plants"
+      ],
+      "explanation": "Leftover food rots in the water and pollutes it. Give what the terrapin eats in five minutes, then remove the surplus with a net. A good filter and regular water changes are still necessary, because it makes a lot of mess.",
+      "didYouKnow": "Rinse the filter sponge in a little tank water: that way you keep the useful bacteria that break down waste.",
+      "imageCaption": "Red-eared terrapin"
+    },
+    {
+      "id": "companions-127",
+      "animal": "Red-eared terrapin",
+      "prompt": "Whitish shreds are floating on the unbroken skin of an active red-eared terrapin. What are they, most often?",
+      "options": [
+        "Limescale from the water",
+        "The beginnings of mould",
+        "Skin being shed",
+        "Leftover food"
+      ],
+      "explanation": "A terrapin’s skin renews itself in small pieces, and under water they look white and cottony. They are sometimes mistaken for a fungus. Raw or bleeding skin, however, is not normal: show it to a vet.",
+      "didYouKnow": "The plates of the shell come off too, one by one, as the terrapin grows.",
+      "imageCaption": "Red-eared terrapin"
+    },
+    {
+      "id": "companions-128",
+      "animal": "Red-eared terrapin",
+      "prompt": "Why wash your hands after touching a reptile that looks clean and healthy?",
+      "options": [
+        "Its skin contains a mild venom",
+        "Its scales give you warts",
+        "It can pass on fleas",
+        "It can carry salmonella"
+      ],
+      "explanation": "A reptile can carry these bacteria without being ill, and they can give people severe diarrhoea. Wash your hands with soap straight after touching it, or after touching its tank. Children under five should not handle it.",
+      "didYouKnow": "The kitchen sink and the bath are not suitable for washing a reptile or its tank: it is better to use a basin kept just for that.",
+      "imageCaption": "Red-eared terrapin"
+    },
+    {
+      "id": "companions-129",
+      "animal": "Leopard gecko",
+      "prompt": "What does a leopard gecko’s good thick tail show?",
+      "options": [
+        "It is digesting its last meal badly",
+        "It is getting ready to shed its skin",
+        "It has good fat reserves",
+        "It is scared and puffing it up"
+      ],
+      "explanation": "Leopard geckos store fat in their tail. A thick tail is therefore the sign of a well-fed animal. If it gets thinner, weigh your gecko and ask a reptile vet for advice.",
+      "didYouKnow": "A healthy leopard gecko does not drag its belly along the ground, except when it is resting.",
+      "imageCaption": "Leopard gecko"
+    },
+    {
+      "id": "companions-130",
+      "animal": "Leopard gecko",
+      "prompt": "Why should you never grab a lizard by its tail?",
+      "options": [
+        "It uses it to breathe when hiding",
+        "It is coated in an irritant",
+        "It would go stiff for good",
+        "In many species, it can break off"
+      ],
+      "explanation": "In many lizards, the tail comes off when it is grabbed: this lets them escape from a predator. Slide both hands under the body instead, supporting all four legs.",
+      "didYouKnow": "When a lizard’s tail grows back, it may look different from the original.",
+      "imageCaption": "Leopard gecko"
+    },
+    {
+      "id": "companions-131",
+      "animal": "Crested gecko",
+      "prompt": "A crested gecko has lost its tail. What will happen?",
+      "options": [
+        "It will grow back shorter",
+        "It will grow back in a month",
+        "It will not grow back",
+        "It will grow back at the next shed"
+      ],
+      "explanation": "Unlike other geckos, the crested gecko does not regrow its tail. In losing it, it also loses a useful store of fat. Avoid touching the tail and let the gecko climb onto your hand by itself.",
+      "didYouKnow": "A crested gecko that often sleeps head down against the glass can damage its tail: it is a sign that it lacks space to climb.",
+      "imageCaption": "Crested gecko"
+    },
+    {
+      "id": "companions-132",
+      "animal": "Leopard gecko",
+      "prompt": "What is a leopard gecko’s moist hide mainly for?",
+      "options": [
+        "Replacing its water bowl",
+        "Making the whole terrarium humid",
+        "Softening its skin before shedding",
+        "Keeping its insects cool"
+      ],
+      "explanation": "Before shedding, it settles in there to soften its old skin, which then comes off more easily. Line it with damp moss and mist it every few days. The rest of the terrarium should stay fairly dry.",
+      "didYouKnow": "After removing its old skin, a leopard gecko normally eats it: this is not a sign of hunger.",
+      "imageCaption": "Leopard gecko"
+    },
+    {
+      "id": "companions-133",
+      "animal": "Leopard gecko",
+      "prompt": "A ring of dead skin is left around a leopard gecko’s toe. What is the risk?",
+      "options": [
+        "That blood stops reaching the toe",
+        "That the toe sticks to the glass",
+        "That the skin changes colour",
+        "That the gecko stops growing"
+      ],
+      "explanation": "This skin can squeeze the toe tightly enough to cut off the circulation, and the gecko may lose it. Check its feet after every shed. Don’t pull at it, or the new skin will tear. Ask a reptile vet for advice.",
+      "didYouKnow": "A young, fast-growing gecko sheds more often than an adult.",
+      "imageCaption": "Leopard gecko"
+    },
+    {
+      "id": "companions-134",
+      "animal": "Leopard gecko",
+      "prompt": "Does a leopard gecko need a companion to be happy?",
+      "options": [
+        "Yes, or it gets bored",
+        "No, it is fine on its own",
+        "Yes, to keep warm",
+        "No, except at night"
+      ],
+      "explanation": "Leopard geckos don’t need company and may even attack another gecko. Keep yours on its own and make its terrarium interesting, with several hides, low branches and stable stones to climb on.",
+      "didYouKnow": "Leopard geckos are most active at dawn and dusk: if yours stays hidden during the day, that is normal.",
+      "imageCaption": "Leopard gecko"
+    },
+    {
+      "id": "companions-135",
+      "animal": "Leopard gecko",
+      "prompt": "Leopard geckos hide during the day. Is weak UVB light any use to them?",
+      "options": [
+        "No, UVB hardly gets through their skin",
+        "No, it only helps lizards active by day",
+        "Yes, it helps them make vitamin D",
+        "Yes, it replaces their heat source"
+      ],
+      "explanation": "Even a reptile that is active at dusk raises its vitamin D when it receives UVB. Choose a weak lamp suited to your gecko, and keep some shady spots. For a gecko with red eyes, ask your vet: bright light can harm it.",
+      "didYouKnow": "Another ultraviolet ray, UVA, allows reptiles to see more colours.",
+      "imageCaption": "Leopard gecko"
+    },
+    {
+      "id": "companions-136",
+      "animal": "Crested gecko",
+      "prompt": "Which fruit should you not give to a crested gecko?",
+      "options": [
+        "Papaya",
+        "Orange",
+        "Mango",
+        "Pear"
+      ],
+      "explanation": "According to the RSPCA, a British animal welfare charity, citrus fruits such as oranges and lemons interfere with calcium absorption. It also advises against banana, which other guides accept. Papaya, mango and pear are suitable when mashed, along with live insects and appropriate supplements.",
+      "didYouKnow": "If the air is too dry, a crested gecko’s toes can lose their ability to stick to surfaces.",
+      "imageCaption": "Crested gecko"
+    },
+    {
+      "id": "companions-137",
+      "animal": "Bearded dragon",
+      "prompt": "Facing a dominant bearded dragon, another raises a front leg and waves it slowly. What is it saying?",
+      "options": [
+        "‘Get off my territory’",
+        "‘Come and share my meal’",
+        "‘This leg hurts’",
+        "‘I don’t want a fight’"
+      ],
+      "explanation": "This arm wave is a signal of submission that often calms the dispute. If you see it between two bearded dragons, one is giving way to the other: it is best to house them separately, as they can injure each other.",
+      "didYouKnow": "A female may also wave her arm in reply to a male, while slowly bobbing her head.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-138",
+      "animal": "Bearded dragon",
+      "prompt": "You bring your hand closer: the bearded dragon puffs out its throat, which turns black. What is it feeling?",
+      "options": [
+        "It wants to play",
+        "It is asking for food",
+        "It feels threatened",
+        "It is too hot"
+      ],
+      "explanation": "Its ‘beard’, puffed out and black, makes it look more imposing when it is worried. Take your hand away and try again later. If the beard is often black for no obvious reason, talk to your vet: illness can darken it too.",
+      "didYouKnow": "A healthy bearded dragon takes on brighter colours after warming itself up.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-139",
+      "animal": "Bearded dragon",
+      "prompt": "Under its lamp, a calm bearded dragon keeps its mouth open, with no noise or bubbles. What is it doing, most often?",
+      "options": [
+        "Waiting to be fed",
+        "Getting rid of excess heat",
+        "Threatening its reflection",
+        "Coping with a sore tooth"
+      ],
+      "explanation": "Lizards don’t sweat: opening its mouth allows it to lose heat once it is thoroughly warm. Check that it can reach a cooler spot. If its mouth is open away from the lamp, or you notice bubbles or rapid breathing, call the vet.",
+      "didYouKnow": "On its basking stone, a bearded dragon’s back should be no closer than 25 to 30 cm to the lamp.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-140",
+      "animal": "Bearded dragon",
+      "prompt": "Which insect should you never let a bearded dragon eat?",
+      "options": [
+        "A firefly",
+        "A cricket",
+        "A locust",
+        "A silkworm"
+      ],
+      "explanation": "North American fireflies have been known to kill bearded dragons: a single one can be enough. To be safe, don’t feed any kind. Don’t give your dragon insects caught outdoors, and watch it when it is out in the garden. If it swallows a firefly, call a vet without delay.",
+      "didYouKnow": "Uneaten crickets should be removed from the terrarium: some insects may bite the bearded dragon.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-141",
+      "animal": "Bearded dragon",
+      "prompt": "A terrarium beside a closed window gets some sun. Does the animal benefit from the UVB?",
+      "options": [
+        "Yes, if the sun shines at midday",
+        "Yes, the glass makes it gentler",
+        "No, the glass blocks almost all of it",
+        "No, sunlight doesn’t contain any"
+      ],
+      "explanation": "Glass lets visible light through, but almost no UVB. A species that needs it must have a suitable lamp, with no glass or plastic between it and the animal. What’s more, sun coming through a window can overheat the terrarium.",
+      "didYouKnow": "A few degrees too many are enough: going about 6°C over the maximum temperature can be fatal to some reptiles.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-142",
+      "animal": "Bearded dragon",
+      "prompt": "How does a bearded dragon’s diet change as it becomes an adult?",
+      "options": [
+        "More insects and fewer greens",
+        "More greens and fewer insects",
+        "Insects only",
+        "Fruit only"
+      ],
+      "explanation": "A young dragon needs plenty of insects, then the share of greens increases with age. Offer a variety of leaves every day, such as rocket, watercress or dandelion, and remove the leftovers.",
+      "didYouKnow": "It is best to feed a bearded dragon in the morning: it then has the whole day, nice and warm, to digest.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-143",
+      "animal": "Bearded dragon",
+      "prompt": "In the cold season, a bearded dragon sleeps more and eats less. Which sign should worry you?",
+      "options": [
+        "It is losing weight",
+        "It moves more slowly",
+        "It gets up later",
+        "It stays in cooler spots"
+      ],
+      "explanation": "Slowing down in the cold season can be normal for a bearded dragon: this rest is called brumation. But it should not get thinner. Weigh it regularly, and call the vet if its weight drops or it stops eating altogether: an illness can look like this rest.",
+      "didYouKnow": "A well-fed bearded dragon has a thick base to its tail, and its hip bones do not stick out.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-144",
+      "animal": "Bearded dragon",
+      "prompt": "A bearded dragon’s legs tremble when it walks and its jaw is swelling. What might it be lacking?",
+      "options": [
+        "Sand to dig in",
+        "Animal protein",
+        "Humidity in its terrarium",
+        "Calcium or UVB"
+      ],
+      "explanation": "Without enough UVB or calcium, the bones weaken: this is metabolic bone disease, which is common in pet reptiles. Make an urgent appointment with a reptile vet, and note the age of the UVB lamp.",
+      "didYouKnow": "Spinach is best avoided for bearded dragons: it prevents calcium from being properly absorbed.",
+      "imageCaption": "Bearded dragon"
+    },
+    {
+      "id": "companions-145",
+      "animal": "Royal python",
+      "prompt": "Why does a reptile’s terrarium have a warm side and a cooler side?",
+      "options": [
+        "So it can control its own warmth",
+        "So its meals are kept away from its bed",
+        "So its water always stays lukewarm",
+        "So it sleeps all day long"
+      ],
+      "explanation": "Reptiles don’t produce heat the way we do: they warm up or cool down by moving around. Put the heat source on one side only, with a thermometer at each end, and check them every day.",
+      "didYouKnow": "A good range of temperatures also helps a reptile to digest and to fight off disease.",
+      "imageCaption": "Royal python"
+    },
+    {
+      "id": "companions-146",
+      "animal": "Royal python",
+      "prompt": "Why do vets advise against electric heat rocks for reptiles?",
+      "options": [
+        "They give off too much UVB",
+        "Their heat can cause burns",
+        "They attract mites",
+        "They dry out the skin too much"
+      ],
+      "explanation": "Their temperature is uneven, and a reptile seeking warmth may stay on them for too long. Choose a heat source protected by a guard and controlled by a thermostat. If your reptile gets burnt, see a vet.",
+      "didYouKnow": "An escaped snake can also burn itself by coiling around a radiator or a light bulb.",
+      "imageCaption": "Royal python"
+    },
+    {
+      "id": "companions-147",
+      "animal": "Royal python",
+      "prompt": "Your royal python was eating well and suddenly refuses its prey. What is the right response?",
+      "options": [
+        "Wait for spring, it always fasts in winter",
+        "Check the terrarium and call a vet",
+        "Offer it a live mouse to tempt it",
+        "Handle it more to work up its appetite"
+      ],
+      "explanation": "Royal pythons are known for fasting, sometimes in step with the season. But a poorly adjusted terrarium, stress or illness can also be the cause. Weigh your snake, check the heating and the hides, and ask for advice. Live prey could bite it.",
+      "didYouKnow": "A royal python uses little energy, so it can eat less often than other snakes.",
+      "imageCaption": "Royal python"
+    },
+    {
+      "id": "companions-148",
+      "animal": "Corn snake",
+      "prompt": "Your snake’s skin is dull and its eyes look bluish. What is usually happening?",
+      "options": [
+        "It is about to shed",
+        "It is going blind",
+        "It has eaten too much",
+        "It needs more light"
+      ],
+      "explanation": "Before shedding, the skin turns pale, then the eyes cloud over blue-grey. They clear again afterwards. Avoid handling your snake during these days, as it may become defensive. Leave it a moist hide.",
+      "didYouKnow": "After a shed, check that the skin over the eyes has come away too. If it is still there, a reptile vet will know how to remove it safely.",
+      "imageCaption": "Corn snake"
+    },
+    {
+      "id": "companions-149",
+      "animal": "Corn snake",
+      "prompt": "Why give a snake prey that is already dead rather than live prey?",
+      "options": [
+        "Live prey is less nourishing",
+        "Live prey can injure it",
+        "Live prey is too warm",
+        "It cannot kill its prey"
+      ],
+      "explanation": "Even a small, frightened mouse can bite the snake, and the wound can become badly infected. The prey suffers too. Offer thawed prey, using tongs. A bite needs a vet without delay.",
+      "didYouKnow": "After touching prey, wash your hands: the snake might smell food on them and try to bite.",
+      "imageCaption": "Corn snake"
+    },
+    {
+      "id": "companions-150",
+      "animal": "Corn snake",
+      "prompt": "Your snake has just eaten. How long should you wait, at least, before handling it?",
+      "options": [
+        "Ten minutes",
+        "Two days",
+        "One hour",
+        "Three hours"
+      ],
+      "explanation": "If handled too soon, a snake may bring its meal back up. Leave it to digest in peace and warmth for 48 hours. After that, 10 to 15 minutes at a time is enough, so that its body doesn’t cool down.",
+      "didYouKnow": "To carry a snake, place one hand near the head and the other towards the tail, so that its whole body is supported.",
+      "imageCaption": "Corn snake"
+    },
+    {
+      "id": "companions-151",
+      "animal": "Royal python",
+      "prompt": "At rest and undisturbed, a snake wheezes as it breathes and keeps its mouth open. What might this be?",
+      "options": [
+        "The start of a shed",
+        "A breathing problem",
+        "Normal digestion",
+        "Deep sleep"
+      ],
+      "explanation": "Wheezing, an open mouth or mucus are possible signs of a respiratory infection. Contact a reptile vet promptly. Check the air in the terrarium too: too much humidity and too little ventilation encourage these infections.",
+      "didYouKnow": "Snakes have no diaphragm: the muscles of their ribs and body move the air in and out.",
+      "imageCaption": "Royal python"
+    },
+    {
+      "id": "companions-152",
+      "animal": "Corn snake",
+      "prompt": "You open the terrarium: the snake draws back its head and bends its neck into an S. What should you do?",
+      "options": [
+        "Quickly grab it behind the head",
+        "Stroke the top of its neck",
+        "Hold out your open hand to it",
+        "Leave it and try again later"
+      ],
+      "explanation": "This S-shaped neck shows that it feels threatened and might bite. Close up gently and come back another time. Grabbing it would only increase its stress and the risk of a bite.",
+      "didYouKnow": "A worried royal python has another defence: it curls up into a ball. Hence its other English name, ‘ball python’.",
+      "imageCaption": "Corn snake"
+    },
+    {
+      "id": "companions-153",
+      "animal": "Corn snake",
+      "prompt": "A snake starts spending a very long time in its water bowl. What should you look for on its scales?",
+      "options": [
+        "Silvery glints",
+        "Small black dots",
+        "Paler patches",
+        "Drops of grease"
+      ],
+      "explanation": "These dots may be mites, tiny parasites that lodge under the scales and drink blood. Prolonged bathing is sometimes a clue. Look around the water bowl too, and have a reptile vet confirm it.",
+      "didYouKnow": "Some snakes simply enjoy bathing: their bowl should be big enough for that, with the water changed at least once a day.",
+      "imageCaption": "Corn snake"
+    },
+    {
+      "id": "companions-154",
+      "animal": "Goldfish",
+      "prompt": "Why is a bowl unsuitable for a goldfish?",
+      "options": [
+        "The curved glass makes it blind",
+        "The water holds too much oxygen",
+        "It grows far too fast in there",
+        "It is too small for the fish"
+      ],
+      "explanation": "Goldfish make their water very dirty. In a small volume, waste builds up, the temperature changes quickly and oxygen runs short. A goldfish needs a proper aquarium with a filter: the RSPCA, a British animal welfare charity, allows at least 60 litres per fish.",
+      "didYouKnow": "Well housed, a goldfish lives for 10 to 15 years on average, and some varieties for up to 30 years.",
+      "imageCaption": "Goldfish"
+    },
+    {
+      "id": "companions-155",
+      "animal": "Goldfish",
+      "prompt": "How long can a goldfish hold on to a memory?",
+      "options": [
+        "About three seconds",
+        "One hour at most",
+        "Several months",
+        "Until that evening"
+      ],
+      "explanation": "The ‘three-second memory’ is a myth. A goldfish can retain information for up to five months, and it knows when its mealtimes are. Give it space, plants and regular routines: it takes notice of them.",
+      "didYouKnow": "A goldfish can learn to recognise the humans who look after it.",
+      "imageCaption": "Goldfish"
+    },
+    {
+      "id": "companions-156",
+      "animal": "Goldfish",
+      "prompt": "What is the most common mistake people make when feeding a goldfish?",
+      "options": [
+        "Offering it varied food",
+        "Feeding it at regular times",
+        "Giving it too much food",
+        "Removing leftovers too soon"
+      ],
+      "explanation": "An overfed goldfish can become obese, and leftovers rot in its water. Give a small portion, eaten within about two minutes, even if it begs for more. The recommended number of meals varies between sources: follow the advice of a vet who knows about fish.",
+      "didYouKnow": "For a fish, a ration that is slightly too small is less risky than one that is too big: it copes less well with dirty water than with a slight lack of food.",
+      "imageCaption": "Goldfish"
+    },
+    {
+      "id": "companions-157",
+      "animal": "Goldfish",
+      "prompt": "You can no longer keep your goldfish. What is the right solution?",
+      "options": [
+        "Find it a new home",
+        "Release it into a large lake",
+        "Put it in a slow-moving river",
+        "Put it in a park pond"
+      ],
+      "explanation": "Even a single released goldfish can grow large, damage the environment and pass diseases on to wild fish. In some countries, releasing one is also illegal. Ask a pet shop, an aquarium club or an animal charity whether they can take it.",
+      "didYouKnow": "By rooting around in the mud, a released goldfish clouds the water and uproots plants that other animals need.",
+      "imageCaption": "Goldfish"
+    },
+    {
+      "id": "companions-158",
+      "animal": "Siamese fighting fish",
+      "prompt": "A lively Siamese fighting fish comes up now and then to gulp air, then swims off again. How should you interpret this?",
+      "options": [
+        "It is asking for an extra meal",
+        "It breathes this way, it is normal",
+        "It is trying to escape water that is too hot",
+        "It swallowed air by mistake"
+      ],
+      "explanation": "This fish has an organ called the labyrinth, which also allows it to breathe air from the surface. Keep part of the surface clear and leave a little air under the lid. If it is listless or swims badly, however, test the water and ask a vet for advice.",
+      "didYouKnow": "Siamese fighting fish are excellent jumpers: their aquarium needs a lid.",
+      "imageCaption": "Siamese fighting fish"
+    },
+    {
+      "id": "companions-159",
+      "animal": "Siamese fighting fish",
+      "prompt": "Can you keep two male Siamese fighting fish in the same aquarium?",
+      "options": [
+        "No, they are likely to fight",
+        "Yes, if they are the same age",
+        "Yes, to prevent loneliness",
+        "No, they would eat too quickly"
+      ],
+      "explanation": "Siamese fighting fish defend their territory. Two males kept together fight and injure each other, often to the death. A male is perfectly happy as the only one of its species: give it space, plants and hiding places instead.",
+      "didYouKnow": "In a large enough, well-filtered aquarium, a Siamese fighting fish can sometimes live alongside snails or certain small, peaceful fish.",
+      "imageCaption": "Siamese fighting fish"
+    },
+    {
+      "id": "companions-160",
+      "animal": "Siamese fighting fish",
+      "prompt": "In winter, your living room is at 19°C. What water does your Siamese fighting fish need?",
+      "options": [
+        "Heated water, 24 to 27°C",
+        "Water at 19°C, like the room",
+        "Cool water, 14 to 16°C",
+        "Very warm water, 33 to 35°C"
+      ],
+      "explanation": "This is a tropical fish, which many people don’t realise. Most homes are too cool for it, so an aquarium heater is necessary. Check the temperature every day with a thermometer, because equipment can break down.",
+      "didYouKnow": "Changes in temperature are very stressful for fish: steady warmth matters as much as the right figure.",
+      "imageCaption": "Siamese fighting fish"
+    },
+    {
+      "id": "companions-161",
+      "animal": "Siamese fighting fish",
+      "prompt": "A Siamese fighting fish lives in a vase, under a green plant. What does it need to eat?",
+      "options": [
+        "The roots of the plant",
+        "Algae on the glass",
+        "Insects and larvae",
+        "Leaves fallen in the water"
+      ],
+      "explanation": "Siamese fighting fish are carnivores: no plant can feed them. Every day, give yours a small amount of balanced pellets or flakes made for its species. A vase is also far too small: it needs a filtered, heated aquarium.",
+      "didYouKnow": "Plants are still useful to it: they provide hiding places and areas to explore.",
+      "imageCaption": "Siamese fighting fish"
+    },
+    {
+      "id": "companions-162",
+      "animal": "Neon tetra",
+      "prompt": "What company makes a neon tetra feel safe?",
+      "options": [
+        "Just one other neon tetra",
+        "One big fish to protect it",
+        "No neighbours at all",
+        "At least five other neon tetras"
+      ],
+      "explanation": "Neon tetras live in shoals. In too small a group, they can become stressed and stay hidden. Plan for at least six, or more if the aquarium allows it: they will be more relaxed and you will see them swimming more often.",
+      "didYouKnow": "One specialist website even recommends groups of at least eight to ten neon tetras, with both males and females.",
+      "imageCaption": "Neon tetra"
+    },
+    {
+      "id": "companions-163",
+      "animal": "Neon tetra",
+      "prompt": "A neon tetra stays at the surface, gulping air non-stop. What does this signal?",
+      "options": [
+        "Water that is polluted or low in oxygen",
+        "Normal hunger before a meal",
+        "A courtship display",
+        "A game with the filter bubbles"
+      ],
+      "explanation": "A neon tetra should breathe under water, using its gills. If it is gasping at the surface, increase the aeration, test the water and check its temperature without delay. If things don’t improve quickly, call a vet who sees fish.",
+      "didYouKnow": "The warmer the water, the less oxygen it contains. That is one reason to keep the aquarium out of direct sunlight.",
+      "imageCaption": "Neon tetra"
+    },
+    {
+      "id": "companions-164",
+      "animal": "Neon tetra",
+      "prompt": "Tiny white spots appear on the skin and fins of your neon tetras. What should you do?",
+      "options": [
+        "Wait for them to drop off",
+        "Rub them gently with cotton wool",
+        "Give an affected fish to a friend",
+        "Test the water and contact a vet"
+      ],
+      "explanation": "These spots may be a sign of white spot disease, caused by a highly contagious parasite. It can kill quickly, so don’t wait. Test the water, don’t move any fish to another tank, and ask for veterinary advice before using any product.",
+      "didYouKnow": "This parasite can also travel on a net: don’t share equipment between two aquariums.",
+      "imageCaption": "Neon tetra"
+    },
+    {
+      "id": "companions-165",
+      "animal": "Guppy",
+      "prompt": "A new aquarium is full and its filter is running. Why wait before adding fish?",
+      "options": [
+        "Algae must first turn the water green",
+        "The filter still lacks useful bacteria",
+        "New water contains too much oxygen",
+        "The substrate must first dissolve"
+      ],
+      "explanation": "Fish release ammonia, a toxic waste product. Bacteria in the filter convert it, but they take time to become established: at least two weeks, often longer. Test the water and add fish only once ammonia and nitrite have fallen back to zero.",
+      "didYouKnow": "Crystal-clear water is not necessarily healthy: only tests reveal ammonia and nitrite.",
+      "imageCaption": "Guppy"
+    },
+    {
+      "id": "companions-166",
+      "animal": "Bronze corydoras",
+      "prompt": "How should you renew the water in a freshwater aquarium each week?",
+      "options": [
+        "Empty it all, then refill with chlorine-free water",
+        "Add chlorine-free water without removing any",
+        "Replace part of it with chlorine-free water",
+        "Replace part of it with chlorinated water"
+      ],
+      "explanation": "Removing part of the water, often 10 to 30%, dilutes waste without upsetting the tank. The chlorine in tap water is dangerous to fish and to useful bacteria: add a dechlorinator to the new water, then pour it in at the same temperature as the tank.",
+      "didYouKnow": "Rinse the filter sponge in water taken from the aquarium, never under the tap: that way you keep its useful bacteria.",
+      "imageCaption": "Bronze corydoras"
+    },
+    {
+      "id": "companions-167",
+      "animal": "Guppy",
+      "prompt": "A freshwater fish keeps its fins clamped against its body all day. What should you make of it?",
+      "options": [
+        "It is full and relaxed",
+        "It is showing it is the boss",
+        "It is getting ready to lay eggs",
+        "It may be ill"
+      ],
+      "explanation": "A healthy fish holds its fins away from its body. If they stay folded, start by testing the water, because poor water quality is often to blame. Contact a vet if the fish eats less, keeps to itself or has spots.",
+      "didYouKnow": "A shoaling fish that leaves its group may also be ill. A few minutes of observation a day help you to notice.",
+      "imageCaption": "Guppy"
+    },
+    {
+      "id": "companions-168",
+      "animal": "Bronze corydoras",
+      "prompt": "You bring a freshwater fish home in its bag. What should you do before releasing it into the aquarium?",
+      "options": [
+        "Rinse the fish under the tap",
+        "Leave it in its bag overnight",
+        "Pour the whole bag into the tank",
+        "Float the bag there for half an hour"
+      ],
+      "explanation": "Fish cope badly with a sudden change of temperature. With the lights off, let the bag float for half an hour, then transfer the fish with a net. Throw away the water from the bag and leave the lights off until the next day.",
+      "didYouKnow": "For the journey, a good bag contains about one third water and two thirds air.",
+      "imageCaption": "Bronze corydoras"
+    },
+    {
+      "id": "companions-169",
+      "animal": "Bronze corydoras",
+      "prompt": "Why choose fine sand over sharp gravel for a bronze corydoras?",
+      "options": [
+        "Gravel makes the water too cold",
+        "It lays its eggs under the sand",
+        "Sand warms the water in the tank",
+        "Gravel can damage its barbels"
+      ],
+      "explanation": "The corydoras searches the bottom with its barbels, little whiskers that help it find food. In gravel, they can get injured and infected. Give it fine sand and keep it clean. It also needs to live in a group.",
+      "didYouKnow": "A corydoras sometimes comes up to swallow a bubble of air at the surface, then goes back down. This is normal as long as it is only occasional.",
+      "imageCaption": "Bronze corydoras"
+    },
+    {
+      "id": "companions-170",
+      "animal": "Clownfish",
+      "prompt": "Does a captive-bred clownfish need an anemone in its aquarium?",
+      "options": [
+        "Yes, the anemone feeds it",
+        "Yes, without it, it stops breathing",
+        "No, it can live very well without",
+        "No, all anemones kill it"
+      ],
+      "explanation": "In the ocean, the anemone protects the clownfish and is essential to it. In an aquarium, with no predators, it can do without. The anemone itself is difficult to keep alive, even for experienced fishkeepers: it is better to put your efforts into water quality.",
+      "didYouKnow": "In a group of clownfish, if the female dies, the breeding male becomes a female.",
+      "imageCaption": "Clownfish"
+    },
+    {
+      "id": "companions-171",
+      "animal": "Axolotl",
+      "prompt": "What water suits an axolotl?",
+      "options": [
+        "Icy water, 1 to 3°C",
+        "Cool water, 16 to 18°C",
+        "Lukewarm water, 25 to 27°C",
+        "Warm water, 30 to 32°C"
+      ],
+      "explanation": "Axolotls are cool-water animals. Above 24°C, an axolotl is very likely to fall ill: it may lose its appetite or float uncontrollably. Keep an eye on the thermometer, especially in summer, and contact a vet if you see these signs.",
+      "didYouKnow": "Axolotls prefer very soft light. Provide hiding places if the aquarium is lit.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-172",
+      "animal": "Axolotl",
+      "prompt": "An axolotl’s gills stay curled forwards and it is eating less. Which cause should you check first?",
+      "options": [
+        "Water that is too still",
+        "A current that is too strong",
+        "An aquarium that is too big",
+        "Light that is too dim"
+      ],
+      "explanation": "Axolotls like still or very slow-moving water: a marked current stresses them and can eventually make them ill. Point the filter outlet at a wall or an ornament. Check the water quality and temperature too, and contact a vet if your axolotl is still eating less the next day.",
+      "didYouKnow": "Axolotls keep their feathery gills all their lives, whereas many other salamanders turn into land animals.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-173",
+      "animal": "Axolotl",
+      "prompt": "What risk does an axolotl run on a gravel bottom?",
+      "options": [
+        "Changing colour",
+        "Getting cold feet",
+        "Losing its gills",
+        "Swallowing small stones"
+      ],
+      "explanation": "An axolotl sucks in its food in one go, along with whatever is around it. Swallowed gravel can block its intestine and kill it. Choose a bare bottom, stones bigger than its head or fine aquarium sand, which is less likely to cause a blockage. If it has swallowed a stone, call a vet quickly.",
+      "didYouKnow": "An adult eats only two to three times a week: if overfed, it risks becoming obese.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-174",
+      "animal": "Axolotl",
+      "prompt": "Your axolotl lives alone in its aquarium. Does it need a companion?",
+      "options": [
+        "Yes, a small fish",
+        "No, it is fine on its own",
+        "No, except in winter",
+        "Yes, a terrapin"
+      ],
+      "explanation": "Axolotls are not social animals and gain nothing from a companion. A fish may damage the axolotl’s gills or end up being eaten, and a smaller axolotl is at risk of being bitten. Give yours cool water, peace and hiding places instead.",
+      "didYouKnow": "Constant comings and goings in front of the aquarium can be stressful: put it in a quiet spot.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-175",
+      "animal": "Axolotl",
+      "prompt": "An axolotl has lost part of a leg. What may happen next?",
+      "options": [
+        "A fin takes its place",
+        "The leg may grow back",
+        "It becomes a land animal",
+        "Its gills fall off in turn"
+      ],
+      "explanation": "Axolotls can regrow a whole leg, muscles and skeleton included. That doesn’t stop a wound from becoming infected: keep the axolotl on its own, in clean, cool water, and take it to a vet. Look for the cause too, which is often a bite from another axolotl.",
+      "didYouKnow": "Products made for aquarium fish can be toxic to axolotls. Never use them without veterinary advice.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-176",
+      "animal": "White’s tree frog",
+      "prompt": "Why avoid picking up an amphibian with bare hands?",
+      "options": [
+        "Our hands are too cold for it",
+        "Its skin is fragile and permeable",
+        "It loses its colour for good",
+        "Its skin must always stay dry"
+      ],
+      "explanation": "An amphibian’s skin lets water through, but also soap, cream or other products on your hands. Handle it as little as possible. If you have to, wear powder-free gloves, moistened with chlorine-free water, then wash your hands.",
+      "didYouKnow": "Gloves protect you too: some amphibians release irritating substances through their skin.",
+      "imageCaption": "White’s tree frog"
+    },
+    {
+      "id": "companions-177",
+      "animal": "African clawed frog",
+      "prompt": "What water should you give an amphibian, for its tank or its dish?",
+      "options": [
+        "Distilled water, as pure as possible",
+        "Tap water, freshly drawn",
+        "Slightly salted water, for its skin",
+        "Tap water treated to remove chlorine"
+      ],
+      "explanation": "Amphibians absorb water through their skin, along with anything it contains. Use a dechlorinator suitable for amphibians. Some tap water contains another disinfectant, chloramine, in which case the water must be filtered as well. Ask your water company or a vet.",
+      "didYouKnow": "Even an amphibian that lives on dry land needs a shallow dish of water.",
+      "imageCaption": "African clawed frog"
+    },
+    {
+      "id": "companions-178",
+      "animal": "White’s tree frog",
+      "prompt": "A White’s tree frog sleeps all day and becomes active in the evening. What does this tell you?",
+      "options": [
+        "It is mainly nocturnal",
+        "It is bored in its terrarium",
+        "It has gone into hibernation",
+        "It isn’t getting enough light"
+      ],
+      "explanation": "This frog rests by day and sets off to hunt at sunset. Let it sleep and feed it in the evening, when it is active. Provide hiding places and perches where it feels safe, too.",
+      "didYouKnow": "In the wild in Australia, it turns up even in gardens, water tanks and bathrooms.",
+      "imageCaption": "White’s tree frog"
+    },
+    {
+      "id": "companions-179",
+      "animal": "White’s tree frog",
+      "prompt": "The ridges above a White’s tree frog’s eyes are so swollen that they hamper its sight. What do they reveal?",
+      "options": [
+        "An imminent shed",
+        "Severe thirst",
+        "Lack of sleep",
+        "Excess weight"
+      ],
+      "explanation": "A small ridge is normal in an adult. But an overfed frog stores fat there, sometimes so much that it can’t see properly. An adult eats two to three times a week, not every day. Have a vet confirm its condition and review its diet with you.",
+      "didYouKnow": "A White’s tree frog pounces on its prey and stuffs it into its mouth with both hands. Its appetite is therefore no guide to what it needs.",
+      "imageCaption": "White’s tree frog"
+    },
+    {
+      "id": "companions-180",
+      "animal": "White’s tree frog",
+      "prompt": "What is a UVB lamp for in a White’s tree frog’s terrarium?",
+      "options": [
+        "Keeping the terrarium air humid",
+        "Allowing it to see at night",
+        "Killing germs in the water",
+        "Helping it keep its bones strong"
+      ],
+      "explanation": "UVB helps the animal make vitamin D3, which it needs to prevent a disease that weakens the bones. Some keepers do without it, but veterinary guides recommend it. Ask which model to choose, and provide some shady spots.",
+      "didYouKnow": "A UVB lamp wears out without any visible sign: it still gives light but produces less UVB. It is generally replaced every 6 to 12 months.",
+      "imageCaption": "White’s tree frog"
+    },
+    {
+      "id": "companions-181",
+      "animal": "Dyeing poison dart frog",
+      "prompt": "A captive-bred poison dart frog eats only fruit flies and crickets. Is it toxic?",
+      "options": [
+        "No, its poison comes from wild prey",
+        "Yes, it makes its own poison",
+        "Yes, once it becomes an adult",
+        "No, it loses its poison at every shed"
+      ],
+      "explanation": "Poison dart frogs don’t make their own toxins: in the wild, they get them mainly from ants and other small prey. On a diet of farmed insects, they have none. Their skin is still fragile, so avoid touching them, and take precautions if you don’t know where a frog came from.",
+      "didYouKnow": "The dyeing poison dart frog is very active by day: you can watch it through the glass, without touching it.",
+      "imageCaption": "Dyeing poison dart frog"
+    },
+    {
+      "id": "companions-182",
+      "animal": "Dyeing poison dart frog",
+      "prompt": "Why must the air in a poison dart frog’s terrarium stay very humid?",
+      "options": [
+        "To replace the water in its dish",
+        "To keep its skin moist",
+        "To grow the algae it eats",
+        "To warm the terrarium"
+      ],
+      "explanation": "Amphibians also breathe through their skin, which has to stay moist for this. A poison dart frog needs about 80 to 100% humidity. Mist every day with suitable water, check with a hygrometer, the device that measures humidity, and keep the terrarium well ventilated.",
+      "didYouKnow": "An amphibian that escapes from its terrarium can quickly dry out: a well-fitting lid spares it that danger.",
+      "imageCaption": "Dyeing poison dart frog"
+    }
+  ]
+}
