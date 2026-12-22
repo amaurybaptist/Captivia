@@ -69,10 +69,12 @@ avec l'ancienne image, puis les réimporter :
 docker compose down
 docker volume ls | grep captivia_pgdata        # nom exact du volume, à reporter ci-dessous
 docker run -d --name captivia-pg15 -v <volume>:/var/lib/postgresql/data postgres:15-alpine
+docker exec captivia-pg15 sh -c 'until pg_isready -q; do sleep 1; done'
 docker exec captivia-pg15 pg_dump -U <POSTGRES_USER> -Fc <POSTGRES_DB> > captivia-local.dump
+docker exec -i captivia-pg15 pg_restore --list < captivia-local.dump   # doit lister vos tables ; sinon s'arrêter là
 docker rm -f captivia-pg15
-docker compose down -v                          # efface l'ancien volume : vérifier le fichier d'abord
-docker compose up -d postgres
+docker compose down -v                          # efface l'ancien volume
+docker compose up -d --wait postgres
 docker compose exec -T postgres pg_restore -U <POSTGRES_USER> -d <POSTGRES_DB> < captivia-local.dump
 docker compose up --build -d
 ```
