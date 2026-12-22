@@ -1351,7 +1351,8 @@
       "above": {
         "declaration": "Above that, a declaration is required.",
         "authorisation": "Above that, a permit is needed.",
-        "prohibited": "Above that, keeping it is prohibited."
+        "prohibited": "Above that, keeping it is prohibited.",
+        "declarationUpTo": "After that, a declaration is required up to {count}."
       },
       "variants": "The rule depends on the animal",
       "variant": {
@@ -1406,7 +1407,8 @@
         "pending_positive_list": "The law reserves companionship to species on an official list, not published when we checked.",
         "pending_domestic_list": "The law announces an official list of domestic species, not published when we checked.",
         "environment_permit": "This threshold comes from environmental rules: it counts all animals of the same group kept in the same place.",
-        "residential_ten_dogs": "In an ordinary residential zone, keeping more than ten dogs is not allowed."
+        "residential_ten_dogs": "In an ordinary residential zone, keeping more than ten dogs is not allowed.",
+        "strict_zone": "This threshold applies in residential zones, the strictest. It is higher in other zones."
       },
       "breed": {
         "prohibited": "This breed or type is named in a text that prohibits acquiring or keeping it, with exceptions.",
@@ -1417,7 +1419,9 @@
         "unregistered_prohibited": "The text covers dogs of this type without a recognised pedigree: it prohibits acquiring them.",
         "type_assessed": "The text does not name this breed, but it also classes dogs by their build. A vet can tell whether yours is covered.",
         "early_generations": "The first generations from a cross with a wild species follow the rules for wild animals. Later ones are domestic animals.",
-        "generation_unclear": "The text covers crosses with a wild species without saying from which generation this breed falls outside it. Only the authority can settle this."
+        "generation_unclear": "The text covers crosses with a wild species without saying from which generation this breed falls outside it. Only the authority can settle this.",
+        "regional_permit": "The rules of some regions cover this breed and may require a permit. It depends on the region you live in.",
+        "import_banned": "Bringing this breed into the country is prohibited, with exceptions. Keeping it depends on the rules of the region you live in."
       },
       "unknown": {
         "default": "The texts consulted do not settle whether a private person may keep it.",
@@ -1433,7 +1437,13 @@
         "confinement_unclear": "The texts require closed housing, without saying whether a private person may keep it.",
         "texts_conflict": "An official list admits this species, but another law requires a permit to keep a wild animal. The texts do not say which one prevails.",
         "formality_unclear": "The texts allow this species to be kept as a pet, without saying clearly whether registration is required.",
-        "list_pending": "The law only admits as pets the species on official lists, not published when we checked. The answer depends on them."
+        "list_pending": "The law only admits as pets the species on official lists, not published when we checked. The answer depends on them.",
+        "annex_unread": "A permit may be needed from the first animal if the species is in an official annex we could not read.",
+        "list_unread": "Only mammals on an official list may be kept, and we could not read that list.",
+        "first_animal_formality": "A formality is required from the first animal. The texts we read do not say whether it is a notification or a permit.",
+        "acquisition_banned": "The text prohibits acquiring this species, even free of charge. It says nothing about an animal already kept.",
+        "bird_breeding": "Keeping a bird taken from the wild is prohibited. A captive-bred, ringed bird may be allowed, under conditions we could not read in full.",
+        "regional_permit": "No national text cited gives an answer, but the rules of at least one region require a permit or prohibit this species."
       },
       "ambiguous": "The text leaves a doubt for this species: the authority can settle it.",
       "basis": "Text:",
@@ -1471,7 +1481,9 @@
         "authorisation": "{country}: according to the official texts we have read, keeping this animal requires a permit.",
         "declaration": "{country}: according to the official texts we have read, keeping this animal must be declared.",
         "note": "To be confirmed. You can still add it to your records.",
-        "link": "Read the texts"
+        "link": "Read the texts",
+        "acquisition": "{country}: according to the official texts we read, a private person may not acquire this animal.",
+        "formality": "{country}: according to the official texts we read, keeping this animal requires a notification or a permit."
       },
       "conditionsWild": "For an animal that is not of the domestic form, these texts add"
     }

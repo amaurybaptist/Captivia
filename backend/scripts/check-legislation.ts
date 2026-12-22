@@ -1,10 +1,11 @@
 /**
  * Contrôle des citations de prisma/legislation/*.json : chaque extrait doit figurer mot pour mot dans
- * le texte officiel. À relancer à chaque mise à jour (docs/LEGISLATION.md). N'écrit rien.
+ * le texte officiel. À relancer à chaque mise à jour (docs/LEGISLATION.md). N'écrit rien, sauf avec --doc.
  *
  *   npm run check:legislation                     rouvre chaque texte à son adresse
  *   npm run check:legislation -- FR LU            seulement ces fichiers
  *   npm run check:legislation -- --from <dossier> lit <dossier>/<PAYS>/<id>.txt et compare l'empreinte
+ *   npm run check:legislation -- --doc            réécrit la liste des textes de docs/LEGISLATION.md
  *
  * Sort en erreur si un extrait manque dans un texte lu. Un texte impossible à lire (page en
  * JavaScript, PDF, accès refusé) est listé : il reste à ouvrir à la main.
@@ -67,6 +68,40 @@ export function missingExcerpts(
     .map(([key, excerpt]) => `${key} (${excerpt.article})`);
 }
 
+export const DOC = path.resolve(__dirname, '../../docs/LEGISLATION.md');
+const MARK = '<!-- textes : npm run check:legislation -- --doc -->';
+
+/** Liste des textes lus et de ceux qui n'ont pas pu l'être, par pays. */
+export function textsList(files: LegislationFile[]): string {
+  const cell = (value: string) => value.replace(/\|/g, '\\|');
+  return files
+    .map((file) =>
+      [
+        `### ${file.country} (consulté le ${file.checkedOn})`,
+        '',
+        '| Texte | Version lue |',
+        '| --- | --- |',
+        ...file.texts.map(
+          (text) => `| [${cell(text.title)}](${text.url}) | ${text.version} |`,
+        ),
+        ...(file.notOpened.length > 0
+          ? [
+              '',
+              'Non lus :',
+              '',
+              ...file.notOpened.map((text) => `- ${text.title} : ${text.why}`),
+            ]
+          : []),
+      ].join('\n'),
+    )
+    .join('\n\n');
+}
+
+/** Document avec sa liste à jour : tout ce qui suit la marque est réécrit. */
+export function withTextsList(doc: string, files: LegislationFile[]): string {
+  return `${doc.slice(0, doc.indexOf(MARK) + MARK.length)}\n\n${textsList(files)}\n`;
+}
+
 async function open(text: LegalText): Promise<string | null> {
   try {
     const response = await fetch(text.openedFrom, {
@@ -88,6 +123,11 @@ async function open(text: LegalText): Promise<string | null> {
 }
 
 async function main(args: string[]) {
+  if (args.includes('--doc')) {
+    const doc = fs.readFileSync(DOC, 'utf-8');
+    fs.writeFileSync(DOC, withTextsList(doc, readLegislationFiles()));
+    return;
+  }
   const from = args.includes('--from')
     ? args[args.indexOf('--from') + 1]
     : null;

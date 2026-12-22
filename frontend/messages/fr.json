@@ -1351,7 +1351,8 @@
       "above": {
         "declaration": "Au-delà, une déclaration est demandée.",
         "authorisation": "Au-delà, il faut une autorisation.",
-        "prohibited": "Au-delà, la détention est interdite."
+        "prohibited": "Au-delà, la détention est interdite.",
+        "declarationUpTo": "Ensuite, une déclaration est demandée jusqu'à {count}."
       },
       "variants": "La règle change selon l'animal",
       "variant": {
@@ -1406,7 +1407,8 @@
         "pending_positive_list": "La loi réserve la compagnie aux espèces d'une liste officielle, non publiée à la date de consultation.",
         "pending_domestic_list": "La loi annonce une liste officielle des espèces domestiques, non publiée à la date de consultation.",
         "environment_permit": "Ce seuil vient des règles sur l'environnement : il compte tous les animaux du même groupe gardés au même endroit.",
-        "residential_ten_dogs": "Dans une zone d'habitat ordinaire, garder plus de dix chiens n'est pas permis."
+        "residential_ten_dogs": "Dans une zone d'habitat ordinaire, garder plus de dix chiens n'est pas permis.",
+        "strict_zone": "Seuil valable en zone d'habitat, la plus stricte. Il est plus élevé dans d'autres zones."
       },
       "breed": {
         "prohibited": "Cette race, ou ce type, est nommée par un texte qui en interdit l'acquisition ou la détention, sauf exceptions.",
@@ -1417,7 +1419,9 @@
         "unregistered_prohibited": "Le texte vise les chiens de ce type sans pedigree reconnu : il en interdit l'acquisition.",
         "type_assessed": "Le texte ne nomme pas cette race, mais il classe aussi les chiens selon leur morphologie. Un vétérinaire peut dire si le vôtre est concerné.",
         "early_generations": "Les premières générations issues d'un croisement avec une espèce sauvage suivent les règles des animaux sauvages. Les suivantes sont des animaux domestiques.",
-        "generation_unclear": "Le texte vise les croisements avec une espèce sauvage sans dire à partir de quelle génération cette race y échappe. Seule l'administration peut trancher."
+        "generation_unclear": "Le texte vise les croisements avec une espèce sauvage sans dire à partir de quelle génération cette race y échappe. Seule l'administration peut trancher.",
+        "regional_permit": "Les règles de certaines régions visent cette race et peuvent demander un permis. Tout dépend de la région où vous habitez.",
+        "import_banned": "Faire entrer cette race dans le pays est interdit, sauf exceptions. Sa détention dépend des règles de la région où vous habitez."
       },
       "unknown": {
         "default": "Les textes consultés ne permettent pas de dire si un particulier peut en détenir.",
@@ -1433,7 +1437,13 @@
         "confinement_unclear": "Les textes demandent un milieu fermé, sans dire si un particulier peut en détenir.",
         "texts_conflict": "Une liste officielle admet cette espèce, mais une autre loi demande une autorisation pour garder un animal sauvage. Les textes ne disent pas laquelle l'emporte.",
         "formality_unclear": "Les textes permettent de garder cette espèce comme animal de compagnie, sans dire clairement si une inscription est demandée.",
-        "list_pending": "La loi n'admet comme animaux de compagnie que les espèces de listes officielles, non publiées à la date de consultation. La réponse en dépend."
+        "list_pending": "La loi n'admet comme animaux de compagnie que les espèces de listes officielles, non publiées à la date de consultation. La réponse en dépend.",
+        "annex_unread": "Un permis peut être demandé dès le premier animal si l'espèce figure dans une annexe officielle que nous n'avons pas pu lire.",
+        "list_unread": "Seuls les mammifères d'une liste officielle peuvent être gardés, et nous n'avons pas pu lire cette liste.",
+        "first_animal_formality": "Une démarche est demandée dès le premier animal. Les textes que nous avons lus ne disent pas si c'est une déclaration ou un permis.",
+        "acquisition_banned": "Le texte interdit d'acquérir cette espèce, même gratuitement. Il ne dit rien d'un animal déjà détenu.",
+        "bird_breeding": "Garder un oiseau prélevé dans la nature est interdit. Un oiseau né en élevage et bagué peut être admis, sous des conditions que nous n'avons pas pu lire en entier.",
+        "regional_permit": "Aucun texte national cité ne répond, mais les règles d'au moins une région demandent un permis ou interdisent cette espèce."
       },
       "ambiguous": "Le texte laisse un doute pour cette espèce : l'administration peut le lever.",
       "basis": "Texte :",
@@ -1471,7 +1481,9 @@
         "authorisation": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal demande une autorisation.",
         "declaration": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal se déclare.",
         "note": "À confirmer. Vous pouvez quand même l'ajouter à votre carnet.",
-        "link": "Lire les textes"
+        "link": "Lire les textes",
+        "acquisition": "{country} : d'après les textes officiels que nous avons lus, un particulier ne peut pas acquérir cet animal.",
+        "formality": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal demande une déclaration ou une autorisation."
       },
       "conditionsWild": "Pour un animal qui n'est pas de forme domestique, ces textes ajoutent"
     }

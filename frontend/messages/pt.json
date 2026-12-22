@@ -1344,7 +1344,8 @@
       "above": {
         "declaration": "Acima disso, é pedida uma declaração.",
         "authorisation": "Acima disso, é necessária uma autorização.",
-        "prohibited": "Acima disso, a detenção é proibida."
+        "prohibited": "Acima disso, a detenção é proibida.",
+        "declarationUpTo": "Depois é pedida uma declaração até {count}."
       },
       "variants": "A regra muda consoante o animal",
       "variant": {
@@ -1399,7 +1400,8 @@
         "pending_positive_list": "A lei reserva a companhia às espécies de uma lista oficial, não publicada à data da consulta.",
         "pending_domestic_list": "A lei anuncia uma lista oficial das espécies domésticas, não publicada à data da consulta.",
         "environment_permit": "Este limite vem das regras ambientais: conta todos os animais do mesmo grupo mantidos no mesmo local.",
-        "residential_ten_dogs": "Numa zona residencial comum não é permitido ter mais de dez cães."
+        "residential_ten_dogs": "Numa zona residencial comum não é permitido ter mais de dez cães.",
+        "strict_zone": "Este limite vale em zona habitacional, a mais restritiva. É mais alto noutras zonas."
       },
       "breed": {
         "prohibited": "Esta raça ou tipo é nomeada por um texto que proíbe a sua aquisição ou detenção, salvo exceções.",
@@ -1410,7 +1412,9 @@
         "unregistered_prohibited": "O texto visa os cães deste tipo sem pedigree reconhecido: proíbe a sua aquisição.",
         "type_assessed": "O texto não nomeia esta raça, mas também classifica os cães pela morfologia. Um veterinário pode dizer se o seu está abrangido.",
         "early_generations": "As primeiras gerações de um cruzamento com uma espécie selvagem seguem as regras dos animais selvagens. As seguintes são animais domésticos.",
-        "generation_unclear": "O texto abrange os cruzamentos com uma espécie selvagem sem dizer a partir de que geração esta raça fica de fora. Só a administração o pode esclarecer."
+        "generation_unclear": "O texto abrange os cruzamentos com uma espécie selvagem sem dizer a partir de que geração esta raça fica de fora. Só a administração o pode esclarecer.",
+        "regional_permit": "As regras de algumas regiões visam esta raça e podem pedir uma licença. Depende da região onde vive.",
+        "import_banned": "É proibido introduzir esta raça no país, salvo exceções. A detenção depende das regras da região onde vive."
       },
       "unknown": {
         "default": "Os textos consultados não permitem dizer se um particular pode detê-lo.",
@@ -1426,7 +1430,13 @@
         "confinement_unclear": "Os textos exigem um ambiente fechado, sem dizer se um particular pode detê-lo.",
         "texts_conflict": "Uma lista oficial admite esta espécie, mas outra lei exige uma autorização para deter um animal selvagem. Os textos não dizem qual prevalece.",
         "formality_unclear": "Os textos permitem ter esta espécie como animal de companhia, sem dizer claramente se é exigido um registo.",
-        "list_pending": "A lei só admite como animais de companhia as espécies de listas oficiais, não publicadas à data da consulta. A resposta depende delas."
+        "list_pending": "A lei só admite como animais de companhia as espécies de listas oficiais, não publicadas à data da consulta. A resposta depende delas.",
+        "annex_unread": "Pode ser necessária uma licença desde o primeiro animal se a espécie constar de um anexo oficial que não conseguimos ler.",
+        "list_unread": "Só podem ser detidos os mamíferos de uma lista oficial, que não conseguimos ler.",
+        "first_animal_formality": "É pedida uma formalidade desde o primeiro animal. Os textos que lemos não dizem se é uma declaração ou uma licença.",
+        "acquisition_banned": "O texto proíbe adquirir esta espécie, mesmo gratuitamente. Nada diz sobre um animal já detido.",
+        "bird_breeding": "É proibido deter uma ave retirada da natureza. Uma ave criada em cativeiro e anilhada pode ser admitida, em condições que não conseguimos ler por inteiro.",
+        "regional_permit": "Nenhum texto nacional citado responde, mas as regras de pelo menos uma região pedem uma licença ou proíbem esta espécie."
       },
       "ambiguous": "O texto deixa uma dúvida sobre esta espécie: a administração pode esclarecê-la.",
       "basis": "Texto:",
@@ -1464,7 +1474,9 @@
         "authorisation": "{country}: segundo os textos oficiais que lemos, deter este animal exige uma autorização.",
         "declaration": "{country}: segundo os textos oficiais que lemos, a detenção deste animal é declarada.",
         "note": "A confirmar. Pode mesmo assim adicioná-lo ao seu caderno.",
-        "link": "Ler os textos"
+        "link": "Ler os textos",
+        "acquisition": "{country}: segundo os textos oficiais que lemos, um particular não pode adquirir este animal.",
+        "formality": "{country}: segundo os textos oficiais que lemos, a detenção deste animal exige uma declaração ou uma autorização."
       },
       "conditionsWild": "Para um animal que não é da forma doméstica, estes textos acrescentam"
     }

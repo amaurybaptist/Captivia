@@ -117,3 +117,9 @@ it('les obligations d’une espèce à forme domestique sont rapportées à la f
   show([line('FR', { regime: 'free_up_to', freeUpTo: 3, conditions: ['registration'], variants: [{ code: 'domestic_form', regime: 'domestic' }] })]);
   expect(screen.getByText(/Pour un animal qui n'est pas de forme domestique/)).toBeInTheDocument();
 });
+
+it('dit le palier de déclaration entre la détention libre et l’autorisation', () => {
+  live('BE');
+  show([line('BE-VLG', { regime: 'free_up_to', freeUpTo: 19, declarationUpTo: 50, above: 'authorisation' })]);
+  expect(screen.getByText(/jusqu'à 19 sans déclaration ni autorisation\. Ensuite, une déclaration est demandée jusqu'à 50\. Au-delà, il faut une autorisation\./)).toBeInTheDocument();
+});

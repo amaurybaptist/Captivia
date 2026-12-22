@@ -1344,7 +1344,8 @@
       "above": {
         "declaration": "Oltre, serve una dichiarazione.",
         "authorisation": "Oltre, serve un'autorizzazione.",
-        "prohibited": "Oltre, la detenzione è vietata."
+        "prohibited": "Oltre, la detenzione è vietata.",
+        "declarationUpTo": "Poi serve una dichiarazione fino a {count}."
       },
       "variants": "La regola cambia secondo l'animale",
       "variant": {
@@ -1399,7 +1400,8 @@
         "pending_positive_list": "La legge riserva la compagnia alle specie di un elenco ufficiale, non pubblicato alla data di consultazione.",
         "pending_domestic_list": "La legge annuncia un elenco ufficiale delle specie domestiche, non pubblicato alla data di consultazione.",
         "environment_permit": "Questa soglia viene dalle norme ambientali: conta tutti gli animali dello stesso gruppo tenuti nello stesso luogo.",
-        "residential_ten_dogs": "In una normale zona residenziale non è permesso tenere più di dieci cani."
+        "residential_ten_dogs": "In una normale zona residenziale non è permesso tenere più di dieci cani.",
+        "strict_zone": "Questa soglia vale in zona residenziale, la più severa. In altre zone è più alta."
       },
       "breed": {
         "prohibited": "Questa razza o tipo è nominata da un testo che ne vieta l'acquisto o la detenzione, salvo eccezioni.",
@@ -1410,7 +1412,9 @@
         "unregistered_prohibited": "Il testo riguarda i cani di questo tipo senza pedigree riconosciuto: ne vieta l'acquisto.",
         "type_assessed": "Il testo non nomina questa razza, ma classifica i cani anche secondo la morfologia. Un veterinario può dire se il tuo è interessato.",
         "early_generations": "Le prime generazioni nate da un incrocio con una specie selvatica seguono le regole degli animali selvatici. Le successive sono animali domestici.",
-        "generation_unclear": "Il testo riguarda gli incroci con una specie selvatica senza dire da quale generazione questa razza ne è esclusa. Solo l'amministrazione può chiarirlo."
+        "generation_unclear": "Il testo riguarda gli incroci con una specie selvatica senza dire da quale generazione questa razza ne è esclusa. Solo l'amministrazione può chiarirlo.",
+        "regional_permit": "Le regole di alcune regioni riguardano questa razza e possono chiedere un permesso. Dipende dalla regione in cui vivi.",
+        "import_banned": "È vietato introdurre questa razza nel paese, salvo eccezioni. La detenzione dipende dalle regole della regione in cui vivi."
       },
       "unknown": {
         "default": "I testi consultati non permettono di dire se un privato può detenerlo.",
@@ -1426,7 +1430,13 @@
         "confinement_unclear": "I testi richiedono un ambiente chiuso, senza dire se un privato può detenerlo.",
         "texts_conflict": "Un elenco ufficiale ammette questa specie, ma un'altra legge richiede un'autorizzazione per detenere un animale selvatico. I testi non dicono quale prevale.",
         "formality_unclear": "I testi consentono di tenere questa specie come animale da compagnia, senza dire chiaramente se serve una registrazione.",
-        "list_pending": "La legge ammette come animali da compagnia solo le specie di elenchi ufficiali, non pubblicati alla data di consultazione. La risposta dipende da questi."
+        "list_pending": "La legge ammette come animali da compagnia solo le specie di elenchi ufficiali, non pubblicati alla data di consultazione. La risposta dipende da questi.",
+        "annex_unread": "Può servire un permesso già dal primo animale se la specie figura in un allegato ufficiale che non siamo riusciti a leggere.",
+        "list_unread": "Si possono detenere solo i mammiferi di un elenco ufficiale, che non siamo riusciti a leggere.",
+        "first_animal_formality": "Serve una pratica già dal primo animale. I testi che abbiamo letto non dicono se sia una dichiarazione o un permesso.",
+        "acquisition_banned": "Il testo vieta di acquisire questa specie, anche gratis. Non dice nulla di un animale già detenuto.",
+        "bird_breeding": "È vietato detenere un uccello prelevato in natura. Un uccello nato in allevamento e inanellato può essere ammesso, a condizioni che non siamo riusciti a leggere per intero.",
+        "regional_permit": "Nessun testo nazionale citato risponde, ma le regole di almeno una regione chiedono un permesso o vietano questa specie."
       },
       "ambiguous": "Il testo lascia un dubbio su questa specie: l'autorità può chiarirlo.",
       "basis": "Testo:",
@@ -1464,7 +1474,9 @@
         "authorisation": "{country}: secondo i testi ufficiali che abbiamo letto, detenere questo animale richiede un'autorizzazione.",
         "declaration": "{country}: secondo i testi ufficiali che abbiamo letto, la detenzione di questo animale va dichiarata.",
         "note": "Da confermare. Puoi comunque aggiungerlo al tuo diario.",
-        "link": "Leggi i testi"
+        "link": "Leggi i testi",
+        "acquisition": "{country}: secondo i testi ufficiali che abbiamo letto, un privato non può acquisire questo animale.",
+        "formality": "{country}: secondo i testi ufficiali che abbiamo letto, la detenzione di questo animale richiede una dichiarazione o un'autorizzazione."
       },
       "conditionsWild": "Per un animale che non è della forma domestica, questi testi aggiungono"
     }

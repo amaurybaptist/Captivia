@@ -25,7 +25,9 @@ export type BreedRuleCode =
   | 'unregistered_prohibited'
   | 'type_assessed'
   | 'early_generations'
-  | 'generation_unclear';
+  | 'generation_unclear'
+  | 'regional_permit'
+  | 'import_banned';
 
 export interface LegislationDetails extends RegimeRule {
   checkedOn?: string;
@@ -60,26 +62,31 @@ export const countryOf = (item: Pick<LegislationItem, 'country'>) => item.countr
 export const isCited = (item: LegislationItem): item is LegislationItem & { details: LegislationDetails } =>
   Boolean(item.details && (item.details.citations?.length || item.details.breedRule?.citations.length));
 
+export type Reminder = 'prohibited' | 'acquisition' | 'authorisation' | 'formality' | 'declaration';
+
 /** Rappel appelé par une règle de race : une race que le texte ne nomme pas n'en appelle aucun. */
-const BREED_REMINDER: Partial<Record<BreedRuleCode, 'prohibited' | 'authorisation' | 'declaration'>> = {
+const BREED_REMINDER: Partial<Record<BreedRuleCode, Reminder>> = {
   prohibited: 'prohibited',
   authorisation: 'authorisation',
   permit_unregistered_prohibited: 'authorisation',
   declaration: 'declaration',
 };
 
+/** Régime non établi, mais dont les textes disent déjà qu'une démarche ou une interdiction existe. */
+const REASON_REMINDER: Record<string, Reminder> = { acquisition_banned: 'acquisition', first_animal_formality: 'formality' };
+
 /**
- * Régime le plus contraignant qui justifie un rappel avant d'ajouter l'animal. Une forme domestique
+ * Règle la plus contraignante qui justifie un rappel avant d'ajouter l'animal. Une forme domestique
  * hors des règles de la faune sauvage n'en appelle aucun : c'est presque toujours elle qu'on ajoute.
  */
-export function reminderOf(items: LegislationItem[]): { item: LegislationItem & { details: LegislationDetails }; regime: 'prohibited' | 'authorisation' | 'declaration' } | null {
-  for (const regime of ['prohibited', 'authorisation', 'declaration'] as const) {
+export function reminderOf(items: LegislationItem[]): { item: LegislationItem & { details: LegislationDetails }; reminder: Reminder } | null {
+  for (const reminder of ['prohibited', 'acquisition', 'authorisation', 'formality', 'declaration'] as const) {
     const item = items.filter(isCited).find(({ details }) => {
-      if (details.breedRule && BREED_REMINDER[details.breedRule.rule] === regime) return true;
+      if (details.breedRule && BREED_REMINDER[details.breedRule.rule] === reminder) return true;
       const domesticForm = details.variants?.some((v) => v.code === 'domestic_form' && v.regime === 'domestic');
-      return details.regime === regime && !domesticForm;
+      return (details.regime ?? REASON_REMINDER[details.reasonCode ?? '']) === reminder && !domesticForm;
     });
-    if (item) return { item, regime };
+    if (item) return { item, reminder };
   }
   return null;
 }

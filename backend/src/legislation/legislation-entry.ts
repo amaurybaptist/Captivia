@@ -31,6 +31,10 @@ export const BREED_RULES = [
   /** Premières générations issues d'une espèce sauvage. */
   'early_generations',
   'generation_unclear',
+  /** Permis demandé par certaines régions seulement. */
+  'regional_permit',
+  /** Entrée dans le pays interdite ; la détention relève des régions. */
+  'import_banned',
 ] as const;
 export type BreedRuleCode = (typeof BREED_RULES)[number];
 

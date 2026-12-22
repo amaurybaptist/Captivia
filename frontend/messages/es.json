@@ -1344,7 +1344,8 @@
       "above": {
         "declaration": "Por encima, se pide una declaración.",
         "authorisation": "Por encima, hace falta una autorización.",
-        "prohibited": "Por encima, la tenencia está prohibida."
+        "prohibited": "Por encima, la tenencia está prohibida.",
+        "declarationUpTo": "Después se pide una declaración hasta {count}."
       },
       "variants": "La norma cambia según el animal",
       "variant": {
@@ -1399,7 +1400,8 @@
         "pending_positive_list": "La ley reserva la compañía a las especies de un listado oficial, sin publicar en la fecha de consulta.",
         "pending_domestic_list": "La ley anuncia un listado oficial de especies domésticas, sin publicar en la fecha de consulta.",
         "environment_permit": "Este umbral procede de las normas ambientales: cuenta todos los animales del mismo grupo que viven en el mismo lugar.",
-        "residential_ten_dogs": "En una zona residencial ordinaria no se permite tener más de diez perros."
+        "residential_ten_dogs": "En una zona residencial ordinaria no se permite tener más de diez perros.",
+        "strict_zone": "Este umbral vale en zona residencial, la más estricta. Es más alto en otras zonas."
       },
       "breed": {
         "prohibited": "Esta raza o tipo figura en un texto que prohíbe adquirirla o tenerla, salvo excepciones.",
@@ -1410,7 +1412,9 @@
         "unregistered_prohibited": "El texto se refiere a los perros de este tipo sin pedigrí reconocido: prohíbe adquirirlos.",
         "type_assessed": "El texto no nombra esta raza, pero también clasifica a los perros por su morfología. Un veterinario puede decir si el tuyo está afectado.",
         "early_generations": "Las primeras generaciones de un cruce con una especie silvestre siguen las normas de los animales silvestres. Las siguientes son animales domésticos.",
-        "generation_unclear": "El texto abarca los cruces con una especie salvaje sin decir a partir de qué generación queda fuera esta raza. Solo la administración puede aclararlo."
+        "generation_unclear": "El texto abarca los cruces con una especie salvaje sin decir a partir de qué generación queda fuera esta raza. Solo la administración puede aclararlo.",
+        "regional_permit": "Las normas de algunas regiones afectan a esta raza y pueden pedir un permiso. Depende de la región donde vivas.",
+        "import_banned": "Está prohibido introducir esta raza en el país, salvo excepciones. Su tenencia depende de las normas de la región donde vivas."
       },
       "unknown": {
         "default": "Los textos consultados no permiten decir si un particular puede tenerlo.",
@@ -1426,7 +1430,13 @@
         "confinement_unclear": "Los textos exigen un recinto cerrado, sin decir si un particular puede tenerlo.",
         "texts_conflict": "Una lista oficial admite esta especie, pero otra ley exige una autorización para tener un animal silvestre. Los textos no dicen cuál prevalece.",
         "formality_unclear": "Los textos permiten tener esta especie como animal de compañía, sin decir con claridad si se exige una inscripción.",
-        "list_pending": "La ley solo admite como animales de compañía las especies de listados oficiales, sin publicar en la fecha de consulta. De ellos depende la respuesta."
+        "list_pending": "La ley solo admite como animales de compañía las especies de listados oficiales, sin publicar en la fecha de consulta. De ellos depende la respuesta.",
+        "annex_unread": "Puede hacer falta un permiso desde el primer animal si la especie figura en un anexo oficial que no hemos podido leer.",
+        "list_unread": "Solo pueden tenerse los mamíferos de una lista oficial, y no hemos podido leer esa lista.",
+        "first_animal_formality": "Se pide un trámite desde el primer animal. Los textos que hemos leído no dicen si es una declaración o un permiso.",
+        "acquisition_banned": "El texto prohíbe adquirir esta especie, incluso gratis. No dice nada de un animal que ya se tiene.",
+        "bird_breeding": "Está prohibido tener un ave capturada en la naturaleza. Un ave criada en cautividad y anillada puede admitirse, con condiciones que no hemos podido leer enteras.",
+        "regional_permit": "Ningún texto nacional citado responde, pero las normas de al menos una región piden un permiso o prohíben esta especie."
       },
       "ambiguous": "El texto deja una duda sobre esta especie: la administración puede resolverla.",
       "basis": "Texto:",
@@ -1464,7 +1474,9 @@
         "authorisation": "{country}: según los textos oficiales que hemos leído, tener este animal requiere una autorización.",
         "declaration": "{country}: según los textos oficiales que hemos leído, tener este animal se declara.",
         "note": "Por confirmar. Aun así, puedes añadirlo a tu cuaderno.",
-        "link": "Leer los textos"
+        "link": "Leer los textos",
+        "acquisition": "{country}: según los textos oficiales que hemos leído, un particular no puede adquirir este animal.",
+        "formality": "{country}: según los textos oficiales que hemos leído, la tenencia de este animal exige una declaración o una autorización."
       },
       "conditionsWild": "Para un animal que no es de la forma doméstica, estos textos añaden"
     }

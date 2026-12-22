@@ -28,7 +28,10 @@ function useRuleSentence() {
   const t = useTranslations('species.law');
   return (rule: RegimeRule, adultsOnly = false): string => {
     const above = rule.above ? ` ${t(`above.${rule.above}`)}` : '';
-    if (rule.regime === 'free_up_to') return t(adultsOnly ? 'rule.freeUpToAdults' : 'rule.freeUpTo', { count: rule.freeUpTo ?? 0 }) + above;
+    if (rule.regime === 'free_up_to') {
+      const next = rule.declarationUpTo ? ` ${t('above.declarationUpTo', { count: rule.declarationUpTo })}` : '';
+      return t(adultsOnly ? 'rule.freeUpToAdults' : 'rule.freeUpTo', { count: rule.freeUpTo ?? 0 }) + next + above;
+    }
     if (rule.regime === 'declaration' && rule.declarationUpTo) return t(adultsOnly ? 'rule.declarationUpToAdults' : 'rule.declarationUpTo', { count: rule.declarationUpTo }) + above;
     return t(`rule.${rule.regime}`);
   };
