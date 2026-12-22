@@ -19,6 +19,7 @@ const STATIC_ROUTES = new Set([
   '/mes-animaux',
   '/mes-animaux/liste',
   '/agenda',
+  '/depenses',
   '/especes',
   '/habitat',
   '/guides',
@@ -47,6 +48,7 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/especes': ['q', 'groupe'],
   '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
   '/guides': ['category', 'species'],
+  '/depenses': ['animal'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
 };
@@ -124,15 +126,15 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
   const [first, second, third] = segments;
 
   if (first === 'mes-animaux' && segments.length >= 2 && second !== 'liste') {
-    // Formes de l'app déjà converties : /mes-animaux/detail?id= et /mes-animaux/carnet?id=
-    if ((second === 'detail' || second === 'carnet') && segments.length === 2) {
+    // Formes de l'app déjà converties : /mes-animaux/detail?id=, /carnet?id= et /releves?id=
+    if (['detail', 'carnet', 'releves'].includes(second) && segments.length === 2) {
       const id = params.get('id');
       if (!id || !SAFE_SEGMENT.test(id)) return null;
       return `/mes-animaux/${second}?id=${enc(id)}`;
     }
     if (!SAFE_SEGMENT.test(second)) return null;
     if (segments.length === 2) return `/mes-animaux/detail?id=${enc(second)}`;
-    if (segments.length === 3 && third === 'carnet') return `/mes-animaux/carnet?id=${enc(second)}`;
+    if (segments.length === 3 && (third === 'carnet' || third === 'releves')) return `/mes-animaux/${third}?id=${enc(second)}`;
     return null;
   }
 
@@ -171,7 +173,7 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
  * Convertit une URL du site (Universal Link iOS / App Link Android) en route de l'app.
  *
  * - `https://<site>/mes-animaux/<id>` → `/fr/mes-animaux/detail/?id=<id>` (locale de l'URL, sinon
- *   `options.locale`, sinon `fr`) ; idem `/species/<id>`, `/animal-public/<slug>`, `/…/carnet`,
+ *   `options.locale`, sinon `fr`) ; idem `/species/<id>`, `/animal-public/<slug>`, `/…/carnet`, `/…/releves`,
  *   `/reset-password?token=`, `/verifier-email?token=`, `/especes`, la communauté
  *   (`/communaute/publication/<id>`, `/communaute/u/<pseudo>`, `/communaute/decisions/<id>`) et les
  *   pages de l'app ;

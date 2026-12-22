@@ -130,6 +130,11 @@ export function animalCarnetPath(id: string | number): string {
   return IS_MOBILE_BUILD ? `/mes-animaux/carnet?id=${enc(String(id))}` : `/mes-animaux/${enc(String(id))}/carnet`;
 }
 
+/** Relevés d'habitat : `/mes-animaux/<id>/releves` (web) ou `/mes-animaux/releves?id=<id>` (app). */
+export function animalReadingsPath(id: string | number): string {
+  return IS_MOBILE_BUILD ? `/mes-animaux/releves?id=${enc(String(id))}` : `/mes-animaux/${enc(String(id))}/releves`;
+}
+
 /** Fiche espèce : `/species/<id>` (web) ou `/species?id=<id>` (app). */
 export function speciesPath(id: string | number): string {
   return IS_MOBILE_BUILD ? `/species?id=${enc(String(id))}` : `/species/${enc(String(id))}`;

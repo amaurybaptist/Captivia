@@ -1,4 +1,5 @@
 import { expect, runAxe, signIn, signInAsGuest, test, fixture, type MockAnimal } from '../support/test';
+import { sampleExpenses, sampleReadings } from '../support/tracking-data';
 
 /** Parcours publics : accessibles sans session. */
 const PUBLIC_PAGES = [
@@ -37,6 +38,8 @@ const PRIVATE_PAGES = [
   '/parametres/abonnement',
   '/magasin',
   '/mes-animaux/animal-e2e-1/carnet',
+  '/mes-animaux/animal-e2e-1/releves',
+  '/depenses',
 ];
 
 /** Parcours invité (essai sans compte) : premier animal, puis sauvegarde des données. */
@@ -74,6 +77,8 @@ test.describe('Accessibilité (axe-core)', () => {
     test.beforeEach(async ({ page, api }) => {
       await signIn(page);
       api.animals = [fixture<MockAnimal>('animal')];
+      api.readings = sampleReadings();
+      api.expenses = sampleExpenses();
     });
 
     for (const path of PRIVATE_PAGES) {
@@ -112,10 +117,12 @@ test.describe('Accessibilité (axe-core)', () => {
       });
     }
 
-    for (const path of ['/mes-animaux', '/mes-animaux/animal-e2e-1', '/agenda', '/parametres/abonnement']) {
+    for (const path of ['/mes-animaux', '/mes-animaux/animal-e2e-1', '/mes-animaux/animal-e2e-1/releves', '/depenses', '/agenda', '/parametres/abonnement']) {
       test(`${path} (sombre, connecté) : aucune violation sérieuse`, async ({ page, api }) => {
         await signIn(page);
         api.animals = [fixture<MockAnimal>('animal')];
+        api.readings = sampleReadings();
+        api.expenses = sampleExpenses();
         await page.goto(path);
         await waitForContent(page);
         await expectNoSeriousViolations(page, `${path} (sombre)`);

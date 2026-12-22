@@ -318,6 +318,24 @@ dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur par
 le message technique (seul le `digest` est montré). `global-error.tsx` reprend la palette en
 valeurs fixes (il remplace tout le document).
 
+`components/UndoToast.tsx` : une suppression courante (relevé, dépense) est immédiate et se rattrape
+pendant 8 s ; le décompte s'arrête au survol et au focus. `alertdialog` reste réservé à ce qui ne se
+rattrape pas.
+
+### 5.13 Graphiques — `components/charts/`
+
+`TimeChart` (courbe ou tiges dans le temps, plage conseillée) et `BarChart` (douze mois), en SVG sans
+bibliothèque. Une seule série par graphique, en `--accent` ; textes en `--ink` / `--ink-2`, grille en
+`--line`, une seule échelle verticale.
+
+- **Lecture** : au repos, le bandeau de 44 px résume la période ; au survol, au doigt ou au clavier
+  (flèches, Début, Fin, Échap), il montre la valeur et la date. La zone de lecture est un seul arrêt
+  de tabulation (`role="slider"`, `aria-valuetext` en toutes lettres) et laisse défiler la page.
+- **Hors plage** : un losange `--warn` au lieu d'un rond, et le mot dans le bandeau et le tableau :
+  jamais la couleur seule.
+- **Tableau équivalent** sous chaque graphique (`<details>`). Moins de deux points : pas de courbe,
+  une phrase.
+
 ## 6. Mises en page de référence
 
 ### 6.1 Trois cadres, un par groupe de routes
@@ -379,6 +397,15 @@ au format long court, formulaires en `Modal` + `Field`. Sous 1024 px, barre d'ac
 Le **carnet imprimable** (`carnet/`) ne lit aucun jeton : palette papier / encre en valeurs fixes,
 reste clair en sombre, masque la coquille à l'impression.
 
+**Paramètres de vie** (`releves/`, aquariums et terrariums) : saisie sur toute la largeur (deux champs
+par ligne au téléphone ; sous chacun, la dernière valeur à reprendre d'un appui ou la plage ; comparaison
+pendant la frappe ; touche « Suivant » du clavier), puis courbes sur deux ou trois colonnes, puis relevés.
+Après l'envoi, le message nomme les mesures hors de leur plage. Statuts : dans la plage, toléré, au-dessus,
+au-dessous, toujours avec un mot et une icône.
+Une mesure n'est appréciée que si une plage publiée existe pour l'espèce ou pour tout aquarium ; la
+source est liée sur la même ligne. La fiche porte `HabitatReadingsCard` et `AnimalExpensesLink`, deux
+cartes autonomes.
+
 ### 6.4 Espèces : recherche et fiche
 
 `/especes` : recherche pendant la frappe (≥ 2 caractères, 350 ms), filtres par groupe, texte et
@@ -401,6 +428,9 @@ depuis la section Sources. Matériel : liste sans lien marchand.
   encart brique confirmé en `alertdialog`. Rappels : résumé mono par rappel, interrupteur
   `role="switch"`, canal en boutons radio natifs.
 - **Abonnement** : deux `PlanCard`s, comparatif en vrai `<table>`, trois questions ; aucun prix.
+- **Dépenses** (`/depenses`) : saisie à gauche, filtres sur une ligne, puis une carte par devise (deux
+  totaux, douze mois en barres, répartition en barres horizontales d'une seule teinte) et la liste par
+  mois. Aucune somme entre devises. Une ligne ouvre la dépense ; la suppression y est rangée.
 - **Grade** : sceau au trait (`GradeSeal`), barre fine `accent`, cinq segments.
 - **Magasin** : sans boutique, un `EmptyState` renvoie aux fiches ; la mention d'affiliation
   n'apparaît qu'à côté de liens réels.

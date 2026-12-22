@@ -1068,7 +1068,9 @@
     "themeDescription": "Choose how the website and app look.",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "expensesTitle": "Expenses",
+    "expensesDescription": "What your animals cost: totals by month, year and category."
   },
   "species": {
     "allowed": "Allowed",
@@ -1403,7 +1405,9 @@
     "speciesSearchDescription": "Look up a species and open its guide: diet, habitat, behaviour, health and regulations, with sources.",
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "readingsTitle": "Habitat readings",
+    "expensesTitle": "Expenses"
   },
   "agenda": {
     "title": "Care agenda",
@@ -3318,5 +3322,208 @@
     "habitat": "Habitat studio",
     "guides": "Guides",
     "quiz": "Quiz"
+  },
+  "habitatReadings": {
+    "title": "Habitat readings",
+    "leadKnown": "{name}’s home ({kind}): each reading is compared with the published range, when there is one.",
+    "leadUnknown": "{name}’s home ({kind}): what you measure, and how it changes over time.",
+    "kindLabel": "Type of habitat",
+    "kindHint": "It sets which readings are offered. Your choice is kept on this device.",
+    "kinds": {
+      "freshwater": "Freshwater aquarium",
+      "marine": "Marine aquarium",
+      "terrarium": "Terrarium",
+      "aquaterrarium": "Aquaterrarium"
+    },
+    "formTitle": "New reading",
+    "fields": {
+      "temperatureWater": "Water temperature",
+      "temperatureCool": "Temperature, cool side",
+      "temperatureAir": "Temperature",
+      "hotspotC": "Basking spot",
+      "humidity": "Humidity",
+      "ph": "pH",
+      "salinity": "Specific gravity",
+      "ammonia": "Ammonia",
+      "nitrite": "Nitrite (NO₂)",
+      "nitrate": "Nitrate (NO₃)",
+      "gh": "General hardness (GH)",
+      "kh": "Carbonate hardness (KH)",
+      "waterChangePercent": "Water change"
+    },
+    "moreFields": "More readings",
+    "waterChangeOther": "Water change, other percentage",
+    "expected": "Range: {range}",
+    "status": {
+      "within": "Within range",
+      "above": "Above range",
+      "below": "Below range",
+      "tolerated": "Tolerated"
+    },
+    "hint": {
+      "within": "Within range ({range})",
+      "above": "Above the range ({range})",
+      "below": "Below the range ({range})",
+      "tolerated": "Outside the ideal ({range}), still tolerated ({tolerated})"
+    },
+    "takenAt": "Date and time of the reading",
+    "changeDate": "Now · change",
+    "addNotes": "Add a note",
+    "notes": "Notes",
+    "submit": "Save reading",
+    "saved": "Reading saved.",
+    "errors": {
+      "empty": "Enter at least one reading.",
+      "unreadable": "Enter a number, for example 7.2.",
+      "outOfBounds": "Between {min} and {max}.",
+      "future": "Choose a date in the past.",
+      "archived": "This animal is archived: its readings can no longer be changed.",
+      "density": "Enter specific gravity, for example 1.025, not salinity in g/L."
+    },
+    "emptyTitle": "No readings yet",
+    "emptyWater": "Note what your thermometer and water tests show. From the second reading on, a chart shows what is changing.",
+    "emptyAir": "Note what your thermometer and hygrometer show. From the second reading on, a chart shows what is changing.",
+    "outsideTitle": "{count, plural, one {One reading out of range} other {# readings out of range}}",
+    "vet": "If {name} is eating less or behaving differently from usual, call your vet.",
+    "curvesTitle": "Over time",
+    "periodLabel": "Period shown",
+    "periods": {
+      "month": "30 days",
+      "halfYear": "6 months",
+      "all": "All"
+    },
+    "rangeSpecies": "Range for the species: {range}.",
+    "rangeBroad": "Published range for this type of animal: {range}.",
+    "rangeGeneral": "General aquarium guideline: {range}.",
+    "night": "At night (8 pm to 8 am), down to {value} is within range.",
+    "dayOnly": "A night reading (8 pm to 8 am) is not compared: the lamp is off.",
+    "dawn": "From 8 am to 10 am the habitat is still warming up: a night-time value is not flagged.",
+    "tapWater": "This guideline comes on top of the nitrate already in your tap water.",
+    "noRange": "No published range for this reading, so it is shown without a rating.",
+    "weeklyRule": "General aquarium guideline: {range} of the volume each week.",
+    "advice": {
+      "halfDaily": "Until this value is back to zero, the RSPCA advises changing half of the water every day and testing again.",
+      "weekly": "Partial water changes help remove this waste. Guideline: {range} of the volume each week."
+    },
+    "source": "{count, plural, one {Source:} other {Sources:}}",
+    "chartLabel": "{metric}: values over time",
+    "chartSummary": "{count, plural, one {# reading} other {# readings}}, from {min} to {max}",
+    "onePoint": "One more reading in this period and the chart appears.",
+    "noneInPeriod": "No reading in this period. Choose “All” to see older ones.",
+    "table": {
+      "open": "View values as a table",
+      "caption": "{metric}: table of values",
+      "date": "Date",
+      "value": "Value",
+      "status": "Comparison"
+    },
+    "historyTitle": "All readings",
+    "editTitle": "Edit reading",
+    "editOf": "Edit the reading of {date}",
+    "deleteOf": "Delete the reading of {date}",
+    "deleted": "Reading deleted.",
+    "undo": "Undo",
+    "truncated": "The {count} most recent readings are shown.",
+    "archived": "{name} is archived: readings can be viewed, not changed.",
+    "loadErrorTitle": "The readings could not be loaded",
+    "notConcernedTitle": "No readings for this animal",
+    "notConcernedText": "Habitat readings track the water of an aquarium or the air of a terrarium.",
+    "backToSheet": "Back to {name}’s page",
+    "cardAdd": "Add a reading",
+    "cardOpen": "View and add",
+    "cardLast": "Latest reading: {when}.",
+    "cardEmpty": "Temperature, humidity, pH: keep your readings in one place and compare them with published ranges where they exist.",
+    "rangeTolerated": "Still tolerated: {range}.",
+    "nightRange": "At night (8 pm to 8 am), the published range is {range}.",
+    "reuse": "{metric}: use the last value again, {value}",
+    "lastWaterChange": "Last water change: {when} ({value}).",
+    "savedWithin": "{count, plural, one {The value we could compare is within range} other {All # values we could compare are within range}}.",
+    "savedOutside": "Out of range: {metrics}.",
+    "savedFirst": "First reading saved.",
+    "savedNext": "Next time, one tap brings back each value and a chart shows what has changed."
+  },
+  "expenses": {
+    "title": "Expenses",
+    "lead": "What your animals cost, month after month. Only you can see this page.",
+    "form": {
+      "title": "New expense",
+      "amount": "Amount",
+      "currency": "Currency",
+      "currencySuggested": "Suggested",
+      "currencyAll": "All currencies",
+      "category": "Category",
+      "animal": "Animal (optional)",
+      "noAnimal": "None",
+      "date": "Date",
+      "label": "Description (optional)",
+      "submit": "Add expense",
+      "saved": "Noted: {amount}, {date}.",
+      "editTitle": "Edit expense",
+      "delete": "Delete expense"
+    },
+    "categories": {
+      "food": "Food",
+      "vet": "Vet",
+      "medication": "Medication",
+      "equipment": "Equipment",
+      "grooming": "Grooming",
+      "insurance": "Insurance",
+      "boarding": "Boarding",
+      "other": "Other"
+    },
+    "errors": {
+      "empty": "Enter an amount.",
+      "unreadable": "This amount can’t be read. Example: {example}.",
+      "decimals": "{count, plural, =0 {This currency has no decimals.} one {At most one digit after the point.} other {At most # digits after the point.}}",
+      "outOfBounds": "Between {min} and {max}.",
+      "category": "Choose a category.",
+      "date": "Choose a day between 2000 and today.",
+      "load": "The expenses could not be loaded",
+      "export": "The file could not be created. Try again in a moment."
+    },
+    "filters": {
+      "legend": "Show",
+      "year": "Year",
+      "animal": "Animals",
+      "category": "Categories",
+      "allAnimals": "All",
+      "noAnimal": "No animal",
+      "allCategories": "All",
+      "reset": "Clear filters"
+    },
+    "totals": {
+      "title": "Totals",
+      "year": "{year} total",
+      "count": "{count, plural, one {# expense} other {# expenses}}",
+      "separate": "Each currency keeps its own total: amounts are not converted.",
+      "byCategory": "By category in {year}",
+      "noneInYear": "No expenses in {year}."
+    },
+    "chart": {
+      "label": "Expenses per month ({currency})",
+      "lastTwelve": "Last twelve months: {total}",
+      "wholeYear": "January to December: {total}",
+      "table": "View months as a table",
+      "month": "Month"
+    },
+    "list": {
+      "title": "All expenses",
+      "deleted": "Expense deleted.",
+      "undo": "Undo",
+      "emptyTitle": "No expenses yet",
+      "emptyText": "Note the next one, however small: the month’s total and the breakdown by category appear here.",
+      "noMatch": "No expense matches these filters."
+    },
+    "export": {
+      "action": "Export as CSV",
+      "fileName": "expenses",
+      "animalColumn": "Animal",
+      "labelColumn": "Description"
+    },
+    "card": {
+      "open": "View and add",
+      "add": "Add an expense",
+      "empty": "Food, vet, equipment: keep track of what {name} costs."
+    }
   }
 }

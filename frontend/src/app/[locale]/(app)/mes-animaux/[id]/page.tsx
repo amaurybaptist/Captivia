@@ -47,6 +47,8 @@ import {
   buttonClasses,
   silhouetteKindOf,
 } from '@/components/ui';
+import AnimalExpensesLink from '@/components/expenses/AnimalExpensesLink';
+import HabitatReadingsCard from '@/components/habitat/readings/HabitatReadingsCard';
 import FamilySection from './_components/FamilySection';
 import SectionSkeleton from './_components/SectionSkeleton';
 import { ConfirmDelete } from './_components/parts';
@@ -779,6 +781,8 @@ export default function AnimalDetailPage({
             onRefresh={fetchAnimalData}
             createRequest={measurementRequest}
           />
+          <HabitatReadingsCard animalId={animal.id} species={sheet} />
+          <AnimalExpensesLink animalId={animal.id} name={animal.name} />
           <VaccinationsSection
             animal={animal}
             token={token}

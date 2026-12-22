@@ -70,6 +70,7 @@ export default function ParametresPage() {
       description: premium ? t('settings.subscriptionDescriptionPremium') : t('settings.subscriptionDescription'),
       status: premium ? <PremiumBadge label={t('guest.premium')} /> : <Badge>{t('settings.planFree')}</Badge>,
     },
+    { href: '/depenses', title: t('settings.expensesTitle'), description: t('settings.expensesDescription') },
     { href: '/parametres/grade', title: t('settings.gradeTitle'), description: t('settings.gradeDescription') },
   ];
 

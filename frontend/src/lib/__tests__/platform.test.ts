@@ -1,4 +1,4 @@
-import { animalDetailPath, isNative, openExternal, publicAnimalPath, speciesPath, tokenStorage } from '../platform';
+import { animalDetailPath, animalReadingsPath, isNative, openExternal, publicAnimalPath, speciesPath, tokenStorage } from '../platform';
 
 describe('platform (web)', () => {
   afterEach(() => {
@@ -12,6 +12,7 @@ describe('platform (web)', () => {
 
   it('garde les chemins dynamiques web hors build mobile', () => {
     expect(animalDetailPath(42)).toBe('/mes-animaux/42');
+    expect(animalReadingsPath('a b')).toBe('/mes-animaux/a%20b/releves');
     expect(speciesPath('7')).toBe('/species/7');
     expect(publicAnimalPath('a b')).toBe('/animal-public/a%20b');
   });

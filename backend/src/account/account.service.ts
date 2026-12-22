@@ -16,6 +16,8 @@ const bcrypt = bcryptjs as unknown as {
  *      émis, blocages, décisions de modération, images).
  *      Ajout rétrocompatible (W6-07) : section `appInstallations` (installations de l'app inscrites
  *      au push natif — plateforme, langue, dates ; jamais le jeton FCM). Les lecteurs v4 l'ignorent.
+ *      Ajouts rétrocompatibles : `animals[].environmentReadings` (relevés d'habitat) et section
+ *      `expenses` (dépenses, y compris celles sans animal).
  */
 export const EXPORT_FORMAT_VERSION = 4;
 
@@ -34,7 +36,7 @@ export class AccountService {
    * Le mot de passe est re-vérifié par bcrypt. Toutes les relations de User sont en
    * `onDelete: Cascade` dans schema.prisma (Animal -> Routine, ActionLog,
    * AnimalHealthRecord, Medication, VetAppointment, AnimalMeasurement, Vaccination,
-   * BreedingRecord ; PushSubscription, NotificationPreference, NotificationEvent,
+   * BreedingRecord, EnvironmentReading ; Expense, PushSubscription, NotificationPreference, NotificationEvent,
    * PasswordResetToken). Les suppressions explicites ci-dessous, dans la même
    * transaction, rendent l'opération indépendante de ces cascades (défense en
    * profondeur) et atomique : tout ou rien.
@@ -79,6 +81,8 @@ export class AccountService {
       await tx.animalMeasurement.deleteMany({ where: animalFilter });
       await tx.vaccination.deleteMany({ where: animalFilter });
       await tx.breedingRecord.deleteMany({ where: animalFilter });
+      await tx.environmentReading.deleteMany({ where: animalFilter });
+      await tx.expense.deleteMany({ where: { userId } });
       await tx.animal.deleteMany({ where: { userId } });
       await tx.pushSubscription.deleteMany({ where: { userId } });
       await tx.deviceToken.deleteMany({ where: { userId } });
@@ -130,8 +134,10 @@ export class AccountService {
             measurements: true,
             vaccinations: true,
             breedingRecords: true,
+            environmentReadings: { orderBy: { takenAt: 'asc' } },
           },
         },
+        expenses: { orderBy: { spentAt: 'asc' } },
         notificationPreferences: true,
         notificationEvents: { orderBy: { scheduledAt: 'asc' } },
         pushSubscriptions: {
@@ -167,6 +173,7 @@ export class AccountService {
 
     const {
       animals,
+      expenses,
       notificationPreferences,
       notificationEvents,
       pushSubscriptions,
@@ -192,6 +199,7 @@ export class AccountService {
         ...animal,
         actionLogs: history,
       })),
+      expenses,
       notificationPreferences,
       notificationEvents,
       pushSubscriptions,

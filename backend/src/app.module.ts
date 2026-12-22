@@ -30,6 +30,8 @@ import { MedicationsModule } from './medications/medications.module';
 import { VetAppointmentsModule } from './vet-appointments/vet-appointments.module';
 import { AnimalMeasurementsModule } from './animal-measurements/animal-measurements.module';
 import { VaccinationsModule } from './vaccinations/vaccinations.module';
+import { EnvironmentReadingsModule } from './environment-readings/environment-readings.module';
+import { ExpensesModule } from './expenses/expenses.module';
 import { BreedingModule } from './breeding/breeding.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { GradeModule } from './grade/grade.module';
@@ -93,6 +95,8 @@ const redisEnabled = process.env.REDIS_ENABLED === 'true';
     VetAppointmentsModule,
     AnimalMeasurementsModule,
     VaccinationsModule,
+    EnvironmentReadingsModule,
+    ExpensesModule,
     BreedingModule,
     NotificationsModule,
     GradeModule,

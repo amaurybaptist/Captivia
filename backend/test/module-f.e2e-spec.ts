@@ -338,6 +338,48 @@ describe('Module F E2E — parenté (père/mère) & groupement', () => {
       );
     });
 
+    it('listes et parents : une seule photo par animal, la fiche garde les siennes', async () => {
+      const photos = ['https://example.com/1.jpg', 'https://example.com/2.jpg'];
+      const first = [photos[0]];
+      type WithPhotos = {
+        id: string;
+        photos: string[];
+        father?: { photos: string[] } | null;
+      };
+      const call = async (
+        method: 'get' | 'patch',
+        path: string,
+        body?: object,
+      ) =>
+        request(httpServer(app))
+          [method](`/users/me/animals${path}`)
+          .set('Authorization', `Bearer ${token}`)
+          .send(body)
+          .expect(200);
+
+      await call('patch', `/${maleId}`, { photos });
+      const updated = bodyOf<WithPhotos>(
+        await call('patch', `/${babyId}`, { photos }),
+      );
+      expect(updated.photos).toEqual(photos);
+      expect(updated.father?.photos).toEqual(first);
+
+      const sheet = bodyOf<WithPhotos>(await call('get', `/${babyId}`));
+      expect(sheet.photos).toEqual(photos);
+      expect(sheet.father?.photos).toEqual(first);
+
+      const listed = bodyOf<WithPhotos[]>(await call('get', '')).find(
+        (a) => a.id === babyId,
+      );
+      expect(listed?.photos).toEqual(first);
+      expect(listed?.father?.photos).toEqual(first);
+
+      const offspring = bodyOf<WithPhotos[]>(
+        await call('get', `/${maleId}/offspring`),
+      );
+      expect(offspring.map((a) => a.photos)).toEqual([first]);
+    });
+
     it('GET offspring animal sans petits → []', async () => {
       const res = await request(httpServer(app))
         .get(`/users/me/animals/${babyId}/offspring`)

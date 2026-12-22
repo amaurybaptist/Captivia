@@ -1061,7 +1061,9 @@
     "themeDescription": "Escolha o aspeto do site e da aplicação.",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
-    "themeDark": "Escuro"
+    "themeDark": "Escuro",
+    "expensesTitle": "Despesas",
+    "expensesDescription": "O que custam os seus animais: total do mês, do ano e por categoria."
   },
   "species": {
     "allowed": "Permitido",
@@ -1403,7 +1405,9 @@
     "speciesSearchDescription": "Pesquise uma espécie e abra a sua ficha: alimentação, habitat, comportamento, saúde e legislação, com fontes.",
     "communityTitle": "Comunidade",
     "habitatTitle": "Oficina de habitats: aquário e terrário em 3D",
-    "habitatDescription": "Aquário ou terrário em 3D, à escala, com valores a manter consoante o tamanho e lista do equipamento, tudo com fontes. Acesso livre, sem conta."
+    "habitatDescription": "Aquário ou terrário em 3D, à escala, com valores a manter consoante o tamanho e lista do equipamento, tudo com fontes. Acesso livre, sem conta.",
+    "readingsTitle": "Parâmetros do habitat",
+    "expensesTitle": "Despesas"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -3318,5 +3322,208 @@
     "habitat": "Oficina de habitats",
     "guides": "Guias",
     "quiz": "Quiz"
+  },
+  "habitatReadings": {
+    "title": "Parâmetros do habitat",
+    "leadKnown": "{kind} de {name}: cada medida é comparada com o intervalo publicado, quando existe.",
+    "leadUnknown": "{kind} de {name}: o que mede e como evolui.",
+    "kindLabel": "Tipo de habitat",
+    "kindHint": "Define as medições propostas. A sua escolha fica guardada neste dispositivo.",
+    "kinds": {
+      "freshwater": "Aquário de água doce",
+      "marine": "Aquário marinho",
+      "terrarium": "Terrário",
+      "aquaterrarium": "Aquaterrário"
+    },
+    "formTitle": "Nova medição",
+    "fields": {
+      "temperatureWater": "Temperatura da água",
+      "temperatureCool": "Temperatura, lado fresco",
+      "temperatureAir": "Temperatura",
+      "hotspotC": "Ponto quente",
+      "humidity": "Humidade",
+      "ph": "pH",
+      "salinity": "Densidade da água",
+      "ammonia": "Amoníaco",
+      "nitrite": "Nitritos (NO₂)",
+      "nitrate": "Nitratos (NO₃)",
+      "gh": "Dureza total (GH)",
+      "kh": "Dureza carbonatada (KH)",
+      "waterChangePercent": "Mudança de água"
+    },
+    "moreFields": "Outras medições",
+    "waterChangeOther": "Mudança de água, outra percentagem",
+    "expected": "Intervalo: {range}",
+    "status": {
+      "within": "Dentro do intervalo",
+      "above": "Acima",
+      "below": "Abaixo",
+      "tolerated": "Tolerado"
+    },
+    "hint": {
+      "within": "Dentro do intervalo ({range})",
+      "above": "Acima do intervalo ({range})",
+      "below": "Abaixo do intervalo ({range})",
+      "tolerated": "Fora do ideal ({range}), ainda tolerado ({tolerated})"
+    },
+    "takenAt": "Data e hora da medição",
+    "changeDate": "Agora · alterar",
+    "addNotes": "Adicionar uma nota",
+    "notes": "Nota",
+    "submit": "Guardar a medição",
+    "saved": "Medição guardada.",
+    "errors": {
+      "empty": "Registe pelo menos uma medição.",
+      "unreadable": "Escreva um número, por exemplo 7,2.",
+      "outOfBounds": "Entre {min} e {max}.",
+      "future": "Escolha uma data passada.",
+      "archived": "Este animal está arquivado: as suas medições já não podem ser alteradas.",
+      "density": "Anote a densidade, por exemplo 1,025, e não a salinidade em g/L."
+    },
+    "emptyTitle": "Ainda não há medições",
+    "emptyWater": "Registe o que indicam o termómetro e os testes de água. A partir da segunda medição, uma curva mostra o que muda.",
+    "emptyAir": "Registe o que indicam o termómetro e o higrómetro. A partir da segunda medição, uma curva mostra o que muda.",
+    "outsideTitle": "{count, plural, one {Uma medição fora do intervalo} other {# medições fora do intervalo}}",
+    "vet": "Se {name} comer menos ou se comportar de forma diferente do habitual, ligue ao seu veterinário.",
+    "curvesTitle": "Evolução",
+    "periodLabel": "Período apresentado",
+    "periods": {
+      "month": "30 dias",
+      "halfYear": "6 meses",
+      "all": "Tudo"
+    },
+    "rangeSpecies": "Intervalo para a espécie: {range}.",
+    "rangeBroad": "Intervalo publicado para este tipo de animal: {range}.",
+    "rangeGeneral": "Referência geral de aquário: {range}.",
+    "night": "À noite (das 20h às 8h), até {value} continua dentro do intervalo.",
+    "dayOnly": "Uma medição noturna (das 20h às 8h) não é comparada: a lâmpada está desligada.",
+    "dawn": "Das 8h às 10h o habitat ainda está a aquecer: um valor noturno não é assinalado.",
+    "tapWater": "Esta referência soma-se aos nitratos já presentes na sua água da torneira.",
+    "noRange": "Não há intervalo publicado para esta medição: é apresentada sem apreciação.",
+    "weeklyRule": "Referência geral de aquário: {range} do volume por semana.",
+    "advice": {
+      "halfDaily": "Até este valor voltar a zero, a RSPCA aconselha mudar metade da água todos os dias e repetir o teste.",
+      "weekly": "As mudanças parciais de água ajudam a eliminar estes resíduos. Referência: {range} do volume por semana."
+    },
+    "source": "{count, plural, one {Fonte:} other {Fontes:}}",
+    "chartLabel": "{metric}: valores ao longo do tempo",
+    "chartSummary": "{count, plural, one {# medição} other {# medições}}, de {min} a {max}",
+    "onePoint": "Mais uma medição neste período e a curva aparece.",
+    "noneInPeriod": "Nenhuma medição neste período. Escolha «Tudo» para rever as mais antigas.",
+    "table": {
+      "open": "Ver os valores em tabela",
+      "caption": "{metric}: tabela de valores",
+      "date": "Data",
+      "value": "Valor",
+      "status": "Comparação"
+    },
+    "historyTitle": "Todas as medições",
+    "editTitle": "Alterar a medição",
+    "editOf": "Alterar a medição de {date}",
+    "deleteOf": "Eliminar a medição de {date}",
+    "deleted": "Medição eliminada.",
+    "undo": "Anular",
+    "truncated": "São apresentadas as {count} medições mais recentes.",
+    "archived": "{name} está arquivado: as medições podem ser consultadas, sem alterações.",
+    "loadErrorTitle": "Não foi possível carregar as medições",
+    "notConcernedTitle": "Sem medições para este animal",
+    "notConcernedText": "Os parâmetros do habitat acompanham a água de um aquário ou o ar de um terrário.",
+    "backToSheet": "Voltar à ficha de {name}",
+    "cardAdd": "Registar uma medição",
+    "cardOpen": "Ver e adicionar",
+    "cardLast": "Última medição: {when}.",
+    "cardEmpty": "Temperatura, humidade, pH: guarde as suas medições num só lugar e compare-as com os intervalos publicados, quando existem.",
+    "rangeTolerated": "Ainda tolerado: {range}.",
+    "nightRange": "À noite (das 20h às 8h), o intervalo publicado é {range}.",
+    "reuse": "{metric}: repetir o último valor, {value}",
+    "lastWaterChange": "Última mudança de água: {when} ({value}).",
+    "savedWithin": "{count, plural, one {A medida comparada está no seu intervalo} other {As # medidas comparadas estão no seu intervalo}}.",
+    "savedOutside": "Fora do intervalo: {metrics}.",
+    "savedFirst": "Primeira medição guardada.",
+    "savedNext": "Da próxima vez, cada valor repete-se com um toque e uma curva mostra o que muda."
+  },
+  "expenses": {
+    "title": "Despesas",
+    "lead": "O que custam os seus animais, mês após mês. Esta página só é visível para si.",
+    "form": {
+      "title": "Nova despesa",
+      "amount": "Montante",
+      "currency": "Moeda",
+      "currencySuggested": "Sugeridas",
+      "currencyAll": "Todas as moedas",
+      "category": "Categoria",
+      "animal": "Animal (opcional)",
+      "noAnimal": "Nenhum",
+      "date": "Data",
+      "label": "Descrição (opcional)",
+      "submit": "Adicionar a despesa",
+      "saved": "Registado: {amount}, {date}.",
+      "editTitle": "Alterar a despesa",
+      "delete": "Eliminar a despesa"
+    },
+    "categories": {
+      "food": "Alimentação",
+      "vet": "Veterinário",
+      "medication": "Medicamentos",
+      "equipment": "Equipamento",
+      "grooming": "Banhos e tosquias",
+      "insurance": "Seguro",
+      "boarding": "Hotel e pet sitting",
+      "other": "Outros"
+    },
+    "errors": {
+      "empty": "Indique um montante.",
+      "unreadable": "Não é possível ler este montante. Exemplo: {example}.",
+      "decimals": "{count, plural, =0 {Esta moeda não tem casas decimais.} one {No máximo uma casa decimal.} other {No máximo # casas decimais.}}",
+      "outOfBounds": "Entre {min} e {max}.",
+      "category": "Escolha uma categoria.",
+      "date": "Escolha um dia entre 2000 e hoje.",
+      "load": "Não foi possível carregar as despesas",
+      "export": "Não foi possível criar o ficheiro. Tente novamente dentro de momentos."
+    },
+    "filters": {
+      "legend": "Mostrar",
+      "year": "Ano",
+      "animal": "Animais",
+      "category": "Categorias",
+      "allAnimals": "Todos",
+      "noAnimal": "Sem animal",
+      "allCategories": "Todas",
+      "reset": "Limpar os filtros"
+    },
+    "totals": {
+      "title": "Totais",
+      "year": "Total de {year}",
+      "count": "{count, plural, one {# despesa} other {# despesas}}",
+      "separate": "Cada moeda tem o seu próprio total: os montantes não são convertidos.",
+      "byCategory": "Por categoria em {year}",
+      "noneInYear": "Nenhuma despesa em {year}."
+    },
+    "chart": {
+      "label": "Despesas por mês ({currency})",
+      "lastTwelve": "Últimos doze meses: {total}",
+      "wholeYear": "De janeiro a dezembro: {total}",
+      "table": "Ver os meses em tabela",
+      "month": "Mês"
+    },
+    "list": {
+      "title": "Todas as despesas",
+      "deleted": "Despesa eliminada.",
+      "undo": "Anular",
+      "emptyTitle": "Ainda sem despesas",
+      "emptyText": "Registe a próxima, mesmo pequena: o total do mês e a repartição por categoria aparecem aqui.",
+      "noMatch": "Nenhuma despesa corresponde a estes filtros."
+    },
+    "export": {
+      "action": "Exportar em CSV",
+      "fileName": "despesas",
+      "animalColumn": "Animal",
+      "labelColumn": "Descrição"
+    },
+    "card": {
+      "open": "Ver e adicionar",
+      "add": "Registar uma despesa",
+      "empty": "Alimentação, veterinário, equipamento: tenha noção de quanto custa {name}."
+    }
   }
 }

@@ -144,7 +144,7 @@ importés dynamiquement (`import('@capacitor/…')`), donc absents du bundle web
 | `@capacitor/local-notifications` | 7.0.x | rappels de soins (`src/lib/local-reminders.ts`) |
 | `@capacitor/push-notifications` | 7.0.x | push natif FCM / APNs (`src/lib/native-push.ts`, § 7.3) |
 | `@capacitor/preferences` | 7.0.x | session (`tokenStorage`), réglage et dernière liste des rappels |
-| `@capacitor/filesystem`, `@capacitor/share` | 7.1.x, 7.0.x | partage du carnet (`src/lib/carnet-share.ts`) |
+| `@capacitor/filesystem`, `@capacitor/share` | 7.1.x, 7.0.x | partage du carnet (`src/lib/carnet-share.ts`), export des dépenses (`src/lib/save-file.ts`) |
 | `@revenuecat/purchases-capacitor` | 11.x | achats intégrés (W6-08) |
 
 Versions vérifiées avec `npm view <plugin>@7 version` (dernières 7.x). Après tout ajout : `npx cap sync`.
@@ -572,10 +572,11 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | --- | --- |
 | `/mes-animaux/<id>`, `/en/mes-animaux/<id>` | `/fr/mes-animaux/detail/?id=<id>`, `/en/…` |
 | `/mes-animaux/<id>/carnet` | `/<locale>/mes-animaux/carnet/?id=<id>` |
+| `/mes-animaux/<id>/releves` | `/<locale>/mes-animaux/releves/?id=<id>` |
 | `/species/<id>` | `/<locale>/species/?id=<id>` |
 | `/animal-public/<slug>` (QR) | `/<locale>/animal-public/?slug=<slug>` |
 | `/reset-password?token=…`, `/verifier-email?token=…` | même page, seul `token` conservé |
-| `/especes?q=…&groupe=…`, `/agenda`, `/parametres/…`, `/login`… | même page |
+| `/especes?q=…&groupe=…`, `/agenda`, `/depenses?animal=…`, `/parametres/…`, `/login`… | même page |
 | chemin inconnu, identifiant invalide | accueil de l'app `/<locale>/mes-animaux/` |
 | autre domaine, schéma non http(s), identifiants dans l'URL | `null` : lien ignoré |
 

@@ -1061,7 +1061,9 @@
     "themeDescription": "Wählen Sie das Erscheinungsbild von Website und App.",
     "themeSystem": "System",
     "themeLight": "Hell",
-    "themeDark": "Dunkel"
+    "themeDark": "Dunkel",
+    "expensesTitle": "Ausgaben",
+    "expensesDescription": "Was Ihre Tiere kosten: Summen nach Monat, Jahr und Kategorie."
   },
   "species": {
     "allowed": "Erlaubt",
@@ -1403,7 +1405,9 @@
     "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihren Steckbrief: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
     "communityTitle": "Community",
     "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
-    "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar."
+    "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
+    "readingsTitle": "Habitatwerte",
+    "expensesTitle": "Ausgaben"
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -3318,5 +3322,208 @@
     "habitat": "Habitatplaner",
     "guides": "Ratgeber",
     "quiz": "Quiz"
+  },
+  "habitatReadings": {
+    "title": "Habitatwerte",
+    "leadKnown": "{kind} von {name}: Jeder Messwert wird mit dem veröffentlichten Bereich verglichen, sofern es einen gibt.",
+    "leadUnknown": "{kind} von {name}: was Sie messen und wie es sich entwickelt.",
+    "kindLabel": "Art des Habitats",
+    "kindHint": "Danach richten sich die angebotenen Messwerte. Ihre Wahl bleibt auf diesem Gerät gespeichert.",
+    "kinds": {
+      "freshwater": "Süßwasseraquarium",
+      "marine": "Meerwasseraquarium",
+      "terrarium": "Terrarium",
+      "aquaterrarium": "Aquaterrarium"
+    },
+    "formTitle": "Neue Messung",
+    "fields": {
+      "temperatureWater": "Wassertemperatur",
+      "temperatureCool": "Temperatur, kühle Seite",
+      "temperatureAir": "Temperatur",
+      "hotspotC": "Sonnenplatz",
+      "humidity": "Luftfeuchtigkeit",
+      "ph": "pH-Wert",
+      "salinity": "Dichte des Wassers",
+      "ammonia": "Ammoniak",
+      "nitrite": "Nitrit (NO₂)",
+      "nitrate": "Nitrat (NO₃)",
+      "gh": "Gesamthärte (GH)",
+      "kh": "Karbonathärte (KH)",
+      "waterChangePercent": "Wasserwechsel"
+    },
+    "moreFields": "Weitere Messwerte",
+    "waterChangeOther": "Wasserwechsel, anderer Prozentsatz",
+    "expected": "Bereich: {range}",
+    "status": {
+      "within": "Im Bereich",
+      "above": "Darüber",
+      "below": "Darunter",
+      "tolerated": "Toleriert"
+    },
+    "hint": {
+      "within": "Im Bereich ({range})",
+      "above": "Über dem Bereich ({range})",
+      "below": "Unter dem Bereich ({range})",
+      "tolerated": "Außerhalb des Idealbereichs ({range}), noch toleriert ({tolerated})"
+    },
+    "takenAt": "Datum und Uhrzeit der Messung",
+    "changeDate": "Jetzt · ändern",
+    "addNotes": "Notiz hinzufügen",
+    "notes": "Notiz",
+    "submit": "Messung speichern",
+    "saved": "Messung gespeichert.",
+    "errors": {
+      "empty": "Tragen Sie mindestens einen Messwert ein.",
+      "unreadable": "Geben Sie eine Zahl ein, zum Beispiel 7,2.",
+      "outOfBounds": "Zwischen {min} und {max}.",
+      "future": "Wählen Sie ein vergangenes Datum.",
+      "archived": "Dieses Tier ist archiviert: Seine Messungen lassen sich nicht mehr ändern.",
+      "density": "Tragen Sie die Dichte ein, zum Beispiel 1,025, nicht den Salzgehalt in g/L."
+    },
+    "emptyTitle": "Noch keine Messungen",
+    "emptyWater": "Notieren Sie, was Thermometer und Wassertests anzeigen. Ab der zweiten Messung zeigt eine Kurve, was sich verändert.",
+    "emptyAir": "Notieren Sie, was Thermometer und Hygrometer anzeigen. Ab der zweiten Messung zeigt eine Kurve, was sich verändert.",
+    "outsideTitle": "{count, plural, one {Ein Messwert außerhalb des Bereichs} other {# Messwerte außerhalb des Bereichs}}",
+    "vet": "Wenn {name} weniger frisst oder sich anders verhält als sonst, rufen Sie Ihre Tierarztpraxis an.",
+    "curvesTitle": "Verlauf",
+    "periodLabel": "Angezeigter Zeitraum",
+    "periods": {
+      "month": "30 Tage",
+      "halfYear": "6 Monate",
+      "all": "Alle"
+    },
+    "rangeSpecies": "Bereich für die Art: {range}.",
+    "rangeBroad": "Veröffentlichter Bereich für diese Tiergruppe: {range}.",
+    "rangeGeneral": "Allgemeiner Richtwert für Aquarien: {range}.",
+    "night": "Nachts (20 bis 8 Uhr) liegen auch Werte bis hinunter zu {value} im Bereich.",
+    "dayOnly": "Nachts (20 bis 8 Uhr) wird nicht verglichen: Die Lampe ist aus.",
+    "dawn": "Von 8 bis 10 Uhr erwärmt sich das Habitat noch: Ein Nachtwert wird nicht gemeldet.",
+    "tapWater": "Dieser Richtwert gilt zusätzlich zum Nitrat, das Ihr Leitungswasser schon enthält.",
+    "noRange": "Für diesen Messwert ist kein Bereich veröffentlicht, daher steht er ohne Bewertung.",
+    "weeklyRule": "Allgemeiner Richtwert für Aquarien: {range} des Volumens pro Woche.",
+    "advice": {
+      "halfDaily": "Bis dieser Wert wieder bei null liegt, rät die RSPCA, täglich die Hälfte des Wassers zu wechseln und erneut zu testen.",
+      "weekly": "Teilwasserwechsel helfen, diese Abbauprodukte zu entfernen. Richtwert: {range} des Volumens pro Woche."
+    },
+    "source": "{count, plural, one {Quelle:} other {Quellen:}}",
+    "chartLabel": "{metric}: Werte im Zeitverlauf",
+    "chartSummary": "{count, plural, one {# Messung} other {# Messungen}}, von {min} bis {max}",
+    "onePoint": "Noch eine Messung in diesem Zeitraum, dann erscheint die Kurve.",
+    "noneInPeriod": "Keine Messung in diesem Zeitraum. Mit „Alle“ sehen Sie auch die älteren.",
+    "table": {
+      "open": "Werte als Tabelle anzeigen",
+      "caption": "{metric}: Wertetabelle",
+      "date": "Datum",
+      "value": "Wert",
+      "status": "Vergleich"
+    },
+    "historyTitle": "Alle Messungen",
+    "editTitle": "Messung bearbeiten",
+    "editOf": "Messung vom {date} bearbeiten",
+    "deleteOf": "Messung vom {date} löschen",
+    "deleted": "Messung gelöscht.",
+    "undo": "Rückgängig",
+    "truncated": "Angezeigt werden die {count} neuesten Messungen.",
+    "archived": "{name} ist archiviert: Die Messungen lassen sich ansehen, aber nicht ändern.",
+    "loadErrorTitle": "Die Messungen konnten nicht geladen werden",
+    "notConcernedTitle": "Keine Messungen für dieses Tier",
+    "notConcernedText": "Habitatwerte erfassen das Wasser eines Aquariums oder die Luft eines Terrariums.",
+    "backToSheet": "Zurück zur Seite von {name}",
+    "cardAdd": "Messung eintragen",
+    "cardOpen": "Ansehen und ergänzen",
+    "cardLast": "Letzte Messung: {when}.",
+    "cardEmpty": "Temperatur, Luftfeuchtigkeit, pH-Wert: Bewahren Sie Ihre Messwerte an einem Ort auf und vergleichen Sie sie mit veröffentlichten Bereichen, sofern es welche gibt.",
+    "rangeTolerated": "Noch toleriert: {range}.",
+    "nightRange": "Nachts (20 bis 8 Uhr) gilt der veröffentlichte Bereich {range}.",
+    "reuse": "{metric}: letzten Wert übernehmen, {value}",
+    "lastWaterChange": "Letzter Wasserwechsel: {when} ({value}).",
+    "savedWithin": "{count, plural, one {Der verglichene Wert liegt in seinem Bereich} other {Alle # verglichenen Werte liegen in ihrem Bereich}}.",
+    "savedOutside": "Außerhalb des Bereichs: {metrics}.",
+    "savedFirst": "Erste Messung gespeichert.",
+    "savedNext": "Beim nächsten Mal übernehmen Sie jeden Wert mit einem Tippen, und eine Kurve zeigt, was sich ändert."
+  },
+  "expenses": {
+    "title": "Ausgaben",
+    "lead": "Was Ihre Tiere kosten, Monat für Monat. Diese Seite sehen nur Sie.",
+    "form": {
+      "title": "Neue Ausgabe",
+      "amount": "Betrag",
+      "currency": "Währung",
+      "currencySuggested": "Vorgeschlagen",
+      "currencyAll": "Alle Währungen",
+      "category": "Kategorie",
+      "animal": "Tier (optional)",
+      "noAnimal": "Keines",
+      "date": "Datum",
+      "label": "Bezeichnung (optional)",
+      "submit": "Ausgabe hinzufügen",
+      "saved": "Eingetragen: {amount}, {date}.",
+      "editTitle": "Ausgabe bearbeiten",
+      "delete": "Ausgabe löschen"
+    },
+    "categories": {
+      "food": "Futter",
+      "vet": "Tierarzt",
+      "medication": "Medikamente",
+      "equipment": "Ausstattung",
+      "grooming": "Pflege",
+      "insurance": "Versicherung",
+      "boarding": "Betreuung",
+      "other": "Sonstiges"
+    },
+    "errors": {
+      "empty": "Geben Sie einen Betrag ein.",
+      "unreadable": "Dieser Betrag ist nicht lesbar. Beispiel: {example}.",
+      "decimals": "{count, plural, =0 {Diese Währung hat keine Nachkommastellen.} one {Höchstens eine Nachkommastelle.} other {Höchstens # Nachkommastellen.}}",
+      "outOfBounds": "Zwischen {min} und {max}.",
+      "category": "Wählen Sie eine Kategorie.",
+      "date": "Wählen Sie einen Tag zwischen 2000 und heute.",
+      "load": "Die Ausgaben konnten nicht geladen werden",
+      "export": "Die Datei konnte nicht erstellt werden. Versuchen Sie es gleich noch einmal."
+    },
+    "filters": {
+      "legend": "Anzeigen",
+      "year": "Jahr",
+      "animal": "Tiere",
+      "category": "Kategorien",
+      "allAnimals": "Alle",
+      "noAnimal": "Ohne Tier",
+      "allCategories": "Alle",
+      "reset": "Filter zurücksetzen"
+    },
+    "totals": {
+      "title": "Summen",
+      "year": "Gesamt {year}",
+      "count": "{count, plural, one {# Ausgabe} other {# Ausgaben}}",
+      "separate": "Jede Währung hat ihre eigene Summe: Beträge werden nicht umgerechnet.",
+      "byCategory": "Nach Kategorie {year}",
+      "noneInYear": "Keine Ausgaben im Jahr {year}."
+    },
+    "chart": {
+      "label": "Ausgaben pro Monat ({currency})",
+      "lastTwelve": "Letzte zwölf Monate: {total}",
+      "wholeYear": "Januar bis Dezember: {total}",
+      "table": "Monate als Tabelle anzeigen",
+      "month": "Monat"
+    },
+    "list": {
+      "title": "Alle Ausgaben",
+      "deleted": "Ausgabe gelöscht.",
+      "undo": "Rückgängig",
+      "emptyTitle": "Noch keine Ausgaben",
+      "emptyText": "Tragen Sie die nächste ein, auch eine kleine: Monatssumme und Aufteilung nach Kategorien stehen dann hier.",
+      "noMatch": "Zu diesen Filtern gibt es keine Ausgabe."
+    },
+    "export": {
+      "action": "Als CSV exportieren",
+      "fileName": "ausgaben",
+      "animalColumn": "Tier",
+      "labelColumn": "Bezeichnung"
+    },
+    "card": {
+      "open": "Ansehen und ergänzen",
+      "add": "Ausgabe eintragen",
+      "empty": "Futter, Tierarzt, Ausstattung: Behalten Sie im Blick, was {name} kostet."
+    }
   }
 }

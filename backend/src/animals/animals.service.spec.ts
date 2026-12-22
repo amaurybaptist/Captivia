@@ -279,6 +279,21 @@ describe('AnimalsService', () => {
       });
     });
 
+    it('ne renvoie que la première photo de chaque animal et de ses parents (OPS-09)', async () => {
+      const photos = ['une.jpg', 'deux.jpg', 'trois.jpg'];
+      mockPrismaService.animal.findMany.mockResolvedValue([
+        { ...mockAnimal, photos, father: { id: 'p', photos }, mother: null },
+        { ...mockAnimal, id: 'animal-2', photos: [] },
+      ]);
+
+      const [first, second] = await service.findAll(mockUserId);
+
+      expect(first.photos).toEqual(['une.jpg']);
+      expect(first.father?.photos).toEqual(['une.jpg']);
+      expect(first.mother).toBeNull();
+      expect(second.photos).toEqual([]);
+    });
+
     it('should return empty array if user has no animals', async () => {
       mockPrismaService.animal.findMany.mockResolvedValue([]);
 
@@ -289,6 +304,20 @@ describe('AnimalsService', () => {
   });
 
   describe('findOne', () => {
+    it('la fiche garde toutes ses photos, celles des parents sont réduites à une', async () => {
+      const photos = ['une.jpg', 'deux.jpg'];
+      mockPrismaService.animal.findUnique.mockResolvedValue({
+        ...mockAnimal,
+        photos,
+        mother: { id: 'm', photos },
+      });
+
+      const result = await service.findOne(mockAnimalId, mockUserId);
+
+      expect(result.photos).toEqual(photos);
+      expect(result.mother?.photos).toEqual(['une.jpg']);
+    });
+
     it('should return animal with routines and history', async () => {
       const animalWithRelations = {
         ...mockAnimal,

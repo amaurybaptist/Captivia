@@ -1,0 +1,1020 @@
+{
+ "species": {
+  "betta": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 24,
+     "max": 26,
+     "sources": [
+      "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+     ]
+    },
+    "ph": {
+     "min": 6.5,
+     "max": 7.5,
+     "sources": [
+      "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+     ]
+    },
+    "gh": {
+     "min": 4,
+     "max": 12,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "neon": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 21,
+     "max": 25,
+     "sources": [
+      "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+     ]
+    },
+    "ph": {
+     "min": 4,
+     "max": 7.5,
+     "sources": [
+      "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+     ]
+    },
+    "gh": {
+     "min": 1,
+     "max": 12,
+     "sources": [
+      "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "guppy": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 22,
+     "max": 28,
+     "sources": [
+      "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+     ]
+    },
+    "ph": {
+     "min": 7,
+     "max": 8,
+     "sources": [
+      "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+     ]
+    },
+    "gh": {
+     "min": 9,
+     "max": 20,
+     "sources": [
+      "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "corydoras": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 21,
+     "max": 27,
+     "sources": [
+      "https://www.seriouslyfish.com/species/corydoras-aeneus"
+     ]
+    },
+    "ph": {
+     "min": 6,
+     "max": 8,
+     "sources": [
+      "https://www.seriouslyfish.com/species/corydoras-aeneus"
+     ]
+    },
+    "gh": {
+     "min": 2,
+     "max": 15,
+     "sources": [
+      "https://www.seriouslyfish.com/species/corydoras-aeneus"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "goldfish": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 15,
+     "max": 23,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+     ],
+     "tolerated": {
+      "min": 4,
+      "max": 25,
+      "sources": [
+       "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+      ]
+     }
+    },
+    "ph": {
+     "min": 6,
+     "max": 8,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     ]
+    },
+    "gh": {
+     "min": 5,
+     "max": 19,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "zebrafish": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 18,
+     "max": 25,
+     "sources": [
+      "https://www.seriouslyfish.com/species/danio-rerio"
+     ]
+    },
+    "ph": {
+     "min": 6,
+     "max": 8,
+     "sources": [
+      "https://www.seriouslyfish.com/species/danio-rerio"
+     ]
+    },
+    "gh": {
+     "min": 5,
+     "max": 20,
+     "sources": [
+      "https://www.seriouslyfish.com/species/danio-rerio"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "angelfish": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 24,
+     "max": 30,
+     "sources": [
+      "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     ]
+    },
+    "ph": {
+     "min": 6,
+     "max": 7.4,
+     "sources": [
+      "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     ]
+    },
+    "gh": {
+     "min": 0,
+     "max": 15,
+     "sources": [
+      "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "platy": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 20,
+     "max": 26,
+     "sources": [
+      "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     ]
+    },
+    "ph": {
+     "min": 7,
+     "max": 8.2,
+     "sources": [
+      "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     ]
+    },
+    "gh": {
+     "min": 10,
+     "max": 30,
+     "sources": [
+      "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "dwarfgourami": {
+   "group": "fish",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 22,
+     "max": 27,
+     "sources": [
+      "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     ]
+    },
+    "ph": {
+     "min": 6,
+     "max": 7.5,
+     "sources": [
+      "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     ]
+    },
+    "gh": {
+     "min": 2,
+     "max": 18,
+     "sources": [
+      "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": null,
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "shrimp": {
+   "group": "invertebrate",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 21,
+     "max": 26,
+     "sources": [
+      "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     ],
+     "tolerated": {
+      "min": 17,
+      "max": 27,
+      "sources": [
+       "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+      ]
+     }
+    },
+    "ph": {
+     "min": 6.5,
+     "max": 8,
+     "sources": [
+      "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
+     ]
+    },
+    "gh": {
+     "min": 4,
+     "max": 18,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     ]
+    },
+    "nitrite": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     ]
+    },
+    "nitrate": {
+     "min": null,
+     "max": 20,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-invertebrates/how-to-look-after-freshwater-shrimp-and-snails/"
+     ]
+    }
+   }
+  },
+  "axolotl": {
+   "group": "amphibian",
+   "layout": "freshwater",
+   "water": {
+    "temperature": {
+     "min": 17,
+     "max": 18,
+     "sources": [
+      "https://unusualpetvets.com.au/wp-content/uploads/2025/01/amphibian-axolotl-care-sheet.pdf"
+     ],
+     "tolerated": {
+      "min": 14,
+      "max": 22,
+      "sources": [
+       "https://unusualpetvets.com.au/wp-content/uploads/2025/01/amphibian-axolotl-care-sheet.pdf"
+      ]
+     }
+    },
+    "ph": {
+     "min": 7,
+     "max": 8,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     ]
+    },
+    "gh": {
+     "min": 8,
+     "max": 18,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     ]
+    },
+    "nitrite": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     ]
+    },
+    "nitrate": {
+     "min": null,
+     "max": 20,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     ]
+    }
+   }
+  },
+  "clownfish": {
+   "group": "fish",
+   "layout": "marine",
+   "water": {
+    "temperature": {
+     "min": 24,
+     "max": 26,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     ]
+    },
+    "ph": {
+     "min": 7.9,
+     "max": 8.3,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     ]
+    },
+    "gh": null,
+    "salinity": {
+     "min": 1.02,
+     "max": 1.025,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     ]
+    },
+    "ammonia": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     ]
+    },
+    "nitrite": null,
+    "nitrate": null
+   }
+  },
+  "muskturtle": {
+   "group": "reptile",
+   "layout": "paludarium",
+   "water": {
+    "temperature": {
+     "min": 22,
+     "max": 26,
+     "sources": [
+      "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+     ]
+    },
+    "ph": {
+     "min": 7,
+     "max": 8,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     ]
+    },
+    "gh": {
+     "min": 8,
+     "max": 18,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     ]
+    },
+    "salinity": null,
+    "ammonia": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     ]
+    },
+    "nitrite": {
+     "min": null,
+     "max": 0,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     ]
+    },
+    "nitrate": {
+     "min": null,
+     "max": 40,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     ]
+    }
+   },
+   "air": {
+    "basking": {
+     "min": 28,
+     "max": 32,
+     "sources": [
+      "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     ]
+    },
+    "cool": null,
+    "warm": null,
+    "night": null,
+    "humidity": null
+   }
+  },
+  "leopard": {
+   "group": "reptile",
+   "layout": "terrestrial",
+   "air": {
+    "basking": {
+     "min": 28,
+     "max": 36,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+      "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
+     ]
+    },
+    "cool": {
+     "min": 24,
+     "max": 26,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     ]
+    },
+    "warm": {
+     "min": 28,
+     "max": 30,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     ]
+    },
+    "night": {
+     "min": 18,
+     "max": null,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     ]
+    },
+    "humidity": {
+     "min": 30,
+     "max": 40,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     ]
+    }
+   }
+  },
+  "bearded": {
+   "group": "reptile",
+   "layout": "terrestrial",
+   "air": {
+    "basking": {
+     "min": 38,
+     "max": 45,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon",
+      "https://reptifiles.com/bearded-dragon/care-guide/bearded-dragon-temperature-humidity"
+     ]
+    },
+    "cool": {
+     "min": 22,
+     "max": 26,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+     ]
+    },
+    "warm": null,
+    "night": {
+     "min": 20,
+     "max": null,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+     ]
+    },
+    "humidity": {
+     "min": 30,
+     "max": 40,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+     ]
+    }
+   }
+  },
+  "corn": {
+   "group": "reptile",
+   "layout": "terrestrial",
+   "air": {
+    "basking": {
+     "min": 28,
+     "max": 32,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+      "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity"
+     ]
+    },
+    "cool": {
+     "min": 20,
+     "max": 27,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+      "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity"
+     ]
+    },
+    "warm": {
+     "min": 28,
+     "max": 30,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+     ]
+    },
+    "night": {
+     "min": 16,
+     "max": null,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+     ]
+    },
+    "humidity": {
+     "min": 40,
+     "max": 50,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+     ]
+    }
+   }
+  },
+  "python": {
+   "group": "reptile",
+   "layout": "terrestrial",
+   "air": {
+    "basking": {
+     "min": 30,
+     "max": 32,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+     ]
+    },
+    "cool": {
+     "min": 22,
+     "max": 27,
+     "sources": [
+      "https://reptifiles.com/ball-python/care-guide/ball-python-humidity-temperatures"
+     ]
+    },
+    "warm": {
+     "min": 30,
+     "max": 32,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+     ]
+    },
+    "night": {
+     "min": 21,
+     "max": 26,
+     "sources": [
+      "https://reptifiles.com/ball-python/care-guide/ball-python-humidity-temperatures"
+     ]
+    },
+    "humidity": {
+     "min": 50,
+     "max": 80,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+     ]
+    }
+   }
+  },
+  "hognose": {
+   "group": "reptile",
+   "layout": "burrowing",
+   "air": {
+    "basking": {
+     "min": 28,
+     "max": 35,
+     "sources": [
+      "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf",
+      "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     ]
+    },
+    "cool": {
+     "min": 21,
+     "max": 24,
+     "sources": [
+      "https://reptifiles.com/hognose-snake/care-guide"
+     ]
+    },
+    "warm": null,
+    "night": {
+     "min": 16,
+     "max": null,
+     "sources": [
+      "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     ]
+    },
+    "humidity": {
+     "min": 30,
+     "max": 50,
+     "sources": [
+      "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     ]
+    }
+   }
+  },
+  "crested": {
+   "group": "reptile",
+   "layout": "arboreal",
+   "air": {
+    "basking": {
+     "min": 26,
+     "max": 28,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+     ]
+    },
+    "cool": {
+     "min": 20,
+     "max": 24,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+     ]
+    },
+    "warm": null,
+    "night": {
+     "min": 18,
+     "max": null,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+     ]
+    },
+    "humidity": {
+     "min": 40,
+     "max": 50,
+     "sources": [
+      "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+     ],
+     "tolerated": {
+      "min": 40,
+      "max": 80,
+      "sources": [
+       "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+      ]
+     }
+    }
+   }
+  },
+  "daygecko": {
+   "group": "reptile",
+   "layout": "arboreal",
+   "air": {
+    "basking": {
+     "min": 29,
+     "max": 32,
+     "sources": [
+      "https://reptifiles.com/giant-day-gecko"
+     ]
+    },
+    "cool": {
+     "min": 25,
+     "max": 28,
+     "sources": [
+      "https://reptifiles.com/giant-day-gecko"
+     ]
+    },
+    "warm": null,
+    "night": {
+     "min": 23,
+     "max": 25,
+     "sources": [
+      "https://reptifiles.com/giant-day-gecko"
+     ]
+    },
+    "humidity": {
+     "min": 40,
+     "max": 75,
+     "sources": [
+      "https://reptifiles.com/giant-day-gecko"
+     ]
+    }
+   }
+  },
+  "chameleon": {
+   "group": "reptile",
+   "layout": "arboreal",
+   "air": {
+    "basking": {
+     "min": null,
+     "max": 29,
+     "sources": [
+      "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     ]
+    },
+    "cool": {
+     "min": 22,
+     "max": 25,
+     "sources": [
+      "https://reptifiles.com/veiled-chameleon-care/"
+     ]
+    },
+    "warm": null,
+    "night": {
+     "min": 13,
+     "max": 18,
+     "sources": [
+      "https://reptifiles.com/veiled-chameleon-care/"
+     ]
+    },
+    "humidity": {
+     "min": 40,
+     "max": 50,
+     "sources": [
+      "https://reptifiles.com/veiled-chameleon-care/"
+     ]
+    },
+    "humidityNight": {
+     "min": 80,
+     "max": 100,
+     "sources": [
+      "https://reptifiles.com/veiled-chameleon-care/"
+     ]
+    }
+   }
+  },
+  "dartfrog": {
+   "group": "amphibian",
+   "layout": "terrestrial",
+   "air": {
+    "basking": null,
+    "cool": null,
+    "warm": {
+     "min": 22,
+     "max": 27,
+     "sources": [
+      "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+     ]
+    },
+    "night": {
+     "min": 18,
+     "max": null,
+     "sources": [
+      "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+     ]
+    },
+    "humidity": {
+     "min": 80,
+     "max": 100,
+     "sources": [
+      "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
+     ]
+    }
+   }
+  },
+  "treefrog": {
+   "group": "amphibian",
+   "layout": "arboreal",
+   "air": {
+    "basking": {
+     "min": null,
+     "max": 35,
+     "sources": [
+      "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
+     ]
+    },
+    "cool": null,
+    "warm": {
+     "min": 22,
+     "max": 30,
+     "sources": [
+      "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+     ]
+    },
+    "night": {
+     "min": 18,
+     "max": null,
+     "sources": [
+      "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
+     ]
+    },
+    "humidity": {
+     "min": 60,
+     "max": 70,
+     "sources": [
+      "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
+     ]
+    }
+   }
+  },
+  "tarantula": {
+   "group": "invertebrate",
+   "layout": "burrowing",
+   "air": {
+    "basking": null,
+    "cool": null,
+    "warm": {
+     "min": 22,
+     "max": 30,
+     "sources": [
+      "https://www.thebts.co.uk/basic-guide-to-keeping/"
+     ],
+     "broad": true
+    },
+    "night": null,
+    "humidity": {
+     "min": 50,
+     "max": null,
+     "sources": [
+      "https://www.amentsoc.org/insects/caresheets/tarantula.html"
+     ],
+     "broad": true
+    }
+   }
+  },
+  "stickinsect": {
+   "group": "invertebrate",
+   "layout": "arboreal",
+   "air": {
+    "basking": null,
+    "cool": null,
+    "warm": {
+     "min": 22,
+     "max": 26,
+     "sources": [
+      "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
+     ],
+     "tolerated": {
+      "min": 18,
+      "max": 26,
+      "sources": [
+       "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
+      ]
+     }
+    },
+    "night": null,
+    "humidity": {
+     "min": 60,
+     "max": null,
+     "sources": [
+      "https://phasmatodea.com/extatosoma-tiaratum-innisfail"
+     ]
+    }
+   }
+  },
+  "mantis": {
+   "group": "invertebrate",
+   "layout": "arboreal",
+   "air": {
+    "basking": null,
+    "cool": null,
+    "warm": {
+     "min": 20,
+     "max": 25,
+     "sources": [
+      "https://www.amentsoc.org/insects/caresheets/praying-mantids.html"
+     ],
+     "broad": true
+    },
+    "night": {
+     "min": 17,
+     "max": null,
+     "sources": [
+      "https://www.keepinginsects.com/praying-mantis/species/giant-asian-mantis/"
+     ]
+    },
+    "humidity": {
+     "min": 40,
+     "max": 65,
+     "sources": [
+      "https://www.keepinginsects.com/praying-mantis/species/giant-asian-mantis/"
+     ]
+    }
+   }
+  }
+ },
+ "rules": {
+  "ammonia": {
+   "min": null,
+   "max": 0,
+   "sources": [
+    "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   ]
+  },
+  "nitrite": {
+   "min": null,
+   "max": 0,
+   "sources": [
+    "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   ]
+  },
+  "nitrateFreshwater": {
+   "min": null,
+   "max": 20,
+   "sources": [
+    "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-planted-aquarium-Sept-2022.pdf"
+   ]
+  },
+  "nitrateMarine": {
+   "min": null,
+   "max": 20,
+   "sources": [
+    "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf"
+   ]
+  },
+  "waterChangeFreshwater": {
+   "min": 10,
+   "max": 30,
+   "sources": [
+    "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-tropical-fish/",
+    "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   ]
+  },
+  "waterChangeMarine": {
+   "min": 10,
+   "max": 20,
+   "sources": [
+    "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf",
+    "https://reefs.com/your-first-reef-aquarium/"
+   ]
+  },
+  "halfWaterDaily": {
+   "min": null,
+   "max": null,
+   "sources": [
+    "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   ]
+  }
+ }
+}
