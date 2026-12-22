@@ -2,15 +2,17 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 import { AuthProvider, useAuth } from '../AuthContext';
 import { hardReload } from '@/lib/hard-navigate';
 import { forgetOfflineData } from '@/lib/offline/reads';
-import { unsubscribeFromPush } from '@/lib/web-push';
+import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
 
 jest.mock('@/lib/hard-navigate', () => ({ ...jest.requireActual('@/lib/hard-navigate'), hardReload: jest.fn() }));
 jest.mock('@/lib/offline/reads', () => ({ ...jest.requireActual('@/lib/offline/reads'), forgetOfflineData: jest.fn(async () => undefined), forgetLeftovers: jest.fn(async () => undefined) }));
 
 jest.mock('@/lib/web-push', () => ({
   unsubscribeFromPush: jest.fn(() => Promise.resolve(true)),
+  releaseForeignSubscription: jest.fn(() => Promise.resolve()),
 }));
 const unsubscribeMock = unsubscribeFromPush as jest.Mock;
+const releaseMock = releaseForeignSubscription as jest.Mock;
 
 describe('AuthContext', () => {
   beforeEach(() => {
@@ -319,6 +321,29 @@ describe('AuthContext', () => {
       expect(unsubscribeMock).toHaveBeenCalledWith('access-1');
       expect(result.current.user).toBeNull();
       expect(localStorage.getItem('token')).toBeNull();
+    });
+
+    it('changer de compte : ce navigateur ne reçoit plus les rappels du précédent', () => {
+      const { result } = renderHook(() => useAuth(), { wrapper });
+      const login = (token: string, id: string) =>
+        act(() => result.current.login(token, { id, email: null, locale: 'fr', isPremium: false }));
+      unsubscribeMock.mockClear();
+      releaseMock.mockClear();
+
+      // Session précédente inconnue (expirée, vidée) : l'abonnement resté là est vérifié.
+      login('guest-token', 'guest');
+      expect(releaseMock).toHaveBeenCalledWith('guest-token');
+      expect(unsubscribeMock).not.toHaveBeenCalled();
+
+      // Même compte, nouveau jeton : rien à libérer.
+      login('guest-token-2', 'guest');
+      expect(releaseMock).toHaveBeenCalledTimes(1);
+
+      // Essai sans compte → compte existant : l'ancien compte se désabonne lui-même.
+      login('user-token', 'u1');
+      expect(unsubscribeMock).toHaveBeenCalledWith('guest-token-2');
+      expect(releaseMock).toHaveBeenCalledTimes(1);
+      expect(result.current.token).toBe('user-token');
     });
 
     it('logout sans session : aucun désabonnement tenté', () => {

@@ -2,6 +2,7 @@ import { API_URL } from '../config';
 import {
   fetchVapidPublicKey,
   isWebPushSupported,
+  releaseForeignSubscription,
   resolvePushStatus,
   subscribeToPush,
   unsubscribeFromPush,
@@ -70,7 +71,7 @@ const teardown = () => {
 
 beforeEach(() => {
   fetchMock.mockReset();
-  fetchMock.mockResolvedValue({ ok: true, json: async () => ({}) });
+  fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({}) });
 });
 afterEach(teardown);
 
@@ -127,6 +128,13 @@ describe('resolvePushStatus', () => {
   it('unavailable sans clé serveur', async () => {
     setup();
     await expect(resolvePushStatus(null)).resolves.toBe('unavailable');
+  });
+
+  it('paused : envoi suspendu côté serveur, mais ce navigateur est encore abonné', async () => {
+    const env = setup('granted');
+    env.state.current = makeSubscription('https://push.example.com/a');
+    await expect(resolvePushStatus(null, 'tok')).resolves.toBe('paused');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('denied si la permission est refusée', async () => {
@@ -267,10 +275,34 @@ describe('subscribeToPush', () => {
 
   it('échec backend : annule l’abonnement navigateur créé et renvoie error', async () => {
     const env = setup('granted');
-    fetchMock.mockResolvedValue({ ok: false, json: async () => ({}) });
+    fetchMock.mockResolvedValue({ ok: false, status: 500, json: async () => ({}) });
 
     await expect(subscribeToPush('tok', PUBLIC_KEY)).resolves.toEqual({ status: 'error' });
 
+    expect(env.state.current?.unsubscribe).toHaveBeenCalled();
+  });
+
+  it('abonnement laissé par un autre compte (403) : remplacé par un abonnement neuf', async () => {
+    const env = setup('granted');
+    const foreign = makeSubscription('https://push.example.com/foreign');
+    env.state.current = foreign;
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 403, json: async () => ({}) });
+
+    await expect(subscribeToPush('tok', PUBLIC_KEY)).resolves.toEqual({ status: 'subscribed' });
+
+    expect(foreign.unsubscribe).toHaveBeenCalled();
+    expect(fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body).endpoint)).toEqual([
+      'https://push.example.com/foreign',
+      'https://push.example.com/new',
+    ]);
+  });
+
+  it('un refus répété ne boucle pas', async () => {
+    const env = setup('granted');
+    env.state.current = makeSubscription('https://push.example.com/foreign');
+    fetchMock.mockResolvedValue({ ok: false, status: 403, json: async () => ({}) });
+    await expect(subscribeToPush('tok', PUBLIC_KEY)).resolves.toEqual({ status: 'error' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(env.state.current?.unsubscribe).toHaveBeenCalled();
   });
 
@@ -310,6 +342,35 @@ describe('unsubscribeFromPush', () => {
   it('rien à faire sans abonnement', async () => {
     setup('granted');
     await expect(unsubscribeFromPush('tok')).resolves.toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('releaseForeignSubscription (après une connexion)', () => {
+  const list = (endpoints: string[] | null) =>
+    fetchMock.mockResolvedValue({ ok: endpoints !== null, status: endpoints ? 200 : 500, json: async () => endpoints?.map((endpoint) => ({ endpoint })) });
+
+  it('abandonne l’abonnement d’un autre compte, pour que ses rappels n’arrivent plus ici', async () => {
+    const env = setup('granted');
+    const sub = (env.state.current = makeSubscription('https://push.example.com/a'));
+    list(['https://push.example.com/b']);
+    await releaseForeignSubscription('tok');
+    expect(sub.unsubscribe).toHaveBeenCalled();
+  });
+
+  it('garde le sien, et garde tout quand le serveur ne répond pas', async () => {
+    const env = setup('granted');
+    const sub = (env.state.current = makeSubscription('https://push.example.com/a'));
+    list(['https://push.example.com/a']);
+    await releaseForeignSubscription('tok');
+    list(null);
+    await releaseForeignSubscription('tok');
+    expect(sub.unsubscribe).not.toHaveBeenCalled();
+  });
+
+  it('sans abonnement : aucun appel', async () => {
+    setup('granted');
+    await releaseForeignSubscription('tok');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

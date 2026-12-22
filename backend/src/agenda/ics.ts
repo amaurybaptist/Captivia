@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { AgendaItem } from './agenda.types';
 import type { AgendaLabels } from './agenda.labels';
 
@@ -65,20 +66,30 @@ function nextDay(day: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** UID stable (TEXT) : la même occurrence garde le même UID d'une synchronisation à l'autre. */
+/**
+ * UID stable (TEXT) : la même occurrence garde le même UID d'une synchronisation à l'autre. Un
+ * rappel personnel est désigné par un intitulé libre : son empreinte, pour que deux intitulés
+ * non latins de même longueur ne se confondent pas.
+ */
 function uidFor(item: AgendaItem): string {
-  return `${item.id.replace(/[^A-Za-z0-9:._-]/g, '-')}@captivia`;
+  const id =
+    item.type === 'reminder'
+      ? `reminder:${createHash('sha256').update(item.sourceId).digest('hex').slice(0, 24)}:${item.date}`
+      : item.id;
+  return `${id.replace(/[^A-Za-z0-9:._-]/g, '-')}@captivia`;
 }
 
 export interface BuildIcsOptions {
   labels: AgendaLabels;
   now: Date;
+  /** Heures avant le début où l'événement prévient (`null` : aucune alerte). */
+  alarmHoursBefore?: (item: AgendaItem) => number | null;
 }
 
 /** Construit un VCALENDAR (RFC 5545) à partir des éléments de l'agenda. Lignes CRLF, pliées à 75 octets. */
 export function buildIcs(
   items: AgendaItem[],
-  { labels, now }: BuildIcsOptions,
+  { labels, now, alarmHoursBefore }: BuildIcsOptions,
 ): string {
   const lines: string[] = [
     'BEGIN:VCALENDAR',
@@ -95,11 +106,15 @@ export function buildIcs(
 
   for (const item of items) {
     const typeLabel = labels.itemTypes[item.type];
-    const summary =
-      item.type === 'routine'
-        ? `${item.title} - ${item.animalName}`
-        : `${typeLabel}: ${item.title} - ${item.animalName}`;
-    const description = [item.detail, `${item.animalName} (${typeLabel})`]
+    const title =
+      item.type === 'routine' || item.type === 'reminder'
+        ? item.title
+        : `${typeLabel}: ${item.title}`;
+    const summary = item.animalName ? `${title} - ${item.animalName}` : title;
+    const description = [
+      item.detail,
+      item.animalName ? `${item.animalName} (${typeLabel})` : typeLabel,
+    ]
       .filter((v): v is string => !!v)
       .join('\n');
 
@@ -124,8 +139,18 @@ export function buildIcs(
       `CATEGORIES:${escapeIcsText(typeLabel)}`,
       `STATUS:${item.status === 'cancelled' || item.status === 'skipped' ? 'CANCELLED' : 'CONFIRMED'}`,
       `TRANSP:${item.type === 'vet_appointment' ? 'OPAQUE' : 'TRANSPARENT'}`,
-      'END:VEVENT',
     );
+    const hours = alarmHoursBefore?.(item);
+    if (hours) {
+      lines.push(
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeIcsText(summary)}`,
+        `TRIGGER:-PT${hours}H`,
+        'END:VALARM',
+      );
+    }
+    lines.push('END:VEVENT');
   }
 
   lines.push('END:VCALENDAR');

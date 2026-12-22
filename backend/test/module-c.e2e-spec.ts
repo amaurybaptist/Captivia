@@ -541,6 +541,11 @@ describe('Module C E2E — carnet de santé enrichi (mesures, vaccinations, expo
         })
         .expect(201);
       vaccinationId = bodyOf<IdBody>(vac).id;
+      // Saisi hier : ajouté après 08:00, il n'aurait aucun rappel à cette heure-là.
+      await prisma.vaccination.update({
+        where: { id: vaccinationId },
+        data: { createdAt: new Date(Date.now() - 86_400_000) },
+      });
 
       const res = await request(httpServer(app))
         .get(`/users/me/notification-events?date=${todayStr()}`)
@@ -597,7 +602,7 @@ describe('Module C E2E — carnet de santé enrichi (mesures, vaccinations, expo
         .send({
           name: 'Hépatite',
           date: todayStr(),
-          nextDueDate: dayOffsetStr(30),
+          nextDueDate: dayOffsetStr(45),
         })
         .expect(201);
 

@@ -1,4 +1,3 @@
-import { CareAgendaModule } from './care-agenda/care-agenda.module';
 import { HabitatsModule } from './habitats/habitats.module';
 import { QuizModule } from './quiz/quiz.module';
 import { Module } from '@nestjs/common';
@@ -84,7 +83,6 @@ const redisEnabled = process.env.REDIS_ENABLED === 'true';
     EquipmentModule,
     AffiliateModule,
     AnimalsModule,
-    CareAgendaModule,
     HabitatsModule,
     QuizModule,
     EntitlementModule,

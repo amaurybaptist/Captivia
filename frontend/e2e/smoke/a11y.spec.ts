@@ -39,6 +39,7 @@ const PRIVATE_PAGES = [
   '/mes-animaux/liste',
   '/mes-animaux/animal-e2e-1',
   '/agenda',
+  '/agenda?vue=mois',
   '/parametres',
   '/parametres/compte',
   '/parametres/notifications',

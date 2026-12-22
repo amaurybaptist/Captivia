@@ -10,7 +10,7 @@ const ACCOUNT_PATHS = [
   /^\/users\/me\/animals(\/|$)/,
   /^\/users\/me\/habitats(\/|$)/,
   /^\/users\/me\/expenses(\/|$)/,
-  /^\/users\/me\/agenda$/,
+  /^\/users\/me\/agenda(\/overview)?$/,
   /^\/users\/me\/notification-events$/,
   /^\/users\/me\/grade$/,
 ];

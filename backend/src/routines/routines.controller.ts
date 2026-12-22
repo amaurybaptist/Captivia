@@ -25,9 +25,10 @@ import {
   CreateRoutineDto,
   UpdateRoutineDto,
   CreateActionLogDto,
+  RoutineListQueryDto,
+  RoutineLocaleQueryDto,
 } from './dto/routine.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 
 @ApiTags('routines')
 @Controller('users/me/animals/:animalId/routines')
@@ -50,11 +51,13 @@ export class RoutinesController {
     @Request() req: { user: { id: string } },
     @Param('animalId') animalId: string,
     @Body() createRoutineDto: CreateRoutineDto,
+    @Query() query: RoutineLocaleQueryDto,
   ) {
     return this.routinesService.createRoutine(
       req.user.id,
       animalId,
       createRoutineDto,
+      query.locale,
     );
   }
 
@@ -71,9 +74,9 @@ export class RoutinesController {
   async findAllRoutines(
     @Request() req: { user: { id: string } },
     @Param('animalId') animalId: string,
-    @Query() page: PaginationQueryDto,
+    @Query() query: RoutineListQueryDto,
   ) {
-    return this.routinesService.findAllRoutines(req.user.id, animalId, page);
+    return this.routinesService.findAllRoutines(req.user.id, animalId, query);
   }
 
   @Get(':routineId')
@@ -91,11 +94,13 @@ export class RoutinesController {
     @Request() req: { user: { id: string } },
     @Param('animalId') animalId: string,
     @Param('routineId') routineId: string,
+    @Query() query: RoutineLocaleQueryDto,
   ) {
-    return this.routinesService.findOneRoutine(
+    return this.routinesService.getRoutine(
       req.user.id,
       animalId,
       routineId,
+      query.locale,
     );
   }
 
@@ -115,12 +120,14 @@ export class RoutinesController {
     @Param('animalId') animalId: string,
     @Param('routineId') routineId: string,
     @Body() updateRoutineDto: UpdateRoutineDto,
+    @Query() query: RoutineLocaleQueryDto,
   ) {
     return this.routinesService.updateRoutine(
       req.user.id,
       animalId,
       routineId,
       updateRoutineDto,
+      query.locale,
     );
   }
 
@@ -193,6 +200,7 @@ export class HistoryController {
     @Param('animalId') animalId: string,
     @Query('limit', new ParseIntPipe({ optional: true })) limit?: number,
     @Query('offset', new ParseIntPipe({ optional: true })) offset?: number,
+    @Query('locale') locale?: string,
   ) {
     if (limit !== undefined && (limit < 1 || limit > 100)) {
       throw new BadRequestException('limit must be between 1 and 100');
@@ -205,6 +213,7 @@ export class HistoryController {
       animalId,
       limit ?? 100,
       offset ?? 0,
+      locale,
     );
   }
 

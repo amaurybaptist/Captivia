@@ -1,4 +1,5 @@
-import { expect, signIn, test, runAxe, type MockAgendaItem } from '../support/test';
+import { mockCare, mockDay } from '../support/mock-api';
+import { expect, runAxe, signIn, test } from '../support/test';
 
 /** Outils du compte : agenda des soins, abonnement, magasin (lot 4). */
 test.describe('Outils du compte', () => {
@@ -6,120 +7,114 @@ test.describe('Outils du compte', () => {
     await signIn(page);
   });
 
-  test('agenda : frise des soins, filtres et abonnement calendrier', async ({ page, api }) => {
-    api.animals = [
-      { id: 'animal-e2e-1', name: 'Kaa', speciesId: 2448340 },
-      { id: 'animal-e2e-2', name: 'Pogo', speciesId: 2448407 },
-    ];
-    const today = new Date();
-    const day = (offset: number, hour: number) =>
-      new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset, hour, 0).toISOString();
-    const key = (offset: number) => day(offset, 12).slice(0, 10);
-    api.agenda = [
-      { id: 'a1', date: day(1, 20), day: key(1), allDay: false, type: 'routine', animalId: 'animal-e2e-1', animalName: 'Kaa', title: 'Nourrissage', detail: '1 rat moyen', status: 'pending', sourceId: 'r1' },
-      { id: 'a2', date: day(3, 14), day: key(3), allDay: false, type: 'vet_appointment', animalId: 'animal-e2e-1', animalName: 'Kaa', title: 'Bilan annuel', detail: null, status: 'pending', sourceId: 'v1' },
-      { id: 'a3', date: day(2, 9), day: key(2), allDay: false, type: 'medication', animalId: 'animal-e2e-2', animalName: 'Pogo', title: 'Traitement de Pogo', detail: null, status: 'pending', sourceId: 'm1' },
-    ] satisfies MockAgendaItem[];
+  const twoAnimals = [
+    { id: 'animal-e2e-1', name: 'Kaa', speciesId: 2448340 },
+    { id: 'animal-e2e-2', name: 'Pogo', speciesId: 2448407 },
+  ];
+  const cares = () => [
+    mockCare(1, '20:00', { title: 'Nourrissage', detail: '1 rat moyen' }),
+    mockCare(2, '09:00', { title: 'Traitement de Pogo', type: 'medication', animalId: 'animal-e2e-2', animalName: 'Pogo' }),
+    mockCare(3, '14:00', { title: 'Bilan annuel', type: 'vet_appointment' }),
+  ];
 
+  test('agenda en liste : filtres gardés dans l’adresse, période et abonnement calendrier', async ({ page, api }) => {
+    api.animals = twoAnimals;
+    api.agenda = cares();
     await page.goto('/agenda');
     await expect(page.getByRole('heading', { level: 1, name: 'Agenda des soins' })).toBeVisible();
+    const main = page.getByRole('main');
+    await expect(main).toContainText('Bilan annuel');
+    await expect(main).toContainText('Traitement de Pogo');
 
-    const timeline = page.getByRole('list', { name: 'Soins à venir par jour' });
-    await expect(timeline.getByRole('listitem')).toHaveCount(3);
-    await expect(timeline).toContainText('Nourrissage');
-    await expect(timeline).toContainText('Rendez-vous vétérinaire');
-
-    // Animal : seuls les soins de Kaa restent, puis le filtre de type se combine avec lui.
-    await page.getByLabel('Animal', { exact: true }).selectOption('animal-e2e-1');
-    await expect(timeline.getByRole('listitem')).toHaveCount(2);
-    await expect(timeline).not.toContainText('Traitement de Pogo');
-
-    // Filtre par type : seule la visite reste.
+    // Animal, puis type : les deux filtres se combinent et survivent à un rechargement.
+    const animal = page.getByLabel('Animal', { exact: true });
+    await expect(animal.getByRole('option')).toHaveText(['Tous les animaux', 'Kaa', 'Pogo']);
+    await animal.selectOption('animal-e2e-1');
+    await expect(main).not.toContainText('Traitement de Pogo');
+    await page.getByText('Période et type').click();
     await page.getByLabel('Type de soin').selectOption('vet_appointment');
-    await expect(timeline.getByRole('listitem')).toHaveCount(1);
-    await expect(timeline).not.toContainText('Nourrissage');
-    await page.getByLabel('Animal', { exact: true }).selectOption('animal-e2e-2');
-    await expect(timeline).toHaveCount(0);
-    await page.getByLabel('Type de soin').selectOption('medication');
-    await expect(timeline.getByRole('listitem')).toHaveCount(1);
-    await expect(timeline).toContainText('Traitement de Pogo');
-    await page.getByLabel('Animal', { exact: true }).selectOption('');
-    await page.getByLabel('Type de soin').selectOption('');
-    await expect(timeline.getByRole('listitem')).toHaveCount(3);
+    await expect(page).toHaveURL(/animal=animal-e2e-1/);
+    await page.reload();
+    await expect(main).toContainText('Bilan annuel');
+    await expect(main).not.toContainText('Traitement de Pogo');
+    await expect(animal).toHaveValue('animal-e2e-1');
+    await animal.selectOption('animal-e2e-2');
+    await expect(main).toContainText('Aucun soin ne correspond à ces filtres.');
+    await page.getByRole('button', { name: 'Réinitialiser les filtres' }).first().click();
+    await expect(main).toContainText('Traitement de Pogo');
 
-    // Période : 7 jours relance l'appel avec la nouvelle borne.
-    await page.getByRole('spinbutton', { name: 'Durée' }).press('Home');
-    await page.getByRole('spinbutton', { name: 'Durée' }).press('PageUp');
-    await page.getByRole('spinbutton', { name: 'Durée' }).press('ArrowUp');
-    await expect(page.getByRole('spinbutton', { name: 'Durée' })).toHaveAttribute('aria-valuenow', '7');
-    await expect.poll(() => api.callsTo('GET', '/users/me/agenda').length).toBeGreaterThanOrEqual(2);
+    // Période : la roulette se règle au clavier et relance l'appel avec la nouvelle borne.
+    const wheel = page.getByRole('spinbutton', { name: 'Durée' });
+    if (!(await wheel.isVisible())) await page.getByText('Période et type').click();
+    await expect(wheel).toHaveAttribute('aria-valuenow', '7');
+    await wheel.press('Home');
+    await expect(wheel).toHaveAttribute('aria-valuenow', '1');
+    await wheel.press('ArrowUp');
+    await expect(wheel).toHaveAttribute('aria-valuenow', '2');
+    await expect.poll(() => api.callsTo('GET', '/users/me/agenda').at(-1)?.query.get('to')).toBe(mockDay(1));
 
     // Abonnement calendrier : aucun lien tant qu'il n'est pas créé.
     const subscription = page.getByRole('region', { name: 'Dans votre calendrier' });
     await expect(subscription.getByText('Aucun lien')).toBeVisible();
     await expect(subscription.getByRole('button', { name: 'Créer mon lien et le copier' })).toBeVisible();
-  });
-
-  test('agenda : animaux enregistrés sélectionnables même sans aucun soin prévu', async ({ page, api }) => {
-    api.animals = [
-      { id: 'animal-e2e-1', name: 'Kaa', speciesId: 2448340 },
-      { id: 'animal-e2e-2', name: 'Pogo', speciesId: 2448407 },
-    ];
-    api.agenda = [];
-    await page.goto('/agenda');
-
-    const filter = page.getByLabel('Animal', { exact: true });
-    await expect(filter.getByRole('option')).toHaveText(['Tous les animaux', 'Kaa', 'Pogo']);
-    await filter.selectOption('animal-e2e-2');
-    await expect(filter).toHaveValue('animal-e2e-2');
-    await page.getByRole('spinbutton', { name: 'Durée' }).press('Home');
-    await page.getByRole('spinbutton', { name: 'Durée' }).press('PageUp');
-    await page.getByRole('spinbutton', { name: 'Durée' }).press('ArrowUp');
-    await expect.poll(() => api.callsTo('GET', '/users/me/agenda').length).toBeGreaterThanOrEqual(2);
-    await expect(filter).toHaveValue('animal-e2e-2');
-    await expect(filter.getByRole('option')).toHaveText(['Tous les animaux', 'Kaa', 'Pogo']);
-  });
-
-  test('agenda : roulette heures, jours et mois, défilement et clavier', async ({ page, api }) => {
-    await page.clock.setFixedTime(new Date('2026-10-03T10:30:00Z'));
-    const timed = (id: string, date: string): MockAgendaItem => ({
-      id, date, day: '2026-10-03', allDay: false, type: 'routine',
-      animalId: 'animal-e2e-1', animalName: 'Kaa', title: id, detail: null, status: 'pending', sourceId: id,
-    });
-    api.agenda = [timed('Passé', '2026-10-03T10:00:00Z'), timed('Dans trente minutes', '2026-10-03T11:00:00Z'), timed('Trop tard', '2026-10-03T11:30:00Z')];
-    await page.goto('/agenda');
-    const wheel = page.getByRole('spinbutton', { name: 'Durée' });
-    await expect(wheel).toHaveAttribute('aria-valuenow', '30');
-    await expect(wheel).toHaveAttribute('aria-valuemax', '30');
-    await page.getByRole('button', { name: 'Heures', exact: true }).click();
-    await expect(wheel).toHaveAttribute('aria-valuemax', '24');
-    await wheel.press('Home');
-    await expect(wheel).toHaveAttribute('aria-valuenow', '1');
-    const timeline = page.getByRole('list', { name: 'Soins à venir par jour' });
-    await expect(timeline.getByRole('listitem')).toHaveCount(1);
-    await expect(timeline).toContainText('Dans trente minutes');
-    await expect(page.getByRole('heading', { name: 'La prochaine heure', exact: true })).toBeVisible();
-    await wheel.press('ArrowDown');
-    await expect(wheel).toHaveAttribute('aria-valuenow', '1');
-    await wheel.press('End');
-    await wheel.press('ArrowUp');
-    await expect(wheel).toHaveAttribute('aria-valuenow', '24');
-    await page.getByRole('button', { name: 'Mois', exact: true }).click();
-    await expect(wheel).toHaveAttribute('aria-valuemax', '12');
-    await wheel.press('End');
-    await expect(page.getByRole('heading', { name: 'Les 12 prochains mois', exact: true })).toBeVisible();
-    await expect.poll(() => api.callsTo('GET', '/users/me/agenda').at(-1)?.query.get('to')).toBe('2027-10-02');
-    await page.getByRole('button', { name: 'Jours', exact: true }).click();
-    await expect(wheel).toHaveAttribute('aria-valuenow', '30');
-    await wheel.evaluate((element) => { element.scrollTop = 4 * 44; });
-    await expect(wheel).toHaveAttribute('aria-valuenow', '5');
-    await expect(page.getByRole('heading', { name: 'Les 5 prochains jours', exact: true })).toBeVisible();
-    await wheel.press('Home');
-    await expect(page.getByRole('heading', { name: 'Aujourd’hui', exact: true })).toBeVisible();
-    await wheel.press('End');
-    await expect(wheel).toHaveAttribute('aria-valuenow', '30');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test('agenda au mois : vue dans l’adresse, clavier, jour choisi et ancienne adresse', async ({ page, api }) => {
+    api.animals = twoAnimals;
+    api.agenda = cares();
+    await page.goto('/agenda/calendrier');
+    await expect(page).toHaveURL(/\/agenda\?vue=mois/);
+    const view = page.getByRole('group', { name: 'Affichage' });
+    await expect(view.getByRole('button', { name: 'Mois' })).toHaveAttribute('aria-pressed', 'true');
+
+    // Une seule case dans l'ordre de tabulation ; les flèches changent de jour, d'un mois à l'autre au besoin.
+    const grid = page.getByRole('grid');
+    const current = grid.locator('button[tabindex="0"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAccessibleName(/aujourd’hui/);
+    await current.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(grid.locator('button[tabindex="0"]')).toBeFocused();
+    await expect(page).toHaveURL(new RegExp(`jour=${mockDay(1)}`));
+    await expect(page.getByRole('main')).toContainText('Nourrissage');
     expect((await runAxe(page)).filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    await view.getByRole('button', { name: 'Liste' }).click();
+    await expect(page).not.toHaveURL(/vue=mois/);
+  });
+
+  test('rappels : une seule page, l’ancienne adresse y mène, un essai se lance', async ({ page, api }) => {
+    await page.goto('/parametres/notifications/avance');
+    await expect(page).toHaveURL(/\/parametres\/notifications$/);
+    const delivery = page.getByRole('region', { name: 'Où arrivent vos rappels' });
+    await expect(delivery).toBeVisible();
+    await expect(delivery.getByRole('button', { name: 'Envoyer un essai' })).toBeEnabled();
+
+    await page.getByRole('region', { name: 'Comment vous prévenir' }).getByRole('radio', { name: 'Par e-mail', exact: true }).check();
+    await expect.poll(() => api.callsTo('PATCH', '/users/me/notification-preferences').at(-1)?.body).toEqual({ deliveryChannel: 'email' });
+  });
+
+  test('hors du français : aucune page des soins ne redemande sans fin', async ({ page, api }) => {
+    api.animals = twoAnimals;
+    api.agenda = cares();
+    let requests = 0;
+    page.on('request', () => (requests += 1));
+    for (const path of ['/en/mes-animaux', '/en/agenda', '/de/agenda/calendrier', '/en/parametres/notifications/avance', '/en/parametres/grade/rapports']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      requests = 0;
+      await page.waitForTimeout(1000);
+      expect(requests, path).toBeLessThan(5);
+    }
+  });
+
+  test('grade : les rapports ont rejoint la page', async ({ page }) => {
+    await page.goto('/parametres/grade/rapports');
+    await expect(page).toHaveURL(/\/parametres\/grade$/);
+    await expect(page.getByRole('progressbar', { name: 'Progression vers le prochain grade' })).toBeVisible();
   });
 
   test('abonnement : deux formules honnêtes, aucun prix ni bouton d’achat sur le web', async ({ page, api }) => {

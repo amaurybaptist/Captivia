@@ -4,7 +4,10 @@ import { renderHook, act, waitFor } from '@testing-library/react';
  * W6-07 (revue de sécurité, constat 3) : une déconnexion FORCÉE dans l'app (401 → `auth:logout`)
  * invalide aussi le jeton de push natif de l'appareil, sans appel serveur (session perdue).
  */
-jest.mock('@/lib/web-push', () => ({ unsubscribeFromPush: jest.fn(() => Promise.resolve(true)) }));
+jest.mock('@/lib/web-push', () => ({
+  unsubscribeFromPush: jest.fn(() => Promise.resolve(true)),
+  releaseForeignSubscription: jest.fn(() => Promise.resolve()),
+}));
 jest.mock('@/lib/platform', () => ({
   ...jest.requireActual('@/lib/platform'),
   isNative: () => true,
@@ -16,7 +19,7 @@ jest.mock('@/lib/platform', () => ({
     settled: async () => undefined,
   },
 }));
-const mockUnregister = jest.fn(async (_authToken: string | null) => {
+const mockUnregister = jest.fn<Promise<void>, [string | null]>(async () => {
   localStorage.removeItem('captivia.push.token');
 });
 jest.mock('@/lib/native-push', () => ({

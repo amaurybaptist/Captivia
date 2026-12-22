@@ -1,4 +1,7 @@
 import { agendaLabels, type AgendaLocale } from '../agenda/agenda.labels';
+import type { CareReminder } from '../common/care-engine';
+import { translateRoutineName } from '../common/routine-names';
+import { dayNumber, localDay, resolveTimeZone } from '../common/timezone';
 
 /**
  * Libellés des rappels générés côté serveur (`NotificationEvent.label`), dans la langue du compte
@@ -141,67 +144,102 @@ export function reminderTypeLabel(
   return id ? TYPE_LABELS[id][localeOf(locale)] : type;
 }
 
-/** Jour du rendez-vous vétérinaire (rappel de 08:00). */
+/** Heure locale lisible (« 14:30 », « 2:30 PM »). */
+export function localTimeLabel(
+  at: Date,
+  timeZone: string,
+  locale: string | null | undefined,
+): string {
+  return new Intl.DateTimeFormat(localeOf(locale), {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: resolveTimeZone(timeZone),
+  }).format(at);
+}
+
+const AT_TIME: Record<AgendaLocale, (time: string) => string> = {
+  fr: (t) => `à ${t}`,
+  en: (t) => `at ${t}`,
+  de: (t) => `um ${t} Uhr`,
+  es: (t) => `a las ${t}`,
+  it: (t) => `alle ${t}`,
+  pt: (t) => `às ${t}`,
+};
+
+const TODAY: Record<AgendaLocale, string> = {
+  fr: "aujourd'hui",
+  en: 'today',
+  de: 'heute',
+  es: 'hoy',
+  it: 'oggi',
+  pt: 'hoje',
+};
+
+const TOMORROW: Record<AgendaLocale, string> = {
+  fr: 'demain',
+  en: 'tomorrow',
+  de: 'morgen',
+  es: 'mañana',
+  it: 'domani',
+  pt: 'amanhã',
+};
+
+const IN_DAYS: Record<AgendaLocale, (days: number) => string> = {
+  fr: (n) => `dans ${n} jours`,
+  en: (n) => `in ${n} days`,
+  de: (n) => `in ${n} Tagen`,
+  es: (n) => `dentro de ${n} días`,
+  it: (n) => `tra ${n} giorni`,
+  pt: (n) => `daqui a ${n} dias`,
+};
+
+/** « aujourd'hui », « demain », « dans 7 jours ». */
+function inDaysLabel(days: number, l: AgendaLocale): string {
+  return days <= 0 ? TODAY[l] : days === 1 ? TOMORROW[l] : IN_DAYS[l](days);
+}
+
+/** Jour du rendez-vous vétérinaire, avec son heure si elle est connue. */
 export function vetAppointmentLabel(
   vetName: string,
   locale: string | null | undefined,
+  time?: string,
 ): string {
-  const l = localeOf(locale);
-  const today = {
-    fr: "aujourd'hui",
-    en: 'today',
-    de: 'heute',
-    es: 'hoy',
-    it: 'oggi',
-    pt: 'hoje',
-  }[l];
-  return withDetail(
-    l,
-    `${agendaLabels(l).itemTypes.vet_appointment} ${today}`,
-    vetName,
-  );
+  return vetReminderLabel(vetName, 0, locale, time);
 }
 
-/** Rappel J-N d'un rendez-vous vétérinaire (« demain », « dans 7 jours »). */
+/**
+ * Rappel d'un rendez-vous vétérinaire (« aujourd'hui à 14:30 », « demain à 14:30 », « dans
+ * 7 jours »).
+ */
 export function vetReminderLabel(
   vetName: string,
   daysBefore: number,
   locale: string | null | undefined,
+  time?: string,
 ): string {
   const l = localeOf(locale);
-  if (daysBefore <= 0) return vetAppointmentLabel(vetName, l);
-  const when =
-    daysBefore === 1
-      ? {
-          fr: 'demain',
-          en: 'tomorrow',
-          de: 'morgen',
-          es: 'mañana',
-          it: 'domani',
-          pt: 'amanhã',
-        }[l]
-      : {
-          fr: `dans ${daysBefore} jours`,
-          en: `in ${daysBefore} days`,
-          de: `in ${daysBefore} Tagen`,
-          es: `dentro de ${daysBefore} días`,
-          it: `tra ${daysBefore} giorni`,
-          pt: `daqui a ${daysBefore} dias`,
-        }[l];
+  const when = inDaysLabel(daysBefore, l);
+  const at = time && daysBefore <= 1 ? ` ${AT_TIME[l](time)}` : '';
   return withDetail(
     l,
-    `${agendaLabels(l).itemTypes.vet_appointment} ${when}`,
+    `${agendaLabels(l).itemTypes.vet_appointment} ${when}${at}`,
     vetName,
   );
 }
 
-/** Rappel de vaccin à faire ce jour. */
+/** Rappel de vaccin à faire ce jour, ou dans `daysBefore` jours. */
 export function vaccineDueLabel(
   vaccineName: string,
   locale: string | null | undefined,
+  daysBefore = 0,
 ): string {
   const l = localeOf(locale);
-  return withDetail(l, agendaLabels(l).itemTypes.vaccination, vaccineName);
+  const type = agendaLabels(l).itemTypes.vaccination;
+  return withDetail(
+    l,
+    daysBefore > 0 ? `${type} ${inDaysLabel(daysBefore, l)}` : type,
+    vaccineName,
+  );
 }
 
 /** Prise de médicament : nom, dose ET unité (« Métacam (0,5 ml) »), comme l'Agenda. */
@@ -213,14 +251,180 @@ export function medicationLabel(med: {
   return `${med.name} (${med.dose}${med.unit ? ` ${med.unit}` : ''})`;
 }
 
-/** Routine sans nom : type traduit (« Nourrissage », « Feeding »…). */
+/** Nom de la routine (traduit s'il est recommandé par l'app), sinon son type. */
 export function routineLabel(
   routine: { name?: string | null; type: string },
   locale: string | null | undefined,
 ): string {
   return (
-    routine.name ||
+    translateRoutineName(routine.name, locale) ||
     agendaLabels(localeOf(locale)).routineTypes[routine.type] ||
     routine.type
   );
+}
+
+/**
+ * Libellé d'un rappel dans la langue du compte. `now` : instant de l'envoi ; un rappel « demain »
+ * parti en retard le lendemain doit dire « aujourd'hui ».
+ */
+export function careReminderLabel(
+  r: CareReminder,
+  ctx: { locale: string | null | undefined; timeZone: string; now?: Date },
+): string {
+  const { locale, timeZone } = ctx;
+  const from = ctx.now && ctx.now.getTime() > r.at.getTime() ? ctx.now : r.at;
+  const daysBefore = Math.max(
+    0,
+    dayNumber(localDay(r.occurrenceAt, timeZone)) -
+      dayNumber(localDay(from, timeZone)),
+  );
+  switch (r.type) {
+    case 'vet_appointment':
+      return vetReminderLabel(
+        r.source.vetName,
+        daysBefore,
+        locale,
+        localTimeLabel(r.source.date, timeZone, locale),
+      );
+    case 'vaccination':
+      return vaccineDueLabel(r.source.name, locale, daysBefore);
+    case 'medication':
+      return medicationLabel(r.source);
+    case 'routine':
+      return routineLabel(r.source, locale);
+    case 'reminder':
+      return reminderTypeLabel(r.source.id, locale);
+  }
+}
+
+const SCHEDULED_FOR: Record<AgendaLocale, string> = {
+  fr: 'prévu',
+  en: 'due',
+  de: 'geplant',
+  es: 'previsto',
+  it: 'previsto',
+  pt: 'previsto',
+};
+
+const YESTERDAY: Record<AgendaLocale, string> = {
+  fr: 'hier',
+  en: 'yesterday',
+  de: 'gestern',
+  es: 'ayer',
+  it: 'ieri',
+  pt: 'ontem',
+};
+
+/** « prévu à 08:00 », « prévu hier à 23:00 » : heure d'origine d'un rappel donné en retard. */
+export function scheduledForLabel(
+  at: Date,
+  now: Date,
+  timeZone: string,
+  locale: string | null | undefined,
+): string {
+  const l = localeOf(locale);
+  const time = AT_TIME[l](localTimeLabel(at, timeZone, l));
+  const sameDay = localDay(at, timeZone) === localDay(now, timeZone);
+  return [SCHEDULED_FOR[l], sameDay ? null : YESTERDAY[l], time]
+    .filter(Boolean)
+    .join(' ');
+}
+
+const REMINDER_COUNT: Record<AgendaLocale, (n: number) => string> = {
+  fr: (n) => `${n} rappels de soins`,
+  en: (n) => `${n} care reminders`,
+  de: (n) => `${n} Pflegeerinnerungen`,
+  es: (n) => `${n} recordatorios de cuidados`,
+  it: (n) => `${n} promemoria di cura`,
+  pt: (n) => `${n} lembretes de cuidados`,
+};
+
+const AND_MORE: Record<AgendaLocale, (n: number) => string> = {
+  fr: (n) => `et ${n} de plus`,
+  en: (n) => `and ${n} more`,
+  de: (n) => `und ${n} weitere`,
+  es: (n) => `y ${n} más`,
+  it: (n) => `e altri ${n}`,
+  pt: (n) => `e mais ${n}`,
+};
+
+/** Titre d'un message qui regroupe plusieurs rappels. */
+export function groupedRemindersTitle(
+  count: number,
+  locale: string | null | undefined,
+): string {
+  return REMINDER_COUNT[localeOf(locale)](count);
+}
+
+/**
+ * Liste courte des rappels regroupés (« Nourrissage (Moka) ; Pesée (Kiwi) ; et 3 de plus »). Tient
+ * dans l'objet d'un e-mail (120 caractères) sans couper un intitulé en deux.
+ */
+export function groupedRemindersList(
+  labels: string[],
+  locale: string | null | undefined,
+  maxLength = 120,
+): string {
+  const andMore = AND_MORE[localeOf(locale)];
+  for (let shown = Math.min(4, labels.length); shown > 1; shown--) {
+    const rest = labels.length - shown;
+    const text = [
+      ...labels.slice(0, shown),
+      ...(rest > 0 ? [andMore(rest)] : []),
+    ].join(' ; ');
+    if (text.length <= maxLength) return text;
+  }
+  return labels.length > 1
+    ? `${labels[0]} ; ${andMore(labels.length - 1)}`
+    : (labels[0] ?? '');
+}
+
+/**
+ * Texte libre rendu inoffensif dans un e-mail : ni adresse ni nom de domaine cliquable. L'intitulé
+ * d'un soin est saisi librement ; envoyé au nom de Captivia, il ne doit pas pouvoir porter un lien.
+ */
+export function withoutLinks(text: string): string {
+  return text
+    .replace(/\b(?:[a-z][a-z0-9+.-]*:\/\/|www\.)\S*/gi, '')
+    .replace(/[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu, (host) =>
+      host.replace(/\./g, ' '),
+    )
+    .replace(/@/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const TEST_TEXT: Record<AgendaLocale, { title: string; body: string }> = {
+  fr: {
+    title: 'Rappel de test',
+    body: 'Vos rappels de soins arrivent bien ici.',
+  },
+  en: {
+    title: 'Test reminder',
+    body: 'Your care reminders will reach you here.',
+  },
+  de: {
+    title: 'Testerinnerung',
+    body: 'Ihre Pflegeerinnerungen kommen hier an.',
+  },
+  es: {
+    title: 'Recordatorio de prueba',
+    body: 'Tus recordatorios de cuidados llegan aquí.',
+  },
+  it: {
+    title: 'Promemoria di prova',
+    body: 'I tuoi promemoria di cura arrivano qui.',
+  },
+  pt: {
+    title: 'Lembrete de teste',
+    body: 'Os seus lembretes de cuidados chegam aqui.',
+  },
+};
+
+/** Notification de test demandée depuis les réglages. */
+export function testReminderText(locale: string | null | undefined): {
+  title: string;
+  body: string;
+} {
+  return TEST_TEXT[localeOf(locale)];
 }

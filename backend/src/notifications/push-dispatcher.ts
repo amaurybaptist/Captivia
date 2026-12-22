@@ -26,12 +26,14 @@ export class PushDispatcher implements PushSender {
     private readonly native: NativePushSender,
   ) {}
 
-  async sendToUser(
-    userId: string,
-    payload: PushReminderPayload,
-  ): Promise<boolean> {
-    const res = await this.deliver(userId, payload);
-    return res.sent + (res.covered ?? 0) > 0;
+  /** Clé publique VAPID, ou `null` si le Web Push n'est pas configuré. */
+  get webPublicKey(): string | null {
+    return this.web.publicKey;
+  }
+
+  /** Push natif (FCM / APNs) configuré. */
+  get nativeEnabled(): boolean {
+    return this.native.enabled;
   }
 
   async deliver(
@@ -43,7 +45,7 @@ export class PushDispatcher implements PushSender {
         this.logger.warn(
           `Canal ${channel} en échec : ${error instanceof Error ? error.message : 'erreur inconnue'}`,
         );
-        return emptyDelivery();
+        return { ...emptyDelivery(), failed: 1 };
       });
     const results = await Promise.all([
       safe('Web Push', this.web.deliver(userId, payload)),

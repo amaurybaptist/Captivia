@@ -14,6 +14,8 @@ import {
   ApiResponse,
   ApiBearerAuth,
 } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
+import { TEST_REMINDER_THROTTLE } from '../config/throttle.config';
 import { NotificationsService } from './notifications.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import {
@@ -30,8 +32,12 @@ export class NotificationsController {
   constructor(private readonly notificationsService: NotificationsService) {}
 
   @Get('notification-capabilities')
-  getCapabilities() {
-    return this.notificationsService.getCapabilities();
+  @ApiOperation({
+    summary:
+      'Configured channels and whether a reminder can reach this account',
+  })
+  getCapabilities(@Request() req: { user: { id: string } }) {
+    return this.notificationsService.getCapabilities(req.user.id);
   }
 
   @Post('push-subscriptions')
@@ -105,17 +111,18 @@ export class NotificationsController {
   }
 
   @Post('test-notification')
+  @Throttle(TEST_REMINDER_THROTTLE)
   @ApiOperation({
-    summary: 'Send test notification',
+    summary: 'Send a test reminder',
     description:
-      'Send a test push notification to current user. Returns only { sent: boolean } (true if at least one device was reached).',
+      'Sends a test reminder through the channels actually used by this account (never to an unverified address). Booleans only.',
   })
-  @ApiResponse({ status: 201, description: '{ sent: boolean }' })
+  @ApiResponse({
+    status: 201,
+    description: '{ sent: boolean, push: boolean, email: boolean }',
+  })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
-  async sendTestNotification(@Request() req: { user: { id: string } }) {
-    const result = await this.notificationsService.sendTestNotification(
-      req.user.id,
-    );
-    return { sent: result.sent > 0 };
+  sendTestNotification(@Request() req: { user: { id: string } }) {
+    return this.notificationsService.sendTestNotification(req.user.id);
   }
 }

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key, useLocale: () => 'fr' }));
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
   return { ...actual, api: { ...actual.api, searchSpecies: jest.fn(), getMedia: jest.fn(), createAnimal: jest.fn(), getRoutineTemplates: jest.fn(), createRoutine: jest.fn() } };

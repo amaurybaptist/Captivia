@@ -51,6 +51,8 @@ const STATIC_ROUTES = new Set([
 
 /** Paramètres de query conservés, par page (les autres sont ignorés). */
 const KEPT_QUERY: Record<string, readonly string[]> = {
+  // Sans `action` : un lien ouvert depuis l'extérieur montre un soin, il ne le coche pas.
+  '/agenda': ['vue', 'jour', 'animal', 'type', 'periode', 'soin', 'soinType', 'source', 'heure'],
   '/especes': ['q', 'groupe'],
   '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
   '/depenses': ['animal'],
@@ -59,6 +61,13 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/guides': ['category', 'species', 'animal'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
+};
+
+/** Anciennes adresses → page qui les remplace. */
+const MOVED: Record<string, string> = {
+  '/agenda/calendrier': '/agenda?vue=mois',
+  '/parametres/notifications/avance': '/parametres/notifications',
+  '/parametres/grade/rapports': '/parametres/grade',
 };
 
 /** Identifiant d'animal, d'espèce ou slug public : caractères d'URL sûrs uniquement. */
@@ -173,6 +182,7 @@ function routeForSegments(segments: string[], params: URLSearchParams): string |
   }
 
   if (page === '/reset-password' || page === '/verifier-email') return `${page}${keptQuery(page, params)}`;
+  if (Object.prototype.hasOwnProperty.call(MOVED, page)) return MOVED[page];
   if (STATIC_ROUTES.has(page)) return `${page}${keptQuery(page, params)}`;
   return null;
 }

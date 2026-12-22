@@ -61,9 +61,16 @@ it('la liste des pages laissées au navigateur ne contient que des pages existan
   expect(appPages.length).toBeGreaterThan(25);
 });
 
+/** Anciennes adresses : la page ne fait que renvoyer, l'app ouvre directement la nouvelle. */
+const REPLACED: Record<string, string> = {
+  '/agenda/calendrier': '/fr/agenda/?vue=mois',
+  '/parametres/notifications/avance': '/fr/parametres/notifications/',
+  '/parametres/grade/rapports': '/fr/parametres/grade/',
+};
+
 it.each(appPages.filter((page) => !page.includes('[')))('%s s’ouvre telle quelle dans l’app', (page) => {
   const query = ['/reset-password', '/verifier-email'].includes(page) ? '?token=t0k' : '';
-  expect(mapWebUrlToAppRoute(`https://captivia.net${page}${query}`)).toBe(`/fr${page}/${query}`);
+  expect(mapWebUrlToAppRoute(`https://captivia.net${page}${query}`)).toBe(REPLACED[page] ?? `/fr${page}/${query}`);
   expect(boot(`/de${page}${query}`)).toBe(`/de${page}/index.html${query}`);
 });
 

@@ -17,11 +17,24 @@ interface NumberWheelProps {
 export default function NumberWheel({ id, label, hint, max, value, valueText, onChange }: NumberWheelProps) {
   const wheel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const visible = useRef(true);
 
   useEffect(() => {
+    const element = wheel.current;
+    if (!element) return;
+    const settle = () => element.scrollTo({ top: (value - 1) * 44, behavior: 'instant' });
     if (timer.current) clearTimeout(timer.current);
-    wheel.current?.scrollTo({ top: (value - 1) * 44, behavior: 'instant' });
-    return () => { if (timer.current) clearTimeout(timer.current); };
+    settle();
+    // Repliée ou pas encore mise en page, la roulette ne défile pas : elle se recale à son apparition.
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(([entry]) => {
+      visible.current = entry.contentRect.height > 0;
+      if (visible.current) settle();
+    });
+    observer?.observe(element);
+    return () => {
+      observer?.disconnect();
+      if (timer.current) clearTimeout(timer.current);
+    };
   }, [value, max]);
 
   function select(next: number) {
@@ -60,7 +73,8 @@ export default function NumberWheel({ id, label, hint, max, value, valueText, on
           onScroll={() => {
             if (timer.current) clearTimeout(timer.current);
             timer.current = setTimeout(() => {
-              const next = Math.max(1, Math.min(max, Math.round((wheel.current?.scrollTop ?? 0) / 44) + 1));
+              if (!wheel.current || !visible.current) return;
+              const next = Math.max(1, Math.min(max, Math.round(wheel.current.scrollTop / 44) + 1));
               if (next !== value) onChange(next);
             }, 150);
           }}

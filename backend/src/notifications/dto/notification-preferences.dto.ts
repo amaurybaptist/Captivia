@@ -1,5 +1,6 @@
 import { Transform, plainToInstance } from 'class-transformer';
 import {
+  IsBoolean,
   IsIn,
   IsString,
   IsInt,
@@ -42,6 +43,8 @@ function isSafeTypeKey(key: string): boolean {
   return (
     key.length >= 1 &&
     key.length <= MAX_TYPE_KEY_LENGTH &&
+    // PostgreSQL refuse l'octet nul dans du JSON : 400 plutôt que 500.
+    !key.includes('\u0000') &&
     !FORBIDDEN_KEYS.has(key)
   );
 }
@@ -87,7 +90,7 @@ export class TypeScheduleDto {
   intervalHours?: number;
 }
 
-/** Fenêtre globale de notification : { start: "08:00", end: "22:00" }. */
+/** Ancien format des heures calmes : plage où les rappels sont acceptés. */
 export class ScheduleWindowDto {
   @IsOptional()
   @Matches(TIME_REGEX, { message: 'start must be a valid HH:mm (00:00-23:59)' })
@@ -96,6 +99,19 @@ export class ScheduleWindowDto {
   @IsOptional()
   @Matches(TIME_REGEX, { message: 'end must be a valid HH:mm (00:00-23:59)' })
   end?: string;
+}
+
+/** Heures calmes : aucun rappel de `start` (incluse) à `end` (exclue), « 22:00 » → « 08:00 ». */
+export class QuietHoursDto {
+  @Matches(TIME_REGEX, {
+    message: 'quietHours.start must be a valid HH:mm (00:00-23:59)',
+  })
+  start: string;
+
+  @Matches(TIME_REGEX, {
+    message: 'quietHours.end must be a valid HH:mm (00:00-23:59)',
+  })
+  end: string;
 }
 
 const TYPE_SCHEDULE_KEYS = [
@@ -163,6 +179,7 @@ function IsTypeSchedules(options?: ValidationOptions) {
           if (entries.length > MAX_NOTIFICATION_TYPES) return false;
           return entries.every(([k, v]) => {
             if (!isSafeTypeKey(k) || !isPlainObject(v)) return false;
+            if (v.recurrence === 'once' && !v.date) return false;
             const dto = plainToInstance(TypeScheduleDto, v);
             return (
               validateSync(dto, { whitelist: true, forbidNonWhitelisted: true })
@@ -171,7 +188,7 @@ function IsTypeSchedules(options?: ValidationOptions) {
           });
         },
         defaultMessage(args?: ValidationArguments) {
-          return `${args?.property ?? 'typeSchedules'} must map each type (max ${MAX_NOTIFICATION_TYPES}, keys 1-${MAX_TYPE_KEY_LENGTH} chars) to { time: HH:mm, recurrence: ${RECURRENCES.join('|')}, date?: YYYY-MM-DD, weekDay?: 0-6, dayOfMonth?: 1-31, intervalHours?: 1-24 }`;
+          return `${args?.property ?? 'typeSchedules'} must map each type (max ${MAX_NOTIFICATION_TYPES}, keys 1-${MAX_TYPE_KEY_LENGTH} chars) to { time: HH:mm, recurrence: ${RECURRENCES.join('|')}, date?: YYYY-MM-DD (required when recurrence is once), weekDay?: 0-6, dayOfMonth?: 1-31, intervalHours?: 1-24 }`;
         },
       },
     });
@@ -221,4 +238,25 @@ export class UpdateNotificationPreferencesDto {
   )
   @ValidateNested()
   schedule?: ScheduleWindowDto;
+
+  /** `null` : aucune heure calme. */
+  @IsOptional()
+  @IsObject()
+  @Transform(({ value }: { value: unknown }) =>
+    isPlainObject(value)
+      ? plainToInstance(QuietHoursDto, pick(value, ['start', 'end']))
+      : value,
+  )
+  @ValidateNested()
+  quietHours?: QuietHoursDto | null;
+
+  /** Les traitements sonnent aussi pendant les heures calmes. */
+  @ValidateIf((_, value) => value !== undefined)
+  @IsBoolean()
+  medicationsAnytime?: boolean;
+
+  /** E-mail de repli quand aucun appareil ne reçoit le push. */
+  @ValidateIf((_, value) => value !== undefined)
+  @IsBoolean()
+  emailFallback?: boolean;
 }

@@ -122,9 +122,11 @@ export default function ParametresPage() {
             </span>
             <div className="grid min-w-0 gap-0.5">
               <p className="m-0 truncate font-medium text-ink">{user.email ?? t('nav.guest')}</p>
-              <p className="m-0 text-ui text-ink-2">
-                {guest ? t('settings.guestProfile') : memberSince ? t('settings.memberSince', { date: memberSince }) : t('settings.planFree')}
-              </p>
+              {guest || memberSince ? (
+                <p className="m-0 text-ui text-ink-2">
+                  {guest ? t('settings.guestProfile') : t('settings.memberSince', { date: memberSince as string })}
+                </p>
+              ) : null}
             </div>
           </div>
           <dl className="m-0 grid gap-0 border-t border-line text-ui">

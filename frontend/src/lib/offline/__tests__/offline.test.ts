@@ -248,13 +248,31 @@ describe('agenda du lendemain', () => {
     owner: 'anna',
     pathname: '/users/me/agenda',
     search: `from=${from}&to=${to}`,
-    body: JSON.stringify({ from, to, items: days.map((day) => ({ day })) }),
+    body: JSON.stringify({ from, to, today: from, timeZone: 'Europe/Paris', items: days.map((day) => ({ day, status: 'pending' })), missed: [] }),
     savedAt,
   });
+  beforeEach(() => jest.useFakeTimers({ now: new Date('2026-12-22T10:00:00Z'), doNotFake: ['setTimeout', 'clearTimeout', 'setImmediate', 'queueMicrotask', 'nextTick'] }));
+  afterEach(() => jest.useRealTimers());
 
   it('la période de la veille sert, réduite aux jours demandés', () => {
     const entry = closestAgenda([held('2026-12-21', '2026-12-27', ['2026-12-21', '2026-12-22', '2026-12-27'])], 'from=2026-12-22&to=2026-12-28');
-    expect(JSON.parse(entry!.body)).toEqual({ from: '2026-12-22', to: '2026-12-28', items: [{ day: '2026-12-22' }, { day: '2026-12-27' }] });
+    expect(JSON.parse(entry!.body)).toMatchObject({ from: '2026-12-22', to: '2026-12-28', items: [{ day: '2026-12-22' }, { day: '2026-12-27' }] });
+    expect(entry!.until).toBe('2026-12-27');
+  });
+  it('sans premier jour demandé : aujourd’hui dans le fuseau du compte, et la veille passe dans les oubliés', () => {
+    const copy = { ...held('2026-12-21', '2026-12-29', ['2026-12-21', '2026-12-23']), search: 'to=2026-12-29&view=full&locale=fr' };
+    const entry = closestAgenda([copy], 'locale=de&to=2026-12-30&view=full');
+    expect(JSON.parse(entry!.body)).toMatchObject({
+      from: '2026-12-22',
+      today: '2026-12-22',
+      items: [{ day: '2026-12-23' }],
+      missed: [{ day: '2026-12-21' }],
+    });
+  });
+  it('un agenda sans rappels ne répond pas à une demande de rappels, ni un animal pour un autre', () => {
+    const copy = held('2026-12-22', '2026-12-28', ['2026-12-22']);
+    expect(closestAgenda([copy], 'from=2026-12-22&to=2026-12-28&reminders=1')).toBeNull();
+    expect(closestAgenda([copy], 'from=2026-12-22&to=2026-12-28&animalId=a1')).toBeNull();
   });
   it('une période qui recouvre moins de la moitié ne sert pas', () => {
     expect(closestAgenda([held('2026-12-01', '2026-12-07', ['2026-12-07'])], 'from=2026-12-06&to=2026-12-12')).toBeNull();
@@ -313,10 +331,10 @@ describe('réponse incomplète et écritures', () => {
 
   it('agenda conservé plus court que la période demandée : son dernier jour est connu', async () => {
     fetchMock.mockResolvedValueOnce(new FakeResponse('{"items":[]}'));
-    await fetchAgenda(ANNA, '2026-12-01', '2026-12-30');
+    await fetchAgenda(ANNA, { from: '2026-12-01', to: '2026-12-30' });
     await settle();
     fetchMock.mockResolvedValue(new FakeResponse('{}', { status: 503 }));
-    expect(await fetchAgenda(ANNA, '2026-12-08', '2027-01-06')).toMatchObject({ savedCopy: true });
+    expect(await fetchAgenda(ANNA, { from: '2026-12-08', to: '2027-01-06' })).toMatchObject({ savedCopy: true });
     expect(getOfflineStatus().heldUntil).toBe('2026-12-30');
   });
 

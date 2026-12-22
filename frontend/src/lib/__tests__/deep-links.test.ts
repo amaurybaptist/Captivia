@@ -157,6 +157,17 @@ describe('mapWebUrlToAppRoute — pages statiques', () => {
     expect(map('/agenda?utm_source=mail')).toBe('/fr/agenda/');
   });
 
+  it('un soin ou une vue de l’agenda s’ouvre au même endroit, sans rien cocher', () => {
+    expect(map('/agenda?vue=mois&jour=2026-07-03&animal=a1')).toBe('/fr/agenda/?vue=mois&jour=2026-07-03&animal=a1');
+    expect(map('/de/agenda?soin=ev1&action=done')).toBe('/de/agenda/?soin=ev1');
+  });
+
+  it('les anciennes adresses mènent à la page qui les remplace', () => {
+    expect(map('/agenda/calendrier')).toBe('/fr/agenda/?vue=mois');
+    expect(map('/en/parametres/notifications/avance')).toBe('/en/parametres/notifications/');
+    expect(map('/parametres/grade/rapports')).toBe('/fr/parametres/grade/');
+  });
+
   it('accepte index.html et les barres finales', () => {
     expect(map('/en/agenda/index.html')).toBe('/en/agenda/');
     expect(map('/agenda/')).toBe('/fr/agenda/');

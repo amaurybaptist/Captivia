@@ -236,7 +236,7 @@ export async function faqContent(locale: string) {
     free: t(appIsOut() ? 'faq.free.premium' : 'faq.free.premiumLater'),
     devices: [
       stores.length > 0 && t('faq.devices.apps', { platforms }),
-      // Dans Safari, les notifications demandent d'installer le site (docs/NOTIFICATIONS.md).
+      // Dans Safari, les notifications demandent d'installer le site (docs/AGENDA-ET-RAPPELS.md).
       !inApp() && !stores.some((store) => store.platform === 'iOS') && t('faq.devices.iphone'),
     ]
       .filter(Boolean)

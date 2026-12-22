@@ -174,12 +174,13 @@ describe('routineOccurrencesOn — inactive / avant la création', () => {
     createdAt: new Date('2026-10-21T10:00:00Z'),
   };
 
-  it('aucune occurrence avant le jour local de création, puis à l’heure murale', () => {
+  it('créée à midi pour 07:30 : commence le lendemain, jamais « en retard » le jour même', () => {
     const plan = routinePlan(r, 'Europe/Paris');
     expect(plan).not.toBeNull();
     expect(routineOccurrencesOn(plan!, '2026-10-20', paris)).toEqual([]);
-    expect(iso(routineOccurrencesOn(plan!, '2026-10-21', paris))).toEqual([
-      '2026-10-21T05:30:00.000Z',
+    expect(routineOccurrencesOn(plan!, '2026-10-21', paris)).toEqual([]);
+    expect(iso(routineOccurrencesOn(plan!, '2026-10-22', paris))).toEqual([
+      '2026-10-22T05:30:00.000Z',
     ]);
     expect(iso(routineOccurrencesOn(plan!, '2026-10-26', paris))).toEqual([
       '2026-10-26T06:30:00.000Z',
@@ -188,5 +189,159 @@ describe('routineOccurrencesOn — inactive / avant la création', () => {
 
   it('routine inactive : aucun plan', () => {
     expect(routinePlan({ ...r, active: false }, 'Europe/Paris')).toBeNull();
+  });
+});
+
+describe('medicationOccurrencesOn : heures de prise, jours et mois', () => {
+  it('une prise à chacune des heures choisies, triées, sans doublon ni heure invalide', () => {
+    const m = med({ times: ['20:30', '07:15', '20:30', '25:00'] });
+    expect(iso(medicationOccurrencesOn(m, '2026-10-22', paris))).toEqual([
+      '2026-10-22T05:15:00.000Z',
+      '2026-10-22T18:30:00.000Z',
+    ]);
+  });
+
+  it('saisi à 10 h : la prise de 08:00 du jour même n’est pas due, celle de 20:00 l’est', () => {
+    const m = med({
+      times: ['08:00', '20:00'],
+      createdAt: new Date('2026-10-21T08:00:00Z'), // 10:00 à Paris
+    });
+    expect(iso(takes(m, '2026-10-21', 2))).toEqual([
+      '2026-10-21T18:00:00.000Z',
+      '2026-10-22T06:00:00.000Z',
+      '2026-10-22T18:00:00.000Z',
+    ]);
+  });
+
+  it('tous les 10 jours, compté depuis le début, à travers le changement d’heure', () => {
+    const m = med({ frequency: 'every_x_days', intervalCount: 10 });
+    expect(iso(takes(m, '2026-10-15', 40))).toEqual([
+      '2026-10-21T06:00:00.000Z',
+      '2026-10-31T07:00:00.000Z',
+      '2026-11-10T07:00:00.000Z',
+      '2026-11-20T07:00:00.000Z',
+    ]);
+  });
+
+  it('tous les 3 mois un 31 : dernier jour des mois plus courts', () => {
+    const m = med({
+      frequency: 'every_x_months',
+      intervalCount: 3,
+      startDate: new Date('2026-08-31T00:00:00Z'),
+      times: ['09:00'],
+    });
+    expect(iso(takes(m, '2026-08-01', 310)).map((d) => d.slice(0, 10))).toEqual(
+      ['2026-08-31', '2026-11-30', '2027-02-28', '2027-05-31'],
+    );
+  });
+
+  it('toutes les 8 h : la grille part de la première heure de prise', () => {
+    const m = med({
+      frequency: 'every_x_hours',
+      intervalHours: 8,
+      times: ['06:30'],
+    });
+    expect(
+      medicationOccurrencesOn(m, '2026-10-22', paris).map((d) =>
+        parisWall(d).slice(-5),
+      ),
+    ).toEqual(['06:30', '14:30', '22:30']);
+  });
+});
+
+/** Repris des tests de l'ancien calcul des rappels personnels : même moteur désormais. */
+describe('routineOccurrencesOn : récurrences', () => {
+  const on = (
+    day: string,
+    schedule: Record<string, unknown>,
+    createdAt = new Date('2026-01-01T00:00:00Z'),
+  ) => {
+    const plan = routinePlan(
+      { schedule, frequency: 'daily', createdAt },
+      'Europe/Paris',
+    );
+    return plan ? routineOccurrencesOn(plan, day, paris) : [];
+  };
+  const wall = (dates: Date[]) => dates.map((d) => parisWall(d).slice(-5));
+
+  it('08:30 reste 08:30 en hiver, en été et les jours de 23 ou 25 heures', () => {
+    for (const day of [
+      '2026-01-20',
+      '2026-07-20',
+      '2026-03-29',
+      '2026-10-25',
+    ]) {
+      expect(wall(on(day, { time: '08:30' }))).toEqual(['08:30']);
+    }
+  });
+
+  it('une heure inexistante au passage à l’heure d’été est décalée, pas perdue', () => {
+    expect(wall(on('2026-03-29', { time: '02:30' }))).toEqual(['03:30']);
+  });
+
+  it('toutes les N heures : minutes conservées, la grille repart chaque jour de l’heure de début', () => {
+    const schedule = { time: '07:35', recurrence: 'hourly', intervalHours: 4 };
+    const expected = ['07:35', '11:35', '15:35', '19:35', '23:35'];
+    expect(wall(on('2026-07-01', schedule))).toEqual(expected);
+    // Le lendemain, aucune occurrence en pleine nuit.
+    expect(wall(on('2026-07-02', schedule))).toEqual(expected);
+  });
+
+  it('chaque heure : 23 instants le jour de 23 heures, 24 heures murales le jour de 25', () => {
+    const schedule = { time: '00:00', recurrence: 'hourly', intervalHours: 1 };
+    expect(on('2026-03-29', schedule)).toHaveLength(23);
+    const autumn = on('2026-10-25', schedule);
+    expect(autumn).toHaveLength(24);
+    expect(new Set(iso(autumn)).size).toBe(24);
+  });
+
+  it('tous les deux jours depuis la date de départ choisie, rien avant', () => {
+    const schedule = {
+      time: '08:00',
+      recurrence: 'every_2_days',
+      startDate: '2026-07-02',
+    };
+    const days = ['2026-06-30', '2026-07-02', '2026-07-03', '2026-07-04'];
+    expect(days.filter((d) => on(d, schedule).length > 0)).toEqual([
+      '2026-07-02',
+      '2026-07-04',
+    ]);
+  });
+
+  it('plusieurs jours par semaine (modèles d’espèce) ; jour du départ à défaut', () => {
+    const twice = {
+      time: '19:00',
+      recurrence: 'weekly',
+      days: ['tuesday', 'friday'],
+    };
+    const week = Array.from({ length: 7 }, (_, i) => addDays('2026-07-06', i));
+    expect(week.filter((d) => on(d, twice).length > 0)).toEqual([
+      '2026-07-07',
+      '2026-07-10',
+    ]);
+    const plain = { time: '19:00', recurrence: 'weekly' };
+    // Créée le jeudi 1er janvier 2026.
+    expect(week.filter((d) => on(d, plain).length > 0)).toEqual(['2026-07-09']);
+  });
+
+  it('une seule fois ; le 31 du mois tombe le dernier jour des mois courts', () => {
+    const once = { time: '09:00', recurrence: 'once', date: '2026-07-04' };
+    expect(on('2026-07-04', once)).toHaveLength(1);
+    expect(on('2026-07-05', once)).toHaveLength(0);
+    const monthly = { time: '10:00', recurrence: 'monthly', dayOfMonth: 31 };
+    expect(on('2026-02-28', monthly)).toHaveLength(1);
+    expect(on('2026-02-27', monthly)).toHaveLength(0);
+    expect(on('2026-04-30', monthly)).toHaveLength(1);
+  });
+
+  it('heure ou date impossible : aucun rappel, jamais une exception', () => {
+    expect(on('2026-07-04', { time: '25:00' })).toEqual([]);
+    expect(
+      on('2026-03-02', {
+        time: '09:00',
+        recurrence: 'once',
+        date: '2026-02-30',
+      }),
+    ).toEqual([]);
   });
 });

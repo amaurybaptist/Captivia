@@ -54,6 +54,31 @@ describe('ui/NumberWheel', () => {
     expect(wheel).toHaveAttribute('aria-valuenow', '4');
     expect(wheel).toHaveFocus();
   });
+  it('cachée, elle garde sa valeur ; en apparaissant, elle se recale dessus', () => {
+    let resized: (height: number) => void = () => undefined;
+    const previous = global.ResizeObserver;
+    global.ResizeObserver = class {
+      constructor(callback: ResizeObserverCallback) {
+        resized = (height) => callback([{ contentRect: { height } } as ResizeObserverEntry], this as unknown as ResizeObserver);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      render(<Harness />);
+      const wheel = screen.getByRole('spinbutton');
+      resized(0);
+      wheel.scrollTop = 0;
+      fireEvent.scroll(wheel);
+      act(() => { jest.advanceTimersByTime(150); });
+      expect(wheel).toHaveAttribute('aria-valuenow', '3');
+      resized(132);
+      expect(wheel.scrollTop).toBe(88);
+    } finally {
+      global.ResizeObserver = previous;
+    }
+  });
   it('annule un défilement en attente lors du démontage', () => {
     const view = render(<Harness />);
     fireEvent.scroll(screen.getByRole('spinbutton'));

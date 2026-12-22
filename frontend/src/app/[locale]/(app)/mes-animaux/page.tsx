@@ -3,68 +3,41 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import { byTime } from '@/lib/agenda';
+import { watchPoints } from '@/lib/day';
 import { isGuestUser } from '@/lib/guest';
 import { whenPhotoRecovered } from '@/lib/pending-photo';
-import { animalDetailPath } from '@/lib/platform';
 import { useDocumentTitle } from '@/lib/use-document-title';
-import { displayDay } from '@/lib/agenda';
-import { formatDay, localDayKey } from '@/lib/dates';
-import { useToday } from './_components/useToday';
-import {
-  ageOf,
-  animalAlerts,
-  careStatusOf,
-  commonName,
-  daysFrom,
-  formatAge,
-  formatRelativeDays,
-  formatWeight,
-  lastWeighing,
-  latinName,
-  sortAlerts,
-  speciesTip,
-  summarizeAgenda,
-  timelineItems,
-  type AnimalAlert,
-} from '@/lib/today';
-import {
-  Alert,
-  AnimalCard,
-  Button,
-  Card,
-  CareTimeline,
-  EmptyState,
-  Modal,
-  SectionHeader,
-  Skeleton,
-  SkeletonGroup,
-  TaskPill,
-  Tip,
-  Toast,
-  buttonClasses,
-  silhouetteKindOf,
-} from '@/components/ui';
+import { dayInZone, deviceTimeZone, formatDay, shiftDay } from '@/lib/zoned-time';
+import { Alert, Button, Modal, SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
+import { CareFeedback } from '@/components/care/CareFeedback';
+import { DayNote } from '@/components/care/DayNote';
+import { MissedCares } from '@/components/care/MissedCares';
+import { ReachabilityNotice } from '@/components/care/ReachabilityNotice';
+import { useCareActions } from '@/components/care/useCareActions';
+import { useCareDialogs, useSnoozeMinutes } from '@/components/care/useCareDialogs';
 import AddAnimalFlow from './_components/AddAnimalFlow';
+import { AnimalsPanel } from './_components/AnimalsPanel';
 import ArchivedAnimals from './_components/ArchivedAnimals';
+import { DailyTip } from './_components/DailyTip';
+import { DayCard } from './_components/DayCard';
+import { Upcoming } from './_components/Upcoming';
+import { WatchList } from './_components/WatchList';
+import { Welcome } from './_components/Welcome';
 import { useTodayData } from './_components/useTodayData';
-import { CommonsPhoto } from '@/components/CommonsPhoto';
 
-/** Alertes affichées en tête ; les suivantes restent dans les fiches. */
-const MAX_ALERTS = 4;
+/** Jours montrés après aujourd'hui. */
+const DAYS_AHEAD = 7;
 
 function TodaySkeleton({ label }: { label: string }) {
   return (
     <SkeletonGroup label={label} className="grid gap-6">
       <Skeleton width="40%" height={40} />
-      <div className="flex gap-2">
-        <Skeleton width={150} height={26} />
-        <Skeleton width={110} height={26} />
-      </div>
       <div className="grid gap-6 md:grid-cols-12">
         <Skeleton shape="block" height={320} className="md:col-span-7" />
         <Skeleton shape="block" height={320} className="md:col-span-5" />
@@ -74,9 +47,9 @@ function TodaySkeleton({ label }: { label: string }) {
 }
 
 /**
- * « Aujourd'hui » — page d'entrée de l'app (onglet du même nom) : la journée de chaque animal.
- * Soins du jour et de la semaine (API agenda), alertes graduées (vaccins, traitements, pesées),
- * dernière pesée, conseil tiré de la fiche espèce. Sans animal : le parcours du premier animal.
+ * « Aujourd'hui », l'écran que l'on ouvre chaque jour : les soins du jour à cocher d'abord, puis ce
+ * qui a été oublié, ce qui mérite un geste et ce qui arrive ; à côté, la note du jour et les
+ * animaux. Tous les animaux sont pris en compte. Sans animal : le parcours du premier.
  */
 function TodayPageContent() {
   const t = useTranslations();
@@ -86,16 +59,28 @@ function TodayPageContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, token, isLoading: authLoading } = useAuth();
-  const now = useToday();
-  const data = useTodayData(user ? token : null, locale, localDayKey(now));
+  const session = user ? token : null;
+  const data = useTodayData(session, locale);
+  const { animals, archived, agenda, overview, patch, reload, reloadCares } = data;
+
   const [addOpen, setAddOpen] = useState(false);
   const [addBusy, setAddBusy] = useState(false);
+  // Le parcours du premier animal va jusqu'aux premiers soins, même une fois l'animal créé.
+  const [onboarding, setOnboarding] = useState(false);
   const [preselected, setPreselected] = useState<{ id: number; name: string } | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
 
+  const timeZone = agenda?.timeZone ?? overview?.timeZone ?? deviceTimeZone() ?? 'UTC';
+  const today = agenda?.today ?? overview?.today ?? dayInZone(new Date(), timeZone);
   const guest = isGuestUser(user);
-  const { animals } = data;
   const canAddAnimal = (!guest && user?.isPremium) || animals.length < 1;
+  const several = animals.length > 1;
+  /** Il ne reste que des carnets archivés, peut-être après un deuil : pas d'accueil de débutant. */
+  const onlyArchived = animals.length === 0 && archived.length > 0 && !onboarding;
+
+  const actions = useCareActions({ token: session, timeZone, patch, reload: reloadCares });
+  const names = useMemo(() => animals.map(({ id, name }) => ({ id, name })), [animals]);
+  const dialogs = useCareDialogs({ token: session, animals: names, today, timeZone, actions, reload: reloadCares });
+  const snoozeMinutes = useSnoozeMinutes(session);
 
   // Arrivée depuis une fiche espèce (« Ajouter à mes animaux ») : espèce présélectionnée, puis
   // URL nettoyée pour qu'un rechargement ne rouvre pas le parcours.
@@ -108,9 +93,9 @@ function TodayPageContent() {
     if (Number.isNaN(id)) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
     setPreselected({ id, name: speciesName });
-    if (animals.length + data.archived.length > 0) setAddOpen(true);
+    if (animals.length + archived.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
-  }, [searchParams, user, authLoading, data.status, animals.length, data.archived.length, pathname, router]);
+  }, [searchParams, user, authLoading, data.status, animals.length, archived.length, pathname, router]);
 
   // App native : photo d'un nouvel animal reprise après un redémarrage, le formulaire l'attend.
   useEffect(() => {
@@ -118,81 +103,56 @@ function TodayPageContent() {
     return whenPhotoRecovered(user.id, { kind: 'new-animal' }, () => setAddOpen(true));
   }, [user, data.status, animals.length]);
 
+  const { announce } = actions;
   const onCreated = useCallback(
     (name: string) => {
-      setToast(`${name} ${t('animals.animalAdded')}`);
-      data.reload();
+      announce(t('care.saved.animal', { name }));
+      reload();
     },
-    [data, t],
+    [announce, reload, t],
   );
   const onRoutinesAdded = useCallback(
     (count: number) => {
-      setToast(t('today.routinesAdded', { count }));
-      data.reloadAgenda();
+      announce(t('today.routinesAdded', { count }));
+      void reloadCares();
     },
-    [data, t],
+    [announce, reloadCares, t],
   );
-  const closeToast = useCallback(() => setToast(null), []);
   const closeAdd = useCallback(() => {
     setAddOpen(false);
     setPreselected(null);
   }, []);
+  const closeWelcome = useCallback(() => {
+    setOnboarding(false);
+    setPreselected(null);
+    // Le parcours laisse la place à la journée : on y arrive par le haut, le focus sur les soins.
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0 });
+      document.getElementById('day')?.focus({ preventScroll: true });
+    });
+  }, []);
 
   const view = useMemo(() => {
-    const byAnimal = new Map<string, { due: number; overdue: number; nextVisit?: string }>();
-    for (const item of data.agenda) {
-      const entry = byAnimal.get(item.animalId) ?? { due: 0, overdue: 0 };
-      const status = careStatusOf(item, now);
-      if (status === 'due') entry.due++;
-      if (status === 'overdue') entry.overdue++;
-      if (item.type === 'vet_appointment' && (status === 'due' || status === 'planned') && !entry.nextVisit) entry.nextVisit = item.date;
-      byAnimal.set(item.animalId, entry);
-    }
-    const alerts = sortAlerts(
-      animals.flatMap((animal) => {
-        const detail = data.details[animal.id];
-        return detail ? animalAlerts({ animal, ...detail }, now) : [];
-      }),
-    );
-    const tips = animals
-      .map((animal) => ({ animal, tip: speciesTip(data.species[animal.speciesId], data.speciesHealth[animal.speciesId], locale) }))
-      .filter((entry) => entry.tip !== null);
-    // Un conseil par jour, à tour de rôle entre les animaux qui en ont un.
-    const dayIndex = Math.floor(now.getTime() / 86_400_000);
+    const items = agenda?.items ?? [];
+    const lastDay = shiftDay(today, DAYS_AHEAD);
+    const ahead = items.filter(({ day }) => day > today && day <= lastDay);
     return {
-      summary: summarizeAgenda(data.agenda, now),
-      byAnimal,
-      alerts,
-      tip: tips.length > 0 ? tips[dayIndex % tips.length] : null,
-      timeline: timelineItems(data.agenda, now),
+      todayItems: items.filter(({ day }) => day === today),
+      ahead,
+      lastDay,
+      next: [...ahead].filter(({ status }) => status === 'pending').sort((a, b) => a.day.localeCompare(b.day) || byTime(a, b))[0] ?? null,
+      points: overview ? watchPoints(overview) : [],
     };
-  }, [data.agenda, data.details, data.species, data.speciesHealth, animals, now, locale]);
-
-  // Sans session : « Essayer sans compte » ou connexion (jamais de redirection forcée).
-  if (!authLoading && !user) return <GuestEntry />;
-
-  /** Il ne reste que des carnets archivés, peut-être après un deuil : pas d'accueil de débutant. */
-  const onlyArchived = animals.length === 0 && data.archived.length > 0;
-
-  const dateLabel = new Intl.DateTimeFormat(locale, { weekday: 'short', day: '2-digit', month: 'short' }).format(now);
-  const timeFormat = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-  const statusLabels = {
-    done: t('today.status.done'),
-    due: t('today.status.due'),
-    overdue: t('today.status.overdue'),
-    planned: t('today.status.planned'),
-    skipped: t('today.status.skipped'),
-  };
+  }, [agenda, overview, today]);
 
   const header = (
     <SectionHeader
       title={t('today.title')}
-      marginNote={dateLabel}
+      marginNote={formatDay(today, locale, { weekday: 'short', day: '2-digit', month: 'short' })}
       marginLabel={t('today.dateLabel')}
       actions={
-        animals.length + data.archived.length > 0 && canAddAnimal ? (
-          <Button variant={onlyArchived ? 'secondary' : 'primary'} onClick={() => setAddOpen(true)}>
+        onlyArchived ? (
+          <Button variant="secondary" onClick={() => setAddOpen(true)}>
             {t('animals.addAnimal')}
           </Button>
         ) : undefined
@@ -200,7 +160,7 @@ function TodayPageContent() {
     />
   );
 
-  if (authLoading || data.status === 'loading') {
+  if (authLoading || !user || data.status === 'loading') {
     return (
       <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
         <TodaySkeleton label={t('today.loading')} />
@@ -216,7 +176,7 @@ function TodayPageContent() {
           severity="urgent"
           title={t('today.loadError')}
           action={
-            <Button variant="secondary" size="sm" onClick={data.reload}>
+            <Button variant="secondary" size="sm" className="min-h-11" onClick={reload}>
               {t('common.retry')}
             </Button>
           }
@@ -225,20 +185,10 @@ function TodayPageContent() {
     );
   }
 
-  const alertText = (alert: AnimalAlert) => {
-    const when = alert.days !== undefined ? formatRelativeDays(alert.days, locale) : '';
-    const date = formatDay(alert.date, locale, { day: 'numeric', month: 'long' }) ?? '';
-    const values = { name: alert.animalName, subject: alert.subject ?? '', when, date };
-    const key = alert.kind === 'treatment' && !alert.date ? 'treatmentOpen' : alert.kind === 'weighingStale' ? 'weighingOld' : alert.kind;
-    return { title: t(`today.alerts.${key}.title`, values), body: t(`today.alerts.${key}.body`, values) };
-  };
-
-  const shownAlerts = view.alerts.slice(0, MAX_ALERTS);
-  const hiddenAlerts = view.alerts.length - shownAlerts.length;
+  const row = { timeZone, actions, snoozeMinutes, onEdit: dialogs.edit, onVaccine: dialogs.vaccine };
 
   return (
     <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
-      {onlyArchived ? null : <GuestSaveBanner animalName={animals[0]?.name} />}
       {header}
 
       {data.refreshFailed ? (
@@ -246,7 +196,7 @@ function TodayPageContent() {
           severity="warning"
           title={t('animals.sectionErrors.refreshFailed')}
           action={
-            <Button variant="secondary" size="sm" onClick={data.reload}>
+            <Button variant="secondary" size="sm" className="min-h-11" onClick={reload}>
               {t('common.retry')}
             </Button>
           }
@@ -254,261 +204,73 @@ function TodayPageContent() {
       ) : null}
 
       {onlyArchived ? (
-        <ArchivedAnimals animals={data.archived} />
-      ) : animals.length === 0 ? (
-        <section aria-labelledby="onboarding-title" className="grid gap-8 md:grid-cols-12">
-          <Card padding="lg" className="md:col-span-7">
-            <div className="mb-6 grid gap-2">
-              <h2 id="onboarding-title" className="m-0 font-display text-h2 text-ink">
-                {t('onboarding.title')}
-              </h2>
-              <p className="m-0 max-w-prose text-body text-ink-2">{t('onboarding.text')}</p>
-            </div>
-            {token ? (
-              <AddAnimalFlow
-                key={preselected?.id ?? 'new'}
-                token={token}
-                isGuest={guest}
-                preselected={preselected}
-                onCreated={onCreated}
-                onRoutinesAdded={onRoutinesAdded}
-                onClose={() => setPreselected(null)}
-                cancellable={false}
+        <ArchivedAnimals animals={archived} />
+      ) : (animals.length === 0 || onboarding) && token ? (
+        <Welcome
+          token={token}
+          isGuest={guest}
+          preselected={preselected}
+          onCreated={(name) => {
+            setOnboarding(true);
+            onCreated(name);
+          }}
+          onRoutinesAdded={onRoutinesAdded}
+          onClose={closeWelcome}
+        />
+      ) : (
+        <div className="grid gap-6 md:grid-cols-12 md:items-start *:min-w-0">
+          <div className="grid gap-6 *:min-w-0 md:col-span-7">
+            <DayCard
+              status={data.agendaStatus}
+              items={view.todayItems}
+              next={view.next}
+              today={today}
+              showAnimal={several}
+              onAdd={() => dialogs.add()}
+              onRetry={() => void reloadCares()}
+              {...row}
+            />
+            <GuestSaveBanner animalName={animals[0]?.name} />
+            <ReachabilityNotice token={session} />
+            <MissedCares items={agenda?.missed ?? []} timeZone={timeZone} showAnimal={several} actions={actions} />
+            <WatchList
+              points={view.points}
+              onAppointment={(animalId, reason) => dialogs.add({ kind: 'vet_appointment', animalId, reason })}
+              onVaccine={dialogs.vaccine}
+              onWeigh={dialogs.weigh}
+            />
+            {data.agendaStatus === 'ready' ? (
+              <Upcoming items={view.ahead} animals={overview?.animals ?? []} today={today} lastDay={view.lastDay} showAnimal={several} {...row} />
+            ) : null}
+          </div>
+          <div className="grid gap-6 *:min-w-0 md:col-span-5">
+            {token ? <DayNote animals={names} token={token} today={today} /> : null}
+            <AnimalsPanel
+              animals={animals}
+              species={data.species}
+              overview={overview?.animals ?? null}
+              items={agenda ? view.todayItems : null}
+              today={today}
+              timeZone={timeZone}
+              onAdd={canAddAnimal ? () => setAddOpen(true) : undefined}
+            />
+            {!canAddAnimal ? <AddAnimalLockedSlot isGuest={guest} /> : null}
+            {data.tipSpecies ? (
+              <DailyTip
+                speciesId={data.tipSpecies.id}
+                species={data.species[data.tipSpecies.id]}
+                health={data.tipSpecies.health}
+                today={today}
+                turn={new Set(animals.map(({ speciesId }) => speciesId)).size}
               />
             ) : null}
-          </Card>
-          <div className="grid content-start gap-5 md:col-span-5 md:pt-4">
-            {/* Une vraie photo plutôt qu'une silhouette : l'essai prolonge la landing. */}
-            <CommonsPhoto photo="dogGoldenRetriever" ratio="4/3" />
-            <h2 id="perks-title" className="m-0 font-display text-h3 text-ink">
-              {t('onboarding.perksTitle')}
-            </h2>
-            <ol className="m-0 grid list-none gap-4 p-0">
-              {[1, 2, 3].map((n) => (
-                <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-line pt-4">
-                  <span className="font-mono text-meta text-ink-2">{String(n).padStart(2, '0')}</span>
-                  <div className="grid gap-1">
-                    <p className="m-0 font-medium text-ink">{t(`onboarding.perk${n}Title`)}</p>
-                    <p className="m-0 text-ui text-ink-2">{t(`onboarding.perk${n}`)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
-        </section>
-      ) : (
-        <>
-          <div className="flex flex-wrap gap-2" aria-live="polite">
-            {data.agendaStatus === 'ready' ? (
-              <>
-                <TaskPill count={view.summary.due} label={t('today.pillDue', { count: view.summary.due })} />
-                {view.summary.overdue > 0 ? (
-                  <TaskPill count={view.summary.overdue} tone="danger" label={t('today.pillOverdue', { count: view.summary.overdue })} />
-                ) : null}
-                {view.summary.appointments > 0 ? (
-                  <TaskPill
-                    count={view.summary.appointments}
-                    tone="neutral"
-                    label={t('today.pillAppointments', { count: view.summary.appointments })}
-                  />
-                ) : null}
-              </>
-            ) : null}
-          </div>
-
-          {shownAlerts.length > 0 ? (
-            <section aria-labelledby="alerts-title" className="grid gap-2">
-              <h2 id="alerts-title" className="sr-only">
-                {t('today.alertsTitle')}
-              </h2>
-              <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0">
-                {shownAlerts.map((alert) => {
-                  const text = alertText(alert);
-                  const severity = alert.level === 'urgent' ? 'urgent' : alert.level === 'warning' ? 'warning' : 'info';
-                  return (
-                    <li key={`${alert.animalId}-${alert.kind}-${alert.subject ?? ''}`}>
-                      <Alert
-                        severity={severity}
-                        severityLabel={alert.level === 'urgent' ? t('today.urgent') : undefined}
-                        title={text.title}
-                        action={
-                          alert.level !== 'info' ? (
-                            <Link href={animalDetailPath(alert.animalId)} className={buttonClasses({ variant: 'secondary', size: 'sm', wrap: true, className: 'sm:max-w-xs' })}>
-                              {t('today.openSheet', { name: alert.animalName })}
-                            </Link>
-                          ) : undefined
-                        }
-                      >
-                        {text.body}
-                      </Alert>
-                    </li>
-                  );
-                })}
-              </ul>
-              {hiddenAlerts > 0 ? <p className="m-0 text-ui text-ink-2">{t('today.moreAlerts', { count: hiddenAlerts })}</p> : null}
-            </section>
-          ) : null}
-
-          {/* Bureau : frise à gauche sur deux rangées ; animaux puis repères à droite.
-              Mobile : les animaux d'abord, puis la frise, puis l'offre et le conseil. */}
-          <div className="grid gap-6 md:grid-flow-dense md:grid-cols-12 md:grid-rows-[auto_1fr]">
-            <Card
-              as="section"
-              title={t('today.timelineTitle')}
-              titleId="timeline-title"
-              actions={
-                <Link href="/agenda" className={buttonClasses({ variant: 'quiet', size: 'sm' })}>
-                  {t('today.fullAgenda')}
-                </Link>
-              }
-              className="self-start md:col-span-7 md:row-span-2"
-            >
-              {data.agendaStatus === 'loading' ? (
-                <SkeletonGroup label={t('agenda.loading')} className="grid gap-4">
-                  {[0, 1, 2].map((i) => (
-                    <div key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4">
-                      <Skeleton width="80%" />
-                      <Skeleton width={`${70 - i * 12}%`} />
-                    </div>
-                  ))}
-                </SkeletonGroup>
-              ) : data.agendaStatus === 'error' ? (
-                <Alert
-                  severity="warning"
-                  title={t('today.agendaError')}
-                  action={
-                    <Button variant="secondary" size="sm" onClick={data.reloadAgenda}>
-                      {t('common.retry')}
-                    </Button>
-                  }
-                />
-              ) : view.timeline.length === 0 ? (
-                <EmptyState
-                  title={t('today.timelineEmptyTitle')}
-                  benefit={t('today.timelineEmptyBenefit')}
-                  action={
-                    <Link href={animalDetailPath(animals[0].id)} className={buttonClasses({ size: 'sm' })}>
-                      {t('today.timelineEmptyAction')}
-                    </Link>
-                  }
-                />
-              ) : (
-                <CareTimeline
-                  label={t('today.timelineLabel')}
-                  allDayLabel={t('today.allDayShort')}
-                  statusLabels={statusLabels}
-                  items={view.timeline.map((item) => ({
-                    id: item.id,
-                    date: item.allDay ? `${displayDay(item)}T12:00:00` : item.date,
-                    allDay: item.allDay,
-                    title: item.title,
-                    detail: [animals.length > 1 ? item.animalName : null, item.detail].filter(Boolean).join(' · ') || undefined,
-                    status: careStatusOf(item, now),
-                    kind: t(`agenda.types.${item.type}`),
-                  }))}
-                />
-              )}
-            </Card>
-
-            <section aria-labelledby="animals-title" className="order-first grid content-start gap-4 md:order-none md:col-span-5">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 id="animals-title" className="m-0 font-display text-h3 text-ink">
-                  {t('today.animalsTitle')}
-                </h2>
-                <Link href="/mes-animaux/liste" className={buttonClasses({ variant: 'quiet', size: 'sm' })}>
-                  {t('today.allAnimals', { count: animals.length })}
-                </Link>
-              </div>
-              {animals.map((animal) => {
-                const species = data.species[animal.speciesId];
-                const detail = data.details[animal.id];
-                const weighing = detail?.measurements ? lastWeighing(detail.measurements) : null;
-                const age = ageOf(animal.birthDate, now);
-                const care = view.byAnimal.get(animal.id);
-                const latin = latinName(species, (animal as { speciesName?: string }).speciesName);
-                const facts = [
-                  {
-                    label: t('today.factWeight'),
-                    value: weighing
-                      ? (
-                          <>
-                            {formatWeight(weighing.weightKg, locale)}
-                            <span className="font-sans text-ink-2"> · {formatRelativeDays(daysFrom(weighing.measuredAt, now), locale)}</span>
-                          </>
-                        )
-                      : detail?.measurements
-                        ? t('today.factNoWeight')
-                        : '—',
-                  },
-                  {
-                    label: t('today.factNextVisit'),
-                    value: care?.nextVisit ? timeFormat.format(new Date(care.nextVisit)) : t('today.factNoVisit'),
-                  },
-                  ...(age ? [{ label: t('today.factAge'), value: formatAge(age, locale) }] : []),
-                ];
-                return (
-                  <AnimalCard
-                    key={animal.id}
-                    name={animal.name}
-                    latin={latin}
-                    kind={silhouetteKindOf(species?.class || species?.profile?.category)}
-                    photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
-                    href={animalDetailPath(animal.id)}
-                    linkAs={Link}
-                    headingLevel={3}
-                    ratio="16/9"
-                    sizes="(min-width: 768px) 40vw, 100vw"
-                    status={
-                      data.agendaStatus === 'ready' ? (
-                        <>
-                          <TaskPill count={care?.due ?? 0} label={t('today.pillDue', { count: care?.due ?? 0 })} />
-                          {care?.overdue ? (
-                            <TaskPill count={care.overdue} tone="danger" label={t('today.pillOverdue', { count: care.overdue })} />
-                          ) : null}
-                        </>
-                      ) : undefined
-                    }
-                    facts={facts}
-                  />
-                );
-              })}
-            </section>
-
-            {!canAddAnimal || view.tip ? (
-              <div className="grid content-start gap-4 md:col-span-5">
-              {!canAddAnimal ? <AddAnimalLockedSlot isGuest={guest} /> : null}
-              {view.tip ? (
-                <Tip
-                  label={t('today.tipLabel')}
-                  source={t('today.tipSource', {
-                    species: commonName(data.species[view.tip.animal.speciesId], locale) ?? latinName(data.species[view.tip.animal.speciesId]) ?? '',
-                  })}
-                >
-                  {view.tip.tip?.kind === 'prevention'
-                    ? t('today.tipPrevention', { topic: view.tip.tip.topic, text: view.tip.tip.text })
-                    : view.tip.tip?.kind === 'habitat'
-                      ? view.tip.tip.temperature && view.tip.tip.humidity
-                        ? t('today.tipHabitat', { temperature: view.tip.tip.temperature, humidity: view.tip.tip.humidity })
-                        : view.tip.tip.temperature
-                          ? t('today.tipTemperature', { temperature: view.tip.tip.temperature })
-                          : t('today.tipHumidity', { humidity: view.tip.tip.humidity ?? '' })
-                      : null}
-                </Tip>
-              ) : null}
-              </div>
-            ) : null}
-          </div>
-        </>
+        </div>
       )}
 
-      <Modal
-        open={addOpen}
-        onClose={closeAdd}
-        size="lg"
-        title={t('animals.addAnimal')}
-        dismissible={!addBusy}
-        closeOnOverlayClick={false}
-      >
+      {dialogs.element}
+
+      <Modal open={addOpen} onClose={closeAdd} size="lg" title={t('animals.addAnimal')} dismissible={!addBusy} closeOnOverlayClick={false}>
         {addOpen && token ? (
           <AddAnimalFlow
             token={token}
@@ -522,16 +284,21 @@ function TodayPageContent() {
         ) : null}
       </Modal>
 
-      {toast ? <Toast message={toast} type="success" onClose={closeToast} /> : null}
+      <CareFeedback feedback={actions.feedback} onDismiss={actions.dismiss} />
     </div>
   );
 }
 
 // useSearchParams() exige une frontière Suspense (Next.js 16).
 export default function TodayPage() {
+  const { user, isLoading } = useAuth();
+  // Sans session : « Essayer sans compte » ou connexion. Décidé hors de la frontière : dedans, la
+  // page servie (en attente) ne correspondrait plus à ce que le navigateur affiche.
+  if (!isLoading && !user) return <GuestEntry />;
   return (
     <Suspense fallback={null}>
-      <TodayPageContent />
+      {/* Un autre compte repart d'un écran neuf : rien du précédent ne reste affiché. */}
+      <TodayPageContent key={user?.id ?? 'none'} />
     </Suspense>
   );
 }

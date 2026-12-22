@@ -26,6 +26,7 @@ import {
 } from './dto/animal.dto';
 import { UpdatePublicLinkDto } from './dto/public-link.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { GuestForbidden, NoGuestGuard } from '../common/guest';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 
 @ApiTags('animals')
@@ -135,6 +136,8 @@ export class AnimalsController {
 
   @Post(':id/public-link/regenerate')
   @HttpCode(200)
+  @UseGuards(NoGuestGuard)
+  @GuestForbidden('public_link')
   @ApiOperation({
     summary:
       'Regenerate the public slug. The previous link (printed QR) stops working immediately.',

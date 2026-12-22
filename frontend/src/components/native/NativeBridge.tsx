@@ -5,15 +5,15 @@ import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import type { PluginListenerHandle } from '@capacitor/core';
 import { useAuth } from '@/contexts/AuthContext';
-import { CARE_SCHEDULED_EVENT } from '@/lib/care-events';
+import { CARE_CHANGED_EVENT, CARE_SCHEDULED_EVENT } from '@/lib/care-events';
 import { followAppearance } from '@/lib/native-appearance';
 import { appRoute, mapWebUrlToAppRoute } from '@/lib/deep-links';
 import {
   areLocalRemindersEnabled,
   clearLocalReminders,
   getReminderPermission,
+  localReminderRoute,
   markReminderPermissionAsked,
-  reminderAnimalId,
   requestReminderPermission,
   syncLocalReminders,
   wasReminderPermissionAsked,
@@ -21,7 +21,7 @@ import {
   type SyncResult,
 } from '@/lib/local-reminders';
 import { forgetNativePushSession, pushNotificationRoute, syncNativePush } from '@/lib/native-push';
-import { animalDetailPath, isNative, tokenStorage } from '@/lib/platform';
+import { isNative, tokenStorage } from '@/lib/platform';
 import { TOKEN_KEY, readStorage } from '@/lib/session';
 import { dropRecoveredPhoto, recoverPhoto, type RestoredResult } from '@/lib/pending-photo';
 import { syncPurchasesUser } from '@/lib/purchases';
@@ -59,8 +59,8 @@ interface BridgeState {
   texts: ReminderTexts;
 }
 
-/** Délai de regroupement des créations de soins (ajout d'un animal = plusieurs routines). */
-const CARE_SCHEDULED_DEBOUNCE_MS = 400;
+/** Délai de regroupement des changements de soins (ajout d'un animal = plusieurs routines). */
+const CARE_DEBOUNCE_MS = 400;
 
 /**
  * Rappels locaux puis push natif (W6-07) : le jeton FCM est enregistré avec la couverture locale
@@ -105,8 +105,8 @@ function takeLaunchUrl(): boolean {
  * Pont avec le système, monté une seule fois (`NativeMount`, layout racine), actif seulement dans l'app native :
  * - Universal Links / App Links (`appUrlOpen`) → route de l'app (W6-09) ;
  * - rappels locaux (W6-06) et push natif (W6-07) : synchronisés après la connexion (invité compris),
- *   à chaque retour au premier plan et après la création d'un soin ; annulés à la déconnexion ; une
- *   notification touchée (locale ou distante) ouvre la fiche de l'animal ;
+ *   à chaque retour au premier plan et après tout changement d'un soin ou d'un réglage ; annulés à la
+ *   déconnexion ; une notification touchée (locale ou distante) ouvre le soin dans l'agenda ;
  * - permission des notifications : jamais au lancement ; proposée avec une explication préalable
  *   au premier soin créé ou juste après une connexion s'il y a des soins à rappeler (une fois) ;
  * - achats intégrés (W6-08) : compte connecté → RevenueCat `configure` / `logIn` (appUserID = id du
@@ -177,9 +177,9 @@ export function NativeBridgeEffects() {
       );
       keep(
         await LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) => {
-          const animalId = reminderAnimalId(notification.extra);
+          const path = localReminderRoute(notification.extra);
           const current = state.current;
-          if (animalId && current) current.push(appRoute(current.locale, animalDetailPath(animalId)));
+          if (path && current) current.push(appRoute(current.locale, path));
         }),
       );
       if (takeLaunchUrl()) {
@@ -209,25 +209,35 @@ export function NativeBridgeEffects() {
       );
     })().catch(() => undefined);
 
-    // Soin créé dans l'app : rappels reprogrammés si autorisés, sinon proposition (une fois).
+    // Soin créé, coché, reporté, modifié ou supprimé, réglage changé : les rappels du téléphone
+    // suivent. Seule une création peut proposer la permission (une fois).
     let careTimer: ReturnType<typeof setTimeout> | undefined;
-    const onCareScheduled = () => {
+    let created = false;
+    const resync = () => {
       clearTimeout(careTimer);
       careTimer = setTimeout(() => {
+        const offer = created;
+        created = false;
         void (async () => {
           const current = state.current;
           if (!current?.userId) return;
           if ((await getReminderPermission()) === 'granted') await syncDevice(current);
-          else await offerPermission.current();
+          else if (offer) await offerPermission.current();
         })().catch(() => undefined);
-      }, CARE_SCHEDULED_DEBOUNCE_MS);
+      }, CARE_DEBOUNCE_MS);
+    };
+    const onCareScheduled = () => {
+      created = true;
+      resync();
     };
     window.addEventListener(CARE_SCHEDULED_EVENT, onCareScheduled);
+    window.addEventListener(CARE_CHANGED_EVENT, resync);
 
     return () => {
       disposed = true;
       clearTimeout(careTimer);
       window.removeEventListener(CARE_SCHEDULED_EVENT, onCareScheduled);
+      window.removeEventListener(CARE_CHANGED_EVENT, resync);
       for (const handle of handles) void handle.remove();
     };
   }, []);

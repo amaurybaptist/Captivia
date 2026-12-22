@@ -6,6 +6,7 @@
  * ni écrit si la session en cours n'est plus celle de ce compte.
  */
 import { API_URL } from '../config';
+import { dayInZone, deviceTimeZone } from '../zoned-time';
 import { jwtSubject, readStorage, removeStorage, TOKEN_KEY, writeStorage } from '../session';
 import { readTarget, type ReadTarget } from './policy';
 import { noteServedFromStore } from './status';
@@ -32,36 +33,76 @@ const usable = (entry: StoredRead | undefined, minSavedAt: number): entry is Sto
   entry !== undefined && entry.savedAt >= minSavedAt && Date.now() - entry.savedAt <= MAX_AGE_MS;
 
 const DAY_MS = 86_400_000;
-const dayNumber = (day: string | null) => (day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(`${day}T00:00:00Z`) / DAY_MS : NaN);
+/** Jours lus quand la requête ne donne pas de fin (docs/AGENDA-ET-RAPPELS.md). */
+const DEFAULT_DAYS = 30;
+const dayNumber = (day: string | null | undefined) => (day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(`${day}T00:00:00Z`) / DAY_MS : NaN);
+const dayOf = (value: number) => new Date(value * DAY_MS).toISOString().slice(0, 10);
+
+interface HeldAgenda {
+  from?: string;
+  to?: string;
+  today?: string;
+  timeZone?: string;
+  items?: { day?: string; status?: string }[];
+  missed?: unknown[];
+}
+
+/** Ce qui change le contenu d'un agenda, période et langue mises à part. */
+function agendaKind(search: string): string {
+  const params = new URLSearchParams(search);
+  for (const name of ['from', 'to', 'locale']) params.delete(name);
+  params.sort();
+  return params.toString();
+}
+
+function currentDay(timeZone: string | undefined): string {
+  try {
+    return dayInZone(new Date(), timeZone ?? deviceTimeZone() ?? 'UTC');
+  } catch {
+    return dayInZone(new Date(), 'UTC');
+  }
+}
 
 /**
- * L'agenda se demande par période relative à aujourd'hui : l'adresse change chaque jour. À défaut de
- * la période exacte, celle qui en couvre le plus (la moitié au moins), réduite aux jours demandés.
+ * L'agenda se demande par période, souvent relative à aujourd'hui : l'adresse change chaque jour. La
+ * copie qui couvre le plus de la période (la moitié au moins) sert, réduite aux jours demandés et
+ * remise à la date du jour : ce qui restait à faire la veille passe dans les soins oubliés.
  */
-export function closestAgenda(entries: StoredRead[], search: string): StoredRead | null {
+export function closestAgenda(entries: StoredRead[], search: string): (StoredRead & { until: string | null }) | null {
   const wanted = new URLSearchParams(search);
-  const from = dayNumber(wanted.get('from'));
-  const to = dayNumber(wanted.get('to'));
-  if (!(to >= from)) return null;
-  let best: { entry: StoredRead; days: number } | null = null;
+  const kind = agendaKind(search);
+  let best: { entry: StoredRead; data: HeldAgenda; days: number; from: number; to: number; heldTo: number; today: string } | null = null;
   for (const entry of entries) {
+    if (agendaKind(entry.search) !== kind) continue;
+    let data: HeldAgenda;
+    try {
+      data = JSON.parse(entry.body) as HeldAgenda;
+    } catch {
+      continue;
+    }
+    if (!data || !Array.isArray(data.items)) continue;
+    const today = currentDay(data.timeZone);
+    const from = dayNumber(wanted.get('from') ?? today);
+    const to = wanted.has('to') ? dayNumber(wanted.get('to')) : from + DEFAULT_DAYS - 1;
     const held = new URLSearchParams(entry.search);
-    const days = Math.min(to, dayNumber(held.get('to'))) - Math.max(from, dayNumber(held.get('from'))) + 1;
+    const heldTo = dayNumber(data.to ?? held.get('to'));
+    const days = Math.min(to, heldTo) - Math.max(from, dayNumber(data.from ?? held.get('from'))) + 1;
     if (!(days >= (to - from + 1) / 2)) continue;
-    if (!best || days > best.days || (days === best.days && entry.savedAt > best.entry.savedAt)) best = { entry, days };
+    if (!best || days > best.days || (days === best.days && entry.savedAt > best.entry.savedAt)) best = { entry, data, days, from, to, heldTo, today };
   }
   if (!best) return null;
-  try {
-    const data = JSON.parse(best.entry.body) as { items?: { day?: string }[] };
-    if (!Array.isArray(data.items)) return null;
-    const items = data.items.filter((item) => {
-      const day = dayNumber(item.day ?? null);
-      return day >= from && day <= to;
-    });
-    return { ...best.entry, body: JSON.stringify({ ...data, from: wanted.get('from'), to: wanted.get('to'), items }) };
-  } catch {
-    return null;
-  }
+  const { entry, data, from, to, heldTo, today } = best;
+  const items = data.items!.filter((item) => dayNumber(item.day) >= from && dayNumber(item.day) <= to);
+  const late = data.items!.filter((item) => item.status === 'pending' && data.today && item.day && item.day >= data.today && item.day < today);
+  const body = JSON.stringify({
+    ...data,
+    from: dayOf(from),
+    to: dayOf(to),
+    today,
+    items,
+    ...(data.missed ? { missed: [...data.missed, ...late] } : {}),
+  });
+  return { ...entry, body, until: heldTo < to ? dayOf(heldTo) : null };
 }
 
 /** Réponse trop lourde à garder : ses photos (data URL) partent, le carnet reste lisible. */
@@ -73,9 +114,8 @@ function withoutPhotos(body: string): string {
 /** Marque une réponse venue de l'appareil : elle ne prouve rien sur l'état actuel du serveur. */
 export const SAVED_COPY_HEADER = 'X-Captivia-Saved-At';
 
-function toResponse(entry: StoredRead, search: string): Response {
-  const [held, wanted] = [entry.search, search].map((query) => new URLSearchParams(query).get('to'));
-  noteServedFromStore(entry.savedAt, held && wanted && held < wanted ? held : null);
+function toResponse(entry: StoredRead & { until?: string | null }): Response {
+  noteServedFromStore(entry.savedAt, entry.until ?? null);
   return new Response(entry.body, { status: 200, headers: { 'Content-Type': 'application/json', [SAVED_COPY_HEADER]: String(entry.savedAt) } });
 }
 
@@ -104,12 +144,14 @@ export function offlineRead(url: string, method: string | undefined, bearer: str
     },
     async recall(minSavedAt = 0) {
       if (!allowed()) return null;
-      const exact = await store.get(key);
-      let entry = usable(exact, minSavedAt) ? exact : null;
-      if (!entry && pathname === '/users/me/agenda') {
+      let entry: StoredRead | null | undefined;
+      if (pathname === '/users/me/agenda') {
         entry = closestAgenda((await store.siblings(owner, pathname)).filter((held) => usable(held, minSavedAt)), search);
+      } else {
+        entry = await store.get(key);
+        if (!usable(entry, minSavedAt)) entry = null;
       }
-      return entry && allowed() ? toResponse(entry, search) : null;
+      return entry && allowed() ? toResponse(entry) : null;
     },
   };
 }

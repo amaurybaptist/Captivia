@@ -33,19 +33,17 @@ const within = <T>(promise: Promise<T>, ms = 1500): Promise<T | 'bloqué'> =>
   Promise.race([promise, new Promise<'bloqué'>((resolve) => setTimeout(() => resolve('bloqué'), ms))]);
 
 const agenda = {
-  items: [
+  items: [],
+  reminders: [
     {
       id: 'vaccination:v1:2099-01-02',
-      date: '2099-01-02T08:00:00.000Z',
-      day: '2099-01-02',
-      allDay: true,
+      at: '2099-01-02T08:00:00.000Z',
       type: 'vaccination',
+      sourceId: 'v1',
+      occurrenceAt: '2099-01-02T08:00:00.000Z',
       animalId: 'a1',
       animalName: 'Mochi',
       title: 'Rage',
-      detail: null,
-      status: 'pending',
-      sourceId: 'v1',
     },
   ],
   generatedAt: '2099-01-01T00:00:00.000Z',

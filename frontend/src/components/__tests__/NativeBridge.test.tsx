@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { CARE_SCHEDULED_EVENT } from '@/lib/care-events';
+import { CARE_CHANGED_EVENT, CARE_SCHEDULED_EVENT } from '@/lib/care-events';
 
 // --- Plugins et dépendances mockés ------------------------------------------
 type Listener = (payload: never) => void;
@@ -192,30 +192,23 @@ describe('NativeBridge', () => {
     expect(mockPush).not.toHaveBeenCalled();
   });
 
-  it('un rappel touché ouvre la fiche de l’animal', async () => {
+  it.each([
+    ['locale', 'localNotificationActionPerformed', (data: object) => ({ id: 1, extra: { kind: REMINDER_KIND, ...data } })],
+    ['distante (W6-07)', 'pushNotificationActionPerformed', (data: object) => ({ id: 'm1', data: { kind: 'captivia-push', ...data } })],
+  ])('une notification %s touchée ouvre le soin dans l’agenda', async (_name, event, notification) => {
     render(<NativeBridgeEffects />);
     await flush();
     mockPush.mockClear();
-    fire('localNotificationActionPerformed', { actionId: 'tap', notification: { id: 1, extra: { kind: REMINDER_KIND, animalId: 'a 1' } } });
-    expect(mockPush).toHaveBeenCalledWith('/fr/mes-animaux/detail/?id=a%201');
-    mockPush.mockClear();
-    fire('localNotificationActionPerformed', { actionId: 'tap', notification: { id: 2, extra: { kind: 'autre', animalId: 'x' } } });
-    expect(mockPush).not.toHaveBeenCalled();
-  });
+    const occurrenceAt = '2026-10-04T06:00:00.000Z';
+    fire(event, { actionId: 'tap', notification: notification({ careType: 'routine', sourceId: 'r1', occurrenceAt, animalId: 'a1' }) });
+    const route = mockPush.mock.lastCall[0] as string;
+    expect(route.startsWith('/fr/agenda/?')).toBe(true);
+    expect(Object.fromEntries(new URL(route, 'https://x').searchParams)).toEqual({ soinType: 'routine', source: 'r1', heure: occurrenceAt });
 
-  it('W6-07 : une notification distante touchée ouvre la fiche de l’animal (sinon l’agenda)', async () => {
-    render(<NativeBridgeEffects />);
-    await flush();
-    mockPush.mockClear();
-    fire('pushNotificationActionPerformed', {
-      actionId: 'tap',
-      notification: { id: 'm1', data: { kind: 'captivia-push', animalId: 'a 1', eventId: 'e1' } },
-    });
-    expect(mockPush).toHaveBeenLastCalledWith('/fr/mes-animaux/detail/?id=a%201');
-    fire('pushNotificationActionPerformed', { actionId: 'tap', notification: { id: 'm2', data: { kind: 'captivia-push' } } });
+    fire(event, { actionId: 'tap', notification: notification({}) });
     expect(mockPush).toHaveBeenLastCalledWith('/fr/agenda/');
     mockPush.mockClear();
-    fire('pushNotificationActionPerformed', { actionId: 'tap', notification: { id: 'm3', data: { kind: 'autre' } } });
+    fire(event, { actionId: 'tap', notification: notification({ kind: 'autre', sourceId: 'x' }) });
     expect(mockPush).not.toHaveBeenCalled();
   });
 
@@ -340,6 +333,26 @@ describe('NativeBridge', () => {
         authToken: 'jwt',
         locale: 'fr',
       });
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it('soin coché, reporté ou supprimé : rappels du téléphone mis à jour, sans proposer la permission', async () => {
+      mockAuth = { user: { id: 'u1' }, token: 'jwt', isLoading: false };
+      render(<NativeBridgeEffects />);
+      await flush();
+      mockSync.mockClear();
+      const change = async () => {
+        act(() => window.dispatchEvent(new Event(CARE_CHANGED_EVENT)));
+        await act(async () => {
+          await new Promise((r) => setTimeout(r, 450));
+        });
+      };
+      await change();
+      expect(mockSync).toHaveBeenCalledTimes(1);
+
+      mockPermission.mockResolvedValue('prompt');
+      await change();
+      expect(mockSync).toHaveBeenCalledTimes(1);
       expect(screen.queryByRole('dialog')).toBeNull();
     });
 

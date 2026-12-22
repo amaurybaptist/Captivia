@@ -88,14 +88,14 @@ describe('WebPushSender', () => {
   });
 
   describe('without VAPID keys', () => {
-    it('is a no-op: no DB read, no push, returns false', async () => {
+    it('is a no-op: no DB read, no push, reaches nobody', async () => {
       const sender = new WebPushSender(prisma);
 
       expect(sender.enabled).toBe(false);
       expect(sender.publicKey).toBeNull();
       await expect(
-        sender.sendToUser('u1', { title: 'T', body: 'B' }),
-      ).resolves.toBe(false);
+        sender.deliver('u1', { title: 'T', body: 'B' }),
+      ).resolves.toMatchObject({ sent: 0 });
       expect(findMany).not.toHaveBeenCalled();
       expect(sendNotification).not.toHaveBeenCalled();
       expect(setVapidDetails).not.toHaveBeenCalled();
@@ -120,8 +120,8 @@ describe('WebPushSender', () => {
       expect(sender.enabled).toBe(false);
       expect(sender.publicKey).toBeNull();
       await expect(
-        sender.sendToUser('u1', { title: 'T', body: 'B' }),
-      ).resolves.toBe(false);
+        sender.deliver('u1', { title: 'T', body: 'B' }),
+      ).resolves.toMatchObject({ sent: 0 });
       expect(sendNotification).not.toHaveBeenCalled();
     });
   });
@@ -145,13 +145,13 @@ describe('WebPushSender', () => {
       findMany.mockResolvedValue([sub('a'), sub('b')]);
       const sender = new WebPushSender(prisma);
 
-      const ok = await sender.sendToUser('u1', {
+      const res = await sender.deliver('u1', {
         title: 'Nourrir Rex',
         body: 'Rex',
         data: { animalId: 'an1', locale: 'fr' },
       });
 
-      expect(ok).toBe(true);
+      expect(res).toEqual({ sent: 2, failed: 0, removed: 0 });
       expect(findMany).toHaveBeenCalledWith({ where: { userId: 'u1' } });
       expect(sendNotification).toHaveBeenCalledTimes(2);
       const [pushSub, body, options] = sendNotification.mock.calls[0] as [
@@ -186,7 +186,7 @@ describe('WebPushSender', () => {
       findMany.mockResolvedValue([sub('a')]);
       const sender = new WebPushSender(prisma);
 
-      await sender.sendToUser('u1', {
+      await sender.deliver('u1', {
         title: 'T',
         body: 'B',
         ttlSeconds: 120.9,
@@ -199,14 +199,14 @@ describe('WebPushSender', () => {
       });
     });
 
-    it('returns false when the user has no subscription', async () => {
+    it('reaches nobody when the user has no subscription', async () => {
       withKeys();
       findMany.mockResolvedValue([]);
       const sender = new WebPushSender(prisma);
 
       await expect(
-        sender.sendToUser('u1', { title: 'T', body: 'B' }),
-      ).resolves.toBe(false);
+        sender.deliver('u1', { title: 'T', body: 'B' }),
+      ).resolves.toMatchObject({ sent: 0 });
       expect(sendNotification).not.toHaveBeenCalled();
     });
 
@@ -224,17 +224,6 @@ describe('WebPushSender', () => {
         expect(deleteMany).toHaveBeenCalledWith({ where: { id: 'gone' } });
       },
     );
-
-    it('sendToUser is false when the only subscription is gone', async () => {
-      withKeys();
-      findMany.mockResolvedValue([sub('gone')]);
-      sendNotification.mockRejectedValueOnce(pushError(410));
-      const sender = new WebPushSender(prisma);
-
-      await expect(
-        sender.sendToUser('u1', { title: 'T', body: 'B' }),
-      ).resolves.toBe(false);
-    });
 
     it('keeps the subscription on a transient error (500) and on network failures', async () => {
       withKeys();

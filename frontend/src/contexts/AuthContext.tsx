@@ -21,7 +21,7 @@ import { forgetPersonalEntries } from '@/lib/device-data';
 import { hardReload } from '@/lib/hard-navigate';
 import { forgetLeftovers, forgetOfflineData } from '@/lib/offline/reads';
 import { closeNotifications } from '@/lib/service-worker';
-import { unsubscribeFromPush } from '@/lib/web-push';
+import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
 import { PUSH_TOKEN_KEY, currentNativePushToken, unregisterNativePush } from '@/lib/native-push';
 
 interface User {
@@ -331,8 +331,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = (newToken: string, newUser: User, newRefreshToken?: string) => {
     // Connexion par-dessus une session ouverte (invité qui retrouve son compte, autre compte).
-    const previous = readStorage(TOKEN_KEY);
-    if (previous && isOtherAccount(newToken, previous)) {
+    const previousToken = readStorage(TOKEN_KEY);
+    const previousUser = parseStoredUser(readStorage(USER_KEY) ?? '');
+    if (previousToken && isOtherAccount(newToken, previousToken)) {
       // D'abord : si le stockage est plein, l'ancienne session ne doit pas rouvrir au lancement suivant.
       for (const key of [REFRESH_TOKEN_KEY, USER_KEY]) removeStorage(key);
       forgetPersonalEntries();
@@ -348,6 +349,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     else removeStorage(REFRESH_TOKEN_KEY);
     writeStorage(TOKEN_KEY, newToken);
     void forgetOfflineData(newUser.id);
+    // Un autre compte recevait ses rappels ici (essai sans compte, session expirée) : ils cessent.
+    // Dans l'app, l'API retire elle-même le jeton du téléphone à l'ancien compte (device-tokens).
+    if (previousUser?.id === newUser.id) return;
+    void (previousToken && previousUser ? unsubscribeFromPush(previousToken) : releaseForeignSubscription(newToken)).catch(() => undefined);
   };
 
   const updateToken = (newToken: string, newRefreshToken?: string) => {

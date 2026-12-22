@@ -1,6 +1,6 @@
-import CareAgenda from '@/components/agenda/CareAgenda';
+import { ClientRedirect } from '@/components/ClientRedirect';
 
-/** Titre d'onglet : celui de l'agenda (agenda/layout.tsx), dans la langue de la page. */
-export default function AgendaPage() {
-  return <CareAgenda />;
+/** L'agenda n'a plus qu'une page : le calendrier en est la vue Mois. */
+export default function AgendaCalendarRedirect() {
+  return <ClientRedirect href="/agenda?vue=mois" />;
 }

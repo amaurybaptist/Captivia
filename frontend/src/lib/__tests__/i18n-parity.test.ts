@@ -88,12 +88,12 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
     'Score', 'Question {position}', 'Licences',
   ]),
   es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible', 'Castor']),
-  de: new Set(['Bronze', 'Leptospirose', 'Diamant', 'Profil', 'Rang']),
-  it: new Set(['Dose', 'Email', 'Facile', 'Difficile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
+  de: new Set(['Bronze', 'Leptospirose', 'Diamant', 'Profil', 'Rang', 'Liste']),
+  it: new Set(['Dose', 'Email', 'E-mail', 'Facile', 'Difficile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
   pt: new Set([
     // Nom d'une maladie, identique dans cette langue
     'Leptospirose',
-    'Bronze', 'Dose', 'Email', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
+    'Bronze', 'Dose', 'Email', 'E-mail', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
     'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe', 'Castor',
   ]),
 };

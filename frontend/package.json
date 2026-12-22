@@ -17,8 +17,7 @@
     "screenshots:store": "node scripts/store-screenshots.mjs",
     "ios:prepare": "node scripts/prepare-ios.mjs",
     "screenshots:pwa": "node scripts/store-screenshots.mjs --pwa && node scripts/make-web-app.mjs --manifests",
-    "store:check": "node scripts/check-store-texts.mjs",
-    "test:notifications:local": "node scripts/check-notifications-local.mjs"
+    "store:check": "node scripts/check-store-texts.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.9",

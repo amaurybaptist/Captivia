@@ -241,6 +241,11 @@ describe('Hardening E2E — verrouillage des corrections sécurité/fonctionnell
         .expect(201);
 
       expect(routine.body).toHaveProperty('id');
+      // Une routine créée après 08:00 ne commence que le lendemain : ce compte existe depuis hier.
+      await prisma.routine.update({
+        where: { id: bodyOf<IdBody>(routine).id },
+        data: { createdAt: new Date(Date.now() - 2 * 86_400_000) },
+      });
     });
 
     it('GET /users/me/notification-events?date=today → ≥1 event SANS préférences', async () => {

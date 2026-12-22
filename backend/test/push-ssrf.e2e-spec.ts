@@ -20,7 +20,7 @@ jest.setTimeout(60_000);
  * Non-régression (revue de sécurité, constat 2) : Web Push ne doit plus servir de SSRF aveugle.
  * - un endpoint hors liste blanche (IP interne, port exotique, hôte inconnu) est refusé (400) ;
  * - une ligne déjà en base vers une adresse interne n'est JAMAIS appelée (revérification à l'envoi) ;
- * - POST /users/me/test-notification ne renvoie que `{ sent: boolean }` (plus d'oracle) ;
+ * - POST /users/me/test-notification ne renvoie que des booléens par canal (plus d'oracle) ;
  * - au plus 10 abonnements par compte (le plus ancien est remplacé).
  * Aucun appel réseau externe : seuls des endpoints refusés sont « envoyés ».
  */
@@ -131,7 +131,7 @@ describe('Web Push — SSRF et oracle (constat 2)', () => {
     expect(connections).toEqual([]);
   });
 
-  it("une ligne héritée vers une adresse interne n'est jamais appelée ; test-notification ne renvoie que { sent: false }", async () => {
+  it("une ligne héritée vers une adresse interne n'est jamais appelée ; test-notification ne dit que « non reçu »", async () => {
     const { token, id } = await register('legacy');
     await prisma.pushSubscription.create({
       data: {
@@ -148,7 +148,7 @@ describe('Web Push — SSRF et oracle (constat 2)', () => {
       .expect(201);
     const elapsed = Date.now() - t0;
 
-    expect(res.body).toEqual({ sent: false });
+    expect(res.body).toEqual({ sent: false, push: false, email: false });
     expect(elapsed).toBeLessThan(2_000);
     await new Promise((r) => setTimeout(r, 100));
     expect(connections).toEqual([]);

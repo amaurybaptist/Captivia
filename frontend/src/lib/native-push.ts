@@ -15,14 +15,15 @@
  *   (`PushNotifications.unregister()`) : même si le serveur n'a pas pu être joint, FCM répondra
  *   UNREGISTERED au prochain envoi et le serveur purgera la ligne. Un `register()` ultérieur
  *   (reconnexion, rappels réactivés) obtient un nouveau jeton.
- * - Notification touchée : `pushNotificationRoute` donne la page à ouvrir (fiche de l'animal).
+ * - Notification touchée : `pushNotificationRoute` donne la page à ouvrir (le soin dans l'agenda).
  *
  * Plugin importé à la demande : rien dans le bundle web, aucun effet hors de l'app native.
  */
 import { authFetch } from './api';
+import { careLink } from './care-link';
 import { API_URL } from './config';
 import type { SyncResult } from './local-reminders';
-import { animalDetailPath, getPlatform, isNative, tokenStorage } from './platform';
+import { getPlatform, isNative, tokenStorage } from './platform';
 
 /** Marque des notifications distantes Captivia (`data.kind`, posée par l'API). */
 export const NATIVE_PUSH_KIND = 'captivia-push';
@@ -268,14 +269,12 @@ export async function syncNativePush(result: SyncResult, current: Omit<PushSessi
 }
 
 /**
- * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) :
- * fiche de l'animal concerné, sinon l'agenda. null pour une notification étrangère.
+ * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) : le soin
+ * dans l'agenda, ou l'agenda. null pour une notification étrangère.
  */
 export function pushNotificationRoute(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const { kind, animalId } = data as { kind?: unknown; animalId?: unknown };
-  if (kind !== NATIVE_PUSH_KIND) return null;
-  return typeof animalId === 'string' && animalId ? animalDetailPath(animalId) : '/agenda';
+  return (data as { kind?: unknown }).kind === NATIVE_PUSH_KIND ? careLink(data) : null;
 }
 
 /** Tests uniquement : remet l'état du module à zéro. */
