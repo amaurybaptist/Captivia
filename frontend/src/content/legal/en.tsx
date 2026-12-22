@@ -694,6 +694,10 @@ export function buildEnContent(locale: string): LegalContent {
               <li>
                 <A href="https://eol.org">Encyclopedia of Life</A>: licence specific to each item, as stated by EOL.
               </li>
+              <li>
+                <A href="https://animaldiversity.org">Animal Diversity Web</A> (University of Michigan): suggested reading
+                after some quiz questions. None of its text is reproduced.
+              </li>
             </UL>
           ),
         },
@@ -709,16 +713,25 @@ export function buildEnContent(locale: string): LegalContent {
                 are shared under the same licence.
               </P>
               <PhotoCreditsTable lang="en" />
+              <P>
+                The photographs in the animal quiz come from Wikimedia Commons and iNaturalist; they have been resized and
+                converted to WebP. The author and licence appear below each photo, and the full list is on the{' '}
+                {L(LEGAL_ROUTES.quizPhotos, 'Quiz photos')} page.
+              </P>
             </>
           ),
         },
         {
           id: 'software',
-          title: 'Fonts and icons',
+          title: 'Fonts, icons and textures',
           body: (
             <UL>
               <li>Fraunces, IBM Plex Sans and IBM Plex Mono fonts: SIL Open Font License 1.1.</li>
               <li>Lucide icons: ISC licence.</li>
+              <li>
+                Ground textures in the habitat studio: <A href="https://ambientcg.com">ambientCG</A>, CC0 1.0 (public
+                domain), resized and converted to WebP.
+              </li>
             </UL>
           ),
         },

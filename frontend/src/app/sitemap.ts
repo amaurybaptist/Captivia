@@ -10,6 +10,7 @@ const PUBLIC_PATHS = [
   '',
   '/especes',
   '/habitat',
+  '/jeu',
   '/guides',
   '/magasin',
   '/transparency',

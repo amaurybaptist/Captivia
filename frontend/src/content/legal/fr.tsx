@@ -729,6 +729,10 @@ export function buildFrContent(locale: string): LegalContent {
                 <A href="https://eol.org">Encyclopedia of Life</A> : licence propre à chaque contenu, indiquée par
                 EOL.
               </li>
+              <li>
+                <A href="https://animaldiversity.org">Animal Diversity Web</A> (University of Michigan) : lecture
+                proposée après certaines questions du quiz. Aucun de ses textes n&apos;est repris.
+              </li>
             </UL>
           ),
         },
@@ -745,16 +749,26 @@ export function buildFrContent(locale: string): LegalContent {
                 diffusées sous la même licence.
               </P>
               <PhotoCreditsTable lang="fr" />
+              <P>
+                Les photographies du quiz des animaux viennent de Wikimedia Commons et d&apos;iNaturalist ; elles ont été
+                réduites et converties au format WebP. L&apos;auteur et la licence s&apos;affichent sous chaque photo, et la liste
+                complète se trouve sur la page {L(LEGAL_ROUTES.quizPhotos, 'Photos du quiz')}.
+              </P>
             </>
           ),
         },
         {
           id: 'logiciels',
-          title: 'Polices et icônes',
+          title: 'Polices, icônes et textures',
           body: (
             <UL>
               <li>Polices Fraunces, IBM Plex Sans et IBM Plex Mono : SIL Open Font License 1.1.</li>
               <li>Icônes Lucide : licence ISC.</li>
+              <li>
+                Textures de sol de l&apos;atelier d&apos;habitat :{' '}
+                <A href="https://ambientcg.com">ambientCG</A>, CC0 1.0 (domaine public), réduites et converties au
+                format WebP.
+              </li>
             </UL>
           ),
         },

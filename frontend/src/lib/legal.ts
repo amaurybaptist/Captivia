@@ -103,6 +103,7 @@ export const LEGAL_ROUTES = {
   privacy: '/confidentialite',
   terms: '/cgu',
   sources: '/sources-et-licences',
+  quizPhotos: '/sources-et-licences/photos-du-quiz',
   transparency: '/transparency',
   accountDeletion: '/suppression-compte',
   accountSettings: '/parametres/compte',
