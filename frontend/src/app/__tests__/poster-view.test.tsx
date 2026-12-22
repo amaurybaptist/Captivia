@@ -86,6 +86,20 @@ describe('affiche et étiquette à imprimer', () => {
     expect(container.querySelector('.poster-sheet svg[data-kind]')).toBeNull();
   });
 
+  it('beaucoup de lignes courtes : la feuille se resserre, seul le texte libre peut céder', async () => {
+    getPublic.mockResolvedValue({ ...profile, lost: { ...profile.lost!, message: Array.from({ length: 10 }, (_, i) => `Ligne ${i}`).join('\n') } });
+    const { container } = renderPoster();
+    await screen.findByRole('heading', { level: 2, name: 'PERDUE' });
+    expect(container.querySelector('.poster-sheet')).toHaveAttribute('data-density', 'high');
+    expect(POSTER_CSS).toContain('.poster-sheet>*{flex-shrink:0}');
+  });
+
+  it('avis hors ligne : proposer de le remettre en ligne, pas de le recommencer', async () => {
+    getLost.mockResolvedValue({ ...notice, active: false, lapsed: true } as LostNoticeState);
+    renderPoster();
+    expect(await screen.findByText('L’avis de recherche est hors ligne')).toBeInTheDocument();
+  });
+
   it('languettes facultatives, impression par le navigateur', async () => {
     const print = jest.fn();
     window.print = print;

@@ -78,7 +78,7 @@
     "sightingTooMany": "Es wurden gerade mehrere Nachrichten gesendet. Versuchen Sie es in einer Stunde erneut.",
     "sightingClosed": "Diese Suchmeldung ist nicht mehr online: Vielleicht wurde das Tier gefunden.",
     "foundTitle": "Haben Sie {name} gerade gefunden?",
-    "foundBody": "Eine Tierarztpraxis oder ein Tierheim kann die Kennzeichnung auslesen und die Halterin oder den Halter erreichen.",
+    "foundBody": "Eine Tierarztpraxis oder ein Tierheim kann prüfen, ob das Tier gekennzeichnet ist, und die Halterin oder den Halter erreichen.",
     "unavailableTitle": "Diese Seite ist nicht online",
     "unavailableBody": "Der Link ist vielleicht unvollständig, veraltet oder deaktiviert.",
     "adviceTitle": "Haben Sie ein Tier gefunden?",
@@ -90,7 +90,20 @@
     "ownerAction": "Meine Tiere öffnen",
     "errorTitle": "Die Seite lädt nicht",
     "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "sharedWith": "Mit Captivia geteilte Seite"
+    "sharedWith": "Mit Captivia geteilte Seite",
+    "kinds": {
+      "cat": "Katze",
+      "dog": "Hund",
+      "rabbit": "Kaninchen",
+      "ferret": "Frettchen",
+      "guineaPig": "Meerschweinchen",
+      "hamster": "Hamster",
+      "greyParrot": "Graupapagei",
+      "cockatiel": "Nymphensittich",
+      "budgerigar": "Wellensittich",
+      "tortoise": "Landschildkröte",
+      "horse": "Pferd"
+    }
   },
   "publicLink": {
     "enableLabel": "Öffentliche Seite online",
@@ -3419,7 +3432,7 @@
     "foundHelp": "Ort, Nachricht und Kontakt verschwinden sofort von der öffentlichen Seite.",
     "foundDone": "Willkommen zu Hause, {name}. Die Suchmeldung und Ihre Kontaktdaten sind nicht mehr online.",
     "undo": "Suchmeldung wieder online stellen",
-    "closeError": "Die Suchmeldung ist noch online. Versuchen Sie es erneut.",
+    "closeError": "Die Suchmeldung konnte nicht zurückgenommen werden. Versuchen Sie es erneut.",
     "offline": "Offline",
     "lapsed": "Wir haben 90 Tage nichts von Ihnen gehört, deshalb ist die Suchmeldung nicht mehr öffentlich. Alles, was Sie geschrieben haben, ist hier gespeichert.",
     "onlineUntil": "Online bis zum {date}. Vorher fragen wir Sie, ob sie weiterlaufen soll.",
@@ -3429,7 +3442,9 @@
     "confirmError": "Ihre Antwort wurde nicht gespeichert. Versuchen Sie es noch einmal.",
     "missing": "Diese Suchmeldung wurde bereits zurückgenommen. Laden Sie die Seite neu.",
     "today": "Heute",
-    "yesterday": "Gestern"
+    "yesterday": "Gestern",
+    "kept": "Notiert: Die Suchmeldung bleibt bis zum {date} online.",
+    "onlineUntilApp": "Online bis zum {date}. Kommen Sie vorher hierher zurück, damit sie online bleibt."
   },
   "poster": {
     "title": "Zum Drucken für {name}",
@@ -3455,6 +3470,8 @@
     "needPageTitle": "Das Etikett trägt den QR-Code der dauerhaften Seite",
     "needPageBody": "Stellen Sie die öffentliche Seite in der Akte online (Premium), damit dieser QR-Code das ganze Jahr funktioniert.",
     "loadError": "Das Dokument kann nicht angezeigt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "loading": "Dokument wird vorbereitet"
+    "loading": "Dokument wird vorbereitet",
+    "offlineTitle": "Die Suchmeldung ist offline",
+    "offlineBody": "Stellen Sie sie in der Akte wieder online: Das Plakat übernimmt dann Ihre Angaben."
   }
 }

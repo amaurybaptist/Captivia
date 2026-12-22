@@ -64,7 +64,13 @@ describe('page publique d’un animal', () => {
     expect(container.querySelector('a[href^="tel:"]')).toBeNull();
   });
 
-  it('hors français : le groupe traduit, jamais le nom français', async () => {
+  it('hors français : l’animal courant est nommé dans la langue du passant', async () => {
+    renderPage('de');
+    expect(await screen.findByText('Katze · Weiblich · Geboren 2021')).toBeInTheDocument();
+  });
+
+  it('hors français, espèce rare : le groupe traduit, jamais le nom français', async () => {
+    getPublicAnimal.mockResolvedValue({ ...profile, species: { ...profile.species!, scientificName: 'Genetta genetta' } });
     renderPage('de');
     expect(await screen.findByText('Säugetier · Weiblich · Geboren 2021')).toBeInTheDocument();
     expect(screen.queryByText(/Chat domestique/)).not.toBeInTheDocument();

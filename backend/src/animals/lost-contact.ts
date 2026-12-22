@@ -6,7 +6,7 @@ export interface PublicContact {
 }
 
 /** Chiffres et séparateurs usuels d'un numéro : aucun caractère actif dans un lien `tel:`. */
-const PHONE = /^[+(]?[0-9(][0-9 ().\-/]{4,38}$/;
+const PHONE = /^\(?\+?[0-9(][0-9 ().\-/]{4,38}$/;
 
 /** Espaces normalisés (un collage apporte des insécables) ; `null` si le contact est vide. */
 export function normalizeContact(value: string): string | null {
@@ -25,8 +25,10 @@ export function parsePublicContact(
   if (contact.includes('@')) {
     return isEmail(contact) ? { kind: 'email', value: contact } : null;
   }
-  const digits = contact.replace(/\D/g, '').length;
-  return PHONE.test(contact) && digits >= 6 && digits <= 16
-    ? { kind: 'phone', value: contact }
+  // Tirets typographiques d'un numéro collé.
+  const phone = contact.replace(/[\u2010-\u2015\u2212]/g, '-');
+  const digits = phone.replace(/\D/g, '').length;
+  return PHONE.test(phone) && digits >= 6 && digits <= 16
+    ? { kind: 'phone', value: phone }
     : null;
 }

@@ -78,7 +78,7 @@
     "sightingTooMany": "Acabaram de ser enviadas várias mensagens. Tente de novo dentro de uma hora.",
     "sightingClosed": "Este aviso já não está online: o animal pode ter sido encontrado.",
     "foundTitle": "Acabou de encontrar {name}?",
-    "foundBody": "Um veterinário ou um abrigo pode ler a identificação e contactar o dono.",
+    "foundBody": "Um veterinário ou um abrigo pode verificar se o animal está identificado e contactar o dono.",
     "unavailableTitle": "Esta página não está online",
     "unavailableBody": "O link pode estar incompleto, ser antigo ou estar desativado.",
     "adviceTitle": "Encontrou um animal?",
@@ -90,7 +90,20 @@
     "ownerAction": "Abrir os meus animais",
     "errorTitle": "A página não carrega",
     "errorBody": "Verifique a sua ligação e tente de novo.",
-    "sharedWith": "Página partilhada com a Captivia"
+    "sharedWith": "Página partilhada com a Captivia",
+    "kinds": {
+      "cat": "Gato",
+      "dog": "Cão",
+      "rabbit": "Coelho",
+      "ferret": "Furão",
+      "guineaPig": "Porquinho-da-índia",
+      "hamster": "Hamster",
+      "greyParrot": "Papagaio-cinzento",
+      "cockatiel": "Caturra",
+      "budgerigar": "Periquito",
+      "tortoise": "Tartaruga terrestre",
+      "horse": "Cavalo"
+    }
   },
   "publicLink": {
     "enableLabel": "Página pública online",
@@ -3419,7 +3432,7 @@
     "foundHelp": "O local, a mensagem e o contacto desaparecem de imediato da página pública.",
     "foundDone": "Que bom ter-te de volta a casa, {name}. O aviso e os seus contactos já não estão online.",
     "undo": "Voltar a colocar o aviso online",
-    "closeError": "O aviso continua online. Tente de novo.",
+    "closeError": "Não foi possível retirar o aviso. Tente de novo.",
     "offline": "Offline",
     "lapsed": "O aviso esteve 90 dias sem notícias suas e já não é público. Tudo o que escreveu está guardado aqui.",
     "onlineUntil": "Online até {date}. Antes disso, perguntamos-lhe se deve continuar.",
@@ -3429,7 +3442,9 @@
     "confirmError": "A sua resposta não ficou guardada. Tente novamente.",
     "missing": "Este aviso já foi retirado. Recarregue a página.",
     "today": "Hoje",
-    "yesterday": "Ontem"
+    "yesterday": "Ontem",
+    "kept": "Registado: o aviso continua online até {date}.",
+    "onlineUntilApp": "Online até {date}. Volte aqui antes dessa data para o manter online."
   },
   "poster": {
     "title": "Para imprimir: {name}",
@@ -3455,6 +3470,8 @@
     "needPageTitle": "A etiqueta leva o código QR da página permanente",
     "needPageBody": "Coloque a página pública online na ficha (Premium) para que este código QR funcione todo o ano.",
     "loadError": "Não é possível mostrar o documento. Verifique a sua ligação e tente de novo.",
-    "loading": "A preparar o documento"
+    "loading": "A preparar o documento",
+    "offlineTitle": "O aviso de desaparecimento está offline",
+    "offlineBody": "Volte a colocá-lo online na ficha: o cartaz usará o que tinha escrito."
   }
 }

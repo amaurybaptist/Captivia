@@ -78,7 +78,7 @@
     "sightingTooMany": "Sono appena stati inviati diversi messaggi. Riprova tra un’ora.",
     "sightingClosed": "Questo avviso non è più online: forse l’animale è stato ritrovato.",
     "foundTitle": "Hai appena trovato {name}?",
-    "foundBody": "Un veterinario o un rifugio può leggere la sua identificazione e contattare il proprietario.",
+    "foundBody": "Un veterinario o un rifugio può verificare se l’animale è identificato e contattare il proprietario.",
     "unavailableTitle": "Questa pagina non è online",
     "unavailableBody": "Il link è forse incompleto, vecchio o disattivato.",
     "adviceTitle": "Hai trovato un animale?",
@@ -90,7 +90,20 @@
     "ownerAction": "Apri i miei animali",
     "errorTitle": "La pagina non si carica",
     "errorBody": "Controlla la connessione, poi riprova.",
-    "sharedWith": "Pagina condivisa con Captivia"
+    "sharedWith": "Pagina condivisa con Captivia",
+    "kinds": {
+      "cat": "Gatto",
+      "dog": "Cane",
+      "rabbit": "Coniglio",
+      "ferret": "Furetto",
+      "guineaPig": "Porcellino d’India",
+      "hamster": "Criceto",
+      "greyParrot": "Pappagallo cenerino",
+      "cockatiel": "Calopsitta",
+      "budgerigar": "Cocorita",
+      "tortoise": "Tartaruga di terra",
+      "horse": "Cavallo"
+    }
   },
   "publicLink": {
     "enableLabel": "Pagina pubblica online",
@@ -3419,7 +3432,7 @@
     "foundHelp": "Il luogo, il messaggio e il contatto spariscono subito dalla pagina pubblica.",
     "foundDone": "Che bello riaverti a casa, {name}. L’avviso e i tuoi recapiti non sono più online.",
     "undo": "Rimetti l’avviso online",
-    "closeError": "L’avviso è ancora online. Riprova.",
+    "closeError": "Non è stato possibile togliere l’avviso. Riprova.",
     "offline": "Non online",
     "lapsed": "L’avviso è rimasto 90 giorni senza tue notizie e non è più pubblico. Tutto quello che avevi scritto è conservato qui.",
     "onlineUntil": "Online fino al {date}. Prima ti chiederemo se deve continuare.",
@@ -3429,7 +3442,9 @@
     "confirmError": "La tua risposta non è stata salvata. Riprova.",
     "missing": "Questo avviso è già stato tolto. Ricarica la pagina.",
     "today": "Oggi",
-    "yesterday": "Ieri"
+    "yesterday": "Ieri",
+    "kept": "Fatto: l’avviso resta online fino al {date}.",
+    "onlineUntilApp": "Online fino al {date}. Torna qui prima di quella data per mantenerlo online."
   },
   "poster": {
     "title": "Da stampare per {name}",
@@ -3455,6 +3470,8 @@
     "needPageTitle": "L’etichetta porta il codice QR della pagina permanente",
     "needPageBody": "Metti la pagina pubblica online dalla sua scheda (Premium) perché questo codice QR funzioni tutto l’anno.",
     "loadError": "Il documento non è visibile. Controlla la connessione, poi riprova.",
-    "loading": "Preparazione del documento"
+    "loading": "Preparazione del documento",
+    "offlineTitle": "L’avviso di smarrimento non è online",
+    "offlineBody": "Rimettilo online dalla sua scheda: il volantino userà quello che avevi scritto."
   }
 }

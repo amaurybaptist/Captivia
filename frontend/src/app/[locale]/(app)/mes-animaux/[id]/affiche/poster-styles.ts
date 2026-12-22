@@ -4,7 +4,7 @@
  *
  * Toutes les cotes sont en `--u` : 1 mm à l'impression, 1/210 de la largeur à l'écran. L'aperçu est
  * donc la feuille elle-même, réduite, sur un téléphone comme sur un ordinateur. Encre foncée sur
- * papier blanc, sans aplat : lisible en noir et blanc et par des navigateurs qui n'impriment pas les fonds.
+ * papier blanc, sans aplat (le texte libre est le seul bloc qui cède de la place : le contact reste entier) : lisible en noir et blanc et par des navigateurs qui n'impriment pas les fonds.
  */
 export const POSTER_CSS = `
 .poster-page{container-type:inline-size;width:100%;max-width:210mm;margin:0 auto}
@@ -25,12 +25,14 @@ export const POSTER_CSS = `
 .poster-facts{margin-top:calc(var(--u)*2)!important;font-size:calc(var(--u)*5);text-align:center;color:var(--p-soft)}
 .poster-since{font-size:calc(var(--u)*7);font-weight:600;text-align:center;overflow-wrap:anywhere}
 .poster-place{font-size:calc(var(--u)*6);text-align:center;overflow-wrap:anywhere}
-.poster-text{display:grid;gap:calc(var(--u)*2);font-size:calc(var(--u)*5);overflow-wrap:anywhere}
+.poster-sheet>*{flex-shrink:0}
+.poster-sheet>.poster-text{flex-shrink:1;min-height:0;overflow:hidden}
+.poster-text{display:grid;align-content:start;gap:calc(var(--u)*2);font-size:calc(var(--u)*5);overflow-wrap:anywhere}
 .poster-text p{white-space:pre-line}
 .poster-text strong{font-weight:600}
 .poster-sheet[data-density=medium] .poster-text{font-size:calc(var(--u)*4.2)}
 .poster-sheet[data-density=high] .poster-text{font-size:calc(var(--u)*3.6);line-height:1.25}
-.poster-sheet[data-density=high] .poster-text p{white-space:normal}
+.poster-sheet[data-flow] .poster-text p{white-space:normal}
 .poster-sheet[data-density=high] .poster-place{font-size:calc(var(--u)*4.4)}
 .poster-sheet[data-density=high] .poster-photo{min-height:calc(var(--u)*48)}
 .poster-sheet[data-density=high]{gap:calc(var(--u)*3)}

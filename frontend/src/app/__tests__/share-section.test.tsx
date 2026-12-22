@@ -59,12 +59,12 @@ const active: LostNoticeState = {
 const linkOff: PublicLinkState = { enabled: false, showHealth: false, slug: null, url: null };
 const linkOn: PublicLinkState = { enabled: true, showHealth: false, slug: 'abc', url: active.url };
 
-const renderSection = () =>
-  render(
-    <NextIntlClientProvider locale="fr" messages={fr} timeZone="Europe/Paris">
-      <ShareQrSection animal={animal} token="t" locale="fr" />
-    </NextIntlClientProvider>,
-  );
+const section = (token: string) => (
+  <NextIntlClientProvider locale="fr" messages={fr} timeZone="Europe/Paris">
+    <ShareQrSection animal={animal} token={token} locale="fr" />
+  </NextIntlClientProvider>
+);
+const renderSection = () => render(section('t'));
 
 describe('ShareQrSection', () => {
   const getLost = jest.spyOn(api, 'getLostNotice');
@@ -220,6 +220,41 @@ describe('ShareQrSection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Oui, garder l’avis en ligne' }));
     await waitFor(() => expect(screen.queryByText('Moka est toujours perdue ?')).not.toBeInTheDocument());
     expect(confirm).toHaveBeenCalledWith('a1', 't');
+    const kept = screen.getByText('C’est noté : l’avis reste en ligne jusqu’au 1 mars 2027.');
+    expect(kept.parentElement).toHaveFocus();
+  });
+
+  it('sans e-mail possible : invite à revenir, sans promettre de question', async () => {
+    getLost.mockResolvedValue({ ...active, relay: false });
+    renderSection();
+    expect(await screen.findByText(/Revenez ici avant cette date/)).toBeInTheDocument();
+    expect(screen.queryByText(/Nous vous demanderons/)).not.toBeInTheDocument();
+  });
+
+  it('copie refusée : le lien s’affiche pour être sélectionné', async () => {
+    getLost.mockResolvedValue(active);
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Copier le lien' }));
+    expect(await screen.findByText(active.url!)).toBeInTheDocument();
+  });
+
+  it('jeton renouvelé pendant une publication : ni saisie perdue, ni ancien état réaffiché', async () => {
+    const view = renderSection();
+    await screen.findByRole('button', { name: 'Signaler sa disparition' });
+    fireEvent.click(screen.getByRole('button', { name: 'Signaler sa disparition' }));
+    fireEvent.change(screen.getByLabelText('Dernier lieu connu'), { target: { value: 'Gare' } });
+    getLost.mockRejectedValue(new Error('réseau'));
+    view.rerender(section('t2'));
+    await act(async () => undefined);
+    expect(screen.getByLabelText('Dernier lieu connu')).toHaveValue('Gare');
+    expect(getLost).toHaveBeenCalledTimes(1);
+  });
+
+  it('page permanente en panne : l’avis reste utilisable', async () => {
+    getLink.mockRejectedValue(new Error('réseau'));
+    renderSection();
+    expect(await screen.findByRole('button', { name: 'Signaler sa disparition' })).toBeEnabled();
+    expect(await screen.findByText('Le partage ne s’affiche pas pour le moment.')).toBeInTheDocument();
   });
 
   it('avis resté sans réponse : dit qu’il est hors ligne, le remet en ligne en un geste', async () => {
@@ -263,7 +298,7 @@ describe('ShareQrSection', () => {
     close.mockRejectedValue(new Error('boom'));
     renderSection();
     fireEvent.click(await screen.findByRole('button', { name: 'Moka est retrouvée' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('L’avis est toujours en ligne. Réessayez.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('L’avis n’a pas pu être retiré. Réessayez.');
     expect(screen.getByRole('button', { name: 'Partager l’avis' })).toBeInTheDocument();
   });
 
@@ -296,6 +331,7 @@ describe('ShareQrSection', () => {
   it('chargement en échec : réessayer, au lieu d’un interrupteur muet', async () => {
     getLost.mockRejectedValueOnce(new Error('réseau')).mockResolvedValue(none);
     renderSection();
+    expect(await screen.findByText('L’avis de recherche ne s’affiche pas pour le moment.')).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: 'Réessayer' }));
     expect(await screen.findByRole('button', { name: 'Signaler sa disparition' })).toBeInTheDocument();
   });

@@ -10,7 +10,7 @@ import { GUEST_ACCOUNT_CODE } from '@/lib/guest';
 import { animalPosterPath, publicAnimalPath } from '@/lib/platform';
 import { Alert, Badge, Button, Card, buttonClasses } from '@/components/ui';
 import { LostNoticeForm } from './LostNoticeForm';
-import { ShareStatus } from './ShareStatus';
+import { ShareLinkText, ShareStatus } from './ShareStatus';
 import { formatDay, sexKey } from './format';
 import { useNoticeAnchor } from './useNoticeAnchor';
 import { useShareTools } from './useShareTools';
@@ -43,8 +43,10 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
   const [busy, setBusy] = useState<'publish' | 'close' | 'confirm' | null>(null);
   const [error, setError] = useState('');
   const [justPublished, setJustPublished] = useState(false);
+  const [kept, setKept] = useState(false);
   const [closed, setClosed] = useState<LostNoticeInput | null>(null);
   const shareRef = useRef<HTMLButtonElement>(null);
+  const outcomeRef = useRef<HTMLDivElement>(null);
   const sex = sexKey(animal.sex);
 
   const publishFailure = (err: unknown, fallback: string) =>
@@ -69,6 +71,7 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
     try {
       onChange(await api.confirmLostNotice(animal.id, token));
       setJustPublished(wasLapsed);
+      setKept(!wasLapsed);
     } catch (err) {
       setError(publishFailure(err, 'lostNotice.confirmError'));
     } finally {
@@ -84,6 +87,7 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
       onChange(await api.publishLostNotice(animal.id, token, input));
       setOpen(false);
       setClosed(null);
+      setKept(false);
       setJustPublished(true);
       setFormKey((key) => key + 1);
     } catch (err) {
@@ -101,6 +105,7 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
     try {
       onChange(await api.closeLostNotice(animal.id, token));
       setClosed(previous);
+      setKept(false);
       setJustPublished(false);
       setFormKey((key) => key + 1);
     } catch (err) {
@@ -144,6 +149,11 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
     if (justPublished) shareRef.current?.focus();
   }, [justPublished]);
 
+  // Confirmé ou retrouvé : le bouton pressé disparaît, le focus passe au résultat.
+  useEffect(() => {
+    if (kept || closed) outcomeRef.current?.focus();
+  }, [kept, closed]);
+
   const found = (
     <Button variant="secondary" wrap onClick={() => void markFound()} loading={busy === 'close'}>
       {t('found', { name: animal.name, sex })}
@@ -183,17 +193,18 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
       <Card as="section" id="avis" title={t('title')} titleId="lost-notice-title" className="scroll-mt-20">
         <div className="grid justify-items-start gap-4">
           {closed ? (
-            <Alert
-              stacked
-              severity="info"
-              className="w-full"
-              title={t('foundDone', { name: animal.name })}
-              action={
-                <Button variant="secondary" size="sm" onClick={() => void publish(closed)} loading={busy === 'publish'}>
-                  {t('undo')}
-                </Button>
-              }
-            />
+            <div ref={outcomeRef} tabIndex={-1} className="w-full">
+              <Alert
+                stacked
+                severity="info"
+                title={t('foundDone', { name: animal.name })}
+                action={
+                  <Button variant="secondary" size="sm" onClick={() => void publish(closed)} loading={busy === 'publish'}>
+                    {t('undo')}
+                  </Button>
+                }
+              />
+            </div>
           ) : (
             <p className="m-0 text-ui text-ink-2">{t('intro', { name: animal.name })}</p>
           )}
@@ -228,8 +239,8 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
         <div className="grid gap-1">
           <p className="m-0 text-body font-semibold text-ink">{tAll('animalPublic.lostSince', { sex, date: since })}</p>
           {notice.place ? <p className="m-0 text-ui wrap-anywhere text-ink-2">{notice.place}</p> : null}
-          {notice.onlineUntil && !notice.askStillLost ? (
-            <p className="m-0 text-meta text-ink-2">{t('onlineUntil', { date: formatDay(notice.onlineUntil, locale) })}</p>
+          {notice.onlineUntil && !notice.askStillLost && !kept ? (
+            <p className="m-0 text-meta text-ink-2">{t(notice.relay ? 'onlineUntil' : 'onlineUntilApp', { date: formatDay(notice.onlineUntil, locale) })}</p>
           ) : null}
         </div>
         {notice.askStillLost && notice.onlineUntil ? (
@@ -245,6 +256,13 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
           >
             {t('askBody', { date: formatDay(notice.onlineUntil, locale) })}
           </Alert>
+        ) : null}
+        {kept && notice.onlineUntil ? (
+          <div ref={outcomeRef} tabIndex={-1}>
+            <p role="status" className="m-0 text-ui font-medium text-ok">
+              {t('kept', { date: formatDay(notice.onlineUntil, locale) })}
+            </p>
+          </div>
         ) : null}
         {justPublished ? (
           <p role="status" className="m-0 text-ui font-medium text-ok">
@@ -281,6 +299,7 @@ export function LostNoticeCard({ animal, token, notice, accountEmail, onChange }
             </Button>
           </div>
           <ShareStatus status={status} />
+          {status?.failed ? <ShareLinkText url={url} /> : null}
         </div>
         <p className="m-0 text-ui text-ink-2">{t('nextSteps')}</p>
 

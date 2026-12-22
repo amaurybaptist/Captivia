@@ -78,7 +78,7 @@
     "sightingTooMany": "Several messages have just been sent. Try again in an hour.",
     "sightingClosed": "This notice is no longer online: the animal may have been found.",
     "foundTitle": "Have you just found {name}?",
-    "foundBody": "A vet or a shelter can read the identification and reach the owner.",
+    "foundBody": "A vet or a shelter can check whether the animal has a microchip or tattoo and reach the owner.",
     "unavailableTitle": "This page is not online",
     "unavailableBody": "The link may be incomplete, old or switched off.",
     "adviceTitle": "Have you found an animal?",
@@ -90,7 +90,20 @@
     "ownerAction": "Open my animals",
     "errorTitle": "The page isn’t loading",
     "errorBody": "Check your connection, then try again.",
-    "sharedWith": "Page shared with Captivia"
+    "sharedWith": "Page shared with Captivia",
+    "kinds": {
+      "cat": "Cat",
+      "dog": "Dog",
+      "rabbit": "Rabbit",
+      "ferret": "Ferret",
+      "guineaPig": "Guinea pig",
+      "hamster": "Hamster",
+      "greyParrot": "Grey parrot",
+      "cockatiel": "Cockatiel",
+      "budgerigar": "Budgerigar",
+      "tortoise": "Tortoise",
+      "horse": "Horse"
+    }
   },
   "publicLink": {
     "enableLabel": "Public page online",
@@ -3419,7 +3432,7 @@
     "foundHelp": "The place, message and contact disappear from the public page straight away.",
     "foundDone": "Welcome home, {name}. The notice and your contact details are no longer online.",
     "undo": "Put the notice back online",
-    "closeError": "The notice is still online. Please try again.",
+    "closeError": "The notice could not be taken down. Please try again.",
     "offline": "Offline",
     "lapsed": "We had no news from you for 90 days, so the notice is no longer public. Everything you wrote is kept here.",
     "onlineUntil": "Online until {date}. We will ask you before then whether to keep it up.",
@@ -3429,7 +3442,9 @@
     "confirmError": "Your answer was not saved. Try again.",
     "missing": "This notice has already been taken down. Reload the page.",
     "today": "Today",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "kept": "Noted: the notice stays online until {date}.",
+    "onlineUntilApp": "Online until {date}. Come back here before then to keep it up."
   },
   "poster": {
     "title": "To print for {name}",
@@ -3455,6 +3470,8 @@
     "needPageTitle": "The label carries the QR code of the permanent page",
     "needPageBody": "Put the public page online from the record (Premium) so that this QR code works all year round.",
     "loadError": "The document can’t be shown. Check your connection, then try again.",
-    "loading": "Preparing the document"
+    "loading": "Preparing the document",
+    "offlineTitle": "The lost notice is offline",
+    "offlineBody": "Put it back online from the record: the poster will use what you had written."
   }
 }

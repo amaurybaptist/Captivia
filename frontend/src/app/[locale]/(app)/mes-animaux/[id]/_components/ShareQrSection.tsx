@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, type Animal, type LostNoticeState, type PublicLinkState } from '@/lib/api';
@@ -26,43 +26,56 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
   const guest = isGuestUser(user);
   const [notice, setNotice] = useState<LostNoticeState | null>(null);
   const [link, setLink] = useState<PublicLinkState | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState({ notice: false, link: false });
   const [attempt, setAttempt] = useState(0);
   const animalId = animal.id;
 
+  // Un jeton renouvelé ne relit rien : la relecture effacerait une saisie ou une publication en cours.
+  const tokenRef = useRef(token);
   useEffect(() => {
-    if (!token || guest) return;
-    let cancelled = false;
-    Promise.all([api.getLostNotice(animalId, token), api.getAnimalPublicLink(animalId, token, locale)])
-      .then(([noticeState, linkState]) => {
-        if (cancelled) return;
-        setNotice(noticeState);
-        setLink(linkState);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
+    tokenRef.current = token;
+  }, [token]);
+  const signedIn = token !== null;
+  /** Avance à chaque écriture : une lecture partie avant ne remplace jamais ce qui vient d'être enregistré. */
+  const writes = useRef(0);
+
+  const readNotice = useCallback(async () => {
+    const from = writes.current;
+    const next = await api.getLostNotice(animalId, tokenRef.current as string);
+    if (from === writes.current) setNotice(next);
+  }, [animalId]);
+  const readLink = useCallback(async () => {
+    const from = writes.current;
+    const next = await api.getAnimalPublicLink(animalId, tokenRef.current as string, locale);
+    if (from === writes.current) setLink(next);
+  }, [animalId, locale]);
+
+  useEffect(() => {
+    if (!signedIn || guest) return;
+    // Séparées : l'avis reste utilisable quand seule la page permanente ne répond pas.
+    readNotice().catch(() => setFailed((current) => ({ ...current, notice: true })));
+    readLink().catch(() => setFailed((current) => ({ ...current, link: true })));
     return () => {
-      cancelled = true;
+      writes.current += 1;
     };
-  }, [animalId, token, locale, guest, attempt]);
+  }, [readNotice, readLink, signedIn, guest, attempt]);
 
   // L'avis et la page permanente partagent le même lien : changer l'un relit l'autre.
   const onNoticeChange = useCallback(
     (next: LostNoticeState) => {
+      writes.current += 1;
       setNotice(next);
-      if (!token) return;
-      api.getAnimalPublicLink(animalId, token, locale).then(setLink, () => undefined);
+      readLink().catch(() => undefined);
     },
-    [animalId, token, locale],
+    [readLink],
   );
   const onLinkChange = useCallback(
     (next: PublicLinkState) => {
+      writes.current += 1;
       setLink(next);
-      if (!token) return;
-      api.getLostNotice(animalId, token).then(setNotice, () => undefined);
+      readNotice().catch(() => undefined);
     },
-    [animalId, token],
+    [readNotice],
   );
 
   if (guest) {
@@ -73,43 +86,49 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
     );
   }
 
-  if (failed) {
+  const pending = (key: 'notice' | 'link') => {
+    const lost = key === 'notice';
     return (
-      <Card as="section" id="partage" title={t('publicLink.title')} titleId="share-title" className="scroll-mt-20">
-        <Alert
-          severity="warning"
-          title={t('publicLink.loadError')}
-          action={
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                setFailed(false);
-                setAttempt((n) => n + 1);
-              }}
-            >
-              {t('common.retry')}
-            </Button>
-          }
-        />
+      <Card
+        key={lost ? 'avis' : 'page'}
+        as="section"
+        id={lost ? 'avis' : 'partage'}
+        title={t(lost ? 'lostNotice.title' : 'publicLink.title')}
+        titleId={lost ? 'lost-notice-title' : 'share-title'}
+        className="scroll-mt-20"
+      >
+        {failed[key] ? (
+          <Alert
+            stacked
+            severity="warning"
+            title={t(lost ? 'lostNotice.loadError' : 'publicLink.loadError')}
+            action={
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setFailed({ notice: false, link: false });
+                  setAttempt((n) => n + 1);
+                }}
+              >
+                {t('common.retry')}
+              </Button>
+            }
+          />
+        ) : (
+          <SkeletonGroup label={t('common.loading')} className="grid gap-4">
+            <SkeletonText lines={3} />
+            <Skeleton shape="block" height={44} />
+          </SkeletonGroup>
+        )}
       </Card>
     );
-  }
+  };
 
-  if (!token || !notice || !link) {
-    return (
-      <Card as="section" id="partage" title={t('publicLink.title')} titleId="share-title" className="scroll-mt-20">
-        <SkeletonGroup label={t('common.loading')} className="grid gap-4">
-          <SkeletonText lines={3} />
-          <Skeleton shape="block" height={44} />
-        </SkeletonGroup>
-      </Card>
-    );
-  }
-
-  const lostCard = <LostNoticeCard key="avis" animal={animal} token={token} notice={notice} accountEmail={user?.email} onChange={onNoticeChange} />;
   const isPremium = user?.isPremium === true;
-  const pageCard = <PublicPageCard key="page" animal={animal} token={token} link={link} isPremium={isPremium} onChange={onLinkChange} />;
+  const lostCard =
+    token && notice ? <LostNoticeCard key="avis" animal={animal} token={token} notice={notice} accountEmail={user?.email} onChange={onNoticeChange} /> : pending('notice');
+  const pageCard = token && link ? <PublicPageCard key="page" animal={animal} token={token} link={link} isPremium={isPremium} onChange={onLinkChange} /> : pending('link');
 
-  return <>{notice.active || notice.lapsed || !isPremium ? [lostCard, pageCard] : [pageCard, lostCard]}</>;
+  return <>{!notice || notice.active || notice.lapsed || !isPremium ? [lostCard, pageCard] : [pageCard, lostCard]}</>;
 }

@@ -78,7 +78,7 @@
     "sightingTooMany": "Plusieurs messages viennent d’être envoyés. Réessayez dans une heure.",
     "sightingClosed": "Cet avis n’est plus en ligne : l’animal a peut-être été retrouvé.",
     "foundTitle": "Vous venez de trouver {name} ?",
-    "foundBody": "Un vétérinaire ou un refuge peut lire son identification et joindre son propriétaire.",
+    "foundBody": "Un vétérinaire ou un refuge peut vérifier si l’animal est identifié et joindre son propriétaire.",
     "unavailableTitle": "Cette page n’est pas en ligne",
     "unavailableBody": "Le lien est peut-être incomplet, ancien ou désactivé.",
     "adviceTitle": "Vous avez trouvé un animal ?",
@@ -90,7 +90,20 @@
     "ownerAction": "Ouvrir mes animaux",
     "errorTitle": "La page ne se charge pas",
     "errorBody": "Vérifiez votre connexion, puis réessayez.",
-    "sharedWith": "Page partagée avec Captivia"
+    "sharedWith": "Page partagée avec Captivia",
+    "kinds": {
+      "cat": "Chat",
+      "dog": "Chien",
+      "rabbit": "Lapin",
+      "ferret": "Furet",
+      "guineaPig": "Cochon d’Inde",
+      "hamster": "Hamster",
+      "greyParrot": "Perroquet gris",
+      "cockatiel": "Calopsitte",
+      "budgerigar": "Perruche ondulée",
+      "tortoise": "Tortue terrestre",
+      "horse": "Cheval"
+    }
   },
   "publicLink": {
     "enableLabel": "Page publique en ligne",
@@ -3419,7 +3432,7 @@
     "foundHelp": "Le lieu, le message et le contact disparaissent aussitôt de la page publique.",
     "foundDone": "Bon retour à la maison, {name}. L’avis et vos coordonnées ne sont plus en ligne.",
     "undo": "Remettre l’avis en ligne",
-    "closeError": "L’avis est toujours en ligne. Réessayez.",
+    "closeError": "L’avis n’a pas pu être retiré. Réessayez.",
     "offline": "Hors ligne",
     "lapsed": "L’avis est resté 90 jours sans nouvelle de votre part : il n’est plus public. Tout ce que vous aviez écrit est gardé ici.",
     "onlineUntil": "En ligne jusqu’au {date}. Nous vous demanderons avant s’il faut continuer.",
@@ -3429,7 +3442,9 @@
     "confirmError": "Votre réponse n’est pas enregistrée. Réessayez.",
     "missing": "Cet avis a déjà été retiré. Rechargez la page.",
     "today": "Aujourd’hui",
-    "yesterday": "Hier"
+    "yesterday": "Hier",
+    "kept": "C’est noté : l’avis reste en ligne jusqu’au {date}.",
+    "onlineUntilApp": "En ligne jusqu’au {date}. Revenez ici avant cette date pour le garder en ligne."
   },
   "poster": {
     "title": "À imprimer pour {name}",
@@ -3455,6 +3470,8 @@
     "needPageTitle": "L’étiquette porte le QR code de la page permanente",
     "needPageBody": "Mettez la page publique en ligne dans sa fiche (Premium) pour que ce QR code fonctionne toute l’année.",
     "loadError": "Le document ne s’affiche pas. Vérifiez votre connexion, puis réessayez.",
-    "loading": "Préparation du document"
+    "loading": "Préparation du document",
+    "offlineTitle": "L’avis de recherche est hors ligne",
+    "offlineBody": "Remettez-le en ligne dans sa fiche : l’affiche reprendra ce que vous aviez écrit."
   }
 }

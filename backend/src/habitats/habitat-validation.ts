@@ -147,7 +147,7 @@ function validateStudio(
     version: 3,
     speciesId: input.speciesId,
     ...common,
-    checked: [...new Set(checked as string[])],
+    checked: [...new Set(checked)],
     items: kept ?? null,
   };
 }
@@ -219,7 +219,7 @@ export function validateHabitatSnapshot(
     version: 2,
     profileId: input.profileId,
     ...common,
-    checked: [...new Set(checked as string[])],
+    checked: [...new Set(checked)],
     items: input.items.map((item: Record<string, unknown>) => ({
       id: item.id as string,
       kind: item.kind as string,

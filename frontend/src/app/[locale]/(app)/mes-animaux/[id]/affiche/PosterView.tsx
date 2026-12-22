@@ -18,6 +18,8 @@ interface Content {
   url: string | null;
   /** Ce que la page publique montre en ce moment ; absent si aucun avis n'est en cours. */
   profile: PublicAnimalProfile | null;
+  /** Avis gardé en brouillon après 90 jours sans réponse. */
+  lapsed: boolean;
   /** La page permanente (Premium) est en ligne : son QR code peut être porté toute l'année. */
   permanent: boolean;
 }
@@ -56,7 +58,7 @@ export default function PosterView({ id }: { id: string }) {
         ]);
         // L'affiche reprend la page publique elle-même : rien de plus que ce que le propriétaire a publié.
         const profile = notice.active && notice.slug ? await api.getPublicAnimal(notice.slug) : null;
-        if (!cancelled) setContent({ name: animal.name, url: notice.url ?? link.url, profile, permanent: link.enabled && isPremium });
+        if (!cancelled) setContent({ name: animal.name, url: notice.url ?? link.url, profile, lapsed: notice.lapsed, permanent: link.enabled && isPremium });
       } catch {
         if (!cancelled) setFailed(true);
       }
@@ -189,8 +191,8 @@ export default function PosterView({ id }: { id: string }) {
         ) : (
           <EmptyState
             headingLevel={2}
-            title={t(label ? 'needPageTitle' : 'needNoticeTitle')}
-            benefit={t(label ? 'needPageBody' : 'needNoticeBody')}
+            title={t(label ? 'needPageTitle' : content.lapsed ? 'offlineTitle' : 'needNoticeTitle')}
+            benefit={t(label ? 'needPageBody' : content.lapsed ? 'offlineBody' : 'needNoticeBody')}
             action={
               <Link href={`${animalDetailPath(id)}#${label ? 'partage' : 'avis'}`} className={buttonClasses()}>
                 {t('back')}

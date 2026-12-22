@@ -4,7 +4,7 @@ import type { Ref } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { QrCode } from '@/components/animal-share/QrCode';
-import { formatDay, sexKey, speciesLabel } from '@/components/animal-share/format';
+import { formatDay, isGroupOnly, sexKey, speciesLabel } from '@/components/animal-share/format';
 import type { PublicAnimalProfile, PublicLostNotice } from '@/lib/api';
 
 const STRIPS = 9;
@@ -19,6 +19,13 @@ function contactLength(value: string): 'short' | 'medium' | 'long' {
   return value.length <= 24 ? 'medium' : 'long';
 }
 
+/** Place prise par un texte, en caractères : une ligne courte occupe toute la largeur de la feuille. */
+const room = (text: string | null) => (text ? text.split('\n').reduce((sum, line) => sum + Math.max(line.length, LINE_CHARS), 0) : 0);
+const LINE_CHARS = 70;
+/** Lignes imprimées dans la plus petite taille ; au-delà de `MAX_LINES`, les retours à la ligne sautent. */
+const printedLines = (text: string | null) => (text ? text.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 90)), 0) : 0);
+const MAX_LINES = 8;
+
 /** Affiche A4 d'un avis de recherche : la photo prend la place que le texte laisse, sur une seule page. */
 export function PosterSheet({ profile, lost, url, strips, ref }: { profile: PublicAnimalProfile; lost: PublicLostNotice; url: string; strips: boolean; ref?: Ref<HTMLElement> }) {
   const t = useTranslations();
@@ -27,15 +34,17 @@ export function PosterSheet({ profile, lost, url, strips, ref }: { profile: Publ
   const title = t('poster.lost', { sex });
   const facts = [
     speciesLabel(profile.species, locale, (key) => t(key)),
+    isGroupOnly(profile.species, locale) ? profile.species?.scientificName : null,
     sex === 'other' ? null : t(sex === 'male' ? 'animals.male' : 'animals.female'),
     lost.sterilized ? t('animalPublic.sterilized', { sex }) : null,
     lost.identified ? t('animalPublic.identified') : null,
   ].filter(Boolean);
-  const length = (lost.distinctiveMarks?.length ?? 0) + (lost.message?.length ?? 0) + (lost.place?.length ?? 0);
+  const length = room(lost.distinctiveMarks) + room(lost.message) + (lost.place?.length ?? 0);
+  const flow = printedLines(lost.distinctiveMarks) + printedLines(lost.message) > MAX_LINES;
   const phone = lost.contact?.kind === 'phone' ? lost.contact.value : null;
 
   return (
-    <article ref={ref} className="poster-sheet" data-density={length > 520 ? 'high' : length > 240 ? 'medium' : 'low'}>
+    <article ref={ref} className="poster-sheet" data-density={length > 520 ? 'high' : length > 240 ? 'medium' : 'low'} data-flow={flow || undefined}>
       <h2 className="poster-title" data-long={title.length > 8 || undefined}>
         {title}
       </h2>

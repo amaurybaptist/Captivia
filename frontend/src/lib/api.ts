@@ -1369,7 +1369,8 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-    });
+      // Le serveur attend que l'e-mail soit parti : renoncer avant lui ferait envoyer deux fois.
+    }, { timeoutMs: 45_000 });
   },
 
   getLostNotice: async (animalId: string, token: string): Promise<LostNoticeState> => {
