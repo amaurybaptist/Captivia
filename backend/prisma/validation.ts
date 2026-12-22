@@ -1,5 +1,5 @@
 /**
- * VALIDATION DES FICHES RACES — garde-fou de l'import (breeds-bulk.ts, import-breeds.ts,
+ * VALIDATION DES FICHES RACES — garde-fou de l'import (breeds-bulk.ts,
  * import-enrichment.ts pour les races).
  *
  * Règle du dépôt (AGENTS.md § 2.4) : une donnée éditoriale est appuyée par une source réellement

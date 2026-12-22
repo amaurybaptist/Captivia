@@ -30,6 +30,7 @@ const SYNONYM_GROUPS: string[][] = [
   ['ovis aries', 'ovis orientalis aries'],
   ['anas platyrhynchos domesticus', 'anas platyrhynchos f. domestica'],
   ['columba livia domestica', 'columba livia'],
+  ['felis catus', 'felis silvestris catus'],
 ];
 
 export function normalizeScientificName(name: string): string {
@@ -50,6 +51,7 @@ export interface ParentSpecies {
   scientificName: string;
   category: string;
   subcategory: string | null;
+  names?: { locale: string; name: string }[];
 }
 
 /** Client Prisma (ou transaction) : seule la table des fiches espèces est lue. */
@@ -61,6 +63,7 @@ const PARENT_SELECT = {
   scientificName: true,
   category: true,
   subcategory: true,
+  names: { select: { locale: true, name: true } },
 } as const;
 
 /**
@@ -102,6 +105,8 @@ export interface InheritedFrom {
   speciesId: number;
   commonNameFr: string;
   scientificName: string;
+  /** Noms sourcés dans les autres langues. */
+  names: Record<string, string>;
 }
 
 export function toInheritedFrom(parent: ParentSpecies): InheritedFrom {
@@ -109,5 +114,8 @@ export function toInheritedFrom(parent: ParentSpecies): InheritedFrom {
     speciesId: parent.speciesId,
     commonNameFr: parent.commonNameFr,
     scientificName: parent.scientificName,
+    names: Object.fromEntries(
+      (parent.names ?? []).map((n) => [n.locale, n.name]),
+    ),
   };
 }

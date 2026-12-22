@@ -5,7 +5,7 @@ import json, sys, os, re, time, html, hashlib, subprocess, unicodedata, urllib.p
 BASE = os.path.dirname(os.path.abspath(__file__))
 HERE = os.environ.get('QUOTECHECK_DIR', '/tmp/captivia-quotecheck')
 CACHE = os.path.join(HERE, 'cache'); os.makedirs(CACHE, exist_ok=True)
-UA = 'CaptiviaQuoteCheck/1.0 (editorial verification; github.com/quentindanblon)'
+UA = 'EditorialQuoteCheck/1.0 (offline source verification)'
 
 def fetch(url):
     key = hashlib.sha1(url.encode()).hexdigest()

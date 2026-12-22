@@ -1,76 +1,278 @@
 /**
  * Noms courants des principales espèces domestiques, en français (forme courte) et dans les
- * autres langues de l'app (en, es, de, it, pt). Le catalogue ne stocke que `commonNameFr` :
- * sans ces alias, « dog » ou « cat » ne trouvent rien et « chat » ne place pas « Chat
- * domestique » en tête. Vocabulaire courant uniquement (aucune donnée d'élevage ou de santé).
+ * autres langues de l'app (en, es, de, it, pt), avec les pluriels que la recherche ne sait pas
+ * ramener au singulier (« Katzen », « gatti », « cães »). Ils s'ajoutent aux noms de la fiche et
+ * de `SpeciesName` dans `SpeciesProfile.searchText`. Vocabulaire courant uniquement (aucune
+ * donnée d'élevage ou de santé).
  *
  * Clé : `speciesId` de la fiche (identifiants stables du catalogue, voir seed-prod.ts).
  */
 export const SPECIES_ALIASES: Readonly<Record<number, readonly string[]>> = {
   // Chien
-  5287871: ['chien', 'dog', 'perro', 'hund', 'cane', 'cão'],
+  5287871: [
+    'chien',
+    'chienne',
+    'chiot',
+    'dog',
+    'puppy',
+    'perro',
+    'hund',
+    'hunde',
+    'cane',
+    'cani',
+    'cão',
+    'cães',
+    'cachorro',
+  ],
   // Chat domestique
-  5281802: ['chat', 'cat', 'gato', 'katze', 'gatto'],
+  5281802: [
+    'chat',
+    'chatte',
+    'chaton',
+    'chat de gouttière',
+    'cat',
+    'kitten',
+    'gato',
+    'katze',
+    'katzen',
+    'gatto',
+    'gatti',
+  ],
   // Lapin domestique
-  5283399: ['lapin', 'rabbit', 'conejo', 'kaninchen', 'coniglio', 'coelho'],
+  5283399: [
+    'lapin',
+    'rabbit',
+    'bunny',
+    'conejo',
+    'kaninchen',
+    'coniglio',
+    'conigli',
+    'coelho',
+  ],
   // Cheval domestique
-  5288995: ['cheval', 'horse', 'caballo', 'pferd', 'cavallo', 'cavalo'],
+  5288995: [
+    'cheval',
+    'chevaux',
+    'horse',
+    'caballo',
+    'pferd',
+    'pferde',
+    'cavallo',
+    'cavalli',
+    'cavalo',
+  ],
   // Cochon d'Inde
   5281775: [
+    "cochon d'inde",
     'cobaye',
     'guinea pig',
     'cobaya',
+    'cuy',
     'meerschweinchen',
     "porcellino d'india",
+    'cavia',
     'porquinho-da-índia',
   ],
   // Furet domestique
-  5282447: ['furet', 'ferret', 'hurón', 'frettchen', 'furetto', 'furão'],
+  5282447: [
+    'furet',
+    'ferret',
+    'hurón',
+    'frettchen',
+    'furetto',
+    'furetti',
+    'furão',
+  ],
   // Hamster doré
-  5289046: ['hamster', 'golden hamster', 'hámster', 'goldhamster', 'criceto'],
+  5289046: [
+    'hamster',
+    'hamster syrien',
+    'golden hamster',
+    'syrian hamster',
+    'hámster',
+    'goldhamster',
+    'criceto',
+    'criceti',
+  ],
+  // Hamster russe
+  104054378: ['hamster nain', 'dwarf hamster', 'zwerghamster'],
   // Perruche ondulée
   5347054: [
     'perruche',
     'budgerigar',
     'budgie',
+    'parakeet',
     'periquito',
     'wellensittich',
+    'wellensittiche',
+    'cocorita',
     'pappagallino ondulato',
   ],
-  // Perruche calopsitte
-  5347189: ['calopsitte', 'cockatiel', 'nymphensittich', 'calopsite'],
+  // Calopsitte élégante
+  5347189: ['calopsitte', 'cockatiel', 'ninfa', 'nymphensittich', 'calopsita'],
+  // Inséparable rosegorge
+  5345021: ['inséparable', 'lovebird', 'agapornis', 'unzertrennliche'],
+  // Perroquet gris d'Afrique
+  5345889: ['perroquet gris', 'gris du gabon', 'jaco', 'grey parrot'],
   // Canari
-  5307065: ['canary', 'canario', 'kanarienvogel', 'canarino', 'canário'],
+  5307065: [
+    'canari',
+    'serin',
+    'canary',
+    'canario',
+    'kanarienvogel',
+    'kanarienvögel',
+    'canarino',
+    'canarini',
+    'canário',
+  ],
+  // Diamant mandarin
+  5307210: ['mandarin', 'zebra finch', 'zebrafink', 'diamante mandarín'],
   // Poule domestique
-  5228265: ['poule', 'chicken', 'hen', 'gallina', 'huhn', 'galinha'],
+  5228265: [
+    'poule',
+    'coq',
+    'chicken',
+    'hen',
+    'gallina',
+    'galline',
+    'huhn',
+    'hühner',
+    'galinha',
+  ],
   // Poisson rouge
-  5210786: ['goldfish', 'pez dorado', 'goldfisch', 'pesce rosso'],
+  5210786: ['goldfish', 'pez dorado', 'goldfisch', 'pesce rosso', 'kinguio'],
+  // Combattant
+  5300016: ['betta', 'combattant', 'fighting fish', 'kampffisch'],
+  // Néon bleu
+  5299984: ['néon', 'neon tetra', 'neonsalmler'],
+  // Poisson-clown
+  5301256: ['poisson clown', 'clownfish', 'clownfisch', 'pez payaso'],
   // Rat domestique
-  5289003: ['rat', 'rata', 'ratte', 'ratto', 'rato'],
-  // Souris blanche domestique
-  5289002: ['souris', 'mouse', 'ratón', 'maus', 'topo'],
-  // Gerbille
-  5289028: ['gerbil', 'rennmaus', 'gerbillo'],
+  5289003: [
+    'rat',
+    'rata',
+    'ratte',
+    'ratten',
+    'ratto',
+    'ratti',
+    'rato',
+    'ratazana',
+  ],
+  // Souris domestique
+  5289002: [
+    'souris',
+    'mouse',
+    'mice',
+    'ratón',
+    'ratones',
+    'maus',
+    'mäuse',
+    'topo',
+    'topolino',
+    'camundongo',
+  ],
+  // Gerbille de Mongolie
+  5289028: ['gerbille', 'gerbil', 'jerbo', 'rennmaus', 'rennmäuse', 'gerbillo'],
+  // Octodon
+  5285143: ['octodon', 'degu', 'degú'],
+  // Chinchilla
+  5285159: ['chinchilla', 'cincillà', 'chinchila'],
   // Gecko léopard
-  5221172: ['leopard gecko', 'gecko leopardo', 'leopardgecko'],
+  5221172: ['gecko', 'leopard gecko', 'gecko leopardo', 'leopardgecko', 'geco'],
   // Agame barbu
-  2465641: ['bearded dragon', 'dragón barbudo', 'bartagame', 'drago barbuto'],
+  2465641: [
+    'agame barbu',
+    'pogona',
+    'dragon barbu',
+    'bearded dragon',
+    'dragón barbudo',
+    'bartagame',
+    'drago barbuto',
+  ],
   // Python royal
-  7587934: ['ball python', 'royal python', 'pitón real', 'königspython'],
+  7587934: [
+    'python',
+    'ball python',
+    'royal python',
+    'pitón real',
+    'königspython',
+    'pitone reale',
+  ],
+  // Serpent des blés
+  2488955: ['serpent des blés', 'corn snake', 'kornnatter', 'elaphe guttata'],
   // Tortue d'Hermann
-  2441454: ["hermann's tortoise", 'testuggine di hermann'],
+  2441454: [
+    'tortue de terre',
+    "hermann's tortoise",
+    'landschildkröte',
+    'testuggine di hermann',
+  ],
+  // Tortue à oreilles rouges
+  551789: ['tortue de floride', 'red-eared slider'],
   // Hérisson africain
-  2437140: ['hérisson', 'hedgehog', 'erizo', 'igel', 'riccio', 'ouriço'],
+  2437140: [
+    'hérisson',
+    'hedgehog',
+    'erizo',
+    'igel',
+    'riccio',
+    'ricci',
+    'ouriço',
+  ],
+  // Phalanger volant
+  104072356: ['sugar glider', 'petauro'],
   // Âne
-  2440891: ['donkey', 'burro', 'esel', 'asino'],
+  2440891: ['âne', 'donkey', 'burro', 'esel', 'asino', 'asini'],
   // Mouton
-  2441110: ['sheep', 'oveja', 'schaf', 'pecora', 'ovelha'],
+  2441110: [
+    'mouton',
+    'brebis',
+    'sheep',
+    'oveja',
+    'schaf',
+    'schafe',
+    'pecora',
+    'pecore',
+    'ovelha',
+  ],
   // Chèvre naine
-  166400276: ['chèvre', 'goat', 'cabra', 'ziege', 'capra'],
+  166400276: ['chèvre', 'goat', 'cabra', 'ziege', 'ziegen', 'capra', 'capre'],
+  // Vache miniature
+  2441022: [
+    'vache',
+    'cow',
+    'cattle',
+    'vaca',
+    'kuh',
+    'kühe',
+    'rind',
+    'mucca',
+    'mucche',
+  ],
   // Cochon nain
-  9104700: ['cochon', 'pig', 'mini pig', 'cerdo', 'schwein', 'maiale', 'porco'],
+  9104700: [
+    'cochon',
+    'porc',
+    'pig',
+    'mini pig',
+    'cerdo',
+    'schwein',
+    'schweine',
+    'maiale',
+    'maiali',
+    'porco',
+  ],
   // Pigeon domestique
-  163312909: ['pigeon', 'paloma', 'taube', 'piccione', 'pombo'],
+  163312909: [
+    'pigeon',
+    'paloma',
+    'taube',
+    'tauben',
+    'piccione',
+    'piccioni',
+    'pombo',
+  ],
   // Dinde domestique
   9606290: [
     'dinde',
@@ -78,55 +280,14 @@ export const SPECIES_ALIASES: Readonly<Record<number, readonly string[]>> = {
     'turkey',
     'pavo',
     'truthahn',
+    'pute',
     'tacchino',
+    'tacchini',
     'peru',
   ],
+  // Races courantes, telles qu'on les nomme en France.
+  2000000009: ['yorkie'],
+  2000000026: ['berger malinois', 'malinois'],
+  2000000042: ['staffie', 'amstaff', 'american staff'],
+  2000000052: ['staffie', 'staff'],
 };
-
-/** Minuscules sans accents ni espaces superflus (comparaison tolérante). */
-export function foldText(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/** Rangs de pertinence partagés avec la requête SQL de recherche (0 = meilleur). */
-export const SEARCH_RANK = {
-  EXACT: 0,
-  PREFIX: 1,
-  WORD_PREFIX: 2,
-  CONTAINS: 3,
-} as const;
-
-/**
- * Fiches dont un alias correspond à la requête, avec le meilleur rang : égalité exacte, début
- * de l'alias, début d'un mot de l'alias. (Pas de « contient » : « at » ne doit pas remonter
- * « Chat ».)
- */
-export function matchAliases(
-  query: string,
-  aliases: Readonly<Record<number, readonly string[]>> = SPECIES_ALIASES,
-): Map<number, number> {
-  const q = foldText(query);
-  const found = new Map<number, number>();
-  if (q.length < 2) return found;
-  for (const [id, names] of Object.entries(aliases)) {
-    let best: number | undefined;
-    for (const name of names) {
-      const n = foldText(name);
-      let rank: number | undefined;
-      if (n === q) rank = SEARCH_RANK.EXACT;
-      else if (n.startsWith(q)) rank = SEARCH_RANK.PREFIX;
-      else if (n.split(/[\s'-]+/).some((w) => w.startsWith(q)))
-        rank = SEARCH_RANK.WORD_PREFIX;
-      if (rank !== undefined && (best === undefined || rank < best)) {
-        best = rank;
-      }
-    }
-    if (best !== undefined) found.set(Number(id), best);
-  }
-  return found;
-}

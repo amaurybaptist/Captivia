@@ -1,6 +1,9 @@
 import { Prisma, PrismaClient } from '@prisma/client';
+import { RETIRED_SPECIES } from '../src/species/retired-species';
 import { importBreedsBulk } from './breeds-bulk';
+import { catalogProfile } from './catalog-profile';
 import { importEnrichment } from './import-enrichment';
+import { importNames } from './import-names';
 
 // ============================================
 // SEED PROD — Données éditoriales uniquement
@@ -41,45 +44,9 @@ interface SpeciesProfileData {
   category: string;
   subcategory?: string;
   domesticationType: string;
-  description?: string;
-  /** URL de la page Wikipedia FR d'où provient la description (traçabilité).
-   *  Présente dans les fichiers de données ; non persistée (pas de colonne en base). */
-  sourceUrl?: string;
-}
-
-interface SpeciesFeedingData {
-  speciesId: number;
-  locale?: string;
-  dietType: string;
-  recommendedFoods: Array<{ name: string; frequency: string; notes?: string }>;
-  foodsToAvoid: Array<{ name: string; reason: string }>;
-  mealFrequency: string;
-  specificNeeds?: string;
-}
-
-interface SpeciesHabitatData {
-  speciesId: number;
-  locale?: string;
-  habitatType: string;
-  tempMin: number;
-  tempMax: number;
-  humidityMin?: number;
-  humidityMax?: number;
-  minSpaceSize: string;
-  lightNeeds: string;
-  activityEnrichment: string;
-  hygieneNotes?: string;
-  costEstimate?: string;
-}
-
-interface SpeciesBehaviorData {
-  speciesId: number;
-  locale?: string;
-  generalBehavior: string;
-  sociability: string;
-  difficultyLevel: string;
-  compatibilityWithChildren?: string;
-  compatibilityWithOtherAnimals?: string;
+  description?: string | null;
+  /** Page d'où vient la description (attribution CC BY-SA pour Wikipédia). */
+  sourceUrl?: string | null;
 }
 
 function validateSpeciesProfile(data: SpeciesProfileData): boolean {
@@ -100,290 +67,46 @@ function validateSpeciesProfile(data: SpeciesProfileData): boolean {
   return true;
 }
 
-function validateSpeciesFeeding(data: SpeciesFeedingData): boolean {
-  if (!data.speciesId || !data.dietType || !data.mealFrequency || !Array.isArray(data.recommendedFoods) || !Array.isArray(data.foodsToAvoid)) {
-    console.warn(`⚠️ Invalid SpeciesFeeding: missing required fields for species ${data.speciesId}`);
-    return false;
+/** Crée ou met à jour les fiches ; les sections sourcées viennent de import-enrichment.ts. */
+async function seedProfiles(profiles: SpeciesProfileData[]): Promise<number> {
+  let count = 0;
+  for (const species of profiles) {
+    if (species.speciesId in RETIRED_SPECIES || !validateSpeciesProfile(species)) continue;
+    const data = {
+      ...catalogProfile(species),
+      category: species.category,
+      subcategory: species.subcategory,
+      domesticationType: species.domesticationType,
+    };
+    // Une description et sa source s'écrivent ensemble ; sans description ici, celle posée par
+    // l'enrichissement est conservée.
+    const text = data.description
+      ? { description: data.description, sourceUrl: species.sourceUrl ?? null }
+      : { description: undefined };
+    await prisma.speciesProfile.upsert({
+      where: { speciesId: species.speciesId },
+      update: { ...data, ...text },
+      create: { speciesId: species.speciesId, ...data, ...text },
+    });
+    count++;
   }
-  return true;
-}
-
-function validateSpeciesHabitat(data: SpeciesHabitatData): boolean {
-  if (!data.speciesId || !data.habitatType || data.tempMin === undefined || data.tempMax === undefined || !data.minSpaceSize || !data.lightNeeds || !data.activityEnrichment) {
-    console.warn(`⚠️ Invalid SpeciesHabitat: missing required fields for species ${data.speciesId}`);
-    return false;
-  }
-  const validCosts = ['faible', 'moyen', 'élevé'];
-  if (data.costEstimate && !validCosts.includes(data.costEstimate)) {
-    console.warn(`⚠️ Invalid costEstimate for species ${data.speciesId}: ${data.costEstimate}`);
-    return false;
-  }
-  return true;
-}
-
-function validateSpeciesBehavior(data: SpeciesBehaviorData): boolean {
-  if (!data.speciesId || !data.generalBehavior || !data.sociability || !data.difficultyLevel) {
-    console.warn(`⚠️ Invalid SpeciesBehavior: missing required fields for species ${data.speciesId}`);
-    return false;
-  }
-  const validSociability = ['solitaire', 'grégaire', 'semi-grégaire'];
-  if (!validSociability.includes(data.sociability)) {
-    console.warn(`⚠️ Invalid sociability for species ${data.speciesId}: ${data.sociability}`);
-    return false;
-  }
-  const validDifficulty = ['débutant', 'intermédiaire', 'expert'];
-  if (!validDifficulty.includes(data.difficultyLevel)) {
-    console.warn(`⚠️ Invalid difficultyLevel for species ${data.speciesId}: ${data.difficultyLevel}`);
-    return false;
-  }
-  return true;
+  return count;
 }
 
 export async function main() {
   console.log('🌱 Starting PROD seed (editorial data only)...');
 
   // ============================================
-  // 0. SpeciesProfile + Related data
+  // 0. SpeciesProfile
   // ============================================
-  console.log('📋 Seeding SpeciesProfiles and related data...');
-
+  // species-data.ts : animaux les plus courants ; species-massive-data.ts : autres espèces,
+  // générées par scripts/enrich-species.ts. Aucune section ici (alimentation, habitat, santé…) :
+  // une donnée d'élevage n'entre en base que sourcée, par import-enrichment.ts.
+  console.log('📋 Seeding SpeciesProfiles...');
   const { SPECIES_DATABASE } = await import('./species-data');
-  const { EXTENDED_SPECIES_DATABASE } = await import('./extended-species-data');
-  const { BATCH2_SPECIES_DATABASE } = await import('./batch-2-species-data');
-
-  const allSpecies = [...SPECIES_DATABASE, ...EXTENDED_SPECIES_DATABASE, ...BATCH2_SPECIES_DATABASE];
-  let feedingCount = 0;
-  let habitatCount = 0;
-  let behaviorCount = 0;
-  let profileCount = 0;
-
-  for (const species of allSpecies) {
-    // Validate with proper speciesId check
-    const feedingData: SpeciesFeedingData = {
-      speciesId: species.speciesId,
-      dietType: species.feeding!.dietType as string,
-      recommendedFoods: (species.feeding!.recommendedFoods as Array<{ name: string; frequency: string; notes?: string }>),
-      foodsToAvoid: species.feeding!.foodsToAvoid as Array<{ name: string; reason: string }>,
-      mealFrequency: species.feeding!.mealFrequency as string,
-      specificNeeds: species.feeding!.specificNeeds as string | undefined,
-    };
-    const habitatData: SpeciesHabitatData = {
-      speciesId: species.speciesId,
-      habitatType: species.habitat!.habitatType as string,
-      tempMin: species.habitat!.tempMin,
-      tempMax: species.habitat!.tempMax,
-      humidityMin: species.habitat!.humidityMin,
-      humidityMax: species.habitat!.humidityMax,
-      minSpaceSize: species.habitat!.minSpaceSize as string,
-      lightNeeds: species.habitat!.lightNeeds as string,
-      activityEnrichment: species.habitat!.activityEnrichment as string,
-      hygieneNotes: species.habitat!.hygieneNotes as string | undefined,
-      costEstimate: species.habitat!.costEstimate as string,
-    };
-    const behaviorData: SpeciesBehaviorData = {
-      speciesId: species.speciesId,
-      generalBehavior: species.behavior!.generalBehavior as string,
-      sociability: species.behavior!.sociability as string,
-      difficultyLevel: species.behavior!.difficultyLevel as string,
-      compatibilityWithChildren: species.behavior!.compatibilityWithChildren as string | undefined,
-      compatibilityWithOtherAnimals: species.behavior!.compatibilityWithOtherAnimals as string | undefined,
-    };
-
-    if (!validateSpeciesProfile(species)) continue;
-    if (!validateSpeciesFeeding(feedingData)) continue;
-    if (!validateSpeciesHabitat(habitatData)) continue;
-    if (!validateSpeciesBehavior(behaviorData)) continue;
-
-    // Upsert SpeciesProfile (idempotent, par speciesId)
-    try {
-      await (prisma as any).speciesProfile.upsert({
-        where: { speciesId: species.speciesId },
-        update: {
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-        create: {
-          speciesId: species.speciesId,
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-      });
-      profileCount++;
-
-      // Upsert SpeciesFeeding (par (speciesId, locale))
-      await (prisma as any).speciesFeeding.upsert({
-        where: {
-          speciesId_locale: {
-            speciesId: species.speciesId,
-            locale: 'fr',
-          },
-        },
-        update: {
-          dietType: feedingData.dietType,
-          recommendedFoods: feedingData.recommendedFoods,
-          foodsToAvoid: feedingData.foodsToAvoid,
-          mealFrequency: feedingData.mealFrequency,
-          specificNeeds: feedingData.specificNeeds,
-        },
-        create: {
-          speciesId: species.speciesId,
-          locale: 'fr',
-          dietType: feedingData.dietType,
-          recommendedFoods: feedingData.recommendedFoods,
-          foodsToAvoid: feedingData.foodsToAvoid,
-          mealFrequency: feedingData.mealFrequency,
-          specificNeeds: feedingData.specificNeeds,
-        },
-      });
-      feedingCount++;
-
-      // Upsert SpeciesHabitat (par (speciesId, locale))
-      await (prisma as any).speciesHabitat.upsert({
-        where: {
-          speciesId_locale: {
-            speciesId: species.speciesId,
-            locale: 'fr',
-          },
-        },
-        update: habitatData,
-        create: {
-          speciesId: species.speciesId,
-          locale: 'fr',
-          habitatType: habitatData.habitatType,
-          tempMin: habitatData.tempMin,
-          tempMax: habitatData.tempMax,
-          humidityMin: habitatData.humidityMin,
-          humidityMax: habitatData.humidityMax,
-          minSpaceSize: habitatData.minSpaceSize,
-          lightNeeds: habitatData.lightNeeds,
-          activityEnrichment: habitatData.activityEnrichment,
-          hygieneNotes: habitatData.hygieneNotes,
-          costEstimate: habitatData.costEstimate,
-        },
-      });
-      habitatCount++;
-
-      // Upsert SpeciesBehavior (par (speciesId, locale))
-      await (prisma as any).speciesBehavior.upsert({
-        where: {
-          speciesId_locale: {
-            speciesId: species.speciesId,
-            locale: 'fr',
-          },
-        },
-        update: behaviorData,
-        create: {
-          speciesId: species.speciesId,
-          locale: 'fr',
-          generalBehavior: behaviorData.generalBehavior,
-          sociability: behaviorData.sociability,
-          difficultyLevel: behaviorData.difficultyLevel,
-          compatibilityWithChildren: behaviorData.compatibilityWithChildren,
-          compatibilityWithOtherAnimals: behaviorData.compatibilityWithOtherAnimals,
-        },
-      });
-      behaviorCount++;
-
-      // SpeciesHealthContent (from species.health in file) — upsert par (speciesId, locale)
-      const health = (species as { health?: { locale: string; diseases: unknown[]; sources: unknown[] } }).health;
-      if (health) {
-        await (prisma as any).speciesHealthContent.upsert({
-          where: {
-            speciesId_locale: { speciesId: species.speciesId, locale: health.locale || 'fr' },
-          },
-          update: { diseases: health.diseases, sources: health.sources },
-          create: {
-            speciesId: species.speciesId,
-            locale: health.locale || 'fr',
-            diseases: health.diseases,
-            sources: health.sources,
-          },
-        });
-      }
-
-      // SpeciesLegislation (from species.legislation in file) — upsert par (speciesId, country)
-      const legislationList = (species as { legislation?: Array<{ country: string; status: string; details: object; sources: string[] }> }).legislation;
-      if (legislationList && Array.isArray(legislationList)) {
-        for (const leg of legislationList) {
-          const details = leg.country === 'BE'
-            ? { ...leg.details, needsReview: true }
-            : leg.details;
-          await (prisma as any).speciesLegislation.upsert({
-            where: {
-              speciesId_country: { speciesId: species.speciesId, country: leg.country },
-            },
-            update: { status: leg.status, details, sources: leg.sources },
-            create: {
-              speciesId: species.speciesId,
-              country: leg.country,
-              status: leg.status,
-              details,
-              sources: leg.sources,
-            },
-          });
-        }
-      }
-    } catch (error) {
-      console.error(`❌ Error seeding species ${species.speciesId} (${species.commonNameFr}):`, error);
-    }
-  }
-
-  console.log(`✅ Seeded ${profileCount} species profiles`);
-  console.log(`✅ Seeded ${feedingCount} feeding records`);
-  console.log(`✅ Seeded ${habitatCount} habitat records`);
-  console.log(`✅ Seeded ${behaviorCount} behavior records`);
-
-  // ============================================
-  // 0a-bis. SpeciesProfile — batch massif (pipeline sourcé GBIF + Wikipedia)
-  // ============================================
-  // MASSIVE_SPECIES_DATABASE (species-massive-data.ts) : profils générés par
-  // scripts/enrich-species.ts — speciesId = nubKey GBIF résolue via l'API GBIF,
-  // description = extract Wikipedia FR (sourceUrl = page source, traçabilité).
-  // Profils uniquement : feeding/habitat/behavior ne sont pas encore sourcés
-  // pour ces espèces (les champs absents restent absents, comme pour le reste
-  // du seed). Les SpeciesRoutineTemplates sont générés plus bas, par catégorie,
-  // pour TOUTES les espèces en base (y compris celles-ci).
-  console.log('🌱 Seeding massive species profiles (source: GBIF + Wikipedia)...');
-
   const { MASSIVE_SPECIES_DATABASE } = await import('./species-massive-data');
-  let massiveProfileCount = 0;
-  for (const species of MASSIVE_SPECIES_DATABASE) {
-    if (!validateSpeciesProfile(species)) continue;
-    try {
-      await (prisma as any).speciesProfile.upsert({
-        where: { speciesId: species.speciesId },
-        update: {
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-        create: {
-          speciesId: species.speciesId,
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-      });
-      massiveProfileCount++;
-    } catch (error) {
-      console.error(`❌ Error seeding massive species ${species.speciesId} (${species.commonNameFr}):`, error);
-    }
-  }
-  console.log(`✅ Seeded ${massiveProfileCount} massive species profiles`);
+  const profileCount = await seedProfiles([...SPECIES_DATABASE, ...MASSIVE_SPECIES_DATABASE]);
+  console.log(`✅ Seeded ${profileCount} species profiles`);
 
   // ============================================
   // 0b. SpeciesRoutineTemplate (Module D) — générés par catégorie
@@ -569,9 +292,9 @@ export async function main() {
     {
       speciesId: SPECIES_IDS.GECKO_LEOPARD,
       category: 'substrat',
-      label: 'Sable excavator ou papier absorbant',
+      label: 'Papier absorbant ou carrelage',
       size: null,
-      searchTerms: ['substrat gecko leopard', 'sable excavator'],
+      searchTerms: ['papier absorbant', 'carrelage terrarium'],
       order: 2,
     },
     {
@@ -834,6 +557,12 @@ export async function main() {
   if (enrichment.skipped.length) {
     console.log(`  ⚠️  ${enrichment.skipped.length} section(s) ignorée(s) (invalides ou non sourcées)`);
   }
+
+  // ============================================
+  // Noms par langue, puis texte de recherche de toutes les fiches
+  // ============================================
+  const names = await importNames(prisma);
+  console.log(`✅ Names: ${names.written} écrits, ${names.removed} remplacés ou retirés ; ${names.searchTextUpdated} textes de recherche recalculés`);
 
   console.log('\n🎉 PROD seed completed successfully!');
 }
