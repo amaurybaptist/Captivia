@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 import { routing } from '../i18n/routing';
+import { ROOT_FILES } from './lib/root-files';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -16,12 +17,15 @@ export default function proxy(request: NextRequest) {
   // Exception : un pseudo de la communauté peut contenir un point (`/communaute/u/gecko.lea`).
   const isMemberProfile = /^(\/[a-z]{2})?\/communaute\/u\/[^/]+\/?$/.test(pathname);
   if (pathname.startsWith('/.well-known/') || (/\.[a-zA-Z0-9]+$/.test(pathname) && !isMemberProfile)) {
-    // Fichier inconnu sous une langue (`/en/x.png`) : la 404 parle la langue de l'adresse.
-    const locale = routing.locales.find((code) => pathname.startsWith(`/${code}/`));
+    // Adresse à extension qui ne mène à aucun fichier : la 404 parle la langue de l'adresse. À la racine,
+    // `/inconnu.png` passerait pour une langue : on le range sous la langue par défaut.
+    const atRoot = /^\/[^/]+$/.test(pathname) && !ROOT_FILES.includes(pathname.slice(1));
+    const locale = atRoot ? routing.defaultLocale : routing.locales.find((code) => pathname.startsWith(`/${code}/`));
     if (!locale) return NextResponse.next();
     const headers = new Headers(request.headers);
     headers.set('x-next-intl-locale', locale);
-    return NextResponse.next({ request: { headers } });
+    if (!atRoot) return NextResponse.next({ request: { headers } });
+    return NextResponse.rewrite(new URL(`/${locale}${pathname}`, request.url), { request: { headers } });
   }
 
   const response = intlMiddleware(request);

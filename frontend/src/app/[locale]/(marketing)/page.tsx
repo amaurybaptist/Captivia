@@ -7,12 +7,6 @@ import { publishedStoreLinks } from '@/lib/store-links';
 import { buildPageMetadata, defaultShareImage, getSiteUrl, localizedPath, SITE_NAME } from '@/lib/seo';
 import { Faq, FinalCta, Gallery, Hero, Offer, Paper, Profiles, SearchSection, Tour, Trust } from '@/components/landing/LandingSections';
 
-/**
- * `/inconnu.png` : le middleware laisse passer les adresses à extension, et celle-ci serait prise pour une langue.
- * Refusée avant le rendu, elle reçoit la vraie page 404 (`global-not-found.tsx`) et non un document vide.
- */
-export const dynamicParams = false;
-
 type Props = { params: Promise<{ locale: string }> };
 
 /** Accueil : titre complet (sans le suffixe du template), description, carte sociale grand format. */
