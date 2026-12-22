@@ -88,6 +88,8 @@ model User {
   @@index([isGuest, lastActiveAt])
   habitatProjects         HabitatProject[]
   quizRuns                QuizRun[]
+  expenses                Expense[]
+  careShares              CareShare[]
 }
 
 // ============================================
@@ -235,6 +237,16 @@ model Animal {
   fatherId  String? // FK -> Animal.id (père, SetNull à la suppression)
   motherId  String? // FK -> Animal.id (mère, SetNull à la suppression)
   groupName String? // Enclos / groupe libre (max 100 chars, CHECK SQL)
+  // Identité (fiche imprimable, affiche « animal perdu »)
+  identificationNumber String? // puce, tatouage, bague (max 64, CHECK SQL)
+  identificationType   String? // microchip | tattoo | ring | other — CHECK SQL "Animal_identificationType_check"
+  sterilized           Boolean? // null = non renseigné
+  distinctiveMarks     String? // signes particuliers (max 500, CHECK SQL)
+  // Avis de recherche : affiché sur la page publique seulement quand `lostSince` est posé par le propriétaire.
+  lostSince            DateTime? @db.Timestamptz(3)
+  lostPlace            String? // lieu de la disparition (max 200, CHECK SQL)
+  lostMessage          String? // consignes (max 500, CHECK SQL)
+  lostContact          String? // téléphone ou e-mail choisi par le propriétaire, rendu public (max 120, CHECK SQL)
   createdAt  DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -265,6 +277,10 @@ model Animal {
   @@index([motherId])
   @@index([groupName])
   habitatProjects HabitatProject[]
+  environmentReadings EnvironmentReading[]
+  expenses            Expense[]
+  careShares          CareShareAnimal[]
+  careShareEntries    CareShareEntry[]
 }
 
 // Carnet de santé : vaccin, opération, nourriture spécifique, antécédant médical, intervention chirurgicale
@@ -1124,5 +1140,114 @@ model HabitatProject {
   animal Animal? @relation(fields: [animalId], references: [id], onDelete: SetNull)
 
   @@index([userId, updatedAt])
+  @@index([animalId])
+}
+
+/// Relevé des conditions de vie (eau d'un aquarium, air d'un terrarium), saisi par le propriétaire.
+/// Au moins une mesure par relevé (CHECK SQL "EnvironmentReading_values_check").
+model EnvironmentReading {
+  id                 String   @id @default(uuid())
+  animalId           String
+  takenAt            DateTime @db.Timestamptz(3)
+  /// Eau de l'aquarium, ou zone fraîche / ambiante du terrarium (°C).
+  temperatureC       Float?
+  /// Point chaud du terrarium (°C).
+  hotspotC           Float?
+  humidity           Float? // %
+  ph                 Float?
+  ammonia            Float? // mg/l
+  nitrite            Float? // mg/l
+  nitrate            Float? // mg/l
+  gh                 Float? // °dGH
+  kh                 Float? // °dKH
+  salinity           Float? // densité (1.020 à 1.030 en marin)
+  waterChangePercent Int? // part d'eau renouvelée
+  notes              String?
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @db.Timestamptz(3)
+
+  animal Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  @@index([animalId, takenAt])
+}
+
+/// Dépense notée par le propriétaire. Montant en centimes, jamais converti d'une devise à l'autre.
+model Expense {
+  id          String   @id @default(uuid())
+  userId      String
+  /// NULL : dépense commune à tous les animaux, ou animal supprimé depuis.
+  animalId    String?
+  category    String // food | vet | medication | equipment | grooming | insurance | boarding | other — CHECK SQL
+  amountCents Int // 1 à 100 000 000
+  currency    String // ISO 4217 en majuscules
+  spentAt     DateTime @db.Timestamptz(3) // date calendaire (minuit UTC)
+  label       String? // max 120
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animal Animal? @relation(fields: [animalId], references: [id], onDelete: SetNull)
+
+  @@index([userId, spentAt])
+  @@index([animalId])
+}
+
+/// Lien de garde : le propriétaire confie les soins du jour à un proche, pour une période bornée.
+model CareShare {
+  id           String    @id @default(uuid())
+  userId       String
+  /// sha256(jeton) en hexadécimal, JAMAIS le jeton en clair (affiché une seule fois).
+  tokenHash    String    @unique
+  label        String // « Week-end chez Léa » (max 80)
+  startsAt     DateTime  @db.Timestamptz(3)
+  endsAt       DateTime  @db.Timestamptz(3) // au plus 61 jours après le début (CHECK SQL)
+  instructions String? // max 3000
+  contactName  String?
+  contactPhone String?
+  vetName      String?
+  vetPhone     String?
+  /// Le gardien peut-il marquer un soin comme fait et laisser un mot ?
+  canCheck     Boolean   @default(true)
+  revokedAt    DateTime? @db.Timestamptz(3)
+  lastViewedAt DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animals CareShareAnimal[]
+  entries CareShareEntry[]
+
+  @@index([userId, endsAt])
+  @@index([endsAt])
+}
+
+model CareShareAnimal {
+  shareId  String
+  animalId String
+
+  share  CareShare @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  animal Animal    @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  @@id([shareId, animalId])
+  @@index([animalId])
+}
+
+/// Ce que le gardien a fait ou noté. `check` : un soin de l'agenda (sourceKey + scheduledAt) ; `note` : un mot.
+model CareShareEntry {
+  id          String    @id @default(uuid())
+  shareId     String
+  animalId    String?
+  kind        String // check | note — CHECK SQL
+  sourceKey   String?
+  scheduledAt DateTime? @db.Timestamptz(3)
+  note        String? // max 500
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  share  CareShare @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  animal Animal?   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+
+  /// Un même soin ne se coche qu'une fois par lien.
+  @@unique([shareId, sourceKey, scheduledAt])
+  @@index([shareId, createdAt])
   @@index([animalId])
 }
