@@ -2,7 +2,7 @@
   "_note": "Thème de quiz « Comprendre son animal » : citations exactes des pages consultées, au moins une pour la réponse et une pour l’anecdote ; falseBecause dit pourquoi les autres choix sont faux. Toute question modifiée se relit avec ses citations, puis python3 frontend/scripts/check-companions.py --online.",
   "verified": {
     "date": "2026-12-22",
-    "sha256": "710ca2a092d48ed97ee16fc1f2c0d2eb930c10ce2fdbec62980b487b94c2d2f5"
+    "sha256": "6f35ab4d2bfd0611576c657072eb020140e792aca24a1c8cd402a18be437a104"
   },
   "questions": {
     "companions-001": {
@@ -266,6 +266,11 @@
           "url": "https://www.bluecross.org.uk/advice/dog/foods-poisonous-to-dogs",
           "quote": "Take extra care at Christmas and Halloween when dogs may be tempted to chew through wrapping.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals",
+          "quote": "White chocolate is a negligible source of methylxanthines.",
+          "for": "answer"
         }
       ],
       "falseBecause": "Chocolats au lait, praliné et blanc contiennent moins de cacao, donc moins de théobromine, que le noir ; ils restent déconseillés."
@@ -376,9 +381,14 @@
           "url": "https://www.pdsa.org.uk/what-we-do/blog/dogs-and-sleep-our-top-tips-for-your-furry-friend",
           "quote": "our PDSA Animal Wellbeing (PAW) Report found that dogs who get less than ten hours of sleep a day may be more likely to show confrontational behaviours such as growling, snapping or biting.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7401528",
+          "quote": "over a 24 h cycle, dogs sleep on average 10.1 h",
+          "for": "explanation"
         }
       ],
-      "falseBecause": "Quatre, six ou huit heures sont très en dessous du besoin de la plupart des chiens."
+      "falseBecause": "Quatre, six ou huit heures sont nettement en dessous des 12 à 16 heures conseillées."
     },
     "companions-015": {
       "sources": [
@@ -623,7 +633,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "La règle est un bac par chat plus un : un ou deux bacs ne suffisent pas, et le nombre dépend des chats, pas des étages."
+      "falseBecause": "iCatCare conseille un bac par chat, plus un : un ou deux bacs sont en dessous, cinq bien au-dessus du minimum."
     },
     "companions-024": {
       "sources": [
@@ -653,7 +663,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Le souci vient de l’emplacement : les chats n’ont pas à retrouver « leur » bac, ne salissent pas plus de litière, et trois bacs pour deux chats est le nombre conseillé."
+      "falseBecause": "Le souci vient de l’emplacement : les chats n’ont pas à retrouver « leur » bac, ne salissent pas plus de litière et ne prennent pas des bacs alignés pour un jeu."
     },
     "companions-025": {
       "sources": [
@@ -1626,6 +1636,11 @@
           "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet",
           "quote": "Rotate between these daily to provide variety and a balanced diet.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet",
+          "quote": "These can be given in small amounts a few times a week.",
+          "for": "didYouKnow"
         }
       ],
       "falseBecause": "Le foin reste la base ; il lui faut toujours de l’eau ; ce sont les fibres mâchées qui usent les dents, la vitamine C n’en freine pas la pousse."
@@ -2324,11 +2339,11 @@
         },
         {
           "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
-          "quote": "However, these aren’t good at supporting burrows, so you’ll need to mix in some paper-based bedding for extra stability.",
+          "quote": "Wood shavings and sawdust – very dusty and can cause breathing problems",
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Trois, huit ou douze centimètres sont sous le minimum de 25 cm : un terrier n’y tient pas."
+      "falseBecause": "Trois, six ou dix centimètres sont loin des 25 cm que demande la PDSA : un terrier n’y tient pas."
     },
     "companions-086": {
       "sources": [
@@ -2376,6 +2391,11 @@
           "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
           "quote": "Scented bedding – can irritate your hamster’s airways.",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
+          "quote": "Shredded newspaper – the ink can be toxic to hamsters.",
+          "for": "explanation"
         }
       ],
       "falseBecause": "Papier toilette fin non parfumé, foin et papier déchiré figurent parmi les matières conseillées pour nicher."
@@ -2401,6 +2421,11 @@
           "url": "https://woodgreen.org.uk/pet-advice/hamster/how-to-tell-if-a-hamster-is-dying-signs-and-symptoms/",
           "quote": "a hamster in torpor will still breathe, though very slowly (as little as one breath every two minutes)",
           "for": "didYouKnow"
+        },
+        {
+          "url": "https://woodgreen.org.uk/pet-advice/hamster/do-hamsters-hibernate-and-what-is-torpor/",
+          "quote": "Finally, take them to the vets as soon as possible.",
+          "for": "explanation"
         }
       ],
       "falseBecause": "Le laisser au froid peut le tuer ; l’eau et le contact direct avec une source de chaleur sont expressément déconseillés."
@@ -2448,7 +2473,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Le hamster grimpe volontiers, respire aussi bien en hauteur, et préfère l’obscurité pour dormir."
+      "falseBecause": "Le hamster n’a pas peur de grimper, même s’il le fait parfois mal ; il respire aussi bien en hauteur et préfère l’obscurité pour dormir."
     },
     "companions-091": {
       "sources": [
@@ -2503,7 +2528,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Ce régime gras fait au contraire souvent grossir ; ni soif excessive ni bec ramolli ne sont les effets attendus."
+      "falseBecause": "Les graines sont grasses et pauvres en vitamines : ce régime n’apporte ni trop de vitamines, ni trop peu de graisses, ni légumes."
     },
     "companions-093": {
       "sources": [
@@ -2528,7 +2553,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "L’épaisseur du perchoir n’agit ni sur la durée du sommeil, ni sur la parole, ni sur le poids."
+      "falseBecause": "L’épaisseur du perchoir ne remplace pas les sorties, n’empêche pas la mue et ne fait pas maigrir."
     },
     "companions-094": {
       "sources": [
@@ -2545,6 +2570,11 @@
         {
           "url": "https://lafeber.com/pet-birds/bird-behavior/",
           "quote": "Birds take catnaps throughout the day, which is completely normal, especially if the bird naps on a perch while standing on one leg.",
+          "for": "didYouKnow"
+        },
+        {
+          "url": "https://lafeber.com/pet-birds/bird-behavior/",
+          "quote": "If the bird is standing on two legs with its feathers fluffed, he is either cold or possibly ill.",
           "for": "didYouKnow"
         }
       ],
@@ -2568,7 +2598,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "La lumière tardive n’améliore pas la vue, ne colore pas le bec et n’est pas connue pour couper l’appétit ; la source cite la mue et la reproduction."
+      "falseBecause": "La lumière tardive n’améliore pas la vue, ne raccourcit pas les griffes et n’est pas connue pour couper l’appétit ; la source cite la mue et la reproduction."
     },
     "companions-096": {
       "sources": [
@@ -2588,7 +2618,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Les pattes ne poussent pas à des vitesses différentes, les griffes ne tombent pas à la mue, et la ponte ne raidit pas toujours une patte."
+      "falseBecause": "Les pattes ne poussent pas à des vitesses différentes, les griffes ne tombent pas à la mue, et un perchoir n’use pas une patte."
     },
     "companions-097": {
       "sources": [
@@ -2709,7 +2739,7 @@
         },
         {
           "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds",
-          "quote": "respiratory disease will not develop just because of a draft",
+          "quote": "While it is not healthy for a bird to receive constant direct airflow (too hot or too cold), as it would if they were placed directly beneath or over an air vent, respiratory disease will not develop just because of a draft.",
           "for": "didYouKnow"
         }
       ],
@@ -2733,8 +2763,8 @@
           "for": "explanation"
         },
         {
-          "url": "https://vcahospitals.com/know-your-pet/household-hazards-and-dangers-to-birds",
-          "quote": "If you believe your bird was exposed to any of the toxins described in this article, call your veterinarian immediately",
+          "url": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards",
+          "quote": "An amount of 0.3 ounces (8.7 grams) of mashed avocado fruit can cause death within 48 hours.",
           "for": "explanation"
         },
         {
@@ -2783,7 +2813,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Les trois « oui » sont faux : elle n’en a besoin ni chaque jour, ni pendant la mue, ni en cage, et risque un blocage de l’intestin."
+      "falseBecause": "Contrairement au pigeon, elle n’avale pas les graines entières ; ni la mue ni la vie en cage n’y changent rien."
     },
     "companions-105": {
       "sources": [
@@ -2973,7 +3003,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Ces grains sont comestibles et ne rendent pas les œufs toxiques ; une poule n’a pas de dents ; rien ne les relie au manque de sommeil."
+      "falseBecause": "Ces grains sont comestibles et ne rendent pas les œufs toxiques ; ils n’épaississent pas la coquille et sont au contraire pauvres en protéines."
     },
     "companions-112": {
       "sources": [
@@ -3148,7 +3178,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Les oiseaux entendent bien, ne changent pas de couleur à votre approche et ne s’endorment pas à votre voix."
+      "falseBecause": "Les oiseaux entendent bien et voient ce qui est près d’eux ; votre présence n’est pas ce qui règle leur respiration."
     },
     "companions-118": {
       "sources": [
@@ -3463,7 +3493,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "La peau des reptiles n’est pas venimeuse ; toucher des écailles ne fait pas tomber les cheveux ; les puces vivent sur des animaux à sang chaud."
+      "falseBecause": "La peau des reptiles n’est pas venimeuse ; toucher des écailles ne donne pas de verrues ; les puces vivent sur des animaux à sang chaud."
     },
     "companions-129": {
       "sources": [
@@ -3583,7 +3613,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Le gecko léopard n’adhère pas aux vitres ; un reste de peau n’arrête ni la mue suivante ni la croissance ; il serre le doigt."
+      "falseBecause": "Le gecko léopard n’adhère pas aux vitres ; un reste de peau ne change pas sa couleur et n’arrête pas sa croissance ; il serre le doigt."
     },
     "companions-134": {
       "sources": [
@@ -3803,7 +3833,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "C’est le jeune qui mange le plus d’insectes ; l’adulte est omnivore et mange les deux, avec une majorité de verdure, pas de fruits."
+      "falseBecause": "C’est le jeune qui mange le plus d’insectes ; l’adulte mange les deux, avec une majorité de verdure ; les fruits ne sont qu’une friandise occasionnelle."
     },
     "companions-143": {
       "sources": [
@@ -3993,7 +4023,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Les yeux redeviennent clairs après la mue, il n’est pas aveugle ; ni un gros repas ni une ponte ne bleutent les yeux."
+      "falseBecause": "Les yeux redeviennent clairs après la mue, il n’est pas aveugle ; ni un gros repas ni le manque de lumière ne bleutent les yeux."
     },
     "companions-149": {
       "sources": [
@@ -4563,7 +4593,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Il cherche des proies et des miettes dans le sable, il ne s’en nourrit pas ; il colle ses œufs sur des surfaces ; le sable ne chauffe pas l’eau."
+      "falseBecause": "Ni le gravier ni le sable ne changent la température de l’eau ; le corydoras colle ses œufs sur des surfaces."
     },
     "companions-170": {
       "sources": [
@@ -4618,7 +4648,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "1 à 3 °C est bien trop froid pour lui ; 25 à 27 °C et 30 à 32 °C dépassent le seuil de 24 °C qui le rend malade."
+      "falseBecause": "Refroidir l’eau sous 10 °C ne lui apporte rien, selon la même source, et reste loin des 16 à 18 °C qui lui conviennent le mieux ; 25 à 27 °C et 30 à 32 °C dépassent le seuil de 24 °C, au-delà duquel il risque de tomber malade."
     },
     "companions-172": {
       "sources": [
@@ -4783,7 +4813,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "L’odeur et la couleur ne sont pas modifiées à vie ; un contact ne rend pas un amphibien agressif pour de bon."
+      "falseBecause": "Nos mains sont plus chaudes que lui ; sa peau doit au contraire rester humide ; un contact ne lui fait pas perdre sa couleur."
     },
     "companions-177": {
       "sources": [
@@ -4799,7 +4829,7 @@
         },
         {
           "url": "https://www.msdvetmanual.com/all-other-pets/amphibians/housing-for-amphibians",
-          "quote": "If tap water contains chloramines (disinfectants used to treat drinking water), specific dechlorinating agents should be used first",
+          "quote": "If tap water contains chloramines (disinfectants used to treat drinking water), specific dechlorinating agents should be used first, then the water should be filtered to remove chlorine and ammonia.",
           "for": "explanation"
         },
         {
@@ -4933,7 +4963,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "Sans proies toxiques, les toxines ne peuvent ni augmenter ni se maintenir à vie ; elles étaient stockées dans la peau, pas dans les yeux."
+      "falseBecause": "Sans proies toxiques, il n’y a pas de poison, quels que soient l’âge ou la température."
     },
     "companions-182": {
       "sources": [
@@ -4963,7 +4993,7 @@
           "for": "didYouKnow"
         }
       ],
-      "falseBecause": "La coupelle reste nécessaire même en air humide ; l’humidité ne limite ni le chant ni l’escalade."
+      "falseBecause": "La coupelle reste nécessaire même en air humide ; la dendrobate mange de petites proies, pas des algues ; l’humidité ne remplace pas le chauffage."
     }
   }
 }

@@ -1,4 +1,5 @@
 import type { QuizLocale } from '../types';
+import type { AnimalGroup } from '../companions/types';
 import type { Riddle } from './types';
 
 /**
@@ -14,6 +15,58 @@ const ARTICLES: Record<QuizLocale, RegExp> = {
   es: /^(?:(?:es|soy|eres) )?(?:(?:el|la|los|las|un|una|unos|unas) )?/,
   it: /^(?:(?:e|sono|sei) )?(?:(?:il|lo|la|l|i|gli|le|un|uno|una) )?/,
   pt: /^(?:(?:e|sou|es) )?(?:(?:o|a|os|as|um|uma|uns|umas) )?/,
+};
+
+/** Noms de groupe : jamais une erreur quand ils sont justes (« poisson » pour le guppy). */
+const GROUPS: Record<QuizLocale, Record<AnimalGroup, readonly string[]>> = {
+  fr: {
+    mammal: ['mammifère'],
+    bird: ['oiseau'],
+    reptile: ['reptile'],
+    amphibian: ['amphibien', 'batracien'],
+    fish: ['poisson'],
+    invertebrate: ['invertébré'],
+  },
+  en: {
+    mammal: ['mammal'],
+    bird: ['bird'],
+    reptile: ['reptile'],
+    amphibian: ['amphibian'],
+    fish: ['fish'],
+    invertebrate: ['invertebrate'],
+  },
+  de: {
+    mammal: ['Säugetier'],
+    bird: ['Vogel'],
+    reptile: ['Reptil', 'Kriechtier'],
+    amphibian: ['Amphibie', 'Lurch'],
+    fish: ['Fisch'],
+    invertebrate: ['wirbelloses Tier', 'Wirbelloser'],
+  },
+  es: {
+    mammal: ['mamífero'],
+    bird: ['ave', 'pájaro'],
+    reptile: ['reptil'],
+    amphibian: ['anfibio'],
+    fish: ['pez'],
+    invertebrate: ['invertebrado'],
+  },
+  it: {
+    mammal: ['mammifero'],
+    bird: ['uccello'],
+    reptile: ['rettile'],
+    amphibian: ['anfibio'],
+    fish: ['pesce'],
+    invertebrate: ['invertebrato'],
+  },
+  pt: {
+    mammal: ['mamífero'],
+    bird: ['ave', 'pássaro'],
+    reptile: ['réptil'],
+    amphibian: ['anfíbio'],
+    fish: ['peixe'],
+    invertebrate: ['invertebrado'],
+  },
 };
 
 /** Mots de liaison sans valeur pour reconnaître un animal (« cochon d'Inde », « porcellino d'India »). */
@@ -95,14 +148,26 @@ export function normalizeAnswer(value: string): string {
     .trim();
 }
 
-/** Clé de comparaison : sans article ni mots de liaison, au singulier, en un seul mot. */
-export function answerKey(value: string, locale: QuizLocale): string {
+/** Fautes d'oreille courantes : lettres doublées ou non, « y » pour « i », « th » pour « t ». */
+const sound = (word: string) =>
+  word
+    .replace(/ph/g, 'f')
+    .replace(/th/g, 't')
+    .replace(/y/g, 'i')
+    .replace(/([a-z])\1+/g, '$1');
+
+/** Mots utiles à la comparaison : sans article ni mots de liaison, au singulier. */
+function answerWords(value: string, locale: QuizLocale): string[] {
   const plain = normalizeAnswer(value);
   const bare = plain.replace(ARTICLES[locale], '').trim() || plain;
   const words = bare.split(' ');
   const kept = words.filter((word) => !LINKS[locale].has(word));
-  return (kept.length ? kept : words).map((word) => stem(word, locale)).join('');
+  return (kept.length ? kept : words).map((word) => sound(stem(word, locale)));
 }
+
+/** Clé de comparaison, en un seul mot : « cochon dinde » vaut « cochon d'Inde ». */
+export const answerKey = (value: string, locale: QuizLocale): string =>
+  answerWords(value, locale).join('');
 
 /** Distance d'édition (Damerau-Levenshtein restreinte) ; s'arrête à `limit` + 1. */
 export function editDistance(a: string, b: string, limit = 2): number {
@@ -136,11 +201,27 @@ function closest(key: string, names: readonly string[]): number {
   );
 }
 
+/** Le nom du genre ouvre la réponse (« cygne blanc ») ou, en anglais et en allemand, la termine. */
+function headed(words: readonly string[], heads: readonly string[], locale: QuizLocale): boolean {
+  const last = locale === 'en' || locale === 'de';
+  const parts = words
+    .slice(1)
+    .map((_, index) => (last ? words.slice(index + 1) : words.slice(0, index + 1)).join(''));
+  return heads.some(
+    (head) =>
+      parts.includes(head) ||
+      // « Zwerghamster » : l'allemand soude les mots.
+      (locale === 'de' && head.length >= 4 && words.join('').endsWith(head)),
+  );
+}
+
 interface Keys {
   locale: QuizLocale;
   names: string[];
   latin: string[];
+  /** Noms trop larges, puis ceux du groupe entier. */
   broad: string[];
+  group: string[];
 }
 const prepared = new WeakMap<Riddle, Keys>();
 
@@ -148,14 +229,16 @@ const prepared = new WeakMap<Riddle, Keys>();
 function keysOf(riddle: Riddle, locale: QuizLocale): Keys {
   const known = prepared.get(riddle);
   if (known?.locale === locale) return known;
+  const toKeys = (names: readonly string[]) => names.map((name) => answerKey(name, locale));
   const keys: Keys = {
     locale,
-    names: [riddle.name, ...riddle.aliases].map((name) => answerKey(name, locale)),
+    names: toKeys([riddle.name, ...riddle.aliases]),
     // « Mustela putorius furo » se reconnaît aussi à ses deux premiers mots.
     latin: [riddle.scientificName, ...riddle.synonyms]
       .flatMap((name) => [name, name.split(' ').slice(0, 2).join(' ')])
       .map(latinKey),
-    broad: riddle.broad.map((name) => answerKey(name, locale)),
+    broad: toKeys(riddle.broad),
+    group: toKeys(GROUPS[locale][riddle.group]),
   };
   prepared.set(riddle, keys);
   return keys;
@@ -171,7 +254,8 @@ export function checkAnswer(
   riddles: readonly Riddle[],
   locale: QuizLocale,
 ): Verdict {
-  const key = answerKey(input, locale);
+  const words = answerWords(input, locale);
+  const key = words.join('');
   const latin = latinKey(input);
   if (!key) return 'empty';
 
@@ -179,19 +263,39 @@ export function checkAnswer(
     const { names, latin: latinNames } = keysOf(candidate, locale);
     return Math.min(closest(key, names), closest(latin, latinNames));
   };
-  const mine = score(riddle);
+  let mine = score(riddle);
   if (mine === 0) return 'correct';
 
-  const { broad } = keysOf(riddle, locale);
+  const { names, broad, group } = keysOf(riddle, locale);
   const genus = latinKey(riddle.scientificName.split(' ')[0]);
-  if (broad.includes(key) || latin === genus) return 'close';
-  const nearBroad = closest(key, broad) < 3;
-  if (mine === 3 && !nearBroad) return 'wrong';
+  if (broad.includes(key) || group.includes(key) || latin === genus) return 'close';
+
+  const isHeaded = headed(words, broad, locale);
+  // Le genre est juste : la tolérance ne porte plus que sur le reste, sans quoi « corydoras poivré »
+  // passerait pour « corydoras cuivré ».
+  if (isHeaded && mine < 3) {
+    const rests = broad
+      .filter((head) => key.startsWith(head) || key.endsWith(head))
+      .flatMap((head) => {
+        const cut = (value: string) =>
+          key.startsWith(head) ? value.slice(head.length) : value.slice(0, -head.length);
+        const same = (value: string) =>
+          key.startsWith(head) ? value.startsWith(head) : value.endsWith(head);
+        return names.filter(same).map((name) => [cut(key), cut(name)] as const);
+      });
+    if (
+      rests.length &&
+      rests.every(([a, b]) => editDistance(a, b) > (b.length >= 9 ? 2 : b.length >= 4 ? 1 : 0))
+    )
+      mine = 3;
+  }
+  const near = isHeaded || closest(key, [...broad, ...group]) < 3;
+  if (mine === 3 && !near) return 'wrong';
 
   const others = Math.min(
     ...riddles.map((other) => (other.id === riddle.id ? 3 : score(other))),
     3,
   );
   if (mine < others) return 'correct';
-  return others > 0 && nearBroad ? 'close' : 'wrong';
+  return others > 0 && near ? 'close' : 'wrong';
 }

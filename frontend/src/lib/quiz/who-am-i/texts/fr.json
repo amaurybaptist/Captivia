@@ -40,7 +40,7 @@
       ],
       "broad": [],
       "clues": {
-        "habitat": "Mes ancêtres sauvages aiment les terrains secs et sableux couverts de broussailles, mais certains s’installent aussi dans les parcs des villes.",
+        "habitat": "J’aime les terrains secs et sableux couverts de broussailles, mais je m’installe aussi dans les parcs des villes.",
         "size": "À l’état sauvage, je pèse de 1,5 à 2,5 kg pour 38 à 50 cm de long. Mes cousins domestiques peuvent être plus grands.",
         "lifespan": "Bien logé, bien nourri et bien accompagné, je vis en général de 8 à 12 ans.",
         "behaviour": "J’aime la compagnie des miens. Dans la nature, je vis souvent en colonie, dans un vaste réseau de terriers creusés dans le sol.",
@@ -57,7 +57,7 @@
         "rongeur"
       ],
       "clues": {
-        "habitat": "Je suis originaire d’Amérique du Sud, où mes ancêtres vivaient dans les prairies. Aujourd’hui, je vis auprès des humains.",
+        "habitat": "Mes ancêtres vivaient dans des prairies. Aujourd’hui, je vis auprès des humains.",
         "size": "Adulte, je pèse de 700 à 1 100 g et mesure de 20 à 25 cm : à peu près la longueur d’une règle d’écolier, en bien plus dodu.",
         "lifespan": "Je vis en général 5 à 6 ans, parfois davantage.",
         "behaviour": "Je recherche le contact de mes semblables. Si un bruit inconnu m’inquiète, je me fige sur place jusqu’à ce que le danger soit passé.",
@@ -118,7 +118,7 @@
       ],
       "clues": {
         "habitat": "Je viens de régions sèches d’Asie, où les étés et les hivers sont rudes et la végétation rare.",
-        "size": "Je mesure de 7 à 10,6 cm et je pèse de 17,5 à 27,2 g, moins qu’un petit œuf de poule.",
+        "size": "Je mesure de 7 à 10,6 cm et je pèse de 17 à 27 g environ, moins qu’un petit œuf de poule.",
         "lifespan": "En laboratoire, mes semblables ont vécu en moyenne 26 mois. Le record connu en captivité est de 4,8 ans.",
         "behaviour": "Je suis timide et je sors la nuit. Dans la nature, je creuse mon terrier dans le flanc des dunes de sable.",
         "feature": "J’ai une tache blanche au-dessus de chaque œil, comme un sourcil, et aucune rayure sur le dos. Dans ma famille à abajoues, je suis le plus petit."
@@ -174,7 +174,7 @@
         "habitat": "Je viens de steppes et de déserts d’Asie, où l’hiver est long et glacial et l’été brûlant.",
         "size": "Mon corps mesure environ 12 cm. Ma queue peut être aussi longue que lui.",
         "lifespan": "Le record connu en captivité est de 6,3 ans, mais nous vivons en général bien moins longtemps.",
-        "behaviour": "Je vis en famille dans un petit terrier creusé dans un sol meuble. Je me roule dans le sable pour garder un beau pelage.",
+        "behaviour": "Je vis en famille dans un petit terrier creusé dans une terre souple. Je me roule dans le sable pour garder un beau pelage.",
         "feature": "Je tape du pied pour prévenir ma famille d’un danger. Mon pelage est jaune à pointe noire et ma queue est couverte de poils, plus longs vers le bout."
       }
     },
@@ -360,7 +360,7 @@
         "rongeur"
       ],
       "clues": {
-        "habitat": "Je vis en Amérique du Sud, dans des prairies inondées, au bord des marais ou dans des forêts proches de l’eau.",
+        "habitat": "Je vis dans des prairies inondées, au bord des marais ou dans des forêts proches de l’eau.",
         "size": "Je pèse de 35 à 66 kg, je mesure environ 1,2 m de long et jusqu’à 0,6 m aux épaules, comme un grand chien.",
         "lifespan": "Dans la nature, je vis environ 6 ans en moyenne. En captivité, je peux atteindre 12 ans.",
         "behaviour": "Je vis en groupe d’une dizaine d’adultes. Aux heures chaudes, je reste dans l’eau, et j’aboie pour avertir les autres d’un danger.",
@@ -407,7 +407,7 @@
       ],
       "broad": [],
       "clues": {
-        "habitat": "Je viens d’Amérique et j’ai été introduit en Europe et en Asie. J’aime les bois humides, mais je m’adapte même à la ville.",
+        "habitat": "J’aime les bois humides, mais je m’adapte à beaucoup d’autres endroits, jusqu’à ceux où vivent les humains.",
         "size": "Je pèse en général de 6 à 7 kg, à peu près comme une grosse pastèque. Les mâles sont souvent plus lourds.",
         "lifespan": "Dans la nature, je peux atteindre 16 ans, mais la plupart d’entre nous meurent très jeunes. Un animal captif a vécu 21 ans.",
         "behaviour": "Je suis surtout solitaire et actif la nuit. Je grimpe avec agilité et j’ai toujours besoin d’un point d’eau à proximité.",
@@ -461,7 +461,7 @@
         "rongeur"
       ],
       "clues": {
-        "habitat": "On me trouve en Italie et en Afrique, aussi bien dans des forêts que dans des zones rocheuses, des champs ou des déserts de sable.",
+        "habitat": "On me trouve aussi bien dans des forêts que dans des zones rocheuses, des champs ou des déserts de sable.",
         "size": "Mon corps mesure de 60 à 93 cm, et ma queue seulement de 8 à 17 cm.",
         "lifespan": "Je peux vivre jusqu’à 28 ans en captivité : c’est l’un des records chez les rongeurs.",
         "behaviour": "Je ne sors que la nuit. Ma petite famille, un couple et ses jeunes, partage un grand terrier. Je ronge des os pour aiguiser mes incisives.",
@@ -632,7 +632,7 @@
         "perroquet"
       ],
       "clues": {
-        "habitat": "J’habite la cime des forêts tropicales humides, du sud du Mexique à l’Amérique du Sud.",
+        "habitat": "J’habite tout en haut des forêts tropicales humides, du sud du Mexique à l’Amérique du Sud.",
         "size": "Je mesure environ 89 cm, dont un tiers à la moitié de queue, et je pèse à peu près 1,2 kg.",
         "lifespan": "Je vis généralement 40 à 50 ans. En captivité, les plus grands de ma famille peuvent atteindre 75 ans.",
         "behaviour": "Je reste avec le même partenaire toute ma vie. Pour montrer notre affection, nous nous léchons la face et nous lissons les plumes.",
@@ -1330,7 +1330,9 @@
       "name": "Rainette de White",
       "aliases": [
         "rainette céruléenne",
-        "grenouille de White"
+        "grenouille de White",
+        "grenouille verte d’Australie",
+        "rainette verte d’Australie"
       ],
       "broad": [
         "rainette",
@@ -1410,13 +1412,14 @@
         "crapaud tomate"
       ],
       "broad": [
-        "grenouille"
+        "grenouille",
+        "crapaud"
       ],
       "clues": {
         "habitat": "Je viens d’une grande île de l’océan Indien. On m’y trouve en forêt, près des côtes et même en ville, pourvu que je puisse m’enfouir.",
         "size": "Les femelles mesurent de 8,5 à 10,5 cm. Les mâles sont plus petits, entre 6 et 6,5 cm.",
         "lifespan": "Dans la nature, les femelles peuvent vivre jusqu’à 11 ans et les mâles 7. En captivité, nous pouvons dépasser 12 ans.",
-        "behaviour": "J’aime m’enterrer dans un sol meuble. Pour me reproduire, j’ai besoin d’une eau calme, et un fossé près d’une maison me convient.",
+        "behaviour": "J’aime m’enterrer dans un sol mou. Pour me reproduire, j’ai besoin d’une eau calme, et un fossé près d’une maison me convient.",
         "feature": "Ma peau est d’un orange éclatant qui tire sur l’écarlate, surtout chez les femelles. Si on m’attaque, elle produit une substance blanche qui colle comme de la glue."
       }
     },
@@ -1516,7 +1519,7 @@
         "poecilia"
       ],
       "clues": {
-        "habitat": "Je viens du nord de l’Amérique du Sud. Sources chaudes, étangs, canaux, ruisseaux de montagne : je m’adapte à des eaux très variées.",
+        "habitat": "Je viens du nord de l’Amérique du Sud. Étangs, canaux, ruisseaux de montagne : je m’adapte à des eaux très variées.",
         "size": "Je suis tout petit : environ 3 à 5 cm à l’âge adulte.",
         "lifespan": "Avec de bons soins, je vis en général 2 à 3 ans.",
         "behaviour": "Je vis en groupe et je ne ponds pas d’œufs : mes petits naissent vivants, 20 à 40 à la fois.",
@@ -1645,7 +1648,7 @@
         "carpe"
       ],
       "clues": {
-        "habitat": "Mes ancêtres sauvages vivent en Asie, en eau douce. Moi, j’habite surtout les bassins de jardin.",
+        "habitat": "Mes ancêtres sauvages vivent en Asie, en eau douce. Moi, je vis auprès des humains, le plus souvent dehors.",
         "size": "Je peux atteindre 90 cm de long, presque un mètre.",
         "lifespan": "Je vis longtemps : souvent 25 à 50 ans si l’eau et les soins sont bons.",
         "behaviour": "Je mange de tout, à toutes les profondeurs. J’ai été sélectionné au Japon, à partir de poissons élevés par des riziculteurs.",
@@ -1662,10 +1665,10 @@
       ],
       "clues": {
         "habitat": "Je viens d’Amérique du Sud. Je vis en eau douce, dans des zones peu profondes, calmes et boisées.",
-        "size": "Je suis un grand gabarit d’aquarium : 24 cm le plus souvent, et jusqu’à 45 cm.",
+        "size": "Pour un aquarium, je suis grand : 24 cm le plus souvent, et jusqu’à 45 cm.",
         "lifespan": "En captivité, on estime que je vis 8 à 10 ans.",
         "behaviour": "Je creuse le fond. Très gourmand, j’apprends vite à réclamer dès que la personne qui me nourrit s’approche de la vitre.",
-        "feature": "Je suis trapu et sombre, taché d’orange. Une marque ronde et noire, cerclée d’orange, dessine souvent un faux œil à la base de ma queue."
+        "feature": "J’ai un corps épais et sombre, taché d’orange. Une marque ronde et noire, cerclée d’orange, dessine souvent un faux œil à la base de ma queue."
       }
     },
     "swordtail": {
@@ -1937,7 +1940,7 @@
         "escargot"
       ],
       "clues": {
-        "habitat": "Je viens d’Europe. Je vis dans les bois, les buissons, les parcs et les jardins, surtout sur des sols calcaires, là où l’air est humide.",
+        "habitat": "Je viens d’Europe. Je vis dans les bois, les buissons, les parcs et les jardins, là où l’air est humide.",
         "size": "Au repos, bien à l’abri, je mesure 3 à 5 cm de large.",
         "lifespan": "Dans la nature, je vis souvent autour de cinq ans. En captivité, je peux dépasser dix ans.",
         "behaviour": "Je mange surtout entre le coucher du soleil et minuit. Je laisse derrière moi une trace de mucus, que je peux suivre pour rentrer.",
@@ -1958,7 +1961,7 @@
       ],
       "clues": {
         "habitat": "Je viens du nord de l’Amérique du Sud. Je vis au sol dans la forêt tropicale, souvent près de zones marécageuses.",
-        "size": "Mon corps peut atteindre 13 cm et peser jusqu’à 175 g. Pattes étalées, je peux mesurer 30 cm d’envergure.",
+        "size": "Mon corps peut atteindre 13 cm et peser jusqu’à 175 g : je compte parmi les géants de ma famille.",
         "lifespan": "Femelle, je vis en moyenne 15 à 25 ans. Le mâle, lui, ne vit que trois à six ans.",
         "behaviour": "La nuit, je quitte mon profond terrier. Je chasse de gros insectes, des vers, des grenouilles, et je traîne ma proie chez moi.",
         "feature": "Je suis brune, et aucune araignée au monde n’est plus lourde que moi. Menacée, je frotte mes poils : cela grince, et certains irritent la peau."

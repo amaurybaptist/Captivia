@@ -71,7 +71,7 @@
   {
     "id": "companions-004",
     "animal": "Chien",
-    "prompt": "En rentrant, vous trouvez un coussin déchiré. Votre chien baisse la tête, oreilles en arrière. Pourquoi ?",
+    "prompt": "En rentrant, vous trouvez un coussin déchiré et haussez le ton. Votre chien baisse la tête, oreilles en arrière. Pourquoi ?",
     "options": [
       "Il regrette d’avoir abîmé le coussin",
       "Il réagit à votre contrariété",
@@ -125,7 +125,7 @@
       "Dans une pièce mal aérée"
     ],
     "answer": 2,
-    "explanation": "On pense d’abord à la voiture, mais près de trois coups de chaleur sur quatre se déclarent pendant le jeu ou l’exercice. Un chien transpire très peu et peut continuer à courir alors qu’il a trop chaud. Les jours chauds, sortez tôt le matin ou le soir, et arrêtez le jeu avant lui.",
+    "explanation": "On pense d’abord à la voiture, mais au Royaume-Uni près de trois coups de chaleur sur quatre se déclarent pendant le jeu ou l’exercice. Un chien transpire très peu et peut continuer à courir alors qu’il a trop chaud. Les jours chauds, sortez tôt le matin ou le soir, et arrêtez le jeu avant lui.",
     "didYouKnow": "Les chiens au museau aplati, comme le carlin ou le bouledogue, risquent davantage le coup de chaleur : haleter les rafraîchit moins bien.",
     "difficulty": "hard",
     "topic": "danger",
@@ -148,7 +148,7 @@
       "Le forcer à boire beaucoup d’eau"
     ],
     "answer": 2,
-    "explanation": "Plus un chien reste trop chaud, plus le danger grandit : on le met à l’ombre et on le refroidit d’abord, puis on l’emmène sans tarder chez le vétérinaire. Versez l’eau en évitant le nez et la bouche. Une serviette mouillée posée sur lui le réchaufferait. Proposez à boire, sans forcer.",
+    "explanation": "Plus un chien reste trop chaud, plus le danger grandit : on le met à l’ombre et on le refroidit d’abord, puis on l’emmène sans tarder chez le vétérinaire. L’eau du robinet convient ; évitez le nez et la bouche. Une serviette mouillée posée sur lui garderait la chaleur. Proposez à boire, sans forcer.",
     "didYouKnow": "La température normale d’un chien se situe en général entre 38 et 39 °C. Au-dessus de 40 °C, il risque le coup de chaleur.",
     "difficulty": "hard",
     "topic": "warning",
@@ -301,15 +301,15 @@
   {
     "id": "companions-014",
     "animal": "Chien",
-    "prompt": "Combien de temps la plupart des chiens ont-ils besoin de dormir par 24 heures ?",
+    "prompt": "Selon les associations de protection animale, de combien de sommeil la plupart des chiens ont-ils besoin par 24 heures ?",
     "options": [
       "Environ 4 heures",
       "Environ 6 heures",
       "Environ 8 heures",
-      "Plus de 12 heures"
+      "Au moins 12 heures"
     ],
     "answer": 3,
-    "explanation": "Selon les sources, la plupart des chiens ont besoin de 12 à 16 heures de sommeil par jour, et souvent plus pour les chiots et les chiens âgés. Offrez-lui plusieurs coins calmes et demandez à toute la famille de ne pas le déranger quand il s’y repose. Si son sommeil change, parlez-en au vétérinaire.",
+    "explanation": "Ces associations parlent de 12 à 16 heures par jour, et de plus encore pour les chiots et les chiens âgés. Une étude en a mesuré un peu moins, environ 10 heures. Offrez à votre chien plusieurs coins calmes et ne le dérangez pas quand il s’y repose. Si son sommeil change, parlez-en au vétérinaire.",
     "didYouKnow": "D’après une enquête britannique, les chiens qui dorment moins de dix heures par jour pourraient grogner ou mordre plus souvent.",
     "difficulty": "easy",
     "topic": "needs",
@@ -508,15 +508,15 @@
   {
     "id": "companions-023",
     "animal": "Chat",
-    "prompt": "Vous vivez avec deux chats. Combien de bacs à litière leur faut-il au minimum ?",
+    "prompt": "Selon l’association iCatCare, combien de bacs à litière faut-il au minimum pour deux chats ?",
     "options": [
       "Trois bacs",
       "Un seul bac",
       "Deux bacs",
-      "Un bac par étage"
+      "Cinq bacs"
     ],
     "answer": 0,
-    "explanation": "La règle conseillée est un bac par chat, plus un. Avec deux chats, cela fait trois. Un bac sale, occupé ou surveillé par l’autre chat peut pousser l’un d’eux à faire ses besoins ailleurs. Retirez les saletés au moins une fois par jour, et mieux encore deux.",
+    "explanation": "iCatCare conseille un bac par chat, plus un. Avec deux chats, cela fait trois. Un bac sale, occupé ou surveillé par l’autre chat peut pousser l’un d’eux à faire ses besoins ailleurs. Retirez les saletés au moins une fois par jour, et mieux encore deux.",
     "didYouKnow": "Beaucoup de bacs du commerce sont trop petits. L’idéal : une fois et demie la longueur du chat, du nez à la base de la queue.",
     "difficulty": "easy",
     "topic": "needs",
@@ -531,11 +531,11 @@
   {
     "id": "companions-024",
     "animal": "Chat",
-    "prompt": "Trois bacs à litière sont alignés côte à côte pour deux chats. Quel est le problème ?",
+    "prompt": "Tous les bacs à litière de vos chats sont alignés côte à côte. Quel est le problème ?",
     "options": [
       "Les chats se trompent de bac",
       "Les chats salissent plus de litière",
-      "Les chats ont trop de bacs pour deux",
+      "Les chats y jouent au lieu d’y aller",
       "Les chats y voient un seul grand bac"
     ],
     "answer": 3,
@@ -700,7 +700,7 @@
       "Un modèle bas, prévu pour chaton"
     ],
     "answer": 0,
-    "explanation": "Un chat s’étire de tout son long et s’appuie de tout son poids quand il griffe. Il lui faut un poteau d’environ 60 cm au moins, qui ne bouge pas. Placez-le près de son lieu de sommeil ou du meuble qu’il griffe. S’il préfère les tapis, essayez un griffoir à plat.",
+    "explanation": "Un chat s’étire de tout son long et s’appuie de tout son poids quand il griffe. Il lui faut un poteau assez haut, environ 60 cm pour un chat moyen, et qui ne bouge pas. Placez-le près de son lieu de sommeil ou du meuble qu’il griffe. S’il préfère les tapis, essayez un griffoir à plat.",
     "didYouKnow": "Griffer entretient les griffes et laisse aussi un message : des glandes situées entre les doigts déposent l’odeur du chat.",
     "difficulty": "medium",
     "topic": "needs",
@@ -1068,7 +1068,7 @@
       "Des bonds répétés, avec une vrille"
     ],
     "answer": 0,
-    "explanation": "Le lapin évacue sa chaleur surtout par la peau et les oreilles. Des oreilles rouges et brûlantes, un souffle rapide ou un lapin sans force doivent alerter. Installez-le à l’ombre, dans un endroit frais, et appelez aussitôt le vétérinaire, qui vous dira comment le rafraîchir.",
+    "explanation": "Le lapin évacue sa chaleur surtout par la peau et les oreilles. Des oreilles rouges et brûlantes, un souffle rapide ou un lapin sans force doivent alerter. Mettez-le aussitôt à l’ombre, mouillez ses oreilles à l’eau froide, puis appelez tout de suite le vétérinaire.",
     "didYouKnow": "Les lapins sauvages se protègent de la chaleur en restant dans leur terrier. Chez vous, l’idéal est de 10 à 20 °C.",
     "difficulty": "hard",
     "topic": "warning",
@@ -1322,7 +1322,7 @@
     ],
     "answer": 0,
     "explanation": "La plupart des mammifères fabriquent leur vitamine C, mais pas le cochon d’Inde : elle doit venir de sa nourriture. S’il en manque, il peut être fatigué, maigrir ou avoir les articulations gonflées. Donnez-lui verdure et granulés adaptés, et consultez au moindre doute.",
-    "didYouKnow": "Poivron, persil et brocoli sont riches en vitamine C. Variez-les d’un jour à l’autre.",
+    "didYouKnow": "Poivron et persil sont riches en vitamine C et peuvent revenir souvent au menu. Le brocoli en contient aussi, mais il se donne en petite quantité, quelques fois par semaine.",
     "difficulty": "medium",
     "topic": "food",
     "species": [
@@ -1667,7 +1667,7 @@
     ],
     "answer": 3,
     "explanation": "Le rat vit en groupe. Seul, il peut devenir abattu et adopter des comportements anormaux, même si vous passez beaucoup de temps avec lui. Prévoyez une paire ou un petit groupe du même sexe : des rats qui vivent ensemble restent aussi proches des humains.",
-    "didYouKnow": "Les rats se souviennent de ceux qui les ont aidés, et leur rendent service plus tard.",
+    "didYouKnow": "Un rat se souvient d’avoir été aidé par un autre, et il aide ensuite davantage ses semblables.",
     "difficulty": "easy",
     "topic": "needs",
     "species": [
@@ -1681,7 +1681,7 @@
   {
     "id": "companions-074",
     "animal": "Rat",
-    "prompt": "Votre rat, au calme sur vos genoux, grince doucement des dents et ses yeux semblent vibrer. Que vous dit-il le plus souvent ?",
+    "prompt": "Votre rat, au calme sur vos genoux, grince des dents à petits coups rapides et ses yeux semblent vibrer. Que vous dit-il le plus souvent ?",
     "options": [
       "Il va mordre sous peu",
       "Il a faim et vous réclame à manger",
@@ -1689,7 +1689,7 @@
       "Il a trop chaud contre vous"
     ],
     "answer": 2,
-    "explanation": "Ce grincement doux accompagne souvent le bien-être, un peu comme le ronronnement du chat. Les yeux bougent parce qu’un muscle de la mâchoire passe derrière eux. Mais le stress ou la douleur peuvent aussi faire grincer des dents : si votre rat ne mange plus ou se comporte de façon inhabituelle, joignez un vétérinaire.",
+    "explanation": "Ce grincement accompagne souvent le bien-être, un peu comme le ronronnement du chat. Les yeux bougent parce qu’un muscle de la mâchoire passe derrière eux. Mais le stress ou la douleur peuvent aussi faire grincer des dents : si votre rat ne mange plus ou se comporte de façon inhabituelle, joignez un vétérinaire.",
     "didYouKnow": "Un claquement de dents plus fort, avec des craquements, signale plutôt l’agacement ou une dispute proche avec un autre rat.",
     "difficulty": "medium",
     "topic": "behaviour",
@@ -1712,7 +1712,7 @@
       "Un repas aux aliments colorés"
     ],
     "answer": 2,
-    "explanation": "Ces traces colorées apparaissent quand un rat est stressé, par son environnement ou par un problème de santé. Une petite trace se surveille. Comme le rat se lave souvent, une grande quantité peut indiquer un problème grave : consultez un vétérinaire, et aussi au moindre doute.",
+    "explanation": "Ces traces colorées apparaissent quand un rat est stressé, par son environnement ou par un problème de santé. Une petite trace isolée se surveille. Si elle revient, ou si elle est abondante, consultez vite un vétérinaire : elle peut révéler un problème grave.",
     "didYouKnow": "Ces larmes rouges ressemblent à du sang séché, mais leur couleur vient d’un pigment, la porphyrine.",
     "difficulty": "medium",
     "topic": "warning",
@@ -1938,16 +1938,16 @@
   {
     "id": "companions-085",
     "animal": "Hamster",
-    "prompt": "Un hamster aime creuser. Quelle épaisseur de litière lui faut-il au minimum ?",
+    "prompt": "Un hamster aime creuser. Quelle épaisseur de litière lui faut-il au minimum, selon l’association PDSA ?",
     "options": [
       "Environ 3 cm",
       "Environ 25 cm",
-      "Environ 8 cm",
-      "Environ 12 cm"
+      "Environ 6 cm",
+      "Environ 10 cm"
     ],
     "answer": 1,
     "explanation": "Avec 25 cm au moins, il peut creuser un terrier pour dormir, se cacher et ranger ses réserves. Choisissez une litière de papier qui tient bien en place. Pour un hamster doré, le manuel vétérinaire Merck conseille même 40 à 80 cm.",
-    "didYouKnow": "Les copeaux de bois soutiennent mal les galeries : mélangez-les à une litière de papier.",
+    "didYouKnow": "Les copeaux de bois et la sciure ordinaires sont à éviter : très poussiéreux, ils peuvent gêner la respiration du hamster.",
     "difficulty": "medium",
     "topic": "needs",
     "species": [
@@ -1993,10 +1993,10 @@
       "Le papier toilette fin",
       "Le foin de bonne qualité",
       "La ouate de coton",
-      "Le papier déchiré"
+      "Le papier blanc déchiré"
     ],
     "answer": 2,
-    "explanation": "Les fibres fines de la ouate s’enroulent autour des pattes et peuvent couper la circulation du sang. Avalées, elles peuvent bloquer l’intestin. Même vendue pour hamsters, laissez-la en magasin : du papier non parfumé à déchirer suffit.",
+    "explanation": "Les fibres fines de la ouate s’enroulent autour des pattes et peuvent couper la circulation du sang. Avalées, elles peuvent bloquer l’intestin. Même vendue pour hamsters, laissez-la en magasin : du papier sans parfum ni encre, à déchirer, suffit.",
     "didYouKnow": "Une litière parfumée peut irriter le nez et les bronches d’un hamster.",
     "difficulty": "medium",
     "topic": "danger",
@@ -2013,15 +2013,15 @@
   {
     "id": "companions-088",
     "animal": "Hamster doré",
-    "prompt": "Un matin d’hiver, votre hamster est froid et mou, mais respire très lentement. Que faire d’abord ?",
+    "prompt": "Un matin d’hiver, votre hamster est froid et mou, mais respire très lentement. Que faire ?",
     "options": [
-      "Le réchauffer peu à peu dans une pièce tiède",
+      "Le réchauffer peu à peu et appeler le vétérinaire",
       "Le laisser dormir ainsi jusqu’au printemps",
       "Le plonger dans un bain d’eau tiède",
       "Le poser directement sur un radiateur"
     ],
     "answer": 0,
-    "explanation": "Trop de froid peut plonger un hamster dans la torpeur, un engourdissement qui peut lui être fatal. Installez-le dans une pièce plus chaude, sans contact direct avec une source de chaleur, et jamais dans l’eau. S’il ne bouge pas après une heure ou deux, ou au moindre doute, joignez un vétérinaire.",
+    "explanation": "Trop de froid peut plonger un hamster dans la torpeur, un engourdissement qui peut lui être fatal. Installez-le dans une pièce plus chaude, sans contact direct avec une source de chaleur, et jamais dans l’eau. Faites-le voir par un vétérinaire dès que possible, même s’il se réveille.",
     "didYouKnow": "Un hamster en torpeur peut ne respirer qu’une fois toutes les deux minutes : on le croit parfois mort.",
     "difficulty": "hard",
     "topic": "warning",
@@ -2111,10 +2111,10 @@
     "animal": "Perruche ondulée",
     "prompt": "Une perruche ondulée ne mange que des graines. Quel est le problème ?",
     "options": [
-      "Elle restera toujours maigre",
+      "Elle manque de graisses",
       "Elle manque de vitamines",
-      "Elle boira beaucoup trop",
-      "Son bec va ramollir"
+      "Elle avale trop de vitamines",
+      "Elle mange trop de légumes"
     ],
     "answer": 1,
     "explanation": "Les mélanges de graines sont gras et pauvres en vitamines et en minéraux, et l’oiseau trie ses préférées. Des granulés pour petits oiseaux, des légumes frais et un peu de graines forment un meilleur menu. Changez peu à peu, avec l’avis d’un vétérinaire : un oiseau peut refuser l’aliment nouveau.",
@@ -2134,9 +2134,9 @@
     "animal": "Perroquets et perruches",
     "prompt": "Pourquoi installer des perchoirs de plusieurs épaisseurs dans la cage ?",
     "options": [
-      "Pour l’empêcher de dormir trop",
-      "Pour qu’il apprenne à parler",
-      "Pour lui faire perdre un peu de poids",
+      "Pour remplacer ses sorties de cage",
+      "Pour lui éviter de faire sa mue",
+      "Pour lui faire perdre du poids",
       "Pour reposer et exercer ses pieds"
     ],
     "answer": 3,
@@ -2175,7 +2175,7 @@
     ],
     "answer": 0,
     "explanation": "Beaucoup d’oiseaux en bonne santé frottent les deux parties de leur bec juste avant de s’endormir. C’est un signe de confort. Baissez la lumière et le bruit, et laissez-la se reposer.",
-    "didYouKnow": "Un oiseau en forme fait aussi de petites siestes en journée, souvent perché sur une seule patte.",
+    "didYouKnow": "De petites siestes en journée sont normales, surtout si l’oiseau dort perché sur une patte. Sur deux pattes et les plumes gonflées, il a peut-être froid, ou il est malade.",
     "difficulty": "medium",
     "topic": "behaviour",
     "species": [
@@ -2203,7 +2203,7 @@
     "prompt": "Votre perruche vit au salon, éclairé tard chaque soir. Quel effet ces longues journées peuvent-elles avoir ?",
     "options": [
       "Une vue plus perçante",
-      "Un bec plus coloré",
+      "Des griffes plus courtes",
       "Un appétit coupé",
       "Une mue excessive"
     ],
@@ -2228,7 +2228,7 @@
       "Une tumeur interne peut presser un nerf",
       "Une patte pousse moins vite que l’autre",
       "Une griffe se décroche à chaque mue",
-      "Un œuf rend toujours une patte raide"
+      "Ses pattes s’usent sur les perchoirs"
     ],
     "answer": 0,
     "explanation": "Chez la perruche ondulée, une tumeur du rein ou des organes reproducteurs peut appuyer sur un nerf et faire boiter d’un seul côté. On croit souvent à une patte blessée. Seul un examen permet de savoir : prenez rendez-vous sans tarder.",
@@ -2383,7 +2383,7 @@
     ],
     "answer": 3,
     "explanation": "Cette queue qui bat au rythme du souffle montre qu’il peine à respirer. N’attendez pas : un vétérinaire doit le voir immédiatement. Pendant ce temps, évitez de le manipuler ou de le faire voler, et éloignez-le des fumées et des aérosols.",
-    "didYouKnow": "Selon les vétérinaires de VCA, un simple courant d’air ne donne pas de rhume à un oiseau : c’est une idée reçue.",
+    "didYouKnow": "Selon les vétérinaires de VCA, un simple courant d’air ne suffit pas à rendre un oiseau malade. Évitez quand même de placer sa cage juste sous une bouche d’aération.",
     "difficulty": "medium",
     "topic": "warning",
     "species": [
@@ -2416,7 +2416,7 @@
       "La fraise"
     ],
     "answer": 2,
-    "explanation": "L’avocat est très toxique pour ces oiseaux : il peut abîmer leur cœur. Tenez aussi à l’écart le guacamole, la peau, le noyau et les feuilles de la plante. Si votre oiseau en a mangé, appelez sans attendre un vétérinaire ou un centre antipoison.",
+    "explanation": "L’avocat est très toxique pour ces oiseaux : il peut abîmer leur cœur. Toute la plante est en cause : le fruit, même écrasé en guacamole, le noyau, les tiges et les feuilles. Si votre oiseau en a mangé, appelez sans attendre un vétérinaire ou un centre antipoison.",
     "didYouKnow": "Dans l’avocatier, ce sont les feuilles qui sont les plus toxiques.",
     "difficulty": "easy",
     "topic": "danger",
@@ -2467,15 +2467,15 @@
   {
     "id": "companions-104",
     "animal": "Perruche ondulée",
-    "prompt": "Faut-il donner des petits cailloux à une perruche ondulée pour l’aider à digérer ?",
+    "prompt": "Une perruche ondulée a-t-elle besoin de petits cailloux pour digérer ses graines ?",
     "options": [
-      "Oui, une cuillère par jour",
-      "Oui, mais pendant la mue",
+      "Oui, comme un pigeon",
+      "Oui, surtout pendant la mue",
       "Non, elle décortique ses graines",
       "Oui, si elle vit en cage"
     ],
     "answer": 2,
-    "explanation": "Le gravier aide les oiseaux qui avalent leurs graines entières, comme les pigeons. La perruche ondulée, elle, retire l’enveloppe avant de manger. Certaines avalent trop de gravier, ce qui peut bloquer l’intestin et mettre leur vie en danger.",
+    "explanation": "Le gravier aide les oiseaux qui avalent leurs graines entières, comme les pigeons. La perruche ondulée, elle, retire l’enveloppe avant de manger. Certaines avalent trop de gravier, ce qui peut bloquer l’intestin. On lit encore le conseil contraire : parlez-en à un vétérinaire avant d’en proposer.",
     "didYouKnow": "Dans la nature, la perruche ondulée mange au sol ou tout près : répandre ses granulés sur une surface plate peut lui plaire.",
     "difficulty": "hard",
     "topic": "myth",
@@ -2632,8 +2632,8 @@
     "options": [
       "Ils rendent les œufs toxiques",
       "Ils déséquilibrent leur ration",
-      "Ils abîment leurs dents",
-      "Ils les empêchent de dormir"
+      "Ils épaississent trop la coquille",
+      "Ils contiennent trop de protéines"
     ],
     "answer": 1,
     "explanation": "Ces grains apportent beaucoup d’énergie, mais peu de protéines. Une poule qui s’en remplit mange moins de son aliment complet. Une petite poignée à chercher au sol reste un bon jeu : elle l’invite à gratter.",
@@ -2802,8 +2802,8 @@
     "options": [
       "Il cache ses signes de maladie",
       "Il ne vous entend pas venir",
-      "Il change de couleur de près",
-      "Il s’endort dès que vous parlez"
+      "Il voit mal ce qui est tout près",
+      "Il ne respire bien que s’il est seul"
     ],
     "answer": 0,
     "explanation": "Dans la nature, un oiseau affaibli attire les prédateurs : il fait donc semblant d’aller bien, même devant vous. La plupart ne tiennent pas plus de quelques minutes. Regardez-le au calme, sans le déranger, et joignez un vétérinaire dès le premier signe inhabituel.",
@@ -3195,7 +3195,7 @@
     "options": [
       "Que le sang n’arrive plus au doigt",
       "Que le doigt colle à la vitre",
-      "Que la prochaine mue soit bloquée",
+      "Que la peau change de couleur",
       "Que le gecko cesse de grandir"
     ],
     "answer": 0,
@@ -3263,12 +3263,12 @@
     "prompt": "Quel fruit ne faut-il pas donner à un gecko à crête ?",
     "options": [
       "La papaye",
-      "La banane",
+      "L’orange",
       "La mangue",
       "La poire"
     ],
     "answer": 1,
-    "explanation": "La banane gêne l’absorption du calcium, tout comme les agrumes (orange, citron). Papaye, mangue, poire ou myrtilles conviennent, écrasées et variées. Il lui faut aussi des insectes vivants et des compléments adaptés.",
+    "explanation": "Les agrumes, comme l’orange et le citron, gênent l’absorption du calcium, selon la RSPCA. Elle déconseille aussi la banane, que d’autres guides acceptent. Papaye, mangue, poire ou myrtilles conviennent, écrasées et variées, avec des insectes vivants et des compléments adaptés.",
     "didYouKnow": "Si l’air est trop sec, les doigts du gecko à crête peuvent perdre leur pouvoir de coller aux parois.",
     "difficulty": "medium",
     "topic": "food",
@@ -3435,7 +3435,7 @@
       "Il reste plus au frais"
     ],
     "answer": 0,
-    "explanation": "Ralentir à la saison froide est normal chez le pogona : ce repos s’appelle la brumation. Mais il ne devrait ni maigrir ni cesser tout à fait de manger. Pesez-le régulièrement et appelez le vétérinaire si son poids baisse.",
+    "explanation": "Ralentir à la saison froide peut être normal chez le pogona : ce repos s’appelle la brumation. Mais il ne devrait pas maigrir. Pesez-le régulièrement, et appelez le vétérinaire si son poids baisse ou s’il ne mange plus du tout : une maladie peut ressembler à ce repos.",
     "didYouKnow": "Un pogona bien nourri a la base de la queue épaisse, et les os de ses hanches ne ressortent pas.",
     "difficulty": "medium",
     "topic": "behaviour",
@@ -3556,7 +3556,7 @@
       "Il va bientôt muer",
       "Il devient aveugle",
       "Il a trop mangé",
-      "Il va pondre"
+      "Il manque de lumière"
     ],
     "answer": 0,
     "explanation": "Avant la mue, la peau pâlit, puis les yeux se voilent de bleu-gris. Ils redeviennent clairs ensuite. Pendant ces jours-là, évitez de le manipuler, car il peut se montrer défensif. Laissez-lui une cachette humide.",
@@ -4062,9 +4062,9 @@
   {
     "id": "companions-169",
     "animal": "Corydoras bronze",
-    "prompt": "Pourquoi préférer du sable fin à du gravier pour un corydoras bronze ?",
+    "prompt": "Pourquoi préférer du sable fin à un gravier coupant pour un corydoras bronze ?",
     "options": [
-      "Il avale du sable pour se nourrir",
+      "Le gravier rend l’eau trop froide",
       "Il pond ses œufs sous le sable",
       "Le sable réchauffe l’eau du bac",
       "Le gravier peut abîmer ses barbillons"
@@ -4162,7 +4162,7 @@
       "Avaler les petits cailloux"
     ],
     "answer": 3,
-    "explanation": "L’axolotl aspire sa nourriture d’un coup, avec ce qui se trouve autour. Le gravier avalé peut bloquer son intestin et le tuer. Choisissez un fond nu, un sable fin pour aquarium ou des pierres plus grosses que sa tête. S’il a avalé un caillou, appelez vite un vétérinaire.",
+    "explanation": "L’axolotl aspire sa nourriture d’un coup, avec ce qui se trouve autour. Le gravier avalé peut bloquer son intestin et le tuer. Choisissez un fond nu, des pierres plus grosses que sa tête ou un sable fin pour aquarium, qui risque moins de le bloquer. S’il a avalé un caillou, appelez vite un vétérinaire.",
     "didYouKnow": "Un adulte mange seulement deux à trois fois par semaine : trop nourri, il risque l’obésité.",
     "difficulty": "medium",
     "topic": "danger",
@@ -4225,10 +4225,10 @@
     "animal": "Rainette de White",
     "prompt": "Pourquoi éviter de prendre un amphibien à mains nues ?",
     "options": [
-      "Il garde l’odeur toute sa vie",
+      "Nos mains sont trop froides pour lui",
       "Sa peau est fragile et perméable",
       "Il perd sa couleur pour toujours",
-      "Il devient agressif pour de bon"
+      "Sa peau doit toujours rester sèche"
     ],
     "answer": 1,
     "explanation": "La peau d’un amphibien laisse passer l’eau, mais aussi le savon, la crème ou d’autres produits présents sur vos mains. Manipulez-le le moins possible. Si c’est indispensable, portez des gants sans poudre, mouillés d’eau sans chlore, puis lavez-vous les mains.",
@@ -4257,7 +4257,7 @@
       "De l’eau du robinet traitée contre le chlore"
     ],
     "answer": 3,
-    "explanation": "L’amphibien absorbe l’eau par la peau, avec les produits qu’elle contient. Le chlore, la chloramine, l’ammoniac et les pesticides sont donc dangereux pour lui. Utilisez un produit anti-chlore adapté aux amphibiens et renouvelez l’eau souvent. L’eau distillée est à éviter.",
+    "explanation": "L’amphibien absorbe l’eau par la peau, avec les produits qu’elle contient. Utilisez un produit anti-chlore adapté aux amphibiens. Si votre eau contient de la chloramine, il faut aussi la filtrer ensuite : demandez conseil à un vétérinaire. L’eau distillée est à éviter.",
     "didYouKnow": "Même un amphibien qui vit sur la terre ferme a besoin d’une coupelle d’eau peu profonde.",
     "difficulty": "medium",
     "topic": "needs",
@@ -4344,15 +4344,15 @@
   {
     "id": "companions-181",
     "animal": "Dendrobate à tapirer",
-    "prompt": "Que deviennent les toxines d’une dendrobate nourrie en captivité de mouches à fruits et de grillons ?",
+    "prompt": "Une dendrobate née en captivité ne mange que des mouches à fruits et des grillons. Est-elle toxique ?",
     "options": [
-      "Elles finissent par disparaître",
-      "Elles deviennent plus puissantes",
-      "Elles restent les mêmes à vie",
-      "Elles passent dans ses yeux"
+      "Non, son poison vient de ses proies sauvages",
+      "Oui, elle fabrique elle-même son poison",
+      "Oui, dès qu’elle devient adulte",
+      "Oui, mais seulement par temps chaud"
     ],
     "answer": 0,
-    "explanation": "La dendrobate ne fabrique pas ses toxines : dans la nature, elle les tire surtout des fourmis et d’autres petites proies. Avec les insectes d’élevage, elle les perd. Sa peau reste fragile : évitez de la toucher, et prenez des précautions si vous ignorez d’où elle vient.",
+    "explanation": "La dendrobate ne fabrique pas ses toxines : dans la nature, elle les tire surtout des fourmis et d’autres petites proies. Avec des insectes d’élevage, elle n’en a pas. Sa peau reste fragile : évitez de la toucher, et prenez des précautions si vous ignorez d’où elle vient.",
     "didYouKnow": "La dendrobate à tapirer est très active le jour : vous pouvez l’observer à travers la vitre, sans la toucher.",
     "difficulty": "hard",
     "topic": "myth",
@@ -4371,8 +4371,8 @@
     "options": [
       "Pour remplacer l’eau de sa coupelle",
       "Pour que sa peau reste humide",
-      "Pour l’empêcher de chanter trop fort",
-      "Pour lui éviter de grimper aux vitres"
+      "Pour faire pousser les algues qu’elle mange",
+      "Pour réchauffer le terrarium"
     ],
     "answer": 1,
     "explanation": "Les amphibiens respirent aussi par la peau, qui doit rester humide pour cela. Une dendrobate a besoin d’environ 80 à 100 % d’humidité. Brumisez chaque jour avec une eau adaptée, contrôlez avec un hygromètre, l’appareil qui mesure l’humidité, et gardez une bonne aération.",
