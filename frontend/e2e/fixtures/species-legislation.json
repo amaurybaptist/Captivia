@@ -2,15 +2,214 @@
   "speciesId": 2435099,
   "editorial": [
     {
-      "country": "FR",
-      "status": "permit_required",
+      "country": "EU",
+      "status": null,
+      "needsReview": true,
+      "sources": [
+        "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01997R0338-20260629"
+      ],
       "details": {
-        "citesAppendix": "II",
+        "needsReview": true,
+        "checkedOn": "2026-12-22",
+        "authority": {
+          "name": "Commission européenne, commerce des espèces sauvages",
+          "url": "https://environment.ec.europa.eu/topics/nature-and-biodiversity/wildlife-trade_fr"
+        },
+        "regime": "trade_rules",
+        "freeUpTo": null,
+        "declarationUpTo": null,
+        "above": null,
+        "variants": [],
+        "conditions": [],
+        "citations": [
+          {
+            "article": "annexe",
+            "quote": "Boa constrictor occidentalis (I)",
+            "lang": "fr",
+            "text": {
+              "title": "Règlement (CE) n° 338/97 relatif à la protection des espèces de faune et de flore sauvages par le contrôle de leur commerce",
+              "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01997R0338-20260629",
+              "version": "2026-06-29"
+            }
+          },
+          {
+            "article": "article 8, paragraphe 5",
+            "quote": "Les interdictions prévues au paragraphe 1 s'appliquent également aux spécimens d'espèces inscrites à l'annexe B, sauf lorsque l'autorité compétente de l'État membre concerné a la preuve que ces spécimens ont été acquis et, s'ils ne proviennent pas de la Communauté, qu'ils y ont été introduits conformément à la législation en vigueur",
+            "lang": "fr",
+            "text": {
+              "title": "Règlement (CE) n° 338/97 relatif à la protection des espèces de faune et de flore sauvages par le contrôle de leur commerce",
+              "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01997R0338-20260629",
+              "version": "2026-06-29"
+            }
+          },
+          {
+            "article": "annexe",
+            "quote": "Boidae spp. (II) (sauf les espèces inscrites à l’annexe A)",
+            "lang": "fr",
+            "text": {
+              "title": "Règlement (CE) n° 338/97 relatif à la protection des espèces de faune et de flore sauvages par le contrôle de leur commerce",
+              "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01997R0338-20260629",
+              "version": "2026-06-29"
+            }
+          }
+        ],
+        "reasonCode": null,
+        "ambiguous": false,
         "euAnnex": "B",
-        "permits": ["Certificat de capacité requis (fixture)"],
-        "restrictions": []
-      },
-      "sources": []
+        "citesAppendix": "II",
+        "annexNote": "occidentalis_a"
+      }
+    },
+    {
+      "country": "FR",
+      "status": null,
+      "needsReview": true,
+      "sources": [
+        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+        "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042601805",
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044467793",
+        "https://www.senat.fr/questions/base/2026/qSEQ260709509.html"
+      ],
+      "details": {
+        "needsReview": true,
+        "checkedOn": "2026-12-22",
+        "authority": {
+          "name": "Préfecture (direction départementale de la protection des populations)",
+          "url": "https://lannuaire.service-public.gouv.fr/navigation/ddpp"
+        },
+        "regime": "free_up_to",
+        "freeUpTo": 3,
+        "declarationUpTo": null,
+        "above": "authorisation",
+        "variants": [],
+        "conditions": [
+          "total_cap",
+          "identification",
+          "registration",
+          "transfer_document",
+          "register",
+          "protected_native",
+          "positive_list_pending",
+          "adults_only"
+        ],
+        "citations": [
+          {
+            "article": "annexe 2",
+            "quote": "- Boa constrictor / Boa imperator (Boa constricteur) | De 1 à 3 | s.o. | 4 et plus",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article 4",
+            "quote": "- Boa constrictor : Boa constricteur",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 19 novembre 2020 fixant la liste des amphibiens et des reptiles protégés de Guyane",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042601805",
+              "version": "2020-12-04"
+            }
+          },
+          {
+            "article": "article 12",
+            "quote": "la détention des animaux n'a pas de but lucratif ou de négoce",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article 14, (ii)",
+            "quote": "le nombre d'animaux hébergés excède 40 pour les mammifères, 100 pour les oiseaux, 40 pour les reptiles ou 40 pour les amphibiens",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article 3, I",
+            "quote": "doivent être munis d'un marquage individuel et permanent, effectué, selon les procédés et les modalités techniques définis en annexe 1, sous la responsabilité du propriétaire, dans le délai d'un mois suivant leur naissance.",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article 7, V",
+            "quote": "l'inscription de l'animal dans le fichier national d'identification doit se faire sous un délai de huit jours ouvrés, à compter de son marquage",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article 10, I",
+            "quote": "ou relevant dès le premier spécimen détenu des colonnes (b) ou (c) de l'annexe 2 du présent arrêté » le cédant et le cessionnaire établissent une attestation de cession",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article 8",
+            "quote": "Dans tous les lieux où sont détenus des animaux d'espèces non domestiques, le détenteur doit tenir un registre des entrées et sorties de ces animaux",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          },
+          {
+            "article": "article L. 413-1 A",
+            "quote": "seuls les animaux relevant d'espèces dont la liste est fixée par arrêté du ministre chargé de l'environnement peuvent être détenus comme animaux de compagnie ou dans le cadre d'élevages d'agrément.",
+            "lang": "fr",
+            "text": {
+              "title": "Code de l'environnement",
+              "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044467793",
+              "version": "2021-12-02"
+            }
+          },
+          {
+            "article": "réponse du 17 septembre 2026",
+            "quote": "établissant la liste positive des animaux non domestiques pouvant être détenus à des fins d'animaux de compagnie ou d'agrément n'a pas encore été publié à ce jour.",
+            "lang": "fr",
+            "text": {
+              "title": "Sénat, question écrite sur la publication de la « liste positive »",
+              "url": "https://www.senat.fr/questions/base/2026/qSEQ260709509.html",
+              "version": "2026-09-17"
+            }
+          },
+          {
+            "article": "annexe 2",
+            "quote": "Régime de détention en fonction des effectifs d'animaux adultes",
+            "lang": "fr",
+            "text": {
+              "title": "Arrêté du 8 octobre 2018 fixant les règles générales de détention d'animaux d'espèces non domestiques",
+              "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037491137",
+              "version": "2025-09-10"
+            }
+          }
+        ],
+        "reasonCode": null,
+        "ambiguous": true,
+        "euAnnex": null,
+        "citesAppendix": null,
+        "annexNote": null
+      }
     }
   ]
 }

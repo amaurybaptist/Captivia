@@ -24,7 +24,8 @@ export type BreedRuleCode =
   | 'permit_unregistered_prohibited'
   | 'unregistered_prohibited'
   | 'type_assessed'
-  | 'early_generations';
+  | 'early_generations'
+  | 'generation_unclear';
 
 export interface LegislationDetails extends RegimeRule {
   checkedOn?: string;

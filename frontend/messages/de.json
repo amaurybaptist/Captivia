@@ -1358,7 +1358,8 @@
         "weight_lt_6kg": "Gewicht ausgewachsen unter 6 kg",
         "hybrid_within_4": "Hybride mit einem wilden Vorfahren in den letzten vier Generationen",
         "size_lte_150cm": "Länge ausgewachsen bis 1,50 m",
-        "size_gt_150cm": "Länge ausgewachsen über 1,50 m"
+        "size_gt_150cm": "Länge ausgewachsen über 1,50 m",
+        "named_varieties": "Im Text genannte Farbschläge"
       },
       "conditions": "Was diese Texte zusätzlich regeln",
       "condition": {
@@ -1386,7 +1387,19 @@
         "confinement": "Geschlossene Haltung, ohne Entweichen in die Natur.",
         "expert_report": "Gutachten einer unabhängigen Fachperson zum Antrag.",
         "indoor_exempt": "Ein nur im Haus gehaltenes Tier kann ausgenommen sein.",
-        "commercial_only": "Die zitierte Regel betrifft Verkauf oder Zucht."
+        "commercial_only": "Die zitierte Regel betrifft Verkauf oder Zucht.",
+        "sterilisation": "Kastration in bestimmten Fällen vorgeschrieben, etwa bei einer Katze mit Freigang.",
+        "group_total": "Die Zahl gilt für alle Arten zusammen, die in derselben Zeile des Textes stehen.",
+        "total_cap": "Zusätzlich gilt eine Obergrenze für alle gehaltenen nicht domestizierten Tiere zusammen.",
+        "knowledge_certificate": "Verpflichtungs- und Kenntnisbescheinigung zu unterschreiben.",
+        "births_declared": "Geburten sind der Behörde zu melden.",
+        "certificate_after_purchase": "Die Bescheinigung wird nach dem Erwerb des Tieres beantragt.",
+        "keeping_permit": "Die Haltungserlaubnis besteht ohne Antrag, solange sie nicht entzogen wurde.",
+        "regional_rules": "Das Land oder die Region kann eigene Regeln haben, die wir nicht alle gelesen haben.",
+        "pending_positive_list": "Das Gesetz lässt als Heimtiere nur Arten einer amtlichen Liste zu, die bei der Prüfung noch nicht veröffentlicht war.",
+        "pending_domestic_list": "Das Gesetz kündigt eine amtliche Liste der Haustierarten an, die bei der Prüfung noch nicht veröffentlicht war.",
+        "environment_permit": "Diese Schwelle stammt aus dem Umweltrecht: Sie zählt alle Tiere derselben Gruppe, die am selben Ort gehalten werden.",
+        "residential_ten_dogs": "In einem gewöhnlichen Wohngebiet ist die Haltung von mehr als zehn Hunden nicht erlaubt."
       },
       "breed": {
         "prohibited": "Diese Rasse oder dieser Typ wird in einem Text genannt, der Erwerb oder Haltung verbietet, mit Ausnahmen.",
@@ -1396,7 +1409,8 @@
         "permit_unregistered_prohibited": "Mit anerkanntem Stammbaum braucht diese Rasse eine Halteerlaubnis. Ohne Stammbaum verbietet der Text den Erwerb eines Hundes dieses Typs.",
         "unregistered_prohibited": "Der Text betrifft Hunde dieses Typs ohne anerkannten Stammbaum: Ihr Erwerb ist verboten.",
         "type_assessed": "Der Text nennt diese Rasse nicht, stuft Hunde aber auch nach ihrem Körperbau ein. Eine Tierarztpraxis kann sagen, ob Ihr Hund betroffen ist.",
-        "early_generations": "Die ersten Generationen aus einer Kreuzung mit einer Wildart unterliegen den Regeln für Wildtiere. Spätere gelten als Haustiere."
+        "early_generations": "Die ersten Generationen aus einer Kreuzung mit einer Wildart unterliegen den Regeln für Wildtiere. Spätere gelten als Haustiere.",
+        "generation_unclear": "Der Text erfasst Kreuzungen mit einer Wildart, ohne zu sagen, ab welcher Generation diese Rasse nicht mehr darunter fällt. Das kann nur die Behörde klären."
       },
       "unknown": {
         "default": "Aus den eingesehenen Texten geht nicht hervor, ob eine Privatperson es halten darf.",
@@ -1405,7 +1419,14 @@
         "generation_dependent": "Die Antwort hängt von der Generation ab: Die Texte behandeln frühe Kreuzungen als Wildtiere.",
         "ambiguous_name": "Der Artname lässt nicht erkennen, welche Regel gilt.",
         "not_stated": "Die zitierten Texte verbieten es nicht, aber keiner sagt ausdrücklich, dass eine Privatperson es halten darf.",
-        "short": "Keine gesicherte Antwort"
+        "short": "Keine gesicherte Antwort",
+        "venom_unclear": "Die Texte schließen giftige Tiere aus, sagen aber nicht klar, ob diese Art dazugehört.",
+        "captive_not_stated": "Ein der Natur entnommenes Tier darf nicht gehalten werden. Für eine Nachzucht sagt kein zitierter Text ausdrücklich etwas.",
+        "hunting_law": "Das Jagdrecht bestraft die Haltung dieser Art ohne triftigen Grund, sagt aber nicht, was ein solcher Grund ist.",
+        "confinement_unclear": "Die Texte verlangen eine geschlossene Haltung, sagen aber nicht, ob eine Privatperson es halten darf.",
+        "texts_conflict": "Eine amtliche Liste lässt diese Art zu, ein anderes Gesetz verlangt aber eine Genehmigung für die Haltung wilder Tiere. Die Texte sagen nicht, welches vorgeht.",
+        "formality_unclear": "Die Texte erlauben die Haltung dieser Art als Heimtier, sagen aber nicht klar, ob eine Registrierung nötig ist.",
+        "list_pending": "Das Gesetz lässt als Heimtiere nur Arten amtlicher Listen zu, die bei der Prüfung noch nicht veröffentlicht waren. Davon hängt die Antwort ab."
       },
       "ambiguous": "Der Text lässt bei dieser Art einen Zweifel: Die Behörde kann ihn klären.",
       "basis": "Text:",
@@ -1427,8 +1448,15 @@
         "C": "Für die Einfuhr in die Union sind Dokumente nötig.",
         "D": "Für die Einfuhr in die Union ist eine Einfuhrmeldung nötig.",
         "population": "Der Anhang hängt von der Herkunftspopulation oder der Unterart des Tieres ab.",
-        "travel": "Für Reisen zwischen Mitgliedstaaten ist das Tier individuell gekennzeichnet. Eine lesbare Tätowierung von vor dem 3. Juli 2011 wird weiter anerkannt.",
-        "chip2028": "Ab dem 31. August 2028 ist der Mikrochip in der ganzen Union Pflicht, spätestens im Alter von drei Monaten."
+        "travel": "Für Reisen zwischen Mitgliedstaaten braucht das Tier eine individuelle Kennzeichnung, eine gültige Tollwutimpfung und einen Heimtierausweis.",
+        "chipDog": "Der Mikrochip wird in der ganzen Union am 31. August 2030 für verkaufte oder verschenkte Hunde Pflicht und am 31. August 2036 für alle Hunde.",
+        "chipCat": "Der Mikrochip wird in der ganzen Union am 31. August 2030 für verkaufte oder verschenkte Katzen Pflicht und am 31. August 2041 für alle Katzen.",
+        "chipNational": "Ihr Land kann ihn schon jetzt verlangen.",
+        "ban2027": "Diese Art kommt am 7. August 2027 auf die Unionsliste invasiver gebietsfremder Arten: Ihre Haltung ist dann verboten, mit Ausnahmen.",
+        "prohibited": "Diese Art steht auf der Unionsliste invasiver gebietsfremder Arten: Ihre Haltung ist in allen Mitgliedstaaten verboten, mit Ausnahmen.",
+        "hybrid": "Ein Tier mit einer geschützten Art unter den Vorfahren der letzten vier Generationen unterliegt den Handelsregeln dieser Art.",
+        "wildOnly": "Die domestizierte Form ist nicht betroffen.",
+        "captiveExempt": "Anhang A nennt die Wildart. Ein in Gefangenschaft geborenes und gezüchtetes Tier braucht für den Verkauf keine Bescheinigung."
       },
       "speciesPlus": "{name} in Species+ (CITES-Anhänge)",
       "reminder": {
@@ -1437,7 +1465,8 @@
         "declaration": "{country}: Nach den amtlichen Texten, die wir gelesen haben, ist die Haltung dieses Tieres zu melden.",
         "note": "Noch zu bestätigen. Sie können es trotzdem in Ihr Heft aufnehmen.",
         "link": "Texte lesen"
-      }
+      },
+      "conditionsWild": "Für ein Tier, das nicht der domestizierten Form angehört, regeln diese Texte zusätzlich"
     }
   },
   "store": {

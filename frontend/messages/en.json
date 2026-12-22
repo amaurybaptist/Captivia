@@ -1365,7 +1365,8 @@
         "weight_lt_6kg": "Adult weight under 6 kg",
         "hybrid_within_4": "Hybrid with a wild ancestor in the previous four generations",
         "size_lte_150cm": "Adult length up to 1.50 m",
-        "size_gt_150cm": "Adult length over 1.50 m"
+        "size_gt_150cm": "Adult length over 1.50 m",
+        "named_varieties": "Colour varieties named in the text"
       },
       "conditions": "What these texts add",
       "condition": {
@@ -1393,7 +1394,19 @@
         "confinement": "Closed housing, with no possible escape into the wild.",
         "expert_report": "Report from an independent specialist attached to the application.",
         "indoor_exempt": "An animal kept only indoors may be exempt.",
-        "commercial_only": "The rule cited concerns sale or breeding."
+        "commercial_only": "The rule cited concerns sale or breeding.",
+        "sterilisation": "Neutering required in some cases, for example for a cat that goes outdoors.",
+        "group_total": "The number covers all the species listed together in the same line of the text.",
+        "total_cap": "A ceiling also applies to the total number of non-domestic animals kept.",
+        "knowledge_certificate": "Certificate of commitment and knowledge to be signed.",
+        "births_declared": "Births to be declared to the authority.",
+        "certificate_after_purchase": "The certificate is requested after the animal is acquired.",
+        "keeping_permit": "Keeping permit held automatically, with no paperwork, unless it has been withdrawn.",
+        "regional_rules": "The region may add its own rules, not all of which we have read.",
+        "pending_positive_list": "The law reserves companionship to species on an official list, not published when we checked.",
+        "pending_domestic_list": "The law announces an official list of domestic species, not published when we checked.",
+        "environment_permit": "This threshold comes from environmental rules: it counts all animals of the same group kept in the same place.",
+        "residential_ten_dogs": "In an ordinary residential zone, keeping more than ten dogs is not allowed."
       },
       "breed": {
         "prohibited": "This breed or type is named in a text that prohibits acquiring or keeping it, with exceptions.",
@@ -1403,7 +1416,8 @@
         "permit_unregistered_prohibited": "With a recognised pedigree, this breed needs a keeper's licence. Without one, the text prohibits acquiring a dog of this type.",
         "unregistered_prohibited": "The text covers dogs of this type without a recognised pedigree: it prohibits acquiring them.",
         "type_assessed": "The text does not name this breed, but it also classes dogs by their build. A vet can tell whether yours is covered.",
-        "early_generations": "The first generations from a cross with a wild species follow the rules for wild animals. Later ones are domestic animals."
+        "early_generations": "The first generations from a cross with a wild species follow the rules for wild animals. Later ones are domestic animals.",
+        "generation_unclear": "The text covers crosses with a wild species without saying from which generation this breed falls outside it. Only the authority can settle this."
       },
       "unknown": {
         "default": "The texts consulted do not settle whether a private person may keep it.",
@@ -1412,7 +1426,14 @@
         "generation_dependent": "The answer depends on the generation: the texts treat early crosses as wild animals.",
         "ambiguous_name": "The species name is not enough to tell which rule applies.",
         "not_stated": "The texts cited do not prohibit it, but none expressly says a private person may keep it.",
-        "short": "No settled answer"
+        "short": "No settled answer",
+        "venom_unclear": "The texts exclude venomous animals without clearly saying whether this species is one of them.",
+        "captive_not_stated": "An animal taken from the wild may not be kept. For one bred in captivity, no text cited says so expressly.",
+        "hunting_law": "Hunting law penalises keeping this species without a valid reason, but does not say what a valid reason is.",
+        "confinement_unclear": "The texts require closed housing, without saying whether a private person may keep it.",
+        "texts_conflict": "An official list admits this species, but another law requires a permit to keep a wild animal. The texts do not say which one prevails.",
+        "formality_unclear": "The texts allow this species to be kept as a pet, without saying clearly whether registration is required.",
+        "list_pending": "The law only admits as pets the species on official lists, not published when we checked. The answer depends on them."
       },
       "ambiguous": "The text leaves a doubt for this species: the authority can settle it.",
       "basis": "Text:",
@@ -1434,8 +1455,15 @@
         "C": "Entry into the Union requires documents.",
         "D": "Entry into the Union requires an import notification.",
         "population": "The annex depends on the animal's population of origin or subspecies.",
-        "travel": "To travel between Member States, the animal must be individually identified. A legible tattoo applied before 3 July 2011 is still accepted.",
-        "chip2028": "From 31 August 2028, a microchip becomes compulsory throughout the Union, at three months of age at the latest."
+        "travel": "To travel between Member States, the animal needs individual identification, an up-to-date rabies vaccination and a passport.",
+        "chipDog": "A microchip becomes compulsory throughout the Union on 31 August 2030 for a dog that is sold or given away, and on 31 August 2036 for all dogs.",
+        "chipCat": "A microchip becomes compulsory throughout the Union on 31 August 2030 for a cat that is sold or given away, and on 31 August 2041 for all cats.",
+        "chipNational": "Your country may already require it.",
+        "ban2027": "On 7 August 2027 this species joins the Union list of invasive alien species: keeping it will then be prohibited, with exceptions.",
+        "prohibited": "This species is on the Union list of invasive alien species: keeping it is prohibited in all Member States, with exceptions.",
+        "hybrid": "An animal with a protected species among its ancestors in the previous four generations follows the trade rules for that species.",
+        "wildOnly": "The domestic form is not covered.",
+        "captiveExempt": "Annex A names the wild species. An animal born and bred in captivity needs no certificate to be sold."
       },
       "speciesPlus": "{name} on Species+ (CITES appendices)",
       "reminder": {
@@ -1444,7 +1472,8 @@
         "declaration": "{country}: according to the official texts we have read, keeping this animal must be declared.",
         "note": "To be confirmed. You can still add it to your records.",
         "link": "Read the texts"
-      }
+      },
+      "conditionsWild": "For an animal that is not of the domestic form, these texts add"
     }
   },
   "store": {

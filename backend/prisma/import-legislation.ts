@@ -11,7 +11,13 @@
 import { Prisma, PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
-import type { BreedRuleCode, LegalCitation, LegislationDetails, Regime, RegimeRule } from '../src/legislation/legislation-entry';
+import type {
+  BreedRuleCode,
+  LegalCitation,
+  LegislationDetails,
+  Regime,
+  RegimeRule,
+} from '../src/legislation/legislation-entry';
 
 export interface LegalText {
   id: string;
@@ -56,7 +62,16 @@ export interface LegislationFile {
   authority: { name: string; url: string };
   texts: LegalText[];
   /** `url` et `version` : adresse et date de l'article même, quand elles existent. */
-  excerpts: Record<string, { text: string; article: string; quote: string; url?: string; version?: string }>;
+  excerpts: Record<
+    string,
+    {
+      text: string;
+      article: string;
+      quote: string;
+      url?: string;
+      version?: string;
+    }
+  >;
   entries: LegislationEntry[];
   breedRules: BreedRule[];
   notOpened: { title: string; url: string; why: string }[];
@@ -98,10 +113,20 @@ export function readLegislationFiles(dir = DATA_DIR): LegislationFile[] {
     .readdirSync(dir)
     .filter((name) => /^[A-Z]{2}(-[A-Z]{3})?\.json$/.test(name))
     .sort()
-    .map((name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf-8')) as LegislationFile);
+    .map(
+      (name) =>
+        JSON.parse(
+          fs.readFileSync(path.join(dir, name), 'utf-8'),
+        ) as LegislationFile,
+    );
 }
 
-const rule = ({ regime, freeUpTo, declarationUpTo, above }: RegimeRule): RegimeRule => ({
+const rule = ({
+  regime,
+  freeUpTo,
+  declarationUpTo,
+  above,
+}: RegimeRule): RegimeRule => ({
   regime,
   freeUpTo: freeUpTo ?? null,
   declarationUpTo: declarationUpTo ?? null,
@@ -118,11 +143,30 @@ export function legislationRows(file: LegislationFile): LegislationRow[] {
   const cite = (ref: string): LegalCitation => {
     const excerpt = file.excerpts[ref];
     const text = excerpt && texts.get(excerpt.text);
-    if (!text) throw new Error(`${file.country} : extrait « ${ref} » introuvable`);
-    return { article: excerpt.article, quote: excerpt.quote, lang: text.lang, text: { title: text.title, url: excerpt.url ?? text.url, version: excerpt.version ?? text.version } };
+    if (!text)
+      throw new Error(`${file.country} : extrait « ${ref} » introuvable`);
+    return {
+      article: excerpt.article,
+      quote: excerpt.quote,
+      lang: text.lang,
+      text: {
+        title: text.title,
+        url: excerpt.url ?? text.url,
+        version: excerpt.version ?? text.version,
+      },
+    };
   };
-  const base = { needsReview: true, checkedOn: file.checkedOn, authority: file.authority };
-  const row = (speciesId: number, regime: Regime | null, details: LegislationDetails, citations: LegalCitation[]): LegislationRow => ({
+  const base = {
+    needsReview: true,
+    checkedOn: file.checkedOn,
+    authority: file.authority,
+  };
+  const row = (
+    speciesId: number,
+    regime: Regime | null,
+    details: LegislationDetails,
+    citations: LegalCitation[],
+  ): LegislationRow => ({
     speciesId,
     country: file.country,
     status: regime ? STATUS[regime] : 'permit_required',
@@ -131,7 +175,9 @@ export function legislationRows(file: LegislationFile): LegislationRow[] {
   });
 
   const rows = file.entries.flatMap((entry) => {
-    const citations = [...new Set([...entry.refs, ...entry.variants.flatMap((v) => v.refs)])].map(cite);
+    const citations = [
+      ...new Set([...entry.refs, ...entry.variants.flatMap((v) => v.refs)]),
+    ].map(cite);
     if (!entry.regime && citations.length === 0) return [];
     const details: LegislationDetails = {
       ...base,
@@ -158,35 +204,67 @@ export function legislationRows(file: LegislationFile): LegislationRow[] {
       ambiguous: Boolean(breed.doubt),
       breedRule: { rule: breed.rule, citations },
     };
-    return row(breed.speciesId, breed.rule === 'prohibited' ? 'prohibited' : 'authorisation', details, citations);
+    return row(
+      breed.speciesId,
+      breed.rule === 'prohibited' ? 'prohibited' : 'authorisation',
+      details,
+      citations,
+    );
   });
   return [...rows, ...breeds];
 }
 
-const keyOf = (row: { speciesId: number; country: string }) => `${row.speciesId}|${row.country}`;
+const keyOf = (row: { speciesId: number; country: string }) =>
+  `${row.speciesId}|${row.country}`;
 
 /** JSON à clés triées : jsonb ne conserve pas l'ordre des clés. */
 function canonical(value: unknown): string {
   return JSON.stringify(value, (_key, v: unknown) =>
     v && typeof v === 'object' && !Array.isArray(v)
-      ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)))
+      ? Object.fromEntries(
+          Object.entries(v).sort(([a], [b]) => a.localeCompare(b)),
+        )
       : v,
   );
 }
 
-export async function importLegislation(prisma: PrismaClient, files: LegislationFile[] = readLegislationFiles()): Promise<LegislationImportResult> {
-  const known = new Set((await prisma.speciesProfile.findMany({ select: { speciesId: true } })).map((p) => p.speciesId));
+export async function importLegislation(
+  prisma: PrismaClient,
+  files: LegislationFile[] = readLegislationFiles(),
+): Promise<LegislationImportResult> {
+  const known = new Set(
+    (await prisma.speciesProfile.findMany({ select: { speciesId: true } })).map(
+      (p) => p.speciesId,
+    ),
+  );
   const all = files.flatMap(legislationRows);
-  const wanted = new Map(all.filter((row) => known.has(row.speciesId)).map((row) => [keyOf(row), row]));
-  const result: LegislationImportResult = { written: 0, unchanged: 0, removed: 0, kept: 0, skipped: all.length - wanted.size };
+  const wanted = new Map(
+    all
+      .filter((row) => known.has(row.speciesId))
+      .map((row) => [keyOf(row), row]),
+  );
+  const result: LegislationImportResult = {
+    written: 0,
+    unchanged: 0,
+    removed: 0,
+    kept: 0,
+    skipped: all.length - wanted.size,
+  };
 
   const stale: string[] = [];
   for (const row of await prisma.speciesLegislation.findMany()) {
     const next = wanted.get(keyOf(row));
-    if ((row.details as { needsReview?: unknown } | null)?.needsReview === false) {
+    if (
+      (row.details as { needsReview?: unknown } | null)?.needsReview === false
+    ) {
       result.kept++;
       wanted.delete(keyOf(row));
-    } else if (next && next.status === row.status && canonical(next.details) === canonical(row.details) && canonical(next.sources) === canonical(row.sources)) {
+    } else if (
+      next &&
+      next.status === row.status &&
+      canonical(next.details) === canonical(row.details) &&
+      canonical(next.sources) === canonical(row.sources)
+    ) {
       result.unchanged++;
       wanted.delete(keyOf(row));
     } else {
@@ -197,9 +275,16 @@ export async function importLegislation(prisma: PrismaClient, files: Legislation
   const rows = [...wanted.values()];
   result.written = rows.length;
   await prisma.$transaction([
-    ...chunk(stale, 1000).map((ids) => prisma.speciesLegislation.deleteMany({ where: { id: { in: ids } } })),
+    ...chunk(stale, 1000).map((ids) =>
+      prisma.speciesLegislation.deleteMany({ where: { id: { in: ids } } }),
+    ),
     ...chunk(rows, 200).map((part) =>
-      prisma.speciesLegislation.createMany({ data: part.map((row) => ({ ...row, details: row.details as unknown as Prisma.InputJsonValue })) }),
+      prisma.speciesLegislation.createMany({
+        data: part.map((row) => ({
+          ...row,
+          details: row.details as unknown as Prisma.InputJsonValue,
+        })),
+      }),
     ),
   ]);
   return result;
@@ -207,14 +292,19 @@ export async function importLegislation(prisma: PrismaClient, files: Legislation
 
 function chunk<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  for (let i = 0; i < items.length; i += size)
+    out.push(items.slice(i, i + size));
   return out;
 }
 
 if (require.main === module) {
   const prisma = new PrismaClient();
   importLegislation(prisma)
-    .then((r) => console.log(`Réglementation : ${r.written} écrites, ${r.unchanged} inchangées, ${r.removed} retirées, ${r.kept} relues conservées, ${r.skipped} sans fiche`))
+    .then((r) =>
+      console.log(
+        `Réglementation : ${r.written} écrites, ${r.unchanged} inchangées, ${r.removed} retirées, ${r.kept} relues conservées, ${r.skipped} sans fiche`,
+      ),
+    )
     .catch((e) => {
       console.error(e);
       process.exitCode = 1;

@@ -88,6 +88,8 @@ function CitedRule({ details, lang }: { details: LegislationDetails; lang?: stri
   const conditions = (details.conditions ?? []).filter((code) => code !== 'adults_only' && t.has(`condition.${code}`));
   const variants = (details.variants ?? []).filter((v) => v.regime && t.has(`variant.${v.code}`));
   const breed = details.breedRule;
+  // Les obligations de la faune sauvage ne visent pas une forme domestique.
+  const wildOnly = details.regime !== 'domestic' && variants.some((v) => v.code === 'domestic_form');
   const citations = [...(breed?.citations ?? []), ...(details.citations ?? [])];
   const reason = `unknown.${details.reasonCode ?? 'default'}`;
   return (
@@ -109,7 +111,7 @@ function CitedRule({ details, lang }: { details: LegislationDetails; lang?: stri
       ) : null}
       {conditions.length > 0 ? (
         <div className="grid gap-1">
-          <p className="m-0 text-ui text-ink-2">{t('conditions')}</p>
+          <p className="m-0 text-ui text-ink-2">{t(wildOnly ? 'conditionsWild' : 'conditions')}</p>
           <ul className="m-0 grid max-w-prose list-disc gap-1 pl-5 text-body text-ink">
             {conditions.map((code) => (
               <li key={code}>{t(`condition.${code}`)}</li>
@@ -153,12 +155,24 @@ function Place({ code, item }: { code: string; item?: LegislationItem }) {
   );
 }
 
+/** Précision d'annexe qui n'est pas une affaire de population d'origine. */
+const ANNEX_NOTES: Record<string, string> = { wild_only: 'trade.wildOnly', captive_exempt: 'trade.captiveExempt' };
+
 /** Règles de l'Union : commerce (règlement (CE) n° 338/97) et voyages. Elles ne disent rien de la détention. */
 function UnionTrade({ item }: { item: LegislationItem & { details: LegislationDetails } }) {
   const t = useTranslations('species.law');
-  const { euAnnex, citesAppendix, annexNote, conditions = [], citations = [] } = item.details;
-  const travel = conditions.includes('eu_travel');
-  if (!euAnnex && !annexNote && !travel) return null;
+  const { regime, euAnnex, citesAppendix, annexNote, conditions = [], citations = [] } = item.details;
+  const { breedRule } = item.details;
+  const notes = [
+    regime === 'prohibited' ? 'trade.prohibited' : null,
+    conditions.includes('eu_ban_2027') ? 'trade.ban2027' : null,
+    annexNote ? (ANNEX_NOTES[annexNote] ?? 'trade.population') : null,
+    breedRule ? 'trade.hybrid' : null,
+    conditions.includes('eu_travel') ? 'trade.travel' : null,
+  ].filter((key) => key !== null);
+  const chip = conditions.includes('eu_chip_dog_2036') ? 'trade.chipDog' : conditions.includes('eu_chip_cat_2041') ? 'trade.chipCat' : null;
+  if (!euAnnex && !chip && notes.length === 0) return null;
+  const cited = [...citations, ...(breedRule?.citations ?? [])];
   return (
     <section className="grid gap-3 border-t border-line pt-4">
       <h3 className="m-0 font-display text-h4 font-semibold text-ink">{t('trade.title')}</h3>
@@ -167,10 +181,17 @@ function UnionTrade({ item }: { item: LegislationItem & { details: LegislationDe
           {citesAppendix ? t('trade.listedCites', { annex: euAnnex, appendix: citesAppendix }) : t('trade.listed', { annex: euAnnex })} {t(`trade.${euAnnex}`)}
         </p>
       ) : null}
-      {annexNote ? <p className="m-0 max-w-prose text-body text-ink">{t('trade.population')}</p> : null}
-      {travel ? <p className="m-0 max-w-prose text-body text-ink">{t('trade.travel')}</p> : null}
-      {conditions.includes('eu_chip_2028') ? <p className="m-0 max-w-prose text-body text-ink">{t('trade.chip2028')}</p> : null}
-      {citations.length > 0 ? <Citations citations={citations} /> : null}
+      {notes.map((key) => (
+        <p key={key} className="m-0 max-w-prose text-body text-ink">
+          {t(key)}
+        </p>
+      ))}
+      {chip ? (
+        <p className="m-0 max-w-prose text-body text-ink">
+          {t(chip)} {t('trade.chipNational')}
+        </p>
+      ) : null}
+      {cited.length > 0 ? <Citations citations={cited} /> : null}
     </section>
   );
 }

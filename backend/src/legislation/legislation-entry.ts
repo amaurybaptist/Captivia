@@ -30,6 +30,7 @@ export const BREED_RULES = [
   'type_assessed',
   /** Premières générations issues d'une espèce sauvage. */
   'early_generations',
+  'generation_unclear',
 ] as const;
 export type BreedRuleCode = (typeof BREED_RULES)[number];
 
@@ -72,7 +73,9 @@ export interface LegislationDetails extends RegimeRule {
 }
 
 /** Le détail vient-il d'un texte officiel ouvert et cité ? (Les anciennes lignes n'en ont pas.) */
-export function isSourcedEntry(details: unknown): details is LegislationDetails {
+export function isSourcedEntry(
+  details: unknown,
+): details is LegislationDetails {
   const d = details as Partial<LegislationDetails> | null;
   const cited = (list?: LegalCitation[]) =>
     Array.isArray(list) &&

@@ -1358,7 +1358,8 @@
         "weight_lt_6kg": "Peso da adulto inferiore a 6 kg",
         "hybrid_within_4": "Ibrido con un antenato selvatico nelle quattro generazioni precedenti",
         "size_lte_150cm": "Lunghezza da adulto fino a 1,50 m",
-        "size_gt_150cm": "Lunghezza da adulto oltre 1,50 m"
+        "size_gt_150cm": "Lunghezza da adulto oltre 1,50 m",
+        "named_varieties": "Varietà di colore nominate dal testo"
       },
       "conditions": "Che cosa aggiungono questi testi",
       "condition": {
@@ -1386,7 +1387,19 @@
         "confinement": "Ambiente chiuso, senza possibile fuga in natura.",
         "expert_report": "Parere di uno specialista indipendente allegato alla domanda.",
         "indoor_exempt": "Un animale tenuto solo in casa può esserne esente.",
-        "commercial_only": "La regola citata riguarda la vendita o l'allevamento."
+        "commercial_only": "La regola citata riguarda la vendita o l'allevamento.",
+        "sterilisation": "Sterilizzazione richiesta in alcuni casi, per esempio per un gatto che esce.",
+        "group_total": "Il numero vale per tutte le specie citate insieme nella stessa riga del testo.",
+        "total_cap": "Un tetto si applica anche al totale degli animali non domestici detenuti.",
+        "knowledge_certificate": "Certificato d'impegno e di conoscenza da firmare.",
+        "births_declared": "Nascite da denunciare all'amministrazione.",
+        "certificate_after_purchase": "Il certificato si richiede dopo l'acquisto dell'animale.",
+        "keeping_permit": "Permesso di detenzione riconosciuto d'ufficio, senza pratiche, finché non viene revocato.",
+        "regional_rules": "La regione può aggiungere regole proprie, che non abbiamo letto tutte.",
+        "pending_positive_list": "La legge riserva la compagnia alle specie di un elenco ufficiale, non pubblicato alla data di consultazione.",
+        "pending_domestic_list": "La legge annuncia un elenco ufficiale delle specie domestiche, non pubblicato alla data di consultazione.",
+        "environment_permit": "Questa soglia viene dalle norme ambientali: conta tutti gli animali dello stesso gruppo tenuti nello stesso luogo.",
+        "residential_ten_dogs": "In una normale zona residenziale non è permesso tenere più di dieci cani."
       },
       "breed": {
         "prohibited": "Questa razza o tipo è nominata da un testo che ne vieta l'acquisto o la detenzione, salvo eccezioni.",
@@ -1396,7 +1409,8 @@
         "permit_unregistered_prohibited": "Con un pedigree riconosciuto, questa razza richiede un permesso di detenzione. Senza, il testo vieta di acquistare un cane di questo tipo.",
         "unregistered_prohibited": "Il testo riguarda i cani di questo tipo senza pedigree riconosciuto: ne vieta l'acquisto.",
         "type_assessed": "Il testo non nomina questa razza, ma classifica i cani anche secondo la morfologia. Un veterinario può dire se il tuo è interessato.",
-        "early_generations": "Le prime generazioni nate da un incrocio con una specie selvatica seguono le regole degli animali selvatici. Le successive sono animali domestici."
+        "early_generations": "Le prime generazioni nate da un incrocio con una specie selvatica seguono le regole degli animali selvatici. Le successive sono animali domestici.",
+        "generation_unclear": "Il testo riguarda gli incroci con una specie selvatica senza dire da quale generazione questa razza ne è esclusa. Solo l'amministrazione può chiarirlo."
       },
       "unknown": {
         "default": "I testi consultati non permettono di dire se un privato può detenerlo.",
@@ -1405,7 +1419,14 @@
         "generation_dependent": "La risposta dipende dalla generazione: i testi trattano i primi incroci come animali selvatici.",
         "ambiguous_name": "Il nome della specie non permette di scegliere la regola applicabile.",
         "not_stated": "I testi citati non lo vietano, ma nessuno dice espressamente che un privato può detenerlo.",
-        "short": "Risposta non stabilita"
+        "short": "Risposta non stabilita",
+        "venom_unclear": "I testi escludono gli animali velenosi senza dire chiaramente se questa specie ne fa parte.",
+        "captive_not_stated": "Un animale prelevato in natura non può essere detenuto. Per uno nato in cattività, nessun testo citato lo dice espressamente.",
+        "hunting_law": "Il diritto della caccia punisce chi detiene questa specie senza un motivo valido, ma non dice quale lo sia.",
+        "confinement_unclear": "I testi richiedono un ambiente chiuso, senza dire se un privato può detenerlo.",
+        "texts_conflict": "Un elenco ufficiale ammette questa specie, ma un'altra legge richiede un'autorizzazione per detenere un animale selvatico. I testi non dicono quale prevale.",
+        "formality_unclear": "I testi consentono di tenere questa specie come animale da compagnia, senza dire chiaramente se serve una registrazione.",
+        "list_pending": "La legge ammette come animali da compagnia solo le specie di elenchi ufficiali, non pubblicati alla data di consultazione. La risposta dipende da questi."
       },
       "ambiguous": "Il testo lascia un dubbio su questa specie: l'autorità può chiarirlo.",
       "basis": "Testo:",
@@ -1427,8 +1448,15 @@
         "C": "L'ingresso nell'Unione richiede documenti.",
         "D": "L'ingresso nell'Unione richiede una notifica d'importazione.",
         "population": "L'allegato dipende dalla popolazione d'origine o dalla sottospecie dell'animale.",
-        "travel": "Per viaggiare tra Stati membri l'animale è identificato individualmente. Un tatuaggio leggibile applicato prima del 3 luglio 2011 resta ammesso.",
-        "chip2028": "Dal 31 agosto 2028 il microchip diventa obbligatorio in tutta l'Unione, al più tardi a tre mesi di età."
+        "travel": "Per viaggiare tra Stati membri l'animale ha un'identificazione individuale, la vaccinazione antirabbica valida e un passaporto.",
+        "chipDog": "Il microchip diventa obbligatorio in tutta l'Unione il 31 agosto 2030 per i cani venduti o regalati e il 31 agosto 2036 per tutti i cani.",
+        "chipCat": "Il microchip diventa obbligatorio in tutta l'Unione il 31 agosto 2030 per i gatti venduti o regalati e il 31 agosto 2041 per tutti i gatti.",
+        "chipNational": "Il tuo paese può già richiederlo.",
+        "ban2027": "Questa specie entra il 7 agosto 2027 nell'elenco dell'Unione delle specie esotiche invasive: la detenzione sarà allora vietata, salvo eccezioni.",
+        "prohibited": "Questa specie è nell'elenco dell'Unione delle specie esotiche invasive: la detenzione è vietata in tutti gli Stati membri, salvo eccezioni.",
+        "hybrid": "Un animale con una specie protetta tra gli antenati delle quattro generazioni precedenti segue le regole di commercio di quella specie.",
+        "wildOnly": "La forma domestica non è interessata.",
+        "captiveExempt": "L'allegato A nomina la specie selvatica. Un animale nato e allevato in cattività non ha bisogno di certificato per la vendita."
       },
       "speciesPlus": "{name} su Species+ (appendici CITES)",
       "reminder": {
@@ -1437,7 +1465,8 @@
         "declaration": "{country}: secondo i testi ufficiali che abbiamo letto, la detenzione di questo animale va dichiarata.",
         "note": "Da confermare. Puoi comunque aggiungerlo al tuo diario.",
         "link": "Leggi i testi"
-      }
+      },
+      "conditionsWild": "Per un animale che non è della forma domestica, questi testi aggiungono"
     }
   },
   "store": {

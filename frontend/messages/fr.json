@@ -1365,7 +1365,8 @@
         "weight_lt_6kg": "Poids adulte de moins de 6 kg",
         "hybrid_within_4": "Hybride comptant un parent sauvage dans les quatre générations précédentes",
         "size_lte_150cm": "Taille adulte jusqu'à 1,50 m",
-        "size_gt_150cm": "Taille adulte de plus de 1,50 m"
+        "size_gt_150cm": "Taille adulte de plus de 1,50 m",
+        "named_varieties": "Variétés de couleur nommées par le texte"
       },
       "conditions": "Ce que ces textes ajoutent",
       "condition": {
@@ -1393,7 +1394,19 @@
         "confinement": "Milieu fermé, sans fuite possible dans la nature.",
         "expert_report": "Avis d'un spécialiste indépendant joint à la demande.",
         "indoor_exempt": "Un animal gardé uniquement en intérieur peut en être dispensé.",
-        "commercial_only": "La règle citée vise la vente ou l'élevage."
+        "commercial_only": "La règle citée vise la vente ou l'élevage.",
+        "sterilisation": "Stérilisation demandée dans certains cas, par exemple pour un chat qui sort.",
+        "group_total": "Le nombre vaut pour toutes les espèces citées ensemble dans la même ligne du texte.",
+        "total_cap": "Un plafond s'applique aussi au total des animaux non domestiques détenus.",
+        "knowledge_certificate": "Certificat d'engagement et de connaissance à signer.",
+        "births_declared": "Naissances à déclarer à l'administration.",
+        "certificate_after_purchase": "Le certificat se demande après l'acquisition de l'animal.",
+        "keeping_permit": "Permis de détention acquis d'office, sans démarche, tant qu'il n'a pas été retiré.",
+        "regional_rules": "La région peut ajouter ses propres règles, que nous n'avons pas toutes lues.",
+        "pending_positive_list": "La loi réserve la compagnie aux espèces d'une liste officielle, non publiée à la date de consultation.",
+        "pending_domestic_list": "La loi annonce une liste officielle des espèces domestiques, non publiée à la date de consultation.",
+        "environment_permit": "Ce seuil vient des règles sur l'environnement : il compte tous les animaux du même groupe gardés au même endroit.",
+        "residential_ten_dogs": "Dans une zone d'habitat ordinaire, garder plus de dix chiens n'est pas permis."
       },
       "breed": {
         "prohibited": "Cette race, ou ce type, est nommée par un texte qui en interdit l'acquisition ou la détention, sauf exceptions.",
@@ -1403,7 +1416,8 @@
         "permit_unregistered_prohibited": "Avec un pedigree reconnu, cette race demande un permis de détention. Sans pedigree, le texte interdit d'acquérir un chien de ce type.",
         "unregistered_prohibited": "Le texte vise les chiens de ce type sans pedigree reconnu : il en interdit l'acquisition.",
         "type_assessed": "Le texte ne nomme pas cette race, mais il classe aussi les chiens selon leur morphologie. Un vétérinaire peut dire si le vôtre est concerné.",
-        "early_generations": "Les premières générations issues d'un croisement avec une espèce sauvage suivent les règles des animaux sauvages. Les suivantes sont des animaux domestiques."
+        "early_generations": "Les premières générations issues d'un croisement avec une espèce sauvage suivent les règles des animaux sauvages. Les suivantes sont des animaux domestiques.",
+        "generation_unclear": "Le texte vise les croisements avec une espèce sauvage sans dire à partir de quelle génération cette race y échappe. Seule l'administration peut trancher."
       },
       "unknown": {
         "default": "Les textes consultés ne permettent pas de dire si un particulier peut en détenir.",
@@ -1412,7 +1426,14 @@
         "generation_dependent": "La réponse dépend de la génération : les textes traitent les premiers croisements comme des animaux sauvages.",
         "ambiguous_name": "Le nom de l'espèce ne permet pas de choisir la règle qui s'applique.",
         "not_stated": "Les textes cités ne l'interdisent pas, mais aucun ne dit expressément qu'un particulier peut en détenir.",
-        "short": "Réponse non établie"
+        "short": "Réponse non établie",
+        "venom_unclear": "Les textes écartent les animaux venimeux sans dire clairement si cette espèce en fait partie.",
+        "captive_not_stated": "Un animal prélevé dans la nature ne peut pas être gardé. Pour un animal né en captivité, aucun texte cité ne le dit expressément.",
+        "hunting_law": "Le droit de la chasse punit la garde de cette espèce sans raison valable, sans dire ce qu'est une raison valable.",
+        "confinement_unclear": "Les textes demandent un milieu fermé, sans dire si un particulier peut en détenir.",
+        "texts_conflict": "Une liste officielle admet cette espèce, mais une autre loi demande une autorisation pour garder un animal sauvage. Les textes ne disent pas laquelle l'emporte.",
+        "formality_unclear": "Les textes permettent de garder cette espèce comme animal de compagnie, sans dire clairement si une inscription est demandée.",
+        "list_pending": "La loi n'admet comme animaux de compagnie que les espèces de listes officielles, non publiées à la date de consultation. La réponse en dépend."
       },
       "ambiguous": "Le texte laisse un doute pour cette espèce : l'administration peut le lever.",
       "basis": "Texte :",
@@ -1434,8 +1455,15 @@
         "C": "L'entrée dans l'Union demande des documents.",
         "D": "L'entrée dans l'Union demande une notification d'importation.",
         "population": "L'annexe dépend de la population d'origine ou de la sous-espèce de l'animal.",
-        "travel": "Pour voyager entre États membres, l'animal est identifié individuellement. Un tatouage lisible posé avant le 3 juillet 2011 reste admis.",
-        "chip2028": "À partir du 31 août 2028, la puce électronique devient obligatoire dans toute l'Union, au plus tard à l'âge de trois mois."
+        "travel": "Pour voyager entre États membres, l'animal a une identification individuelle, un vaccin contre la rage à jour et un passeport.",
+        "chipDog": "La puce électronique devient obligatoire dans toute l'Union le 31 août 2030 pour un chien vendu ou donné, et le 31 août 2036 pour tous les chiens.",
+        "chipCat": "La puce électronique devient obligatoire dans toute l'Union le 31 août 2030 pour un chat vendu ou donné, et le 31 août 2041 pour tous les chats.",
+        "chipNational": "Votre pays peut déjà l'exiger.",
+        "ban2027": "Cette espèce entre le 7 août 2027 sur la liste de l'Union des espèces exotiques envahissantes : sa détention sera alors interdite, sauf exceptions.",
+        "prohibited": "Cette espèce est sur la liste de l'Union des espèces exotiques envahissantes : sa détention est interdite dans tous les États membres, sauf exceptions.",
+        "hybrid": "Un animal qui compte une espèce protégée parmi ses ancêtres des quatre générations précédentes suit les règles de commerce de cette espèce.",
+        "wildOnly": "La forme domestique n'est pas concernée.",
+        "captiveExempt": "L'annexe A nomme l'espèce sauvage. Un animal né et élevé en captivité est dispensé de certificat pour la vente."
       },
       "speciesPlus": "{name} dans Species+ (annexes CITES)",
       "reminder": {
@@ -1444,7 +1472,8 @@
         "declaration": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal se déclare.",
         "note": "À confirmer. Vous pouvez quand même l'ajouter à votre carnet.",
         "link": "Lire les textes"
-      }
+      },
+      "conditionsWild": "Pour un animal qui n'est pas de forme domestique, ces textes ajoutent"
     }
   },
   "store": {

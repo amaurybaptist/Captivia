@@ -102,5 +102,18 @@ it('la fiche d’un animal applique les mêmes règles, même sans donnée', () 
     </NextIntlClientProvider>,
   );
   expect(screen.getByText(/Nous n'avons pas trouvé de texte qui réponde/)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /Service-Public/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Préfecture/ })).toBeInTheDocument();
+});
+
+it('annonce les échéances européennes à leur date, sans les dire en vigueur', () => {
+  live('FR');
+  show([line('EU', { regime: null, conditions: ['eu_travel', 'eu_chip_dog_2036'] })]);
+  expect(screen.getByText(/le 31 août 2036 pour tous les chiens/)).toBeInTheDocument();
+  expect(screen.getByText(/un vaccin contre la rage à jour et un passeport/)).toBeInTheDocument();
+});
+
+it('les obligations d’une espèce à forme domestique sont rapportées à la forme sauvage', () => {
+  live('FR');
+  show([line('FR', { regime: 'free_up_to', freeUpTo: 3, conditions: ['registration'], variants: [{ code: 'domestic_form', regime: 'domestic' }] })]);
+  expect(screen.getByText(/Pour un animal qui n'est pas de forme domestique/)).toBeInTheDocument();
 });

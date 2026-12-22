@@ -21,7 +21,7 @@ lis **`/home/user/Captivia/backend/prisma/races-contract.md`** sections « FORMA
 Rappels :
 - `feeding.recommendedFoods` : au moins 2 recommandations sourcées. `foodsToAvoid` ne contient que des avertissements explicitement documentés et peut rester vide ; l'absence d'avertissement dans une source n'est pas une preuve d'innocuité.
 - `health.diseases` : 3 maladies réalistes et documentées pour l'espèce (symptômes, prévention, quand consulter), sinon `health: null`.
-- `legislation` (France) : `allowed` | `permit_required` | `prohibited`. Pour une espèce sauvage/exotique, vérifie CITES (annexe I/II/III) et l'annexe UE (A/B) sur speciesplus.net ou cites.org. En cas de doute réel : `null` (ne pas deviner un statut légal).
+- `legislation` : toujours `null`. La réglementation vient de `prisma/legislation/<PAYS>.json` (voir `docs/LEGISLATION.md`).
 - `reproduction.breedingDifficulty` : `facile` | `modere` | `avance`.
 
 ## Lots « D » (descriptions de races)
