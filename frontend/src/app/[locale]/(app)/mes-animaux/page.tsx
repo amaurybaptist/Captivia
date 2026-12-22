@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { isGuestUser } from '@/lib/guest';
 import { animalDetailPath } from '@/lib/platform';
 import { displayDay } from '@/lib/agenda';
+import { formatDay } from '@/lib/dates';
 import {
   ageOf,
   animalAlerts,
@@ -162,7 +163,6 @@ function TodayPageContent() {
 
   const dateLabel = new Intl.DateTimeFormat(locale, { weekday: 'short', day: '2-digit', month: 'short' }).format(now);
   const timeFormat = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' });
 
   const statusLabels = {
     done: t('today.status.done'),
@@ -210,7 +210,7 @@ function TodayPageContent() {
 
   const alertText = (alert: AnimalAlert) => {
     const when = alert.days !== undefined ? formatRelativeDays(alert.days, locale) : '';
-    const date = alert.date ? dateFormat.format(new Date(alert.date)) : '';
+    const date = formatDay(alert.date, locale, { day: 'numeric', month: 'long' }) ?? '';
     const values = { name: alert.animalName, subject: alert.subject ?? '', when, date };
     const key = alert.kind === 'treatment' && !alert.date ? 'treatmentOpen' : alert.kind === 'weighingStale' ? 'weighingOld' : alert.kind;
     return { title: t(`today.alerts.${key}.title`, values), body: t(`today.alerts.${key}.body`, values) };

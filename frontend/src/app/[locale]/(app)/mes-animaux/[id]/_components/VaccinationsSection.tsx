@@ -1,267 +1,202 @@
 'use client';
 
-import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Pencil, Trash2 } from 'lucide-react';
 import { api, type Animal, type Vaccination } from '@/lib/api';
-import { daysFrom, formatRelativeDays, VACCINE_SOON_DAYS } from '@/lib/today';
-import { Badge, Button, Card, EmptyState, Field } from '@/components/ui';
-import { ConfirmDelete, DeleteAction, EditAction, FormDialog, LockedNote, Mono, RecordItem, RecordList, SectionError, SectionLoading } from './parts';
-import { isPremiumLocked, sectionErrorKey } from './sectionErrors';
+import { currentBoosters, sortByDateDesc } from '@/lib/carnet';
+import { dayKey, localDayKey } from '@/lib/dates';
+import { VACCINE_SOON_DAYS, daysFrom, formatRelativeDays } from '@/lib/today';
+import { Badge, Field } from '@/components/ui';
+import RecordSection from './RecordSection';
+import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
+import { DATE_ERROR_KEYS, checkDate, optionalText } from './formValues';
 import { useFormatters } from './useFormatters';
-import { localDayKey } from '@/lib/dates';
-import { optionalText } from './formValues';
+import { useCreateRequest, useRecordForm, useRemoval, type Notify } from './useRecordForm';
+import type { Records } from './useRecords';
+
+interface Values {
+  name: string;
+  date: string;
+  nextDueDate: string;
+  batchNumber: string;
+  vetName: string;
+  notes: string;
+}
+
+const blank = (): Values => ({ name: '', date: localDayKey(new Date()), nextDueDate: '', batchNumber: '', vetName: '', notes: '' });
+
+const valuesOf = (v: Vaccination): Values => ({
+  name: v.name,
+  date: dayKey(v.date) ?? '',
+  nextDueDate: dayKey(v.nextDueDate) ?? '',
+  batchNumber: v.batchNumber ?? '',
+  vetName: v.vetName ?? '',
+  notes: v.notes ?? '',
+});
 
 interface Props {
   animal: Animal;
   token: string | null;
-  vaccinations: Vaccination[];
-  loading: boolean;
-  error: string;
-  locked: boolean;
-  onLocked: () => void;
-  onRefresh: () => Promise<void>;
+  records: Records<Vaccination>;
+  now: Date;
+  notify: Notify;
+  readOnly?: boolean;
+  createRequest?: number;
 }
 
-export default function VaccinationsSection({ animal, token, vaccinations, loading: vaccinationsLoading, error: vaccinationsError, locked: vaccinationsLocked, onLocked, onRefresh }: Props) {
+export default function VaccinationsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const { formatDate } = useFormatters();
-  const [showVaccinationModal, setShowVaccinationModal] = useState(false);
-  const [editingVaccinationId, setEditingVaccinationId] = useState<string | null>(null);
-  const [vaccinationName, setVaccinationName] = useState('');
-  const [vaccinationDate, setVaccinationDate] = useState('');
-  const [vaccinationNextDue, setVaccinationNextDue] = useState('');
-  const [vaccinationBatch, setVaccinationBatch] = useState('');
-  const [vaccinationVet, setVaccinationVet] = useState('');
-  const [vaccinationNotes, setVaccinationNotes] = useState('');
-  const [vaccinationSubmitting, setVaccinationSubmitting] = useState(false);
-  const [vaccinationFormError, setVaccinationFormError] = useState('');
-  const [vaccinationToDelete, setVaccinationToDelete] = useState<string | null>(null);
-  const [showDeleteVaccinationConfirm, setShowDeleteVaccinationConfirm] = useState(false);
-  const [vaccinationDeletingId, setVaccinationDeletingId] = useState<string | null>(null);
+  const today = localDayKey(now);
+  const { reload } = records;
+  const form = useRecordForm<Values>({ blank, reload, notify });
+  const removal = useRemoval({ remove: (id) => api.deleteVaccination(animal.id, id, token ?? ''), reload, notify });
+  useCreateRequest(createRequest, () => form.create());
+  const { values, set } = form;
 
-  const openVaccinationModalForCreate = () => {
-    // D-16 : carnet complet sans Premium (seul un refus de l'API verrouille la section).
-    if (vaccinationsLocked) return;
-    setEditingVaccinationId(null);
-    setVaccinationName('');
-    setVaccinationDate(localDayKey(new Date()));
-    setVaccinationNextDue('');
-    setVaccinationBatch('');
-    setVaccinationVet('');
-    setVaccinationNotes('');
-    setVaccinationFormError('');
-    setShowVaccinationModal(true);
+  const handleSave = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!token) return;
+    const date = checkDate(values.date, { required: true, past: true, today });
+    const nextDue = checkDate(values.nextDueDate, { today });
+    const valid = form.validate({
+      name: values.name.trim() ? undefined : t('animals.vaccinations.nameRequired'),
+      date: date ? t(DATE_ERROR_KEYS[date]) : undefined,
+      nextDueDate: nextDue
+        ? t(DATE_ERROR_KEYS[nextDue])
+        : values.nextDueDate && values.nextDueDate < values.date
+          ? t('animals.vaccinations.nextDueBeforeDate')
+          : undefined,
+    });
+    if (!valid) return;
+
+    // En modification, un champ vidé est effacé (null : rappel supprimé…) ; à la création, omis.
+    const { editing, id } = form;
+    const payload: Partial<Vaccination> = {
+      name: values.name.trim(),
+      date: values.date,
+      nextDueDate: optionalText(values.nextDueDate, editing),
+      batchNumber: optionalText(values.batchNumber, editing),
+      vetName: optionalText(values.vetName, editing),
+      notes: optionalText(values.notes, editing),
+    };
+    await form.save(() => (id ? api.updateVaccination(animal.id, id, payload, token) : api.createVaccination(animal.id, payload, token)));
   };
 
-  const openVaccinationModalForEdit = (vaccination: Vaccination) => {
-    // D-16 : carnet complet sans Premium (seul un refus de l'API verrouille la section).
-    if (vaccinationsLocked) return;
-    setEditingVaccinationId(vaccination.id);
-    setVaccinationName(vaccination.name || '');
-    setVaccinationDate(vaccination.date ? vaccination.date.slice(0, 10) : '');
-    setVaccinationNextDue(vaccination.nextDueDate ? vaccination.nextDueDate.slice(0, 10) : '');
-    setVaccinationBatch(vaccination.batchNumber || '');
-    setVaccinationVet(vaccination.vetName || '');
-    setVaccinationNotes(vaccination.notes || '');
-    setVaccinationFormError('');
-    setShowVaccinationModal(true);
-  };
+  // Seule la dernière injection d'un vaccin porte une échéance ; les précédentes sont de l'historique.
+  const boosters = new Set(currentBoosters(records.items).map((v) => v.id));
+  const sorted = sortByDateDesc(records.items, (v) => v.date);
 
-  const handleSaveVaccination = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!animal || !token) return;
-    if (!vaccinationName.trim() || !vaccinationDate) return;
-    if (vaccinationNextDue && vaccinationNextDue < vaccinationDate) {
-      setVaccinationFormError(t('animals.vaccinations.nextDueBeforeDate'));
-      return;
-    }
-
-    setVaccinationSubmitting(true);
-    setVaccinationFormError('');
-    try {
-      // En modification, un champ vidé est effacé (null : rappel supprimé…) ; à la création, omis.
-      const editing = editingVaccinationId !== null;
-      const payload = {
-        name: vaccinationName.trim(),
-        date: vaccinationDate,
-        nextDueDate: optionalText(vaccinationNextDue, editing),
-        batchNumber: optionalText(vaccinationBatch, editing),
-        vetName: optionalText(vaccinationVet, editing),
-        notes: optionalText(vaccinationNotes, editing),
-      };
-      if (editingVaccinationId) {
-        await api.updateVaccination(animal.id, editingVaccinationId, payload, token);
-      } else {
-        await api.createVaccination(animal.id, payload, token);
-      }
-      setShowVaccinationModal(false);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error saving vaccination:', err);
-      if (isPremiumLocked(err)) {
-        onLocked();
-        setShowVaccinationModal(false);
-      } else {
-        setVaccinationFormError(t(sectionErrorKey(err)));
-      }
-    } finally {
-      setVaccinationSubmitting(false);
-    }
+  const boosterBadge = (v: Vaccination) => {
+    if (!boosters.has(v.id)) return <Badge tone="neutral">{t('animals.vaccinations.superseded')}</Badge>;
+    if (!v.nextDueDate || readOnly) return null;
+    const days = daysFrom(v.nextDueDate, now);
+    if (Number.isNaN(days) || days > VACCINE_SOON_DAYS) return null;
+    const when = formatRelativeDays(days, locale);
+    return days < 0 ? (
+      <Badge tone="danger" dot>
+        {t('animals.sheet.vaccineOverdue', { when })}
+      </Badge>
+    ) : (
+      <Badge tone="warn" dot>
+        {t('animals.sheet.vaccineDue', { when })}
+      </Badge>
+    );
   };
-
-  const handleDeleteVaccination = async () => {
-    if (!animal || !token || !vaccinationToDelete) return;
-    setVaccinationDeletingId(vaccinationToDelete);
-    try {
-      await api.deleteVaccination(animal.id, vaccinationToDelete, token);
-      setShowDeleteVaccinationConfirm(false);
-      setVaccinationToDelete(null);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error deleting vaccination:', err);
-    } finally {
-      setVaccinationDeletingId(null);
-    }
-  };
-
-  const closeForm = () => {
-    setShowVaccinationModal(false);
-    setVaccinationFormError('');
-  };
-  const sorted = [...vaccinations].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <>
-      <Card
-        as="section"
+      <RecordSection
         id="vaccins"
         title={t('animals.vaccinations.title')}
-        titleId="vaccinations-title"
-        actions={
-          !vaccinationsLocked && vaccinations.length > 0 ? (
-            <Button variant="quiet" size="sm" onClick={openVaccinationModalForCreate}>
-              {t('animals.vaccinations.add')}
-            </Button>
-          ) : undefined
-        }
-        className="scroll-mt-20"
-      >
-        {vaccinationsLocked ? (
-          <LockedNote message={t('animals.vaccinations.premiumRequired')} />
-        ) : vaccinationsLoading ? (
-          <SectionLoading />
-        ) : vaccinationsError ? (
-          <SectionError message={vaccinationsError} />
-        ) : vaccinations.length === 0 ? (
-          <EmptyState
-            title={t('animals.vaccinations.noData')}
-            benefit={t('animals.sheet.vaccinationsBenefit')}
-            action={
-              <Button size="sm" onClick={openVaccinationModalForCreate}>
-                {t('animals.vaccinations.add')}
-              </Button>
+        records={records}
+        sorted={sorted}
+        renderItem={(v) => (
+          <RecordItem
+            key={v.id}
+            muted={!boosters.has(v.id)}
+            title={v.name}
+            badges={boosterBadge(v)}
+            meta={
+              <>
+                <Mono>{formatDate(v.date)}</Mono>
+                {v.vetName ? ` · ${v.vetName}` : null}
+                {v.batchNumber ? (
+                  <>
+                    {' · '}
+                    {t('animals.vaccinations.batchNumber')} <Mono>{v.batchNumber}</Mono>
+                  </>
+                ) : null}
+                {v.nextDueDate && boosters.has(v.id) ? (
+                  <>
+                    <br />
+                    {t('animals.vaccinations.nextDue')} : <Mono>{formatDate(v.nextDueDate)}</Mono>
+                  </>
+                ) : null}
+              </>
+            }
+            notes={v.notes}
+            actions={
+              readOnly ? null : (
+                <RecordMenu
+                  subject={v.name}
+                  actions={[
+                    { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(v.id, valuesOf(v)) },
+                    { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(v.id, v.name) },
+                  ]}
+                />
+              )
             }
           />
-        ) : (
-          <RecordList>
-            {sorted.map((v) => {
-              const due = v.nextDueDate ? daysFrom(v.nextDueDate) : null;
-              const isOverdue = !!v.nextDueDate && new Date(v.nextDueDate) <= new Date();
-              return (
-                <RecordItem
-                  key={v.id}
-                  title={v.name}
-                  badges={
-                    v.nextDueDate && due !== null ? (
-                      <Badge tone={isOverdue ? 'danger' : due <= VACCINE_SOON_DAYS ? 'warn' : 'neutral'} dot={isOverdue || due <= VACCINE_SOON_DAYS}>
-                        {isOverdue ? t('animals.sheet.vaccineOverdue', { when: formatRelativeDays(due, locale) }) : t('animals.sheet.vaccineDue', { when: formatRelativeDays(due, locale) })}
-                      </Badge>
-                    ) : null
-                  }
-                  meta={
-                    <>
-                      {t('animals.vaccinations.date')} <Mono>{formatDate(v.date)}</Mono>
-                      {v.nextDueDate ? (
-                        <>
-                          {' · '}
-                          {t('animals.vaccinations.nextDue')} <Mono>{formatDate(v.nextDueDate)}</Mono>
-                        </>
-                      ) : null}
-                      {v.batchNumber || v.vetName ? <br /> : null}
-                      {v.batchNumber ? (
-                        <>
-                          {t('animals.vaccinations.batchNumber')} <Mono>{v.batchNumber}</Mono>
-                        </>
-                      ) : null}
-                      {v.batchNumber && v.vetName ? ' · ' : null}
-                      {v.vetName ?? null}
-                    </>
-                  }
-                  notes={v.notes}
-                  actions={
-                    <>
-                      <EditAction label={t('animals.vaccinations.edit')} onClick={() => openVaccinationModalForEdit(v)} />
-                      <DeleteAction
-                        label={t('animals.vaccinations.delete')}
-                        onClick={() => {
-                          setVaccinationToDelete(v.id);
-                          setShowDeleteVaccinationConfirm(true);
-                        }}
-                        disabled={vaccinationDeletingId === v.id}
-                      />
-                    </>
-                  }
-                />
-              );
-            })}
-          </RecordList>
         )}
-      </Card>
+        addLabel={t('animals.vaccinations.add')}
+        onAdd={() => form.create()}
+        emptyText={t('animals.sheet.vaccinationsBenefit')}
+        lockedText={t('animals.vaccinations.premiumRequired')}
+        readOnly={readOnly}
+      />
 
       <FormDialog
-        open={showVaccinationModal}
-        title={editingVaccinationId ? t('animals.vaccinations.edit') : t('animals.vaccinations.add')}
-        onClose={closeForm}
-        onSubmit={handleSaveVaccination}
-        submitting={vaccinationSubmitting}
-        error={vaccinationFormError}
+        open={form.open}
+        title={form.editing ? t('animals.vaccinations.edit') : t('animals.vaccinations.add')}
+        onClose={form.close}
+        onSubmit={handleSave}
+        submitting={form.submitting}
+        error={form.error}
+        ownErrors
       >
-        <Field label={t('animals.vaccinations.name')} required id="vaccination-name">
-          <input type="text" value={vaccinationName} onChange={(e) => setVaccinationName(e.target.value)} autoComplete="off" maxLength={100} />
+        <Field label={t('animals.vaccinations.name')} hint={t('animals.vaccinations.nameHint')} required error={form.errors.name} id="vaccination-name">
+          <input type="text" value={values.name} onChange={(e) => set({ name: e.target.value })} autoComplete="off" maxLength={100} list="vaccination-names" />
         </Field>
-        <div className="grid grid-cols-2 gap-4">
-          <Field label={t('animals.vaccinations.date')} required id="vaccination-date">
-            <input type="date" className="font-mono" value={vaccinationDate} onChange={(e) => setVaccinationDate(e.target.value)} />
+        {/* Reprendre un nom déjà noté : c'est lui qui relie une injection à la précédente. */}
+        <datalist id="vaccination-names">
+          {currentBoosters(records.items).map((v) => (
+            <option key={v.id} value={v.name} />
+          ))}
+        </datalist>
+        <FieldRow>
+          <Field label={t('animals.vaccinations.date')} required error={form.errors.date} id="vaccination-date">
+            <input type="date" className="font-mono" value={values.date} max={today} onChange={(e) => set({ date: e.target.value })} />
           </Field>
-          <Field label={t('animals.vaccinations.nextDue')} id="vaccination-next-due">
-            <input type="date" className="font-mono" value={vaccinationNextDue} min={vaccinationDate || undefined} onChange={(e) => setVaccinationNextDue(e.target.value)} />
+          <Field label={t('animals.vaccinations.nextDue')} error={form.errors.nextDueDate} id="vaccination-next-due">
+            <input type="date" className="font-mono" value={values.nextDueDate} min={values.date || undefined} onChange={(e) => set({ nextDueDate: e.target.value })} />
           </Field>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
+        </FieldRow>
+        <FieldRow>
           <Field label={t('animals.vaccinations.batchNumber')} id="vaccination-batch">
-            <input type="text" className="font-mono" value={vaccinationBatch} onChange={(e) => setVaccinationBatch(e.target.value)} autoComplete="off" maxLength={100} />
+            <input type="text" className="font-mono" value={values.batchNumber} onChange={(e) => set({ batchNumber: e.target.value })} autoComplete="off" maxLength={100} />
           </Field>
           <Field label={t('animals.vaccinations.vetName')} id="vaccination-vet">
-            <input type="text" value={vaccinationVet} onChange={(e) => setVaccinationVet(e.target.value)} autoComplete="off" maxLength={100} />
+            <input type="text" value={values.vetName} onChange={(e) => set({ vetName: e.target.value })} autoComplete="off" maxLength={100} />
           </Field>
-        </div>
+        </FieldRow>
         <Field label={t('animals.vaccinations.notes')} id="vaccination-notes">
-          <textarea value={vaccinationNotes} onChange={(e) => setVaccinationNotes(e.target.value)} rows={3} maxLength={500} />
+          <textarea value={values.notes} onChange={(e) => set({ notes: e.target.value })} rows={3} maxLength={500} />
         </Field>
       </FormDialog>
 
-      <ConfirmDelete
-        open={showDeleteVaccinationConfirm}
-        title={t('animals.vaccinations.delete')}
-        message={t('animals.vaccinations.deleteConfirm')}
-        busy={vaccinationDeletingId !== null}
-        onConfirm={handleDeleteVaccination}
-        onCancel={() => {
-          setShowDeleteVaccinationConfirm(false);
-          setVaccinationToDelete(null);
-        }}
-      />
+      <ConfirmDelete {...removal.dialog} />
     </>
   );
 }

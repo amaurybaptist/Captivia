@@ -2,297 +2,277 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Check, X } from 'lucide-react';
+import { CalendarClock, Check, Pencil, Trash2, X } from 'lucide-react';
 import { api, type Animal, type VetAppointment } from '@/lib/api';
-import { Badge, Button, Card, EmptyState, Field } from '@/components/ui';
-import { ConfirmDelete, DeleteAction, FormDialog, IconAction, Mono, RecordItem, RecordList, SectionError, SectionLoading } from './parts';
-import { sectionErrorKey } from './sectionErrors';
+import { Badge, Field } from '@/components/ui';
+import RecordSection from './RecordSection';
+import type { MenuAction } from './ActionMenu';
+import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
+import { checkDate, optionalText } from './formValues';
 import { useFormatters } from './useFormatters';
+import { useCreateRequest, useDirectAction, useRecordForm, useRemoval, type Notify } from './useRecordForm';
+import type { Records } from './useRecords';
+
+/** Rappels du jour même proposés, en heures avant le rendez-vous (l'API accepte de 1 à 24). */
+const REMINDER_HOURS = [1, 2, 3, 6, 12, 24];
+const DEFAULT_REMINDER_DAYS = [7, 1];
+/** Valeur du champ : l'API propose 2 heures par défaut. */
+const DEFAULT_REMINDER_HOURS = '2';
+
+interface Values {
+  vetName: string;
+  reason: string;
+  date: string;
+  location: string;
+  notes: string;
+  reminderDays: number[];
+  /** Vide : pas de rappel le jour même. */
+  reminderHours: string;
+}
+
+const blank = (): Values => ({
+  vetName: '',
+  reason: '',
+  date: '',
+  location: '',
+  notes: '',
+  reminderDays: DEFAULT_REMINDER_DAYS,
+  reminderHours: DEFAULT_REMINDER_HOURS,
+});
+
+/** Instant de l'API → valeur d'un champ `datetime-local`, dans le fuseau de l'appareil. */
+export function toLocalInput(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+const valuesOf = (a: VetAppointment): Values => ({
+  vetName: a.vetName,
+  reason: a.reason ?? '',
+  date: toLocalInput(a.date),
+  location: a.location ?? '',
+  notes: a.notes ?? '',
+  reminderDays: a.reminderDays ?? [],
+  reminderHours: a.reminderHours ? String(a.reminderHours) : '',
+});
 
 interface Props {
   animal: Animal;
   token: string | null;
-  vetAppointments: VetAppointment[];
-  loading: boolean;
-  error: string;
-  onRefresh: () => Promise<void>;
+  records: Records<VetAppointment>;
+  now: Date;
+  notify: Notify;
+  readOnly?: boolean;
+  createRequest?: number;
 }
 
-export default function VetAppointmentsSection({ animal, token, vetAppointments, loading: vetAppointmentsLoading, error: vetAppointmentsError, onRefresh }: Props) {
+export default function VetAppointmentsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
   const { formatDateTime } = useFormatters();
-  const [showVetModal, setShowVetModal] = useState(false);
-  const [vetName, setVetName] = useState('');
-  const [vetReason, setVetReason] = useState('');
-  const [vetDate, setVetDate] = useState('');
-  const [vetLocation, setVetLocation] = useState('');
-  const [vetNotes, setVetNotes] = useState('');
-  const [vetReminderJ7, setVetReminderJ7] = useState(true);
-  const [vetReminderJ1, setVetReminderJ1] = useState(true);
-  const [vetSubmitting, setVetSubmitting] = useState(false);
-  const [vetFormError, setVetFormError] = useState('');
-  const [vetToDelete, setVetToDelete] = useState<string | null>(null);
-  const [showDeleteVetConfirm, setShowDeleteVetConfirm] = useState(false);
-  const [vetDeletingId, setVetDeletingId] = useState<string | null>(null);
-  const [vetStatusUpdatingId, setVetStatusUpdatingId] = useState<string | null>(null);
+  const { reload } = records;
+  const form = useRecordForm<Values>({ blank, reload, notify });
+  const report = useRecordForm<{ notes: string }>({ blank: () => ({ notes: '' }), reload, notify });
+  const removal = useRemoval({ remove: (id) => api.deleteVetAppointment(animal.id, id, token ?? ''), reload, notify });
+  const action = useDirectAction({ reload, notify });
+  /** Date passée d'un rendez-vous « à venir » : à confirmer par un second envoi. */
+  const [pastConfirmed, setPastConfirmed] = useState<string | null>(null);
+  useCreateRequest(createRequest, () => form.create());
+  const { values, set } = form;
+  const nowMs = now.getTime();
 
-  const getVetStatusName = (status: string): string => {
-    const statuses: Record<string, string> = {
-      scheduled: t('animals.vetAppointments.statusScheduled'),
-      done: t('animals.vetAppointments.statusDone'),
-      cancelled: t('animals.vetAppointments.statusCancelled'),
+  const handleSave = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!token) return;
+    const at = new Date(values.date);
+    const date = Number.isNaN(at.getTime()) ? (values.date ? 'invalid' : 'required') : checkDate(values.date.slice(0, 10), { required: true, today: '' });
+    const valid = form.validate({
+      vetName: values.vetName.trim() ? undefined : t('animals.vetAppointments.nameRequired'),
+      date: date ? t(date === 'required' ? 'animals.vetAppointments.dateRequired' : 'animals.forms.dateInvalid') : undefined,
+    });
+    if (!valid) return;
+
+    const { editing, id } = form;
+    const original = records.items.find((a) => a.id === id);
+    const unchanged = original && toLocalInput(original.date) === values.date;
+    if (at.getTime() < Date.now() && !unchanged && pastConfirmed !== values.date) {
+      setPastConfirmed(values.date);
+      form.setError(t('animals.vetAppointments.confirmPast'));
+      return;
+    }
+
+    const payload: Partial<VetAppointment> = {
+      vetName: values.vetName.trim(),
+      reason: optionalText(values.reason, editing),
+      date: at.toISOString(),
+      location: optionalText(values.location, editing),
+      notes: optionalText(values.notes, editing),
+      reminderDays: values.reminderDays,
+      reminderHours: values.reminderHours ? Number(values.reminderHours) : null,
     };
-    return statuses[status] || status;
+    await form.save(() => (id ? api.updateVetAppointment(animal.id, id, payload, token) : api.createVetAppointment(animal.id, payload, token)));
   };
 
-  const isPastScheduled = (appt: VetAppointment): boolean =>
-    appt.status === 'scheduled' && new Date(appt.date).getTime() < Date.now();
-
-  const openVetModalForCreate = () => {
-    setVetName('');
-    setVetReason('');
-    setVetDate('');
-    setVetLocation('');
-    setVetNotes('');
-    setVetReminderJ7(true);
-    setVetReminderJ1(true);
-    setVetFormError('');
-    setShowVetModal(true);
+  const handleReport = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const { id, values: written } = report;
+    if (!token || !id) return;
+    await report.save(
+      () => api.updateVetAppointment(animal.id, id, { status: 'done', notes: optionalText(written.notes, true) }, token),
+      t('animals.vetAppointments.markedDone'),
+    );
   };
 
-  const handleSaveVetAppointment = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!animal || !token) return;
-    if (!vetName.trim() || !vetDate) return;
+  const setStatus = (a: VetAppointment, status: VetAppointment['status'], message: string) =>
+    action.run(a.id, () => api.updateVetAppointment(animal.id, a.id, { status }, token ?? ''), message);
 
-    setVetSubmitting(true);
-    setVetFormError('');
-    try {
-      const reminderDays: number[] = [];
-      if (vetReminderJ7) reminderDays.push(7);
-      if (vetReminderJ1) reminderDays.push(1);
-      const payload = {
-        vetName: vetName.trim(),
-        reason: vetReason.trim() || undefined,
-        date: new Date(vetDate).toISOString(),
-        location: vetLocation.trim() || undefined,
-        notes: vetNotes.trim() || undefined,
-        reminderDays,
-      };
-      await api.createVetAppointment(animal.id, payload, token);
-      setShowVetModal(false);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error saving vet appointment:', err);
-      setVetFormError(t(sectionErrorKey(err)));
-    } finally {
-      setVetSubmitting(false);
-    }
-  };
-
-  const handleMarkVetDone = async (appointmentId: string) => {
-    if (!animal || !token) return;
-    setVetStatusUpdatingId(appointmentId);
-    try {
-      await api.updateVetAppointment(animal.id, appointmentId, { status: 'done' }, token);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error marking vet appointment done:', err);
-    } finally {
-      setVetStatusUpdatingId(null);
-    }
-  };
-
-  const handleCancelVetAppointment = async (appointmentId: string) => {
-    if (!animal || !token) return;
-    setVetStatusUpdatingId(appointmentId);
-    try {
-      await api.updateVetAppointment(animal.id, appointmentId, { status: 'cancelled' }, token);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error cancelling vet appointment:', err);
-    } finally {
-      setVetStatusUpdatingId(null);
-    }
-  };
-
-  const handleDeleteVetAppointment = async () => {
-    if (!animal || !token || !vetToDelete) return;
-    setVetDeletingId(vetToDelete);
-    try {
-      await api.deleteVetAppointment(animal.id, vetToDelete, token);
-      setShowDeleteVetConfirm(false);
-      setVetToDelete(null);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error deleting vet appointment:', err);
-    } finally {
-      setVetDeletingId(null);
-    }
-  };
-
-  const closeForm = () => {
-    setShowVetModal(false);
-    setVetFormError('');
-  };
   // À venir d'abord (le plus proche en tête), puis l'historique (le plus récent en tête).
-  const nowMs = Date.now();
-  const sorted = [...vetAppointments].sort((a, b) => {
-    const fa = a.status === 'scheduled' && new Date(a.date).getTime() >= nowMs;
-    const fb = b.status === 'scheduled' && new Date(b.date).getTime() >= nowMs;
-    if (fa !== fb) return fa ? -1 : 1;
-    const da = new Date(a.date).getTime();
-    const db = new Date(b.date).getTime();
-    return fa ? da - db : db - da;
+  const time = (a: VetAppointment) => new Date(a.date).getTime();
+  const isAhead = (a: VetAppointment) => a.status === 'scheduled' && time(a) >= nowMs;
+  const sorted = [...records.items].sort((a, b) => {
+    if (isAhead(a) !== isAhead(b)) return isAhead(a) ? -1 : 1;
+    return isAhead(a) ? time(a) - time(b) : time(b) - time(a);
   });
+
+  const statusBadge = (a: VetAppointment) => {
+    // Rendez-vous prévu mais date passée : ni « à venir » ni « fait » tant qu'il n'est pas confirmé.
+    if (a.status === 'scheduled' && time(a) < nowMs) {
+      return (
+        <Badge tone="warn" dot>
+          {t('animals.vetAppointments.statusToConfirm')}
+        </Badge>
+      );
+    }
+    if (a.status === 'done') return <Badge tone="ok">{t('animals.vetAppointments.statusDone')}</Badge>;
+    if (a.status === 'cancelled') return <Badge tone="neutral">{t('animals.vetAppointments.statusCancelled')}</Badge>;
+    return (
+      <Badge tone="info" dot>
+        {t('animals.vetAppointments.statusScheduled')}
+      </Badge>
+    );
+  };
+
+  const actionsOf = (a: VetAppointment): MenuAction[] => [
+    ...(a.status === 'scheduled'
+      ? [{ key: 'done', label: t('animals.vetAppointments.markDone'), icon: Check, onSelect: () => report.edit(a.id, { notes: a.notes ?? '' }) }]
+      : []),
+    { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(a.id, valuesOf(a)) },
+    a.status === 'scheduled'
+      ? { key: 'cancel', label: t('animals.vetAppointments.cancelVisit'), icon: X, onSelect: () => void setStatus(a, 'cancelled', t('animals.vetAppointments.cancelled')) }
+      : { key: 'reopen', label: t('animals.vetAppointments.reopen'), icon: CalendarClock, onSelect: () => void setStatus(a, 'scheduled', t('animals.vetAppointments.reopened')) },
+    { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(a.id, a.vetName) },
+  ];
 
   return (
     <>
-      <Card
-        as="section"
+      <RecordSection
         id="rendez-vous"
-        title={t('animals.vetAppointments.title')}
-        titleId="vet-title"
-        actions={
-          vetAppointments.length > 0 ? (
-            <Button variant="quiet" size="sm" onClick={openVetModalForCreate}>
-              {t('animals.vetAppointments.add')}
-            </Button>
-          ) : undefined
-        }
-        className="scroll-mt-20"
-      >
-        {vetAppointmentsLoading ? (
-          <SectionLoading />
-        ) : vetAppointmentsError ? (
-          <SectionError message={vetAppointmentsError} />
-        ) : vetAppointments.length === 0 ? (
-          <EmptyState
-            title={t('animals.vetAppointments.noData')}
-            benefit={t('animals.sheet.vetBenefit')}
-            action={
-              <Button size="sm" onClick={openVetModalForCreate}>
-                {t('animals.vetAppointments.add')}
-              </Button>
+        title={t('animals.sheet.visitsTitle')}
+        records={records}
+        sorted={sorted}
+        renderItem={(a) => (
+          <RecordItem
+            key={a.id}
+            muted={a.status === 'cancelled'}
+            title={a.vetName}
+            badges={statusBadge(a)}
+            meta={
+              <>
+                <Mono>{formatDateTime(a.date)}</Mono>
+                {a.reason ? ` · ${a.reason}` : null}
+                {a.location ? (
+                  <>
+                    <br />
+                    {a.location}
+                  </>
+                ) : null}
+              </>
             }
+            notes={a.notes}
+            actions={readOnly ? null : <RecordMenu subject={a.vetName} loading={action.busyId === a.id} actions={actionsOf(a)} />}
           />
-        ) : (
-          <RecordList>
-            {sorted.map((appt) => (
-              <RecordItem
-                key={appt.id}
-                muted={appt.status === 'cancelled'}
-                title={appt.vetName}
-                badges={
-                  // Rendez-vous prévu mais date passée : ni « à venir » ni « fait » tant qu'il n'est pas confirmé.
-                  isPastScheduled(appt) ? (
-                    <Badge tone="warn" dot>
-                      {t('animals.vetAppointments.statusToConfirm')}
-                    </Badge>
-                  ) : (
-                    <Badge tone={appt.status === 'done' ? 'ok' : appt.status === 'cancelled' ? 'neutral' : 'info'} dot={appt.status === 'scheduled'}>
-                      {getVetStatusName(appt.status)}
-                    </Badge>
-                  )
-                }
-                meta={
-                  <>
-                    <Mono>{formatDateTime(appt.date)}</Mono>
-                    {appt.reason ? ` · ${appt.reason}` : null}
-                    {appt.location ? (
-                      <>
-                        <br />
-                        {appt.location}
-                      </>
-                    ) : null}
-                  </>
-                }
-                notes={appt.notes}
-                actions={
-                  <>
-                    {appt.status === 'scheduled' ? (
-                      <>
-                        <IconAction
-                          icon={Check}
-                          label={t('animals.vetAppointments.markDone')}
-                          onClick={() => handleMarkVetDone(appt.id)}
-                          disabled={vetStatusUpdatingId === appt.id}
-                        />
-                        <IconAction
-                          icon={X}
-                          label={t('animals.vetAppointments.cancel')}
-                          onClick={() => handleCancelVetAppointment(appt.id)}
-                          disabled={vetStatusUpdatingId === appt.id}
-                        />
-                      </>
-                    ) : null}
-                    <DeleteAction
-                      label={t('animals.vetAppointments.delete')}
-                      onClick={() => {
-                        setVetToDelete(appt.id);
-                        setShowDeleteVetConfirm(true);
-                      }}
-                      disabled={vetDeletingId === appt.id}
-                    />
-                  </>
-                }
-              />
-            ))}
-          </RecordList>
         )}
-      </Card>
+        addLabel={t('animals.vetAppointments.add')}
+        onAdd={() => form.create()}
+        emptyText={t('animals.sheet.vetBenefit')}
+        readOnly={readOnly}
+      />
 
       <FormDialog
-        open={showVetModal}
-        title={t('animals.vetAppointments.add')}
-        onClose={closeForm}
-        onSubmit={handleSaveVetAppointment}
-        submitting={vetSubmitting}
-        error={vetFormError}
+        open={form.open}
+        title={form.editing ? t('animals.vetAppointments.edit') : t('animals.vetAppointments.add')}
+        onClose={form.close}
+        onSubmit={handleSave}
+        submitting={form.submitting}
+        error={form.error}
+        ownErrors
       >
-        <Field label={t('animals.vetAppointments.vetName')} required id="vet-name">
-          <input type="text" value={vetName} onChange={(e) => setVetName(e.target.value)} autoComplete="off" maxLength={100} />
+        <Field label={t('animals.vetAppointments.vetName')} required error={form.errors.vetName} id="vet-name">
+          <input type="text" value={values.vetName} onChange={(e) => set({ vetName: e.target.value })} autoComplete="off" maxLength={100} />
         </Field>
-        <Field label={t('animals.vetAppointments.reason')} id="vet-reason">
-          <input type="text" value={vetReason} onChange={(e) => setVetReason(e.target.value)} autoComplete="off" maxLength={200} />
+        <FieldRow>
+          <Field label={t('animals.vetAppointments.date')} required error={form.errors.date} id="vet-date">
+            <input type="datetime-local" className="font-mono" value={values.date} onChange={(e) => set({ date: e.target.value })} />
+          </Field>
+          <Field label={t('animals.vetAppointments.reason')} id="vet-reason">
+            <input type="text" value={values.reason} onChange={(e) => set({ reason: e.target.value })} autoComplete="off" maxLength={200} />
+          </Field>
+        </FieldRow>
+        <Field label={t('animals.vetAppointments.location')} id="vet-location">
+          <input type="text" value={values.location} onChange={(e) => set({ location: e.target.value })} autoComplete="off" maxLength={200} />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t('animals.vetAppointments.date')} required id="vet-date">
-            <input type="datetime-local" className="font-mono" value={vetDate} onChange={(e) => setVetDate(e.target.value)} />
-          </Field>
-          <Field label={t('animals.vetAppointments.location')} id="vet-location">
-            <input type="text" value={vetLocation} onChange={(e) => setVetLocation(e.target.value)} autoComplete="off" maxLength={200} />
-          </Field>
-        </div>
-        <fieldset className="m-0 grid gap-2 border-0 p-0">
+        <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0">
           <legend className="mb-1 p-0 text-ui font-medium text-ink">{t('animals.vetAppointments.reminders')}</legend>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <label className="flex min-h-11 items-center gap-2 text-ui text-ink">
-              <input type="checkbox" className="size-4" checked={vetReminderJ7} onChange={(e) => setVetReminderJ7(e.target.checked)} />
-              {t('animals.vetAppointments.reminderJ7')}
-            </label>
-            <label className="flex min-h-11 items-center gap-2 text-ui text-ink">
-              <input type="checkbox" className="size-4" checked={vetReminderJ1} onChange={(e) => setVetReminderJ1(e.target.checked)} />
-              {t('animals.vetAppointments.reminderJ1')}
-            </label>
+          <div className="flex flex-wrap gap-x-6">
+            {[...new Set([...DEFAULT_REMINDER_DAYS, ...values.reminderDays])]
+              .sort((a, b) => b - a)
+              .map((days) => (
+                <label key={days} className="flex min-h-11 items-center gap-2 text-ui text-ink">
+                  <input
+                    type="checkbox"
+                    className="size-4"
+                    checked={values.reminderDays.includes(days)}
+                    onChange={(e) => set({ reminderDays: e.target.checked ? [...values.reminderDays, days] : values.reminderDays.filter((d) => d !== days) })}
+                  />
+                  {t('animals.vetAppointments.daysBefore', { count: days })}
+                </label>
+              ))}
           </div>
+          <Field label={t('animals.vetAppointments.sameDay')} id="vet-reminder-hours">
+            <select value={values.reminderHours} onChange={(e) => set({ reminderHours: e.target.value })}>
+              <option value="">{t('animals.vetAppointments.noSameDay')}</option>
+              {[...new Set([...REMINDER_HOURS, ...(values.reminderHours ? [Number(values.reminderHours)] : [])])]
+                .sort((a, b) => a - b)
+                .map((hours) => (
+                  <option key={hours} value={String(hours)}>
+                    {t('animals.vetAppointments.hoursBefore', { count: hours })}
+                  </option>
+                ))}
+            </select>
+          </Field>
         </fieldset>
         <Field label={t('animals.vetAppointments.notes')} id="vet-notes">
-          <textarea value={vetNotes} onChange={(e) => setVetNotes(e.target.value)} rows={3} maxLength={1000} />
+          <textarea value={values.notes} onChange={(e) => set({ notes: e.target.value })} rows={3} maxLength={1000} />
         </Field>
       </FormDialog>
 
-      <ConfirmDelete
-        open={showDeleteVetConfirm}
-        title={t('animals.vetAppointments.delete')}
-        message={t('common.confirmDelete')}
-        busy={vetDeletingId !== null}
-        onConfirm={handleDeleteVetAppointment}
-        onCancel={() => {
-          setShowDeleteVetConfirm(false);
-          setVetToDelete(null);
-        }}
-      />
+      <FormDialog
+        open={report.open}
+        title={t('animals.vetAppointments.reportTitle')}
+        description={t('animals.vetAppointments.reportText')}
+        onClose={report.close}
+        onSubmit={handleReport}
+        submitting={report.submitting}
+        error={report.error}
+        ownErrors
+      >
+        <Field label={t('animals.vetAppointments.report')} hint={t('animals.vetAppointments.reportHint')} id="vet-report">
+          <textarea value={report.values.notes} onChange={(e) => report.set({ notes: e.target.value })} rows={5} maxLength={1000} />
+        </Field>
+      </FormDialog>
+
+      <ConfirmDelete {...removal.dialog} />
     </>
   );
 }

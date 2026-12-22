@@ -7,11 +7,14 @@ import { useAuth } from '@/contexts/AuthContext';
 import { animalCarnetPath, animalDetailPath } from '@/lib/platform';
 import { api, ApiError, type Animal as ApiAnimal } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { formatDay } from '@/lib/dates';
+import { takeFlash } from '@/lib/flash';
 import { isGuestUser } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { ageOf, formatAge, latinName, type SpeciesSheet } from '@/lib/today';
 import {
+  Alert,
   AnimalCard,
   Badge,
   Button,
@@ -47,7 +50,8 @@ export default function AnimalsListPage() {
   const t = useTranslations();
   const locale = useLocale();
   const { user, token, isLoading: authLoading } = useAuth();
-  const [animals, setAnimals] = useState<Animal[]>([]);
+  const [everyAnimal, setEveryAnimal] = useState<Animal[]>([]);
+  const [failed, setFailed] = useState(false);
   const [species, setSpecies] = useState<Record<number, SpeciesSheet | null>>({});
   const [loading, setLoading] = useState(true);
   const [addOpen, setAddOpen] = useState(false);
@@ -62,14 +66,16 @@ export default function AnimalsListPage() {
   const [photoAnimalId, setPhotoAnimalId] = useState<string | null>(null);
   const [photoUploading, setPhotoUploading] = useState(false);
 
+  // Un échec de lecture n'est pas « aucun animal » : la liste déjà affichée reste en place.
   const fetchAnimals = useCallback(async () => {
     if (!token) return;
     try {
-      const data = await api.getMyAnimals(token);
-      setAnimals(Array.isArray(data) ? data : []);
+      const data = await api.getAllAnimals(token);
+      setEveryAnimal(Array.isArray(data) ? data : []);
+      setFailed(false);
     } catch (error) {
       console.error('Error fetching animals:', error);
-      setAnimals([]);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -79,8 +85,17 @@ export default function AnimalsListPage() {
     if (user && token) void fetchAnimals();
   }, [user, token, fetchAnimals]);
 
+  // Message laissé par la fiche qui vient d'être supprimée.
+  useEffect(() => {
+    const message = takeFlash();
+    if (message) showSuccess(message);
+  }, [showSuccess]);
+
+  const animals = everyAnimal.filter((animal) => !animal.archivedAt);
+  const archived = everyAnimal.filter((animal) => animal.archivedAt);
+
   // Fiches d'espèce (binôme latin, silhouette) : une requête par espèce, facultative.
-  const speciesKey = [...new Set(animals.map((a) => a.speciesId))].sort().join(',');
+  const speciesKey = [...new Set(everyAnimal.map((a) => a.speciesId))].sort().join(',');
   useEffect(() => {
     if (!speciesKey) return;
     let cancelled = false;
@@ -139,21 +154,32 @@ export default function AnimalsListPage() {
 
   if (!authLoading && !user) return <GuestEntry />;
 
-  const sexLabel = (sex?: string) => (sex === 'male' || sex === 'female' ? t(`animals.${sex}`) : t('animals.unknown'));
   const familyKey = (animal: Animal) =>
-    `animals.family.${animal.sex === 'female' ? 'daughterOf' : animal.sex === 'unknown' ? 'childOf' : 'sonOf'}`;
+    `animals.family.${animal.sex === 'female' ? 'daughterOf' : animal.sex === 'male' ? 'sonOf' : 'childOf'}`;
 
   return (
     <div className="cv-container grid gap-6 py-6 sm:py-8">
       <GuestSaveBanner animalName={animals[0]?.name} />
       <SectionHeader
         title={t('animals.myAnimals')}
-        marginNote={loading ? undefined : t('animals.list.count', { count: animals.length })}
+        marginNote={loading || (failed && everyAnimal.length === 0) ? undefined : t('animals.list.count', { count: animals.length })}
         description={t('animals.list.description')}
         actions={
           canAddAnimal && animals.length > 0 ? <Button onClick={() => setAddOpen(true)}>{t('animals.addAnimal')}</Button> : undefined
         }
       />
+
+      {failed && everyAnimal.length > 0 ? (
+        <Alert
+          severity="warning"
+          title={t('animals.sectionErrors.refreshFailed')}
+          action={
+            <Button variant="secondary" size="sm" onClick={() => void fetchAnimals()}>
+              {t('common.retry')}
+            </Button>
+          }
+        />
+      ) : null}
 
       {authLoading || loading ? (
         <SkeletonGroup label={t('common.loading')} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -167,6 +193,24 @@ export default function AnimalsListPage() {
             </div>
           ))}
         </SkeletonGroup>
+      ) : failed && everyAnimal.length === 0 ? (
+        <EmptyState
+          size="page"
+          headingLevel={2}
+          title={t('animals.list.loadError')}
+          benefit={t('animals.sheet.retryBenefit')}
+          illustration={<AnimalSilhouette kind="other" size={72} />}
+          action={
+            <Button
+              onClick={() => {
+                setLoading(true);
+                void fetchAnimals();
+              }}
+            >
+              {t('common.retry')}
+            </Button>
+          }
+        />
       ) : animals.length === 0 ? (
         <EmptyState
           size="page"
@@ -206,7 +250,9 @@ export default function AnimalsListPage() {
                       ) : undefined
                     }
                     facts={[
-                      { label: t('animals.sex'), value: <span className="font-sans">{sexLabel(animal.sex)}</span> },
+                      ...(animal.sex === 'male' || animal.sex === 'female'
+                        ? [{ label: t('animals.sex'), value: <span className="font-sans">{t(`animals.${animal.sex}`)}</span> }]
+                        : []),
                       ...(age ? [{ label: t('today.factAge'), value: formatAge(age, locale) }] : []),
                     ]}
                     actions={
@@ -247,6 +293,32 @@ export default function AnimalsListPage() {
           </ul>
         </>
       )}
+
+      {/* Animaux archivés : hors du quotidien, leur carnet reste à portée. */}
+      {!loading && archived.length > 0 ? (
+        <section aria-labelledby="archived-animals-title" className="grid gap-3 border-t border-line pt-6">
+          <h2 id="archived-animals-title" className="m-0 font-display text-h3 font-semibold text-ink">
+            {t('animals.archive.listTitle')}
+          </h2>
+          <ul className="m-0 grid list-none gap-px overflow-hidden rounded-card border border-line bg-line p-0">
+            {archived.map((animal) => (
+              <li key={animal.id} className="bg-surface">
+                <Link
+                  href={animalDetailPath(animal.id)}
+                  className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 text-ink no-underline transition-colors hover:bg-sunken"
+                >
+                  <span className="font-medium">{animal.name}</span>
+                  <span className="text-ui text-ink-2">
+                    {/* La date est celle de l'archivage : dite telle quelle, elle ne passe pas pour celle du décès. */}
+                    {animal.archiveReason === 'deceased' || animal.archiveReason === 'rehomed' ? <>{t(`animals.archive.status.${animal.archiveReason}`)} · </> : null}
+                    {t('animals.archive.since', { date: formatDay(animal.archivedAt, locale) ?? '' })}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <Modal open={addOpen} onClose={() => setAddOpen(false)} size="lg" title={t('animals.addAnimal')} dismissible={!addBusy} closeOnOverlayClick={false}>
         {addOpen && token ? (

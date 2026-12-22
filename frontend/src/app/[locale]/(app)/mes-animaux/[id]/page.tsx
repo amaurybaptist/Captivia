@@ -1,35 +1,28 @@
 'use client';
-import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 
-import { guidePath } from '@/lib/guides';
-
-import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { Camera, FileText, Pencil, Scale, Trash2 } from 'lucide-react';
-import { useRouter } from '@/i18n/navigation';
-import { useAuth } from '@/contexts/AuthContext';
-import { api, ApiError, type Animal, type Medication, type VetAppointment, type AnimalMeasurement, type Vaccination, type BreedingRecord } from '@/lib/api';
-import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
-import { usePhotoPicker } from '@/components/usePhotoPicker';
-import { Link } from '@/i18n/navigation';
-import { currentMedications } from '@/lib/carnet';
 import {
-  ageOf,
-  animalAlerts,
-  commonName,
-  daysFrom,
-  formatAge,
-  formatRelativeDays,
-  formatWeight,
-  lastWeighing,
-  latinName,
-  nextAppointment,
-  sheetTimeline,
-  speciesTip,
-  weightTrend,
-  type SpeciesSheet,
-} from '@/lib/today';
+  Archive,
+  ArchiveRestore,
+  Heart,
+  Camera,
+  CalendarPlus,
+  Ellipsis,
+  FileText,
+  House,
+  ImageOff,
+  NotebookPen,
+  Pencil,
+  Pill,
+  Plus,
+  Repeat,
+  Scale,
+  Syringe,
+  Trash2,
+} from 'lucide-react';
+import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import {
   Alert,
   AnimalSilhouette,
@@ -47,437 +40,144 @@ import {
   buttonClasses,
   silhouetteKindOf,
 } from '@/components/ui';
-import FamilySection from './_components/FamilySection';
-import SectionSkeleton from './_components/SectionSkeleton';
-import { ConfirmDelete } from './_components/parts';
-import type {
-  Routine,
-  HealthRecord,
-  Species,
-  SpeciesHealthData,
-  SpeciesLegislationData,
-  SpeciesEquipmentData,
-  SpeciesFoodProduct,
-} from './_components/types';
+import { usePhotoPicker } from '@/components/usePhotoPicker';
+import { useAuth } from '@/contexts/AuthContext';
+import { Link, useRouter } from '@/i18n/navigation';
+import { ApiError, api } from '@/lib/api';
+import { localDayKey, formatDay } from '@/lib/dates';
+import { setFlash } from '@/lib/flash';
+import { ANIMAL_LIMIT_CODE, isGuestUser } from '@/lib/guest';
+import { guidePath } from '@/lib/guides';
+import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
-import { isGuestUser } from '@/lib/guest';
-import { isGbifKey, sameName } from '@/lib/species';
-import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
+import { sameName } from '@/lib/species';
+import { animalAlerts, commonName, formatRelativeDays, lastWeighing, latinName, sheetTimeline, speciesTip, type AnimalAlert } from '@/lib/today';
+import { formatWeight, saveWeightUnit, weightUnitOf, type WeightUnit } from '@/lib/weight';
+import ActionMenu, { type MenuAction } from './_components/ActionMenu';
+import type { EditStart } from './_components/EditAnimalModal';
+import FamilySection from './_components/FamilySection';
+import IdentitySection from './_components/IdentitySection';
+import SectionSkeleton from './_components/SectionSkeleton';
+import SheetSummary from './_components/SheetSummary';
+import { ConfirmDelete, LockedNote, SectionError } from './_components/parts';
+import { sectionErrorKey } from './_components/sectionErrors';
+import { useAnimalSheet } from './_components/useAnimalSheet';
+import type { Notify } from './_components/useRecordForm';
+import { knownItems } from './_components/useRecords';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
 // L'état des formulaires vit dans ces composants ; la page ne garde que les données partagées.
-const SpeciesInfoTabs = dynamic(() => import('./_components/SpeciesInfoTabs'), {
-  loading: () => <SectionSkeleton className="h-48" />,
-});
-const HealthRecordsSection = dynamic(() => import('./_components/HealthRecordsSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const ShareQrSection = dynamic(() => import('./_components/ShareQrSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const RoutinesSection = dynamic(() => import('./_components/RoutinesSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const MedicationsSection = dynamic(() => import('./_components/MedicationsSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const VetAppointmentsSection = dynamic(() => import('./_components/VetAppointmentsSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const MeasurementsSection = dynamic(() => import('./_components/MeasurementsSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const VaccinationsSection = dynamic(() => import('./_components/VaccinationsSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const BreedingSection = dynamic(() => import('./_components/BreedingSection'), {
-  loading: () => <SectionSkeleton />,
-});
-const CarnetExportSection = dynamic(() => import('./_components/CarnetExportSection'), {
-  loading: () => <SectionSkeleton className="h-24" />,
-});
-// Modale d'édition : montée (donc téléchargée) uniquement à l'ouverture.
+const SpeciesInfoTabs = dynamic(() => import('./_components/SpeciesInfoTabs'), { loading: () => <SectionSkeleton className="h-48" /> });
+const HealthRecordsSection = dynamic(() => import('./_components/HealthRecordsSection'), { loading: () => <SectionSkeleton /> });
+const ShareQrSection = dynamic(() => import('./_components/ShareQrSection'), { loading: () => <SectionSkeleton /> });
+const RoutinesSection = dynamic(() => import('./_components/RoutinesSection'), { loading: () => <SectionSkeleton /> });
+const MedicationsSection = dynamic(() => import('./_components/MedicationsSection'), { loading: () => <SectionSkeleton /> });
+const VetAppointmentsSection = dynamic(() => import('./_components/VetAppointmentsSection'), { loading: () => <SectionSkeleton /> });
+const MeasurementsSection = dynamic(() => import('./_components/MeasurementsSection'), { loading: () => <SectionSkeleton /> });
+const VaccinationsSection = dynamic(() => import('./_components/VaccinationsSection'), { loading: () => <SectionSkeleton /> });
+const BreedingSection = dynamic(() => import('./_components/BreedingSection'), { loading: () => <SectionSkeleton /> });
+const CarnetExportSection = dynamic(() => import('./_components/CarnetExportSection'), { loading: () => <SectionSkeleton className="h-24" /> });
+// Fenêtres : montées (donc téléchargées) uniquement à l'ouverture.
 const EditAnimalModal = dynamic(() => import('./_components/EditAnimalModal'));
+const ArchiveDialog = dynamic(() => import('./_components/ArchiveDialog'));
+const DeleteAnimalDialog = dynamic(() => import('./_components/DeleteAnimalDialog'));
 
-/** 401 après refresh : la session est perdue (lib/api a déjà émis `auth:logout` si révoquée). */
-const isSessionExpired = (err: unknown) => err instanceof ApiError && err.status === 401;
-/** 403 : section réservée au Premium. */
-const isForbidden = (err: unknown) => err instanceof ApiError && err.status === 403;
+/** Rubriques dont le formulaire s'ouvre depuis le menu « Ajouter ». */
+type Creatable = 'treatment' | 'vaccine' | 'weighing' | 'appointment' | 'note' | 'breeding';
+type Dialog = { kind: 'edit'; start: EditStart } | { kind: 'archive' } | { kind: 'delete' } | { kind: 'photo' };
 
-export default function AnimalDetailPage({
-  params,
-}: {
-  params: Promise<{ locale: string; id: string }>;
-}) {
+/** Horloge de la fiche : figée entre deux rendus (statuts cohérents), recalée au retour sur la page un autre jour. */
+function useToday(): Date {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState !== 'visible') return;
+      setNow((previous) => (localDayKey(previous) === localDayKey(new Date()) ? previous : new Date()));
+    };
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, []);
+  return now;
+}
+
+export default function AnimalDetailPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const t = useTranslations();
   const router = useRouter();
   const { user, token, isLoading: authLoading } = useAuth();
-  const [resolvedParams, setResolvedParams] = useState<{
-    locale: string;
-    id: string;
-  } | null>(null);
-  const [animal, setAnimal] = useState<Animal | null>(null);
-  const [species, setSpecies] = useState<Species | null>(null);
-  const [routines, setRoutines] = useState<Routine[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [speciesHealth, setSpeciesHealth] = useState<SpeciesHealthData | null>(null);
-  const [speciesLegislation, setSpeciesLegislation] = useState<SpeciesLegislationData | null>(null);
-  const [speciesEquipment, setSpeciesEquipment] = useState<SpeciesEquipmentData | null>(null);
-  const [speciesFood, setSpeciesFood] = useState<SpeciesFoodProduct[]>([]);
-  const [healthRecords, setHealthRecords] = useState<HealthRecord[]>([]);
-  const [showEditAnimalModal, setShowEditAnimalModal] = useState(false);
-  const [offspring, setOffspring] = useState<Animal[]>([]);
-  const [avatarPhotoUploading, setAvatarPhotoUploading] = useState(false);
-  // Données des sections (chargées ici, affichées/éditées par les composants dédiés)
-  const [medications, setMedications] = useState<Medication[]>([]);
-  const [medicationsLoading, setMedicationsLoading] = useState(true);
-  const [medicationsError, setMedicationsError] = useState('');
-  const [medicationsLocked, setMedicationsLocked] = useState(false);
-  const [vetAppointments, setVetAppointments] = useState<VetAppointment[]>([]);
-  const [vetAppointmentsLoading, setVetAppointmentsLoading] = useState(true);
-  const [vetAppointmentsError, setVetAppointmentsError] = useState('');
-  const [measurements, setMeasurements] = useState<AnimalMeasurement[]>([]);
-  const [measurementsLoading, setMeasurementsLoading] = useState(true);
-  const [measurementsError, setMeasurementsError] = useState('');
-  const [measurementsLocked, setMeasurementsLocked] = useState(false);
-  const [vaccinations, setVaccinations] = useState<Vaccination[]>([]);
-  const [vaccinationsLoading, setVaccinationsLoading] = useState(true);
-  const [vaccinationsError, setVaccinationsError] = useState('');
-  const [vaccinationsLocked, setVaccinationsLocked] = useState(false);
-  const [breedingRecords, setBreedingRecords] = useState<BreedingRecord[]>([]);
-  const [breedingLoading, setBreedingLoading] = useState(true);
-  const [breedingError, setBreedingError] = useState('');
-  const [breedingLocked, setBreedingLocked] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-  // Interface : horloge figée au montage (statuts cohérents), demande « Peser » de la barre d'actions.
-  const [now] = useState(() => new Date());
-  const [measurementRequest, setMeasurementRequest] = useState(0);
+  const [route, setRoute] = useState<{ locale: string; id: string } | null>(null);
+  const now = useToday();
+  const premium = !!user?.isPremium;
+  const sheet = useAnimalSheet(route?.id ?? null, route?.locale ?? null, { userId: user?.id ?? null, token, premium });
+
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
+  const notify = useCallback<Notify>((message, type = 'info') => setToast({ message, type }), []);
+  const notifyInfo = useCallback((message: string) => notify(message), [notify]);
+  const notifyError = useCallback((message: string) => notify(message, 'error'), [notify]);
   const closeToast = useCallback(() => setToast(null), []);
 
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const closeDialog = () => setDialog(null);
+  const [requests, setRequests] = useState<Partial<Record<Creatable, number>>>({});
+  const request = (kind: Creatable) => setRequests((previous) => ({ ...previous, [kind]: (previous[kind] ?? 0) + 1 }));
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoError, setPhotoError] = useState('');
+  const [reactivating, setReactivating] = useState(false);
+  const [limitReached, setLimitReached] = useState(false);
+  const [chosenUnit, setChosenUnit] = useState<{ animalId: string; unit: WeightUnit } | null>(null);
+
   useEffect(() => {
-    params.then(setResolvedParams);
+    void params.then(setRoute);
   }, [params]);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      router.push('/login');
-    }
+    if (!authLoading && !user) router.push('/login');
   }, [user, authLoading, router]);
 
-  useEffect(() => {
-    if (user && token && resolvedParams) {
-      fetchAnimalData();
-    }
-    // Chargement à l'ouverture et au changement de session ou d'animal seulement : fetchAnimalData
-    // est recréée à chaque rendu (pas de useCallback), l'ajouter relancerait la requête en boucle.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, token, resolvedParams]);
+  const { animal, reloadAnimal } = sheet;
 
-  // Garde « cancelled » : chaque chargement porte un numéro ; un chargement dépassé (autre animal,
-  // rechargement plus récent, démontage) n'écrit plus dans l'état de la fiche.
-  const loadRef = useRef({ seq: 0, animalId: null as string | null });
-  useEffect(() => {
-    const load = loadRef.current;
-    return () => {
-      load.seq++;
-    };
-  }, []);
-
-  const fetchAnimalData = async () => {
-    if (!token || !resolvedParams) return;
-    const load = loadRef.current;
-    const seq = ++load.seq;
-    const cancelled = () => seq !== load.seq;
-
-    // Autre animal : on ne garde rien de la fiche précédente (espèce, conseils, matériel…).
-    if (load.animalId !== resolvedParams.id) {
-      load.animalId = resolvedParams.id;
-      setAnimal(null);
-      setSpecies(null);
-      setSpeciesHealth(null);
-      setSpeciesLegislation(null);
-      setSpeciesEquipment(null);
-      setSpeciesFood([]);
-      setError(null);
-    }
-
+  const savePhotos = async (photos: string[], done: string) => {
+    if (!animal || !token) return false;
+    setPhotoBusy(true);
     try {
-      // Fetch animal details
-      const animalData = await api.getAnimal(resolvedParams.id, token);
-      if (cancelled()) return;
-      if (animalData.statusCode === 404 || animalData.error) {
-        setError(t('animals.notFound'));
-        setLoading(false);
-        return;
-      }
-      setAnimal(animalData);
-
-      // Fetch species info
-      try {
-        const speciesData = await api.getSpecies(animalData.speciesId.toString()) as Species;
-        if (cancelled()) return;
-        setSpecies(speciesData);
-
-        // Fetch species health info
-        try {
-          const healthData = await api.getSpeciesHealth(animalData.speciesId, undefined, resolvedParams.locale);
-          if (cancelled()) return;
-          setSpeciesHealth(healthData as SpeciesHealthData);
-        } catch (e) {
-          if (cancelled()) return;
-          setSpeciesHealth(null);
-          console.error('Error fetching species health:', e);
-        }
-
-        // Fetch species legislation info (API returns { editorial: [{ country, status, details, sources }] })
-        try {
-          const legislationData = await api.getSpeciesLegislation(String(animalData.speciesId));
-          if (cancelled()) return;
-          setSpeciesLegislation(legislationData as SpeciesLegislationData);
-        } catch (e) {
-          if (cancelled()) return;
-          setSpeciesLegislation(null);
-          console.error('Error fetching species legislation:', e);
-        }
-
-        // Fetch species equipment recommendations
-        try {
-          const equipmentData = await api.getRecommendedEquipment(animalData.speciesId);
-          if (cancelled()) return;
-          setSpeciesEquipment(equipmentData as SpeciesEquipmentData);
-        } catch (e) {
-          if (cancelled()) return;
-          setSpeciesEquipment(null);
-          console.error('Error fetching species equipment:', e);
-        }
-
-        // Fetch species food recommendations
-        try {
-          const speciesName = speciesData.canonicalName || speciesData.scientificName;
-          const foodData = await api.getFoodBySpecies(speciesName) as { products?: SpeciesFoodProduct[] };
-          if (cancelled()) return;
-          setSpeciesFood(foodData.products || []);
-        } catch (e) {
-          if (cancelled()) return;
-          setSpeciesFood([]);
-          console.error('Error fetching species food:', e);
-        }
-      } catch (e) {
-        if (cancelled()) return;
-        setSpecies(null);
-        setSpeciesHealth(null);
-        setSpeciesLegislation(null);
-        setSpeciesEquipment(null);
-        setSpeciesFood([]);
-        console.error('Error fetching species:', e);
-      }
-
-      // Fetch routines
-      try {
-        const routinesData = await api.getAnimalRoutines(resolvedParams.id, token);
-        if (cancelled()) return;
-        setRoutines(Array.isArray(routinesData) ? routinesData : []);
-      } catch (e) {
-        console.error('Error fetching routines:', e);
-      }
-
-      // Fetch offspring (petits) — module F
-      try {
-        const kids = await api.getOffspring(resolvedParams.id, token);
-        if (cancelled()) return;
-        setOffspring(Array.isArray(kids) ? kids : []);
-      } catch (e) {
-        console.error('Error fetching offspring:', e);
-      }
-
-      // Session expirée : lib/api a déjà tenté le refresh et, si la session est révoquée, émis
-      // `auth:logout` (AuthContext vide la session, la page redirige). Jamais de logout() ici :
-      // un échec passager (BACKEND_UNAVAILABLE) ne doit pas révoquer la session.
-      // 403 = fonctionnalité Premium verrouillée.
-
-      // Fetch medications (traitements)
-      try {
-        const meds = await api.getMedications(resolvedParams.id, token);
-        if (cancelled()) return;
-        setMedications(Array.isArray(meds) ? meds : []);
-        setMedicationsError('');
-        setMedicationsLocked(false);
-      } catch (e) {
-        if (cancelled()) return;
-        console.error('Error fetching medications:', e);
-        if (isSessionExpired(e)) return;
-        if (isForbidden(e)) {
-          setMedicationsLocked(true);
-        } else {
-          setMedicationsError(t('animals.sectionErrors.loadFailed'));
-        }
-      } finally {
-        if (!cancelled()) setMedicationsLoading(false);
-      }
-
-      // Fetch vet appointments (RDV vétérinaires)
-      try {
-        const vets = await api.getVetAppointments(resolvedParams.id, token);
-        if (cancelled()) return;
-        setVetAppointments(Array.isArray(vets) ? vets : []);
-        setVetAppointmentsError('');
-      } catch (e) {
-        if (cancelled()) return;
-        console.error('Error fetching vet appointments:', e);
-        if (isSessionExpired(e)) return;
-        setVetAppointmentsError(t('animals.sectionErrors.loadFailed'));
-      } finally {
-        if (!cancelled()) setVetAppointmentsLoading(false);
-      }
-
-      // Fetch health records (carnet de santé)
-      try {
-        const records = await api.getAnimalHealthRecords(resolvedParams.id, token);
-        if (cancelled()) return;
-        setHealthRecords(Array.isArray(records) ? records : []);
-      } catch {
-        if (cancelled()) return;
-        setHealthRecords([]);
-      }
-
-      // Fetch measurements (poids & mesures)
-      try {
-        const measures = await api.getMeasurements(resolvedParams.id, token);
-        if (cancelled()) return;
-        setMeasurements(Array.isArray(measures) ? measures : []);
-        setMeasurementsError('');
-        setMeasurementsLocked(false);
-      } catch (e) {
-        if (cancelled()) return;
-        console.error('Error fetching measurements:', e);
-        if (isSessionExpired(e)) return;
-        if (isForbidden(e)) {
-          setMeasurementsLocked(true);
-        } else {
-          setMeasurementsError(t('animals.sectionErrors.loadFailed'));
-        }
-      } finally {
-        if (!cancelled()) setMeasurementsLoading(false);
-      }
-
-      // Fetch vaccinations
-      try {
-        const vacs = await api.getVaccinations(resolvedParams.id, token);
-        if (cancelled()) return;
-        setVaccinations(Array.isArray(vacs) ? vacs : []);
-        setVaccinationsError('');
-        setVaccinationsLocked(false);
-      } catch (e) {
-        if (cancelled()) return;
-        console.error('Error fetching vaccinations:', e);
-        if (isSessionExpired(e)) return;
-        if (isForbidden(e)) {
-          setVaccinationsLocked(true);
-        } else {
-          setVaccinationsError(t('animals.sectionErrors.loadFailed'));
-        }
-      } finally {
-        if (!cancelled()) setVaccinationsLoading(false);
-      }
-
-      // Fetch breeding records (reproduction)
-      try {
-        const recs = await api.getBreedingRecords(resolvedParams.id, token);
-        if (cancelled()) return;
-        setBreedingRecords(Array.isArray(recs) ? recs : []);
-        setBreedingError('');
-        setBreedingLocked(false);
-      } catch (e) {
-        if (cancelled()) return;
-        console.error('Error fetching breeding records:', e);
-        if (isSessionExpired(e)) return;
-        if (isForbidden(e)) {
-          setBreedingLocked(true);
-        } else if (e instanceof ApiError && e.status === 404) {
-          // Module non encore déployé côté backend : traiter comme liste vide
-          setBreedingRecords([]);
-          setBreedingError('');
-        } else {
-          setBreedingError(t('animals.sectionErrors.loadFailed'));
-        }
-      } finally {
-        if (!cancelled()) setBreedingLoading(false);
-      }
-    } catch (error) {
-      if (cancelled()) return;
-      if (isSessionExpired(error)) return;
-      console.error('Error fetching animal:', error);
-      setError(t('animals.errorLoadingAnimal'));
-    } finally {
-      if (!cancelled()) setLoading(false);
-    }
-  };
-
-  const getSexName = (sex?: string): string => {
-    if (!sex) return t('animals.unknown');
-    const sexes: Record<string, string> = {
-      male: t('animals.male'),
-      female: t('animals.female'),
-      unknown: t('animals.unknown'),
-    };
-    return sexes[sex] || sex;
-  };
-
-  const handleDeleteAnimal = async () => {
-    if (!animal || !token) return;
-    
-    setIsDeleting(true);
-    try {
-      await api.deleteAnimal(animal.id, token);
-      router.push('/mes-animaux');
+      await api.updateAnimal(animal.id, { photos }, token);
+      notify(done, 'success');
+      await reloadAnimal();
+      return true;
     } catch (err) {
-      console.error('Error deleting animal:', err);
-      setError(t('animals.errorDeleting'));
-      setShowDeleteConfirm(false);
-      setIsDeleting(false);
+      console.error('Error updating animal photo:', err);
+      return false;
+    } finally {
+      setPhotoBusy(false);
     }
   };
-
-  const handleAvatarPhotoFile = async (file: Blob) => {
-    if (!animal || !token) return;
-    setAvatarPhotoUploading(true);
+  const handlePhotoFile = async (file: Blob) => {
+    let dataUrl: string;
     try {
       // W4-07 : réduction sur l'appareil (600 px max, ~100 Ko, WebP ou JPEG), refus > 30 Mo
-      const dataUrl = await compressImageToDataUrl(file);
-      await api.updateAnimal(animal.id, { photos: [dataUrl] }, token);
-      await fetchAnimalData();
+      dataUrl = await compressImageToDataUrl(file);
     } catch (err) {
-      if (isImageTooLargeError(err)) {
-        setToast(t('animals.photoTooLarge'));
-      } else if (isUnsupportedImageError(err)) {
-        setToast(t('animals.photoUnsupported'));
-      } else {
-        console.error('Error updating avatar photo:', err);
-        setToast(t('animals.errorAdding'));
-      }
-    } finally {
-      setAvatarPhotoUploading(false);
+      notifyError(t(isImageTooLargeError(err) ? 'animals.photoTooLarge' : isUnsupportedImageError(err) ? 'animals.photoUnsupported' : 'animals.photoUpdateError'));
+      return;
     }
+    if (!(await savePhotos([dataUrl], t('animals.photo.updated')))) notifyError(t('animals.photoUpdateError'));
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
-  const { inputRef: avatarPhotoInputRef, open: openAvatarPhotoPicker, onChange: onAvatarPhotoInputChange } = usePhotoPicker({ onFile: handleAvatarPhotoFile, onError: setToast });
+  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handlePhotoFile, onError: notifyError });
 
-  if (authLoading || loading || !resolvedParams) {
+  if (authLoading || !route || (sheet.status === 'loading' && !animal)) {
     return (
       <div className="cv-container py-6 sm:py-8">
         <SkeletonGroup label={t('animals.sheet.loading')} className="grid gap-6">
           <Skeleton width={180} />
-          <div className="grid gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
-            <Skeleton shape="block" height={180} />
+          <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-6">
+            <Skeleton shape="block" className="aspect-square h-auto w-full" />
             <div className="grid content-start gap-3">
-              <Skeleton width="45%" height={40} />
-              <Skeleton width="30%" height={22} />
-              <Skeleton shape="block" height={84} className="mt-4" />
+              <Skeleton width="45%" height={36} />
+              <Skeleton width="60%" height={22} />
             </div>
           </div>
+          <Skeleton shape="block" height={140} />
           <div className="grid gap-6 lg:grid-cols-12">
             <Skeleton shape="block" height={280} className="lg:col-span-7" />
             <Skeleton shape="block" height={280} className="lg:col-span-5" />
@@ -487,232 +187,264 @@ export default function AnimalDetailPage({
     );
   }
 
-  if (error || !animal) {
+  if (!animal) {
+    const missing = sheet.status === 'missing';
     return (
       <div className="cv-container grid gap-6 py-6 sm:py-8">
         <EmptyState
           size="page"
           headingLevel={1}
-          title={error || t('animals.notFound')}
-          benefit={t('animals.sheet.errorBenefit')}
+          title={t(missing ? 'animals.notFound' : 'animals.errorLoadingAnimal')}
+          benefit={t(missing ? 'animals.sheet.errorBenefit' : 'animals.sheet.retryBenefit')}
           illustration={<AnimalSilhouette kind="other" size={72} />}
           action={
-            <Link href="/mes-animaux" className={buttonClasses({ variant: 'secondary' })}>
-              {t('animals.sheet.back')}
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              {missing ? null : <Button onClick={() => void reloadAnimal()}>{t('common.retry')}</Button>}
+              <Link href="/mes-animaux" className={buttonClasses({ variant: 'secondary' })}>
+                {t('animals.sheet.back')}
+              </Link>
+            </div>
           }
         />
       </div>
     );
   }
 
-  const sheet = species as (Species & SpeciesSheet) | null;
-  const latin = latinName(sheet);
-  const common = commonName(sheet, resolvedParams.locale);
-  const kind = silhouetteKindOf(sheet?.class);
-  const age = ageOf(animal.birthDate, now);
-  const weighing = lastWeighing(measurements);
-  const trend = weightTrend(measurements);
-  const appointment = nextAppointment(vetAppointments, now);
-  const treatments = currentMedications(medications, now);
-  const nextVaccine = vaccinations
-    .filter((v) => v.nextDueDate)
-    .sort((a, b) => new Date(a.nextDueDate as string).getTime() - new Date(b.nextDueDate as string).getTime())
-    .find((v) => daysFrom(v.nextDueDate as string, now) >= -365);
-  const alerts = animalAlerts(
+  const { locale } = route;
+  const { medications, appointments, healthRecords, measurements, vaccinations, breeding, routines, offspring, species: info } = sheet;
+  const species = info.species;
+  const latin = latinName(species);
+  const common = commonName(species, locale);
+  const kind = silhouetteKindOf(species?.class);
+  const archived = !!animal.archivedAt;
+  const reason = animal.archiveReason ?? 'other';
+  const unit = chosenUnit?.animalId === animal.id ? chosenUnit.unit : weightUnitOf(animal.id, lastWeighing(measurements.items)?.weightKg, kind);
+  const changeUnit = (next: WeightUnit) => {
+    saveWeightUnit(animal.id, next);
+    setChosenUnit({ animalId: animal.id, unit: next });
+  };
+  const habitatId = habitatSpeciesId(species?.canonicalName || species?.scientificName);
+  const tip = speciesTip(species, info.health, locale);
+  const sex = animal.sex === 'male' || animal.sex === 'female' ? t(`animals.${animal.sex}`) : undefined;
+
+  // Ce qui demande quelque chose ; un traitement qui suit son cours est déjà dans le résumé.
+  const alerts = archived
+    ? []
+    : animalAlerts(
+        { animal, vaccinations: knownItems(vaccinations), medications: null, measurements: knownItems(measurements) },
+        now,
+      ).filter((alert) => alert.level !== 'info');
+  const timeline = sheetTimeline(
     {
-      animal,
-      vaccinations: vaccinationsLoading || vaccinationsLocked || vaccinationsError ? null : vaccinations,
-      medications: medicationsLoading || medicationsLocked || medicationsError ? null : medications,
-      measurements: measurementsLoading || measurementsLocked || measurementsError ? null : measurements,
+      vetAppointments: appointments.items,
+      vaccinations: vaccinations.items,
+      measurements: measurements.items,
+      healthRecords: healthRecords.items,
+      medications: medications.items,
     },
     now,
-  ).filter((a) => a.level !== 'info' || a.kind === 'treatment');
-  const tip = speciesTip(sheet, speciesHealth, resolvedParams.locale);
-  const locale = resolvedParams.locale;
-  const timeline = sheetTimeline({ vetAppointments, vaccinations, measurements, healthRecords, medications }, now, (kg) => formatWeight(kg, locale));
-  const dateFormat = new Intl.DateTimeFormat(resolvedParams.locale, { day: 'numeric', month: 'short', year: 'numeric' });
-  const shortDate = new Intl.DateTimeFormat(resolvedParams.locale, { day: '2-digit', month: 'short' });
-  const longDate = new Intl.DateTimeFormat(resolvedParams.locale, { day: 'numeric', month: 'long' });
-  const dateTime = new Intl.DateTimeFormat(resolvedParams.locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const pending = <Skeleton width="60%" />;
+    (kg) => formatWeight(kg, locale, false, unit),
+  ).filter((entry) => !archived || entry.status === 'done');
+  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications];
+  const timelineLoading = timeline.length === 0 && timelineSources.some((records) => records.status === 'loading');
 
-  const statusLabels = {
-    done: t('today.status.done'),
-    due: t('today.status.due'),
-    overdue: t('today.status.overdue'),
-    planned: t('today.status.planned'),
-    skipped: t('today.status.skipped'),
+  const alertText = (alert: AnimalAlert) => {
+    const values = {
+      name: alert.animalName,
+      subject: alert.subject ?? '',
+      when: alert.days !== undefined ? formatRelativeDays(alert.days, locale) : '',
+      date: formatDay(alert.date, locale, { day: 'numeric', month: 'long' }) ?? '',
+    };
+    return { title: t(`today.alerts.${alert.kind}.title`, values), body: t(`today.alerts.${alert.kind}.body`, values) };
   };
 
-  const summary: { key: string; label: string; value: ReactNode; note?: ReactNode }[] = [
-    {
-      key: 'age',
-      label: t('today.factAge'),
-      value: age ? formatAge(age, locale) : t('animals.sheet.unknownValue'),
-      note: animal.birthDate ? t('animals.sheet.bornOn', { date: dateFormat.format(new Date(animal.birthDate)) }) : getSexName(animal.sex),
-    },
-    {
-      key: 'weight',
-      label: t('today.factWeight'),
-      value: measurementsLoading ? pending : weighing ? formatWeight(weighing.weightKg, locale) : t('today.factNoWeight'),
-      note: weighing ? (
-        <>
-          {formatRelativeDays(daysFrom(weighing.measuredAt, now), locale)}
-          {trend !== null && trend !== 0 ? <> · {formatWeight(trend, locale, true)}</> : null}
-        </>
-      ) : undefined,
-    },
-    {
-      key: 'visit',
-      label: t('today.factNextVisit'),
-      value: vetAppointmentsLoading ? pending : appointment ? dateTime.format(new Date(appointment.date)) : t('today.factNoVisit'),
-      note: appointment ? [appointment.vetName, appointment.reason].filter(Boolean).join(' · ') : undefined,
-    },
-    {
-      key: 'treatment',
-      label: t('animals.sheet.treatments'),
-      value: medicationsLoading
-        ? pending
-        : medicationsLocked
-          ? '—'
-          : treatments.length > 0
-            ? treatments.map((m) => m.name).join(', ')
-            : t('animals.sheet.noTreatment'),
-      note:
-        treatments.length === 1 && treatments[0].endDate
-          ? t('animals.sheet.until', { date: shortDate.format(new Date(treatments[0].endDate)) })
-          : undefined,
-    },
-    {
-      key: 'vaccine',
-      label: t('animals.sheet.nextVaccine'),
-      value: vaccinationsLoading ? pending : nextVaccine?.nextDueDate ? shortDate.format(new Date(nextVaccine.nextDueDate)) : t('animals.sheet.noVaccine'),
-      note: nextVaccine?.nextDueDate ? (
-        <>
-          {nextVaccine.name} · {formatRelativeDays(daysFrom(nextVaccine.nextDueDate, now), locale)}
-        </>
-      ) : undefined,
-    },
+  const editFrom = (start: EditStart) => setDialog({ kind: 'edit', start });
+
+  const reactivate = async () => {
+    if (!token) return;
+    setReactivating(true);
+    setLimitReached(false);
+    try {
+      await api.unarchiveAnimal(animal.id, token);
+      notify(t('animals.archive.reactivated', { name: animal.name }), 'success');
+      await reloadAnimal();
+    } catch (err) {
+      if (err instanceof ApiError && err.code === ANIMAL_LIMIT_CODE) {
+        setLimitReached(true);
+        return;
+      }
+      console.error('Error reactivating animal:', err);
+      notifyError(t(sectionErrorKey(err, 'animals.archive.reactivateFailed')));
+    } finally {
+      setReactivating(false);
+    }
+  };
+
+  const showRoutines = () => {
+    const section = document.getElementById('soins');
+    section?.scrollIntoView({ block: 'start' });
+    section?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+  };
+
+  const addActions: MenuAction[] = [
+    { key: 'care', label: t('animals.sheet.add.care'), icon: Repeat, onSelect: showRoutines },
+    { key: 'weighing', label: t('animals.sheet.add.weighing'), icon: Scale, onSelect: () => request('weighing') },
+    { key: 'treatment', label: t('animals.sheet.add.treatment'), icon: Pill, onSelect: () => request('treatment') },
+    { key: 'vaccine', label: t('animals.sheet.add.vaccine'), icon: Syringe, onSelect: () => request('vaccine') },
+    { key: 'appointment', label: t('animals.sheet.add.appointment'), icon: CalendarPlus, onSelect: () => request('appointment') },
+    { key: 'note', label: t('animals.sheet.add.note'), icon: NotebookPen, onSelect: () => request('note') },
+    ...(premium && breeding.status !== 'locked'
+      ? [{ key: 'breeding', label: t('animals.sheet.add.breeding'), icon: Heart, onSelect: () => request('breeding') }]
+      : []),
+  ];
+  const moreActions: MenuAction[] = [
+    { key: 'edit', label: t('animals.editAnimal'), icon: Pencil, onSelect: () => editFrom('essentials') },
+    { key: 'photo', label: t(animal.photos?.[0] ? 'animals.changePhoto' : 'animals.photo.add'), icon: Camera, onSelect: () => void openPhotoPicker() },
+    ...(animal.photos?.[0]
+      ? [
+          {
+            key: 'photo-remove',
+            label: t('animals.photo.remove'),
+            icon: ImageOff,
+            onSelect: () => {
+              setPhotoError('');
+              setDialog({ kind: 'photo' });
+            },
+          },
+        ]
+      : []),
+    ...(habitatId && !archived ? [{ key: 'habitat', label: t('common.designHabitat'), icon: House, href: `/habitat?animal=${encodeURIComponent(animal.id)}` }] : []),
+    archived
+      ? { key: 'reactivate', label: t('animals.archive.reactivate'), icon: ArchiveRestore, onSelect: () => void reactivate() }
+      : { key: 'archive', label: t('animals.archive.action'), icon: Archive, onSelect: () => setDialog({ kind: 'archive' }) },
+    { key: 'delete', label: t('animals.deleteAnimal'), icon: Trash2, tone: 'danger', onSelect: () => setDialog({ kind: 'delete' }) },
   ];
 
-  const sections = [
-    ['soins', t('routines.title')],
-    ['traitements', t('animals.medications.title')],
-    ['mesures', t('animals.measurements.title')],
-    ['vaccins', t('animals.vaccinations.title')],
-    ['rendez-vous', t('animals.vetAppointments.title')],
-    ['sante', t('animals.healthRecord')],
-    ['espece', t('animals.sheet.speciesTitle')],
-  ] as const;
+  /** Rubriques de la fiche, dans l'ordre ; archivé, celles qui n'ont rien à montrer disparaissent. */
+  const has = (records: { items: unknown[]; status: string }) => !archived || records.items.length > 0 || records.status === 'error';
+  const guest = isGuestUser(user);
+  const family = !archived || !!animal.father || !!animal.mother || !!animal.groupName || offspring.items.length > 0;
+  const sections: Array<{ id: string; label: string; count?: number }> = [
+    ...(archived ? [] : [{ id: 'soins', label: t('routines.title'), count: routines.items.length }]),
+    ...(has(medications) ? [{ id: 'traitements', label: t('animals.medications.title'), count: medications.items.length }] : []),
+    ...(has(measurements) ? [{ id: 'mesures', label: t('animals.measurements.title'), count: measurements.items.length }] : []),
+    ...(has(vaccinations) ? [{ id: 'vaccins', label: t('animals.vaccinations.title'), count: vaccinations.items.length }] : []),
+    ...(has(appointments) ? [{ id: 'rendez-vous', label: t('animals.sheet.visitsTitle'), count: appointments.items.length }] : []),
+    ...(has(healthRecords) ? [{ id: 'sante', label: t('animals.sheet.healthTitle'), count: healthRecords.items.length }] : []),
+    ...(has(breeding) && (premium || !archived) ? [{ id: 'reproduction', label: t('animals.breeding.title'), count: breeding.items.length }] : []),
+    { id: 'identite', label: t('animals.identity.title') },
+    ...(family ? [{ id: 'famille', label: t('animals.family.title'), count: offspring.items.length }] : []),
+    { id: 'carnet', label: t('animals.sheet.carnetTitle') },
+    ...(archived || guest ? [] : [{ id: 'partage', label: t('premiumLock.qrCode') }]),
+    ...(archived ? [] : [{ id: 'espece', label: t('animals.sheet.speciesTitle') }]),
+  ];
+
+  const shared = { animal, token, now, notify, readOnly: archived };
 
   return (
-    <div className="cv-container grid gap-6 py-6 pb-44 sm:py-8 sm:pb-44 lg:pb-8">
+    <div className="cv-container grid gap-5 py-5 pb-36 sm:gap-6 sm:py-8 sm:pb-36 lg:pb-8">
       <nav aria-label={t('animals.sheet.breadcrumb')} className="text-ui text-ink-2">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
           <li>
-            <Link href="/mes-animaux" className="text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
+            <Link href={archived ? '/mes-animaux/liste' : '/mes-animaux'} className="text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
               {t('animals.myAnimals')}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-ink">
+          <li aria-current="page" className="min-w-0 truncate text-ink">
             {animal.name}
           </li>
         </ol>
       </nav>
 
-      {/* En-tête « planche » : photo, nom, binôme latin, âge, poids. */}
-      <header className="grid gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:items-start">
-        <div className="grid max-w-[15rem] gap-2">
+      {/* En-tête « planche » : la photo tient à côté du nom, l'essentiel suit sans défiler. */}
+      <header className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-6">
+        <div className={archived && reason === 'deceased' ? 'grayscale' : undefined}>
           {animal.photos?.[0] ? (
-            <Figure src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} userPhoto ratio="4/3" priority sizes="15rem" fallbackKind={kind} />
+            <Figure src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} userPhoto ratio="1/1" priority sizes="11rem" fallbackKind={kind} />
           ) : (
-            <Figure ratio="4/3" fallbackKind={kind} />
+            <Figure ratio="1/1" fallbackKind={kind} />
           )}
-          <input ref={avatarPhotoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onAvatarPhotoInputChange} />
-          <Button
-            variant="quiet"
-            size="sm"
-            className="justify-self-start"
-            onClick={() => void openAvatarPhotoPicker()}
-            loading={avatarPhotoUploading}
-            iconStart={<Camera size={16} strokeWidth={1.75} />}
-          >
-            {t('animals.changePhoto')}
-          </Button>
+          <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
+          {photoBusy ? (
+            <p role="status" className="m-0 mt-1 text-meta text-ink-2">
+              {t('animals.photo.saving')}
+            </p>
+          ) : null}
         </div>
-
-        <div className="grid min-w-0 gap-5">
-          <SectionHeader
-            title={animal.name}
-            latin={latin ? <Link href={speciesPath(animal.speciesId)} className="text-ink-2 no-underline hover:underline">{latin}</Link> : undefined}
-            // Race : identifiant interne (hors GBIF), aucun « GBIF n° » ; nom courant non répété.
-            marginNote={isGbifKey(animal.speciesId) ? `GBIF ${animal.speciesId}` : undefined}
-            marginLabel={t('animals.sheet.gbifLabel')}
-            description={[sameName(common, latin) ? undefined : common, getSexName(animal.sex)].filter(Boolean).join(' · ')}
-            actions={
-              <div className="hidden flex-wrap gap-2 lg:flex">
-                {habitatSpeciesId(species?.canonicalName || species?.scientificName) ? (
-                  <Link href={`/habitat?animal=${encodeURIComponent(animal.id)}`} className={buttonClasses({ variant: 'secondary' })}>
-                    {t('common.designHabitat')}
-                  </Link>
-                ) : null}
-                <Link href={animalCarnetPath(animal.id)} className={buttonClasses({ variant: 'secondary' })}>
-                  <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
-                  {t('carnetPrint.title')}
-                </Link>
-                <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'primary' })}>
-                  {t('animals.sheet.speciesGuide')}
-                </Link>
-                <Button variant="secondary" onClick={() => setShowEditAnimalModal(true)} iconStart={<Pencil size={18} strokeWidth={1.75} />}>
-                  {t('animals.editAnimal')}
-                </Button>
-                <Button
-                  variant="quiet"
-                  className="text-danger hover:not-disabled:bg-danger-soft"
-                  onClick={() => setShowDeleteConfirm(true)}
-                  aria-label={t('animals.deleteAnimal')}
-                  title={t('animals.deleteAnimal')}
-                >
-                  <Trash2 size={18} strokeWidth={1.75} aria-hidden="true" />
-                </Button>
-              </div>
-            }
-          />
-
-          {/* Bandeau de synthèse : visible sans défiler en bureau. */}
-          <section aria-labelledby="summary-title" className="rounded-card border border-line bg-surface">
-            <h2 id="summary-title" className="sr-only">
-              {t('animals.sheet.summaryTitle')}
-            </h2>
-            <dl className="m-0 grid grid-cols-2 divide-line sm:grid-cols-3 xl:grid-cols-5 xl:divide-x">
-              {summary.map((item) => (
-                <div key={item.key} className="grid content-start gap-1 border-b border-line px-4 py-3 last:border-b-0 xl:border-b-0">
-                  <dt className="text-meta text-ink-2">{item.label}</dt>
-                  <dd className="m-0 font-mono text-body font-medium break-words text-ink">{item.value}</dd>
-                  {item.note ? <dd className="m-0 text-meta text-ink-2">{item.note}</dd> : null}
-                </div>
-              ))}
-            </dl>
-          </section>
-        </div>
+        <SectionHeader
+          title={animal.name}
+          latin={
+            latin ? (
+              <Link href={speciesPath(animal.speciesId)} className="text-ink-2 no-underline hover:underline">
+                {latin}
+              </Link>
+            ) : undefined
+          }
+          description={[sameName(common, latin) ? undefined : common, sex].filter(Boolean).join(' · ') || undefined}
+          actions={
+            <div className="hidden flex-wrap gap-2 lg:flex">
+              {archived ? null : (
+                <ActionMenu label={t('animals.sheet.addLabel', { name: animal.name })} actions={addActions} variant="primary" size="md">
+                  <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
+                  {t('common.add')}
+                </ActionMenu>
+              )}
+              <Link href={animalCarnetPath(animal.id)} className={buttonClasses({ variant: 'secondary' })}>
+                <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
+                {t('carnetPrint.title')}
+              </Link>
+              <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'secondary' })}>
+                {t('animals.sheet.speciesGuide')}
+              </Link>
+              <ActionMenu label={t('animals.sheet.moreActions', { name: animal.name })} actions={moreActions} variant="secondary" size="md" buttonClassName="min-w-11 px-0">
+                <Ellipsis size={20} strokeWidth={1.75} aria-hidden="true" />
+              </ActionMenu>
+            </div>
+          }
+        />
       </header>
+
+      {archived ? (
+        <Card as="section" aria-labelledby="archived-title" tone="sunken" padding="md">
+          <h2 id="archived-title" className="m-0 font-display text-h4 font-semibold text-ink">
+            {t(`animals.archive.banner.${reason}.title`, { name: animal.name })}
+          </h2>
+          <p className="m-0 mt-1 max-w-prose text-body text-ink-2">{t(`animals.archive.banner.${reason}.text`, { name: animal.name })}</p>
+          <p className="m-0 mt-2 text-meta text-ink-2">{t('animals.archive.since', { date: formatDay(animal.archivedAt, locale) ?? '' })}</p>
+          <div className="mt-4 grid justify-items-start gap-3">
+            {limitReached ? <LockedNote message={t('animals.archive.limit', { name: animal.name })} /> : null}
+            <Button variant="quiet" size="sm" onClick={() => void reactivate()} loading={reactivating} iconStart={<ArchiveRestore size={16} strokeWidth={1.75} />}>
+              {t('animals.archive.reactivate')}
+            </Button>
+          </div>
+        </Card>
+      ) : null}
+
+      {animal.allergies ? (
+        <Alert severity="warning" title={t('animals.identity.allergies')}>
+          <span className="text-body font-medium whitespace-pre-line text-ink">{animal.allergies}</span>
+        </Alert>
+      ) : null}
 
       {alerts.length > 0 ? (
         <ul className="m-0 grid list-none gap-2 p-0" aria-label={t('today.alertsTitle')}>
-          {alerts.slice(0, 3).map((alert) => {
-            const when = alert.days !== undefined ? formatRelativeDays(alert.days, locale) : '';
-            const values = { name: alert.animalName, subject: alert.subject ?? '', when, date: alert.date ? longDate.format(new Date(alert.date)) : '' };
-            const key = alert.kind === 'treatment' && !alert.date ? 'treatmentOpen' : alert.kind === 'weighingStale' ? 'weighingOld' : alert.kind;
+          {alerts.map((alert) => {
+            const text = alertText(alert);
+            const weighing = alert.kind === 'weighingOld';
             return (
               <li key={`${alert.kind}-${alert.subject ?? ''}`}>
                 <Alert
-                  severity={alert.level === 'urgent' ? 'urgent' : alert.level === 'warning' ? 'warning' : 'info'}
+                  severity={alert.level === 'urgent' ? 'urgent' : 'warning'}
                   severityLabel={alert.level === 'urgent' ? t('today.urgent') : undefined}
-                  title={t(`today.alerts.${key}.title`, values)}
+                  title={text.title}
+                  action={
+                    <Button variant="secondary" size="sm" onClick={() => request(weighing ? 'weighing' : 'appointment')}>
+                      {t(weighing ? 'animals.measurements.add' : 'animals.vetAppointments.add')}
+                    </Button>
+                  }
                 >
-                  {t(`today.alerts.${key}.body`, values)}
+                  {text.body}
                 </Alert>
               </li>
             );
@@ -720,201 +452,193 @@ export default function AnimalDetailPage({
         </ul>
       ) : null}
 
-      <nav aria-label={t('animals.sheet.sectionsNav')} className="noprint -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <ul className="m-0 flex w-max list-none gap-1 border-b border-line p-0">
-          {sections.map(([id, label]) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 text-ui font-medium whitespace-nowrap text-ink-2 no-underline transition-colors hover:border-line-field hover:text-ink"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <SheetSummary animal={animal} measurements={measurements} medications={medications} vaccinations={vaccinations} appointments={appointments} unit={unit} now={now} locale={locale} />
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="grid min-w-0 content-start gap-6 lg:col-span-7">
-          <Card as="section" title={t('animals.sheet.timelineTitle')} titleId="sheet-timeline-title">
-            {timeline.length === 0 ? (
-              <p className="m-0 text-body text-ink-2">{t('animals.sheet.timelineEmpty')}</p>
-            ) : (
-              <CareTimeline
-                label={t('animals.sheet.timelineLabel', { name: animal.name })}
-                statusLabels={statusLabels}
-                allDayLabel={t('today.allDayShort')}
-                items={timeline.map((entry) => ({
-                  id: entry.id,
-                  date: entry.date,
-                  allDay: entry.allDay,
-                  title: entry.title,
-                  detail: entry.detail,
-                  status: entry.status,
-                  kind: t(`animals.sheet.kinds.${entry.kind}`),
-                }))}
-              />
-            )}
-          </Card>
-          <RoutinesSection animal={animal} token={token} routines={routines} onRefresh={fetchAnimalData} onToast={setToast} />
-          <MedicationsSection
-            animal={animal}
-            token={token}
-            medications={medications}
-            loading={medicationsLoading}
-            error={medicationsError}
-            locked={medicationsLocked}
-            onLocked={() => setMedicationsLocked(true)}
-            onRefresh={fetchAnimalData}
-          />
-          <MeasurementsSection
-            animal={animal}
-            token={token}
-            measurements={measurements}
-            loading={measurementsLoading}
-            error={measurementsError}
-            locked={measurementsLocked}
-            onLocked={() => setMeasurementsLocked(true)}
-            onRefresh={fetchAnimalData}
-            createRequest={measurementRequest}
-          />
-          <VaccinationsSection
-            animal={animal}
-            token={token}
-            vaccinations={vaccinations}
-            loading={vaccinationsLoading}
-            error={vaccinationsError}
-            locked={vaccinationsLocked}
-            onLocked={() => setVaccinationsLocked(true)}
-            onRefresh={fetchAnimalData}
-          />
-          <VetAppointmentsSection
-            animal={animal}
-            token={token}
-            vetAppointments={vetAppointments}
-            loading={vetAppointmentsLoading}
-            error={vetAppointmentsError}
-            onRefresh={fetchAnimalData}
-          />
-          <HealthRecordsSection animal={animal} token={token} healthRecords={healthRecords} onRefresh={fetchAnimalData} />
-          <BreedingSection
-            animal={animal}
-            token={token}
-            breedingRecords={breedingRecords}
-            loading={breedingLoading}
-            error={breedingError}
-            locked={breedingLocked}
-            onLocked={() => setBreedingLocked(true)}
-            onRefresh={fetchAnimalData}
-          />
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
+        <Card as="section" title={t(archived ? 'animals.sheet.lastEvents' : 'animals.sheet.timelineTitle')} titleId="sheet-timeline-title" className="lg:col-span-7">
+          {timelineLoading ? (
+            <SkeletonGroup label={t('common.loading')}>
+              <SkeletonText lines={3} />
+            </SkeletonGroup>
+          ) : timeline.length === 0 ? (
+            <p className="m-0 text-ui text-ink-2">{t('animals.sheet.timelineEmpty')}</p>
+          ) : (
+            <CareTimeline
+              label={t('animals.sheet.timelineLabel', { name: animal.name })}
+              statusLabels={{
+                done: t('animals.sheet.recorded'),
+                due: t('today.status.due'),
+                overdue: t('today.status.overdue'),
+                planned: t('today.status.planned'),
+                skipped: t('today.status.skipped'),
+              }}
+              allDayLabel={t('today.allDayShort')}
+              items={timeline.map((entry) => ({
+                id: entry.id,
+                date: entry.date,
+                allDay: entry.allDay,
+                title: entry.title,
+                detail: entry.detail,
+                status: entry.status,
+                kind: t(`animals.sheet.kinds.${entry.kind}`),
+              }))}
+            />
+          )}
+        </Card>
+
+        {/* Sommaire : toutes les rubriques, d'un coup d'œil, avec ce qu'elles contiennent. */}
+        <nav aria-label={t('animals.sheet.sectionsNav')} className="noprint lg:order-first lg:col-span-12">
+          <ul className="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line p-0 sm:grid-cols-3 lg:-mx-3 lg:flex lg:flex-wrap lg:gap-1 lg:border-0 lg:bg-transparent">
+            {sections.map(({ id, label, count }) => (
+              <li key={id} className="bg-surface last:odd:col-span-2 sm:last:odd:col-span-1 lg:bg-transparent">
+                <a
+                  href={`#${id}`}
+                  className="flex h-full min-h-11 items-center justify-between gap-2 px-3 py-2 text-ui leading-tight font-medium text-ink no-underline transition-colors hover:bg-sunken lg:rounded-control lg:text-ink-2 lg:hover:text-ink"
+                >
+                  {label}
+                  {count ? <span className="font-mono text-meta font-normal text-ink-2">{count}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="grid min-w-0 content-start gap-5 sm:gap-6 lg:col-span-7">
+          {archived ? null : (
+            <>
+              {routines.status === 'error' ? <SectionError message={t('animals.sheet.routinesFailed')} onRetry={routines.reload} /> : null}
+              <RoutinesSection animal={animal} token={token} routines={routines.items} onRefresh={routines.reload} onToast={notifyInfo} />
+            </>
+          )}
+          <MedicationsSection {...shared} records={medications} createRequest={requests.treatment} />
+          <MeasurementsSection {...shared} records={measurements} kind={kind} unit={unit} onUnitChange={changeUnit} createRequest={requests.weighing} />
+          <VaccinationsSection {...shared} records={vaccinations} createRequest={requests.vaccine} />
+          <VetAppointmentsSection {...shared} records={appointments} createRequest={requests.appointment} />
+          <HealthRecordsSection {...shared} records={healthRecords} createRequest={requests.note} />
+          {premium ? (
+            <BreedingSection {...shared} records={breeding} kind={kind} createRequest={requests.breeding} />
+          ) : archived ? null : (
+            <Card as="section" id="reproduction" title={t('animals.breeding.title')} titleId="reproduction-title" className="scroll-mt-20">
+              <LockedNote message={t('animals.breeding.premiumRequired')} />
+            </Card>
+          )}
         </div>
 
-        <div className="grid min-w-0 content-start gap-6 lg:col-span-5">
-          <Card as="section" title={t('species.careAdvice')} titleId="care-advice-title">
-            {species ? (
-              <div className="grid gap-4">
-                {tip ? (
-                  <Tip label={t('today.tipLabel')} source={t('today.tipSource', { species: common ?? latin ?? '' })}>
-                    {tip.kind === 'prevention'
-                      ? t('today.tipPrevention', { topic: tip.topic, text: tip.text })
-                      : tip.temperature && tip.humidity
-                        ? t('today.tipHabitat', { temperature: tip.temperature, humidity: tip.humidity })
-                        : tip.temperature
-                          ? t('today.tipTemperature', { temperature: tip.temperature })
-                          : t('today.tipHumidity', { humidity: tip.humidity ?? '' })}
-                  </Tip>
-                ) : (
-                  <ul className="m-0 grid gap-1.5 pl-5 text-ui text-ink">
-                    <li>{t('animals.defaultCareTips.environment')}</li>
-                    <li>{t('animals.defaultCareTips.feeding')}</li>
-                    <li>{t('animals.defaultCareTips.equipment')}</li>
-                    <li>{t('animals.defaultCareTips.illness')}</li>
-                  </ul>
-                )}
-                <Link href={guidePath(animal.speciesId)} className={buttonClasses({ variant: 'secondary', className: 'justify-self-start' })}>{t('guides.open')}</Link>
-                <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'quiet', size: 'sm', className: 'justify-self-start' })}>
-                  {t('species.viewFullGuide')}
-                </Link>
-              </div>
-            ) : (
-              <SkeletonGroup label={t('common.loading')}>
-                <SkeletonText lines={3} />
-              </SkeletonGroup>
-            )}
-          </Card>
-
-          {animal.notes ? (
-            <Card as="section" title={t('animals.notes')} titleId="notes-title">
-              <p className="m-0 text-body whitespace-pre-wrap text-ink">{animal.notes}</p>
-            </Card>
-          ) : null}
-
-          <SpeciesInfoTabs
-            speciesHealth={speciesHealth}
-            speciesLegislation={speciesLegislation}
-            speciesEquipment={speciesEquipment}
-            speciesFood={speciesFood}
-          />
-          <FamilySection animal={animal} offspring={offspring} />
-          <CarnetExportSection animal={animal} token={token} onToast={setToast} />
+        <div className="grid min-w-0 content-start gap-5 sm:gap-6 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-2">
+          <IdentitySection animal={animal} onEdit={() => editFrom('health')} />
+          {family ? <FamilySection animal={animal} offspring={offspring} onEdit={() => editFrom('family')} /> : null}
+          <CarnetExportSection animal={animal} token={token} notify={notify} />
           {/* Invité : la page publique (QR) demande un compte — action retirée, raison expliquée. */}
-          {isGuestUser(user) ? (
+          {archived ? null : guest ? (
             <GuestFeatureNote>{t('guest.publicLinkNote')}</GuestFeatureNote>
           ) : (
-            <ShareQrSection animal={animal} token={token} locale={resolvedParams.locale} />
+            <ShareQrSection animal={animal} token={token} locale={locale} />
+          )}
+          {/* Un animal archivé n'attend plus de conseils : la fiche de l'espèce reste au bout du lien. */}
+          {archived ? null : (
+            <>
+              <Card as="section" title={t('species.careAdvice')} titleId="care-advice-title">
+                {info.status === 'loading' ? (
+                  <SkeletonGroup label={t('common.loading')}>
+                    <SkeletonText lines={3} />
+                  </SkeletonGroup>
+                ) : info.status === 'error' ? (
+                  <SectionError message={t('animals.sheet.speciesFailed')} onRetry={info.retry} />
+                ) : (
+                  <div className="grid justify-items-start gap-4">
+                    {tip ? (
+                      <Tip label={t('today.tipLabel')} source={t('today.tipSource', { species: common ?? latin ?? '' })}>
+                        {tip.kind === 'prevention'
+                          ? t('today.tipPrevention', { topic: tip.topic, text: tip.text })
+                          : tip.temperature && tip.humidity
+                            ? t('today.tipHabitat', { temperature: tip.temperature, humidity: tip.humidity })
+                            : tip.temperature
+                              ? t('today.tipTemperature', { temperature: tip.temperature })
+                              : t('today.tipHumidity', { humidity: tip.humidity ?? '' })}
+                      </Tip>
+                    ) : (
+                      <ul className="m-0 grid gap-1.5 pl-5 text-ui text-ink">
+                        <li>{t('animals.defaultCareTips.environment')}</li>
+                        <li>{t('animals.defaultCareTips.feeding')}</li>
+                        <li>{t('animals.defaultCareTips.equipment')}</li>
+                        <li>{t('animals.defaultCareTips.illness')}</li>
+                      </ul>
+                    )}
+                    <Link href={guidePath(animal.speciesId)} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                      {t('guides.open')}
+                    </Link>
+                  </div>
+                )}
+              </Card>
+              <SpeciesInfoTabs speciesHealth={info.health} speciesLegislation={info.legislation} speciesEquipment={info.equipment} speciesFood={info.food} />
+            </>
           )}
         </div>
       </div>
 
-      {/* Barre d'actions collante (mobile et tablette) : au-dessus de la barre d'onglets. */}
+      {/* Barre d'actions collante (téléphone et tablette) : une rangée, au-dessus des onglets. */}
       <div
-        role="toolbar"
+        role="group"
         aria-label={t('animals.sheet.actionsLabel', { name: animal.name })}
-        className="noprint fixed inset-x-0 z-20 grid grid-cols-2 gap-2 border-t border-line-strong bg-paper px-[max(var(--gutter,16px),env(safe-area-inset-left,0px))] py-2 lg:hidden bottom-[calc(var(--tabbar-h,60px)+env(safe-area-inset-bottom,0px))]"
+        className="noprint fixed inset-x-0 bottom-[calc(var(--tabbar-h,60px)+env(safe-area-inset-bottom,0px))] z-20 flex gap-2 border-t border-line-strong bg-paper px-[max(var(--gutter,16px),env(safe-area-inset-left,0px))] py-2 lg:hidden"
       >
-        <Link href={animalCarnetPath(animal.id)} className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'min-h-11 min-w-0 whitespace-normal text-center' })}>
+        {archived ? null : (
+          <ActionMenu label={t('animals.sheet.addLabel', { name: animal.name })} actions={addActions} variant="primary" size="md" align="start" className="flex-1" buttonClassName="w-full">
+            <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
+            {t('common.add')}
+          </ActionMenu>
+        )}
+        <Link href={animalCarnetPath(animal.id)} className={buttonClasses({ variant: 'secondary', className: archived ? 'flex-1' : undefined })}>
+          <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
           {t('animals.sheet.carnetShort')}
         </Link>
-        <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'primary', size: 'sm', className: 'min-h-11 min-w-0 whitespace-normal text-center' })}>
-          {t('animals.sheet.speciesGuide')}
-        </Link>
-        <div className="col-span-2 flex gap-2">
-          {!measurementsLocked ? (
-            <Button variant="secondary" className="flex-1" onClick={() => setMeasurementRequest((n) => n + 1)} iconStart={<Scale size={18} strokeWidth={1.75} />}>
-              {t('animals.sheet.weigh')}
-            </Button>
-          ) : null}
-          <Button variant="secondary" onClick={() => setShowEditAnimalModal(true)} aria-label={t('animals.editAnimal')} title={t('animals.editAnimal')}>
-            <Pencil size={18} strokeWidth={1.75} aria-hidden="true" />
-          </Button>
-          <Button
-            variant="secondary"
-            className="text-danger"
-            onClick={() => setShowDeleteConfirm(true)}
-            aria-label={t('animals.deleteAnimal')}
-            title={t('animals.deleteAnimal')}
-          >
-            <Trash2 size={18} strokeWidth={1.75} aria-hidden="true" />
-          </Button>
-        </div>
+        <ActionMenu label={t('animals.sheet.moreActions', { name: animal.name })} actions={moreActions} variant="secondary" size="md" buttonClassName="min-w-11 px-0">
+          <Ellipsis size={20} strokeWidth={1.75} aria-hidden="true" />
+        </ActionMenu>
       </div>
 
-      {/* Edit Animal Modal */}
-      {showEditAnimalModal && (
-        <EditAnimalModal animal={animal} token={token} onClose={() => setShowEditAnimalModal(false)} onRefresh={fetchAnimalData} />
-      )}
-
-      {toast ? <Toast message={toast} onClose={closeToast} /> : null}
-
+      {dialog?.kind === 'edit' ? (
+        <EditAnimalModal
+          animal={animal}
+          species={{ common: sameName(common, latin) ? undefined : common, latin }}
+          hasOffspring={offspring.items.length > 0}
+          token={token}
+          start={dialog.start}
+          onClose={closeDialog}
+          onSaved={async () => {
+            notify(t('animals.forms.saved'), 'success');
+            await reloadAnimal();
+          }}
+        />
+      ) : null}
+      {dialog?.kind === 'archive' ? <ArchiveDialog animal={animal} token={token} onClose={closeDialog} onArchived={reloadAnimal} /> : null}
+      {dialog?.kind === 'delete' ? (
+        <DeleteAnimalDialog
+          animal={animal}
+          token={token}
+          sheet={sheet}
+          onClose={closeDialog}
+          onArchiveInstead={archived ? undefined : () => setDialog({ kind: 'archive' })}
+          onDeleted={() => {
+            setFlash(t('animals.remove.done', { name: animal.name }));
+            router.push('/mes-animaux/liste');
+          }}
+        />
+      ) : null}
       <ConfirmDelete
-        open={showDeleteConfirm}
-        title={t('animals.deleteAnimal')}
-        message={t('common.confirmDelete')}
-        busy={isDeleting}
-        onConfirm={handleDeleteAnimal}
-        onCancel={() => setShowDeleteConfirm(false)}
+        open={dialog?.kind === 'photo'}
+        title={t('animals.photo.removeTitle', { name: animal.name })}
+        message={t('animals.photo.removeText')}
+        busy={photoBusy}
+        error={photoError}
+        confirmLabel={t('animals.photo.remove')}
+        onConfirm={() => {
+          void savePhotos([], t('animals.photo.removed')).then((ok) => (ok ? closeDialog() : setPhotoError(t('animals.photoUpdateError'))));
+        }}
+        onCancel={closeDialog}
       />
+
+      {toast ? <Toast key={toast.message} message={toast.message} type={toast.type} onClose={closeToast} /> : null}
     </div>
   );
 }

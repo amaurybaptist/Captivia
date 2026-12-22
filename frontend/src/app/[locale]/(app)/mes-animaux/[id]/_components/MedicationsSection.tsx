@@ -1,301 +1,340 @@
 'use client';
 
-import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Pause } from 'lucide-react';
-import { api, type Animal, type Medication } from '@/lib/api';
-import { Badge, Button, Card, EmptyState, Field } from '@/components/ui';
-import { ConfirmDelete, DeleteAction, FormDialog, IconAction, LockedNote, Mono, RecordItem, RecordList, SectionError, SectionLoading } from './parts';
-import { isPremiumLocked, sectionErrorKey } from './sectionErrors';
+import { Pencil, Play, Plus, Square, Trash2, X } from 'lucide-react';
+import { api, type Animal, type Medication, type MedicationFrequency, type MedicationKind } from '@/lib/api';
+import { dayKey, localDayKey } from '@/lib/dates';
+import { FREQUENCY_KEYS, frequencyText, treatmentState, type TreatmentState } from '@/lib/medications';
+import { Badge, Button, Field } from '@/components/ui';
+import RecordSection from './RecordSection';
+import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
+import { DATE_ERROR_KEYS, MAX_INTERVAL, checkDate, optionalText, parseCount, parseIntervalHours } from './formValues';
 import { useFormatters } from './useFormatters';
-import { localDayKey } from '@/lib/dates';
-import { parseIntervalHours } from './formValues';
+import { useCreateRequest, useDirectAction, useRecordForm, useRemoval, type Notify } from './useRecordForm';
+import type { Records } from './useRecords';
+
+const MEDICATION_KINDS: MedicationKind[] = ['treatment', 'dewormer', 'antiparasitic', 'supplement'];
+const FREQUENCIES: MedicationFrequency[] = ['daily', 'every_x_hours', 'every_x_days', 'weekly', 'every_x_months'];
+/** Limite du DTO : douze heures de prise par jour. */
+const MAX_TIMES = 12;
+
+const STATE_RANK: Record<TreatmentState, number> = { current: 0, upcoming: 1, ended: 2, stopped: 2 };
+const STATE_TONE = { current: 'ok', upcoming: 'info', ended: 'neutral', stopped: 'neutral' } as const;
+
+interface Values {
+  kind: MedicationKind;
+  name: string;
+  dose: string;
+  unit: string;
+  frequency: MedicationFrequency;
+  interval: string;
+  times: string[];
+  startDate: string;
+  endDate: string;
+  notes: string;
+}
+
+const blank = (): Values => ({
+  kind: 'treatment',
+  name: '',
+  dose: '',
+  unit: '',
+  frequency: 'daily',
+  interval: '',
+  times: [],
+  startDate: localDayKey(new Date()),
+  endDate: '',
+  notes: '',
+});
+
+const valuesOf = (m: Medication): Values => ({
+  kind: m.kind ?? 'treatment',
+  name: m.name,
+  dose: m.dose,
+  unit: m.unit ?? '',
+  frequency: m.frequency,
+  interval: String((m.frequency === 'every_x_hours' ? m.intervalHours : m.intervalCount) ?? ''),
+  times: m.times ?? [],
+  startDate: dayKey(m.startDate) ?? '',
+  endDate: dayKey(m.endDate) ?? '',
+  notes: m.notes ?? '',
+});
+
+/** Valeur proposée en choisissant une fréquence : modifiable, jamais une posologie. */
+const SUGGESTED_INTERVAL: Partial<Record<MedicationFrequency, string>> = { every_x_hours: '8', every_x_days: '2', every_x_months: '3' };
 
 interface Props {
   animal: Animal;
   token: string | null;
-  medications: Medication[];
-  loading: boolean;
-  error: string;
-  locked: boolean;
-  onLocked: () => void;
-  onRefresh: () => Promise<void>;
+  records: Records<Medication>;
+  now: Date;
+  notify: Notify;
+  readOnly?: boolean;
+  createRequest?: number;
 }
 
-export default function MedicationsSection({ animal, token, medications, loading: medicationsLoading, error: medicationsError, locked: medicationsLocked, onLocked, onRefresh }: Props) {
+export default function MedicationsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
   const { formatDate } = useFormatters();
-  const [showMedicationModal, setShowMedicationModal] = useState(false);
-  const [medicationName, setMedicationName] = useState('');
-  const [medicationDose, setMedicationDose] = useState('');
-  const [medicationUnit, setMedicationUnit] = useState('');
-  const [medicationFrequency, setMedicationFrequency] = useState<'daily' | 'every_x_hours' | 'weekly'>('daily');
-  /** Intervalle saisi, gardé en chaîne (validé de 1 à 24 à l'enregistrement, pas à chaque frappe). */
-  const [medicationIntervalHours, setMedicationIntervalHours] = useState('8');
-  const [medicationStartDate, setMedicationStartDate] = useState('');
-  const [medicationEndDate, setMedicationEndDate] = useState('');
-  const [medicationNotes, setMedicationNotes] = useState('');
-  const [medicationSubmitting, setMedicationSubmitting] = useState(false);
-  const [medicationFormError, setMedicationFormError] = useState('');
-  const [medicationToDelete, setMedicationToDelete] = useState<string | null>(null);
-  const [showDeleteMedicationConfirm, setShowDeleteMedicationConfirm] = useState(false);
-  const [medicationDeletingId, setMedicationDeletingId] = useState<string | null>(null);
-  const [medicationStoppingId, setMedicationStoppingId] = useState<string | null>(null);
+  const today = localDayKey(now);
+  const { reload } = records;
+  const form = useRecordForm<Values>({ blank, reload, notify });
+  const removal = useRemoval({ remove: (id) => api.deleteMedication(animal.id, id, token ?? ''), reload, notify });
+  const action = useDirectAction({ reload, notify });
+  useCreateRequest(createRequest, () => form.create());
 
-  const getMedicationFrequencyName = (frequency: string): string => {
-    const frequencies: Record<string, string> = {
-      daily: t('animals.medications.frequencyDaily'),
-      every_x_hours: t('animals.medications.frequencyEveryXHours'),
-      weekly: t('animals.medications.frequencyWeekly'),
+  const { values, set } = form;
+  const everyHours = values.frequency === 'every_x_hours';
+  const counted = values.frequency === 'every_x_days' || values.frequency === 'every_x_months' ? values.frequency : null;
+
+  const handleSave = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!token) return;
+    const start = checkDate(values.startDate, { required: true, today });
+    const end = checkDate(values.endDate, { today });
+    const hours = parseIntervalHours(values.interval);
+    const count = counted ? parseCount(values.interval, 1, MAX_INTERVAL[counted]) : null;
+    const times = [...new Set(values.times.filter(Boolean))].sort();
+    const valid = form.validate({
+      name: values.name.trim() ? undefined : t('animals.medications.nameRequired'),
+      dose: values.dose.trim() ? undefined : t('animals.medications.doseRequired'),
+      interval:
+        everyHours && hours === null
+          ? t('animals.medications.intervalInvalid')
+          : counted && count === null
+            ? t(counted === 'every_x_days' ? 'animals.medications.intervalDaysInvalid' : 'animals.medications.intervalMonthsInvalid', { max: MAX_INTERVAL[counted] })
+            : undefined,
+      startDate: start ? t(DATE_ERROR_KEYS[start]) : undefined,
+      endDate: end ? t(DATE_ERROR_KEYS[end]) : values.endDate && values.endDate < values.startDate ? t('animals.medications.endBeforeStart') : undefined,
+    });
+    if (!valid) return;
+
+    const { editing, id } = form;
+    const payload: Partial<Medication> = {
+      kind: values.kind,
+      name: values.name.trim(),
+      dose: values.dose.trim(),
+      unit: optionalText(values.unit, editing),
+      frequency: values.frequency,
+      // L'intervalle d'une autre fréquence est effacé : il fausserait le rythme des rappels.
+      intervalHours: everyHours ? hours : editing ? null : undefined,
+      intervalCount: counted ? count : editing ? null : undefined,
+      times: everyHours ? times.slice(0, 1) : times,
+      startDate: values.startDate,
+      endDate: optionalText(values.endDate, editing),
+      notes: optionalText(values.notes, editing),
     };
-    return frequencies[frequency] || frequency;
+    await form.save(() => (id ? api.updateMedication(animal.id, id, payload, token) : api.createMedication(animal.id, payload, token)));
   };
 
-  const openMedicationModalForCreate = () => {
-    // D-16 : carnet complet sans Premium (seul un refus de l'API verrouille la section).
-    if (medicationsLocked) return;
-    setMedicationName('');
-    setMedicationDose('');
-    setMedicationUnit('');
-    setMedicationFrequency('daily');
-    setMedicationIntervalHours('8');
-    setMedicationStartDate(localDayKey(new Date()));
-    setMedicationEndDate('');
-    setMedicationNotes('');
-    setMedicationFormError('');
-    setShowMedicationModal(true);
+  const stop = (m: Medication) => {
+    // Jour d'arrêt gardé au carnet ; un traitement pas encore commencé n'a pas de fin à noter.
+    const started = (dayKey(m.startDate) ?? today) <= today;
+    return action.run(
+      m.id,
+      () => api.updateMedication(animal.id, m.id, started ? { active: false, endDate: today } : { active: false }, token ?? ''),
+      t('animals.medications.stopped', { name: m.name }),
+    );
+  };
+  const resume = (m: Medication) => {
+    const end = dayKey(m.endDate);
+    return action.run(
+      m.id,
+      () => api.updateMedication(animal.id, m.id, end && end <= today ? { active: true, endDate: null } : { active: true }, token ?? ''),
+      t('animals.medications.resumed', { name: m.name }),
+    );
   };
 
-  const handleSaveMedication = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!animal || !token) return;
-    if (!medicationName.trim() || !medicationDose.trim() || !medicationStartDate) return;
-    const intervalHours = parseIntervalHours(medicationIntervalHours);
-    if (medicationFrequency === 'every_x_hours' && intervalHours === null) {
-      setMedicationFormError(t('animals.medications.intervalInvalid'));
-      return;
-    }
-    if (medicationEndDate && medicationEndDate < medicationStartDate) {
-      setMedicationFormError(t('animals.medications.endBeforeStart'));
-      return;
-    }
-
-    setMedicationSubmitting(true);
-    setMedicationFormError('');
-    try {
-      const payload = {
-        name: medicationName.trim(),
-        dose: medicationDose.trim(),
-        unit: medicationUnit.trim() || undefined,
-        frequency: medicationFrequency,
-        intervalHours: medicationFrequency === 'every_x_hours' ? (intervalHours ?? undefined) : undefined,
-        startDate: medicationStartDate,
-        endDate: medicationEndDate || undefined,
-        notes: medicationNotes.trim() || undefined,
-      };
-      await api.createMedication(animal.id, payload, token);
-      setShowMedicationModal(false);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error saving medication:', err);
-      if (isPremiumLocked(err)) {
-        onLocked();
-        setShowMedicationModal(false);
-      } else {
-        setMedicationFormError(t(sectionErrorKey(err)));
-      }
-    } finally {
-      setMedicationSubmitting(false);
-    }
-  };
-
-  const handleStopMedication = async (medicationId: string) => {
-    if (!animal || !token) return;
-    setMedicationStoppingId(medicationId);
-    try {
-      await api.updateMedication(animal.id, medicationId, { active: false }, token);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error stopping medication:', err);
-    } finally {
-      setMedicationStoppingId(null);
-    }
-  };
-
-  const handleDeleteMedication = async () => {
-    if (!animal || !token || !medicationToDelete) return;
-    setMedicationDeletingId(medicationToDelete);
-    try {
-      await api.deleteMedication(animal.id, medicationToDelete, token);
-      setShowDeleteMedicationConfirm(false);
-      setMedicationToDelete(null);
-      await onRefresh();
-    } catch (err) {
-      console.error('Error deleting medication:', err);
-    } finally {
-      setMedicationDeletingId(null);
-    }
-  };
-
-  const closeForm = () => {
-    setShowMedicationModal(false);
-    setMedicationFormError('');
-  };
-  const addButton = (
-    <Button variant="quiet" size="sm" onClick={openMedicationModalForCreate}>
-      {t('animals.medications.add')}
-    </Button>
+  const sorted = [...records.items].sort(
+    (a, b) =>
+      STATE_RANK[treatmentState(a, today)] - STATE_RANK[treatmentState(b, today)] ||
+      (dayKey(b.startDate) ?? '').localeCompare(dayKey(a.startDate) ?? ''),
   );
+
+  const renderItem = (m: Medication) => {
+    const state = treatmentState(m, today);
+    const closed = state === 'ended' || state === 'stopped';
+    return (
+      <RecordItem
+        key={m.id}
+        muted={closed}
+        eyebrow={m.kind && m.kind !== 'treatment' ? t(`animals.medications.kinds.${m.kind}`) : undefined}
+        title={m.name}
+        badges={
+          <Badge tone={STATE_TONE[state]} dot={state === 'current'}>
+            {t(`animals.medications.states.${state}`)}
+          </Badge>
+        }
+        meta={
+          <>
+            <Mono>{[m.dose, m.unit].filter(Boolean).join(' ')}</Mono>
+            {' · '}
+            {frequencyText(m, t)}
+            {m.times?.length ? (
+              <>
+                {' · '}
+                <Mono>{m.times.join(', ')}</Mono>
+              </>
+            ) : null}
+            <br />
+            {m.endDate ? (
+              <>
+                <Mono>{formatDate(m.startDate)}</Mono>
+                {' → '}
+                <Mono>{formatDate(m.endDate)}</Mono>
+              </>
+            ) : (
+              t(state === 'upcoming' ? 'animals.medications.from' : 'animals.medications.since', { date: formatDate(m.startDate) })
+            )}
+          </>
+        }
+        notes={m.notes}
+        actions={
+          readOnly ? null : (
+            <RecordMenu
+              subject={m.name}
+              loading={action.busyId === m.id}
+              actions={[
+                { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(m.id, valuesOf(m)) },
+                closed
+                  ? { key: 'resume', label: t('animals.medications.resume'), icon: Play, onSelect: () => void resume(m) }
+                  : { key: 'stop', label: t('animals.medications.stop'), icon: Square, onSelect: () => void stop(m) },
+                { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(m.id, m.name) },
+              ]}
+            />
+          )
+        }
+      />
+    );
+  };
 
   return (
     <>
-      <Card
-        as="section"
+      <RecordSection
         id="traitements"
         title={t('animals.medications.title')}
-        titleId="medications-title"
-        actions={!medicationsLocked && medications.length > 0 ? addButton : undefined}
-        className="scroll-mt-20"
-      >
-        {medicationsLocked ? (
-          <LockedNote message={t('animals.medications.premiumRequired')} />
-        ) : medicationsLoading ? (
-          <SectionLoading />
-        ) : medicationsError ? (
-          <SectionError message={medicationsError} />
-        ) : medications.length === 0 ? (
-          <EmptyState
-            title={t('animals.medications.noData')}
-            benefit={t('animals.sheet.medicationsBenefit')}
-            action={
-              <Button size="sm" onClick={openMedicationModalForCreate}>
-                {t('animals.medications.add')}
-              </Button>
-            }
-          />
-        ) : (
-          <RecordList>
-            {medications.map((med) => (
-              <RecordItem
-                key={med.id}
-                muted={!med.active}
-                title={med.name}
-                badges={
-                  <Badge tone={med.active ? 'ok' : 'neutral'} dot={med.active}>
-                    {med.active ? t('animals.medications.active') : t('animals.medications.inactive')}
-                  </Badge>
-                }
-                meta={
-                  <>
-                    <Mono>
-                      {med.dose}
-                      {med.unit ? ` ${med.unit}` : ''}
-                    </Mono>
-                    {' · '}
-                    {med.frequency === 'every_x_hours' && med.intervalHours
-                      ? t('animals.sheet.everyNHours', { count: med.intervalHours })
-                      : getMedicationFrequencyName(med.frequency)}
-                    <br />
-                    <Mono>{formatDate(med.startDate)}</Mono>
-                    {med.endDate ? (
-                      <>
-                        {' → '}
-                        <Mono>{formatDate(med.endDate)}</Mono>
-                      </>
-                    ) : null}
-                  </>
-                }
-                notes={med.notes}
-                actions={
-                  <>
-                    {med.active ? (
-                      <IconAction
-                        icon={Pause}
-                        label={t('animals.medications.stop')}
-                        onClick={() => handleStopMedication(med.id)}
-                        loading={medicationStoppingId === med.id}
-                      />
-                    ) : null}
-                    <DeleteAction
-                      label={t('animals.medications.delete')}
-                      onClick={() => {
-                        setMedicationToDelete(med.id);
-                        setShowDeleteMedicationConfirm(true);
-                      }}
-                      disabled={medicationDeletingId === med.id}
-                    />
-                  </>
-                }
-              />
-            ))}
-          </RecordList>
-        )}
-      </Card>
+        records={records}
+        sorted={sorted}
+        renderItem={renderItem}
+        addLabel={t('animals.medications.add')}
+        onAdd={() => form.create()}
+        emptyText={t('animals.sheet.medicationsBenefit')}
+        lockedText={t('animals.medications.premiumRequired')}
+        readOnly={readOnly}
+      />
 
       <FormDialog
-        open={showMedicationModal}
-        title={t('animals.medications.add')}
-        onClose={closeForm}
-        onSubmit={handleSaveMedication}
-        submitting={medicationSubmitting}
-        error={medicationFormError}
+        open={form.open}
+        title={form.editing ? t('animals.medications.edit') : t('animals.medications.add')}
+        onClose={form.close}
+        onSubmit={handleSave}
+        submitting={form.submitting}
+        error={form.error}
+        ownErrors
       >
-        <Field label={t('animals.medications.name')} required id="medication-name">
-          <input type="text" value={medicationName} onChange={(e) => setMedicationName(e.target.value)} autoComplete="off" maxLength={100} />
-        </Field>
-        <div className="grid grid-cols-2 gap-4">
-          <Field label={t('animals.medications.dose')} required id="medication-dose">
-            <input type="text" inputMode="decimal" className="font-mono" value={medicationDose} onChange={(e) => setMedicationDose(e.target.value)} autoComplete="off" maxLength={50} />
+        <FieldRow>
+          <Field label={t('animals.medications.kind')} id="medication-kind">
+            <select value={values.kind} onChange={(e) => set({ kind: e.target.value as MedicationKind })}>
+              {MEDICATION_KINDS.map((kind) => (
+                <option key={kind} value={kind}>
+                  {t(`animals.medications.kinds.${kind}`)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={t('animals.medications.name')} required error={form.errors.name} id="medication-name">
+            <input type="text" value={values.name} onChange={(e) => set({ name: e.target.value })} autoComplete="off" maxLength={100} />
+          </Field>
+        </FieldRow>
+        <div className="grid grid-cols-2 items-start gap-4 *:min-w-0">
+          <Field label={t('animals.medications.dose')} required error={form.errors.dose} id="medication-dose">
+            <input type="text" inputMode="decimal" className="font-mono" value={values.dose} onChange={(e) => set({ dose: e.target.value })} autoComplete="off" maxLength={50} />
           </Field>
           <Field label={t('animals.medications.unit')} id="medication-unit">
-            <input type="text" value={medicationUnit} onChange={(e) => setMedicationUnit(e.target.value)} placeholder={t('animals.medicationUnitPlaceholder')} autoComplete="off" maxLength={20} />
+            <input type="text" value={values.unit} onChange={(e) => set({ unit: e.target.value })} placeholder={t('animals.medicationUnitPlaceholder')} autoComplete="off" maxLength={20} />
           </Field>
         </div>
-        <Field label={t('animals.medications.frequency')} required id="medication-frequency">
-          <select value={medicationFrequency} onChange={(e) => setMedicationFrequency(e.target.value as 'daily' | 'every_x_hours' | 'weekly')}>
-            <option value="daily">{t('animals.medications.frequencyDaily')}</option>
-            <option value="every_x_hours">{t('animals.medications.frequencyEveryXHours')}</option>
-            <option value="weekly">{t('animals.medications.frequencyWeekly')}</option>
-          </select>
-        </Field>
-        {medicationFrequency === 'every_x_hours' ? (
-          <Field label={t('animals.medications.intervalHours')} hint={t('notifications.intervalHint')} required id="medication-interval">
-            <input
-              type="number"
-              min={1}
-              max={24}
-              step={1}
-              inputMode="numeric"
-              className="font-mono"
-              value={medicationIntervalHours}
-              onChange={(e) => setMedicationIntervalHours(e.target.value)}
-            />
+        <FieldRow>
+          <Field label={t('animals.medications.frequency')} required id="medication-frequency">
+            <select
+              value={values.frequency}
+              onChange={(e) => {
+                const frequency = e.target.value as MedicationFrequency;
+                set({ frequency, interval: SUGGESTED_INTERVAL[frequency] ?? '' });
+              }}
+            >
+              {FREQUENCIES.map((frequency) => (
+                <option key={frequency} value={frequency}>
+                  {t(FREQUENCY_KEYS[frequency])}
+                </option>
+              ))}
+            </select>
           </Field>
-        ) : null}
-        <div className="grid grid-cols-2 gap-4">
-          <Field label={t('animals.medications.startDate')} required id="medication-start">
-            <input type="date" className="font-mono" value={medicationStartDate} onChange={(e) => setMedicationStartDate(e.target.value)} />
+          {everyHours || counted ? (
+            <Field
+              label={t(everyHours ? 'animals.medications.intervalHours' : counted === 'every_x_days' ? 'animals.medications.intervalDays' : 'animals.medications.intervalMonths')}
+              required
+              error={form.errors.interval}
+              id="medication-interval"
+            >
+              <input type="text" inputMode="numeric" className="font-mono" value={values.interval} onChange={(e) => set({ interval: e.target.value })} autoComplete="off" maxLength={3} />
+            </Field>
+          ) : null}
+        </FieldRow>
+        <TimesField times={values.times} single={everyHours} onChange={(times) => set({ times })} />
+        <FieldRow>
+          <Field label={t('animals.medications.startDate')} required error={form.errors.startDate} id="medication-start">
+            <input type="date" className="font-mono" value={values.startDate} onChange={(e) => set({ startDate: e.target.value })} />
           </Field>
-          <Field label={t('animals.medications.endDate')} id="medication-end">
-            <input type="date" className="font-mono" value={medicationEndDate} min={medicationStartDate || undefined} onChange={(e) => setMedicationEndDate(e.target.value)} />
+          <Field label={t('animals.medications.endDate')} hint={t('animals.medications.endDateHint')} error={form.errors.endDate} id="medication-end">
+            <input type="date" className="font-mono" value={values.endDate} min={values.startDate || undefined} onChange={(e) => set({ endDate: e.target.value })} />
           </Field>
-        </div>
+        </FieldRow>
         <Field label={t('animals.medications.notes')} id="medication-notes">
-          <textarea value={medicationNotes} onChange={(e) => setMedicationNotes(e.target.value)} rows={3} maxLength={1000} />
+          <textarea value={values.notes} onChange={(e) => set({ notes: e.target.value })} rows={3} maxLength={1000} />
         </Field>
       </FormDialog>
 
-      <ConfirmDelete
-        open={showDeleteMedicationConfirm}
-        title={t('animals.medications.delete')}
-        message={t('common.confirmDelete')}
-        busy={medicationDeletingId !== null}
-        onConfirm={handleDeleteMedication}
-        onCancel={() => {
-          setShowDeleteMedicationConfirm(false);
-          setMedicationToDelete(null);
-        }}
-      />
+      <ConfirmDelete {...removal.dialog} />
     </>
+  );
+}
+
+/** Heures de prise : une par prise ; « toutes les X heures » n'en a qu'une, la première. */
+function TimesField({ times, single, onChange }: { times: string[]; single: boolean; onChange: (times: string[]) => void }) {
+  const t = useTranslations();
+  const rows = single ? times.slice(0, 1) : times;
+  const full = rows.length >= (single ? 1 : MAX_TIMES);
+  return (
+    <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0">
+      <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t(single ? 'animals.medications.firstTime' : 'animals.medications.times')}</legend>
+      <div className="flex flex-wrap items-center gap-2">
+        {rows.map((time, index) => (
+          <span key={index} className="inline-flex items-center gap-1">
+            <input
+              type="time"
+              className="w-32 font-mono"
+              aria-label={t('animals.medications.timeLabel', { index: index + 1 })}
+              value={time}
+              onChange={(e) => onChange(rows.map((value, i) => (i === index ? e.target.value : value)))}
+            />
+            <Button
+              variant="quiet"
+              className="min-w-11 px-0 text-ink-2"
+              aria-label={t('animals.medications.removeTime', { index: index + 1 })}
+              title={t('animals.medications.removeTime', { index: index + 1 })}
+              onClick={() => onChange(rows.filter((_, i) => i !== index))}
+            >
+              <X size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          </span>
+        ))}
+        {full ? null : (
+          <Button variant="secondary" size="sm" className="min-h-11" onClick={() => onChange([...rows, rows.length === 0 ? '08:00' : '20:00'])} iconStart={<Plus size={16} strokeWidth={1.75} />}>
+            {t('animals.medications.addTime')}
+          </Button>
+        )}
+      </div>
+    </fieldset>
   );
 }
