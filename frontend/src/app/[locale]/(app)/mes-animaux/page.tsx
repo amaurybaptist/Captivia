@@ -83,7 +83,8 @@ function TodayPageContent() {
   const data = useTodayData(user ? token : null, locale);
   const [addOpen, setAddOpen] = useState(false);
   const [addBusy, setAddBusy] = useState(false);
-  const [preselected, setPreselected] = useState<{ id: number; name: string } | null>(null);
+  const [preselected, setPreselected] = useState<{ id: number; name: string; label?: string } | null>(null);
+  const [lockedOpen, setLockedOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   // Horloge figée au montage : statuts et échéances cohérents pendant la visite.
   const [now] = useState(() => new Date());
@@ -101,11 +102,16 @@ function TodayPageContent() {
     if (!addSpecies || !speciesName) return;
     const id = parseInt(addSpecies, 10);
     if (Number.isNaN(id)) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
-    setPreselected({ id, name: speciesName });
-    if (animals.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
-  }, [searchParams, user, authLoading, data.status, animals.length, pathname, router]);
+    // Limite atteinte : dite avant le formulaire, pas après l'avoir rempli.
+    if (!canAddAnimal) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
+      setLockedOpen(true);
+      return;
+    }
+    setPreselected({ id, name: speciesName, label: searchParams.get('speciesLabel') ?? undefined });
+    if (animals.length > 0) setAddOpen(true);
+  }, [searchParams, user, authLoading, data.status, animals.length, canAddAnimal, pathname, router]);
 
   const onCreated = useCallback(
     (name: string) => {
@@ -221,7 +227,8 @@ function TodayPageContent() {
 
   return (
     <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+      {/* Rien à sauvegarder avant le premier animal. */}
+      {animals.length > 0 ? <GuestSaveBanner animalName={animals[0].name} /> : null}
       {header}
 
       {animals.length === 0 ? (
@@ -489,6 +496,10 @@ function TodayPageContent() {
             onBusyChange={setAddBusy}
           />
         ) : null}
+      </Modal>
+
+      <Modal open={lockedOpen} onClose={() => setLockedOpen(false)} title={t('guest.lockedModalTitle')} size="md">
+        {lockedOpen ? <AddAnimalLockedSlot isGuest={guest} /> : null}
       </Modal>
 
       {toast ? <Toast message={toast} type="success" onClose={closeToast} /> : null}

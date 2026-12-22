@@ -1,4 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+
+// Même référence d'un rendu à l'autre, comme le vrai `useSearchParams`.
+let mockParams = new URLSearchParams();
+jest.mock('next/navigation', () => ({ useSearchParams: () => mockParams }));
 
 const apiMock: Record<string, jest.Mock> = {};
 jest.mock('@/lib/api', () => {
@@ -32,9 +36,10 @@ let mockSession: { user: Record<string, unknown> | null; token: string | null; i
 };
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => mockSession }));
 
+const mockRouter = { push: jest.fn(), replace: jest.fn() };
 jest.mock('@/i18n/navigation', () => ({
   __esModule: true,
-  useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
+  useRouter: () => mockRouter,
   usePathname: () => '/mes-animaux',
   Link: ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
     <a href={href} className={className}>
@@ -62,6 +67,59 @@ describe('tableau de bord « Aujourd’hui »', () => {
     fetchAgenda.mockReset().mockResolvedValue({ from: '', to: '', truncated: false, items: [] });
     logout.mockReset();
     mockSession = { user: { id: 'u1', isPremium: false }, token: 'tok', isLoading: false, logout };
+    mockParams = new URLSearchParams();
+    mockRouter.replace.mockReset();
+  });
+
+  const guest = { id: 'g1', email: null, isGuest: true, isPremium: false };
+
+  it.each([
+    ['compte gratuit', { id: 'u1', isPremium: false }, '/parametres/abonnement'],
+    ['invité', guest, '/sauvegarder'],
+  ])('depuis une fiche espèce, limite atteinte (%s) : dit avant tout formulaire', async (_name, user, href) => {
+    mockParams = new URLSearchParams('addSpecies=7&speciesName=Boa+constrictor');
+    mockSession = { ...mockSession, user };
+    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+    render(<TodayPage />);
+    const dialog = await screen.findByRole('dialog', { name: 'guest.lockedModalTitle' });
+    expect(within(dialog).getByRole('link')).toHaveAttribute('href', href);
+    expect(within(dialog).queryByRole('textbox')).not.toBeInTheDocument();
+    expect(mockRouter.replace).toHaveBeenCalledWith('/mes-animaux', { scroll: false });
+  });
+
+  it('depuis une fiche espèce, premier animal : nom courant d’abord, sans champ d’adresse de photo', async () => {
+    mockParams = new URLSearchParams('addSpecies=7&speciesName=Eublepharis+macularius&speciesLabel=Gecko+l%C3%A9opard');
+    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([]));
+    render(<TodayPage />);
+    expect(await screen.findByText(/Gecko léopard/)).toBeInTheDocument();
+    expect(screen.getByText('Eublepharis macularius')).toBeInTheDocument();
+    expect(document.querySelector('input[type="url"]')).toBeNull();
+  });
+
+  it('limite refusée par l’API pendant la saisie : la suite est proposée, la saisie reste', async () => {
+    mockParams = new URLSearchParams('addSpecies=7&speciesName=Boa+constrictor');
+    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([]));
+    apiMock.createAnimal = jest.fn(() => Promise.reject(new ApiError(403, 'limit', 'ANIMAL_LIMIT')));
+    render(<TodayPage />);
+    const name = await screen.findByLabelText(/animals.animalName/);
+    fireEvent.change(name, { target: { value: 'Kaa' } });
+    fireEvent.click(screen.getByRole('button', { name: 'common.save' }));
+    expect(await screen.findByText('lockedTitle')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'lockedActionFree' })).toHaveAttribute('href', '/parametres/abonnement');
+    expect(name).toHaveValue('Kaa');
+  });
+
+  it('rien à sauvegarder tant qu’il n’y a pas d’animal', async () => {
+    mockSession = { ...mockSession, user: guest };
+    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([]));
+    const view = render(<TodayPage />);
+    await screen.findByRole('heading', { level: 2, name: 'onboarding.title' });
+    expect(screen.queryByText('bannerTitle')).not.toBeInTheDocument();
+    view.unmount();
+
+    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+    render(<TodayPage />);
+    expect(await screen.findByText('bannerTitle')).toBeInTheDocument();
   });
 
   it('sans animal : le parcours du premier animal en trois étapes', async () => {

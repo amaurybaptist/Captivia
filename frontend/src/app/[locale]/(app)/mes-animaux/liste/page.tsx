@@ -145,7 +145,7 @@ export default function AnimalsListPage() {
 
   return (
     <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+      {animals.length > 0 ? <GuestSaveBanner animalName={animals[0].name} /> : null}
       <SectionHeader
         title={t('animals.myAnimals')}
         marginNote={loading ? undefined : t('animals.list.count', { count: animals.length })}

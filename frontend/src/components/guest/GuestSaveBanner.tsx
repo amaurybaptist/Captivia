@@ -35,7 +35,12 @@ export function GuestSaveBanner({ animalName, dismissible = true, className }: G
     <GuestBanner
       className={className}
       title={t('bannerTitle')}
-      description={animalName ? t('bannerTextNamed', { name: animalName }) : t('bannerText')}
+      description={
+        <>
+          {animalName ? t('bannerTextNamed', { name: animalName }) : t('bannerText')}
+          {user?.guestRetentionDays ? ` ${t('retention', { days: user.guestRetentionDays })}` : null}
+        </>
+      }
       action={
         <Link href={GUEST_UPGRADE_PATH} className={buttonClasses({ size: 'sm' })}>
           {t('bannerAction')}

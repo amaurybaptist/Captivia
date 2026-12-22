@@ -6,6 +6,7 @@ import { COMMUNITY_BUILD_FLAG } from '@/lib/community-flag';
 import { Badge, buttonClasses, cx, Figure, PremiumBadge, SectionHeader, type SilhouetteKind } from '@/components/ui';
 import { photoSources, type PhotoKey } from '@/content/photos';
 import { CommunityPreview, HealthRecordPreview, RemindersPreview, SpeciesPreview, TodayPreview } from './AppPreviews';
+import { StartGuestLink } from '@/components/guest/StartGuestLink';
 import { SpeciesSearch } from './SpeciesSearch';
 
 /*
@@ -69,9 +70,9 @@ export async function Hero({ locale }: Props) {
           </h1>
           <p className="mt-6 mb-0 max-w-[34rem] text-body text-ink-2 sm:text-[1.125rem] sm:leading-relaxed">{t('hero.lead')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={APP_ENTRY} className={cta()}>
+            <StartGuestLink className={cta()}>
               {t('hero.ctaPrimary')}
-            </Link>
+            </StartGuestLink>
             <Link href={LOGIN} className={cta('secondary')}>
               {t('hero.ctaSecondary')}
             </Link>
@@ -236,9 +237,9 @@ export async function HowItWorks({ locale }: Props) {
         ))}
       </ol>
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link href={APP_ENTRY} className={cta()}>
+        <StartGuestLink className={cta()}>
           {t('steps.cta')}
-        </Link>
+        </StartGuestLink>
       </div>
       <div className="mt-12 h-36 sm:h-44">
         <Figure {...grass} alt="" ratio="fill" treatment="grain" creditPlacement="overlay" sizes="(min-width: 1200px) 1200px, 100vw" className="h-full" />
@@ -307,9 +308,9 @@ export async function Offer({ locale }: Props) {
           </h2>
           <p className="mt-4 mb-0 text-body text-ink-2">{t('offer.intro')}</p>
           <p className="mt-4 mb-0 border-l border-line-strong pl-4 text-ui text-ink">{t('offer.keepData')}</p>
-          <Link href={APP_ENTRY} className={cx(cta(), 'mt-8')}>
+          <StartGuestLink className={cx(cta(), 'mt-8')}>
             {t('offer.cta')}
-          </Link>
+          </StartGuestLink>
         </div>
         <div className="min-w-0 lg:col-span-8">
           <div className="rounded-card border border-line bg-surface">
@@ -487,9 +488,9 @@ export async function FinalCta({ locale }: Props) {
           </h2>
           <p className="mt-4 mb-0 text-body text-ink-2">{t('final.body')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={APP_ENTRY} className={cta()}>
+            <StartGuestLink className={cta()}>
               {t('final.cta')}
-            </Link>
+            </StartGuestLink>
             <Link href={LOGIN} className={cta('secondary')}>
               {t('final.secondary')}
             </Link>
