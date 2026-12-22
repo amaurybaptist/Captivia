@@ -28,6 +28,7 @@ const mockIsNative = jest.fn(() => true);
 jest.mock('@/lib/platform', () => ({
   IS_MOBILE_BUILD: false,
   isNative: () => mockIsNative(),
+  tokenStorage: { settled: async () => undefined },
   animalDetailPath: (id: string) => `/mes-animaux/detail?id=${encodeURIComponent(id)}`,
 }));
 

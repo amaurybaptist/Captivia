@@ -21,7 +21,8 @@ import {
   type SyncResult,
 } from '@/lib/local-reminders';
 import { forgetNativePushSession, pushNotificationRoute, syncNativePush } from '@/lib/native-push';
-import { IS_MOBILE_BUILD, animalDetailPath, isNative } from '@/lib/platform';
+import { IS_MOBILE_BUILD, animalDetailPath, isNative, tokenStorage } from '@/lib/platform';
+import { TOKEN_KEY, readStorage } from '@/lib/session';
 import { dropRecoveredPhoto, recoverPhoto, type RestoredResult } from '@/lib/pending-photo';
 import { syncPurchasesUser } from '@/lib/purchases';
 import { Toast } from '@/components/ui';
@@ -259,16 +260,23 @@ export function NativeBridgeEffects() {
   // Photo prise juste avant la fermeture de l'app : rendue à son écran, une fois la session connue.
   useEffect(() => {
     if (!restored || isLoading) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- résultat consommé une seule fois
-    setRestored(null);
-    void recoverPhoto(restored, userId)
-      .then((path) => {
-        const current = state.current;
-        if (!path || !current) return;
-        setPhotoRecovered(true);
-        current.push(appRoute(current.locale, path));
-      })
-      .catch(() => undefined);
+    let superseded = false;
+    void (async () => {
+      if (!userId) {
+        // Session lue en retard : l'effet repasse quand elle est connue, sans perdre la photo.
+        await tokenStorage.settled();
+        if (superseded || readStorage(TOKEN_KEY)) return;
+      }
+      setRestored(null);
+      const path = await recoverPhoto(restored, userId);
+      const current = state.current;
+      if (!path || !current) return;
+      setPhotoRecovered(true);
+      current.push(appRoute(current.locale, path));
+    })().catch(() => undefined);
+    return () => {
+      superseded = true;
+    };
   }, [restored, isLoading, userId]);
 
   // Achats intégrés : identité RevenueCat alignée sur la session (jamais pour un invité).

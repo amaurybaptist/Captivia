@@ -256,14 +256,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Synchronisation entre onglets : rotation (nouveau jeton) ou déconnexion (clé vidée) faite
-    // dans un autre onglet. `storage` n'est jamais émis dans l'onglet qui a écrit.
+    // Synchronisation entre onglets : rotation (nouveau jeton), connexion (jeton et compte) ou
+    // déconnexion (clé vidée) faite dans un autre onglet. `storage` n'est jamais émis dans l'onglet qui a écrit.
     const onStorage = (event: StorageEvent) => {
       // `key === null` : localStorage.clear() dans un autre onglet.
-      if (event.key !== null && event.key !== TOKEN_KEY) return;
-      const next = event.key === null ? null : event.newValue;
+      if (event.key !== null && event.key !== TOKEN_KEY && event.key !== USER_KEY) return;
+      const next = event.key === null ? null : event.key === TOKEN_KEY ? event.newValue : readStorage(TOKEN_KEY);
       if (next) {
         setToken(next);
+        const storedUser = parseStoredUser(readStorage(USER_KEY) ?? '');
+        if (storedUser) setUser(storedUser);
       } else {
         setToken(null);
         setUser(null);
