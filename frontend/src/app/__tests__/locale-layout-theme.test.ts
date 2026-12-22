@@ -34,7 +34,7 @@ describe('LocaleLayout theme bootstrap', () => {
     const bodyChildren = body.children.filter((child): child is ts.JsxElement | ts.JsxSelfClosingElement =>
       ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child),
     );
-    expect(bodyChildren.slice(0, 2).map(jsxTag)).toEqual(['Script', 'NextIntlClientProvider']);
+    expect(bodyChildren.slice(0, 2).map(jsxTag)).toEqual(['Script', 'IntlProvider']);
 
     const script = bodyChildren[0];
     const attributes = ts.isJsxSelfClosingElement(script) ? script.attributes.properties : script.openingElement.attributes.properties;
