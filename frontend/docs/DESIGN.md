@@ -432,7 +432,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   ou la taille proposée change : un test compare les dimensions aux données. Les chiffres affichés sont
   lus dans `content/habitat/species.json`.
 - **Offre** : `src/lib/offer.ts`, commun à la page Abonnement.
-- **Liens vers l'atelier, le quiz et le pied de page** : `prefetch={false}`, sinon leur code se
+- **Liens vers l'atelier, le quiz, la connexion et le pied de page** : `prefetch={false}`, sinon leur code se
   télécharge au défilement.
 
 ### 6.8 Pages légales, transparence, page publique, 404

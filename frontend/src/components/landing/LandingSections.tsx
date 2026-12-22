@@ -23,12 +23,13 @@ import { SpeciesSearch } from './SpeciesSearch';
  * confiance → recherche → questions → dernier appel. Textes : namespace `landing`
  * (docs/MESSAGING.md).
  *
- * Composants importés fichier par fichier, ici et dans les aperçus : le barillet `@/components/ui`
- * enverrait à l'accueil la molette de saisie, la modale et les champs, dont il ne se sert pas.
+ * Composants importés fichier par fichier, ici et dans les aperçus : un import du barillet
+ * `@/components/ui` depuis un composant serveur envoie au navigateur tous ses composants client.
  */
 
 /** Entrée de l'app : elle propose l'essai sans compte (mode invité). */
 export const APP_ENTRY = '/mes-animaux';
+/** Jamais préchargée : on vient ici pour commencer, pas pour se connecter. */
 const LOGIN = '/login';
 
 /** Bouton-lien de la landing : le libellé peut passer à la ligne sur 320 px (de, pt). */
@@ -85,7 +86,7 @@ export async function Hero({ locale }: Props) {
             <Link href={APP_ENTRY} className={cta()}>
               {t('hero.ctaPrimary')}
             </Link>
-            <Link href={LOGIN} className={cta('secondary')}>
+            <Link href={LOGIN} prefetch={false} className={cta('secondary')}>
               {t('hero.ctaSecondary')}
             </Link>
           </div>
@@ -533,7 +534,7 @@ export async function FinalCta({ locale }: Props) {
             <Link href={APP_ENTRY} className={cta()}>
               {t('final.cta')}
             </Link>
-            <Link href={LOGIN} className={cta('secondary')}>
+            <Link href={LOGIN} prefetch={false} className={cta('secondary')}>
               {t('final.secondary')}
             </Link>
           </div>
