@@ -65,13 +65,13 @@ async function pressLogout(page: Page, isMobile: boolean) {
 async function login(page: Page, account: Account) {
   await page.goto('/login');
   await submitLogin(page, account);
+  await expect(page.getByText(account.care).first()).toBeVisible();
 }
 
 async function submitLogin(page: Page, account: Account) {
   await page.getByRole('textbox', { name: 'E-mail' }).fill(account.email!);
   await page.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(VALID_PASSWORD);
   await page.getByRole('button', { name: 'Se connecter' }).click();
-  await expect(page.getByText(account.care).first()).toBeVisible();
 }
 
 async function cutNetwork(page: Page, context: BrowserContext) {
@@ -233,6 +233,9 @@ test('requête lente finie après l’arrivée d’un autre compte, dans le mêm
   await page.evaluate(() => Object.assign(window, { sameDocument: true }));
   await page.getByRole('link', { name: 'J’ai déjà un compte' }).locator('visible=true').first().click();
   await submitLogin(page, BRUNO);
+  // La connexion ramène à la page quittée (Compte) : ses animaux sont à un clic, sans recharger.
+  await page.getByRole('link', { name: 'Aujourd’hui' }).locator('visible=true').first().click();
+  await expect(page.getByText(BRUNO.care).first()).toBeVisible();
   expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
   slow.release();
   await expectNoTrace(page, ANNA);

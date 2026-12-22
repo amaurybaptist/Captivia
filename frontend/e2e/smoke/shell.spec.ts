@@ -36,6 +36,8 @@ const smallTargets = (page: Page) =>
       .filter((node) => {
         const box = node.getBoundingClientRect();
         if (box.width < 2 || box.height < 2 || getComputedStyle(node).visibility === 'hidden' || node.closest('[inert]')) return false;
+        // Contenu d'un `<details>` refermé : il a des dimensions, mais rien n'est à l'écran.
+        if (!node.checkVisibility()) return false;
         if (node.closest('p, dd, li > span, figcaption, summary, footer')) return false;
         const after = getComputedStyle(node, '::after');
         const height = after.content !== 'none' && after.position === 'absolute' ? Math.max(box.height, parseFloat(after.height) || 0) : box.height;

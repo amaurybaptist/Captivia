@@ -1,8 +1,11 @@
 import { API_ORIGIN } from '../support/mock-api';
 import { expect, runAxe, test } from '../support/test';
 
-const serious = async (page: import('@playwright/test').Page) =>
-  (await runAxe(page)).filter(({ impact }) => impact === 'critical' || impact === 'serious');
+/** Page remontée d'abord : axe compte comme trop petit un bouton à demi passé sous la barre collante. */
+const serious = async (page: import('@playwright/test').Page) => {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  return (await runAxe(page)).filter(({ impact }) => impact === 'critical' || impact === 'serious');
+};
 
 test('« Dangereux ou pas ? » se joue au clavier jusqu’au bilan, sans rien envoyer', async ({ page, api }) => {
   await page.goto('/jeu/dangers');

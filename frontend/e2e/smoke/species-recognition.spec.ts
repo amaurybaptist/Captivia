@@ -42,7 +42,7 @@ test.describe('Reconnaître les espèces', () => {
     await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
     // Crédits réunis sous la liste : aucun lien sortant entre deux choix.
     await page.getByText('Crédits des photos').click();
-    await expect(page.getByRole('link', { name: 'George Chernilevsky' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Viktor Strenada' })).toBeVisible();
     await choice.click();
     await expect(page.getByRole('button', { name: 'Suivant' })).toBeEnabled();
     await page.getByRole('button', { name: 'Suivant' }).click();
