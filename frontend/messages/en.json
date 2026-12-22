@@ -3398,7 +3398,7 @@
     "sheets": "Species guides",
     "habitat": "Habitat studio",
     "guides": "Guides",
-    "quiz": "Quiz",
+    "quiz": "Games",
     "dangers": "Hazards"
   },
   "habitatReadings": {
@@ -3774,13 +3774,18 @@
       "sheet": "Captivia species sheet",
       "habitat": "Set up its habitat",
       "dangers": "Dangerous foods and products"
+    },
+    "otherGames": {
+      "title": "Three more games",
+      "habitat": "Spot the mistakes in a 3D habitat.",
+      "dangers": "Sort foods and plants for your pet.",
+      "riddle": "Guess the animal, one clue at a time."
     }
   },
   "habitatGame": {
     "title": "What’s wrong here?",
     "intro": "A 3D habitat contains the kind of mistakes people often make. Spot them, find out why they matter, then watch the habitat get fixed.",
     "leave": "Leave",
-    "play": "Play",
     "how": {
       "title": "How to play",
       "look": "Look at the habitat and read the measurements.",

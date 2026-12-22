@@ -3398,7 +3398,7 @@
     "sheets": "Fiches espèces",
     "habitat": "Atelier d’habitat",
     "guides": "Guides",
-    "quiz": "Quiz",
+    "quiz": "Jeux",
     "dangers": "Dangers"
   },
   "habitatReadings": {
@@ -3774,13 +3774,18 @@
       "sheet": "Fiche Captivia",
       "habitat": "Préparer son habitat",
       "dangers": "Aliments et produits dangereux"
+    },
+    "otherGames": {
+      "title": "Trois autres jeux",
+      "habitat": "Repérez les erreurs dans un habitat en 3D.",
+      "dangers": "Classez aliments et plantes pour votre animal.",
+      "riddle": "Devinez l’animal, indice après indice."
     }
   },
   "habitatGame": {
     "title": "Qu’est-ce qui cloche ?",
     "intro": "Un habitat en 3D contient des erreurs comme on en voit souvent. Repérez-les, comprenez pourquoi, puis voyez-le se réparer.",
     "leave": "Quitter",
-    "play": "Jouer",
     "how": {
       "title": "Comment jouer",
       "look": "Observez l’habitat et lisez les mesures.",

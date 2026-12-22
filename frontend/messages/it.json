@@ -3398,7 +3398,7 @@
     "sheets": "Schede delle specie",
     "habitat": "Progetta l’habitat",
     "guides": "Guide",
-    "quiz": "Quiz",
+    "quiz": "Giochi",
     "dangers": "Pericoli"
   },
   "habitatReadings": {
@@ -3774,13 +3774,18 @@
       "sheet": "Scheda Captivia",
       "habitat": "Preparare il suo habitat",
       "dangers": "Alimenti e prodotti pericolosi"
+    },
+    "otherGames": {
+      "title": "Altri tre giochi",
+      "habitat": "Trova gli errori in un habitat in 3D.",
+      "dangers": "Classifica alimenti e piante per il tuo animale.",
+      "riddle": "Indovina l’animale, un indizio alla volta."
     }
   },
   "habitatGame": {
     "title": "Che cosa non va?",
     "intro": "Un habitat in 3D contiene errori di quelli che si vedono spesso. Trovali, scopri perché lo sono e guarda l’habitat sistemarsi.",
     "leave": "Esci",
-    "play": "Gioca",
     "how": {
       "title": "Come si gioca",
       "look": "Osserva l’habitat e leggi le misurazioni.",

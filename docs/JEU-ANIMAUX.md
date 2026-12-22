@@ -164,7 +164,7 @@ Une partie enregistrée porte l'empreinte de `game.json` : si les erreurs publi�
 | `src/lib/habitat/game/state.ts` | habitat correct, effet de chaque erreur, scène, place des repères |
 | `src/lib/habitat/game/scenario.ts` | tirage déterministe : une graine donne toujours la même partie |
 | `src/lib/habitat/game/round.ts`, `storage.ts` | déroulé, reprise ; `captivia:habitat-game:{daily,free}:v1:<compte>` sur l'appareil |
-| `src/components/habitat/game/` | écrans ; `HabitatGameEntry` est l'entrée à poser ailleurs, sans charger la 3D |
+| `src/components/habitat/game/` | écrans ; l’entrée du jeu est la liste « Trois autres jeux » de l’accueil (`quiz/OtherGames`) |
 
 La scène et le plan sont ceux de l'atelier. Trois options de `StudioScene` ne servent qu'au jeu : des repères libres avec un état (`markers[].position`, `markers[].state`), le couvercle (`lid`) et un courant fort (`strongFlow`). Sans elles, l'atelier est inchangé. Sans WebGL, le plan coté remplace la scène, avec les mêmes repères à toucher ; la liste donne toutes les mesures dans les deux cas.
 

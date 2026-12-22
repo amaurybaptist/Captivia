@@ -3398,7 +3398,7 @@
     "sheets": "Steckbriefe",
     "habitat": "Habitatplaner",
     "guides": "Ratgeber",
-    "quiz": "Quiz",
+    "quiz": "Spiele",
     "dangers": "Gefahren"
   },
   "habitatReadings": {
@@ -3774,13 +3774,18 @@
       "sheet": "Captivia-Steckbrief",
       "habitat": "Sein Gehege planen",
       "dangers": "Gefährliche Lebensmittel und Produkte"
+    },
+    "otherGames": {
+      "title": "Drei weitere Spiele",
+      "habitat": "Finden Sie die Fehler in einem 3D-Gehege.",
+      "dangers": "Ordnen Sie Lebensmittel und Pflanzen für Ihr Tier ein.",
+      "riddle": "Erraten Sie das Tier, Hinweis für Hinweis."
     }
   },
   "habitatGame": {
     "title": "Was stimmt hier nicht?",
     "intro": "In einem 3D-Habitat stecken Fehler, wie sie oft vorkommen. Finden Sie sie, erfahren Sie den Grund und sehen Sie zu, wie es in Ordnung gebracht wird.",
     "leave": "Verlassen",
-    "play": "Spielen",
     "how": {
       "title": "So wird gespielt",
       "look": "Sehen Sie sich das Habitat an und lesen Sie die Messwerte.",
