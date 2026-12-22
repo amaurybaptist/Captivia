@@ -18,7 +18,9 @@ import type {
   GbifSpecies,
 } from '../external/gbif.types';
 import { euInvasiveNotice, type EuInvasiveNotice } from './eu-invasive-species';
+import { foldWords } from './fold-words';
 import { currentSpeciesId } from './retired-species';
+import { parseSearchQuery } from './species-search';
 import { speciesGroup, type SpeciesGroup } from './species-groups';
 import { isBreedId } from './species-parent';
 import type {
@@ -241,6 +243,30 @@ const FISH_CLASSES = new Set([
 ]);
 
 /**
+ * GBIF cherche aussi dans ses descriptions : « nyctereutes procyonoides » ramenait un acarien. Seule
+ * compte une espèce dont un nom porte tous les mots demandés.
+ */
+export function namesCarry(
+  item: Partial<GbifSpecies>,
+  terms: readonly { stem: string }[],
+): boolean {
+  const vernacular = (item.vernacularNames ?? []).flatMap((v) =>
+    typeof v === 'string'
+      ? [v]
+      : Object.entries(v).flatMap(([key, value]) =>
+          key === 'language' || typeof value !== 'string' ? [] : [value],
+        ),
+  );
+  const words = [
+    item.canonicalName,
+    item.scientificName,
+    item.vernacularName,
+    ...vernacular,
+  ].flatMap((name) => (name ? foldWords(name) : []));
+  return terms.every(({ stem }) => words.some((w) => w.startsWith(stem)));
+}
+
+/**
  * Appartenance d'un résultat GBIF à une classe demandée par le site. La taxonomie de référence de
  * GBIF n'a ni « Reptilia » ni classe pour les poissons osseux : on compare à l'ordre pour les
  * premiers, à « Chordata sans classe » pour les seconds.
@@ -342,7 +368,7 @@ export class SpeciesService {
   ): Promise<SpeciesSearchResponse> {
     const q = query.trim().slice(0, 100);
     if (!q) return { results: [], total: 0, source: 'gbif' };
-    const cacheKey = `search:gbif:v2:${q.toLowerCase()}:${limit}:${offset}:${gbifClass ?? ''}`;
+    const cacheKey = `search:gbif:v3:${q.toLowerCase()}:${limit}:${offset}:${gbifClass ?? ''}`;
     const cached = this.cacheService.get(cacheKey) as
       | SpeciesSearchResponse
       | undefined;
@@ -353,14 +379,21 @@ export class SpeciesService {
         Math.min(limit * 3, 60),
         offset,
       );
+      const { terms } = parseSearchQuery(q);
       const animals = (response.results || []).filter(
         (item) =>
+          namesCarry(item, terms) &&
           (!item.kingdom || item.kingdom === 'Animalia') &&
           (!item.rank || MATCH_RANKS.has(String(item.rank))) &&
           (!gbifClass || isInGbifClass(item, gbifClass)),
       );
       const result: SpeciesSearchResponse =
         this.transformerService.transformSearchResults(animals.slice(0, limit));
+      result.results = result.results.map((item) => ({
+        ...item,
+        euInvasive:
+          euInvasiveNotice(item.canonicalName || item.scientificName) !== null,
+      }));
       result.total = animals.length;
       result.source = 'gbif';
       this.cacheService.set(cacheKey, result, 3600);

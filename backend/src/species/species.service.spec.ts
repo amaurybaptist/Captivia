@@ -154,8 +154,25 @@ describe('SpeciesService', () => {
             rank: 'SPECIES',
             class: 'Aves',
             scientificName: 'Gracula religiosa',
+            vernacularNames: [
+              { vernacularName: 'Mainate religieux', language: 'fra' },
+            ],
           },
-          { key: 4, kingdom: 'Animalia', rank: 'SPECIES', class: 'Mammalia' },
+          {
+            key: 4,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            class: 'Mammalia',
+            vernacularName: 'Mainate',
+          },
+          // Trouvée par GBIF dans une description, pas dans un nom.
+          {
+            key: 5,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            class: 'Aves',
+            scientificName: 'Sturnus vulgaris',
+          },
         ],
       });
 
@@ -172,6 +189,28 @@ describe('SpeciesService', () => {
       expect(
         mockSpeciesProfileService.searchFromProfile,
       ).not.toHaveBeenCalled();
+    });
+
+    it('source gbif : signale aussi une espèce de la liste de l’Union', async () => {
+      mockGbifService.searchSpecies.mockResolvedValue({
+        results: [
+          {
+            key: 2434552,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            canonicalName: 'Nyctereutes procyonoides',
+            scientificName: 'Nyctereutes procyonoides (Gray, 1834)',
+          },
+        ],
+      });
+      const result = await service.searchSpecies(
+        'nyctereutes procyonoides',
+        20,
+        0,
+        {},
+        'gbif',
+      );
+      expect(result.results[0]).toMatchObject({ euInvasive: true });
     });
 
     it('signale une espèce de la liste de l’Union (le seul statut affirmé sans relecture)', async () => {
@@ -820,7 +859,7 @@ describe('SpeciesService', () => {
 
         await service.searchSpecies('boa', 20, 0, {}, 'gbif');
         expect(mockCacheService.set).toHaveBeenCalledWith(
-          expect.stringContaining('search:gbif:v2:boa'),
+          expect.stringContaining('search:gbif:v3:boa'),
           expect.objectContaining({ source: 'gbif' }),
           3600,
         );
