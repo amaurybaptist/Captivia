@@ -113,6 +113,14 @@ describe('recherche', () => {
     expect(searchDangers(fr, 'ananas').matches.map((match) => match.item.id)).not.toContain('banana');
   });
 
+  it('place la plante la plus grave en tête quand deux portent le même nom', () => {
+    for (const items of [DANGER_ITEMS, [...DANGER_ITEMS].reverse()]) {
+      const ids = searchDangers(buildIndex(items, 'es'), 'lirio').matches.map((match) => match.item.id);
+      expect(ids[0]).toBe('lily');
+      expect(ids).toContain('iris');
+    }
+  });
+
   it('dit par quel synonyme la fiche a été trouvée', () => {
     const match = searchDangers(fr, 'Schokolade').matches[0];
     expect(match.via && normalizeText(match.via)).toContain('schokolade');

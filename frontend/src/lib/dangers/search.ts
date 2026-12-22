@@ -3,7 +3,7 @@
  * Une correspondance approchée est toujours signalée comme telle : sur une question de sécurité, on ne
  * répond pas à la place d'un autre mot.
  */
-import { DANGER_LOCALES, type DangerItem, type DangerLocale } from './data';
+import { DANGER_LEVELS, DANGER_LOCALES, type DangerItem, type DangerLocale } from './data';
 
 export function normalizeText(value: string): string {
   return value
@@ -153,6 +153,8 @@ function scoreTerm(query: string, tokens: string[], term: Term, score: WordScore
   return 1 + total + term.weight + (tokens.length - matched) * 4 + Math.min(term.words.length, 6) * 0.05;
 }
 
+const gravity = (item: DangerItem) => Math.min(...Object.values(item.levels).map(([level]) => DANGER_LEVELS.indexOf(level)));
+
 function run(index: DangerIndexEntry[], query: string, score: WordScore, every: boolean): DangerMatch[] {
   const text = words(query).join(' ');
   const tokens = significant(query);
@@ -170,7 +172,8 @@ function run(index: DangerIndexEntry[], query: string, score: WordScore, every: 
     const named = tokens.every((token) => terms[0].words.some((word) => word.startsWith(token) || sameStem(token, word)));
     found.push({ item, score: best.score, exact, ...(wanted.alias && !named ? { via: wanted.label } : {}) });
   }
-  return found.sort((a, b) => a.score - b.score);
+  // « lirio » nomme le lis, mortel pour le chat, et l'iris : à égalité, la fiche la plus grave d'abord.
+  return found.sort((a, b) => a.score - b.score || gravity(a.item) - gravity(b.item));
 }
 
 export function searchDangers(index: DangerIndexEntry[], query: string): DangerResults {

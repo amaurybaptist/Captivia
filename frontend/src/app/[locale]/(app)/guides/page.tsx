@@ -56,6 +56,7 @@ function GuideView() {
   const [searchError, setSearchError] = useState(false);
   const [query, setQuery] = useState<string | null>(null);
   const result = useRef<HTMLDivElement>(null);
+  const groupGuide = useRef<HTMLElement>(null);
 
   const personalAnimals = token && animals?.token === token ? animals.items : [];
   // Une seule bête au compte et rien de demandé : c'est son guide qui s'ouvre.
@@ -119,12 +120,14 @@ function GuideView() {
       if (!loading) previous.current = '';
       return;
     }
-    const moved = previous.current !== null && previous.current !== asked && !only;
+    const before = previous.current;
     previous.current = asked;
-    if (!moved) return;
-    result.current?.focus({ preventScroll: true });
-    result.current?.scrollIntoView({ block: 'start' });
-  }, [asked, loading, only, opened]);
+    if (before === null || before === asked || only) return;
+    // Même espèce, milieu choisi à l'instant : c'est le guide de ce milieu qu'on attend.
+    const target = id && before.startsWith(`${id}:`) ? groupGuide.current : result.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+  }, [asked, id, loading, only, opened]);
 
   function search(event: FormEvent) {
     event.preventDefault();
@@ -269,7 +272,7 @@ function GuideView() {
 
           {chosen && category ? (
             <>
-              <section aria-labelledby="guide-category-title" className="grid gap-6">
+              <section ref={groupGuide} tabIndex={-1} aria-labelledby="guide-category-title" className="guide-group">
                 <SectionHeader
                   level={2}
                   id="guide-category-title"

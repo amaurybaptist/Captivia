@@ -84,11 +84,18 @@ it('les deux animaux d’une même espèce restent sélectionnables séparément
 
 it('un poisson demande un choix de milieu et conserve son identité lors du changement', async () => {
   mocked.getSpecies.mockResolvedValue({ scientificName: 'Unknown fish', class: 'Actinopterygii' });
-  render(<GuidesPage />);
+  const { rerender } = render(<GuidesPage />);
   const choice = within((await screen.findByText('guides.chooseWater')).closest('[role]') as HTMLElement);
   expect(choice.getAllByRole('link')).toHaveLength(2);
   expect(choice.getByRole('link', { name: 'guides.categories.freshwater.title' })).toHaveAttribute('href', '/guides?category=freshwater&species=1');
   expect(choice.getByRole('link', { name: 'guides.categories.marine.title' })).toHaveAttribute('href', '/guides?category=marine&species=1');
+
+  // Le milieu choisi, c'est son guide qui vient à l'écran, pas de nouveau l'en-tête de l'espèce.
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('category=marine&species=1'));
+  rerender(<GuidesPage />);
+  expect(await screen.findByRole('heading', { name: 'guides.categories.marine.title' })).toBeInTheDocument();
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'guides.categories.marine.title' }));
+  expect(screen.getByRole('heading', { name: 'Unknown fish' })).toBeInTheDocument();
 });
 
 it('une erreur d’équipement conserve l’accès aux informations de l’espèce, sans bouton vers une boutique', async () => {
