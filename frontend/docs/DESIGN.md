@@ -481,9 +481,10 @@ depuis la section Sources. Matériel : liste sans lien marchand.
   arrêt de tabulation : flèches, Origine et Fin, Page précédente et suivante ; le jour choisi se lit
   dessous (à côté sur grand écran). Abonnement calendrier en trois étapes numérotées.
 - **Paramètres** : table des matières numérotée en mono + carte du profil ; chaque sous-page
-  s'ouvre sur `SettingsHeader` (retour + `SectionHeader`). Compte en `Card`s, suppression dans un
-  encart brique confirmé en `alertdialog`. Rappels : une seule page, qui commence par « Où arrivent
-  vos rappels » et un essai ; chaque réglage s'enregistre seul, un refus rétablit l'ancienne valeur.
+  s'ouvre sur `SettingsHeader` (retour + `SectionHeader`). Compte en `Card`s ; la suppression s'ouvre
+  par un bouton secondaire, le bouton brique plein n'existe que dans l'`alertdialog`. Rappels : une
+  seule page, qui commence par « Où arrivent vos rappels » et un essai ; chaque réglage s'enregistre
+  seul, un refus rétablit l'ancienne valeur.
 - **Abonnement** : deux `PlanCard`s, comparatif en vrai `<table>`, trois questions ; aucun prix.
 - **Dépenses** (`/depenses`) : saisie à gauche, filtres sur une ligne, puis une carte par devise (deux
   totaux, douze mois en barres, répartition en barres horizontales d'une seule teinte) et la liste par

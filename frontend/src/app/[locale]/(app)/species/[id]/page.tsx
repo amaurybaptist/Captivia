@@ -188,7 +188,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const distribution = Array.isArray(species.distribution) ? species.distribution.join(', ') : species.distribution?.trim() || null;
   const classification = [species.kingdom, species.phylum, species.class, species.order, species.family, species.genus].filter(Boolean);
   const readyPhoto = photo.status === 'ready' ? photo.photo : null;
-  const addHref = `/mes-animaux?addSpecies=${encodeURIComponent(String(speciesId))}&speciesName=${encodeURIComponent(latin)}`;
+  const addHref = `/mes-animaux?addSpecies=${encodeURIComponent(String(speciesId))}&speciesName=${encodeURIComponent(latin)}&speciesLabel=${encodeURIComponent(name)}`;
 
   const showFeeding = hasFeeding(species.feeding);
   const showHabitat = hasHabitat(species.habitat, distribution);

@@ -73,7 +73,7 @@ it('livre réellement un email à un serveur SMTP local, sans destinataire exter
     );
     expect(sent).toMatchObject({ sent: true, simulated: false });
     expect(recipient).toBe('RCPT TO:<recipient@example.test>');
-    expect(message).toMatch(/^Subject: .*Rappel local/m);
+    expect(message).toMatch(/^Subject: .*Rappel[ _]local/m);
     expect(message).toContain('Kiwi');
   } finally {
     for (const socket of sockets) socket.destroy();

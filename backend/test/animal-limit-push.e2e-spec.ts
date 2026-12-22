@@ -22,7 +22,7 @@ describe('Free animal limit and push subscriptions (W1-08)', () => {
       .post('/auth/register')
       .send({
         email: `w108-${label}-${stamp}@captivia.com`,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       })

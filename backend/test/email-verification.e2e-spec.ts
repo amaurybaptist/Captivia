@@ -141,11 +141,16 @@ describe('Auth E2E — vérification d’e-mail (W2-04)', () => {
       const meAfter = await me(body(reg).accessToken).expect(200);
       expect(meAfter.body).toMatchObject({ emailVerified: true });
 
-      // Usage unique
-      await request(server())
+      // Second passage (lien ouvert deux fois, ou pré-chargé par la messagerie) : « déjà fait »,
+      // pas une erreur. Avant AUTH-21, la personne lisait « lien invalide ».
+      const again = await request(server())
         .post('/auth/verify-email')
         .send({ token })
-        .expect(400);
+        .expect(200);
+      expect(again.body).toMatchObject({
+        emailVerified: true,
+        alreadyVerified: true,
+      });
     });
 
     it('token expiré → 400', async () => {

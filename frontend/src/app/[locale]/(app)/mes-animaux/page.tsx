@@ -67,7 +67,8 @@ function TodayPageContent() {
   const [addBusy, setAddBusy] = useState(false);
   // Le parcours du premier animal va jusqu'aux premiers soins, même une fois l'animal créé.
   const [onboarding, setOnboarding] = useState(false);
-  const [preselected, setPreselected] = useState<{ id: number; name: string } | null>(null);
+  const [preselected, setPreselected] = useState<{ id: number; name: string; label?: string } | null>(null);
+  const [lockedOpen, setLockedOpen] = useState(false);
 
   const timeZone = agenda?.timeZone ?? overview?.timeZone ?? deviceTimeZone() ?? 'UTC';
   const today = agenda?.today ?? overview?.today ?? dayInZone(new Date(), timeZone);
@@ -91,11 +92,16 @@ function TodayPageContent() {
     if (!addSpecies || !speciesName) return;
     const id = parseInt(addSpecies, 10);
     if (Number.isNaN(id)) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
-    setPreselected({ id, name: speciesName });
-    if (animals.length + archived.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
-  }, [searchParams, user, authLoading, data.status, animals.length, archived.length, pathname, router]);
+    // Limite atteinte : dite avant le formulaire, pas après l'avoir rempli.
+    if (!canAddAnimal) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
+      setLockedOpen(true);
+      return;
+    }
+    setPreselected({ id, name: speciesName, label: searchParams.get('speciesLabel') ?? undefined });
+    if (animals.length + archived.length > 0) setAddOpen(true);
+  }, [searchParams, user, authLoading, data.status, animals.length, archived.length, canAddAnimal, pathname, router]);
 
   // App native : photo d'un nouvel animal reprise après un redémarrage, le formulaire l'attend.
   useEffect(() => {
@@ -282,6 +288,10 @@ function TodayPageContent() {
             onBusyChange={setAddBusy}
           />
         ) : null}
+      </Modal>
+
+      <Modal open={lockedOpen} onClose={() => setLockedOpen(false)} title={t('guest.lockedModalTitle')} size="md">
+        {lockedOpen ? <AddAnimalLockedSlot isGuest={guest} /> : null}
       </Modal>
 
       <CareFeedback feedback={actions.feedback} onDismiss={actions.dismiss} />

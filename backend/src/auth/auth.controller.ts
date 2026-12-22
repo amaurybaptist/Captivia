@@ -2,13 +2,16 @@ import {
   Controller,
   Post,
   Body,
+  Delete,
   Get,
+  Param,
   UseGuards,
   Request,
   HttpCode,
   HttpStatus,
   Headers,
 } from '@nestjs/common';
+import type { Request as HttpRequest } from 'express';
 import {
   ApiTags,
   ApiOperation,
@@ -31,13 +34,29 @@ import {
   AuthRateLimitGuard,
   GuestCreationRateLimitGuard,
 } from '../common/guards/rate-limit.guard';
-import { CreateGuestDto, UpgradeGuestDto } from './dto/guest.dto';
+import {
+  ClaimGuestDto,
+  CreateGuestDto,
+  UpgradeGuestDto,
+} from './dto/guest.dto';
+import { ChangeEmailDto, ConfirmEmailChangeDto } from './dto/change-email.dto';
 import { GuestForbidden, NoGuestGuard } from '../common/guest';
+import { clientRateLimitKey } from '../common/http/client-ip';
+import { EmailChangeService } from './email-change.service';
+import { GuestClaimService } from './guest-claim.service';
+import { SessionsService } from './sessions.service';
+
+type AuthenticatedRequest = { user: AuthenticatedUser };
 
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly emailChange: EmailChangeService,
+    private readonly guestClaim: GuestClaimService,
+    private readonly sessions: SessionsService,
+  ) {}
 
   @Post('register')
   @UseGuards(AuthRateLimitGuard)
@@ -94,6 +113,31 @@ export class AuthController {
     return this.authService.upgradeGuest(req.user.id, dto, { userAgent });
   }
 
+  @Post('claim-guest')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(AuthRateLimitGuard, JwtAuthGuard, NoGuestGuard)
+  @GuestForbidden('claim_guest')
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary:
+      'Attach the animal of a guest session to the signed-in account (all its data moves, the guest is removed)',
+  })
+  @ApiResponse({ status: 200, description: 'Attached: {animals}' })
+  @ApiResponse({
+    status: 400,
+    description: 'Guest session unknown or expired (GUEST_SESSION_INVALID)',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'No free slot (ANIMAL_LIMIT): the guest session is untouched',
+  })
+  async claimGuest(
+    @Request() req: AuthenticatedRequest,
+    @Body() dto: ClaimGuestDto,
+  ) {
+    return this.guestClaim.claim(req.user.id, dto.guestRefreshToken);
+  }
+
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @UseGuards(AuthRateLimitGuard)
@@ -102,9 +146,13 @@ export class AuthController {
   @ApiResponse({ status: 401, description: 'Invalid credentials' })
   async login(
     @Body() loginDto: LoginDto,
+    @Request() req: HttpRequest,
     @Headers('user-agent') userAgent?: string,
   ) {
-    return this.authService.login(loginDto, { userAgent });
+    return this.authService.login(loginDto, {
+      userAgent,
+      ip: clientRateLimitKey(req),
+    });
   }
 
   @Post('refresh')
@@ -151,6 +199,72 @@ export class AuthController {
   @ApiResponse({ status: 200, description: 'All sessions revoked' })
   async logoutAll(@Request() req: { user: { id: string } }) {
     return this.authService.logoutAll(req.user.id);
+  }
+
+  @Get('sessions')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'List the devices signed in to my account' })
+  @ApiResponse({
+    status: 200,
+    description: '{id, device, lastActiveAt, current}[] (current one first)',
+  })
+  async listSessions(@Request() req: AuthenticatedRequest) {
+    return this.sessions.list(req.user.id, req.user.sessionId);
+  }
+
+  @Delete('sessions/:id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Sign one of my devices out' })
+  @ApiResponse({ status: 204, description: 'Signed out' })
+  @ApiResponse({ status: 404, description: 'Unknown session' })
+  async revokeSession(
+    @Request() req: AuthenticatedRequest,
+    @Param('id') id: string,
+  ): Promise<void> {
+    await this.sessions.revoke(req.user.id, id);
+  }
+
+  @Post('change-email')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(AuthRateLimitGuard, JwtAuthGuard, NoGuestGuard)
+  @GuestForbidden('email_change')
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary:
+      'Request an address change (password required): a link is sent to the new address, a notice to the current one',
+  })
+  @ApiResponse({ status: 200, description: '{pendingEmail}' })
+  @ApiResponse({ status: 401, description: 'INVALID_PASSWORD' })
+  @ApiResponse({
+    status: 429,
+    description: 'At most 1 per minute and 5 per 24 h',
+  })
+  async changeEmail(
+    @Request() req: AuthenticatedRequest,
+    @Body() dto: ChangeEmailDto,
+  ) {
+    return this.emailChange.request(
+      req.user.id,
+      dto.password,
+      dto.newEmail,
+      req.user.sessionId,
+    );
+  }
+
+  @Post('confirm-email-change')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(AuthRateLimitGuard)
+  @ApiOperation({
+    summary: 'Apply an address change with the token received by email',
+  })
+  @ApiResponse({ status: 200, description: '{email, alreadyConfirmed}' })
+  @ApiResponse({ status: 400, description: 'EMAIL_LINK_INVALID' })
+  @ApiResponse({ status: 409, description: 'EMAIL_TAKEN' })
+  async confirmEmailChange(@Body() dto: ConfirmEmailChangeDto) {
+    return this.emailChange.confirm(dto.token);
   }
 
   @Post('verify-email')
@@ -205,7 +319,11 @@ export class AuthController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Change password (authenticated user)' })
   @ApiResponse({ status: 200, description: 'Password updated' })
-  @ApiResponse({ status: 401, description: 'Current password incorrect' })
+  @ApiResponse({
+    status: 401,
+    description:
+      'Current password incorrect (INVALID_PASSWORD) or session expired',
+  })
   async changePassword(
     @Request() req: { user: { id: string } },
     @Body() dto: ChangePasswordDto,
@@ -225,7 +343,8 @@ export class AuthController {
   @ApiOperation({ summary: 'Get current user profile' })
   @ApiResponse({ status: 200, description: 'User profile' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
-  getProfile(@Request() req: { user: AuthenticatedUser }) {
-    return req.user;
+  getProfile(@Request() req: AuthenticatedRequest) {
+    const { sessionId: _sessionId, ...profile } = req.user;
+    return profile;
   }
 }

@@ -118,6 +118,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `FRONTEND_URL` | Render | `https://captivia.net` | Oui (*) |
 | `PUBLIC_WEB_URL` | Render | `https://captivia.net` (liens des e-mails, pages publiques) | Oui (*) |
 | `TRUST_PROXY` | Render | `true` | Oui |
+| `CLIENT_IP_HEADER` | Render | `cf-connecting-ip` (voir § 5.1) | Oui : sans elle, les limites de débit comptent un nœud Cloudflare partagé, pas le visiteur |
 | `HOST` | Render | `0.0.0.0` | Oui |
 | `CACHE_TYPE`, `REDIS_ENABLED`, `LOG_LEVEL` | Render | `memory`, `false`, `info` | Défauts du Blueprint |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS` | Render | Brevo | Oui dès W3-01. Sans `MAIL_FROM`, les rappels par e-mail ne partent pas |
@@ -156,6 +157,18 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `BACKUP_AGE_RECIPIENT` | GitHub, environnement `production` | clé publique age (`age1…`) | Oui (sinon aucune sauvegarde) |
 | `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | GitHub, environnement `production` | bucket R2 privé des sauvegardes (§ 3.2) | Recommandé |
 | `API_URL`, `SITE_URL` | GitHub Variables | URL de l'API et du site | Non (défauts dans `scripts/ci/check-production.mjs`) |
+
+### 5.1 IP du visiteur et limites de débit
+
+Une requête traverse Cloudflare, puis le répartiteur de Render, puis l'API. Avec `TRUST_PROXY=true` seul, `request.ip` est l'adresse d'un nœud Cloudflare : des inconnus partageaient les mêmes compteurs (création d'invité, connexion, filet global).
+
+- `CLIENT_IP_HEADER=cf-connecting-ip` fait lire l'adresse écrite par Cloudflare (`backend/src/common/http/client-ip.ts`). Le navigateur ne peut pas la choisir : Cloudflare répond 403 (`error code: 1000`) à toute requête qui apporte déjà cet en-tête.
+- `X-Forwarded-For` et `True-Client-IP` ne sont jamais utilisés : Cloudflare et Render les transmettent avec ce que le client y a écrit.
+- L'en-tête est ignoré si la connexion ne vient pas d'un réseau privé (API exposée directement) : un avertissement `CLIENT_IP_HEADER ignoré` est journalisé une fois et la limite retombe sur `request.ip`.
+- Ne pas définir la variable en local, sous Docker ou chez un hébergeur sans Cloudflare : l'en-tête y serait falsifiable. Toute autre valeur est refusée au démarrage.
+- Une IPv6 est comptée par préfixe /64.
+
+**Contrôle après déploiement**, depuis deux réseaux différents (Wi-Fi, puis 4G) : `curl -sI https://<api>/affiliate-stores | grep -i x-ratelimit-remaining`. Le compteur du second réseau ne doit pas continuer celui du premier.
 
 ### API externes : résilience et intégrations (W1-04, W3-05)
 

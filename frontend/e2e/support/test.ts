@@ -59,6 +59,7 @@ export {
   GUEST_TOKEN,
   UPGRADED_TOKEN,
   TAKEN_EMAIL,
+  EMAIL_CHANGE_TOKEN,
   fixture,
   type MockAnimal,
   type MockAgendaItem,

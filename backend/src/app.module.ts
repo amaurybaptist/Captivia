@@ -1,9 +1,10 @@
 import { HabitatsModule } from './habitats/habitats.module';
 import { QuizModule } from './quiz/quiz.module';
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { ClientIpThrottlerGuard } from './common/guards/client-ip-throttler.guard';
 import { envValidationSchema } from './config/env.validation';
 import { GLOBAL_THROTTLE } from './config/throttle.config';
 import { SpeciesModule } from './species/species.module';
@@ -39,6 +40,7 @@ import { AccountModule } from './account/account.module';
 import { AgendaModule } from './agenda/agenda.module';
 import { MaintenanceModule } from './maintenance/maintenance.module';
 import { CommunityModule } from './community/community.module';
+import { RejectNullBytesMiddleware } from './common/http/reject-null-bytes.middleware';
 import { ExternalHttpModule } from './external/http/external-http.module';
 
 @Module({
@@ -50,7 +52,7 @@ import { ExternalHttpModule } from './external/http/external-http.module';
     }),
     // Logs structurés pino (JSON en production, pino-pretty en dev), request-id, redaction.
     LoggerModule.forRoot(buildLoggerParams()),
-    // Rate limiting global par IP (120 req/min) ; durci par @Throttle sur les routes à API externes.
+    // Rate limiting global par IP de visiteur (300 req/min) ; durci par @Throttle sur les routes à API externes.
     ThrottlerModule.forRoot({ throttlers: [GLOBAL_THROTTLE] }),
     // Client HTTP sortant partagé (timeout, retry, disjoncteurs) — global.
     ExternalHttpModule,
@@ -89,6 +91,10 @@ import { ExternalHttpModule } from './external/http/external-http.module';
     HealthModule,
     CommonModule,
   ],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [{ provide: APP_GUARD, useClass: ClientIpThrottlerGuard }],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RejectNullBytesMiddleware).forRoutes('*path');
+  }
+}

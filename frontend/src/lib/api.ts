@@ -1,5 +1,7 @@
 import { API_URL } from './config';
 import type { CarnetExport, CarnetHealthRecord } from './carnet';
+import type { AuthPayload, SessionUser } from './guest';
+import { deviceTimeZone } from './device';
 import { refreshAccessToken } from './session';
 import { notifyCareChanged, notifyCareScheduled } from './care-events';
 import { offlineRead } from './offline/reads';
@@ -62,6 +64,9 @@ export interface PublicAnimalProfile {
   /** Présent uniquement pendant un avis de recherche. */
   lost?: PublicLostNotice;
 }
+
+/** 401 : mot de passe redemandé (changement, suppression, nouvelle adresse) et refusé. */
+export const INVALID_PASSWORD_CODE = 'INVALID_PASSWORD';
 
 export interface PublicSpecies {
   /** Nom courant français. */
@@ -137,12 +142,15 @@ export class ApiError extends Error {
   readonly status: number;
   /** Code machine renvoyé par l'API (ex. `GUEST_ACCOUNT`, `ANIMAL_LIMIT`, `EMAIL_NOT_VERIFIED`). */
   readonly code?: string;
+  /** 429 : secondes à attendre, quand l'API les donne. */
+  readonly retryAfter?: number;
 
-  constructor(status: number, message: string, code?: string) {
+  constructor(status: number, message: string, code?: string, retryAfter?: number) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     if (code) this.code = code;
+    if (retryAfter) this.retryAfter = retryAfter;
   }
 }
 
@@ -150,9 +158,9 @@ export interface RequestOptions {
   /** Délai maximal en ms (15 s par défaut). */
   timeoutMs?: number;
   /**
-   * Émettre `auth:logout` sur une réponse 401. Par défaut : uniquement si la requête porte un
-   * en-tête Authorization. À désactiver pour les endpoints où 401 signifie autre chose qu'une
-   * session expirée (ex. mot de passe actuel incorrect). Jamais déclenché sur 403.
+   * Renouveler la session (puis émettre `auth:logout` si elle est perdue) sur une réponse 401. Par
+   * défaut : uniquement si la requête porte un en-tête Authorization. Un 401 `INVALID_PASSWORD`
+   * (mot de passe redemandé) ne touche jamais à la session. Jamais déclenché sur 403.
    */
   logoutOn401?: boolean;
   /** Écriture d'arrière-plan : son échec sans réseau n'est pas annoncé à l'écran. */
@@ -185,6 +193,20 @@ function isTimeoutError(err: unknown): boolean {
 function notifyUnauthorized() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('auth:logout'));
+  }
+}
+
+/**
+ * Le 401 vise le mot de passe saisi, pas la session : l'API le dit par son code. Sans cette lecture,
+ * « jeton expiré » et « mauvais mot de passe » se confondaient dans les deux sens.
+ */
+async function isPasswordRefusal(response: Response): Promise<boolean> {
+  if (typeof response.clone !== 'function') return false;
+  try {
+    const body = (await response.clone().json()) as { code?: unknown } | null;
+    return body?.code === INVALID_PASSWORD_CODE;
+  } catch {
+    return false;
   }
 }
 
@@ -240,6 +262,8 @@ async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: n
   try {
     return await fetch(url, { ...init, ...cache, signal: init?.signal ?? timeoutSignal(timeoutMs) });
   } catch (err) {
+    // Requête abandonnée par l'écran qui l'a lancée : ce n'est pas une panne.
+    if (init?.signal?.aborted && (err as { name?: string }).name === 'AbortError') throw err;
     if (isNetworkError(err) || isTimeoutError(err)) {
       if (isOffline()) {
         if (write && !quiet) noteWriteRefused(true);
@@ -264,6 +288,7 @@ async function sessionFetch(url: string, init?: RequestInit, options: RequestOpt
   if (response.status !== 401 || !(logoutOn401 ?? hasAuthorization(init))) {
     return response;
   }
+  if (await isPasswordRefusal(response)) return response;
   const failedToken = bearerOf(init);
   if (!failedToken) {
     notifyUnauthorized();
@@ -272,12 +297,13 @@ async function sessionFetch(url: string, init?: RequestInit, options: RequestOpt
   let refreshed = await refreshAccessToken(failedToken);
   if (!refreshed.ok) return refreshFailed(refreshed.revoked, response);
   let retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs, quiet);
+  if (retried.status === 401 && (await isPasswordRefusal(retried))) return retried;
   if (retried.status === 401 && refreshed.reused) {
     refreshed = await refreshAccessToken(refreshed.accessToken, { force: true });
     if (!refreshed.ok) return refreshFailed(refreshed.revoked, retried);
     retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs, quiet);
   }
-  if (retried.status === 401) notifyUnauthorized();
+  if (retried.status === 401 && !(await isPasswordRefusal(retried))) notifyUnauthorized();
   return retried;
 }
 
@@ -377,8 +403,13 @@ export async function request<T = any>(url: string, init?: RequestInit, options?
   const response = await safeFetch(url, init, options);
   const data = await readJson(response, isWrite(init));
   if (!response.ok) {
-    const code = (data as { code?: unknown } | null)?.code;
-    throw new ApiError(response.status, errorMessage(data, response), typeof code === 'string' ? code : undefined);
+    const { code, retryAfter } = (data ?? {}) as { code?: unknown; retryAfter?: unknown };
+    throw new ApiError(
+      response.status,
+      errorMessage(data, response),
+      typeof code === 'string' ? code : undefined,
+      typeof retryAfter === 'number' ? retryAfter : undefined,
+    );
   }
   return data as T;
 }
@@ -566,6 +597,14 @@ export interface SubscriptionStatusView {
   currentPeriodEnd?: string | null;
   willRenew?: boolean;
   manageUrl?: string | null;
+}
+
+/** GET /auth/sessions — un appareil ou navigateur connecté au compte. */
+export interface DeviceSession {
+  id: string;
+  device: { os: string | null; browser: string | null; app: boolean };
+  lastActiveAt: string;
+  current: boolean;
 }
 
 /** Soin à rappeler créé : prévient l'app native (rappels de l'appareil, proposition des notifications). */
@@ -1213,35 +1252,19 @@ export const api = {
     locale = 'fr',
     consent?: { acceptTerms: boolean; ageConfirmed: boolean },
   ) => {
-    const response = await safeFetch(`${API_URL}/auth/register`, {
+    return request<AuthPayload>(`${API_URL}/auth/register`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email, password, locale, ...consent }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, locale, timezone: deviceTimeZone(), ...consent }),
     });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      // ApiError : l'écran d'inscription traduit lui-même le statut (409 = adresse déjà utilisée).
-      throw new ApiError(response.status, errorMessage(data, response));
-    }
-    return data;
   },
 
   login: async (email: string, password: string) => {
-    const response = await safeFetch(`${API_URL}/auth/login`, {
+    return request<AuthPayload>(`${API_URL}/auth/login`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      // ApiError : l'écran de connexion traduit lui-même un 401 (identifiants refusés).
-      throw new ApiError(response.status, errorMessage(data, response));
-    }
-    return data;
   },
 
   forgotPassword: async (email: string) => {
@@ -1275,8 +1298,6 @@ export const api = {
         },
         body: JSON.stringify({ currentPassword, newPassword }),
       },
-      // 401 = « mot de passe actuel incorrect » : ce n'est pas une session expirée.
-      { logoutOn401: false }
     );
   },
 
@@ -1299,7 +1320,7 @@ export const api = {
 
   /** W2-04 — valide le lien reçu par e-mail. */
   verifyEmail: async (token: string) => {
-    return request<{ message: string; emailVerified: boolean }>(`${API_URL}/auth/verify-email`, {
+    return request<{ message: string; emailVerified: boolean; alreadyVerified?: boolean }>(`${API_URL}/auth/verify-email`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token }),
@@ -1312,6 +1333,56 @@ export const api = {
       `${API_URL}/auth/resend-verification`,
       { method: 'POST', headers: { Authorization: `Bearer ${token}` } },
     );
+  },
+
+  /** Langue et fuseau du compte (e-mails, notifications). Accepté aussi pour un invité. */
+  updateProfile: async (token: string, data: { locale?: string; timezone?: string }) => {
+    return request<SessionUser>(`${API_URL}/users/me`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    });
+  },
+
+  /** Acceptation de la version des conditions affichée par ce site (409 `TERMS_VERSION_MISMATCH`). */
+  acceptTerms: async (token: string, version: string) => {
+    return request<SessionUser>(`${API_URL}/users/me/terms`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ version }),
+    });
+  },
+
+  /** Appareils connectés (une session par appareil ou navigateur). */
+  getSessions: async (token: string): Promise<DeviceSession[]> => {
+    const list = await request<unknown>(`${API_URL}/auth/sessions`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return Array.isArray(list) ? (list as DeviceSession[]) : [];
+  },
+
+  revokeSession: async (token: string, id: string) => {
+    await request(`${API_URL}/auth/sessions/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
+  /** Envoie un lien de confirmation à la nouvelle adresse ; l'ancienne reste valable jusque-là. */
+  changeEmail: async (token: string, newEmail: string, password: string) => {
+    return request<{ pendingEmail: string }>(`${API_URL}/auth/change-email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ newEmail, password }),
+    });
+  },
+
+  confirmEmailChange: async (linkToken: string) => {
+    return request<{ email: string; alreadyConfirmed: boolean }>(`${API_URL}/auth/confirm-email-change`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: linkToken }),
+    });
   },
 
   getProfile: async (token: string) => {
@@ -1415,3 +1486,8 @@ export const api = {
     });
   },
 };
+
+/** Le serveur répond-il ? Question sans session, qui rejette s'il est injoignable. */
+export async function isApiAwake(): Promise<boolean> {
+  return (await fetch(`${API_URL}/health`, { cache: 'no-store' })).ok;
+}

@@ -231,6 +231,26 @@ describe('envValidationSchema', () => {
     });
   });
 
+  describe('CLIENT_IP_HEADER', () => {
+    it.each(['cf-connecting-ip', 'CF-Connecting-IP', ''])(
+      'accepte « %s »',
+      (value) => {
+        expect(
+          validate({ ...baseProd, CLIENT_IP_HEADER: value }).error,
+        ).toBeUndefined();
+      },
+    );
+
+    it.each(['x-forwarded-for', 'true-client-ip', 'x-real-ip'])(
+      'refuse %s, qu’un visiteur peut écrire lui-même',
+      (value) => {
+        expect(
+          validate({ ...baseProd, CLIENT_IP_HEADER: value }).error?.message,
+        ).toContain('CLIENT_IP_HEADER');
+      },
+    );
+  });
+
   describe('GUEST_RETENTION_DAYS (mode invité)', () => {
     it('vaut 90 par défaut et accepte un entier de 1 à 3650', () => {
       expect(validate(baseProd).value.GUEST_RETENTION_DAYS).toBe(90);

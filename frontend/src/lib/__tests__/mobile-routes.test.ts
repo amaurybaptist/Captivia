@@ -69,7 +69,7 @@ const REPLACED: Record<string, string> = {
 };
 
 it.each(appPages.filter((page) => !page.includes('[')))('%s s’ouvre telle quelle dans l’app', (page) => {
-  const query = ['/reset-password', '/verifier-email'].includes(page) ? '?token=t0k' : '';
+  const query = ['/reset-password', '/verifier-email', '/confirmer-adresse'].includes(page) ? '?token=t0k' : '';
   expect(mapWebUrlToAppRoute(`https://captivia.net${page}${query}`)).toBe(REPLACED[page] ?? `/fr${page}/${query}`);
   expect(boot(`/de${page}${query}`)).toBe(`/de${page}/index.html${query}`);
 });

@@ -401,7 +401,7 @@ describe('Carnet — accès et limite d’animaux (E2E)', () => {
           type: 'surgery',
           title: 'Contrôle',
           date: '2026-02-01',
-          details: { note: 'a\u0000b', liste: ['c\u0000'] },
+          details: { note: 'a\ud83db', liste: ['c\ud83d'] },
         })
         .expect(201);
       expect(act.body).toMatchObject({ details: { note: 'ab', liste: ['c'] } });

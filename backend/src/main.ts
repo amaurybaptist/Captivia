@@ -30,9 +30,10 @@ async function bootstrap() {
   app.useLogger(app.get(PinoLogger));
   const logger = new Logger('Bootstrap');
 
-  // Trust proxy: à activer UNIQUEMENT derrière un reverse proxy de confiance (nginx, traefik…).
-  // Avec 'trust proxy' actif, Express extrait la vraie IP client depuis X-Forwarded-For
-  // (entrée ajoutée par le proxy, non spoofable). Sans proxy, request.ip = adresse socket.
+  // Trust proxy : à activer UNIQUEMENT derrière un reverse proxy de confiance (nginx, traefik…).
+  // Express lit alors request.ip dans l'entrée de X-Forwarded-For ajoutée par ce proxy. Derrière
+  // Cloudflare + Render, cette entrée est un nœud partagé : l'IP du visiteur vient de
+  // CLIENT_IP_HEADER (common/http/client-ip.ts).
   // TRUST_PROXY : 'true' (= 1 saut), un entier N (nombre de proxies de confiance devant l'app),
   // ou absent/'false' (désactivé).
   app.set('trust proxy', resolveTrustProxy(process.env.TRUST_PROXY));

@@ -61,7 +61,7 @@ describe('Agenda des soins E2E', () => {
       .post('/auth/register')
       .send({
         email: `agenda-${tag}-${Date.now()}-${Math.floor(Math.random() * 1e5)}@captivia.local`,
-        password: 'password123',
+        password: 'gecko-lent-42',
         ...TERMS,
       })
       .expect(201);

@@ -35,7 +35,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException();
     }
 
-    const user = await this.authService.validateUser(payload.sub, tokenVersion);
+    const sessionId = typeof payload.sid === 'string' ? payload.sid : undefined;
+
+    const user = await this.authService.validateUser(
+      payload.sub,
+      tokenVersion,
+      sessionId,
+    );
 
     if (!user) {
       throw new UnauthorizedException();

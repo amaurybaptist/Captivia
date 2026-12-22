@@ -24,7 +24,10 @@ export type GuestRestrictedAction =
   | 'subscription'
   | 'password'
   | 'quiz_ranking'
-  | 'email_verification';
+  | 'email_verification'
+  | 'email_change'
+  | 'terms'
+  | 'claim_guest';
 
 const GUEST_MESSAGES: Record<GuestRestrictedAction, string> = {
   public_link: 'Create an account to share a public page for your animal.',
@@ -36,6 +39,10 @@ const GUEST_MESSAGES: Record<GuestRestrictedAction, string> = {
   password: 'Guest accounts have no password: create an account first.',
   email_verification:
     'Guest accounts have no e-mail address: create an account first.',
+  email_change:
+    'Guest accounts have no e-mail address: create an account first.',
+  terms: 'Guests accept the terms when they create an account.',
+  claim_guest: 'Sign in to an account to attach a guest animal to it.',
 };
 
 export class GuestAccountException extends ForbiddenException {

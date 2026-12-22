@@ -68,6 +68,5 @@ export const APP_HOME_PATH = '/mes-animaux';
  */
 export const SHOP_ENABLED: boolean = process.env.NEXT_PUBLIC_SHOP_ENABLED === 'true';
 
-/** Longueur du mot de passe : alignée sur la validation backend (inscription, reset, changement). */
+/** Longueur minimale du mot de passe, alignée sur la validation backend (limite haute : `lib/password.ts`). */
 export const PASSWORD_MIN_LENGTH = 10;
-export const PASSWORD_MAX_LENGTH = 128;

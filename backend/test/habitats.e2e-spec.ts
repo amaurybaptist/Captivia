@@ -8,6 +8,7 @@ import * as request from 'supertest';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { PrismaModule } from '../src/prisma/prisma.module';
 import { AuthModule } from '../src/auth/auth.module';
+import { EntitlementModule } from '../src/entitlement/entitlement.module';
 import { HabitatsModule } from '../src/habitats/habitats.module';
 import { assertIsolatedDatabase } from './isolated-database';
 
@@ -83,6 +84,7 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
         PrismaModule,
+        EntitlementModule,
         AuthModule,
         HabitatsModule,
       ],

@@ -1,16 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { api } from '@/lib/api';
 import { isGuestUser } from '@/lib/guest';
+import { useNextPath, withNext } from '@/lib/return-path';
 import { Alert, SkeletonGroup, Skeleton, buttonClasses } from '@/components/ui';
 import { AuthFrame, AuthPanel } from '@/components/auth/AuthFrame';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { UpgradeGuestForm } from '@/components/guest/UpgradeGuestForm';
+import { useGuestAnimalName } from '@/components/guest/useGuestAnimalName';
 
 /** Ce qui suit l'invité dans son compte : le même utilisateur côté API, donc tout. */
 function KeptPanel({ animalName }: { animalName?: string }) {
@@ -42,26 +43,11 @@ function KeptPanel({ animalName }: { animalName?: string }) {
  */
 export default function SaveGuestDataPage() {
   const t = useTranslations('guest');
-  const { user, token, isLoading } = useAuth();
-  const [animalName, setAnimalName] = useState<string | undefined>();
+  const { user, isLoading } = useAuth();
+  const next = useNextPath();
+  const animalName = useGuestAnimalName();
   const [upgradedEmail, setUpgradedEmail] = useState<string | null>(null);
   const guest = isGuestUser(user);
-
-  useEffect(() => {
-    if (!guest || !token) return;
-    let cancelled = false;
-    api
-      .getMyAnimals(token)
-      .then((animals) => {
-        if (cancelled || !Array.isArray(animals)) return;
-        const first = animals[0] as { name?: unknown } | undefined;
-        if (typeof first?.name === 'string') setAnimalName(first.name);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [guest, token]);
 
   if (isLoading) {
     return (
@@ -90,14 +76,23 @@ export default function SaveGuestDataPage() {
             severity="info"
             title={upgradedEmail ? t('upgradeSuccess', { email: upgradedEmail }) : t('upgradeAlreadyAccount', { email: user.email ?? '' })}
           />
-          <Link href="/mes-animaux" className={buttonClasses({ size: 'lg', fullWidth: true })}>
-            {t('upgradeBack')}
+          <Link href={next ?? '/mes-animaux'} className={buttonClasses({ size: 'lg', fullWidth: true })}>
+            {next ? t('upgradeResume') : t('upgradeBack')}
           </Link>
         </div>
       ) : (
         <div className="grid gap-6">
-          <p className="m-0 text-ui text-ink-2">{t('upgradeGains')}</p>
+          <p className="m-0 text-ui text-ink-2">
+            {t('upgradeGains')}
+            {user.guestRetentionDays ? ` ${t('retention', { days: user.guestRetentionDays })}` : null}
+          </p>
           <UpgradeGuestForm onUpgraded={setUpgradedEmail} />
+          <p className="m-0 border-t border-line pt-6 text-ui text-ink-2">
+            {t('upgradeHasAccount')}{' '}
+            <Link href={withNext('/login', next)} className="font-medium text-accent-text underline underline-offset-2">
+              {t('upgradeLogin')}
+            </Link>
+          </p>
         </div>
       )}
     </AuthFrame>

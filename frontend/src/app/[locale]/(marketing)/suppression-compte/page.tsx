@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SectionHeader, buttonClasses } from '@/components/ui';
-import { Field, NumberedSection } from '@/content/legal/ui';
+import { NumberedSection } from '@/content/legal/ui';
 import { LEGAL, contactMailto } from '@/lib/legal';
 
 /**
@@ -12,6 +12,7 @@ import { LEGAL, contactMailto } from '@/lib/legal';
  */
 export default function SuppressionComptePage() {
   const t = useTranslations('account');
+  const tAuth = useTranslations('auth');
   const subject = t('emailSubject');
   const base = contactMailto();
   const mailto = base ? `${base}?subject=${encodeURIComponent(subject)}` : null;
@@ -40,19 +41,24 @@ export default function SuppressionComptePage() {
               </p>
             </NumberedSection>
 
-            <NumberedSection id="delete-by-email" index={2} title={t('emailTitle')}>
-              <p className="m-0 max-w-prose">{t('emailBody', { email: LEGAL.contactEmail, subject })}</p>
-              <p className="m-0">
-                {mailto ? (
-                  <a href={mailto} className={linkClass}>
-                    {LEGAL.contactEmail}
-                  </a>
-                ) : (
-                  <span lang="fr">
-                    <Field value={LEGAL.contactEmail} />
-                  </span>
-                )}
+            <NumberedSection id="delete-without-access" index={2} title={t('emailTitle')}>
+              <p className="m-0 max-w-prose">{t('recoverBody')}</p>
+              <p className="m-0 mt-2">
+                <Link href="/forgot-password" className={buttonClasses({ variant: 'secondary' })}>
+                  {tAuth('forgotPassword')}
+                </Link>
               </p>
+              {/* Tant que l'adresse de contact n'est pas connue, on n'annonce pas un e-mail impossible. */}
+              {mailto ? (
+                <>
+                  <p className="m-0 max-w-prose">{t('emailBody', { email: LEGAL.contactEmail, subject })}</p>
+                  <p className="m-0">
+                    <a href={mailto} className={linkClass}>
+                      {LEGAL.contactEmail}
+                    </a>
+                  </p>
+                </>
+              ) : null}
             </NumberedSection>
 
             <NumberedSection id="delete-what" index={3} title={t('whatTitle')}>
@@ -64,11 +70,19 @@ export default function SuppressionComptePage() {
               </ul>
             </NumberedSection>
 
-            <NumberedSection id="delete-backups" index={4} title={t('backupTitle')}>
+            <NumberedSection id="delete-subscription" index={4} title={t('subscriptionInfoTitle')}>
+              <p className="m-0 max-w-prose">{t('subscriptionInfoBody')}</p>
+            </NumberedSection>
+
+            <NumberedSection id="delete-guest" index={5} title={t('guestInfoTitle')}>
+              <p className="m-0 max-w-prose">{t('guestInfoBody')}</p>
+            </NumberedSection>
+
+            <NumberedSection id="delete-backups" index={6} title={t('backupTitle')}>
               <p className="m-0 max-w-prose">{t('backupBody')}</p>
             </NumberedSection>
 
-            <NumberedSection id="delete-export" index={5} title={t('exportInfoTitle')}>
+            <NumberedSection id="delete-export" index={7} title={t('exportInfoTitle')}>
               <p className="m-0 max-w-prose">{t('exportInfoBody')}</p>
             </NumberedSection>
           </div>

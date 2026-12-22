@@ -95,6 +95,7 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
     'Leptospirose',
     'Bronze', 'Dose', 'Email', 'E-mail', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
     'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe', 'Castor',
+    'iPhone ou iPad',
   ]),
 };
 

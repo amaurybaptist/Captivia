@@ -51,6 +51,7 @@
                 <data android:pathPrefix="/community/decisions/" />
                 <data android:path="/reset-password" />
                 <data android:path="/verifier-email" />
+                <data android:path="/confirmer-adresse" />
                 <!-- Avec préfixe de langue (/en/…) -->
                 <data android:pathPattern="/../mes-animaux" />
                 <data android:pathPattern="/../mes-animaux/.*" />
@@ -72,6 +73,7 @@
                 <data android:pathPattern="/../community/decisions/.*" />
                 <data android:pathPattern="/../reset-password" />
                 <data android:pathPattern="/../verifier-email" />
+                <data android:pathPattern="/../confirmer-adresse" />
             </intent-filter>
         </activity>
 

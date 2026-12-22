@@ -518,8 +518,8 @@ Route handlers `src/app/.well-known/apple-app-site-association/route.ts` et
 - Chemins confiés à l'app (`APP_LINK_PATHS` de `src/lib/app-links.ts`, chacun avec et sans préfixe de
   langue) : `/mes-animaux`, `/mes-animaux/*`, `/animal-public/*`, `/species/*`, `/especes`, `/agenda`,
   `/agenda/*`, `/depenses`, `/habitat`, `/guide`, `/dangers`, `/guides`, `/jeu`, `/jeu/habitat`, `/parametres/notifications`, `/communaute`,
-  `/communaute/*`, `/community/decisions/*`, `/reset-password`, `/verifier-email`. L'accueil du site, les
-  pages légales, la connexion et l'abonnement réglé sur le site restent dans le navigateur.
+  `/communaute/*`, `/community/decisions/*`, `/reset-password`, `/verifier-email`, `/confirmer-adresse`.
+  L'accueil du site, les pages légales, la connexion et l'abonnement réglé sur le site restent dans le navigateur.
 - `src/lib/__tests__/mobile-routes.test.ts` échoue si cette liste, l'`intent-filter` du manifeste Android ou
   cette section divergent, et si une page ajoutée sous `src/app/[locale]` n'est ni connue de l'app
   (`STATIC_ROUTES`, `DYNAMIC_ROUTES`) ni déclarée comme restant dans le navigateur.
@@ -588,7 +588,7 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | `/mes-animaux/<id>/affiche` | `/<locale>/mes-animaux/affiche/?id=<id>` |
 | `/species/<id>` | `/<locale>/species/?id=<id>` |
 | `/animal-public/<slug>` (QR) | `/<locale>/animal-public/?slug=<slug>` |
-| `/reset-password?token=…`, `/verifier-email?token=…` | même page, seul `token` conservé |
+| `/reset-password?token=…`, `/verifier-email?token=…`, `/confirmer-adresse?token=…` | même page, seul `token` conservé |
 | `/especes?q=…&groupe=…`, `/agenda`, `/depenses?animal=…`, `/parametres/…`, `/login`… | même page |
 | chemin inconnu, identifiant invalide | accueil de l'app `/<locale>/mes-animaux/` |
 | autre domaine, schéma non http(s), identifiants dans l'URL | `null` : lien ignoré |

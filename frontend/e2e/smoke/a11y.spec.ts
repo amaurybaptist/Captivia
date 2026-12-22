@@ -10,6 +10,7 @@ const PUBLIC_PAGES = [
   '/forgot-password',
   '/reset-password?token=e2e',
   '/verifier-email',
+  '/confirmer-adresse',
   '/species/2435099',
   '/especes',
   '/habitat',

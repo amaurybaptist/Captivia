@@ -651,7 +651,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           onClose={closeDialog}
           onArchiveInstead={archived ? undefined : () => setDialog({ kind: 'archive' })}
           onDeleted={() => {
-            setFlash(t('animals.remove.done', { name: animal.name }));
+            setFlash({ key: 'animals.remove.done', values: { name: animal.name } });
             router.push('/mes-animaux/liste');
           }}
         />

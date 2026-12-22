@@ -1,6 +1,5 @@
 import type { Medication } from '../api';
 import { breedingCounted, breedingEventKey, breedingEventsFor } from '../breeding';
-import { setFlash, takeFlash } from '../flash';
 import { frequencyText, treatmentState } from '../medications';
 import { latinName } from '../today';
 import { dayTicks, usefulPeriods, valueTicks, weightPoints, withinPeriod } from '../weight-series';
@@ -87,10 +86,3 @@ describe('nom latin', () => {
   });
 });
 
-describe('message d’un écran à l’autre', () => {
-  it('se lit une seule fois', () => {
-    setFlash('Supprimé.');
-    expect(takeFlash()).toBe('Supprimé.');
-    expect(takeFlash()).toBeNull();
-  });
-});

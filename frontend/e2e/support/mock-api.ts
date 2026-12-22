@@ -271,7 +271,22 @@ export interface MockApi {
   upgradedUser: Record<string, unknown> | null;
   /** Communauté (désactivée par défaut, comme en production). */
   community: MockCommunity;
+  /** Appareils connectés (GET /auth/sessions) ; en déconnecter un le retire. */
+  devices: MockDevice[];
+  /** Le compte n'a plus de place : POST /auth/claim-guest répond 403 `ANIMAL_LIMIT`. */
+  accountFull: boolean;
 }
+
+/** Appareil connecté au compte, cf. `DeviceSession` (src/lib/api.ts). */
+export interface MockDevice {
+  id: string;
+  device: { os: string | null; browser: string | null; app: boolean };
+  lastActiveAt: string;
+  current: boolean;
+}
+
+/** Jeton de confirmation accepté par POST /auth/confirm-email-change. */
+export const EMAIL_CHANGE_TOKEN = 'e2e-changement-adresse';
 
 const CORS_HEADERS = {
   'access-control-allow-origin': '*',
@@ -335,6 +350,11 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       blocks: [],
       reports: null,
     },
+    devices: [
+      { id: 'session-ici', device: { os: 'windows', browser: 'chrome', app: false }, lastActiveAt: new Date().toISOString(), current: true },
+      { id: 'session-tel', device: { os: 'android', browser: null, app: true }, lastActiveAt: '2026-09-02T10:00:00.000Z', current: false },
+    ],
+    accountFull: false,
     callsTo: (method, pathname) => api.calls.filter((c) => c.method === method && c.path === pathname),
   };
 
@@ -805,7 +825,32 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       const { password } = (body ?? {}) as { password?: string };
       return password === VALID_PASSWORD
         ? route.fulfill({ status: 204, headers: CORS_HEADERS })
-        : json(route, 401, { statusCode: 401, message: 'Invalid password' });
+        : json(route, 401, { statusCode: 401, code: 'INVALID_PASSWORD', message: 'Invalid password' });
+    }
+    if (method === 'PATCH' && pathname === '/users/me') return json(route, 200, Object.assign(user, body));
+
+    // --- Session : appareils, nouvelle adresse, animal suivi sans compte ---
+    if (method === 'GET' && pathname === '/auth/sessions') return authorized ? json(route, 200, api.devices) : unauthorized();
+    if (method === 'DELETE' && pathname.startsWith('/auth/sessions/')) {
+      api.devices = api.devices.filter((d) => d.id !== pathname.split('/').pop());
+      return route.fulfill({ status: 204, headers: CORS_HEADERS });
+    }
+    if (method === 'POST' && pathname === '/auth/logout') return json(route, 200, { message: 'ok' });
+    if (method === 'POST' && pathname === '/auth/change-email') {
+      const { newEmail, password } = (body ?? {}) as { newEmail?: string; password?: string };
+      return password === VALID_PASSWORD
+        ? json(route, 200, { pendingEmail: newEmail })
+        : json(route, 401, { statusCode: 401, code: 'INVALID_PASSWORD', message: 'Invalid password' });
+    }
+    if (method === 'POST' && pathname === '/auth/confirm-email-change') {
+      return (body as { token?: string } | null)?.token === EMAIL_CHANGE_TOKEN
+        ? json(route, 200, { email: 'neuve@captivia.test', alreadyConfirmed: false })
+        : json(route, 400, { statusCode: 400, message: 'Invalid or expired token' });
+    }
+    if (method === 'POST' && pathname === '/auth/claim-guest') {
+      return api.accountFull
+        ? json(route, 403, { statusCode: 403, code: 'ANIMAL_LIMIT', message: 'Free users can only have 1 animal.' })
+        : json(route, 200, { animals: api.animals.map(({ id, name }) => ({ id, name })) });
     }
 
     api.unmocked.push(`${method} ${pathname}`);

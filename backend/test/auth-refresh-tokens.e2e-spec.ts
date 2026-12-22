@@ -154,30 +154,95 @@ describe('Auth E2E — refresh tokens (W1-01)', () => {
       expect(next.familyId).toBe(old.familyId);
     });
 
-    it('réutilisation d’un token déjà roté → 401 et révocation de toute la famille', async () => {
+    // Ces trois tests décrivaient « tout token présenté deux fois est un vol ». Une réponse perdue
+    // (réseau mobile) produit exactement la même requête : la règle regarde désormais si le token
+    // émis en remplacement a servi (AUTH-02).
+    it('token rejoué après que son successeur a servi → 401 et révocation de toute la famille', async () => {
       const reg = await register(emailFor('reuse')).expect(201);
       const stolen = body(reg).refreshToken;
       const r1 = await refresh(stolen).expect(200);
-      const current = body(r1).refreshToken;
+      const r2 = await refresh(body(r1).refreshToken).expect(200);
 
       // L'attaquant rejoue l'ancien token
       await refresh(stolen).expect(401);
 
       // Le token légitime le plus récent est révoqué aussi
-      await refresh(current).expect(401);
+      await refresh(body(r2).refreshToken).expect(401);
       const family = await prisma.refreshToken.findMany({
         where: { user: { email: emailFor('reuse') } },
       });
-      expect(family.length).toBeGreaterThanOrEqual(2);
+      expect(family.length).toBeGreaterThanOrEqual(3);
       expect(family.every((t) => t.revokedAt !== null)).toBe(true);
     });
 
-    it('rotations concurrentes du même token : une seule réussit', async () => {
-      const reg = await register(emailFor('race')).expect(201);
+    it('réponse perdue : le token rejoué aussitôt rouvre la session, et un seul token reste valable', async () => {
+      const email = emailFor('lost');
+      const reg = await register(email).expect(201);
+      const first = body(reg).refreshToken;
+      const lost = await refresh(first).expect(200); // jamais reçue par l'appareil
+      const lostAgain = await refresh(first).expect(200); // perdue elle aussi
+      const received = await refresh(first).expect(200);
+      await me(body(received).accessToken).expect(200);
+
+      const active = await prisma.refreshToken.findMany({
+        where: { user: { email }, revokedAt: null },
+      });
+      expect(active.map((t) => t.tokenHash)).toEqual([
+        sha256(body(received).refreshToken),
+      ]);
+
+      // La session continue, puis un token perdu qui réapparaît trahit un vol.
+      const next = await refresh(body(received).refreshToken).expect(200);
+      await refresh(body(lost).refreshToken).expect(401);
+      await refresh(body(lostAgain).refreshToken).expect(401);
+      await refresh(body(next).refreshToken).expect(401);
+    });
+
+    it('compte : passé le délai, un token rejoué ferme la session même si son successeur n’a pas servi', async () => {
+      const email = emailFor('late');
+      const reg = await register(email).expect(201);
+      const first = body(reg).refreshToken;
+      const r1 = await refresh(first).expect(200);
+      await prisma.refreshToken.updateMany({
+        where: { tokenHash: sha256(first) },
+        data: { revokedAt: new Date(Date.now() - 3 * 60 * 1000) },
+      });
+      await refresh(first).expect(401);
+      await refresh(body(r1).refreshToken).expect(401);
+    });
+
+    it('invité : le lendemain, une réponse perdue ne lui coûte pas son animal', async () => {
+      const guest = await request(server())
+        .post('/auth/guest')
+        .send({})
+        .expect(201);
+      const first = body(guest).refreshToken;
+      try {
+        await refresh(first).expect(200); // réponse perdue
+        await prisma.refreshToken.updateMany({
+          where: { tokenHash: sha256(first) },
+          data: { revokedAt: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+        });
+        const back = await refresh(first).expect(200);
+        await me(body(back).accessToken).expect(200);
+        // Une fois le successeur utilisé, la règle redevient stricte.
+        await refresh(body(back).refreshToken).expect(200);
+        await refresh(first).expect(401);
+      } finally {
+        await prisma.user.deleteMany({ where: { id: body(guest).user.id } });
+      }
+    });
+
+    it('rotations concurrentes du même token (deux onglets) : un seul token reste valable', async () => {
+      const email = emailFor('race');
+      const reg = await register(email).expect(201);
       const token = body(reg).refreshToken;
       const results = await Promise.all([refresh(token), refresh(token)]);
-      const statuses = results.map((r) => r.status).sort();
-      expect(statuses).toEqual([200, 401]);
+      expect(results.map((r) => r.status)).toEqual([200, 200]);
+      const active = await prisma.refreshToken.findMany({
+        where: { user: { email }, revokedAt: null },
+      });
+      expect(active).toHaveLength(1);
     });
 
     it('refresh inconnu, expiré ou malformé → 401 / 400', async () => {

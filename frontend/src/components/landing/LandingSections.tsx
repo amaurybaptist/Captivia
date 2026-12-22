@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
-import { IntentLink } from '@/components/IntentLink';
+import { StartGuestLink } from '@/components/guest/StartGuestLink';
 import type { OfferCell } from '@/lib/offer';
 import Badge from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
@@ -44,13 +44,11 @@ type Props = { locale: string };
 const cta = (variant: 'primary' | 'secondary' = 'primary') =>
   buttonClasses({ variant, size: 'lg', className: 'text-center whitespace-normal!' });
 
-/** Entrée de l'app (préchargée quand on s'en approche) et connexion (jamais). */
+/** Essai sans compte (page préchargée quand on s'en approche) et connexion (jamais préchargée). */
 function Actions({ primary, secondary }: { primary: Action; secondary: Action }) {
   return (
     <div className="mt-8 flex flex-wrap gap-3">
-      <IntentLink href={primary.href} className={cta()}>
-        {primary.label}
-      </IntentLink>
+      <StartGuestLink className={cta()}>{primary.label}</StartGuestLink>
       <Link href={secondary.href} prefetch={false} className={cta('secondary')}>
         {secondary.label}
       </Link>
@@ -323,9 +321,7 @@ export async function Offer({ locale }: Props) {
             {offer.intro}
           </p>
           <p className="mt-4 mb-0 border-l border-line-strong pl-4 text-ui text-ink">{offer.keepData}</p>
-          <IntentLink href={offer.action.href} className={cx(cta(), 'mt-8')}>
-            {offer.action.label}
-          </IntentLink>
+          <StartGuestLink className={cx(cta(), 'mt-8')}>{offer.action.label}</StartGuestLink>
         </div>
         <div className="min-w-0 lg:col-span-8">
           <div className="rounded-card border border-line bg-surface">

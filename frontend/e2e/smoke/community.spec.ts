@@ -258,7 +258,7 @@ test.describe('Communauté', () => {
     await page.goto('/communaute/nouvelle');
     const heic = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypheic'), Buffer.alloc(64)]);
     await page.locator('input[type="file"]').setInputFiles({ name: 'IMG_4242.HEIC', mimeType: 'image/heic', buffer: heic });
-    await expect(page.getByText(/IMG_4242\.HEIC : ce format HEIC ne peut pas être lu/)).toBeVisible();
+    await expect(page.getByText(/IMG_4242\.HEIC\s: ce format HEIC ne peut pas être lu/)).toBeVisible();
     expect(api.callsTo('POST', '/community/media')).toHaveLength(0);
   });
 

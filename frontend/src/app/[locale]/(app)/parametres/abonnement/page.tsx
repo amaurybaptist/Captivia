@@ -7,11 +7,12 @@ import { useAuth } from '@/contexts/AuthContext';
 import { api, type SubscriptionStatusView } from '@/lib/api';
 import { isGuestUser } from '@/lib/guest';
 import { useIsNative } from '@/lib/platform';
+import { loginHref } from '@/lib/return-path';
 import { OFFER_FEATURES, type OfferCell } from '@/lib/offer';
 import { publishedStoreLinks } from '@/lib/store-links';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { NativePaywall } from '@/components/purchases/NativePaywall';
-import { Alert, Badge, Card, ExternalLink, PremiumBadge, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
+import { Alert, Badge, Button, Card, ExternalLink, PremiumBadge, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import { SettingsHeader } from '../_components/SettingsHeader';
 
 function Check({ label }: { label: string }) {
@@ -127,24 +128,29 @@ export default function AbonnementPage() {
   const { user, token, isLoading: authLoading } = useAuth();
   const native = useIsNative();
   const [status, setStatus] = useState<SubscriptionStatusView | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/login');
+    if (!authLoading && !user) router.push(loginHref());
   }, [user, authLoading, router]);
 
   const loadStatus = useCallback(() => {
     if (!token) return;
     api
       .getSubscription(token)
-      .then(setStatus)
-      .catch(() => setStatus({ premium: false, isPremium: false }));
+      .then((next) => {
+        setStatus(next);
+        setLoadFailed(false);
+      })
+      // Une panne n'est pas une fin d'abonnement : on s'en tient au profil, et on le dit.
+      .catch(() => setLoadFailed(true));
   }, [token]);
 
   useEffect(() => {
     loadStatus();
   }, [loadStatus]);
 
-  if (authLoading || (token && status === null)) {
+  if (authLoading || !user || (token && status === null && !loadFailed)) {
     return (
       <div className="cv-container py-6 sm:py-8">
         <SkeletonGroup label={t('common.loading')} className="grid gap-6">
@@ -159,7 +165,7 @@ export default function AbonnementPage() {
   }
 
   const guest = isGuestUser(user);
-  const premium = Boolean(status?.premium ?? status?.isPremium);
+  const premium = Boolean(status?.premium ?? status?.isPremium ?? user.isPremium);
   const periodEnd = status?.currentPeriodEnd
     ? new Date(status.currentPeriodEnd).toLocaleDateString(locale, { dateStyle: 'long' })
     : null;
@@ -172,6 +178,8 @@ export default function AbonnementPage() {
     if (value === 'unlimited') return <span className="font-mono text-ink">{t('plans.unlimited')}</span>;
     return value ? <Check label={t('plans.included')} /> : <Dash label={t('plans.notIncluded')} />;
   };
+  // Premium accordé par l'équipe : pas de rythme de paiement à annoncer.
+  const billing = status?.plan && (status.source === 'APPLE' || status.source === 'GOOGLE') ? status.plan : null;
 
   const freeFooter = !premium && !guest ? <p className="m-0 text-ui text-ink-2">{t('plans.freeFooter')}</p> : null;
 
@@ -215,6 +223,18 @@ export default function AbonnementPage() {
         marginLabel={t('plans.currentPlanLabel')}
       />
 
+      {loadFailed ? (
+        <Alert
+          severity="warning"
+          title={t('plans.statusUnavailable')}
+          action={
+            <Button variant="secondary" size="sm" onClick={loadStatus}>
+              {t('plans.retry')}
+            </Button>
+          }
+        />
+      ) : null}
+
       {/* Abonnement store connu : état, échéance, gestion. */}
       {status?.source ? (
         <Card as="section" title={t('subscription.statusTitle')} titleId="subscription-status-title">
@@ -223,7 +243,7 @@ export default function AbonnementPage() {
               <dt className="text-ink-2">{t('plans.statusPlan')}</dt>
               <dd className="m-0 flex items-center gap-2 text-ink">
                 {premium ? <PremiumBadge label={t('guest.premium')} /> : t('settings.planFreeShort')}
-                {status.plan ? <span>{status.plan === 'yearly' ? t('subscription.yearly') : t('subscription.monthly')}</span> : null}
+                {billing ? <span>{t(billing === 'yearly' ? 'subscription.yearly' : 'subscription.monthly')}</span> : null}
               </dd>
             </div>
             <div className="grid gap-1">

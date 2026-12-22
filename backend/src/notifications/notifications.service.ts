@@ -13,7 +13,7 @@ import {
   windowFromQuietHours,
 } from '../common/delivery-window';
 import { isTimeZone, localDay, resolveTimeZone } from '../common/timezone';
-import { moveCareEvents } from '../grade/care-time-zone';
+import { setAccountTimeZone } from '../grade/care-time-zone';
 import {
   MAX_SNOOZE_MINUTES,
   MIN_SNOOZE_MINUTES,
@@ -451,37 +451,11 @@ export class NotificationsService {
     return this.preferencesView(saved, timeZone);
   }
 
-  /**
-   * Une seule source : le fuseau du compte (agenda, rappels, flux iCalendar). Ce qui est déjà fait
-   * le reste : les événements suivent, dans la même transaction.
-   */
   private async changeTimeZone(userId: string, timeZone: string) {
     await this.prisma.$transaction(
       async (tx) => {
         await lockAccount(tx, userId);
-        const { timezone } = await tx.user.findUniqueOrThrow({
-          where: { id: userId },
-          select: { timezone: true },
-        });
-        if (timezone === timeZone) return;
-        await tx.user.update({
-          where: { id: userId },
-          data: { timezone: timeZone },
-        });
-        const now = new Date();
-        await moveCareEvents(
-          tx,
-          userId,
-          resolveTimeZone(timezone),
-          timeZone,
-          now,
-        );
-        // Les rappels programmés sur un téléphone datent de l'ancien fuseau : tant qu'il ne les a
-        // pas relus, le serveur n'y compte plus (`localReminderFor`).
-        await tx.notificationPreference.updateMany({
-          where: { userId },
-          data: { updatedAt: now },
-        });
+        await setAccountTimeZone(tx, userId, timeZone);
       },
       { timeout: 30_000 },
     );

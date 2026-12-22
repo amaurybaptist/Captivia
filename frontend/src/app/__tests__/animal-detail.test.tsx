@@ -311,7 +311,7 @@ describe('fiche animal', () => {
       expect(push).not.toHaveBeenCalled();
       await act(async () => fireEvent.click(confirm));
       expect(push).toHaveBeenCalledWith('/mes-animaux/liste');
-      expect(window.sessionStorage.getItem('captivia:flash')).toBe('animals.remove.done');
+      expect(JSON.parse(window.sessionStorage.getItem('captivia.flash')!)).toMatchObject({ key: 'animals.remove.done' });
       window.sessionStorage.clear();
       (console.error as jest.Mock).mockRestore();
     });

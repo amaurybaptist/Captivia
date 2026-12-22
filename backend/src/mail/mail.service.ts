@@ -4,9 +4,16 @@ import type { Transporter } from 'nodemailer';
 import {
   CareReminderData,
   RenderedMail,
+  renderAccountDeleted,
   renderCareReminder,
+  renderEmailAlreadyUsed,
+  renderEmailChangeConfirmation,
+  renderEmailChangeRequested,
+  renderEmailChanged,
   renderEmailVerification,
+  renderPasswordChanged,
   renderPasswordReset,
+  renderTestReminder,
 } from './mail.templates';
 
 export interface MailMessage extends RenderedMail {
@@ -123,6 +130,70 @@ export class MailService {
     data: CareReminderData,
   ): Promise<MailResult> {
     return this.send({ to, ...renderCareReminder(locale, data) });
+  }
+
+  /** Essai d'un rappel par e-mail (réglages de notification). */
+  sendTestReminder(
+    to: string,
+    locale: string | null | undefined,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderTestReminder(locale) });
+  }
+
+  sendEmailChangeConfirmation(
+    to: string,
+    locale: string | null | undefined,
+    confirmLink: string,
+  ): Promise<MailResult> {
+    return this.send({
+      to,
+      ...renderEmailChangeConfirmation(locale, confirmLink),
+    });
+  }
+
+  sendEmailChangeRequested(
+    to: string,
+    locale: string | null | undefined,
+    newEmail: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderEmailChangeRequested(locale, newEmail) });
+  }
+
+  sendEmailChanged(
+    to: string,
+    locale: string | null | undefined,
+    newEmail: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderEmailChanged(locale, newEmail) });
+  }
+
+  sendEmailAlreadyUsed(
+    to: string,
+    locale: string | null | undefined,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderEmailAlreadyUsed(locale) });
+  }
+
+  sendPasswordChanged(
+    to: string,
+    locale: string | null | undefined,
+    at: Date,
+    timezone: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderPasswordChanged(locale, at, timezone) });
+  }
+
+  sendAccountDeleted(
+    to: string,
+    locale: string | null | undefined,
+    at: Date,
+    timezone: string,
+    storeSubscription: boolean,
+  ): Promise<MailResult> {
+    return this.send({
+      to,
+      ...renderAccountDeleted(locale, at, timezone, storeSubscription),
+    });
   }
 
   private logSimulated(serialized: unknown): void {

@@ -6,8 +6,9 @@ import { api, ApiError, type SpeciesRoutineTemplate } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { localDayKey } from '@/lib/dates';
 import { ANIMAL_LIMIT_CODE } from '@/lib/guest';
-import { checkPhotoUrl, compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
+import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { Button, Field, Steps, cx } from '@/components/ui';
+import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import FirstCareStep from './FirstCareStep';
 import SpeciesPicker, { SPECIES_ERROR_CODES, type PickedSpecies } from './SpeciesPicker';
@@ -17,7 +18,7 @@ export interface AddAnimalFlowProps {
   /** Invité : le message de limite explique le compte, sinon l'abonnement. */
   isGuest: boolean;
   /** Espèce déjà choisie (bouton « Ajouter à mes animaux » d'une fiche espèce) : on passe à l'étape 2. */
-  preselected?: { id: number; name: string } | null;
+  preselected?: { id: number; name: string; label?: string } | null;
   /** Animal créé (la liste peut se recharger) ; `name` sert au message de confirmation. */
   onCreated: (name: string) => void;
   /** Routines ajoutées (nombre) : message de confirmation. */
@@ -75,6 +76,7 @@ export default function AddAnimalFlow({
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; birthDate?: string }>({});
   const nameRef = useRef<HTMLInputElement>(null);
   const birthDateRef = useRef<HTMLInputElement>(null);
+  const [limitReached, setLimitReached] = useState(false);
 
   // Étape 3 : premier soin (routines recommandées de l'espèce, module D)
   const [createdId, setCreatedId] = useState<string | null>(null);
@@ -138,11 +140,6 @@ export default function AddAnimalFlow({
       setStep(0);
       return;
     }
-    const photoCheck = checkPhotoUrl(photoUrl);
-    if (photoCheck !== 'ok') {
-      setFormError(t(photoCheck === 'insecure' ? 'animals.photoUrlInsecure' : 'animals.photoUrlInvalid'));
-      return;
-    }
     setSubmitting(true);
     setFormError('');
     try {
@@ -153,7 +150,7 @@ export default function AddAnimalFlow({
           birthDate: birthDate || undefined,
           sex: sex || undefined,
           notes: notes || undefined,
-          photos: photoUrl.trim() ? [photoUrl.trim()] : [],
+          photos: photoUrl ? [photoUrl] : [],
         },
         token,
       );
@@ -176,7 +173,7 @@ export default function AddAnimalFlow({
     } catch (error) {
       // Limite d'animaux (invité / compte gratuit) : explication, jamais de déconnexion.
       if (error instanceof ApiError && error.code === ANIMAL_LIMIT_CODE) {
-        setFormError(isGuest ? t('guest.lockedValueGuest') : t('guest.lockedValueFree'));
+        setLimitReached(true);
         return;
       }
       // Session perdue : lib/api a déjà tenté le refresh et émis `auth:logout` si elle est
@@ -242,7 +239,9 @@ export default function AddAnimalFlow({
               {t('onboarding.identityTitle')}
             </Heading>
             <p className="m-0 text-ui text-ink-2">
-              {t('onboarding.identityText')} <i lang="la" className="latin text-ink">{species?.name}</i>
+              {t('onboarding.identityText')}{' '}
+              {species?.label && species.label !== species.name ? <span className="text-ink">{species.label} · </span> : null}
+              <i lang="la" className="latin text-ink">{species?.name}</i>
             </p>
           </div>
           <Field label={t('animals.animalName')} required error={fieldErrors.name} id="animal-name">
@@ -275,7 +274,7 @@ export default function AddAnimalFlow({
             <span className="text-ui font-medium text-ink">{t('animals.profilePhoto')}</span>
             <div className="flex flex-wrap items-center gap-3">
               {photoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL ou adresse saisie)
+                // eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL)
                 <img src={photoUrl} alt="" className="size-14 rounded-control border border-line object-cover" />
               ) : null}
               <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
@@ -284,9 +283,6 @@ export default function AddAnimalFlow({
               </Button>
             </div>
             <p className="m-0 text-meta text-ink-2">{t('animals.photoSizeHint')}</p>
-            <Field label={t('animals.profilePhotoUrl')} hint={t('onboarding.photoHint')} id="animal-profile-photo">
-              <input type="url" value={photoUrl.startsWith('data:') ? '' : photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder={t('animals.profilePhotoPlaceholder')} maxLength={2048} />
-            </Field>
           </div>
           <Field label={t('animals.notes')} id="animal-notes">
             <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('animals.notesPlaceholder')} rows={3} maxLength={2000} />
@@ -296,8 +292,9 @@ export default function AddAnimalFlow({
               {formError}
             </p>
           ) : null}
+          {limitReached ? <AddAnimalLockedSlot isGuest={isGuest} /> : null}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit" loading={submitting || photoBusy}>
+            <Button type="submit" loading={submitting || photoBusy} disabled={limitReached}>
               {t('common.save')}
             </Button>
             <Button variant="secondary" onClick={() => setStep(0)} disabled={submitting}>

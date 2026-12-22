@@ -1,4 +1,5 @@
 import { getRequestConfig } from 'next-intl/server';
+import { spaceFrenchMessages } from './french-spacing';
 import { routing } from './routing';
 
 export default getRequestConfig(async ({ requestLocale }) => {
@@ -10,8 +11,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale = routing.defaultLocale;
   }
 
-  return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
-  };
+  const messages = (await import(`../messages/${locale}.json`)).default;
+  // Posé ici plutôt que dans fr.json : personne n'a à y penser en écrivant un texte.
+  return { locale, messages: locale === 'fr' ? spaceFrenchMessages(messages) : messages };
 });

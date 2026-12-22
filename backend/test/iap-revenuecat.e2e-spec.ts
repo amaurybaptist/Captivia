@@ -33,7 +33,7 @@ describe('IAP RevenueCat webhook (W6-08)', () => {
       .post('/auth/register')
       .send({
         email,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       })

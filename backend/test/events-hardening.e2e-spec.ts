@@ -74,7 +74,7 @@ describe('Notification events hardening (W0-07)', () => {
       .post('/auth/register')
       .send({
         email: `evt-hardening-${stamp}@captivia.com`,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       })

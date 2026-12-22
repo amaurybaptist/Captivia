@@ -29,12 +29,12 @@ test.describe('Mode invité', () => {
 
     // Sans session : le choix, pas une redirection vers la connexion.
     await expect(page.getByRole('heading', { level: 1, name: 'Commencez le carnet de votre animal' })).toBeVisible();
-    await expect(page.getByRole('link', { name: "J'ai déjà un compte" })).toHaveAttribute('href', /\/login$/);
+    await expect(page.getByRole('link', { name: 'J’ai déjà un compte' })).toHaveAttribute('href', /\/login$/);
     await page.getByRole('button', { name: 'Essayer sans compte' }).click();
 
     await expect(page.getByRole('heading', { level: 1, name: "Aujourd'hui" })).toBeVisible();
     await expect(page).toHaveURL(/\/mes-animaux$/);
-    expect(api.callsTo('POST', '/auth/guest')[0].body).toEqual({ locale: 'fr' });
+    expect(api.callsTo('POST', '/auth/guest')[0].body).toEqual({ locale: 'fr', timezone: expect.any(String) });
     // Même stockage de session qu'une connexion (access + refresh token).
     expect(await page.evaluate(() => localStorage.getItem('token'))).toBe(GUEST_TOKEN);
     expect(await page.evaluate(() => localStorage.getItem('refreshToken'))).toBe('e2e-guest-refresh');
@@ -58,7 +58,7 @@ test.describe('Mode invité', () => {
 
     // Deuxième animal : emplacement verrouillé qui explique la valeur (compte + Premium).
     await expect(page.getByText('Ajouter un deuxième animal')).toBeVisible();
-    await expect(page.getByText(/Plusieurs animaux : un compte, puis l'abonnement Premium/)).toBeVisible();
+    await expect(page.getByText(/Plusieurs animaux\s: un compte, puis l’abonnement Premium/)).toBeVisible();
     await expect(page.getByRole('button', { name: /Ajouter un animal/ })).toHaveCount(0);
     // Toutes les invitations « Créer un compte » (bandeau, emplacement, en-tête) mènent à la conversion.
     const ctas = page.getByRole('link', { name: 'Créer un compte' });
@@ -79,22 +79,22 @@ test.describe('Mode invité', () => {
     const fill = async (email: string) => {
       await page.getByRole('textbox', { name: 'E-mail' }).fill(email);
       await page.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(VALID_PASSWORD);
-      await page.getByRole('textbox', { name: 'Confirmer le mot de passe' }).fill(VALID_PASSWORD);
     };
 
     // Consentements obligatoires : aucun appel sans eux.
     await fill('kaa@captivia.test');
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
-    await expect(page.getByText(/acceptez les conditions d'utilisation/)).toBeVisible();
+    await expect(page.getByText(/acceptez les conditions d’utilisation/)).toBeVisible();
     expect(api.callsTo('POST', '/auth/upgrade')).toHaveLength(0);
 
-    await page.getByRole('checkbox', { name: /conditions générales d'utilisation/ }).check();
+    await page.getByRole('checkbox', { name: /conditions générales d’utilisation/ }).check();
     await page.getByRole('checkbox', { name: /15 ans ou plus/ }).check();
 
-    // Adresse déjà utilisée : 409, message explicite, aucune fusion.
+    // Adresse déjà utilisée : 409, message explicite, et le chemin vers ce compte.
     await fill(TAKEN_EMAIL);
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
     await expect(page.getByText(/Un compte existe déjà avec cette adresse/)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Se connecter à ce compte' })).toHaveAttribute('href', '/login');
     expect(await page.evaluate(() => localStorage.getItem('token'))).toBe(GUEST_TOKEN);
 
     await fill('kaa@captivia.test');
@@ -138,5 +138,50 @@ test.describe('Mode invité', () => {
 
     const violations = await runAxe(page);
     expect(violations.filter((v) => v.impact === 'critical')).toEqual([]);
+  });
+
+  test('compte existant : l’animal suivi sans compte rejoint le compte à la connexion', async ({ page, api }) => {
+    await signInAsGuest(page);
+    api.animals = [fixture<MockAnimal>('animal')];
+    await page.goto('/login');
+    await expect(page.getByText('Kaa vous suit')).toBeVisible();
+    await page.getByLabel('E-mail').fill('smoke@captivia.test');
+    await page.getByLabel('Mot de passe', { exact: true }).fill(VALID_PASSWORD);
+    await page.getByRole('button', { name: 'Se connecter' }).click();
+
+    await expect(page).toHaveURL(/\/mes-animaux$/);
+    await expect(page.getByText('Kaa : carnet rattaché à votre compte.')).toBeVisible();
+    const [claim] = api.callsTo('POST', '/auth/claim-guest');
+    expect(claim.headers['authorization']).toBe('Bearer e2e-login-token');
+    expect(claim.body).toEqual({ guestRefreshToken: 'e2e-guest-refresh' });
+  });
+
+  test('compte sans place : rien n’est perdu, le carnet attend dans Compte', async ({ page, api }) => {
+    await signInAsGuest(page);
+    api.animals = [fixture<MockAnimal>('animal')];
+    api.accountFull = true;
+    await page.goto('/login');
+    await expect(page.getByText('Kaa vous suit')).toBeVisible();
+    await page.getByLabel('E-mail').fill('smoke@captivia.test');
+    await page.getByLabel('Mot de passe', { exact: true }).fill(VALID_PASSWORD);
+    await page.getByRole('button', { name: 'Se connecter' }).click();
+
+    // Rien n'a bougé : la session de l'appareil est encore celle de l'invité.
+    await expect(page.getByRole('heading', { level: 1, name: 'Kaa ne tient pas encore dans ce compte' })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('token'))).toBe(GUEST_TOKEN);
+
+    await page.getByRole('button', { name: 'Ouvrir mon compte' }).click();
+    await expect(page).toHaveURL(/\/mes-animaux$/);
+    await page.goto('/parametres/compte');
+    const parked = page.getByRole('region', { name: 'Suivi sans compte sur cet appareil' });
+    await expect(parked.getByText('Kaa')).toBeVisible();
+    await parked.getByRole('button', { name: 'Rattacher à ce compte' }).click();
+    await expect(parked.getByText('Votre formule n’a pas de place pour un animal de plus.')).toBeVisible();
+
+    // Une place se libère : le carnet rejoint le compte.
+    api.accountFull = false;
+    await parked.getByRole('button', { name: 'Rattacher à ce compte' }).click();
+    await expect(page.getByText('Kaa : carnet rattaché à votre compte.')).toBeVisible();
+    await expect(parked).toHaveCount(0);
   });
 });

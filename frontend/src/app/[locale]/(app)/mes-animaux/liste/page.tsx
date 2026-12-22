@@ -7,7 +7,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { animalCarnetPath, animalDetailPath } from '@/lib/platform';
 import { api, ApiError, type Animal as ApiAnimal } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
-import { takeFlash } from '@/lib/flash';
 import { isGuestUser } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
@@ -90,12 +89,6 @@ export default function AnimalsListPage() {
     if (user && token) void fetchAnimals();
   }, [user, token, fetchAnimals]);
 
-  // Message laissé par la fiche qui vient d'être supprimée.
-  useEffect(() => {
-    const message = takeFlash();
-    if (message) showSuccess(message);
-  }, [showSuccess]);
-
   const animals = everyAnimal.filter((animal) => !animal.archivedAt);
   const archived = everyAnimal.filter((animal) => animal.archivedAt);
   /** Il ne reste que des carnets archivés, peut-être après un deuil : ni invitation, ni illustration. */
@@ -166,7 +159,7 @@ export default function AnimalsListPage() {
 
   return (
     <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
-      {onlyArchived ? null : <GuestSaveBanner animalName={animals[0]?.name} />}
+      {animals.length > 0 ? <GuestSaveBanner animalName={animals[0].name} /> : null}
       <SectionHeader
         title={t('animals.myAnimals')}
         marginNote={loading || onlyArchived || (failed && everyAnimal.length === 0) ? undefined : t('animals.list.count', { count: animals.length })}

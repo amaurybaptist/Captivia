@@ -114,7 +114,7 @@ it('réseau trop lent : la copie s’affiche après quatre secondes', async () =
   }
 });
 
-it.each(['/animal-public/kaa', '/reset-password?token=secret', '/verifier-email?token=secret', '/'])('ne conserve pas %s', async (path) => {
+it.each(['/animal-public/kaa', '/reset-password?token=secret', '/verifier-email?token=secret', '/confirmer-adresse?token=secret', '/'])('ne conserve pas %s', async (path) => {
   const sw = load();
   online(sw);
   await sw.navigate(path);

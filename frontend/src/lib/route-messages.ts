@@ -11,19 +11,24 @@ import type { AbstractIntlMessages } from 'next-intl';
  */
 
 /** Cadre du site (en-tête, session, pied), erreurs et page 404 : présents partout. */
-export const FRAME_MESSAGES = ['common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings'];
+export const FRAME_MESSAGES = [
+  'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings',
+  // Bandeau du compte : conditions mises à jour et mots laissés par l'écran précédent (`lib/flash.ts`).
+  'terms', 'account.deletedNotice', 'account.deletedNoticeGuest', 'account.languageNotSaved', 'account.languageSaved', 'account.switchedElsewhere',
+  'animals.remove.done', 'guest.claimed', 'guest.parkedNotice', 'guest.parkedNoticeNamed',
+];
 
 /** Accueil et pages publiques. */
-export const MARKETING_MESSAGES = ['landing.search'];
+export const MARKETING_MESSAGES = ['guest.startError', 'guest.startTooMany', 'landing.search'];
 
 /** Page publique d'un animal. */
 export const ANIMAL_PUBLIC_MESSAGES = ['animalPublic', 'animals.female', 'animals.male', 'apiErrors', 'guest.entryTry', 'publicLink'];
 
 /** Demande de suppression de compte. */
-export const ACCOUNT_DELETION_MESSAGES = ['account', 'apiErrors'];
+export const ACCOUNT_DELETION_MESSAGES = ['account', 'apiErrors', 'auth'];
 
 /** Connexion, inscription, mot de passe, vérification d'e-mail, sauvegarde. */
-export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'guest', 'landing.photos', 'sessions'];
+export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'emailChange', 'guest', 'landing.photos', 'sessions'];
 
 /** L'application reçoit tout le reste, sauf ces textes rendus par le serveur. */
 const SERVER_ONLY = ['accessibility', 'dangersData', 'landing', 'legal', 'seo', 'transparency'];
@@ -32,17 +37,16 @@ export function appMessageNames(all: AbstractIntlMessages): string[] {
   return [...Object.keys(all).filter((name) => !SERVER_ONLY.includes(name) && !FRAME_MESSAGES.includes(name)), 'landing.photos'];
 }
 
-/** Garde les espaces de noms demandés (`auth`) ou une de leurs parties (`landing.photos`). */
+/** Garde les espaces de noms demandés (`auth`) ou une de leurs parties (`landing.photos`, `animals.remove.done`). */
 export function pickMessages(all: AbstractIntlMessages, names: string[]): AbstractIntlMessages {
   const picked: AbstractIntlMessages = {};
   for (const name of names) {
-    const [namespace, part] = name.split('.');
-    const source = all[namespace];
-    if (source === undefined) continue;
-    if (!part) picked[namespace] = source;
-    else if (typeof source === 'object' && source[part] !== undefined) {
-      picked[namespace] = { ...(picked[namespace] as AbstractIntlMessages | undefined), [part]: source[part] };
-    }
+    const parts = name.split('.');
+    const value = parts.reduce<AbstractIntlMessages | string | undefined>((node, part) => (typeof node === 'object' ? node[part] : undefined), all);
+    if (value === undefined) continue;
+    let target = picked;
+    for (const part of parts.slice(0, -1)) target = target[part] = { ...(target[part] as AbstractIntlMessages | undefined) };
+    target[parts[parts.length - 1]] = value;
   }
   return picked;
 }

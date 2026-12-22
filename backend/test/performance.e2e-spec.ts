@@ -154,7 +154,7 @@ describe('Performance Tests', () => {
       const start = Date.now();
       await request(url).post('/auth/register').send({
         email: testEmail,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       });

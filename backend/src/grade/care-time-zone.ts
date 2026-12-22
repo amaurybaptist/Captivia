@@ -1,7 +1,11 @@
 import type { Prisma } from '@prisma/client';
 import { careTypeOfKey } from '../common/care-engine';
 import { medicationTimes } from '../common/care-occurrences';
-import { makeLocalTimeResolver, sameWallClock } from '../common/timezone';
+import {
+  makeLocalTimeResolver,
+  resolveTimeZone,
+  sameWallClock,
+} from '../common/timezone';
 
 /** Deux heures qui n'en font plus qu'une (passage à l'heure d'été) : le geste déjà fait l'emporte. */
 const STATUS_RANK: Record<string, number> = { done: 0, skipped: 1, pending: 2 };
@@ -128,5 +132,34 @@ export async function moveCareEvents(
       snoozedUntil: null,
       deliveryVersion: { increment: 1 },
     },
+  });
+}
+
+/**
+ * Enregistre le fuseau du compte, une seule source pour l'agenda, les rappels et le flux iCalendar.
+ * Ce qui est déjà fait le reste : les événements suivent. À appeler dans la file du compte
+ * (`queueAccountWrites`), ligne du compte verrouillée.
+ */
+export async function setAccountTimeZone(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  timeZone: string,
+): Promise<void> {
+  const { timezone } = await tx.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { timezone: true },
+  });
+  if (timezone === timeZone) return;
+  await tx.user.update({
+    where: { id: userId },
+    data: { timezone: timeZone },
+  });
+  const now = new Date();
+  await moveCareEvents(tx, userId, resolveTimeZone(timezone), timeZone, now);
+  // Les rappels programmés sur un téléphone datent de l'ancien fuseau : tant qu'il ne les a pas
+  // relus, le serveur n'y compte plus (`localReminderFor`).
+  await tx.notificationPreference.updateMany({
+    where: { userId },
+    data: { updatedAt: now },
   });
 }

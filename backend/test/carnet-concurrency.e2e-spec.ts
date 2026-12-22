@@ -300,7 +300,7 @@ describe('Carnet, écritures simultanées (E2E)', () => {
     const { send, animal } = await account();
     const id = await animal();
     const res = await send('patch', `/${id}`, {
-      name: 'Pi\u0000xel',
+      name: 'Pi\ud83dxel',
       allergies: 'Poulet\ud800',
       identificationNumber: '250',
       identificationType: 'microchip',

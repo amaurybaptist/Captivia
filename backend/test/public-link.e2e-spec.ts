@@ -37,7 +37,7 @@ describe('Public animal link (W0-06)', () => {
       .post('/auth/register')
       .send({
         email,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       })

@@ -1,9 +1,18 @@
 /** Version courante des CGU / politique de confidentialité acceptée à l'inscription (W2-03). */
 export const CURRENT_TERMS_VERSION = '2026-10';
 
+/** Langues de l'interface (frontend/i18n/routing.ts) acceptées pour un compte. */
+export { APP_LOCALES } from '../mail/mail-locale';
+
 /** Bornes de longueur du mot de passe (register / reset / change). */
 export const PASSWORD_MIN_LENGTH = 10;
+/** Borne du champ : les mots de passe déjà choisis (jusqu'à 128 caractères) restent acceptés au login. */
 export const PASSWORD_MAX_LENGTH = 128;
+/**
+ * bcrypt ignore tout octet au-delà du 72e : un NOUVEAU mot de passe est donc borné à 72 octets
+ * UTF-8, sinon deux mots de passe différents seulement à la fin ouvriraient le même compte.
+ */
+export const PASSWORD_MAX_BYTES = 72;
 
 /** Longueur maximale d'une adresse email (RFC 5321). */
 export const EMAIL_MAX_LENGTH = 254;
@@ -13,6 +22,22 @@ export const BCRYPT_ROUNDS = 10;
 
 /** Durée de validité d'un lien de réinitialisation (1 h). */
 export const PASSWORD_RESET_TTL_MS = 60 * 60 * 1000;
+
+/** Durée de validité d'un lien de changement d'adresse e-mail : 24 h. */
+export const EMAIL_CHANGE_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** Au plus une demande de changement d'adresse par minute, et 5 par 24 h glissantes et par compte. */
+export const EMAIL_CHANGE_COOLDOWN_MS = 60 * 1000;
+export const EMAIL_CHANGE_MAX_REQUESTS = 5;
+export const EMAIL_CHANGE_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Délai pendant lequel un refresh token déjà consommé peut être présenté une seconde fois quand son
+ * successeur n'a jamais servi : la réponse s'est perdue (réseau mobile, app tuée) et l'appareil n'a
+ * pas reçu la nouvelle paire. Un compte peut se reconnecter : le délai reste court. Un invité n'a
+ * aucun autre accès à son animal : pas de délai, tant que le successeur n'a pas servi.
+ */
+export const REFRESH_REPLAY_GRACE_MS = 2 * 60 * 1000;
 
 /** Algorithme JWT unique accepté (signature ET vérification). */
 export const JWT_ALGORITHM = 'HS256' as const;

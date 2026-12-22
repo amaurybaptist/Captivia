@@ -1,8 +1,16 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { useLocale } from 'next-intl';
 import { usePathname } from '@/i18n/navigation';
 import { hardNavigate } from '@/lib/hard-navigate';
+import { takeFlash } from '@/lib/flash';
 import { LanguageSelector } from '../LanguageSelector';
+
+const updateProfile = jest.fn();
+jest.mock('@/lib/api', () => ({ api: { updateProfile: (...args: unknown[]) => updateProfile(...args) } }));
+
+const saveUser = jest.fn();
+let mockSession: { user: { id: string } | null; token: string | null } = { user: null, token: null };
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ ...mockSession, saveUser }) }));
 
 jest.mock('@/lib/hard-navigate', () => ({ hardNavigate: jest.fn() }));
 jest.mock('@/lib/platform', () => ({ IS_MOBILE_BUILD: false }));
@@ -60,6 +68,10 @@ describe('LanguageSelector', () => {
   });
 
   beforeEach(() => {
+    mockSession = { user: null, token: null };
+    updateProfile.mockReset();
+    saveUser.mockReset();
+    sessionStorage.clear();
     jest.mocked(useLocale).mockReturnValue('fr');
     jest.mocked(usePathname).mockReturnValue('/');
   });
@@ -98,5 +110,51 @@ describe('LanguageSelector', () => {
     fireEvent.change(select, { target: { value: 'fr' } });
     expect(hardNavigate).toHaveBeenCalledWith('/mes-animaux?filter=cats');
     window.history.pushState({}, '', '/');
+  });
+
+  describe('avec une session', () => {
+    beforeEach(() => {
+      mockSession = { user: { id: 'u1' }, token: 'tok' };
+    });
+
+    it('enregistre la langue sur le compte AVANT de recharger la page', async () => {
+      let answer: (profile: unknown) => void = () => undefined;
+      updateProfile.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+      const { select } = setup('fr', '/mes-animaux');
+      fireEvent.change(select, { target: { value: 'de' } });
+
+      expect(updateProfile).toHaveBeenCalledWith('tok', { locale: 'de' });
+      // La navigation annulerait la requête : elle attend la réponse.
+      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(select).toBeDisabled();
+
+      await act(async () => answer({ id: 'u1', locale: 'de' }));
+      expect(saveUser).toHaveBeenCalledWith({ id: 'u1', locale: 'de' });
+      expect(hardNavigate).toHaveBeenCalledWith('/de/mes-animaux');
+      expect(takeFlash()).toBeNull();
+    });
+
+    it('si l’enregistrement échoue, la page change et le dit', async () => {
+      updateProfile.mockRejectedValue(new Error('down'));
+      const { select } = setup('fr', '/');
+      fireEvent.change(select, { target: { value: 'it' } });
+      await waitFor(() => expect(hardNavigate).toHaveBeenCalledWith('/it'));
+      expect(takeFlash()).toMatchObject({ key: 'account.languageNotSaved' });
+    });
+
+    it('n’attend pas plus de quatre secondes une API muette', async () => {
+      jest.useFakeTimers();
+      try {
+        updateProfile.mockReturnValue(new Promise(() => undefined));
+        const { select } = setup('fr', '/');
+        fireEvent.change(select, { target: { value: 'es' } });
+        await act(async () => jest.advanceTimersByTimeAsync(3_900));
+        expect(hardNavigate).not.toHaveBeenCalled();
+        await act(async () => jest.advanceTimersByTimeAsync(200));
+        expect(hardNavigate).toHaveBeenCalledWith('/es');
+      } finally {
+        jest.useRealTimers();
+      }
+    });
   });
 });

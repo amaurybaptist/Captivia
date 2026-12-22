@@ -47,7 +47,7 @@ describe('Corps JSON : photos d’animal et limite de taille', () => {
       .post('/auth/register')
       .send({
         email,
-        password: 'password123',
+        password: 'gecko-lent-42',
         acceptTerms: true,
         ageConfirmed: true,
       })

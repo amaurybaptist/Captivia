@@ -1,23 +1,35 @@
 /**
- * Message à montrer sur l'écran SUIVANT (« Kaa a été supprimé » après le retour à la liste) : une
- * confirmation posée dans l'état de la page qu'on quitte disparaît avec elle.
+ * Message affiché après un changement de page ou de langue (« Langue enregistrée », « Rex a rejoint
+ * votre compte ») : la page qui l'a produit n'existe plus quand il doit être lu. Clé i18n et valeurs,
+ * jamais un texte : il s'affiche dans la langue d'arrivée. À poser juste avant la navigation ; lu une
+ * fois par `AccountNotices`, à l'arrivée.
  */
-const KEY = 'captivia:flash';
+const KEY = 'captivia.flash';
 
-export function setFlash(message: string): void {
+export interface Flash {
+  key: string;
+  values?: Record<string, string | number>;
+  tone?: 'success' | 'info';
+  /** À n'afficher que sur cette page (sans langue), quand une page intermédiaire peut s'intercaler. */
+  to?: string;
+}
+
+export function setFlash(flash: Flash): void {
   try {
-    window.sessionStorage.setItem(KEY, message);
+    sessionStorage.setItem(KEY, JSON.stringify(flash));
   } catch {
-    /* stockage refusé : le message n'est qu'une confirmation */
+    // Stockage indisponible : l'action a eu lieu, seul le mot de confirmation manque.
   }
 }
 
-/** Lit le message en attente et l'efface : il ne s'affiche qu'une fois. */
-export function takeFlash(): string | null {
+export function takeFlash(pathname?: string): Flash | null {
   try {
-    const message = window.sessionStorage.getItem(KEY);
-    if (message) window.sessionStorage.removeItem(KEY);
-    return message;
+    const raw = sessionStorage.getItem(KEY);
+    if (!raw) return null;
+    const flash = JSON.parse(raw) as Partial<Flash> | null;
+    if (flash?.to && flash.to !== pathname) return null;
+    sessionStorage.removeItem(KEY);
+    return flash && typeof flash.key === 'string' ? (flash as Flash) : null;
   } catch {
     return null;
   }

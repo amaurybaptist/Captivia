@@ -26,7 +26,6 @@ jest.mock('@/i18n/navigation', () => ({
   ),
 }));
 
-import { setFlash } from '@/lib/flash';
 import MyAnimalsPage from '../[locale]/(app)/mes-animaux/liste/page';
 
 /** Revue frontend, constat 10 : plus de bouton ni de lien imbriqué dans le lien de la carte. */
@@ -106,12 +105,6 @@ describe('mes-animaux : cartes', () => {
     expect(await screen.findByRole('link', { name: /Diamant 7/ })).toHaveAttribute('href', '/mes-animaux/n7');
     expect(screen.getAllByRole('link', { name: /Diamant/ })).toHaveLength(20);
     expect(container.querySelectorAll('article')).toHaveLength(0);
-  });
-
-  it('CARNET-21 : la confirmation d’une suppression survit au retour à la liste', async () => {
-    setFlash('Le carnet de Kaa a été supprimé.');
-    render(<MyAnimalsPage />);
-    expect(await screen.findByText('Le carnet de Kaa a été supprimé.')).toBeInTheDocument();
   });
 
   it('PARCOURS-27 : un sexe inconnu n’occupe pas de ligne', async () => {

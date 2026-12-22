@@ -68,7 +68,7 @@ describe('Avis de recherche (animal perdu)', () => {
       .post('/auth/register')
       .send({
         email,
-        password: 'password123',
+        password: 'Motdepasse-e2e-42',
         acceptTerms: true,
         ageConfirmed: true,
       })
@@ -364,7 +364,7 @@ describe('Avis de recherche (animal perdu)', () => {
       await publish(o, { since: today() }).expect(200),
     );
     const res = await sighting(slug, {
-      message: '<script>alert(1)</script>\u0000 vers la gare',
+      message: '<script>alert(1)</script>\ud83d vers la gare',
       contact: '07 00 00 00 00',
     }).expect(202);
     expect(res.body).toEqual({ status: 'sent' });
@@ -642,7 +642,7 @@ describe('Avis de recherche (animal perdu)', () => {
     await request(httpServer(app))
       .delete('/users/me')
       .set(auth(account.token))
-      .send({ password: 'password123' })
+      .send({ password: 'Motdepasse-e2e-42' })
       .expect((res) => expect(res.status).toBeLessThan(300));
     expect(await prisma.user.count({ where: { id: account.id } })).toBe(0);
     const found = await lost('rentre');

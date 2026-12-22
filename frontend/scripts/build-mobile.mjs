@@ -39,7 +39,6 @@ const STASH = path.join(ROOT, 'mobile', '.build-stash');
 /** Fichiers web écartés le temps du build mobile (chemins relatifs à frontend/). */
 const EXCLUDED = [
   'src/proxy.ts', // middleware next-intl : aucun serveur dans l'app (localePrefix 'always' + amorce)
-  'src/app/api', // route handlers (dev uniquement)
   'src/app/.well-known', // fichiers d'association Universal Links / App Links : servis par le site, pas par l'app
   'src/app/global-not-found.tsx', // 404 du site : lit la langue dans les en-têtes, donc un serveur
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay

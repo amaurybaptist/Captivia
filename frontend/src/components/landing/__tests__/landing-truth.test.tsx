@@ -17,7 +17,9 @@ jest.mock('@/i18n/navigation', () => ({
       {children}
     </a>
   ),
+  useRouter: () => ({ push: jest.fn() }),
 }));
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null, isLoading: false, login: jest.fn() }) }));
 // Aperçus montés à l'approche de l'écran : rendus d'emblée ici.
 jest.mock('../DeferredMount', () => ({ DeferredMount: ({ children }: { children: React.ReactNode }) => children }));
 jest.mock('../SpeciesSearch', () => ({ SpeciesSearch: () => null }));
@@ -38,8 +40,17 @@ import { HabitatShowcase } from '../HabitatShowcase';
 
 const STORE_WORDS = /android|\bios\b|app store|google play/i;
 
-async function show(section: Promise<React.JSX.Element>) {
-  render(await section);
+const FR = JSON.parse(readFileSync(path.join(process.cwd(), 'messages', 'fr.json'), 'utf8'));
+
+async function show(...sections: Promise<React.JSX.Element>[]) {
+  const shown = await Promise.all(sections);
+  render(
+    <NextIntlClientProvider locale="fr" messages={FR} timeZone="Europe/Paris">
+      {shown.map((section, i) => (
+        <div key={i}>{section}</div>
+      ))}
+    </NextIntlClientProvider>,
+  );
 }
 
 /** L'accueil n'annonce que ce qui existe : app par store, communauté selon le drapeau, offre exacte. */
@@ -51,12 +62,7 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
   });
 
   it.each(['fr', 'en', 'es', 'de', 'it', 'pt'])('%s : sans app publiée, aucun store ni système mobile nommé', async (locale) => {
-    render(
-      <>
-        {await Offer({ locale })}
-        {await Faq({ locale })}
-      </>,
-    );
+    await show(Offer({ locale }), Faq({ locale }));
     expect(document.body).not.toHaveTextContent(STORE_WORDS);
   });
 
@@ -76,12 +82,7 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
 
   it('dans l’app installée, l’accueil ne dit pas que l’app n’existe pas encore', async () => {
     process.env.NEXT_PUBLIC_MOBILE_BUILD = '1';
-    render(
-      <>
-        {await Offer({ locale: 'fr' })}
-        {await Faq({ locale: 'fr' })}
-      </>,
-    );
+    await show(Offer({ locale: 'fr' }), Faq({ locale: 'fr' }));
     delete process.env.NEXT_PUBLIC_MOBILE_BUILD;
     expect(document.body).not.toHaveTextContent(/arrivera|À venir|pas encore publiée|écran d’accueil/);
   });
@@ -89,12 +90,7 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
   it('les deux en ligne : le tarif est annoncé comme affiché dans l’app', async () => {
     process.env.NEXT_PUBLIC_APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
     process.env.NEXT_PUBLIC_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.captivia';
-    render(
-      <>
-        {await Offer({ locale: 'fr' })}
-        {await Faq({ locale: 'fr' })}
-      </>,
-    );
+    await show(Offer({ locale: 'fr' }), Faq({ locale: 'fr' }));
     expect(screen.getByRole('table')).toHaveTextContent('Abonnement mensuel ou annuel');
     expect(document.body).toHaveTextContent('iOS et Android');
     expect(document.body).not.toHaveTextContent(/arrivera/);

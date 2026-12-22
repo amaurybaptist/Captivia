@@ -52,13 +52,20 @@ export const QUIZ_OPEN_RUN_RETENTION_DAYS = 7;
  * chaque niveau, gardée tant qu'elle compte au classement (douze mois).
  */
 export const QUIZ_RUN_RETENTION_DAYS = 30;
+/**
+ * Liens de vérification et de changement d'adresse e-mail : gardés 24 h après leur usage ou leur
+ * expiration, pour répondre « déjà confirmée » à un lien ouvert deux fois et compter les envois.
+ */
+export const EMAIL_LINK_GRACE_HOURS = 24;
 
 /** Seuil d'inactivité au-delà duquel un COMPTE est signalé (aucune suppression automatique). */
 export const INACTIVE_ACCOUNT_MONTHS = 36;
 
 export interface MaintenanceCutoffs {
-  /** Jetons de réinitialisation de mot de passe et de vérification d'e-mail : expirés (< now). */
+  /** Jetons de réinitialisation de mot de passe : expirés (< now). */
   oneTimeTokensExpiredBefore: Date;
+  /** Liens de vérification et de changement d'adresse : expirés ou utilisés avant cette date. */
+  emailLinksBefore: Date;
   /** Refresh tokens expirés ou révoqués avant cette date. */
   refreshTokensBefore: Date;
   /** `NotificationEvent.scheduledAt` antérieur à cette date. */
@@ -82,6 +89,7 @@ export function maintenanceCutoffs(now: Date): MaintenanceCutoffs {
   const t = now.getTime();
   return {
     oneTimeTokensExpiredBefore: new Date(t),
+    emailLinksBefore: new Date(t - EMAIL_LINK_GRACE_HOURS * HOUR_MS),
     refreshTokensBefore: new Date(t - REFRESH_TOKEN_GRACE_DAYS * DAY_MS),
     notificationEventsBefore: new Date(
       t - NOTIFICATION_EVENT_RETENTION_DAYS * DAY_MS,

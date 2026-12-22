@@ -5,7 +5,14 @@ jest.unmock('next-intl');
 const mockRouter = { push: jest.fn(), replace: jest.fn() };
 jest.mock('@/i18n/navigation', () => jest.requireActual('@/test-support/care').navigationMock(() => mockRouter, '/mes-animaux'));
 let mockSearch = '';
-jest.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(mockSearch) }));
+// Même référence d'un rendu à l'autre, comme le vrai `useSearchParams` : sinon l'effet d'arrivée boucle.
+const mockParams = new Map<string, URLSearchParams>();
+jest.mock('next/navigation', () => ({
+  useSearchParams: () => {
+    if (!mockParams.has(mockSearch)) mockParams.set(mockSearch, new URLSearchParams(mockSearch));
+    return mockParams.get(mockSearch);
+  },
+}));
 jest.mock('@/components/CommonsPhoto', () => ({ CommonsPhoto: () => null }));
 jest.mock('@/components/care/ReachabilityNotice', () => ({ ReachabilityNotice: () => null }));
 const logout = jest.fn();
@@ -193,6 +200,51 @@ describe('les animaux', () => {
     expect(await screen.findByRole('button', { name: 'Réessayer' })).toBeInTheDocument();
     expect(logout).not.toHaveBeenCalled();
   });
+});
+
+describe('arrivée depuis une fiche d’espèce', () => {
+  const GUEST = { id: 'g1', email: null, isGuest: true, isPremium: false };
+
+  it.each([
+    ['compte gratuit', { id: 'u1', isPremium: false }, '/parametres/abonnement'],
+    ['invité', GUEST, '/sauvegarder'],
+  ])('limite atteinte (%s) : dit avant tout formulaire', async (_name, user, href) => {
+    mockSearch = 'addSpecies=7&speciesName=Boa+constrictor';
+    mockSession = { ...mockSession, user };
+    start();
+    const dialog = await screen.findByRole('dialog', { name: 'Suivre un autre animal' });
+    expect(within(dialog).getByRole('link')).toHaveAttribute('href', href);
+    expect(within(dialog).queryByRole('textbox')).not.toBeInTheDocument();
+    expect(mockRouter.replace).toHaveBeenCalledWith('/mes-animaux', { scroll: false });
+  });
+
+  it('premier animal : le nom courant d’abord, sans champ d’adresse de photo', async () => {
+    mockSearch = 'addSpecies=7&speciesName=Eublepharis+macularius&speciesLabel=Gecko+l%C3%A9opard';
+    start({ animals: [], overview: [] });
+    expect(await screen.findByText(/Gecko léopard/)).toBeInTheDocument();
+    expect(screen.getByText('Eublepharis macularius')).toBeInTheDocument();
+    expect(document.querySelector('input[type="url"]')).toBeNull();
+  });
+
+  it('limite refusée par l’API pendant la saisie : la suite est proposée, la saisie reste', async () => {
+    mockSearch = 'addSpecies=7&speciesName=Boa+constrictor';
+    start({ animals: [], overview: [], over: { 'POST /users/me/animals': jsonResponse({ message: 'limit', code: 'ANIMAL_LIMIT' }, 403) } });
+    const name = await screen.findByRole('textbox', { name: /^Nom/ });
+    fireEvent.change(name, { target: { value: 'Kaa' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect(await screen.findByRole('link', { name: 'Découvrir Premium' })).toHaveAttribute('href', '/parametres/abonnement');
+    expect(name).toHaveValue('Kaa');
+  });
+});
+
+it('invité : rien à sauvegarder tant qu’il n’y a pas d’animal', async () => {
+  mockSession = { ...mockSession, user: { id: 'g1', email: null, isGuest: true, isPremium: false } };
+  const view = start({ animals: [], overview: [] });
+  await screen.findByRole('heading', { level: 2, name: 'Son carnet, prêt en trois étapes' });
+  expect(screen.queryByText('Sauvegardez vos données')).not.toBeInTheDocument();
+  view.unmount();
+  start();
+  expect(await screen.findByText('Sauvegardez vos données')).toBeInTheDocument();
 });
 
 it('sans session : l’accueil invité, aucun appel à l’API', () => {

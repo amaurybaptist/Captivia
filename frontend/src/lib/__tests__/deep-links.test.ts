@@ -3,7 +3,7 @@ jest.mock('../../../i18n/routing', () => ({
   routing: { locales: ['fr', 'en', 'es', 'de', 'it', 'pt'], defaultLocale: 'fr' },
 }));
 
-import { APP_HOME_PATH, appRoute, defaultAllowedHosts, mapWebUrlToAppRoute } from '../deep-links';
+import { APP_HOME_PATH, appRoute, defaultAllowedHosts, internalPath, mapWebUrlToAppRoute } from '../deep-links';
 
 const SITE = 'https://captivia.net';
 const map = (path: string, locale?: string) => mapWebUrlToAppRoute(`${SITE}${path}`, { locale });
@@ -133,6 +133,8 @@ describe('mapWebUrlToAppRoute — jetons', () => {
     expect(map('/reset-password?token=abc&next=https://evil.example')).toBe('/fr/reset-password/?token=abc');
     expect(map('/reset-password?token=a%20b')).toBe('/fr/reset-password/');
     expect(map('/verifier-email')).toBe('/fr/verifier-email/');
+    // Jeton de changement d'adresse : `<jeton>.<session>`.
+    expect(map('/it/confirmer-adresse?token=ab12.cd-34&x=1')).toBe('/it/confirmer-adresse/?token=ab12.cd-34');
   });
 });
 
@@ -245,5 +247,18 @@ describe('mapWebUrlToAppRoute — communauté', () => {
     expect(map('/communaute/publication')).toBe('/fr/mes-animaux/');
     expect(map('/communaute/constructor/x')).toBe('/fr/mes-animaux/');
     expect(map('/community/feed')).toBe('/fr/mes-animaux/');
+  });
+});
+
+describe('internalPath (page à retrouver après la connexion)', () => {
+  it('garde les pages de l’app, avec leur identifiant', () => {
+    expect(internalPath('/parametres/compte')).toBe('/parametres/compte');
+    expect(internalPath('/en/mes-animaux/a1')).toBe('/mes-animaux/a1');
+  });
+
+  it('refuse les autres sites, les écrans de session et l’inconnu', () => {
+    for (const path of ['https://evil.example', '//evil.example/mes-animaux', '/login', '/confirmer-adresse?token=x', '/nulle-part', null, '']) {
+      expect(internalPath(path)).toBeNull();
+    }
   });
 });

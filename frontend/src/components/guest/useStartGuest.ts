@@ -13,7 +13,7 @@ import { REFRESH_TOKEN_KEY, TOKEN_KEY, USER_KEY, readStorage } from '@/lib/sessi
  * connexion (mêmes jetons, même stockage). Renvoie `true` si la session est ouverte.
  */
 export function useStartGuest() {
-  const t = useTranslations('guest');
+  const t = useTranslations();
   const locale = useLocale();
   const { login } = useAuth();
   const [starting, setStarting] = useState(false);
@@ -31,7 +31,7 @@ export function useStartGuest() {
       login(session.accessToken, session.user, session.refreshToken);
       return true;
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 429 ? t('startTooMany') : t('startError'));
+      setError(err instanceof ApiError && err.status === 429 ? t('guest.startTooMany') : t('guest.startError'));
       return false;
     } finally {
       setStarting(false);

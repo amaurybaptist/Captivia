@@ -4,11 +4,15 @@ import {
   CommunityReason,
 } from '@prisma/client';
 import {
-  MailLocale,
   RenderedMail,
   escapeHtml,
-  resolveMailLocale,
+  resolveMailLocale as resolveAppLocale,
 } from '../mail/mail.templates';
+
+// Textes écrits en français et en anglais seulement.
+type MailLocale = 'fr' | 'en';
+const resolveMailLocale = (locale?: string | null): MailLocale =>
+  resolveAppLocale(locale) === 'fr' ? 'fr' : 'en';
 
 /**
  * Notification d'une décision de modération à l'auteur (DSA art. 17 : exposé des motifs).

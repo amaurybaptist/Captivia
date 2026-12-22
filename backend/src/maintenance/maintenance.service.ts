@@ -21,6 +21,8 @@ import {
 export interface MaintenanceCounts {
   passwordResetTokens: number;
   emailVerificationTokens: number;
+  /** Demandes de changement d'adresse e-mail. */
+  emailChangeTokens: number;
   refreshTokens: number;
   notificationEvents: number;
   /** Jetons de push natif non réenregistrés depuis 270 jours (W6-07). */
@@ -55,6 +57,7 @@ type Tx = Prisma.TransactionClient;
 const EMPTY_COUNTS: MaintenanceCounts = {
   passwordResetTokens: 0,
   emailVerificationTokens: 0,
+  emailChangeTokens: 0,
   refreshTokens: 0,
   notificationEvents: 0,
   deviceTokens: 0,
@@ -73,7 +76,7 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
  *
  * Supprime, par lots de {@link MAINTENANCE_BATCH_SIZE} lignes :
  * - les jetons de réinitialisation de mot de passe expirés (durée de vie 1 h) ;
- * - les jetons de vérification d'e-mail expirés ou invalidés (durée de vie 24 h) ;
+ * - les liens de vérification et de changement d'adresse, 24 h après leur expiration ou leur usage ;
  * - les refresh tokens expirés ou révoqués depuis plus de 30 jours (tous les comptes) ;
  * - les `NotificationEvent` dont la date prévue remonte à plus de 90 jours ;
  * - les jetons de push natif (`DeviceToken`) que l'app n'a pas réenregistrés depuis 270 jours ;
@@ -131,6 +134,7 @@ export class MaintenanceService {
       this.logger.log(
         `Maintenance : ${d.passwordResetTokens} jeton(s) de réinitialisation, ` +
           `${d.emailVerificationTokens} jeton(s) de vérification d'e-mail, ` +
+          `${d.emailChangeTokens} demande(s) de changement d'adresse, ` +
           `${d.refreshTokens} refresh token(s), ${d.notificationEvents} événement(s) de rappel, ` +
           `${d.deviceTokens} jeton(s) de push natif inactif(s), ` +
           `${d.communityModerationActions} décision(s) de modération, ${d.communityReports} signalement(s) ` +
@@ -168,7 +172,12 @@ export class MaintenanceService {
           emailVerificationTokens: await this.deleteInBatches(
             tx,
             Prisma.sql`"EmailVerificationToken"`,
-            Prisma.sql`"expiresAt" < ${cutoffs.oneTimeTokensExpiredBefore}`,
+            Prisma.sql`"expiresAt" < ${cutoffs.emailLinksBefore}`,
+          ),
+          emailChangeTokens: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"EmailChangeToken"`,
+            Prisma.sql`"expiresAt" < ${cutoffs.emailLinksBefore}`,
           ),
           refreshTokens: await this.deleteInBatches(
             tx,

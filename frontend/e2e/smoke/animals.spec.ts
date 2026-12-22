@@ -185,7 +185,7 @@ test.describe('Mes animaux', () => {
   test('détail : ajout d’une entrée au carnet de santé', async ({ page, api }) => {
     api.animals = [fixture<MockAnimal>('animal')];
     await page.goto('/mes-animaux/animal-e2e-1');
-    await page.getByRole('region', { name: 'Carnet de santé' }).getByRole('button', { name: 'Ajouter une entrée' }).first().click();
+    await page.getByRole('region', { name: 'Antécédents' }).getByRole('button', { name: 'Ajouter une entrée' }).first().click();
 
     const dialog = page.getByRole('dialog', { name: 'Ajouter une entrée' });
     await dialog.getByRole('radio', { name: 'Opération / Intervention chirurgicale' }).check();
@@ -194,7 +194,7 @@ test.describe('Mes animaux', () => {
     await dialog.getByRole('button', { name: 'Enregistrer' }).click();
 
     await expect(dialog).toHaveCount(0);
-    await expect(page.getByRole('region', { name: 'Carnet de santé' })).toContainText('Retrait d’un abcès');
+    await expect(page.getByRole('region', { name: 'Antécédents' })).toContainText('Retrait d’un abcès');
     expect(api.callsTo('POST', '/users/me/animals/animal-e2e-1/health-records').at(0)?.body).toMatchObject({
       type: 'surgery',
       title: 'Retrait d’un abcès',

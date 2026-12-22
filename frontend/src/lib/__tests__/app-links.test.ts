@@ -53,7 +53,7 @@ describe('apple-app-site-association', () => {
     expect(detail.appIDs).toEqual(['ABCDE12345.app.captivia']);
     const paths = detail.components.map((c) => c['/']);
     expect(paths).toHaveLength(APP_LINK_PATHS.length * (LOCALES.length + 1));
-    for (const p of ['/mes-animaux/*', '/animal-public/*', '/species/*', '/especes', '/reset-password', '/verifier-email']) {
+    for (const p of ['/mes-animaux/*', '/animal-public/*', '/species/*', '/especes', '/reset-password', '/verifier-email', '/confirmer-adresse']) {
       expect(paths).toContain(p);
       expect(paths).toContain(`/en${p}`);
       expect(paths).toContain(`/pt${p}`);

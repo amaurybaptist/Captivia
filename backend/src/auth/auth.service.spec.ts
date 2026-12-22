@@ -10,6 +10,8 @@ import { UserRole } from '@prisma/client';
 import { AuthService, hashResetToken } from './auth.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
+import { AttemptLimiterService } from './attempt-limiter.service';
+import { PasswordCheckService } from './password-check.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { CURRENT_TERMS_VERSION } from './auth.constants';
@@ -45,6 +47,7 @@ describe('AuthService', () => {
     email: 'test@captivia.com',
     passwordHash: 'hashed-password',
     locale: 'fr',
+    timezone: 'Europe/Paris',
     isPremium: false,
     role: UserRole.USER,
     tokenVersion: 0,
@@ -83,6 +86,9 @@ describe('AuthService', () => {
       updateMany: jest.fn(),
       deleteMany: jest.fn(),
     },
+    emailChangeToken: {
+      updateMany: jest.fn(),
+    },
     pushSubscription: {
       deleteMany: jest.fn(),
     },
@@ -105,6 +111,8 @@ describe('AuthService', () => {
         { provide: PrismaService, useValue: mockPrismaService },
         { provide: JwtService, useValue: mockJwtService },
         MailService,
+        AttemptLimiterService,
+        PasswordCheckService,
       ],
     }).compile();
 
@@ -127,7 +135,7 @@ describe('AuthService', () => {
   describe('register', () => {
     const registerDto: RegisterDto = {
       email: 'newuser@captivia.com',
-      password: 'password123',
+      password: 'gecko-lent-42',
       locale: 'fr',
       acceptTerms: true,
       ageConfirmed: true,
@@ -148,9 +156,11 @@ describe('AuthService', () => {
           email: mockUser.email,
           isGuest: false,
           locale: mockUser.locale,
+          timezone: 'Europe/Paris',
           role: UserRole.USER,
           isPremium: mockUser.isPremium,
           emailVerified: false,
+          termsOutdated: false,
           createdAt: mockUser.createdAt,
         },
       });
@@ -161,6 +171,7 @@ describe('AuthService', () => {
         sub: mockUser.id,
         email: mockUser.email,
         tokenVersion: 0,
+        sid: expect.any(String),
       });
     });
 
@@ -250,7 +261,7 @@ describe('AuthService', () => {
   describe('login', () => {
     const loginDto: LoginDto = {
       email: 'test@captivia.com',
-      password: 'password123',
+      password: 'gecko-lent-42',
     };
 
     it('should successfully login with valid credentials', async () => {
@@ -268,9 +279,11 @@ describe('AuthService', () => {
           email: mockUser.email,
           isGuest: false,
           locale: mockUser.locale,
+          timezone: 'Europe/Paris',
           role: UserRole.USER,
           isPremium: mockUser.isPremium,
           emailVerified: false,
+          termsOutdated: false,
           createdAt: mockUser.createdAt,
         },
       });
@@ -339,9 +352,13 @@ describe('AuthService', () => {
         email: mockUser.email,
         isGuest: false,
         locale: mockUser.locale,
+        timezone: 'Europe/Paris',
         role: UserRole.USER,
         isPremium: mockUser.isPremium,
         emailVerified: false,
+        termsOutdated: false,
+        createdAt: mockUser.createdAt,
+        sessionId: null,
       });
       expect(result).not.toHaveProperty('passwordHash');
     });
@@ -435,7 +452,7 @@ describe('AuthService', () => {
 
       const message = debug.mock.calls.flat().join(' ');
       const match = message.match(
-        /http:\/\/localhost:3000\/reset-password\?token=([a-f0-9]{64})/,
+        /http:\/\/localhost:3000\/fr\/reset-password\?token=([a-f0-9]{64})/,
       );
       expect(match).not.toBeNull();
       const stored = firstCallData(
@@ -487,6 +504,7 @@ describe('AuthService', () => {
       mockPrismaService.passwordResetToken.deleteMany.mockResolvedValue({
         count: 1,
       });
+      mockPrismaService.user.update.mockResolvedValue(mockUser);
       bcryptMock.hash.mockResolvedValue('new-hash');
 
       await service.resetPassword(token, 'newPassword123');
@@ -495,6 +513,7 @@ describe('AuthService', () => {
         mockPrismaService.passwordResetToken.findUnique,
       ).toHaveBeenCalledWith({
         where: { tokenHash: hashResetToken(token) },
+        include: { user: { select: { email: true } } },
       });
       // Verrou User, puis révocation de tous les accès (sessions, calendrier, push).
       expect(mockPrismaService.$queryRaw).toHaveBeenCalled();
@@ -502,6 +521,8 @@ describe('AuthService', () => {
         where: { id: mockUser.id },
         data: {
           passwordHash: 'new-hash',
+          // Avoir reçu le lien prouve que l'adresse est la bonne (AUTH-26).
+          emailVerifiedAt: expect.any(Date),
           tokenVersion: { increment: 1 },
           calendarToken: null,
         },

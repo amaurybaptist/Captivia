@@ -667,7 +667,8 @@ describe('Communauté (E2E)', () => {
           body: 'Deux photos',
           mediaIds: [first.id, second.id],
           mediaAlts: [
-            '  Un gecko\r\n léopard\t sur   une pierre\u0000 ',
+            // Le caractère nul est refusé en amont (400) ; les autres caractères de contrôle, nettoyés.
+            '  Un gecko\r\n léopard\t sur   une pierre\u0007 ',
             '   ',
           ],
         })

@@ -7,7 +7,7 @@ import { usePathname } from '@/i18n/navigation';
 import { Button } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import Toast from '@/components/ui/Toast';
-import { API_URL } from '@/lib/config';
+import { isApiAwake } from '@/lib/api';
 import { getOfflineStatus, getServerOfflineStatus, noteLive, resetSavedAt, subscribeOfflineStatus } from '@/lib/offline/status';
 import { keepPagesOffline } from '@/lib/service-worker';
 
@@ -86,7 +86,7 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
     const plan = () => {
       timer = setTimeout(async () => {
         try {
-          if (document.visibilityState === 'visible' && (await fetch(`${API_URL}/health`, { cache: 'no-store' })).ok) {
+          if (document.visibilityState === 'visible' && (await isApiAwake())) {
             noteLive();
             return;
           }

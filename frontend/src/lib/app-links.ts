@@ -52,6 +52,7 @@ export const APP_LINK_PATHS = [
   '/community/decisions/*',
   '/reset-password',
   '/verifier-email',
+  '/confirmer-adresse',
 ] as const;
 
 const TEAM_ID = /^[A-Z0-9]{10}$/;
