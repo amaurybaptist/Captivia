@@ -96,13 +96,13 @@ async function main(prisma: PrismaClient) {
   const [profiles, ...sections] = await Promise.all([
     prisma.speciesProfile.findMany({ where: { speciesId: { lt: BREED_ID_MIN } }, select: { speciesId: true, commonNameFr: true, scientificName: true, category: true } }),
     prisma.speciesFeeding.findMany({ where, select }),
-    prisma.speciesHabitat.findMany({ where, select: { ...select, habitatType: true } }),
+    prisma.speciesHabitat.findMany({ where, select: { ...select, habitatType: true, minSpaceSize: true } }),
     prisma.speciesBehavior.findMany({ where, select }),
     prisma.speciesHealthContent.findMany({ where, select }),
   ]);
   const sourced = sections.map((list) => new Set(list.filter((s) => Array.isArray(s.sources) && s.sources.length).map((s) => s.speciesId)));
   const wild = readWild();
-  const natural = new Set(sections[1].filter((h) => 'habitatType' in h && h.habitatType === 'libre').map((h) => h.speciesId));
+  const natural = new Set(sections[1].filter((h) => 'habitatType' in h && h.habitatType === 'libre' && h.minSpaceSize).map((h) => h.speciesId));
   const photos = latinIn('species-photos.ts', /latin: '([^']+)'/g);
   const rows = profiles.map((p) => ({
     speciesId: p.speciesId,

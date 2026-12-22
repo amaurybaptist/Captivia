@@ -176,6 +176,7 @@ const CAPTIVE = /captivit|commerce|granul|surgel|congel|conserve|manipulation|te
 export function checkWild(sheet: Sheet): string[] {
   const { habitat, behavior } = sheet;
   const errors = habitat && habitat.habitatType !== 'libre' ? [`habitat « ${habitat.habitatType} » pour un animal sauvage`] : [];
+  if (habitat?.habitatType === 'libre' && !habitat.minSpaceSize) errors.push('milieu de vie non décrit');
   for (const text of [...(sheet.recommendedFoods ?? []).map((f) => f.name), habitat?.habitatType === 'libre' ? habitat.minSpaceSize : null, behavior?.generalBehavior]) {
     if (text && CAPTIVE.test(fold(text))) errors.push(`texte d'élevage pour un animal sauvage : « ${text} »`);
   }
@@ -194,7 +195,7 @@ export function checkSheets(
     const base = { speciesId: sheet.speciesId, name: sheet.commonNameFr };
     return [
       ...(match ? checkStudio(sheet, match, studio.adultSizes?.find((a) => a.id === match.id)) : []).map((message) => ({ ...base, level: 'error' as const, message })),
-      ...(wild.has(sheet.scientificName.toLowerCase()) ? checkWild(sheet) : []).map((message) => ({ ...base, level: 'error' as const, message })),
+      ...(wild.has(sheet.scientificName.toLowerCase()) ? checkWild(sheet) : /^Dans la nature/.test(sheet.habitat?.minSpaceSize ?? '') ? ['décrit dans la nature, mais absent des animaux sauvages'] : []).map((message) => ({ ...base, level: 'error' as const, message })),
       ...checkFoods(sheet, dangers).map((f) => ({ ...base, ...f })),
     ];
   });

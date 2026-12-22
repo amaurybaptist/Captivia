@@ -65,6 +65,7 @@ import { isGuestUser } from '@/lib/guest';
 import { isGbifKey } from '@/lib/species';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
+import { isWildSpecies } from '@/content/wild-species';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
 // L'état des formulaires vit dans ces composants ; la page ne garde que les données partagées.
@@ -532,7 +533,7 @@ export default function AnimalDetailPage({
     },
     now,
   ).filter((a) => a.level !== 'info' || a.kind === 'treatment');
-  const tip = speciesTip(sheet, speciesHealth, resolvedParams.locale);
+  const tip = isWildSpecies(sheet?.profile?.scientificName) ? null : speciesTip(sheet, speciesHealth, resolvedParams.locale);
   const locale = resolvedParams.locale;
   const timeline = sheetTimeline({ vetAppointments, vaccinations, measurements, healthRecords, medications }, now, (kg) => formatWeight(kg, locale));
   const dateFormat = new Intl.DateTimeFormat(resolvedParams.locale, { day: 'numeric', month: 'short', year: 'numeric' });

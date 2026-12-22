@@ -48,6 +48,7 @@ import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import AddAnimalFlow from './_components/AddAnimalFlow';
 import { useTodayData } from './_components/useTodayData';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
+import { isWildSpecies } from '@/content/wild-species';
 
 /** Alertes affichées en tête ; les suivantes restent dans les fiches. */
 const MAX_ALERTS = 4;
@@ -144,7 +145,7 @@ function TodayPageContent() {
       }),
     );
     const tips = animals
-      .map((animal) => ({ animal, tip: speciesTip(data.species[animal.speciesId], data.speciesHealth[animal.speciesId], locale) }))
+      .map((animal) => ({ animal, tip: isWildSpecies(data.species[animal.speciesId]?.profile?.scientificName) ? null : speciesTip(data.species[animal.speciesId], data.speciesHealth[animal.speciesId], locale) }))
       .filter((entry) => entry.tip !== null);
     // Un conseil par jour, à tour de rôle entre les animaux qui en ont un.
     const dayIndex = Math.floor(now.getTime() / 86_400_000);

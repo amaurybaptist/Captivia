@@ -62,6 +62,15 @@ describe('repères de l’espèce sur la page d’un animal', () => {
     expect(screen.getByText('animals.sheet.noFeeding')).toBeInTheDocument();
   });
 
+  it('animal sauvage : ni soins à la maison ni matériel, l’alimentation d’abord', async () => {
+    const equipment = { recommendations: [{ id: 'lamp', label: 'Lampe', category: 'eclairage' }], sources: [] };
+    await act(async () => {});
+    render(<SpeciesInfoTabs species={sheet(2457884, 'Boiga brune', 'Boiga irregularis')} speciesHealth={null} speciesLegislation={null} speciesEquipment={equipment} speciesFood={[]} />);
+    expect(screen.queryByRole('tab', { name: 'species.health' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'species.equipment' })).not.toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'species.food' })).toHaveAttribute('data-state', 'active');
+  });
+
   it('CRIT-13 : l’onglet Matériel disparaît s’il ne dit que « enclos », la fiche reste à un appui', async () => {
     const generic = { recommendations: [{ id: 'housing', label: "Enclos adapté à l'espèce", labelKey: 'enclosure', category: 'enclos' }], sources: [] };
     const species = sheet(5283399, 'Lapin domestique', 'Oryctolagus cuniculus');

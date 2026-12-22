@@ -20,7 +20,8 @@ const WILD_TAXA: ReadonlySet<string> = new Set(
     'Casarea dussumieri', 'Chelonoidis nigra', 'Coronella girondica', 'Cryptoblepharus virgatus', 'Emys orbicularis',
     'Iguana delicatissima', 'Osteolaemus tetraspis', 'Podarcis muralis', 'Varanus komodoensis',
     // Amphibiens
-    'Andrias japonicus', 'Bufo bufo', 'Hynobius formosanus', 'Lithobates catesbeianus', 'Telmatobius culeus',
+    'Andrias japonicus', 'Bufo bufo', 'Hyalinobatrachium valerioi', 'Hynobius formosanus', 'Lithobates catesbeianus', 'Telmatobius culeus',
+    'Triturus cristatus',
     // Invertébrés
     'Androctonus australis', 'Blattella germanica', 'Buthus occitanus',
   ].map((name) => name.toLowerCase()),

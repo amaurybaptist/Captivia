@@ -10,6 +10,7 @@ import {
   readAdultLengths,
   readSpace,
   readStudio,
+  readWild,
   type DangerItem,
   type Finding,
   type Sheet,
@@ -182,7 +183,7 @@ describe('Fiche d’un animal sauvage', () => {
 });
 
 describe('Lots de fiches et corrections du dépôt', () => {
-  it('les 27 espèces de l’atelier ne sont contredites par aucun lot J', () => {
+  it('aucun lot J ne contredit l’atelier ni la nature d’un animal sauvage', () => {
     const files = fs
       .readdirSync(path.join(ENRICHMENT, 'out'))
       .filter((f) => /^J\d+\.json$/.test(f));
@@ -202,19 +203,27 @@ describe('Lots de fiches et corrections du dépôt', () => {
     const sheets = files
       .flatMap((f) =>
         readJson<
-          Array<{ speciesId: number } & Pick<Sheet, 'habitat' | 'behavior'>>
+          Array<
+            {
+              speciesId: number;
+              feeding?: Pick<Sheet, 'recommendedFoods'> | null;
+            } & Pick<Sheet, 'habitat' | 'behavior'>
+          >
         >(`out/${f}`),
       )
       .map((e) =>
         sheet({
           ...names.get(e.speciesId),
           speciesId: e.speciesId,
+          recommendedFoods: e.feeding?.recommendedFoods ?? null,
           habitat: e.habitat ?? null,
           behavior: e.behavior ?? null,
         }),
       );
     expect(files.length).toBeGreaterThan(0);
-    expect(checkSheets(sheets, readStudio(), [])).toEqual<Finding[]>([]);
+    expect(checkSheets(sheets, readStudio(), [], readWild())).toEqual<
+      Finding[]
+    >([]);
   });
 
   it('chaque valeur corrigée porte sa preuve et ses sources', () => {
@@ -226,6 +235,13 @@ describe('Lots de fiches et corrections du dépôt', () => {
     >('verify/CORR.json');
     for (const { speciesId, section, set, was } of readCorrections()) {
       if (!set) continue; // section retirée : rien d’affirmé
+      // Tout champ écrit est d’abord comparé : une retouche n’est jamais écrasée sans le dire.
+      for (const field of Object.keys(set).filter((k) => k !== 'sources'))
+        expect({ speciesId, field, was: field in was }).toEqual({
+          speciesId,
+          field,
+          was: true,
+        });
       const evidence =
         proofs.find((p) => p.speciesId === speciesId)?.evidence ?? [];
       const urls = (set.sources as Array<{ url: string }>).map((s) => s.url);

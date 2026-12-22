@@ -178,7 +178,9 @@
   "reason": "45 cm de profondeur au lieu de 60 ; la fiche reposait sur une boutique et sur Wikipédia.",
   "was": {
    "minSpaceSize": "60×45×60 cm minimum pour 1 adulte, terrarium vertical",
-   "lightNeeds": "Cycles jour/nuit réguliers 12h/12h, avec éclairage UVB selon le guide cité"
+   "lightNeeds": "Cycles jour/nuit réguliers 12h/12h, avec éclairage UVB selon le guide cité",
+   "activityEnrichment": "Branches robustes épaisses, plantes vivantes, cachettes multiples, brumisations",
+   "hygieneNotes": "Mains propres, eau déchlorée pour pulvérisation, bol d'eau peu profond pour trempage, nettoyage régulier du substrat"
   },
   "set": {
    "minSpaceSize": "Au moins 60 × 60 × 60 cm pour une rainette.",
@@ -229,7 +231,8 @@
      "name": "Protéines : vers de farine ou grillons séchés",
      "frequency": "en complément"
     }
-   ]
+   ],
+   "dietType": "omnivore"
   },
   "set": {
    "dietType": "omnivore",
@@ -353,7 +356,8 @@
    "lightNeeds": "Luminosité naturelle complète (plaines herbeuses et zones peu boisées avec point d'eau permanent)",
    "activityEnrichment": "Libre circulation, salt lick, zones de repos ombragées, accès eau perpétuel",
    "hygieneNotes": "Nettoyage points d'eau régulier, gestion parasitaires (vers internes), brossage occasionnel",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -380,7 +384,8 @@
    "lightNeeds": "Cycles jour/nuit naturels ou simulés. Zones d'ombre importantes (espèce à activité crépusculaire et nocturne)",
    "activityEnrichment": "Aménagements verticaux pour grimper (espèce arboricole), branches robustes, cachettes. Stimulation nocturne. Enrichissement alimentaire régulier",
    "hygieneNotes": "Nettoyage quotidien des zones de repos. Substrat absorbant. Eau fraîche en permanence",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -591,7 +596,8 @@
    "lightNeeds": "Cycles jour/nuit naturels ; activité surtout nocturne et par températures inférieures à 20 °C",
    "activityEnrichment": "Enrichissement vertical, branches à grimper, cachettes, stimulation sensorielle",
    "hygieneNotes": "Nettoyage régulier de l'enclos, accès quotidien à l'eau fraîche",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -646,7 +652,8 @@
    "lightNeeds": "Cycle lumière naturel. L'animal s'adapte bien à divers milieux forestiers.",
    "activityEnrichment": "Espace large pour le déplacement, broussailles et arbustes pour l'exploration, zones de repos ombragées",
    "hygieneNotes": "Contrôle régulier des parasites externes (tiques), surveillance des sabots",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -677,7 +684,8 @@
    "lightNeeds": "Lumière solaire directe, UVB nécessaires, zone ombragée refuge",
    "activityEnrichment": "Végétation naturelle à brouter, roches plates pour basking, point d'eau immersion, pentes variées",
    "hygieneNotes": "Point d'eau changé quotidiennement, substrat humide maintenu (basking sec), nettoyage zone selles régulier",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -736,7 +744,8 @@
    "lightNeeds": "Lumière naturelle, adaptée à la saison",
    "activityEnrichment": "Jeux de résolution de problèmes (espèce très intelligente), manipulation d'objets, interactions sociales",
    "hygieneNotes": "Nettoyage régulier, perchoirs variés, bains d'eau",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -763,7 +772,8 @@
    "lightNeeds": "Lumière tamisée, zones d'ombre (animal nocturne)",
    "activityEnrichment": "Fouille sol, baignade régulière (bon nageur, peut rester immergé plusieurs minutes), broutage, exploration ; terrier avec sorties multiples dans la nature (environ 2 m sous la surface)",
    "hygieneNotes": "Sol humide bien drainé, accès zone sèche, bain eau fraîche, nettoyage régulier enclos",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -790,7 +800,8 @@
    "lightNeeds": "Lumière naturelle ou cycle jour/nuit régulier, éviter l'exposition directe prolongée au soleil",
    "activityEnrichment": "Zones de creusement, cachettes (à l'état sauvage : troncs creux et terriers sous les racines), enrichissement olfactif, matériaux naturels variés",
    "hygieneNotes": "Nettoyage régulier des zones souillées, litière absorbante naturelle",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -847,7 +858,8 @@
    "lightNeeds": "Cycles jour/nuit naturels (espèce plutôt diurne)",
    "activityEnrichment": "Point d'eau, cachettes, zones d'observation surélevées",
    "hygieneNotes": "Accès constant à l'eau fraîche, nettoyage régulier du bassin ; espèce des zones humides (marais, berges à végétation dense)",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -906,7 +918,8 @@
    "lightNeeds": "Nuit/jour naturel ou cycle 12/12h, zones d'ombre appropriées",
    "activityEnrichment": "Arbres, branches pour grimper, cachettes multiples, enrichissement nocturne",
    "hygieneNotes": "Nettoyage hebdomadaire des zones de repos, substrat sec",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -967,7 +980,8 @@
    "lightNeeds": "Nuit/jour naturel, riche en végétation naturelle",
    "activityEnrichment": "Bois à ronger, sol à creuser, roches, débris naturels, végétation dense",
    "hygieneNotes": "Nettoyage mensuel des zones principales, litière naturelle (feuilles, paille)",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1028,7 +1042,8 @@
    "lightNeeds": "Lumière naturelle régulière. Les lémuriens catta font des bains de soleil tôt le matin quand la température est inférieure à 13 °C et se regroupent pour se réchauffer.",
    "activityEnrichment": "Fourragement, enrichissement vertical, arbres et structures pour grimper et se reposer en groupe.",
    "hygieneNotes": "Nettoyage régulier des zones de repos. Vérifier régulièrement la présence de parasites. Eau fraîche quotidienne.",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1055,7 +1070,8 @@
    "lightNeeds": "Cycles jour/nuit naturels ; espèce nocturne",
    "activityEnrichment": "Agilité verticale, branches, cachettes multiples ; milieu naturel : pampas, savanes, bois ouverts et fourrés avec couvert",
    "hygieneNotes": "Eau fraîche quotidienne, nettoyage régulier des zones de repos",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1082,7 +1098,8 @@
    "lightNeeds": "Cycles jour/nuit naturels ou simulés. Zones d'ombre importantes pour le repos diurne (espèce surtout nocturne)",
    "activityEnrichment": "Aménagements verticaux pour grimper, cachettes multiples, stimulation nocturne. Jeux de chasse (balles, jouets mobiles). Enrichissement sensoriel régulier",
    "hygieneNotes": "Nettoyage quotidien des zones de repos. Substrat absorbant. Bonne aération",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1109,7 +1126,8 @@
    "lightNeeds": "Cycles naturels jour/nuit. Lumière naturelle ou simulée. Lumière douce crépusculaire pour une activité optimale",
    "activityEnrichment": "Espaces ouverts pour courir et sauter (le serval saute sur plus d'un mètre de hauteur et quatre mètres de longueur). Herbes hautes pour mimer le comportement de chasse. Enrichissement olfactif régulier. Jeux de prédation avec jouets mobiles",
    "hygieneNotes": "Nettoyage régulier de l'enclos. Zones herbeuses maintenues. Eau fraîche renouvelée quotidiennement. Bonne aération",
-   "costEstimate": "moyen"
+   "costEstimate": "moyen",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1200,7 +1218,8 @@
    "lightNeeds": "Animal adapté à l'alternance extrême des saisons arctiques et aux variations de lumière",
    "activityEnrichment": "Grands espaces pour le déplacement, terrain vallonné, végétation basse, accès à l'eau",
    "hygieneNotes": "Inspection régulière du pelage (sous-poil qiviut épais) et des sabots. Espèce sensible à la chaleur : prévoir ombre et eau.",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1255,7 +1274,8 @@
    "lightNeeds": "Animal nocturne : repos diurne important, cycle jour/nuit naturel",
    "activityEnrichment": "Arbres, lianes et branches épaisses pour grimper et se suspendre (espèce arboricole), nids surélevés, aliments cachés",
    "hygieneNotes": "Nettoyage régulier de l'enclos, eau fraîche disponible en permanence",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1282,7 +1302,8 @@
    "lightNeeds": "Cycles jour/nuit naturels, zones végétalisées denses et ombragées (milieu de zones humides)",
    "activityEnrichment": "Eau pour nager et chasser, roches pour observer, cachettes végétales",
    "hygieneNotes": "Eau filtrée et renouvelée régulièrement, hygiène stricte du bassin",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1309,7 +1330,8 @@
    "lightNeeds": "Lumière naturelle ou simulée avec un cycle jour/nuit régulier. Éviter l'exposition directe intensive au soleil.",
    "activityEnrichment": "Branches épaisses pour sauter et grimper (espèce arboricole). Feuillage pour la nidification. Insectes vivants cachés (fourragement). Nid pour le repos.",
    "hygieneNotes": "Nettoyage régulier des nids et du sol. Eau fraîche quotidienne.",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1364,7 +1386,8 @@
    "lightNeeds": "Espèce nocturne : lumière tamisée la journée, zones d'ombre et abris obscurs pour le repos diurne.",
    "activityEnrichment": "Branches verticales fines pour les sauts (espèce arboricole). Insectes dispersés pour la chasse active. Zones de repos en hauteur.",
    "hygieneNotes": "Eau fraîche. Nettoyage doux pour limiter le stress (espèce très sensible).",
-   "costEstimate": "élevé"
+   "costEstimate": "élevé",
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -1389,7 +1412,8 @@
   "was": {
    "habitatType": "aquarium",
    "tempMin": 8,
-   "tempMax": 17.5
+   "tempMax": 17.5,
+   "minSpaceSize": null
   },
   "set": {
    "habitatType": "libre",
@@ -3384,5 +3408,188 @@
    "costEstimate": "moyen"
   },
   "set": null
+ },
+ {
+  "speciesId": 104052822,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "minSpaceSize": null,
+   "lightNeeds": "Cycle naturel jour-nuit ; activité diurne ou crépusculaire selon la saison",
+   "activityEnrichment": "Arbres matures, zones de recherche de nourriture, caches multiples, nids de feuilles (dreys), branches à ronger",
+   "hygieneNotes": "Habitat forestier naturel privilégié (forêts matures et denses de chênes et noyers), nettoyage minimal",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "minSpaceSize": "Grandes forêts âgées de l’est de l’Amérique du Nord, au sous-bois varié. Il est surtout nombreux là où poussent des chênes et des noyers. Il a été introduit en Angleterre, en Écosse, en Irlande et en Italie.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
+     "title": "Sciurus carolinensis — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060633,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "minSpaceSize": null,
+   "lightNeeds": "Espèce diurne : cycle naturel jour-nuit, lumière naturelle régulière",
+   "activityEnrichment": "Arbres, lianes, zones de fouille, variété structurelle",
+   "hygieneNotes": "Originaire des forêts de plaine à l'est des Andes (jusqu'à 2 500 m) ; eau fraîche régulière, nettoyage modéré",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "minSpaceSize": "Forêts d’Amérique du Sud, humides ou sèches, jusqu’à 2 500 m d’altitude. Il préfère les jeunes forêts et les lisières.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Nasua_nasua/",
+     "title": "Nasua nasua — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104048045,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "minSpaceSize": null,
+   "lightNeeds": "Lumière naturelle régulière ; originaire des forêts côtières du nord-est du Brésil",
+   "activityEnrichment": "Arbres, lianes, branches variées, jouets à explorer, nids artificiels",
+   "hygieneNotes": "Nettoyage régulier des aires, eau fraîche quotidienne",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "minSpaceSize": "Lisières des forêts du nord-est et du sud-est du Brésil, et même des plantations. Il s’enfonce peu au cœur de la forêt.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/",
+     "title": "Callithrix jacchus — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104060805,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "minSpaceSize": null,
+   "lightNeeds": "Espèce cathémérale (active de jour comme de nuit) : cycle naturel jour-nuit",
+   "activityEnrichment": "Arbres hauts, structures de grimpe",
+   "hygieneNotes": "Espèce endémique de Madagascar : forêts sèches de l'ouest, forêts humides de l'est et forêts épineuses du sud ; eau fraîche",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "minSpaceSize": "Toutes les régions de forêt de Madagascar, des plaines côtières aux montagnes, jusqu’à 2 000 m d’altitude.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Cryptoprocta_ferox/",
+     "title": "Cryptoprocta ferox — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104052770,
+  "section": "habitat",
+  "reason": "Animal sauvage : la fiche décrit son milieu dans la nature, plus un enclos.",
+  "was": {
+   "minSpaceSize": null,
+   "lightNeeds": "Cycle naturel jour-nuit",
+   "activityEnrichment": "Arbres hauts, zones de glisse, branches pour nidification, bois de ronger",
+   "hygieneNotes": "Espèce des forêts boréales (notamment forêts anciennes d'épicéas) : habitat forestier naturel, eau fraîche",
+   "costEstimate": "élevé"
+  },
+  "set": {
+   "minSpaceSize": "Forêts de bouleaux, de trembles, d’épicéas ou de pins, de la Scandinavie à l’est de l’Asie. Il préfère celles qui ont beaucoup de vieux arbres creux, où il fait son nid.",
+   "lightNeeds": null,
+   "activityEnrichment": null,
+   "hygieneNotes": null,
+   "costEstimate": null,
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Pteromys_volans/",
+     "title": "Pteromys volans — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2429295,
+  "section": "feeding",
+  "reason": "Animal sauvage : ce qu’il mange dans la nature, plus une ration de captivité.",
+  "was": {
+   "recommendedFoods": [
+    {
+     "name": "Drosophila (mouches à fruits)",
+     "notes": "Aliment principal en captivité, adapté à la taille minuscule (environ 24-26 mm)",
+     "frequency": "quotidienne"
+    },
+    {
+     "name": "Petites araignées et petits insectes",
+     "notes": "En nature : grillons, papillons de nuit, mouches, araignées",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies trop grandes",
+     "reason": "Risque d'étouffement chez une très petite espèce"
+    },
+    {
+     "name": "Eau contaminée ou stagnante",
+     "reason": "Source de maladies fongiques et bactériennes"
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Appétit important : nourriture à disposition la nuit. Saupoudrer les proies de supplément."
+  },
+  "set": {
+   "recommendedFoods": [
+    {
+     "name": "Petits insectes : grillons, papillons de nuit et mouches",
+     "frequency": ""
+    },
+    {
+     "name": "Araignées",
+     "frequency": ""
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": null,
+   "sources": [
+    {
+     "type": "wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hyalinobatrachium_valerioi",
+     "title": "Hyalinobatrachium valerioi — Wikipedia"
+    }
+   ]
+  }
  }
 ]

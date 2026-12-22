@@ -192,6 +192,24 @@
     "value": "omnivore",
     "quote": "Primary Diet omnivore",
     "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Grandes forêts âgées de l’est de l’Amérique du Nord, au sous-bois varié. Il est surtout nombreux là où poussent des chênes et des noyers. Il a été introduit en Angleterre, en Écosse, en Irlande et en Italie.",
+    "quote": "prefers habitats of mature continuous woodlands of greater than 40 hectares with diverse understory vegetation",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Grandes forêts âgées de l’est de l’Amérique du Nord, au sous-bois varié. Il est surtout nombreux là où poussent des chênes et des noyers. Il a été introduit en Angleterre, en Écosse, en Irlande et en Italie.",
+    "quote": "such as oaks (Quercus) and walnuts (Juglans)",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Grandes forêts âgées de l’est de l’Amérique du Nord, au sous-bois varié. Il est surtout nombreux là où poussent des chênes et des noyers. Il a été introduit en Angleterre, en Écosse, en Irlande et en Italie.",
+    "quote": "as well as in Italy, Scotland, England and Ireland",
+    "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
    }
   ]
  },
@@ -1458,6 +1476,18 @@
     "value": "Œufs, lézards, petits mammifères et charognes",
     "quote": "lizards, small mammals, rodents, and carrion when it is available",
     "url": "https://animaldiversity.org/accounts/Nasua_nasua/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Amérique du Sud, humides ou sèches, jusqu’à 2 500 m d’altitude. Il préfère les jeunes forêts et les lisières.",
+    "quote": "Ring-tailed coatis primarily live in forested areas",
+    "url": "https://animaldiversity.org/accounts/Nasua_nasua/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts d’Amérique du Sud, humides ou sèches, jusqu’à 2 500 m d’altitude. Il préfère les jeunes forêts et les lisières.",
+    "quote": "coatis prefer secondary forests and forest edges. They are found up to 2500 meters in elevation",
+    "url": "https://animaldiversity.org/accounts/Nasua_nasua/"
    }
   ]
  },
@@ -1481,6 +1511,18 @@
     "value": "Petits lézards, œufs, oisillons et grenouilles, plus rarement",
     "quote": "Less frequently, they have been observed feeding on small lizards, bird's eggs, nestlings, and frogs.",
     "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lisières des forêts du nord-est et du sud-est du Brésil, et même des plantations. Il s’enfonce peu au cœur de la forêt.",
+    "quote": "Common marmosets can be found around the edges of the forest as opposed to deep within it. They live in many forest types, including plantations.",
+    "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Lisières des forêts du nord-est et du sud-est du Brésil, et même des plantations. Il s’enfonce peu au cœur de la forêt.",
+    "quote": "Their original range was limited to north eastern Brazil",
+    "url": "https://animaldiversity.org/accounts/Callithrix_jacchus/"
    }
   ]
  },
@@ -1492,6 +1534,51 @@
     "value": "Hautes montagnes du centre-nord-est de Taïwan, entre 2 600 et 3 200 m d’altitude.",
     "quote": "High elevations in the mountains of northeast-central Taiwan, 2600 to 3200 m elevation.",
     "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Caudata/Hynobiidae/Hynobiinae/Hynobius/Hynobius-formosanus"
+   }
+  ]
+ },
+ {
+  "speciesId": 104060805,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Toutes les régions de forêt de Madagascar, des plaines côtières aux montagnes, jusqu’à 2 000 m d’altitude.",
+    "quote": "Fossas inhabit all forested areas on the island of Madagascar. They range from the coastal lowlands to mountainous areas up to 2000 meters in elevation.",
+    "url": "https://animaldiversity.org/accounts/Cryptoprocta_ferox/"
+   }
+  ]
+ },
+ {
+  "speciesId": 104052770,
+  "evidence": [
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts de bouleaux, de trembles, d’épicéas ou de pins, de la Scandinavie à l’est de l’Asie. Il préfère celles qui ont beaucoup de vieux arbres creux, où il fait son nid.",
+    "quote": "can be found in forests with aspen, birch, spruce, cedar, or pine trees. They prefer areas with a lot of old, hollow trees for building nests.",
+    "url": "https://animaldiversity.org/accounts/Pteromys_volans/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Forêts de bouleaux, de trembles, d’épicéas ou de pins, de la Scandinavie à l’est de l’Asie. Il préfère celles qui ont beaucoup de vieux arbres creux, où il fait son nid.",
+    "quote": "occurs throughout Scandinavia, Russia, across northern Asia to Siberia",
+    "url": "https://animaldiversity.org/accounts/Pteromys_volans/"
+   }
+  ]
+ },
+ {
+  "speciesId": 2429295,
+  "evidence": [
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Petits insectes : grillons, papillons de nuit et mouches",
+    "quote": "their diet mainly including small insects like crickets, moths, flies, spiders",
+    "url": "https://en.wikipedia.org/wiki/Hyalinobatrachium_valerioi"
+   },
+   {
+    "field": "feeding.recommendedFoods",
+    "value": "Araignées",
+    "quote": "their diet mainly including small insects like crickets, moths, flies, spiders",
+    "url": "https://en.wikipedia.org/wiki/Hyalinobatrachium_valerioi"
    }
   ]
  }
