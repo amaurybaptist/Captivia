@@ -108,7 +108,7 @@ export function StudioPlan({ dimensions: d, items, markers, title, measures, act
           </g>
         );
       })}
-      <g fill="var(--ink-2)" fontSize={r(unit * 0.028)} fontFamily="var(--font-mono)" textAnchor="middle">
+      <g fill="var(--ink-2)" fontSize={r(Math.max(unit * 0.028, px * 12))} fontFamily="var(--font-mono)" textAnchor="middle">
         <text x={d.width / 2} y={r(d.depth + pad * 0.78)}>
           {measures.width}
         </text>
