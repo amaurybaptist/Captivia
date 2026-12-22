@@ -214,7 +214,8 @@
       "export": "Scarica i dati (file JSON)",
       "exportError": "Non è stato possibile preparare il file. Riprova.",
       "exportSuccess": "File scaricato.",
-      "premiumRequired": "Il libretto non può essere preparato al momento. Riprova tra un attimo."
+      "premiumRequired": "Il libretto non può essere preparato al momento. Riprova tra un attimo.",
+      "handover": "Cambia casa? Consegna questo file a chi lo accoglie: lo riprende da «{add}». Contiene tutto il libretto, comprese le tue note."
     },
     "changePhoto": "Cambia foto",
     "choosePhotoFile": "Scegli un'immagine dal dispositivo",
@@ -645,7 +646,8 @@
       "reactivateFailed": "Riattivazione non riuscita. Riprova.",
       "limit": "Il tuo piano segue un animale alla volta. Per riattivare la scheda di {name}, archivia prima l’altra.",
       "listTitle": "Libretti archiviati",
-      "changeReason": "Modifica il motivo"
+      "changeReason": "Modifica il motivo",
+      "handover": "Consegna anche il file del suo libretto a chi lo accoglie: «{export}», nella sua scheda. Lo riprenderà da «{add}»."
     },
     "remove": {
       "title": "Eliminare {name}?",
@@ -670,7 +672,29 @@
     "speciesQuick": "I più comuni",
     "speciesClose": "Nomi simili a «{query}»:",
     "speciesInvasive": "Questa specie è nell'elenco delle specie esotiche invasive dell'Unione europea: la sua detenzione è regolamentata.",
-    "speciesInvasiveLink": "Leggi cosa dice la norma"
+    "speciesInvasiveLink": "Leggi cosa dice la norma",
+    "import": {
+      "link": "Ho già un libretto Captivia",
+      "title": "Riprendere un libretto",
+      "text": "La sua famiglia precedente ti ha dato il file del libretto? Aggiungilo qui: cure, vaccini, pesate e promemoria arrivano con lui.",
+      "choose": "Scegli il file",
+      "chooseOther": "Scegli un altro file",
+      "empty": "Questo libretto contiene solo la sua identità.",
+      "skipped": "{count, plural, one {# voce è incompleta e non sarà ripresa.} other {# voci sono incomplete e non saranno riprese.}}",
+      "noPhoto": "La sua foto non può essere ripresa: aggiungila poi dalla sua scheda.",
+      "before": "Ricontrolla terapie e orari dopo aver aggiunto l'animale: i promemoria riprendono così come erano impostati.",
+      "confirm": "Aggiungi {name}",
+      "counts": {
+        "readings": "{count, plural, one {# misurazione dell'habitat} other {# misurazioni dell'habitat}}",
+        "actions": "{count, plural, one {# cura passata} other {# cure passate}}"
+      },
+      "errors": {
+        "format": "Questo file non è un libretto Captivia. Cerca un file il cui nome finisce con .json.",
+        "version": "Questo libretto viene da una versione più recente di Captivia. Aggiorna l'app e riprova.",
+        "tooLarge": "Questo libretto è troppo grande per essere ripreso.",
+        "failed": "Non è stato possibile riprendere il libretto. Non è stato aggiunto nulla."
+      }
+    }
   },
   "attribution": {
     "wikipediaPrefix": "Fonte:",

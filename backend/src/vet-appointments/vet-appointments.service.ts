@@ -8,6 +8,22 @@ import {
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+/** Rendez-vous à écrire. Sert aussi à l'import d'un carnet. */
+export function vetAppointmentData(dto: CreateVetAppointmentDto) {
+  return {
+    vetName: dto.vetName,
+    reason: dto.reason ?? null,
+    date: new Date(dto.date),
+    location: dto.location ?? null,
+    notes: dto.notes ?? null,
+    reminderDays: dto.reminderDays ?? [7, 1],
+    // Absent : défaut de la base (2 heures) ; null : aucun rappel le jour même.
+    ...(dto.reminderHours !== undefined
+      ? { reminderHours: dto.reminderHours }
+      : {}),
+  };
+}
+
 const gone = rethrowGone('Vet appointment not found');
 
 @Injectable()
@@ -40,19 +56,7 @@ export class VetAppointmentsService {
   async create(animalId: string, userId: string, dto: CreateVetAppointmentDto) {
     await this.animalsService.assertWritable(animalId, userId);
     return this.prisma.vetAppointment.create({
-      data: {
-        animalId,
-        vetName: dto.vetName,
-        reason: dto.reason ?? null,
-        date: new Date(dto.date),
-        location: dto.location ?? null,
-        notes: dto.notes ?? null,
-        reminderDays: dto.reminderDays ?? [7, 1],
-        // Absent : défaut de la base (2 heures) ; null : aucun rappel le jour même.
-        ...(dto.reminderHours !== undefined
-          ? { reminderHours: dto.reminderHours }
-          : {}),
-      },
+      data: { animalId, ...vetAppointmentData(dto) },
     });
   }
 

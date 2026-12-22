@@ -54,6 +54,7 @@ export default function CarnetExportSection({ animal, token, notify }: Props) {
         <Button variant="quiet" size="sm" onClick={() => void handleExport()} loading={exporting} iconStart={<Download size={16} strokeWidth={1.75} />}>
           {t('animals.carnet.export')}
         </Button>
+        <p className="m-0 max-w-prose text-meta text-ink-2">{t('animals.carnet.handover', { add: t('animals.addAnimal') })}</p>
       </div>
     </Card>
   );

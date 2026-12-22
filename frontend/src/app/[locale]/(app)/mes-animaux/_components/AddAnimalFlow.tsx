@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { FileUp } from 'lucide-react';
 import { api, ApiError, type SpeciesRoutineTemplate } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { localDayKey } from '@/lib/dates';
@@ -12,6 +13,7 @@ import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import { LegalReminder } from '@/components/species/LegalReminder';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import FirstCareStep from './FirstCareStep';
+import ImportCarnet from './ImportCarnet';
 import SpeciesPicker, { SPECIES_ERROR_CODES, type PickedSpecies } from './SpeciesPicker';
 
 export interface AddAnimalFlowProps {
@@ -58,6 +60,8 @@ export default function AddAnimalFlow({
   const locale = useLocale();
   const uid = useId();
   const [step, setStep] = useState(preselected ? 1 : 0);
+  /** Reprise d'un carnet exporté, à la place des trois étapes. */
+  const [importing, setImporting] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
@@ -94,8 +98,8 @@ export default function AddAnimalFlow({
       firstRender.current = false;
       return;
     }
-    headingRef.current?.focus();
-  }, [step]);
+    if (!importing) headingRef.current?.focus();
+  }, [step, importing]);
 
   const handlePhotoFile = async (file: Blob) => {
     // Deux photos choisies coup sur coup : la dernière choisie l'emporte, pas la dernière prête.
@@ -197,6 +201,25 @@ export default function AddAnimalFlow({
   const stepLabels = [t('onboarding.stepSpecies'), t('onboarding.stepIdentity'), t('onboarding.stepCare')];
   const Heading = `h${headingLevel}` as const;
 
+  if (importing) {
+    return (
+      <div className={className}>
+        <ImportCarnet
+          token={token}
+          isGuest={isGuest}
+          headingRef={headingRef}
+          headingLevel={headingLevel}
+          onImported={(imported) => {
+            onCreated(imported);
+            onClose();
+          }}
+          onBack={() => setImporting(false)}
+          onBusyChange={setAdding}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={cx('grid gap-5', className)}>
       <Steps
@@ -229,6 +252,11 @@ export default function AddAnimalFlow({
                 {t('common.cancel')}
               </Button>
             ) : null}
+          </div>
+          <div className="border-t border-line pt-3">
+            <Button variant="quiet" size="sm" onClick={() => setImporting(true)} iconStart={<FileUp size={16} strokeWidth={1.75} />}>
+              {t('animals.import.link')}
+            </Button>
           </div>
         </div>
       ) : null}

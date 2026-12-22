@@ -14,6 +14,30 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate, dayKeyOf } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+/** Le rappel (nextDueDate) ne peut pas être antérieur à la date du vaccin. */
+function assertNextDueDateValid(date: Date, nextDueDate: Date | null) {
+  if (nextDueDate && dayKeyOf(nextDueDate) < dayKeyOf(date)) {
+    throw new BadRequestException(
+      'nextDueDate must be greater than or equal to the vaccination date.',
+    );
+  }
+}
+
+/** Vaccin à écrire, règles entre champs vérifiées (400). Sert aussi à l'import d'un carnet. */
+export function vaccinationData(dto: CreateVaccinationDto) {
+  const date = calendarDate(dto.date);
+  const nextDueDate = dto.nextDueDate ? calendarDate(dto.nextDueDate) : null;
+  assertNextDueDateValid(date, nextDueDate);
+  return {
+    name: dto.name,
+    date,
+    nextDueDate,
+    batchNumber: dto.batchNumber ?? null,
+    vetName: dto.vetName ?? null,
+    notes: dto.notes ?? null,
+  };
+}
+
 const gone = rethrowGone('Vaccination not found');
 
 @Injectable()
@@ -48,30 +72,10 @@ export class VaccinationsService {
     return vaccination;
   }
 
-  /** Le rappel (nextDueDate) ne peut pas être antérieur à la date du vaccin. */
-  private assertNextDueDateValid(date: Date, nextDueDate: Date | null) {
-    if (nextDueDate && dayKeyOf(nextDueDate) < dayKeyOf(date)) {
-      throw new BadRequestException(
-        'nextDueDate must be greater than or equal to the vaccination date.',
-      );
-    }
-  }
-
   async create(animalId: string, userId: string, dto: CreateVaccinationDto) {
     await this.animalsService.assertWritable(animalId, userId);
-    const date = calendarDate(dto.date);
-    const nextDueDate = dto.nextDueDate ? calendarDate(dto.nextDueDate) : null;
-    this.assertNextDueDateValid(date, nextDueDate);
     return this.prisma.vaccination.create({
-      data: {
-        animalId,
-        name: dto.name,
-        date,
-        nextDueDate,
-        batchNumber: dto.batchNumber ?? null,
-        vetName: dto.vetName ?? null,
-        notes: dto.notes ?? null,
-      },
+      data: { animalId, ...vaccinationData(dto) },
     });
   }
 
@@ -93,7 +97,7 @@ export class VaccinationsService {
             : null;
       // Seulement si une date change : corriger le nom d'une fiche ancienne reste possible.
       if (dto.date !== undefined || dto.nextDueDate !== undefined) {
-        this.assertNextDueDateValid(date, nextDueDate);
+        assertNextDueDateValid(date, nextDueDate);
       }
 
       const data: Record<string, unknown> = {};

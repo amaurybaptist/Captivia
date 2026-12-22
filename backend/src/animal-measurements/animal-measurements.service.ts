@@ -14,6 +14,21 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+/** Mesure à écrire, au moins un poids ou une taille (400). Sert aussi à l'import d'un carnet. */
+export function measurementData(dto: CreateAnimalMeasurementDto) {
+  if (dto.weightKg == null && dto.heightCm == null) {
+    throw new BadRequestException(
+      'At least one of weightKg or heightCm is required for a measurement.',
+    );
+  }
+  return {
+    weightKg: dto.weightKg ?? null,
+    heightCm: dto.heightCm ?? null,
+    measuredAt: calendarDate(dto.measuredAt),
+    notes: dto.notes ?? null,
+  };
+}
+
 const gone = rethrowGone('Measurement not found');
 
 @Injectable()
@@ -54,19 +69,8 @@ export class AnimalMeasurementsService {
     dto: CreateAnimalMeasurementDto,
   ) {
     await this.animalsService.assertWritable(animalId, userId);
-    if (dto.weightKg == null && dto.heightCm == null) {
-      throw new BadRequestException(
-        'At least one of weightKg or heightCm is required for a measurement.',
-      );
-    }
     return this.prisma.animalMeasurement.create({
-      data: {
-        animalId,
-        weightKg: dto.weightKg ?? null,
-        heightCm: dto.heightCm ?? null,
-        measuredAt: calendarDate(dto.measuredAt),
-        notes: dto.notes ?? null,
-      },
+      data: { animalId, ...measurementData(dto) },
     });
   }
 

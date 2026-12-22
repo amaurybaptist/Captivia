@@ -214,7 +214,8 @@
       "export": "Descargar los datos (archivo JSON)",
       "exportError": "No se ha podido preparar el archivo. Vuelve a intentarlo.",
       "exportSuccess": "Archivo descargado.",
-      "premiumRequired": "La cartilla no se puede preparar ahora mismo. Inténtalo de nuevo en un momento."
+      "premiumRequired": "La cartilla no se puede preparar ahora mismo. Inténtalo de nuevo en un momento.",
+      "handover": "¿Cambia de hogar? Entrega este archivo a la persona que lo acoge: lo recupera desde «{add}». Contiene toda la cartilla, también tus notas."
     },
     "changePhoto": "Cambiar la foto",
     "choosePhotoFile": "Elegir una imagen del dispositivo",
@@ -645,7 +646,8 @@
       "reactivateFailed": "No se ha podido reactivar. Vuelve a intentarlo.",
       "limit": "Tu plan sigue a un solo animal a la vez. Para reactivar la ficha de {name}, archiva antes la otra.",
       "listTitle": "Cartillas archivadas",
-      "changeReason": "Cambiar el motivo"
+      "changeReason": "Cambiar el motivo",
+      "handover": "Entrega también el archivo de su cartilla a la persona que lo acoge: «{export}», en su ficha. Lo recuperará desde «{add}»."
     },
     "remove": {
       "title": "¿Eliminar a {name}?",
@@ -670,7 +672,29 @@
     "speciesQuick": "Los más habituales",
     "speciesClose": "Nombres parecidos a «{query}»:",
     "speciesInvasive": "Esta especie figura en la lista de especies exóticas invasoras de la Unión Europea: su tenencia está regulada.",
-    "speciesInvasiveLink": "Leer lo que dice la norma"
+    "speciesInvasiveLink": "Leer lo que dice la norma",
+    "import": {
+      "link": "Ya tengo una cartilla de Captivia",
+      "title": "Recuperar una cartilla",
+      "text": "¿Su hogar anterior te ha dado el archivo de su cartilla? Añádelo aquí: cuidados, vacunas, pesajes y recordatorios vienen con él.",
+      "choose": "Elegir el archivo",
+      "chooseOther": "Elegir otro archivo",
+      "empty": "Esta cartilla solo contiene su identidad.",
+      "skipped": "{count, plural, one {# entrada está incompleta y no se recuperará.} other {# entradas están incompletas y no se recuperarán.}}",
+      "noPhoto": "Su foto no se puede recuperar: añádela después desde su ficha.",
+      "before": "Revisa sus tratamientos y horarios cuando el animal esté añadido: los recordatorios siguen tal como estaban configurados.",
+      "confirm": "Añadir a {name}",
+      "counts": {
+        "readings": "{count, plural, one {# medición del hábitat} other {# mediciones del hábitat}}",
+        "actions": "{count, plural, one {# cuidado anterior} other {# cuidados anteriores}}"
+      },
+      "errors": {
+        "format": "Este archivo no es una cartilla de Captivia. Busca un archivo cuyo nombre termine en .json.",
+        "version": "Esta cartilla viene de una versión más reciente de Captivia. Actualiza la aplicación y vuelve a intentarlo.",
+        "tooLarge": "Esta cartilla ocupa demasiado para recuperarla.",
+        "failed": "No se ha podido recuperar la cartilla. No se ha añadido nada."
+      }
+    }
   },
   "attribution": {
     "wikipediaPrefix": "Fuente:",

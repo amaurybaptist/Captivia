@@ -214,7 +214,8 @@
       "export": "Download the data (JSON file)",
       "exportError": "The file couldn't be prepared. Please try again.",
       "exportSuccess": "File downloaded.",
-      "premiumRequired": "The record cannot be prepared right now. Try again in a moment."
+      "premiumRequired": "The record cannot be prepared right now. Try again in a moment.",
+      "handover": "Moving to a new home? Give this file to the person taking them in: they can bring it in from “{add}”. It contains the whole record, including your notes."
     },
     "changePhoto": "Change photo",
     "choosePhotoFile": "Choose an image from your device",
@@ -645,7 +646,8 @@
       "reactivateFailed": "Reactivation failed. Please try again.",
       "limit": "Your plan covers one animal at a time. To reactivate {name}'s profile, archive the other one first.",
       "listTitle": "Archived records",
-      "changeReason": "Change the reason"
+      "changeReason": "Change the reason",
+      "handover": "Also give their record file to the person taking them in: “{export}”, on their page. They can bring it in from “{add}”."
     },
     "remove": {
       "title": "Delete {name}?",
@@ -670,7 +672,29 @@
     "speciesQuick": "Most common pets",
     "speciesClose": "Names close to “{query}”:",
     "speciesInvasive": "This species is on the European Union list of invasive alien species: keeping it is regulated.",
-    "speciesInvasiveLink": "Read what the rule says"
+    "speciesInvasiveLink": "Read what the rule says",
+    "import": {
+      "link": "I already have a Captivia record",
+      "title": "Bring in a record",
+      "text": "Did the previous home give you their record file? Add it here: care, vaccinations, weights and reminders come with it.",
+      "choose": "Choose the file",
+      "chooseOther": "Choose another file",
+      "empty": "This record only contains their identity.",
+      "skipped": "{count, plural, one {# entry is incomplete and will be left out.} other {# entries are incomplete and will be left out.}}",
+      "noPhoto": "Their photo can't be brought in: add it later from their page.",
+      "before": "Check their treatments and schedules once the animal is added: reminders resume exactly as they were set.",
+      "confirm": "Add {name}",
+      "counts": {
+        "readings": "{count, plural, one {# habitat reading} other {# habitat readings}}",
+        "actions": "{count, plural, one {# past care entry} other {# past care entries}}"
+      },
+      "errors": {
+        "format": "This file isn't a Captivia record. Look for a file whose name ends in .json.",
+        "version": "This record comes from a newer version of Captivia. Update the app, then try again.",
+        "tooLarge": "This record is too large to bring in.",
+        "failed": "The record couldn't be brought in. Nothing was added."
+      }
+    }
   },
   "attribution": {
     "wikipediaPrefix": "Source:",

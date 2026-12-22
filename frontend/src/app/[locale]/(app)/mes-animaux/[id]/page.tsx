@@ -352,7 +352,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     ...((premium && has(breeding)) || breeding.items.length > 0 ? [{ id: 'reproduction', label: t('animals.breeding.title'), count: breeding.items.length }] : []),
     { id: 'identite', label: t('animals.identity.title') },
     ...(family ? [{ id: 'famille', label: t('animals.family.title'), count: offspring.items.length }] : []),
-    ...(archived || guest ? [] : [{ id: 'partage', label: t('premiumLock.qrCode') }]),
+    ...(archived || guest ? [] : [{ id: 'partage', label: t('publicLink.title') }]),
   ];
 
   const shared = { animal, token, now, notify, readOnly: archived };

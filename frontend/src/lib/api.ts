@@ -626,6 +626,23 @@ function careChanged<T>(value: T): T {
 
 const localeQuery = (locale?: string) => (!locale || locale === 'fr' ? '' : `?locale=${encodeURIComponent(locale)}`);
 
+export type CarnetImportSection =
+  | 'healthRecords'
+  | 'measurements'
+  | 'vaccinations'
+  | 'medications'
+  | 'vetAppointments'
+  | 'breedingRecords'
+  | 'routines'
+  | 'environmentReadings'
+  | 'actionLogs';
+
+export interface CarnetImportPreview {
+  animal: { name: string; speciesId: number };
+  /** Entrées reprises, et entrées incomplètes laissées de côté. */
+  sections: Record<CarnetImportSection, { kept: number; skipped: number }>;
+}
+
 export const api = {
   // Species endpoints
   searchSpecies: async (
@@ -1201,6 +1218,24 @@ export const api = {
   },
 
   // Carnet de santé (export)
+  /** Ce que reprendrait l'import d'un carnet exporté ; rien n'est écrit. */
+  previewCarnetImport: async (carnet: object, token: string): Promise<CarnetImportPreview> => {
+    return request(
+      `${API_URL}/users/me/animals/import/preview`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ carnet }) },
+      { timeoutMs: 60_000 }
+    );
+  },
+
+  /** Crée un animal et tout son carnet, ou rien. */
+  importCarnet: async (carnet: object, token: string): Promise<{ animal: Animal }> => {
+    return request(
+      `${API_URL}/users/me/animals/import`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ carnet }) },
+      { timeoutMs: 60_000 }
+    );
+  },
+
   exportCarnet: async (animalId: string, token: string): Promise<Blob> => {
     // Export potentiellement volumineux : délai plus large que les appels JSON.
     const response = await safeFetch(

@@ -87,6 +87,7 @@ export default function ArchiveDialog({
           </label>
         ))}
       </fieldset>
+      {reason === 'rehomed' ? <p className="m-0 text-ui text-ink-2">{t('animals.archive.handover', { export: t('animals.carnet.export'), add: t('animals.addAnimal') })}</p> : null}
     </FormDialog>
   );
 }

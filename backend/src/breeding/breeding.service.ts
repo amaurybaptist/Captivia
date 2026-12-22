@@ -14,6 +14,36 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+/**
+ * Le nombre de petits est requis pour une naissance ou une éclosion (0 est une réponse) ; le
+ * nombre d'œufs d'une ponte reste facultatif, une couvée ne se compte pas toujours.
+ */
+function validateBirthOffspringCount(
+  eventType: string,
+  offspringCount: number | null | undefined,
+) {
+  if (
+    (eventType === 'birth' || eventType === 'hatching') &&
+    (offspringCount === null || offspringCount === undefined)
+  ) {
+    throw new BadRequestException(
+      `offspringCount is required when eventType is ${eventType}`,
+    );
+  }
+}
+
+/** Événement à écrire, règles entre champs vérifiées (400). Sert aussi à l'import d'un carnet. */
+export function breedingData(dto: CreateBreedingRecordDto) {
+  validateBirthOffspringCount(dto.eventType, dto.offspringCount);
+  return {
+    eventType: dto.eventType,
+    date: calendarDate(dto.date),
+    partnerName: dto.partnerName ?? null,
+    offspringCount: dto.offspringCount ?? null,
+    notes: dto.notes ?? null,
+  };
+}
+
 const gone = rethrowGone('Breeding record not found');
 
 @Injectable()
@@ -22,24 +52,6 @@ export class BreedingService {
     private readonly prisma: PrismaService,
     private readonly animalsService: AnimalsService,
   ) {}
-
-  /**
-   * Le nombre de petits est requis pour une naissance ou une éclosion (0 est une réponse) ; le
-   * nombre d'œufs d'une ponte reste facultatif, une couvée ne se compte pas toujours.
-   */
-  private validateBirthOffspringCount(
-    eventType: string,
-    offspringCount: number | null | undefined,
-  ) {
-    if (
-      (eventType === 'birth' || eventType === 'hatching') &&
-      (offspringCount === null || offspringCount === undefined)
-    ) {
-      throw new BadRequestException(
-        `offspringCount is required when eventType is ${eventType}`,
-      );
-    }
-  }
 
   async findAll(animalId: string, userId: string, page?: PaginationQueryDto) {
     await this.animalsService.assertOwned(animalId, userId);
@@ -68,16 +80,8 @@ export class BreedingService {
 
   async create(animalId: string, userId: string, dto: CreateBreedingRecordDto) {
     await this.animalsService.assertWritable(animalId, userId);
-    this.validateBirthOffspringCount(dto.eventType, dto.offspringCount);
     return this.prisma.breedingRecord.create({
-      data: {
-        animalId,
-        eventType: dto.eventType,
-        date: calendarDate(dto.date),
-        partnerName: dto.partnerName ?? null,
-        offspringCount: dto.offspringCount ?? null,
-        notes: dto.notes ?? null,
-      },
+      data: { animalId, ...breedingData(dto) },
     });
   }
 
@@ -94,7 +98,7 @@ export class BreedingService {
         dto.offspringCount !== undefined
           ? dto.offspringCount
           : existing.offspringCount;
-      this.validateBirthOffspringCount(eventType, offspringCount);
+      validateBirthOffspringCount(eventType, offspringCount);
 
       const data: Record<string, unknown> = {};
       if (dto.eventType !== undefined) data.eventType = dto.eventType;

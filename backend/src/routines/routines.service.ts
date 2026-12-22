@@ -112,6 +112,19 @@ export async function routineLocale(
   return user?.locale ?? 'fr';
 }
 
+/** Routine à écrire, horaire vérifié (400). Sert aussi à l'import d'un carnet. */
+export function routineData(dto: CreateRoutineDto) {
+  assertScheduleValues(dto.schedule);
+  assertOnceHasDate(dto.frequency, dto.schedule);
+  return {
+    name: dto.name || undefined,
+    type: dto.type,
+    frequency: dto.frequency,
+    schedule: dto.schedule,
+    active: dto.active !== undefined ? dto.active : true,
+  };
+}
+
 @Injectable()
 export class RoutinesService {
   constructor(private readonly prisma: PrismaService) {}
@@ -123,21 +136,8 @@ export class RoutinesService {
     requestedLocale?: string,
   ) {
     await ensureAnimalOwnership(this.prisma, animalId, userId);
-    assertScheduleValues(createRoutineDto.schedule);
-    assertOnceHasDate(createRoutineDto.frequency, createRoutineDto.schedule);
-
     const routine = await this.prisma.routine.create({
-      data: {
-        animalId,
-        name: createRoutineDto.name || undefined,
-        type: createRoutineDto.type,
-        frequency: createRoutineDto.frequency,
-        schedule: createRoutineDto.schedule,
-        active:
-          createRoutineDto.active !== undefined
-            ? createRoutineDto.active
-            : true,
-      },
+      data: { animalId, ...routineData(createRoutineDto) },
     });
     return routineView(
       routine,

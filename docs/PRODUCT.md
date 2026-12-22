@@ -25,6 +25,15 @@
 
 Passage invité → compte **sans perte de données** (l'animal et son carnet sont rattachés au nouveau compte).
 
+### Céder un animal
+
+Le fichier « Télécharger les données » d'une fiche se remet au nouveau foyer, qui l'ajoute depuis « Ajouter un animal », « J'ai déjà un carnet Captivia ». Il sert aussi à rétablir un animal supprimé.
+
+- Toujours un nouvel animal, dans la limite de la formule, compte ou invité. L'aperçu dit ce qui sera repris et ce qui sera laissé de côté ; rien n'est créé avant la confirmation, puis tout l'est, ou rien.
+- Repris : identité, soins réguliers, traitements, vaccins, pesées, rendez-vous, antécédents, reproduction (lisible sans Premium), relevés d'habitat, cent derniers soins, photo si elle est dans le fichier.
+- Jamais dans le fichier : compte de l'ancien foyer, page publique, avis de recherche. Parents, dépenses et projets d'habitat ne suivent pas.
+- Le format porte une version (`backend/src/animals/carnet-export.service.ts`, `backend/src/carnet-import`). Une rubrique qui change de forme l'augmente ; une rubrique ajoutée s'ajoute aux deux fichiers et au test aller-retour.
+
 ### Fin de Premium
 Ce qui a été écrit appartient à la personne. Quand l'abonnement s'arrête :
 

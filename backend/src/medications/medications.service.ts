@@ -57,6 +57,37 @@ function normalizeMedicationSchedule(input: ScheduleFields): ScheduleFields {
   };
 }
 
+/** La date de fin ne peut pas précéder la date de début (même règle que les rappels de vaccin). */
+function assertEndDateValid(startDate: Date, endDate: Date | null) {
+  if (endDate && dayKeyOf(endDate) < dayKeyOf(startDate)) {
+    throw new BadRequestException(
+      'endDate must be greater than or equal to startDate.',
+    );
+  }
+}
+
+/** Traitement à écrire, règles entre champs vérifiées (400). Sert aussi à l'import d'un carnet. */
+export function medicationData(dto: CreateMedicationDto) {
+  const startDate = calendarDate(dto.startDate);
+  const endDate = dto.endDate ? calendarDate(dto.endDate) : null;
+  assertEndDateValid(startDate, endDate);
+  return {
+    kind: dto.kind ?? 'treatment',
+    name: dto.name,
+    dose: dto.dose,
+    unit: dto.unit ?? null,
+    ...normalizeMedicationSchedule({
+      frequency: dto.frequency,
+      intervalHours: dto.intervalHours ?? null,
+      intervalCount: dto.intervalCount ?? null,
+      times: dto.times ?? [],
+    }),
+    startDate,
+    endDate,
+    notes: dto.notes ?? null,
+  };
+}
+
 const gone = rethrowGone('Medication not found');
 
 @Injectable()
@@ -91,37 +122,10 @@ export class MedicationsService {
     return medication;
   }
 
-  /** La date de fin ne peut pas précéder la date de début (même règle que les rappels de vaccin). */
-  private assertEndDateValid(startDate: Date, endDate: Date | null) {
-    if (endDate && dayKeyOf(endDate) < dayKeyOf(startDate)) {
-      throw new BadRequestException(
-        'endDate must be greater than or equal to startDate.',
-      );
-    }
-  }
-
   async create(animalId: string, userId: string, dto: CreateMedicationDto) {
     await this.animalsService.assertWritable(animalId, userId);
-    const startDate = calendarDate(dto.startDate);
-    const endDate = dto.endDate ? calendarDate(dto.endDate) : null;
-    this.assertEndDateValid(startDate, endDate);
     return this.prisma.medication.create({
-      data: {
-        animalId,
-        kind: dto.kind ?? 'treatment',
-        name: dto.name,
-        dose: dto.dose,
-        unit: dto.unit ?? null,
-        ...normalizeMedicationSchedule({
-          frequency: dto.frequency,
-          intervalHours: dto.intervalHours ?? null,
-          intervalCount: dto.intervalCount ?? null,
-          times: dto.times ?? [],
-        }),
-        startDate,
-        endDate,
-        notes: dto.notes ?? null,
-      },
+      data: { animalId, ...medicationData(dto) },
     });
   }
 
@@ -146,7 +150,7 @@ export class MedicationsService {
       // Contrôle sur les valeurs finales (champ modifié, sinon valeur enregistrée ; null = effacée),
       // seulement si une date change : arrêter un traitement ancien reste toujours possible.
       if (dto.startDate !== undefined || dto.endDate !== undefined) {
-        this.assertEndDateValid(startDate, endDate);
+        assertEndDateValid(startDate, endDate);
       }
       const data: Record<string, unknown> = {};
       if (dto.kind !== undefined) data.kind = dto.kind;

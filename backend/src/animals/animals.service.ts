@@ -151,7 +151,12 @@ export class AnimalsService {
     private readonly speciesCatalog: SpeciesCatalogService,
   ) {}
 
-  async create(userId: string, createAnimalDto: CreateAnimalDto) {
+  /** `fill` : écrit dans la même transaction que l'animal (import d'un carnet). */
+  async create(
+    userId: string,
+    createAnimalDto: CreateAnimalDto,
+    fill?: (tx: Prisma.TransactionClient, animalId: string) => Promise<void>,
+  ) {
     // Espèce absente du catalogue (choisie dans le repli GBIF) : fiche minimale créée depuis
     // GBIF, ou 400 explicite avec un `code` — jamais une 500 de clé étrangère (audit 5).
     const speciesId = currentSpeciesId(createAnimalDto.speciesId);
@@ -177,7 +182,7 @@ export class AnimalsService {
           null,
         );
 
-        return tx.animal.create({
+        const animal = await tx.animal.create({
           data: {
             userId,
             speciesId,
@@ -204,6 +209,8 @@ export class AnimalsService {
             mother: { select: PARENT_SELECT },
           },
         });
+        await fill?.(tx, animal.id);
+        return animal;
       })
       .then(withLightParents)
       .catch(rethrowForeignKeyError);

@@ -214,7 +214,8 @@
       "export": "Télécharger les données (fichier JSON)",
       "exportError": "Le fichier n'a pas pu être préparé. Réessayez.",
       "exportSuccess": "Fichier téléchargé.",
-      "premiumRequired": "Le carnet ne peut pas être préparé pour le moment. Réessayez dans un instant."
+      "premiumRequired": "Le carnet ne peut pas être préparé pour le moment. Réessayez dans un instant.",
+      "handover": "Il change de foyer ? Remettez ce fichier à la personne qui l'accueille : elle le reprendra depuis « {add} ». Il contient tout le carnet, vos notes comprises."
     },
     "changePhoto": "Changer la photo",
     "choosePhotoFile": "Choisir une image sur l'appareil",
@@ -645,7 +646,8 @@
       "reactivateFailed": "La réactivation a échoué. Réessayez.",
       "limit": "Votre formule suit un animal à la fois. Pour réactiver la fiche de {name}, archivez d'abord l'autre.",
       "listTitle": "Carnets archivés",
-      "changeReason": "Modifier le motif"
+      "changeReason": "Modifier le motif",
+      "handover": "Remettez aussi le fichier de son carnet à la personne qui l'accueille : « {export} », sur sa fiche. Elle le reprendra depuis « {add} »."
     },
     "remove": {
       "title": "Supprimer {name} ?",
@@ -670,7 +672,29 @@
     "speciesQuick": "Les plus courants",
     "speciesClose": "Des noms proches de « {query} » :",
     "speciesInvasive": "Cette espèce figure sur la liste des espèces exotiques envahissantes de l'Union européenne : sa détention est encadrée.",
-    "speciesInvasiveLink": "Lire ce que dit la règle"
+    "speciesInvasiveLink": "Lire ce que dit la règle",
+    "import": {
+      "link": "J'ai déjà un carnet Captivia",
+      "title": "Reprendre un carnet",
+      "text": "Son ancien foyer vous a remis le fichier de son carnet ? Ajoutez-le ici : soins, vaccins, pesées et rappels vous suivent.",
+      "choose": "Choisir le fichier",
+      "chooseOther": "Choisir un autre fichier",
+      "empty": "Ce carnet ne contient que son identité.",
+      "skipped": "{count, plural, one {# entrée est incomplète et ne sera pas reprise.} other {# entrées sont incomplètes et ne seront pas reprises.}}",
+      "noPhoto": "Sa photo ne peut pas être reprise : ajoutez-la ensuite depuis sa fiche.",
+      "before": "Relisez ses traitements et ses horaires une fois l'animal ajouté : les rappels reprennent avec les mêmes réglages.",
+      "confirm": "Ajouter {name}",
+      "counts": {
+        "readings": "{count, plural, one {# relevé de l'habitat} other {# relevés de l'habitat}}",
+        "actions": "{count, plural, one {# soin passé} other {# soins passés}}"
+      },
+      "errors": {
+        "format": "Ce fichier n'est pas un carnet Captivia. Cherchez un fichier dont le nom finit par .json.",
+        "version": "Ce carnet vient d'une version plus récente de Captivia. Mettez l'application à jour, puis réessayez.",
+        "tooLarge": "Ce carnet est trop volumineux pour être repris.",
+        "failed": "Le carnet n'a pas pu être repris. Rien n'a été ajouté."
+      }
+    }
   },
   "attribution": {
     "wikipediaPrefix": "Source :",

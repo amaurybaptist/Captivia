@@ -10,6 +10,17 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+/** Acte à écrire. Sert aussi à l'import d'un carnet. */
+export function healthRecordData(dto: CreateHealthRecordDto) {
+  return {
+    type: dto.type,
+    title: dto.title,
+    date: calendarDate(dto.date),
+    notes: dto.notes ?? null,
+    details: dto.details ? (dto.details as object) : undefined,
+  };
+}
+
 const gone = rethrowGone('Health record not found');
 
 @Injectable()
@@ -42,14 +53,7 @@ export class AnimalHealthService {
   async create(animalId: string, userId: string, dto: CreateHealthRecordDto) {
     await this.animalsService.assertWritable(animalId, userId);
     return this.prisma.animalHealthRecord.create({
-      data: {
-        animalId,
-        type: dto.type,
-        title: dto.title,
-        date: calendarDate(dto.date),
-        notes: dto.notes ?? null,
-        details: dto.details ? (dto.details as object) : undefined,
-      },
+      data: { animalId, ...healthRecordData(dto) },
     });
   }
 

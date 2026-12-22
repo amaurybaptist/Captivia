@@ -2,6 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { AnimalsService } from './animals.service';
 
+/** Reconnu par « Importer un carnet » (`src/carnet-import`). Version : à augmenter si une rubrique change de forme. */
+export const CARNET_FORMAT = 'captivia-carnet';
+export const CARNET_VERSION = 1;
+
 /** Slugifie un nom pour le nom de fichier d'export (ex. "Rango" → "rango"). */
 function slugify(name: string): string {
   const slug = name
@@ -14,10 +18,24 @@ function slugify(name: string): string {
   return slug || 'animal';
 }
 
+/** `undefined` : absent du JSON. */
+const PRIVATE_FIELDS = {
+  userId: undefined,
+  publicSlug: undefined,
+  publicEnabled: undefined,
+  publicShowHealth: undefined,
+  lostSince: undefined,
+  lostPlace: undefined,
+  lostMessage: undefined,
+  lostContact: undefined,
+};
+
 /**
  * Export du carnet de santé complet d'un animal (JSON).
  * Pas de PDF pour l'instant : le frontend pourra imprimer ce JSON (documenté
- * dans le module). Format : { exportedAt, animal, sections: {...} }.
+ * dans le module). Format : { format, version, exportedAt, animal, sections: {...} }.
+ * Le fichier peut suivre l'animal chez un nouveau propriétaire : ni compte, ni lien public, ni avis
+ * de recherche n'y figurent.
  */
 @Injectable()
 export class CarnetExportService {
@@ -39,6 +57,7 @@ export class CarnetExportService {
       breedingRecords,
       routines,
       actionLogs,
+      environmentReadings,
     ] = await Promise.all([
       this.prisma.animalHealthRecord.findMany({
         where: { animalId },
@@ -74,14 +93,21 @@ export class CarnetExportService {
         orderBy: { doneAt: 'desc' },
         take: 100, // historique limité à 100 entrées
       }),
+      this.prisma.environmentReading.findMany({
+        where: { animalId },
+        orderBy: { takenAt: 'desc' },
+        take: 2000, // plafond d'une rubrique à l'import
+      }),
     ]);
 
     const slug = animal.publicSlug ?? slugify(animal.name);
     return {
       filename: `carnet-${slug}.json`,
       payload: {
+        format: CARNET_FORMAT,
+        version: CARNET_VERSION,
         exportedAt: new Date().toISOString(),
-        animal,
+        animal: { ...animal, ...PRIVATE_FIELDS },
         sections: {
           healthRecords,
           measurements,
@@ -91,6 +117,7 @@ export class CarnetExportService {
           breedingRecords,
           routines,
           actionLogs,
+          environmentReadings,
         },
       },
     };

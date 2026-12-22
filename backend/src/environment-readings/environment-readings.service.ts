@@ -57,6 +57,17 @@ function assertHasValue(values: ReadingValues): void {
   }
 }
 
+/** Mesures à écrire, au moins une (400). Sert aussi à l'import d'un carnet. */
+export function readingValues(dto: CreateEnvironmentReadingDto) {
+  assertHasValue(dto);
+  return {
+    ...Object.fromEntries(
+      READING_VALUE_FIELDS.map((field) => [field, dto[field] ?? null]),
+    ),
+    notes: dto.notes ?? null,
+  };
+}
+
 /** Relevés des conditions de vie d'un animal (eau d'un aquarium, air d'un terrarium). */
 @Injectable()
 export class EnvironmentReadingsService {
@@ -93,15 +104,9 @@ export class EnvironmentReadingsService {
     dto: CreateEnvironmentReadingDto,
   ) {
     await this.assertWritable(animalId, userId);
-    assertHasValue(dto);
-    const { id, takenAt, notes } = dto;
+    const { id, takenAt } = dto;
     // Toutes les mesures sont écrites : un envoi répété après correction remplace le premier.
-    const values = {
-      ...Object.fromEntries(
-        READING_VALUE_FIELDS.map((field) => [field, dto[field] ?? null]),
-      ),
-      notes: notes ?? null,
-    };
+    const values = readingValues(dto);
     return createOnce(
       id,
       () =>

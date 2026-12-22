@@ -37,6 +37,7 @@ import { EntitlementModule } from './entitlement/entitlement.module';
 import { SpeciesRoutinesModule } from './species-routines/species-routines.module';
 import { AccountModule } from './account/account.module';
 import { AgendaModule } from './agenda/agenda.module';
+import { CarnetImportModule } from './carnet-import/carnet-import.module';
 import { CareShareModule } from './care-share/care-share.module';
 import { MaintenanceModule } from './maintenance/maintenance.module';
 import { CommunityModule } from './community/community.module';
@@ -64,6 +65,7 @@ import { ExternalHttpModule } from './external/http/external-http.module';
     EquipmentModule,
     AffiliateModule,
     AnimalsModule,
+    CarnetImportModule,
     HabitatsModule,
     QuizModule,
     EntitlementModule,

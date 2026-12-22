@@ -214,7 +214,8 @@
       "export": "Transferir os dados (ficheiro JSON)",
       "exportError": "Não foi possível preparar o ficheiro. Tente novamente.",
       "exportSuccess": "Ficheiro transferido.",
-      "premiumRequired": "De momento não é possível preparar o boletim. Tente novamente dentro de instantes."
+      "premiumRequired": "De momento não é possível preparar o boletim. Tente novamente dentro de instantes.",
+      "handover": "Vai mudar de casa? Entregue este ficheiro à pessoa que o acolhe: ela retoma-o em «{add}». Contém todo o boletim, incluindo as suas notas."
     },
     "changePhoto": "Alterar foto",
     "choosePhotoFile": "Escolher uma imagem do dispositivo",
@@ -645,7 +646,8 @@
       "reactivateFailed": "Não foi possível reativar. Tente novamente.",
       "limit": "O seu plano acompanha um animal de cada vez. Para reativar a ficha de {name}, arquive primeiro a outra.",
       "listTitle": "Boletins arquivados",
-      "changeReason": "Alterar o motivo"
+      "changeReason": "Alterar o motivo",
+      "handover": "Entregue também o ficheiro do boletim à pessoa que o acolhe: «{export}», na ficha do animal. Ela retoma-o em «{add}»."
     },
     "remove": {
       "title": "Eliminar {name}?",
@@ -670,7 +672,29 @@
     "speciesQuick": "Os mais comuns",
     "speciesClose": "Nomes parecidos com «{query}»:",
     "speciesInvasive": "Esta espécie consta da lista de espécies exóticas invasoras da União Europeia: a sua detenção está regulamentada.",
-    "speciesInvasiveLink": "Ler o que diz a regra"
+    "speciesInvasiveLink": "Ler o que diz a regra",
+    "import": {
+      "link": "Já tenho um boletim Captivia",
+      "title": "Retomar um boletim",
+      "text": "A família anterior entregou-lhe o ficheiro do boletim? Adicione-o aqui: cuidados, vacinas, pesagens e lembretes vêm com ele.",
+      "choose": "Escolher o ficheiro",
+      "chooseOther": "Escolher outro ficheiro",
+      "empty": "Este boletim contém apenas a identidade do animal.",
+      "skipped": "{count, plural, one {# entrada está incompleta e não será retomada.} other {# entradas estão incompletas e não serão retomadas.}}",
+      "noPhoto": "A fotografia não pode ser retomada: adicione-a depois na ficha do animal.",
+      "before": "Reveja os tratamentos e os horários depois de adicionar o animal: os lembretes continuam tal como estavam definidos.",
+      "confirm": "Adicionar {name}",
+      "counts": {
+        "readings": "{count, plural, one {# medição do habitat} other {# medições do habitat}}",
+        "actions": "{count, plural, one {# cuidado anterior} other {# cuidados anteriores}}"
+      },
+      "errors": {
+        "format": "Este ficheiro não é um boletim Captivia. Procure um ficheiro cujo nome termine em .json.",
+        "version": "Este boletim vem de uma versão mais recente do Captivia. Atualize a aplicação e tente novamente.",
+        "tooLarge": "Este boletim é demasiado grande para ser retomado.",
+        "failed": "Não foi possível retomar o boletim. Nada foi adicionado."
+      }
+    }
   },
   "attribution": {
     "wikipediaPrefix": "Fonte:",

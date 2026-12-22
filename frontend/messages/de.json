@@ -214,7 +214,8 @@
       "export": "Daten herunterladen (JSON-Datei)",
       "exportError": "Die Datei konnte nicht erstellt werden. Versuchen Sie es erneut.",
       "exportSuccess": "Datei heruntergeladen.",
-      "premiumRequired": "Die Akte kann gerade nicht erstellt werden. Versuchen Sie es gleich noch einmal."
+      "premiumRequired": "Die Akte kann gerade nicht erstellt werden. Versuchen Sie es gleich noch einmal.",
+      "handover": "Zieht das Tier um? Geben Sie diese Datei an das neue Zuhause weiter: Dort wird sie über „{add}“ übernommen. Sie enthält die ganze Akte, auch Ihre Notizen."
     },
     "changePhoto": "Foto ändern",
     "choosePhotoFile": "Bild vom Gerät auswählen",
@@ -645,7 +646,8 @@
       "reactivateFailed": "Reaktivierung fehlgeschlagen. Versuchen Sie es erneut.",
       "limit": "Ihr Tarif umfasst jeweils ein Tier. Um das Profil von {name} zu reaktivieren, archivieren Sie zuerst das andere.",
       "listTitle": "Archivierte Akten",
-      "changeReason": "Grund ändern"
+      "changeReason": "Grund ändern",
+      "handover": "Geben Sie dem neuen Zuhause auch die Datei der Akte mit: „{export}“ auf der Seite des Tieres. Sie wird dort über „{add}“ übernommen."
     },
     "remove": {
       "title": "{name} löschen?",
@@ -670,7 +672,29 @@
     "speciesQuick": "Häufige Haustiere",
     "speciesClose": "Ähnliche Namen wie „{query}“:",
     "speciesInvasive": "Diese Art steht auf der Liste invasiver gebietsfremder Arten der Europäischen Union: Ihre Haltung ist geregelt.",
-    "speciesInvasiveLink": "Lesen, was die Regel sagt"
+    "speciesInvasiveLink": "Lesen, was die Regel sagt",
+    "import": {
+      "link": "Ich habe schon eine Captivia-Akte",
+      "title": "Eine Akte übernehmen",
+      "text": "Hat Ihnen das frühere Zuhause die Datei der Akte mitgegeben? Fügen Sie sie hier hinzu: Pflege, Impfungen, Gewicht und Erinnerungen kommen mit.",
+      "choose": "Datei auswählen",
+      "chooseOther": "Andere Datei auswählen",
+      "empty": "Diese Akte enthält nur die Angaben zum Tier.",
+      "skipped": "{count, plural, one {# Eintrag ist unvollständig und wird nicht übernommen.} other {# Einträge sind unvollständig und werden nicht übernommen.}}",
+      "noPhoto": "Das Foto kann nicht übernommen werden: Fügen Sie es später auf der Seite des Tieres hinzu.",
+      "before": "Prüfen Sie Behandlungen und Uhrzeiten, sobald das Tier hinzugefügt ist: Die Erinnerungen laufen so weiter, wie sie eingestellt waren.",
+      "confirm": "{name} hinzufügen",
+      "counts": {
+        "readings": "{count, plural, one {# Messung im Habitat} other {# Messungen im Habitat}}",
+        "actions": "{count, plural, one {# früherer Pflegeeintrag} other {# frühere Pflegeeinträge}}"
+      },
+      "errors": {
+        "format": "Diese Datei ist keine Captivia-Akte. Suchen Sie eine Datei, deren Name auf .json endet.",
+        "version": "Diese Akte stammt aus einer neueren Version von Captivia. Aktualisieren Sie die App und versuchen Sie es erneut.",
+        "tooLarge": "Diese Akte ist zu groß, um übernommen zu werden.",
+        "failed": "Die Akte konnte nicht übernommen werden. Es wurde nichts hinzugefügt."
+      }
+    }
   },
   "attribution": {
     "wikipediaPrefix": "Quelle:",
