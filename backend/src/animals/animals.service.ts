@@ -23,6 +23,7 @@ import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
+import { assertLineage } from './lineage';
 
 /**
  * D-16 : le carnet de santé est complet pour tous ; la seule limite de l'offre gratuite est le
@@ -78,15 +79,6 @@ function generatePublicSlug(): string {
   return randomBytes(18).toString('base64url');
 }
 
-/** Sous-ensemble de PrismaService/transaction exposant animal.findUnique (parenté). */
-type AnimalDelegate = {
-  animal: {
-    findUnique: (args: {
-      where: { id: string };
-    }) => Promise<{ userId: string; sex: string | null } | null>;
-  };
-};
-
 const PARENT_SELECT = {
   id: true,
   name: true,
@@ -132,33 +124,20 @@ export class AnimalsService {
       .$transaction(async (tx) => {
         await this.assertAnimalSlot(tx, userId);
 
-        // Module F — validation parenté (existence, même propriétaire, sexe)
-        if (
-          createAnimalDto.fatherId !== undefined &&
-          createAnimalDto.fatherId !== null
-        ) {
-          await this.validateParent(
-            tx,
-            createAnimalDto.fatherId,
-            userId,
-            null,
-            'male',
-            'father',
-          );
-        }
-        if (
-          createAnimalDto.motherId !== undefined &&
-          createAnimalDto.motherId !== null
-        ) {
-          await this.validateParent(
-            tx,
-            createAnimalDto.motherId,
-            userId,
-            null,
-            'female',
-            'mother',
-          );
-        }
+        // Module F — parenté vérifiée avant écriture
+        await assertLineage(
+          tx,
+          {
+            ownerId: userId,
+            speciesId: createAnimalDto.speciesId,
+            birthDate: createAnimalDto.birthDate
+              ? calendarDate(createAnimalDto.birthDate)
+              : null,
+            fatherId: createAnimalDto.fatherId ?? null,
+            motherId: createAnimalDto.motherId ?? null,
+          },
+          null,
+        );
 
         return tx.animal.create({
           data: {
@@ -350,7 +329,7 @@ export class AnimalsService {
   }
 
   async update(id: string, userId: string, updateAnimalDto: UpdateAnimalDto) {
-    await ensureAnimalOwnership(this.prisma, id, userId);
+    const current = await ensureAnimalOwnership(this.prisma, id, userId);
 
     const updateData: Partial<{
       speciesId: number;
@@ -405,36 +384,38 @@ export class AnimalsService {
       updateData.sterilized = updateAnimalDto.sterilized;
     }
 
-    // Module F — parenté : validation avant écriture (null = effacer le lien)
+    // Module F — parenté (null = effacer le lien)
     if (updateAnimalDto.fatherId !== undefined) {
-      if (updateAnimalDto.fatherId !== null) {
-        await this.validateParent(
-          this.prisma,
-          updateAnimalDto.fatherId,
-          userId,
-          id,
-          'male',
-          'father',
-        );
-      }
       updateData.fatherId = updateAnimalDto.fatherId;
     }
     if (updateAnimalDto.motherId !== undefined) {
-      if (updateAnimalDto.motherId !== null) {
-        await this.validateParent(
-          this.prisma,
-          updateAnimalDto.motherId,
-          userId,
-          id,
-          'female',
-          'mother',
-        );
-      }
       updateData.motherId = updateAnimalDto.motherId;
     }
     if (updateAnimalDto.groupName !== undefined) {
       updateData.groupName = updateAnimalDto.groupName ?? null;
     }
+
+    const before = { ...current, animalId: id, ownerId: userId };
+    await assertLineage(
+      this.prisma,
+      {
+        ...before,
+        speciesId: updateData.speciesId ?? before.speciesId,
+        birthDate:
+          updateData.birthDate === undefined
+            ? before.birthDate
+            : updateData.birthDate,
+        fatherId:
+          updateData.fatherId === undefined
+            ? before.fatherId
+            : updateData.fatherId,
+        motherId:
+          updateData.motherId === undefined
+            ? before.motherId
+            : updateData.motherId,
+      },
+      before,
+    );
 
     return this.prisma.animal
       .update({
@@ -466,42 +447,6 @@ export class AnimalsService {
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
-  }
-
-  /**
-   * Module F — valide un parent potentiel :
-   * - ne doit pas être l'animal lui-même (400)
-   * - doit exister ET appartenir au même utilisateur (400)
-   * - cohérence de sexe : père → male, mère → female (400 si sexe connu et
-   *   différent ; 'unknown' / null accepté)
-   */
-  private async validateParent(
-    prisma: AnimalDelegate,
-    parentId: string,
-    ownerId: string,
-    animalId: string | null,
-    expectedSex: 'male' | 'female',
-    role: 'father' | 'mother',
-  ): Promise<void> {
-    if (animalId !== null && parentId === animalId) {
-      throw new BadRequestException('An animal cannot be its own parent');
-    }
-
-    const parent = await prisma.animal.findUnique({
-      where: { id: parentId },
-    });
-
-    if (!parent || parent.userId !== ownerId) {
-      throw new BadRequestException('Parent must belong to the same owner');
-    }
-
-    if (parent.sex && parent.sex !== 'unknown' && parent.sex !== expectedSex) {
-      throw new BadRequestException(
-        role === 'father'
-          ? 'Father must be a male animal'
-          : 'Mother must be a female animal',
-      );
-    }
   }
 
   async remove(id: string, userId: string) {
