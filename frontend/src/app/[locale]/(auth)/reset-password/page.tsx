@@ -1,79 +1,62 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
-import { Link, useRouter } from '@/i18n/navigation';
-import { api } from '@/lib/api';
+import { Link } from '@/i18n/navigation';
+import { useAuth } from '@/contexts/AuthContext';
+import { api, ApiError } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
-import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@/lib/config';
+import { focusField } from '@/lib/focus-error';
+import { useLinkToken } from '@/lib/link-token';
+import { isPasswordIssueCode, PASSWORD_ERROR_CODES, passwordIssue } from '@/lib/password';
 import { AuthFrame } from '@/components/auth/AuthFrame';
-import { Alert, Button, Field, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
+import { PasswordField } from '@/components/auth/PasswordField';
+import { Alert, Button, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
 
 function ResetPasswordForm() {
   const t = useTranslations();
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  // Le token est gardé en state puis retiré de l'URL (historique, Referer, Sentry).
-  const [token] = useState<string | null>(() => searchParams.get('token'));
+  const token = useLinkToken();
+  const { reloadUser } = useAuth();
 
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [message, setMessage] = useState('');
+  const [fieldError, setFieldError] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<'form' | 'saving' | 'done' | 'invalid'>(token ? 'form' : 'invalid');
 
-  useEffect(() => {
-    try {
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('token')) {
-        url.searchParams.delete('token');
-        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-      }
-    } catch {
-      // URL illisible : le token reste en state, on ne bloque pas la page.
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!token) {
-      setError(t('auth.resetPasswordInvalidLink'));
-    }
-  }, [token, t]);
+  const refuse = (message: string) => {
+    setFieldError(message);
+    focusField('password');
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setMessage('');
-
-    if (password !== confirmPassword) {
-      setError(t('auth.resetPasswordMismatch'));
-      return;
-    }
-    if (password.length < PASSWORD_MIN_LENGTH || password.length > PASSWORD_MAX_LENGTH) {
-      setError(t('auth.passwordMin'));
-      return;
-    }
+    setFieldError('');
+    const issue = passwordIssue(password);
+    if (issue) return refuse(t(issue));
     if (!token) return;
 
-    setLoading(true);
+    setStatus('saving');
     try {
       await api.resetPassword(token, password);
-      setMessage(t('auth.resetPasswordSuccess'));
-      setTimeout(() => router.push('/login'), 3000);
+      // Toutes les sessions du compte sont closes. Si c'était celle de cet appareil, la relecture du
+      // profil la referme ici aussi ; un autre compte ouvert n'est pas touché.
+      void reloadUser();
+      setStatus('done');
     } catch (err: unknown) {
-      // 400 = lien invalide ou expiré ; jamais le message brut de l'API.
-      setError(t(errorKey(err, { statuses: { 400: 'auth.resetPasswordError', 401: 'auth.resetPasswordError' }, fallback: 'auth.resetPasswordError' })));
-    } finally {
-      setLoading(false);
+      if (err instanceof ApiError && err.code === 'RESET_LINK_INVALID') return setStatus('invalid');
+      setStatus('form');
+      const message = t(errorKey(err, { codes: PASSWORD_ERROR_CODES, fallback: 'auth.forgotPasswordError' }));
+      if (err instanceof ApiError && isPasswordIssueCode(err.code)) refuse(message);
+      else setError(message);
     }
   };
 
-  if (!token) {
+  if (status === 'invalid') {
     return (
       <AuthFrame title={t('auth.resetInvalidHeading')} photo="rabbitStraw">
         <div className="grid gap-6">
-          <Alert severity="urgent" title={t('auth.resetPasswordInvalidLink')} />
+          <Alert severity="warning" title={t('auth.resetPasswordInvalidLink')} />
           <Link href="/forgot-password" className={buttonClasses({ size: 'lg', fullWidth: true })}>
             {t('auth.resetRequestNew')}
           </Link>
@@ -82,43 +65,40 @@ function ResetPasswordForm() {
     );
   }
 
-  return (
-    <AuthFrame title={t('auth.resetHeading')} lead={t('auth.resetPasswordDescription')} photo="rabbitStraw">
-      <div className="grid gap-8">
-        <form onSubmit={handleSubmit} className="grid gap-5">
-          <Field label={t('auth.newPasswordLabel')} id="password">
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={PASSWORD_MIN_LENGTH}
-              maxLength={PASSWORD_MAX_LENGTH}
-              autoComplete="new-password"
-            />
-          </Field>
-          <Field label={t('auth.confirmPasswordLabel')} id="confirmPassword">
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              minLength={PASSWORD_MIN_LENGTH}
-              maxLength={PASSWORD_MAX_LENGTH}
-              autoComplete="new-password"
-            />
-          </Field>
+  if (status === 'done') {
+    return (
+      <AuthFrame title={t('auth.resetDoneHeading')} lead={t('auth.resetDoneLead')} photo="rabbitStraw">
+        <div className="grid gap-6">
+          {/* Le changement coupe aussi le lien du calendrier et les notifications. */}
+          <Alert severity="info" title={t('auth.resetDoneSessions')}>
+            {t('sessions.accessRevokedNotice')}
+          </Alert>
+          <Link href="/login" className={buttonClasses({ size: 'lg', fullWidth: true })}>
+            {t('auth.loginButton')}
+          </Link>
+        </div>
+      </AuthFrame>
+    );
+  }
 
-          {message && (
-            // Le reset révoque aussi le lien du flux calendrier et les abonnements push.
-            <Alert severity="info" title={message}>
-              {t('sessions.accessRevokedNotice')}
-            </Alert>
-          )}
+  return (
+    <AuthFrame title={t('auth.resetHeading')} photo="rabbitStraw">
+      <div className="grid gap-8">
+        <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+          <PasswordField
+            id="password"
+            label={t('auth.newPasswordLabel')}
+            hint={t('account.passwordRule')}
+            error={fieldError || undefined}
+            value={password}
+            onChange={setPassword}
+            autoComplete="new-password"
+          />
+
           {error && <Alert severity="urgent" title={error} />}
 
-          <Button type="submit" size="lg" fullWidth loading={loading}>
-            {loading ? t('common.loading') : t('auth.resetPasswordSubmit')}
+          <Button type="submit" size="lg" fullWidth loading={status === 'saving'}>
+            {t('auth.resetPasswordSubmit')}
           </Button>
         </form>
 

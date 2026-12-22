@@ -2,86 +2,109 @@
 
 import { useEffect, useRef, useState, Suspense } from 'react';
 import { useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import { api } from '@/lib/api';
+import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
-import { USER_KEY, writeStorage } from '@/lib/session';
+import { isGuestUser } from '@/lib/guest';
+import { useLinkToken } from '@/lib/link-token';
+import { RESEND_MESSAGES, useResendVerification } from '@/components/account/useResendVerification';
 import { AuthFrame } from '@/components/auth/AuthFrame';
-import { Alert, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
+import { Alert, Button, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
 
-type Status = 'verifying' | 'success' | 'invalid' | 'missing';
+/** `unavailable` : l'API n'a pas répondu, le lien reste bon et peut être réessayé. */
+type Status = 'verifying' | 'success' | 'already' | 'invalid' | 'missing' | 'unavailable';
+
+const HEADINGS: Record<Status, string> = {
+  verifying: 'pageTitle',
+  success: 'headingSuccess',
+  already: 'headingAlready',
+  invalid: 'headingFailed',
+  missing: 'headingFailed',
+  unavailable: 'headingUnavailable',
+};
 
 /** W2-04 — page d'atterrissage du lien de vérification d'e-mail. */
 function VerifyEmailContent() {
   const t = useTranslations('emailVerification');
-  const searchParams = useSearchParams();
-  const { user, token: authToken, setUser } = useAuth();
-  // Le token est gardé en state puis retiré de l'URL (historique, Referer, Sentry).
-  const [token] = useState<string | null>(() => searchParams.get('token'));
+  const tErrors = useTranslations('apiErrors');
+  const token = useLinkToken();
+  const { user, reloadUser } = useAuth();
+  const { state: resendState, resend } = useResendVerification();
   const [status, setStatus] = useState<Status>(token ? 'verifying' : 'missing');
-  const started = useRef(false);
+  const [attempt, setAttempt] = useState(0);
+  const started = useRef(-1);
 
   useEffect(() => {
-    try {
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('token')) {
-        url.searchParams.delete('token');
-        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-      }
-    } catch {
-      // URL illisible : le token reste en state.
-    }
-  }, []);
-
-  useEffect(() => {
-    // Un seul appel (StrictMode monte deux fois en dev ; le token est à usage unique).
-    if (!token || started.current) return;
-    started.current = true;
+    // Un appel par essai (StrictMode monte deux fois en développement ; le lien est à usage unique).
+    if (!token || started.current === attempt) return;
+    started.current = attempt;
     api
       .verifyEmail(token)
-      .then(() => setStatus('success'))
-      .catch(() => setStatus('invalid'));
-  }, [token]);
-
-  useEffect(() => {
-    // Le lien peut concerner un AUTRE compte que celui connecté ici : on recharge le profil au
-    // lieu de forcer `emailVerified` (le backend fait foi).
-    if (status !== 'success' || !authToken) return;
-    let cancelled = false;
-    api
-      .getProfile(authToken)
-      .then((fresh: unknown) => {
-        if (cancelled || !fresh || typeof fresh !== 'object' || Array.isArray(fresh)) return;
-        setUser(fresh as NonNullable<typeof user>);
-        writeStorage(USER_KEY, JSON.stringify(fresh));
+      .then((result) => {
+        setStatus(result?.alreadyVerified ? 'already' : 'success');
+        // Le lien peut concerner un AUTRE compte que celui ouvert ici : on relit le profil au lieu de
+        // forcer `emailVerified`.
+        void reloadUser();
       })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [status, authToken, setUser]);
+      .catch((err: unknown) => {
+        setStatus(err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429 ? 'invalid' : 'unavailable');
+      });
+  }, [token, attempt, reloadUser]);
 
-  const heading =
-    status === 'success' ? t('headingSuccess') : status === 'verifying' ? t('pageTitle') : t('headingFailed');
+  const failed = status === 'invalid' || status === 'missing';
+  const canResend = failed && user && !isGuestUser(user) && user.emailVerified === false;
+  const resendMessage = RESEND_MESSAGES[resendState];
 
   return (
-    <AuthFrame title={heading} lead={status === 'success' ? t('leadSuccess') : undefined} photo="cockatiels">
+    <AuthFrame title={t(HEADINGS[status])} lead={status === 'success' ? t('leadSuccess') : undefined} photo="cockatiels">
       <div className="grid gap-6">
         {status === 'verifying' ? (
           <p role="status" className="m-0 text-body text-ink-2">
             {t('verifying')}
           </p>
-        ) : status === 'success' ? (
-          <Alert severity="info" title={t('success')} />
-        ) : (
-          <Alert severity="urgent" title={status === 'missing' ? t('missingToken') : t('invalid')} />
-        )}
-        {status !== 'verifying' && (
-          <Link href={user ? '/mes-animaux' : '/login'} className={buttonClasses({ size: 'lg', fullWidth: true })}>
+        ) : null}
+        {status === 'success' ? <Alert severity="info" title={t('success')} /> : null}
+        {status === 'already' ? <Alert severity="info" title={t('already')} /> : null}
+        {failed ? (
+          <Alert severity="warning" title={status === 'missing' ? t('missingToken') : t('invalid')}>
+            {user && user.emailVerified ? t('alreadyThisAccount') : canResend ? null : t('invalidHelp')}
+          </Alert>
+        ) : null}
+        {status === 'unavailable' ? (
+          <>
+            <Alert severity="warning" title={tErrors('unavailable')} />
+            <Button
+              size="lg"
+              fullWidth
+              onClick={() => {
+                setStatus('verifying');
+                setAttempt((n) => n + 1);
+              }}
+            >
+              {t('retry')}
+            </Button>
+          </>
+        ) : null}
+        {canResend ? (
+          <div className="grid gap-3">
+            <Button size="lg" fullWidth loading={resendState === 'sending'} disabled={resendState === 'sent'} onClick={resend}>
+              {t('resendNew')}
+            </Button>
+            {resendMessage ? (
+              <p role="status" className="m-0 text-ui text-ink">
+                {t(resendMessage)}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        {status !== 'verifying' && status !== 'unavailable' ? (
+          <Link
+            href={user ? '/mes-animaux' : '/login'}
+            className={buttonClasses({ size: 'lg', fullWidth: true, variant: canResend ? 'secondary' : 'primary' })}
+          >
             {user ? t('goToApp') : t('goToLogin')}
           </Link>
-        )}
+        ) : null}
       </div>
     </AuthFrame>
   );
