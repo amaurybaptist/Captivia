@@ -57,12 +57,7 @@ const frontendUrlInProduction = Joi.string()
     'captivia.https': '"FRONTEND_URL" doit être une URL https en production',
   });
 
-/**
- * Schéma de validation des variables d'environnement (ConfigModule.forRoot).
- * - hors production : comportement historique (JWT_SECRET ≥ 16, CORS/FRONTEND_URL optionnels) ;
- * - en production : secrets forts et configuration réseau explicite obligatoires.
- */
-export const envValidationSchema = Joi.object({
+const variables = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'production', 'test')
     .default('development'),
@@ -238,3 +233,27 @@ export const envValidationSchema = Joi.object({
   }),
   S3_FORCE_PATH_STYLE: Joi.string().valid('true', 'false').default('false'),
 });
+
+const REQUIRED_IN_PRODUCTION = [
+  'NODE_ENV',
+  'DATABASE_URL',
+  'JWT_SECRET',
+  'CORS_ORIGIN',
+  'FRONTEND_URL',
+];
+
+const describedVariables = Object.keys(
+  (variables.describe() as { keys: Record<string, unknown> }).keys,
+);
+
+/**
+ * Schéma de validation des variables d'environnement (ConfigModule.forRoot).
+ * - hors production : comportement historique (JWT_SECRET ≥ 16, CORS/FRONTEND_URL optionnels) ;
+ * - en production : secrets forts et configuration réseau explicite obligatoires.
+ * Un réglage facultatif laissé vide vaut un réglage absent : c'est ce que montre le Dashboard de
+ * Render pour une variable `sync: false` jamais remplie, et l'API doit démarrer quand même.
+ */
+export const envValidationSchema = variables.fork(
+  describedVariables.filter((name) => !REQUIRED_IN_PRODUCTION.includes(name)),
+  (schema) => schema.empty(Joi.string().trim().valid('')),
+);

@@ -76,6 +76,10 @@ describe('envValidationSchema', () => {
           MEDIA_DRIVER: 'local',
         }).error?.message,
       ).toContain('MEDIA_DRIVER');
+      expect(
+        validate({ ...baseProd, COMMUNITY_ENABLED: 'true', MEDIA_DRIVER: '' })
+          .error?.message,
+      ).toContain('MEDIA_DRIVER');
       const missing = validate({
         ...baseProd,
         COMMUNITY_ENABLED: 'true',
@@ -141,6 +145,15 @@ describe('envValidationSchema', () => {
       expect(error?.message).toContain('CORS_ORIGIN');
       expect(error?.message).toContain('FRONTEND_URL');
     });
+
+    it.each(['DATABASE_URL', 'JWT_SECRET', 'CORS_ORIGIN', 'FRONTEND_URL'])(
+      'refuse %s laissée vide',
+      (name) => {
+        expect(validate({ ...baseProd, [name]: '' }).error?.message).toContain(
+          name,
+        );
+      },
+    );
 
     it('exige FRONTEND_URL en https (http toléré seulement sur loopback)', () => {
       expect(

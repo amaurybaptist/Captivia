@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { envValidationSchema } from './env.validation';
 
 const BACKEND = join(__dirname, '..', '..');
 const ROOT = join(BACKEND, '..');
@@ -97,4 +98,40 @@ describe('variables d’environnement documentées', () => {
       /- key: (\w*(?:SECRET|PASS|PRIVATE|TOKEN|API_KEY|DATABASE_URL|ACCOUNT_JSON)\w*)\n\s+value:/;
     expect(blueprint.match(secret)?.[1]).toBeUndefined();
   });
+
+  it.each([
+    ['vide', ''],
+    ['faite d’espaces', ' \n'],
+  ])(
+    'une variable facultative de render.yaml laissée %s n’empêche pas de démarrer',
+    (_, blank) => {
+      const blueprint = readFileSync(join(ROOT, 'render.yaml'), 'utf8');
+      const required = {
+        NODE_ENV: 'production',
+        DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
+        JWT_SECRET: 'k3Jf9sLq2Zx8Vb7Nm1Pw4Rt6Yu0Io5Ae3Dg7Hh9Jk2L',
+        CORS_ORIGIN: 'https://captivia.example',
+        FRONTEND_URL: 'https://captivia.example',
+      };
+      const optional = [...blueprint.matchAll(/- key: (\w+)\n\s+sync: false/g)]
+        .map((match) => match[1])
+        .filter((name) => !(name in required));
+      expect(optional.length).toBeGreaterThan(30);
+
+      const { error, value } = envValidationSchema.validate(
+        {
+          ...required,
+          ...Object.fromEntries(optional.map((name) => [name, blank])),
+        },
+        { allowUnknown: true, abortEarly: false },
+      ) as { error?: Error; value: Record<string, unknown> };
+      expect(error?.message).toBeUndefined();
+      expect(value).toMatchObject({
+        GUEST_RETENTION_DAYS: 90,
+        MAINTENANCE_ENABLED: 'true',
+        COMMUNITY_ENABLED: 'false',
+        MEDIA_DRIVER: 'local',
+      });
+    },
+  );
 });
