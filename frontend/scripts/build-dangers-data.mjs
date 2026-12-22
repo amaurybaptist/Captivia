@@ -44,7 +44,9 @@ const SIGNS = [
  * Même sujet décrit dans les deux fichiers : une seule fiche publiée. Deux niveaux différents pour le
  * même animal, sur deux lignes voisines, laisseraient choisir le plus rassurant.
  */
-const TWINS = { rhubarb: 'rhubarb', cannabis: 'cannabis', tomato_green_and_plant: 'tomato-plant' };
+const TWINS = { rhubarb: 'rhubarb', cannabis: 'cannabis', tomato_green_and_plant: 'tomato-plant', strawberry: 'strawberry', banana: 'banana-plant' };
+/** Animaux qui ne vomissent pas : une source qui liste des signes pour plusieurs espèces ne les prête pas à ceux-là. */
+const NEVER_VOMIT = ['horse', 'rabbit', 'rodent'];
 
 const DAILY_0830 = [{ days: [1, 2, 3, 4, 5, 6, 7], from: '08:30', to: '24:00' }];
 const BE_ANIMALS = [{ days: [1, 2, 3, 4, 5], from: '08:00', to: '16:00' }, { days: [6, 7], from: '10:00', to: '16:00' }];
@@ -93,6 +95,7 @@ function buildItems({ foods, plants }) {
     const said = new Set(statements.flatMap(({ signs }) => signs));
     if (said.size !== all.length || all.some((sign) => !said.has(sign))) fail(`signes par animal incomplets (${entry.id})`);
     if (entry.signsFor?.some(({ groups }) => groups.length === 0)) fail(`animal manquant pour un signe (${entry.id})`);
+    if (entry.signsFor?.some(({ groups, signs }) => signs.includes('vomiting') && groups.some((group) => NEVER_VOMIT.includes(group)))) fail(`vomissements prêtés à un animal qui ne vomit pas (${entry.id})`);
     const source = sourceIndex(entry.signsEvidence, `${entry.id}/signes`);
     return statements.map(({ groups, signs }) => ({ groups: animals(groups, `${entry.id}/signes`), signs: SIGNS.filter((sign) => signs.includes(sign)), source }));
   };
@@ -141,7 +144,7 @@ function buildItems({ foods, plants }) {
       ...(subjects ? { subjects } : {}),
       ...(rabbitRule ? { rabbitRule } : {}),
       signs: signStatements(entry),
-      ...(entry.delay ? { delay: { groups: animals(entry.delay.groups, `${entry.id}/délai`), source: sourceIndex(entry.delay.evidence, `${entry.id}/délai`) } } : {}),
+      ...(entry.delay ? { delay: { groups: animals(entry.delay.groups, `${entry.id}/délai`), source: sourceIndex(entry.delay.evidence, `${entry.id}/délai`), ...(entry.delay.laterEvidence ? { later: sourceIndex(entry.delay.laterEvidence, `${entry.id}/délai`) } : {}) } } : {}),
     };
   };
 

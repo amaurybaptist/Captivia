@@ -35,6 +35,8 @@ export function FridgeList({ selection, texts, ref }: { selection: readonly Dang
         <span>{texts.vets[entry ? code : OTHER_COUNTRY]}</span>
         <span>{t('call.never')}</span>
       </div>
+      {/* Avant la liste : en bas, elle pouvait passer seule sur une seconde page, loin du frigo. */}
+      <p className="fridge-note">{t('print.note', { url: webPageUrl(locale, '/dangers').replace(/^https?:\/\//, '') })}</p>
       <div className="fridge-list">
         {fridgeItems(selection).map(({ kind, items }) => (
           <section key={kind}>
@@ -51,7 +53,6 @@ export function FridgeList({ selection, texts, ref }: { selection: readonly Dang
           </section>
         ))}
       </div>
-      <p className="fridge-note">{t('print.note', { url: webPageUrl(locale, '/dangers').replace(/^https?:\/\//, '') })}</p>
     </div>
   );
 }

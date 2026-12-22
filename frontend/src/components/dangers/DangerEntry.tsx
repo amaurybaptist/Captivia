@@ -99,7 +99,7 @@ function EntryBody({ item, selection, texts, via, answered = false, share = true
     ...groups.map((g) => item.levels[g]![1]),
     ...groups.flatMap((g) => item.disputed?.[g] ?? []),
     ...(risky || elsewhere ? item.signs.map(({ source }) => source) : []),
-    ...(risky && item.delay ? [item.delay.source] : []),
+    ...(risky && item.delay ? [item.delay.source, ...(item.delay.later === undefined ? [] : [item.delay.later])] : []),
     ...others.flatMap(({ groups: list }) => list.map((g) => item.levels[g]![1])),
   ];
   const sources = [...new Set(cited)].map((at) => DANGER_SOURCES[at]);

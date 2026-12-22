@@ -18,7 +18,7 @@ describe('données publiées', () => {
   it('gardent chaque fiche, chaque niveau sourcé et des identifiants uniques', () => {
     const ids = DANGER_ITEMS.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(source.foods.length + source.plants.length - 3);
+    expect(ids).toHaveLength(source.foods.length + source.plants.length - 5);
     for (const item of DANGER_ITEMS) {
       expect(Object.keys(item.levels).length).toBeGreaterThan(0);
       for (const [level, at] of Object.values(item.levels)) {
@@ -74,6 +74,28 @@ describe('ce que la source dit, et pour quel animal', () => {
     expect(signsFor(byId('monstera'), ['dog'])[0].signs).toContain('vomiting');
     expect(signsFor(byId('begonia'), ['dog'])).toEqual([{ about: 'named', groups: ['dog'], signs: ['vomiting', 'drooling'] }]);
     expect(signsFor(byId('begonia'), ['horse'])).toEqual([{ about: 'named', groups: ['horse'], signs: ['kidney_failure'] }]);
+  });
+
+  it('ne prête de vomissements à aucun animal qui ne vomit pas', () => {
+    for (const item of DANGER_ITEMS)
+      for (const { groups, signs } of item.signs) if (signs.includes('vomiting')) expect([item.id, groups.filter((group) => ['horse', 'rabbit', 'rodent'].includes(group))]).toEqual([item.id, []]);
+  });
+
+  it.each([
+    ['aspirin', 'dog', 'dangerous'],
+    ['raw-fish', 'cat', 'dangerous'],
+    ['weedkiller', 'dog', 'dangerous'],
+    ['caffeine', 'rabbit', 'dangerous'],
+    ['vitamin-d', 'reptile', 'dangerous'],
+    ['oak', 'dog', 'caution'],
+  ] as const)('%s, %s : au moins aussi grave que ce que dit la source', (id, group, level) => {
+    expect(levelFor(byId(id), group)).toBe(level);
+  });
+
+  it('un fruit et sa plante font une seule fiche, au niveau le plus prudent', () => {
+    expect(byId('banana-plant')).toBeUndefined();
+    expect(levelFor(byId('banana'), 'dog')).toBe('safe_small');
+    expect(levelFor(byId('strawberry'), 'rabbit')).toBe('safe_small');
   });
 
   it('dit quand la source ne précise pas l’animal', () => {
@@ -243,6 +265,19 @@ describe('recherche', () => {
     ['mon chien a mangé un oignon', 'onion-garlic'],
   ])('retrouve « %s », tapé d’une main qui tremble', (query, id) => {
     expect(top(query)).toBe(id);
+  });
+
+  it('une marque mène au produit le plus grave qu’elle vend, pas seulement au moins grave', () => {
+    const frontline = searchDangers(buildIndex(DANGER_ITEMS, 'fr'), 'frontline', ['cat']);
+    expect(frontline.answer).toBeNull();
+    expect(frontline.matches.map(({ item }) => item.id)).toEqual(['permethrin', 'fipronil']);
+    for (const locale of DANGER_LOCALES) expect(searchDangers(buildIndex(DANGER_ITEMS, locale), 'Advantix', ['cat']).answer?.item.id).toBe('permethrin');
+  });
+
+  it('un nom courant partagé ne mène pas à la seule plante rassurante', () => {
+    const index = buildIndex(DANGER_ITEMS, 'en');
+    expect(searchDangers(index, 'money plant', ['bird']).matches[0].item.id).toBe('pothos');
+    expect(searchDangers(index, 'rubber plant', ['dog']).matches[0].item.id).toBe('weeping-fig');
   });
 
   it('dit par quel synonyme la fiche a été trouvée', () => {

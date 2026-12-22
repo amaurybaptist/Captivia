@@ -13,7 +13,7 @@ export const FRIDGE_CSS = `
 .fridge ul{margin:0;padding:0;list-style:none}
 .fridge li{padding:1.4pt 0;break-inside:avoid;border-bottom:.5pt dotted #8C8576}
 .fridge i{color:#444;font-size:8pt}
-.fridge-note{margin:8pt 0 0;font-size:8pt}
+.fridge-note{margin:0 0 8pt;font-size:9pt}
 @media screen and (max-width:640px){.fridge{padding:16px}.fridge-list{columns:1}}
 `;
 export const FRIDGE_PAGE_CSS = '@page{size:A4;margin:12mm}html,body{background:none}';
