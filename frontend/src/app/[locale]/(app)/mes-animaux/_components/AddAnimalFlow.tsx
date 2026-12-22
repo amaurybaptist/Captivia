@@ -84,6 +84,7 @@ export default function AddAnimalFlow({
   const [sex, setSex] = useState('');
   const [notes, setNotes] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
+  const photoPick = useRef(0);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
@@ -112,18 +113,23 @@ export default function AddAnimalFlow({
   }, [step]);
 
   const handlePhotoFile = async (file: Blob) => {
+    // Deux photos choisies coup sur coup : la dernière choisie l'emporte, pas la dernière prête.
+    const pick = ++photoPick.current;
     setPhotoBusy(true);
     try {
-      setPhotoUrl(await compressImageToDataUrl(file));
+      const url = await compressImageToDataUrl(file);
+      if (pick !== photoPick.current) return;
+      setPhotoUrl(url);
       setFormError('');
     } catch (err) {
+      if (pick !== photoPick.current) return;
       setFormError(isImageTooLargeError(err)
           ? t('animals.photoTooLarge')
           : isUnsupportedImageError(err)
             ? t('animals.photoUnsupported')
             : t('animals.photoUpdateError'));
     } finally {
-      setPhotoBusy(false);
+      if (pick === photoPick.current) setPhotoBusy(false);
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).

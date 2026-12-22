@@ -181,7 +181,9 @@ export default function MedicationsSection({ animal, token, records, now, notify
         title={m.name}
         badges={
           // Animal archivé : plus rien n'est en cours ni à venir.
-          readOnly && !closed ? null : (
+          readOnly && state === 'upcoming' ? (
+            <Badge tone="neutral">{t('animals.medications.states.notStarted')}</Badge>
+          ) : readOnly && !closed ? null : (
             <Badge tone={STATE_TONE[state]} dot={state === 'current'}>
               {t(`animals.medications.states.${state}`)}
             </Badge>

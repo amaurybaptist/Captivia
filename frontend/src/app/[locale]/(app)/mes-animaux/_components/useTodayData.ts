@@ -19,6 +19,8 @@ export interface AnimalDetail {
 
 export interface TodayData {
   status: 'loading' | 'ready' | 'error';
+  /** Relecture ratée : ce qui est affiché reste, l'échec se dit à côté. */
+  refreshFailed: boolean;
   /** Animaux du quotidien, sans ceux qui sont archivés. */
   animals: Animal[];
   archived: Animal[];
@@ -43,6 +45,7 @@ const settledArray = <T,>(result: PromiseSettledResult<unknown>): T[] | null =>
  */
 export function useTodayData(token: string | null, locale: string, day: string): TodayData {
   const [status, setStatus] = useState<TodayData['status']>('loading');
+  const [refreshFailed, setRefreshFailed] = useState(false);
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [archived, setArchived] = useState<Animal[]>([]);
   const [details, setDetails] = useState<Record<string, AnimalDetail>>({});
@@ -68,48 +71,42 @@ export function useTodayData(token: string | null, locale: string, day: string):
         setAnimals(list);
         setArchived(all.filter((animal) => animal.archivedAt));
         setStatus('ready');
+        setRefreshFailed(false);
       } catch (err) {
         if (stale()) return;
         if (!(err instanceof ApiError && err.status === 401)) console.error('Error fetching animals:', err);
-        setStatus('error');
+        setStatus((held) => (held === 'ready' ? held : 'error'));
+        setRefreshFailed(true);
         return;
       }
 
-      const seen = new Set<number>();
-      for (let start = 0; start < list.length && !stale(); start += DETAIL_BATCH) {
-      const batch = list.slice(start, start + DETAIL_BATCH);
-      const speciesIds = [...new Set(batch.map((a) => a.speciesId))].filter((id) => !seen.has(id));
-      speciesIds.forEach((id) => seen.add(id));
-      await Promise.all([
-        ...batch.map(async (animal) => {
-          const [m, v, d] = await Promise.allSettled([
-            api.getMeasurements(animal.id, token),
-            api.getVaccinations(animal.id, token),
-            api.getMedications(animal.id, token),
-          ]);
-          if (stale()) return;
-          setDetails((prev) => ({
-            ...prev,
-            [animal.id]: {
-              measurements: settledArray<AnimalMeasurement>(m),
-              vaccinations: settledArray<Vaccination>(v),
-              medications: settledArray<Medication>(d),
-            },
-          }));
-        }),
-        ...speciesIds.map(async (id) => {
-          const [sheet, health] = await Promise.allSettled([
-            api.getSpecies(String(id)),
-            api.getSpeciesHealth(String(id), undefined, locale),
-          ]);
+      // Fiches d'espèces : facultatives, une source lente ne retient ni les vaccins ni les pesées.
+      for (const id of new Set(list.map((a) => a.speciesId))) {
+        void Promise.allSettled([api.getSpecies(String(id)), api.getSpeciesHealth(String(id), undefined, locale)]).then(([sheet, health]) => {
           if (stale()) return;
           setSpecies((prev) => ({ ...prev, [id]: sheet.status === 'fulfilled' ? (sheet.value as SpeciesSheet) : null }));
-          setSpeciesHealth((prev) => ({
-            ...prev,
-            [id]: health.status === 'fulfilled' ? (health.value as SpeciesHealthSheet) : null,
-          }));
-        }),
-      ]);
+          setSpeciesHealth((prev) => ({ ...prev, [id]: health.status === 'fulfilled' ? (health.value as SpeciesHealthSheet) : null }));
+        });
+      }
+      for (let start = 0; start < list.length && !stale(); start += DETAIL_BATCH) {
+        await Promise.all(
+          list.slice(start, start + DETAIL_BATCH).map(async (animal) => {
+            const [m, v, d] = await Promise.allSettled([
+              api.getMeasurements(animal.id, token),
+              api.getVaccinations(animal.id, token),
+              api.getMedications(animal.id, token),
+            ]);
+            if (stale()) return;
+            setDetails((prev) => ({
+              ...prev,
+              [animal.id]: {
+                measurements: settledArray<AnimalMeasurement>(m),
+                vaccinations: settledArray<Vaccination>(v),
+                medications: settledArray<Medication>(d),
+              },
+            }));
+          }),
+        );
       }
     })();
   }, [token, locale, attempt, day]);
@@ -142,5 +139,5 @@ export function useTodayData(token: string | null, locale: string, day: string):
   }, []);
   const reloadAgenda = useCallback(() => setAgendaAttempt((n) => n + 1), []);
 
-  return { status, animals, archived, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
+  return { status, refreshFailed, animals, archived, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
 }

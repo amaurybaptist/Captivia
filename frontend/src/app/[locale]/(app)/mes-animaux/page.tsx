@@ -42,6 +42,7 @@ import {
   Tip,
   Toast,
   buttonClasses,
+  cx,
   silhouetteKindOf,
 } from '@/components/ui';
 import { GuestEntry } from '@/components/guest/GuestEntry';
@@ -232,6 +233,18 @@ function TodayPageContent() {
       {onlyArchived ? null : <GuestSaveBanner animalName={animals[0]?.name} />}
       {header}
 
+      {data.refreshFailed ? (
+        <Alert
+          severity="warning"
+          title={t('animals.sectionErrors.refreshFailed')}
+          action={
+            <Button variant="secondary" size="sm" onClick={data.reload}>
+              {t('common.retry')}
+            </Button>
+          }
+        />
+      ) : null}
+
       {onlyArchived ? (
         <ArchivedAnimals animals={data.archived} />
       ) : animals.length === 0 ? (
@@ -300,7 +313,7 @@ function TodayPageContent() {
               <h2 id="alerts-title" className="sr-only">
                 {t('today.alertsTitle')}
               </h2>
-              <ul className="m-0 grid list-none gap-2 p-0">
+              <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0">
                 {shownAlerts.map((alert) => {
                   const text = alertText(alert);
                   const severity = alert.level === 'urgent' ? 'urgent' : alert.level === 'warning' ? 'warning' : 'info';
@@ -312,8 +325,8 @@ function TodayPageContent() {
                         title={text.title}
                         action={
                           alert.level !== 'info' ? (
-                            <Link href={animalDetailPath(alert.animalId)} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-                              {t('today.openSheet', { name: alert.animalName })}
+                            <Link href={animalDetailPath(alert.animalId)} className={cx(buttonClasses({ variant: 'secondary', size: 'sm' }), 'max-w-full')}>
+                              <span className="truncate">{t('today.openSheet', { name: alert.animalName })}</span>
                             </Link>
                           ) : undefined
                         }

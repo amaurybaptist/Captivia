@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 const apiMock: Record<string, jest.Mock> = {};
 jest.mock('@/lib/api', () => {
@@ -97,6 +97,32 @@ describe('tableau de bord « Aujourd’hui »', () => {
     expect(await screen.findByText('today.alerts.vaccineOverdue.title')).toBeInTheDocument();
     expect(apiMock.getVaccinations).toHaveBeenCalledTimes(7);
     expect(apiMock.getSpecies).toHaveBeenCalledTimes(1);
+  });
+
+  it('fiche d’espèce qui ne répond pas : les alertes de tous les animaux arrivent quand même', async () => {
+    mockSession = { ...mockSession, user: { id: 'u1', isPremium: true } };
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve(Array.from({ length: 7 }, (_, i) => ({ id: `a${i}`, name: `Animal ${i}`, speciesId: 7, photos: [] }))));
+    apiMock.getSpeciesHealth = jest.fn(() => new Promise(() => {}));
+    render(<TodayPage />);
+    await waitFor(() => expect(apiMock.getVaccinations).toHaveBeenCalledTimes(7));
+  });
+
+  it('relecture ratée au changement de jour : les animaux et la saisie en cours restent, l’échec se dit', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.useFakeTimers({ now: new Date('2026-06-15T10:00:00'), doNotFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'queueMicrotask', 'nextTick', 'setImmediate', 'performance', 'requestAnimationFrame', 'cancelAnimationFrame'] });
+    try {
+      apiMock.getAllAnimals = jest.fn().mockResolvedValueOnce([]).mockRejectedValue(new ApiError(503, 'down'));
+      render(<TodayPage />);
+      const field = await screen.findByRole('combobox');
+      fireEvent.change(field, { target: { value: 'geck' } });
+      jest.setSystemTime(new Date('2026-06-16T08:00:00'));
+      await act(async () => void document.dispatchEvent(new Event('visibilitychange')));
+      expect(await screen.findByText('animals.sectionErrors.refreshFailed')).toBeInTheDocument();
+      expect(screen.getByRole('combobox')).toHaveValue('geck');
+      expect(screen.queryByText('today.loadError')).not.toBeInTheDocument();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('app laissée ouverte jusqu’au lendemain : le jour, les animaux et l’agenda sont relus au retour', async () => {

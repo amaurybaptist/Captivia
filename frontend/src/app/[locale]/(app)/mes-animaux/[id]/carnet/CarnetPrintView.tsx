@@ -210,9 +210,9 @@ export default function CarnetPrintView({ id }: { id: string }) {
     {
       header: t('animals.medications.startDate'),
       cell: (m) =>
-        !carnet?.animal.archivedAt && treatmentState(m, localDayKey(new Date())) === 'upcoming' ? (
+        treatmentState(m, lastDay) === 'upcoming' ? (
           <>
-            {mono(fmtDate(m.startDate))} · {t('animals.medications.states.upcoming')}
+            {mono(fmtDate(m.startDate))} · {t(`animals.medications.states.${archivedAt ? 'notStarted' : 'upcoming'}`)}
           </>
         ) : (
           mono(fmtDate(m.startDate))

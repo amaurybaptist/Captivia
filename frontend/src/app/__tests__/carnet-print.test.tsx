@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 
 const getCarnetExport = jest.fn();
 const getSpecies = jest.fn();
@@ -214,6 +214,15 @@ describe('carnet imprimable', () => {
     render(<CarnetPrintPage />);
     const row = (await screen.findByText('Metacam')).closest('tr')!;
     expect(row).not.toHaveTextContent(/31/);
+    cleanup();
+
+    getCarnetExport.mockResolvedValue({
+      ...carnet,
+      animal: { ...carnet.animal, archivedAt: '2026-10-01T09:00:00.000Z', archiveReason: 'deceased' },
+      sections: { ...carnet.sections, medications: [{ ...planned, startDate: '2026-11-15T00:00:00.000Z' }] },
+    });
+    render(<CarnetPrintPage />);
+    expect((await screen.findByText('Metacam')).closest('tr')).toHaveTextContent('animals.medications.states.notStarted');
   });
 
   it('CARNET-09 : colonne entièrement vide absente ; sur téléphone chaque valeur garde son intitulé', async () => {

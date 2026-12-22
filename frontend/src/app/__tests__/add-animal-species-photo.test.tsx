@@ -113,6 +113,17 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
     expect(field).toHaveFocus();
+
+    // Échap : la liste se ferme, la fenêtre qui la contient n'entend rien.
+    const outer = jest.fn();
+    document.addEventListener('keydown', outer, true);
+    fireEvent.keyDown(field, { key: 'ArrowDown' });
+    outer.mockClear();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    document.removeEventListener('keydown', outer, true);
+    expect(outer).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: /Loup/ })).not.toBeInTheDocument();
+    expect(field).toHaveFocus();
   });
 
   it('recherche sans résultat ou en panne : c’est dit, au lieu d’un champ muet', async () => {

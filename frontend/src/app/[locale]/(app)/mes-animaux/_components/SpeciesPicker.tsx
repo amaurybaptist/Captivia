@@ -160,6 +160,22 @@ export default function SpeciesPicker({
     else options[Math.min(next, options.length - 1)]?.focus();
   };
 
+  // Échap ferme d'abord la liste. Écouté avant la fenêtre qui la contient, laquelle capte la touche au niveau du document.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!listed) return;
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape' || !rootRef.current?.contains(document.activeElement)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      // Le champ d'abord : lui rendre le focus rouvre la liste.
+      document.getElementById(id)?.focus();
+      setOpen(false);
+    };
+    window.addEventListener('keydown', onEscape, true);
+    return () => window.removeEventListener('keydown', onEscape, true);
+  }, [listed, id]);
+
   const type = (text: string) => {
     setQuery(text);
     setResults([]);
@@ -176,7 +192,7 @@ export default function SpeciesPicker({
 
   return (
     <div className="grid gap-2">
-      <div className="relative">
+      <div ref={rootRef} className="relative">
         <Field label={label} hint={chosen ? undefined : t('onboarding.speciesHint')} error={error} required id={id}>
           <input
             ref={inputRef}
@@ -189,16 +205,9 @@ export default function SpeciesPicker({
             onChange={(e) => type(e.target.value)}
             onFocus={() => setOpen(true)}
             onKeyDown={(event) => {
-              if (event.key === 'ArrowDown' && listed) {
-                event.preventDefault();
-                listRef.current?.querySelector('button')?.focus();
-                return;
-              }
-              // Dans une fenêtre, Échap ferme d'abord la liste.
-              if (event.key !== 'Escape' || !listed) return;
+              if (event.key !== 'ArrowDown' || !listed) return;
               event.preventDefault();
-              event.stopPropagation();
-              setOpen(false);
+              listRef.current?.querySelector('button')?.focus();
             }}
             placeholder={t('animals.speciesPlaceholder')}
           />

@@ -165,6 +165,12 @@ describe('traitements, relecture adverse', () => {
     expect(screen.queryByText('Terminé')).not.toBeInTheDocument();
   });
 
+  it('animal archivé avant le début d’un traitement : il est dit non commencé', () => {
+    const archived: Animal = { ...animal, archivedAt: '2026-06-10T09:00:00.000Z', archiveReason: 'deceased' };
+    show(<MedicationsSection {...shared} animal={archived} readOnly records={ready([medication({ startDate: '2026-06-14T00:00:00.000Z' })])} />);
+    expect(screen.getByText('Non commencé')).toBeInTheDocument();
+  });
+
   it('« toutes les X heures » : l’heure envoyée est celle qui s’affiche', async () => {
     show(<MedicationsSection {...shared} records={ready([medication({ times: ['20:00', '08:00'] })])} />);
     choose('Metacam', 'Modifier');
