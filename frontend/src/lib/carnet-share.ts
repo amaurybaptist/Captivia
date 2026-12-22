@@ -53,8 +53,20 @@ export function carnetFileName(animalName: string, day: string): string {
 
 /** true si l'utilisateur a simplement fermé la feuille de partage (pas une erreur). */
 export function isShareCancelled(err: unknown): boolean {
+  if (err instanceof Error && err.name === 'AbortError') return true;
   const message = err instanceof Error ? err.message : String(err ?? '');
   return /cancel/i.test(message);
+}
+
+const htmlFile = (fileName: string, html: string) => new File([html], fileName, { type: 'text/html' });
+
+/** Le navigateur sait-il confier un fichier HTML à une autre application (messagerie, courriel) ? */
+export function canShareCarnetOnWeb(): boolean {
+  return typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [htmlFile('carnet.html', '')] });
+}
+
+export async function shareCarnetOnWeb({ fileName, html, title }: { fileName: string; html: string; title: string }): Promise<void> {
+  await navigator.share({ title, files: [htmlFile(fileName, html)] });
 }
 
 /** Écrit le fichier dans le cache de l'app puis ouvre la feuille de partage native. */

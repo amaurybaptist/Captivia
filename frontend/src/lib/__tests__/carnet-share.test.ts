@@ -9,7 +9,7 @@ jest.mock('@capacitor/share', () => ({
   Share: { share: (...args: unknown[]) => share(...args) },
 }));
 
-import { buildCarnetHtml, carnetFileName, isShareCancelled, shareCarnetFile } from '../carnet-share';
+import { buildCarnetHtml, canShareCarnetOnWeb, carnetFileName, isShareCancelled, shareCarnetFile, shareCarnetOnWeb } from '../carnet-share';
 
 /** Revue frontend, constat 8 : partage natif du carnet (window.print() inopérant en WebView). */
 describe('carnet-share', () => {
@@ -57,5 +57,21 @@ describe('carnet-share', () => {
   it('isShareCancelled : fermeture de la feuille de partage ≠ erreur', () => {
     expect(isShareCancelled(new Error('Share canceled'))).toBe(true);
     expect(isShareCancelled(new Error('Write failed'))).toBe(false);
+  });
+
+  it('web : le partage n’est proposé que si le navigateur accepte un fichier', async () => {
+    expect(canShareCarnetOnWeb()).toBe(false);
+    const webShare = jest.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { canShare: jest.fn(() => true), share: webShare });
+    expect(canShareCarnetOnWeb()).toBe(true);
+    await shareCarnetOnWeb({ fileName: 'carnet-rango.html', html: '<html></html>', title: 'Carnet' });
+    expect(webShare).toHaveBeenCalledWith({ title: 'Carnet', files: [expect.objectContaining({ name: 'carnet-rango.html', type: 'text/html' })] });
+    Object.assign(navigator, { canShare: undefined, share: undefined });
+  });
+
+  it('web : fermer la feuille de partage n’est pas une erreur', () => {
+    expect(isShareCancelled(new DOMException('Share canceled', 'AbortError'))).toBe(true);
+    expect(isShareCancelled(Object.assign(new Error('fermé'), { name: 'AbortError' }))).toBe(true);
+    expect(isShareCancelled(new Error('NotAllowed'))).toBe(false);
   });
 });

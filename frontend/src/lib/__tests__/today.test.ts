@@ -85,6 +85,16 @@ describe('alertes graduées', () => {
     ]);
   });
 
+  it('constat CARNET-04 : une injection refaite sans nouvelle échéance éteint l’ancien rappel', () => {
+    const vaccinations = [
+      { id: 'v1', name: 'Rage', date: '2025-09-01T00:00:00.000Z', nextDueDate: '2026-09-01T00:00:00.000Z' },
+      { id: 'v2', name: ' râge ', date: '2026-08-30T00:00:00.000Z', nextDueDate: null },
+    ];
+    expect(animalAlerts({ animal, vaccinations }, NOW)).toEqual([]);
+    const events = sheetTimeline({ vetAppointments: [], vaccinations, measurements: [], healthRecords: [], medications: [] }, NOW);
+    expect(events.map((e) => e.kind)).toEqual(['vaccine', 'vaccine']);
+  });
+
   it('traitement en cours → information (pas ceux terminés, arrêtés ou à venir)', () => {
     const alerts = animalAlerts(
       {
@@ -127,9 +137,10 @@ describe('mesures, âge, espèce', () => {
     expect(weightTrend(measurements.slice(0, 2))).toBeNull();
   });
 
-  it('poids : grammes sous 10 kg, kilogrammes au-delà, dans la locale', () => {
-    expect(formatWeight(2.34, 'fr').replace(/\s/g, ' ')).toBe('2 340 g');
-    expect(formatWeight(12.46, 'fr').replace(/\s/g, ' ')).toBe('12,5 kg');
+  // Un chat de 4,2 kg ne se lit pas « 4 200 g » : la bascule est à 1 kg (détail dans weight.test.ts).
+  it('poids : grammes sous 1 kg, kilogrammes au-delà, dans la locale', () => {
+    expect(formatWeight(0.54, 'fr').replace(/\s/g, ' ')).toBe('540 g');
+    expect(formatWeight(4.2, 'fr').replace(/\s/g, ' ')).toBe('4,2 kg');
     expect(formatWeight(0.06, 'en', true)).toBe('+60 g');
   });
 
@@ -138,6 +149,12 @@ describe('mesures, âge, espèce', () => {
     expect(ageOf('2026-03-20T00:00:00.000Z', NOW)).toEqual({ value: 6, unit: 'month' });
     expect(ageOf(undefined, NOW)).toBeNull();
     expect(ageOf('2030-01-01', NOW)).toBeNull();
+  });
+
+  it('âge d’un nouveau-né : en semaines puis en jours, jamais « 0 mois »', () => {
+    expect(ageOf('2026-09-11T00:00:00.000Z', NOW)).toEqual({ value: 3, unit: 'week' });
+    expect(ageOf('2026-09-29T00:00:00.000Z', NOW)).toEqual({ value: 3, unit: 'day' });
+    expect(ageOf('2026-10-02T00:00:00.000Z', NOW)).toEqual({ value: 0, unit: 'day' });
   });
 
   it('binôme latin sans autorité, nom commun dans la langue de l’utilisateur', () => {

@@ -1,5 +1,5 @@
 import { API_URL } from './config';
-import type { CarnetExport } from './carnet';
+import type { CarnetExport, CarnetHealthRecord } from './carnet';
 import { refreshAccessToken } from './session';
 import { notifyCareScheduled } from './care-events';
 
@@ -219,6 +219,28 @@ export async function request<T = any>(url: string, init?: RequestInit, options?
   return data as T;
 }
 
+/** Taille d'une page de l'API (sans paramètre, elle rend les 100 premiers éléments). */
+const PAGE_SIZE = 100;
+/** Garde-fou : 5 000 entrées par rubrique. */
+const MAX_PAGES = 50;
+
+/**
+ * Liste complète d'une rubrique : les pages suivantes ne sont demandées que si la précédente est
+ * pleine. Une page en échec fait échouer l'ensemble : une liste tronquée passerait pour complète.
+ */
+async function requestAll<T extends { id: string }>(url: string, token: string): Promise<T[]> {
+  const init: RequestInit = { headers: { Authorization: `Bearer ${token}` } };
+  const items = new Map<string, T>();
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const data = await request<unknown>(page === 0 ? url : `${url}?limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}`, init);
+    if (!Array.isArray(data)) break;
+    const before = items.size;
+    for (const item of data as T[]) items.set(item.id, item);
+    if (data.length < PAGE_SIZE || items.size === before) break;
+  }
+  return [...items.values()];
+}
+
 export interface SearchSpeciesFilters {
   limit?: number;
   offset?: number;
@@ -233,13 +255,23 @@ export interface SearchSpeciesFilters {
   country?: string;
 }
 
+export type MedicationKind = 'treatment' | 'dewormer' | 'antiparasitic' | 'supplement';
+export type MedicationFrequency = 'daily' | 'every_x_hours' | 'weekly' | 'every_x_days' | 'every_x_months';
+
 export interface Medication {
   id: string;
+  /** Absent d'une réponse antérieure à ce champ : un traitement. */
+  kind?: MedicationKind;
   name: string;
   dose: string;
   unit?: string | null;
-  frequency: 'daily' | 'every_x_hours' | 'weekly';
+  frequency: MedicationFrequency;
+  /** Pas en heures, pour `every_x_hours`. */
   intervalHours?: number | null;
+  /** Pas en jours ou en mois, pour `every_x_days` et `every_x_months`. */
+  intervalCount?: number | null;
+  /** Heures de prise « HH:mm », dans l'ordre de la journée. */
+  times?: string[];
   startDate: string;
   endDate?: string | null;
   notes?: string | null;
@@ -255,6 +287,8 @@ export interface VetAppointment {
   notes?: string | null;
   status: 'scheduled' | 'done' | 'cancelled';
   reminderDays: number[];
+  /** Rappel N heures avant ; `null` : pas de rappel le jour même. */
+  reminderHours?: number | null;
 }
 
 export interface AnimalMeasurement {
@@ -275,9 +309,11 @@ export interface Vaccination {
   notes?: string | null;
 }
 
+export type BreedingEventType = 'heat' | 'mating' | 'pregnancy' | 'birth' | 'weaning' | 'laying' | 'incubation' | 'hatching';
+
 export interface BreedingRecord {
   id: string;
-  eventType: 'heat' | 'mating' | 'pregnancy' | 'birth' | 'weaning';
+  eventType: BreedingEventType;
   date: string;
   partnerName?: string | null;
   offspringCount?: number | null;
@@ -305,16 +341,29 @@ export interface AnimalParent {
   photos?: string[];
 }
 
+export type IdentificationType = 'microchip' | 'tattoo' | 'ring' | 'other';
+export type ArchiveReason = 'deceased' | 'rehomed' | 'other';
+
 /** Animal du user (module F : parenté + groupe/enclos). */
 export interface Animal {
   id: string;
   name: string;
   speciesId: number;
-  birthDate?: string;
-  sex?: string;
+  birthDate?: string | null;
+  sex?: string | null;
   photos?: string[];
-  notes?: string;
-  publicSlug?: string;
+  notes?: string | null;
+  publicSlug?: string | null;
+  /** Numéro d'identification et sa nature : jamais envoyés à la page publique. */
+  identificationNumber?: string | null;
+  identificationType?: IdentificationType | null;
+  /** `null` : non renseigné. */
+  sterilized?: boolean | null;
+  distinctiveMarks?: string | null;
+  allergies?: string | null;
+  /** Archivé : hors du quotidien et de la limite gratuite, carnet en lecture. */
+  archivedAt?: string | null;
+  archiveReason?: ArchiveReason | null;
   fatherId?: string | null;
   motherId?: string | null;
   groupName?: string | null;
@@ -463,13 +512,12 @@ export const api = {
   },
 
   // Animals endpoints
-  getMyAnimals: async (token: string) => {
-    return request<Animal[]>(`${API_URL}/users/me/animals`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-  },
+  /** Animaux du quotidien : sans ceux qui sont archivés, qu'aucun écran de tous les jours ne propose. */
+  getMyAnimals: async (token: string): Promise<Animal[]> =>
+    (await requestAll<Animal>(`${API_URL}/users/me/animals`, token)).filter((animal) => !animal.archivedAt),
+
+  /** Tous les animaux, archivés compris (liste des animaux, choix d'un parent). */
+  getAllAnimals: async (token: string): Promise<Animal[]> => requestAll<Animal>(`${API_URL}/users/me/animals`, token),
 
   getAnimal: async (id: string, token: string) => {
     const url = `${API_URL}/users/me/animals/${id}`;
@@ -511,18 +559,31 @@ export const api = {
     });
   },
 
-  // Descendants (petits) d'un animal (module F)
-  getOffspring: async (animalId: string, token: string): Promise<Animal[]> => {
-    const data = await request(
-      `${API_URL}/users/me/animals/${animalId}/offspring`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
-    return Array.isArray(data) ? (data as Animal[]) : [];
+  /** Range l'animal hors du quotidien (décès, nouveau foyer, autre) ; son carnet reste lisible. */
+  archiveAnimal: async (id: string, reason: ArchiveReason, token: string) => {
+    return request<Pick<Animal, 'id' | 'archivedAt' | 'archiveReason'>>(`${API_URL}/users/me/animals/${id}/archive`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ reason }),
+    });
   },
+
+  /** 403 `ANIMAL_LIMIT` quand l'offre gratuite n'a plus de place : l'API décide. */
+  unarchiveAnimal: async (id: string, token: string) => {
+    return request<Pick<Animal, 'id' | 'archivedAt' | 'archiveReason'>>(`${API_URL}/users/me/animals/${id}/unarchive`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  // Descendants (petits) d'un animal (module F)
+  getOffspring: async (animalId: string, token: string): Promise<Animal[]> =>
+    requestAll<Animal>(`${API_URL}/users/me/animals/${animalId}/offspring`, token),
 
   // Grade & notification events
   getGrade: async (token: string) => {
@@ -662,15 +723,8 @@ export const api = {
   },
 
   // Health records (carnet de santé)
-  getAnimalHealthRecords: async (animalId: string, token: string) => {
-    const data = await request(
-      `${API_URL}/users/me/animals/${animalId}/health-records`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    return Array.isArray(data) ? data : [];
-  },
+  getAnimalHealthRecords: async (animalId: string, token: string): Promise<CarnetHealthRecord[]> =>
+    requestAll<CarnetHealthRecord>(`${API_URL}/users/me/animals/${animalId}/health-records`, token),
 
   createAnimalHealthRecord: async (
     animalId: string,
@@ -724,17 +778,8 @@ export const api = {
   },
 
   // Medications (traitements médicaux)
-  getMedications: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/medications`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getMedications: async (animalId: string, token: string): Promise<Medication[]> =>
+    requestAll<Medication>(`${API_URL}/users/me/animals/${animalId}/medications`, token),
 
   createMedication: async (
     animalId: string,
@@ -788,17 +833,8 @@ export const api = {
   },
 
   // Vet appointments (rendez-vous vétérinaires)
-  getVetAppointments: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/vet-appointments`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getVetAppointments: async (animalId: string, token: string): Promise<VetAppointment[]> =>
+    requestAll<VetAppointment>(`${API_URL}/users/me/animals/${animalId}/vet-appointments`, token),
 
   createVetAppointment: async (
     animalId: string,
@@ -852,17 +888,8 @@ export const api = {
   },
 
   // Measurements (poids & mesures)
-  getMeasurements: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/measurements`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getMeasurements: async (animalId: string, token: string): Promise<AnimalMeasurement[]> =>
+    requestAll<AnimalMeasurement>(`${API_URL}/users/me/animals/${animalId}/measurements`, token),
 
   createMeasurement: async (
     animalId: string,
@@ -916,17 +943,8 @@ export const api = {
   },
 
   // Vaccinations
-  getVaccinations: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/vaccinations`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getVaccinations: async (animalId: string, token: string): Promise<Vaccination[]> =>
+    requestAll<Vaccination>(`${API_URL}/users/me/animals/${animalId}/vaccinations`, token),
 
   createVaccination: async (
     animalId: string,
@@ -980,17 +998,8 @@ export const api = {
   },
 
   // Breeding records (suivi de reproduction)
-  getBreedingRecords: async (animalId: string, token: string) => {
-    const response = await safeFetch(
-      `${API_URL}/users/me/animals/${animalId}/breeding`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error((data as { message?: string })?.message || response.statusText);
-    return Array.isArray(data) ? data : [];
-  },
+  getBreedingRecords: async (animalId: string, token: string): Promise<BreedingRecord[]> =>
+    requestAll<BreedingRecord>(`${API_URL}/users/me/animals/${animalId}/breeding`, token),
 
   createBreedingRecord: async (
     animalId: string,

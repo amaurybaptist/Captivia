@@ -76,4 +76,17 @@ describe('ui/CareTimeline', () => {
     renderTimeline({ items: [] });
     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
+
+  it('l’année s’écrit dès qu’elle n’est pas celle en cours : un soin ancien ne passe pas pour récent', () => {
+    const year = new Date().getUTCFullYear();
+    renderTimeline({
+      items: [
+        { id: 'old', date: `${year - 1}-10-02T08:00:00Z`, title: 'Ancien', status: 'done' },
+        { id: 'now', date: `${year}-10-02T08:00:00Z`, title: 'Récent', status: 'done' },
+      ],
+    });
+    const [old, current] = screen.getAllByRole('listitem');
+    expect(old.querySelector('time')).toHaveTextContent(String(year - 1));
+    expect(current.querySelector('time')).not.toHaveTextContent(String(year));
+  });
 });

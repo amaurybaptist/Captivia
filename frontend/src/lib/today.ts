@@ -4,13 +4,13 @@
  * les pages chargent les données, ce module les interprète (testé dans lib/__tests__/today.test.ts).
  */
 import type { AnimalMeasurement, Medication, Vaccination, VetAppointment } from './api';
-import { currentMedications } from './carnet';
+import { currentBoosters, currentMedications } from './carnet';
 import { displayDay, type AgendaItem } from './agenda';
-import { localDayKey } from './dates';
+import { dayKey, daysBetween, localDayKey } from './dates';
 import { formatRange } from './units';
 import type { CareStatus } from '@/components/ui/CareTimeline';
 
-const DAY_MS = 86_400_000;
+export { formatWeight } from './weight';
 
 /** Seuils (jours) des alertes : rappel de vaccin proche, pesée à refaire, pesée très ancienne. */
 export const VACCINE_SOON_DAYS = 30;
@@ -22,15 +22,13 @@ function time(value: string | null | undefined): number {
   return Number.isNaN(ms) ? NaN : ms;
 }
 
-/** Début du jour local de `date`. */
-function startOfDay(date: Date): number {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-}
-
-/** Écart en jours calendaires locaux entre `now` et `value` (positif = dans le futur). */
+/**
+ * Écart en jours entre `now` et `value` (positif = dans le futur). Une date calendaire de l'API se
+ * compte sur le jour écrit, un instant sur son jour local. `NaN` si la date est illisible.
+ */
 export function daysFrom(value: string | Date, now: Date = new Date()): number {
-  const d = value instanceof Date ? value : new Date(value);
-  return Math.round((startOfDay(d) - startOfDay(now)) / DAY_MS);
+  const day = dayKey(value);
+  return day ? daysBetween(localDayKey(now), day) : NaN;
 }
 
 // ---------------------------------------------------------------------------
@@ -125,15 +123,8 @@ export function animalAlerts({ animal, vaccinations, medications, measurements }
   const base = { animalId: animal.id, animalName: animal.name };
   const alerts: AnimalAlert[] = [];
 
-  // Un rappel par nom de vaccin : le plus récent fait foi.
-  const latestByVaccine = new Map<string, Vaccination>();
-  for (const v of vaccinations ?? []) {
-    const key = v.name.trim().toLowerCase();
-    const previous = latestByVaccine.get(key);
-    if (!previous || time(v.date) > time(previous.date)) latestByVaccine.set(key, v);
-  }
-  for (const v of latestByVaccine.values()) {
-    if (!v.nextDueDate || Number.isNaN(time(v.nextDueDate))) continue;
+  for (const v of currentBoosters(vaccinations ?? [])) {
+    if (!v.nextDueDate) continue;
     const days = daysFrom(v.nextDueDate, now);
     if (days < 0) alerts.push({ ...base, kind: 'vaccineOverdue', level: 'urgent', subject: v.name, date: v.nextDueDate, days });
     else if (days <= VACCINE_SOON_DAYS) alerts.push({ ...base, kind: 'vaccineSoon', level: 'warning', subject: v.name, date: v.nextDueDate, days });
@@ -141,7 +132,7 @@ export function animalAlerts({ animal, vaccinations, medications, measurements }
 
   if (medications) {
     for (const m of currentMedications(medications, now)) {
-      if (time(m.startDate) > now.getTime()) continue;
+      if (daysFrom(m.startDate, now) > 0) continue;
       alerts.push({ ...base, kind: 'treatment', level: 'info', subject: m.name, date: m.endDate ?? undefined, days: m.endDate ? daysFrom(m.endDate, now) : undefined });
     }
   }
@@ -188,34 +179,30 @@ export function weightTrend(measurements: AnimalMeasurement[]): number | null {
   return Math.round(((weighed[0].weightKg as number) - (weighed[1].weightKg as number)) * 1000) / 1000;
 }
 
+export type AgeUnit = 'year' | 'month' | 'week' | 'day';
+export interface Age {
+  value: number;
+  unit: AgeUnit;
+}
+
 /**
- * Poids lisible dans la locale : en grammes sous 10 kg (« 2 340 g », l'unité des reptiles et des
- * oiseaux), en kilogrammes au-delà (« 12,5 kg »).
+ * Âge en années révolues, en mois sous un an, en semaines puis en jours pour un nouveau-né (null
+ * sans date de naissance valide). La naissance est une date calendaire : pas de décalage de fuseau.
  */
-export function formatWeight(kg: number, locale: string, signed = false): string {
-  const grams = Math.abs(kg) < 10;
-  const value = grams ? Math.round(kg * 1000) : Math.round(kg * 10) / 10;
-  return new Intl.NumberFormat(locale, {
-    style: 'unit',
-    unit: grams ? 'gram' : 'kilogram',
-    unitDisplay: 'short',
-    maximumFractionDigits: grams ? 0 : 1,
-    signDisplay: signed ? 'exceptZero' : 'auto',
-  }).format(value);
+export function ageOf(birthDate: string | null | undefined, now: Date = new Date()): Age | null {
+  const birth = dayKey(birthDate);
+  const today = localDayKey(now);
+  if (!birth || birth > today) return null;
+  const [by, bm, bd] = birth.split('-').map(Number);
+  const [ty, tm, td] = today.split('-').map(Number);
+  const months = (ty - by) * 12 + (tm - bm) - (td < bd ? 1 : 0);
+  if (months >= 12) return { value: Math.floor(months / 12), unit: 'year' };
+  if (months >= 1) return { value: months, unit: 'month' };
+  const days = daysBetween(birth, today);
+  return days >= 7 ? { value: Math.floor(days / 7), unit: 'week' } : { value: days, unit: 'day' };
 }
 
-/** Âge en années révolues, ou en mois sous un an (null sans date de naissance valide). */
-export function ageOf(birthDate: string | null | undefined, now: Date = new Date()): { value: number; unit: 'year' | 'month' } | null {
-  const ms = time(birthDate);
-  if (Number.isNaN(ms) || ms > now.getTime()) return null;
-  const birth = new Date(ms);
-  let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
-  if (now.getDate() < birth.getDate()) months--;
-  months = Math.max(0, months);
-  return months >= 12 ? { value: Math.floor(months / 12), unit: 'year' } : { value: months, unit: 'month' };
-}
-
-export function formatAge(age: { value: number; unit: 'year' | 'month' }, locale: string): string {
+export function formatAge(age: Age, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'unit', unit: age.unit, unitDisplay: 'long' }).format(age.value);
 }
 
@@ -254,7 +241,11 @@ export interface SpeciesHealthSheet {
 
 /** Binôme latin sans l'autorité (« Boa constrictor Linnaeus, 1758 » → « Boa constrictor »). */
 export function latinName(species: SpeciesSheet | null | undefined, fallback?: string): string | undefined {
-  if (species?.canonicalName) return species.canonicalName;
+  // Le profil éditorial range parfois le nom commun dans `canonicalName` (« Gecko Léopard ») : on ne
+  // retient ce champ que s'il parle du même genre que le nom scientifique.
+  const canonical = species?.canonicalName?.trim();
+  const genus = (name: string) => name.trim().split(/\s+/)[0].toLowerCase();
+  if (canonical && (!species?.scientificName || genus(canonical) === genus(species.scientificName))) return canonical;
   const raw = species?.scientificName ?? fallback;
   if (!raw) return undefined;
   const words = raw.trim().split(/\s+/);
@@ -317,9 +308,9 @@ export interface SheetTimelineInput {
   medications: Medication[];
 }
 
-/** Date calendaire (champ « date » de l'API, stocké à minuit UTC) → midi local du même jour. */
+/** Date calendaire → midi local du même jour (la frise trie et groupe des instants). */
 function calendarNoon(value: string): string {
-  return `${value.slice(0, 10)}T12:00:00`;
+  return `${dayKey(value) ?? value.slice(0, 10)}T12:00:00`;
 }
 
 /**
@@ -347,11 +338,12 @@ export function sheetTimeline(
     if (status === 'overdue' && daysFrom(a.date, now) < -7) continue;
     events.push({ id: `visit-${a.id}`, date: a.date, allDay: false, title: a.vetName, detail: a.reason ?? a.location ?? undefined, status, kind: 'visit' });
   }
+  const boosters = new Set(currentBoosters(vaccinations).map((v) => v.id));
   for (const v of vaccinations) {
     if (!Number.isNaN(time(v.date))) {
       events.push({ id: `vaccine-${v.id}`, date: calendarNoon(v.date), allDay: true, title: v.name, detail: v.vetName ?? undefined, status: 'done', kind: 'vaccine' });
     }
-    if (v.nextDueDate && !Number.isNaN(time(v.nextDueDate))) {
+    if (boosters.has(v.id) && v.nextDueDate && !Number.isNaN(time(v.nextDueDate))) {
       const date = calendarNoon(v.nextDueDate);
       events.push({ id: `vaccine-due-${v.id}`, date, allDay: true, title: v.name, status: statusOf(date, true), kind: 'vaccineDue' });
     }

@@ -115,6 +115,8 @@ export default function CareTimeline({
   const currentLocale = useLocale();
   const locale = localeProp ?? currentLocale;
   const dayFormat = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', timeZone });
+  const yearFormat = new Intl.DateTimeFormat(locale, { year: 'numeric', timeZone });
+  const currentYear = yearFormat.format(new Date());
   const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone });
   const timeFormat = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone });
   const keyFormat = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone });
@@ -148,6 +150,8 @@ export default function CareTimeline({
                   <span className="block whitespace-nowrap">
                     <span className="hidden text-ink-2 sm:inline">{weekdayFormat.format(date)} </span>
                     {dayFormat.format(date)}
+                    {/* « 12 mars » sans année se lit « cette année » : on ne la tait que si c'est vrai. */}
+                    {yearFormat.format(date) === currentYear ? null : <span className="block text-ink-2">{yearFormat.format(date)}</span>}
                   </span>
                 ) : null}
                 <span className={cx('block', newDay ? 'text-ink-2' : undefined)}>
