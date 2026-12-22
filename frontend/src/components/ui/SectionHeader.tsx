@@ -84,7 +84,7 @@ export default function SectionHeader({
             </p>
           ) : null}
         </div>
-        {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
 
       {/* Double filet (2 px + 1 px) sur toute la largeur, marge comprise. */}

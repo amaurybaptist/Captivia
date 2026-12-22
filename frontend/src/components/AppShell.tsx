@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, type LucideIcon } from 'lucide-react';
+import { Box, BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -35,13 +35,18 @@ export interface AppDestination {
 export const APP_DESTINATIONS: AppDestination[] = [
   { href: '/mes-animaux', labelKey: 'common.myAnimals', icon: PawPrint, match: ['/mes-animaux'] },
   { href: '/agenda', labelKey: 'nav.agenda', icon: CalendarDays, match: ['/agenda'] },
-  // Recherche d'espèces de l'app ; l'onglet reste actif sur les fiches (/species/<id>).
-  { href: '/especes', labelKey: 'nav.species', icon: BookOpen, match: ['/especes', '/species'] },
+  // Rubrique « Espèces » : fiches (/species/<id>), atelier d'habitat, guides et jeu (sommaire `LearnNav`).
+  { href: '/especes', labelKey: 'nav.species', icon: BookOpen, match: ['/especes', '/species', '/habitat', '/guides', '/jeu'] },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
   { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres'] },
 ];
 
-export const GUIDE_DESTINATION: AppDestination = { href: '/guides', labelKey: 'nav.guides', icon: BookOpen, match: ['/guides'] };
+/** Entrée supplémentaire du rail (bureau), où la place ne manque pas. En mobile, l'atelier s'ouvre depuis « Espèces ». */
+export const STUDIO_DESTINATION: AppDestination = { href: '/habitat', labelKey: 'nav.habitat', icon: Box, match: ['/habitat'] };
+
+/** Dans le rail, l'atelier a sa propre entrée : « Espèces » n'est pas marquée active en même temps. */
+const railItem = (item: AppDestination): AppDestination =>
+  item.href === '/especes' ? { ...item, match: item.match.filter((prefix) => prefix !== STUDIO_DESTINATION.href) } : item;
 
 const isActive = (path: string, prefixes: string[]) =>
   prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
@@ -135,8 +140,8 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
         </Link>
         <nav aria-label={t('home.mainNavigation')}>
           <ul className="app-shell__rail-list">
-            {[...items.slice(0, 3), GUIDE_DESTINATION, ...items.slice(3)].map((item) => (
-              <li key={item.href}>{renderItem(item, 'app-shell__rail-link', 18)}</li>
+            {[...items.slice(0, 3), STUDIO_DESTINATION, ...items.slice(3)].map((item) => (
+              <li key={item.href}>{renderItem(railItem(item), 'app-shell__rail-link', 18)}</li>
             ))}
           </ul>
         </nav>
@@ -155,7 +160,6 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
             {t('nav.createAccount')}
           </Link>
         ) : null}
-        <div className="app-shell__guide">{renderItem(GUIDE_DESTINATION, 'app-shell__guide-link', 18)}</div>
       </header>
 
       <main id="main-content" tabIndex={-1} className="app-shell__content">

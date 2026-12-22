@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { AppShell } from '@/components/AppShell';
 import { EmailVerificationBanner } from '@/components/EmailVerificationBanner';
+import { LearnNav } from '@/components/LearnNav';
 
 /**
  * Couche « application » (DESIGN.md § 6.1) : mes animaux, agenda, paramètres, magasin.
@@ -13,6 +14,7 @@ export default function AppGroupLayout({ children }: { children: ReactNode }) {
   return (
     <AppShell>
       <EmailVerificationBanner />
+      <LearnNav />
       {children}
     </AppShell>
   );

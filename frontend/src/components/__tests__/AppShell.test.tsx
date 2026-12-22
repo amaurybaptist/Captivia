@@ -28,7 +28,7 @@ beforeEach(() => {
 });
 
 describe('AppShell', () => {
-  it('4 destinations (≤ 5) en onglets mobiles et Guides dans le rail, contenu dans <main>', () => {
+  it('4 destinations (≤ 5) en onglets mobiles et l’atelier d’habitat dans le rail, contenu dans <main>', () => {
     mockedAuth.mockReturnValue({ user: { email: 'smoke@captivia.test' }, isLoading: false, logout });
     render(
       <AppShell>
@@ -43,18 +43,18 @@ describe('AppShell', () => {
     expect(within(tabbar).getAllByRole('link')).toHaveLength(open);
     const rail = screen.getByRole('navigation', { name: 'home.mainNavigation' });
     expect(within(rail).getAllByRole('link')).toHaveLength(open + 1);
-    expect(within(rail).getByRole('link', { name: 'nav.guides' })).toHaveAttribute('href', '/guides');
+    expect(within(rail).getByRole('link', { name: 'nav.habitat' })).toHaveAttribute('href', '/habitat');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
     expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Agenda' })).toBeInTheDocument();
   });
 
-  it('Guides : accès actif dans le rail et la barre haute mobile', () => {
+  it('Atelier d’habitat : actif dans le rail, sous l’onglet Espèces sur téléphone', () => {
     mockedAuth.mockReturnValue({ user: null, isLoading: false, logout });
-    (usePathname as jest.Mock).mockReturnValue('/guides');
+    (usePathname as jest.Mock).mockReturnValue('/habitat');
     render(<AppShell>…</AppShell>);
-    const current = screen.getAllByRole('link', { current: 'page' });
-    expect(current).toHaveLength(2);
-    current.forEach((link) => expect(link).toHaveAttribute('href', '/guides'));
+    const hrefs = screen.getAllByRole('link', { current: 'page' }).map((link) => link.getAttribute('href'));
+    expect(hrefs).toEqual(expect.arrayContaining(['/habitat', '/especes']));
+    expect(hrefs).toHaveLength(2);
   });
 
   it('Communauté réservée : « bientôt », désactivée, sans lien mort', () => {

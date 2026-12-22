@@ -224,6 +224,28 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
       .set('Authorization', auth(tokenB))
       .expect(200);
   });
+  it('enregistre et relit un projet de l’atelier (version 3)', async () => {
+    const studio = {
+      version: 3,
+      speciesId: 'leopard',
+      dimensions: { width: 90, depth: 45, height: 45 },
+      variant: 1,
+      animalId: '',
+      notes: '',
+      checked: ['terrarium'],
+      items: null,
+    };
+    await request(app.getHttpServer() as Server)
+      .post(api)
+      .set('Authorization', auth(tokenA))
+      .send({ name: 'Terrarium', snapshot: studio })
+      .expect(201);
+    const list = await request(app.getHttpServer() as Server)
+      .get(api)
+      .set('Authorization', auth(tokenA))
+      .expect(200);
+    expect((list.body as { snapshot: unknown }[])[0].snapshot).toEqual(studio);
+  });
   it('crée, relit, modifie et supprime un projet sans perte de notes', async () => {
     const first = await createProject();
     const list = await request(app.getHttpServer() as Server)

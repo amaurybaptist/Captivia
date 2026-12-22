@@ -1,0 +1,453 @@
+{
+ "heater_w_per_litre": {
+  "code": "heater_w_per_litre",
+  "min": 0.66,
+  "max": 1.32,
+  "sources": [
+   "https://www.petmd.com/fish/tetra-fish-care-sheet",
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://www.practicalfishkeeping.co.uk/beginners-hub/the-beginners-checklist-for-your-first-aquarium/",
+   "https://www.petmd.com/fish/clownfish-care-sheet",
+   "https://aquariumscience.org/index.php/14-8-aquarium-heaters",
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish"
+  ]
+ },
+ "heater_w_per_litre_small_tank": {
+  "code": "heater_w_per_litre_small_tank",
+  "min": 1.32,
+  "max": 1.32,
+  "sources": [
+   "https://www.tfhmagazine.com/articles/aquarium-basics/temperature-control"
+  ]
+ },
+ "heater_w_per_litre_large_tank": {
+  "code": "heater_w_per_litre_large_tank",
+  "min": 0.79,
+  "max": 0.79,
+  "sources": [
+   "https://www.tfhmagazine.com/articles/aquarium-basics/temperature-control"
+  ]
+ },
+ "heater_w_per_litre_room_21c_water_25c": {
+  "code": "heater_w_per_litre_room_21c_water_25c",
+  "min": 0.53,
+  "max": 0.92,
+  "sources": [
+   "https://aquariumscience.org/index.php/14-8-aquarium-heaters"
+  ]
+ },
+ "filter_turnover_per_hour": {
+  "code": "filter_turnover_per_hour",
+  "min": 4,
+  "max": 10,
+  "sources": [
+   "https://www.petmd.com/fish/tetra-fish-care-sheet",
+   "https://www.tfhmagazine.com/articles/aquarium-basics/filtration",
+   "https://www.practicalfishkeeping.co.uk/features/five-ways-for-you-to-achieve-crystal-clear-aquarium-water/",
+   "https://rainbowfish.angfa.org.au/keeping_and_caring/filter_turnover_rate.html"
+  ]
+ },
+ "filter_turnover_low_flow": {
+  "code": "filter_turnover_low_flow",
+  "min": 2,
+  "max": 3,
+  "sources": [
+   "https://www.seriouslyfish.com/a-basic-guide-to-the-hamburger-mattenfilter/",
+   "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/",
+   "https://www.petmd.com/fish/betta-fish-care-sheet",
+   "https://www.seriouslyfish.com/species/betta-splendens",
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/",
+   "https://www.tfhmagazine.com/articles/freshwater/red-cherry-shrimp",
+   "https://www.tfhmagazine.com/articles/freshwater/better-bettakeeping"
+  ]
+ },
+ "marine_filter_turnover_per_hour": {
+  "code": "marine_filter_turnover_per_hour",
+  "min": 3,
+  "max": 10,
+  "sources": [
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://www.petmd.com/fish/clownfish-care-sheet"
+  ]
+ },
+ "marine_circulation_per_hour": {
+  "code": "marine_circulation_per_hour",
+  "min": 10,
+  "max": 50,
+  "sources": [
+   "https://reefs.com/magazine/advanced-beginnings-the-basics-of-water-movement-in-the-reef-aquarium/",
+   "https://www.practicalfishkeeping.co.uk/features/beginners-guide-to-reef-tanks-why-water-flow-matters/",
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf"
+  ]
+ },
+ "water_change_percent_week": {
+  "code": "water_change_percent_week",
+  "min": 10,
+  "max": 30,
+  "sources": [
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+   "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-tropical-fish/",
+   "https://www.petmd.com/fish/betta-fish-care-sheet",
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-planted-aquarium-Sept-2022.pdf"
+  ]
+ },
+ "water_change_percent_week_marine": {
+  "code": "water_change_percent_week_marine",
+  "min": 10,
+  "max": 20,
+  "sources": [
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf",
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://www.petmd.com/fish/clownfish-care-sheet"
+  ]
+ },
+ "cycling_duration_weeks": {
+  "code": "cycling_duration_weeks",
+  "min": 4,
+  "max": 6,
+  "sources": [
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish",
+   "https://petmd.com/fish/setting-freshwater-aquarium",
+   "https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/",
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-tropical-fish/"
+  ]
+ },
+ "ammonia_max": {
+  "code": "ammonia_max",
+  "min": 0,
+  "max": 0,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+   "https://ornamentalfish.org/wp-content/uploads/OATA-Water-quality-criteria-Oct-2022.pdf",
+   "https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems",
+   "https://www.vin.com/doc/?id=8896487"
+  ]
+ },
+ "nitrite_max": {
+  "code": "nitrite_max",
+  "min": 0,
+  "max": 0,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/",
+   "https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems",
+   "https://ornamentalfish.org/wp-content/uploads/OATA-Water-quality-criteria-Oct-2022.pdf"
+  ]
+ },
+ "nitrate_max": {
+  "code": "nitrate_max",
+  "min": null,
+  "max": 20,
+  "sources": [
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-planted-aquarium-Sept-2022.pdf",
+   "https://www.vin.com/doc/?id=8896487",
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/",
+   "https://ornamentalfish.org/wp-content/uploads/OATA-Water-quality-criteria-Oct-2022.pdf",
+   "https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems"
+  ]
+ },
+ "nitrate_max_marine_fish_only": {
+  "code": "nitrate_max_marine_fish_only",
+  "min": null,
+  "max": 20,
+  "sources": [
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf",
+   "https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems"
+  ]
+ },
+ "nitrate_max_marine_reef": {
+  "code": "nitrate_max_marine_reef",
+  "min": 5,
+  "max": 10,
+  "sources": [
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf",
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems"
+  ]
+ },
+ "substrate_depth_planted_cm": {
+  "code": "substrate_depth_planted_cm",
+  "min": 2.5,
+  "max": 10,
+  "sources": [
+   "https://www.extension.purdue.edu/extmedia/4H/4-H-447-W.pdf",
+   "https://www.practicalfishkeeping.co.uk/features/an-amano-style-set-up-in-24-hours/",
+   "https://www.practicalfishkeeping.co.uk/features/articles/how-to-set-up-a-planted-tropical-community-aquarium",
+   "https://www.practicalfishkeeping.co.uk/fishkeeping-masterclass/practical-fishkeeping-diploma-week-5-day-3"
+  ]
+ },
+ "substrate_depth_gravel_cm": {
+  "code": "substrate_depth_gravel_cm",
+  "min": 2.5,
+  "max": 5,
+  "sources": [
+   "https://www.petmd.com/fish/tetra-fish-care-sheet",
+   "https://www.practicalfishkeeping.co.uk/fishkeeping-masterclass/practical-fishkeeping-diploma-week-5-day-3"
+  ]
+ },
+ "substrate_depth_sand_cm": {
+  "code": "substrate_depth_sand_cm",
+  "min": 2.5,
+  "max": 2.5,
+  "sources": [
+   "https://www.practicalfishkeeping.co.uk/fishkeeping-masterclass/practical-fishkeeping-diploma-week-5-day-3",
+   "https://www.practicalfishkeeping.co.uk/features/articles/frequently-asked-questions-on-aquarium-substrates"
+  ]
+ },
+ "substrate_depth_sand_marine_cm": {
+  "code": "substrate_depth_sand_marine_cm",
+  "min": 2.5,
+  "max": 5,
+  "sources": [
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://www.petmd.com/fish/clownfish-care-sheet"
+  ]
+ },
+ "substrate_kg_per_litre_tank": {
+  "code": "substrate_kg_per_litre_tank",
+  "min": 0.12,
+  "max": 0.18,
+  "sources": [
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish",
+   "https://www.petmd.com/fish/tetra-fish-care-sheet",
+   "https://www.petmd.com/fish/clownfish-care-sheet",
+   "https://www.practicalfishkeeping.co.uk/features/articles/frequently-asked-questions-on-aquarium-substrates"
+  ]
+ },
+ "sand_density_kg_per_litre": {
+  "code": "sand_density_kg_per_litre",
+  "min": 1.43,
+  "max": 1.95,
+  "sources": [
+   "https://coastalengineeringmanual.tpub.com/Part_III-Chap_1/Part_III-Chap_10034.htm",
+   "https://www.practicalfishkeeping.co.uk/features/articles/frequently-asked-questions-on-aquarium-substrates",
+   "https://www.designingbuildings.co.uk/wiki/Converting_between_weight_and_volume_for_bulk_construction_materials"
+  ]
+ },
+ "gravel_density_kg_per_litre": {
+  "code": "gravel_density_kg_per_litre",
+  "min": 1.51,
+  "max": 1.69,
+  "sources": [
+   "https://www.cat.com/en_US/articles/ci-articles/earthwork-volumes-reference-tables.html",
+   "https://www.designingbuildings.co.uk/wiki/Converting_between_weight_and_volume_for_bulk_construction_materials",
+   "https://reptilesmagazine.com/how-to-build-a-poison-frog-terrarium"
+  ]
+ },
+ "seawater_density": {
+  "code": "seawater_density",
+  "min": 1.02,
+  "max": 1.029,
+  "sources": [
+   "https://hypertextbook.com/facts/2002/EdwardLaValley.shtml",
+   "https://sam.ucsd.edu/ltalley/sio210/PPSW/index.html",
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf"
+  ]
+ },
+ "glass_density": {
+  "code": "glass_density",
+  "min": 2.5,
+  "max": 2.5,
+  "sources": [
+   "https://www.pilkington.com/-/media/pilkington/site-content/usa/window-manufacturers/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf",
+   "https://www.glass.org/sites/default/files/2023-07/FM05-12_2023_Physical_Mechanical_Properties_Typical_Soda_Lime_Float_Glass.pdf"
+  ]
+ },
+ "live_rock_kg_per_litre": {
+  "code": "live_rock_kg_per_litre",
+  "min": 0.06,
+  "max": 0.12,
+  "sources": [
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-marine-aquarium-Sept-2022.pdf",
+   "https://reefs.com/your-first-reef-aquarium/",
+   "https://www.tfhmagazine.com/articles/saltwater/how-to-start-and-maintain-a-nano-reef",
+   "https://www.petmd.com/fish/clownfish-care-sheet"
+  ]
+ },
+ "lighting_hours_aquarium": {
+  "code": "lighting_hours_aquarium",
+  "min": 6,
+  "max": 10,
+  "sources": [
+   "https://ornamentalfish.org/wp-content/uploads/How-to-set-up-and-maintain-a-planted-aquarium-Sept-2022.pdf",
+   "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-tropical-fish/",
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish",
+   "https://www.practicalfishkeeping.co.uk/beginners-hub/the-beginners-checklist-for-your-first-aquarium/"
+  ]
+ },
+ "lighting_hours_reef": {
+  "code": "lighting_hours_reef",
+  "min": 8,
+  "max": 12,
+  "sources": [
+   "https://www.practicalfishkeeping.co.uk/features/beginners-guide-to-reef-tanks-lighting/",
+   "https://reefs.com/your-first-reef-aquarium/"
+  ]
+ },
+ "stocking_general": {
+  "code": "stocking_general",
+  "min": 1.5,
+  "max": 2,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/"
+  ]
+ },
+ "stocking_goldfish": {
+  "code": "stocking_goldfish",
+  "min": 4,
+  "max": 7.5,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+   "https://www.petmd.com/fish/goldfish-care-sheet"
+  ]
+ },
+ "stocking_surface_cm2_per_cm": {
+  "code": "stocking_surface_cm2_per_cm",
+  "min": 36,
+  "max": null,
+  "sources": [
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish"
+  ]
+ },
+ "stocking_marine_l_per_cm": {
+  "code": "stocking_marine_l_per_cm",
+  "min": 8,
+  "max": null,
+  "sources": [
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish"
+  ]
+ },
+ "drainage_layer_cm": {
+  "code": "drainage_layer_cm",
+  "min": 5,
+  "max": 7.5,
+  "sources": [
+   "https://reptilesmagazine.com/how-to-build-a-poison-frog-terrarium",
+   "https://reptifiles.com/bioactive-vivarium-maintenance/",
+   "https://extension.psu.edu/creating-a-closed-terrarium"
+  ]
+ },
+ "water_line_gap_cm": {
+  "code": "water_line_gap_cm",
+  "min": 2.5,
+  "max": null,
+  "sources": [
+   "https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/10/Starting-and-Maintaining-a-Marine-Aquarium.pdf",
+   "https://www.extension.purdue.edu/extmedia/4H/4-H-447-W.pdf",
+   "https://www.tfhmagazine.com/articles/freshwater/understanding-the-reedfish",
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/",
+   "https://www.seriouslyfish.com/species/anabas-testudineus",
+   "https://www.seriouslyfish.com/species/betta-splendens"
+  ]
+ },
+ "decor_displacement_percent": {
+  "code": "decor_displacement_percent",
+  "min": 10,
+  "max": 15,
+  "sources": [
+   "https://www.practicalfishkeeping.co.uk/features/become-a-better-fishkeeper-by-learning-from-old-mistakes/",
+   "https://www.practicalfishkeeping.co.uk/features/dont-make-these-fishkeeping-mistakes/",
+   "https://reefs.com/magazine/aquarium-fish-chloroquine-a-new-drug-for-treating-fish-diseases/"
+  ]
+ },
+ "thermostat_required": {
+  "code": "thermostat_required",
+  "min": null,
+  "max": null,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+   "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+   "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+  ]
+ },
+ "uvb_coverage_fraction": {
+  "code": "uvb_coverage_fraction",
+  "min": 0.33,
+  "max": 0.67,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon",
+   "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+  ]
+ },
+ "uvb_replacement_months": {
+  "code": "uvb_replacement_months",
+  "min": 6,
+  "max": 12,
+  "sources": [
+   "https://vcahospitals.com/know-your-pet/reptiles-proper-lighting",
+   "https://www.merckvetmanual.com/all-other-pets/amphibians/housing-for-amphibians",
+   "https://lafeber.com/vet/uvb-lighting-for-reptiles/",
+   "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+  ]
+ },
+ "thermal_gradient_length": {
+  "code": "thermal_gradient_length",
+  "min": null,
+  "max": null,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko",
+   "https://www.environment.nsw.gov.au/sites/default/files/keeping-private-reptiles-code-of-practice.pdf"
+  ]
+ },
+ "snake_enclosure_length_ratio": {
+  "code": "snake_enclosure_length_ratio",
+  "min": 1,
+  "max": null,
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+   "https://www.environment.nsw.gov.au/sites/default/files/keeping-private-reptiles-code-of-practice.pdf"
+  ]
+ },
+ "humidity_ventilation": {
+  "code": "humidity_ventilation",
+  "min": null,
+  "max": null,
+  "sources": [
+   "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+   "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+   "https://www.environment.nsw.gov.au/sites/default/files/keeping-private-reptiles-code-of-practice.pdf"
+  ]
+ },
+ "total_weight_kg_per_litre": {
+  "code": "total_weight_kg_per_litre",
+  "min": 1.2,
+  "max": 1.44,
+  "sources": [
+   "https://tfhmagazine.com/aquarium-basics/aquariums.htm",
+   "https://reefs.com/your-first-reef-aquarium/"
+  ]
+ },
+ "floor_load": {
+  "code": "floor_load",
+  "min": null,
+  "max": 150,
+  "sources": [
+   "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/13161/13161-13-perspective-annotee-et-hypothese-des-charges.pdf",
+   "https://www.ds.dk/media/mv5dsp34/ds-en-1991-1-1-dk-na-2013-english.pdf",
+   "https://www.cstc.be/media/y0alfw53/nbn-en-1991-1-1.pdf",
+   "https://tfhmagazine.com/aquarium-basics/aquariums.htm",
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish"
+  ]
+ },
+ "stand_level": {
+  "code": "stand_level",
+  "min": null,
+  "max": null,
+  "sources": [
+   "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/",
+   "https://tfhmagazine.com/aquarium-basics/aquariums.htm",
+   "https://www.merckvetmanual.com/all-other-pets/fish/providing-a-home-for-fish"
+  ]
+ }
+}

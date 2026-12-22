@@ -20,6 +20,9 @@ const STATIC_ROUTES = new Set([
   '/mes-animaux/liste',
   '/agenda',
   '/especes',
+  '/habitat',
+  '/guides',
+  '/jeu',
   '/magasin',
   '/parametres',
   '/parametres/compte',
@@ -42,6 +45,8 @@ const STATIC_ROUTES = new Set([
 /** Paramètres de query conservés, par page (les autres sont ignorés). */
 const KEPT_QUERY: Record<string, readonly string[]> = {
   '/especes': ['q', 'groupe'],
+  '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
+  '/guides': ['category', 'species'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
 };

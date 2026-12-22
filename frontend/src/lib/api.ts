@@ -209,7 +209,7 @@ function errorMessage(data: unknown, response: Response): string {
  * Un corps vide ou non JSON sur une réponse OK donne `{}`.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- conserve les signatures exportées (réponses non typées)
-async function request<T = any>(url: string, init?: RequestInit, options?: RequestOptions): Promise<T> {
+export async function request<T = any>(url: string, init?: RequestInit, options?: RequestOptions): Promise<T> {
   const response = await safeFetch(url, init, options);
   const data = await readJson(response);
   if (!response.ok) {

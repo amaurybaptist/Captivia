@@ -8,6 +8,9 @@ import { getSiteUrl, languageAlternates, localizedPath } from '@/lib/seo';
  */
 const PUBLIC_PATHS = [
   '',
+  '/especes',
+  '/habitat',
+  '/guides',
   '/magasin',
   '/transparency',
   '/cgu',

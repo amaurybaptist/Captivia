@@ -1,6 +1,7 @@
 'use client';
 
 import { guidePath } from '@/lib/guides';
+import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 
 import { use, useEffect, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -169,6 +170,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const { species, health, legislation, equipment, reproduction } = state.sheet;
   const speciesId = Number(species.profile?.speciesId ?? species.key ?? id);
   const latin = species.profile?.scientificName || species.canonicalName || species.scientificName;
+  const studioId = habitatSpeciesId(latin);
   const authority = authorityOf(species.scientificName, latin);
   const display = speciesDisplayName(locale, species.profile?.commonNameFr, latin);
   const name = display.name;
@@ -270,7 +272,15 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
             description={species.profile?.description || undefined}
             actions={
               <div className="flex flex-wrap gap-2">
-                <Link href={guidePath(id)} className={buttonClasses({ variant: 'secondary' })}>{t('guides.open')}</Link>
+                {studioId ? (
+                  <Link href={`/habitat?espece=${studioId}`} className={buttonClasses({ variant: 'secondary' })}>
+                    {t('common.designHabitat')}
+                  </Link>
+                ) : (
+                  <Link href={guidePath(id)} className={buttonClasses({ variant: 'secondary' })}>
+                    {t('guides.open')}
+                  </Link>
+                )}
                 <Link href={addHref} className={buttonClasses()} data-testid="add-species-animal">
                   <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
                   {t('species.addAnimal')}
