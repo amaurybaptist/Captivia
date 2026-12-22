@@ -267,6 +267,25 @@ describe('le choix de l’animal', () => {
     expect(answer()).toHaveTextContent('Rien de sourcé pour les reptiles');
   });
 
+  it('n’oublie aucun animal, même au-delà de douze espèces, et dit combien ne sont pas nommés', async () => {
+    mine(Array.from({ length: 14 }, (_, at) => ({ id: `a${at}`, name: `Nom${at}`, speciesId: String(at + 1) })));
+    await open();
+    await waitFor(() => expect(animal().selectedOptions[0]).toHaveTextContent('Tous mes animaux (Nom0, Nom1, Nom2 et +11)'));
+    expect(within(animal()).getByRole('option', { name: 'Nom13' })).toBeInTheDocument();
+  });
+
+  it('une espèce illisible ne fait pas passer l’animal restant pour le seul du compte', async () => {
+    mine([{ id: 'a', name: 'Moka', speciesId: '1' }, { id: 'b', name: 'Coco', speciesId: '2' }]);
+    (api.getSpecies as jest.Mock).mockImplementation(async (id: string) => {
+      if (id === '2') throw new Error('réseau');
+      return cat;
+    });
+    await open();
+    expect(await screen.findByRole('option', { name: 'Moka' })).toBeInTheDocument();
+    expect(animal().value).toBe('');
+    expect(screen.queryByRole('option', { name: /Tous mes animaux/ })).toBeNull();
+  });
+
   it('garde le dernier groupe choisi pour la visite suivante', async () => {
     await open();
     fireEvent.change(animal(), { target: { value: 'bird' } });

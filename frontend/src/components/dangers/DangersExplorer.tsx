@@ -59,7 +59,7 @@ function Explorer({ texts }: { texts: DangerTexts }) {
   const language = dangerLocale(locale);
   const { t, or, answer } = useDangerWords();
   const native = useIsNative();
-  const animals = useMyDangerAnimals();
+  const { list: animals, complete } = useMyDangerAnimals();
 
   const [query, setQuery] = useState('');
   const [choice, setChoice] = useState<Choice>(null);
@@ -103,7 +103,8 @@ function Explorer({ texts }: { texts: DangerTexts }) {
   const mine = useMemo(() => [...new Set(animals.map((animal) => animal.group))], [animals]);
   // Sans choix explicite, les animaux du compte décident : un seul est présélectionné, plusieurs sont réunis.
   const selected: { value: string; groups: DangerGroup[] } =
-    choice ?? (animals.length === 1 ? { value: `a:${animals[0].id}`, groups: mine } : animals.length > 1 ? { value: 'mine', groups: mine } : { value: '', groups: [] });
+    choice ??
+    (!complete || animals.length === 0 ? { value: '', groups: [] } : animals.length === 1 ? { value: `a:${animals[0].id}`, groups: mine } : { value: 'mine', groups: mine });
   const key = selected.groups.join(',');
   const selection = useMemo(() => parseGroups(key), [key]);
 
@@ -226,7 +227,7 @@ function Explorer({ texts }: { texts: DangerTexts }) {
               {selected.value === 'shared' ? <option value="shared">{selection.map((group) => t(`groups.${group}`)).join(', ')}</option> : null}
               {animals.length > 0 ? (
                 <optgroup label={t('myAnimals')}>
-                  {animals.length > 1 ? <option value="mine">{t('myAnimalsAll', { names: new Intl.ListFormat(locale).format(animals.slice(0, 4).map((animal) => animal.name)) })}</option> : null}
+                  {animals.length > 1 && complete ? <option value="mine">{t('myAnimalsAll', { names: namesOf(animals, locale) })}</option> : null}
                   {animals.map((animal) => (
                     <option key={animal.id} value={`a:${animal.id}`}>
                       {animal.name}
@@ -315,6 +316,12 @@ function Explorer({ texts }: { texts: DangerTexts }) {
     </>
   );
 }
+
+/** Quatre noms au plus ; au-delà, le nombre des autres : la liste ne laisse pas croire qu'elle est entière. */
+const namesOf = (animals: { name: string }[], locale: string) => {
+  const names = animals.map((animal) => animal.name);
+  return new Intl.ListFormat(locale).format(names.length > 4 ? [...names.slice(0, 3), `+${names.length - 3}`] : names);
+};
 
 function DangerRows({ items, selection, texts, anchored = false }: { items: { item: DangerItem; via?: string }[]; selection: readonly DangerGroup[]; texts: DangerTexts; anchored?: boolean }) {
   return (

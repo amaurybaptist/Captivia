@@ -11,25 +11,35 @@ export interface MyDangerAnimal {
   group: DangerGroup;
 }
 
+export interface MyDangerAnimals {
+  list: MyDangerAnimal[];
+  /** Faux quand l'espèce d'un animal n'a pas pu être lue : ceux qui restent ne passent pas pour tous les animaux du compte. */
+  complete: boolean;
+}
+
 /** Animaux de la personne et leur groupe. Sans compte ou sans réseau : liste vide, la page reste entière. */
-export function useMyDangerAnimals(): MyDangerAnimal[] {
+export function useMyDangerAnimals(): MyDangerAnimals {
   const { token } = useAuth();
-  const [animals, setAnimals] = useState<{ token: string; list: MyDangerAnimal[] } | null>(null);
+  const [animals, setAnimals] = useState<{ token: string; mine: MyDangerAnimals } | null>(null);
   useEffect(() => {
     if (!token) return;
     let cancelled = false;
     (async () => {
       const mine = await api.getMyAnimals(token);
-      const ids = [...new Set(mine.map((animal) => animal.speciesId))].slice(0, 12);
+      const ids = [...new Set(mine.map((animal) => animal.speciesId))];
       const groups = new Map(await Promise.all(ids.map(async (id) => [id, dangerGroupOf((await api.getSpecies(String(id)).catch(() => null)) as DangerSpecies | null)] as const)));
       if (cancelled) return;
-      setAnimals({ token, list: mine.flatMap((animal) => { const group = groups.get(animal.speciesId); return group ? [{ id: animal.id, name: animal.name, group }] : []; }) });
+      const list = mine.flatMap((animal) => {
+        const group = groups.get(animal.speciesId);
+        return group ? [{ id: animal.id, name: animal.name, group }] : [];
+      });
+      setAnimals({ token, mine: { list, complete: list.length === mine.length } });
     })().catch(() => {});
     return () => {
       cancelled = true;
     };
   }, [token]);
-  return token && animals?.token === token ? animals.list : EMPTY;
+  return token && animals?.token === token ? animals.mine : EMPTY;
 }
 
-const EMPTY: MyDangerAnimal[] = [];
+const EMPTY: MyDangerAnimals = { list: [], complete: true };
