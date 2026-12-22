@@ -71,14 +71,14 @@ it('chaque ligne dit qui, combien et sur quoi, et mène au bon endroit', async (
   show();
   const links = await rows();
   const read = links.map((link) => [link.textContent, link.getAttribute('href')]);
-  expect(read[0]).toEqual([expect.stringContaining('Non lu : @tom a répondu à votre publication'), '/communaute/publication/post-1#reponse-com-1']);
-  expect(read[1]).toEqual([expect.stringContaining('3 nouvelles réponses à votre question (dernière : @tom)'), '/communaute/publication/post-2#reponse-com-1']);
+  expect(read[0]).toEqual([expect.stringContaining('Non lu\u00a0: @tom a répondu à votre publication'), '/communaute/publication/post-1#reponse-com-1']);
+  expect(read[1]).toEqual([expect.stringContaining('3 nouvelles réponses à votre question (dernière\u00a0: @tom)'), '/communaute/publication/post-2#reponse-com-1']);
   expect(read[2]).toEqual([expect.stringMatching(/^@tom et 2 autres personnes aiment votre publication/), '/communaute/publication/post-1']);
   expect(read[3][0]).toContain('Un ancien membre et une autre personne aiment votre publication');
   expect(read[4][0]).toContain('@tom vous a répondu');
   expect(read[5][0]).toContain('@tom a marqué votre réponse comme utile');
-  expect(read[6]).toEqual([expect.stringContaining('Pseudo remplacé'), '/communaute/decisions/d1']);
-  expect(read[7]).toEqual([expect.stringContaining('Votre recours a été accepté : décision annulée'), '/communaute/decisions/d2']);
+  expect(read[6]).toEqual([expect.stringMatching(/Pseudo remplacé.*Lire le motif et les recours possibles/), '/communaute/decisions/d1']);
+  expect(read[7]).toEqual([expect.stringMatching(/Votre recours a été accepté\u00a0: décision annulée.*Lire la réponse de l'équipe/), '/communaute/decisions/d2']);
 });
 
 it('ouvrir une ligne la marque lue ; « tout marquer » vide la pastille', async () => {

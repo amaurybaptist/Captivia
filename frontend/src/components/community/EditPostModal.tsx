@@ -59,9 +59,6 @@ function EditForm({ post, token, onSaved, onClose, onBusy }: { post: CommunityPo
       </Field>
       {alts.length > 0 ? (
         <div className="grid gap-4">
-          <p id={`${id}-alt`} className="m-0 text-meta text-ink-2">
-            {t('compose.altHint')}
-          </p>
           {alts.map((alt, index) => (
             <Field key={post.media[index].id} label={alts.length > 1 ? t('compose.altLabelN', { n: index + 1 }) : t('compose.altLabel')}>
               <input
@@ -74,6 +71,9 @@ function EditForm({ post, token, onSaved, onClose, onBusy }: { post: CommunityPo
               />
             </Field>
           ))}
+          <p id={`${id}-alt`} className="m-0 -mt-2 text-meta text-ink-2">
+            {t('compose.altHint')}
+          </p>
         </div>
       ) : null}
       {error && error !== 'bodyRequired' ? (

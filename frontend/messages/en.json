@@ -1894,6 +1894,8 @@
     "join": {
       "title": "Fellow pet people are waiting",
       "body": "Show your pets, ask your questions, answer other people's. A free account is all you need.",
+      "linkedTitle": "An account to open this page",
+      "linkedBody": "Community pages are read with a free account. Once you're logged in, you land straight on this one.",
       "register": "Create a free account",
       "login": "I already have an account"
     },
@@ -2031,6 +2033,10 @@
         "title": "Can't be edited for now",
         "body": "This content has been reported or hidden: its text stays as it is until the team decides. You can still delete it."
       },
+      "contentHidden": {
+        "title": "This content is hidden",
+        "body": "Restore it, or keep it hidden with a reason."
+      },
       "ownCase": {
         "title": "This case is about you",
         "body": "Someone else on the team has to make this decision."
@@ -2122,6 +2128,7 @@
       "byAuthor": "Photo posted by @{handle}",
       "fallback": "A member's photo",
       "open": "View full size: {alt}",
+      "zoom": "Zoom in on the photo",
       "previous": "Previous photo",
       "next": "Next photo"
     },
@@ -2185,6 +2192,8 @@
       "reply": "{count, plural, one {{name} replied to you} other {# new replies to you (latest: {name})}}",
       "like": "{others, plural, =0 {{name} likes your post} one {{name} and one other person like your post} other {{name} and # other people like your post}}",
       "helpful": "{name} marked your reply as helpful",
+      "decisionHint": "Read the reason and how to challenge it",
+      "answerHint": "Read the team's answer",
       "appeal": {
         "UPHELD": "Your appeal was reviewed: decision upheld",
         "REVERSED": "Your appeal was accepted: decision reversed"
@@ -2227,8 +2236,8 @@
       "operatorAction": "Back to moderation"
     },
     "comments": {
-      "title": "{count, plural, one {# reply} other {# replies}}",
-      "answersTitle": "{count, plural, one {# answer to the question} other {# answers to the question}}",
+      "title": "{count, plural, =0 {Replies} one {# reply} other {# replies}}",
+      "answersTitle": "{count, plural, =0 {Answers to the question} one {# answer to the question} other {# answers to the question}}",
       "empty": "No replies yet. A kind word always goes down well.",
       "emptyQuestion": "Nobody has answered yet. If you know, share what you've been through.",
       "label": "Your reply",
@@ -2342,7 +2351,7 @@
       "avatarRemoved": "Avatar removed",
       "avatarLater": "Profile created. The avatar could not be uploaded: add it from your profile.",
       "acceptRules": "I have read and accept the community rules",
-      "rulesVersion": "rules version {version}",
+      "rulesVersion": "version: {version}",
       "readRules": "Read the rules",
       "rulesRequired": "Accept the rules to create your profile.",
       "confirmAge": "I am 15 or older",
@@ -2394,7 +2403,6 @@
       "notFoundTitle": "Profile not found",
       "notFoundBody": "This username doesn't exist, has changed, or this member is no longer visible to you.",
       "posts": "{count, plural, one {# post} other {# posts}}",
-      "postsLabel": "Number of posts",
       "since": "Member since {date}",
       "edit": "Edit my profile",
       "listLabel": "Posts by @{handle}",
@@ -2601,6 +2609,8 @@
         "statement": "Statement of reasons",
         "statementHint": "Sent to the author: what exactly is wrong.",
         "statementTooShort": "Write at least {min} characters.",
+        "answer": "Your answer",
+        "answerHint": "Sent to the member: what you checked, and what follows from it.",
         "days": "Suspension length (days)",
         "daysHint": "From 1 to {max} days.",
         "daysRange": "Enter a number of days between 1 and {max}.",
@@ -2613,6 +2623,12 @@
           "title": "Hide this content",
           "body": "Only its author can still see it. Reports are closed and the author receives your explanation.",
           "confirm": "Hide"
+        },
+        "keepHidden": {
+          "short": "Keep hidden",
+          "title": "Keep this content hidden",
+          "body": "Automatic hiding becomes a decision by the team. Reports are closed and the author receives your explanation.",
+          "confirm": "Keep hidden"
         },
         "delete": {
           "short": "Delete",
@@ -2679,6 +2695,7 @@
       },
       "done": {
         "hide": "Content hidden, author notified",
+        "keepHidden": "Content kept hidden, author notified",
         "delete": "Content deleted, author notified",
         "restore": "Content restored",
         "dismiss": "Reports dismissed",

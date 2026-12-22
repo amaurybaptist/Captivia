@@ -17,10 +17,18 @@ interface ListState<T> {
 /**
  * Liste paginée par curseur (fil, publications d'un membre, journal) : première page à chaque
  * changement de `key` (filtres), suite par `loadMore()`. Les éléments déjà affichés restent en
- * place pendant le chargement de la suite.
+ * place pendant le chargement de la suite. `restored` : liste déjà lue, rendue telle quelle au montage
+ * (retour d'une publication), sans nouvelle requête.
  */
-export function useCursorList<T extends { id: string }>(key: string | null, fetchPage: (cursor: string | null) => Promise<Page<T>>) {
-  const [state, setState] = useState<ListState<T> | null>(null);
+export function useCursorList<T extends { id: string }>(
+  key: string | null,
+  fetchPage: (cursor: string | null) => Promise<Page<T>>,
+  restored?: { items: T[]; cursor: string | null } | null,
+) {
+  const [state, setState] = useState<ListState<T> | null>(() =>
+    key !== null && restored ? { key, items: restored.items, cursor: restored.cursor, error: null, raw: null } : null,
+  );
+  const restoredKey = useRef(state?.key ?? null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreError, setMoreError] = useState<CommunityErrorKey | null>(null);
   const fetchRef = useRef(fetchPage);
@@ -31,6 +39,8 @@ export function useCursorList<T extends { id: string }>(key: string | null, fetc
 
   useEffect(() => {
     if (key === null) return;
+    if (attempt === 0 && restoredKey.current === key) return;
+    restoredKey.current = null;
     let cancelled = false;
     fetchRef
       .current(null)
@@ -77,6 +87,7 @@ export function useCursorList<T extends { id: string }>(key: string | null, fetc
   return {
     loading: key !== null && current === null,
     items: current?.items ?? [],
+    cursor: current?.cursor ?? null,
     hasMore: Boolean(current?.cursor),
     error: current?.error ?? null,
     rawError: current?.raw ?? null,
@@ -112,6 +123,7 @@ export function LoadMore({
   error,
   onLoadMore,
   allowAuto = true,
+  endMark = false,
 }: {
   count: number;
   hasMore: boolean;
@@ -119,10 +131,14 @@ export function LoadMore({
   error: CommunityErrorKey | null;
   onLoadMore: () => void;
   allowAuto?: boolean;
+  /** « Vous êtes à jour » au bout de la liste : seulement là où l'on vient lire des nouveautés. */
+  endMark?: boolean;
 }) {
   const t = useTranslations('community');
   const switchId = useId();
-  const [auto, setAuto] = useState(false);
+  const [preferred, setPreferred] = useState(false);
+  // Préférence prise dans le fil : elle ne vaut pas pour une liste qui ne propose pas la case.
+  const auto = allowAuto && preferred;
   const sentinel = useRef<HTMLDivElement>(null);
   const onLoadMoreRef = useRef(onLoadMore);
   useEffect(() => {
@@ -133,7 +149,7 @@ export function LoadMore({
     // Préférence lue après l'hydratation (le rendu serveur ne connaît pas localStorage).
     const stored = readAutoload();
     if (stored) {
-      const id = window.setTimeout(() => setAuto(true), 0);
+      const id = window.setTimeout(() => setPreferred(true), 0);
       return () => window.clearTimeout(id);
     }
   }, []);
@@ -151,7 +167,7 @@ export function LoadMore({
   }, [auto, hasMore, loading, error]);
 
   const toggleAuto = (value: boolean) => {
-    setAuto(value);
+    setPreferred(value);
     try {
       localStorage.setItem(AUTOLOAD_KEY, value ? '1' : '0');
     } catch {
@@ -159,11 +175,16 @@ export function LoadMore({
     }
   };
 
+  const shown = (
+    <p className="sr-only" role="status" aria-live="polite">
+      {t('list.shown', { count })}
+    </p>
+  );
+  // Rien à charger ni à dire : pas de bloc vide sous la liste.
+  if (!hasMore && !error && !endMark) return shown;
   return (
     <div className="grid justify-items-center gap-3 pt-2">
-      <p className="sr-only" role="status" aria-live="polite">
-        {t('list.shown', { count })}
-      </p>
+      {shown}
       {error ? (
         <p role="alert" className="m-0 text-ui font-medium text-danger">
           {t(`errors.${error}.title`)}
@@ -182,7 +203,7 @@ export function LoadMore({
             </label>
           ) : null}
         </>
-      ) : count > 0 ? (
+      ) : endMark && count > 0 ? (
         <p className="m-0 font-mono text-meta text-ink-2">{t('list.end')}</p>
       ) : null}
     </div>

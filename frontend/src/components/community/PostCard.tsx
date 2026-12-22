@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Flag, Heart, MessageCircle, PawPrint, Share2 } from 'lucide-react';
+import { Flag, Heart, MessageCircle, PawPrint, Pencil, Share2, Trash2, UserX, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Badge, cx } from '@/components/ui';
 import {
@@ -16,35 +16,42 @@ import { communityPostPath, communityProfilePath } from '@/lib/platform';
 import { PhotoGrid } from './Photos';
 import { CommunityAvatar, EditedMark, PlainText, PostTime } from './primitives';
 
+type LikeState = Pick<CommunityPost, 'likedByMe' | 'likeCount'>;
+
 /** « J'aime » : bascule immédiate (rétablie si l'API refuse), compteur en mono, `aria-pressed`. */
 export function LikeButton({
   post,
   token,
   onError,
+  onChange,
 }: {
   post: CommunityPost;
   token: string;
   onError?: (key: CommunityErrorKey) => void;
+  /** Résultat confirmé par l'API : la page le garde avec la publication. */
+  onChange?: (state: LikeState) => void;
 }) {
   const t = useTranslations('community');
-  const [liked, setLiked] = useState(post.likedByMe);
-  const [count, setCount] = useState(post.likeCount);
+  // Ce que le doigt vient de faire, tant que la publication reçue ne le dit pas encore.
+  const [pending, setPending] = useState<LikeState | null>(null);
   const [busy, setBusy] = useState(false);
   const [pulse, setPulse] = useState(0);
+  const { likedByMe: liked, likeCount: count } = pending ?? post;
 
   const toggle = async () => {
     if (busy) return;
+    const before = pending;
     const next = !liked;
     setBusy(true);
-    setLiked(next);
-    setCount((c) => Math.max(0, c + (next ? 1 : -1)));
+    setPending({ likedByMe: next, likeCount: Math.max(0, count + (next ? 1 : -1)) });
     if (next) setPulse((n) => n + 1);
     try {
       const res = next ? await communityApi.like(token, post.id) : await communityApi.unlike(token, post.id);
-      setCount(res.likeCount);
+      const confirmed = { likedByMe: next, likeCount: res.likeCount };
+      onChange?.(confirmed);
+      setPending(onChange ? null : confirmed);
     } catch (err) {
-      setLiked(!next);
-      setCount((c) => Math.max(0, c + (next ? -1 : 1)));
+      setPending(before);
       onError?.(communityErrorKey(err));
     } finally {
       setBusy(false);
@@ -77,6 +84,25 @@ export function LikeButton({
   );
 }
 
+/** Action de pied de carte : icône au téléphone, icône et mot dès qu'il y a la place. */
+function FooterAction({ icon: Icon, label, short, onClick }: { icon: LucideIcon; label: string; short: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-control px-2 text-ui text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+    >
+      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+      <span className="sr-only sm:not-sr-only">{short}</span>
+    </button>
+  );
+}
+
+/** Une question longue se lit comme un texte, pas comme un titre. */
+const DISPLAY_QUESTION_MAX = 240;
+
 export interface PostCardProps {
   post: CommunityPost;
   token: string;
@@ -87,6 +113,11 @@ export interface PostCardProps {
   onReport?: (post: CommunityPost) => void;
   /** Détail : partage de l'adresse de la publication. */
   onShare?: () => void;
+  /** Détail : ce que l'auteur, ou un autre membre, peut faire de la publication. */
+  onEdit?: () => void;
+  onDelete?: () => void;
+  onBlock?: () => void;
+  onLike?: (state: LikeState) => void;
   onError?: (key: CommunityErrorKey) => void;
   /** Lecture seule (invité) : pas de « j'aime » cliquable. */
   readOnly?: boolean;
@@ -97,7 +128,20 @@ export interface PostCardProps {
  * rien d'autre), « j'aime », réponses, signalement. Surface + filet + rayon 10, comme `MediaCard` ;
  * en fil, toute la carte ouvre le détail (lien étendu), les actions restent cliquables au-dessus.
  */
-export default function PostCard({ post, token, variant = 'feed', headingLevel = 2, onReport, onShare, onError, readOnly = false }: PostCardProps) {
+export default function PostCard({
+  post,
+  token,
+  variant = 'feed',
+  headingLevel = 2,
+  onReport,
+  onShare,
+  onEdit,
+  onDelete,
+  onBlock,
+  onLike,
+  onError,
+  readOnly = false,
+}: PostCardProps) {
   const t = useTranslations('community');
   const locale = useLocale();
   const feed = variant === 'feed';
@@ -105,7 +149,9 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
   const handle = post.author.handle;
   const hidden = post.status !== 'VISIBLE';
   const isQuestion = post.type === 'QUESTION';
-  const answered = isQuestion && post.helpfulCommentId !== null;
+  // Sur la page de la question, la réponse utile est déjà marquée plus bas.
+  const answered = feed && isQuestion && post.helpfulCommentId !== null;
+  const asTitle = isQuestion && (post.body?.length ?? 0) <= DISPLAY_QUESTION_MAX;
   const species = post.animal ? animalSpeciesName(post.animal, locale) : null;
 
   return (
@@ -164,7 +210,7 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
           <PlainText
             text={post.body}
             clamp={feed}
-            className={cx(isQuestion ? 'font-display text-h4 leading-snug text-ink' : 'text-body text-ink')}
+            className={cx(asTitle ? 'font-display text-h4 leading-snug text-ink' : 'text-body text-ink')}
           />
         ) : null}
         {post.animal && species ? (
@@ -190,7 +236,7 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
             <span className="sr-only">{t('card.likeLabel', { count: post.likeCount })}</span>
           </span>
         ) : (
-          <LikeButton key={`${post.id}-${post.likedByMe}`} post={post} token={token} onError={onError} />
+          <LikeButton key={post.id} post={post} token={token} onError={onError} onChange={onLike} />
         )}
         {feed ? (
           <Link
@@ -218,27 +264,12 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
           </Badge>
         ) : null}
         <span className="flex-1" />
-        {onShare ? (
-          <button
-            type="button"
-            onClick={onShare}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-ui text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
-            aria-label={t('card.share')}
-          >
-            <Share2 size={16} strokeWidth={1.75} aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">{t('card.shareShort')}</span>
-          </button>
-        ) : null}
+        {onShare ? <FooterAction icon={Share2} label={t('card.share')} short={t('card.shareShort')} onClick={onShare} /> : null}
+        {onEdit ? <FooterAction icon={Pencil} label={t(isQuestion ? 'post.editQuestionTitle' : 'post.editTitle')} short={t('post.edit')} onClick={onEdit} /> : null}
+        {onDelete ? <FooterAction icon={Trash2} label={t('post.delete')} short={t('comments.delete')} onClick={onDelete} /> : null}
+        {onBlock && handle ? <FooterAction icon={UserX} label={t('blocks.blockHandle', { handle })} short={t('blocks.block')} onClick={onBlock} /> : null}
         {!post.isMine && onReport ? (
-          <button
-            type="button"
-            onClick={() => onReport(post)}
-            className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-ui text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
-            aria-label={t('card.report')}
-          >
-            <Flag size={16} strokeWidth={1.75} aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">{t('card.reportShort')}</span>
-          </button>
+          <FooterAction icon={Flag} label={t('card.report')} short={t('card.reportShort')} onClick={() => onReport(post)} />
         ) : null}
       </footer>
     </article>

@@ -18,6 +18,8 @@ jest.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
   usePathname: () => '/communaute/moderation',
 }));
+let address = '';
+jest.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(address) }));
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null, token: 't', isLoading: false }) }));
 jest.mock('../CommunityGate', () => {
   const actual = jest.requireActual('../CommunityGate');
@@ -78,6 +80,7 @@ const logged = (overrides: Partial<LogItem> = {}): LogItem => ({ ...decision, ap
 const page = <T,>(items: T[], nextOffset: number | null = null) => ({ items, nextOffset });
 
 beforeEach(() => {
+  address = '';
   resetCommunityStatusForTests();
   jest.spyOn(api, 'getProfile').mockResolvedValue({ role: 'OPERATOR' } as never);
   jest.spyOn(communityApi, 'unreadActivity').mockResolvedValue({ count: 0 });
@@ -87,7 +90,10 @@ beforeEach(() => {
   jest.spyOn(moderationApi, 'appeals').mockResolvedValue(page([appeal()]));
   jest.spyOn(moderationApi, 'log').mockResolvedValue({ items: [logged()], nextCursor: null });
 });
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => {
+  jest.restoreAllMocks();
+  window.history.replaceState(null, '', '/');
+});
 
 const show = () =>
   render(
@@ -117,6 +123,31 @@ it('les files annoncent ce qui attend, et la suite se charge par décalage', asy
   expect(await screen.findByText('Texte p2')).toBeInTheDocument();
   expect(screen.getByText('Texte p1')).toBeInTheDocument();
   expect(moderationApi.queue).toHaveBeenLastCalledWith('t', 1);
+});
+
+it('contenu masqué automatiquement : le rétablir ou le garder masqué avec un motif, jamais « sans suite »', async () => {
+  const hide = jest.spyOn(moderationApi, 'hide').mockResolvedValue(undefined as never);
+  (moderationApi.queue as jest.Mock).mockResolvedValue(page([queued('p1', { status: 'HIDDEN_AUTO' })]));
+  show();
+  expect(await screen.findByRole('button', { name: 'Rétablir' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Classer sans suite' })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Garder masqué' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Garder ce contenu masqué' });
+  fireEvent.change(within(dialog).getByRole('combobox'), { target: { value: 'SPAM' } });
+  fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'Publicité répétée.' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Garder masqué' }));
+  await waitFor(() => expect(hide).toHaveBeenCalledWith('t', 'posts', 'p1', { reason: 'SPAM', statement: 'Publicité répétée.' }));
+});
+
+it('l’adresse porte l’onglet : le lien de l’e-mail ouvre les recours, changer d’onglet la met à jour', async () => {
+  address = 'onglet=recours';
+  show();
+  expect(await screen.findByRole('tab', { name: /Recours/ })).toHaveAttribute('aria-selected', 'true');
+  expect(moderationApi.queue).not.toHaveBeenCalled();
+  await openTab(/Membres/);
+  expect(window.location.search).toBe('?onglet=membres');
+  await openTab(/Contenus/);
+  expect(window.location.search).toBe('');
 });
 
 it('jamais de décision sur son propre contenu ni sur son propre profil', async () => {
@@ -166,9 +197,15 @@ it('recours contre une suppression : l’équipe sait que rien ne reviendra', as
   (moderationApi.appeals as jest.Mock).mockResolvedValue(page([appeal({ action: 'DELETE' })]));
   show();
   await openTab(/Recours/);
-  expect(await screen.findByText(/annuler la décision ne le fera pas revenir/)).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Annuler la décision' }));
-  expect(await within(await screen.findByRole('dialog')).findByText(/Le contenu supprimé ne reviendra pas/)).toBeInTheDocument();
+  expect(await screen.findByText(/revenir sur la décision ne le rétablira pas/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Revenir sur la décision' }));
+  const dialog = await screen.findByRole('dialog');
+  expect(await within(dialog).findByText(/Le contenu supprimé ne reviendra pas/)).toBeInTheDocument();
+  // « Annuler » ferme la fenêtre : l'action ne porte pas le même verbe, et le texte est une réponse.
+  expect(within(dialog).getByRole('button', { name: 'Annuler' })).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: /^Annuler la/ })).not.toBeInTheDocument();
+  expect(within(dialog).getByRole('textbox', { name: /^Votre réponse/ })).toBeInTheDocument();
+  expect(within(dialog).queryByText(/ce qui pose problème/)).not.toBeInTheDocument();
 });
 
 it.each([

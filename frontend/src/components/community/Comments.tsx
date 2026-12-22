@@ -166,9 +166,8 @@ export function CommentItem({
       id={`reponse-${comment.id}`}
       tabIndex={-1}
       className={cx(
-        'grid scroll-mt-24 gap-1 pt-4 pb-1',
-        comment.isHelpful && 'rounded-control bg-ok-soft px-3 shadow-[inset_3px_0_0_var(--ok)]',
-        isReply && 'pl-4',
+        'grid scroll-mt-24 gap-1 pb-1',
+        comment.isHelpful ? 'rounded-control bg-ok-soft px-3 pt-3 shadow-[inset_3px_0_0_var(--ok)]' : isReply ? 'pt-4 pl-4' : 'pt-4 first:pt-0',
       )}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

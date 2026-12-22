@@ -46,11 +46,18 @@ function useActivitySentence() {
   };
 }
 
+/** Ce que l'on trouve en ouvrant une décision : la réponse de l'équipe, ou le motif et les recours. */
+function decisionHint({ decision }: ActivityItem): 'activity.answerHint' | 'activity.decisionHint' {
+  const answered = decision?.appealStatus === 'UPHELD' || decision?.appealStatus === 'REVERSED';
+  const favourable = decision?.action === 'RESTORE' || decision?.action === 'UNSUSPEND';
+  return answered || favourable ? 'activity.answerHint' : 'activity.decisionHint';
+}
+
 function ActivityRow({ item, onOpen }: { item: ActivityItem; onOpen: () => void }) {
   const t = useTranslations('community');
   const sentence = useActivitySentence()(item);
   const Icon = ICONS[item.kind] ?? MessageCircle;
-  const excerpt = item.excerpt ?? item.post?.excerpt ?? '';
+  const excerpt = item.kind === 'moderation' ? t(decisionHint(item)) : (item.excerpt ?? item.post?.excerpt ?? '');
   return (
     <li>
       <Link
@@ -181,7 +188,7 @@ function ActivityView() {
           <ActivityRow key={item.id} item={item} onOpen={() => (item.read ? undefined : void markRead(item.id).catch(() => undefined))} />
         ))}
       </ul>
-      <LoadMore count={items.length} hasMore={list.hasMore} loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} allowAuto={false} />
+      <LoadMore count={items.length} hasMore={list.hasMore} loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} allowAuto={false} endMark />
       <p className="m-0 text-meta text-ink-2">
         {t('activity.retention')}{' '}
         {me.profile ? (

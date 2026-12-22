@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Suspense, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Camera, HelpCircle, ImagePlus, Lock, X } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
@@ -20,7 +21,10 @@ import { communityPostPath } from '@/lib/platform';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { Button, Card, Field, SectionHeader, cx } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
-import { BackLink, CharCount } from '@/components/community/primitives';
+import { FeedBackLink } from '@/components/community/CommunityNav';
+import { forgetFeed } from '@/components/community/communityMemory';
+import { parseFeedFilters } from '@/components/community/filters';
+import { CharCount, focusFirstInvalid } from '@/components/community/primitives';
 import { RulesDigest } from '@/components/community/CommunityAside';
 
 interface Photo {
@@ -44,30 +48,74 @@ function revoke(url: string) {
   }
 }
 
+const DRAFT_KEY = 'captivia.community.draft';
+
+interface Draft {
+  /** Pseudo de l'auteur : un autre compte du même appareil ne doit pas retrouver ce texte. */
+  owner: string;
+  type: CommunityPostType;
+  body: string;
+  category: CommunityCategory | '';
+}
+
+/** Texte en cours, gardé le temps de la session de navigation (l'appareil photo peut recharger la page). */
+function readDraft(owner: string): Draft | null {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null') as Partial<Draft> | null;
+    if (!draft || draft.owner !== owner || typeof draft.body !== 'string') return null;
+    return {
+      owner,
+      type: draft.type === 'QUESTION' ? 'QUESTION' : 'PHOTO',
+      body: draft.body,
+      category: COMMUNITY_CATEGORIES.find((value) => value === draft.category) ?? '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeDraft(draft: Draft | null): void {
+  try {
+    if (draft && draft.body.trim()) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // brouillon non gardé
+  }
+}
+
 function Composer() {
   const t = useTranslations('community');
   const locale = useLocale();
   const router = useRouter();
   const { token, isGuest, me } = useCommunity();
   const formId = useId();
-  const [type, setType] = useState<CommunityPostType>('PHOTO');
+  const owner = me.profile?.handle ?? '';
+  const wanted = parseFeedFilters(new URLSearchParams(useSearchParams().toString())).type;
+  const [draft] = useState(() => readDraft(owner));
+  const [type, setType] = useState<CommunityPostType>(wanted ?? draft?.type ?? 'PHOTO');
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [photoErrors, setPhotoErrors] = useState<string[]>([]);
   const [preparing, setPreparing] = useState(0);
-  const [body, setBody] = useState('');
+  const [body, setBody] = useState(draft?.body ?? '');
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [animalId, setAnimalId] = useState('');
-  const [category, setCategory] = useState<CommunityCategory | ''>('');
+  const [category, setCategory] = useState<CommunityCategory | ''>(draft?.category ?? '');
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [submitError, setSubmitError] = useState<CommunityErrorKey | null>(null);
   const [suspendedUntil, setSuspendedUntil] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<'photos' | 'body' | null>(null);
+  /** Photos déjà envoyées lors d'un essai précédent : un nouvel essai ne les renvoie pas. */
+  const uploaded = useRef(new Map<string, string>());
   const photosRef = useRef<Photo[]>([]);
   useEffect(() => {
     photosRef.current = photos;
   }, [photos]);
   // Aperçus libérés au départ de la page.
   useEffect(() => () => photosRef.current.forEach((p) => revoke(p.preview)), []);
+
+  useEffect(() => {
+    if (owner) writeDraft({ owner, type, body, category });
+  }, [owner, type, body, category]);
 
   useEffect(() => {
     if (isGuest) return;
@@ -154,25 +202,23 @@ function Composer() {
     }
   };
 
-  const submit = async (event: FormEvent) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
     setSubmitError(null);
-    if (type === 'PHOTO' && photos.length < COMMUNITY_LIMITS.photosMin) {
-      setFieldError('photos');
+    const missing = type === 'PHOTO' && photos.length < COMMUNITY_LIMITS.photosMin ? 'photos' : type === 'QUESTION' && !body.trim() ? 'body' : null;
+    setFieldError(missing);
+    if (missing || body.length > COMMUNITY_LIMITS.postBody) {
+      focusFirstInvalid(form);
       return;
     }
-    if (type === 'QUESTION' && !body.trim()) {
-      setFieldError('body');
-      return;
-    }
-    if (body.length > COMMUNITY_LIMITS.postBody) return;
-    setFieldError(null);
     setProgress({ done: 0, total: photos.length });
     try {
       const mediaIds: string[] = [];
       for (const [index, photo] of photos.entries()) {
-        const media = await communityApi.uploadMedia(token, photo.blob, photo.filename);
-        mediaIds.push(media.id);
+        const mediaId = uploaded.current.get(photo.key) ?? (await communityApi.uploadMedia(token, photo.blob, photo.filename)).id;
+        uploaded.current.set(photo.key, mediaId);
+        mediaIds.push(mediaId);
         setProgress({ done: index + 1, total: photos.length });
       }
       const created = await communityApi.createPost(token, {
@@ -183,9 +229,13 @@ function Composer() {
         ...(animalId ? { animalId } : {}),
         ...(category ? { speciesCategory: category } : {}),
       });
+      writeDraft(null);
+      forgetFeed();
       router.replace(communityPostPath(created.id));
     } catch (err) {
       const key = communityErrorKey(err);
+      // Photo refusée ou déjà purgée : la prochaine tentative la renverra.
+      if (key === 'mediaInvalid') uploaded.current.clear();
       setSubmitError(key);
       setProgress(null);
       // Suspension prononcée depuis le chargement de la page : relire sa fin dans le profil (le
@@ -267,7 +317,8 @@ function Composer() {
                     type="button"
                     onClick={() => void picker.open()}
                     disabled={busy}
-                    aria-describedby={`${formId}-photo-hint`}
+                    aria-describedby={`${formId}-photo-hint${fieldError === 'photos' ? ` ${formId}-photo-error` : ''}`}
+                    data-invalid={fieldError === 'photos' ? '' : undefined}
                     className={cx(
                       'flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-control border border-dashed bg-transparent px-2 text-center text-ui text-accent-text transition-colors hover:bg-sunken',
                       fieldError === 'photos' ? 'border-danger' : 'border-line-strong',
@@ -292,7 +343,7 @@ function Composer() {
               </p>
             ) : null}
             {fieldError === 'photos' ? (
-              <p role="alert" className="m-0 text-meta font-medium text-danger">
+              <p id={`${formId}-photo-error`} role="alert" className="m-0 text-meta font-medium text-danger">
                 {t('compose.photosRequired')}
               </p>
             ) : null}
@@ -421,9 +472,11 @@ export default function NewCommunityPostPage() {
   return (
     <CommunityGate>
       <CommunityPage>
-        <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
+        <FeedBackLink>{t('post.backToFeed')}</FeedBackLink>
         <SectionHeader title={t('compose.title')} description={t('compose.lead')} />
-        <Composer />
+        <Suspense fallback={null}>
+          <Composer />
+        </Suspense>
       </CommunityPage>
     </CommunityGate>
   );

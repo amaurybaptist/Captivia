@@ -7,6 +7,7 @@ import { ApiError, api } from '@/lib/api';
 import { communityApi, type ModerationDecision, type MyReport } from '@/lib/community';
 import type { CommunitySession } from '../CommunityGate';
 import { DecisionDetail, MyReports } from '../Decisions';
+import { resetCommunityMemoryForTests } from '../communityMemory';
 import { resetCommunityStatusForTests } from '../communityStatus';
 import { NOW, Social, me, post, profile, session } from '../__fixtures__/social';
 
@@ -39,6 +40,7 @@ const suspended: CommunitySession = {
 
 beforeEach(() => {
   resetCommunityStatusForTests();
+  resetCommunityMemoryForTests();
   jest.spyOn(api, 'getProfile').mockResolvedValue({ role: 'USER' } as never);
   jest.spyOn(communityApi, 'unreadActivity').mockResolvedValue({ count: 0 });
 });
@@ -58,7 +60,7 @@ describe('fil : recherche', () => {
 
     fireEvent.change(field(), { target: { value: '  axolotl ' } });
     submit();
-    expect(await screen.findByRole('heading', { name: 'Rien pour « axolotl »' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Rien pour «\u00a0axolotl\u00a0»' })).toBeInTheDocument();
     expect(feed).toHaveBeenLastCalledWith('t', { type: null, category: null, q: 'axolotl' }, null);
     expect(window.location.search).toBe('?q=axolotl');
 
@@ -106,9 +108,9 @@ describe('profil : ce qui me parvient', () => {
   it('échec : la case revient à sa valeur et la page le dit', async () => {
     jest.spyOn(communityApi, 'updateProfile').mockRejectedValue(new ApiError(500, 'boom'));
     show(<CommunityProfilePage />);
-    fireEvent.click(box(/« j'aime »/));
+    fireEvent.click(box(/«\u00a0j'aime\u00a0»/));
     expect(await screen.findByRole('alert')).toBeInTheDocument();
-    expect(box(/« j'aime »/)).toBeChecked();
+    expect(box(/«\u00a0j'aime\u00a0»/)).toBeChecked();
   });
 
   it('suspendu : pseudo et photo figés, avec la raison', () => {

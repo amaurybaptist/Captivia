@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
+import { Suspense, useCallback, useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import * as Tabs from '@radix-ui/react-tabs';
 import { Link } from '@/i18n/navigation';
@@ -33,6 +34,7 @@ import { useMediaSource } from '@/components/community/useMediaSource';
 
 type ActionKind =
   | 'hide'
+  | 'keepHidden'
   | 'delete'
   | 'restore'
   | 'dismiss'
@@ -55,10 +57,12 @@ interface PendingAction {
   irreversible?: boolean;
 }
 
-const NEEDS_REASON: ActionKind[] = ['hide', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
-const DESTRUCTIVE: ActionKind[] = ['hide', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
+const NEEDS_REASON: ActionKind[] = ['hide', 'keepHidden', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
+const DESTRUCTIVE: ActionKind[] = ['hide', 'keepHidden', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
 /** Ces décisions ne préviennent personne : la note reste au journal. */
 const INTERNAL: ActionKind[] = ['dismiss', 'dismissMember'];
+/** Rien n'est reproché : le membre reçoit une réponse, pas un exposé des motifs. */
+const ANSWER: ActionKind[] = ['restore', 'unsuspend', 'uphold', 'reverse'];
 
 /**
  * Décision d'opérateur : motif (liste fermée) quand la décision est défavorable, exposé des motifs
@@ -106,6 +110,7 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
       const kind = c?.targetType === 'COMMENT' ? 'comments' : 'posts';
       switch (action.kind) {
         case 'hide':
+        case 'keepHidden':
           await moderationApi.hide(token, kind, c!.targetId, { reason: reason as CommunityReason, statement: text });
           break;
         case 'delete':
@@ -148,7 +153,7 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
   };
 
   const destructive = action !== null && DESTRUCTIVE.includes(action.kind);
-  const internal = action !== null && INTERNAL.includes(action.kind);
+  const text = action === null ? 'statement' : INTERNAL.includes(action.kind) ? 'note' : ANSWER.includes(action.kind) ? 'answer' : 'statement';
   const description = !action ? undefined : t(action.kind === 'reverse' && action.irreversible ? 'moderation.actions.reverse.bodyDeleted' : `moderation.actions.${action.kind}.body`);
   return (
     <Modal
@@ -179,10 +184,10 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
         ) : null}
         <Field
           id={`${id}-statement`}
-          label={t(internal ? 'moderation.form.note' : 'moderation.form.statement')}
+          label={t(`moderation.form.${text}`)}
           hint={
             <span className="flex flex-wrap justify-between gap-2">
-              <span>{t(internal ? 'moderation.form.noteHint' : 'moderation.form.statementHint')}</span>
+              <span>{t(`moderation.form.${text}Hint`)}</span>
               <CharCount value={statement} max={COMMUNITY_LIMITS.statementMax} />
             </span>
           }
@@ -260,7 +265,11 @@ function BlockedNote({ children }: { children: ReactNode }) {
   return <p className="m-0 border-t border-line pt-3 text-ui text-ink-2">{children}</p>;
 }
 
-function ContentActions({ content, onAction, withDismiss = false }: { content: ModerationContent; onAction: (a: PendingAction) => void; withDismiss?: boolean }) {
+/**
+ * Décisions possibles sur un contenu. Masqué automatiquement, il attend un vrai choix : le rétablir ou
+ * le garder masqué avec un motif ; « sans suite » n'a de sens que s'il est resté visible.
+ */
+function ContentActions({ content, onAction, reported = false }: { content: ModerationContent; onAction: (a: PendingAction) => void; reported?: boolean }) {
   const t = useTranslations('community');
   const hidden = content.status !== 'VISIBLE';
   if (content.isMine) return <BlockedNote>{t('moderation.ownContent')}</BlockedNote>;
@@ -275,7 +284,12 @@ function ContentActions({ content, onAction, withDismiss = false }: { content: M
           {t('moderation.actions.hide.short')}
         </Button>
       )}
-      {withDismiss ? (
+      {content.status === 'HIDDEN_AUTO' ? (
+        <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'keepHidden', content })}>
+          {t('moderation.actions.keepHidden.short')}
+        </Button>
+      ) : null}
+      {reported && !hidden ? (
         <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'dismiss', content })}>
           {t('moderation.actions.dismiss.short')}
         </Button>
@@ -401,7 +415,7 @@ function QueuePanel({ version, onAction }: { version: number; onAction: (a: Pend
           <ReportSummary item={item} />
           <ContentBlock content={item} />
           <ReportDetails details={item.details} />
-          <ContentActions content={item} onAction={onAction} withDismiss />
+          <ContentActions content={item} onAction={onAction} reported />
         </>
       )}
     </QueueList>
@@ -591,10 +605,14 @@ function LogPanel({ version, onAction }: { version: number; onAction: (a: Pendin
 }
 
 const TABS = ['queue', 'members', 'appeals', 'hidden', 'log'] as const;
+type ModerationTab = (typeof TABS)[number];
+/** Onglet dans l'adresse (`?onglet=recours`) : l'e-mail d'alerte et le retour du navigateur ouvrent le bon. */
+const TAB_SLUGS: Record<ModerationTab, string> = { queue: 'contenus', members: 'membres', appeals: 'recours', hidden: 'masques', log: 'journal' };
+const tabFromSlug = (slug: string | null): ModerationTab => TABS.find((tab) => TAB_SLUGS[tab] === slug) ?? 'queue';
 /** Files dont le nombre attend une décision ; les contenus masqués et le journal n'attendent rien. */
-const TAB_COUNTS: Partial<Record<(typeof TABS)[number], keyof ModerationCounts>> = { queue: 'reports', members: 'members', appeals: 'appeals' };
+const TAB_COUNTS: Partial<Record<ModerationTab, keyof ModerationCounts>> = { queue: 'reports', members: 'members', appeals: 'appeals' };
 
-function TabCount({ counts, tab }: { counts: ModerationCounts | null; tab: (typeof TABS)[number] }) {
+function TabCount({ counts, tab }: { counts: ModerationCounts | null; tab: ModerationTab }) {
   const t = useTranslations('community');
   const field = TAB_COUNTS[tab];
   const count = counts && field ? counts[field] : 0;
@@ -604,7 +622,14 @@ function TabCount({ counts, tab }: { counts: ModerationCounts | null; tab: (type
 function ModerationView() {
   const t = useTranslations('community');
   const { token } = useCommunity();
-  const [tab, setTab] = useState<(typeof TABS)[number]>('queue');
+  const slug = useSearchParams().get('onglet');
+  const [opened, setOpened] = useState({ slug, tab: tabFromSlug(slug) });
+  if (opened.slug !== slug) setOpened({ slug, tab: tabFromSlug(slug) });
+  const { tab } = opened;
+  const openTab = (next: ModerationTab) => {
+    setOpened({ slug, tab: next });
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${next === 'queue' ? '' : `?onglet=${TAB_SLUGS[next]}`}`);
+  };
   const [action, setAction] = useState<PendingAction | null>(null);
   const [version, setVersion] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -634,7 +659,7 @@ function ModerationView() {
 
   return (
     <>
-      <Tabs.Root value={tab} onValueChange={(v) => setTab(v as (typeof TABS)[number])} className="grid gap-5">
+      <Tabs.Root value={tab} onValueChange={(v) => openTab(v as ModerationTab)} className="grid gap-5">
         <Tabs.List aria-label={t('moderation.tabsLabel')} className="flex flex-wrap gap-2">
           {TABS.map((value) => (
             <Tabs.Trigger
@@ -680,7 +705,9 @@ export default function CommunityModerationPage() {
       <CommunityPage>
         <SectionHeader title={t('moderation.title')} description={t('moderation.lead')} />
         <CommunityNav current="moderation" />
-        <ModerationView />
+        <Suspense fallback={null}>
+          <ModerationView />
+        </Suspense>
       </CommunityPage>
     </CommunityGate>
   );

@@ -2,16 +2,20 @@
 
 import { use, useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Flag, UserX } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
+import { FeedBackLink } from '@/components/community/CommunityNav';
+import { forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
 import PostCard, { PostCardSkeleton } from '@/components/community/PostCard';
 import ReportModal, { type ReportTarget } from '@/components/community/ReportModal';
 import { LoadMore, useCursorList } from '@/components/community/useCursorList';
-import { BackLink, CommunityAvatar, ConfirmModal } from '@/components/community/primitives';
+import { CommunityAvatar, ConfirmModal } from '@/components/community/primitives';
 import {
   communityApi,
   communityErrorKey,
+  lookupErrorKey,
   formatLongDate,
   type CommunityErrorKey,
   type CommunityPost,
@@ -36,7 +40,7 @@ function MemberView({ handle }: { handle: string }) {
     communityApi
       .publicProfile(token, handle)
       .then((data) => !cancelled && setProfile({ handle, data, error: null }))
-      .catch((err: unknown) => !cancelled && setProfile({ handle, data: null, error: communityErrorKey(err) }));
+      .catch((err: unknown) => !cancelled && setProfile({ handle, data: null, error: lookupErrorKey(err) }));
     return () => {
       cancelled = true;
     };
@@ -83,6 +87,7 @@ function MemberView({ handle }: { handle: string }) {
     setBlockError(null);
     try {
       await communityApi.block(token, member.handle);
+      forgetFeed();
       router.replace('/communaute/blocages');
     } catch (err) {
       setBlockError(t(`errors.${communityErrorKey(err)}.title`));
@@ -92,32 +97,37 @@ function MemberView({ handle }: { handle: string }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-5">
-        <CommunityAvatar url={member.avatarUrl} size={72} />
-        <SectionHeader
-          className="min-w-0 flex-1"
-          title={`@${member.handle}`}
-          marginNote={t('member.posts', { count: member.postCount })}
-          marginLabel={t('member.postsLabel')}
-          description={t('member.since', { date: formatLongDate(member.memberSince, locale) })}
-          actions={
-            member.isMe ? (
-              <Link href="/communaute/profil" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-                {t('member.edit')}
-              </Link>
-            ) : (
-              <>
-                <Button variant="quiet" size="sm" onClick={() => setReport({ kind: 'user', handle: member.handle })}>
-                  {t('member.report')}
-                </Button>
-                <Button variant="quiet" size="sm" onClick={() => setBlocking(true)}>
-                  {t('blocks.block')}
-                </Button>
-              </>
-            )
-          }
-        />
-      </div>
+      <SectionHeader
+        title={
+          <span className="flex min-w-0 items-center gap-4">
+            <CommunityAvatar url={member.avatarUrl} size={64} />
+            <span className="min-w-0 [overflow-wrap:anywhere]">@{member.handle}</span>
+          </span>
+        }
+        description={
+          <span className="font-mono text-meta">
+            {t('member.since', { date: formatLongDate(member.memberSince, locale) })}
+            {' · '}
+            {t('member.posts', { count: member.postCount })}
+          </span>
+        }
+        actions={
+          member.isMe ? (
+            <Link href="/communaute/profil" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              {t('member.edit')}
+            </Link>
+          ) : (
+            <>
+              <Button variant="secondary" size="sm" iconStart={<Flag size={16} aria-hidden="true" />} onClick={() => setReport({ kind: 'user', handle: member.handle })}>
+                {t('member.report')}
+              </Button>
+              <Button variant="secondary" size="sm" iconStart={<UserX size={16} aria-hidden="true" />} onClick={() => setBlocking(true)}>
+                {t('blocks.block')}
+              </Button>
+            </>
+          )
+        }
+      />
 
       {list.loading ? (
         <SkeletonGroup label={t('feed.loading')} className="grid gap-4">
@@ -132,7 +142,17 @@ function MemberView({ handle }: { handle: string }) {
           <ul className="m-0 grid list-none gap-4 p-0" aria-label={t('member.listLabel', { handle: member.handle })}>
             {list.items.map((post) => (
               <li key={post.id}>
-                <PostCard post={post} token={token} readOnly={isGuest} onReport={(p) => setReport({ kind: 'post', id: p.id })} onError={setToast} />
+                <PostCard
+                  post={post}
+                  token={token}
+                  readOnly={isGuest}
+                  onReport={(p) => setReport({ kind: 'post', id: p.id })}
+                  onLike={(state) => {
+                    list.update((items) => items.map((p) => (p.id === post.id ? { ...p, ...state } : p)));
+                    patchFeedPost(post.id, state);
+                  }}
+                  onError={setToast}
+                />
               </li>
             ))}
           </ul>
@@ -169,7 +189,7 @@ export default function CommunityMemberPage({ params }: { params: Promise<{ loca
   return (
     <CommunityGate>
       <CommunityPage narrow>
-        <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
+        <FeedBackLink>{t('post.backToFeed')}</FeedBackLink>
         <MemberView handle={decoded} />
       </CommunityPage>
     </CommunityGate>

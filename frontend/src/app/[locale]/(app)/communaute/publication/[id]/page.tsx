@@ -5,19 +5,23 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, AnimalSilhouette, Button, Card, EmptyState, Skeleton, SkeletonGroup, SkeletonText, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
+import { FeedBackLink } from '@/components/community/CommunityNav';
+import { forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
 import PostCard from '@/components/community/PostCard';
 import { CommentForm, CommentItem, type CommentActions } from '@/components/community/Comments';
 import EditPostModal from '@/components/community/EditPostModal';
 import { setUnreadActivity, useCommunityStatus } from '@/components/community/communityStatus';
 import ReportModal, { type ReportTarget } from '@/components/community/ReportModal';
-import { BackLink, ConfirmModal } from '@/components/community/primitives';
+import { ConfirmModal } from '@/components/community/primitives';
 import {
   communityApi,
   communityErrorKey,
+  lookupErrorKey,
   type CommunityComment,
   type CommunityErrorKey,
   type PostDetail,
 } from '@/lib/community';
+import { communityDecisionPath } from '@/lib/platform';
 import { shareWebPage } from '@/lib/share-page';
 
 type Confirm = { kind: 'post' } | { kind: 'comment'; comment: CommunityComment } | { kind: 'block'; handle: string };
@@ -87,7 +91,7 @@ function PostView({ id }: { id: string }) {
         setState({ id, error: null });
       })
       .catch((err: unknown) => {
-        if (!cancelled) setState({ id, error: communityErrorKey(err) });
+        if (!cancelled) setState({ id, error: lookupErrorKey(err) });
       });
     return () => {
       cancelled = true;
@@ -104,6 +108,13 @@ function PostView({ id }: { id: string }) {
       .then(({ count }) => setUnreadActivity(token, count))
       .catch(() => undefined);
   }, [loaded, isGuest, hasUnread, token, id]);
+
+  // Le fil où l'on revient montre la publication telle qu'on vient de la lire, de l'aimer ou de la corriger.
+  useEffect(() => {
+    if (!post) return;
+    const { body, media, editedAt, likedByMe, likeCount, commentCount, helpfulCommentId } = post;
+    patchFeedPost(post.id, { body, media, editedAt, likedByMe, likeCount, commentCount, helpfulCommentId });
+  }, [post]);
 
   const helpfulId = post?.helpfulCommentId ?? null;
 
@@ -212,6 +223,7 @@ function PostView({ id }: { id: string }) {
     try {
       if (confirm.kind === 'post') {
         await communityApi.deletePost(token, post.id);
+        patchFeedPost(post.id, null);
         router.replace('/communaute');
         return;
       }
@@ -223,6 +235,7 @@ function PostView({ id }: { id: string }) {
         setToast({ type: 'success', message: t('comments.deleted') });
       } else {
         await communityApi.block(token, confirm.handle);
+        forgetFeed();
         router.replace('/communaute');
         return;
       }
@@ -250,7 +263,7 @@ function PostView({ id }: { id: string }) {
           severity="info"
           title={t('post.operatorTitle')}
           action={
-            <Link href="/communaute/moderation" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+            <Link href="/communaute/moderation?onglet=masques" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
               {t('post.operatorAction')}
             </Link>
           }
@@ -262,7 +275,7 @@ function PostView({ id }: { id: string }) {
           severity="warning"
           title={t('post.hiddenTitle')}
           action={
-            <Link href="/communaute/decisions" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+            <Link href={post.decisionId ? communityDecisionPath(post.decisionId) : '/communaute/decisions'} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
               {t('actions.seeDecision')}
             </Link>
           }
@@ -279,69 +292,60 @@ function PostView({ id }: { id: string }) {
         readOnly={isGuest}
         onReport={(p) => setReport({ kind: 'post', id: p.id })}
         onShare={visible ? () => void share() : undefined}
+        onEdit={canEdit ? () => setEditing(true) : undefined}
+        onDelete={post.isMine ? () => setConfirm({ kind: 'post' }) : undefined}
+        onBlock={!post.isMine && post.author.handle ? () => setConfirm({ kind: 'block', handle: post.author.handle as string }) : undefined}
+        onLike={(state) => setPost((p) => (p ? { ...p, ...state } : p))}
         onError={(key) => setToast({ type: 'error', message: t(`errors.${key}.title`) })}
       />
 
-      <div className="-mt-2 flex flex-wrap gap-2">
-        {canEdit ? (
-          <Button variant="quiet" size="sm" onClick={() => setEditing(true)}>
-            {t('post.edit')}
-          </Button>
-        ) : null}
-        {post.isMine ? (
-          <Button variant="quiet" size="sm" onClick={() => setConfirm({ kind: 'post' })}>
-            {t('post.delete')}
-          </Button>
-        ) : post.author.handle ? (
-          <Button variant="quiet" size="sm" onClick={() => setConfirm({ kind: 'block', handle: post.author.handle as string })}>
-            {t('blocks.blockHandle', { handle: post.author.handle })}
-          </Button>
-        ) : null}
-      </div>
-
-      <Card
-        as="section"
-        title={isQuestion ? t('comments.answersTitle', { count: post.commentCount }) : t('comments.title', { count: post.commentCount })}
-        titleId="reponses"
-        headingLevel={2}
-      >
-        {isQuestion && post.isMine && !helpfulId && comments.length > 0 ? (
-          <p className="m-0 mb-2 text-ui text-ink-2">{t('comments.helpfulHint')}</p>
-        ) : null}
-        {comments.length === 0 ? (
-          <p className="m-0 py-2 text-body text-ink-2">{isQuestion ? t('comments.emptyQuestion') : t('comments.empty')}</p>
-        ) : (
-          <ul className="m-0 list-none divide-y divide-line p-0">
-            {comments.map((comment) => (
-              <CommentItem key={comment.id} comment={comment} token={token} actions={actions} />
-            ))}
-          </ul>
-        )}
-        {nextCursor ? (
-          <div className="pt-2">
-            <Button variant="secondary" size="sm" onClick={loadMoreComments} loading={loadingMore}>
-              {t('comments.more')}
-            </Button>
-          </div>
-        ) : null}
-
-        <div className="mt-4 border-t border-line pt-4">
-          {canWrite ? (
-            <CommentForm
-              token={token}
-              postId={post.id}
-              label={isQuestion ? t('comments.answerLabel') : t('comments.label')}
-              submitLabel={t('comments.send')}
-              onSaved={(comment) => {
-                setComments((prev) => [...prev, comment]);
-                setPost((p) => (p ? { ...p, commentCount: p.commentCount + 1 } : p));
-              }}
-            />
-          ) : visible ? (
-            <EligibilityNotice />
+      {visible || comments.length > 0 ? (
+        <Card
+          as="section"
+          title={isQuestion ? t('comments.answersTitle', { count: post.commentCount }) : t('comments.title', { count: post.commentCount })}
+          titleId="reponses"
+          headingLevel={2}
+        >
+          {isQuestion && post.isMine && !helpfulId && comments.length > 0 ? (
+            <p className="m-0 mb-4 text-ui text-ink-2">{t('comments.helpfulHint')}</p>
           ) : null}
-        </div>
-      </Card>
+          {comments.length === 0 ? (
+            <p className="m-0 text-body text-ink-2">{isQuestion ? t('comments.emptyQuestion') : t('comments.empty')}</p>
+          ) : (
+            <ul className="m-0 list-none divide-y divide-line p-0">
+              {comments.map((comment) => (
+                <CommentItem key={comment.id} comment={comment} token={token} actions={actions} />
+              ))}
+            </ul>
+          )}
+          {nextCursor ? (
+            <div className="pt-2">
+              <Button variant="secondary" size="sm" onClick={loadMoreComments} loading={loadingMore}>
+                {t('comments.more')}
+              </Button>
+            </div>
+          ) : null}
+
+          {visible ? (
+            <div className="mt-4 border-t border-line pt-4">
+              {canWrite ? (
+                <CommentForm
+                  token={token}
+                  postId={post.id}
+                  label={isQuestion ? t('comments.answerLabel') : t('comments.label')}
+                  submitLabel={t('comments.send')}
+                  onSaved={(comment) => {
+                    setComments((prev) => [...prev, comment]);
+                    setPost((p) => (p ? { ...p, commentCount: p.commentCount + 1 } : p));
+                  }}
+                />
+              ) : (
+                <EligibilityNotice />
+              )}
+            </div>
+          ) : null}
+        </Card>
+      ) : null}
 
       <EditPostModal
         key={`${post.id}-${editing}`}
@@ -384,7 +388,7 @@ export default function CommunityPostPage({ params }: { params: Promise<{ locale
   return (
     <CommunityGate>
       <CommunityPage narrow>
-        <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
+        <FeedBackLink>{t('post.backToFeed')}</FeedBackLink>
         <PostView id={id} />
       </CommunityPage>
     </CommunityGate>

@@ -1894,6 +1894,8 @@
     "join": {
       "title": "Andere Tierfreunde warten auf Sie",
       "body": "Zeigen Sie Ihre Tiere, stellen Sie Fragen, beantworten Sie die der anderen. Ein kostenloses Konto genügt.",
+      "linkedTitle": "Ein Konto, um diese Seite zu öffnen",
+      "linkedBody": "Die Seiten der Community lesen Sie mit einem kostenlosen Konto. Nach der Anmeldung landen Sie direkt auf dieser hier.",
       "register": "Kostenloses Konto erstellen",
       "login": "Ich habe schon ein Konto"
     },
@@ -2031,6 +2033,10 @@
         "title": "Derzeit nicht bearbeitbar",
         "body": "Dieser Inhalt wurde gemeldet oder ausgeblendet: Sein Text bleibt unverändert, bis das Team entscheidet. Löschen können Sie ihn weiterhin."
       },
+      "contentHidden": {
+        "title": "Dieser Inhalt ist ausgeblendet",
+        "body": "Stellen Sie ihn wieder her, oder lassen Sie ihn mit einer Begründung ausgeblendet."
+      },
       "ownCase": {
         "title": "Dieser Fall betrifft Sie",
         "body": "Eine andere Person aus dem Team muss darüber entscheiden."
@@ -2122,6 +2128,7 @@
       "byAuthor": "Foto von @{handle}",
       "fallback": "Foto eines Mitglieds",
       "open": "Ganz ansehen: {alt}",
+      "zoom": "Foto vergrößern",
       "previous": "Vorheriges Foto",
       "next": "Nächstes Foto"
     },
@@ -2185,6 +2192,8 @@
       "reply": "{count, plural, one {{name} hat Ihnen geantwortet} other {# neue Antworten für Sie (zuletzt: {name})}}",
       "like": "{others, plural, =0 {{name} gefällt Ihr Beitrag} one {{name} und einer weiteren Person gefällt Ihr Beitrag} other {{name} und # weiteren Personen gefällt Ihr Beitrag}}",
       "helpful": "{name} hat Ihre Antwort als hilfreich markiert",
+      "decisionHint": "Begründung und Widerspruchsmöglichkeiten lesen",
+      "answerHint": "Antwort des Teams lesen",
       "appeal": {
         "UPHELD": "Ihr Widerspruch wurde geprüft: Entscheidung bleibt bestehen",
         "REVERSED": "Ihrem Widerspruch wurde stattgegeben: Entscheidung aufgehoben"
@@ -2227,8 +2236,8 @@
       "operatorAction": "Zurück zur Moderation"
     },
     "comments": {
-      "title": "{count, plural, one {# Antwort} other {# Antworten}}",
-      "answersTitle": "{count, plural, one {# Antwort auf die Frage} other {# Antworten auf die Frage}}",
+      "title": "{count, plural, =0 {Antworten} one {# Antwort} other {# Antworten}}",
+      "answersTitle": "{count, plural, =0 {Antworten auf die Frage} one {# Antwort auf die Frage} other {# Antworten auf die Frage}}",
       "empty": "Noch keine Antwort. Ein freundliches Wort kommt immer gut an.",
       "emptyQuestion": "Noch hat niemand geantwortet. Wenn Sie es wissen, teilen Sie Ihre Erfahrung.",
       "label": "Ihre Antwort",
@@ -2342,7 +2351,7 @@
       "avatarRemoved": "Avatar entfernt",
       "avatarLater": "Profil erstellt. Der Avatar konnte nicht hochgeladen werden: Fügen Sie ihn in Ihrem Profil hinzu.",
       "acceptRules": "Ich habe die Regeln der Community gelesen und akzeptiere sie",
-      "rulesVersion": "Fassung {version}",
+      "rulesVersion": "Fassung: {version}",
       "readRules": "Regeln lesen",
       "rulesRequired": "Akzeptieren Sie die Regeln, um Ihr Profil zu erstellen.",
       "confirmAge": "Ich bin mindestens 15 Jahre alt",
@@ -2394,7 +2403,6 @@
       "notFoundTitle": "Profil nicht gefunden",
       "notFoundBody": "Dieser Benutzername existiert nicht, wurde geändert, oder dieses Mitglied ist für Sie nicht mehr sichtbar.",
       "posts": "{count, plural, one {# Beitrag} other {# Beiträge}}",
-      "postsLabel": "Anzahl der Beiträge",
       "since": "Mitglied seit dem {date}",
       "edit": "Mein Profil bearbeiten",
       "listLabel": "Beiträge von @{handle}",
@@ -2601,6 +2609,8 @@
         "statement": "Begründung",
         "statementHint": "Geht an die Autorin oder den Autor: Was genau ist das Problem?",
         "statementTooShort": "Schreiben Sie mindestens {min} Zeichen.",
+        "answer": "Ihre Antwort",
+        "answerHint": "Geht an das Mitglied: was Sie geprüft haben und was daraus folgt.",
         "days": "Dauer der Aussetzung (Tage)",
         "daysHint": "1 bis {max} Tage.",
         "daysRange": "Geben Sie eine Anzahl von Tagen zwischen 1 und {max} an.",
@@ -2613,6 +2623,12 @@
           "title": "Diesen Inhalt ausblenden",
           "body": "Nur die Autorin oder der Autor sieht ihn noch. Die Meldungen werden geschlossen, und Ihre Begründung wird zugestellt.",
           "confirm": "Ausblenden"
+        },
+        "keepHidden": {
+          "short": "Ausgeblendet lassen",
+          "title": "Diesen Inhalt ausgeblendet lassen",
+          "body": "Aus dem automatischen Ausblenden wird eine Entscheidung des Teams. Die Meldungen werden geschlossen, und Ihre Begründung wird zugestellt.",
+          "confirm": "Ausgeblendet lassen"
         },
         "delete": {
           "short": "Löschen",
@@ -2679,6 +2695,7 @@
       },
       "done": {
         "hide": "Inhalt ausgeblendet, Person benachrichtigt",
+        "keepHidden": "Inhalt bleibt ausgeblendet, Person benachrichtigt",
         "delete": "Inhalt gelöscht, Person benachrichtigt",
         "restore": "Inhalt wiederhergestellt",
         "dismiss": "Meldungen geschlossen",

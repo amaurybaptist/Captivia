@@ -54,13 +54,13 @@ describe('photos entières', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     unmount();
     show(<PhotoGrid post={one} token="t" zoomable />);
-    expect(screen.getByRole('button', { name: 'Voir en entier : Une chatte sur un coussin' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Voir en entier\u00a0: Une chatte sur un coussin' })).toBeInTheDocument();
   });
 
   it('visionneuse : flèches, bornes, glissement du doigt, Échap, retour du focus à la vignette', async () => {
     const three = post({ media: [media('m1', { alt: 'Le coq' }), media('m2', { alt: 'Le lapin' }), media('m3', { alt: 'Le cheval' })] });
     show(<PhotoGrid post={three} token="t" zoomable />);
-    const thumbnail = screen.getByRole('button', { name: 'Voir en entier : Le lapin' });
+    const thumbnail = screen.getByRole('button', { name: 'Voir en entier\u00a0: Le lapin' });
     thumbnail.focus();
     fireEvent.click(thumbnail);
 
@@ -89,6 +89,48 @@ describe('photos entières', () => {
     fireEvent.keyDown(viewer, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(thumbnail).toHaveFocus();
+  });
+
+  it('agrandir : bouton, double appui et pincement ; agrandie, la photo se parcourt au lieu de changer', async () => {
+    const two = post({ media: [media('m1', { alt: 'Le coq' }), media('m2', { alt: 'Le lapin' })] });
+    show(<PhotoGrid post={two} token="t" zoomable />);
+    fireEvent.click(screen.getByRole('button', { name: 'Voir en entier\u00a0: Le coq' }));
+    const viewer = await screen.findByRole('dialog');
+    const image = () => within(viewer).getByRole('img');
+    const zoom = within(viewer).getByRole('button', { name: 'Agrandir la photo' });
+    const surface = () => image().parentElement!;
+    const finger = (x: number, y = 100) => ({ clientX: x, clientY: y });
+    expect(zoom).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(zoom);
+    expect(zoom).toHaveAttribute('aria-pressed', 'true');
+    // La zone qui défile se parcourt au clavier ; flèches et glissement ne changent plus de photo.
+    expect(surface()).toHaveAttribute('tabindex', '0');
+    fireEvent.keyDown(viewer, { key: 'ArrowRight' });
+    fireEvent.touchStart(surface(), { touches: [finger(300)], changedTouches: [finger(300)] });
+    fireEvent.touchEnd(surface(), { touches: [], changedTouches: [finger(100)] });
+    expect(image()).toHaveAccessibleName('Le coq');
+
+    const tap = () => {
+      fireEvent.touchStart(surface(), { touches: [finger(80)], changedTouches: [finger(80)] });
+      fireEvent.touchEnd(surface(), { touches: [], changedTouches: [finger(80)] });
+    };
+    tap();
+    tap();
+    expect(zoom).toHaveAttribute('aria-pressed', 'false');
+    // Le double clic que le navigateur déduit du double appui ne défait pas la bascule.
+    fireEvent.doubleClick(surface());
+    expect(zoom).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.touchStart(surface(), { touches: [finger(100), finger(200)], changedTouches: [finger(200)] });
+    fireEvent.touchMove(surface(), { touches: [finger(50), finger(250)], changedTouches: [finger(250)] });
+    fireEvent.touchEnd(surface(), { touches: [], changedTouches: [finger(250)] });
+    expect(zoom).toHaveAttribute('aria-pressed', 'true');
+
+    // Photo suivante : entière de nouveau.
+    fireEvent.click(within(viewer).getByRole('button', { name: 'Photo suivante' }));
+    expect(image()).toHaveAccessibleName('Le lapin');
+    expect(zoom).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('photo d’un contenu masqué : demandée avec la session, jamais par son adresse publique', async () => {

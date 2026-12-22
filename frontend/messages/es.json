@@ -1894,6 +1894,8 @@
     "join": {
       "title": "Otros apasionados te esperan",
       "body": "Enseña a tus animales, haz tus preguntas, responde a las de los demás. Basta con una cuenta gratuita.",
+      "linkedTitle": "Una cuenta para abrir esta página",
+      "linkedBody": "Las páginas de la comunidad se leen con una cuenta gratuita. Al iniciar sesión, llegas directamente a esta.",
       "register": "Crear una cuenta gratuita",
       "login": "Ya tengo una cuenta"
     },
@@ -2031,6 +2033,10 @@
         "title": "No se puede modificar por ahora",
         "body": "Este contenido se ha denunciado u ocultado: conserva su texto hasta que el equipo decida. Sí puedes eliminarlo."
       },
+      "contentHidden": {
+        "title": "Este contenido está oculto",
+        "body": "Restablécelo, o mantenlo oculto con un motivo."
+      },
       "ownCase": {
         "title": "Este caso te afecta",
         "body": "Otra persona del equipo debe tomar esta decisión."
@@ -2122,6 +2128,7 @@
       "byAuthor": "Foto publicada por @{handle}",
       "fallback": "Foto de un miembro",
       "open": "Ver entera: {alt}",
+      "zoom": "Ampliar la foto",
       "previous": "Foto anterior",
       "next": "Foto siguiente"
     },
@@ -2185,6 +2192,8 @@
       "reply": "{count, plural, one {{name} te ha respondido} other {# respuestas nuevas para ti (la última: {name})}}",
       "like": "{others, plural, =0 {A {name} le gusta tu publicación} one {A {name} y a otra persona les gusta tu publicación} other {A {name} y a # personas más les gusta tu publicación}}",
       "helpful": "{name} ha marcado tu respuesta como útil",
+      "decisionHint": "Leer el motivo y las vías de recurso",
+      "answerHint": "Leer la respuesta del equipo",
       "appeal": {
         "UPHELD": "Tu recurso se ha revisado: decisión mantenida",
         "REVERSED": "Tu recurso ha sido aceptado: decisión anulada"
@@ -2227,8 +2236,8 @@
       "operatorAction": "Volver a la moderación"
     },
     "comments": {
-      "title": "{count, plural, one {# respuesta} other {# respuestas}}",
-      "answersTitle": "{count, plural, one {# respuesta a la pregunta} other {# respuestas a la pregunta}}",
+      "title": "{count, plural, =0 {Respuestas} one {# respuesta} other {# respuestas}}",
+      "answersTitle": "{count, plural, =0 {Respuestas a la pregunta} one {# respuesta a la pregunta} other {# respuestas a la pregunta}}",
       "empty": "Todavía no hay respuestas. Una palabra amable siempre se agradece.",
       "emptyQuestion": "Nadie ha respondido todavía. Si lo sabes, comparte lo que has vivido.",
       "label": "Tu respuesta",
@@ -2342,7 +2351,7 @@
       "avatarRemoved": "Avatar quitado",
       "avatarLater": "Perfil creado. No se pudo enviar el avatar: añádelo desde tu perfil.",
       "acceptRules": "He leído y acepto las normas de la comunidad",
-      "rulesVersion": "versión {version}",
+      "rulesVersion": "versión: {version}",
       "readRules": "Leer las normas",
       "rulesRequired": "Acepta las normas para crear tu perfil.",
       "confirmAge": "Tengo 15 años o más",
@@ -2394,7 +2403,6 @@
       "notFoundTitle": "Perfil no encontrado",
       "notFoundBody": "Este nombre de usuario no existe, ha cambiado o este miembro ya no es visible para ti.",
       "posts": "{count, plural, one {# publicación} other {# publicaciones}}",
-      "postsLabel": "Número de publicaciones",
       "since": "Miembro desde el {date}",
       "edit": "Editar mi perfil",
       "listLabel": "Publicaciones de @{handle}",
@@ -2601,6 +2609,8 @@
         "statement": "Exposición de motivos",
         "statementHint": "Se envía al autor: qué es exactamente lo que falla.",
         "statementTooShort": "Escribe al menos {min} caracteres.",
+        "answer": "Tu respuesta",
+        "answerHint": "Se envía al miembro: qué has comprobado y qué se deriva de ello.",
         "days": "Duración de la suspensión (días)",
         "daysHint": "De 1 a {max} días.",
         "daysRange": "Indica un número de días entre 1 y {max}.",
@@ -2613,6 +2623,12 @@
           "title": "Ocultar este contenido",
           "body": "Solo su autor podrá verlo. Las denuncias se cierran y el autor recibe tu explicación.",
           "confirm": "Ocultar"
+        },
+        "keepHidden": {
+          "short": "Mantener oculto",
+          "title": "Mantener oculto este contenido",
+          "body": "El ocultamiento automático pasa a ser una decisión del equipo. Las denuncias se cierran y el autor recibe tu explicación.",
+          "confirm": "Mantener oculto"
         },
         "delete": {
           "short": "Eliminar",
@@ -2679,6 +2695,7 @@
       },
       "done": {
         "hide": "Contenido ocultado, autor avisado",
+        "keepHidden": "Contenido mantenido oculto, autor avisado",
         "delete": "Contenido eliminado, autor avisado",
         "restore": "Contenido restablecido",
         "dismiss": "Denuncias archivadas",

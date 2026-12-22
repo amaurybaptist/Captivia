@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useId, useState, type FormEvent } from 'react';
+import { Suspense, useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { PenLine, Search, X } from 'lucide-react';
@@ -9,10 +9,11 @@ import { AnimalSilhouette, Button, EmptyState, Field, SectionHeader, SkeletonGro
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
 import CommunityAside from '@/components/community/CommunityAside';
 import CommunityNav from '@/components/community/CommunityNav';
+import { patchFeedPost, recallFeed, rememberFeed } from '@/components/community/communityMemory';
 import PostCard, { PostCardSkeleton } from '@/components/community/PostCard';
 import ReportModal, { type ReportTarget } from '@/components/community/ReportModal';
 import { LoadMore, useCursorList } from '@/components/community/useCursorList';
-import { feedQuery, normalizeSearch, parseFeedFilters } from '@/components/community/filters';
+import { TYPE_SLUGS, feedQuery, normalizeSearch, parseFeedFilters } from '@/components/community/filters';
 import {
   COMMUNITY_CATEGORIES,
   COMMUNITY_LIMITS,
@@ -41,18 +42,48 @@ function Feed() {
   const searchParams = useSearchParams();
   const panelId = useId();
   const noticeId = useId();
+  const currentAddress = searchParams.toString();
+  const [address, setAddress] = useState(currentAddress);
   const [filters, setFilters] = useState(() => parseFeedFilters(searchParams));
   const { type, category, q } = filters;
   const [draft, setDraft] = useState(q ?? '');
+  // L'adresse change sans quitter la page (onglet « Fil », bouton du navigateur) : les filtres la suivent.
+  if (address !== currentAddress) {
+    const next = parseFeedFilters(searchParams);
+    setAddress(currentAddress);
+    setFilters(next);
+    if (next.q !== q) setDraft(next.q ?? '');
+  }
   const [searchError, setSearchError] = useState(false);
   // Téléphone : recherche et espèces repliées, pour que la première publication reste à l'écran.
   const [panelOpen, setPanelOpen] = useState(category !== null || q !== null);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [toast, setToast] = useState<CommunityErrorKey | null>(null);
 
-  const key = `${type ?? ''}|${category ?? ''}|${q ?? ''}`;
+  const query = feedQuery(filters);
+  // Retour d'une publication : même liste, même endroit, sans tout relire.
+  const [left] = useState(() => recallFeed(token, query));
   const fetchPage = useCallback((cursor: string | null) => communityApi.feed(token, { type, category, q }, cursor), [token, type, category, q]);
-  const list = useCursorList<CommunityPost>(key, fetchPage);
+  const list = useCursorList<CommunityPost>(query, fetchPage, left);
+
+  const shown = useRef({ query, items: list.items, cursor: list.cursor });
+  useEffect(() => {
+    shown.current = { query, items: list.items, cursor: list.cursor };
+  });
+  useEffect(() => {
+    let scrollY = left?.scrollY ?? 0;
+    // Après la remise en haut de page que fait toute navigation.
+    const frame = scrollY > 0 ? requestAnimationFrame(() => window.scrollTo(0, scrollY)) : 0;
+    const onScroll = () => {
+      scrollY = window.scrollY;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      if (shown.current.items.length > 0) rememberFeed({ token, ...shown.current, scrollY });
+    };
+  }, [token, left]);
 
   const applyFilters = (next: Partial<FeedFilters>) => {
     const merged = { ...filters, ...next };
@@ -93,7 +124,7 @@ function Feed() {
               {publish}
             </Button>
           ) : (
-            <Link href="/communaute/nouvelle" className={buttonClasses()}>
+            <Link href={type ? `/communaute/nouvelle?type=${TYPE_SLUGS[type]}` : '/communaute/nouvelle'} className={buttonClasses()}>
               {publish}
             </Link>
           )
@@ -178,6 +209,14 @@ function Feed() {
                 </select>
               </Field>
             </div>
+            {category && !panelOpen ? (
+              <p className="m-0 flex flex-wrap items-center gap-x-3 text-ui text-ink-2 sm:hidden">
+                <span>{t(`categories.${category}`)}</span>
+                <Button variant="quiet" size="sm" iconStart={<X size={16} aria-hidden="true" />} onClick={() => applyFilters({ category: null })}>
+                  {t('feed.allCategories')}
+                </Button>
+              </p>
+            ) : null}
             {q ? (
               <p className="m-0 flex flex-wrap items-center gap-x-3 text-ui text-ink-2">
                 <span dir="auto">{t('feed.searchResults', { q })}</span>
@@ -230,12 +269,16 @@ function Feed() {
                       token={token}
                       readOnly={isGuest}
                       onReport={(p) => setReport({ kind: 'post', id: p.id })}
+                      onLike={(state) => {
+                        list.update((items) => items.map((p) => (p.id === post.id ? { ...p, ...state } : p)));
+                        patchFeedPost(post.id, state);
+                      }}
                       onError={setToast}
                     />
                   </li>
                 ))}
               </ul>
-              <LoadMore count={list.items.length} hasMore={list.hasMore} loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} />
+              <LoadMore count={list.items.length} hasMore={list.hasMore} loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} endMark />
             </>
           )}
         </div>

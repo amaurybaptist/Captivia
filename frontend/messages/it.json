@@ -1894,6 +1894,8 @@
     "join": {
       "title": "Altri appassionati ti aspettano",
       "body": "Mostra i tuoi animali, fai le tue domande, rispondi a quelle degli altri. Basta un account gratuito.",
+      "linkedTitle": "Un account per aprire questa pagina",
+      "linkedBody": "Le pagine della community si leggono con un account gratuito. Dopo l'accesso arrivi direttamente su questa.",
       "register": "Crea un account gratuito",
       "login": "Ho già un account"
     },
@@ -2031,6 +2033,10 @@
         "title": "Per ora non modificabile",
         "body": "Questo contenuto è stato segnalato o nascosto: il testo resta com'è fino alla decisione del team. Puoi comunque eliminarlo."
       },
+      "contentHidden": {
+        "title": "Questo contenuto è nascosto",
+        "body": "Ripristinalo, oppure lascialo nascosto con un motivo."
+      },
       "ownCase": {
         "title": "Questo caso ti riguarda",
         "body": "La decisione spetta a un'altra persona del team."
@@ -2122,6 +2128,7 @@
       "byAuthor": "Foto pubblicata da @{handle}",
       "fallback": "Foto di un membro",
       "open": "Vedi intera: {alt}",
+      "zoom": "Ingrandisci la foto",
       "previous": "Foto precedente",
       "next": "Foto successiva"
     },
@@ -2185,6 +2192,8 @@
       "reply": "{count, plural, one {{name} ti ha risposto} other {# nuove risposte per te (l'ultima: {name})}}",
       "like": "{others, plural, =0 {A {name} piace il tuo post} one {A {name} e a un'altra persona piace il tuo post} other {A {name} e ad altre # persone piace il tuo post}}",
       "helpful": "{name} ha segnato la tua risposta come utile",
+      "decisionHint": "Leggi il motivo e come contestarla",
+      "answerHint": "Leggi la risposta del team",
       "appeal": {
         "UPHELD": "Il tuo ricorso è stato esaminato: decisione confermata",
         "REVERSED": "Il tuo ricorso è stato accolto: decisione annullata"
@@ -2227,8 +2236,8 @@
       "operatorAction": "Torna alla moderazione"
     },
     "comments": {
-      "title": "{count, plural, one {# risposta} other {# risposte}}",
-      "answersTitle": "{count, plural, one {# risposta alla domanda} other {# risposte alla domanda}}",
+      "title": "{count, plural, =0 {Risposte} one {# risposta} other {# risposte}}",
+      "answersTitle": "{count, plural, =0 {Risposte alla domanda} one {# risposta alla domanda} other {# risposte alla domanda}}",
       "empty": "Ancora nessuna risposta. Una parola gentile fa sempre piacere.",
       "emptyQuestion": "Nessuno ha ancora risposto. Se lo sai, condividi la tua esperienza.",
       "label": "La tua risposta",
@@ -2342,7 +2351,7 @@
       "avatarRemoved": "Avatar tolto",
       "avatarLater": "Profilo creato. Non è stato possibile inviare l'avatar: aggiungilo dal tuo profilo.",
       "acceptRules": "Ho letto e accetto le regole della community",
-      "rulesVersion": "versione {version}",
+      "rulesVersion": "versione: {version}",
       "readRules": "Leggi le regole",
       "rulesRequired": "Accetta le regole per creare il tuo profilo.",
       "confirmAge": "Ho almeno 15 anni",
@@ -2394,7 +2403,6 @@
       "notFoundTitle": "Profilo non trovato",
       "notFoundBody": "Questo nome utente non esiste, è cambiato, oppure questo membro non è più visibile per te.",
       "posts": "{count, plural, one {# post} other {# post}}",
-      "postsLabel": "Numero di post",
       "since": "Membro dal {date}",
       "edit": "Modifica il mio profilo",
       "listLabel": "Post di @{handle}",
@@ -2601,6 +2609,8 @@
         "statement": "Motivazione",
         "statementHint": "Inviata all'autore: qual è esattamente il problema.",
         "statementTooShort": "Scrivi almeno {min} caratteri.",
+        "answer": "La tua risposta",
+        "answerHint": "Inviata al membro: che cosa hai verificato e che cosa ne consegue.",
         "days": "Durata della sospensione (giorni)",
         "daysHint": "Da 1 a {max} giorni.",
         "daysRange": "Indica un numero di giorni tra 1 e {max}.",
@@ -2613,6 +2623,12 @@
           "title": "Nascondi questo contenuto",
           "body": "Solo il suo autore potrà vederlo. Le segnalazioni vengono chiuse e l'autore riceve la tua spiegazione.",
           "confirm": "Nascondi"
+        },
+        "keepHidden": {
+          "short": "Lascia nascosto",
+          "title": "Lascia nascosto questo contenuto",
+          "body": "L'oscuramento automatico diventa una decisione del team. Le segnalazioni vengono chiuse e l'autore riceve la tua spiegazione.",
+          "confirm": "Lascia nascosto"
         },
         "delete": {
           "short": "Elimina",
@@ -2652,10 +2668,10 @@
           "confirm": "Conferma"
         },
         "reverse": {
-          "short": "Annulla la decisione",
-          "title": "Annulla la decisione",
+          "short": "Revoca la decisione",
+          "title": "Revoca la decisione",
           "body": "Il contenuto nascosto viene ripristinato, il nome restituito o la sospensione revocata. Il membro riceve la tua risposta.",
-          "confirm": "Annulla la decisione",
+          "confirm": "Revoca la decisione",
           "bodyDeleted": "Il contenuto eliminato non tornerà: di' al membro che può pubblicarlo di nuovo. Riceve la tua risposta."
         },
         "removeAvatar": {
@@ -2679,6 +2695,7 @@
       },
       "done": {
         "hide": "Contenuto nascosto, autore avvisato",
+        "keepHidden": "Contenuto lasciato nascosto, autore avvisato",
         "delete": "Contenuto eliminato, autore avvisato",
         "restore": "Contenuto ripristinato",
         "dismiss": "Segnalazioni archiviate",
@@ -2697,7 +2714,7 @@
       "membersEmptyBody": "I profili segnalati compariranno qui, dalla segnalazione più vecchia alla più recente.",
       "suspendedUntil": "Sospeso fino al {date}",
       "pastDecisions": "Ultime decisioni su questo membro",
-      "appealDeleted": "Il contenuto è stato eliminato: annullare la decisione non lo farà tornare. Il membro potrà pubblicarlo di nuovo.",
+      "appealDeleted": "Il contenuto è stato eliminato: revocare la decisione non lo farà tornare. Il membro potrà pubblicarlo di nuovo.",
       "blockedBy": {
         "OWN_CASE": "Questo ricorso è tuo: lo esaminerà un'altra persona del team.",
         "SAME_OPERATOR": "Hai preso tu la decisione contestata: questo ricorso lo esaminerà un'altra persona del team."

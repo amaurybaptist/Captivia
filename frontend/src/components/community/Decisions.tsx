@@ -10,6 +10,7 @@ import {
   COMMUNITY_REASONS,
   communityApi,
   communityErrorKey,
+  lookupErrorKey,
   formatLongDate,
   type CommunityErrorKey,
   type ModerationDecision,
@@ -160,7 +161,7 @@ export function MyReports() {
               const postId = r.targetType === 'POST' ? r.targetId : null;
               const outcome = outcomeOf(r);
               return (
-                <li key={r.id} className="grid gap-1 py-3">
+                <li key={r.id} className="grid gap-1 py-3 first:pt-0">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-ui font-medium text-ink">
                       {r.targetType === 'USER' && r.targetHandle ? `@${r.targetHandle}` : t(`moderation.target.${r.targetType}`)} · {reasonOf(r.reason)}
@@ -223,7 +224,7 @@ export function DecisionDetail({ id }: { id: string }) {
     communityApi
       .myDecision(token, id)
       .then((data) => !cancelled && setState({ id, data, error: null }))
-      .catch((err: unknown) => !cancelled && setState({ id, data: null, error: communityErrorKey(err) }));
+      .catch((err: unknown) => !cancelled && setState({ id, data: null, error: lookupErrorKey(err) }));
     return () => {
       cancelled = true;
     };
@@ -281,8 +282,6 @@ export function DecisionDetail({ id }: { id: string }) {
   };
 
   const facts: Array<[string, React.ReactNode]> = [
-    [t('decisions.facts.date'), <span key="d" className="font-mono">{formatLongDate(d.createdAt, locale)}</span>],
-    [t('decisions.facts.reason'), reasonOf(d.reason)],
     [
       t('decisions.facts.target'),
       <span key="t">
@@ -304,14 +303,20 @@ export function DecisionDetail({ id }: { id: string }) {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="grid content-start gap-6 lg:col-span-7">
           <Card as="section" title={t('decisions.statementTitle')} titleId="motifs">
+            {d.reason ? (
+              <p className="m-0 mb-3 grid gap-0.5">
+                <span className="text-meta text-ink-2">{t('decisions.facts.reason')}</span>
+                <span className="text-ui font-medium text-ink">{reasonOf(d.reason)}</span>
+              </p>
+            ) : null}
             <PlainText text={statementOf(d)} className="text-body text-ink" />
             {d.targetId && d.targetType === 'POST' ? (
-              <Link href={communityPostPath(d.targetId)} className="mt-4 inline-block text-ui text-accent-text underline underline-offset-2">
+              <Link href={communityPostPath(d.targetId)} className="mt-2 inline-flex min-h-11 items-center text-ui text-accent-text underline underline-offset-2">
                 {t('decisions.seeContent')}
               </Link>
             ) : null}
             {d.targetType === 'USER' && (d.action === 'HIDE' || d.action === 'DELETE') ? (
-              <Link href="/communaute/profil" className="mt-4 inline-block text-ui text-accent-text underline underline-offset-2">
+              <Link href="/communaute/profil" className="mt-2 inline-flex min-h-11 items-center text-ui text-accent-text underline underline-offset-2">
                 {t(d.action === 'HIDE' ? 'decisions.chooseHandle' : 'decisions.chooseAvatar')}
               </Link>
             ) : null}
@@ -323,6 +328,7 @@ export function DecisionDetail({ id }: { id: string }) {
                 <AppealBadge status={d.appealStatus} />
                 {d.appealStatus === 'REVERSED' && deletedContent ? <p className="m-0 text-body text-ink">{t('decisions.reversedDeleted')}</p> : null}
                 {d.appealStatement ? <PlainText text={d.appealStatement} className="text-body text-ink" /> : <p className="m-0 text-body text-ink-2">{t('decisions.appealPendingBody')}</p>}
+                {d.appealStatus === 'PENDING' && deletedContent ? <p className="m-0 text-body text-ink-2">{t('decisions.appealDeleted')}</p> : null}
                 {d.appealResolvedAt ? <p className="m-0 font-mono text-meta text-ink-2">{formatLongDate(d.appealResolvedAt, locale)}</p> : null}
               </div>
             </Card>

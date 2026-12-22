@@ -8,11 +8,12 @@ import { Alert, Button, Card, Field, SectionHeader, Toast } from '@/components/u
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
 import { PersonalLinks, RulesDigest } from '@/components/community/CommunityAside';
 import CommunityNav from '@/components/community/CommunityNav';
-import { CommunityAvatar, ConfirmModal } from '@/components/community/primitives';
+import { CommunityAvatar, ConfirmModal, focusFirstInvalid } from '@/components/community/primitives';
 import {
   communityApi,
   communityErrorKey,
   formatLongDate,
+  formatRulesVersion,
   isValidHandleFormat,
   normalizeHandleInput,
   type CommunityErrorKey,
@@ -37,6 +38,7 @@ function useImageErrorMessage() {
 /** Activation explicite du profil public : pseudo, avatar facultatif, règles acceptées (version). */
 function ActivationForm() {
   const t = useTranslations('community');
+  const locale = useLocale();
   const { token, me, reloadMe } = useCommunity();
   const id = useId();
   const imageError = useImageErrorMessage();
@@ -66,15 +68,19 @@ function ActivationForm() {
     onError: setAvatarError,
   });
 
-  const submit = async (event: FormEvent) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const value = normalizeHandleInput(handle);
     const next: typeof errors = {};
     if (!isValidHandleFormat(value)) next.handle = t('errors.handleInvalid.body');
     if (!accepted) next.rules = t('profile.rulesRequired');
     if (me.ageConfirmationRequired && !ageConfirmed) next.age = t('profile.ageRequired');
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    if (Object.keys(next).length > 0) {
+      focusFirstInvalid(form);
+      return;
+    }
     setBusy(true);
     setSubmitError(null);
     try {
@@ -96,10 +102,10 @@ function ActivationForm() {
       await reloadMe();
     } catch (err) {
       const key = communityErrorKey(err);
-      if (HANDLE_ERRORS.includes(key)) setErrors({ handle: t(`errors.${key}.body`) });
-      else {
-        setSubmitError(key);
-      }
+      if (HANDLE_ERRORS.includes(key)) {
+        setErrors({ handle: t(`errors.${key}.body`) });
+        focusFirstInvalid(form);
+      } else setSubmitError(key);
     } finally {
       setBusy(false);
     }
@@ -163,7 +169,7 @@ function ActivationForm() {
               />
               <span>
                 {t('profile.acceptRules')}{' '}
-                <span className="font-mono text-meta text-ink-2">{t('profile.rulesVersion', { version: me.currentRulesVersion })}</span>
+                <span className="font-mono text-meta text-ink-2">{t('profile.rulesVersion', { version: formatRulesVersion(me.currentRulesVersion, locale) })}</span>
               </span>
             </label>
             <Link href="/communaute/regles" className="ml-7 justify-self-start text-ui text-accent-text underline underline-offset-2">
@@ -212,7 +218,7 @@ function ActivationForm() {
         <RulesDigest />
         <Card tone="outline" padding="md" className="grid gap-2">
           <h2 className="m-0 font-display text-h4 font-semibold text-ink">{t('profile.visibleTitle')}</h2>
-          <ul className="m-0 grid gap-1 pl-5 text-ui text-ink-2">
+          <ul className="m-0 grid list-disc gap-1 pl-5 text-ui text-ink-2">
             <li>{t('profile.visibleHandle')}</li>
             <li>{t('profile.visibleAvatar')}</li>
             <li>{t('profile.visiblePosts')}</li>
@@ -388,7 +394,7 @@ function ProfileSettings() {
       {rulesOutdated ? (
         <Alert
           severity="warning"
-          title={t('profile.rulesUpdatedTitle', { version: me.currentRulesVersion })}
+          title={t('profile.rulesUpdatedTitle', { version: formatRulesVersion(me.currentRulesVersion, locale) })}
           action={
             <Button size="sm" loading={saving === 'rules'} onClick={() => run('rules', () => communityApi.updateProfile(token, { acceptRulesVersion: me.currentRulesVersion }), t('profile.rulesAccepted'))}>
               {t('profile.acceptNewRules')}
@@ -463,7 +469,8 @@ function ProfileSettings() {
                 <dd className="m-0 font-mono text-ink">{formatLongDate(profile.createdAt, locale)}</dd>
                 <dt className="text-ink-2">{t('profile.rulesAcceptedOn')}</dt>
                 <dd className="m-0 font-mono text-ink">
-                  {formatLongDate(profile.rulesAcceptedAt, locale)} · <span className="whitespace-nowrap">{profile.rulesVersion}</span>
+                  {formatLongDate(profile.rulesAcceptedAt, locale)}
+                  <span className="block text-meta text-ink-2">{t('profile.rulesVersion', { version: formatRulesVersion(profile.rulesVersion, locale) })}</span>
                 </dd>
               </dl>
             </div>

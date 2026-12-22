@@ -1,10 +1,13 @@
 'use client';
 
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { cx } from '@/components/ui';
 import { useCommunity } from './CommunityGate';
+import { feedPath, forgetFeed } from './communityMemory';
 import { useCommunityStatus } from './communityStatus';
+import { BackLink } from './primitives';
 
 export type CommunitySection = 'feed' | 'activity' | 'profile' | 'moderation';
 
@@ -24,6 +27,13 @@ export function CountPill({ count, label, active = true }: { count: number; labe
   );
 }
 
+/** Retour au fil quitté, avec ses filtres. */
+export function FeedBackLink({ children }: { children: ReactNode }) {
+  const { token } = useCommunity();
+  const [href] = useState(() => feedPath(token));
+  return <BackLink href={href}>{children}</BackLink>;
+}
+
 /**
  * Les pages du volet, en tête de chacune : fil, activité, profil et, pour l'équipe, modération.
  * Un invité ne lit que le fil : rien à relier.
@@ -32,6 +42,10 @@ export default function CommunityNav({ current }: { current: CommunitySection })
   const t = useTranslations('community.nav');
   const { isGuest } = useCommunity();
   const { unread, isOperator, pending } = useCommunityStatus();
+  // Une autre page du volet, et non une publication lue en passant : le fil se relira du début.
+  useEffect(() => {
+    if (current !== 'feed') forgetFeed();
+  }, [current]);
   if (isGuest) return null;
 
   const items: { key: CommunitySection; href: string; count?: number; label?: string }[] = [

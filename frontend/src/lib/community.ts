@@ -99,6 +99,8 @@ export type PostDetail = CommunityPost & {
   comments: Page<CommunityComment>;
   /** Vue d'opérateur : la publication masquée d'un autre membre, lisible pour décider. */
   operatorView?: boolean;
+  /** Pour l'auteur d'une publication masquée : la décision à lire. */
+  decisionId?: string | null;
 };
 
 export type IneligibilityReason =
@@ -572,6 +574,14 @@ export function formatLongDate(iso: string | null | undefined, locale: string): 
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
 }
 
+/** Version des règles (`2026-10`) telle qu'on la lit : « octobre 2026 ». Un autre format reste tel quel. */
+export function formatRulesVersion(version: string, locale: string): string {
+  const parts = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(version);
+  if (!parts) return version;
+  const month = new Date(Date.UTC(Number(parts[1]), Number(parts[2]) - 1, 1));
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(month);
+}
+
 // ---------------------------------------------------------------------------------------------
 // Erreurs
 // ---------------------------------------------------------------------------------------------
@@ -608,6 +618,7 @@ export type CommunityErrorKey =
   | 'invalidParent'
   | 'notAuthor'
   | 'editLocked'
+  | 'contentHidden'
   | 'ownCase'
   | 'sameOperator'
   | 'statementRequired'
@@ -643,6 +654,7 @@ const CODE_TO_KEY: Record<string, CommunityErrorKey> = {
   COMMUNITY_NOT_POST_AUTHOR: 'notAuthor',
   COMMUNITY_NOT_A_QUESTION: 'generic',
   COMMUNITY_EDIT_LOCKED: 'editLocked',
+  COMMUNITY_CONTENT_HIDDEN: 'contentHidden',
   COMMUNITY_OWN_CASE: 'ownCase',
   COMMUNITY_APPEAL_SAME_OPERATOR: 'sameOperator',
   COMMUNITY_STATEMENT_REQUIRED: 'statementRequired',
@@ -666,6 +678,11 @@ export function communityErrorKey(err: unknown): CommunityErrorKey {
   if (err.status === 404) return 'notFound';
   if (err.status === 403) return 'forbidden';
   return 'generic';
+}
+
+/** Lecture par l'adresse : un identifiant mal formé (400) est, pour le lecteur, une page qui n'existe pas. */
+export function lookupErrorKey(err: unknown): CommunityErrorKey {
+  return err instanceof ApiError && err.status === 400 ? 'notFound' : communityErrorKey(err);
 }
 
 /** Raisons d'inéligibilité → clé d'erreur (même texte qu'un refus de l'API). */

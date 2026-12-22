@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Camera, Lock, MessageCircle } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { ApiError, api } from '@/lib/api';
 import {
@@ -20,6 +20,7 @@ import { communityDecisionPath } from '@/lib/platform';
 import { useAuthHref } from '@/lib/return-path';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
 import { Alert, Button, SectionHeader, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
+import { knownMe, rememberMe } from './communityMemory';
 import { useCommunityAvailability } from './primitives';
 
 export interface CommunitySession {
@@ -58,8 +59,8 @@ export function GateSkeleton() {
   );
 }
 
-/** Annonce et invitation : ce qu'on trouve dans la communauté, une photo, les actions. */
-function Introduction({ title, lead, actions }: { title: string; lead: string; actions: ReactNode }) {
+/** Annonce et invitation : ce qu'on trouve dans la communauté, une photo, les actions (`actFirst` : dès l'arrivée). */
+function Introduction({ title, lead, actions, actFirst = false }: { title: string; lead: string; actions: ReactNode; actFirst?: boolean }) {
   const t = useTranslations('community');
   const points = [
     { key: 'show', Icon: Camera },
@@ -70,6 +71,7 @@ function Introduction({ title, lead, actions }: { title: string; lead: string; a
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       <div className="grid content-start gap-6 lg:col-span-7">
         <SectionHeader title={title} description={lead} />
+        {actFirst ? <div className="flex flex-wrap items-center gap-3 pb-2">{actions}</div> : null}
         <ul className="m-0 grid list-none gap-0 divide-y divide-line p-0">
           {points.map(({ key, Icon }) => (
             <li key={key} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 py-4 first:pt-0">
@@ -81,7 +83,7 @@ function Introduction({ title, lead, actions }: { title: string; lead: string; a
             </li>
           ))}
         </ul>
-        <div className="flex flex-wrap items-center gap-3">{actions}</div>
+        {actFirst ? null : <div className="flex flex-wrap items-center gap-3">{actions}</div>}
         <p className="m-0 max-w-prose text-ui text-ink-2">
           {t('intro.rulesNote')}{' '}
           <Link href="/communaute/regles" className="text-accent-text underline underline-offset-2">
@@ -110,15 +112,21 @@ export function CommunitySoon() {
   );
 }
 
+/** Pages que l'on ouvre par un lien reçu (partage, e-mail) : on dit pourquoi elles demandent un compte. */
+const LINKED_PAGES = /^\/communaute\/(publication|u|decisions)(\/|$)/;
+
 /** Visiteur sans session : la communauté demande un compte ; la page demandée s'ouvre après la connexion. */
 function JoinInvite() {
   const t = useTranslations('community');
+  const linked = LINKED_PAGES.test(usePathname());
   const registerHref = useAuthHref('/register');
   const loginHref = useAuthHref('/login');
   return (
     <Introduction
-      title={t('join.title')}
-      lead={t('join.body')}
+      title={t(linked ? 'join.linkedTitle' : 'join.title')}
+      lead={t(linked ? 'join.linkedBody' : 'join.body')}
+      // Venu pour une page précise : la connexion d'abord, la présentation ensuite.
+      actFirst={linked}
       actions={
         <>
           <Link href={registerHref} className={buttonClasses()}>
@@ -260,7 +268,7 @@ export function CommunityNotice({
 export default function CommunityGate({ children }: { children: ReactNode }) {
   const availability = useCommunityAvailability();
   const { user, token, isLoading } = useAuth();
-  const [me, setMe] = useState<CommunityMe | null>(null);
+  const [loaded, setLoaded] = useState<{ token: string; me: CommunityMe } | null>(null);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -269,7 +277,8 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
     try {
       const data = await communityApi.me(token);
       markCommunityAvailable();
-      setMe(data);
+      rememberMe(token, data);
+      setLoaded({ token, me: data });
       setError(null);
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
@@ -288,7 +297,8 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
       .then((data) => {
         if (cancelled) return;
         markCommunityAvailable();
-        setMe(data);
+        rememberMe(token, data);
+        setLoaded({ token, me: data });
         setError(null);
       })
       .catch((err: unknown) => {
@@ -309,7 +319,9 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
   if (availability === 'unavailable') return instead(<CommunitySoon />);
   if (isLoading) return instead(<GateSkeleton />);
   if (!token || !user) return instead(<JoinInvite />);
-  if (error) {
+  // Compte déjà lu pendant la visite : la page s'affiche tout de suite, il est relu derrière.
+  const me = loaded?.token === token ? loaded.me : knownMe(token);
+  if (error && !(me && error === 'network')) {
     return instead(
       <CommunityNotice
         errorKey={error}
@@ -356,7 +368,7 @@ export function EligibilityNotice({ className, id }: { className?: string; id?: 
     <div id={id} className={className}>
       <CommunityNotice
         errorKey={key}
-        severity="info"
+        severity={key === 'suspended' ? 'warning' : 'info'}
         token={token}
         suspendedUntil={until ? formatLongDate(until, locale) : null}
         accountWide={key === 'suspended' && !me.profile}
