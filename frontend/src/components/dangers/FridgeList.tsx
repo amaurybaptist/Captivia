@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore, type Ref } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
 import { DANGER_ITEMS, DANGER_KINDS, dangerLocale, isDisputed, levelFor, type DangerItem } from '@/lib/dangers/data';
 import type { DangerGroup } from '@/lib/dangers/groups';
 import { OTHER_COUNTRY, defaultCountry, emergencyCountry, readCountry, subscribeCountry } from '@/lib/dangers/emergency';
@@ -16,9 +16,8 @@ export function fridgeItems(selection: readonly DangerGroup[]): { kind: (typeof 
 }
 
 export function FridgeList({ selection, texts, ref }: { selection: readonly DangerGroup[]; texts: DangerTexts; ref?: Ref<HTMLDivElement> }) {
-  const t = useTranslations('dangers');
   const locale = useLocale();
-  const { or } = useDangerWords();
+  const { t, or } = useDangerWords();
   const code = useSyncExternalStore(subscribeCountry, () => readCountry(locale), () => defaultCountry(locale));
   const entry = emergencyCountry(code);
   const services = entry?.services.filter((service) => !service.vetFirst) ?? [];

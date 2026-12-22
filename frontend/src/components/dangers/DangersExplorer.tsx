@@ -1,7 +1,7 @@
 'use client';
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
 import { ChevronDown, Printer, Share2, X } from 'lucide-react';
 import { Alert, Button, Field, SectionHeader, buttonClasses } from '@/components/ui';
 import { buildCarnetHtml, isShareCancelled, shareCarnetFile } from '@/lib/carnet-share';
@@ -16,7 +16,7 @@ import { LevelMark } from './LevelMark';
 import { FRIDGE_CSS, FRIDGE_PAGE_CSS } from './fridge-styles';
 import type { DangerTexts } from './texts';
 import { onScreen } from './early';
-import { useDangerWords } from './useDangerWords';
+import { DangerWords, useDangerWords, useMakeDangerWords } from './useDangerWords';
 import { useMyDangerAnimals } from './useMyDangerAnimals';
 import './dangers.css';
 
@@ -47,10 +47,17 @@ function storeGroup(group: DangerGroup | null) {
 }
 
 export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
-  const t = useTranslations('dangers');
+  return (
+    <DangerWords value={useMakeDangerWords()}>
+      <Explorer texts={texts} />
+    </DangerWords>
+  );
+}
+
+function Explorer({ texts }: { texts: DangerTexts }) {
   const locale = useLocale();
   const language = dangerLocale(locale);
-  const { or, answer } = useDangerWords();
+  const { t, or, answer } = useDangerWords();
   const native = useIsNative();
   const animals = useMyDangerAnimals();
 
@@ -121,7 +128,8 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
   }, [ready, query, selection]);
 
   const index = useMemo(() => buildIndex(DANGER_ITEMS, language), [language]);
-  const searched = useDeferredValue(query.trim());
+  // Sans attente : la réponse passe avant la liste, qui peut encore s'installer.
+  const searched = query.trim();
   const found = useMemo(() => searchDangers(index, searched, selection), [index, searched, selection]);
   const searching = searched.length >= 2;
   const best = searching ? found.answer : null;
@@ -129,12 +137,15 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
   const others = best ? found.matches.slice(1) : found.matches;
   const rest = kind ? others.filter((match) => match.item.kinds.includes(kind)) : others;
 
-  const sections = useMemo(() => {
-    const collator = new Intl.Collator(locale);
-    const items = DANGER_ITEMS.filter((item) => !kind || item.kinds.includes(kind)).sort((a, b) => collator.compare(a.names[language], b.names[language]));
-    return SHOWN_LEVELS.map((level) => ({ level, items: items.filter((item) => worstLevel(item, selection) === level) })).filter((section) => section.items.length > 0);
-  }, [kind, language, locale, selection]);
-  const sectionTitle = (level: ShownLevel) => (selection.length === 1 ? answer(level, selection) : t(`anyLevel.${level}`));
+  // La liste cachée par une recherche n'est pas refaite pour un nouvel animal : la réponse passe avant elle.
+  const [listed, setListed] = useState(selection);
+  if (!searching && listed !== selection) setListed(selection);
+  const listSelection = useDeferredValue(listed);
+  const listKind = useDeferredValue(kind);
+  // Une liste déjà rangée pour un autre animal ne reste pas sous les yeux.
+  const stale = listSelection.length > 0 && listSelection !== selection;
+  const fridgeSelection = useDeferredValue(selection);
+  const printable = useMemo(() => selection.length > 0 && DANGER_ITEMS.some((item) => worstLevel(item, selection) === 'dangerous'), [selection]);
 
   // Lu à voix haute dès la réponse : le verdict d'abord, ou ce qu'il faut faire quand il n'y en a pas.
   const announced = !searching
@@ -144,14 +155,6 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
       : found.matches.length === 0
         ? `${t('results.none', { query: searched })}. ${t('results.noneAdvice')}`
         : `${t(found.approximate ? 'results.close' : 'results.title', { query: searched })} ${t('results.count', { count: found.matches.length })}`;
-
-  const rows = (items: { item: DangerItem; via?: string }[], anchored = false) => (
-    <ul className="danger-list">
-      {items.map(({ item, via }) => (
-        <DangerRow key={item.id} item={item} via={via} selection={selection} texts={texts} anchored={anchored} />
-      ))}
-    </ul>
-  );
 
   const filters = (
     <div role="group" aria-label={t('filter')} className="danger-kinds">
@@ -258,7 +261,7 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
                   {found.ambiguous ? <p className="m-0 text-ink-2">{t('results.ambiguous')}</p> : null}
                   {found.approximate ? <p className="m-0 text-ink-2">{t('results.closeAdvice')}</p> : null}
                   {others.length > 5 || kind ? filters : null}
-                  {rest.length > 0 ? rows(rest) : <p className="m-0 text-ink-2">{t('results.noneInKind')}</p>}
+                  {rest.length > 0 ? <DangerRows items={rest} selection={selection} texts={texts} /> : <p className="m-0 text-ink-2">{t('results.noneInKind')}</p>}
                 </section>
               ) : null}
               {found.matches.length === 0 ? (
@@ -275,7 +278,7 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
               id="danger-browse"
               title={t('results.browse')}
               actions={
-                selection.length > 0 && sections.some(({ level }) => level === 'dangerous') ? (
+                printable && fridgeSelection === selection ? (
                   <Button
                     size="sm"
                     variant="secondary"
@@ -290,18 +293,9 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
             />
             {filters}
             {shareFailed ? <Alert severity="warning" title={t('print.shareFailed')} /> : null}
-            {sections.map(({ level, items }, at) => (
-              <details key={`${key}-${level}`} className="danger-section" open={at === 0}>
-                <summary>
-                  <LevelMark level={level} />
-                  <h3>{sectionTitle(level)}</h3>
-                  <span className="font-mono text-ui text-ink-2">{items.length}</span>
-                  <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" className="danger-row__chevron" />
-                </summary>
-                {level === 'unknown' ? <p className="danger-section__note">{t('unknownAdvice')}</p> : null}
-                {rows(items.map((item) => ({ item })), true)}
-              </details>
-            ))}
+            <div hidden={stale}>
+              <DangerBrowse selection={listSelection} kind={listKind} texts={texts} />
+            </div>
           </section>
         </div>
 
@@ -312,12 +306,54 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
           <p>{t('about.plants')}</p>
         </section>
       </div>
-      {selection.length > 0 ? (
+      {fridgeSelection.length > 0 ? (
         <div className="fridge-print">
           <style>{`${FRIDGE_CSS}@media print{${FRIDGE_PAGE_CSS}}`}</style>
-          <FridgeList ref={fridge} selection={selection} texts={texts} />
+          <FridgeList ref={fridge} selection={fridgeSelection} texts={texts} />
         </div>
       ) : null}
     </>
   );
 }
+
+function DangerRows({ items, selection, texts, anchored = false }: { items: { item: DangerItem; via?: string }[]; selection: readonly DangerGroup[]; texts: DangerTexts; anchored?: boolean }) {
+  return (
+    <ul className="danger-list">
+      {items.map(({ item, via }) => (
+        <DangerRow key={item.id} item={item} via={via} selection={selection} texts={texts} anchored={anchored} />
+      ))}
+    </ul>
+  );
+}
+
+type BrowseProps = { selection: DangerGroup[]; kind: DangerKind | null; texts: DangerTexts };
+
+/** Toutes les fiches, de la plus grave à celle dont on ne sait rien. */
+const DangerBrowse = memo(function DangerBrowse({ selection, kind, texts }: BrowseProps) {
+  const locale = useLocale();
+  const language = dangerLocale(locale);
+  const { t, answer } = useDangerWords();
+  const sections = useMemo(() => {
+    const collator = new Intl.Collator(locale);
+    const items = DANGER_ITEMS.filter((item) => !kind || item.kinds.includes(kind)).sort((a, b) => collator.compare(a.names[language], b.names[language]));
+    return SHOWN_LEVELS.map((level) => ({ level, items: items.filter((item) => worstLevel(item, selection) === level) })).filter((section) => section.items.length > 0);
+  }, [kind, language, locale, selection]);
+  const sectionTitle = (level: ShownLevel) => (selection.length === 1 ? answer(level, selection) : t(`anyLevel.${level}`));
+  const key = selection.join(',');
+  return (
+    <>
+      {sections.map(({ level, items }, at) => (
+        <details key={`${key}-${level}`} className="danger-section" open={at === 0}>
+          <summary>
+            <LevelMark level={level} />
+            <h3>{sectionTitle(level)}</h3>
+            <span className="font-mono text-ui text-ink-2">{items.length}</span>
+            <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" className="danger-row__chevron" />
+          </summary>
+          {level === 'unknown' ? <p className="danger-section__note">{t('unknownAdvice')}</p> : null}
+          <DangerRows items={items.map((item) => ({ item }))} selection={selection} texts={texts} anchored />
+        </details>
+      ))}
+    </>
+  );
+});

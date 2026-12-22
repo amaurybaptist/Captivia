@@ -151,7 +151,18 @@ describe('la réponse', () => {
     await open('/dangers?groupe=rodent&q=carrot');
     expect(answer()).toHaveTextContent('Petite quantité admise pour le cobaye');
     expect(answer()).not.toHaveTextContent('admise pour les rongeurs');
-    expect(document.querySelector('#carrot .danger-row__level')).toHaveTextContent('Petite quantité admise pour le cobaye');
+    // Recherche effacée : la liste, restée en attente, prend l'animal choisi et dit la même chose.
+    search('');
+    await waitFor(() => expect(document.querySelector('#carrot .danger-row__level')).toHaveTextContent('Petite quantité admise pour le cobaye'));
+  });
+
+  it('ouvre une ligne de la liste avec tout son détail', async () => {
+    await open('/dangers?groupe=dog');
+    await waitFor(() => expect(document.querySelector('#chocolate .danger-row__level')).toHaveTextContent(/^Dangereux$/));
+    const row = document.querySelector('#chocolate')!;
+    fireEvent.click(row.querySelector('summary')!);
+    await waitFor(() => expect(row).toHaveTextContent('Signes possibles'));
+    expect(within(row as HTMLElement).getByRole('link', { name: /merckvetmanual/ })).toBeInTheDocument();
   });
 
   it('dit que « prudence » est un minimum quand le lapin n’a qu’une règle générale', async () => {

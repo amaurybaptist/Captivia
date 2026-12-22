@@ -1,12 +1,12 @@
 'use client';
 
-import { useMemo } from 'react';
+import { createContext, use, useMemo } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { isDisputed, type DangerItem, type ShownLevel } from '@/lib/dangers/data';
 import type { DangerGroup } from '@/lib/dangers/groups';
 
-/** Phrases de niveau : « Dangereux pour le chien et le chat ». */
-export function useDangerWords() {
+/** Phrases de niveau : « Dangereux pour le chien et le chat ». À préparer une fois, en tête de page. */
+export function useMakeDangerWords() {
   const t = useTranslations('dangers');
   const locale = useLocale();
   return useMemo(() => {
@@ -19,6 +19,7 @@ export function useDangerWords() {
     const joined = new Intl.ListFormat(locale, { type: 'conjunction' });
     const among = (groups: readonly DangerGroup[]) => joined.format(groups.map((group) => t(`among.${group}`)));
     return {
+      t,
       and,
       or,
       /** « chez le chien et chez le chat ». */
@@ -36,4 +37,13 @@ export function useDangerWords() {
       },
     };
   }, [locale, t]);
+}
+
+/** Partagées par la page : les préparer dans chacune des 252 lignes retardait la réponse de plusieurs secondes sur un téléphone lent. */
+export const DangerWords = createContext<ReturnType<typeof useMakeDangerWords> | null>(null);
+
+export function useDangerWords() {
+  const words = use(DangerWords);
+  if (!words) throw new Error('useDangerWords : <DangerWords> manque au-dessus.');
+  return words;
 }
