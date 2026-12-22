@@ -1,0 +1,319 @@
+[
+ {
+  "speciesId": 2441461,
+  "commonNameFr": "Tortue grecque",
+  "scientificName": "Testudo graeca",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 104105288,
+  "commonNameFr": "Tortue léopard",
+  "scientificName": "Stigmochelys pardalis",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 104105673,
+  "commonNameFr": "Tortue musquée",
+  "scientificName": "Sternotherus odoratus",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "muskturtle",
+   "scientificName": "Sternotherus odoratus",
+   "synonyms": [
+    "Testudo odorata",
+    "Kinosternon odoratum"
+   ],
+   "names": {
+    "fr": "Tortue musquée",
+    "en": "Common musk turtle",
+    "es": "Tortuga almizclada",
+    "de": "Gewöhnliche Moschusschildkröte",
+    "it": "Testuggine muschiata occidentale",
+    "pt": "Tartaruga-almiscarada"
+   },
+   "layout": "paludarium",
+   "minimum": {
+    "width": 100,
+    "depth": null,
+    "height": null,
+    "litres": null,
+    "forCount": 1,
+    "evidence": {
+     "quote": "It is recommended that an aquarium of at least a metre long is used for the smaller species of freshwater turtles (under 15cm).",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/",
+     "converted": "a metre"
+    },
+    "moreEvidence": [
+     {
+      "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+     }
+    ]
+   },
+   "recommended": null,
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "solitary",
+    "groupMin": null,
+    "evidence": {
+     "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+    }
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 22,
+    "tempMax": 25,
+    "phMin": 7.0,
+    "phMax": 8.0,
+    "hardnessMinDgh": 8,
+    "hardnessMaxDgh": 18,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": "low",
+    "heater": "required",
+    "evidence": [
+     {
+      "quote": "Temperature: between 22-25°C pH: 7.0-8.0 Ammonia: Zero mg per litre Nitrite: Zero mg per litre Nitrate: Not to exceed 40 mg per litre above normal tap water levels General hardness: Medium-hard (8-18°dH)",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     },
+     {
+      "quote": "keep in mind that common musk turtles like slow-flowing conditions",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+     },
+     {
+      "quote": "A submersible heater should be used to maintain water temperature at 72 to 78 degrees.",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/",
+      "converted": "72–78 °F"
+     }
+    ]
+   },
+   "air": {
+    "baskingMin": 28,
+    "baskingMax": 32,
+    "warmMin": null,
+    "warmMax": null,
+    "coolMin": null,
+    "coolMax": null,
+    "nightMin": null,
+    "nightMax": null,
+    "humidityMin": null,
+    "humidityMax": null,
+    "uvb": "required",
+    "uvIndexMax": null,
+    "evidence": [
+     {
+      "quote": "It should be situated above the basking area and provide an air temperature of 28-32°C.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     },
+     {
+      "quote": "Basking temperatures should be in the region of 28–32°C.",
+      "url": "https://www.tortoisetrust.org/articles/musk.html"
+     },
+     {
+      "quote": "Freshwater turtles need to bask and require a specialist light bulb that provides heat and emits UV-B.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     },
+     {
+      "quote": "are required to help turtles metabolize calcium and avoid vitamin A and D3 deficiencies",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+     }
+    ]
+   },
+   "light": {
+    "hoursMin": 12,
+    "hoursMax": 12,
+    "evidence": {
+     "quote": "Keep lighting on a 12-hours-on/12-hours-off cycle to mimic natural conditions.",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+    }
+   },
+   "substrate": {
+    "types": [
+     "bare",
+     "sand"
+    ],
+    "avoid": [
+     "fine_gravel"
+    ],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "Substrate is not required when keeping common musk turtles, and a bare-bottomed tank is also easier to clean.",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+     },
+     {
+      "quote": "Sand is the preferred substrate as it will not cause any harm if accidently ingested. Larger gravel can be used, provided it is too large to fit in the mouth.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "basking_platform",
+     "required": true,
+     "evidence": {
+      "quote": "freshwater turtles are actually semi-aquatic and will need access to land in order to bask",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    },
+    {
+     "code": "large_water_area",
+     "required": true,
+     "evidence": {
+      "quote": "The aquarium will also need to be half or three-quarters filled with water to provide basking areas from which the turtles cannot escape.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": true,
+     "evidence": {
+      "quote": "it is important to include some bogwood, stones and live aquatic plants, so that they can climb towards the surface and rest",
+      "url": "https://www.tortoisetrust.org/articles/musk.html"
+     }
+    },
+    {
+     "code": "smooth_rocks",
+     "required": false,
+     "evidence": {
+      "quote": "it is important to include some bogwood, stones and live aquatic plants, so that they can climb towards the surface and rest",
+      "url": "https://www.tortoisetrust.org/articles/musk.html"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Live plants may be eaten, and so plastic or hardy species of plants may be better suited.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    },
+    {
+     "code": "floating_plants",
+     "required": false,
+     "evidence": {
+      "quote": "it is a good idea to include some duckweed Lemna spp. and other aquatic plants within their enclosure",
+      "url": "https://www.tortoisetrust.org/articles/musk.html"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": false,
+     "evidence": {
+      "quote": "A cover is advised to prevent individuals escaping.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    },
+    {
+     "code": "egg_site",
+     "required": false,
+     "evidence": {
+      "quote": "a land area with well-drained soil should be provided for nesting substrate",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "alone",
+    "avoid": [
+     "other_turtles",
+     "second_male_musk_turtle",
+     "fish"
+    ],
+    "evidence": {
+     "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups.",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+    },
+    "moreEvidence": [
+     {
+      "quote": "Housing two male common musk turtles in the same tank is not recommended.",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+     },
+     {
+      "quote": "Freshwater turtles are best kept in species-only aquariums because they will predate on any fish they can fit in their mouths.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    ]
+   },
+   "warnings": [
+    {
+     "code": "drowning_exhaustion",
+     "fr": "Mauvaise nageuse, elle peut s’épuiser et se noyer sans appuis en surface et sous l’eau.",
+     "evidence": {
+      "quote": "they are not strong swimmers and can become exhausted and drown if not provided with resting structures both at the surface and, importantly, throughout the water column",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+     }
+    },
+    {
+     "code": "underwater_entrapment",
+     "fr": "Une grotte de pierres ou un enchevêtrement de bois peut la coincer sous l’eau et la noyer.",
+     "evidence": {
+      "quote": "be extremely careful not to create rock caves or log snags that can trap and drown a turtle underwater",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+     }
+    },
+    {
+     "code": "no_dry_basking_area",
+     "fr": "Réputée aquatique, elle est en fait semi-aquatique : sans zone sèche où se chauffer, sa santé se dégrade.",
+     "evidence": {
+      "quote": "freshwater turtles are actually semi-aquatic and will need access to land in order to bask (see the Aquarium requirements section below). Failure to provide this can cause health issues.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
+     }
+    },
+    {
+     "code": "uvb_even_if_rarely_basking",
+     "fr": "Même si elle sort peu de l’eau, les UVB lui sont nécessaires pour assimiler le calcium.",
+     "evidence": {
+      "quote": "Although common musk turtles do not always emerge from the water to bask, a basking light is essential for captive turtle health.",
+      "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+     },
+     "moreEvidence": [
+      {
+       "quote": "High-quality UVB bulbs are especially necessary for helping turtles metabolize calcium and to avoid vitamin A and D3 deficiencies.",
+       "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2441533,
+  "commonNameFr": "Tortue sulcata",
+  "scientificName": "Centrochelys sulcata",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 551789,
+  "commonNameFr": "Tortue à oreilles rouges",
+  "scientificName": "Trachemys scripta elegans",
+  "category": "reptile",
+  "missing": [
+   "behavior"
+  ]
+ }
+]

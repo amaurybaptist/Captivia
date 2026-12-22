@@ -1,0 +1,863 @@
+[
+ {
+  "speciesId": 5961447,
+  "commonNameFr": "Ancistrus",
+  "scientificName": "Ancistrus cirrhosus",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 103996835,
+  "commonNameFr": "Danio zébré",
+  "scientificName": "Danio rerio",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "zebrafish",
+   "scientificName": "Danio rerio",
+   "synonyms": [
+    "Brachydanio rerio",
+    "Brachydanio frankei",
+    "Cyprinus rerio",
+    "Cyprinus chapalio"
+   ],
+   "names": {
+    "fr": "Poisson-zèbre",
+    "en": "Zebrafish",
+    "es": "Pez cebra",
+    "de": "Zebrabärbling",
+    "it": "Pesce zebra",
+    "pt": "Peixe-zebra"
+   },
+   "nameSources": {
+    "fr": "https://fr.wikipedia.org/wiki/Danio_rerio",
+    "en": "https://en.wikipedia.org/wiki/Zebrafish",
+    "es": "https://es.wikipedia.org/wiki/Danio_rerio",
+    "de": "https://de.wikipedia.org/wiki/Zebrabärbling",
+    "it": "https://it.wikipedia.org/wiki/Danio_rerio",
+    "pt": "https://pt.wikipedia.org/wiki/Danio_rerio"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": 90,
+    "depth": 30,
+    "height": null,
+    "litres": 81,
+    "forCount": 8,
+    "evidence": {
+     "quote": "Volume ~81 litres ~21 US gal An active species so even a small group needs an aquarium with minimum base dimensions of 90 ∗ 30 cm 36 ∗ 12 in",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio"
+    },
+    "forCountEvidence": {
+     "quote": "It is a schooling species by nature and should be maintained in a group of at least 8-10 specimens.",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio"
+    }
+   },
+   "recommended": null,
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "group",
+    "groupMin": 8,
+    "evidence": {
+     "quote": "It is a schooling species by nature and should be maintained in a group of at least 8-10 specimens.",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio"
+    }
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 18,
+    "tempMax": 25,
+    "phMin": 6.0,
+    "phMax": 8.0,
+    "hardnessMinDgh": 5,
+    "hardnessMaxDgh": 20,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": "low",
+    "heater": "room_dependent",
+    "evidence": [
+     {
+      "quote": "Temperature 18–25 °C 64–77 °F pH 6.0–8.0 Hardness 5–20 dGH",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     },
+     {
+      "quote": "For general maintenance a value of 18 – 25 °C 64 – 77 °F should suffice meaning a heater may not always be required.",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     },
+     {
+      "quote": "Filtration does not need to be particularly strong given its natural habitat preferences though it does seem to appreciate a degree of water movement.",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     },
+     {
+      "quote": "In the wild, zebrafish are found in slow-flowing waters (Spence et al., 2008), and in the laboratory they have shown a preference for moving water",
+      "url": "https://ccac.ca/Documents/Standards/Guidelines/CCAC_Guidelines-Zebrafish_and_other_small_warm-water_laboratory_fish.pdf"
+     }
+    ]
+   },
+   "air": null,
+   "light": {
+    "hoursMin": 8,
+    "hoursMax": 10,
+    "evidence": {
+     "quote": "A light cycle of eight to 10 hours a day, switched off at night, is suitable for most species.",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+    }
+   },
+   "substrate": {
+    "types": [
+     "fine_gravel",
+     "sand"
+    ],
+    "avoid": [],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "barren tanks versus those containing sand, gravel, or an image of both; submerged and rooted or floating plants providing overhead cover; or an airstone (Fig. 1). All of these “enrichments” were clearly preferred to a barren environment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5124746/"
+     },
+     {
+      "quote": "Choice of décor is not especially critical though it tends to show better colouration in a heavily-planted set-up with a dark substrate.",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "secure_lid",
+     "required": true,
+     "evidence": {
+      "quote": "Zebrafish can jump (Brand et al., 2002), and all tanks must be provided with a cover that prevents them from jumping from the tank.",
+      "url": "https://ccac.ca/Documents/Standards/Guidelines/CCAC_Guidelines-Zebrafish_and_other_small_warm-water_laboratory_fish.pdf"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Choice of décor is not especially critical though it tends to show better colouration in a heavily-planted set-up with a dark substrate.",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    },
+    {
+     "code": "floating_plants",
+     "required": false,
+     "evidence": {
+      "quote": "The addition of some floating plants and driftwood roots or branches to diffuse the light entering the tank also seems to be appreciated and adds a more natural feel.",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": false,
+     "evidence": {
+      "quote": "The addition of some floating plants and driftwood roots or branches to diffuse the light entering the tank also seems to be appreciated and adds a more natural feel.",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "peaceful_community",
+    "avoid": [],
+    "evidence": {
+     "quote": "This species is very peaceful indeed and can be combined with many of the most popular fish in the hobby including other small cyprinids as well as tetras, livebearers, rainbowfishes, anabantoids, catfishes and loaches.",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio"
+    }
+   },
+   "warnings": [
+    {
+     "code": "needs_swimming_length",
+     "fr": "Très actif, il a besoin d'un aquarium d'au moins 90 cm de long, même pour un petit groupe.",
+     "evidence": {
+      "quote": "An active species so even a small group needs an aquarium with minimum base dimensions of 90 ∗ 30 cm",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    },
+    {
+     "code": "jumps_out",
+     "fr": "Il est capable de sauter hors de l'aquarium si celui-ci n'est pas couvert.",
+     "evidence": {
+      "quote": "Zebrafish can jump (Brand et al., 2002), and all tanks must be provided with a cover that prevents them from jumping from the tank.",
+      "url": "https://ccac.ca/Documents/Standards/Guidelines/CCAC_Guidelines-Zebrafish_and_other_small_warm-water_laboratory_fish.pdf"
+     }
+    },
+    {
+     "code": "small_group_nervous",
+     "fr": "Ce poisson de banc est moins craintif lorsqu'il vit en groupe suffisamment nombreux.",
+     "evidence": {
+      "quote": "Maintaining it in decent numbers will not only make the fish less nervous but result in a more effective, natural-looking display",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    },
+    {
+     "code": "neon_tetra_disease",
+     "fr": "La « maladie du néon » touche aussi cette espèce et devient quasiment incurable à un stade avancé.",
+     "evidence": {
+      "quote": "common ailments include 'neon tetra disease' (NTD), caused by the microsporidian parasite Pleistophora hyphessobryconis and basically untreatable once it reaches an advanced stage",
+      "url": "https://www.seriouslyfish.com/species/danio-rerio"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103952588,
+  "commonNameFr": "Discus",
+  "scientificName": "Symphysodon discus",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5211167,
+  "commonNameFr": "Gourami bleu",
+  "scientificName": "Trichogaster trichopterus",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 115383748,
+  "commonNameFr": "Gourami nain",
+  "scientificName": "Trichogaster lalius",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "dwarfgourami",
+   "scientificName": "Trichogaster lalius",
+   "synonyms": [
+    "Colisa lalia",
+    "Trichopodus lalius",
+    "Polyacanthus lalius",
+    "Colisa unicolor"
+   ],
+   "names": {
+    "fr": "Gourami nain",
+    "en": "Dwarf gourami",
+    "es": "Gurami enano",
+    "de": "Zwergfadenfisch",
+    "it": "Gourami nano",
+    "pt": "Gourami Trichogaster lalius"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": 60,
+    "depth": 30,
+    "height": 30,
+    "litres": 56,
+    "forCount": 2,
+    "evidence": {
+     "quote": "A 24\" x 12\" x 12\" (60cm x 30cm x 30cm) - 56 litre tank is just about big enough for a pair provided it is set up correctly",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+    },
+    "moreEvidence": [
+     {
+      "quote": "Aquarium keeping: minimum aquarium size 60 cm",
+      "url": "https://www.fishbase.se/summary/Trichogaster-lalius.html"
+     }
+    ]
+   },
+   "recommended": null,
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "pair",
+    "groupMin": 2,
+    "evidence": {
+     "quote": "Buying a male and female pair is by far the best way to keep this species.",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+    }
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 22,
+    "tempMax": 27,
+    "phMin": 6.0,
+    "phMax": 7.5,
+    "hardnessMinDgh": 2,
+    "hardnessMaxDgh": 18,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": "low",
+    "heater": "required",
+    "evidence": [
+     {
+      "quote": "Temperature : 22 – 27 °C 72 – 81 °F",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     },
+     {
+      "quote": "The tank-bred fish are more adaptable and can normally be maintained anywhere within the range 6.0 - 7.5. Hardness : 2 - 18°H",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     },
+     {
+      "quote": "dwarf gouramis do not appreciate fast-moving or turbulent water. Try to keep flow to a minimum in any set-up containing them.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     },
+     {
+      "quote": "A heater is required to maintain a suitable temperature all year round.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Gouramis-and-paradise-fish-Sept-2022.pdf"
+     }
+    ]
+   },
+   "air": null,
+   "light": null,
+   "substrate": {
+    "types": [
+     "sand",
+     "fine_gravel"
+    ],
+    "avoid": [],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "The tank should also have aquarium gravel or sand and ideally live plants present to provide cover.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Gouramis-and-paradise-fish-Sept-2022.pdf"
+     },
+     {
+      "quote": "The addition of a dark substrate and floating vegetation is also recommended to calm these essentially shy fish.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "vertical_cover",
+     "required": true,
+     "evidence": {
+      "quote": "can thrive in most well-maintained aquaria, provided they have sufficient hiding places and shady areas",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "They do best in a heavily-planted tank with plenty of shade and hiding places.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    },
+    {
+     "code": "floating_plants",
+     "required": false,
+     "evidence": {
+      "quote": "The addition of a dark substrate and floating vegetation is also recommended to calm these essentially shy fish.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": false,
+     "evidence": {
+      "quote": "The addition of some twigs, branches and leaf litter could make for a very natural-looking set-up.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    },
+    {
+     "code": "leaf_litter",
+     "required": false,
+     "evidence": {
+      "quote": "The addition of some twigs, branches and leaf litter could make for a very natural-looking set-up.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "peaceful_community",
+    "avoid": [
+     "other_male_dwarf_gouramis",
+     "other_labyrinth_fish",
+     "guppies",
+     "large_or_vigorous_fish"
+    ],
+    "evidence": {
+     "quote": "gaudy species such as guppies can cause some male dwarf gouramis to become very aggressive, whilst housing them with larger or more vigorous tankmates can have the opposite effect",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+    },
+    "moreEvidence": [
+     {
+      "quote": "buying two males is a recipe for disaster unless you have a very large tank",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     },
+     {
+      "quote": "In larger set-ups any territorial behaviour is naturally less obvious and other gouramis or even some peaceful cichlids can be considered.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    ]
+   },
+   "warnings": [
+    {
+     "code": "iridovirus_dgiv",
+     "fr": "Un virus incurable (DGIV) circule chez les gouramis nains d’élevage et peut passer aux autres poissons de la même eau.",
+     "evidence": {
+      "quote": "it has recently been shown that DGIV can be transmitted to other species sharing the same water as an infected gourami",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     },
+     "moreEvidence": [
+      {
+       "quote": "mass-breeding for the hobby may have resulted in a widespread epidemic of a disease known as Dwarf gourami iridovirus (DGIV). This Megalocytivirus species appears to be very infectious and thus far has proved untreatable.",
+       "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+      }
+     ]
+    },
+    {
+     "code": "two_males_fight",
+     "fr": "Deux mâles ne cohabitent pas, sauf dans un très grand bac.",
+     "evidence": {
+      "quote": "buying two males is a recipe for disaster unless you have a very large tank",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     }
+    },
+    {
+     "code": "needs_surface_air",
+     "fr": "Il respire aussi l’air de la surface : sans espace entre l’eau et le couvercle, il n’y a plus accès.",
+     "evidence": {
+      "quote": "It is recommended to leave at least a small gap between the water surface and any cover glasses (glass panels used to prevent evaporation in some aquariums), to allow these species to access air if they wish.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Gouramis-and-paradise-fish-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "male_harasses_female",
+     "fr": "Même en couple, le mâle peut malmener la femelle ; cachettes et zones ombragées lui servent de refuge.",
+     "evidence": {
+      "quote": "Even then problems can arise as males can be very hard on females on occasion.",
+      "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+     },
+     "moreEvidence": [
+      {
+       "quote": "These are important to provide refuges for the female in the face of male harassment",
+       "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 7623402,
+  "commonNameFr": "Gourami perlé",
+  "scientificName": "Trichopodus leerii",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 103980449,
+  "commonNameFr": "Otocinclus",
+  "scientificName": "Otocinclus affinis",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5208518,
+  "commonNameFr": "Scalaire",
+  "scientificName": "Pterophyllum scalare",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "angelfish",
+   "scientificName": "Pterophyllum scalare",
+   "synonyms": [
+    "Zeus scalaris",
+    "Platax scalaris",
+    "Plataxoides dumerilii",
+    "Pterophyllum dumerilii",
+    "Pterophyllum eimekei"
+   ],
+   "names": {
+    "fr": "Scalaire",
+    "en": "Freshwater angelfish",
+    "es": "Escalar",
+    "de": "Skalar",
+    "it": "Scalare",
+    "pt": "Acará-bandeira"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": 100,
+    "depth": 40,
+    "height": 50,
+    "litres": 200,
+    "forCount": 5,
+    "evidence": {
+     "quote": "Volume ~200 litres ~53 US gal An aquarium measuring 100 ∗ 40 ∗ 50 cm 39 ∗ 16 ∗ 20 in should be the smallest considered.",
+     "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+    },
+    "moreEvidence": [
+     {
+      "quote": "Aquarium keeping: in groups of 5 or more individuals; keep pairs in small tanks for breeding; minimum aquarium size 100 cm",
+      "url": "https://www.fishbase.se/summary/Pterophyllum-scalare.html"
+     }
+    ]
+   },
+   "recommended": null,
+   "extraPerAnimal": {
+    "litres": 40,
+    "evidence": {
+     "quote": "For shoaling species, such as angelfish, allow 40 litres per adult fish when stocking an aquarium.",
+     "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+    }
+   },
+   "social": {
+    "mode": "group",
+    "groupMin": 5,
+    "evidence": {
+     "quote": "Aquarium keeping: in groups of 5 or more individuals; keep pairs in small tanks for breeding; minimum aquarium size 100 cm",
+     "url": "https://www.fishbase.se/summary/Pterophyllum-scalare.html"
+    },
+    "moreEvidence": [
+     {
+      "quote": "some species such as angelfish, should be kept in groups or a pair at minimum. Angelfish are social and those which are kept singly may become stressed.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+     }
+    ]
+   },
+   "stocking": {
+    "rule": "one_per_litres",
+    "value": 40,
+    "evidence": {
+     "quote": "For shoaling species, such as angelfish, allow 40 litres per adult fish when stocking an aquarium.",
+     "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+    }
+   },
+   "water": {
+    "tempMin": 24,
+    "tempMax": 30,
+    "phMin": 6.0,
+    "phMax": 7.4,
+    "hardnessMinDgh": 0,
+    "hardnessMaxDgh": 15,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": "low",
+    "heater": "required",
+    "evidence": [
+     {
+      "quote": "Temperature : 24 – 30 °C 75 – 86 °F pH : 6.0 - 7.4 Hardness : 0-15 dH",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     },
+     {
+      "quote": "Well planted with tall leafy plants such as Amazon Swords. Gentle water flow preferred.",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     },
+     {
+      "quote": "A heater is required to maintain a suitable temperature all year round.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+     }
+    ]
+   },
+   "air": null,
+   "light": null,
+   "substrate": {
+    "types": [
+     "sand",
+     "fine_gravel"
+    ],
+    "avoid": [],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "The tank should also have fine aquarium gravel or sand as many species will dig or sift the substrate when feeding or breeding.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "vertical_cover",
+     "required": false,
+     "evidence": {
+      "quote": "Other forms of cover are also recommended such as wood, branches, rockwork, plant pots or model caves.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Well planted with tall leafy plants such as Amazon Swords.",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": false,
+     "evidence": {
+      "quote": "Other forms of cover are also recommended such as wood, branches, rockwork, plant pots or model caves.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "egg_site",
+     "required": false,
+     "evidence": {
+      "quote": "Angels spawn on vertical surfaces such as slate, broad-leaved plants or even the aquarium glass.",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "peaceful_community",
+    "avoid": [
+     "small_fish",
+     "small_tetras"
+    ],
+    "evidence": {
+     "quote": "Good community fish but may eat small fish such as tetras",
+     "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+    }
+   },
+   "warnings": [
+    {
+     "code": "tall_tank_needed",
+     "fr": "À l’âge adulte, sa hauteur atteint 20 cm ou plus : une cuve basse ne lui convient pas.",
+     "evidence": {
+      "quote": "Adults reach 15 cm in body length and 20 cm or more in height, so it needs a tall tank.",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     }
+    },
+    {
+     "code": "stress_if_single",
+     "fr": "Un scalaire maintenu seul peut être en état de stress.",
+     "evidence": {
+      "quote": "Angelfish are social and those which are kept singly may become stressed.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/American-cichlids-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "eats_small_fish",
+     "fr": "Adulte, il peut manger de petits poissons comme les tétras.",
+     "evidence": {
+      "quote": "while generally peaceful it may eat small fish such as tetras",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     }
+    },
+    {
+     "code": "cichlid_aggression",
+     "fr": "Malgré sa réputation paisible, c’est un cichlidé : des agressions surviennent de temps à autre.",
+     "evidence": {
+      "quote": "It is worth remembering that although angels are generally peaceful, they are still cichilds so some aggression should be expected from time to time.",
+      "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5301256,
+  "commonNameFr": "Poisson-clown orange",
+  "scientificName": "Amphiprion ocellaris",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior"
+  ],
+  "atelierHabitat": {
+   "id": "clownfish",
+   "scientificName": "Amphiprion ocellaris",
+   "synonyms": [
+    "Amphiprion bicolor",
+    "Amphiprion melanurus"
+   ],
+   "names": {
+    "fr": "Poisson-clown à trois bandes",
+    "en": "Ocellaris clownfish",
+    "es": "Pez payaso común",
+    "de": "Falscher Clownfisch",
+    "it": "Pesce pagliaccio occidentale",
+    "pt": "Peixe-palhaço-comum"
+   },
+   "layout": "marine",
+   "minimum": {
+    "width": null,
+    "depth": null,
+    "height": null,
+    "litres": 60,
+    "forCount": 2,
+    "evidence": {
+     "quote": "It is recommended that an aquarium of at least 60 litres is used for a single pair of the smaller species, such as common clownfish or percula clownfish.",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+    }
+   },
+   "recommended": {
+    "width": null,
+    "depth": null,
+    "height": null,
+    "litres": 110,
+    "forCount": 1,
+    "evidence": {
+     "quote": "A single adult clownfish pet will need an aquarium that’s at least 29 gallons in capacity.",
+     "url": "https://www.petmd.com/fish/clownfish-care-sheet",
+     "converted": "29 gallons"
+    }
+   },
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "pair",
+    "groupMin": 2,
+    "evidence": {
+     "quote": "Clownfish should be kept in pairs with one male and one female, as some individuals may be bullied when kept in groups.",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+    }
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 24,
+    "tempMax": 26,
+    "phMin": 7.9,
+    "phMax": 8.3,
+    "hardnessMinDgh": null,
+    "hardnessMaxDgh": null,
+    "salinityMin": 1.02,
+    "salinityMax": 1.025,
+    "flow": "moderate",
+    "heater": "required",
+    "evidence": [
+     {
+      "quote": "Salinity: Between 1.020-1.025 Temperature: Between 24-26°C pH: 7.9-8.3 Ammonia: Zero mg per litre",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     },
+     {
+      "quote": "There should be a moderate water flow to provide good surface movement and to ensure detritus doesn’t accumulate.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     },
+     {
+      "quote": "A heater is required to maintain a suitable temperature all year round.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     }
+    ]
+   },
+   "air": null,
+   "light": null,
+   "substrate": {
+    "types": [
+     "sand"
+    ],
+    "avoid": [],
+    "depthMinCm": 2,
+    "evidence": [
+     {
+      "quote": "A thin layer of coral sand (approximately 2cm) is useful to make clownfish feel secure and to maintain carbonate hardness levels.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "caves",
+     "required": true,
+     "evidence": {
+      "quote": "Clownfish need hiding places such as caves, coral, or crevices to feel secure and establish territory.",
+      "url": "https://www.petmd.com/fish/clownfish-care-sheet"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": false,
+     "evidence": {
+      "quote": "Secure lid (optional but recommended)",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "peaceful_community",
+    "avoid": [
+     "shy_or_easily_intimidated_fish",
+     "groups_of_clownfish"
+    ],
+    "evidence": {
+     "quote": "it is important to allow sufficient room for clownfish to establish their territory and not to mix them with any species which are shy or easily intimidated",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+    },
+    "moreEvidence": [
+     {
+      "quote": "Clownfish should be kept in pairs with one male and one female, as some individuals may be bullied when kept in groups.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     }
+    ]
+   },
+   "warnings": [
+    {
+     "code": "anemone_not_required",
+     "fr": "Une anémone n’est pas nécessaire pour maintenir ce poisson en aquarium.",
+     "evidence": {
+      "quote": "anemones are not required to successfully keep clownfish in aquariums",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     }
+    },
+    {
+     "code": "group_bullying",
+     "fr": "En groupe, certains individus se font harceler ; la femelle domine et malmène souvent le mâle.",
+     "evidence": {
+      "quote": "the female is normally the dominant fish within the pair and will often bully the male",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     },
+     "moreEvidence": [
+      {
+       "quote": "some individuals may be bullied when kept in groups",
+       "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+      }
+     ]
+    },
+    {
+     "code": "stocking_too_fast",
+     "fr": "Un bac peuplé trop vite accumule ammoniac et nitrites, qui peuvent rendre malades ou tuer les poissons.",
+     "evidence": {
+      "quote": "Overstocking or stocking your aquarium too quickly can result in ‘new tank syndrome’. This occurs when there are not enough nitrifying bacteria to cope with the increased waste from the fish",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     },
+     "moreEvidence": [
+      {
+       "quote": "leading to unhealthy levels of ammonia and nitrite, which may cause fish to become ill or die",
+       "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+      }
+     ]
+    },
+    {
+     "code": "salinity_drift",
+     "fr": "L’eau perdue par évaporation se remplace par de l’eau osmosée, et la salinité se contrôle régulièrement.",
+     "evidence": {
+      "quote": "It is also important to regularly monitor salinity and use reverse osmosis water to replace any water lost through evaporation.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
+     }
+    }
+   ]
+  }
+ }
+]

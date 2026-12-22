@@ -1,0 +1,612 @@
+[
+ {
+  "speciesId": 5218993,
+  "commonNameFr": "Caméléon casqué",
+  "scientificName": "Chamaeleo calyptratus",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "chameleon",
+   "scientificName": "Chamaeleo calyptratus",
+   "synonyms": [],
+   "names": {
+    "fr": "Caméléon casqué",
+    "en": "Veiled chameleon",
+    "es": "Camaleón de Yemen",
+    "de": "Jemenchamäleon",
+    "it": "Camaleonte velato",
+    "pt": "Camaleão-do-iémen"
+   },
+   "layout": "arboreal",
+   "minimum": {
+    "width": 60,
+    "depth": 60,
+    "height": 120,
+    "litres": null,
+    "forCount": 1,
+    "evidence": {
+     "quote": "the minimum recommended enclosure size for a single veiled chameleon is 24”L x 24”W x 48”H / 60 x 60 x 120cm",
+     "url": "https://reptifiles.com/veiled-chameleon-care/"
+    }
+   },
+   "recommended": {
+    "width": 120,
+    "depth": 60,
+    "height": 120,
+    "litres": null,
+    "forCount": 1,
+    "evidence": {
+     "quote": "Ideal cage size: 4′ x 2′ x 4′ or Greater",
+     "url": "https://www.chameleonacademy.com/veiled-chameleon-care/",
+     "converted": "4 × 2 × 4 ft"
+    }
+   },
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "solitary",
+    "groupMin": null,
+    "evidence": {
+     "quote": "Some lizards, notably the chameleons ( Chamaeleo spp), are so territorial that captive pets must be isolated for long-term survival.",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+    }
+   },
+   "stocking": null,
+   "water": null,
+   "air": {
+    "baskingMin": 29,
+    "baskingMax": 29,
+    "warmMin": null,
+    "warmMax": null,
+    "coolMin": 22,
+    "coolMax": 25,
+    "nightMin": 13,
+    "nightMax": 18,
+    "humidityMin": 40,
+    "humidityMax": 100,
+    "uvb": "required",
+    "uvIndexMax": 3.0,
+    "evidence": [
+     {
+      "quote": "Basking area temperature: 85°F (29°C) General temperature: 72-78°F (22-25°C) Nighttime temperature: 55-65°F (13-18°C)",
+      "url": "https://reptifiles.com/veiled-chameleon-care/"
+     },
+     {
+      "quote": "Basking Temperature: 85 ° F /29 ° C",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     },
+     {
+      "quote": "This is the reason behind my recommendation of 85 ° F maximum when the general advice is 90 ° F or greater.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     },
+     {
+      "quote": "fairly low humidity during the day and high humidity at night: 40-50% during the day, and 80-100% at night",
+      "url": "https://reptifiles.com/veiled-chameleon-care/"
+     },
+     {
+      "quote": "Chameleons, like all reptiles, require UVB lighting to properly absorb calcium from their food.",
+      "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons"
+     },
+     {
+      "quote": "Experiments have shown that a UVI of 3 at the Veiled Chameleon’s basking branch allows for sufficient vitamin D3 synthesis.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     }
+    ]
+   },
+   "light": {
+    "hoursMin": 12,
+    "hoursMax": 12,
+    "evidence": {
+     "quote": "UVB and daylight lighting should both be on for 12 hours each day.",
+     "url": "https://reptifiles.com/veiled-chameleon-care/"
+    }
+   },
+   "substrate": {
+    "types": [
+     "bare"
+    ],
+    "avoid": [
+     "topsoil_sand",
+     "sand",
+     "coco",
+     "cypress",
+     "aspen",
+     "fine_gravel"
+    ],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "a traditional substrate layer will quickly get saturated. Instead, most keepers opt for using a drain at the bottom of the enclosure.",
+      "url": "https://reptifiles.com/veiled-chameleon-care/"
+     },
+     {
+      "quote": "Dirt or particulate bedding should not be used, as these items may be ingested as the chameleons search for and strike at insects on the cage floor.",
+      "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "climbing_branches",
+     "required": true,
+     "evidence": {
+      "quote": "Rope and natural and artificial branches are a must for climbing and exercise.",
+      "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons"
+     }
+    },
+    {
+     "code": "basking_platform",
+     "required": true,
+     "evidence": {
+      "quote": "The basking area should be a vine or branch placed directly under the heat lamp",
+      "url": "https://reptifiles.com/veiled-chameleon-care/"
+     }
+    },
+    {
+     "code": "vertical_cover",
+     "required": true,
+     "evidence": {
+      "quote": "Your chameleon needs a feeling of security. They get this by having a dense plant layer in the middle of their cage.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     }
+    },
+    {
+     "code": "misting",
+     "required": true,
+     "evidence": {
+      "quote": "most veiled chameleons will not drink from standing water, so heavily mist the cage twice a day so the animals can drink the droplets off of vegetation",
+      "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/veiled-chameleon.html"
+     }
+    },
+    {
+     "code": "ventilation",
+     "required": true,
+     "evidence": {
+      "quote": "Stagnant air, regardless of how humid, is unhealthy.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Live and/or artificial plants may be placed in the cage to help retain moisture from spray misters or drip sets.",
+      "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons"
+     }
+    },
+    {
+     "code": "egg_site",
+     "required": false,
+     "evidence": {
+      "quote": "The laying site should be in soil or a sand/soil mixture that will hold its shape.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "alone",
+    "avoid": [
+     "conspecifics",
+     "male_pairs"
+    ],
+    "evidence": {
+     "quote": "Over the decades, newcomers test this over and over and the results always return back to one chameleon per cage.",
+     "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+    }
+   },
+   "warnings": [
+    {
+     "code": "basking_lamp_burns",
+     "fr": "Le caméléon perçoit mal qu’il se brûle, et son casque est plus proche de la lampe que son corps.",
+     "evidence": {
+      "quote": "Chameleons do not seem to have a keen sense of when they are being burned. Veiled Chameleons, especially, are prone to this due to their high casque that is much closer to the light than their body.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     }
+    },
+    {
+     "code": "dehydration",
+     "fr": "Les caméléons boivent surtout des gouttes sur les feuilles et se déshydratent souvent quand elles manquent.",
+     "evidence": {
+      "quote": "Chameleons drink primarily from licking water droplets off of leaves and frequently become dehydrated when they are not allowed to do so.",
+      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+     }
+    },
+    {
+     "code": "egg_binding",
+     "fr": "Chez la femelle, la suralimentation favorise une rétention d’œufs qui peut être mortelle.",
+     "evidence": {
+      "quote": "The voracious appetite coupled with our desire to feed anything that is hungry produces egg binding which can be deadly.",
+      "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
+     }
+    },
+    {
+     "code": "day_night_humidity",
+     "fr": "L’humidité qui lui convient varie : 40 à 50 % le jour, 80 à 100 % la nuit ; constamment trop haute ou trop basse, elle peut le rendre malade.",
+     "evidence": {
+      "quote": "40-50% during the day, and 80-100% at night as measured by a digital probe hygrometer with the probe placed in the middle of the enclosure. Humidity levels that are consistently too high or low can cause health problems",
+      "url": "https://reptifiles.com/veiled-chameleon-care/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8371864,
+  "commonNameFr": "Caméléon de Jackson",
+  "scientificName": "Trioceros jacksonii",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 104092709,
+  "commonNameFr": "Caméléon panthère",
+  "scientificName": "Furcifer pardalis",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 104076815,
+  "commonNameFr": "Gecko diurne de Madagascar",
+  "scientificName": "Phelsuma madagascariensis",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5221172,
+  "commonNameFr": "Gecko léopard",
+  "scientificName": "Eublepharis macularius",
+  "category": "reptile",
+  "missing": [
+   "behavior"
+  ],
+  "atelierHabitat": {
+   "id": "leopard",
+   "scientificName": "Eublepharis macularius",
+   "synonyms": [],
+   "names": {
+    "fr": "Gecko léopard",
+    "en": "Leopard gecko",
+    "es": "Gecko leopardo",
+    "de": "Leopardgecko",
+    "it": "Geco leopardo",
+    "pt": "Osga-leopardo"
+   },
+   "layout": "terrestrial",
+   "minimum": {
+    "width": 90,
+    "depth": 45,
+    "height": 45,
+    "litres": null,
+    "forCount": 1,
+    "evidence": {
+     "quote": "A leopard gecko with a snout to vent length of 15cm (6”), and total length of 25cm (10”), would require an enclosure of at least 90 x 45 x 45cm",
+     "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf"
+    }
+   },
+   "recommended": {
+    "width": 120,
+    "depth": 60,
+    "height": 60,
+    "litres": null,
+    "forCount": 1,
+    "evidence": {
+     "quote": "BEST Kages 4’x2’x2′ , with “2 square screens” top option",
+     "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-enclosure-size",
+     "converted": "4 × 2 × 2 ft"
+    }
+   },
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "solitary",
+    "groupMin": null,
+    "evidence": {
+     "quote": "We recommend you keep leopard geckos by themselves – they don’t need social company and can even be aggressive.",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+    }
+   },
+   "stocking": null,
+   "water": null,
+   "air": {
+    "baskingMin": 32,
+    "baskingMax": 36,
+    "warmMin": 28,
+    "warmMax": 30,
+    "coolMin": 24,
+    "coolMax": 26,
+    "nightMin": 18,
+    "nightMax": 24,
+    "humidityMin": 30,
+    "humidityMax": 40,
+    "uvb": "required",
+    "uvIndexMax": 0.7,
+    "evidence": [
+     {
+      "quote": "Eublepharis macularius Leopard Gecko 13 1 14:10 Cooling 32 25–29 15–20 20–24 10–15 D",
+      "url": "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf"
+     },
+     {
+      "quote": "Basking surface temperature: 94-97°F (34-36°C)",
+      "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
+     },
+     {
+      "quote": "Adjust the thermostat temperature and check the basking zone with a digital thermometer until it reaches 28–30°C. The other end should be cooler, 24-26°C.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     },
+     {
+      "quote": "You should turn off the heat at night to simulate night-time. However, if the temperature of the room drops below 18°C, you’ll need supplementary heat.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     },
+     {
+      "quote": "Measure the humidity at the cool end with a hygrometer. It should normally be around 30–40 percent.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     },
+     {
+      "quote": "Leopard geckos require a gradient of UVB within their enclosure ranging from UVI 0.7 in the basking zone to zero in the shade.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    ]
+   },
+   "light": {
+    "hoursMin": 12,
+    "hoursMax": 12,
+    "evidence": {
+     "quote": "Lamps can be controlled using a simple plug-in timer: 12 hours on during the day and 12 hours off at night.",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+    }
+   },
+   "substrate": {
+    "types": [
+     "topsoil_sand",
+     "excavator_clay",
+     "bioactive"
+    ],
+    "avoid": [
+     "coco",
+     "cypress",
+     "aspen",
+     "fine_gravel"
+    ],
+    "depthMinCm": 10,
+    "evidence": [
+     {
+      "quote": "With a healthy adult gecko, in a well set-up enclosure, a soil/sand mix of approximately 50 percent organic soil, 50 percent sand can be used.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     },
+     {
+      "quote": "You can use clay substrates that provide a natural look and set hard so that there is no risk of impaction",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     },
+     {
+      "quote": "For permanent housing, it’s recommended that owners consider a bioactive system.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     },
+     {
+      "quote": "Pack these substrates at least 4″/10cm deep to facilitate natural burrowing behavior.",
+      "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-substrate"
+     },
+     {
+      "quote": "Mulch Wood shavings or chips of all kinds Coconut fiber/coir (ex: Eco Earth, Plantation Soil, etc.) Coconut husk",
+      "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-substrate"
+     },
+     {
+      "quote": "Gravel and pebbles are not recommended for terrestrial species, because they are difficult to clean and often ingested, leading to potential GI tract obstruction.",
+      "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "hide_warm",
+     "required": true,
+     "evidence": {
+      "quote": "Include several hides throughout either end of the vivarium so the gecko can choose the temperature without having to compromise feeling secure.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "hide_cool",
+     "required": true,
+     "evidence": {
+      "quote": "Ideally a leopard gecko should have minimum 2 hides placed at different spots around the enclosure to facilitate thermoregulation: one on the warm end near the heat source, and one on the cool end.",
+      "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
+     }
+    },
+    {
+     "code": "hide_humid",
+     "required": true,
+     "evidence": {
+      "quote": "A humid hide is also required to provide a local area of usable humidity",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "basking_platform",
+     "required": true,
+     "evidence": {
+      "quote": "Leopard geckos feel warmth through their bellies, so place natural slate or rock in the basking zone to absorb daytime heat.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "water_dish",
+     "required": true,
+     "evidence": {
+      "quote": "make sure you provide a shallow dish of clean, fresh water at all times in the cool end",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "ventilation",
+     "required": true,
+     "evidence": {
+      "quote": "Good ventilation is essential to reduce the build-up of bacteria",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": true,
+     "evidence": {
+      "quote": "Your gecko’s enclosure, called a vivarium, must be secure to prevent escape and free from hazards.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "climbing_branches",
+     "required": false,
+     "evidence": {
+      "quote": "provide plenty of hiding places and some low, sturdy branches or rocks for climbing",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Any live plants should be nontoxic and suited to a dry environment",
+      "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-decor"
+     }
+    },
+    {
+     "code": "egg_site",
+     "required": false,
+     "evidence": {
+      "quote": "It is very important that she is given a nest box of moist soil or a sand/soil mixture to lay the eggs in, or she may become egg-bound.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "alone",
+    "avoid": [
+     "conspecifics",
+     "male_pairs"
+    ],
+    "evidence": {
+     "quote": "Multiple geckos housed together can result in dropped tails, severe bite wounds, and even broken bones. This is particularly the case for male geckos, but can also happen within groups of females.",
+     "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-enclosure-size"
+    }
+   },
+   "warnings": [
+    {
+     "code": "calcium_sand_impaction",
+     "fr": "Le sable calcique et les copeaux de hêtre peuvent provoquer une occlusion intestinale, parfois mortelle.",
+     "evidence": {
+      "quote": "Do not use calcisand, beech chips, or other non-natural loose substrates. This is because they can cause impaction, where particles become lodged inside of the belly and cause a blockage – a potentially fatal issue.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "retained_shed_toe_loss",
+     "fr": "Une mue incomplète sur les pattes peut couper la circulation et faire perdre des doigts.",
+     "evidence": {
+      "quote": "Poor shedding on the feet can cut off the blood supply and lead to the loss of toes.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "tail_loss",
+     "fr": "Le gecko peut lâcher sa queue sous la pression ; elle repousse, mais ses réserves de graisse sont à reconstituer.",
+     "evidence": {
+      "quote": "Never apply any pressure to the tail as the gecko can drop it; it can grow back but it’s dangerous for the gecko’s health, as they will have to rebuild their fat stores.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    },
+    {
+     "code": "metabolic_bone_disease",
+     "fr": "La maladie osseuse métabolique, fréquente chez les reptiles captifs, vient le plus souvent d’un manque d’UVB.",
+     "evidence": {
+      "quote": "One of the most common problems that affect captive reptiles is metabolic bone disease (MBD). This is a term used to describe a range of nutritional diseases, but is most often due to a lack of UVB lighting",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2447367,
+  "commonNameFr": "Gecko tokay",
+  "scientificName": "Gekko gecko",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5220648,
+  "commonNameFr": "Iguane vert",
+  "scientificName": "Iguana iguana",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5220687,
+  "commonNameFr": "Iguane des Îles Fiji",
+  "scientificName": "Brachylophus vitiensis",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 2466087,
+  "commonNameFr": "Lézard à collerette",
+  "scientificName": "Chlamydosaurus kingii",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 156256182,
+  "commonNameFr": "Scinque à cou rouge",
+  "scientificName": "Cryptoblepharus virgatus",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 5221098,
+  "commonNameFr": "Scinque à langue bleue",
+  "scientificName": "Tiliqua scincoides",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ }
+]

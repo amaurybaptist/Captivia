@@ -1,0 +1,339 @@
+[
+ {
+  "speciesId": 2448340,
+  "commonNameFr": "Boa Constrictor",
+  "scientificName": "Boa constrictor",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 2465228,
+  "commonNameFr": "Boa arc-en-ciel",
+  "scientificName": "Epicrates cenchria",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 2464991,
+  "commonNameFr": "Boa émeraude",
+  "scientificName": "Corallus caninus",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5223725,
+  "commonNameFr": "Couleuvre à nez plat",
+  "scientificName": "Heterodon nasicus",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "hognose",
+   "scientificName": "Heterodon nasicus",
+   "synonyms": [],
+   "names": {
+    "fr": "Couleuvre à nez retroussé",
+    "en": "Western hognose snake",
+    "es": "Serpiente de hocico de cerdo occidental",
+    "de": "Westliche Hakennasennatter",
+    "it": "Serpente muso di porco occidentale",
+    "pt": "Cobra-nariz-de-porco-ocidental"
+   },
+   "layout": "burrowing",
+   "minimum": {
+    "width": 90,
+    "depth": 45,
+    "height": 40,
+    "litres": null,
+    "forCount": 1,
+    "evidence": {
+     "quote": "For Easterns and adult female Westerns , 40 gallons (36″x18″16″ or 90x45x40 cm) is a more appropriate minimum.",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+    }
+   },
+   "recommended": null,
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "solitary",
+    "groupMin": null,
+    "evidence": {
+     "quote": "While hognoses are not considered a particularly territorial species, they do live solitary lives in the wild, only coming in contact with other members of its species during mating season.",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+    }
+   },
+   "stocking": null,
+   "water": null,
+   "air": {
+    "baskingMin": 32,
+    "baskingMax": 35,
+    "warmMin": null,
+    "warmMax": null,
+    "coolMin": 21,
+    "coolMax": 24,
+    "nightMin": 16,
+    "nightMax": 24,
+    "humidityMin": 30,
+    "humidityMax": 50,
+    "uvb": "recommended",
+    "uvIndexMax": 3.0,
+    "evidence": [
+     {
+      "quote": "Western hognoses — Basking zone: 90-95°F (32-35°C)",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     },
+     {
+      "quote": "Basking Temp 90–95°F Cool Side 70–75°F",
+      "url": "https://reptifiles.com/hognose-snake/care-guide",
+      "converted": "70–75 °F"
+     },
+     {
+      "quote": "Nighttime temps: no colder than 60°F (16°C)",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     },
+     {
+      "quote": "Heterodon nasicus nasicus Western Hognose Snake 08/10 2 14:10 28–30 24–30 14–18 20–24 14–16 ADEF",
+      "url": "https://jzar.org/jzar/article/download/150/89#uv-tool.pdf"
+     },
+     {
+      "quote": "Western hognoses need relatively dry conditions — 30-50% is a comfortable range.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     },
+     {
+      "quote": "For these reasons ReptiFiles recommends providing UVB as part of your hognose snake’s setup.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     },
+     {
+      "quote": "hognose snakes are classified under Ferguson Zone 2, which means they should receive a maximum UVI of 2.0-3.0",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     }
+    ]
+   },
+   "light": {
+    "hoursMin": 12,
+    "hoursMax": 12,
+    "evidence": {
+     "quote": "Standard practice is to create a day/night cycle of 12 hours on, 12 off.",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+    }
+   },
+   "substrate": {
+    "types": [
+     "topsoil_sand",
+     "aspen",
+     "bioactive"
+    ],
+    "avoid": [
+     "coco",
+     "fine_gravel"
+    ],
+    "depthMinCm": 10,
+    "evidence": [
+     {
+      "quote": "Sand/soil mix: Composed of 30% play sand and 70% organic (untreated) topsoil, or 3 cups of sand for every 7 cups of soil.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+     },
+     {
+      "quote": "Aspen shavings : One of the most popular substrates for western hognoses. Cheap and easy to clean. Does not hold moisture, but holds burrows well.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+     },
+     {
+      "quote": "Josh’s Frogs BioBedding DESERT Bioactive Substrate: Bioactive-ready substrate suitable for western hognoses.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+     },
+     {
+      "quote": "4-5” (10-13 cm) is an acceptable minimum for large adult females.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+     },
+     {
+      "quote": "Bad hognose substrates Cedar/pine shavings ( source ) Coconut fiber Gravel Paper towels Newspaper",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "hide_warm",
+     "required": true,
+     "evidence": {
+      "quote": "Hides or shelters must be provided in different areas across the thermogradient.",
+      "url": "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/selling-animals-as-pets-licensing-statutory-guidance-for-local-authorities--2"
+     }
+    },
+    {
+     "code": "hide_cool",
+     "required": true,
+     "evidence": {
+      "quote": "Hides or shelters must be provided in different areas across the thermogradient.",
+      "url": "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/selling-animals-as-pets-licensing-statutory-guidance-for-local-authorities--2"
+     }
+    },
+    {
+     "code": "water_dish",
+     "required": true,
+     "evidence": {
+      "quote": "All three species need a large, heavy water dish large enough to accommodate their entire body if they feel in the mood for a soak.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-food"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": true,
+     "evidence": {
+      "quote": "The best way to prevent an escape is to secure the lid properly.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+     }
+    },
+    {
+     "code": "hide_humid",
+     "required": false,
+     "evidence": {
+      "quote": "If possible, providing a humid hide lined with moist sphagnum moss can make shedding easier.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-decor"
+     }
+    },
+    {
+     "code": "basking_platform",
+     "required": false,
+     "evidence": {
+      "quote": "placing a flat, light-colored stone or piece of wood underneath the heat source will help them warm up more efficiently",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     }
+    },
+    {
+     "code": "climbing_branches",
+     "required": false,
+     "evidence": {
+      "quote": "Hognose snakes may be fossorial, but that doesn’t mean they don’t enjoy a good climb every now and then.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-decor"
+     }
+    },
+    {
+     "code": "cork_bark",
+     "required": false,
+     "evidence": {
+      "quote": "Hollow logs are like branches and hides in one package. They’re also terribly attractive, especially cork rounds.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-decor"
+     }
+    },
+    {
+     "code": "leaf_litter",
+     "required": false,
+     "evidence": {
+      "quote": "Leaves provide additional cover for your hognose to hide and burrow in.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-decor"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "alone",
+    "avoid": [
+     "conspecifics"
+    ],
+    "evidence": {
+     "quote": "cohabiting two or more hognoses is not recommended or necessary , and will most likely end up unnecessarily stressing the snakes involved if attempted",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size"
+    }
+   },
+   "warnings": [
+    {
+     "code": "loose_rocks_crushing",
+     "fr": "Une pierre simplement posée sur le substrat peut écraser le serpent qui creuse dessous.",
+     "evidence": {
+      "quote": "If you choose to use rocks in your enclosure, be sure to bury them into the substrate so your snake can’t burrow underneath them and get accidentally crushed.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-decor"
+     }
+    },
+    {
+     "code": "heat_rock_burns",
+     "fr": "Les pierres chauffantes ont causé la mort de nombreux reptiles par brûlures graves.",
+     "evidence": {
+      "quote": "heat rocks are notoriously unreliable, and many a reptile has lost its life due to severe burns caused by these devices",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity"
+     }
+    },
+    {
+     "code": "oversized_prey_regurgitation",
+     "fr": "Une proie trop grosse peut être régurgitée, ce qui met la santé du serpent en danger.",
+     "evidence": {
+      "quote": "If it is too large, your snake may regurgitate , which is extremely stressful for the snake and can be dangerous to their health.",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-food"
+     }
+    },
+    {
+     "code": "mild_venom",
+     "fr": "Son venin est jugé peu dangereux pour l’humain, mais certaines morsures provoquent un gonflement marqué et des cloques.",
+     "evidence": {
+      "quote": "the venom is relatively harmless to humans. Some report no symptoms, while others will experience tingly, swelling, and/or itchy skin at the site, and those with more severe reactions will experience significant swelling, blistering",
+      "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-handling-body-language"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2455644,
+  "commonNameFr": "Pantherophis emoryi",
+  "scientificName": "Pantherophis emoryi",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 2465346,
+  "commonNameFr": "Python de Seba",
+  "scientificName": "Python sebae",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 9260388,
+  "commonNameFr": "Python réticulé",
+  "scientificName": "Malayopython reticulatus",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 104101845,
+  "commonNameFr": "Python vert",
+  "scientificName": "Morelia viridis",
+  "category": "reptile",
+  "missing": [
+   "feeding",
+   "behavior",
+   "health"
+  ]
+ }
+]

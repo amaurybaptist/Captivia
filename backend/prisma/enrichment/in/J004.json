@@ -1,0 +1,321 @@
+[
+ {
+  "speciesId": 5209105,
+  "commonNameFr": "Axolotl",
+  "scientificName": "Ambystoma mexicanum",
+  "category": "amphibien",
+  "missing": [
+   "behavior"
+  ],
+  "atelierHabitat": {
+   "id": "axolotl",
+   "scientificName": "Ambystoma mexicanum",
+   "synonyms": [
+    "Gyrinus mexicanus",
+    "Siren pisciformis",
+    "Siredon axolotl"
+   ],
+   "names": {
+    "fr": "Axolotl",
+    "en": "Axolotl",
+    "es": "Ajolote",
+    "de": "Axolotl",
+    "it": "Axolotl",
+    "pt": "Axolote"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": null,
+    "depth": null,
+    "height": null,
+    "litres": 78,
+    "forCount": 1,
+    "evidence": {
+     "quote": "adult axolotls should be kept in a minimum 78 liter (20 gallon) aquarium",
+     "url": "https://lafeber.com/vet/wp-content/uploads/2021/04/Axolotl-Care-of-the-040821.pdf"
+    },
+    "moreEvidence": [
+     {
+      "quote": "A common 10-gallon reptile aquarium can accommodate a single adult axolotl, but due to the large amount of waste produced by these messy creatures, a 20-gallon aquarium is a safer choice.",
+      "url": "https://reptilesmagazine.com/axolotl-care-sheet/"
+     }
+    ]
+   },
+   "recommended": null,
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "solitary",
+    "groupMin": null,
+    "evidence": {
+     "quote": "axolotls are not social animals and do not benefit from having a companion axolotl",
+     "url": "https://reptilesmagazine.com/axolotl-care-sheet/"
+    }
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 14,
+    "tempMax": 22,
+    "phMin": 7.0,
+    "phMax": 8.0,
+    "hardnessMinDgh": 8,
+    "hardnessMaxDgh": 18,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": "low",
+    "heater": "room_dependent",
+    "evidence": [
+     {
+      "quote": "Water temperature: 17–18°C is ideal; tolerates 14–22°C.",
+      "url": "https://unusualpetvets.com.au/wp-content/uploads/2025/01/amphibian-axolotl-care-sheet.pdf"
+     },
+     {
+      "quote": "In captivity, any temperature between 14 and 22°C (57 to 72°F) is reasonable for adults.",
+      "url": "https://www.caudata.org/cc/species/Ambystoma/A_mexicanum.shtml"
+     },
+     {
+      "quote": "pH: 7.0-8.0 Ammonia: Zero mg per litre Nitrite: Zero mg per litre Nitrate: Not to exceed 20 mg per litre above normal tap water levels General hardness: Medium-hard (8-18°dH)",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     },
+     {
+      "quote": "Axolotls prefer stagnant to slow moving water; strong currents can cause stress.",
+      "url": "https://lafeber.com/vet/wp-content/uploads/2021/04/Axolotl-Care-of-the-040821.pdf"
+     },
+     {
+      "quote": "A heater is rarely ever necessary.",
+      "url": "https://www.axolotl.org/housing.htm"
+     },
+     {
+      "quote": "is a good idea in a room that's very cold, particularly if there is a risk of freezing",
+      "url": "https://www.axolotl.org/housing.htm"
+     }
+    ]
+   },
+   "air": null,
+   "light": null,
+   "substrate": {
+    "types": [
+     "bare",
+     "sand"
+    ],
+    "avoid": [
+     "fine_gravel"
+    ],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "The aquarium should either be bare or have a base of sand to ensure their delicate skin and gills are not damaged.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     },
+     {
+      "quote": "Gravel is thus unsuitable for use with axolotls.",
+      "url": "https://www.caudata.org/cc/species/Ambystoma/A_mexicanum.shtml"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "caves",
+     "required": true,
+     "evidence": {
+      "quote": "Aquarium décor should include pipes, caves, wood and large rounded pebbles to provide lots of cover",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": true,
+     "evidence": {
+      "quote": "A lid is required, regardless of the type of lighting used. Axolotls cannot climb, but they have been known to leap out of their tank, often with fatal consequences.",
+      "url": "https://www.axolotl.org/housing.htm"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": false,
+     "evidence": {
+      "quote": "Aquarium décor should include pipes, caves, wood and large rounded pebbles to provide lots of cover",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     }
+    },
+    {
+     "code": "smooth_rocks",
+     "required": false,
+     "evidence": {
+      "quote": "large rounded pebbles to provide lots of cover, but pebbles must be large enough to prevent being swallowed",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Plants can be included but should be secured to décor to prevent them from being uprooted.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     }
+    },
+    {
+     "code": "floating_plants",
+     "required": false,
+     "evidence": {
+      "quote": "Live plants are a challenge, as axolotls will tend to uproot them. However, floating plants do well",
+      "url": "https://www.axolotl.org/housing.htm"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "same_species",
+    "avoid": [
+     "fish",
+     "axolotls_of_different_size"
+    ],
+    "evidence": {
+     "quote": "Due to the tendency of nipping, fish should not be kept with axolotls. In fact, an axolotl aquarium should contain only axolotls!",
+     "url": "https://reptilesmagazine.com/axolotl-care-sheet/"
+    },
+    "moreEvidence": [
+     {
+      "quote": "when kept in groups, ensure that all individuals are of a similar size and have adequate space to avoid any potential conflict",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     }
+    ]
+   },
+   "warnings": [
+    {
+     "code": "heat_stress",
+     "fr": "Au-dessus de 24 °C, un axolotl a une forte probabilité de tomber malade.",
+     "evidence": {
+      "quote": "Axolotls exposed to water above 24°C (75°F) have a high probability of becoming ill.",
+      "url": "https://lafeber.com/vet/wp-content/uploads/2021/04/Axolotl-Care-of-the-040821.pdf"
+     }
+    },
+    {
+     "code": "gravel_impaction",
+     "fr": "Il lui arrive d’avaler le gravier du fond ; l’occlusion intestinale peut être mortelle.",
+     "evidence": {
+      "quote": "Axolotls have a nasty habit of getting normal aquarium gravel in their mouths, and occasionally swallowing it. This can be fatal because the gravel can cause blockages in the gut.",
+      "url": "https://www.axolotl.org/housing.htm"
+     }
+    },
+    {
+     "code": "strong_current",
+     "fr": "Un courant marqué pendant quelques mois lui fait perdre l’appétit et provoque des maladies de stress.",
+     "evidence": {
+      "quote": "Axolotls that live in a noticeable water flow for a few months will go off food and develop stress-related diseases.",
+      "url": "https://reptilesmagazine.com/axolotl-care-sheet/"
+     }
+    },
+    {
+     "code": "medication_sensitivity",
+     "fr": "Sans écailles, il est sensible aux traitements d’aquarium dosés pour les poissons.",
+     "evidence": {
+      "quote": "As they are scaleless, both aquatic frogs and axolotls are sensitive to treatments used in aquariums and so half doses should normally be used with these species unless otherwise specified",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5218025,
+  "commonNameFr": "Dendrobate bleu",
+  "scientificName": "Dendrobates azureus",
+  "category": "amphibien",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5217264,
+  "commonNameFr": "Grenouille arboricole géante",
+  "scientificName": "Rhacophorus maximus",
+  "category": "amphibien",
+  "missing": [
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 2429295,
+  "commonNameFr": "Grenouille de Verre",
+  "scientificName": "Hyalinobatrachium valerioi",
+  "category": "amphibien",
+  "missing": [
+   "habitat"
+  ]
+ },
+ {
+  "speciesId": 2424499,
+  "commonNameFr": "Grenouille du lac Titicaca",
+  "scientificName": "Telmatobius culeus",
+  "category": "amphibien",
+  "missing": [
+   "feeding"
+  ]
+ },
+ {
+  "speciesId": 5209234,
+  "commonNameFr": "Grenouille taureau",
+  "scientificName": "Lithobates catesbeianus",
+  "category": "amphibien",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5784980,
+  "commonNameFr": "Grenouille verte",
+  "scientificName": "Pelophylax kl. esculentus",
+  "category": "amphibien",
+  "missing": [
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 5209145,
+  "commonNameFr": "Rainette arboricole verte",
+  "scientificName": "Hyla cinerea",
+  "category": "amphibien",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 104041498,
+  "commonNameFr": "Salamandre de Taiwan",
+  "scientificName": "Hynobius formosanus",
+  "category": "amphibien",
+  "missing": [
+   "feeding",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 165617687,
+  "commonNameFr": "Salamandre géante du Japon",
+  "scientificName": "Andrias japonicus",
+  "category": "amphibien",
+  "missing": [
+   "feeding",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 2431885,
+  "commonNameFr": "Triton crêté",
+  "scientificName": "Triturus cristatus",
+  "category": "amphibien",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ }
+]

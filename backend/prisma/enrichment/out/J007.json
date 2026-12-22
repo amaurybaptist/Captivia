@@ -1,0 +1,444 @@
+[
+ {
+  "speciesId": 5282588,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Crabes et autres crustacés"
+    },
+    {
+     "name": "Palourdes, moules et autres coquillages"
+    },
+    {
+     "name": "Poissons, insectes, amphibiens et reptiles, en complément"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter",
+     "title": "Asian small-clawed otter — Smithsonian’s National Zoo"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Petits cours d’eau, rivières, marais, rizières, côtes et mangroves, du sud de l’Inde et de la Chine jusqu’à l’Indonésie et aux Philippines. Elle creuse son terrier dans les berges boueuses, souvent près d’une végétation dense où se cacher.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter",
+     "title": "Asian small-clawed otter — Smithsonian’s National Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Aonyx_cinerea/",
+     "title": "Aonyx cinerea — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "On la voit souvent jouer dans l’eau et sur les berges de boue. Elle repère et attrape ses proies avec les pattes avant, et non avec la gueule. Elle a au moins douze cris différents pour garder le contact, saluer, menacer ou donner l’alerte.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Elle vit en famille, jusqu’à 15 ou 20 loutres, mais chasse seule. Elle partage son milieu avec trois autres espèces de loutres. Ses effectifs baissent dans la nature, et le commerce de loutres comme animaux de compagnie est une menace pressante en Asie du Sud-Est.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Aonyx_cinerea/",
+     "title": "Aonyx cinerea — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/asian-small-clawed-otter",
+     "title": "Asian small-clawed otter — Smithsonian’s National Zoo"
+    },
+    {
+     "type": "official",
+     "url": "https://iucn.org/news/species/201806/southeast-asias-appetite-pet-otters-supplied-online",
+     "title": "Southeast Asia’s appetite for pet otters supplied online — IUCN"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5285942,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Fourmis, la plus grande part de ses repas"
+    },
+    {
+     "name": "Termites"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Orycteropus_afer/",
+     "title": "Orycteropus afer — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full",
+     "title": "Increased Diurnal Activity Is Indicative of Energy Deficit in a Nocturnal Mammal, the Aardvark — Frontiers in Physiology"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Prairies et savanes d’Afrique subsaharienne, là où fourmis et termites abondent toute l’année. On le trouve rarement sur les sols durs, rocheux ou souvent inondés. Certains de ses terriers ont huit entrées ou plus et s’étendent jusqu’à 6 m sous terre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Orycteropus_afer/",
+     "title": "Orycteropus afer — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Très craintif, il se montre rarement : on repère surtout ses traces et ses terriers. La nuit, il parcourt 2 à 5 km. Il ouvre fourmilières et termitières, puis ramasse les insectes avec sa longue langue collante. Menacé, il tente de creuser pour se cacher, ou se défend avec ses griffes avant.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Ses trous servent d’abri à d’autres animaux : phacochères, écureuils, hérissons, mangoustes, chauves-souris, oiseaux et reptiles. Le lion, la hyène et le léopard peuvent le tuer.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Orycteropus_afer/",
+     "title": "Orycteropus afer — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladies dentaires, observées en parc zoologique",
+     "symptoms": "Souvent aucun signe visible. Parfois un gonflement de la face, une salivation excessive ou un écoulement du nez. Dans un zoo américain, huit oryctéropes suivis sur neuf avaient une anomalie des dents.",
+     "prevention": "Les auteurs de l’étude soulignent l’importance d’examens dentaires réguliers par les vétérinaires des parcs zoologiques."
+    },
+    {
+     "name": "Manque de nourriture lors des sécheresses, dans la nature",
+     "symptoms": "Sa température baisse et il sort de plus en plus tôt, parfois en plein jour. Dans le Kalahari, sept oryctéropes suivis par des chercheurs et plusieurs autres sont morts, sans doute de faim."
+    }
+   ],
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.mdpi.com/2076-2615/12/7/845",
+     "title": "Management of Dental Disease in Aardvarks (Orycteropus afer) and Potential Use of Cone-Beam Computed Tomography — Animals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.frontiersin.org/articles/10.3389/fphys.2020.00637/full",
+     "title": "Increased Diurnal Activity Is Indicative of Energy Deficit in a Nocturnal Mammal, the Aardvark — Frontiers in Physiology"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5286201,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Fourmis, ses proies préférées"
+    },
+    {
+     "name": "Termites"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/",
+     "title": "Manis pentadactyla — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.mdpi.com/2076-2615/12/19/2518",
+     "title": "Foraging Burrow Site Selection and Diet of Chinese Pangolins, Chandragiri Municipality, Nepal — Animals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.mdpi.com/2076-2615/15/11/1658",
+     "title": "The Activity Rhythm and Home Range Characteristics of Released Chinese Pangolins (Manis pentadactyla) — Animals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Forêts, terres agricoles et prairies d’Asie, du Népal et de l’Inde jusqu’à la Chine, Taïwan et au Vietnam. Il creuse des terriers qui atteignent environ 2,4 m de profondeur, puis en bouche l’entrée une fois à l’intérieur.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.mdpi.com/2076-2615/12/19/2518",
+     "title": "Foraging Burrow Site Selection and Diet of Chinese Pangolins, Chandragiri Municipality, Nepal — Animals"
+    },
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/",
+     "title": "Manis pentadactyla — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal nocturne, très craintif et lent. Il vit surtout au sol, mais on l’a déjà vu dans les arbres. Il ouvre fourmilières et termitières avec ses griffes, puis attrape les insectes avec sa langue collante. Il n’est pas agressif : pour se défendre, il se roule en boule, protégé par ses écailles dures.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Il vit rarement avec ses semblables, sauf pour se reproduire et élever son petit. Il occupe parfois le terrier d’un autre animal.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Manis_pentadactyla/",
+     "title": "Manis pentadactyla — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.mdpi.com/2076-2615/15/11/1658",
+     "title": "The Activity Rhythm and Home Range Characteristics of Released Chinese Pangolins (Manis pentadactyla) — Animals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5282524,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Fruits sauvages, baies, glands et noix"
+    },
+    {
+     "name": "Écrevisses et insectes"
+    },
+    {
+     "name": "Rongeurs, grenouilles, poissons et œufs d’oiseaux"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+     "title": "Procyon lotor — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Du sud du Canada au nord de l’Amérique du Sud ; il a aussi été introduit en Europe et en Asie. Il préfère les bois humides et a besoin d’eau à proximité, mais il vit aussi dans les campagnes et les villes. Il s’abrite de préférence dans les arbres, parfois dans un terrier, une grotte ou un bâtiment.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+     "title": "Procyon lotor — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif la nuit, rarement le jour. Il grimpe avec agilité et nage bien. Ses pattes avant, très sensibles, lui servent à saisir sa nourriture. Par grand froid, il peut dormir longtemps et vivre sur ses réserves de graisse, sans hiberner. Dans les maisons et autour, l’adulte peut faire de gros dégâts.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Il peut porter la rage, d’autres maladies et des parasites, transmissibles à l’être humain et aux animaux domestiques.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+     "title": "Procyon lotor — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5285167,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Graminées sauvages"
+    },
+    {
+     "name": "Mousses et lichens"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/",
+     "title": "Lagidium viscacia — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "scientific",
+     "url": "https://link.springer.com/article/10.1007/s13364-012-0078-9",
+     "title": "Diet selection of the southern vizcacha (Lagidium viscacia): a rock specialist in north western Patagonian steppe, Argentina — Acta Theriologica"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Montagnes escarpées et rocheuses à la végétation clairsemée, du sud du Pérou à la Bolivie, au Chili et à l’Argentine. Comme les autres viscaches de montagne, elle s’abrite dans les fentes des amas de rochers.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/",
+     "title": "Lagidium viscacia — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Chinchillidae/",
+     "title": "Chinchillidae — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Active le jour, surtout vers le lever et le coucher du soleil. Elle passe la journée perchée, à se toiletter et à prendre le soleil, et cherche sa nourriture près de son abri rocheux. Agile sur les rochers, elle n’hiberne pas.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Elle vit en colonie. Chez les chinchillas et les viscaches, celui qui repère un prédateur crie pour prévenir son groupe. Le lièvre d’Europe et le bétail, au régime proche du sien, peuvent nuire à ses colonies en broutant trop.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Lagidium_viscacia/",
+     "title": "Lagidium viscacia — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "scientific",
+     "url": "https://link.springer.com/article/10.1007/s13364-018-0410-0",
+     "title": "Summer behavior and diurnal activity of mountain vizcachas (Lagidium viscacia) in two colonies of Northwestern Patagonia — Mammal Research"
+    },
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Chinchillidae/",
+     "title": "Chinchillidae — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "scientific",
+     "url": "https://link.springer.com/article/10.1007/s13364-012-0078-9",
+     "title": "Diet selection of the southern vizcacha (Lagidium viscacia): a rock specialist in north western Patagonian steppe, Argentina — Acta Theriologica"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5282475,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Petits mammifères : musaraignes, lapins, souris et rats musqués"
+    },
+    {
+     "name": "Écrevisses et petites grenouilles, l’été"
+    },
+    {
+     "name": "Poissons, canards et autres oiseaux d’eau"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Neovison_vison/",
+     "title": "Neovison vison — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Forêts d’Amérique du Nord proches d’un ruisseau, d’un étang ou d’un lac, avec des broussailles ou des rochers pour se cacher. Amené en Europe pour sa fourrure, il s’est échappé des élevages et vit aujourd’hui à l’état sauvage, y compris en France. Il creuse son terrier dans la berge ou reprend celui d’un autre mammifère, comme le rat musqué.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Neovison_vison/",
+     "title": "Neovison vison — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "official",
+     "url": "https://www.iucngisd.org/gisd/species.php?sc=969",
+     "title": "Mustela vison — Global Invasive Species Database, IUCN"
+    },
+    {
+     "type": "scientific",
+     "url": "https://agris.fao.org/search/en/records/6878e3820868163a2f751b79",
+     "title": "Population genetic structure of the invasive American mink (Mustela vison) in France — AGRIS, FAO"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif surtout la nuit, en particulier vers l’aube et le crépuscule. Il grimpe et nage très bien : pour chasser, il peut parcourir 30 m sous l’eau et plonger à 5 m de profondeur. Il marque les limites de son domaine avec une odeur musquée.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Les mâles se supportent très mal entre eux. Ce prédateur n’hésite pas à se défendre contre des animaux plus grands que lui. En Europe, où il a été introduit, il a décimé des colonies d’oiseaux de mer et fait reculer des oiseaux d’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Neovison_vison/",
+     "title": "Neovison vison — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "official",
+     "url": "https://www.iucngisd.org/gisd/species.php?sc=969",
+     "title": "Mustela vison — Global Invasive Species Database, IUCN"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5289124,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Graines de conifères"
+    },
+    {
+     "name": "Faînes, noisettes et autres fruits à coque"
+    },
+    {
+     "name": "Champignons, œufs d’oiseaux, fleurs et légumes de jardin, quand le reste manque"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/",
+     "title": "Sciurus vulgaris — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/red-squirrel/",
+     "title": "Red squirrel (Sciurus vulgaris) — Woodland Trust"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Forêts de feuillus et de conifères d’Europe et du nord de l’Asie. Il préfère les grands arbres âgés, riches en graines. Il niche dans un tronc creux ou dans une boule de brindilles tapissée de mousse, haut dans l’arbre, et garde plusieurs nids pour échapper aux prédateurs.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/",
+     "title": "Sciurus vulgaris — Animal Diversity Web, University of Michigan"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/red-squirrel/",
+     "title": "Red squirrel (Sciurus vulgaris) — Woodland Trust"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif surtout le matin et en fin d’après-midi, il passe l’essentiel de son temps dans les arbres. Il fait des réserves, enterrées ou cachées dans l’écorce. Au printemps et en été, il se repose au nid aux heures chaudes. Il n’hiberne pas, mais reste à l’abri par gros temps.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Il ne défend pas de territoire : les domaines de plusieurs écureuils peuvent se chevaucher. En Grande-Bretagne, l’introduction de l’écureuil gris l’a fait disparaître d’une grande partie du pays. Les grands rapaces et la martre le chassent.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://animaldiversity.org/accounts/Sciurus_vulgaris/",
+     "title": "Sciurus vulgaris — Animal Diversity Web, University of Michigan"
+    }
+   ]
+  }
+ }
+]

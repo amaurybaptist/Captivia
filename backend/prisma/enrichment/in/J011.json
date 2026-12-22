@@ -1,0 +1,474 @@
+[
+ {
+  "speciesId": 2370102,
+  "commonNameFr": "Cichlidé perroquet",
+  "scientificName": "Amphilophus citrinellus",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 5300178,
+  "commonNameFr": "Molly noire",
+  "scientificName": "Poecilia sphenops",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior"
+  ]
+ },
+ {
+  "speciesId": 103944040,
+  "commonNameFr": "Molly voile",
+  "scientificName": "Poecilia latipinna",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 103975114,
+  "commonNameFr": "Néon noir",
+  "scientificName": "Hyphessobrycon herbertaxelrodi",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 103944455,
+  "commonNameFr": "Platy",
+  "scientificName": "Xiphophorus maculatus",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ],
+  "atelierHabitat": {
+   "id": "platy",
+   "scientificName": "Xiphophorus maculatus",
+   "synonyms": [
+    "Platypoecilus maculatus"
+   ],
+   "names": {
+    "fr": "Platy",
+    "en": "Southern platyfish",
+    "es": "Platy",
+    "de": "Platy",
+    "it": "Platy",
+    "pt": "Plati"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": 60,
+    "depth": null,
+    "height": null,
+    "litres": 45,
+    "forCount": 3,
+    "evidence": {
+     "quote": "It is recommended that an aquarium of at least 45 litres for a small group of platies",
+     "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+    },
+    "moreEvidence": [
+     {
+      "quote": "Aquarium keeping: minimum aquarium size 60 cm",
+      "url": "https://www.fishbase.se/summary/Xiphophorus-maculatus.html"
+     },
+     {
+      "quote": "it is suggested that at least three are kept together (two females to each male)",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+     }
+    ]
+   },
+   "recommended": {
+    "width": 60,
+    "depth": 30,
+    "height": 30,
+    "litres": 54,
+    "forCount": null,
+    "evidence": {
+     "quote": "Aquarium base 60 × 30 cm 24 × 12 in Volume ~54 litres ~14 US gal 60 ∗ 30 ∗ 30 cm 24 ∗ 12 ∗ 12 in",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+    }
+   },
+   "extraPerAnimal": null,
+   "social": {
+    "mode": "group",
+    "groupMin": 3,
+    "evidence": {
+     "quote": "it is suggested that at least three are kept together (two females to each male) to reduce stress on females or other tank inhabitants",
+     "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+    }
+   },
+   "stocking": null,
+   "water": {
+    "tempMin": 20,
+    "tempMax": 26,
+    "phMin": 7.0,
+    "phMax": 8.2,
+    "hardnessMinDgh": 10,
+    "hardnessMaxDgh": 30,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": null,
+    "heater": "room_dependent",
+    "evidence": [
+     {
+      "quote": "Temperature : 20 – 26 °C 68 – 79 °F pH : 7.0-8.2 Hardness : 10-30 dH",
+      "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     },
+     {
+      "quote": "platies can live in slightly cooler temperatures and can be kept in an unheated aquarium",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+     }
+    ]
+   },
+   "air": null,
+   "light": null,
+   "substrate": {
+    "types": [
+     "sand",
+     "fine_gravel"
+    ],
+    "avoid": [],
+    "depthMinCm": null,
+    "evidence": [
+     {
+      "quote": "The tank should also have aquarium gravel or sand and ideally live plants present to provide cover.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "The tank should also have aquarium gravel or sand and ideally live plants present to provide cover.",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "caves",
+     "required": false,
+     "evidence": {
+      "quote": "the addition of plastic plants and suitable ornaments is recommended, such as plant pots or model caves, which supplies the fish with shelter",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "vertical_cover",
+     "required": false,
+     "evidence": {
+      "quote": "several females should be kept to every male in order to dissipate vigorous harassment by males. Areas of dense planting will also help.",
+      "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "peaceful_community",
+    "avoid": [],
+    "evidence": {
+     "quote": "Very peaceful and can be kept with most community species.",
+     "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+    }
+   },
+   "warnings": [
+    {
+     "code": "soft_acidic_water",
+     "fr": "En eau douce et acide, le platy dépérit : son eau est au moins moyennement dure.",
+     "evidence": {
+      "quote": "must be maintained in moderately hard or harder water; it will not thrive in soft, acidic water",
+      "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     }
+    },
+    {
+     "code": "male_harassment",
+     "fr": "Les mâles poursuivent les femelles sans relâche quand elles ne sont pas plus nombreuses qu’eux.",
+     "evidence": {
+      "quote": "there should be more females to spread out the attention of the males which can be relentless",
+      "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     }
+    },
+    {
+     "code": "uncontrolled_breeding",
+     "fr": "Mâles et femelles réunis se reproduisent très probablement : 20 à 80 alevins par gestation.",
+     "evidence": {
+      "quote": "Breeding platies and swordtails is highly likely, however, it might not be particularly successful in a community aquarium unless there is a lot of plant growth. Females may produce between 20-80 fry following a pregnancy",
+      "url": "https://ornamentalfish.org/wp-content/uploads/Platies-and-swordtails-Sept-2022.pdf"
+     }
+    },
+    {
+     "code": "fragile_commercial_strains",
+     "fr": "Beaucoup de platys d’élevage intensif sont fragiles, sujets aux maladies et aux morts prématurées.",
+     "evidence": {
+      "quote": "many commercially bred platies are not very hardy due to inbreeding and over-production and are prone to disease and premature death",
+      "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5210786,
+  "commonNameFr": "Poisson rouge",
+  "scientificName": "Carassius auratus",
+  "category": "poisson",
+  "missing": [
+   "behavior"
+  ],
+  "atelierHabitat": {
+   "id": "goldfish",
+   "scientificName": "Carassius auratus",
+   "synonyms": [
+    "Carassius auratus auratus"
+   ],
+   "names": {
+    "fr": "Poisson rouge",
+    "en": "Goldfish",
+    "es": "Pez dorado",
+    "de": "Goldfisch",
+    "it": "Pesce rosso",
+    "pt": "Peixe-dourado"
+   },
+   "nameSources": {
+    "fr": "https://fr.wikipedia.org/wiki/Carassius_auratus",
+    "en": "https://en.wikipedia.org/wiki/Goldfish",
+    "es": "https://es.wikipedia.org/wiki/Carassius_auratus",
+    "de": "https://de.wikipedia.org/wiki/Goldfisch",
+    "it": "https://it.wikipedia.org/wiki/Carassius_auratus",
+    "pt": "https://www.fishbase.se/ComNames/CommonNamesList.php?ID=271&GenusName=Carassius&SpeciesName=auratus&StockCode=285"
+   },
+   "layout": "freshwater",
+   "minimum": {
+    "width": null,
+    "depth": null,
+    "height": null,
+    "litres": 100,
+    "forCount": 1,
+    "evidence": {
+     "quote": "An adult goldfish should be kept in at least a 100 litre aquarium, allowing for an extra 50 litres per additional adult fish",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+    }
+   },
+   "recommended": null,
+   "extraPerAnimal": {
+    "litres": 50,
+    "evidence": {
+     "quote": "An adult goldfish should be kept in at least a 100 litre aquarium, allowing for an extra 50 litres per additional adult fish",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+    }
+   },
+   "social": {
+    "mode": "group",
+    "groupMin": 2,
+    "evidence": {
+     "quote": "Having at least two goldfish in an aquarium will provide companionship and promote activity, which is better for their welfare.",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+    }
+   },
+   "stocking": {
+    "rule": "cm_per_litre",
+    "value": 0.25,
+    "evidence": {
+     "quote": "Goldfish require more space, so: Allow 2 litres of water per 0.5cm of goldfish length",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "converted": "0.5 cm per 2 litres"
+    }
+   },
+   "water": {
+    "tempMin": 15,
+    "tempMax": 23,
+    "phMin": 6.0,
+    "phMax": 8.0,
+    "hardnessMinDgh": 5,
+    "hardnessMaxDgh": 19,
+    "salinityMin": null,
+    "salinityMax": null,
+    "flow": "low",
+    "heater": "room_dependent",
+    "evidence": [
+     {
+      "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+     },
+     {
+      "quote": "Temperature: between 4-25°C pH: 6.0-8.0",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     },
+     {
+      "quote": "Hardness: Moderately soft-moderately hard (5-19°dH)",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     },
+     {
+      "quote": "A heater is not required for goldfish unless they are kept in a very cold room.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     },
+     {
+      "quote": "Generally, goldfish prefer water with slow to moderate circulation.",
+      "url": "https://www.petmd.com/fish/goldfish-care-sheet"
+     }
+    ]
+   },
+   "air": null,
+   "light": {
+    "hoursMin": 8,
+    "hoursMax": 10,
+    "evidence": {
+     "quote": "A light cycle of eight to 10 hours a day, switched off at night, is suitable for most species.",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+    }
+   },
+   "substrate": {
+    "types": [
+     "sand"
+    ],
+    "avoid": [
+     "fine_gravel"
+    ],
+    "depthMinCm": 2.5,
+    "evidence": [
+     {
+      "quote": "The bottom of a goldfish's tank should be lined with 1–2 inches of freshwater sand, gravel, or pebbles.",
+      "url": "https://www.petmd.com/fish/goldfish-care-sheet",
+      "converted": "1–2 inches"
+     },
+     {
+      "quote": "Avoid gravel that's small enough for the fish to swallow.",
+      "url": "https://www.petmd.com/fish/goldfish-care-sheet"
+     }
+    ]
+   },
+   "furnishings": [
+    {
+     "code": "vertical_cover",
+     "required": true,
+     "evidence": {
+      "quote": "Goldfish are prey animals and thus require adequate plant cover to prevent stress and facilitate activity. Approximately 50% cover is recommended",
+      "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+     }
+    },
+    {
+     "code": "secure_lid",
+     "required": true,
+     "evidence": {
+      "quote": "All fish tanks for goldfish should be secured with a tightly fitting lid to prevent escape.",
+      "url": "https://www.petmd.com/fish/goldfish-care-sheet"
+     }
+    },
+    {
+     "code": "live_plants",
+     "required": false,
+     "evidence": {
+      "quote": "However live plants have the added benefit of absorbing waste products from the water as well as acting as a source of food for the goldfish.",
+      "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+     }
+    },
+    {
+     "code": "driftwood",
+     "required": false,
+     "evidence": {
+      "quote": "Driftwood and decorations may also provide cover.",
+      "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+     }
+    },
+    {
+     "code": "caves",
+     "required": false,
+     "evidence": {
+      "quote": "the addition of plastic plants and suitable ornaments is recommended, such as plant pots or model caves, which supplies the fish with shelter",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     }
+    }
+   ],
+   "cohabitation": {
+    "mode": "same_species",
+    "avoid": [
+     "mixing_comet_and_fancy_goldfish",
+     "tropical_fish"
+    ],
+    "evidence": {
+     "quote": "Goldfish can be kept by themselves or with others. It is not advised that comet goldfish are kept with fancy goldfish because comets swim faster than the fancies and they often out-compete them for food.",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+    },
+    "avoidEvidence": [
+     {
+      "quote": "They thrive in cooler environments, and they are not suited for tropical aquariums.",
+      "url": "https://www.petmd.com/fish/goldfish-care-sheet"
+     }
+    ]
+   },
+   "warnings": [
+    {
+     "code": "bowl_too_small",
+     "fr": "Le bocal traditionnel est trop petit pour un poisson rouge.",
+     "evidence": {
+      "quote": "Traditional fish bowls are too small for goldfish and should be avoided.",
+      "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-keep-and-care-for-my-goldfish/"
+     }
+    },
+    {
+     "code": "grows_large",
+     "fr": "En aquarium, il peut atteindre 25 cm, et des tailles de plus de 40 cm ont été rapportées.",
+     "evidence": {
+      "quote": "Goldfish have reportedly grown to sizes of 40cm+, although in an aquarium, a maximum size of up to 25cm is more common.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     }
+    },
+    {
+     "code": "heavy_waste",
+     "fr": "Très salissant, il peut faire monter les taux d'ammoniac et de nitrites dans l'eau.",
+     "evidence": {
+      "quote": "Water testing kits are essential as goldfish can be very dirty, which can increase levels of ammonia and nitrite.",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+     }
+    },
+    {
+     "code": "not_tropical",
+     "fr": "C'est un poisson d'eau fraîche, inadapté à un aquarium tropical.",
+     "evidence": {
+      "quote": "They thrive in cooler environments, and they are not suited for tropical aquariums.",
+      "url": "https://www.petmd.com/fish/goldfish-care-sheet"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2354601,
+  "commonNameFr": "Tétra citron",
+  "scientificName": "Hyphessobrycon pulchripinnis",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ },
+ {
+  "speciesId": 103944444,
+  "commonNameFr": "Xipho",
+  "scientificName": "Xiphophorus hellerii",
+  "category": "poisson",
+  "missing": [
+   "feeding",
+   "habitat",
+   "behavior",
+   "health"
+  ]
+ }
+]

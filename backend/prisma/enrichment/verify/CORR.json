@@ -1,0 +1,198 @@
+[
+  {
+    "speciesId": 5210786,
+    "evidence": [
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Jamais un bocal : un aquarium filtré d’au moins 100 litres pour un adulte, et 50 litres de plus par poisson adulte ajouté.",
+        "quote": "An adult goldfish should be kept in at least a 100 litre aquarium, allowing for an extra 50 litres per additional adult fish",
+        "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/"
+      },
+      {
+        "field": "habitat.tempMin",
+        "value": "15",
+        "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
+        "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+      },
+      {
+        "field": "habitat.tempMax",
+        "value": "23",
+        "quote": "Temperature: between 4-25°C, 15-23°C is optimal",
+        "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/"
+      }
+    ]
+  },
+  {
+    "speciesId": 5289046,
+    "evidence": [
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
+        "quote": "Syrian and Chinese hamsters: 100cm wide by 50cm deep by 50cm high",
+        "url": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf"
+      },
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
+        "quote": "Hamsters need a deep layer of bedding (no less than 25cm/10 inches) so they can burrow like they would in the wild.",
+        "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+      },
+      {
+        "field": "habitat.tempMax",
+        "value": "21",
+        "quote": "Kept at a steady temperature between 18-21°C and away from draughts and direct sunlight.",
+        "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
+      }
+    ]
+  },
+  {
+    "speciesId": 5300016,
+    "evidence": [
+      {
+        "field": "habitat.tempMin",
+        "value": "24",
+        "quote": "pH 6.5 to 7.5 Temperature 24 to 26°C",
+        "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+      },
+      {
+        "field": "habitat.tempMax",
+        "value": "26",
+        "quote": "pH 6.5 to 7.5 Temperature 24 to 26°C",
+        "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
+      }
+    ]
+  },
+  {
+    "speciesId": 5300156,
+    "evidence": [
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Au moins 60 × 30 × 30 cm (54 litres), avec un filtre, pour un groupe de six à dix mâles.",
+        "quote": "For a group of six to ten males I would be comfortable stocking them in a 54-litre (12 gal) 60x30x30cm (24x12x12\") aquarium.",
+        "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+      },
+      {
+        "field": "habitat.tempMin",
+        "value": "22",
+        "quote": "Temperature: 22-28°C (72-83°F). Temperament: Peaceful towards other species",
+        "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies"
+      }
+    ]
+  },
+  {
+    "speciesId": 7587934,
+    "evidence": [
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Aussi long que le serpent : au moins 120 × 60 × 60 cm pour un adulte de 120 cm.",
+        "quote": "a 120 x 60 x 60cm (4’ x 2’ x 2’) vivarium would have a diagonal dimension of 135cm (4’6”) and so would meet the minimum requirements for a snake up to 135cm",
+        "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf"
+      }
+    ]
+  },
+  {
+    "speciesId": 104073224,
+    "evidence": [
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Au moins 45 × 45 cm au sol et 60 cm de haut pour un adulte ; plus haut est préférable.",
+        "quote": "An adult requires a 45cm wide by 60 cm tall and 45cm deep enclosure at minimum.",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+      },
+      {
+        "field": "habitat.tempMax",
+        "value": "28",
+        "quote": "Adjust the thermostat temperature and manually check with a digital thermometer that the basking zone reaches 26 to 28 o C.",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+      }
+    ]
+  },
+  {
+    "speciesId": 2427694,
+    "evidence": [
+      {
+        "field": "habitat.minSpaceSize",
+        "value": "Au moins 60 × 60 × 60 cm pour une rainette.",
+        "quote": "It is recommended to use an enclosure with a minimum size of a 60cm cube for a green tree frog.",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+      },
+      {
+        "field": "habitat.lightNeeds",
+        "value": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
+        "quote": "Daylight hours should be 10 – 12 hours.",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+      },
+      {
+        "field": "habitat.lightNeeds",
+        "value": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
+        "quote": "The UV light should be a specific light that is designed for reptiles and amphibians and emits UV-B",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+      },
+      {
+        "field": "habitat.activityEnrichment",
+        "value": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
+        "quote": "The furniture can include logs, real and artificial broad-leafed plants, ornamental rocks, branches, vines and other hiding places.",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+      },
+      {
+        "field": "habitat.activityEnrichment",
+        "value": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
+        "quote": "All furnishings must be smooth, clean and stable to prevent injuries",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
+      },
+      {
+        "field": "habitat.hygieneNotes",
+        "value": "Vaporisez chaque jour avec une eau filtrée, jamais celle du robinet : le chlore peut lui nuire.",
+        "quote": "It is essential to use filtered water rather than tap water when misting or spraying to prevent frogs coming in contact with chlorine and other substances found in tap water which can be potentially harmful to them.",
+        "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment"
+      },
+      {
+        "field": "habitat.tempMin",
+        "value": "22",
+        "quote": "Litoria caerulea 4 3 13 22-30 70",
+        "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+      },
+      {
+        "field": "habitat.humidityMin",
+        "value": "60",
+        "quote": "Maintain humidity at 60-70%.",
+        "url": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/"
+      }
+    ]
+  },
+  {
+    "speciesId": 104052822,
+    "evidence": [
+      {
+        "field": "feeding.recommendedFoods[0]",
+        "value": "Glands, noix, faînes et noisettes",
+        "quote": "Sciurus carolinensis feeds mostly on nuts, flowers and buds of more than 24 species of oaks, 10 species of hickory, pecan, walnut and beech tree species.",
+        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+      },
+      {
+        "field": "feeding.recommendedFoods[1]",
+        "value": "Bourgeons et fleurs d’arbres",
+        "quote": "Sciurus carolinensis feeds mostly on nuts, flowers and buds of more than 24 species of oaks",
+        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+      },
+      {
+        "field": "feeding.recommendedFoods[2]",
+        "value": "Champignons",
+        "quote": "along with a variety of herbaceous plants and fungi",
+        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+      },
+      {
+        "field": "feeding.recommendedFoods[3]",
+        "value": "Insectes, en été",
+        "quote": "Insects are eaten in the summer",
+        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+      },
+      {
+        "field": "feeding.dietType",
+        "value": "omnivore",
+        "quote": "Primary Diet omnivore",
+        "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/"
+      }
+    ]
+  }
+]

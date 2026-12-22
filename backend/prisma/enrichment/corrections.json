@@ -1,0 +1,263 @@
+[
+  {
+    "speciesId": 5210786,
+    "section": "habitat",
+    "reason": "40 litres ne suffisent pas à un adulte ; températures alignées sur la plage idéale.",
+    "was": {
+      "tempMin": 10,
+      "tempMax": 21,
+      "minSpaceSize": "Jamais un bocal : un aquarium filtré de plus de 40 litres, en comptant 2 litres par demi-centimètre de poisson."
+    },
+    "set": {
+      "tempMin": 15,
+      "tempMax": 23,
+      "minSpaceSize": "Jamais un bocal : un aquarium filtré d’au moins 100 litres pour un adulte, et 50 litres de plus par poisson adulte ajouté.",
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+          "title": "Fish environment — RSPCA"
+        },
+        {
+          "type": "guide",
+          "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-goldfish-in-an-aquarium-fishtank/",
+          "title": "How to look after goldfish in an aquarium — OATA"
+        },
+        {
+          "type": "guide",
+          "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-look-after-fancy-goldfish/",
+          "title": "How to look after fancy goldfish — OATA"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 5289046,
+    "section": "habitat",
+    "reason": "Aucune surface n’était donnée, et 26 °C dépasse la plage conseillée.",
+    "was": {
+      "tempMin": 18,
+      "tempMax": 26,
+      "minSpaceSize": "Assez de place pour nicher, manger et courir, sur un sol plein ; 20 cm de haut ou plus, pour une litière épaisse."
+    },
+    "set": {
+      "tempMax": 21,
+      "minSpaceSize": "Au moins 100 × 50 cm au sol et 50 cm de haut pour un hamster seul, sur un sol plein, avec 25 cm de litière ou plus pour creuser.",
+      "sources": [
+        {
+          "type": "vet",
+          "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+          "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+        },
+        {
+          "type": "vet",
+          "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
+          "title": "The ideal home for your hamster — PDSA"
+        },
+        {
+          "type": "guide",
+          "url": "https://woodgreen.org.uk/wp-content/uploads/2025/12/Hamster-Care-Guide-2025.pdf",
+          "title": "Hamster Care Guide 2025 — Woodgreen"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 5300016,
+    "section": "habitat",
+    "reason": "22–30 °C est la plage supportée, pas la température à maintenir.",
+    "was": {
+      "tempMin": 22,
+      "tempMax": 30
+    },
+    "set": {
+      "tempMin": 24,
+      "tempMax": 26,
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://www.seriouslyfish.com/species/betta-splendens",
+          "title": "Betta splendens — Seriously Fish"
+        },
+        {
+          "type": "guide",
+          "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/",
+          "title": "How should I care for my Siamese fighting fish? — RSPCA Knowledgebase"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 5300156,
+    "section": "habitat",
+    "reason": "17 °C est trop froid et 40 litres trop peu pour un groupe.",
+    "was": {
+      "tempMin": 17,
+      "tempMax": 28,
+      "minSpaceSize": "Au moins 45 × 30 × 30 cm (environ 40 litres), avec un filtre."
+    },
+    "set": {
+      "tempMin": 22,
+      "minSpaceSize": "Au moins 60 × 30 × 30 cm (54 litres), avec un filtre, pour un groupe de six à dix mâles.",
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://www.seriouslyfish.com/species/poecilia-reticulata",
+          "title": "Poecilia reticulata — Seriously Fish"
+        },
+        {
+          "type": "guide",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+          "title": "Fish environment — RSPCA"
+        },
+        {
+          "type": "guide",
+          "url": "https://www.practicalfishkeeping.co.uk/features/guppy-care-guide-how-to-keep-healthy-long-lived-guppies",
+          "title": "Guppy care guide — Practical Fishkeeping"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 7587934,
+    "section": "habitat",
+    "reason": "40 cm de profondeur et de hauteur sont trop étroits.",
+    "was": {
+      "minSpaceSize": "Aussi long que le serpent : pour 120 cm, au moins 120 × 40 × 40 cm."
+    },
+    "set": {
+      "minSpaceSize": "Aussi long que le serpent : au moins 120 × 60 × 60 cm pour un adulte de 120 cm.",
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+          "title": "Royal python — RSPCA"
+        },
+        {
+          "type": "guide",
+          "url": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf",
+          "title": "Recommended Minimum Enclosure Size — Federation of British Herpetologists"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 104073224,
+    "section": "habitat",
+    "reason": "Dimensions données en pouces, sans conversion ; 29 °C dépasse le point chaud conseillé.",
+    "was": {
+      "tempMin": 18,
+      "tempMax": 29,
+      "minSpaceSize": "Base minimale : 18 × 18 × 36 pouces (L × l × H) pour les juvéniles et adultes de plus de 12 g; plus grand est préférable."
+    },
+    "set": {
+      "tempMax": 28,
+      "minSpaceSize": "Au moins 45 × 45 cm au sol et 60 cm de haut pour un adulte ; plus haut est préférable.",
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko",
+          "title": "Crested gecko — RSPCA"
+        },
+        {
+          "type": "guide",
+          "url": "https://reptifiles.com/crested-gecko-care/crested-gecko-terrarium-size-cohabitation/",
+          "title": "ReptiFiles — Crested Gecko Terrarium Size & Substrate"
+        },
+        {
+          "type": "guide",
+          "url": "https://reptifiles.com/crested-gecko-care/crested-gecko-temperatures-humidity/",
+          "title": "ReptiFiles — Crested Gecko Temperatures and Humidity"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 2427694,
+    "section": "habitat",
+    "reason": "45 cm de profondeur au lieu de 60 ; la fiche reposait sur une boutique et sur Wikipédia.",
+    "was": {
+      "minSpaceSize": "60×45×60 cm minimum pour 1 adulte, terrarium vertical",
+      "lightNeeds": "Cycles jour/nuit réguliers 12h/12h, avec éclairage UVB selon le guide cité"
+    },
+    "set": {
+      "minSpaceSize": "Au moins 60 × 60 × 60 cm pour une rainette.",
+      "lightNeeds": "10 à 12 heures de lumière par jour, avec un tube UVB conçu pour les reptiles et les amphibiens.",
+      "activityEnrichment": "Des branches, des bûches, des plantes à larges feuilles et des cachettes, lisses et bien fixées.",
+      "hygieneNotes": "Vaporisez chaque jour avec une eau filtrée, jamais celle du robinet : le chlore peut lui nuire.",
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure",
+          "title": "Green tree frog enclosure — NSW Department of Education"
+        },
+        {
+          "type": "guide",
+          "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-environment",
+          "title": "Green tree frog environment — NSW Department of Education"
+        },
+        {
+          "type": "vet",
+          "url": "https://lafeber.com/vet/basic-information-for-whites-tree-frog/",
+          "title": "Basic Information for White’s Tree Frog — LafeberVet"
+        },
+        {
+          "type": "guide",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+          "title": "2. Tierhaltungsverordnung (températures) — République d’Autriche"
+        }
+      ]
+    }
+  },
+  {
+    "speciesId": 104052822,
+    "section": "feeding",
+    "reason": "Un animal sauvage recevait un régime de captivité, raisin compris, d’après une boutique.",
+    "was": {
+      "recommendedFoods": [
+        {
+          "name": "Légumes frais (carotte, patate douce, légumes feuilles)",
+          "notes": "Base du régime captif, à côté de blocs spécifiques pour écureuils.",
+          "frequency": "quotidienne"
+        },
+        {
+          "name": "Fruits en quantité limitée (pomme, raisin, banane)",
+          "notes": "À limiter.",
+          "frequency": "occasionnelle"
+        },
+        {
+          "name": "Protéines : vers de farine ou grillons séchés",
+          "frequency": "en complément"
+        }
+      ]
+    },
+    "set": {
+      "dietType": "omnivore",
+      "recommendedFoods": [
+        {
+          "name": "Glands, noix, faînes et noisettes",
+          "frequency": ""
+        },
+        {
+          "name": "Bourgeons et fleurs d’arbres",
+          "frequency": ""
+        },
+        {
+          "name": "Champignons",
+          "frequency": ""
+        },
+        {
+          "name": "Insectes",
+          "frequency": "en été"
+        }
+      ],
+      "sources": [
+        {
+          "type": "guide",
+          "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
+          "title": "Sciurus carolinensis — Animal Diversity Web, University of Michigan"
+        }
+      ]
+    }
+  }
+]
