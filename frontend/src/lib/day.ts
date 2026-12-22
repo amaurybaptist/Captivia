@@ -2,9 +2,10 @@
  * La journée des animaux : avancement du jour, points à surveiller de tous les animaux, conseils
  * de saison. Fonctions pures ; les jours sont ceux du compte (voir lib/zoned-time.ts).
  */
+import { isWildSpecies } from '@/content/wild-species';
 import type { AgendaItem, AgendaOverview, OverviewAnimal } from './agenda';
 import { formatRange } from './units';
-import { WEIGHING_OLD_DAYS, WEIGHING_STALE_DAYS, VACCINE_SOON_DAYS, type SpeciesHealthSheet, type SpeciesSheet, type SpeciesTip } from './today';
+import { latinName, WEIGHING_OLD_DAYS, WEIGHING_STALE_DAYS, VACCINE_SOON_DAYS, type SpeciesHealthSheet, type SpeciesSheet, type SpeciesTip } from './today';
 import { daysBetween } from './zoned-time';
 import type { CareStatus } from '@/components/ui/CareTimeline';
 
@@ -130,6 +131,7 @@ export function canDismissReminder(item: AgendaItem, today: string): boolean {
  * rien de sourcé.
  */
 export function speciesTips(species: SpeciesSheet | null | undefined, health: SpeciesHealthSheet | null | undefined, locale: string): SpeciesTip[] {
+  if (isWildSpecies(latinName(species))) return [];
   const readable = (health?.editorial?.contentLocale ?? 'fr') === locale;
   const tips: SpeciesTip[] = (readable ? (health?.editorial?.diseases ?? []) : []).flatMap(({ name, prevention }) =>
     prevention?.trim() ? [{ kind: 'prevention' as const, topic: name, text: prevention.trim() }] : [],

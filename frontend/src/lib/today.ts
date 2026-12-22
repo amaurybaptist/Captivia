@@ -3,6 +3,7 @@
  * « Bon à savoir », âge, poids). Aucun appel réseau ici : les pages chargent les données, ce module
  * les interprète. L'écran « Aujourd'hui » a les siennes dans `day.ts`.
  */
+import { isWildSpecies } from '@/content/wild-species';
 import type { AnimalMeasurement, BreedingEventType, BreedingRecord, Medication, Vaccination, VetAppointment } from './api';
 import { currentBoosters, currentMedications } from './carnet';
 import { dayKey, daysBetween, localDayKey } from './dates';
@@ -237,6 +238,8 @@ export function speciesTip(
   health: SpeciesHealthSheet | null | undefined,
   locale = 'fr',
 ): SpeciesTip | null {
+  // Un animal sauvage n'a pas de conseils de soins à la maison.
+  if (isWildSpecies(latinName(species))) return null;
   const readable = (health?.editorial?.contentLocale ?? 'fr') === locale;
   const disease = readable ? health?.editorial?.diseases?.find((d) => d.prevention?.trim()) : undefined;
   if (disease?.prevention) return { kind: 'prevention', text: disease.prevention.trim(), topic: disease.name };

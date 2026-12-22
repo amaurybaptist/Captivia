@@ -11,7 +11,7 @@ jest.mock('@/contexts/AuthContext', () => ({ useAuth: jest.fn() }));
 jest.mock('@/lib/api', () => ({ api: { getSpecies: jest.fn(), getRecommendedEquipment: jest.fn(), getMyAnimals: jest.fn(), searchSpecies: jest.fn() } }));
 jest.mock('next-intl', () => ({
   useLocale: () => 'fr',
-  useTranslations: () => Object.assign((key: string) => key, { has: (key: string) => key.startsWith('species.values.size.') }),
+  useTranslations: () => Object.assign((key: string) => key, { has: (key: string) => key.startsWith('species.values.size.'), rich: (key: string) => key }),
 }));
 jest.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ replace: mockReplace }),
@@ -180,4 +180,15 @@ it('ne présente pas les phrases de la fiche comme du matériel', async () => {
   // La taille s'écrit dans la langue de la personne, pas dans celle de la base.
   expect(screen.queryByText('medium')).not.toBeInTheDocument();
   expect(screen.getByText('species.values.size.medium')).toBeInTheDocument();
+});
+
+it('un animal sauvage n’a ni guide d’installation, ni matériel, ni lien vers le magasin', async () => {
+  mocked.getSpecies.mockResolvedValue({
+    scientificName: 'Orycteropus afer', class: 'Mammalia', profile: { commonNameFr: 'Oryctérope', scientificName: 'Orycteropus afer', category: 'mammifère' },
+    habitat: { habitatType: 'libre', minSpaceSize: 'Savanes d’Afrique.', tempMin: 20, tempMax: 30, sources: [{ title: 'Source', url: 'https://example.org/page' }] },
+  });
+  render(<GuidesPage />);
+  expect(await screen.findByText('Savanes d’Afrique.')).toBeInTheDocument();
+  for (const key of ['guides.shopForAnimal', 'guides.noEquipment', 'guides.installation', 'guides.unknownCategory', 'species.temperature']) expect(screen.queryByText(key)).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'guides.fullSpecies' })).toBeInTheDocument();
 });

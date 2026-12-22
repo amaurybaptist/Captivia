@@ -1017,13 +1017,13 @@
       "geckoStatus": "Stato IUCN",
       "geckoLc": "Minor preoccupazione",
       "geckoTipLabel": "Buono a sapersi",
-      "geckoTip": "Dimagrisce senza motivo o la coda diventa molto sottile? Portalo dal veterinario.",
+      "geckoTip": "Una zampa si gonfia o trema? Portalo subito dal veterinario.",
       "vaccineCore": "Leptospirosi",
       "publicDomain": "Pubblico dominio",
       "geckoDiet": "Alimentazione",
       "geckoDietValue": "insetti vivi, calcio",
       "geckoActivity": "Attività",
-      "geckoActivityValue": "di notte",
+      "geckoActivityValue": "all’alba e al tramonto",
       "geckoLevel": "Livello",
       "geckoLevelValue": "principiante"
     },
@@ -1600,6 +1600,14 @@
       "domestic": "Per un animale domestico le regole riguardano soprattutto identificazione, vaccinazione e talvolta la razza. Il tuo veterinario o il tuo comune ti diranno che cosa vale dove abiti.",
       "international": "CITES e Unione",
       "speciesPlus": "{name} su Species+"
+    },
+    "wild": {
+      "title": "Un animale selvatico",
+      "body": "Vive in natura e non è un animale da compagnia. Questa scheda ti aiuta a conoscerlo, non a tenerne uno in casa.",
+      "caretaker": "Te ne occupi in un parco o in un centro di recupero? Puoi seguirlo da <link>I miei animali</link>.",
+      "foods": "Cosa mangia in natura",
+      "habitat": "Dove vive",
+      "solitary": "Solitario: vive da solo"
     }
   },
   "store": {
@@ -1689,6 +1697,7 @@
     "resetPasswordTitle": "Reimposta la password",
     "settingsTitle": "Account",
     "speciesDescription": "{name}: alimentazione, habitat, comportamento, salute e regole di detenzione, con la fonte di ogni indicazione.",
+    "speciesWildDescription": "{name}: cosa mangia, dove vive e come si comporta in natura, con la fonte di ogni indicazione.",
     "speciesFallbackDescription": "Scheda pratica di una specie: habitat, alimentazione, comportamento, salute e normativa.",
     "speciesTitle": "Scheda della specie",
     "storeDescription": "Attrezzatura, alimenti e accessori consigliati in base alle esigenze di ogni specie, con link di affiliazione chiaramente indicati.",

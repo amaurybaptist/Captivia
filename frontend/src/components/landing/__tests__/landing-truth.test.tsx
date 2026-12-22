@@ -157,13 +157,17 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
   });
 
   it('fiche d’exemple du gecko : ce que dit la vraie fiche, et rien d’autre', async () => {
-    const seed = readFileSync(path.join(process.cwd(), '..', 'backend', 'prisma', 'species-data.ts'), 'utf8');
-    const sheet = seed.slice(seed.indexOf("commonNameFr: 'Gecko Léopard'"), seed.indexOf("commonNameFr: 'Iguane Vert'"));
-    for (const fact of ['Insectes vivants', 'Calcium', 'nocturne', "difficultyLevel: 'débutant'", 'queue très fine', ...GECKO_SHEET_SOURCES]) {
+    // Sections importées en base : alimentation et santé (lot C002), comportement (lot J002).
+    const sheet = ['C002', 'J002']
+      .flatMap((lot) => JSON.parse(readFileSync(path.join(process.cwd(), '..', 'backend', 'prisma', 'enrichment', 'out', `${lot}.json`), 'utf8')) as { speciesId: number }[])
+      .filter(({ speciesId }) => speciesId === 5221172)
+      .map((entry) => JSON.stringify(entry))
+      .join();
+    for (const fact of ['Insectes vivants', 'Calcium', 'à l’aube et au crépuscule', '"difficultyLevel":"débutant"', 'Dès qu’une patte gonfle ou tremble', ...GECKO_SHEET_SOURCES]) {
       expect(sheet).toContain(fact);
     }
     await show(SpeciesPreview({ locale: 'fr' }));
-    for (const shown of ['insectes vivants, calcium', 'la nuit', 'débutant', 'queue devient très fine']) {
+    for (const shown of ['insectes vivants, calcium', 'à l’aube et au crépuscule', 'débutant', 'Une patte gonfle ou tremble']) {
       expect(document.body).toHaveTextContent(shown);
     }
     expect(document.body).not.toHaveTextContent('°C');

@@ -1017,13 +1017,13 @@
       "geckoStatus": "IUCN-Status",
       "geckoLc": "Nicht gefährdet",
       "geckoTipLabel": "Gut zu wissen",
-      "geckoTip": "Nimmt er grundlos ab oder wird der Schwanz sehr dünn? Dann gehört er zum Tierarzt.",
+      "geckoTip": "Ein Bein schwillt an oder zittert? Dann gehört er gleich zum Tierarzt.",
       "vaccineCore": "Leptospirose",
       "publicDomain": "Gemeinfrei",
       "geckoDiet": "Ernährung",
       "geckoDietValue": "lebende Insekten, Kalzium",
       "geckoActivity": "Aktiv",
-      "geckoActivityValue": "nachts",
+      "geckoActivityValue": "in der Dämmerung",
       "geckoLevel": "Erfahrung",
       "geckoLevelValue": "für Einsteiger"
     },
@@ -1600,6 +1600,14 @@
       "domestic": "Bei Haustieren betreffen die Regeln vor allem Kennzeichnung, Impfungen und manchmal die Rasse. Was bei Ihnen gilt, sagt Ihnen Ihre Tierarztpraxis oder Ihre Gemeinde.",
       "international": "CITES und EU",
       "speciesPlus": "{name} in Species+"
+    },
+    "wild": {
+      "title": "Ein Wildtier",
+      "body": "Es lebt in freier Natur und ist kein Haustier. Diese Seite hilft Ihnen, es kennenzulernen, nicht, eines zu halten.",
+      "caretaker": "Sie betreuen eines in einem Tierpark oder einer Auffangstation? Seine Akte führen Sie unter <link>Meine Tiere</link>.",
+      "foods": "Was es in freier Natur frisst",
+      "habitat": "Lebensraum",
+      "solitary": "Einzelgänger: lebt allein"
     }
   },
   "store": {
@@ -1689,6 +1697,7 @@
     "resetPasswordTitle": "Passwort zurücksetzen",
     "settingsTitle": "Konto",
     "speciesDescription": "{name}: Futter, Haltung, Verhalten, Gesundheit und Halteregeln, jeweils mit Quelle.",
+    "speciesWildDescription": "{name}: Nahrung, Lebensraum und Verhalten in freier Natur, jeweils mit Quelle.",
     "speciesFallbackDescription": "Praktisches Artenporträt: Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
     "speciesTitle": "Artenporträt",
     "storeDescription": "Ausstattung, Futter und Zubehör, empfohlen nach den Bedürfnissen jeder Art, mit klar gekennzeichneten Affiliate-Links.",

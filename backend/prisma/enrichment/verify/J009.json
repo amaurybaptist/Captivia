@@ -1,0 +1,2596 @@
+[
+ {
+  "speciesId": 104119019,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "The Scaly-breasted Munia eats mostly seeds, also some berries and insects.",
+    "url": "https://www.audubon.org/field-guide/bird/scaly-breasted-munia"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "a nutritionally complete pelleted food should make up at least 60–70% of a finch’s diet",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Use the manufacturer's instructions to determine how much food should be given daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Green leafy vegetables such as parsley, carrot tops, kale and/or red leaf lettuce may be clipped to the side of the cage near one of the perches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Be sure to discard any uneaten fruits and vegetables after 10 hours, as they may spoil and cause infection if eaten.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "Seeds should only be a small part of a finch’s diet, not the entire diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "All-seed diets are deficient in vitamins, minerals, and protein.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "Although their usual diet is half ripe seeds",
+    "url": "https://www.birdsinbackyards.net/species/Lonchura-punctulata"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Finches need more protein in their diet while breeding and egg-laying",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Pet parents may offer their finches a very small amount of commercially available “egg food” formulated for finches, small amounts of cooked egg, or live or freeze-dried insects (including crickets, mealworms, and waxworms) two to three times weekly.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Only adult finches should be offered live foods.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat et oignon",
+    "quote": "Avocado and onions have been reported to be toxic and should never be fed to a bird.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Chocolat, café, thé, alcool",
+    "quote": "Do not allow finches to ingest chocolate, caffeine, or alcohol, as they are all toxic and can cause death or serious illness.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[2]",
+    "value": "Laitue iceberg et céleri",
+    "quote": "Pale vegetables with high water composition, such as iceberg lettuce or celery, offer very little nutritional value and should not be offered.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Fresh, clean water must always be available.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Cuttlebones are an excellent way to supplement calcium and other trace minerals in a bird’s diet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "many birds, including finches, remove the shell before ingesting the seed kernel",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Birds that eat this way do not need grit in their diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Birds need exposure to ultraviolet (UV) light to produce vitamin D in their skin so they can absorb dietary calcium.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Glass windows filter out UV light, so placing a finch’s habitat next to an indoor window is not enough.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "pet parents can shine a full-spectrum UV light designed for birds on their finches’ habitat for 10-12 hours each day",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "UV lights should be about 12-18 inches away from where the bird perches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "12 à 18 pouces = 30,5 à 45,7 cm"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Replace lights every six months, as their potency wanes over time.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Pet parents should place perches of varying sizes, heights, textures, and materials in their finches’ habitat to prevent pressure sores from developing on the soles of the birds’ feet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Most finches will enjoy swinging on small swings and climbing small wooden or plastic ladders.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches enjoy taking baths whenever water is present, so water dishes should be large enough for them to bathe in.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches fly horizontally, so make sure their habitats are not overly cluttered with toys that could block their flight path.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Pet parents should spot-clean their finch habitat daily, removing any soiled material and discarded food. Water and food bowls must be washed daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Substrate, bedding, and habitat liners should be replaced at least once a week, or more often if needed.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "When heated, PTFE releases colorless, odorless fumes that can kill pet birds that inhale them.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit oiseau très remuant : il bat sans cesse des ailes et balance la queue. Dans la nature, il cherche ses graines en groupe, au sol ou suspendu aux tiges.",
+    "quote": "The Nutmeg Mannikin flicks its wings and sways its tail constantly.",
+    "url": "https://www.birdsinbackyards.net/species/Lonchura-punctulata"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit oiseau très remuant : il bat sans cesse des ailes et balance la queue. Dans la nature, il cherche ses graines en groupe, au sol ou suspendu aux tiges.",
+    "quote": "Nutmeg Mannikins forage on the ground or hangs from stems to eat seeds.",
+    "url": "https://www.birdsinbackyards.net/species/Lonchura-punctulata"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit oiseau très remuant : il bat sans cesse des ailes et balance la queue. Dans la nature, il cherche ses graines en groupe, au sol ou suspendu aux tiges.",
+    "quote": "Forages in flocks, usually in dense low growth or on the ground.",
+    "url": "https://www.audubon.org/field-guide/bird/scaly-breasted-munia"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Nutmeg Mannikins are very social",
+    "url": "https://www.birdsinbackyards.net/species/Lonchura-punctulata"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "Difficulty of Care Beginner",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "a variety of finch species, including: Gouldian finch Orange weaver finch Society finch Spice finch Zebra finch",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder et à écouter. Les petits granivores n’aiment pas être pris en main et se stressent vite dans le bruit.",
+    "quote": "Generally, finches are “hands-off” birds that do not enjoy being handled the same way most other parrot species do.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder et à écouter. Les petits granivores n’aiment pas être pris en main et se stressent vite dans le bruit.",
+    "quote": "Since finches can get stressed easily, pet parents should not place their finch’s habitat in a busy, loud area of the home or handle the bird forcefully.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : il lui faut au moins un compagnon. Certains petits granivores deviennent agressifs envers d’autres espèces à la saison des nids : présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Finches are social animals that thrive when kept in pairs or small groups",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : il lui faut au moins un compagnon. Certains petits granivores deviennent agressifs envers d’autres espèces à la saison des nids : présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Certain finches can be aggressive toward other species, especially during mating season.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : il lui faut au moins un compagnon. Certains petits granivores deviennent agressifs envers d’autres espèces à la saison des nids : présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Introductions should be done slowly, in neutral territory, and under close supervision to ensure the finches are compatible.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : il lui faut au moins un compagnon. Certains petits granivores deviennent agressifs envers d’autres espèces à la saison des nids : présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "do not house a finch with a parrot because a parrot can injure a finch",
+    "url": "https://lafeber.com/pet-birds/species/finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Birds heavily infested with air sac mites might have a hard time breathing, bob their tails up and down as they breathe, make high‑pitched noises and clicking sounds, sneeze, and breathe with an open mouth.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "schedule an appointment with your veterinarian at the first signs of respiratory problems",
+    "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "finches and canaries are commonly infected with air sac mites",
+    "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Finches can be prone to air-sac mite infection, especially when overly stressed. This is a serious medical condition that warrants immediately veterinary care.",
+    "url": "https://lafeber.com/pet-birds/species/finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "Small birds, including budgerigars (parakeets), canaries, cockatiels, finches, and lovebirds often have problems related to egg laying",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually weak, not perching, often sitting low on the perch or on the bottom of the cage;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually straining as if trying to defecate or lay an egg;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "usually have a noticeable swelling of the abdomen;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "These small birds often develop egg binding, especially if they are fed all-seed diets deficient in calcium and vitamin D essential for egg production and laying.",
+    "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "small birds can die within a few hours of becoming egg-bound",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Plumes arrachées entre oiseaux",
+    "quote": "When stressed by overcrowding, finches often pick feathers off each other, especially around their heads and faces.",
+    "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Plumes arrachées entre oiseaux",
+    "quote": "When to Call a Vet",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Plumes arrachées entre oiseaux",
+    "quote": "Feather plucking , bleeding feathers, uneven feather growth",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Initially, birds may not recognize pellets as food.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Birds may be slowly weaned off seeds over a period of a few weeks",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Small birds, such as finches, should be weighed daily as they are converted over to pelleted diets to ensure that they are not losing large amounts of weight.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "When over-eaten, grit can cause gastrointestinal tract obstruction and interfere with digestion.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 27,
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le capucin damier : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "Minimum size is 18 in x 18 in x 30 in (45 cm x 45 cm x 76 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le capucin damier : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le capucin damier : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "Ideally, habitats should be long (i.e., with lots of horizontal floor space) rather than tall, so the birds have plenty of space to fly back and forth comfortably.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le capucin damier : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "If more than two finches are housed in the same habitat, the enclosure’s size should be increased accordingly. Always provide the largest habitat possible.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Minimum size is 18 in x 18 in x 30 in (45 cm x 45 cm x 76 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le capucin damier : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "The spaces between the cage’s bars should be ⅜-inch apart or smaller to prevent birds from escaping or getting their heads or legs stuck.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "⅜ pouce = 0,95 cm"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : il lui faut au moins un compagnon. Certains petits granivores deviennent agressifs envers d’autres espèces à la saison des nids : présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "As highly social birds, the finch thrives when housed with one or more finches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   }
+  ]
+ },
+ {
+  "speciesId": 2495494,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Doves eat grains and seeds primarily",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "These doves feed on the ground for seeds from herbs and grasses",
+    "url": "https://www.birdsinbackyards.net/species/Geopelia-cuneata"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour colombes",
+    "quote": "A nutritionally complete and balanced pelleted food should make up at least 60–70% of a dove’s diet.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour colombes",
+    "quote": "pigeons and doves have very small beaks and do best with small-sized pellets",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour colombes",
+    "quote": "Always monitor the amount of food eaten every day, by each bird.",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes râpés",
+    "quote": "Offer small amounts of fresh vegetables or fruit every day.",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes râpés",
+    "quote": "Treats can include chopped greens and shredded orange and yellow vegetables, such as sweet potato, squash, and carrots.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes râpés",
+    "quote": "Remember to discard any uneaten fruits and vegetables after 10 hours",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Petites graines (millet, alpiste)",
+    "quote": "An assortment of small seeds (such as millet, canary seed, hemp seed, milo, and wheat) can be offered as an occasional treat along with a grit supplement.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Petites graines (millet, alpiste)",
+    "quote": "seeds are not nutritionally complete and should not be the mainstay of a dove’s diet",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Petites graines (millet, alpiste)",
+    "quote": "Treats should not make up more than 10% of a dove’s diet.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Coquilles d’huître broyées",
+    "quote": "Digestible grit should be offered daily in a separate dish.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Coquilles d’huître broyées",
+    "quote": "you may offer pigeons and doves a small amount of crushed eggshell or digestible oyster shell grit, which can also serve as a source of calcium",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Coquilles d’huître broyées",
+    "quote": "Many birds have gastrointestinal problems if they eat too much grit, so only offer digestible oyster shell.",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat, chocolat, café, thé, alcool",
+    "quote": "Do not allow doves to ingest avocados, fruit seeds, chocolate, caffeine, or alcohol, as they are all toxic and can cause serious illness or death.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Pépins de fruits",
+    "quote": "Do not allow doves to ingest avocados, fruit seeds, chocolate, caffeine, or alcohol, as they are all toxic and can cause serious illness or death.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[2]",
+    "value": "Laitue iceberg et céleri",
+    "quote": "Pale vegetables, such as iceberg/head lettuce and celery, generally have a high water composition and little nutritional value, so should not be offered.",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "should be offered as part of a pigeon’s or dove’s daily diet",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence : dans la nature, elle ne s’éloigne jamais d’un point d’eau. Elle avale ses graines entières, sans les décortiquer.",
+    "quote": "Fresh, clean water must be available at all times.",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence : dans la nature, elle ne s’éloigne jamais d’un point d’eau. Elle avale ses graines entières, sans les décortiquer.",
+    "quote": "are never far from water",
+    "url": "https://www.birdsinbackyards.net/species/Geopelia-cuneata"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence : dans la nature, elle ne s’éloigne jamais d’un point d’eau. Elle avale ses graines entières, sans les décortiquer.",
+    "quote": "Unlike parrots, doves eat seeds whole",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "The ideal habitat should be at least 24” L x 36” W x 30” H for a pair of doves.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet",
+    "converted": "24 × 36 × 30 pouces = 61 × 91,4 × 76,2 cm"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "Doves are comfortable in average household temperatures between 65 F and 80 F.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet",
+    "converted": "65 °F = 18,3 °C ; 80 °F = 26,7 °C"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 27,
+    "quote": "Doves are comfortable in average household temperatures between 65 F and 80 F.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet",
+    "converted": "65 °F = 18,3 °C ; 80 °F = 26,7 °C"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un couple : au moins 61 × 91 cm au sol et 76 cm de haut. Elle vole d’un bord à l’autre : la largeur compte plus que la hauteur. Prenez la cage la plus grande possible, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "The ideal habitat should be at least 24” L x 36” W x 30” H for a pair of doves.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet",
+    "converted": "24 × 36 × 30 pouces = 61 × 91,4 × 76,2 cm"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un couple : au moins 61 × 91 cm au sol et 76 cm de haut. Elle vole d’un bord à l’autre : la largeur compte plus que la hauteur. Prenez la cage la plus grande possible, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "so they need a wide habitat with lots of horizontal floor space to fly back and forth comfortably",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Birds need exposure to ultraviolet (UV) light to produce vitamin D in their skin so they can absorb dietary calcium and bone health.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Glass windows filter out UV light, so placing a dove’s habitat next to an indoor window is not enough.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "pet parents can shine a full-spectrum UV light designed for birds on their dove's habitat for 10–12 hours each day",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "UV lights should be about 12–18 inches away from where the bird perches.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet",
+    "converted": "12 à 18 pouces = 30,5 à 45,7 cm"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Replace lights every six months",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+    "quote": "Doves need perches of assorted sizes, heights, textures, and materials",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+    "quote": "toys must be made of cardboard, paper, or soft wood",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+    "quote": "Foraging toys are an excellent addition to any dove’s habitat.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+    "quote": "Water dishes should be large enough for a dove to bathe in.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+    "quote": "You can socialize your doves by allowing them to spend time outside their enclosure every day.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+    "quote": "Be sure to close any open windows and doors, cover mirrors, and turn off ceiling fans.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+    "quote": "Water and food bowls must be washed daily.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+    "quote": "Spot-clean your dove's habitat daily, removing any soiled material and discarded food.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+    "quote": "Substrate, bedding, and habitat liners should be replaced at least once a week",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+    "quote": "Avoid using nonstick cookware and other appliances with a nonstick coating",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+    "quote": "releases colorless, odorless fumes than can kill pet birds if inhaled",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+    "quote": "should wash their hands after handling, feeding or cleaning the dove’s housing because doves can transfer Chlamydia and Salmonella (bacterial infections) to people",
+    "url": "https://lafeber.com/pet-birds/species/dove/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle cherche ses graines au sol, d’un pas tranquille, et court vite, la queue levée, si on la dérange. Les colombes roucoulent presque sans arrêt.",
+    "quote": "These doves feed on the ground for seeds from herbs and grasses and are never far from water. They walk seadately when feeding but can run quickly, with tail raised, if disturbed.",
+    "url": "https://www.birdsinbackyards.net/species/Geopelia-cuneata"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Elle cherche ses graines au sol, d’un pas tranquille, et court vite, la queue levée, si on la dérange. Les colombes roucoulent presque sans arrêt.",
+    "quote": "their cooing is fairly constant",
+    "url": "https://lafeber.com/pet-birds/species/dove/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Diamond Doves gather in small parties or flocks",
+    "url": "https://www.birdsinbackyards.net/species/Geopelia-cuneata"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "Doves are fantastic pets and a great choice for beginner bird parents.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Elle ne convient pas à un enfant qui veut la caresser ou la porter. C’est surtout un oiseau à regarder et à écouter.",
+    "quote": "Doves do not make good pets for children who want to pet and hold their bird.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Elle ne convient pas à un enfant qui veut la caresser ou la porter. C’est surtout un oiseau à regarder et à écouter.",
+    "quote": "Pet parents can always enjoy watching their dove and listening to their pleasant coo.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les colombes vivent bien à deux ; un mâle et une femelle auront des petits. Laissez-leur quelques mois de repos toutes les deux ou trois nichées. Présentez-les lentement et séparez-les si elles se battent. Pas d’autre espèce dans la même cage.",
+    "quote": "Doves are social creatures that can be kept alone or in pairs. If males and females are housed together, expect the birds to mate and lay eggs.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les colombes vivent bien à deux ; un mâle et une femelle auront des petits. Laissez-leur quelques mois de repos toutes les deux ou trois nichées. Présentez-les lentement et séparez-les si elles se battent. Pas d’autre espèce dans la même cage.",
+    "quote": "Introductions should be done slowly, in neutral territory, and under close supervision to ensure the birds are compatible.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les colombes vivent bien à deux ; un mâle et une femelle auront des petits. Laissez-leur quelques mois de repos toutes les deux ou trois nichées. Présentez-les lentement et séparez-les si elles se battent. Pas d’autre espèce dans la même cage.",
+    "quote": "Pet parents should monitor their birds for aggressive behavior and separate them if they fight.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les colombes vivent bien à deux ; un mâle et une femelle auront des petits. Laissez-leur quelques mois de repos toutes les deux ou trois nichées. Présentez-les lentement et séparez-les si elles se battent. Pas d’autre espèce dans la même cage.",
+    "quote": "Never keep different species of animals in the same habitat.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Trichomonose (chancre)",
+    "quote": "shows as a swelling in the dove’s throat and a cheesy looking growth around the mouth, can be fatal if not treated",
+    "url": "https://lafeber.com/pet-birds/species/dove/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Trichomonose (chancre)",
+    "quote": "Trichomoniasis causes whitish‑yellow, cheeselike sores to develop inside a bird's mouth, throat, crop, and esophagus.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Trichomonose (chancre)",
+    "quote": "Trichomoniasis in birds spreads through direct contact (such as parents feeding chicks) or the consumption of contaminated food or water.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Trichomonose (chancre)",
+    "quote": "Dishes must be cleaned thoroughly every day with soap and water.",
+    "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Poux rouges",
+    "quote": "Doves are susceptible to red mites, which hide during the day and come out at night to feed on the bird’s blood",
+    "url": "https://lafeber.com/pet-birds/species/dove/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Poux rouges",
+    "quote": "Symptoms in affected birds include nighttime restlessness, weakness from anemia (low red blood cell count), and death, especially in nestlings.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Poux rouges",
+    "quote": "Covering your bird's cage with a white sheet overnight and checking the sheet in the morning for tiny red spots can help detect these mites.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Poux rouges",
+    "quote": "When to Call a Vet",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Poux rouges",
+    "quote": "Lethargy",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers intestinaux",
+    "quote": "doves housed outdoors are susceptible to roundworms, tapeworms and other worm species",
+    "url": "https://lafeber.com/pet-birds/species/dove/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers intestinaux",
+    "quote": "some intestinal parasites can cause severe weight loss, anemia, and death",
+    "url": "https://vcahospitals.com/know-your-pet/parasites-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers intestinaux",
+    "quote": "Annual veterinary examinations and fecal tests can help determine if your bird is infected with parasites.",
+    "url": "https://vcahospitals.com/know-your-pet/parasites-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers intestinaux",
+    "quote": "Loss of appetite",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers intestinaux",
+    "quote": "Changes in droppings",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Vers intestinaux",
+    "quote": "Doves should be examined by a veterinarian at least once every year as part of their annual care schedule.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Coquilles d’huître broyées",
+    "quote": "Overfeeding grit can lead to nutritional deficiencies and gastrointestinal obstruction.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un couple : au moins 61 × 91 cm au sol et 76 cm de haut. Elle vole d’un bord à l’autre : la largeur compte plus que la hauteur. Prenez la cage la plus grande possible, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "Always provide the largest habitat possible.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un couple : au moins 61 × 91 cm au sol et 76 cm de haut. Elle vole d’un bord à l’autre : la largeur compte plus que la hauteur. Prenez la cage la plus grande possible, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "The space between the cage’s bars should ideally be ⅜-inch apart or smaller to prevent the bird from escaping or getting their head or legs stuck.",
+    "url": "https://www.petmd.com/bird/dove-care-sheet",
+    "converted": "⅜ pouce = 0,95 cm"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Les colombes vivent bien à deux ; un mâle et une femelle auront des petits. Laissez-leur quelques mois de repos toutes les deux ou trois nichées. Présentez-les lentement et séparez-les si elles se battent. Pas d’autre espèce dans la même cage.",
+    "quote": "Most aviculturists advise resting them for a few months after every two or three clutches.",
+    "url": "https://lafeber.com/pet-birds/species/dove/"
+   }
+  ]
+ },
+ {
+  "speciesId": 5307210,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Zebra finches eat primarily various types of seeds.",
+    "url": "https://animaldiversity.org/accounts/Taeniopygia_guttata/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "a nutritionally complete pelleted food should make up at least 60–70% of a finch’s diet",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Use the manufacturer's instructions to determine how much food should be given daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Green leafy vegetables such as parsley, carrot tops, kale and/or red leaf lettuce may be clipped to the side of the cage near one of the perches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Be sure to discard any uneaten fruits and vegetables after 10 hours, as they may spoil and cause infection if eaten.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "Seeds should only be a small part of a finch’s diet, not the entire diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "All-seed diets are deficient in vitamins, minerals, and protein.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "finches tend to selectively eat only 1 or 2 of their favorite types of seed",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Finches need more protein in their diet while breeding and egg-laying",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Pet parents may offer their finches a very small amount of commercially available “egg food” formulated for finches, small amounts of cooked egg, or live or freeze-dried insects (including crickets, mealworms, and waxworms) two to three times weekly.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Only adult finches should be offered live foods.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Eating insects during breeding is especially important to ensure healthy young.",
+    "url": "https://animaldiversity.org/accounts/Taeniopygia_guttata/"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat et oignon",
+    "quote": "Avocado and onions have been reported to be toxic and should never be fed to a bird.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Chocolat, café, thé, alcool",
+    "quote": "Do not allow finches to ingest chocolate, caffeine, or alcohol, as they are all toxic and can cause death or serious illness.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[2]",
+    "value": "Laitue iceberg et céleri",
+    "quote": "Pale vegetables with high water composition, such as iceberg lettuce or celery, offer very little nutritional value and should not be offered.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Fresh, clean water must always be available.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Cuttlebones are an excellent way to supplement calcium and other trace minerals in a bird’s diet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "many birds, including finches, remove the shell before ingesting the seed kernel",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Birds that eat this way do not need grit in their diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Birds need exposure to ultraviolet (UV) light to produce vitamin D in their skin so they can absorb dietary calcium.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Glass windows filter out UV light, so placing a finch’s habitat next to an indoor window is not enough.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "pet parents can shine a full-spectrum UV light designed for birds on their finches’ habitat for 10-12 hours each day",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "UV lights should be about 12-18 inches away from where the bird perches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "12 à 18 pouces = 30,5 à 45,7 cm"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Replace lights every six months, as their potency wanes over time.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Pet parents should place perches of varying sizes, heights, textures, and materials in their finches’ habitat to prevent pressure sores from developing on the soles of the birds’ feet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Most finches will enjoy swinging on small swings and climbing small wooden or plastic ladders.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches enjoy taking baths whenever water is present, so water dishes should be large enough for them to bathe in.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches fly horizontally, so make sure their habitats are not overly cluttered with toys that could block their flight path.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Pet parents should spot-clean their finch habitat daily, removing any soiled material and discarded food. Water and food bowls must be washed daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Substrate, bedding, and habitat liners should be replaced at least once a week, or more often if needed.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "When heated, PTFE releases colorless, odorless fumes that can kill pet birds that inhale them.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour et bavard : le mâle chante, la femelle en général non. Ses petits cris ne sont pas forts, mais ils reviennent toute la journée. Le couple reste uni pour la vie.",
+    "quote": "Zebra finches are sedentary and diurnal.",
+    "url": "https://animaldiversity.org/accounts/Taeniopygia_guttata/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour et bavard : le mâle chante, la femelle en général non. Ses petits cris ne sont pas forts, mais ils reviennent toute la journée. Le couple reste uni pour la vie.",
+    "quote": "The male zebra finch is an enthusiastic singer (females generally do not sing).",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour et bavard : le mâle chante, la femelle en général non. Ses petits cris ne sont pas forts, mais ils reviennent toute la journée. Le couple reste uni pour la vie.",
+    "quote": "While they will vocalize all day if they are happy, they are not loud",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour et bavard : le mâle chante, la femelle en général non. Ses petits cris ne sont pas forts, mais ils reviennent toute la journée. Le couple reste uni pour la vie.",
+    "quote": "Zebra Finches pair for life.",
+    "url": "https://www.birdsinbackyards.net/species/Taeniopygia-guttata"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Zebra finches are very social, living in flocks of around 100 individuals.",
+    "url": "https://animaldiversity.org/accounts/Taeniopygia_guttata/"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "Zebra finches breed readily, and are a good beginner’s bird, easy to care for and requiring a minimal time commitment.",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder : la plupart n’aiment pas être pris en main. Ne forcez jamais le contact, cela le terrifie.",
+    "quote": "Most zebra finches will not want to be handled.",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder : la plupart n’aiment pas être pris en main. Ne forcez jamais le contact, cela le terrifie.",
+    "quote": "Never try to force a finch to be “friendly” — this will likely terrify and stress the bird.",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Gardez-le au moins à deux. Un couple se reproduit vite : prévoyez des pauses, car trop de nichées épuisent les parents. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "As highly social birds, the finch thrives when housed with one or more finches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Gardez-le au moins à deux. Un couple se reproduit vite : prévoyez des pauses, car trop de nichées épuisent les parents. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Zebra finches breed readily",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Gardez-le au moins à deux. Un couple se reproduit vite : prévoyez des pauses, car trop de nichées épuisent les parents. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "make sure to give them a “breeding break,” as too many clutches raised will exhaust the parents",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Gardez-le au moins à deux. Un couple se reproduit vite : prévoyez des pauses, car trop de nichées épuisent les parents. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "do not house a finch with a parrot because a parrot can injure a finch",
+    "url": "https://lafeber.com/pet-birds/species/finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Birds heavily infested with air sac mites might have a hard time breathing, bob their tails up and down as they breathe, make high‑pitched noises and clicking sounds, sneeze, and breathe with an open mouth.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "schedule an appointment with your veterinarian at the first signs of respiratory problems",
+    "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Zebra finches are prone to air-sac mite infection, especially when overly stressed. This is a serious medical condition that warrants immediately veterinary care. If caught early enough, a finch can be successfully treated.",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Zebra finches are susceptible to scaly face (a condition caused by a mite that presents as white, scaly areas around the beak/eyes, as well as the legs), which warrants a call to the vet.",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Knemidokoptic mange is usually transmitted by close contact between infected birds.",
+    "url": "https://vcahospitals.com/know-your-pet/knemidokoptic-mange-or-scaly-leg-and-face-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Gale du bec et des pattes",
+    "quote": "These crusts can lead to deformities if untreated.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "Small birds, including budgerigars (parakeets), canaries, cockatiels, finches, and lovebirds often have problems related to egg laying",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually weak, not perching, often sitting low on the perch or on the bottom of the cage;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually straining as if trying to defecate or lay an egg;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "usually have a noticeable swelling of the abdomen;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "These small birds often develop egg binding, especially if they are fed all-seed diets deficient in calcium and vitamin D essential for egg production and laying.",
+    "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "small birds can die within a few hours of becoming egg-bound",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Initially, birds may not recognize pellets as food.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Birds may be slowly weaned off seeds over a period of a few weeks",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Small birds, such as finches, should be weighed daily as they are converted over to pelleted diets to ensure that they are not losing large amounts of weight.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "When over-eaten, grit can cause gastrointestinal tract obstruction and interfere with digestion.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 27,
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "volière",
+    "quote": "Ideal housing for zebra finches is a large flight cage, or an aviary for housing finches",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Visez au moins 1 m² au sol et 1 m de haut pour 2 à 6 oiseaux : c’est le minimum européen fixé pour les mandarins de laboratoire. Choisissez une forme longue et étroite, pour le vol, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "Table 8.7. Zebra finches U.K. Enclosures shall be long and narrow (for example 2 m by 1 m) to enable birds to perform short flights. For breeding studies, pairs may be housed in smaller enclosures containing appropriate enrichment with a minimum floor area of 0,5 m 2 and a minimum height of 40 cm. The duration of the confinement shall be justified by the experimenter in consultation with veterinary staff. Group size Minimum enclosure size(m 2 ) Minimum height(cm) Minimum number of feeders Date referred to in Article 33(2) Up to 6 1,0 100 2",
+    "url": "https://www.legislation.gov.uk/eudr/2010/63/annex/III",
+    "converted": "1,0 m² ; 100 cm = 1 m"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Visez au moins 1 m² au sol et 1 m de haut pour 2 à 6 oiseaux : c’est le minimum européen fixé pour les mandarins de laboratoire. Choisissez une forme longue et étroite, pour le vol, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "Enclosures shall be long and narrow (for example 2 m by 1 m) to enable birds to perform short flights.",
+    "url": "https://www.legislation.gov.uk/eudr/2010/63/annex/III"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Visez au moins 1 m² au sol et 1 m de haut pour 2 à 6 oiseaux : c’est le minimum européen fixé pour les mandarins de laboratoire. Choisissez une forme longue et étroite, pour le vol, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "Ideal housing for zebra finches is a large flight cage, or an aviary for housing finches",
+    "url": "https://lafeber.com/pet-birds/species/zebra-finch/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Visez au moins 1 m² au sol et 1 m de haut pour 2 à 6 oiseaux : c’est le minimum européen fixé pour les mandarins de laboratoire. Choisissez une forme longue et étroite, pour le vol, avec des barreaux espacés de moins de 1 cm.",
+    "quote": "The spaces between the cage’s bars should be ⅜-inch apart or smaller to prevent birds from escaping or getting their heads or legs stuck.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "⅜ pouce = 0,95 cm"
+   }
+  ]
+ },
+ {
+  "speciesId": 177688379,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Finches are granivores that feed primarily on a variety of seeds in the wild.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Lonchura striata : Bengalese or society finch",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "a nutritionally complete pelleted food should make up at least 60–70% of a finch’s diet",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Use the manufacturer's instructions to determine how much food should be given daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Green leafy vegetables such as parsley, carrot tops, kale and/or red leaf lettuce may be clipped to the side of the cage near one of the perches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Be sure to discard any uneaten fruits and vegetables after 10 hours, as they may spoil and cause infection if eaten.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "Seeds should only be a small part of a finch’s diet, not the entire diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "All-seed diets are deficient in vitamins, minerals, and protein.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Finches need more protein in their diet while breeding and egg-laying",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Pet parents may offer their finches a very small amount of commercially available “egg food” formulated for finches, small amounts of cooked egg, or live or freeze-dried insects (including crickets, mealworms, and waxworms) two to three times weekly.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Only adult finches should be offered live foods.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat et oignon",
+    "quote": "Avocado and onions have been reported to be toxic and should never be fed to a bird.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Chocolat, café, thé, alcool",
+    "quote": "Do not allow finches to ingest chocolate, caffeine, or alcohol, as they are all toxic and can cause death or serious illness.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[2]",
+    "value": "Laitue iceberg et céleri",
+    "quote": "Pale vegetables with high water composition, such as iceberg lettuce or celery, offer very little nutritional value and should not be offered.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Fresh, clean water must always be available.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Cuttlebones are an excellent way to supplement calcium and other trace minerals in a bird’s diet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "many birds, including finches, remove the shell before ingesting the seed kernel",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Birds that eat this way do not need grit in their diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "A horizontal cage is a must (as opposed to a vertical cage).",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Birds need exposure to ultraviolet (UV) light to produce vitamin D in their skin so they can absorb dietary calcium.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Glass windows filter out UV light, so placing a finch’s habitat next to an indoor window is not enough.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "pet parents can shine a full-spectrum UV light designed for birds on their finches’ habitat for 10-12 hours each day",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "UV lights should be about 12-18 inches away from where the bird perches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "12 à 18 pouces = 30,5 à 45,7 cm"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+    "quote": "Replace lights every six months, as their potency wanes over time.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Curieux, il aime explorer : perchoirs variés, petite balançoire, jouets, coupelle d’eau pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Society finches are active and curious birds that enjoy exploring their surroundings and interacting with toys and perches.",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Curieux, il aime explorer : perchoirs variés, petite balançoire, jouets, coupelle d’eau pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Pet parents should place perches of varying sizes, heights, textures, and materials in their finches’ habitat to prevent pressure sores from developing on the soles of the birds’ feet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Curieux, il aime explorer : perchoirs variés, petite balançoire, jouets, coupelle d’eau pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Most finches will enjoy swinging on small swings and climbing small wooden or plastic ladders.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Curieux, il aime explorer : perchoirs variés, petite balançoire, jouets, coupelle d’eau pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches enjoy taking baths whenever water is present, so water dishes should be large enough for them to bathe in.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Curieux, il aime explorer : perchoirs variés, petite balançoire, jouets, coupelle d’eau pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches fly horizontally, so make sure their habitats are not overly cluttered with toys that could block their flight path.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Pet parents should spot-clean their finch habitat daily, removing any soiled material and discarded food. Water and food bowls must be washed daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Substrate, bedding, and habitat liners should be replaced at least once a week, or more often if needed.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "When heated, PTFE releases colorless, odorless fumes that can kill pet birds that inhale them.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Doux et paisible, il pépie toute la journée sans être bruyant. C’est surtout le mâle qui chante. Il élève volontiers les petits d’autres espèces.",
+    "quote": "Society finches are generally non-aggressive",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Doux et paisible, il pépie toute la journée sans être bruyant. C’est surtout le mâle qui chante. Il élève volontiers les petits d’autres espèces.",
+    "quote": "society finches do tend to chirp and sing throughout the day",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Doux et paisible, il pépie toute la journée sans être bruyant. C’est surtout le mâle qui chante. Il élève volontiers les petits d’autres espèces.",
+    "quote": "Society finches are not particularly loud birds",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Doux et paisible, il pépie toute la journée sans être bruyant. C’est surtout le mâle qui chante. Il élève volontiers les petits d’autres espèces.",
+    "quote": "Male society finches are the primary singers",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Doux et paisible, il pépie toute la journée sans être bruyant. C’est surtout le mâle qui chante. Il élève volontiers les petits d’autres espèces.",
+    "quote": "Society finches are excellent foster parents and will readily care for the eggs and chicks of other finch species.",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Highly social, society finches thrive when living in pairs or small groups and can become stressed or depressed if housed alone.",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "Difficulty of Care Beginner",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.difficultyLevel",
+    "value": "débutant",
+    "quote": "a variety of finch species, including: Gouldian finch Orange weaver finch Society finch Spice finch Zebra finch",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder et à écouter plus qu’à caresser. Il s’apprivoise rarement à la main, sauf s’il a été élevé ainsi très jeune.",
+    "quote": "Generally, finches are “hands-off” birds that do not enjoy being handled the same way most other parrot species do.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder et à écouter plus qu’à caresser. Il s’apprivoise rarement à la main, sauf s’il a été élevé ainsi très jeune.",
+    "quote": "While society finches are not commonly hand-tamed, they can bond with their owners and become quite friendly if raised by hand from a young age.",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le laissez pas seul : il a besoin d’au moins un compagnon. Il s’entend bien avec d’autres petits oiseaux paisibles. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "they should not be housed alone",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le laissez pas seul : il a besoin d’au moins un compagnon. Il s’entend bien avec d’autres petits oiseaux paisibles. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "can coexist peacefully with other small, friendly bird species",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le laissez pas seul : il a besoin d’au moins un compagnon. Il s’entend bien avec d’autres petits oiseaux paisibles. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "do not house a finch with a parrot because a parrot can injure a finch",
+    "url": "https://lafeber.com/pet-birds/species/finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Birds heavily infested with air sac mites might have a hard time breathing, bob their tails up and down as they breathe, make high‑pitched noises and clicking sounds, sneeze, and breathe with an open mouth.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "schedule an appointment with your veterinarian at the first signs of respiratory problems",
+    "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Finches can be prone to air-sac mite infection, especially when overly stressed. This is a serious medical condition that warrants immediately veterinary care.",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cochlosomose (parasite de l’intestin)",
+    "quote": "Cochlosoma (maldigestion, common in Bengalese finches)",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cochlosomose (parasite de l’intestin)",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cochlosomose (parasite de l’intestin)",
+    "quote": "When to Call a Vet",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cochlosomose (parasite de l’intestin)",
+    "quote": "Runny, liquid, or abnormally colored droppings",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cochlosomose (parasite de l’intestin)",
+    "quote": "Loss of appetite",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Finches can also be susceptible to scaly face (a condition caused by a mite that presents as white, scaly areas around the beak/eyes, as well as the legs), which also warrants a call to the vet.",
+    "url": "https://lafeber.com/pet-birds/species/society-finch/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Knemidokoptic mange is usually transmitted by close contact between infected birds.",
+    "url": "https://vcahospitals.com/know-your-pet/knemidokoptic-mange-or-scaly-leg-and-face-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Gale du bec et des pattes",
+    "quote": "These crusts can lead to deformities if untreated.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "Small birds, including budgerigars (parakeets), canaries, cockatiels, finches, and lovebirds often have problems related to egg laying",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually weak, not perching, often sitting low on the perch or on the bottom of the cage;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually straining as if trying to defecate or lay an egg;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "usually have a noticeable swelling of the abdomen;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "These small birds often develop egg binding, especially if they are fed all-seed diets deficient in calcium and vitamin D essential for egg production and laying.",
+    "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "small birds can die within a few hours of becoming egg-bound",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Initially, birds may not recognize pellets as food.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Birds may be slowly weaned off seeds over a period of a few weeks",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Small birds, such as finches, should be weighed daily as they are converted over to pelleted diets to ensure that they are not losing large amounts of weight.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "When over-eaten, grit can cause gastrointestinal tract obstruction and interfere with digestion.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 27,
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le moineau du Japon : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "Minimum size is 18 in x 18 in x 30 in (45 cm x 45 cm x 76 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le moineau du Japon : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le moineau du Japon : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "Ideally, habitats should be long (i.e., with lots of horizontal floor space) rather than tall, so the birds have plenty of space to fly back and forth comfortably.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le moineau du Japon : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "If more than two finches are housed in the same habitat, the enclosure’s size should be increased accordingly. Always provide the largest habitat possible.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le moineau du Japon : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+    "quote": "The spaces between the cage’s bars should be ⅜-inch apart or smaller to prevent birds from escaping or getting their heads or legs stuck.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "⅜ pouce = 0,95 cm"
+   }
+  ]
+ },
+ {
+  "speciesId": 4845776,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Finches are generally seed eaters that eat a variety of plant seeds, especially grasses.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "a nutritionally complete pelleted food should make up at least 60–70% of a finch’s diet",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Use the manufacturer's instructions to determine how much food should be given daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Green leafy vegetables such as parsley, carrot tops, kale and/or red leaf lettuce may be clipped to the side of the cage near one of the perches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Verdure et légumes en petits morceaux",
+    "quote": "Be sure to discard any uneaten fruits and vegetables after 10 hours, as they may spoil and cause infection if eaten.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "Seeds should only be a small part of a finch’s diet, not the entire diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Mélange de graines",
+    "quote": "All-seed diets are deficient in vitamins, minerals, and protein.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Finches need more protein in their diet while breeding and egg-laying",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Pet parents may offer their finches a very small amount of commercially available “egg food” formulated for finches, small amounts of cooked egg, or live or freeze-dried insects (including crickets, mealworms, and waxworms) two to three times weekly.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.recommendedFoods[3]",
+    "value": "Pâtée aux œufs, œuf cuit ou insectes",
+    "quote": "Only adult finches should be offered live foods.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat et oignon",
+    "quote": "Avocado and onions have been reported to be toxic and should never be fed to a bird.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Chocolat, café, thé, alcool",
+    "quote": "Do not allow finches to ingest chocolate, caffeine, or alcohol, as they are all toxic and can cause death or serious illness.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[2]",
+    "value": "Laitue iceberg et céleri",
+    "quote": "Pale vegetables with high water composition, such as iceberg lettuce or celery, offer very little nutritional value and should not be offered.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Fruits, vegetables, and greens should account for approximately 20% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Fresh, clean water must always be available.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Cuttlebones are an excellent way to supplement calcium and other trace minerals in a bird’s diet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "many birds, including finches, remove the shell before ingesting the seed kernel",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "Birds that eat this way do not need grit in their diet.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Minimum size is 18 in x 18 in x 30 in (45 cm x 45 cm x 76 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les petits granivores ont besoin d’UV, qu’une vitre filtre : prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Une pièce entre 21 et 27 °C leur convient.",
+    "quote": "Birds need exposure to ultraviolet (UV) light to produce vitamin D in their skin so they can absorb dietary calcium.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les petits granivores ont besoin d’UV, qu’une vitre filtre : prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Une pièce entre 21 et 27 °C leur convient.",
+    "quote": "Glass windows filter out UV light, so placing a finch’s habitat next to an indoor window is not enough.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les petits granivores ont besoin d’UV, qu’une vitre filtre : prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Une pièce entre 21 et 27 °C leur convient.",
+    "quote": "pet parents can shine a full-spectrum UV light designed for birds on their finches’ habitat for 10-12 hours each day",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les petits granivores ont besoin d’UV, qu’une vitre filtre : prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Une pièce entre 21 et 27 °C leur convient.",
+    "quote": "UV lights should be about 12-18 inches away from where the bird perches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "12 à 18 pouces = 30,5 à 45,7 cm"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Pour les petits granivores : des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Pet parents should place perches of varying sizes, heights, textures, and materials in their finches’ habitat to prevent pressure sores from developing on the soles of the birds’ feet.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Pour les petits granivores : des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Most finches will enjoy swinging on small swings and climbing small wooden or plastic ladders.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Pour les petits granivores : des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches enjoy taking baths whenever water is present, so water dishes should be large enough for them to bathe in.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Pour les petits granivores : des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+    "quote": "Finches fly horizontally, so make sure their habitats are not overly cluttered with toys that could block their flight path.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Pet parents should spot-clean their finch habitat daily, removing any soiled material and discarded food. Water and food bowls must be washed daily.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "Substrate, bedding, and habitat liners should be replaced at least once a week, or more often if needed.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+    "quote": "When heated, PTFE releases colorless, odorless fumes that can kill pet birds that inhale them.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Comme les autres petits granivores de cage, il est craintif, vite effarouché et d’ordinaire discret. Le chant, harmonieux, vient surtout du mâle à la saison des amours.",
+    "quote": "Finches are flighty, timid animals and prefer the company of other finches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Comme les autres petits granivores de cage, il est craintif, vite effarouché et d’ordinaire discret. Le chant, harmonieux, vient surtout du mâle à la saison des amours.",
+    "quote": "Although ordinarily quiet, they do have a cheerful, harmonious song or chirping sound – particularly the male, around the time of courtship and breeding.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Comme les autres petits granivores de cage, il est craintif, vite effarouché et d’ordinaire discret. Le chant, harmonieux, vient surtout du mâle à la saison des amours.",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Finches are flighty, timid animals and prefer the company of other finches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un oiseau à regarder : les petits granivores sont timides et créent rarement un lien étroit avec l’humain. Un jeune peut apprendre à se poser sur le doigt, avec de la patience.",
+    "quote": "Because of this timidity, an interactive bond with humans in the household is not likely to develop; however, with effort, young birds may be trained to perch on the owner’s finger or hand.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : les petits granivores s’épanouissent avec au moins un compagnon. Certains défendent leur territoire et s’en prennent aux autres. Présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Finches are flighty, timid animals and prefer the company of other finches.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : les petits granivores s’épanouissent avec au moins un compagnon. Certains défendent leur territoire et s’en prennent aux autres. Présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Some finches have a strong territorial nature and a social pecking order that may lead to aggression between individuals.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : les petits granivores s’épanouissent avec au moins un compagnon. Certains défendent leur territoire et s’en prennent aux autres. Présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "Introductions should be done slowly, in neutral territory, and under close supervision to ensure the finches are compatible.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : les petits granivores s’épanouissent avec au moins un compagnon. Certains défendent leur territoire et s’en prennent aux autres. Présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "do not house a finch with a parrot because a parrot can injure a finch",
+    "url": "https://lafeber.com/pet-birds/species/finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Birds heavily infested with air sac mites might have a hard time breathing, bob their tails up and down as they breathe, make high‑pitched noises and clicking sounds, sneeze, and breathe with an open mouth.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "schedule an appointment with your veterinarian at the first signs of respiratory problems",
+    "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "finches and canaries are commonly infected with air sac mites",
+    "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Finches can be prone to air-sac mite infection, especially when overly stressed. This is a serious medical condition that warrants immediately veterinary care.",
+    "url": "https://lafeber.com/pet-birds/species/finch/"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "Small birds, including budgerigars (parakeets), canaries, cockatiels, finches, and lovebirds often have problems related to egg laying",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually weak, not perching, often sitting low on the perch or on the bottom of the cage;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "are usually straining as if trying to defecate or lay an egg;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "usually have a noticeable swelling of the abdomen;",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "These small birds often develop egg binding, especially if they are fed all-seed diets deficient in calcium and vitamin D essential for egg production and laying.",
+    "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Rétention d’œuf",
+    "quote": "small birds can die within a few hours of becoming egg-bound",
+    "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Levure de l’estomac (macrorhabdose)",
+    "quote": "It is more common in small pet birds, such as budgerigars (budgies), parrotlets, lovebirds, cockatiels, and finches.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Levure de l’estomac (macrorhabdose)",
+    "quote": "Common symptoms of macrorhabdosis include ongoing weight loss, regurgitation, weakness, and diarrhea. Droppings might contain undigested seeds or pellets.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Levure de l’estomac (macrorhabdose)",
+    "quote": "can spread from bird to bird if they are in close contact",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Levure de l’estomac (macrorhabdose)",
+    "quote": "Recommend quarantine of newly acquired birds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Levure de l’estomac (macrorhabdose)",
+    "quote": "Macrorhabdosis kills 10–80% of the birds it affects, depending on the type of bird and the yeast strain.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Initially, birds may not recognize pellets as food.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Birds may be slowly weaned off seeds over a period of a few weeks",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits granivores",
+    "quote": "Small birds, such as finches, should be weighed daily as they are converted over to pelleted diets to ensure that they are not losing large amounts of weight.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+    "quote": "When over-eaten, grit can cause gastrointestinal tract obstruction and interfere with digestion.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-feeding"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Les petits granivores ont besoin d’UV, qu’une vitre filtre : prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Une pièce entre 21 et 27 °C leur convient.",
+    "quote": "Generally, household temperatures of 21-27°C (70-80°F) are acceptable.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+    "quote": "Minimum size is 18 in x 18 in x 30 in (45 cm x 45 cm x 76 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+    "quote": "The most commonly kept pet finches are: zebra finch, society finch, Lady Gould finch, owl finch, strawberry finch, java rice finch, spice finch and star finch.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+    "quote": "Ideally, habitats should be long (i.e., with lots of horizontal floor space) rather than tall, so the birds have plenty of space to fly back and forth comfortably.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+    "quote": "If more than two finches are housed in the same habitat, the enclosure’s size should be increased accordingly. Always provide the largest habitat possible.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+    "quote": "They are often housed collectively in large, attractive aviaries.",
+    "url": "https://vcahospitals.com/know-your-pet/finches-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+    "quote": "The spaces between the cage’s bars should be ⅜-inch apart or smaller to prevent birds from escaping or getting their heads or legs stuck.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet",
+    "converted": "⅜ pouce = 0,95 cm"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le gardez pas seul : les petits granivores s’épanouissent avec au moins un compagnon. Certains défendent leur territoire et s’en prennent aux autres. Présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+    "quote": "As highly social birds, the finch thrives when housed with one or more finches.",
+    "url": "https://www.petmd.com/bird/finch-care-sheet"
+   }
+  ]
+ },
+ {
+  "speciesId": 5228265,
+  "evidence": [
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "One leg stretched forward and one leg backward is a typical presentation of leg paresis in a chicken with Marek's disease.",
+    "url": "https://www.merckvetmanual.com/poultry/neoplasms-in-poultry/marek-s-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "Tumors that affect the eyes (ocular Marek's) can be identified by a grayish color change in the iris",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "In birds with visceral tumors, often cachexia is the only clinical sign.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "Marek's disease cannot be treated; however, it can be prevented by vaccination at hatch.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "Vaccinations might not be effective if administered to birds > 1–2 weeks old.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "Limping, unwillingness to use a limb or wing, or holding a wing abnormally",
+    "url": "https://www.petmd.com/bird/chicken-care-sheet"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie de Marek",
+    "quote": "Marek's disease is highly contagious and readily transmitted among chickens.",
+    "url": "https://www.merckvetmanual.com/poultry/neoplasms-in-poultry/marek-s-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coccidiose",
+    "quote": "Clinical signs of coccidiosis in poultry include diarrhea that is often bloody and that frequently leads to loss in production, general malaise, and death.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coccidiose",
+    "quote": "Coccidiosis most often occurs in birds 1–4 months old.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coccidiose",
+    "quote": "Coccidia thrive in moist, heavily soiled litter, and disease often results because the density of birds is too high.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coccidiose",
+    "quote": "Routine yearly fecal examinations are recommended for all backyard poultry flocks.",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coccidiose",
+    "quote": "Chickens infected with parasites often have other underlying health conditions and should be taken to a veterinarian for treatment right away.",
+    "url": "https://www.petmd.com/bird/chicken-care-sheet"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Coccidiose",
+    "quote": "Runny, liquid, or abnormally colored droppings",
+    "url": "https://www.petmd.com/bird/chicken-care-sheet"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "With this condition, your hens will have pale combs and faces.",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "Chickens will begin to weigh less.",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "egg production will decrease",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "Hens may no longer sleep on perches where they have been repeatedly bitten.",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "these mites are rarely observed on birds during the day, because they feed on poultry only at night and then leave the host during daylight",
+    "url": "https://www.merckvetmanual.com/poultry/arthropods-in-poultry/mites-of-poultry"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "Regular cleaning disturbs the cracks and crevices where red mites hide.",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "use a silicone gel to seal larger cracks and crevices",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "examine your flock at night with a flashlight",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "Exclude wild birds and rodents from your flock, as they can be a source of red mites.",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "Birds will experience anemia that can range from mild to severe, even leading to death.",
+    "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Poux rouges",
+    "quote": "Chickens infected with parasites often have other underlying health conditions and should be taken to a veterinarian for treatment right away.",
+    "url": "https://www.petmd.com/bird/chicken-care-sheet"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "If your lively chicken suddenly becomes lethargic or appears uncomfortable, it could be a sign of egg binding.",
+    "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "Frequent visits to the nest without laying an egg or visible straining may indicate egg binding.",
+    "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "An unusual stance, with the tail raised and the wings slightly lowered, may suggest discomfort. A penguin-like walk can also suggest discomfort.",
+    "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "Ensure your chickens receive a well-balanced diet, including a proper calcium-to-phosphorus ratio for strong eggshells.",
+    "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "Encourage exercise to maintain a healthy weight and support overall well-being.",
+    "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens"
+   },
+   {
+    "field": "health.diseases[3]",
+    "value": "Rétention d’œuf",
+    "quote": "This can be a stressful and potentially life-threatening situation that requires immediate veterinary attention.",
+    "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "In chickens, HPAI signs often include respiratory (gasping) and digestive (extreme diarrhea) signs followed by rapid death.",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Chickens may have swelling around the head, neck, and eyes. The heads and legs may also have purple discoloration.",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "purple discoloration or swelling of the head, wattles, combs, and legs",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Separate your flock from wildlife and wild birds.",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Cover and enclose any outdoor feeding areas for poultry or feed them indoors.",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Keep it clean (clean and disinfect your clothes, shoes, equipment, and hands).",
+    "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Separate new or returning birds from your flock for at least 30 days.",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "If your flock has sudden, high death rates or many birds with signs of HPAI, contact your veterinarian",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Dans le cas d'une mortalité anormale, d’une baisse de la production ou de l’apparition de symptômes anomaux , conservez les cadavres en les isolant et en les protégeant et contactez au plus vite votre vétérinaire ou la direction départementale en charge de la protection des populations (Préfecture).",
+    "url": "https://agriculture.gouv.fr/linfluenza-aviaire-foire-aux-questions"
+   },
+   {
+    "field": "health.diseases[4]",
+    "value": "Grippe aviaire",
+    "quote": "Sadly, one of the first signs of HPAI is sudden, unexplained death.",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "Clinical signs in unvaccinated birds include sudden death, lethargy, and respiratory distress.",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "inappetence (anorexia)",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "sudden death (sometimes the only finding)",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "might have watery greenish diarrhea and show neurological signs including tremor, torticollis, and opisthotonos",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "Newcastle disease can cause egg production to be interrupted or to stop completely.",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "Newcastle disease can be prevented by vaccination and strict biosecurity",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "Les humains peuvent involontairement propager le virus par le déplacement de matériel et d'équipement contaminés, ainsi que par leurs chaussures.",
+    "url": "https://inspection.canada.ca/fr/sante-animaux/animaux-terrestres/maladies/declaration-obligatoire/maladie-newcastle/faits"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "Pour obtenir de l'aide, veuillez communiquer avec votre vétérinaire",
+    "url": "https://inspection.canada.ca/fr/sante-animaux/animaux-terrestres/maladies/declaration-obligatoire/maladie-newcastle/faits"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "No treatment is available.",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   },
+   {
+    "field": "health.diseases[5]",
+    "value": "Maladie de Newcastle",
+    "quote": "Occurrence of Newcastle disease in poultry is notifiable to public health authorities",
+    "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry"
+   }
+  ]
+ },
+ {
+  "speciesId": 104128782,
+  "evidence": [
+   {
+    "field": "health.diseases[0]",
+    "value": "Vers du gésier (Acuaria spiralis)",
+    "quote": "A three-year-old Pekin robin died after suffering from a gizzard inflammation and obstruction by Acuaria spiralis worms",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Vers du gésier (Acuaria spiralis)",
+    "quote": "The bird died 48 hours after appearing ill.",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Vers du gésier (Acuaria spiralis)",
+    "quote": "Arthropods woodlice Porcellio sp. and Armadillidium sp. have been shown to serve as intermediate hosts for Acuaria spiralis",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Vers du gésier (Acuaria spiralis)",
+    "quote": "Bedding exchange and liming were performed twice annually in the planted outdoor enclosures.",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Vers du gésier (Acuaria spiralis)",
+    "quote": "If you are concerned about anything, consult your veterinarian immediately. Do not delay as serious illness can develop quickly.",
+    "url": "https://vcahospitals.com/know-your-pet/recognizing-the-signs-of-illness-in-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cataracte de l’oiseau âgé",
+    "quote": "Two aged Pekin robins (12 and 18 y-o) died due to wasting associated with blindness secondary to cataracts",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cataracte de l’oiseau âgé",
+    "quote": "dramatic changes in weight (increased or decreased)",
+    "url": "https://vcahospitals.com/know-your-pet/recognizing-the-signs-of-illness-in-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Cataracte de l’oiseau âgé",
+    "quote": "Any deviation from normal should be taken as a sign of ill health and you should contact your veterinarian immediately.",
+    "url": "https://vcahospitals.com/know-your-pet/recognizing-the-signs-of-illness-in-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Refroidissement après un orage",
+    "quote": "A nine-y-o Pekin robin was found dead one morning after a severe nightly storm.",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Refroidissement après un orage",
+    "quote": "this bird may have been scared by thunder and flown to unprotected areas, becoming wet and dying of hypothermia",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Refroidissement après un orage",
+    "quote": "both corners of the enclosure had water proof covers, as recommended to minimize such losses",
+    "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Refroidissement après un orage",
+    "quote": "If you are concerned about anything, consult your veterinarian immediately. Do not delay as serious illness can develop quickly.",
+    "url": "https://vcahospitals.com/know-your-pet/recognizing-the-signs-of-illness-in-pet-birds"
+   }
+  ]
+ }
+]

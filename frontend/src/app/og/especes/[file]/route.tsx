@@ -5,7 +5,7 @@ import { speciesShareTaxa } from '@/content/species-photos';
 import { shareImageResponse } from '@/lib/share-image';
 
 /*
- * Image de partage d'une fiche espèce (`/og/especes/leopard-gecko.jpg`) : photo vérifiée du
+ * Image de partage d'une fiche espèce (`/og/especes/eublepharis-macularius.jpg`) : photo vérifiée du
  * catalogue, crédit inscrit dessus, nom latin. Aucun mot à traduire : une seule image sert les six
  * langues. Produites au build ; écartées du build mobile (scripts/build-mobile.mjs).
  */

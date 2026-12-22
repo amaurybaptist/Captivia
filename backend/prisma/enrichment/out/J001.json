@@ -1,0 +1,1262 @@
+[
+ {
+  "speciesId": 2448340,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris et rats entiers, décongelés",
+     "frequency": "jeune : tous les 7 à 10 jours ; adulte : tous les 10 à 14 jours",
+     "notes": "Choisissez une proie aussi large que la partie la plus large de son corps."
+    },
+    {
+     "name": "Lapins ou poussins",
+     "frequency": "au même rythme",
+     "notes": "Le lapin convient aux très grands boas."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "De l’eau fraîche en permanence, dans un bac assez grand pour s’y baigner. Ne le manipulez pas pendant un jour ou deux après le repas : un grand boa peut mettre 4 à 5 jours à digérer.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Boa_constrictor/",
+     "title": "Boa constrictor — Animal Diversity Web"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+     "title": "Boa Constrictor — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 24,
+   "tempMax": 29,
+   "humidityMin": 60,
+   "humidityMax": 70,
+   "minSpaceSize": "Pour un adulte : un terrarium au moins aussi long que le serpent, et jamais moins de 120 × 60 × 60 cm. Un jeune se sent mieux dans un espace plus petit.",
+   "lightNeeds": "Point chaud à 32-35 °C, d’un seul côté, avec un thermostat. Ampoule hors du terrarium et pas de pierre chauffante : il peut s’y brûler. Une lumière UV, 10 à 12 h par jour, lui est utile même s’il vit la nuit. Éteignez toute lumière blanche le soir.",
+   "activityEnrichment": "Un abri, des branches solides et une plateforme en hauteur : il aime grimper.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+     "title": "Boa Constrictor — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet",
+     "title": "Boa Constrictor Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif la nuit ou au crépuscule, il chasse surtout à l’affût. Il peut être calme, mais un geste brusque devant lui l’effraie. C’est un constricteur puissant : la plupart des adultes mesurent 1,5 à 2,4 m, certains jusqu’à 3,7 m.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Sa morsure est douloureuse. Un grand boa se manipule avec une extrême prudence, surtout au moment du repas ; un très grand boa se nourrit et se manipule à plusieurs.",
+   "compatibilityWithOtherAnimals": "Un seul boa par terrarium : à plusieurs, ils se stressent et peuvent s’agresser. Ne le logez jamais avec un python, à qui il peut transmettre un virus mortel.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Boa_constrictor/",
+     "title": "Boa constrictor — Animal Diversity Web"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/boa-constrictor.html",
+     "title": "Boa Constrictor — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet",
+     "title": "Boa Constrictor Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    }
+   ],
+   "difficultyLevel": "intermédiaire"
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie à inclusions (virale)",
+     "symptoms": "Perte d’appétit ou de poids, régurgitations, plaies qui se referment mal, puis tics, corps qui se tord, convulsions. Un boa peut porter le virus des années sans aucun signe.",
+     "prevention": "Quarantaine stricte de tout nouveau serpent. Boas et pythons logés séparément.",
+     "whenToConsult": "Dès que votre boa semble malade, consultez un vétérinaire : cette maladie doit être envisagée à chaque fois. Elle est incurable."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Chez les serpents : mucus dans la bouche, nez qui coule, fatigue, perte d’appétit, respiration sifflante ou bouche ouverte.",
+     "whenToConsult": "Dès que quelque chose change dans son état ou son comportement : consultez un vétérinaire sans attendre."
+    },
+    {
+     "name": "Mue incomplète",
+     "symptoms": "Chez les serpents : des morceaux de peau, ou les écailles transparentes qui couvrent les yeux, restent en place après la mue.",
+     "prevention": "Une humidité portée à environ 70 % pendant la mue, une bonne température, et des surfaces rugueuses (branche, pierre) pour se frotter.",
+     "whenToConsult": "Si la peau des yeux n’est pas partie : ne tirez pas dessus, consultez un vétérinaire. À la longue, l’œil peut être abîmé."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/boa-constrictor-care-sheet",
+     "title": "Boa Constrictor Care Sheet — PetMD"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2465228,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris et rats entiers, décongelés",
+     "frequency": "jeune : tous les 5 à 7 jours ; adulte : tous les 7 à 10 jours",
+     "notes": "Une proie jamais plus grosse que la partie la plus large de son corps."
+    },
+    {
+     "name": "Gerbilles, hamsters ou petits oiseaux",
+     "frequency": "au même rythme",
+     "notes": "Autres proies habituelles des boas et des pythons, toujours mortes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Dans la nature, il mange surtout de petits mammifères et des oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd qui ne se renverse pas.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/",
+     "title": "Epicrates cenchria — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/",
+     "title": "Brazilian Rainbow Boas — The Center for Bird and Exotic Animal Medicine"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 24,
+   "tempMax": 28,
+   "humidityMin": 70,
+   "humidityMax": 80,
+   "minSpaceSize": "Chez les boas et les pythons : au moins 0,6 m² de sol par mètre de serpent, soit 1,2 m² pour un adulte de 2 m.",
+   "lightNeeds": "Une zone plus chaude et une plus fraîche, sans dépasser 29 °C de façon prolongée : trop de chaleur peut le tuer rapidement. Chauffage réglé par thermostat, hors de portée, pas de pierre chauffante. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+   "activityEnrichment": "Une cachette de chaque côté, chaud et frais, et des branches basses : c’est là qu’il se repose et chasse dans la nature. Un jeune a besoin d’environ 95 % d’humidité. Pour un adulte, ajoutez une cachette garnie de mousse humide.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/",
+     "title": "Basic Information Sheet: Boas and Pythons — LafeberVet"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/",
+     "title": "Epicrates cenchria — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.cascadekennels.com/brazilian-rainbow-boa-care/",
+     "title": "Brazilian Rainbow Boas — The Center for Bird and Exotic Animal Medicine"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le soir et la nuit, dans les branches basses ou au sol. S’il se sent menacé, il peut mordre ; parfois, il cache sa tête sous ses anneaux. Adulte, il mesure 1,5 à 2 m.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il mord s’il se sent menacé. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché ou avoir nettoyé son terrarium.",
+   "compatibilityWithOtherAnimals": "Un seul serpent par terrarium : en groupe, les blessures au moment du repas sont fréquentes. Ne le logez pas avec un python, à qui un boa peut transmettre un virus mortel.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Epicrates_cenchria/",
+     "title": "Epicrates cenchria — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie à inclusions (virale)",
+     "symptoms": "Chez les boas et les pythons : troubles digestifs ou respiratoires, puis nerveux. Le serpent ne se retourne plus quand il est sur le dos, garde la tête levée, peut être paralysé.",
+     "prevention": "Quarantaine stricte de tout nouveau serpent. Boas et pythons logés séparément : un boa d’apparence saine peut porter le virus.",
+     "whenToConsult": "Consultez un vétérinaire sans attendre : la maladie est contagieuse entre serpents et le plus souvent mortelle."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Chez les serpents : mucus dans la bouche, nez qui coule, fatigue, perte d’appétit, respiration sifflante ou bouche ouverte.",
+     "whenToConsult": "Dès que quelque chose change dans son état ou son comportement : consultez un vétérinaire sans attendre."
+    },
+    {
+     "name": "Mue incomplète",
+     "symptoms": "Chez les serpents : des morceaux de peau, ou les écailles transparentes qui couvrent les yeux, restent en place après la mue.",
+     "prevention": "Bonne humidité, bonne température, et des surfaces rugueuses (branche, pierre) pour se frotter.",
+     "whenToConsult": "Si la peau des yeux n’est pas partie : ne tirez pas dessus, consultez un vétérinaire. À la longue, l’œil peut être abîmé."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2464991,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Rats entiers, décongelés",
+     "frequency": "jeune : toutes les 2 à 3 semaines ; adulte : environ toutes les 3 semaines",
+     "notes": "Un nouveau-né mange environ tous les 10 jours. Un mâle adulte peut ne manger qu’une fois par mois."
+    },
+    {
+     "name": "Souris entières, décongelées",
+     "frequency": "jeune : toutes les 2 à 3 semaines",
+     "notes": "Pour les jeunes seulement : une souris ne suffit pas à nourrir un adulte."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Dans la nature, il chasse la nuit, tête vers le bas depuis une branche, surtout des rongeurs, des lézards et des marsupiaux. Ne le nourrissez pas trop : après deux ou trois repas, attendez qu’il ait fait ses besoins avant le suivant.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Corallus_caninus/",
+     "title": "Corallus caninus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/",
+     "title": "Basic Information Sheet: Boas and Pythons — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://dwazoo.com/animal/emerald-tree-boa/",
+     "title": "Emerald Tree Boa — Dallas World Aquarium"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+     "title": "Expert Care for the Emerald Tree Boa — Steve Volk, Reptiles Magazine"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 26,
+   "tempMax": 29,
+   "minSpaceSize": "Pour un adulte : environ 90 × 75 × 75 cm. Chez les serpents qui vivent dans les arbres, comptez 0,2 m³ par mètre de serpent, soit 0,4 m³ pour un adulte de 2 m.",
+   "lightNeeds": "Environ 29 °C le jour et 26 °C la nuit, avec un point chaud à 31-34 °C à une extrémité et un thermostat. Il supporte mal les variations : gardez chaleur, humidité et aération stables, sans gouttes sur les parois. Un éclairage à large spectre profite à tous les reptiles.",
+   "activityEnrichment": "Des branches horizontales bien fixées : il passe ses journées enroulé dessus et presque toute sa vie en hauteur.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/",
+     "title": "Basic Information Sheet: Boas and Pythons — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Corallus_caninus/",
+     "title": "Corallus caninus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/expert-care-for-the-emerald-tree-boa/",
+     "title": "Expert Care for the Emerald Tree Boa — Steve Volk, Reptiles Magazine"
+    }
+   ],
+   "humidityMin": 65,
+   "humidityMax": 75
+  },
+  "behavior": {
+   "generalBehavior": "Immobile le jour, enroulé sur une branche, il chasse à l’affût la nuit. En captivité, il est réputé agressif. Ses dents de devant sont très longues, mais il n’a pas de venin.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il est réputé agressif et ses dents de devant sont très longues. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+   "compatibilityWithOtherAnimals": "Logez-le seul. En captivité, on a vu des mâles se battre, et le mâle dominant attaquer la femelle. Jamais avec un python : un boa peut lui transmettre un virus mortel.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Corallus_caninus/",
+     "title": "Corallus caninus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.zoonewengland.org/franklin-park-zoo/animals/reptiles-amphibians/emerald-tree-boa/",
+     "title": "Emerald Tree Boa — Zoo New England"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Cryptosporidiose (parasite digestif)",
+     "symptoms": "Chez les serpents : gonflement au milieu du corps, mauvaise digestion, vomissements, perte de poids. Certains sont porteurs sans aucun signe.",
+     "prevention": "Gardez tout nouveau serpent dans une autre pièce, six mois de préférence. Un mois est un strict minimum.",
+     "whenToConsult": "Dès qu’il maigrit ou vomit, consultez un vétérinaire : cette infection est difficile, parfois impossible à éliminer."
+    },
+    {
+     "name": "Maladie à inclusions (virale)",
+     "symptoms": "Chez les boas et les pythons : troubles digestifs ou respiratoires, puis nerveux. Le serpent ne se retourne plus quand il est sur le dos, garde la tête levée, peut être paralysé.",
+     "prevention": "Quarantaine stricte de tout nouveau serpent. Boas et pythons logés séparément : un boa d’apparence saine peut porter le virus.",
+     "whenToConsult": "Consultez un vétérinaire sans attendre : la maladie est contagieuse entre serpents et le plus souvent mortelle."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Chez les serpents : mucus dans la bouche, nez qui coule, fatigue, perte d’appétit, respiration sifflante ou bouche ouverte.",
+     "whenToConsult": "Dès que quelque chose change dans son état ou son comportement : consultez un vétérinaire sans attendre."
+    }
+   ],
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Corallus_caninus/",
+     "title": "Corallus caninus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/",
+     "title": "Reptile Viruses in Australia — The Unusual Pet Vets"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5223725,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris entières, décongelées",
+     "frequency": "une fois par semaine, en alternance",
+     "notes": "C’est le rythme suivi au zoo de Cosley, qui alterne souris et aliment préparé."
+    },
+    {
+     "name": "Aliment préparé pour reptiles",
+     "frequency": "en alternance avec les souris",
+     "notes": "Le zoo de Cosley l’utilise une fois sur deux."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Dans la nature, il déterre surtout des crapauds, jusqu’à 80 % de son régime dans certaines régions. Donnez les proies avec une pince : l’odeur de nourriture sur les mains l’incite à mordre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://cosleyzoo.org/western-dusky-hognose-snake/",
+     "title": "Western Dusky Hognose Snake — Cosley Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/",
+     "title": "Heterodon nasicus — Animal Diversity Web"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/",
+     "title": "Questionnaire Background on the Hognose Snake Breeders’ Awareness of the Risk of Being Bitten — Animals (PMC)"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 21,
+   "tempMax": 32,
+   "lightNeeds": "Point chaud à 32-35 °C, d’un seul côté et hors de portée ; côté frais à 21-24 °C ; la nuit, jamais moins de 16 °C. Pas de pierre chauffante. Une lampe UVB lui est bénéfique, avec 12 h de jour et 12 h de nuit.",
+   "activityEnrichment": "Au moins 10 cm de sol meuble où creuser : dans la nature, il fouille le sable avec son museau retroussé. Ajoutez un abri : au repos, il se réfugie dans des terriers.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/",
+     "title": "Questionnaire Background on the Hognose Snake Breeders’ Awareness of the Risk of Being Bitten — Animals (PMC)"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/",
+     "title": "Heterodon nasicus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-terrarium-size",
+     "title": "Hognose Snake Enclosure Size — ReptiFiles"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-temperatures-humidity",
+     "title": "Hognose Snake Lighting, Temperature & Humidity — ReptiFiles"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-substrate",
+     "title": "Hognose Snake Substrate — ReptiFiles"
+    }
+   ],
+   "minSpaceSize": "Pour un adulte : 90 × 45 × 40 cm au moins. Plus grand, c’est encore mieux, avec assez de cachettes.",
+   "humidityMin": 30,
+   "humidityMax": 50
+  },
+  "behavior": {
+   "generalBehavior": "Petit serpent docile, actif tôt le matin et tard le soir. Inquiet, il aplatit le cou, souffle fort et fait semblant d’attaquer, bouche fermée. Si cela ne suffit pas, il se retourne et fait le mort.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il mord rarement, mais sa salive est toxique. Une morsure peut causer gonflement, rougeur, cloques et bleus, de quelques jours à plusieurs mois. Ne le touchez pas avec des mains qui sentent la nourriture.",
+   "compatibilityWithOtherAnimals": "Il vit seul, sauf à la saison des amours. Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Heterodon_nasicus/",
+     "title": "Heterodon nasicus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://cosleyzoo.org/western-dusky-hognose-snake/",
+     "title": "Western Dusky Hognose Snake — Cosley Zoo"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697951/",
+     "title": "Questionnaire Background on the Hognose Snake Breeders’ Awareness of the Risk of Being Bitten — Animals (PMC)"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Chez les serpents : mucus dans la bouche, nez qui coule, fatigue, perte d’appétit, respiration sifflante ou bouche ouverte.",
+     "whenToConsult": "Dès que quelque chose change dans son état ou son comportement : consultez un vétérinaire sans attendre."
+    },
+    {
+     "name": "Infection de la peau (dermatite)",
+     "symptoms": "Chez les serpents : peau rouge et enflammée, petites cloques sous le ventre, peu visibles.",
+     "prevention": "Un terrarium propre et jamais trop humide.",
+     "whenToConsult": "Consultez vite un vétérinaire : sans prise en charge, l’infection peut gagner le sang et devenir mortelle."
+    },
+    {
+     "name": "Acariens",
+     "symptoms": "Les acariens sucent le sang et peuvent provoquer une forte anémie. Chez les reptiles atteints : fatigue, peau rugueuse, longs bains dans le bac d’eau.",
+     "prevention": "Gardez tout nouveau serpent dans une autre pièce, six mois de préférence. Un mois est un strict minimum.",
+     "whenToConsult": "Dès que vous voyez de petits points noirs qui bougent, près des yeux ou sous les écailles : le vétérinaire choisit le traitement."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/",
+     "title": "Reptile Viruses in Australia — The Unusual Pet Vets"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2455644,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris entières, décongelées",
+     "frequency": "jeune : deux fois par semaine ; adulte : toutes les 1 à 2 semaines",
+     "notes": "Les petits rongeurs forment l’essentiel du menu des serpents ratiers adultes. Rythme donné pour les serpents en général."
+    },
+    {
+     "name": "Rats entiers, décongelés",
+     "frequency": "au même rythme",
+     "notes": "Une proie entière, souris ou rat, est un aliment équilibré pour un serpent."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Dans la nature, il chasse la nuit des rongeurs, des chauves-souris et de petits oiseaux. De l’eau fraîche toujours disponible, dans un grand bac lourd.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/",
+     "title": "Pantherophis emoryi — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---colubrid",
+     "title": "Snakes: Colubrid — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "official",
+     "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake",
+     "title": "Great Plains Ratsnake — Missouri Department of Conservation"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 25,
+   "tempMax": 30,
+   "humidityMin": 30,
+   "humidityMax": 70,
+   "minSpaceSize": "Chez les serpents ratiers : au moins 0,6 m² de sol par mètre de serpent, soit 0,75 m² pour un serpent de 1,25 m.",
+   "lightNeeds": "Point chaud : environ 5 °C de plus que le reste du terrarium, soit 30 à 35 °C ; la nuit, 5 °C de moins. Un éclairage à large spectre profite à tous les reptiles, même nocturnes.",
+   "activityEnrichment": "Des branches pour grimper et se reposer, et des cachettes : le jour, il se glisse sous les pierres, les bûches ou dans des terriers.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "official",
+     "url": "https://cpw.state.co.us/species/great-plains-ratsnake",
+     "title": "Great Plains Ratsnake — Colorado Parks and Wildlife"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---colubrid",
+     "title": "Snakes: Colubrid — VCA Animal Hospitals"
+    },
+    {
+     "type": "official",
+     "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake",
+     "title": "Great Plains Ratsnake — Missouri Department of Conservation"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Discret et plutôt calme, il est surtout actif la nuit et grimpe bien. Dérangé, il fait vibrer sa queue : dans les feuilles sèches, on croirait un serpent à sonnette. Il n’est pas venimeux.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il peut mordre pour se défendre, mais sa morsure est sans gravité. Comme tout reptile, il peut porter des salmonelles : lavez-vous bien les mains après l’avoir touché.",
+   "compatibilityWithOtherAnimals": "Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes. Les mâles se battent à la saison des amours.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://mdc.mo.gov/discover-nature/field-guide/great-plains-ratsnake",
+     "title": "Great Plains Ratsnake — Missouri Department of Conservation"
+    },
+    {
+     "type": "official",
+     "url": "https://cpw.state.co.us/species/great-plains-ratsnake",
+     "title": "Great Plains Ratsnake — Colorado Parks and Wildlife"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/",
+     "title": "Pantherophis emoryi — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens",
+     "symptoms": "Les acariens sucent le sang et peuvent provoquer une forte anémie. Chez les reptiles atteints : fatigue, peau rugueuse, longs bains dans le bac d’eau.",
+     "prevention": "Gardez tout nouveau serpent dans une autre pièce, six mois de préférence. Un mois est un strict minimum.",
+     "whenToConsult": "Dès que vous voyez de petits points noirs qui bougent, près des yeux ou sous les écailles : le vétérinaire choisit le traitement."
+    },
+    {
+     "name": "Mue incomplète",
+     "symptoms": "Chez les serpents : des morceaux de peau, ou les écailles transparentes qui couvrent les yeux, restent en place après la mue.",
+     "prevention": "Bonne humidité, bonne température, et des surfaces rugueuses (branche, pierre) pour se frotter.",
+     "whenToConsult": "Si la peau des yeux n’est pas partie : ne tirez pas dessus, consultez un vétérinaire. À la longue, l’œil peut être abîmé."
+    },
+    {
+     "name": "Infection de la bouche (stomatite)",
+     "symptoms": "Chez les serpents : points rouges sur les gencives, mucus épais, pus, mauvaise odeur. Dans les cas graves, bouche gonflée et refus de manger.",
+     "prevention": "Terrarium propre, température et humidité adaptées, bonne alimentation.",
+     "whenToConsult": "Dès que quelque chose change dans son état ou son comportement : consultez un vétérinaire sans attendre."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Pantherophis_emoryi/",
+     "title": "Pantherophis emoryi — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/",
+     "title": "Reptile Viruses in Australia — The Unusual Pet Vets"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2465346,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris, puis rats, décongelés",
+     "frequency": "jusqu’à 1,2 m : tous les 3 à 4 jours ; ensuite, jusqu’à la maturité : tous les 5 à 10 jours",
+     "notes": "Une à deux proies par repas, jamais plus larges que le milieu de son corps."
+    },
+    {
+     "name": "Lapins",
+     "frequency": "adulte : un ou deux, toutes les 1 à 2 semaines",
+     "notes": "À partir de 1,8 à 2,1 m, en augmentant leur taille avec celle du serpent."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Assurez-vous une source durable de proies avant de l’accueillir : elles grossissent avec lui. Espacez les repas après la maturité, vers trois ans, pour éviter l’obésité.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Python_sebae/",
+     "title": "Python sebae — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/african-rock-python",
+     "title": "African Rock Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 27,
+   "tempMax": 31,
+   "minSpaceSize": "Un très grand espace, fermé par un verrou solide. Chez les boas et les pythons : au moins 0,6 m² de sol par mètre de serpent, soit 3 m² pour un adulte de 5 m.",
+   "lightNeeds": "Le jour, l’air est à 30-31 °C, avec un point chaud à 31-33 °C ; la nuit, il descend à 27 °C. Gardez un côté moins chaud pour qu’il règle sa température. Aucun chauffage ni ampoule sans protection à sa portée, pas de pierre chauffante : il s’enroule autour et se brûle.",
+   "activityEnrichment": "Des cachettes et un grand bac d’eau : dans la nature, il se cache dans les rochers et vit souvent près de l’eau.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de pin ni de cèdre : ils irritent la peau et les voies respiratoires.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/african-rock-python",
+     "title": "African Rock Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Python_sebae/",
+     "title": "Python sebae — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Le plus grand serpent d’Afrique : adulte, il mesure en moyenne 3 à 5 m et pèse 44 à 55 kg ; un spécimen de 7,5 m est connu. Surtout nocturne, il a la réputation d’être agressif. Menacé et sans issue, il mord et serre avec une grande force.",
+   "sociability": "solitaire",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Dangereux : il ne convient pas à un foyer avec des enfants, ni à la plupart des particuliers. Sa morsure est très douloureuse et risque de s’infecter sans prise en charge rapide. Ne le manipulez jamais seul : comptez une personne par mètre de serpent.",
+   "compatibilityWithOtherAnimals": "Il peut manger des animaux de compagnie : gardez les vôtres hors de portée. Logez-le seul, et jamais avec un boa, à cause du risque de maladie virale.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Python_sebae/",
+     "title": "Python sebae — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/african-rock-python",
+     "title": "African Rock Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/",
+     "title": "Basic Information Sheet: Boas and Pythons — LafeberVet"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Infection respiratoire (pneumonie)",
+     "symptoms": "Tête tenue vers le haut pour respirer, parfois sifflements. À un stade avancé, mousse épaisse à la bouche.",
+     "prevention": "Un bon écart de température entre côté chaud et côté frais.",
+     "whenToConsult": "Dès les premiers sifflements ou s’il garde la tête levée : consultez un vétérinaire."
+    },
+    {
+     "name": "Maladie à inclusions (virale)",
+     "symptoms": "Chez les pythons et les boas : troubles digestifs ou respiratoires, puis nerveux. Le serpent ne se retourne plus quand il est sur le dos, garde la tête levée, peut être paralysé.",
+     "prevention": "Quarantaine stricte de tout nouveau serpent. Boas et pythons logés séparément : un boa d’apparence saine peut porter le virus.",
+     "whenToConsult": "Consultez un vétérinaire sans attendre : la maladie est contagieuse entre serpents et le plus souvent mortelle."
+    },
+    {
+     "name": "Acariens et tiques",
+     "symptoms": "Petits points blancs, rouges ou noirs qui bougent.",
+     "prevention": "Gardez tout nouveau serpent dans une autre pièce, six mois de préférence. Un mois est un strict minimum.",
+     "whenToConsult": "Dès que vous soupçonnez des parasites : consultez un vétérinaire spécialiste des reptiles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/african-rock-python",
+     "title": "African Rock Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/",
+     "title": "Reptile Viruses in Australia — The Unusual Pet Vets"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 9260388,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris, puis rats, décongelés",
+     "frequency": "jusqu’à 1,2 m : tous les 3 à 4 jours ; ensuite, jusqu’à la maturité : tous les 7 jours",
+     "notes": "Une à deux proies par repas, de plus en plus grosses à mesure qu’il grandit."
+    },
+    {
+     "name": "Lapins",
+     "frequency": "de la maturité à 3 ans : chaque semaine ; ensuite : tous les 10 à 14 jours",
+     "notes": "Un à deux par repas, à partir de 1,8 à 2,1 m. Ajustez selon son état."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    },
+    {
+     "name": "Poulet, sauf en dernier recours",
+     "reason": "Il sert surtout à faire grossir un serpent qui refuse de manger."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Ne nourrissez jamais seul un géant : un autre adulte doit être présent. Au zoo de Columbus, les grands pythons mangent environ 4,5 kg de lapin toutes les 3 à 4 semaines. Espacez les repas avec l’âge pour éviter l’obésité.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.columbuszoo.org/animals/reticulated-python",
+     "title": "Reticulated Python — Columbus Zoo and Aquarium"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/reticulated-python",
+     "title": "Reticulated Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 27,
+   "tempMax": 31,
+   "minSpaceSize": "Pour un adulte : un enclos conçu pour serpent géant, long d’une fois et demie le serpent, avec un verrou solide.",
+   "lightNeeds": "Point chaud à 31-33 °C ; la nuit, l’air peut descendre à 27-29 °C. Pas de pierre chauffante : il s’enroule autour et peut se brûler.",
+   "activityEnrichment": "Une cachette assez grande pour tout son corps : sans abri, il stresse et se blesse en cherchant à sortir. Évitez les décors fragiles et les plantes, il les détruit.",
+   "hygieneNotes": "Chez tous les serpents : retirez les crottes tous les 1 à 3 jours, lavez le terrarium chaque semaine, nettoyez et désinfectez le bac d’eau tous les 1 à 3 jours. Pas de copeaux de cèdre : ils sont toxiques pour les reptiles.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/reticulated-python",
+     "title": "Reticulated Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---housing",
+     "title": "Snakes: Housing — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "L’un des plus longs serpents du monde. Un mâle atteint en général 3 à 4,2 m ; une femelle, au moins 4,8 m et parfois plus de 6 m, et peut peser plus de 112 kg. Il bouge surtout au crépuscule et la nuit, et peut mordre quand on le manipule.",
+   "sociability": "solitaire",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Dangereux : des attaques contre des personnes, dont des propriétaires, sont connues. Ne le laissez jamais circuler dans un logement où vivent des enfants. Même un adulte expérimenté peut être blessé.",
+   "compatibilityWithOtherAnimals": "Dans la nature, il lui arrive de manger chats, chiens et volailles : gardez vos animaux hors de portée. Ne le logez jamais avec un boa, qui peut lui transmettre un virus mortel.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/reticulated-python",
+     "title": "Reticulated Python — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.columbuszoo.org/animals/reticulated-python",
+     "title": "Reticulated Python — Columbus Zoo and Aquarium"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/",
+     "title": "Basic Information Sheet: Boas and Pythons — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Python_reticulatus/",
+     "title": "Python reticulatus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Infection respiratoire (pneumonie)",
+     "symptoms": "Respiration sifflante, tête gardée levée. À un stade avancé, sécrétion épaisse dans la bouche.",
+     "prevention": "Un bon écart de température entre côté chaud et côté frais.",
+     "whenToConsult": "Au plus vite chez un vétérinaire si une sécrétion apparaît dans la bouche."
+    },
+    {
+     "name": "Maladie à inclusions (virale)",
+     "symptoms": "Chez les pythons et les boas : troubles digestifs ou respiratoires, puis nerveux. Le serpent ne se retourne plus quand il est sur le dos, garde la tête levée, peut être paralysé.",
+     "prevention": "Quarantaine stricte de tout nouveau serpent. Boas et pythons logés séparément : un boa d’apparence saine peut porter le virus.",
+     "whenToConsult": "Consultez un vétérinaire sans attendre : la maladie est contagieuse entre serpents et le plus souvent mortelle."
+    },
+    {
+     "name": "Blessures du museau",
+     "symptoms": "À force de pousser contre les parois, sa face gonfle ; des lésions durables ou une infection de la bouche peuvent suivre.",
+     "prevention": "Une vraie cachette et un enclos ni trop chaud ni trop humide : sinon, il peut chercher sans cesse la sortie.",
+     "whenToConsult": "Dès que quelque chose change dans son état ou son comportement : consultez un vétérinaire sans attendre."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/reticulated-python",
+     "title": "Reticulated Python — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104101845,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris et rats entiers, décongelés",
+     "frequency": "toutes les 1 à 4 semaines, selon sa taille",
+     "notes": "Rythme donné pour les boas et les pythons en général : un petit serpent mange plus souvent qu’un grand."
+    },
+    {
+     "name": "Poussins",
+     "frequency": "au même rythme",
+     "notes": "Dans la nature, l’adulte mange surtout des mammifères et des oiseaux."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Proies vivantes",
+     "reason": "Un rongeur vivant peut mordre et griffer le serpent, et le blesser gravement."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Il digère très bien et n’a pas besoin de repas fréquents. Il boit l’eau de la brumisation. Un nouveau-né refuse parfois de manger : une odeur de plume sur la souris peut l’aider.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Morelia_viridis/",
+     "title": "Morelia viridis — Animal Diversity Web"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html",
+     "title": "Green Tree Python — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-boas-and-pythons/",
+     "title": "Basic Information Sheet: Boas and Pythons — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-feeding",
+     "title": "Feeding Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes---constrictor",
+     "title": "Snakes: Constrictor — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il vit presque toujours dans les arbres. Adulte, il chasse la nuit à l’affût et se repose enroulé sur une branche. Certains mordent volontiers, d’autres s’habituent à des manipulations douces et régulières. Ne l’arrachez jamais à sa branche : sa colonne vertébrale est fragile.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il est de nature agressive et peut mordre. Lavez-vous bien les mains après tout contact, il peut porter des salmonelles.",
+   "compatibilityWithOtherAnimals": "Logez-le seul : chez les serpents gardés en groupe, les blessures au moment du repas sont fréquentes. Jamais avec un boa, qui peut lui transmettre un virus mortel.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Morelia_viridis/",
+     "title": "Morelia viridis — Animal Diversity Web"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/green-tree-python.html",
+     "title": "Green Tree Python — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-owning",
+     "title": "Owning a Pet Snake — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-problems",
+     "title": "Common Problems in Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Pneumonie à nidovirus",
+     "symptoms": "Respiration difficile et rejet de mucus, pendant quelques heures à plus d’une semaine. La plupart des serpents atteints meurent sans aucun signe avant.",
+     "prevention": "Gardez tout nouveau serpent dans une autre pièce, six mois de préférence, et attendez plusieurs tests négatifs avant de le rapprocher des autres : le virus provoque des flambées soudaines dans les élevages.",
+     "whenToConsult": "Dès que sa respiration change ou que du mucus apparaît : consultez un vétérinaire en urgence."
+    },
+    {
+     "name": "Infection de la peau (dermatite)",
+     "symptoms": "Chez les serpents : peau rouge et enflammée, petites cloques sous le ventre, peu visibles.",
+     "prevention": "Un terrarium propre et jamais trop humide.",
+     "whenToConsult": "Consultez vite un vétérinaire : sans prise en charge, l’infection peut gagner le sang et devenir mortelle."
+    },
+    {
+     "name": "Maladie à inclusions (virale)",
+     "symptoms": "Chez les pythons et les boas : troubles digestifs ou respiratoires, puis nerveux. Le serpent ne se retourne plus quand il est sur le dos, garde la tête levée, peut être paralysé.",
+     "prevention": "Quarantaine stricte de tout nouveau serpent. Boas et pythons logés séparément : un boa d’apparence saine peut porter le virus.",
+     "whenToConsult": "Consultez un vétérinaire sans attendre : la maladie est contagieuse entre serpents et le plus souvent mortelle."
+    }
+   ],
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5640870/",
+     "title": "Nidovirus-Associated Proliferative Pneumonia in the Green Tree Python — Journal of Virology (PMC)"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/snakes-diseases",
+     "title": "Common Diseases of Pet Snakes — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.unusualpetvets.com.au/reptile-viruses-in-australia/",
+     "title": "Reptile Viruses in Australia — The Unusual Pet Vets"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6786048/",
+     "title": "Serpentovirus (Nidovirus) Infection in Captive Snakes — Frontiers in Veterinary Science (PMC)"
+    }
+   ]
+  }
+ }
+]

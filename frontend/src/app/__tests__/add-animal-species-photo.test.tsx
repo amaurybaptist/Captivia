@@ -40,13 +40,13 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     });
 
     const photo = await screen.findByRole('img');
-    expect(photo.getAttribute('src')).toContain('/images/animals/leopard-gecko');
-    // Les crédits sont sous la liste, hors des choix : toucher une espèce n'ouvre plus un autre site.
+    expect(photo.getAttribute('src')).toContain('/images/animals/eublepharis-macularius');
+    // Les crédits sont sous la liste, hors des choix : toucher une espèce n'ouvre pas un autre site.
     expect(photo.closest('li')!.querySelector('a')).toBeNull();
     fireEvent.click(screen.getByText('speciesSearch.photoCredits'));
     screen.getByText('speciesSearch.photoCredits').closest('details')!.open = true;
-    expect(screen.getByRole('link', { name: 'George Chernilevsky' })).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org/wiki/File:'));
-    expect(screen.getByRole('link', { name: 'attribution.publicDomain' }).getAttribute('rel')).toContain('license');
+    expect(screen.getByRole('link', { name: 'Viktor Strenada' })).toHaveAttribute('href', expect.stringContaining('inaturalist.org/observations/'));
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' }).getAttribute('rel')).toContain('license');
     fireEvent.click(screen.getByRole('option', { name: /Gecko Léopard/ }));
     expect(await screen.findByText(/onboarding\.speciesChosen/)).toBeInTheDocument();
     expect(mockApi.getMedia).not.toHaveBeenCalled();

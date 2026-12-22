@@ -3,6 +3,7 @@ import { EQUIPMENT_LABELS } from '../src/equipment/equipment-defaults';
 import { RETIRED_SPECIES } from '../src/species/retired-species';
 import { importBreedsBulk } from './breeds-bulk';
 import { catalogProfile } from './catalog-profile';
+import { applyCorrections } from './apply-corrections';
 import { importEnrichment } from './import-enrichment';
 import { importNames } from './import-names';
 
@@ -311,6 +312,11 @@ export async function main() {
   if (enrichment.skipped.length) {
     console.log(`  ⚠️  ${enrichment.skipped.length} section(s) ignorée(s) (invalides ou non sourcées)`);
   }
+
+  // Valeurs fausses déjà en base : remplacées seulement si elles n'ont pas été retouchées depuis.
+  const corrections = await applyCorrections(prisma);
+  console.log(`✅ Corrections: ${corrections.applied} appliquée(s), ${corrections.already} déjà en place`);
+  for (const s of corrections.skipped) console.log(`  ⚠️  ${s}`);
 
   // ============================================
   // Noms par langue, puis texte de recherche de toutes les fiches

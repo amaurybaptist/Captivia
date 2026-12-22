@@ -1,0 +1,1152 @@
+[
+ {
+  "speciesId": 5961447,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Pastilles ou flocons à base d’algues",
+     "frequency": "une fois par jour",
+     "notes": "Laissez-lui un peu plus de temps qu’aux autres poissons pour brouter."
+    },
+    {
+     "name": "Légumes frais, comme le concombre",
+     "frequency": "en complément",
+     "notes": "Bien lavés, ou bio."
+    },
+    {
+     "name": "Racine ou branche à brouter",
+     "frequency": "en permanence dans le bac",
+     "notes": "Prévoyez au moins un morceau de bois."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Légumes non lavés",
+     "reason": "Des restes de pesticides peuvent être nocifs pour les poissons. Lavez-les bien ou choisissez-les bio."
+    },
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Les algues du bac ne suffisent pas : complétez chaque jour. Pas d’excès, car les restes polluent l’eau.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://agris.fao.org/search/en/records/65dfc2cf4c5aef494fe526a9",
+     "title": "The freshwater macroalga Oedogonium intermedium can meet the nutritional requirements of the herbivorous fish Ancistrus cirrhosus — FAO AGRIS"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Ancistrus-cirrhosus.html",
+     "title": "Ancistrus cirrhosus — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-tropical-algae-eaters/",
+     "title": "How to look after tropical algae eaters — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 26,
+   "minSpaceSize": "Au moins 80 litres, volume conseillé pour les petits plécos, avec une base d’au moins 60 × 30 cm pour un poisson seul ou un couple. Un groupe demande plus grand. Adulte, il atteint environ 15 cm.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit.",
+   "activityEnrichment": "Beaucoup de cachettes, une grotte ou une crevasse, et au moins un morceau de bois. Posez du sable ou du gravier fin au fond, pour ne pas blesser ses barbillons.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-tropical-algae-eaters/",
+     "title": "How to look after tropical algae eaters — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/",
+     "title": "How to look after freshwater catfish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/ancistrus-cf-cirrhosus/",
+     "title": "Ancistrus sp. ‘3’ (Common Bristlenose Catfish) — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson-chat discret, qui aime rester à couvert. Il broute les algues et le bois. Le mâle se reconnaît aux petites excroissances au bout de son museau.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "Seul, en couple ou en petit groupe, avec un seul mâle. Les petits plécos s’intègrent bien à un aquarium communautaire. L’ancistrus commun défend son territoire face à ses semblables et aux poissons de même forme.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-tropical-algae-eaters/",
+     "title": "How to look after tropical algae eaters — OATA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Ancistrus-cirrhosus.html",
+     "title": "Ancistrus cirrhosus — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/",
+     "title": "How to look after freshwater catfish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/ancistrus-cf-cirrhosus/",
+     "title": "Ancistrus sp. ‘3’ (Common Bristlenose Catfish) — Seriously Fish"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Infection bactérienne (Aeromonas)",
+     "symptoms": "Taches de sang ou plaies sur le corps, ventre gonflé de liquide, nageoires abîmées ou yeux agrandis.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès l’apparition de ces signes. Contactez un vétérinaire spécialisé en poissons : une analyse de laboratoire confirme l’infection."
+    },
+    {
+     "name": "Mycose (saprolégniose)",
+     "symptoms": "Touffes blanc-gris, semblables à du coton, sur la peau, les branchies, les yeux ou les nageoires.",
+     "prevention": "Un bac propre : retirez tout débris mort ou en décomposition.",
+     "whenToConsult": "Dès que vous voyez ces touffes : le champignon peut gagner les organes internes. Contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103996835,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Flocons ou granulés de qualité",
+     "frequency": "une fois par jour",
+     "notes": "La base de son alimentation : ce qu’il mange en quelques minutes."
+    },
+    {
+     "name": "Petites proies vivantes ou congelées",
+     "frequency": "en complément",
+     "notes": "Daphnies, artémias ou petits vers de vase. Les aliments congelés se donnent bien décongelés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De petites portions : la nourriture non mangée se décompose et pollue l’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-danios-and-white-cloud-mountain-minnows/",
+     "title": "How to look after danios and white cloud mountain minnows — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio/",
+     "title": "Danio rerio — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 18,
+   "tempMax": 25,
+   "minSpaceSize": "Environ 81 litres, avec une base d’au moins 90 × 30 cm, pour un groupe de 8 danios.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit.",
+   "activityEnrichment": "Un espace libre pour nager, des plantes pour s’abriter et un courant modéré. Quelques plantes flottantes et des racines adoucissent la lumière. Un couvercle bien fermé est conseillé.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio/",
+     "title": "Danio rerio — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-danios-and-white-cloud-mountain-minnows/",
+     "title": "How to look after danios and white cloud mountain minnows — OATA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson de banc, très actif et paisible. En groupe suffisant, il est moins craintif et montre un comportement plus naturel.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "Au moins 8 danios ensemble. Il vit bien avec d’autres petits poissons paisibles : tétras, petits cyprinidés, loches. Sa nage incessante peut stresser les espèces timides.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-danios-and-white-cloud-mountain-minnows/",
+     "title": "How to look after danios and white cloud mountain minnows — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/danio-rerio/",
+     "title": "Danio rerio — Seriously Fish"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Infection à streptocoque",
+     "symptoms": "Rare. Le poisson tourne sur lui-même ou nage en spirale.",
+     "prevention": "La contamination peut venir du milieu ou de proies vivantes infectées. Il faut trouver la source et la retirer pour éviter d’autres cas.",
+     "whenToConsult": "Dès que la nage devient anormale. Des analyses et l’aide d’un vétérinaire sont nécessaires."
+    },
+    {
+     "name": "Microsporidiose (Pseudoloma neurophilia)",
+     "symptoms": "Un parasite du système nerveux, très courant dans les élevages de laboratoire. Un poisson atteint peut maigrir, mais la plupart n’ont aucun signe visible.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Si un poisson maigrit, contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7253333/",
+     "title": "Review of diseases and health management in zebrafish Danio rerio (Hamilton 1822) in research facilities — PMC"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103952588,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés spécial discus",
+     "frequency": "au moins une fois par jour",
+     "notes": "Ils apportent les vitamines dont il a besoin."
+    },
+    {
+     "name": "Vers de vase",
+     "frequency": "en complément",
+     "notes": "Vivants ou congelés. Les aliments congelés se donnent bien décongelés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Son estomac est petit : donnez 2 ou 3 petits repas par jour, mangés en quelques minutes. Les restes polluent l’eau. Le cœur de bœuf, parfois conseillé, salit davantage l’eau : dans un essai, l’ammoniac et les nitrites étaient plus élevés qu’avec les autres aliments.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Symphysodon-discus.html",
+     "title": "Symphysodon discus — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-discus/",
+     "title": "How to look after discus — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://jad.hcmuaf.edu.vn/index.php/jad/article/view/138",
+     "title": "Effects of replacement of black soldier fly larvae meal in the diets on growth performance of discus fish — The Journal of Agriculture and Development"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 26,
+   "tempMax": 30,
+   "minSpaceSize": "Comptez 50 litres par adulte, soit environ 300 litres pour un groupe de 6, avec une grande surface au sol.",
+   "lightNeeds": "Une lumière douce, avec un rythme jour-nuit régulier. Des plantes flottantes ou des branches créent des zones d’ombre.",
+   "activityEnrichment": "Du sable ou du gravier fin, qu’il souffle pour chercher sa nourriture. Des plantes et des branches pour se cacher, et un espace libre pour nager en groupe.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 50 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-discus/",
+     "title": "How to look after discus — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Poisson sociable et timide, qui explore le bac en groupe. Il est moins agressif que certains de ses proches cousins, mais demande des soins particuliers et une eau propre, chaude et douce.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "Au moins 5 discus ensemble. Peu d’espèces lui conviennent, par exemple des tétras de taille moyenne et des cichlidés nains. Vérifiez que chaque voisin supporte une eau entre 26 et 30 °C.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-discus/",
+     "title": "How to look after discus — OATA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Vers des branchies (Dactylogyrus)",
+     "symptoms": "Fréquents chez le discus. Le poisson se frotte aux objets, pâlit et respire vite et faiblement ; ses branchies sont gonflées et pâles.",
+     "prevention": "Une quarantaine pour tout nouveau poisson évite de faire entrer ces parasites.",
+     "whenToConsult": "Dès que la respiration s’accélère ou que le poisson se frotte. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Parasites intestinaux (Spironucleus, Hexamita)",
+     "symptoms": "Ils touchent notamment les cichlidés, la famille du discus. Poisson apathique, amaigri, avec des selles blanches et filandreuses.",
+     "prevention": "Évitez la surpopulation, les manipulations et les autres sources de stress, qui déclenchent la maladie.",
+     "whenToConsult": "Si votre poisson maigrit ou fait des selles blanches, contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5211167,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Flocons ou granulés de qualité",
+     "frequency": "une fois par jour",
+     "notes": "Ce qu’il mange en quelques minutes."
+    },
+    {
+     "name": "Petites proies vivantes ou congelées",
+     "frequency": "en complément",
+     "notes": "Daphnies ou petits vers de vase. Les aliments congelés se donnent bien décongelés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De petites portions : la nourriture non mangée se décompose et pollue l’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichopodus-trichopterus/",
+     "title": "Trichopodus trichopterus — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 24,
+   "tempMax": 28,
+   "minSpaceSize": "Au moins 100 litres et 100 cm de longueur, pour un petit groupe de 3 : un mâle et deux femelles.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit.",
+   "activityEnrichment": "Des plantes, un peu de végétation flottante et des zones dégagées pour nager. Laissez un espace entre l’eau et le couvercle : il vient respirer en surface.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichopodus-trichopterus/",
+     "title": "Trichopodus trichopterus — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Trichopodus-trichopterus.html",
+     "title": "Trichopodus trichopterus — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Poisson robuste, qui respire aussi l’air de la surface. Son caractère varie : certains deviennent très agressifs en grandissant, d’autres restent paisibles.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "Un seul mâle avec deux femelles : les mâles se disputent entre eux et deviennent très agressifs en période de reproduction. Choisissez des voisins robustes, comme des barbus ou des loches.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichopodus-trichopterus/",
+     "title": "Trichopodus trichopterus — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Trichopodus-trichopterus.html",
+     "title": "Trichopodus trichopterus — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Parasites intestinaux (Spironucleus, Hexamita)",
+     "symptoms": "Ils touchent notamment les gouramis. Poisson apathique, amaigri, avec des selles blanches et filandreuses.",
+     "prevention": "Évitez la surpopulation, les manipulations et les autres sources de stress, qui déclenchent la maladie.",
+     "whenToConsult": "Si votre poisson maigrit ou fait des selles blanches, contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Infection bactérienne (Aeromonas)",
+     "symptoms": "Taches de sang ou plaies sur le corps, ventre gonflé de liquide, nageoires abîmées ou yeux agrandis.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès l’apparition de ces signes. Contactez un vétérinaire spécialisé en poissons : une analyse de laboratoire confirme l’infection."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 115383748,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Nourriture sèche de qualité",
+     "frequency": "une fois par jour",
+     "notes": "La base de son alimentation : ce qu’il mange en quelques minutes."
+    },
+    {
+     "name": "Petites proies vivantes ou congelées",
+     "frequency": "régulièrement",
+     "notes": "Par exemple des vers de vase, pour sa santé et ses couleurs. Les aliments congelés se donnent bien décongelés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De petites portions, car les restes polluent l’eau. Vérifiez qu’il mange : des voisins trop vifs peuvent lui prendre sa part.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+     "title": "Trichogaster lalius — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 27,
+   "minSpaceSize": "Au moins 56 litres, soit 60 × 30 × 30 cm, pour un couple. C’est un strict minimum, dans un bac bien aménagé.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit. Prévoyez des zones d’ombre.",
+   "activityEnrichment": "Beaucoup de plantes, des cachettes, un sol sombre et de la végétation flottante. Peu de courant : il n’aime pas l’eau agitée. La femelle a besoin de refuges face au mâle. Laissez un espace entre l’eau et le couvercle : il vient respirer en surface.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+     "title": "Trichogaster lalius — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson à la fois timide et territorial. Dans un bac peu décoré, il se replie sur lui-même. Il peut aussi respirer l’air de la surface.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "En couple, un mâle et une femelle. Évitez deux mâles, les guppys et, dans un petit bac, les autres gouramis et les combattants. De petits poissons de banc paisibles, comme les rasboras, lui conviennent.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+     "title": "Trichogaster lalius — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Iridovirus du gourami nain (DGIV)",
+     "symptoms": "Un virus très contagieux, sans traitement connu. Méfiez-vous d’un poisson apathique ou dont la couleur s’assombrit.",
+     "prevention": "Observez les poissons avant l’achat. Demandez leur origine et s’il y a eu des pertes, et évitez un bac où des poissons semblent malades.",
+     "whenToConsult": "Si votre gourami devient apathique ou s’assombrit : ce virus peut passer aux autres espèces du bac. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Parasites intestinaux (Spironucleus, Hexamita)",
+     "symptoms": "Ils touchent notamment les gouramis. Poisson apathique, amaigri, avec des selles blanches et filandreuses.",
+     "prevention": "Évitez la surpopulation, les manipulations et les autres sources de stress, qui déclenchent la maladie.",
+     "whenToConsult": "Si votre poisson maigrit ou fait des selles blanches, contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+     "title": "Trichogaster lalius — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 7623402,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Flocons ou granulés de qualité",
+     "frequency": "une fois par jour",
+     "notes": "Ce qu’il mange en quelques minutes."
+    },
+    {
+     "name": "Petites proies vivantes ou congelées",
+     "frequency": "en complément",
+     "notes": "Daphnies ou petits vers de vase. Les aliments congelés se donnent bien décongelés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Peu difficile, il accepte la plupart des aliments. Donnez de petites portions : les restes polluent l’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichopodus-leerii/",
+     "title": "Trichopodus leerii — Seriously Fish"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 24,
+   "tempMax": 28,
+   "minSpaceSize": "Au moins 100 litres et 120 cm de longueur, pour un petit groupe de 3 : un mâle et deux femelles.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit.",
+   "activityEnrichment": "Des plantes, un peu de végétation flottante, des cachettes et des zones dégagées pour nager. Laissez un espace entre l’eau et le couvercle : il vient respirer en surface.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichopodus-leerii/",
+     "title": "Trichopodus leerii — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Trichopodus-leerii.html",
+     "title": "Trichopodus leerii — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "L’un des gouramis les plus paisibles. Robuste, il peut vivre 8 ans ou plus en aquarium. Avec des voisins agressifs ou trop vifs, il se replie sur lui-même.",
+   "sociability": "semi-grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "Il vit bien en aquarium communautaire, avec des poissons calmes. Un seul mâle avec deux femelles : les mâles défendent leur territoire entre eux et peuvent malmener les femelles.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/trichopodus-leerii/",
+     "title": "Trichopodus leerii — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-gouramis-and-paradise-fish/",
+     "title": "How to look after gouramis and paradise fish — OATA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Parasites intestinaux (Spironucleus, Hexamita)",
+     "symptoms": "Ils touchent notamment les gouramis. Poisson apathique, amaigri, avec des selles blanches et filandreuses.",
+     "prevention": "Évitez la surpopulation, les manipulations et les autres sources de stress, qui déclenchent la maladie.",
+     "whenToConsult": "Si votre poisson maigrit ou fait des selles blanches, contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Infection bactérienne (Aeromonas)",
+     "symptoms": "Taches de sang ou plaies sur le corps, ventre gonflé de liquide, nageoires abîmées ou yeux agrandis.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès l’apparition de ces signes. Contactez un vétérinaire spécialisé en poissons : une analyse de laboratoire confirme l’infection."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 103980449,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Pastilles ou flocons à base d’algues",
+     "frequency": "une fois par jour",
+     "notes": "Il lui faut parfois plus de temps qu’aux autres pour brouter."
+    },
+    {
+     "name": "Légumes frais, comme le concombre",
+     "frequency": "en complément",
+     "notes": "Bien lavés, ou bio."
+    },
+    {
+     "name": "Algues du bac",
+     "frequency": "en complément",
+     "notes": "Il les broute sur les plantes, sans les abîmer."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Légumes non lavés",
+     "reason": "Des restes de pesticides peuvent être nocifs pour les poissons. Lavez-les bien ou choisissez-les bio."
+    },
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Ce petit poisson a besoin de brouter presque en continu, et le manque de nourriture est une cause fréquente de pertes après l’achat. Les algues du bac ne suffisent pas : complétez chaque jour, de préférence en fin de soirée, car il est surtout actif la nuit.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Otocinclus-affinis.html",
+     "title": "Otocinclus affinis — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-tropical-algae-eaters/",
+     "title": "How to look after tropical algae eaters — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/otocinclus-macrospilus/",
+     "title": "Otocinclus macrospilus — Seriously Fish"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 26,
+   "minSpaceSize": "Au moins 80 litres, volume conseillé pour un groupe de petits poissons-chats, dans un bac d’au moins 60 cm de longueur, pour 5 otocinclus ou plus.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit.",
+   "activityEnrichment": "Des zones bien plantées et du bois pour se cacher. L’eau doit être propre et bien oxygénée, le bac calme. Attendez que l’aquarium soit planté et bien établi : presque tous les otocinclus sont pêchés dans la nature et sont sensibles à la qualité de l’eau.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Otocinclus-affinis.html",
+     "title": "Otocinclus affinis — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-tropical-algae-eaters/",
+     "title": "How to look after tropical algae eaters — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-freshwater-catfish/",
+     "title": "How to look after freshwater catfish — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/otocinclus-macrospilus/",
+     "title": "Otocinclus macrospilus — Seriously Fish"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson-chat timide et sociable, surtout actif la nuit. Il broute les algues sur les plantes. Il peut être délicat.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "Au moins 5 otocinclus ensemble. Évitez les poissons turbulents, qui l’intimident, et les plus gros, qui pourraient le manger.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-tropical-algae-eaters/",
+     "title": "How to look after tropical algae eaters — OATA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Otocinclus-affinis.html",
+     "title": "Otocinclus affinis — FishBase"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Infection bactérienne (Aeromonas)",
+     "symptoms": "Taches de sang ou plaies sur le corps, ventre gonflé de liquide, nageoires abîmées ou yeux agrandis.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès l’apparition de ces signes. Contactez un vétérinaire spécialisé en poissons : une analyse de laboratoire confirme l’infection."
+    },
+    {
+     "name": "Mycose (saprolégniose)",
+     "symptoms": "Touffes blanc-gris, semblables à du coton, sur la peau, les branchies, les yeux ou les nageoires.",
+     "prevention": "Un bac propre : retirez tout débris mort ou en décomposition.",
+     "whenToConsult": "Dès que vous voyez ces touffes : le champignon peut gagner les organes internes. Contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5208518,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés ou flocons",
+     "frequency": "une fois par jour",
+     "notes": "Il existe des granulés pour cichlidés. Donnez ce qu’il mange en quelques minutes."
+    },
+    {
+     "name": "Proies vivantes, congelées ou lyophilisées",
+     "frequency": "en complément",
+     "notes": "Daphnies, artémias ou vers de vase. Les aliments congelés se donnent bien décongelés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Les cichlidés américains mangent beaucoup d’un coup : limitez les portions. Les restes et les déjections polluent l’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+     "title": "Pterophyllum scalare — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-american-cichlids/",
+     "title": "How to look after American cichlids — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 24,
+   "tempMax": 30,
+   "minSpaceSize": "Environ 200 litres, soit 100 × 40 × 50 cm au moins, pour un groupe de 5. La hauteur compte : 50 cm minimum pour des adultes.",
+   "lightNeeds": "Lumière allumée 8 à 10 heures par jour, éteinte la nuit.",
+   "activityEnrichment": "De grandes plantes feuillues, du bois ou des branches pour s’abriter, et de l’espace pour nager. Préférez un courant doux.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine, avec une eau traitée au conditionneur. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée du bac, jamais sous le robinet. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+     "title": "Pterophyllum scalare — Seriously Fish"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Pterophyllum-scalare.html",
+     "title": "Pterophyllum scalare — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-american-cichlids/",
+     "title": "How to look after American cichlids — OATA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Cichlidé plutôt paisible et sociable, qui se dispute parfois avec ses semblables. Seul, il peut être stressé.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "En groupe de 5 ou plus. Il peut manger de petits poissons, comme les tétras. Préférez de plus grandes espèces de banc.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+     "title": "Pterophyllum scalare — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-american-cichlids/",
+     "title": "How to look after American cichlids — OATA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Pterophyllum-scalare.html",
+     "title": "Pterophyllum scalare — FishBase"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Parasites intestinaux (Spironucleus, Hexamita)",
+     "symptoms": "Ils touchent notamment les cichlidés, la famille du scalaire. Poisson apathique, amaigri, avec des selles blanches et filandreuses.",
+     "prevention": "Évitez la surpopulation, les manipulations et les autres sources de stress, qui déclenchent la maladie.",
+     "whenToConsult": "Si votre poisson maigrit ou fait des selles blanches, contactez un vétérinaire spécialisé en poissons."
+    },
+    {
+     "name": "Parasite des muscles (Pleistophora)",
+     "symptoms": "Il touche notamment le scalaire. Les muscles s’abîment et les mouvements deviennent anormaux.",
+     "prevention": "Retirez tout poisson atteint pour protéger les autres. Placez les nouveaux poissons en quarantaine.",
+     "whenToConsult": "Si la nage devient anormale, contactez un vétérinaire spécialisé en poissons : seul un examen au microscope confirme la maladie."
+    },
+    {
+     "name": "Maladie des points blancs",
+     "symptoms": "De tout petits points blancs couvrent la peau, les branchies et les nageoires.",
+     "prevention": "Eau de bonne qualité, bac non surpeuplé, peu de stress, et quarantaine pour tout nouveau poisson.",
+     "whenToConsult": "Dès que vous voyez ces points : le parasite se multiplie vite et peut tuer. Contactez un vétérinaire spécialisé en poissons."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Pet Fish Health — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5301256,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Flocons ou granulés de qualité",
+     "frequency": "deux fois par jour",
+     "notes": "La base de son alimentation : ce qu’il mange en quelques minutes."
+    },
+    {
+     "name": "Mysis, artémias enrichies ou plancton rouge",
+     "frequency": "en complément",
+     "notes": "Toujours décongelés avant de les donner."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture « spécial vacances »",
+     "reason": "Ils libèrent beaucoup de nourriture d’un coup, et la plus grande partie risque de pourrir dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Variez les aliments et retirez chaque jour ce qui n’est pas mangé, pour garder une eau propre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/",
+     "title": "How to look after clown fish — OATA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/clownfish-care-sheet",
+     "title": "Clownfish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What To Feed Your Fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 24,
+   "tempMax": 26,
+   "minSpaceSize": "Prévoyez au moins 110 litres, même pour un seul adulte, et davantage s’il partage son bac : dans un petit volume, l’eau se dégrade vite. Une autre fiche admet 60 litres pour un couple ; c’est la limite basse.",
+   "lightNeeds": "Un rythme jour-nuit régulier. Pour lui seul, la lumière n’a pas besoin d’être forte ; des coraux peuvent en demander davantage.",
+   "activityEnrichment": "Des rochers et des grottes pour s’abriter, de l’espace pour nager et environ 2 cm de sable corallien. L’anémone n’est pas nécessaire en aquarium.",
+   "hygieneNotes": "Avant d’accueillir les poissons, laissez tourner le filtre au moins deux semaines, jusqu’à ce que l’ammoniac et les nitrites soient retombés à zéro. Changez 25 % de l’eau chaque semaine par de l’eau de mer reconstituée, sans chlore, à la même température et à la même salinité (densité de 1,020 à 1,025). Compensez l’évaporation avec de l’eau osmosée. Testez l’eau chaque semaine. Rincez le filtre dans l’eau retirée. Le chauffage est indispensable : contrôlez la température chaque jour.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/",
+     "title": "How to look after clown fish — OATA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/clownfish-care-sheet",
+     "title": "Clownfish Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Choosing an Aquarium for Pet Fish — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, il vit sur les récifs, parmi les tentacules des grandes anémones. En aquarium, il reste surtout près de son rocher et défend son territoire. Le plus dominant grandit et devient femelle. Il est réputé accessible parmi les poissons marins, mais un aquarium d’eau de mer demande plus de matériel et de temps qu’un bac d’eau douce.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithChildren": "Le bruit et l’agitation stressent les poissons : gardez le calme autour du bac. Après avoir touché l’eau, on se lave les mains, surtout avant de manger.",
+   "compatibilityWithOtherAnimals": "En couple ; en groupe, certains sont harcelés. La femelle domine souvent le mâle : vérifiez qu’il n’est pas blessé. Évitez les espèces timides. Gobies et blennies sont en général de bons voisins.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.fishbase.se/summary/Amphiprion-ocellaris.html",
+     "title": "Amphiprion ocellaris — FishBase"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/",
+     "title": "How to look after clown fish — OATA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/clownfish-care-sheet",
+     "title": "Clownfish Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/fish/general-health/freshwater-versus-saltwater-aquariums-what-you-need-know",
+     "title": "Freshwater Versus Saltwater Aquariums: What You Need to Know — PetMD"
+    }
+   ]
+  }
+ }
+]

@@ -19,7 +19,7 @@ def fetch(url):
         title = urllib.parse.quote(urllib.parse.unquote(u.path[len('/wiki/'):]), safe='/:()\',_-.')
         target = f'https://{m.group(1)}.wikipedia.org/w/index.php?title={title}&action=render&redirect=yes'
     else:
-        target = urllib.parse.urlunsplit((u.scheme, u.netloc, urllib.parse.quote(urllib.parse.unquote(u.path), safe='/:()\',_-.%'), u.query, ''))
+        target = urllib.parse.urlunsplit((u.scheme, u.netloc, urllib.parse.quote(urllib.parse.unquote(u.path), safe='/:()\',_-.%+'), u.query, ''))
     for attempt in range(4):
         r = subprocess.run(['curl', '-sSL', '--compressed', '--max-time', '30', '-A', UA, '-w', '\n__HTTP__%{http_code}', target],
                            capture_output=True, text=True, errors='replace')
@@ -31,6 +31,15 @@ def fetch(url):
         break
     if code != '200':
         return None
+    if body.startswith('%PDF'):
+        # Le texte d'un PDF se lit avec pdftotext (poppler-utils) ; absent, la page compte comme illisible.
+        try:
+            pdf = subprocess.run(['curl', '-sSL', '--max-time', '60', '-A', UA, target], capture_output=True).stdout
+            body = subprocess.run(['pdftotext', '-', '-'], input=pdf, capture_output=True).stdout.decode('utf-8', 'replace')
+        except FileNotFoundError:
+            body = ''
+        if not body.strip():
+            return None
     open(p, 'w', encoding='utf-8').write(body)
     time.sleep(0.7)
     return body

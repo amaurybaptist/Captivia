@@ -1,0 +1,1184 @@
+[
+ {
+  "speciesId": 5218993,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes variés : grillons, sauterelles, blattes, vers à soie",
+     "frequency": "tous les jours chez le jeune, un jour sur deux chez l’adulte",
+     "notes": "La base de ses repas. Choisissez-les moins larges que sa tête."
+    },
+    {
+     "name": "Feuilles vertes : pissenlit, chou frisé, chou cavalier",
+     "frequency": "de temps en temps, en petite quantité"
+    },
+    {
+     "name": "Brocoli et carotte",
+     "frequency": "de temps en temps",
+     "notes": "Coupez-les en petits morceaux."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Compléments de calcium contenant du phosphore",
+     "reason": "Chez les caméléons, le phosphore peut abîmer les reins."
+    }
+   ],
+   "mealFrequency": "every_2_days",
+   "specificNeeds": "Il ne boit pas dans une gamelle : brumisez les plantes plusieurs fois par jour pour qu’il lèche les gouttes. Nourrissez bien les insectes pendant 24 à 72 heures, puis poudrez-les de calcium sans phosphore avant de les donner. Retirez ceux qui restent : ils peuvent le mordre et abîmer sa peau.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/veiled-chameleon",
+     "title": "Veiled Chameleon — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/chameleon-diseases",
+     "title": "Chameleon Diseases — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/veiled-chameleon.html",
+     "title": "Veiled Chameleon — BGSU Herpetarium, Bowling Green State University"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 22,
+   "tempMax": 25,
+   "humidityMin": 40,
+   "humidityMax": 100,
+   "minSpaceSize": "Une cage grillagée, tout en hauteur, pour lui seul : au moins 60 × 60 × 120 cm. Prenez plus grand si possible, surtout pour un grand mâle.",
+   "lightNeeds": "Des UVB 12 heures par jour : ils l’aident à absorber le calcium. Changez l’ampoule tous les six mois, même si elle éclaire encore. Le matin, un point chaud à 29 °C, pas plus. Fixez la lampe au-dessus de la cage : il sent mal qu’il se brûle, et son casque est plus près de l’ampoule que son corps. La nuit, 13 à 18 °C.",
+   "activityEnrichment": "Plusieurs branches solides, dont une en diagonale pour traverser la cage. D’un côté, un feuillage dense pour se cacher ; de l’autre, un espace dégagé pour se chauffer.",
+   "hygieneNotes": "Visez 40 à 50 % d’humidité le jour et 80 à 100 % la nuit, avec un air qui circule. Retirez chaque jour les crottes et les restes, puis désinfectez toute la cage une fois par semaine. Évitez la terre et les litières en particules : il pourrait en avaler en chassant.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons",
+     "title": "Care and Housing for Chameleons — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/veiled-chameleon.html",
+     "title": "Veiled Chameleon — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/veiled-chameleon",
+     "title": "Veiled Chameleon — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/veiled-chameleon-care/",
+     "title": "Veiled Chameleon Care Sheet — ReptiFiles"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.chameleonacademy.com/veiled-chameleon-care/",
+     "title": "Veiled Chameleon Care — Chameleon Academy"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Timide, il vit dans les arbres et les buissons. Quand il a peur, il se recroqueville, fonce en couleur et met du temps à se détendre.",
+   "sociability": "solitaire",
+   "difficultyLevel": "intermédiaire",
+   "compatibilityWithChildren": "Regardez-le plus que vous ne le touchez : trop manipulé, il stresse ou devient agressif. Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Gardez-le toujours seul : à plusieurs, ils deviennent agressifs. Ne placez aucun autre animal dans sa cage.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Chamaeleo_calyptratus/",
+     "title": "Chamaeleo calyptratus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/veiled-chameleon",
+     "title": "Veiled Chameleon — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les caméléons, les os deviennent mous ou se cassent. Les pattes se déforment, l’animal tient mal sur ses branches et attrape mal ses proies.",
+     "prevention": "Des UVB et un apport de calcium adaptés, surtout pendant la croissance.",
+     "whenToConsult": "Dès les premiers signes, chez un vétérinaire qui connaît les reptiles : les caméléons cachent longtemps leurs maladies."
+    },
+    {
+     "name": "Rétention d’œufs chez la femelle",
+     "symptoms": "Le ventre gonfle. Une jeune femelle peut devenir faible et maigre.",
+     "prevention": "Chez les caméléons : une température et une humidité bien réglées, un lieu de ponte et assez de calcium.",
+     "whenToConsult": "Sans attendre, chez un vétérinaire qui connaît les reptiles : la vie de la femelle peut être en jeu."
+    },
+    {
+     "name": "Gonflement autour de l’œil",
+     "symptoms": "Chez les caméléons, une bosse apparaît sur la peau qui recouvre l’œil, ou toute cette zone gonfle.",
+     "whenToConsult": "Consultez un vétérinaire qui connaît les reptiles : il peut s’agir d’un abcès, d’une infection ou d’un corps étranger."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-veiled-chameleon/",
+     "title": "Basic Information Sheet: Veiled Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/chameleon-diseases",
+     "title": "Chameleon Diseases — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 8371864,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes variés : grillons, sauterelles, blattes, vers à soie",
+     "frequency": "tous les jours chez le jeune",
+     "notes": "Choisissez des proies adaptées à sa taille et bien nourries."
+    },
+    {
+     "name": "Escargots, limaces et chenilles sans pesticides"
+    },
+    {
+     "name": "Araignées et mouches"
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Compléments très riches en vitamine D",
+     "reason": "Ils peuvent l’intoxiquer."
+    },
+    {
+     "name": "Compléments de calcium contenant du phosphore",
+     "reason": "Chez les caméléons, le phosphore peut abîmer les reins."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Il boit seulement les gouttes posées sur les feuilles. Brumisez les plantes toutes les 4 à 8 heures, ou installez un arrosage automatique. Chez l’adulte, hors reproduction, poudrez le repas de calcium une fois par semaine. Il peut être sensible à un excès de vitamine A.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Chamaeleo_jacksonii/",
+     "title": "Chamaeleo jacksonii — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-jacksons-or-three-horned-chameleon/",
+     "title": "Basic Information Sheet: Jackson’s Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons",
+     "title": "Care and Housing for Chameleons — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/chameleon-diseases",
+     "title": "Chameleon Diseases — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il vit dans les arbres et descend rarement au sol. Le matin, il se chauffe au soleil. Il attend ensuite ses proies sans bouger. Un caméléon ne convient pas pour débuter avec les reptiles.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Logez-le seul : les caméléons supportent mal leurs semblables. Deux mâles défendent leur territoire, se battent avec leurs cornes et peuvent se blesser.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Chamaeleo_jacksonii/",
+     "title": "Chamaeleo jacksonii — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-panther-chameleon/",
+     "title": "Basic Information Sheet: Panther Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    },
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Déshydratation",
+     "symptoms": "Chez les reptiles, la peau devient lâche et les yeux s’enfoncent.",
+     "prevention": "Offrez-lui assez de gouttes d’eau à lécher. Ne le laissez jamais longtemps au-dessus de 29 °C.",
+     "whenToConsult": "Consultez dès ces signes : un reptile déshydraté peut avoir besoin d’être réhydraté par un vétérinaire."
+    },
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les caméléons, les os deviennent mous ou se cassent. Les pattes se déforment, l’animal tient mal sur ses branches et attrape mal ses proies.",
+     "prevention": "Des UVB et un apport de calcium adaptés, surtout pendant la croissance.",
+     "whenToConsult": "Dès les premiers signes, chez un vétérinaire qui connaît les reptiles : les caméléons cachent longtemps leurs maladies."
+    },
+    {
+     "name": "Gonflement autour de l’œil",
+     "symptoms": "Chez les caméléons, une bosse apparaît sur la peau qui recouvre l’œil, ou toute cette zone gonfle.",
+     "whenToConsult": "Consultez un vétérinaire qui connaît les reptiles : il peut s’agir d’un abcès, d’une infection ou d’un corps étranger."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-jacksons-or-three-horned-chameleon/",
+     "title": "Basic Information Sheet: Jackson’s Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/chameleon-diseases",
+     "title": "Chameleon Diseases — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104092709,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes variés : grillons, sauterelles, blattes, vers à soie",
+     "frequency": "tous les jours chez le jeune",
+     "notes": "Choisissez des proies adaptées à sa taille et bien nourries."
+    },
+    {
+     "name": "Vers de farine et teignes de la cire",
+     "notes": "Placez-les dans un récipient pour éviter qu’ils se cachent."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Compléments de calcium contenant du phosphore",
+     "reason": "Chez les caméléons, le phosphore peut abîmer les reins."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Brumisez les plantes toutes les 4 à 8 heures pour qu’il boive, ou installez un arrosage automatique. Chez l’adulte, hors reproduction, poudrez le repas de calcium une fois par semaine. Il peut être sensible à un excès de vitamine A.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons",
+     "title": "Care and Housing for Chameleons — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-panther-chameleon/",
+     "title": "Basic Information Sheet: Panther Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/chameleon-diseases",
+     "title": "Chameleon Diseases — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 32,
+   "humidityMin": 60,
+   "humidityMax": 80,
+   "minSpaceSize": "Une grande cage grillagée, tout en hauteur : au moins 61 × 61 × 91 cm, et bien plus si possible.",
+   "lightNeeds": "Un point chaud autour de 30 °C, mesuré à la hauteur de sa tête ; 35 °C est un maximum. Fixez la lampe au-dessus de la cage : il sent mal qu’il se brûle. Comme tous les reptiles, il a besoin d’UVB pour absorber le calcium. La nuit, la cage peut descendre à 18–21 °C.",
+   "activityEnrichment": "Plusieurs branches et rameaux pour grimper, et des plantes en pot, comme le ficus ou l’hibiscus, pour se sentir à l’abri des regards.",
+   "hygieneNotes": "Gardez un fond plat, sans terre ni litière en particules : il pourrait en avaler en chassant. Retirez les crottes, et chaque jour les restes de nourriture.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-panther-chameleon/",
+     "title": "Basic Information Sheet: Panther Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/care-and-housing-for-chameleons",
+     "title": "Care and Housing for Chameleons — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.chameleonacademy.com/panther-chameleon-care/",
+     "title": "Panther Chameleon Care — Chameleon Academy"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour, il vit dans les arbres. Il chasse à l’affût, immobile, puis attrape sa proie avec sa longue langue. Ses couleurs s’avivent face à un rival. Un caméléon ne convient pas pour débuter avec les reptiles.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Logez-le seul, quels que soient son âge et son sexe. Un mâle défend son territoire et peut blesser gravement un autre mâle.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Furcifer_pardalis/",
+     "title": "Furcifer pardalis — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-panther-chameleon/",
+     "title": "Basic Information Sheet: Panther Chameleon — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    },
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les caméléons, les os deviennent mous ou se cassent. Les pattes se déforment, l’animal tient mal sur ses branches et attrape mal ses proies.",
+     "prevention": "Des UVB et un apport de calcium adaptés, surtout pendant la croissance.",
+     "whenToConsult": "Dès les premiers signes, chez un vétérinaire qui connaît les reptiles : les caméléons cachent longtemps leurs maladies."
+    },
+    {
+     "name": "Rétention d’œufs chez la femelle",
+     "symptoms": "Chez les caméléons, le ventre de la femelle gonfle, même si elle reste active.",
+     "prevention": "Chez les caméléons : une température et une humidité bien réglées, un lieu de ponte et assez de calcium.",
+     "whenToConsult": "Sans attendre, chez un vétérinaire qui connaît les reptiles : la vie de la femelle peut être en jeu."
+    },
+    {
+     "name": "Gonflement autour de l’œil",
+     "symptoms": "Chez les caméléons, une bosse apparaît sur la peau qui recouvre l’œil, ou toute cette zone gonfle.",
+     "whenToConsult": "Consultez un vétérinaire qui connaît les reptiles : il peut s’agir d’un abcès, d’une infection ou d’un corps étranger."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-panther-chameleon/",
+     "title": "Basic Information Sheet: Panther Chameleon — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/chameleon-diseases",
+     "title": "Chameleon Diseases — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104076815,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes et autres petits arthropodes variés",
+     "frequency": "environ deux fois par semaine"
+    },
+    {
+     "name": "Fruits sucrés",
+     "frequency": "de temps en temps"
+    },
+    {
+     "name": "Nectar",
+     "frequency": "de temps en temps"
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": "En captivité, il mange en général deux fois par semaine. Les insectes manquent de calcium : il faut en ajouter, avec un complément choisi avec votre vétérinaire. Il trouve surtout son eau dans les gouttes qui se forment sur les feuilles.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phelsuma_madagascariensis/",
+     "title": "Phelsuma madagascariensis — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 27,
+   "tempMax": 32,
+   "humidityMin": 60,
+   "humidityMax": 80,
+   "minSpaceSize": "Un terrarium en hauteur. Pour un adulte, au moins 0,5 m² au sol, soit environ 70 × 70 cm, et 80 cm de haut.",
+   "lightNeeds": "Des UV chaque jour et 12 à 14 heures de lumière ; en hiver, 2 à 3 heures de moins. Un point chaud à 35 °C au plus. La nuit, 20 à 22 °C.",
+   "activityEnrichment": "Plusieurs branches ramifiées pour grimper et une cachette.",
+   "hygieneNotes": "Un sol de terre ou de tourbe, dont la moitié reste toujours humide. Retirez les crottes, et chaque jour les restes de nourriture.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phelsuma_madagascariensis/",
+     "title": "Phelsuma madagascariensis — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour, il se repose et prend le soleil accroché aux troncs et aux branches. Un mâle stressé ou malade devient plus sombre.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Ne le soulevez pas par la queue : les geckos peuvent la perdre. Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Il se montre agressif envers les geckos de son espèce, surtout quand il est jeune. Ne mettez jamais deux mâles adultes ensemble.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phelsuma_madagascariensis/",
+     "title": "Phelsuma madagascariensis — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-do-i-safely-handle-my-reptile/",
+     "title": "How do I safely handle my reptile? — RSPCA Australia"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    },
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les reptiles : perte d’appétit, faiblesse, marche difficile, mâchoire ou pattes gonflées ou déformées, fractures, spasmes.",
+     "prevention": "Une alimentation équilibrée en calcium et en phosphore, des UVB et une bonne température.",
+     "whenToConsult": "Une boiterie ou un gonflement du corps demande une visite rapide chez un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Mue difficile",
+     "symptoms": "Chez les reptiles, la peau se détache mal. Des anneaux de peau peuvent rester autour des doigts ou de la queue.",
+     "prevention": "Une humidité adaptée à l’espèce, une alimentation qui lui convient et des surfaces rugueuses pour se frotter.",
+     "whenToConsult": "Si des morceaux de mue restent sur la peau, montrez-le vite à un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Chez les reptiles : gueule ouverte pour respirer, écoulement du nez, respiration difficile.",
+     "prevention": "Une température adaptée, un habitat propre et une bonne alimentation.",
+     "whenToConsult": "Un écoulement ou un changement de respiration demande une visite rapide chez un vétérinaire pour reptiles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-can-i-tell-if-my-reptile-is-sick/",
+     "title": "How can I tell if my reptile is sick? — RSPCA Australia"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5221172,
+  "behavior": {
+   "generalBehavior": "Doux et actif à l’aube et au crépuscule, il passe les heures chaudes caché sous les pierres. Il accepte souvent d’être manipulé, mais trop de manipulations le stressent.",
+   "sociability": "solitaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Prenez-le à deux mains, sans toucher la queue : il peut la perdre. Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Il vit bien seul et peut être agressif avec un autre gecko. Tenez vos autres animaux à distance, même calmes.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/leopard-gecko",
+     "title": "Leopard Gecko — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+     "title": "Leopard geckos — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2447367,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Grillons"
+    },
+    {
+     "name": "Blattes"
+    },
+    {
+     "name": "Vers de farine"
+    },
+    {
+     "name": "Sauterelles et criquets"
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": "Les insectes manquent de calcium : il faut en ajouter. Votre vétérinaire vous aidera à choisir un complément adapté à votre reptile.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Gekko_gecko/",
+     "title": "Gekko gecko — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/tokay-gecko",
+     "title": "Tokay gecko — Smithsonian’s National Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il vit dans les arbres et chasse la nuit, le plus souvent à l’affût. Menacé, il siffle ou coasse, puis fuit. Coincé, il mord fort.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Sa morsure est puissante et peut faire saigner. Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Il défend son territoire contre les autres tokays et contre d’autres espèces. Une intrusion finit en bagarre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/tokay-gecko",
+     "title": "Tokay gecko — Smithsonian’s National Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Gekko_gecko/",
+     "title": "Gekko gecko — Animal Diversity Web"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Parasites intestinaux",
+     "symptoms": "Dans une étude, 9 tokays d’élevage sur 21 en portaient. Chez les reptiles, l’infection ne donne pas toujours de signe visible.",
+     "prevention": "Retirez rapidement les crottes et désinfectez les outils de nettoyage : les reptiles peuvent se recontaminer.",
+     "whenToConsult": "Prévoyez une visite chaque année chez un vétérinaire pour reptiles, qui examinera ses selles au microscope."
+    },
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les reptiles : perte d’appétit, faiblesse, marche difficile, mâchoire ou pattes gonflées ou déformées, fractures, spasmes.",
+     "prevention": "Une alimentation équilibrée en calcium et en phosphore, des UVB et une bonne température.",
+     "whenToConsult": "Une boiterie ou un gonflement du corps demande une visite rapide chez un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Mue difficile",
+     "symptoms": "Chez les reptiles, la peau se détache mal. Des anneaux de peau peuvent rester autour des doigts ou de la queue.",
+     "prevention": "Une humidité adaptée à l’espèce, une alimentation qui lui convient et des surfaces rugueuses pour se frotter.",
+     "whenToConsult": "Si des morceaux de mue restent sur la peau, montrez-le vite à un vétérinaire pour reptiles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12649779/",
+     "title": "Intestinal Parasitic Infections in Captive Tokay Gecko and Chinese Blue-Tailed Skink — PubMed Central"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-can-i-tell-if-my-reptile-is-sick/",
+     "title": "How can I tell if my reptile is sick? — RSPCA Australia"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5220648,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Feuilles vert foncé : pissenlit, chou cavalier, fanes de navet, scarole",
+     "frequency": "tous les jours ; un jour sur deux possible chez l’adulte",
+     "notes": "La base de ses repas : 80 à 90 % de l’alimentation."
+    },
+    {
+     "name": "Autres légumes : courge, haricots verts, carotte",
+     "frequency": "en quantité limitée",
+     "notes": "Coupez-les finement : il avale sans mâcher."
+    },
+    {
+     "name": "Fruits : mangue, banane, fraise",
+     "frequency": "en friandise",
+     "notes": "Pas plus de 10 % de l’alimentation."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Épinards, blettes et fanes de betterave en grande quantité",
+     "reason": "Ils empêchent le calcium des repas d’être bien absorbé. Donnez-en peu, jamais comme seul aliment."
+    },
+    {
+     "name": "Céleri et laitue iceberg",
+     "reason": "Ils contiennent surtout de l’eau et très peu de nutriments."
+    },
+    {
+     "name": "Aliments pour chien ou chat",
+     "reason": "Ils apportent trop de protéines, de vitamine D, de phosphore et de graisses."
+    },
+    {
+     "name": "Viande",
+     "reason": "Trop de protéines peut abîmer gravement ses reins."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Laissez-lui de l’eau propre dans un bol lourd : il y boit et s’y baigne. Changez-la et lavez le bol chaque jour. Servez l’essentiel du repas le matin. Pour les compléments, demandez conseil à votre vétérinaire.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/iguanas-feeding",
+     "title": "Iguanas: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/green-iguana",
+     "title": "Green Iguana — PetMD"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "tempMin": 27,
+   "tempMax": 31,
+   "humidityMin": 70,
+   "humidityMax": 90,
+   "minSpaceSize": "Au moins 3 m de long, 1,5 m de large et 1,8 m de haut pour un adulte seul, tout en hauteur pour grimper. Il faut le plus souvent la construire sur mesure.",
+   "lightNeeds": "Un point chaud à 33–35 °C. Des UVB 10 à 12 heures par jour, sans verre ni plastique entre la lampe et lui. Changez l’ampoule tous les six mois, ou selon l’avis du fabricant. Placez les lampes à 25–30 cm de la cage, pour éviter les brûlures. La nuit, 22 à 24 °C.",
+   "activityEnrichment": "Des branches solides de tailles variées, posées en diagonale, pour grimper et se chauffer. Une cachette assez grande pour s’y glisser en entier.",
+   "hygieneNotes": "Retirez chaque jour les salissures et les restes, puis désinfectez une fois par semaine. Un sol en papier convient. Évitez sable, gravier et copeaux : avalés, ils peuvent bloquer l’intestin.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-green-or-common-iguana/",
+     "title": "Basic Information Sheet: Green Iguana — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/green-iguana",
+     "title": "Green Iguana — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/iguanas-housing",
+     "title": "Iguanas: Housing — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptifiles.com/green-iguana-care/",
+     "title": "Green Iguana Care Sheet — ReptiFiles"
+    },
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il passe ses journées dans les arbres, à se reposer et à se chauffer. Bien habitué, il tolère des gestes doux. Effrayé ou malade, il peut mordre ; sa queue lui sert de fouet.",
+   "sociability": "solitaire",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Il ne convient ni aux jeunes enfants ni aux jeunes adolescents. Ses griffes et sa morsure peuvent blesser. Lavez-vous les mains avant et après chaque contact. Comme tout reptile, il peut transmettre des salmonelles.",
+   "compatibilityWithOtherAnimals": "Un mâle adulte vit seul : avec un autre, il se bat. Ne le logez jamais avec une autre espèce de reptile.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/green-iguana",
+     "title": "Green Iguana — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/iguanas-owning",
+     "title": "Iguanas: Owning — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-green-or-common-iguana/",
+     "title": "Basic Information Sheet: Green Iguana — LafeberVet"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Mâchoire gonflée ou molle, pattes arrière gonflées. Ensuite : secousses musculaires, convulsions, perte d’appétit, fatigue.",
+     "prevention": "Une alimentation riche en calcium et pauvre en phosphore, avec des UVB ou la lumière du jour.",
+     "whenToConsult": "Dès le premier signe, sans attendre : tout changement chez un iguane mérite l’avis immédiat du vétérinaire."
+    },
+    {
+     "name": "Infection de la bouche (stomatite)",
+     "symptoms": "Petits points rouges sur les gencives, gencives gonflées, mucus épais d’aspect grumeleux. Un côté de la mâchoire peut gonfler.",
+     "whenToConsult": "Dès que vous voyez ces signes : votre vétérinaire doit l’examiner sans tarder."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Éternuements, écoulement du nez ou des yeux, bulles dans la bouche, respiration rapide ou difficile, fatigue.",
+     "prevention": "Un habitat propre et chaud, une bonne alimentation et peu de stress.",
+     "whenToConsult": "Dès les premiers signes : votre iguane a besoin d’un examen immédiat."
+    },
+    {
+     "name": "Difficulté à pondre chez la femelle",
+     "symptoms": "Perte d’appétit, ventre gonflé, amaigrissement.",
+     "prevention": "Une bonne alimentation, des UVB et un endroit pour faire son nid.",
+     "whenToConsult": "Si votre iguane semble gonflé, faites-le voir par un vétérinaire qui connaît les reptiles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/iguanas-diseases",
+     "title": "Iguanas: Diseases — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5220687,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Feuilles et jeunes pousses d’arbres et d’arbustes"
+    },
+    {
+     "name": "Fleurs d’arbres et d’arbustes, dont l’hibiscus du Pacifique"
+    },
+    {
+     "name": "Fruits d’arbres et d’arbustes"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.reptilepark.com.au/about/meet-our-animals/fijian-crested-iguana",
+     "title": "Fijian Crested Iguana — Australian Reptile Park"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3760881/",
+     "title": "Étude de l’iguane à crête des Fidji sur Yadua Taba — PubMed Central"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Les forêts sèches de l’ouest des îles Fidji, et parfois les forêts côtières. Il passe presque tout son temps dans les arbres. La quasi-totalité de l’espèce vit sur une seule petite île, Yadua Taba.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.reptilepark.com.au/about/meet-our-animals/fijian-crested-iguana",
+     "title": "Fijian Crested Iguana — Australian Reptile Park"
+    },
+    {
+     "type": "scientific",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3760881/",
+     "title": "Étude de l’iguane à crête des Fidji sur Yadua Taba — PubMed Central"
+    }
+   ]
+  },
+  "behavior": null
+ },
+ {
+  "speciesId": 2466087,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Grillons et blattes",
+     "notes": "De taille adaptée, poudrés de calcium et de vitamines."
+    },
+    {
+     "name": "Vers de farine et teignes de la cire"
+    },
+    {
+     "name": "Fruits",
+     "frequency": "à l’occasion",
+     "notes": "Il mange peu de végétaux."
+    }
+   ],
+   "foodsToAvoid": [],
+   "mealFrequency": "variable",
+   "specificNeeds": "Il boit les gouttes d’eau posées sur le décor. Brumisez une fois par jour pour un adulte, trois fois pour un tout-petit. Laissez aussi un bol d’eau.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/frilled-dragon.html",
+     "title": "Frilled Dragon — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 27,
+   "tempMax": 32,
+   "humidityMin": 60,
+   "humidityMax": 80,
+   "minSpaceSize": "Une cage haute, où il peut grimper : pour un adulte, au moins 2 m² au sol et 1,80 m de haut.",
+   "lightNeeds": "Des UV chaque jour et 12 à 14 heures de lumière. Un point chaud jusqu’à 35 °C, au-dessus d’une branche : demandez à votre vétérinaire de le régler avec vous, car les conseils varient selon les sources. La nuit, 20 à 24 °C.",
+   "activityEnrichment": "De nombreuses grosses branches pour grimper et se percher. Préférez des plantes artificielles : il abîme les vraies.",
+   "hygieneNotes": "Un fond nu convient. Retirez les crottes, et chaque jour les restes de nourriture.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.bgsu.edu/arts-and-sciences/biological-sciences/facilities-and-resources/bgsu-herpetarium/animals/reptiles/frilled-dragon.html",
+     "title": "Frilled Dragon — BGSU Herpetarium, Bowling Green State University"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    },
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour, il passe l’essentiel de son temps dans les arbres. Surpris, il file vers un tronc sur ses pattes arrière. Coincé, il ouvre la gueule et déploie sa collerette.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il préfère fuir, mais sa morsure est douloureuse. Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Les mâles défendent leur territoire : n’en logez jamais deux ensemble.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Chlamydosaurus_kingii/",
+     "title": "Chlamydosaurus kingii — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://denverzoo.org/animals/frilled-lizard/",
+     "title": "Frilled Lizard — Denver Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/providing-a-home-for-a-reptile",
+     "title": "Providing a Home for a Reptile — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les reptiles : perte d’appétit, faiblesse, marche difficile, mâchoire ou pattes gonflées ou déformées, fractures, spasmes.",
+     "prevention": "Une alimentation équilibrée en calcium et en phosphore, des UVB et une bonne température.",
+     "whenToConsult": "Une boiterie ou un gonflement du corps demande une visite rapide chez un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Chez les reptiles : gueule ouverte pour respirer, écoulement du nez, respiration difficile.",
+     "prevention": "Une température adaptée, un habitat propre et une bonne alimentation.",
+     "whenToConsult": "Un écoulement ou un changement de respiration demande une visite rapide chez un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Mue difficile",
+     "symptoms": "Chez les reptiles, la peau se détache mal. Des anneaux de peau peuvent rester autour des doigts ou de la queue.",
+     "prevention": "Une humidité adaptée à l’espèce, une alimentation qui lui convient et des surfaces rugueuses pour se frotter.",
+     "whenToConsult": "Si des morceaux de mue restent sur la peau, montrez-le vite à un vétérinaire pour reptiles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-can-i-tell-if-my-reptile-is-sick/",
+     "title": "How can I tell if my reptile is sick? — RSPCA Australia"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 156256182,
+  "feeding": null,
+  "behavior": null
+ },
+ {
+  "speciesId": 5221098,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes, escargots et vers de terre",
+     "frequency": "1 à 2 fois par semaine chez l’adulte",
+     "notes": "La moitié de l’alimentation chez l’adulte, 70 % avant un an. Poudrez les insectes de calcium juste avant de les donner."
+    },
+    {
+     "name": "Légumes : pissenlit, haricots verts, courge, poivron",
+     "notes": "Près de la moitié de l’alimentation chez l’adulte. Ajoutez une poudre de multivitamines toutes les deux semaines."
+    },
+    {
+     "name": "Œuf dur",
+     "frequency": "une fois toutes les 2 à 3 semaines"
+    },
+    {
+     "name": "Fruits de saison : pomme, poire, figue, fraise",
+     "frequency": "en petite quantité",
+     "notes": "Pas plus de 10 % de l’alimentation."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Il est toxique pour les scinques à langue bleue."
+    },
+    {
+     "name": "Rhubarbe",
+     "reason": "Elle est toxique pour les scinques à langue bleue."
+    },
+    {
+     "name": "Agrumes",
+     "reason": "Leur acidité provoque des diarrhées."
+    },
+    {
+     "name": "Escargots ramassés dehors",
+     "reason": "Ils peuvent contenir des pesticides ou des parasites."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Nourrissez-le 1 à 2 fois par semaine à partir de 8 mois, 3 fois par semaine entre 3 et 8 mois, chaque jour avant 3 mois. Servez-le entre la fin de matinée et midi, puis retirez les restes. Laissez-lui toujours de l’eau fraîche.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-blue-tongue-skink/",
+     "title": "How should I care for my blue tongue skink? — RSPCA Australia"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/blue-tongued-skink",
+     "title": "Blue-Tongued Skink — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-northern-blue-tongued-skink/",
+     "title": "Basic Information Sheet: Northern Blue-Tongued Skink — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/bluetongueskink",
+     "title": "Blue-tongued skink — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 25,
+   "tempMax": 33,
+   "humidityMin": 40,
+   "humidityMax": 60,
+   "minSpaceSize": "Pour un adulte seul : 1,2 à 1,8 m de long, 0,6 m de large et 0,6 à 0,9 m de haut. Il vit au sol : la longueur compte plus que la hauteur.",
+   "lightNeeds": "Un point chaud à 33–38 °C à un bout, le côté le plus frais à l’autre. Au moins 12 heures de lumière par jour, avec des UVB : ses os en ont besoin. Protégez les lampes par une grille et réglez la chaleur avec un thermostat. La nuit, 20 à 22 °C.",
+   "activityEnrichment": "Une cachette à chaque bout du terrarium et de grandes pierres plates pour se chauffer.",
+   "hygieneNotes": "Retirez chaque jour les crottes et le sol souillé. Remplacez tout le substrat, terre ou écorces, toutes les 2 à 3 semaines.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-northern-blue-tongued-skink/",
+     "title": "Basic Information Sheet: Northern Blue-Tongued Skink — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-blue-tongue-skink/",
+     "title": "How should I care for my blue tongue skink? — RSPCA Australia"
+    },
+    {
+     "type": "official",
+     "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860",
+     "title": "2. Tierhaltungsverordnung (exigences minimales de détention) — ministère autrichien, RIS"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/bluetongueskink",
+     "title": "Blue-tongued skink — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Docile et timide, il vit au sol et bouge le jour. Il se chauffe le matin, cherche sa nourriture, puis retourne sous une pierre ou un tronc. Inquiet, il ouvre la gueule et montre sa langue bleue.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Il est souvent placide et accepte d’être manipulé, mais il peut mordre s’il a peur. Chez les reptiles, le contact est déconseillé avant cinq ans, à cause des salmonelles, et mieux vaut ne pas en avoir avec un bébé de moins d’un an. Plus tard, restez à côté de l’enfant.",
+   "compatibilityWithOtherAnimals": "Un seul par terrarium : à plusieurs, les bagarres peuvent être mortelles. Tenez-le loin des chiens et des chats, qui s’en prennent aux jeunes.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-blue-tongue-skink/",
+     "title": "How should I care for my blue tongue skink? — RSPCA Australia"
+    },
+    {
+     "type": "official",
+     "url": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+     "title": "Eastern Blue-tongue Lizard — Australian Museum"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-do-i-safely-handle-my-reptile/",
+     "title": "How do I safely handle my reptile? — RSPCA Australia"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/can-my-reptile-make-me-sick/",
+     "title": "Can my reptile make me sick? — RSPCA Australia"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les reptiles : perte d’appétit, faiblesse, marche difficile, mâchoire ou pattes gonflées ou déformées, fractures, spasmes.",
+     "prevention": "Une alimentation équilibrée en calcium et en phosphore, des UVB et une bonne température.",
+     "whenToConsult": "Une boiterie ou un gonflement du corps demande une visite rapide chez un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Mue difficile",
+     "symptoms": "Des morceaux de peau restent en place, surtout autour des doigts et au bout de la queue.",
+     "prevention": "Une humidité suffisante aide la mue à se faire.",
+     "whenToConsult": "Si de la mue reste sur la peau, montrez-le vite à un vétérinaire pour reptiles."
+    },
+    {
+     "name": "Infection de la bouche (stomatite)",
+     "symptoms": "Une matière épaisse, d’aspect grumeleux, apparaît sur les lèvres et les dents.",
+     "prevention": "Un habitat bien tenu et peu de stress.",
+     "whenToConsult": "Un écoulement de la bouche demande une visite rapide chez un vétérinaire pour reptiles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-for-the-northern-blue-tongued-skink/",
+     "title": "Basic Information Sheet: Northern Blue-Tongued Skink — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-can-i-tell-if-my-reptile-is-sick/",
+     "title": "How can I tell if my reptile is sick? — RSPCA Australia"
+    },
+    {
+     "type": "guide",
+     "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-blue-tongue-skink/",
+     "title": "How should I care for my blue tongue skink? — RSPCA Australia"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/species/blue-tongued-skink",
+     "title": "Blue-Tongued Skink — PetMD"
+    }
+   ]
+  }
+ }
+]

@@ -9,6 +9,7 @@ import { API_URL } from '@/lib/config';
 import { buildPageMetadata, getSiteUrl, localizedPath } from '@/lib/seo';
 import { speciesShareImagePath } from '@/content/species-photos';
 import { speciesDisplayName } from '@/lib/species';
+import { isWildSpecies } from '@/content/wild-species';
 import { InitialSheetProvider } from './_components/InitialSheet';
 import type { EquipmentData, HealthData, LegislationData, ReproductionData, SpeciesData, SpeciesSheet } from './_components/types';
 
@@ -110,7 +111,7 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
     // Une fiche en double mène à la fiche gardée : c'est elle qui fait référence.
     path: `/species/${species.profile ? (species.key ?? id) : id}`,
     title: name,
-    description: description ? excerpt(description) : t('speciesDescription', { name: display.name }),
+    description: description ? excerpt(description) : t(isWildSpecies(scientificName) ? 'speciesWildDescription' : 'speciesDescription', { name: display.name }),
     // Taxon de GBIF hors catalogue : aucun texte à indexer.
     noindex: species.outsideCatalog === true,
     // Image composée quand une photo vérifiée existe ; sinon celle du site.

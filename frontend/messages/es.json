@@ -1017,13 +1017,13 @@
       "geckoStatus": "Estado UICN",
       "geckoLc": "Preocupación menor",
       "geckoTipLabel": "Conviene saber",
-      "geckoTip": "¿Adelgaza sin motivo o la cola se le queda muy fina? Llévalo al veterinario.",
+      "geckoTip": "¿Se le hincha o le tiembla una pata? Llévalo al veterinario sin esperar.",
       "vaccineCore": "Leptospirosis",
       "publicDomain": "Dominio público",
       "geckoDiet": "Alimentación",
       "geckoDietValue": "insectos vivos, calcio",
       "geckoActivity": "Actividad",
-      "geckoActivityValue": "de noche",
+      "geckoActivityValue": "al amanecer y al atardecer",
       "geckoLevel": "Nivel",
       "geckoLevelValue": "principiante"
     },
@@ -1600,6 +1600,14 @@
       "domestic": "En un animal doméstico, las normas se refieren sobre todo a la identificación, la vacunación y a veces la raza. Tu veterinario o tu ayuntamiento te dirán qué se aplica donde vives.",
       "international": "CITES y Unión",
       "speciesPlus": "{name} en Species+"
+    },
+    "wild": {
+      "title": "Un animal salvaje",
+      "body": "Vive en la naturaleza y no es un animal de compañía. Esta ficha te ayuda a conocerlo, no a tener uno en casa.",
+      "caretaker": "¿Cuidas de uno en un parque o un centro de recuperación? Puedes llevar su seguimiento desde <link>Mis animales</link>.",
+      "foods": "Qué come en la naturaleza",
+      "habitat": "Dónde vive",
+      "solitary": "Solitario: vive solo"
     }
   },
   "store": {
@@ -1689,6 +1697,7 @@
     "resetPasswordTitle": "Restablecer la contraseña",
     "settingsTitle": "Cuenta",
     "speciesDescription": "{name}: alimentación, alojamiento, comportamiento, salud y normas de tenencia, con la fuente de cada dato.",
+    "speciesWildDescription": "{name}: qué come, dónde vive y cómo se comporta en la naturaleza, con la fuente de cada dato.",
     "speciesFallbackDescription": "Ficha práctica de una especie: hábitat, alimentación, comportamiento, salud y legislación.",
     "speciesTitle": "Ficha de especie",
     "storeDescription": "Material, alimentación y accesorios recomendados según las necesidades de cada especie, con enlaces de afiliación claramente indicados.",

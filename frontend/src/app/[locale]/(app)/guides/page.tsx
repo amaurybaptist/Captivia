@@ -12,6 +12,7 @@ import { LivingZones } from '@/components/guides/LivingZones';
 import { WorkshopGuide, workshopCategory } from '@/components/guides/WorkshopGuide';
 import { Alert, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses } from '@/components/ui';
 import { GUIDE_SOURCES } from '@/content/habitat-guides';
+import { isWildSpecies } from '@/content/wild-species';
 import { photoSources } from '@/content/photos';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -23,6 +24,7 @@ import { getHabitatSpecies } from '@/lib/habitat/studio/species';
 import { speciesPath } from '@/lib/platform';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 import { BehaviorSection, EquipmentSection, FeedingSection, HabitatSection } from '../species/[id]/_components/sections';
+import { WildBehaviorSection, WildFeedingSection, WildHabitatSection, WildNotice, hasWildBehavior, hasWildFeeding, hasWildHabitat } from '../species/[id]/_components/wild';
 import type { EquipmentData, SpeciesData } from '../species/[id]/_components/types';
 import '@/components/guides/guides.css';
 
@@ -129,6 +131,8 @@ function GuideView() {
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: 'start' });
   }, [asked, id, loading, only, opened]);
+  // Un animal sauvage n'a ni guide d'installation, ni matériel à acheter.
+  const wild = isWildSpecies(latin);
 
   function search(event: FormEvent) {
     event.preventDefault();
@@ -243,7 +247,7 @@ function GuideView() {
                 id="guide-selected-species"
                 title={<SpeciesName display={speciesDisplayName(locale, current.species.profile?.commonNameFr, latin ?? '', current.species.names)} />}
                 latin={latin}
-                description={workshop ? t('guides.workshop.intro') : documentedHabitat ? t('guides.speciesIntro') : undefined}
+                description={wild ? undefined : workshop ? t('guides.workshop.intro') : documentedHabitat ? t('guides.speciesIntro') : undefined}
                 actions={
                   <div className="flex flex-wrap gap-2">
                     {workshop ? (
@@ -255,23 +259,34 @@ function GuideView() {
                   </div>
                 }
               />
-              {choices.length > 0 ? (
-                <Alert severity="info" title={t(choices.length === 2 ? 'guides.chooseWater' : choices.length === 3 ? 'guides.chooseHabitat' : 'guides.unknownCategory')}>
-                  <div className="mt-3">{categoryLinks(choices, true)}</div>
-                </Alert>
-              ) : null}
-              {workshop ? <WorkshopGuide species={workshop} /> : null}
-              {!workshop && !atHome ? (
-                documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />
-              ) : null}
-              {!workshop && !atHome && !documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="m-0 text-ink-2">{t('guides.noDimensions')}</p> : null}
-              {equipment ? <EquipmentSection equipment={equipment} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
-              {sourced(current.species.behavior) ? <BehaviorSection behavior={current.species.behavior!} /> : null}
-              {sourced(current.species.feeding) ? <FeedingSection feeding={current.species.feeding!} /> : null}
+              {wild ? (
+                <>
+                  <WildNotice />
+                  {hasWildFeeding(current.species.feeding) ? <WildFeedingSection feeding={current.species.feeding} /> : null}
+                  {hasWildHabitat(current.species.habitat, null) ? <WildHabitatSection habitat={current.species.habitat ?? null} distribution={null} /> : null}
+                  {hasWildBehavior(current.species.behavior) ? <WildBehaviorSection behavior={current.species.behavior} /> : null}
+                </>
+              ) : (
+                <>
+                  {choices.length > 0 ? (
+                    <Alert severity="info" title={t(choices.length === 2 ? 'guides.chooseWater' : choices.length === 3 ? 'guides.chooseHabitat' : 'guides.unknownCategory')}>
+                      <div className="mt-3">{categoryLinks(choices, true)}</div>
+                    </Alert>
+                  ) : null}
+                  {workshop ? <WorkshopGuide species={workshop} /> : null}
+                  {!workshop && !atHome ? (
+                    documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />
+                  ) : null}
+                  {!workshop && !atHome && !documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="m-0 text-ink-2">{t('guides.noDimensions')}</p> : null}
+                  {equipment ? <EquipmentSection equipment={equipment} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
+                  {sourced(current.species.behavior) ? <BehaviorSection behavior={current.species.behavior!} /> : null}
+                  {sourced(current.species.feeding) ? <FeedingSection feeding={current.species.feeding!} /> : null}
+                </>
+              )}
             </section>
           ) : null}
 
-          {chosen && category ? (
+          {chosen && category && !wild ? (
             <>
               <section ref={groupGuide} tabIndex={-1} aria-labelledby="guide-category-title" className="guide-group">
                 <SectionHeader

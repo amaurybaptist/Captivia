@@ -1,0 +1,1021 @@
+[
+ {
+  "speciesId": 104119019,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour petits granivores",
+     "frequency": "tous les jours",
+     "notes": "La base conseillée aux petits granivores de cage : au moins 60 à 70 % de la ration. Un oiseau habitué aux graines peut ne pas y reconnaître un aliment : changez peu à peu, sur plusieurs semaines, et pesez-le chaque jour."
+    },
+    {
+     "name": "Verdure et légumes en petits morceaux",
+     "frequency": "tous les jours, environ 20 % de la ration",
+     "notes": "Persil, fanes de carotte ou chou kale, accrochés près d’un perchoir. Retirez les restes au bout de 10 heures."
+    },
+    {
+     "name": "Mélange de graines",
+     "frequency": "en petite quantité",
+     "notes": "Dans la nature, il mange surtout des graines à demi mûres. En cage, un repas fait uniquement de graines manque de vitamines, de minéraux et de protéines."
+    },
+    {
+     "name": "Pâtée aux œufs, œuf cuit ou insectes",
+     "frequency": "2 à 3 fois par semaine, en très petite quantité",
+     "notes": "Utile pendant la reproduction, quand les besoins en protéines augmentent. Les insectes vivants sont réservés aux adultes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "Toxiques pour les oiseaux."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool",
+     "reason": "Toxiques : la caféine, le chocolat et l’alcool peuvent le tuer."
+    },
+    {
+     "name": "Laitue iceberg et céleri",
+     "reason": "Beaucoup d’eau et très peu de nutriments."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.audubon.org/field-guide/bird/scaly-breasted-munia",
+     "title": "Scaly-breasted Munia — Audubon"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-feeding",
+     "title": "Feeding Finches — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.birdsinbackyards.net/species/Lonchura-punctulata",
+     "title": "Nutmeg Mannikin — Birds in Backyards"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Le strict minimum pour les petits granivores de cage, dont le capucin damier : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+   "lightNeeds": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+   "activityEnrichment": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+   "hygieneNotes": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-general",
+     "title": "Finches: General — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit oiseau très remuant : il bat sans cesse des ailes et balance la queue. Dans la nature, il cherche ses graines en groupe, au sol ou suspendu aux tiges.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Un oiseau à regarder et à écouter. Les petits granivores n’aiment pas être pris en main et se stressent vite dans le bruit.",
+   "compatibilityWithOtherAnimals": "Ne le gardez pas seul : il lui faut au moins un compagnon. Certains petits granivores deviennent agressifs envers d’autres espèces à la saison des nids : présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.birdsinbackyards.net/species/Lonchura-punctulata",
+     "title": "Nutmeg Mannikin — Birds in Backyards"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.audubon.org/field-guide/bird/scaly-breasted-munia",
+     "title": "Scaly-breasted Munia — Audubon"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/finch/",
+     "title": "Finch — Lafeber Pet Birds"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens des voies respiratoires",
+     "symptoms": "Souffle difficile, queue qui se balance à chaque respiration, petits clics, éternuements, bec ouvert.",
+     "prevention": "Isolez tout nouvel oiseau avant de le mettre avec les autres. Évitez le stress : il favorise cette infestation chez les petits granivores.",
+     "whenToConsult": "Tout de suite, dès que la respiration change : c’est une affection grave."
+    },
+    {
+     "name": "Rétention d’œuf",
+     "symptoms": "Femelle faible, posée bas ou au fond de la cage, qui pousse sans pondre, ventre gonflé.",
+     "prevention": "Ne nourrissez pas la femelle uniquement de graines : elles manquent de calcium et de vitamine D.",
+     "whenToConsult": "En urgence : un petit oiseau peut mourir en quelques heures."
+    },
+    {
+     "name": "Plumes arrachées entre oiseaux",
+     "symptoms": "Zones déplumées, surtout sur la tête et la face.",
+     "prevention": "Une cage assez grande pour le groupe : le manque de place stresse les petits granivores.",
+     "whenToConsult": "Si des plumes sont arrachées, saignent ou repoussent mal."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds",
+     "title": "Lung and Airway Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds",
+     "title": "Respiratory Disease in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/finch/",
+     "title": "Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds",
+     "title": "Egg Binding in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds",
+     "title": "Common Conditions of Pet Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2495494,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour colombes",
+     "frequency": "tous les jours",
+     "notes": "La base : au moins 60 à 70 % de la ration. Choisissez de petits granulés, adaptés à son bec."
+    },
+    {
+     "name": "Verdure et légumes râpés",
+     "frequency": "tous les jours, en petite quantité",
+     "notes": "Verdure hachée, carotte, courge ou patate douce. Retirez les restes au bout de 10 heures."
+    },
+    {
+     "name": "Petites graines (millet, alpiste)",
+     "frequency": "de temps en temps",
+     "notes": "Une friandise : seules, les graines ne couvrent pas tous ses besoins. Les friandises ne dépassent pas 10 % de la ration."
+    },
+    {
+     "name": "Coquilles d’huître broyées",
+     "frequency": "tous les jours, dans une coupelle à part",
+     "notes": "Elles apportent du calcium. Donnez-en peu : en excès, elles peuvent boucher le tube digestif."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat, chocolat, café, thé, alcool",
+     "reason": "Toxiques : l’avocat, le chocolat, la caféine et l’alcool peuvent la rendre gravement malade ou la tuer."
+    },
+    {
+     "name": "Pépins de fruits",
+     "reason": "Toxiques pour les colombes."
+    },
+    {
+     "name": "Laitue iceberg et céleri",
+     "reason": "Beaucoup d’eau et peu de nutriments."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De l’eau fraîche en permanence : dans la nature, elle ne s’éloigne jamais d’un point d’eau. Elle avale ses graines entières, sans les décortiquer.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/dove-care-sheet",
+     "title": "Dove Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.birdsinbackyards.net/species/Geopelia-cuneata",
+     "title": "Diamond Dove — Birds in Backyards"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding",
+     "title": "Feeding Pigeons and Doves — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 27,
+   "minSpaceSize": "Pour un couple : au moins 61 × 91 cm au sol et 76 cm de haut. Elle vole d’un bord à l’autre : la largeur compte plus que la hauteur. Prenez la cage la plus grande possible, avec des barreaux espacés de moins de 1 cm.",
+   "lightNeeds": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+   "activityEnrichment": "Des perchoirs variés, des jouets en carton ou en papier, de la nourriture à chercher et une coupelle pour le bain. Une sortie surveillée chaque jour, fenêtres fermées et miroirs couverts.",
+   "hygieneNotes": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Lavez-vous les mains ensuite : une colombe peut transmettre des bactéries. Pas de poêle antiadhésive chauffée près d’elle : ses vapeurs sont mortelles.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/dove-care-sheet",
+     "title": "Dove Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/dove/",
+     "title": "Dove — Lafeber Pet Birds"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Elle cherche ses graines au sol, d’un pas tranquille, et court vite, la queue levée, si on la dérange. Les colombes roucoulent presque sans arrêt.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Elle ne convient pas à un enfant qui veut la caresser ou la porter. C’est surtout un oiseau à regarder et à écouter.",
+   "compatibilityWithOtherAnimals": "Les colombes vivent bien à deux ; un mâle et une femelle auront des petits. Laissez-leur quelques mois de repos toutes les deux ou trois nichées. Présentez-les lentement et séparez-les si elles se battent. Pas d’autre espèce dans la même cage.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.birdsinbackyards.net/species/Geopelia-cuneata",
+     "title": "Diamond Dove — Birds in Backyards"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/dove/",
+     "title": "Dove — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/dove-care-sheet",
+     "title": "Dove Care Sheet — PetMD"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Trichomonose (chancre)",
+     "symptoms": "Gorge gonflée, dépôts jaunâtres à l’aspect de fromage dans ou autour du bec.",
+     "prevention": "Lavez les gamelles chaque jour : elle passe d’un oiseau à l’autre par contact, par l’eau ou par la nourriture souillées.",
+     "whenToConsult": "Dès que la gorge gonfle ou qu’un dépôt apparaît : sans traitement, elle peut être mortelle."
+    },
+    {
+     "name": "Poux rouges",
+     "symptoms": "Nuits agitées, faiblesse. Ces acariens se cachent le jour et sucent le sang la nuit.",
+     "prevention": "Couvrez la cage d’un drap blanc la nuit et cherchez de petits points rouges au matin : vous les repérerez plus tôt.",
+     "whenToConsult": "Si la colombe est abattue ou si vous trouvez des points rouges : l’anémie peut être mortelle."
+    },
+    {
+     "name": "Vers intestinaux",
+     "symptoms": "Dans les cas graves, amaigrissement marqué et anémie.",
+     "prevention": "Une analyse des fientes chaque année, surtout si la colombe vit dehors : elle y est plus exposée.",
+     "whenToConsult": "Si elle mange moins, si ses fientes changent, et chaque année pour un contrôle."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/dove/",
+     "title": "Dove — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/pigeons-and-doves-feeding",
+     "title": "Feeding Pigeons and Doves — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/dove-care-sheet",
+     "title": "Dove Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/parasites-in-birds",
+     "title": "Parasites in Birds — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5307210,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour petits granivores",
+     "frequency": "tous les jours",
+     "notes": "La base conseillée : au moins 60 à 70 % de la ration. Un oiseau habitué aux graines peut ne pas y reconnaître un aliment : changez peu à peu, sur plusieurs semaines, et pesez-le chaque jour."
+    },
+    {
+     "name": "Verdure et légumes en petits morceaux",
+     "frequency": "tous les jours, environ 20 % de la ration",
+     "notes": "Persil, fanes de carotte ou chou kale, accrochés près d’un perchoir. Retirez les restes au bout de 10 heures."
+    },
+    {
+     "name": "Mélange de graines",
+     "frequency": "en petite quantité",
+     "notes": "Il trie et ne mange que ses graines préférées. Seules, elles manquent de vitamines, de minéraux et de protéines."
+    },
+    {
+     "name": "Pâtée aux œufs, œuf cuit ou insectes",
+     "frequency": "2 à 3 fois par semaine, en très petite quantité",
+     "notes": "Utile pendant la reproduction : les insectes aident à élever des petits en bonne santé. Les insectes vivants sont réservés aux adultes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "Toxiques pour les oiseaux."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool",
+     "reason": "Toxiques : la caféine, le chocolat et l’alcool peuvent le tuer."
+    },
+    {
+     "name": "Laitue iceberg et céleri",
+     "reason": "Beaucoup d’eau et très peu de nutriments."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Taeniopygia_guttata/",
+     "title": "Taeniopygia guttata — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-feeding",
+     "title": "Feeding Finches — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "volière",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Visez au moins 1 m² au sol et 1 m de haut pour 2 à 6 oiseaux : c’est le minimum européen fixé pour les mandarins de laboratoire. Choisissez une forme longue et étroite, pour le vol, avec des barreaux espacés de moins de 1 cm.",
+   "lightNeeds": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+   "activityEnrichment": "Des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+   "hygieneNotes": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/zebra-finch/",
+     "title": "Zebra Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "official",
+     "url": "https://www.legislation.gov.uk/eudr/2010/63/annex/III",
+     "title": "Directive 2010/63/EU, Annex III: care and accommodation of animals — legislation.gov.uk"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour et bavard : le mâle chante, la femelle en général non. Ses petits cris ne sont pas forts, mais ils reviennent toute la journée. Le couple reste uni pour la vie.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Un oiseau à regarder : la plupart n’aiment pas être pris en main. Ne forcez jamais le contact, cela le terrifie.",
+   "compatibilityWithOtherAnimals": "Gardez-le au moins à deux. Un couple se reproduit vite : prévoyez des pauses, car trop de nichées épuisent les parents. Pas de perroquet avec lui, il pourrait le blesser.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Taeniopygia_guttata/",
+     "title": "Taeniopygia guttata — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/zebra-finch/",
+     "title": "Zebra Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.birdsinbackyards.net/species/Taeniopygia-guttata",
+     "title": "Zebra Finch — Birds in Backyards"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/finch/",
+     "title": "Finch — Lafeber Pet Birds"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens des voies respiratoires",
+     "symptoms": "Souffle difficile, queue qui se balance à chaque respiration, petits clics, éternuements, bec ouvert.",
+     "prevention": "Isolez tout nouvel oiseau avant de le mettre avec les autres. Évitez le stress, qui y rend le mandarin plus sensible.",
+     "whenToConsult": "Tout de suite, dès que la respiration change : prise tôt, l’infestation se traite."
+    },
+    {
+     "name": "Gale du bec et des pattes",
+     "symptoms": "Croûtes blanches et écailleuses autour du bec, des yeux et sur les pattes.",
+     "prevention": "Isolez les nouveaux venus : l’acarien passe surtout par contact rapproché.",
+     "whenToConsult": "Dès les premières croûtes : non traitées, elles peuvent déformer le bec."
+    },
+    {
+     "name": "Rétention d’œuf",
+     "symptoms": "Femelle faible, posée bas ou au fond de la cage, qui pousse sans pondre, ventre gonflé.",
+     "prevention": "Ne nourrissez pas la femelle uniquement de graines : elles manquent de calcium et de vitamine D.",
+     "whenToConsult": "En urgence : un petit oiseau peut mourir en quelques heures."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds",
+     "title": "Lung and Airway Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds",
+     "title": "Respiratory Disease in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/zebra-finch/",
+     "title": "Zebra Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/knemidokoptic-mange-or-scaly-leg-and-face-disease-in-birds",
+     "title": "Knemidokoptic Mange or Scaly Leg and Face Disease in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds",
+     "title": "Egg Binding in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds",
+     "title": "Common Conditions of Pet Birds — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 177688379,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour petits granivores",
+     "frequency": "tous les jours",
+     "notes": "La base conseillée : au moins 60 à 70 % de la ration. Un oiseau habitué aux graines peut ne pas y reconnaître un aliment : changez peu à peu, sur plusieurs semaines, et pesez-le chaque jour."
+    },
+    {
+     "name": "Verdure et légumes en petits morceaux",
+     "frequency": "tous les jours, environ 20 % de la ration",
+     "notes": "Persil, fanes de carotte ou chou kale, accrochés près d’un perchoir. Retirez les restes au bout de 10 heures."
+    },
+    {
+     "name": "Mélange de graines",
+     "frequency": "en petite quantité",
+     "notes": "Un complément, pas la base : seules, les graines manquent de vitamines, de minéraux et de protéines."
+    },
+    {
+     "name": "Pâtée aux œufs, œuf cuit ou insectes",
+     "frequency": "2 à 3 fois par semaine, en très petite quantité",
+     "notes": "Utile pendant la reproduction, quand les besoins en protéines augmentent. Les insectes vivants sont réservés aux adultes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "Toxiques pour les oiseaux."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool",
+     "reason": "Toxiques : la caféine, le chocolat et l’alcool peuvent le tuer."
+    },
+    {
+     "name": "Laitue iceberg et céleri",
+     "reason": "Beaucoup d’eau et très peu de nutriments."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Il décortique ses graines : il n’a pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-feeding",
+     "title": "Feeding Finches — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Le strict minimum pour les petits granivores de cage, dont le moineau du Japon : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Barreaux espacés de moins de 1 cm.",
+   "lightNeeds": "Les rayons UV l’aident à fixer le calcium, mais une vitre les filtre. Prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Changez-la tous les six mois.",
+   "activityEnrichment": "Curieux, il aime explorer : perchoirs variés, petite balançoire, jouets, coupelle d’eau pour le bain. Gardez un couloir de vol dégagé.",
+   "hygieneNotes": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/society-finch/",
+     "title": "Society Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-general",
+     "title": "Finches: General — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Doux et paisible, il pépie toute la journée sans être bruyant. C’est surtout le mâle qui chante. Il élève volontiers les petits d’autres espèces.",
+   "sociability": "grégaire",
+   "difficultyLevel": "débutant",
+   "compatibilityWithChildren": "Un oiseau à regarder et à écouter plus qu’à caresser. Il s’apprivoise rarement à la main, sauf s’il a été élevé ainsi très jeune.",
+   "compatibilityWithOtherAnimals": "Ne le laissez pas seul : il a besoin d’au moins un compagnon. Il s’entend bien avec d’autres petits oiseaux paisibles. Pas de perroquet avec lui, il pourrait le blesser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/society-finch/",
+     "title": "Society Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/finch/",
+     "title": "Finch — Lafeber Pet Birds"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens des voies respiratoires",
+     "symptoms": "Souffle difficile, queue qui se balance à chaque respiration, petits clics, éternuements, bec ouvert.",
+     "prevention": "Isolez tout nouvel oiseau avant de le mettre avec les autres. Évitez le stress : il favorise cette infestation.",
+     "whenToConsult": "Tout de suite, dès que la respiration change : c’est une affection grave."
+    },
+    {
+     "name": "Cochlosomose (parasite de l’intestin)",
+     "symptoms": "Mauvaise digestion. Ce parasite est fréquent chez le moineau du Japon.",
+     "prevention": "Isolez tout nouvel oiseau avant de le mettre avec les autres.",
+     "whenToConsult": "Si les fientes deviennent liquides ou changent de couleur, ou s’il mange moins."
+    },
+    {
+     "name": "Gale du bec et des pattes",
+     "symptoms": "Croûtes blanches et écailleuses autour du bec, des yeux et sur les pattes.",
+     "prevention": "Isolez les nouveaux venus : l’acarien passe surtout par contact rapproché.",
+     "whenToConsult": "Dès les premières croûtes : non traitées, elles peuvent déformer le bec."
+    },
+    {
+     "name": "Rétention d’œuf",
+     "symptoms": "Femelle faible, posée bas ou au fond de la cage, qui pousse sans pondre, ventre gonflé.",
+     "prevention": "Ne nourrissez pas la femelle uniquement de graines : elles manquent de calcium et de vitamine D.",
+     "whenToConsult": "En urgence : un petit oiseau peut mourir en quelques heures."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds",
+     "title": "Lung and Airway Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds",
+     "title": "Respiratory Disease in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/society-finch/",
+     "title": "Society Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/knemidokoptic-mange-or-scaly-leg-and-face-disease-in-birds",
+     "title": "Knemidokoptic Mange or Scaly Leg and Face Disease in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds",
+     "title": "Egg Binding in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds",
+     "title": "Common Conditions of Pet Birds — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 4845776,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour petits granivores",
+     "frequency": "tous les jours",
+     "notes": "La base conseillée aux petits granivores de cage : au moins 60 à 70 % de la ration. Un oiseau habitué aux graines peut ne pas y reconnaître un aliment : changez peu à peu, sur plusieurs semaines, et pesez-le chaque jour."
+    },
+    {
+     "name": "Verdure et légumes en petits morceaux",
+     "frequency": "tous les jours, environ 20 % de la ration",
+     "notes": "Persil, fanes de carotte ou chou kale, accrochés près d’un perchoir. Retirez les restes au bout de 10 heures."
+    },
+    {
+     "name": "Mélange de graines",
+     "frequency": "en petite quantité",
+     "notes": "Chez les petits granivores, un repas fait uniquement de graines manque de vitamines, de minéraux et de protéines."
+    },
+    {
+     "name": "Pâtée aux œufs, œuf cuit ou insectes",
+     "frequency": "2 à 3 fois par semaine, en très petite quantité",
+     "notes": "Utile aux petits granivores pendant la reproduction, quand les besoins en protéines augmentent. Les insectes vivants sont réservés aux adultes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "Toxiques pour les oiseaux."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool",
+     "reason": "Toxiques : la caféine, le chocolat et l’alcool peuvent le tuer."
+    },
+    {
+     "name": "Laitue iceberg et céleri",
+     "reason": "Beaucoup d’eau et très peu de nutriments."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "De l’eau fraîche en permanence. Un os de seiche apporte du calcium. Les petits granivores décortiquent leurs graines : ils n’ont pas besoin de gravier. En excès, le gravier peut boucher l’intestin.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-feeding",
+     "title": "Feeding Finches — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-general",
+     "title": "Finches: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Le strict minimum pour les petits granivores de cage, dont le padda : 76 × 45 × 45 cm, le grand côté en longueur. Prenez la cage la plus grande possible, surtout pour un groupe : il a besoin de voler d’un bout à l’autre. Beaucoup vivent en groupe dans de grandes volières. Barreaux espacés de moins de 1 cm.",
+   "lightNeeds": "Les petits granivores ont besoin d’UV, qu’une vitre filtre : prévoyez une lampe UV pour oiseaux, 10 à 12 heures par jour, à 30 à 46 cm du perchoir. Une pièce entre 21 et 27 °C leur convient.",
+   "activityEnrichment": "Pour les petits granivores : des perchoirs de tailles et de matières variées, une petite balançoire, une coupelle d’eau assez large pour le bain. Gardez un couloir de vol dégagé.",
+   "hygieneNotes": "Chaque jour, lavez les gamelles et retirez les saletés. Changez le fond de cage au moins une fois par semaine. Éloignez l’oiseau des poêles antiadhésives : chauffées, elles dégagent des vapeurs mortelles pour lui.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-general",
+     "title": "Finches: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Comme les autres petits granivores de cage, il est craintif, vite effarouché et d’ordinaire discret. Le chant, harmonieux, vient surtout du mâle à la saison des amours.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Un oiseau à regarder : les petits granivores sont timides et créent rarement un lien étroit avec l’humain. Un jeune peut apprendre à se poser sur le doigt, avec de la patience.",
+   "compatibilityWithOtherAnimals": "Ne le gardez pas seul : les petits granivores s’épanouissent avec au moins un compagnon. Certains défendent leur territoire et s’en prennent aux autres. Présentez-les lentement, sous surveillance. Pas de perroquet avec lui, il pourrait le blesser.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/finches-general",
+     "title": "Finches: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/finch-care-sheet",
+     "title": "Finch Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/finch/",
+     "title": "Finch — Lafeber Pet Birds"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens des voies respiratoires",
+     "symptoms": "Souffle difficile, queue qui se balance à chaque respiration, petits clics, éternuements, bec ouvert.",
+     "prevention": "Isolez tout nouvel oiseau avant de le mettre avec les autres. Évitez le stress : il favorise cette infestation chez les petits granivores.",
+     "whenToConsult": "Tout de suite, dès que la respiration change : c’est une affection grave."
+    },
+    {
+     "name": "Rétention d’œuf",
+     "symptoms": "Femelle faible, posée bas ou au fond de la cage, qui pousse sans pondre, ventre gonflé.",
+     "prevention": "Ne nourrissez pas la femelle uniquement de graines : elles manquent de calcium et de vitamine D.",
+     "whenToConsult": "En urgence : un petit oiseau peut mourir en quelques heures."
+    },
+    {
+     "name": "Levure de l’estomac (macrorhabdose)",
+     "symptoms": "Amaigrissement qui dure, nourriture régurgitée, faiblesse, diarrhée, graines entières dans les fientes. Elle touche surtout les petits oiseaux, dont les petits granivores.",
+     "prevention": "Isolez tout nouvel oiseau : elle passe par contact rapproché.",
+     "whenToConsult": "Dès qu’il maigrit, régurgite ou a des fientes liquides : elle peut être mortelle."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds",
+     "title": "Lung and Airway Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-finch/",
+     "title": "Basic Information Sheet: Finch — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/respiratory-disease-in-birds",
+     "title": "Respiratory Disease in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://lafeber.com/pet-birds/species/finch/",
+     "title": "Finch — Lafeber Pet Birds"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/egg-binding-in-birds",
+     "title": "Egg Binding in Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/common-conditions-of-birds",
+     "title": "Common Conditions of Pet Birds — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5228265,
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie de Marek",
+     "symptoms": "Paralysie, souvent une patte tendue vers l’avant et l’autre vers l’arrière. Parfois un œil qui devient gris, ou seulement un amaigrissement.",
+     "prevention": "La vaccination à l’éclosion. Demandez si vos poules sont vaccinées : passé 1 à 2 semaines, le vaccin peut ne plus être efficace.",
+     "whenToConsult": "Dès qu’une poule boite ou ne se sert plus d’une patte. La maladie est très contagieuse et ne se traite pas."
+    },
+    {
+     "name": "Coccidiose",
+     "symptoms": "Diarrhée, souvent avec du sang, abattement, ponte en baisse. Elle touche surtout les jeunes de 1 à 4 mois.",
+     "prevention": "Une litière sèche et propre, et assez de place par poule : ce parasite aime l’humidité et la saleté. Faites analyser les fientes une fois par an.",
+     "whenToConsult": "Tout de suite en cas de fientes liquides ou de sang : elle peut être mortelle."
+    },
+    {
+     "name": "Poux rouges",
+     "symptoms": "Crête et face pâles, amaigrissement, ponte en baisse, poules qui ne veulent plus dormir au perchoir. Ces acariens piquent la nuit et se cachent le jour.",
+     "prevention": "Nettoyez souvent le poulailler et bouchez les fissures. Inspectez les poules la nuit, à la lampe de poche. Tenez les oiseaux sauvages et les rongeurs à l’écart.",
+     "whenToConsult": "Rapidement : l’anémie peut aller jusqu’à la mort."
+    },
+    {
+     "name": "Rétention d’œuf",
+     "symptoms": "Poule abattue, allers-retours au nid sans pondre, efforts visibles, queue relevée, ailes un peu basses, démarche de pingouin.",
+     "prevention": "Une alimentation équilibrée et assez riche en calcium, de l’exercice, pas de surpoids.",
+     "whenToConsult": "Tout de suite : sa vie peut être en danger."
+    },
+    {
+     "name": "Grippe aviaire",
+     "symptoms": "Morts soudaines, parfois sans signe avant. Respiration haletante, forte diarrhée, tête gonflée, crête ou pattes violacées, ponte en baisse.",
+     "prevention": "Évitez tout contact avec les oiseaux sauvages. Servez les repas à l’abri, avec des vêtements et des mains propres. Isolez 30 jours toute nouvelle poule.",
+     "whenToConsult": "Dès une mort anormale, une baisse de ponte ou un signe inhabituel, contactez au plus vite votre vétérinaire ou la direction départementale chargée de la protection des populations. Isolez les cadavres et protégez-les."
+    },
+    {
+     "name": "Maladie de Newcastle",
+     "symptoms": "Abattement, perte d’appétit, souffle difficile, diarrhée verdâtre, tremblements, cou tordu, ponte en baisse. La mort subite est parfois le seul signe.",
+     "prevention": "La vaccination et une hygiène stricte : parlez-en à votre vétérinaire. Le virus voyage aussi sur le matériel et les chaussures.",
+     "whenToConsult": "Appelez tout de suite un vétérinaire en cas de mort subite, de souffle difficile ou de tremblements. Il n’existe aucun traitement, et la maladie doit être signalée aux autorités."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/poultry/neoplasms-in-poultry/marek-s-disease-in-poultry",
+     "title": "Marek’s Disease in Poultry — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry",
+     "title": "Common Infectious Diseases in Backyard Poultry — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/chicken-care-sheet",
+     "title": "Chicken Care Sheet — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.aces.edu/blog/topics/farming/poultry-red-mites-identification-prevention-and-treatment/",
+     "title": "Poultry Red Mites — Alabama Cooperative Extension System"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/poultry/arthropods-in-poultry/mites-of-poultry",
+     "title": "Mites of Poultry — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.dovelewis.org/blog/understanding-and-addressing-egg-binding-chickens",
+     "title": "Understanding and Addressing Egg Binding in Chickens — DoveLewis"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/avian-influenza-basics-for-noncommercial-poultry-flock-owners",
+     "title": "Avian influenza basics — University of Minnesota Extension"
+    },
+    {
+     "type": "official",
+     "url": "https://agriculture.gouv.fr/linfluenza-aviaire-foire-aux-questions",
+     "title": "L’influenza aviaire, foire aux questions — Ministère de l’Agriculture"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/poultry/newcastle-disease-and-other-avian-paramyxovirus-infections/newcastle-disease-in-poultry",
+     "title": "Newcastle Disease in Poultry — Merck Veterinary Manual"
+    },
+    {
+     "type": "official",
+     "url": "https://inspection.canada.ca/fr/sante-animaux/animaux-terrestres/maladies/declaration-obligatoire/maladie-newcastle/faits",
+     "title": "Faits concernant la maladie de Newcastle — Agence canadienne d’inspection des aliments"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104128782,
+  "health": {
+   "diseases": [
+    {
+     "name": "Vers du gésier (Acuaria spiralis)",
+     "symptoms": "L’état se dégrade vite : dans un cas décrit en élevage, un oiseau de trois ans est mort 48 heures après avoir paru malade.",
+     "prevention": "Les cloportes peuvent transmettre ce ver : limitez leur présence en volière. L’élevage étudié renouvelait le sol deux fois par an.",
+     "whenToConsult": "Dès qu’il paraît malade, sans attendre le lendemain : son état peut s’aggraver très vite."
+    },
+    {
+     "name": "Cataracte de l’oiseau âgé",
+     "symptoms": "Perte de la vue, puis amaigrissement. Elle a été décrite chez des rossignols du Japon de 12 et 18 ans.",
+     "whenToConsult": "Dès que ses yeux ou son poids changent."
+    },
+    {
+     "name": "Refroidissement après un orage",
+     "symptoms": "Oiseau trempé et sans abri : un cas mortel est décrit après une nuit d’orage.",
+     "prevention": "En volière extérieure, couvrez les coins d’un toit étanche. Le tonnerre peut pourtant l’effrayer et le pousser hors de l’abri.",
+     "whenToConsult": "Au moindre doute après une nuit de mauvais temps."
+    }
+   ],
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://www.scielo.br/j/cr/a/fN6tYYV6q3X58dr7KSVFGvS/?lang=en",
+     "title": "Causes of bird losses recorded in a captive-bred wild bird flock between 2011 and 2015 — Ciência Rural"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/recognizing-the-signs-of-illness-in-pet-birds",
+     "title": "Recognizing the Signs of Illness in Pet Birds — VCA Animal Hospitals"
+    }
+   ]
+  }
+ }
+]

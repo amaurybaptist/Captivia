@@ -38,7 +38,7 @@ test('chaque adresse du sitemap : 200, canonical égal à elle-même, titre uniq
 });
 
 test('images de partage : JPEG léger, dans chaque langue et pour une fiche', async ({ request }) => {
-  for (const path of ['/fr/og.jpg', '/de/og.jpg', '/og/especes/leopard-gecko.jpg']) {
+  for (const path of ['/fr/og.jpg', '/de/og.jpg', '/og/especes/eublepharis-macularius.jpg']) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);
     expect(response.headers()['content-type']).toBe('image/jpeg');

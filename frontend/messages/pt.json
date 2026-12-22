@@ -1017,13 +1017,13 @@
       "geckoStatus": "Estado UICN",
       "geckoLc": "Pouco preocupante",
       "geckoTipLabel": "Bom saber",
-      "geckoTip": "Emagrece sem razão ou a cauda fica muito fina? Leve-a ao veterinário.",
+      "geckoTip": "Uma pata incha ou treme? Leve-a ao veterinário sem demora.",
       "vaccineCore": "Leptospirose",
       "publicDomain": "Domínio público",
       "geckoDiet": "Alimentação",
       "geckoDietValue": "insetos vivos, cálcio",
       "geckoActivity": "Atividade",
-      "geckoActivityValue": "de noite",
+      "geckoActivityValue": "ao amanhecer e ao anoitecer",
       "geckoLevel": "Nível",
       "geckoLevelValue": "principiante"
     },
@@ -1600,6 +1600,14 @@
       "domestic": "Num animal doméstico, as regras dizem sobretudo respeito à identificação, à vacinação e, por vezes, à raça. O seu veterinário ou a sua câmara municipal dir-lhe-ão o que se aplica onde vive.",
       "international": "CITES e União",
       "speciesPlus": "{name} no Species+"
+    },
+    "wild": {
+      "title": "Um animal selvagem",
+      "body": "Vive na natureza e não é um animal de companhia. Esta ficha ajuda a conhecê-lo, não a ter um em casa.",
+      "caretaker": "Cuida de um num parque ou num centro de recuperação? Pode acompanhá-lo em <link>Os meus animais</link>.",
+      "foods": "O que come na natureza",
+      "habitat": "Onde vive",
+      "solitary": "Solitário: vive sozinho"
     }
   },
   "store": {
@@ -1689,6 +1697,7 @@
     "resetPasswordTitle": "Repor a palavra-passe",
     "settingsTitle": "Conta",
     "speciesDescription": "{name}: alimentação, habitat, comportamento, saúde e regras de detenção, com a fonte de cada indicação.",
+    "speciesWildDescription": "{name}: o que come, onde vive e como se comporta na natureza, com a fonte de cada indicação.",
     "speciesFallbackDescription": "Ficha prática de uma espécie: habitat, alimentação, comportamento, saúde e legislação.",
     "speciesTitle": "Ficha da espécie",
     "storeDescription": "Material, alimentação e acessórios recomendados conforme as necessidades de cada espécie, com ligações de afiliação claramente identificadas.",

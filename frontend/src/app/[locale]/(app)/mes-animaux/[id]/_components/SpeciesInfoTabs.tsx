@@ -6,6 +6,7 @@ import * as Tabs from '@radix-ui/react-tabs';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Card } from '@/components/ui';
+import { isWildSpecies } from '@/content/wild-species';
 import { usefulEquipment } from '@/lib/equipment';
 import { speciesPath } from '@/lib/platform';
 import type { SpeciesData } from '../../../species/[id]/_components/types';
@@ -34,16 +35,19 @@ const TAB_CLASS =
 /**
  * Repères de l'espèce en onglets accessibles. « Matériel » n'apparaît que s'il apprend quelque
  * chose : une ligne « Enclos adapté à l'espèce » renvoie plutôt à la section Habitat de la fiche.
+ * Animal sauvage : ni soins à la maison, ni matériel, comme sur sa fiche.
  */
 export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegislation, speciesEquipment, speciesFood }: Props) {
   const t = useTranslations();
-  const [activeTab, setActiveTab] = useState('health');
   const latin = species?.profile?.scientificName ?? undefined;
+  const wild = isWildSpecies(latin);
+  const [chosenTab, setChosenTab] = useState<string | null>(null);
+  const activeTab = chosenTab ?? (wild ? 'food' : 'health');
   const speciesId = species?.profile?.speciesId ?? species?.key;
   const tabs = [
-    { id: 'health', label: t('species.health'), content: <SpeciesHealthTab speciesHealth={speciesHealth} /> },
+    ...(wild ? [] : [{ id: 'health', label: t('species.health'), content: <SpeciesHealthTab speciesHealth={speciesHealth} /> }]),
     { id: 'food', label: t('species.food'), content: <SpeciesFoodTab species={species} speciesFood={speciesFood} /> },
-    ...(speciesEquipment && usefulEquipment(speciesEquipment.recommendations).length > 0
+    ...(!wild && speciesEquipment && usefulEquipment(speciesEquipment.recommendations).length > 0
       ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} /> }]
       : []),
     { id: 'legislation', label: t('species.legal'), content: <SpeciesLegislationTab speciesLegislation={speciesLegislation} latin={latin} euInvasive={species?.euInvasive} /> },
@@ -51,7 +55,7 @@ export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegisla
 
   return (
     <Card as="section" id="espece" padding="none" aria-labelledby="species-tabs-title" className="scroll-mt-20">
-      <Tabs.Root value={activeTab} onValueChange={setActiveTab}>
+      <Tabs.Root value={activeTab} onValueChange={setChosenTab}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 border-b border-line px-4 pt-4 sm:px-6">
           <h2 id="species-tabs-title" className="m-0 pb-3 font-display text-h4 font-semibold text-ink">
             {t('animals.sheet.speciesTitle')}
