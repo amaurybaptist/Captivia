@@ -10,11 +10,12 @@ contenu distant (`server.url` interdit : rejet Apple 4.2). Elle parle à l'API p
 | Cible d'export | `frontend/next.config.ts` (branche `MOBILE_BUILD=1`) |
 | Script de build | `frontend/scripts/build-mobile.mjs` (`npm run build:mobile`) |
 | Routes propres à l'app | `frontend/mobile/app/**` (overlays copiés dans `src/app` pendant le build) |
-| Projets natifs | `frontend/mobile/android`, `frontend/mobile/ios` (créés par `npx cap add`) |
+| Projet Android | `frontend/mobile/android` (versionné) |
+| Projet iOS | `frontend/mobile/ios`, à créer sur un Mac à partir de `frontend/mobile/ios-template` (§ 2.2) |
 | Couche plateforme | `frontend/src/lib/platform.ts` |
-| Icônes, splash, icône de notification | `frontend/mobile/assets/` (sources), `frontend/mobile/android-template/res/` (notification), script `frontend/scripts/make-mobile-assets.mjs` (§ 11) |
+| Icônes, splash, icône de notification | `frontend/mobile/assets/` (sources), script `frontend/scripts/make-mobile-assets.mjs` (§ 11) |
 | Push natif FCM / APNs (W6-07) | `frontend/src/lib/native-push.ts`, `backend/src/notifications/` (`native-push-sender.ts`, `fcm-client.ts`, `device-tokens.*`) (§ 7.3) |
-| Fiches store, déclarations, âge | `docs/store/` (§ 12) ; `frontend/mobile/ios-template/PrivacyInfo.xcprivacy` |
+| Fiches store, déclarations, âge | `docs/store/` (§ 12), six langues |
 | CI | `.github/workflows/mobile.yml` (manuel ; APK de debug, AAB signé optionnel) (§ 10) |
 
 ## 1. Prérequis
@@ -37,15 +38,44 @@ npx cap sync                                                       # copie out/ 
 npx cap open android   # ou: npx cap open ios
 ```
 
-Première fois seulement (machine avec SDK Android / Xcode) :
+### 2.1 Android
+
+Le projet est versionné : après `npm ci` et `npm run build:mobile`, `npx cap sync android` copie `out/` et les
+plugins, puis :
 
 ```bash
-npx cap add android    # crée frontend/mobile/android
-npx cap add ios        # crée frontend/mobile/ios (macOS)
+cd mobile/android
+./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+./gradlew bundleRelease     # app/build/outputs/bundle/release/app-release.aab
 ```
 
-Puis régler `targetSdkVersion = 36` / `compileSdkVersion = 36` dans `mobile/android/variables.gradle`,
-le déploiement iOS minimal et « iPhone only » dans Xcode, et versionner les deux dossiers.
+`bundleRelease` signe l'AAB si `ANDROID_KEYSTORE_FILE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` et
+`ANDROID_KEY_PASSWORD` sont définies ; sinon l'AAB n'est pas signé. `ANDROID_VERSION_CODE` et `ANDROID_VERSION_NAME`
+fixent la version. Ne sont jamais versionnés : `app/src/main/assets/public`, `google-services.json`,
+`local.properties` et les keystores (`mobile/android/.gitignore`).
+
+Tailles relevées le 22 décembre 2026 : export 188 Mo (quiz 129, images 23, code 11, six langues 24), APK de debug
+174 Mo, AAB non signé 169 Mo. Google Play refuse un téléchargement de plus de 200 Mo. Relancer Gradle sur un APK existant laisse des trous dans le
+fichier : supprimer `app/build` avant de mesurer.
+
+### 2.2 iOS (Mac requis)
+
+```bash
+npx cap add ios --packagemanager SPM   # crée frontend/mobile/ios
+npm run ios:prepare                    # gabarits : autorisations en six langues, liens, confidentialité, iPhone seul
+npm run assets:mobile                  # icônes et écran de lancement
+npx cap sync ios && npx cap open ios
+```
+
+Reste à faire dans Xcode, puis à versionner avec `mobile/ios` :
+
+1. groupe *App*, *Add Files to "App"* : `PrivacyInfo.xcprivacy` et les six `InfoPlist.strings`, cible *App* cochée ;
+   ajouter les langues au projet (*Info*, *Localizations*) ;
+2. *Signing & Capabilities* : équipe, *Associated Domains* (§ 8.2), *Push Notifications* (§ 7.3.3), *In-App Purchase* ;
+3. paquet `FirebaseMessaging` et `GoogleService-Info.plist`, seulement avec le push (§ 7.3.3) ;
+4. essai sur iPhone, puis *Product*, *Archive* et *Generate Privacy Report*.
+
+### 2.3 Variables de build
 
 `NEXT_PUBLIC_API_URL` est **obligatoire** : il est inliné dans le bundle et ajouté au `connect-src` de la
 CSP. `NEXT_PUBLIC_SENTRY_DSN` est facultatif (même rôle que sur le web). `NEXT_PUBLIC_REVENUECAT_IOS_KEY` /
@@ -141,15 +171,23 @@ importés dynamiquement (`import('@capacitor/…')`), donc absents du bundle web
 
 | Plugin | Version | Usage |
 | --- | --- | --- |
-| `@capacitor/app` | 7.1.x | `appUrlOpen`, `getLaunchUrl`, `appStateChange`, `backButton`, `exitApp` (`NativeBridge`) |
+| `@capacitor/app` | 7.1.x | `appUrlOpen`, `getLaunchUrl`, `appStateChange`, `appRestoredResult`, `backButton`, `minimizeApp` (`NativeBridge`) |
 | `@capacitor/camera` | 7.0.x | photo d'animal : appareil photo ou galerie (`usePhotoPicker`) |
 | `@capacitor/local-notifications` | 7.0.x | rappels de soins (`src/lib/local-reminders.ts`) |
 | `@capacitor/push-notifications` | 7.0.x | push natif FCM / APNs (`src/lib/native-push.ts`, § 7.3) |
 | `@capacitor/preferences` | 7.0.x | session (`tokenStorage`), réglage et dernière liste des rappels |
-| `@capacitor/filesystem`, `@capacitor/share` | 7.1.x, 7.0.x | partage du carnet (`src/lib/carnet-share.ts`) |
+| `@capacitor/filesystem`, `@capacitor/share` | 7.1.x, 7.0.x | tout fichier produit par l'app : carnet, export du compte, plan d'habitat (`src/lib/save-file.ts`) |
+| `@capacitor/status-bar` | 7.0.x | icônes de la barre du système accordées au thème (`src/lib/native-appearance.ts`) |
 | `@revenuecat/purchases-capacitor` | 11.x | achats intégrés (W6-08) |
 
 Versions vérifiées avec `npm view <plugin>@7 version` (dernières 7.x). Après tout ajout : `npx cap sync`.
+
+**Règle** : ne jamais renvoyer un plugin d'une fonction `async` ni le mettre dans une promesse. C'est un Proxy qui répond
+à `then` : la promesse attend alors un appel natif qui n'existe pas et ne se résout jamais. Déstructurer le module importé au
+point d'usage. `src/lib/__tests__/native-startup.test.ts` et `e2e/native/` le vérifient avec le vrai code de Capacitor.
+
+`saveOrShareFile(blob, nom)` (`src/lib/save-file.ts`) est la seule façon de remettre un fichier : téléchargement sur le web,
+feuille de partage dans l'app, où un lien `download` et l'impression restent sans effet.
 
 ### 4.2 Liens sortants (W6-05, MOB-36)
 
@@ -170,14 +208,14 @@ puis la compression existante `src/lib/image.ts` (JPEG 0,82, refus > 10 Mo) s'ap
 message traduit invitant à l'autoriser dans les réglages. `saveToGallery: false` (rien n'est écrit
 dans la galerie).
 
-**iOS — `Info.plist`** (obligatoires pour le plugin, sinon plantage à l'ouverture de la caméra et rejet
-5.1.1) ; à traduire dans `InfoPlist.strings` pour les 6 langues :
+**Android peut fermer l'app** pendant la prise de vue. La destination de la photo (`target` : animal, nouvel animal,
+publication, avatar) est notée avec le compte et l'heure avant l'ouverture de l'appareil photo
+(`src/lib/pending-photo.ts`). Au redémarrage, `appRestoredResult` rend la photo à l'écran qui l'attendait, si le même compte
+est connecté et si la note a moins d'une heure.
 
-| Clé | Texte (fr) | Texte (en) |
-| --- | --- | --- |
-| `NSCameraUsageDescription` | « Captivia utilise l'appareil photo pour prendre la photo de profil de votre animal. » | “Captivia uses the camera to take your animal's profile photo.” |
-| `NSPhotoLibraryUsageDescription` | « Captivia accède à vos photos pour que vous choisissiez celle de votre animal. » | “Captivia accesses your photos so you can pick one of your animal.” |
-| `NSPhotoLibraryAddUsageDescription` | « Captivia peut enregistrer des photos de vos animaux dans votre galerie. » | “Captivia can save photos of your animals to your library.” |
+**iOS** : textes d'autorisation (appareil photo, lecture et ajout aux photos) dans
+`mobile/ios-template/App/<langue>.lproj/InfoPlist.strings`, posés par `npm run ios:prepare`. L'ajout aux photos sert à
+« Enregistrer l'image » dans la feuille de partage : sans ce texte, iOS arrête l'app.
 
 **Android** : aucune permission à déclarer. Le plugin passe par l'intent caméra du système et le
 Photo Picker (Android 11+, sinon `ACTION_OPEN_DOCUMENT`) ; `READ_/WRITE_EXTERNAL_STORAGE` ne servent
@@ -197,7 +235,17 @@ seulement si `isNative()` :
   annulation à la déconnexion, notification touchée (locale ou distante) → fiche de l'animal (§ 7) ;
 - explication préalable (`NotificationPrimer`) avant la demande de permission système (§ 7.1) ;
 - **bouton retour Android** (`backButton`) : ferme d'abord une fenêtre modale ouverte (Échap), sinon
-  `history.back()` si la WebView a un historique, sinon `App.exitApp()`.
+  `history.back()` si la WebView a un historique, sinon met l'app en arrière-plan (`App.minimizeApp()`), comme Android
+  le fait pour ses propres apps ;
+- **thème** (`src/lib/native-appearance.ts`) : icônes des barres du système, fond de la fenêtre et fin de l'écran de
+  lancement suivent `<html data-theme>`, donc le choix fait dans l'app.
+
+### 4.5 Bord à bord (Android 15 et 16)
+
+`targetSdk 36` impose l'affichage sous les barres du système. La page garde ses marges `env(safe-area-inset-*)`.
+`MainActivity` laisse les WebView récentes (140 et plus) les renseigner ; pour les plus anciennes, qui ne les
+connaissent pas, elle réserve elle-même la place et consomme les marges. Ne **pas** activer
+`android.adjustMarginsForEdgeToEdge` : les marges seraient comptées deux fois.
 
 ## 5. CORS (backend)
 
@@ -225,7 +273,7 @@ lien vers un paiement web dans l'app (règle 3.1.1). Xcode : ajouter la capacit�
 
 `@capacitor/local-notifications` (W6-06) : rappels de routines, médicaments, vaccins et RDV programmés
 sur l'appareil, fonctionnent hors ligne. Icône Android `ic_stat_captivia` (silhouette blanche sur fond transparent, versionnée dans
-`mobile/android-template/res/drawable-*/` : à copier après `cap add android`, § 11.2), couleur `#2F5D46` (`capacitor.config.ts`). Android 13+ :
+`mobile/android/app/src/main/res/drawable-*/`, § 11.2), couleur `#2F5D46` (`capacitor.config.ts`). Android 13+ :
 demander `POST_NOTIFICATIONS` ; Android 14+ : `SCHEDULE_EXACT_ALARM` seulement si nécessaire. Le push
 distant (FCM/APNs, W6-07) complète ces rappels : § 7.3.
 
@@ -275,7 +323,14 @@ distant (FCM/APNs, W6-07) complète ces rappels : § 7.3.
 | --- | --- | --- |
 | `POST_NOTIFICATIONS` | manifeste du plugin (fusionné) | Android 13+ : afficher les rappels ; demandée à l'exécution (§ 7.1) |
 | `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK` | manifeste du plugin | reprogrammer les rappels après un redémarrage |
+| `INTERNET` | app | API et photos |
+| `ACCESS_NETWORK_STATE` | bibliothèques Google (fusionné) | état du réseau, mention « Hors ligne » |
+| `com.google.android.c2dm.permission.RECEIVE` | Firebase (fusionné) | recevoir un push ; sans effet sans `google-services.json` |
+| `com.android.vending.BILLING` | RevenueCat (fusionné) | achat de Premium par Google Play |
+| `CAMERA`, stockage, localisation, contacts | **absentes** | l'appareil photo et la galerie du système suffisent (§ 4.3) |
 | `SCHEDULE_EXACT_ALARM` | **non utilisée** | voir ci-dessous |
+
+Liste relevée sur l'APK construit (`aapt2 dump badging`). La contrôler de nouveau après l'ajout d'un plugin.
 
 `SCHEDULE_EXACT_ALARM` n'est **pas** déclarée : un rappel de soin à quelques minutes près reste utile,
 et Google Play réserve les alarmes exactes aux réveils et agendas (déclaration et justification
@@ -395,21 +450,10 @@ couverture retenue.
 #### 7.3.2 Android
 
 - `variables.gradle` : `firebaseMessagingVersion` (défaut du plugin 24.1.0) peut rester tel quel.
-- `AndroidManifest.xml`, dans `<application>` : icône et couleur des notifications affichées par
-  le plugin au premier plan (en arrière-plan, l'API envoie déjà `icon` / `color` / `channel_id`) :
-
-```xml
-<meta-data android:name="com.google.firebase.messaging.default_notification_icon"
-    android:resource="@drawable/ic_stat_captivia" />
-<meta-data android:name="com.google.firebase.messaging.default_notification_color"
-    android:resource="@color/captivia_notification" />
-<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id"
-    android:value="captivia-reminders-v2" />
-```
-
-  avec `<color name="captivia_notification">#2F5D46</color>` dans `res/values/colors.xml`. Le canal
-  `captivia-reminders-v2` (visibilité privée) est créé par l'app (§ 7.1) et l'API l'indique dans
-  chaque message (`android.notification.channel_id`) ; `POST_NOTIFICATIONS` est déjà déclarée.
+- `AndroidManifest.xml` et `res/values/colors.xml` portent déjà l'icône, la couleur (`#2F5D46`) et le canal par défaut
+  des notifications affichées par Firebase. Le canal `captivia-reminders-v2` (visibilité privée) est créé par l'app
+  (§ 7.1) et l'API l'indique dans chaque message (`android.notification.channel_id`).
+- Il ne manque que `google-services.json` (§ 7.3.1).
 
 #### 7.3.3 iOS (Xcode)
 
@@ -418,37 +462,8 @@ couverture retenue.
    `app.captivia` doit avoir *Push Notifications* coché ; les profils sont régénérés.)
 2. Ajouter **FirebaseMessaging** (Swift Package Manager : `https://github.com/firebase/firebase-ios-sdk`,
    produit `FirebaseMessaging` ; ou CocoaPods : `pod 'FirebaseMessaging'` dans `ios/App/Podfile`).
-3. `AppDelegate.swift` : le plugin Capacitor reçoit le jeton **APNs** ; on le confie à Firebase et on
-   transmet à Capacitor le jeton **FCM** (celui que l'API sait utiliser) :
-
-```swift
-import FirebaseCore
-import FirebaseMessaging
-
-func application(_ application: UIApplication,
-                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    FirebaseApp.configure()
-    return true
-}
-
-func application(_ application: UIApplication,
-                 didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-    Messaging.messaging().apnsToken = deviceToken
-    Messaging.messaging().token { token, error in
-        if let error = error {
-            NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
-        } else if let token = token {
-            NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: token)
-        }
-    }
-}
-
-func application(_ application: UIApplication,
-                 didFailToRegisterForRemoteNotificationsWithError error: Error) {
-    NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
-}
-```
-
+3. `AppDelegate.swift` (gabarit posé par `npm run ios:prepare`) confie déjà le jeton **APNs** à Firebase et transmet à
+   Capacitor le jeton **FCM**, celui que l'API utilise. Sans le paquet ou sans `GoogleService-Info.plist`, il ne fait rien.
 4. `PrivacyInfo.xcprivacy` : FirebaseMessaging embarque son propre manifeste ; vérifier le rapport
    de confidentialité Xcode (*Generate Privacy Report*). App Privacy : l'identifiant d'appareil
    (jeton push) est une donnée « Identifiants → ID de l'appareil » liée au compte, finalité
@@ -577,9 +592,9 @@ la barre finale de l'export statique (`trailingSlash`).
 
 - [ ] Comptes organisation Apple / Google actifs, contrats et fiscalité (W6-01).
 - [ ] `NEXT_PUBLIC_API_URL` de production au build ; `CORS_ORIGIN` mis à jour.
-- [ ] Icônes et splash (`npm run assets:mobile`, § 11), captures 6,9" / 6,5" et Play (`npm run screenshots:store`), fiches FR/EN (`docs/store/`, `npm run store:check`) (W6-10) : sources prêtes ; logo définitif (D-15) à substituer.
+- [ ] Icônes et splash (`npm run assets:mobile`, § 11), captures 6,9" / 6,5" et Play (`npm run screenshots:store`), fiches en six langues (`docs/store/`, `npm run store:check`, puis `node scripts/check-store-texts.mjs --release` avant la saisie) (W6-10) : sources prêtes ; logo définitif (D-15) à substituer.
 - [ ] `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSPhotoLibraryAddUsageDescription`
-      (Info.plist) ; permissions Android minimales (W6-05).
+      (`npm run ios:prepare`) ; permissions Android minimales (§ 7.2).
 - [ ] `PrivacyInfo.xcprivacy` (§ 12), App Privacy, Data Safety, questionnaire d'âge Apple, IARC (`docs/store/`) (W6-11) : réponses rédigées, saisie dans les consoles à faire.
 - [ ] Suppression de compte dans l'app **et** page web publique (`/suppression-compte`).
 - [ ] Liens Amazon via `openExternal`, mention d'affiliation, app déclarée dans Associates Central.
@@ -589,7 +604,7 @@ la barre finale de l'export statique (`trailingSlash`).
 - [ ] Signature : keystore (secrets `ANDROID_KEY*`, § 10) et certificats iOS (fastlane match, § 13) en secrets CI, jamais dans le dépôt (W6-12).
 - [ ] Universal / App Links : `APPLE_TEAM_ID` et `ANDROID_SHA256_CERT_FINGERPRINTS` (Play App Signing +
       upload) sur Netlify, *Associated Domains* et `intent-filter autoVerify` en place (§ 8).
-- [ ] Icône de notification `ic_stat_captivia` (copier `mobile/android-template/res/`, § 11.2) ; aucune `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` (§ 7.2).
+- [ ] Aucune `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` (§ 7.2).
 - [ ] Push natif (W6-07, § 7.3) : projet Firebase, `google-services.json` (secret CI `GOOGLE_SERVICES_JSON_BASE64`),
       `GoogleService-Info.plist`, clé APNs `.p8` téléversée dans Firebase, capacités *Push Notifications* et
       *Background Modes → Remote notifications*, `AppDelegate` (FirebaseMessaging), `FCM_SERVICE_ACCOUNT_JSON` sur Render,
@@ -601,7 +616,7 @@ la barre finale de l'export statique (`trailingSlash`).
   l'app intact ; CGU depuis l'inscription : page du site, formulaire conservé.
 - Photo : feuille « Prendre une photo / Choisir dans la galerie », refus puis autorisation dans les
   réglages, orientation, poids après compression. Android : app tuée par le système pendant la prise
-  de vue (`appRestoredResult` non géré à ce jour : la photo est alors perdue).
+  de vue (options pour développeurs, « Ne pas conserver les activités ») : la photo revient à l'animal.
 - Rappels : explication proposée au premier soin créé ou après connexion / essai invité (pas au
   lancement), boîte système seulement sur « Activer », rappels reçus app fermée, en mode avion, après
   redémarrage (Android) ; 64 au plus avec une routine horaire ; « Couper » vide la liste ; clic → fiche ;
@@ -610,7 +625,10 @@ la barre finale de l'export statique (`trailingSlash`).
   rappel (pas de doublon local + distant), toucher → fiche, jeton retiré à la déconnexion.
 - Liens universels : lien de réinitialisation et QR public ouverts depuis Mail / Gmail / l'appareil
   photo, à froid et app ouverte ; lien d'un autre domaine ignoré.
-- Bouton retour Android : modale fermée, puis historique, puis sortie de l'app.
+- Bouton retour Android : modale fermée, puis historique, puis app en arrière-plan.
+- Partage : carnet, export du compte, plan d'habitat ; feuille refermée sans message d'erreur.
+- Bord à bord (Android 14, 15 et 16, gestes et trois boutons) : rien sous les barres, champ de saisie visible au-dessus du
+  clavier, icônes lisibles quand le thème de l'app diffère de celui du téléphone, pas d'éclair blanc au lancement.
 
 ## 10. CI (W6-12)
 
@@ -620,12 +638,15 @@ la barre finale de l'export statique (`trailingSlash`).
 | Job | Rôle | Condition |
 | --- | --- | --- |
 | `export` | `npm ci`, tests, `npm run build:mobile`, contrôle de l'arborescence web, artefact `mobile-web-bundle` (`out/`) | toujours |
-| `android` | `cap add android` **seulement si `mobile/android` n'est pas versionné** (et `create_missing`), gabarit Captivia (icône de notification, SDK 36, `@capacitor/assets`), `cap sync android`, `./gradlew assembleDebug` → artefact **`captivia-android-debug-apk`** | toujours ; étapes natives ignorées si le projet est absent et `create_missing` est décoché |
-| `android-release` | `bundleRelease`, signature `jarsigner` avec la clé d'upload → artefact `captivia-android-release-aab` | **désactivé par défaut** : entrée `android_bundle` ; sans les 4 secrets, le job réussit en annonçant qu'il s'arrête (aucun échec) ; exige un `mobile/android` versionné |
-| `ios` | `cap add ios` si absent, puis **`cap sync ios` seulement** (aucun build ni signature) | entrée `ios`, runner macOS |
+| `android` | `cap sync android`, `./gradlew assembleDebug` → artefact **`captivia-android-debug-apk`** | toujours |
+| `android-release` | `bundleRelease` signé par Gradle avec la clé d'upload → artefact `captivia-android-release-aab` | **désactivé par défaut** : entrée `android_bundle` ; sans les 4 secrets, le job réussit en annonçant qu'il s'arrête (aucun échec) |
+| `ios` | `cap add ios` (SPM) et `ios:prepare` si le projet est absent, puis **`cap sync ios` seulement** (aucun build ni signature) | entrée `ios`, runner macOS |
 
-Entrées : `api_url` (`NEXT_PUBLIC_API_URL`), `create_missing` (défaut `true` : build jetable tant que les projets
-natifs ne sont pas versionnés), `android_bundle` (défaut `false`), `ios` (défaut `false`).
+Entrées : `api_url`, `site_url` (défaut `https://captivia.net`), `version_name`, `android_bundle` (défaut `false`), `ios`
+(défaut `false`). Le `versionCode` est le numéro du run : il augmente à chaque lancement.
+
+**Variables GitHub** (facultatives) : `SITE_URL`, `SENTRY_DSN`, `MEDIA_BASE_URL`, `COMMUNITY_ENABLED`, `NATIVE_PUSH`,
+`REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY`, `REVENUECAT_ENTITLEMENT_ID`.
 
 **Secrets du job `android-release`** (Settings, Secrets and variables, Actions) :
 
@@ -637,8 +658,7 @@ natifs ne sont pas versionnés), `android_bundle` (défaut `false`), `ios` (déf
 | `ANDROID_KEY_PASSWORD` | mot de passe de la clé |
 
 Avec Play App Signing, Google garde la clé de signature : la clé d'upload peut être remplacée en cas de perte
-(Play Console, Intégrité de l'application). Le `versionCode` est celui de `mobile/android/app/build.gradle` : à
-incrémenter à la main (ou par fastlane, § 13) avant chaque envoi.
+(Play Console, Intégrité de l'application).
 
 Lancer un build : onglet *Actions*, workflow *Mobile*, *Run workflow*. L'APK de debug se télécharge dans les
 artefacts du run (7 jours) et s'installe par `adb install`.
@@ -655,20 +675,20 @@ Les sources sont versionnées dans `frontend/mobile/assets/` ; elles viennent du
 | --- | --- | --- |
 | `icon-only.png` | 1024², opaque, plein cadre | iOS, icône « classique » Android |
 | `icon-foreground.png` / `icon-background.png` | 1024² | icône adaptative Android (motif réduit dans la zone sûre de 66 %) |
-| `splash.png` / `splash-dark.png` | 2732² | écran de lancement clair / sombre |
+| `splash.png` / `splash-dark.png` | 2732² | écran de lancement iOS clair / sombre (Android affiche l'icône sur le papier du thème, sans image) |
 | `store/play-icon-512.png` | 512² | icône haute résolution de la Play Console |
 
 ```bash
 cd frontend
 npm run assets:mobile:sources   # (re)génère ces PNG avec sharp, de façon reproductible
-# plus tard, APRÈS `npx cap add android` et `npx cap add ios` :
 npm run assets:mobile           # @capacitor/assets : icônes et splash natifs
 ```
 
 `assets:mobile` lance `npx @capacitor/assets generate --assetPath mobile/assets --iosProject mobile/ios/App
 --androidProject mobile/android` (les projets natifs sont sous `mobile/`, pas aux emplacements par défaut de
 l'outil). Il télécharge `@capacitor/assets` à la volée ; rien n'est ajouté aux dépendances. Relancer après chaque
-changement du logo, puis commiter les ressources générées dans `mobile/android` et `mobile/ios`.
+changement du logo, puis relire le diff avant de le commiter : l'outil ajoute aux icônes adaptatives une marge de 16,7 %
+(`<inset>`) qui rétrécit le motif, à retirer, et des images `drawable*/splash.png` inutiles, ignorées par git.
 
 **Logo maître (D-15)** : quand le designer livre le logo définitif, remplacer le motif dans
 `scripts/make-mobile-assets.mjs` (constantes `LEAF_*`) **ou** déposer ses PNG dans `mobile/assets/` sans relancer
@@ -677,13 +697,9 @@ le script ; régénérer ensuite les icônes web (`src/app/icon.png`, `apple-ico
 
 ### 11.2 Icône de notification Android
 
-`mobile/android-template/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_stat_captivia.png` (24, 36, 48, 72 et
+`mobile/android/app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_stat_captivia.png` (24, 36, 48, 72 et
 96 px) : silhouette blanche, nervures évidées, fond transparent (Android ne retient que le canal alpha et la teinte
-avec `iconColor`, `capacitor.config.ts`). Après `npx cap add android` :
-
-```bash
-cp -R mobile/android-template/res/. mobile/android/app/src/main/res/
-```
+avec `iconColor`, `capacitor.config.ts`).
 
 Le nom `ic_stat_captivia` correspond à `plugins.LocalNotifications.smallIcon`. `@capacitor/assets` ne le touche pas
 (il écrit les `mipmap-*` et les `drawable-*/splash.png`).
@@ -701,18 +717,11 @@ d'écriture ; `npm run screenshots:store` produit les captures (API simulée, ri
   de vigilance.
 - `docs/store/classification-age.md` : questionnaire d'âge Apple, IARC Google, public cible, et ce que change le volet
   social à venir.
-- `frontend/mobile/ios-template/PrivacyInfo.xcprivacy` : à copier après `npx cap add ios` :
-
-```bash
-cp mobile/ios-template/PrivacyInfo.xcprivacy mobile/ios/App/App/PrivacyInfo.xcprivacy
-# Xcode : clic droit sur le groupe « App », Add Files to "App"…, PrivacyInfo.xcprivacy, cible « App » cochée
-```
-
+- `frontend/mobile/ios-template/PrivacyInfo.xcprivacy`, posé par `npm run ios:prepare`.
   Il déclare `UserDefaults` (`CA92.1`, Preferences) et `FileTimestamp` (`C617.1`, Filesystem), l'absence de suivi,
   et les types de données de la fiche App Privacy. Après le premier archivage, contrôler *Generate Privacy Report*
   (les SDK embarquent leurs propres manifestes).
-- Android, après `cap add android` : passer `android:allowBackup` à `false` dans `AndroidManifest.xml` (la sauvegarde
-  automatique de Google pourrait copier la session).
+- Android : `allowBackup="false"` dans le manifeste versionné, la session ne part pas dans la sauvegarde de Google.
 
 ## 13. À venir (non installé) : fastlane et `@sentry/capacitor`
 
@@ -726,9 +735,9 @@ Rien de ce qui suit n'est dans les dépendances ni dans le workflow aujourd'hui.
 - iOS : **`fastlane match`** (dépôt privé chiffré pour les certificats, secret `MATCH_PASSWORD`) plus une clé d'API App
   Store Connect (secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_BASE64`), jamais d'identifiants Apple personnels en CI.
   Runner macOS (minutes facturées dix fois plus cher) : à lancer à la demande seulement.
-- Numéro de build : `versionCode` / `CURRENT_PROJECT_VERSION` dérivés de `github.run_number` dans le couloir.
+- Numéro de build iOS : `CURRENT_PROJECT_VERSION` dérivé de `github.run_number`, comme le `versionCode` Android.
 - Les fiches `docs/store/` pourront alimenter `fastlane/metadata` (`deliver` / `supply`) ; d'ici là, copier-coller.
-- Il remplacerait alors le job `android-release` (signature `jarsigner`) ; le garde « secrets absents » reste valable.
+- Il remplacerait alors le job `android-release` (signature par Gradle) ; le garde « secrets absents » reste valable.
 
 **`@sentry/capacitor`** (rapports de plantage natifs, MOB-43) :
 

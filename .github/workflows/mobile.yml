@@ -291,7 +291,9 @@ jobs:
 
       - name: cap add ios (projet absent, build jetable)
         if: steps.native.outputs.exists == 'false'
-        run: npx cap add ios
+        run: |
+          npx cap add ios --packagemanager SPM
+          npm run ios:prepare
 
       - name: cap sync ios
         run: npx cap sync ios

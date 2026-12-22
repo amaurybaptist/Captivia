@@ -10,7 +10,7 @@
  *   mobile/assets/splash-dark.png      2732², encre sombre
  *   mobile/assets/store/play-icon-512.png   512², icône haute résolution de la Play Console
  * et l'icône de notification Android (silhouette blanche, fond transparent) :
- *   mobile/android-template/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_stat_captivia.png
+ *   mobile/android/app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_stat_captivia.png
  *
  * Le motif est celui de `public/brand/captivia-mark.svg` (feuille + pastille), recoloré avec les
  * jetons de la direction artistique (`frontend/docs/DESIGN.md` § 3.1) : mousse, papier, encre.
@@ -37,7 +37,7 @@ try {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const assetsDir = path.join(root, 'mobile', 'assets');
-const resDir = path.join(root, 'mobile', 'android-template', 'res');
+const resDir = path.join(root, 'mobile', 'android', 'app', 'src', 'main', 'res');
 
 /** Jetons de la direction artistique (DESIGN.md § 3.1). */
 const TOKEN = {

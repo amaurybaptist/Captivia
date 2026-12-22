@@ -52,19 +52,19 @@ Localisation (précise ou approximative), contacts, nom, téléphone, adresse po
 
 3. **Aucune** autre catégorie (Données d'utilisation, Localisation, Santé et forme, Informations financières, Informations sensibles, Historique de navigation, Recherche… : « Non collectées »).
 4. Résumé attendu sur la fiche : *Données liées à vous* (e-mail, identifiants, photos, contenu, achats) ; *Données non liées à vous* (diagnostics) ; **aucune donnée utilisée pour vous suivre**.
-5. URL de la politique de confidentialité : `https://captivia-app.netlify.app/confidentialite`. Option « Choix de confidentialité de l'utilisateur » : facultative, laisser vide.
+5. URL de la politique de confidentialité : `https://captivia.net/confidentialite`. Option « Choix de confidentialité de l'utilisateur » : facultative, laisser vide.
 
 Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`EmailAddress`, `UserID`, `DeviceID`, `PhotosorVideos`, `OtherUserContent`, `PurchaseHistory`, `CrashData`, `PerformanceData`, `OtherDiagnosticData`), avec `NSPrivacyTracking = false`.
 
 ### 3.1 Manifeste `PrivacyInfo.xcprivacy`
 
-- À copier : `cp mobile/ios-template/PrivacyInfo.xcprivacy mobile/ios/App/App/PrivacyInfo.xcprivacy` (après `npx cap add ios`), puis l'ajouter à la cible « App » dans Xcode (le gabarit Capacitor 7 n'en contient pas).
+- Posé par `npm run ios:prepare` (après `npx cap add ios`), puis à ajouter à la cible « App » dans Xcode (le gabarit Capacitor 7 n'en contient pas).
 - **API « raison requise »** déclarées, vérifiées dans le code source des plugins installés (`node_modules`, 2026-10-03) :
 
 | Catégorie | Raison | Source dans le projet |
 | --- | --- | --- |
 | `NSPrivacyAccessedAPICategoryUserDefaults` | `CA92.1` (lecture et écriture de réglages propres à l'app) | `@capacitor/preferences` (`UserDefaults.standard` : session, rappels) ; aussi RevenueCat et Sentry |
-| `NSPrivacyAccessedAPICategoryFileTimestamp` | `C617.1` (dates de fichiers du conteneur de l'app) | `@capacitor/filesystem` (`stat` : ctime / mtime ; partage du carnet) |
+| `NSPrivacyAccessedAPICategoryFileTimestamp` | `C617.1` (dates de fichiers du conteneur de l'app) | `@capacitor/filesystem` (`stat` : ctime / mtime ; partage de fichiers) |
 
 - Aucune autre catégorie dans Capacitor 7 (`Capacitor`, `CapacitorCordova` : manifestes vides), `@capacitor/app`, `camera`, `local-notifications`, `share` : recherche des symboles `UserDefaults`, dates de fichiers, espace disque, temps de démarrage, `ProcessInfo` sans autre résultat.
 - Les SDK tiers (RevenueCat / `PurchasesHybridCommon`, Sentry Cocoa, `ion-ios-filesystem`) **embarquent leur propre manifeste**, fusionné à l'archivage. **À faire une fois le projet iOS créé** : Xcode → *Product → Archive* → *Distribute → … → Generate Privacy Report*. Si le rapport signale une catégorie manquante (par exemple `DiskSpace` / `E174.1` ou `SystemBootTime` / `35F9.1` côté SDK), l'ajouter au fichier : un manquant provoque un avertissement ITMS-91053 à l'envoi.
@@ -80,7 +80,7 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 | L'app collecte ou partage-t-elle des données utilisateur requises ? | Oui |
 | Toutes les données sont-elles chiffrées en transit ? | **Oui** (HTTPS / TLS partout, HSTS) |
 | Les utilisateurs peuvent-ils demander la suppression de leurs données ? | **Oui** : dans l'app (Compte → Supprimer mon compte) et sur le web |
-| URL de suppression de compte | `https://captivia-app.netlify.app/suppression-compte` |
+| URL de suppression de compte | `https://captivia.net/suppression-compte` |
 | Méthode de création de compte | Adresse e-mail et mot de passe (le mode invité n'en demande aucun) |
 | Respect de la politique Familles de Google Play | Non (app non conçue pour les enfants) |
 | Examen de sécurité indépendant | Non |
@@ -105,7 +105,7 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 ## 5. Suppression des données (exigence Apple 5.1.1(v) et Google Play)
 
 - **Dans l'app** : Compte → paramètres du compte (`/parametres/compte`) → « Supprimer mon compte » (`DELETE /users/me`, mot de passe exigé hors invité) ; export JSON préalable (`GET /users/me/export`).
-- **Sur le web, sans connexion** : `https://captivia-app.netlify.app/suppression-compte` (explique la voie dans l'app et la demande par e-mail). Nécessite le courriel de contact (D-01) pour que la voie « par e-mail » soit exploitable.
+- **Sur le web, sans connexion** : `https://captivia.net/suppression-compte` (explique la voie dans l'app et la demande par e-mail). Nécessite le courriel de contact (D-01) pour que la voie « par e-mail » soit exploitable.
 - **Effet** : suppression immédiate en base en cascade ; les sauvegardes chiffrées disparaissent sous 30 jours ; `PaymentEvent` est conservé sans lien au compte (registre T6, durée à fixer).
 - **Invité** : aucune suppression manuelle requise, purge automatique à 90 jours d'inactivité ; le compte invité peut aussi être supprimé depuis l'app.
 
@@ -113,10 +113,10 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 
 1. **Politique de confidentialité** : elle doit citer les achats intégrés (RevenueCat, Apple, Google) — point encore ouvert dans le registre (§ 8) — et correspondre ligne à ligne aux § 3 et § 4. Elle contient encore des `[À COMPLÉTER]` (D-01) ; Apple et Google ouvrent le lien pendant la relecture.
 2. **Sentry** : le projet doit rester en région UE avec « ne pas stocker les adresses IP » activé (réglage du projet) pour que la ligne 7 reste non liée à l'identité. Tenir la déclaration alignée sur la configuration finale du build : sans DSN, aucune donnée de diagnostic n'est collectée ; avec un DSN, les ligne 7 et les entrées `CrashData` / `PerformanceData` sont exactes.
-3. **Sauvegarde Android** : le gabarit Capacitor déclare `android:allowBackup="true"`, ce qui peut sauvegarder la session (Preferences) chez Google. Mettre `android:allowBackup="false"` dans `AndroidManifest.xml` après `cap add android`.
+3. **Sauvegarde Android** : `allowBackup="false"` et règles d'extraction vides dans le projet versionné : ni la session ni le carnet ne partent dans la sauvegarde de Google ou le transfert vers un autre téléphone.
 4. **Notifications push distantes (W6-07)**, livrées (FCM, iOS via APNs) : le jeton d'enregistrement FCM est un **identifiant d'appareil lié au compte**, finalité Fonctionnement, non partagé (Google FCM agit en sous-traitant). Côté Google, la ligne « ID de l'appareil ou autres ID » existe déjà : passer sa colonne « Obligatoire / facultative » à **Facultative** (le push n'est enregistré qu'après l'autorisation des notifications) et ajouter la finalité dans la description. Côté Apple, `DeviceID` (Fonctionnalités de l'app, lié) couvre le jeton ; FirebaseMessaging embarque son propre manifeste de confidentialité (vérifier le rapport Xcode). Registre : T4 et § 3 mis à jour. Ne pas activer Google Analytics dans le projet Firebase (sinon collecte d'usage à déclarer).
 5. **Réseau social (à venir)** : chaque nouveauté (publications, commentaires, signalements, profils publics) change ces tableaux (contenu public, messages, ID utilisateur public) et la classification d'âge (voir `docs/store/classification-age.md`). Ne pas déclarer par avance ; mettre à jour avant la mise en ligne de la fonction.
-6. **Informations d'`Info.plist`** : `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSPhotoLibraryAddUsageDescription` (`docs/MOBILE.md` § 4.3) correspondent à la ligne 4 ; ne pas ajouter de clé de localisation, de micro ni de suivi.
+6. **Informations d'`Info.plist`** : `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSPhotoLibraryAddUsageDescription` (`docs/MOBILE.md` § 4.3, six langues) correspondent à la ligne 4 et à « Enregistrer l'image » dans la feuille de partage ; ne pas ajouter de clé de localisation, de micro ni de suivi.
 
 ## 7. Amazon Associates Central (rappel du plan W6-11)
 

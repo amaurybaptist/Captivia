@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Manifeste de confidentialité de l'app Captivia (W6-11, MOB-33). À copier dans le projet iOS
-  APRÈS `npx cap add ios` :
-    cp mobile/ios-template/PrivacyInfo.xcprivacy mobile/ios/App/App/PrivacyInfo.xcprivacy
+  Manifeste de confidentialité de l'app Captivia (W6-11, MOB-33). Copié dans le projet iOS
+  par `npm run ios:prepare` (après `npx cap add ios`),
   puis, dans Xcode : clic droit sur le groupe « App » > Add Files to "App"… > PrivacyInfo.xcprivacy,
   cible « App » cochée (le fichier doit figurer dans Build Phases > Copy Bundle Resources).
   Justifications et correspondance avec les déclarations « App Privacy » :

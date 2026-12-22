@@ -8,9 +8,10 @@
  *   - les mots-clés iOS (virgules, sans espace, sans doublon, sans mot du titre ou du sous-titre) ;
  *   - la règle d'écriture (docs/PRODUCT.md, frontend/docs/DESIGN.md § 2) : pas de prix, d'émoji,
  *     de point d'exclamation ni de formule interdite.
+ * Une fonction annoncée mais absente du code est signalée ; avec `--release` (avant de publier), c'est un écart.
  * Code de sortie 1 au moindre écart.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,7 +33,32 @@ const BANNED = {
     'dive into', 'in just a few clicks', 'simply', 'easily', 'cures', 'heals', 'ai', 'assistant', 'unlock',
     'limited offer', 'please',
   ],
+  de: [
+    'revolutionär', 'ultimativ', 'unglaublich', 'magisch', 'intelligent', 'smart', 'entdecken', 'erkunden', 'mit wenigen klicks',
+    'einfach', 'mühelos', 'heilt', 'ki', 'assistent', 'freischalten', 'begrenztes angebot', 'bitte',
+  ],
+  es: [
+    'revolucionario', 'definitivo', 'increíble', 'mágico', 'inteligente', 'descubre', 'explora', 'sumérgete', 'en pocos clics',
+    'simplemente', 'fácilmente', 'cura', 'ia', 'asistente', 'desbloquea', 'oferta limitada', 'por favor',
+  ],
+  it: [
+    'rivoluzionario', 'definitivo', 'incredibile', 'magico', 'intelligente', 'scopri', 'esplora', 'immergiti', 'in pochi clic',
+    'semplicemente', 'facilmente', 'guarisce', 'ia', 'assistente', 'sblocca', 'offerta limitata', 'per favore',
+  ],
+  pt: [
+    'revolucionário', 'definitivo', 'incrível', 'mágico', 'inteligente', 'descubra', 'explore', 'mergulhe', 'em poucos cliques',
+    'simplesmente', 'facilmente', 'cura', 'ia', 'assistente', 'desbloqueie', 'oferta limitada', 'por favor',
+  ],
 };
+
+/** Fonctions annoncées dans les six fiches, et la page qui prouve leur présence dans le code. */
+const FEATURES = [
+  { name: "atelier d'habitat", routes: ['habitat'] },
+  { name: 'aliments et plantes dangereux', routes: ['dangers'] },
+  { name: 'avis « animal perdu »', routes: ['mes-animaux/[id]/avis', 'mes-animaux/[id]/perdu', 'avis', 'perdu'] },
+  { name: 'quiz', routes: ['jeu'] },
+];
+const RELEASE = process.argv.includes('--release');
 
 const words = (text) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const len = (text) => [...text].length;
@@ -51,7 +77,7 @@ const fail = (msg) => {
   console.error(`  ECHEC  ${msg}`);
 };
 
-for (const lang of ['fr', 'en']) {
+for (const lang of Object.keys(BANNED)) {
   const file = path.join(root, 'docs', 'store', `fiche-${lang}.md`);
   const fields = parse(file);
   console.log(`\n${path.relative(root, file)}`);
@@ -87,6 +113,14 @@ for (const lang of ['fr', 'en']) {
     if (text.includes('!')) fail(`${key} : point d'exclamation`);
     if (/À COMPLÉTER|TO COMPLETE/.test(text)) fail(`${key} : marqueur à compléter`);
   }
+}
+
+const APP_ROUTES = path.join(root, 'frontend', 'src', 'app', '[locale]', '(app)');
+for (const { name, routes } of FEATURES) {
+  if (routes.some((route) => existsSync(path.join(APP_ROUTES, route, 'page.tsx')))) continue;
+  const message = `« ${name} » est annoncé dans les fiches, mais sa page est introuvable dans l'app`;
+  if (RELEASE) fail(message);
+  else console.warn(`\n  A CONFIRMER avant publication : ${message}`);
 }
 
 console.log(failures === 0 ? '\nFiches store : OK' : `\nFiches store : ${failures} écart(s)`);

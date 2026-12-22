@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Clés ajoutées à ios/App/App/Info.plist par scripts/prepare-ios.mjs. Textes d'autorisation traduits dans *.lproj. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Captivia</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>fr</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fr</string>
+		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>it</string>
+		<string>pt-PT</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Captivia utilise l’appareil photo pour prendre la photo de votre animal.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Captivia accède aux photos que vous choisissez pour illustrer la fiche de votre animal.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Captivia enregistre dans vos photos les images que vous choisissez de garder, comme le plan d’un habitat.</string>
+	<!-- Chiffrement : HTTPS du système seulement, exempté de déclaration d'exportation. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Push natif (docs/MOBILE.md § 7.3.3). -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+</dict>
+</plist>
