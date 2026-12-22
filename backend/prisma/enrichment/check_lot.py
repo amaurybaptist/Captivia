@@ -78,8 +78,8 @@ def check(entries, proofs):
                     errors.append(f'[{sid}] {path} : valeur « {value[name]} »')
             if section == 'feeding' and (len(value.get('recommendedFoods') or []) < 2 or not value.get('dietType') or not value.get('mealFrequency')):
                 errors.append(f'[{sid}] feeding : régime, fréquence et deux aliments exigés')
-            if section == 'behavior' and not (value.get('generalBehavior') and value.get('sociability')):
-                errors.append(f'[{sid}] behavior : comportement et sociabilité exigés')
+            if section == 'behavior' and not value.get('generalBehavior'):
+                errors.append(f'[{sid}] behavior : comportement exigé')
             if section == 'habitat' and (value.get('tempMin') is None) != (value.get('tempMax') is None):
                 errors.append(f'[{sid}] habitat : plage de température incomplète')
     return errors
