@@ -14,6 +14,7 @@ import { handOverGuest, latestGuestToken } from '@/lib/guest-handover';
 import { takeLoginEmail } from '@/lib/login-email';
 import { parkGuest } from '@/lib/parked-guests';
 import { useNextPath, withNext } from '@/lib/return-path';
+import { useEarlyText } from '@/lib/use-early-input';
 import { SessionEndNotice, useSessionEnd } from '@/components/account/SessionEndNotice';
 import { ParkedGuestResume } from '@/components/guest/ParkedGuestResume';
 import { useGuestAnimalName } from '@/components/guest/useGuestAnimalName';
@@ -53,6 +54,8 @@ export default function LoginPage() {
     const known = takeLoginEmail();
     if (known) setEmail(known);
   }, []);
+  useEarlyText('email', setEmail);
+  useEarlyText('password', setPassword);
 
   useEffect(() => {
     // Déjà connecté (lien ancien, retour en arrière) : rien à faire ici.

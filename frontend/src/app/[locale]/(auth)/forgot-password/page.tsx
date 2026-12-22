@@ -9,10 +9,12 @@ import { emailIssue } from '@/lib/email';
 import { focusField } from '@/lib/focus-error';
 import { AuthFrame } from '@/components/auth/AuthFrame';
 import { Alert, Button, Field } from '@/components/ui';
+import { useEarlyText } from '@/lib/use-early-input';
 
 export default function ForgotPasswordPage() {
   const t = useTranslations();
   const [email, setEmail] = useState('');
+  useEarlyText('email', setEmail);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [errors, setErrors] = useState<{ email?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);

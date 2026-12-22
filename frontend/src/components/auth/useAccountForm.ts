@@ -7,6 +7,7 @@ import { errorKey } from '@/lib/api-errors';
 import { emailIssue } from '@/lib/email';
 import { focusField } from '@/lib/focus-error';
 import { isPasswordIssueCode, PASSWORD_ERROR_CODES, passwordIssue } from '@/lib/password';
+import { useEarlyCheck, useEarlyText } from '@/lib/use-early-input';
 import { ACCEPT_TERMS_ID, AGE_CONFIRMED_ID } from './ConsentFields';
 
 export interface AccountFormErrors {
@@ -32,6 +33,10 @@ export function useAccountForm() {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [errors, setErrors] = useState<AccountFormErrors>({});
+  useEarlyText(EMAIL_ID, setEmail);
+  useEarlyText(PASSWORD_ID, setPassword);
+  useEarlyCheck(ACCEPT_TERMS_ID, setAcceptTerms);
+  useEarlyCheck(AGE_CONFIRMED_ID, setAgeConfirmed);
 
   const show = (next: AccountFormErrors) => {
     setErrors(next);
