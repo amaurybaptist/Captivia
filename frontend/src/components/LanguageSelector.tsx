@@ -26,6 +26,12 @@ export function LanguageSelector() {
     const search = typeof window !== 'undefined' ? window.location.search : '';
     if (IS_MOBILE_BUILD) {
       // App (export statique, `localePrefix: 'always'`) : pas de middleware, la navigation client suffit.
+      // L'amorce rouvre l'app dans cette langue.
+      try {
+        localStorage.setItem('captivia.locale', target);
+      } catch {
+        // Stockage bloqué : la langue du téléphone servira au prochain lancement.
+      }
       router.replace(`${pathname}${search}`, { locale: target });
       return;
     }

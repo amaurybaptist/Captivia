@@ -266,6 +266,12 @@ async function postProcess() {
     fs.writeFileSync(file, html.slice(0, at) + head + html.slice(at));
   }
 
+  // Installation depuis un navigateur : sans objet dans l'app native.
+  for (const name of fs.readdirSync(OUT)) {
+    if (name === 'sw.js' || /^manifest-.*\.webmanifest$/.test(name)) fs.rmSync(path.join(OUT, name), { recursive: true });
+  }
+  fs.rmSync(path.join(OUT, 'images', 'pwa'), { recursive: true, force: true });
+
   const localeRoot = path.join(OUT, defaultLocale);
   const routes = listFiles(localeRoot)
     .filter((f) => path.basename(f) === 'index.html')

@@ -126,7 +126,6 @@ export default function ComptePage() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  // Évite la redirection vers /login quand la déconnexion suit une suppression de compte.
   // Session invité : ni mot de passe, ni déconnexion (elle ferait perdre l'accès aux données).
   const guest = isGuestUser(user);
 

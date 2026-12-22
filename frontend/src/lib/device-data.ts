@@ -6,6 +6,8 @@
  */
 const DEVICE_KEYS = new Set([
   'captivia.theme',
+  // Langue de l'app native, lue par son amorce (scripts/build-mobile.mjs).
+  'captivia.locale',
   'captivia.installInvite',
   'captivia.chunkReload',
   'captivia.community',

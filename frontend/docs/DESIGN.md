@@ -358,7 +358,7 @@ cadre d'après le segment.
   + `safe-area-inset-bottom` ; sous 480 px de haut, la barre haute défile avec la page. ≥ 1024 px :
   **rail** 240 px, collant ; sa liste défile si elle ne tient pas, son pied (profil, déconnexion) reste
   visible. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne qui
-  défile et reste collée sous la barre ; une entrée `ready: false` y attend sa page sans lien mort. Le
+  défile latéralement (elle part avec la page, pour laisser la place au contenu) ; une entrée `ready: false` y attend sa page sans lien mort. Le
   **Magasin** n'apparaît nulle part tant que `NEXT_PUBLIC_SHOP_ENABLED` n'est pas `true`. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
   sans lien. Pied du rail : profil ou « Invité · Créer un compte » (lien discret, jamais
   de modale). `AppShell` rend `<main id="main-content">` et le lien d'évitement ; le layout `(app)`

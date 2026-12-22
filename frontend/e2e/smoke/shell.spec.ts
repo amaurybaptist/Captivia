@@ -119,3 +119,14 @@ test('visiteur : barre du site sur une ligne, champs à 16 px au moins', async (
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
   }
 });
+
+test('visiteur dans l’app : « Créer un compte » tient dans la barre haute, dans les six langues', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'largeurs de téléphone');
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const prefix of ['', '/en', '/es', '/de', '/it', '/pt']) {
+    await page.goto(`${prefix}/mes-animaux`);
+    await expect(page.locator('.app-shell__topbar .app-shell__guest-cta')).toBeVisible();
+    expect(await overflowing(page), prefix || '/fr').toEqual([]);
+    expect((await page.locator('.app-shell__topbar').boundingBox())!.height).toBeLessThanOrEqual(57);
+  }
+});
