@@ -3650,13 +3650,14 @@
     },
     "themeLabel": "Tema",
     "themes": {
-      "all": "Todos os temas",
+      "all": "Todas as espécies",
       "birds": "Aves",
       "reptiles": "Répteis",
       "insects": "Insetos",
       "fish": "Peixes",
       "mammals": "Mamíferos",
-      "unusual": "Animais insólitos"
+      "unusual": "Animais insólitos",
+      "companions": "Compreender o seu animal"
     },
     "levelLabel": "Nível",
     "levels": {
@@ -3674,7 +3675,7 @@
     "startReplaces": "Uma nova partida substitui a que está em curso.",
     "mayReplace": "A Captivia não conseguiu verificar se já existe uma partida aberta. Uma nova iria substituí-la.",
     "rankedTitle": "Partida classificada",
-    "rankedIntro": "Vinte perguntas de todos os temas, corrigidas uma a uma pela Captivia. Para a classificação conta a sua melhor pontuação dos últimos doze meses. No máximo, dez partidas em vinte e quatro horas.",
+    "rankedIntro": "Vinte perguntas dos seis temas sobre espécies, corrigidas uma a uma pela Captivia. Para a classificação conta a sua melhor pontuação dos últimos doze meses. No máximo, dez partidas em vinte e quatro horas.",
     "rankedNeedsAccount": "A classificação requer uma conta, para contar cada jogador uma só vez.",
     "createAccount": "Criar uma conta",
     "login": "Iniciar sessão",
@@ -3762,7 +3763,14 @@
     "creditsTitle": "Fotografias do quiz",
     "creditsIntro": "As {count} fotografias do quiz vêm do Wikimedia Commons e do iNaturalist. Foram reduzidas e convertidas para o formato WebP. As fotografias com licença CC BY-SA continuam partilhadas com essa licença.",
     "creditsLicences": "Licenças",
-    "creditsPhotos": "Fotografias"
+    "creditsPhotos": "Fotografias",
+    "companion": {
+      "hint": "Necessidades, comportamento e sinais a conhecer. Apenas em partida livre, sem classificação.",
+      "didYouKnow": "Sabia que?",
+      "sheet": "Ficha Captivia",
+      "habitat": "Preparar o seu habitat",
+      "dangers": "Alimentos e produtos perigosos"
+    }
   },
   "habitatGame": {
     "title": "O que está errado aqui?",

@@ -57,6 +57,7 @@ const taxonNames = (locale: QuizLocale) => read<Names>(import(`./data/${locale}/
 const imagesOf = (group: Theme | 'photo') => read<Images>(import(`./images/${group}.json`));
 
 export async function loadQuestions(choice: ThemeChoice, locale: QuizLocale): Promise<ContentQuestion[]> {
+  if (choice === 'companions') return (await import('./companions/round')).companionContent(locale);
   const themes = choice === 'all' ? THEMES : [choice];
   const names = await taxonNames(locale);
   const banks = await Promise.all(

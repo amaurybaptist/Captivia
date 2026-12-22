@@ -3650,13 +3650,14 @@
     },
     "themeLabel": "Topic",
     "themes": {
-      "all": "All topics",
+      "all": "All species",
       "birds": "Birds",
       "reptiles": "Reptiles",
       "insects": "Insects",
       "fish": "Fish",
       "mammals": "Mammals",
-      "unusual": "Unusual animals"
+      "unusual": "Unusual animals",
+      "companions": "Understanding your pet"
     },
     "levelLabel": "Level",
     "levels": {
@@ -3674,7 +3675,7 @@
     "startReplaces": "A new round replaces the one in progress.",
     "mayReplace": "Captivia could not check whether a round is already open. A new round would replace it.",
     "rankedTitle": "Ranked round",
-    "rankedIntro": "Twenty questions from every topic, marked one by one by Captivia. Your best score from the last twelve months counts towards the ranking. Up to ten rounds in twenty-four hours.",
+    "rankedIntro": "Twenty questions from the six species topics, marked one by one by Captivia. Your best score from the last twelve months counts towards the ranking. Up to ten rounds in twenty-four hours.",
     "rankedNeedsAccount": "The ranking needs an account, so that each player is counted once.",
     "createAccount": "Create an account",
     "login": "Log in",
@@ -3762,7 +3763,14 @@
     "creditsTitle": "Quiz photos",
     "creditsIntro": "The {count} quiz photographs come from Wikimedia Commons and iNaturalist. They have been resized and converted to WebP. Photos under a CC BY-SA licence remain shared under that licence.",
     "creditsLicences": "Licences",
-    "creditsPhotos": "Photographs"
+    "creditsPhotos": "Photographs",
+    "companion": {
+      "hint": "Needs, behaviour and signs to know. Free play only, with no ranking.",
+      "didYouKnow": "Did you know?",
+      "sheet": "Captivia species sheet",
+      "habitat": "Set up its habitat",
+      "dangers": "Dangerous foods and products"
+    }
   },
   "habitatGame": {
     "title": "What’s wrong here?",

@@ -3650,13 +3650,14 @@
     },
     "themeLabel": "Thème",
     "themes": {
-      "all": "Tous les thèmes",
+      "all": "Toutes les espèces",
       "birds": "Oiseaux",
       "reptiles": "Reptiles",
       "insects": "Insectes",
       "fish": "Poissons",
       "mammals": "Mammifères",
-      "unusual": "Animaux insolites"
+      "unusual": "Animaux insolites",
+      "companions": "Comprendre son animal"
     },
     "levelLabel": "Niveau",
     "levels": {
@@ -3674,7 +3675,7 @@
     "startReplaces": "Une nouvelle partie remplace celle en cours.",
     "mayReplace": "Captivia n’a pas pu vérifier si une partie est déjà ouverte. Une nouvelle partie la remplacerait.",
     "rankedTitle": "Partie classée",
-    "rankedIntro": "Vingt questions de tous les thèmes, corrigées une à une par Captivia. Votre meilleur score des douze derniers mois compte pour le classement. Dix parties au plus par vingt-quatre heures.",
+    "rankedIntro": "Vingt questions des six thèmes sur les espèces, corrigées une à une par Captivia. Votre meilleur score des douze derniers mois compte pour le classement. Dix parties au plus par vingt-quatre heures.",
     "rankedNeedsAccount": "Le classement demande un compte, pour ne compter chaque joueur qu’une fois.",
     "createAccount": "Créer un compte",
     "login": "Se connecter",
@@ -3762,7 +3763,14 @@
     "creditsTitle": "Photos du quiz",
     "creditsIntro": "Les {count} photographies du quiz viennent de Wikimedia Commons et d’iNaturalist. Elles ont été réduites et converties au format WebP. Les photos sous licence CC BY-SA restent partagées sous cette licence.",
     "creditsLicences": "Licences",
-    "creditsPhotos": "Photographies"
+    "creditsPhotos": "Photographies",
+    "companion": {
+      "hint": "Besoins, comportement, signaux à connaître. En partie libre seulement, sans classement.",
+      "didYouKnow": "Le saviez-vous ?",
+      "sheet": "Fiche Captivia",
+      "habitat": "Préparer son habitat",
+      "dangers": "Aliments et produits dangereux"
+    }
   },
   "habitatGame": {
     "title": "Qu’est-ce qui cloche ?",

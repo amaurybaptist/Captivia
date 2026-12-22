@@ -6,7 +6,8 @@ import { useTranslations } from 'next-intl';
 import { Button, Figure, cx } from '@/components/ui';
 import type { Difficulty, Game, QuizQuestion } from '@/lib/quiz/types';
 import AnimalLinks from './AnimalLinks';
-import { SILHOUETTE, photoOf } from './photo';
+import CompanionLink from './CompanionLink';
+import { photoOf, silhouetteOf } from './photo';
 
 interface QuestionBoardProps {
   game: Game;
@@ -71,6 +72,9 @@ export default function QuestionBoard(props: QuestionBoardProps) {
 
   const photoRound = game === 'photos';
   const photoCredit = question.animal.image;
+  const companion = photoRound ? undefined : question.companion;
+  // Sans photo, une question « Comprendre son animal » garde toute la largeur.
+  const sidePhoto = !photoRound && (!companion || photoCredit !== null);
   return (
     <section ref={board} aria-labelledby="quiz-question" onKeyDown={handleKey} className="grid scroll-mt-28 gap-5">
       <div className="grid gap-2">
@@ -100,7 +104,7 @@ export default function QuestionBoard(props: QuestionBoardProps) {
                 key={question.id}
                 {...photoOf(question.animal, corrected ? question.animal.name : t('photoAlt'))}
                 ratio="4/3"
-                fallbackKind={SILHOUETTE[question.theme]}
+                fallbackKind={silhouetteOf(question)}
                 sizes="(min-width: 768px) 32rem, 100vw"
                 creditPlacement={corrected ? 'caption' : 'external'}
                 priority
@@ -159,20 +163,35 @@ export default function QuestionBoard(props: QuestionBoardProps) {
           ) : null}
 
           {corrected ? (
-            <div ref={feedback} className={cx('grid scroll-mt-28 scroll-mb-40 gap-4 border-l-2 pl-4 lg:scroll-mb-24', good ? 'border-ok' : 'border-danger', !photoRound && 'sm:grid-cols-[minmax(0,1fr)_14rem]')}>
+            <div ref={feedback} className={cx('grid scroll-mt-28 scroll-mb-40 gap-4 border-l-2 pl-4 lg:scroll-mb-24', good ? 'border-ok' : 'border-danger', sidePhoto && 'sm:grid-cols-[minmax(0,1fr)_14rem]')}>
               <div className="min-w-0">
                 <h3 ref={verdict} tabIndex={-1} className={cx('m-0 font-display text-h4 font-semibold outline-none', good ? 'text-ok' : 'text-danger')}>
                   {good ? t('correct') : t('wrong', { answer: question.options[question.answer ?? 0] })}
                 </h3>
                 <p className="m-0 mt-2 max-w-prose text-body text-ink">{question.explanation}</p>
-                <p className="m-0 mt-3 text-ui text-ink-2">
-                  {question.animal.name} · <i lang="la">{question.animal.taxon}</i>
-                </p>
-                <AnimalLinks animal={question.animal} />
+                {companion ? (
+                  <>
+                    <p className="m-0 mt-3 max-w-prose border-t border-line pt-3 text-body text-ink">
+                      <span className="font-medium">{t('companion.didYouKnow')} </span>
+                      {companion.didYouKnow}
+                    </p>
+                    <p className="m-0 mt-2 flex flex-wrap items-center gap-x-4 text-ui text-ink-2">
+                      <span>{question.animal.name}</span>
+                      {companion.href ? <CompanionLink href={companion.href} /> : null}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="m-0 mt-3 text-ui text-ink-2">
+                      {question.animal.name} · <i lang="la">{question.animal.taxon}</i>
+                    </p>
+                    <AnimalLinks animal={question.animal} />
+                  </>
+                )}
               </div>
-              {photoRound ? null : (
-                <Figure {...photoOf(question.animal, question.animal.name)} ratio="4/3" fallbackKind={SILHOUETTE[question.theme]} sizes="(min-width: 640px) 14rem, 100vw" />
-              )}
+              {sidePhoto ? (
+                <Figure {...photoOf(question.animal, companion?.caption ?? question.animal.name)} ratio="4/3" fallbackKind={silhouetteOf(question)} caption={companion?.caption ?? undefined} sizes="(min-width: 640px) 14rem, 100vw" />
+              ) : null}
             </div>
           ) : null}
 

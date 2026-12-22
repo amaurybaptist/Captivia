@@ -1,6 +1,6 @@
 /** Ce que le quiz garde sur l'appareil, séparé par compte : partie en cours, records, questions déjà vues. */
 import type { Round } from './session';
-import { DIFFICULTIES, PACES, THEMES, type QuizSettings } from './types';
+import { COMPANIONS, DIFFICULTIES, PACES, THEMES, type QuizSettings } from './types';
 
 const PREFIX = 'captivia:quiz';
 const key = (kind: 'round' | 'records' | 'seen' | 'settings', owner: string) => `${PREFIX}:${kind}:v1:${owner}`;
@@ -44,7 +44,7 @@ function parseSettings(value: unknown): QuizSettings | null {
   const { game, theme, difficulty, pace } = value;
   const valid =
     (game === 'questions' || game === 'photos') &&
-    (theme === 'all' || THEMES.includes(theme as never)) &&
+    (theme === 'all' || theme === COMPANIONS || THEMES.includes(theme as never)) &&
     DIFFICULTIES.includes(difficulty as never) &&
     PACES.includes(pace as never);
   return valid ? ({ game, theme, difficulty, pace } as QuizSettings) : null;

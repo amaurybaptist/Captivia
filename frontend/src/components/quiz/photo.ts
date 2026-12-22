@@ -1,7 +1,11 @@
 import type { SilhouetteKind } from '@/components/ui';
-import type { QuizAnimal, Theme } from '@/lib/quiz/types';
+import type { CompanionExtra, QuizAnimal, QuizQuestion, Theme } from '@/lib/quiz/types';
 
 export const SILHOUETTE: Record<Theme, SilhouetteKind> = { birds: 'bird', reptiles: 'reptile', insects: 'invertebrate', fish: 'fish', mammals: 'mammal', unusual: 'other' };
+
+const GROUP_SILHOUETTE: Record<CompanionExtra['group'], SilhouetteKind> = { mammal: 'mammal', bird: 'bird', reptile: 'reptile', amphibian: 'other', fish: 'fish', invertebrate: 'invertebrate' };
+export const silhouetteOf = ({ theme, companion }: QuizQuestion): SilhouetteKind =>
+  companion ? GROUP_SILHOUETTE[companion.group] : SILHOUETTE[theme as Theme];
 
 /** Propriétés de `Figure` pour la photo d'un animal, crédit compris ; la silhouette prend le relais sans photo. */
 export function photoOf({ image }: QuizAnimal, alt: string) {

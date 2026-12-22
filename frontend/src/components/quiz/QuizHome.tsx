@@ -10,7 +10,7 @@ import { ApiError } from '@/lib/api';
 import { GUEST_UPGRADE_PATH, isGuestUser } from '@/lib/guest';
 import { currentRankedRun, startRankedRun, type RankedRun } from '@/lib/quiz/ranked';
 import { readBest, readRound, readSettings, saveSettings } from '@/lib/quiz/storage';
-import { DIFFICULTIES, PACES, THEMES, type Difficulty, type QuizLocale, type QuizSettings, type ThemeChoice } from '@/lib/quiz/types';
+import { COMPANIONS, DIFFICULTIES, PACES, THEMES, type Difficulty, type QuizLocale, type QuizSettings, type ThemeChoice } from '@/lib/quiz/types';
 import ChoiceGroup from './ChoiceGroup';
 import Leaderboard from './Leaderboard';
 
@@ -76,9 +76,9 @@ function FreeSetup({ owner, starting, startFailed, onStart, onResume }: Omit<Qui
           onChange={(value) => set({ game: value })}
         />
         {game === 'questions' ? (
-          <Field label={t('themeLabel')} id="quiz-theme">
+          <Field label={t('themeLabel')} id="quiz-theme" hint={theme === COMPANIONS ? t('companion.hint') : undefined}>
             <select value={theme} onChange={(event) => set({ theme: event.target.value as ThemeChoice })}>
-              {(['all', ...THEMES] as const).map((value) => (
+              {(['all', COMPANIONS, ...THEMES] as const).map((value) => (
                 <option key={value} value={value}>
                   {t(`themes.${value}`)}
                 </option>

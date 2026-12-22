@@ -3650,13 +3650,14 @@
     },
     "themeLabel": "Tema",
     "themes": {
-      "all": "Todos los temas",
+      "all": "Todas las especies",
       "birds": "Aves",
       "reptiles": "Reptiles",
       "insects": "Insectos",
       "fish": "Peces",
       "mammals": "Mamíferos",
-      "unusual": "Animales insólitos"
+      "unusual": "Animales insólitos",
+      "companions": "Entender a tu animal"
     },
     "levelLabel": "Nivel",
     "levels": {
@@ -3674,7 +3675,7 @@
     "startReplaces": "Una partida nueva sustituye a la que está en curso.",
     "mayReplace": "Captivia no ha podido comprobar si ya hay una partida abierta. Una nueva la sustituiría.",
     "rankedTitle": "Partida clasificatoria",
-    "rankedIntro": "Veinte preguntas de todos los temas, que Captivia corrige una a una. Para la clasificación cuenta tu mejor puntuación de los últimos doce meses. Diez partidas como máximo en veinticuatro horas.",
+    "rankedIntro": "Veinte preguntas de los seis temas sobre especies, que Captivia corrige una a una. Para la clasificación cuenta tu mejor puntuación de los últimos doce meses. Diez partidas como máximo en veinticuatro horas.",
     "rankedNeedsAccount": "La clasificación requiere una cuenta, para contar a cada jugador una sola vez.",
     "createAccount": "Crear una cuenta",
     "login": "Iniciar sesión",
@@ -3762,7 +3763,14 @@
     "creditsTitle": "Fotos del quiz",
     "creditsIntro": "Las {count} fotografías del quiz proceden de Wikimedia Commons e iNaturalist. Se han reducido y convertido al formato WebP. Las fotos con licencia CC BY-SA siguen compartidas con esa licencia.",
     "creditsLicences": "Licencias",
-    "creditsPhotos": "Fotografías"
+    "creditsPhotos": "Fotografías",
+    "companion": {
+      "hint": "Necesidades, comportamiento y señales que conviene conocer. Solo en partida libre, sin clasificación.",
+      "didYouKnow": "¿Lo sabías?",
+      "sheet": "Ficha de Captivia",
+      "habitat": "Preparar su hábitat",
+      "dangers": "Alimentos y productos peligrosos"
+    }
   },
   "habitatGame": {
     "title": "¿Qué falla aquí?",

@@ -3650,13 +3650,14 @@
     },
     "themeLabel": "Thema",
     "themes": {
-      "all": "Alle Themen",
+      "all": "Alle Tierarten",
       "birds": "Vögel",
       "reptiles": "Reptilien",
       "insects": "Insekten",
       "fish": "Fische",
       "mammals": "Säugetiere",
-      "unusual": "Ungewöhnliche Tiere"
+      "unusual": "Ungewöhnliche Tiere",
+      "companions": "Ihr Tier verstehen"
     },
     "levelLabel": "Stufe",
     "levels": {
@@ -3674,7 +3675,7 @@
     "startReplaces": "Eine neue Runde ersetzt die offene.",
     "mayReplace": "Captivia konnte nicht prüfen, ob schon eine Runde offen ist. Eine neue Runde würde sie ersetzen.",
     "rankedTitle": "Wertungsrunde",
-    "rankedIntro": "Zwanzig Fragen aus allen Themen, einzeln von Captivia ausgewertet. Für die Rangliste zählt Ihr bestes Ergebnis der letzten zwölf Monate. Höchstens zehn Runden in vierundzwanzig Stunden.",
+    "rankedIntro": "Zwanzig Fragen aus den sechs Themen zu den Tierarten, einzeln von Captivia ausgewertet. Für die Rangliste zählt Ihr bestes Ergebnis der letzten zwölf Monate. Höchstens zehn Runden in vierundzwanzig Stunden.",
     "rankedNeedsAccount": "Für die Rangliste brauchen Sie ein Konto, damit jede Person nur einmal zählt.",
     "createAccount": "Konto erstellen",
     "login": "Anmelden",
@@ -3762,7 +3763,14 @@
     "creditsTitle": "Fotos im Quiz",
     "creditsIntro": "Die {count} Fotos im Quiz stammen von Wikimedia Commons und iNaturalist. Sie wurden verkleinert und ins WebP-Format umgewandelt. Fotos unter einer CC-BY-SA-Lizenz bleiben unter dieser Lizenz.",
     "creditsLicences": "Lizenzen",
-    "creditsPhotos": "Fotos"
+    "creditsPhotos": "Fotos",
+    "companion": {
+      "hint": "Bedürfnisse, Verhalten und Warnzeichen. Nur im freien Spiel, ohne Rangliste.",
+      "didYouKnow": "Schon gewusst?",
+      "sheet": "Captivia-Steckbrief",
+      "habitat": "Sein Gehege planen",
+      "dangers": "Gefährliche Lebensmittel und Produkte"
+    }
   },
   "habitatGame": {
     "title": "Was stimmt hier nicht?",

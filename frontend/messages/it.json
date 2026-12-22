@@ -3650,13 +3650,14 @@
     },
     "themeLabel": "Tema",
     "themes": {
-      "all": "Tutti i temi",
+      "all": "Tutte le specie",
       "birds": "Uccelli",
       "reptiles": "Rettili",
       "insects": "Insetti",
       "fish": "Pesci",
       "mammals": "Mammiferi",
-      "unusual": "Animali insoliti"
+      "unusual": "Animali insoliti",
+      "companions": "Capire il proprio animale"
     },
     "levelLabel": "Livello",
     "levels": {
@@ -3674,7 +3675,7 @@
     "startReplaces": "Una nuova partita sostituisce quella in corso.",
     "mayReplace": "Captivia non ha potuto verificare se c’è già una partita aperta. Una nuova la sostituirebbe.",
     "rankedTitle": "Partita classificata",
-    "rankedIntro": "Venti domande su tutti i temi, corrette una a una da Captivia. Per la classifica vale il tuo miglior punteggio degli ultimi dodici mesi. Al massimo dieci partite in ventiquattro ore.",
+    "rankedIntro": "Venti domande sui sei temi dedicati alle specie, corrette una a una da Captivia. Per la classifica vale il tuo miglior punteggio degli ultimi dodici mesi. Al massimo dieci partite in ventiquattro ore.",
     "rankedNeedsAccount": "Per la classifica serve un account, così ogni giocatore è contato una volta sola.",
     "createAccount": "Crea un account",
     "login": "Accedi",
@@ -3762,7 +3763,14 @@
     "creditsTitle": "Foto del quiz",
     "creditsIntro": "Le {count} fotografie del quiz provengono da Wikimedia Commons e iNaturalist. Sono state ridotte e convertite in formato WebP. Le foto con licenza CC BY-SA restano condivise con la stessa licenza.",
     "creditsLicences": "Licenze",
-    "creditsPhotos": "Fotografie"
+    "creditsPhotos": "Fotografie",
+    "companion": {
+      "hint": "Bisogni, comportamento e segnali da conoscere. Solo in partita libera, senza classifica.",
+      "didYouKnow": "Lo sapevi?",
+      "sheet": "Scheda Captivia",
+      "habitat": "Preparare il suo habitat",
+      "dangers": "Alimenti e prodotti pericolosi"
+    }
   },
   "habitatGame": {
     "title": "Che cosa non va?",
