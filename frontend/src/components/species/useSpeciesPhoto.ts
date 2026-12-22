@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api } from '@/lib/api';
 import { isGbifKey, pickSpeciesPhoto, type SpeciesPhoto } from '@/lib/species';
 import { curatedSpeciesPhoto } from '@/content/species-photos';
@@ -38,20 +38,23 @@ export type SpeciesPhotoState = { status: 'loading' } | { status: 'ready'; photo
 export function useSpeciesPhoto(id: string | number | null, enabled = true, taxonomy?: SpeciesPhotoTaxonomy): SpeciesPhotoState {
   const key = id === null ? null : String(id);
   const [result, setResult] = useState<{ key: string; photo: SpeciesPhoto | null } | null>(null);
-  const taxonomyKey = taxonomy ? `${taxonomy.latin}\u0000${taxonomy.commonNameFr ?? ''}` : '';
+  const latin = taxonomy?.latin ?? '';
+  const commonNameFr = taxonomy?.commonNameFr ?? '';
+  // Photo du site : connue sans requête, donc déjà dans le HTML du serveur.
+  const curated = useMemo(() => (latin ? curatedSpeciesPhoto(latin, commonNameFr || undefined) : null), [latin, commonNameFr]);
+  const resultKey = `${key}:${latin}:${commonNameFr}`;
 
   useEffect(() => {
-    if (!key || !enabled) return;
+    if (!key || !enabled || curated) return;
     let cancelled = false;
-    const [latin, commonNameFr] = taxonomyKey.split('\u0000');
-    const photoTaxonomy = taxonomyKey ? { latin, commonNameFr: commonNameFr || undefined } : undefined;
-    loadSpeciesPhoto(key, photoTaxonomy).then((photo) => {
-      if (!cancelled) setResult({ key: `${key}:${taxonomyKey}`, photo });
+    loadSpeciesPhoto(key, latin ? { latin, commonNameFr: commonNameFr || undefined } : undefined).then((photo) => {
+      if (!cancelled) setResult({ key: resultKey, photo });
     });
     return () => {
       cancelled = true;
     };
-  }, [key, enabled, taxonomyKey]);
+  }, [key, enabled, curated, latin, commonNameFr, resultKey]);
 
-  return result && result.key === `${key}:${taxonomyKey}` ? { status: 'ready', photo: result.photo } : { status: 'loading' };
+  if (curated) return { status: 'ready', photo: curated };
+  return result && result.key === resultKey ? { status: 'ready', photo: result.photo } : { status: 'loading' };
 }

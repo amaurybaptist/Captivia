@@ -83,7 +83,7 @@ function TodayPageContent() {
   const data = useTodayData(user ? token : null, locale);
   const [addOpen, setAddOpen] = useState(false);
   const [addBusy, setAddBusy] = useState(false);
-  const [preselected, setPreselected] = useState<{ id: number; name: string } | null>(null);
+  const [preselected, setPreselected] = useState<{ id: number; name: string; label?: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   // Horloge figée au montage : statuts et échéances cohérents pendant la visite.
   const [now] = useState(() => new Date());
@@ -102,7 +102,7 @@ function TodayPageContent() {
     const id = parseInt(addSpecies, 10);
     if (Number.isNaN(id)) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
-    setPreselected({ id, name: speciesName });
+    setPreselected({ id, name: speciesName, label: searchParams.get('speciesLabel') ?? undefined });
     if (animals.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
   }, [searchParams, user, authLoading, data.status, animals.length, pathname, router]);
@@ -221,7 +221,8 @@ function TodayPageContent() {
 
   return (
     <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+      {/* Rien à sauvegarder avant le premier animal. */}
+      {animals.length > 0 ? <GuestSaveBanner animalName={animals[0].name} /> : null}
       {header}
 
       {animals.length === 0 ? (
@@ -420,7 +421,7 @@ function TodayPageContent() {
                     key={animal.id}
                     name={animal.name}
                     latin={latin}
-                    kind={silhouetteKindOf(species?.class ?? species?.profile?.category)}
+                    kind={silhouetteKindOf(species?.group, species?.class, species?.profile?.category)}
                     photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}

@@ -26,6 +26,7 @@ import {
   latinName,
   nextAppointment,
   sheetTimeline,
+  sheetDisplayName,
   speciesTip,
   weightTrend,
   type SpeciesSheet,
@@ -61,7 +62,8 @@ import type {
 } from './_components/types';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { isGuestUser } from '@/lib/guest';
-import { isGbifKey, sameName } from '@/lib/species';
+import { isGbifKey } from '@/lib/species';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
@@ -217,7 +219,7 @@ export default function AnimalDetailPage({
 
       // Fetch species info
       try {
-        const speciesData = await api.getSpecies(animalData.speciesId.toString()) as Species;
+        const speciesData = await api.getSpecies(animalData.speciesId.toString(), resolvedParams.locale) as Species;
         if (cancelled()) return;
         setSpecies(speciesData);
 
@@ -256,8 +258,7 @@ export default function AnimalDetailPage({
 
         // Fetch species food recommendations
         try {
-          const speciesName = speciesData.canonicalName || speciesData.scientificName;
-          const foodData = await api.getFoodBySpecies(speciesName) as { products?: SpeciesFoodProduct[] };
+          const foodData = await api.getFoodBySpecies(speciesData.scientificName) as { products?: SpeciesFoodProduct[] };
           if (cancelled()) return;
           setSpeciesFood(foodData.products || []);
         } catch (e) {
@@ -509,7 +510,10 @@ export default function AnimalDetailPage({
   const sheet = species as (Species & SpeciesSheet) | null;
   const latin = latinName(sheet);
   const common = commonName(sheet, resolvedParams.locale);
-  const kind = silhouetteKindOf(sheet?.class);
+  const speciesName = sheetDisplayName(sheet, resolvedParams.locale);
+  // Le nom scientifique : `canonicalName` d'une fiche Captivia est son nom français.
+  const canDesignHabitat = habitatSpeciesId(latin) !== undefined;
+  const kind = silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category);
   const age = ageOf(animal.birthDate, now);
   const weighing = lastWeighing(measurements);
   const trend = weightTrend(measurements);
@@ -650,10 +654,20 @@ export default function AnimalDetailPage({
             // Race : identifiant interne (hors GBIF), aucun « GBIF n° » ; nom courant non répété.
             marginNote={isGbifKey(animal.speciesId) ? `GBIF ${animal.speciesId}` : undefined}
             marginLabel={t('animals.sheet.gbifLabel')}
-            description={[sameName(common, latin) ? undefined : common, getSexName(animal.sex)].filter(Boolean).join(' · ')}
+            description={
+              <>
+                {speciesName && !speciesName.isLatin ? (
+                  <>
+                    <SpeciesName display={speciesName} />
+                    {' · '}
+                  </>
+                ) : null}
+                {getSexName(animal.sex)}
+              </>
+            }
             actions={
               <div className="hidden flex-wrap gap-2 lg:flex">
-                {habitatSpeciesId(species?.canonicalName || species?.scientificName) ? (
+                {canDesignHabitat ? (
                   <Link href={`/habitat?animal=${encodeURIComponent(animal.id)}`} className={buttonClasses({ variant: 'secondary' })}>
                     {t('common.designHabitat')}
                   </Link>
@@ -833,6 +847,11 @@ export default function AnimalDetailPage({
                   </ul>
                 )}
                 <Link href={guidePath(animal.speciesId)} className={buttonClasses({ variant: 'secondary', className: 'justify-self-start' })}>{t('guides.open')}</Link>
+                {canDesignHabitat ? (
+                  <Link href={`/habitat?animal=${encodeURIComponent(animal.id)}`} className={buttonClasses({ variant: 'secondary', className: 'justify-self-start lg:hidden' })}>
+                    {t('common.designHabitat')}
+                  </Link>
+                ) : null}
                 <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'quiet', size: 'sm', className: 'justify-self-start' })}>
                   {t('species.viewFullGuide')}
                 </Link>
@@ -851,6 +870,7 @@ export default function AnimalDetailPage({
           ) : null}
 
           <SpeciesInfoTabs
+            species={species}
             speciesHealth={speciesHealth}
             speciesLegislation={speciesLegislation}
             speciesEquipment={speciesEquipment}

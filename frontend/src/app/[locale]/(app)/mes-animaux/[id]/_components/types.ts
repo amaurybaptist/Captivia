@@ -1,4 +1,5 @@
 // Types partagés par la page détail animal et ses composants.
+import type { EquipmentData, HealthData, LegislationData, SpeciesData } from '../../../species/[id]/_components/types';
 
 export interface RoutineSchedule {
   time?: string;
@@ -16,44 +17,18 @@ export interface HistoryEntry {
   note?: string | null;
 }
 
-export interface SpeciesDisease {
-  name: string;
-  symptoms?: string;
-  prevention?: string;
-  whenToConsult?: string;
-}
+// Repères de l'espèce : les mêmes données que la fiche espèce, affichées par les mêmes composants.
+export type SpeciesHealthData = HealthData;
+export type SpeciesLegislationData = LegislationData;
+export type SpeciesEquipmentData = EquipmentData;
 
-export interface SpeciesHealthData {
-  editorial?: { diseases?: SpeciesDisease[] };
-}
-
-export interface SpeciesLegislationItem {
-  country: string;
-  status: string;
-  details?: { citesAppendix?: string | null; euAnnex?: string | null; permits?: string[]; restrictions?: string[]; needsReview?: boolean };
-  sources?: string[];
-  needsReview?: boolean;
-}
-
-export interface SpeciesLegislationData {
-  editorial?: SpeciesLegislationItem[];
-}
-
-export interface EquipmentRecommendation {
-  label: string;
-  category?: string;
-  size?: string;
-}
-
-export interface SpeciesEquipmentData {
-  recommendations?: EquipmentRecommendation[];
-}
-
+/** Produit pour chien ou chat répertorié par Open Pet Food Facts. */
 export interface SpeciesFoodProduct {
+  code?: string;
   product_name?: string;
   name?: string;
   brands?: string;
-  categories?: string;
+  quantity?: string;
 }
 
 export interface Routine {
@@ -75,15 +50,4 @@ export interface HealthRecord {
   createdAt: string;
 }
 
-export interface Species {
-  key: number;
-  scientificName: string;
-  canonicalName?: string;
-  vernacularName?: string;
-  kingdom?: string;
-  phylum?: string;
-  class?: string;
-  order?: string;
-  family?: string;
-  genus?: string;
-}
+export type Species = SpeciesData & { key: number; vernacularName?: string };

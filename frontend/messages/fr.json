@@ -354,20 +354,34 @@
       "dayOfMonth": "Jour du mois (1-31)",
       "everyHours": "Toutes les X heures (1-24)",
       "everyNHours": "{count, plural, one {Toutes les heures} other {Toutes les # heures}}",
-      "speciesGuide": "Fiche de l’espèce"
+      "speciesGuide": "Fiche de l’espèce",
+      "noFeeding": "Nous n'avons pas encore de repères d'alimentation vérifiés pour cette espèce. Demandez conseil à votre vétérinaire avant de changer ses repas.",
+      "foodProducts": "Exemples de produits du commerce",
+      "foodProductsNote": "Liste issue d'une base ouverte, pas une recommandation. L'âge, le poids et la santé de votre animal décident du bon aliment.",
+      "habitatOnSpecies": "Habitat, comportement et sources sur la fiche de l'espèce"
     },
     "photoUrlInsecure": "Cette adresse d'image n'est pas sécurisée. Utilisez une adresse qui commence par https://, ou choisissez un fichier.",
     "photoUrlInvalid": "Cette adresse d'image n'est pas valide. Collez l'adresse complète (https://…) ou choisissez un fichier.",
     "photoUpdateError": "La photo n'a pas pu être enregistrée. Réessayez.",
     "speciesUnavailable": "Cette espèce ne peut pas être ajoutée. Choisissez-en une autre dans la liste.",
-    "speciesLookupUnavailable": "Impossible de vérifier cette espèce pour le moment. Réessayez dans quelques minutes."
+    "speciesLookupUnavailable": "Impossible de vérifier cette espèce pour le moment. Réessayez dans quelques minutes.",
+    "forms": {
+      "dateInvalid": "Cette date est incomplète ou n'existe pas.",
+      "dateFuture": "Cette date est dans le futur."
+    },
+    "speciesNoMatch": "Aucune espèce pour « {query} ». Essayez un nom plus court ou le nom latin.",
+    "speciesQuick": "Les plus courants",
+    "speciesClose": "Des noms proches de « {query} » :",
+    "speciesInvasive": "Cette espèce figure sur la liste des espèces exotiques envahissantes de l'Union européenne : sa détention est encadrée.",
+    "speciesInvasiveLink": "Lire ce que dit la règle"
   },
   "attribution": {
     "wikipediaPrefix": "Source :",
     "wikipediaName": "Wikipédia",
     "license": "CC BY-SA 4.0",
     "gbifPrefix": "Données d'occurrence :",
-    "gbifName": "GBIF.org"
+    "gbifName": "GBIF.org",
+    "publicDomain": "Domaine public"
   },
   "auth": {
     "acceptTermsLabel": "J'accepte les <terms>conditions générales d'utilisation</terms> et la <privacy>politique de confidentialité</privacy>",
@@ -592,7 +606,8 @@
       "Plantae": "Plante",
       "Fungi": "Champignon",
       "Bacteria": "Bactérie",
-      "Archaea": "Archée"
+      "Archaea": "Archée",
+      "Invertebrate": "Invertébré"
     }
   },
   "landing": {
@@ -816,7 +831,8 @@
       "suggestions": "Suggestions",
       "results": "{count, plural, one {# fiche trouvée} other {# fiches trouvées}}",
       "resultsTitle": "Résultats",
-      "unavailable": "La recherche est momentanément indisponible. Réessayez dans quelques instants."
+      "unavailable": "La recherche est momentanément indisponible. Réessayez dans quelques instants.",
+      "suggestionCount": "{count, plural, =0 {Aucune suggestion} one {# suggestion} other {# suggestions}}"
     },
     "faq": {
       "title": "Les questions qu'on nous pose",
@@ -1082,8 +1098,7 @@
     "food": "Alimentation",
     "health": "Santé",
     "legal": "Législation",
-    "noHealthData": "Aucune donnée santé disponible pour le moment",
-    "noLegalData": "Aucune donnée législative disponible pour le moment",
+    "noHealthData": "Nous n'avons pas encore de repères de santé vérifiables pour cet animal. Votre vétérinaire reste la bonne personne à interroger.",
     "permitRequired": "Permis requis",
     "permits": "Permis requis",
     "prevention": "Prévention",
@@ -1098,7 +1113,8 @@
       "season": "Saison de reproduction",
       "sexualMaturity": "Maturité sexuelle",
       "gestation": "Gestation",
-      "incubation": "Incubation"
+      "incubation": "Incubation",
+      "clutchSize": "Nombre d'œufs par ponte"
     },
     "restrictions": "Restrictions",
     "scientificReferences": "Références scientifiques",
@@ -1120,7 +1136,6 @@
     "foodsToAvoid": "Aliments à éviter",
     "specificNeeds": "Besoins spécifiques",
     "annex": "Annexe {value}",
-    "euAnnexLabel": "Annexe UE :",
     "loading": "Ouverture de la fiche…",
     "notFoundTitle": "Cette fiche est introuvable",
     "notFoundBenefit": "Le lien est peut-être incomplet, ou la fiche a été retirée. Cherchez l'espèce par son nom courant ou son nom latin.",
@@ -1132,7 +1147,6 @@
     "photoAlt": "{name}, photographie",
     "addAnimal": "Ajouter un animal de cette espèce",
     "tocLabel": "Sur cette fiche",
-    "updatedOn": "Mis à jour le {date}",
     "hygiene": "Entretien",
     "cost": "Budget",
     "withChildren": "Avec les enfants",
@@ -1178,8 +1192,8 @@
       "sources": "Sources"
     },
     "belgium": {
-      "title": "Règles à vérifier selon votre région",
-      "body": "En Belgique, les règles de détention varient selon la région, l’espèce et son statut CITES. Les listes positives citées concernent les mammifères et ne suffisent pas à déterminer le régime des autres espèces. Les anciens statuts du catalogue restent masqués jusqu’à leur vérification auprès des autorités compétentes.",
+      "title": "En Belgique, les règles changent selon la région",
+      "body": "Les listes positives citées ici ne concernent que les mammifères. Pour les autres animaux, interrogez l'administration de votre région.",
       "sources": {
         "wallonia": "Wallonie : liste positive des mammifères et règles",
         "flanders": "Flandre : mammifères autorisés",
@@ -1190,8 +1204,7 @@
     "review": {
       "badge": "À confirmer",
       "hint": "Pas encore relu par notre équipe",
-      "health": "Ces repères n'ont pas encore été relus par notre équipe. Au moindre doute, fiez-vous à votre vétérinaire.",
-      "legislation": "Ce statut n'a pas encore été vérifié par notre équipe : confirmez-le auprès des autorités de votre pays avant toute acquisition."
+      "health": "Ces repères n'ont pas encore été relus par notre équipe. Au moindre doute, fiez-vous à votre vétérinaire."
     },
     "units": {
       "days": "{count, plural, one {# jour} other {# jours}}",
@@ -1201,9 +1214,11 @@
       "description": "Description",
       "taxonomy": "Classification",
       "photo": "Photo",
-      "viaGbif": "via GBIF",
       "references": "Références",
-      "pubmed": "Littérature scientifique"
+      "via": "via {name}",
+      "names": "Nom français",
+      "adaptedFrom": "Texte adapté de {name}",
+      "gbifBackbone": "Taxonomie de référence de GBIF"
     },
     "values": {
       "diet": {
@@ -1297,7 +1312,37 @@
       "cage": "Cage adaptée à l’espèce",
       "aviary": "Volière adaptée à l’espèce",
       "enclosure": "Enclos adapté à l’espèce",
-      "pond": "Bassin adapté à l’espèce"
+      "pond": "Bassin adapté à l’espèce",
+      "heating": "Chauffage réglé par un thermostat",
+      "uvb": "Éclairage UVB",
+      "substrate": "Substrat pour le sol",
+      "hides": "Cachettes",
+      "waterBowl": "Gamelle d'eau",
+      "branches": "Branches pour grimper",
+      "filter": "Filtre",
+      "baskingPlatform": "Plateforme pour sortir de l'eau",
+      "thermostat": "Thermostat",
+      "thermometer": "Thermomètre et hygromètre"
+    },
+    "contentInFrench": "Texte en français.",
+    "inherited": "Ces repères valent pour l'espèce ; la race peut avoir ses propres besoins :",
+    "forProfessionals": "{count, plural, one {Pour les professionnels : # article scientifique} other {Pour les professionnels : # articles scientifiques}}",
+    "sparse": {
+      "title": "Cette fiche est encore courte",
+      "outsideTitle": "Cette espèce ne fait pas encore partie de nos fiches",
+      "body": "Nous n'écrivons que ce que nous pouvons sourcer, et il nous manque encore de quoi vous conseiller sur ses repas, son habitat ou sa santé. En attendant, un vétérinaire qui connaît ce type d'animal saura vous répondre."
+    },
+    "euInvasive": {
+      "title": "Espèce exotique envahissante dans l'Union européenne",
+      "body": "Elle figure sur la liste de l'Union : le règlement (UE) n° 1143/2014 en interdit l'achat, la vente, l'élevage, la détention et la remise en liberté. Si votre animal vivait déjà chez vous avant l'inscription de l'espèce, vous pouvez le garder jusqu'à la fin de sa vie, à condition qu'il ne puisse ni s'échapper ni se reproduire.",
+      "link": "Liste officielle, version du {date}",
+      "short": "Espèce envahissante (UE)"
+    },
+    "legalCheck": {
+      "intro": "Le droit de garder cet animal dépend du pays, parfois de la région, et change avec le temps. Plutôt que d'afficher un statut que nous n'avons pas vérifié, voici où le demander avant d'accueillir l'animal.",
+      "domestic": "Pour un animal domestique, les règles portent surtout sur l'identification, la vaccination et parfois la race. Votre vétérinaire ou votre mairie vous dira ce qui s'applique chez vous.",
+      "international": "CITES et Union",
+      "speciesPlus": "{name} dans Species+"
     }
   },
   "store": {
@@ -1392,7 +1437,7 @@
     "registerTitle": "Inscription",
     "resetPasswordTitle": "Réinitialisation du mot de passe",
     "settingsTitle": "Paramètres",
-    "speciesDescription": "{name} : fiche pratique complète sur l'habitat, l'alimentation, le comportement, la santé et la législation.",
+    "speciesDescription": "{name} : alimentation, habitat, comportement, santé et règles de détention, avec les sources de chaque repère.",
     "speciesFallbackDescription": "Fiche pratique d'une espèce : habitat, alimentation, comportement, santé et législation.",
     "speciesTitle": "Fiche espèce",
     "storeDescription": "Matériel, alimentation et accessoires recommandés selon les besoins de chaque espèce, avec des liens d'affiliation clairement signalés.",
@@ -1739,16 +1784,15 @@
     "submit": "Rechercher",
     "groupsLabel": "Groupe",
     "groups": {
-      "all": "Toutes",
+      "all": "Tous les groupes",
       "mammals": "Mammifères",
       "birds": "Oiseaux",
       "reptiles": "Reptiles",
       "amphibians": "Amphibiens",
       "fish": "Poissons",
-      "insects": "Insectes",
+      "insects": "Insectes et autres invertébrés",
       "arachnids": "Arachnides"
     },
-    "resultsAll": "Toutes les fiches",
     "resultsFor": "Résultats pour « {query} »",
     "count": "{count, plural, =0 {Aucune fiche} one {# fiche} other {# fiches}}",
     "loading": "Recherche des fiches…",
@@ -1764,7 +1808,19 @@
     "photoBy": "Photo",
     "more": "{count, plural, one {Voir la dernière fiche} other {Voir # fiches de plus}}",
     "moreFailed": "La suite n'a pas pu être chargée. Réessayez.",
-    "textureCredit": "Texture photographique, répétée par réflexion :"
+    "textureCredit": "Texture photographique, répétée par réflexion :",
+    "photoCredits": "Crédits des photos",
+    "commonTitle": "Les plus courants",
+    "commonMore": "{count, plural, one {Voir # autre animal courant} other {Voir # autres animaux courants}}",
+    "browseTitle": "Parcourir par groupe",
+    "suggestionsTitle": "Des noms proches",
+    "gbif": {
+      "title": "Votre animal n'est pas dans la liste ?",
+      "note": "GBIF, la base mondiale de la biodiversité, en connaît bien d'autres. Vous y trouverez leur nom et leur classification, mais pas de conseils de soins.",
+      "action": "Chercher dans GBIF",
+      "empty": "GBIF n'a pas d'animal sous ce nom. Essayez son nom latin.",
+      "failed": "GBIF ne répond pas pour le moment"
+    }
   },
   "photoPicker": {
     "header": "Photo de votre animal",

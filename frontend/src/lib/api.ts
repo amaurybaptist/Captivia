@@ -31,7 +31,8 @@ export interface PublicLinkState {
 /** W0-06 — profil public (liste blanche renvoyée par GET /public/animal/:slug). */
 export interface PublicAnimalProfile {
   name: string;
-  species: { commonName: string; scientificName: string } | null;
+  /** `names` et `group` : absents des réponses d'une API plus ancienne. */
+  species: { commonName: string; scientificName: string; names?: Record<string, string>; group?: string } | null;
   sex: string | null;
   birthYear: number | null;
   photo: string | null;
@@ -220,17 +221,20 @@ export async function request<T = any>(url: string, init?: RequestInit, options?
 }
 
 export interface SearchSpeciesFilters {
-  limit?: number;
-  offset?: number;
-  kingdom?: string;
-  phylum?: string;
+  /** Groupe demandé (classe GBIF : « Mammalia », « Aves »…). */
   class?: string;
-  order?: string;
-  family?: string;
-  genus?: string;
-  rank?: string;
-  iucnStatus?: string;
-  country?: string;
+  /** `gbif` : espèces hors du catalogue Captivia, cherchées à la demande de l'utilisateur. */
+  source?: 'catalog' | 'gbif';
+}
+
+export interface SpeciesSearchPage {
+  results?: unknown[];
+  total?: number;
+  source?: string;
+  /** Aucun résultat : fiches au nom approchant. */
+  suggestions?: unknown[];
+  /** Service externe indisponible : une liste vide ne prouve rien. */
+  degraded?: boolean;
 }
 
 export interface Medication {
@@ -353,6 +357,8 @@ function careCreated<T>(value: T): T {
   return value;
 }
 
+const localeQuery = (locale: string) => (locale === 'fr' ? '' : `?locale=${encodeURIComponent(locale)}`);
+
 export const api = {
   // Species endpoints
   searchSpecies: async (
@@ -365,24 +371,14 @@ export const api = {
     params.set('q', query);
     params.set('limit', String(limit));
     params.set('offset', String(offset));
-    if (filters) {
-      if (filters.kingdom) params.set('kingdom', filters.kingdom);
-      if (filters.phylum) params.set('phylum', filters.phylum);
-      if (filters.class) params.set('class', filters.class);
-      if (filters.order) params.set('order', filters.order);
-      if (filters.family) params.set('family', filters.family);
-      if (filters.genus) params.set('genus', filters.genus);
-      if (filters.rank) params.set('rank', filters.rank);
-      if (filters.iucnStatus) params.set('iucnStatus', filters.iucnStatus);
-      if (filters.country) params.set('country', filters.country);
-    }
-    return request<{ results?: unknown[]; total?: number; source?: string }>(
-      `${API_URL}/species/search?${params.toString()}`
-    );
+    if (filters?.class) params.set('class', filters.class);
+    if (filters?.source) params.set('source', filters.source);
+    return request<SpeciesSearchPage>(`${API_URL}/species/search?${params.toString()}`);
   },
 
-  getSpecies: async (id: string) => {
-    return request(`${API_URL}/species/${id}`);
+  /** `locale` : langue des sections rédigées ; chacune revient en français si elle n'est pas traduite. */
+  getSpecies: async (id: string, locale = 'fr') => {
+    return request(`${API_URL}/species/${id}${localeQuery(locale)}`);
   },
 
   getVernacularNames: async (id: string) => {
@@ -432,10 +428,9 @@ export const api = {
     return request(`${API_URL}/food/search?${params.toString()}`);
   },
 
-  getFoodBySpecies: async (species: string, type?: string) => {
-    const encoded = encodeURIComponent(species);
-    const params = type ? `?type=${type}` : '';
-    return request(`${API_URL}/food/species/${encoded}${params}`);
+  /** Produits pour chien ou chat (nom scientifique) ; liste vide pour tout autre animal. */
+  getFoodBySpecies: async (species: string) => {
+    return request(`${API_URL}/food/species/${encodeURIComponent(species)}`);
   },
 
   // Equipment endpoints
@@ -1044,10 +1039,10 @@ export const api = {
   },
 
   // Reproduction de l'espèce (public)
-  getSpeciesReproduction: async (speciesId: string): Promise<SpeciesReproduction | null> => {
+  getSpeciesReproduction: async (speciesId: string, locale = 'fr'): Promise<SpeciesReproduction | null> => {
     let data: unknown;
     try {
-      data = await request(`${API_URL}/species/${speciesId}/reproduction`);
+      data = await request(`${API_URL}/species/${speciesId}/reproduction${localeQuery(locale)}`);
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) return null;
       throw err;

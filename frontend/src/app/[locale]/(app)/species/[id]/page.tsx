@@ -1,26 +1,15 @@
 'use client';
 
-import { guidePath } from '@/lib/guides';
-import { habitatSpeciesId } from '@/lib/habitat/studio/match';
-
 import { use, useEffect, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Plus } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ApiError, api } from '@/lib/api';
+import { guidePath } from '@/lib/guides';
+import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { authorityOf, groupLabelKey, iucnCategoryOf, speciesDisplayName, speciesGroupOf, speciesRankOf } from '@/lib/species';
 import {
-  authorityOf,
-  iucnCategoryOf,
-  isGbifKey,
-  sameName,
-  speciesDisplayName,
-  speciesGroupOf,
-  speciesRankOf,
-} from '@/lib/species';
-import {
-  AnimalSilhouette,
-  Button,
-  EmptyState,
+  Alert,
   IucnBadge,
   IucnScale,
   IUCN_CATEGORIES,
@@ -30,11 +19,15 @@ import {
   SkeletonText,
   buttonClasses,
   cx,
+  silhouetteKindOf,
   type IucnCategory,
 } from '@/components/ui';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
 import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
+import { useInitialSheet } from './_components/InitialSheet';
 import { ReviewedNote } from './_components/ReviewedNote';
+import { SheetProblem } from './_components/SheetProblem';
 import {
   BehaviorSection,
   EquipmentSection,
@@ -45,20 +38,15 @@ import {
   ReproductionSection,
   SourcesSection,
   hasBehavior,
+  hasEquipment,
   hasFeeding,
   hasHabitat,
+  hasHealth,
   hasReproduction,
+  hasSources,
 } from './_components/sections';
 import { SheetAnchors, SheetToc, type TocEntry } from './_components/SheetToc';
-import type {
-  EquipmentData,
-  HealthData,
-  LegislationData,
-  ReproductionData,
-  SourceRef,
-  SpeciesData,
-  SpeciesSheet,
-} from './_components/types';
+import type { EquipmentData, HealthData, LegislationData, ReproductionData, SourceRef, SpeciesData, SpeciesSheet } from './_components/types';
 
 type LoadState =
   | { key: string; status: 'ready'; sheet: SpeciesSheet }
@@ -69,11 +57,11 @@ async function loadSheet(id: string, locale: string): Promise<SpeciesSheet> {
   // La fiche est indispensable ; les sous-ressources sont facultatives (section vide si absentes).
   const optional = <T,>(p: Promise<unknown>) => p.then((v) => (v ?? null) as T | null).catch(() => null);
   const [species, health, legislation, equipment, reproduction] = await Promise.all([
-    api.getSpecies(id) as Promise<SpeciesData>,
+    api.getSpecies(id, locale) as Promise<SpeciesData>,
     optional<HealthData>(api.getSpeciesHealth(id, undefined, locale)),
     optional<LegislationData>(api.getSpeciesLegislation(id)),
     optional<EquipmentData>(api.getRecommendedEquipment(Number(id))),
-    optional<ReproductionData>(api.getSpeciesReproduction(id)),
+    optional<ReproductionData>(api.getSpeciesReproduction(id, locale)),
   ]);
   return { species, health, legislation, equipment, reproduction };
 }
@@ -116,8 +104,10 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const t = useTranslations();
   const locale = useLocale();
   const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<LoadState | null>(null);
+  const initial = useInitialSheet(id, locale);
   const requestKey = `${id}:${locale}:${attempt}`;
+  const [state, setState] = useState<LoadState | null>(initial ? { key: requestKey, status: 'ready', sheet: initial.sheet } : null);
+  const skipLoad = attempt === 0 && Boolean(initial?.complete);
   const currentSheet = state?.status === 'ready' && state.key === requestKey ? state.sheet.species : null;
   const photo = useSpeciesPhoto(
     id,
@@ -126,6 +116,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   );
 
   useEffect(() => {
+    if (skipLoad) return;
     let cancelled = false;
     loadSheet(id, locale)
       .then((sheet) => {
@@ -134,37 +125,20 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
       .catch((err: unknown) => {
         if (cancelled) return;
         if (!isNotFound(err)) console.error('Fiche espèce indisponible :', err);
-        setState({ key: requestKey, status: isNotFound(err) ? 'not_found' : 'error' });
+        // La version du serveur, même incomplète, vaut mieux qu'un message d'erreur.
+        setState((current) =>
+          current?.key === requestKey && current.status === 'ready' ? current : { key: requestKey, status: isNotFound(err) ? 'not_found' : 'error' },
+        );
       });
     return () => {
       cancelled = true;
     };
-  }, [id, locale, requestKey]);
+  }, [id, locale, requestKey, skipLoad]);
 
   if (!state || state.key !== requestKey) return <SheetSkeleton label={t('species.loading')} />;
 
   if (state.status !== 'ready') {
-    const notFound = state.status === 'not_found';
-    return (
-      <div className="cv-container py-6 sm:py-8">
-        <EmptyState
-          size="page"
-          headingLevel={1}
-          title={notFound ? t('species.notFoundTitle') : t('species.errorTitle')}
-          benefit={notFound ? t('species.notFoundBenefit') : t('species.errorBenefit')}
-          illustration={<AnimalSilhouette kind="other" size={64} />}
-          action={
-            notFound ? (
-              <Link href="/especes" className={buttonClasses()}>
-                {t('species.searchAnother')}
-              </Link>
-            ) : (
-              <Button onClick={() => setAttempt((n) => n + 1)}>{t('common.retry')}</Button>
-            )
-          }
-        />
-      </div>
-    );
+    return <SheetProblem onRetry={state.status === 'error' ? () => setAttempt((n) => n + 1) : undefined} />;
   }
 
   const { species, health, legislation, equipment, reproduction } = state.sheet;
@@ -172,38 +146,29 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const latin = species.profile?.scientificName || species.canonicalName || species.scientificName;
   const studioId = habitatSpeciesId(latin);
   const authority = authorityOf(species.scientificName, latin);
-  const display = speciesDisplayName(locale, species.profile?.commonNameFr, latin);
+  const display = speciesDisplayName(locale, species.profile?.commonNameFr, latin, species.names);
   const name = display.name;
-  // Race (identifiant Captivia, hors GBIF) : son « nom scientifique » est son nom courant, ni en
-  // italique ni répété sous le titre (« Abyssin » une seule fois).
-  const isLatin = display.isLatin && isGbifKey(speciesId);
-  const showLatin = !isLatin && !sameName(name, latin);
+  const contentLang = locale === 'fr' ? undefined : 'fr';
   const group = speciesGroupOf({ class: species.class, category: species.profile?.category });
-  const groupLabel = group ? t(`home.taxonomy.${group.gbifClass}`) : null;
+  const silhouette = silhouetteKindOf(species.group, species.class, species.profile?.category);
+  const groupLabel = group ? t(groupLabelKey(group, silhouette)) : null;
   const rank = speciesRankOf(species.rank, speciesId);
   const iucn = iucnCategoryOf(species.iucnStatus);
   const iucnLabels = Object.fromEntries(IUCN_CATEGORIES.map((c) => [c, t(`species.iucn.${c}`)])) as Record<IucnCategory, string>;
   const distribution = Array.isArray(species.distribution) ? species.distribution.join(', ') : species.distribution?.trim() || null;
   const classification = [species.kingdom, species.phylum, species.class, species.order, species.family, species.genus].filter(Boolean);
   const readyPhoto = photo.status === 'ready' ? photo.photo : null;
-  const addHref = `/mes-animaux?addSpecies=${encodeURIComponent(String(speciesId))}&speciesName=${encodeURIComponent(latin)}`;
+  const addHref = `/mes-animaux?addSpecies=${encodeURIComponent(String(speciesId))}&speciesName=${encodeURIComponent(latin)}&speciesLabel=${encodeURIComponent(name)}`;
 
+  // Une race sans repères propres reprend ceux de son espèce : dit section par section.
+  const inherited = (section: string) => (species.inheritedFrom?.sections?.includes(section) ? species.inheritedFrom : null);
   const showFeeding = hasFeeding(species.feeding);
   const showHabitat = hasHabitat(species.habitat, distribution);
   const showBehavior = hasBehavior(species.behavior);
   const showReproduction = hasReproduction(reproduction);
-  const showEquipment = (equipment?.recommendations?.length ?? 0) > 0;
-
-  const toc: TocEntry[] = [
-    showFeeding && { id: 'alimentation', label: t('species.sections.feeding') },
-    showHabitat && { id: 'habitat', label: t('species.sections.habitat') },
-    showBehavior && { id: 'comportement', label: t('species.sections.behavior') },
-    { id: 'sante', label: t('species.sections.health') },
-    showReproduction && { id: 'reproduction', label: t('species.sections.reproduction') },
-    { id: 'legislation', label: t('species.sections.legislation') },
-    showEquipment && { id: 'materiel', label: t('species.sections.equipment') },
-    { id: 'sources', label: t('species.sections.sources') },
-  ].filter((e): e is TocEntry => Boolean(e));
+  const showEquipment = hasEquipment(equipment);
+  const showHealth = hasHealth(health);
+  const isShort = !showFeeding && !hasHabitat(species.habitat, null) && !showBehavior && !health?.editorial?.diseases?.length;
 
   const sectionSources: Array<SourceRef | string> = [
     ...(species.feeding?.sources ?? []),
@@ -211,8 +176,19 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
     ...(species.behavior?.sources ?? []),
     ...(health?.editorial?.sources ?? []),
     ...(reproduction?.sources ?? []),
-    ...(legislation?.editorial ?? []).flatMap((item) => item.sources ?? []),
   ];
+  const showSources = hasSources(species, sectionSources, readyPhoto);
+
+  const toc: TocEntry[] = [
+    showFeeding && { id: 'alimentation', label: t('species.sections.feeding') },
+    showHabitat && { id: 'habitat', label: t('species.sections.habitat') },
+    showBehavior && { id: 'comportement', label: t('species.sections.behavior') },
+    showHealth && { id: 'sante', label: t('species.sections.health') },
+    showReproduction && { id: 'reproduction', label: t('species.sections.reproduction') },
+    showEquipment && { id: 'materiel', label: t('species.sections.equipment') },
+    { id: 'legislation', label: t('species.sections.legislation') },
+    showSources && { id: 'sources', label: t('species.sections.sources') },
+  ].filter((e): e is TocEntry => Boolean(e));
 
   type FactCell = { key: string; label: string; value: ReactNode };
   const cells = ([
@@ -233,13 +209,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-ink">
-            {isLatin ? (
-              <i lang="la" className="latin">
-                {name}
-              </i>
-            ) : (
-              name
-            )}
+            <SpeciesName display={display} />
           </li>
         </ol>
       </nav>
@@ -249,40 +219,33 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
         <SpeciesPhotoFigure
           state={photo}
           alt={t('species.photoAlt', { name })}
-          fallbackKind={group?.silhouette ?? 'other'}
+          fallbackKind={silhouette}
           ratio="4/3"
+          priority
           sizes="(min-width: 1024px) 20rem, (min-width: 768px) 17rem, 100vw"
         />
 
         <div className="grid min-w-0 gap-5">
           <SectionHeader
-            title={
-              isLatin ? (
-                <i lang="la" className="latin">
-                  {name}
-                </i>
-              ) : (
-                name
-              )
-            }
-            latin={showLatin ? latin : undefined}
-            authority={showLatin ? authority : undefined}
-            marginNote={isGbifKey(speciesId) ? `GBIF ${speciesId}` : undefined}
+            title={<SpeciesName display={display} />}
+            latin={display.isLatin ? undefined : latin}
+            authority={display.isLatin ? undefined : authority}
+            marginNote={species.gbifKey ? `GBIF ${species.gbifKey}` : undefined}
             marginLabel={t('species.gbifLabel')}
-            description={species.profile?.description || undefined}
+            description={species.profile?.description ? <span lang={contentLang}>{species.profile.description}</span> : undefined}
             actions={
               <div className="flex flex-wrap gap-2">
                 {studioId ? (
-                  <Link href={`/habitat?espece=${studioId}`} className={buttonClasses({ variant: 'secondary' })}>
+                  <Link href={`/habitat?espece=${studioId}`} className={buttonClasses({ variant: 'secondary', wrap: true })}>
                     {t('common.designHabitat')}
                   </Link>
                 ) : (
-                  <Link href={guidePath(id)} className={buttonClasses({ variant: 'secondary' })}>
+                  <Link href={guidePath(id)} className={buttonClasses({ variant: 'secondary', wrap: true })}>
                     {t('guides.open')}
                   </Link>
                 )}
-                <Link href={addHref} className={buttonClasses()} data-testid="add-species-animal">
-                  <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
+                <Link href={addHref} className={buttonClasses({ wrap: true })} data-testid="add-species-animal">
+                  <Plus size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
                   {t('species.addAnimal')}
                 </Link>
               </div>
@@ -315,7 +278,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
           {classification.length > 1 ? (
             <p className="m-0 font-mono text-meta break-words text-ink-2">
               <span className="sr-only">{t('species.classification')} : </span>
-              {classification.join(' › ')}
+              <span lang="la">{classification.join(' › ')}</span>
             </p>
           ) : null}
           <ReviewedNote value={species.lastReviewedAt} />
@@ -326,14 +289,19 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_13rem] xl:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="grid min-w-0 content-start gap-6">
-          {showFeeding && species.feeding ? <FeedingSection feeding={species.feeding} /> : null}
-          {showHabitat ? <HabitatSection habitat={species.habitat ?? null} distribution={distribution} /> : null}
-          {showBehavior && species.behavior ? <BehaviorSection behavior={species.behavior} /> : null}
-          <HealthSection health={health} />
+          {isShort ? (
+            <Alert severity="info" title={t(species.outsideCatalog ? 'species.sparse.outsideTitle' : 'species.sparse.title')}>
+              <p className="m-0 max-w-prose">{t('species.sparse.body')}</p>
+            </Alert>
+          ) : null}
+          {showFeeding && species.feeding ? <FeedingSection feeding={species.feeding} inheritedFrom={inherited('feeding')} /> : null}
+          {showHabitat ? <HabitatSection habitat={species.habitat ?? null} distribution={distribution} inheritedFrom={inherited('habitat')} /> : null}
+          {showBehavior && species.behavior ? <BehaviorSection behavior={species.behavior} inheritedFrom={inherited('behavior')} /> : null}
+          {showHealth ? <HealthSection health={health} /> : null}
           {showReproduction && reproduction ? <ReproductionSection reproduction={reproduction} /> : null}
-          <LegislationSection legislation={legislation} />
-          {showEquipment && equipment ? <EquipmentSection equipment={equipment} /> : null}
-          <SourcesSection species={species} speciesId={speciesId} sectionSources={sectionSources} photo={readyPhoto} pubmedCount={(health?.pubmed ?? []).filter((a) => a?.title).length} />
+          {showEquipment ? <EquipmentSection equipment={equipment} /> : null}
+          <LegislationSection legislation={legislation} latin={latin} />
+          {showSources ? <SourcesSection species={species} sectionSources={sectionSources} photo={readyPhoto} /> : null}
         </div>
 
         <aside className="hidden lg:block">

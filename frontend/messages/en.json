@@ -354,20 +354,34 @@
       "dayOfMonth": "Day of the month (1-31)",
       "everyHours": "Every X hours (1-24)",
       "everyNHours": "{count, plural, one {Every hour} other {Every # hours}}",
-      "speciesGuide": "Species guide"
+      "speciesGuide": "Species guide",
+      "noFeeding": "We do not have checked feeding guidance for this species yet. Ask your vet before changing its diet.",
+      "foodProducts": "Examples of shop products",
+      "foodProductsNote": "A list from an open database, not a recommendation. Age, weight and health decide which food suits your animal.",
+      "habitatOnSpecies": "Housing, behaviour and sources on the species page"
     },
     "photoUrlInsecure": "This image address isn't secure. Use an address starting with https://, or choose a file.",
     "photoUrlInvalid": "This image address isn't valid. Paste the full address (https://…) or choose a file.",
     "photoUpdateError": "The photo couldn't be saved. Please try again.",
     "speciesUnavailable": "This species can't be added. Please choose another one from the list.",
-    "speciesLookupUnavailable": "We can't check this species right now. Please try again in a few minutes."
+    "speciesLookupUnavailable": "We can't check this species right now. Please try again in a few minutes.",
+    "forms": {
+      "dateInvalid": "This date is incomplete or doesn't exist.",
+      "dateFuture": "This date is in the future."
+    },
+    "speciesNoMatch": "No species found for “{query}”. Try a shorter name or the Latin name.",
+    "speciesQuick": "Most common pets",
+    "speciesClose": "Names close to “{query}”:",
+    "speciesInvasive": "This species is on the European Union list of invasive alien species: keeping it is regulated.",
+    "speciesInvasiveLink": "Read what the rule says"
   },
   "attribution": {
     "wikipediaPrefix": "Source:",
     "wikipediaName": "Wikipedia",
     "license": "CC BY-SA 4.0",
     "gbifPrefix": "Occurrence data:",
-    "gbifName": "GBIF.org"
+    "gbifName": "GBIF.org",
+    "publicDomain": "Public domain"
   },
   "auth": {
     "acceptTermsLabel": "I accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>",
@@ -592,7 +606,8 @@
       "Plantae": "Plant",
       "Fungi": "Fungus",
       "Bacteria": "Bacterium",
-      "Archaea": "Archaeon"
+      "Archaea": "Archaeon",
+      "Invertebrate": "Invertebrate"
     }
   },
   "landing": {
@@ -816,7 +831,8 @@
       "suggestions": "Suggested species",
       "results": "{count, plural, one {# guide found} other {# guides found}}",
       "resultsTitle": "Results",
-      "unavailable": "Search is unavailable right now. Please try again in a moment."
+      "unavailable": "Search is unavailable right now. Please try again in a moment.",
+      "suggestionCount": "{count, plural, =0 {No suggestions} one {# suggestion} other {# suggestions}}"
     },
     "faq": {
       "title": "Questions people ask us",
@@ -1082,8 +1098,7 @@
     "food": "Food",
     "health": "Health",
     "legal": "Legislation",
-    "noHealthData": "No health data available at this time",
-    "noLegalData": "No legislation data available at this time",
+    "noHealthData": "We do not have verifiable health information for this animal yet. Your vet is the right person to ask.",
     "permitRequired": "Permit required",
     "permits": "Required permits",
     "prevention": "Prevention",
@@ -1098,7 +1113,8 @@
       "season": "Breeding season",
       "sexualMaturity": "Sexual maturity",
       "gestation": "Gestation period",
-      "incubation": "Incubation period"
+      "incubation": "Incubation period",
+      "clutchSize": "Eggs per clutch"
     },
     "restrictions": "Restrictions",
     "scientificReferences": "Scientific references",
@@ -1120,7 +1136,6 @@
     "foodsToAvoid": "Foods to avoid",
     "specificNeeds": "Specific needs",
     "annex": "Annex {value}",
-    "euAnnexLabel": "EU Annex:",
     "loading": "Opening the guide…",
     "notFoundTitle": "We can't find this guide",
     "notFoundBenefit": "The link may be incomplete, or the guide has been removed. Search for the species by its common or Latin name.",
@@ -1132,7 +1147,6 @@
     "photoAlt": "{name}, photograph",
     "addAnimal": "Add a pet of this species",
     "tocLabel": "In this guide",
-    "updatedOn": "Updated {date}",
     "hygiene": "Cleaning and care",
     "cost": "Budget",
     "withChildren": "With children",
@@ -1178,8 +1192,8 @@
       "sources": "References"
     },
     "belgium": {
-      "title": "Rules to check for your region",
-      "body": "In Belgium, keeping rules vary by region, species and CITES status. The positive lists linked here cover mammals and are not enough to establish the rules for other species. Historical catalogue statuses remain hidden until checked with the competent authorities.",
+      "title": "In Belgium, the rules differ by region",
+      "body": "The positive lists below only cover mammals. For other animals, ask your regional administration.",
       "sources": {
         "wallonia": "Wallonia: positive mammal list and keeping rules",
         "flanders": "Flanders: permitted mammals",
@@ -1190,8 +1204,7 @@
     "review": {
       "badge": "To be confirmed",
       "hint": "Not yet reviewed by our team",
-      "health": "These health notes haven't been reviewed by our team yet. If in any doubt, go by your vet's advice.",
-      "legislation": "Our team hasn't checked this status yet: confirm it with the authorities in your country before acquiring an animal."
+      "health": "These health notes haven't been reviewed by our team yet. If in any doubt, go by your vet's advice."
     },
     "units": {
       "days": "{count, plural, one {# day} other {# days}}",
@@ -1201,9 +1214,11 @@
       "description": "Summary",
       "taxonomy": "Taxonomy",
       "photo": "Photo",
-      "viaGbif": "via GBIF",
       "references": "Further reading",
-      "pubmed": "Scientific literature"
+      "via": "through {name}",
+      "names": "English name",
+      "adaptedFrom": "Text adapted from {name}",
+      "gbifBackbone": "GBIF Backbone Taxonomy"
     },
     "values": {
       "diet": {
@@ -1297,7 +1312,37 @@
       "cage": "Species-appropriate cage",
       "aviary": "Species-appropriate aviary",
       "enclosure": "Species-appropriate enclosure",
-      "pond": "Species-appropriate pond"
+      "pond": "Species-appropriate pond",
+      "heating": "Heating controlled by a thermostat",
+      "uvb": "UVB lighting",
+      "substrate": "Floor substrate",
+      "hides": "Hiding places",
+      "waterBowl": "Water bowl",
+      "branches": "Branches to climb",
+      "filter": "Filter",
+      "baskingPlatform": "Platform to climb out of the water",
+      "thermostat": "Thermostat",
+      "thermometer": "Thermometer and hygrometer"
+    },
+    "contentInFrench": "This text is only available in French for now.",
+    "inherited": "This applies to the species as a whole; the breed may have needs of its own:",
+    "forProfessionals": "{count, plural, one {For professionals: # scientific article} other {For professionals: # scientific articles}}",
+    "sparse": {
+      "title": "This page is still short",
+      "outsideTitle": "We have not written about this species yet",
+      "body": "We only write what we can back up with a source, and we do not have enough yet to advise you on its diet, housing or health. In the meantime, a vet who knows this kind of animal can help."
+    },
+    "euInvasive": {
+      "title": "Invasive alien species in the European Union",
+      "body": "It is on the EU list: Regulation (EU) No 1143/2014 bans buying, selling, breeding, keeping and releasing it. If your animal already lived with you before the species was listed, you may keep it for the rest of its life, provided it can neither escape nor breed.",
+      "link": "Official list, version of {date}",
+      "short": "Invasive species (EU)"
+    },
+    "legalCheck": {
+      "intro": "Whether you may keep this animal depends on the country, sometimes on the region, and changes over time. Rather than show a status we have not checked, here is where to ask before you take the animal in.",
+      "domestic": "For a domestic animal, the rules are mostly about identification, vaccination and sometimes the breed. Your vet or local council can tell you what applies where you live.",
+      "international": "CITES and EU",
+      "speciesPlus": "{name} on Species+"
     }
   },
   "store": {
@@ -1392,7 +1437,7 @@
     "registerTitle": "Sign up",
     "resetPasswordTitle": "Reset password",
     "settingsTitle": "Settings",
-    "speciesDescription": "{name}: a complete practical guide to habitat, feeding, behaviour, health and legislation.",
+    "speciesDescription": "{name}: diet, housing, behaviour, health and the rules on keeping one, with a source for each point.",
     "speciesFallbackDescription": "A practical species guide: habitat, feeding, behaviour, health and legislation.",
     "speciesTitle": "Species guide",
     "storeDescription": "Equipment, food and accessories recommended for the needs of each species, with clearly labelled affiliate links.",
@@ -1739,16 +1784,15 @@
     "submit": "Search",
     "groupsLabel": "Group",
     "groups": {
-      "all": "All",
+      "all": "All groups",
       "mammals": "Mammals",
       "birds": "Birds",
       "reptiles": "Reptiles",
       "amphibians": "Amphibians",
       "fish": "Fish",
-      "insects": "Insects",
+      "insects": "Insects and other invertebrates",
       "arachnids": "Arachnids"
     },
-    "resultsAll": "All guides",
     "resultsFor": "Results for “{query}”",
     "count": "{count, plural, =0 {No guides} one {# guide} other {# guides}}",
     "loading": "Searching the guides…",
@@ -1764,7 +1808,19 @@
     "photoBy": "Photo",
     "more": "{count, plural, one {Show the last guide} other {Show # more guides}}",
     "moreFailed": "The next results couldn't be loaded. Try again.",
-    "textureCredit": "Photographic texture, repeated by reflection:"
+    "textureCredit": "Photographic texture, repeated by reflection:",
+    "photoCredits": "Photo credits",
+    "commonTitle": "Most common pets",
+    "commonMore": "{count, plural, one {Show # more common pet} other {Show # more common pets}}",
+    "browseTitle": "Browse by group",
+    "suggestionsTitle": "Similar names",
+    "gbif": {
+      "title": "Can't see your animal in the list?",
+      "note": "GBIF, the global biodiversity database, knows many more. You will find their name and classification there, but no care advice.",
+      "action": "Search GBIF",
+      "empty": "GBIF has no animal under this name. Try its Latin name.",
+      "failed": "GBIF is not responding right now"
+    }
   },
   "photoPicker": {
     "header": "Your animal’s photo",

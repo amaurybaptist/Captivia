@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+jest.mock('next-intl', () => ({ useLocale: () => 'fr', useTranslations: () => (key: string) => key }));
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
   return { ...actual, api: { ...actual.api, searchSpecies: jest.fn(), getMedia: jest.fn() } };
@@ -36,10 +36,13 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
 
     const photo = await screen.findByRole('img');
     expect(photo.getAttribute('src')).toContain('/images/animals/leopard-gecko');
+    // Les crédits sont sous la liste, hors des choix : toucher une espèce n'ouvre pas un autre site.
+    expect(photo.closest('li')!.querySelector('a')).toBeNull();
+    screen.getByText('speciesSearch.photoCredits').closest('details')!.open = true;
     expect(screen.getByRole('link', { name: 'George Chernilevsky' })).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org/wiki/File:'));
-    expect(screen.getByRole('link', { name: 'Domaine public' }).getAttribute('rel')).toContain('license');
-    fireEvent.click(screen.getByRole('button', { name: /Gecko Léopard/ }));
-    expect(await screen.findByText('onboarding.speciesChosen')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'publicDomain' }).getAttribute('rel')).toContain('license');
+    fireEvent.click(screen.getByRole('option', { name: /Gecko Léopard/ }));
+    expect(await screen.findByText(/onboarding\.speciesChosen/)).toBeInTheDocument();
     expect(mockApi.getMedia).not.toHaveBeenCalled();
   });
 });

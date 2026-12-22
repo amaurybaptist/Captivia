@@ -7,6 +7,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, type Animal } from '@/lib/api';
 import { GUIDE_CATEGORIES, guideCategoryForSpecies, guidePath, isGuideCategory } from '@/lib/guides';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 import { speciesPath } from '@/lib/platform';
 import { photoSources } from '@/content/photos';
@@ -41,13 +42,13 @@ function GuideView() {
     if (!id || !/^\d+$/.test(id)) return;
     let cancelled = false;
     Promise.all([
-      api.getSpecies(id) as Promise<SpeciesData>,
+      api.getSpecies(id, locale) as Promise<SpeciesData>,
       api.getRecommendedEquipment(Number(id)).catch(() => null) as Promise<EquipmentData | null>,
     ]).then(([species, equipment]) => {
       if (!cancelled) { setSheet({ id, species, equipment }); setFailure(null); }
     }).catch(() => { if (!cancelled) setFailure(id); });
     return () => { cancelled = true; };
-  }, [id, attempt]);
+  }, [id, attempt, locale]);
 
   useEffect(() => {
     if (!token) return;
@@ -120,7 +121,7 @@ function GuideView() {
           {results && results.length > 0 ? <ul className="mt-4 grid list-none gap-2 p-0 sm:grid-cols-2">
             {results.map((species) => <li key={species.id}>
               <Link href={guidePath(species.id)} className={buttonClasses({ variant: 'secondary', wrap: true, className: 'w-full justify-start text-left' })}>
-                {speciesDisplayName(locale, species.commonNameFr, species.latin).name}
+                <SpeciesName display={speciesDisplayName(locale, species.commonNameFr, species.latin, species.names)} />
                 <span className="font-mono text-meta text-ink-2">{species.latin}</span>
               </Link>
             </li>)}
@@ -145,7 +146,7 @@ function GuideView() {
       </Alert> : id && !current ? <LoadingPage /> : null}
       {needsCategoryChoice ? <Alert severity="info" title={t(needsWaterChoice ? 'guides.chooseWater' : 'guides.unknownCategory')} /> : null}
 
-      {current ? <Card as="section" title={speciesDisplayName(locale, current.species.profile?.commonNameFr, current.species.profile?.scientificName || current.species.scientificName).name} titleId="guide-selected-species">
+      {current ? <Card as="section" title={<SpeciesName display={speciesDisplayName(locale, current.species.profile?.commonNameFr, current.species.profile?.scientificName || current.species.scientificName, current.species.names)} />} titleId="guide-selected-species">
         <p className="mt-0 text-ink-2">{t('guides.speciesIntro')}</p>
         {documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />}
         {!documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="text-ink-2">{t('guides.noDimensions')}</p> : null}

@@ -3,7 +3,7 @@
  * de l'app). Fonctions pures, sans dépendance à React ni au réseau (testées dans __tests__/species.test.ts).
  */
 import { toIucnCategory, type IucnCategory } from '@/components/ui/Badge';
-import type { SilhouetteKind } from '@/components/ui/AnimalSilhouette';
+import { silhouetteKindOf, type SilhouetteKind } from '@/components/ui/AnimalSilhouette';
 import { isAllowedRemoteImage } from '@/lib/csp';
 
 /* -------------------------------------------------------------------------- */
@@ -117,6 +117,18 @@ export function pickSpeciesPhoto(media: unknown): SpeciesPhoto | null {
   return null;
 }
 
+/** Où la photo a été trouvée : la bibliothèque du site d'origine, ou GBIF pour celles de l'API. */
+export function photoSourceName(photo: SpeciesPhoto): string {
+  if (!photo.src.startsWith('/')) return 'GBIF';
+  try {
+    const host = new URL(photo.sourceUrl).hostname.replace(/^www\./, '');
+    if (host === 'commons.wikimedia.org') return 'Wikimedia Commons';
+    return host.endsWith('inaturalist.org') ? 'iNaturalist' : host;
+  } catch {
+    return 'Wikimedia Commons';
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Groupes (filtres de la recherche)                                           */
 /* -------------------------------------------------------------------------- */
@@ -137,42 +149,76 @@ export const SPECIES_GROUPS: readonly SpeciesGroup[] = [
   { id: 'amphibians', gbifClass: 'Amphibia', category: 'amphibien', silhouette: 'amphibian' },
   { id: 'fish', gbifClass: 'Actinopterygii', category: 'poisson', silhouette: 'fish' },
   { id: 'insects', gbifClass: 'Insecta', category: 'insecte', silhouette: 'invertebrate' },
-  { id: 'arachnids', gbifClass: 'Arachnida', category: 'arachnide', silhouette: 'invertebrate' },
+  { id: 'arachnids', gbifClass: 'Arachnida', category: 'arachnide', silhouette: 'spider' },
 ];
 
 export function speciesGroupById(id: string | null | undefined): SpeciesGroup | null {
   return SPECIES_GROUPS.find((g) => g.id === id) ?? null;
 }
 
+/** Classes publiées par GBIF pour des animaux de nos groupes : « Reptilia » y est éclatée en ordres. */
+const CLASS_ALIASES: Record<string, SpeciesGroup['id']> = {
+  squamata: 'reptiles',
+  testudines: 'reptiles',
+  crocodylia: 'reptiles',
+  sphenodontia: 'reptiles',
+  elasmobranchii: 'fish',
+  chondrichthyes: 'fish',
+  holocephali: 'fish',
+  sarcopterygii: 'fish',
+};
+
 /** Groupe d'une espèce d'après sa classe GBIF ou sa catégorie Captivia. */
 export function speciesGroupOf(value: { class?: string | null; category?: string | null }): SpeciesGroup | null {
   const cls = value.class?.trim().toLowerCase();
   const category = value.category?.trim().toLowerCase();
   return (
-    SPECIES_GROUPS.find((g) => (cls && g.gbifClass.toLowerCase() === cls) || (category && g.category === category)) ?? null
+    SPECIES_GROUPS.find((g) => (cls && g.gbifClass.toLowerCase() === cls) || (category && g.category === category)) ??
+    speciesGroupById(cls ? CLASS_ALIASES[cls] : null)
   );
+}
+
+/**
+ * Libellé du groupe au singulier (« Reptile »). Crevettes et escargots, rangés avec les insectes
+ * dans le catalogue, n'en sont pas : « Invertébré ».
+ */
+export function groupLabelKey(group: SpeciesGroup, silhouette: SilhouetteKind): string {
+  return group.id === 'insects' && silhouette !== 'invertebrate' ? 'home.taxonomy.Invertebrate' : `home.taxonomy.${group.gbifClass}`;
 }
 
 /* -------------------------------------------------------------------------- */
 /* Résultats de recherche et noms                                              */
 /* -------------------------------------------------------------------------- */
 
-/** Résultat de GET /species/search, normalisé (profils Captivia ou repli GBIF). */
+/** Noms courants sourcés, par langue de l'app (le français est le nom de la fiche). */
+export type SpeciesNames = Partial<Record<string, string>>;
+
+/** Résultat de GET /species/search, normalisé (profils Captivia ou recherche GBIF). */
 export interface SpeciesSummary {
   id: number;
   /** Nom vernaculaire français, s'il existe. */
   commonNameFr?: string;
+  /** Noms dans les autres langues, s'il en existe de fiables. */
+  names?: SpeciesNames;
   /** Binôme latin, sans l'autorité. */
   latin: string;
   group: SpeciesGroup | null;
+  silhouette: SilhouetteKind;
   iucn: IucnCategory | null;
+  /** Inscrite sur la liste des espèces exotiques envahissantes de l'Union. */
+  euInvasive: boolean;
 }
 
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
 
+export function speciesNamesOf(raw: unknown): SpeciesNames {
+  if (!raw || typeof raw !== 'object') return {};
+  return Object.fromEntries(Object.entries(raw).filter((entry): entry is [string, string] => str(entry[1]) !== undefined));
+}
+
 /**
  * Deux formes coexistent : les profils Captivia (`vernacularName`, `category`, `scientificName`
- * = binôme, `canonicalName` = nom français) et le repli GBIF (`vernacularNames[]`, `class`,
+ * = binôme, `canonicalName` = nom français) et la recherche GBIF (`vernacularNames[]`, `class`,
  * `canonicalName` = binôme, `scientificName` avec l'autorité).
  */
 export function normalizeSpeciesResult(raw: unknown): SpeciesSummary | null {
@@ -186,9 +232,12 @@ export function normalizeSpeciesResult(raw: unknown): SpeciesSummary | null {
   return {
     id: r.key,
     commonNameFr: commonNameFr && commonNameFr !== latin ? commonNameFr : undefined,
+    names: speciesNamesOf(r.names),
     latin,
     group: speciesGroupOf({ class: str(r.class), category: str(r.category) }),
+    silhouette: silhouetteKindOf(str(r.group), str(r.class), str(r.category)),
     iucn: iucnCategoryOf(str(r.iucnStatus)),
+    euInvasive: r.euInvasive === true,
   };
 }
 
@@ -197,12 +246,30 @@ export function iucnCategoryOf(value: string | null | undefined): IucnCategory |
   return value ? toIucnCategory(value.replace(/_/g, ' ')) : null;
 }
 
+export interface SpeciesDisplayName {
+  name: string;
+  /** `la` : aucun nom courant ; `fr` : nom français montré dans une autre langue, faute de traduction. */
+  lang?: 'fr' | 'la';
+  /** Le nom affiché est le nom latin : il ne se répète pas en sous-titre. */
+  isLatin: boolean;
+  latin: string;
+}
+
 /**
- * Nom affiché en titre : les noms vernaculaires de l'API sont en français ; dans les autres
- * langues, la fiche est titrée par son binôme latin (même règle que les métadonnées SEO).
+ * Nom d'une espèce ou d'une race, la même règle sur tous les écrans : le nom dans la langue de
+ * l'app s'il existe, sinon le nom français (à baliser `lang="fr"`, avec le nom latin à côté), sinon
+ * le nom latin. Jamais de nom traduit par nos soins.
  */
-export function speciesDisplayName(locale: string, commonNameFr: string | undefined, latin: string): { name: string; isLatin: boolean } {
-  return locale === 'fr' && commonNameFr ? { name: commonNameFr, isLatin: false } : { name: latin, isLatin: true };
+export function speciesDisplayName(
+  locale: string,
+  commonNameFr: string | null | undefined,
+  latin: string,
+  names?: SpeciesNames | null,
+): SpeciesDisplayName {
+  const own = locale === 'fr' ? commonNameFr : names?.[locale];
+  const name = own?.trim() || commonNameFr?.trim();
+  if (!name || sameName(name, latin)) return { name: latin, lang: 'la', isLatin: true, latin };
+  return { name, ...(locale !== 'fr' && !own?.trim() ? { lang: 'fr' as const } : {}), isLatin: false, latin };
 }
 
 /** Deux noms identiques à la casse et aux espaces près (« Abyssin » / « abyssin ») : à n'afficher qu'une fois. */

@@ -145,7 +145,7 @@ export default function AnimalsListPage() {
 
   return (
     <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+      {animals.length > 0 ? <GuestSaveBanner animalName={animals[0].name} /> : null}
       <SectionHeader
         title={t('animals.myAnimals')}
         marginNote={loading ? undefined : t('animals.list.count', { count: animals.length })}
@@ -189,7 +189,7 @@ export default function AnimalsListPage() {
                   <AnimalCard
                     name={animal.name}
                     latin={latinName(sheet, animal.speciesName) ?? undefined}
-                    kind={silhouetteKindOf(sheet?.class ?? sheet?.profile?.category)}
+                    kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
                     photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}

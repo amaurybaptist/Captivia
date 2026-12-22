@@ -90,7 +90,7 @@ export function useTodayData(token: string | null, locale: string): TodayData {
         }),
         ...speciesIds.map(async (id) => {
           const [sheet, health] = await Promise.allSettled([
-            api.getSpecies(String(id)),
+            api.getSpecies(String(id), locale),
             api.getSpeciesHealth(String(id), undefined, locale),
           ]);
           if (stale()) return;

@@ -4,26 +4,19 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { api, ApiError, type SpeciesRoutineTemplate } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { localDayKey } from '@/lib/dates';
 import { ANIMAL_LIMIT_CODE } from '@/lib/guest';
 import { checkPhotoUrl, compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
-import { Button, ExternalLink, Field, Steps, cx } from '@/components/ui';
+import { Button, Field, Steps, cx } from '@/components/ui';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
-import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
-import { photoCredit, SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
-
-interface SpeciesResult {
-  key: number;
-  scientificName: string;
-  canonicalName?: string;
-  vernacularName?: string;
-}
+import SpeciesPicker, { SPECIES_ERROR_CODES, type PickedSpecies } from './SpeciesPicker';
 
 export interface AddAnimalFlowProps {
   token: string;
   /** Invité : le message de limite explique le compte, sinon l'abonnement. */
   isGuest: boolean;
   /** Espèce déjà choisie (bouton « Ajouter à mes animaux » d'une fiche espèce) : on passe à l'étape 2. */
-  preselected?: { id: number; name: string } | null;
+  preselected?: { id: number; name: string; label?: string } | null;
   /** Animal créé (la liste peut se recharger) ; `name` sert au message de confirmation. */
   onCreated: (name: string) => void;
   /** Routines ajoutées (nombre) : message de confirmation. */
@@ -58,42 +51,6 @@ const ROUTINE_TYPE_KEYS: Record<string, string> = {
 
 const FREQUENCIES = ['daily', 'every_2_days', 'every_3_days', 'weekly', 'monthly', 'once', 'hourly', 'custom'];
 
-function SpeciesOption({ species, onSelect }: { species: SpeciesResult; onSelect: () => void }) {
-  const t = useTranslations();
-  const ref = useRef<HTMLLIElement>(null);
-  const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
-  useEffect(() => {
-    if (near || !ref.current) return;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) setNear(true);
-    }, { rootMargin: '300px' });
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [near]);
-  const name = species.vernacularName || species.canonicalName || species.scientificName;
-  const photo = useSpeciesPhoto(species.key, near, { latin: species.scientificName, commonNameFr: name });
-  const credit = photo.status === 'ready' && photo.photo ? photoCredit(photo.photo) : null;
-  return (
-    <li ref={ref}>
-      <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 rounded-control px-2 py-2 hover:bg-sunken">
-        <SpeciesPhotoFigure state={photo} alt={name} fallbackKind="other" ratio="1/1" className="size-14" creditPlacement="external" />
-        <button type="button" onClick={onSelect} className="grid min-h-11 min-w-0 content-center gap-0.5 text-left">
-          <span className="truncate font-medium text-ink">{name}</span>
-          <i lang="la" className="latin truncate text-ui text-ink-2">{species.scientificName}</i>
-        </button>
-      </div>
-      {credit ? (
-        <p className="m-0 pl-[4.25rem] font-mono text-meta break-words text-ink-2">
-          {t('speciesSearch.photoBy')}{' '}
-          <ExternalLink href={credit.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">{credit.author}</ExternalLink>
-          {' · '}
-          <ExternalLink href={credit.licenseUrl} rel="license" className="text-ink-2 underline decoration-1 underline-offset-2">{credit.license}</ExternalLink>
-        </p>
-      ) : null}
-    </li>
-  );
-}
-
 /**
  * Ajout d'un animal en trois étapes (DESIGN.md § 5.11, `Steps`) : l'espèce, puis le nom et la
  * naissance, puis le premier soin (routines recommandées pour l'espèce, à cocher). Utilisé en
@@ -119,12 +76,7 @@ export default function AddAnimalFlow({
   const firstRender = useRef(true);
 
   // Étape 1 : espèce
-  const [speciesQuery, setSpeciesQuery] = useState(preselected?.name ?? '');
-  const [speciesId, setSpeciesId] = useState<number | null>(preselected?.id ?? null);
-  const [speciesName, setSpeciesName] = useState(preselected?.name ?? '');
-  const [results, setResults] = useState<SpeciesResult[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [showResults, setShowResults] = useState(false);
+  const [species, setSpecies] = useState<PickedSpecies | null>(preselected ?? null);
 
   // Étape 2 : identité
   const [name, setName] = useState('');
@@ -134,6 +86,9 @@ export default function AddAnimalFlow({
   const [photoUrl, setPhotoUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; birthDate?: string }>({});
+  const nameRef = useRef<HTMLInputElement>(null);
+  const birthDateRef = useRef<HTMLInputElement>(null);
 
   // Étape 3 : premier soin (routines recommandées de l'espèce, module D)
   const [createdId, setCreatedId] = useState<string | null>(null);
@@ -155,34 +110,6 @@ export default function AddAnimalFlow({
     headingRef.current?.focus();
   }, [step]);
 
-  // Recherche d'espèce (300 ms après la dernière frappe, 2 caractères minimum).
-  useEffect(() => {
-    if (speciesQuery.length < 2 || speciesId) {
-      setResults([]);
-      return;
-    }
-    const timer = setTimeout(async () => {
-      setSearching(true);
-      try {
-        const data = await api.searchSpecies(speciesQuery, 10);
-        setResults((data.results || []) as SpeciesResult[]);
-        setShowResults(true);
-      } catch (error) {
-        console.error('Species search error:', error);
-      } finally {
-        setSearching(false);
-      }
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [speciesQuery, speciesId]);
-
-  const selectSpecies = (species: SpeciesResult) => {
-    setSpeciesId(species.key);
-    setSpeciesName(species.canonicalName || species.scientificName);
-    setSpeciesQuery(species.vernacularName ? `${species.vernacularName} (${species.scientificName})` : species.scientificName);
-    setShowResults(false);
-  };
-
   const handlePhotoFile = async (file: Blob) => {
     try {
       setPhotoUrl(await compressImageToDataUrl(file));
@@ -192,7 +119,7 @@ export default function AddAnimalFlow({
           ? t('animals.photoTooLarge')
           : isUnsupportedImageError(err)
             ? t('animals.photoUnsupported')
-            : t('animals.errorAdding'));
+            : t('animals.photoUpdateError'));
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
@@ -200,11 +127,19 @@ export default function AddAnimalFlow({
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
-      setFormError(t('animals.nameRequired'));
+    // Une date à moitié saisie arrive vide : seul le champ sait qu'elle est incomplète.
+    const birthDateError = birthDateRef.current?.validity?.badInput
+      ? t('animals.forms.dateInvalid')
+      : birthDate > localDayKey(new Date())
+        ? t('animals.forms.dateFuture')
+        : undefined;
+    const found = { name: name.trim() ? undefined : t('animals.nameRequired'), birthDate: birthDateError };
+    setFieldErrors(found);
+    if (found.name || found.birthDate) {
+      (found.name ? nameRef : birthDateRef).current?.focus();
       return;
     }
-    if (!speciesId) {
+    if (!species) {
       setFormError(t('animals.speciesRequired'));
       setStep(0);
       return;
@@ -220,7 +155,7 @@ export default function AddAnimalFlow({
       const created = await api.createAnimal(
         {
           name: name.trim(),
-          speciesId,
+          speciesId: species.id,
           birthDate: birthDate || undefined,
           sex: sex || undefined,
           notes: notes || undefined,
@@ -260,12 +195,7 @@ export default function AddAnimalFlow({
       setFormError(
         t(
           errorKey(error, {
-            codes: {
-              SPECIES_NOT_FOUND: 'animals.speciesUnavailable',
-              SPECIES_NOT_ANIMAL: 'animals.speciesUnavailable',
-              SPECIES_UNSUPPORTED_GROUP: 'animals.speciesUnavailable',
-              SPECIES_LOOKUP_UNAVAILABLE: 'animals.speciesLookupUnavailable',
-            },
+            codes: SPECIES_ERROR_CODES,
             fallback: 'animals.errorAdding',
           }),
         ),
@@ -319,7 +249,6 @@ export default function AddAnimalFlow({
 
   const stepLabels = [t('onboarding.stepSpecies'), t('onboarding.stepIdentity'), t('onboarding.stepCare')];
   const Heading = `h${headingLevel}` as const;
-  const listId = `${uid}-species-list`;
 
   return (
     <div className={cx('grid gap-5', className)}>
@@ -338,58 +267,14 @@ export default function AddAnimalFlow({
             </Heading>
             <p className="m-0 text-ui text-ink-2">{t('onboarding.speciesText')}</p>
           </div>
-          <div className="relative">
-            <Field label={t('animals.species')} hint={speciesId ? undefined : t('onboarding.speciesHint')} required id="animal-species">
-              <input
-                type="text"
-                role="combobox"
-                aria-expanded={showResults && results.length > 0}
-                aria-controls={listId}
-                aria-autocomplete="list"
-                autoComplete="off"
-                value={speciesQuery}
-                onChange={(e) => {
-                  setSpeciesQuery(e.target.value);
-                  setSpeciesId(null);
-                  setShowResults(true);
-                }}
-                onFocus={() => results.length > 0 && setShowResults(true)}
-                placeholder={t('animals.speciesPlaceholder')}
-              />
-            </Field>
-            {searching ? (
-              <span role="status" className="absolute top-9 right-3 font-mono text-meta text-ink-2">
-                {t('onboarding.searching')}
-              </span>
-            ) : null}
-            {showResults && results.length > 0 ? (
-              <ul
-                id={listId}
-                aria-label={t('onboarding.resultsLabel')}
-                className="absolute z-20 mt-1 max-h-64 w-full list-none overflow-y-auto rounded-control border border-line-strong bg-surface p-1 shadow-overlay"
-              >
-                {results.map((species) => <SpeciesOption key={species.key} species={species} onSelect={() => selectSpecies(species)} />)}
-              </ul>
-            ) : null}
-          </div>
-          {speciesId ? (
-            <p className="m-0 flex items-center gap-2 text-ui text-ok" role="status">
-              <svg viewBox="0 0 16 16" className="size-4 shrink-0" aria-hidden="true">
-                <circle cx="8" cy="8" r="7" fill="currentColor" />
-                <path d="M4.8 8.3 7 10.4l4.2-4.6" fill="none" stroke="var(--surface)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span>
-                {t('onboarding.speciesChosen')} <i lang="la" className="latin text-ink">{speciesName}</i>
-              </span>
-            </p>
-          ) : null}
+          <SpeciesPicker id="animal-species" label={t('animals.species')} value={species} onChange={setSpecies} />
           {formError ? (
             <p role="alert" className="m-0 text-ui font-medium text-danger">
               {formError}
             </p>
           ) : null}
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => { setFormError(''); setStep(1); }} disabled={!speciesId}>
+            <Button onClick={() => { setFormError(''); setStep(1); }} disabled={!species}>
               {t('common.next')}
             </Button>
             {cancellable ? (
@@ -408,17 +293,19 @@ export default function AddAnimalFlow({
               {t('onboarding.identityTitle')}
             </Heading>
             <p className="m-0 text-ui text-ink-2">
-              {t('onboarding.identityText')} <i lang="la" className="latin text-ink">{speciesName}</i>
+              {t('onboarding.identityText')}{' '}
+              {species?.label ? <span className="text-ink">{species.label} · </span> : null}
+              <i lang="la" className="latin text-ink">{species?.name}</i>
             </p>
           </div>
-          <Field label={t('animals.animalName')} required id="animal-name">
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />
+          <Field label={t('animals.animalName')} required error={fieldErrors.name} id="animal-name">
+            <input ref={nameRef} type="text" value={name} onChange={(e) => { setName(e.target.value); setFieldErrors((found) => ({ ...found, name: undefined })); }} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t('animals.birthDate')} hint={t('animals.birthDateHelp')} id="animal-birthdate">
-              <input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="font-mono" />
+            <Field label={t('animals.birthDate')} hint={t('animals.birthDateHelp')} error={fieldErrors.birthDate} id="animal-birthdate">
+              <input ref={birthDateRef} type="date" value={birthDate} max={localDayKey(new Date())} onChange={(e) => { setBirthDate(e.target.value); setFieldErrors((found) => ({ ...found, birthDate: undefined })); }} className="font-mono" />
             </Field>
-            <fieldset className="m-0 grid min-w-0 gap-1.5 border-0 p-0">
+            <fieldset className="m-0 grid min-w-0 content-start gap-1.5 border-0 p-0">
               <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t('animals.sex')}</legend>
               <div className="grid grid-cols-3 gap-1 rounded-control border border-line-field p-1">
                 {['male', 'female', 'unknown'].map((value) => (

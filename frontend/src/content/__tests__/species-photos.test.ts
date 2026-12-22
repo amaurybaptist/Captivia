@@ -19,9 +19,9 @@ describe('correspondance des photos d’espèces validées', () => {
     ['Mesocricetus auratus', 'Hamster doré', '/images/animals/syrian-hamster'],
     ['Mustela putorius furo', 'Furet', '/images/animals/ferret'],
     ['Chinchilla lanigera', 'Chinchilla', '/images/animals/chinchilla'],
-    ['Mus musculus domesticus', 'Souris blanche domestique', '/images/animals/domestic-mouse'],
+    ['Mus musculus domesticus', 'Souris domestique', '/images/animals/domestic-mouse'],
     ['Rattus norvegicus domesticus', 'Rat domestique', '/images/animals/domestic-rat'],
-    ['Serinus canaria domesticus', 'Canari', '/images/animals/canary'],
+    ['Serinus canaria domestica', 'Canari', '/images/animals/canary'],
     ['Psittacus erithacus', 'Perroquet Gris d\'Afrique', '/images/animals/african-grey'],
     ['Boa constrictor', 'Boa Constricteur', '/images/animals/boa-constrictor'],
     ['Python regius', 'Python Royal', '/images/animals/ball-python'],
@@ -242,6 +242,15 @@ describe('correspondance des photos d’espèces validées', () => {
 
   it('reconnaît l’ara quand son nom vernaculaire est le binôme latin retiré par la normalisation', () => {
     expect(curatedSpeciesPhoto('Ara ararauna')?.src).toContain('/images/animals/blue-yellow-macaw-');
+  });
+
+  it.each([
+    ['Meriones unguiculatus', 'Gerbille de Mongolie', 'mongolian-gerbil'],
+    ['Grammostola rosea', 'Mygale rose', 'grammostola-rosea'],
+    ['Hyla arborea', 'Rainette verte', 'european-tree-frog'],
+    ['Eublepharis macularius', undefined, 'leopard-gecko'],
+  ])('%s garde sa photo quand son nom français change (%s)', (latin, name, slug) => {
+    expect(curatedSpeciesPhoto(latin, name)?.src).toContain(slug);
   });
 
   it('exige le nom du profil lorsque plusieurs races partagent le même taxon', () => {

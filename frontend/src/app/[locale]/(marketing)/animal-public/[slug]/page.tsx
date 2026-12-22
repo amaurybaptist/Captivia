@@ -1,11 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { api, type PublicAnimalProfile } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { Link } from '@/i18n/navigation';
-import { Card, EmptyState, Figure, SectionHeader, Skeleton, SkeletonGroup, SkeletonText, buttonClasses } from '@/components/ui';
+import { Card, EmptyState, Figure, SectionHeader, Skeleton, SkeletonGroup, SkeletonText, buttonClasses, silhouetteKindOf } from '@/components/ui';
+import { SpeciesName } from '@/components/species/SpeciesName';
+import { speciesDisplayName } from '@/lib/species';
 
 /** Date calendaire de l'API (minuit UTC) : affichée sans décalage de fuseau. */
 const CALENDAR_DATE = /^\d{4}-\d{2}-\d{2}(T00:00(:00(\.000)?)?Z)?$/;
@@ -87,8 +89,9 @@ export default function AnimalPublicPage({
   }
 
   const sex = data.sex === 'male' ? t('animals.male') : data.sex === 'female' ? t('animals.female') : data.sex ? t('animals.unknown') : null;
-  const facts = [
-    data.species?.commonName ? { label: t('animals.species'), value: data.species.commonName } : null,
+  const speciesName = data.species ? speciesDisplayName(locale, data.species.commonName, data.species.scientificName, data.species.names) : null;
+  const facts: Array<{ label: string; value: ReactNode; mono?: boolean }> = [
+    speciesName && !speciesName.isLatin ? { label: t('animals.species'), value: <SpeciesName display={speciesName} /> } : null,
     sex ? { label: t('animals.sex'), value: sex } : null,
     // « Né en » / « Née en » selon le sexe connu ; forme neutre sinon.
     data.birthYear
@@ -100,7 +103,7 @@ export default function AnimalPublicPage({
           }),
         }
       : null,
-  ].filter((fact): fact is { label: string; value: string; mono?: boolean } => fact !== null);
+  ].filter((fact) => fact !== null);
 
   return (
     <div className="cv-container py-8 sm:py-12">
@@ -109,7 +112,7 @@ export default function AnimalPublicPage({
           {data.photo ? (
             <Figure ratio="1/1" className="w-40 sm:w-full" src={data.photo} alt={data.name} userPhoto />
           ) : (
-            <Figure ratio="1/1" className="w-40 sm:w-full" fallbackKind="other" />
+            <Figure ratio="1/1" className="w-40 sm:w-full" fallbackKind={silhouetteKindOf(data.species?.group)} />
           )}
           <SectionHeader title={data.name} latin={data.species?.scientificName || undefined} />
         </div>

@@ -354,20 +354,34 @@
       "dayOfMonth": "Tag des Monats (1-31)",
       "everyHours": "Alle X Stunden (1-24)",
       "everyNHours": "{count, plural, one {Stündlich} other {Alle # Stunden}}",
-      "speciesGuide": "Artensteckbrief"
+      "speciesGuide": "Artensteckbrief",
+      "noFeeding": "Für diese Art haben wir noch keine geprüften Fütterungshinweise. Fragen Sie Ihre Tierarztpraxis, bevor Sie das Futter umstellen.",
+      "foodProducts": "Beispiele aus dem Handel",
+      "foodProductsNote": "Eine Liste aus einer offenen Datenbank, keine Empfehlung. Alter, Gewicht und Gesundheit Ihres Tieres entscheiden über das passende Futter.",
+      "habitatOnSpecies": "Haltung, Verhalten und Quellen auf der Artseite"
     },
     "photoUrlInsecure": "Diese Bildadresse ist nicht sicher. Verwenden Sie eine Adresse, die mit https:// beginnt, oder wählen Sie eine Datei.",
     "photoUrlInvalid": "Diese Bildadresse ist ungültig. Fügen Sie die vollständige Adresse (https://…) ein oder wählen Sie eine Datei.",
     "photoUpdateError": "Das Foto konnte nicht gespeichert werden. Versuchen Sie es erneut.",
     "speciesUnavailable": "Diese Art kann nicht hinzugefügt werden. Bitte wählen Sie eine andere aus der Liste.",
-    "speciesLookupUnavailable": "Diese Art kann gerade nicht überprüft werden. Bitte versuchen Sie es in ein paar Minuten erneut."
+    "speciesLookupUnavailable": "Diese Art kann gerade nicht überprüft werden. Bitte versuchen Sie es in ein paar Minuten erneut.",
+    "forms": {
+      "dateInvalid": "Dieses Datum ist unvollständig oder existiert nicht.",
+      "dateFuture": "Dieses Datum liegt in der Zukunft."
+    },
+    "speciesNoMatch": "Keine Art zu „{query}“. Versuchen Sie einen kürzeren oder den lateinischen Namen.",
+    "speciesQuick": "Häufige Haustiere",
+    "speciesClose": "Ähnliche Namen wie „{query}“:",
+    "speciesInvasive": "Diese Art steht auf der Liste invasiver gebietsfremder Arten der Europäischen Union: Ihre Haltung ist geregelt.",
+    "speciesInvasiveLink": "Lesen, was die Regel sagt"
   },
   "attribution": {
     "wikipediaPrefix": "Quelle:",
     "wikipediaName": "Wikipedia",
     "license": "CC BY-SA 4.0",
     "gbifPrefix": "Vorkommensdaten:",
-    "gbifName": "GBIF.org"
+    "gbifName": "GBIF.org",
+    "publicDomain": "Gemeinfrei"
   },
   "auth": {
     "backToLogin": "Zurück zur Anmeldung",
@@ -592,7 +606,8 @@
       "Plantae": "Pflanze",
       "Fungi": "Pilz",
       "Bacteria": "Bakterium",
-      "Archaea": "Archaeon"
+      "Archaea": "Archaeon",
+      "Invertebrate": "Wirbelloses Tier"
     }
   },
   "landing": {
@@ -816,7 +831,8 @@
       "suggestions": "Vorschläge",
       "results": "{count, plural, one {# Porträt gefunden} other {# Porträts gefunden}}",
       "resultsTitle": "Ergebnisse",
-      "unavailable": "Die Suche ist gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal."
+      "unavailable": "Die Suche ist gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
+      "suggestionCount": "{count, plural, =0 {Keine Vorschläge} one {# Vorschlag} other {# Vorschläge}}"
     },
     "faq": {
       "title": "Was man uns oft fragt",
@@ -1075,8 +1091,7 @@
     "food": "Ernährung",
     "health": "Gesundheit",
     "legal": "Rechtliches",
-    "noHealthData": "Keine Gesundheitsdaten verfügbar",
-    "noLegalData": "Keine rechtlichen Daten verfügbar",
+    "noHealthData": "Für dieses Tier haben wir noch keine belegten Gesundheitshinweise. Fragen Sie am besten Ihre Tierarztpraxis.",
     "permitRequired": "Genehmigung erforderlich",
     "permits": "Erforderliche Genehmigungen",
     "prevention": "Vorbeugung",
@@ -1091,7 +1106,8 @@
       "season": "Zuchtsaison",
       "sexualMaturity": "Geschlechtsreife",
       "gestation": "Tragzeit",
-      "incubation": "Brutdauer"
+      "incubation": "Brutdauer",
+      "clutchSize": "Eier pro Gelege"
     },
     "restrictions": "Einschränkungen",
     "scientificReferences": "Wissenschaftliche Referenzen",
@@ -1113,7 +1129,6 @@
     "foodsToAvoid": "Zu vermeidende Futtermittel",
     "specificNeeds": "Besondere Bedürfnisse",
     "annex": "Anhang {value}",
-    "euAnnexLabel": "EU-Anhang:",
     "loading": "Steckbrief wird geöffnet …",
     "notFoundTitle": "Dieser Steckbrief ist nicht auffindbar",
     "notFoundBenefit": "Vielleicht ist der Link unvollständig oder der Steckbrief wurde entfernt. Suchen Sie die Art über ihren deutschen oder lateinischen Namen.",
@@ -1125,7 +1140,6 @@
     "photoAlt": "{name}, Fotografie",
     "addAnimal": "Tier dieser Art hinzufügen",
     "tocLabel": "In diesem Steckbrief",
-    "updatedOn": "Aktualisiert am {date}",
     "hygiene": "Reinigung und Pflege",
     "cost": "Kosten",
     "withChildren": "Mit Kindern",
@@ -1171,8 +1185,8 @@
       "sources": "Quellen"
     },
     "belgium": {
-      "title": "Regeln für Ihre Region prüfen",
-      "body": "In Belgien unterscheiden sich die Haltungsvorschriften je nach Region, Art und CITES-Status. Die verlinkten Positivlisten betreffen Säugetiere und reichen nicht aus, um die Vorschriften für andere Arten festzustellen. Historische Katalogangaben bleiben ausgeblendet, bis sie von den zuständigen Behörden geprüft wurden.",
+      "title": "In Belgien gelten je nach Region andere Regeln",
+      "body": "Die hier verlinkten Positivlisten betreffen nur Säugetiere. Für andere Tiere fragen Sie die Verwaltung Ihrer Region.",
       "sources": {
         "wallonia": "Wallonien: Positivliste der Säugetiere und Haltungsvorschriften",
         "flanders": "Flandern: erlaubte Säugetiere",
@@ -1183,8 +1197,7 @@
     "review": {
       "badge": "Noch zu prüfen",
       "hint": "Noch nicht von unserem Team geprüft",
-      "health": "Diese Hinweise wurden von unserem Team noch nicht geprüft. Im Zweifel zählt das Urteil Ihrer Tierärztin oder Ihres Tierarztes.",
-      "legislation": "Unser Team hat diesen Status noch nicht geprüft: Klären Sie ihn vor jeder Anschaffung mit den Behörden Ihres Landes."
+      "health": "Diese Hinweise wurden von unserem Team noch nicht geprüft. Im Zweifel zählt das Urteil Ihrer Tierärztin oder Ihres Tierarztes."
     },
     "units": {
       "days": "{count, plural, one {# Tag} other {# Tage}}",
@@ -1194,9 +1207,11 @@
       "description": "Beschreibung",
       "taxonomy": "Systematik",
       "photo": "Foto",
-      "viaGbif": "über GBIF",
       "references": "Literatur",
-      "pubmed": "Fachliteratur"
+      "via": "über {name}",
+      "names": "Deutscher Name",
+      "adaptedFrom": "Text nach {name}",
+      "gbifBackbone": "GBIF Backbone Taxonomy"
     },
     "values": {
       "diet": {
@@ -1290,7 +1305,37 @@
       "cage": "Artgerechter Käfig",
       "aviary": "Artgerechte Voliere",
       "enclosure": "Artgerechtes Gehege",
-      "pond": "Artgerechter Teich"
+      "pond": "Artgerechter Teich",
+      "heating": "Heizung mit Thermostatregelung",
+      "uvb": "UVB-Beleuchtung",
+      "substrate": "Bodengrund",
+      "hides": "Verstecke",
+      "waterBowl": "Wassernapf",
+      "branches": "Kletteräste",
+      "filter": "Filter",
+      "baskingPlatform": "Plattform zum Verlassen des Wassers",
+      "thermostat": "Thermostat",
+      "thermometer": "Thermometer und Hygrometer"
+    },
+    "contentInFrench": "Dieser Text liegt bisher nur auf Französisch vor.",
+    "inherited": "Diese Angaben gelten für die Art, die Rasse kann eigene Bedürfnisse haben:",
+    "forProfessionals": "{count, plural, one {Für Fachleute: # wissenschaftlicher Artikel} other {Für Fachleute: # wissenschaftliche Artikel}}",
+    "sparse": {
+      "title": "Diese Seite ist noch kurz",
+      "outsideTitle": "Zu dieser Art haben wir noch keinen eigenen Text",
+      "body": "Wir schreiben nur, was wir belegen können. Für Futter, Haltung und Gesundheit fehlen uns hier noch verlässliche Quellen. Bis dahin hilft eine Tierarztpraxis, die sich mit solchen Tieren auskennt."
+    },
+    "euInvasive": {
+      "title": "Invasive gebietsfremde Art in der Europäischen Union",
+      "body": "Sie steht auf der Unionsliste: Die Verordnung (EU) Nr. 1143/2014 verbietet Kauf, Verkauf, Zucht, Haltung und Freisetzung. Lebte Ihr Tier schon vor der Aufnahme der Art bei Ihnen, dürfen Sie es bis zu seinem Lebensende behalten, sofern es weder entweichen noch sich vermehren kann.",
+      "link": "Amtliche Liste, Fassung vom {date}",
+      "short": "Invasive Art (EU)"
+    },
+    "legalCheck": {
+      "intro": "Ob Sie dieses Tier halten dürfen, hängt vom Land ab, manchmal von der Region, und ändert sich mit der Zeit. Statt einen ungeprüften Status anzuzeigen, nennen wir Ihnen die Stellen, bei denen Sie vor der Anschaffung nachfragen können.",
+      "domestic": "Bei Haustieren betreffen die Regeln vor allem Kennzeichnung, Impfungen und manchmal die Rasse. Was bei Ihnen gilt, sagt Ihnen Ihre Tierarztpraxis oder Ihre Gemeinde.",
+      "international": "CITES und EU",
+      "speciesPlus": "{name} in Species+"
     }
   },
   "store": {
@@ -1392,7 +1437,7 @@
     "registerTitle": "Registrieren",
     "resetPasswordTitle": "Passwort zurücksetzen",
     "settingsTitle": "Einstellungen",
-    "speciesDescription": "{name}: praktisches Artenporträt zu Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
+    "speciesDescription": "{name}: Futter, Haltung, Verhalten, Gesundheit und Halteregeln, jeweils mit Quelle.",
     "speciesFallbackDescription": "Praktisches Artenporträt: Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
     "speciesTitle": "Artenporträt",
     "storeDescription": "Ausstattung, Futter und Zubehör, empfohlen nach den Bedürfnissen jeder Art, mit klar gekennzeichneten Affiliate-Links.",
@@ -1739,16 +1784,15 @@
     "submit": "Suchen",
     "groupsLabel": "Gruppe",
     "groups": {
-      "all": "Alle",
+      "all": "Alle Gruppen",
       "mammals": "Säugetiere",
       "birds": "Vögel",
       "reptiles": "Reptilien",
       "amphibians": "Amphibien",
       "fish": "Fische",
-      "insects": "Insekten",
+      "insects": "Insekten und andere Wirbellose",
       "arachnids": "Spinnentiere"
     },
-    "resultsAll": "Alle Steckbriefe",
     "resultsFor": "Ergebnisse für „{query}“",
     "count": "{count, plural, =0 {Kein Steckbrief} one {# Steckbrief} other {# Steckbriefe}}",
     "loading": "Steckbriefe werden gesucht …",
@@ -1764,7 +1808,19 @@
     "photoBy": "Foto",
     "more": "{count, plural, one {Letzten Steckbrief anzeigen} other {# weitere Steckbriefe anzeigen}}",
     "moreFailed": "Weitere Ergebnisse konnten nicht geladen werden. Bitte erneut versuchen.",
-    "textureCredit": "Fotografische Textur, durch Spiegelung wiederholt:"
+    "textureCredit": "Fotografische Textur, durch Spiegelung wiederholt:",
+    "photoCredits": "Bildnachweise",
+    "commonTitle": "Häufige Haustiere",
+    "commonMore": "{count, plural, one {# weiteres häufiges Haustier zeigen} other {# weitere häufige Haustiere zeigen}}",
+    "browseTitle": "Nach Gruppe stöbern",
+    "suggestionsTitle": "Ähnliche Namen",
+    "gbif": {
+      "title": "Ihr Tier steht nicht in der Liste?",
+      "note": "GBIF, die weltweite Datenbank zur Artenvielfalt, kennt viele weitere. Dort finden Sie Namen und Einordnung, aber keine Haltungstipps.",
+      "action": "In GBIF suchen",
+      "empty": "GBIF führt kein Tier unter diesem Namen. Versuchen Sie es mit dem lateinischen Namen.",
+      "failed": "GBIF antwortet gerade nicht"
+    }
   },
   "photoPicker": {
     "header": "Foto Ihres Tieres",

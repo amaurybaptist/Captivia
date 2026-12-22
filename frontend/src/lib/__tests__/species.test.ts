@@ -79,8 +79,17 @@ describe('pickSpeciesPhoto', () => {
 describe('résultats et noms', () => {
   it('profil Captivia : nom français, binôme, groupe par catégorie', () => {
     expect(
-      normalizeSpeciesResult({ key: 1, scientificName: 'Eublepharis macularius', canonicalName: 'Gecko léopard', vernacularName: 'Gecko léopard', category: 'reptile' }),
-    ).toEqual({ id: 1, commonNameFr: 'Gecko léopard', latin: 'Eublepharis macularius', group: expect.objectContaining({ id: 'reptiles' }), iucn: null });
+      normalizeSpeciesResult({ key: 1, scientificName: 'Eublepharis macularius', canonicalName: 'Gecko léopard', vernacularName: 'Gecko léopard', category: 'reptile', group: 'lizard', names: { en: 'Leopard gecko', de: '' } }),
+    ).toEqual({
+      id: 1,
+      commonNameFr: 'Gecko léopard',
+      names: { en: 'Leopard gecko' },
+      latin: 'Eublepharis macularius',
+      group: expect.objectContaining({ id: 'reptiles' }),
+      silhouette: 'reptile',
+      iucn: null,
+      euInvasive: false,
+    });
   });
 
   it('repli GBIF : binôme sans autorité, classe, statut UICN', () => {
@@ -94,10 +103,27 @@ describe('résultats et noms', () => {
     expect(normalizeSpeciesResult(null)).toBeNull();
   });
 
-  it('titre : nom français en français, binôme latin ailleurs', () => {
-    expect(speciesDisplayName('fr', 'Boa constricteur', 'Boa constrictor')).toEqual({ name: 'Boa constricteur', isLatin: false });
-    expect(speciesDisplayName('en', 'Boa constricteur', 'Boa constrictor')).toEqual({ name: 'Boa constrictor', isLatin: true });
-    expect(speciesDisplayName('fr', undefined, 'Boa constrictor').isLatin).toBe(true);
+  it('nom affiché : la langue de l’app, sinon le français balisé, sinon le latin', () => {
+    const names = { en: 'Dog', de: 'Haushund' };
+    expect(speciesDisplayName('fr', 'Chien', 'Canis lupus familiaris', names)).toEqual({ name: 'Chien', isLatin: false, latin: 'Canis lupus familiaris' });
+    expect(speciesDisplayName('en', 'Chien', 'Canis lupus familiaris', names)).toEqual({ name: 'Dog', isLatin: false, latin: 'Canis lupus familiaris' });
+    // Une race sans nom dans la langue : son nom français, jamais « Canis lupus familiaris » seul.
+    expect(speciesDisplayName('en', 'Berger de Beauce', 'Canis lupus familiaris')).toEqual({
+      name: 'Berger de Beauce',
+      lang: 'fr',
+      isLatin: false,
+      latin: 'Canis lupus familiaris',
+    });
+    expect(speciesDisplayName('fr', undefined, 'Boa constrictor')).toEqual({ name: 'Boa constrictor', lang: 'la', isLatin: true, latin: 'Boa constrictor' });
+    // « Boa Constrictor » n'est pas un nom français : il ne se répète pas sous le nom latin.
+    expect(speciesDisplayName('fr', 'Boa Constrictor', 'Boa constrictor').isLatin).toBe(true);
+  });
+
+  it('silhouette d’un résultat : le groupe de l’API, jamais le dessin d’un autre animal', () => {
+    const cat = normalizeSpeciesResult({ key: 3, scientificName: 'Felis catus', vernacularName: 'Persan', category: 'mammifère', group: 'cat' });
+    expect(cat?.silhouette).toBe('cat');
+    const ferret = normalizeSpeciesResult({ key: 4, scientificName: 'Mustela putorius furo', vernacularName: 'Furet', category: 'mammifère', group: null });
+    expect(ferret?.silhouette).toBe('mammal');
   });
 
   it('autorité, rang, UICN, groupe', () => {
@@ -110,6 +136,7 @@ describe('résultats et noms', () => {
     expect(iucnCategoryOf('NT')).toBe('NT');
     expect(iucnCategoryOf(undefined)).toBeNull();
     expect(speciesGroupOf({ category: 'mammifère' })?.id).toBe('mammals');
+    expect(speciesGroupOf({ class: 'Squamata' })?.id).toBe('reptiles');
     expect(speciesGroupOf({ class: 'Gastropoda' })).toBeNull();
   });
 });

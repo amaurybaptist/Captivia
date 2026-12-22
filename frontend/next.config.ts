@@ -68,6 +68,9 @@ const webConfig: NextConfig = {
         destination: '/:locale/communaute/decisions/:id',
         permanent: true,
       },
+      // « /species » sans identifiant n'est une page que dans l'app mobile (`/species/?id=`).
+      { source: '/species', destination: '/especes', permanent: true },
+      { source: '/:locale(en|es|de|it|pt)/species', destination: '/:locale/especes', permanent: true },
     ];
   },
   async headers() {

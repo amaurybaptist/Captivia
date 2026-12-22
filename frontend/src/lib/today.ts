@@ -8,6 +8,7 @@ import { currentMedications } from './carnet';
 import { displayDay, type AgendaItem } from './agenda';
 import { localDayKey } from './dates';
 import { formatRange } from './units';
+import { speciesDisplayName, type SpeciesDisplayName, type SpeciesNames } from './species';
 import type { CareStatus } from '@/components/ui/CareTimeline';
 
 const DAY_MS = 86_400_000;
@@ -240,20 +241,30 @@ export function nextAppointment(appointments: VetAppointment[], now: Date = new 
 export interface SpeciesSheet {
   key?: number;
   scientificName?: string;
+  /** Fiche Captivia : le nom français ; espèce de GBIF : le binôme latin. */
   canonicalName?: string;
   vernacularName?: string;
+  names?: SpeciesNames | null;
   class?: string;
-  profile?: { commonNameFr?: string | null; category?: string | null; description?: string | null } | null;
+  /** Animal courant (« dog », « snake »…) : silhouette. */
+  group?: string | null;
+  profile?: { commonNameFr?: string | null; scientificName?: string | null; category?: string | null; description?: string | null } | null;
   /** Ligne SpeciesHabitat de l'API : plages chiffrées (°C, %), pas de texte libre. */
   habitat?: { tempMin?: number | null; tempMax?: number | null; humidityMin?: number | null; humidityMax?: number | null } | null;
 }
 
 export interface SpeciesHealthSheet {
-  editorial?: { diseases?: Array<{ name: string; prevention?: string; whenToConsult?: string }> };
+  editorial?: {
+    diseases?: Array<{ name: string; prevention?: string; whenToConsult?: string }>;
+    /** Langue du texte : `fr` tant qu'il n'est pas traduit. */
+    contentLocale?: string;
+  } | null;
 }
 
-/** Binôme latin sans l'autorité (« Boa constrictor Linnaeus, 1758 » → « Boa constrictor »). */
+/** Nom latin sans l'autorité (« Boa constrictor Linnaeus, 1758 » → « Boa constrictor »). */
 export function latinName(species: SpeciesSheet | null | undefined, fallback?: string): string | undefined {
+  // `canonicalName` d'une fiche Captivia est un nom français : il s'affichait en italique latin.
+  if (species?.profile) return species.profile.scientificName ?? species.scientificName ?? undefined;
   if (species?.canonicalName) return species.canonicalName;
   const raw = species?.scientificName ?? fallback;
   if (!raw) return undefined;
@@ -261,11 +272,17 @@ export function latinName(species: SpeciesSheet | null | undefined, fallback?: s
   return words.slice(0, words[2] && /^[a-z]/.test(words[2]) ? 3 : 2).join(' ');
 }
 
-/** Nom commun dans la langue de l'utilisateur, s'il est connu (le profil éditorial est en français). */
+/** Nom d'une fiche espèce, avec la langue à annoncer (à afficher avec `SpeciesName`). */
+export function sheetDisplayName(species: SpeciesSheet | null | undefined, locale: string): SpeciesDisplayName | null {
+  if (!species) return null;
+  const display = speciesDisplayName(locale, species.profile?.commonNameFr ?? species.vernacularName, latinName(species) ?? '', species.names);
+  return display.name ? display : null;
+}
+
+/** Nom courant, dans la langue de l'app s'il existe, sinon en français ; `undefined` : seulement un nom latin. */
 export function commonName(species: SpeciesSheet | null | undefined, locale: string): string | undefined {
-  if (!species) return undefined;
-  if (locale === 'fr' && species.profile?.commonNameFr) return species.profile.commonNameFr;
-  return species.vernacularName || undefined;
+  const display = sheetDisplayName(species, locale);
+  return display && !display.isLatin ? display.name : undefined;
 }
 
 export type SpeciesTip =
@@ -276,14 +293,16 @@ export type SpeciesTip =
  * Conseil « Bon à savoir » tiré de la fiche espèce : la prévention de la première affection
  * décrite (GET /species/:id/health, `editorial.diseases[].prevention`), sinon les repères
  * d'ambiance de l'habitat (GET /species/:id, `habitat.tempMin/tempMax/humidityMin/humidityMax`),
- * mis en forme dans la locale (« 26–32 °C »). Null s'il n'y a rien de sourcé.
+ * mis en forme dans la locale (« 26–32 °C »). Un texte resté en français n'est pas glissé dans une
+ * app en allemand : les chiffres de l'habitat le remplacent. Null s'il n'y a rien de sourcé.
  */
 export function speciesTip(
   species: SpeciesSheet | null | undefined,
   health: SpeciesHealthSheet | null | undefined,
   locale = 'fr',
 ): SpeciesTip | null {
-  const disease = health?.editorial?.diseases?.find((d) => d.prevention?.trim());
+  const readable = (health?.editorial?.contentLocale ?? 'fr') === locale;
+  const disease = readable ? health?.editorial?.diseases?.find((d) => d.prevention?.trim()) : undefined;
   if (disease?.prevention) return { kind: 'prevention', text: disease.prevention.trim(), topic: disease.name };
   const habitat = species?.habitat;
   const temperature = formatRange(locale, habitat?.tempMin, habitat?.tempMax, '°C') ?? undefined;

@@ -52,3 +52,4 @@ export { LockedSlot, GuestBanner, Steps } from './Offer';
 export type { LockedSlotProps, GuestBannerProps, StepsProps } from './Offer';
 export { default as ExternalLink, externalRel } from './ExternalLink';
 export type { ExternalLinkProps } from './ExternalLink';
+export { default as LicenseLabel, isPublicDomain } from './LicenseLabel';

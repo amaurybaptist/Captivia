@@ -7,6 +7,7 @@ import {
   formatWeight,
   lastWeighing,
   latinName,
+  sheetDisplayName,
   sheetTimeline,
   speciesTip,
   summarizeAgenda,
@@ -144,14 +145,31 @@ describe('mesures, âge, espèce', () => {
     expect(latinName({ scientificName: 'Boa constrictor Linnaeus, 1758' })).toBe('Boa constrictor');
     expect(latinName({ scientificName: 'Python regius (Shaw, 1802)', canonicalName: 'Python regius' })).toBe('Python regius');
     expect(latinName({ scientificName: 'Boa constrictor imperator Daudin, 1803' })).toBe('Boa constrictor imperator');
-    const boa = { profile: { commonNameFr: 'Boa constricteur' }, vernacularName: 'Boa' };
-    expect(commonName(boa, 'fr')).toBe('Boa constricteur');
-    expect(commonName(boa, 'en')).toBe('Boa');
+    // Fiche Captivia : `canonicalName` est le nom français, jamais le nom latin.
+    const beagle = {
+      canonicalName: 'Beagle',
+      scientificName: 'Canis lupus familiaris',
+      profile: { commonNameFr: 'Beagle', scientificName: 'Canis lupus familiaris' },
+    };
+    expect(latinName(beagle)).toBe('Canis lupus familiaris');
+  });
+
+  it('nom de l’espèce : la langue de l’app, sinon le nom français annoncé comme tel', () => {
+    const lizard = { names: { en: 'Leopard gecko' }, profile: { commonNameFr: 'Gecko léopard', scientificName: 'Eublepharis macularius' } };
+    expect(commonName(lizard, 'fr')).toBe('Gecko léopard');
+    expect(commonName(lizard, 'en')).toBe('Leopard gecko');
+    expect(commonName(lizard, 'de')).toBe('Gecko léopard');
+    expect(sheetDisplayName(lizard, 'de')).toMatchObject({ lang: 'fr', latin: 'Eublepharis macularius' });
+    expect(commonName({ scientificName: 'Boa constrictor' }, 'fr')).toBeUndefined();
+    expect(sheetDisplayName(null, 'fr')).toBeNull();
   });
 
   it('conseil : la prévention sourcée, sinon les repères d’ambiance, sinon rien', () => {
     const health = { editorial: { diseases: [{ name: 'Stomatite', prevention: ' Hygiène du terrarium. ' }] } };
     expect(speciesTip(null, health)).toEqual({ kind: 'prevention', topic: 'Stomatite', text: 'Hygiène du terrarium.' });
+    // Texte resté en français : absent d'une app en allemand.
+    expect(speciesTip(null, { editorial: { ...health.editorial, contentLocale: 'fr' } }, 'de')).toBeNull();
+    expect(speciesTip(null, { editorial: { ...health.editorial, contentLocale: 'de' } }, 'de')).toMatchObject({ kind: 'prevention' });
     // Champs réels de l'API (ligne SpeciesHabitat) : plages numériques, mises en forme dans la locale.
     const habitat = { tempMin: 26, tempMax: 32.5, humidityMin: 60, humidityMax: 70 };
     expect(speciesTip({ habitat }, { editorial: { diseases: [] } }, 'fr')).toEqual({

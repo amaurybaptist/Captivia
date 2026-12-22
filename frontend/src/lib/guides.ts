@@ -32,7 +32,7 @@ export function guideCategoryForSpecies(species: {
   if (/^canis (lupus familiaris|familiaris)(?:\s|$)/.test(name)) return 'dogs';
   if (/^felis (catus|silvestris catus)(?:\s|$)/.test(name)) return 'cats';
   if (/^oryctolagus cuniculus(?:\s|$)/.test(name)) return 'rabbits';
-  if (/^(cavia|cricetulus|mesocricetus|phodopus|mus musculus|rattus|chinchilla|octodon)\b/.test(name)) return 'rodents';
+  if (/^(cavia|cricetulus|mesocricetus|phodopus|mus musculus|rattus|chinchilla|octodon|meriones)\b/.test(name)) return 'rodents';
   const category = (species.class || species.profile?.category || '').toLowerCase();
   const groups: Record<string, GuideCategory> = {
     mammalia: 'mammals', mammifère: 'mammals', mammals: 'mammals',

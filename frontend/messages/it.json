@@ -354,20 +354,34 @@
       "dayOfMonth": "Giorno del mese (1-31)",
       "everyHours": "Ogni X ore (1-24)",
       "everyNHours": "{count, plural, one {Ogni ora} other {Ogni # ore}}",
-      "speciesGuide": "Scheda della specie"
+      "speciesGuide": "Scheda della specie",
+      "noFeeding": "Non abbiamo ancora indicazioni alimentari verificate per questa specie. Chiedi al tuo veterinario prima di cambiare la sua dieta.",
+      "foodProducts": "Esempi di prodotti in commercio",
+      "foodProductsNote": "Elenco tratto da una banca dati aperta, non un consiglio. Età, peso e salute del tuo animale decidono l'alimento giusto.",
+      "habitatOnSpecies": "Habitat, comportamento e fonti nella scheda della specie"
     },
     "photoUrlInsecure": "Questo indirizzo dell'immagine non è sicuro. Usa un indirizzo che inizia con https:// oppure scegli un file.",
     "photoUrlInvalid": "Questo indirizzo dell'immagine non è valido. Incolla l'indirizzo completo (https://…) oppure scegli un file.",
     "photoUpdateError": "Non è stato possibile salvare la foto. Riprova.",
     "speciesUnavailable": "Non è possibile aggiungere questa specie. Scegline un'altra dall’elenco.",
-    "speciesLookupUnavailable": "Al momento non possiamo verificare questa specie. Riprova tra qualche minuto."
+    "speciesLookupUnavailable": "Al momento non possiamo verificare questa specie. Riprova tra qualche minuto.",
+    "forms": {
+      "dateInvalid": "Questa data è incompleta o non esiste.",
+      "dateFuture": "Questa data è nel futuro."
+    },
+    "speciesNoMatch": "Nessuna specie per «{query}». Prova un nome più breve o il nome latino.",
+    "speciesQuick": "I più comuni",
+    "speciesClose": "Nomi simili a «{query}»:",
+    "speciesInvasive": "Questa specie è nell'elenco delle specie esotiche invasive dell'Unione europea: la sua detenzione è regolamentata.",
+    "speciesInvasiveLink": "Leggi cosa dice la norma"
   },
   "attribution": {
     "wikipediaPrefix": "Fonte:",
     "wikipediaName": "Wikipedia",
     "license": "CC BY-SA 4.0",
     "gbifPrefix": "Dati di occorrenza:",
-    "gbifName": "GBIF.org"
+    "gbifName": "GBIF.org",
+    "publicDomain": "Pubblico dominio"
   },
   "auth": {
     "backToLogin": "Torna all'accesso",
@@ -592,7 +606,8 @@
       "Plantae": "Pianta",
       "Fungi": "Fungo",
       "Bacteria": "Batterio",
-      "Archaea": "Archeobatterio"
+      "Archaea": "Archeobatterio",
+      "Invertebrate": "Invertebrato"
     }
   },
   "landing": {
@@ -816,7 +831,8 @@
       "suggestions": "Suggerimenti",
       "results": "{count, plural, one {# scheda trovata} other {# schede trovate}}",
       "resultsTitle": "Risultati",
-      "unavailable": "La ricerca non è disponibile al momento. Riprova tra qualche istante."
+      "unavailable": "La ricerca non è disponibile al momento. Riprova tra qualche istante.",
+      "suggestionCount": "{count, plural, =0 {Nessun suggerimento} one {# suggerimento} other {# suggerimenti}}"
     },
     "faq": {
       "title": "Le domande che ci fanno",
@@ -1075,8 +1091,7 @@
     "food": "Alimentazione",
     "health": "Salute",
     "legal": "Legislazione",
-    "noHealthData": "Nessun dato sulla salute disponibile",
-    "noLegalData": "Nessun dato sulla legislazione disponibile",
+    "noHealthData": "Non abbiamo ancora indicazioni di salute verificabili per questo animale. Il tuo veterinario resta la persona giusta a cui chiedere.",
     "permitRequired": "Permesso richiesto",
     "permits": "Permessi richiesti",
     "prevention": "Prevenzione",
@@ -1091,7 +1106,8 @@
       "season": "Stagione riproduttiva",
       "sexualMaturity": "Maturità sessuale",
       "gestation": "Gestazione",
-      "incubation": "Incubazione"
+      "incubation": "Incubazione",
+      "clutchSize": "Uova per covata"
     },
     "restrictions": "Restrizioni",
     "scientificReferences": "Riferimenti scientifici",
@@ -1113,7 +1129,6 @@
     "foodsToAvoid": "Alimenti da evitare",
     "specificNeeds": "Esigenze specifiche",
     "annex": "Allegato {value}",
-    "euAnnexLabel": "Allegato UE:",
     "loading": "Apertura della scheda…",
     "notFoundTitle": "Questa scheda non è stata trovata",
     "notFoundBenefit": "Forse il link è incompleto, oppure la scheda è stata rimossa. Cerca la specie con il nome comune o con il nome latino.",
@@ -1125,7 +1140,6 @@
     "photoAlt": "{name}, fotografia",
     "addAnimal": "Aggiungi un animale di questa specie",
     "tocLabel": "In questa scheda",
-    "updatedOn": "Aggiornato il {date}",
     "hygiene": "Pulizia e manutenzione",
     "cost": "Budget",
     "withChildren": "Con i bambini",
@@ -1171,8 +1185,8 @@
       "sources": "Fonti"
     },
     "belgium": {
-      "title": "Verifichi le regole della sua regione",
-      "body": "In Belgio le regole di detenzione variano in base alla regione, alla specie e allo status CITES. Gli elenchi positivi collegati riguardano i mammiferi e non bastano a stabilire le regole applicabili alle altre specie. Gli stati storici del catalogo restano nascosti finché non vengono verificati dalle autorità competenti.",
+      "title": "In Belgio le regole cambiano da regione a regione",
+      "body": "Le liste positive citate qui riguardano solo i mammiferi. Per gli altri animali, rivolgiti all'amministrazione della tua regione.",
       "sources": {
         "wallonia": "Vallonia: elenco positivo dei mammiferi e regole di detenzione",
         "flanders": "Fiandre: mammiferi consentiti",
@@ -1183,8 +1197,7 @@
     "review": {
       "badge": "Da confermare",
       "hint": "Non ancora verificato dal nostro team",
-      "health": "Queste indicazioni non sono ancora state verificate dal nostro team. Al minimo dubbio, segui il parere del tuo veterinario.",
-      "legislation": "Il nostro team non ha ancora verificato questo stato: confermalo presso le autorità del tuo paese prima di qualsiasi acquisto."
+      "health": "Queste indicazioni non sono ancora state verificate dal nostro team. Al minimo dubbio, segui il parere del tuo veterinario."
     },
     "units": {
       "days": "{count, plural, one {# giorno} other {# giorni}}",
@@ -1194,9 +1207,11 @@
       "description": "Descrizione",
       "taxonomy": "Classificazione",
       "photo": "Foto",
-      "viaGbif": "tramite GBIF",
       "references": "Riferimenti",
-      "pubmed": "Letteratura scientifica"
+      "via": "tramite {name}",
+      "names": "Nome italiano",
+      "adaptedFrom": "Testo adattato da {name}",
+      "gbifBackbone": "Tassonomia di riferimento di GBIF"
     },
     "values": {
       "diet": {
@@ -1290,7 +1305,37 @@
       "cage": "Gabbia adatta alla specie",
       "aviary": "Voliera adatta alla specie",
       "enclosure": "Recinto adatto alla specie",
-      "pond": "Laghetto adatto alla specie"
+      "pond": "Laghetto adatto alla specie",
+      "heating": "Riscaldamento regolato da un termostato",
+      "uvb": "Illuminazione UVB",
+      "substrate": "Substrato per il fondo",
+      "hides": "Nascondigli",
+      "waterBowl": "Ciotola per l'acqua",
+      "branches": "Rami per arrampicarsi",
+      "filter": "Filtro",
+      "baskingPlatform": "Piattaforma per uscire dall'acqua",
+      "thermostat": "Termostato",
+      "thermometer": "Termometro e igrometro"
+    },
+    "contentInFrench": "Per ora questo testo è disponibile solo in francese.",
+    "inherited": "Queste indicazioni valgono per la specie; la razza può avere esigenze proprie:",
+    "forProfessionals": "{count, plural, one {Per i professionisti: # articolo scientifico} other {Per i professionisti: # articoli scientifici}}",
+    "sparse": {
+      "title": "Questa scheda è ancora breve",
+      "outsideTitle": "Non abbiamo ancora scritto una scheda su questa specie",
+      "body": "Scriviamo solo ciò che possiamo documentare, e per ora non abbiamo abbastanza fonti per consigliarti su alimentazione, habitat o salute. Nel frattempo può aiutarti un veterinario che conosce questo tipo di animale."
+    },
+    "euInvasive": {
+      "title": "Specie esotica invasiva nell'Unione europea",
+      "body": "È nell'elenco dell'Unione: il regolamento (UE) n. 1143/2014 ne vieta l'acquisto, la vendita, l'allevamento, la detenzione e il rilascio. Se il tuo animale viveva già con te prima dell'iscrizione della specie, puoi tenerlo fino alla fine della sua vita, purché non possa fuggire né riprodursi.",
+      "link": "Elenco ufficiale, versione del {date}",
+      "short": "Specie invasiva (UE)"
+    },
+    "legalCheck": {
+      "intro": "La possibilità di tenere questo animale dipende dal paese, a volte dalla regione, e cambia nel tempo. Invece di mostrare uno stato che non abbiamo verificato, ecco dove informarti prima di accoglierlo.",
+      "domestic": "Per un animale domestico le regole riguardano soprattutto identificazione, vaccinazione e talvolta la razza. Il tuo veterinario o il tuo comune ti diranno che cosa vale dove abiti.",
+      "international": "CITES e Unione",
+      "speciesPlus": "{name} su Species+"
     }
   },
   "store": {
@@ -1392,7 +1437,7 @@
     "registerTitle": "Registrati",
     "resetPasswordTitle": "Reimposta la password",
     "settingsTitle": "Impostazioni",
-    "speciesDescription": "{name}: scheda pratica completa su habitat, alimentazione, comportamento, salute e normativa.",
+    "speciesDescription": "{name}: alimentazione, habitat, comportamento, salute e regole di detenzione, con la fonte di ogni indicazione.",
     "speciesFallbackDescription": "Scheda pratica di una specie: habitat, alimentazione, comportamento, salute e normativa.",
     "speciesTitle": "Scheda della specie",
     "storeDescription": "Attrezzatura, alimenti e accessori consigliati in base alle esigenze di ogni specie, con link di affiliazione chiaramente indicati.",
@@ -1739,16 +1784,15 @@
     "submit": "Cerca",
     "groupsLabel": "Gruppo",
     "groups": {
-      "all": "Tutte",
+      "all": "Tutti i gruppi",
       "mammals": "Mammiferi",
       "birds": "Uccelli",
       "reptiles": "Rettili",
       "amphibians": "Anfibi",
       "fish": "Pesci",
-      "insects": "Insetti",
+      "insects": "Insetti e altri invertebrati",
       "arachnids": "Aracnidi"
     },
-    "resultsAll": "Tutte le schede",
     "resultsFor": "Risultati per «{query}»",
     "count": "{count, plural, =0 {Nessuna scheda} one {# scheda} other {# schede}}",
     "loading": "Ricerca delle schede…",
@@ -1764,7 +1808,19 @@
     "photoBy": "Foto",
     "more": "{count, plural, one {Mostra l'ultima scheda} other {Mostra altre # schede}}",
     "moreFailed": "Impossibile caricare altri risultati. Riprova.",
-    "textureCredit": "Texture fotografica, ripetuta per riflessione:"
+    "textureCredit": "Texture fotografica, ripetuta per riflessione:",
+    "photoCredits": "Crediti delle foto",
+    "commonTitle": "I più comuni",
+    "commonMore": "{count, plural, one {Mostra # altro animale comune} other {Mostra altri # animali comuni}}",
+    "browseTitle": "Sfoglia per gruppo",
+    "suggestionsTitle": "Nomi simili",
+    "gbif": {
+      "title": "Il tuo animale non è nell'elenco?",
+      "note": "GBIF, la banca dati mondiale della biodiversità, ne conosce molti altri. Troverai il nome e la classificazione, ma non consigli per la cura.",
+      "action": "Cerca in GBIF",
+      "empty": "GBIF non ha animali con questo nome. Prova con il nome latino.",
+      "failed": "GBIF non risponde al momento"
+    }
   },
   "photoPicker": {
     "header": "Foto del tuo animale",

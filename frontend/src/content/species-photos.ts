@@ -1,9 +1,9 @@
 /**
  * Correspondance éditoriale entre taxons exacts et photos déjà vérifiées dans `photos.ts`.
- * Les races partagent souvent un nom latin : elles ne reçoivent une photo que si leur nom
+ * Les races partagent le nom latin de leur espèce : elles ne reçoivent une photo que si leur nom
  * vernaculaire identifie exactement la race photographiée.
  */
-import { PHOTOS, photoSources, type PhotoKey } from './photos';
+import { photoSources, type PhotoKey } from './photos';
 import type { SpeciesPhoto } from '@/lib/species';
 
 type CuratedTaxon = { latin: string; names: readonly string[]; photo: PhotoKey; nameMayBeMissing?: boolean };
@@ -29,9 +29,9 @@ const TAXA: readonly CuratedTaxon[] = [
   { latin: 'Mesocricetus auratus', names: ['hamster doré'], photo: 'syrianHamster' },
   { latin: 'Mustela putorius furo', names: ['furet', 'furet domestique'], photo: 'ferret' },
   { latin: 'Chinchilla lanigera', names: ['chinchilla'], photo: 'chinchilla' },
-  { latin: 'Mus musculus domesticus', names: ['souris blanche domestique'], photo: 'domesticMouse' },
+  { latin: 'Mus musculus domesticus', names: ['souris domestique'], photo: 'domesticMouse' },
   { latin: 'Rattus norvegicus domesticus', names: ['rat domestique'], photo: 'domesticRat' },
-  { latin: 'Serinus canaria domesticus', names: ['canari'], photo: 'canary' },
+  { latin: 'Serinus canaria domestica', names: ['canari'], photo: 'canary' },
   { latin: 'Psittacus erithacus', names: ['perroquet gris d\'afrique', 'perroquet gris du gabon'], photo: 'africanGrey' },
   { latin: 'Boa constrictor', names: ['boa constricteur', 'boa constrictor'], photo: 'boaConstrictor' },
   { latin: 'Python regius', names: ['python royal'], photo: 'ballPython' },
@@ -284,42 +284,37 @@ const REMOTE_TAXA: readonly RemoteCuratedTaxon[] = [
 
 const key = (value: string) => value.trim().toLocaleLowerCase('fr').normalize('NFC');
 
+/**
+ * Taxons qui ont aussi des races au catalogue : la photo n'y vaut que pour l'animal que son nom
+ * désigne. Ailleurs, le nom latin suffit : un nom français corrigé ne fait pas perdre la photo.
+ */
+const TAXA_WITH_BREEDS: ReadonlySet<string> = new Set([
+  'canis familiaris',
+  'canis lupus familiaris',
+  'carassius auratus',
+  'cavia porcellus',
+  'equus asinus',
+  'equus caballus',
+  'felis catus',
+  'gallus gallus domesticus',
+  'oryctolagus cuniculus',
+  'ovis aries',
+]);
+
 /** Photo d'archive locale avec crédit déjà vérifié, seulement pour l'identité éditoriale reconnue. */
 export function curatedSpeciesPhoto(latin: string, commonNameFr?: string): SpeciesPhoto | null {
-  const remote = REMOTE_TAXA.find((entry) =>
-    key(entry.latin) === key(latin) && commonNameFr && entry.names.includes(key(commonNameFr)),
-  );
-  if (remote) {
-    const p = PHOTOS[remote.photo];
-    const sources = photoSources(remote.photo);
-    return {
-      src: sources.src,
-      srcSet: sources.srcSet,
-      sources: sources.sources,
-      author: p.credit.author,
-      license: { label: p.credit.license, url: p.credit.licenseUrl ?? 'https://commons.wikimedia.org/wiki/Commons:Licensing' },
-      sourceUrl: p.credit.sourceUrl,
-    };
-  }
+  const taxon = key(latin);
+  const candidates = [...TAXA, ...REMOTE_TAXA].filter((entry) => key(entry.latin) === taxon);
+  const entry =
+    candidates.find((candidate) => commonNameFr && candidate.names.includes(key(commonNameFr))) ??
+    candidates.find((candidate) => !TAXA_WITH_BREEDS.has(taxon) || (!commonNameFr && 'nameMayBeMissing' in candidate));
+  if (!entry) return null;
 
-  const taxon = TAXA.find((entry) => {
-    if (key(entry.latin) !== key(latin)) return false;
-    if (!commonNameFr) return entry.nameMayBeMissing === true;
-    return entry.names.includes(key(commonNameFr));
-  });
-  if (!taxon) return null;
-
-  const photo = PHOTOS[taxon.photo];
-  const sources = photoSources(taxon.photo);
+  const { credit, ...sources } = photoSources(entry.photo);
   return {
-    src: sources.src,
-    srcSet: sources.srcSet,
-    sources: sources.sources,
-    author: photo.credit.author,
-    license: {
-      label: photo.credit.license,
-      url: photo.credit.licenseUrl ?? 'https://commons.wikimedia.org/wiki/Commons:Licensing',
-    },
-    sourceUrl: photo.credit.sourceUrl,
+    ...sources,
+    author: credit.author,
+    license: { label: credit.license, url: credit.licenseUrl ?? 'https://commons.wikimedia.org/wiki/Commons:Licensing' },
+    sourceUrl: credit.sourceUrl,
   };
 }

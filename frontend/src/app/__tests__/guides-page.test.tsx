@@ -59,7 +59,7 @@ it('une réponse périmée ne remplace pas le guide de la dernière espèce choi
   let resolveFirst!: (value: unknown) => void;
   mocked.getSpecies.mockImplementationOnce(() => new Promise((resolve) => { resolveFirst = resolve; }));
   const { rerender } = render(<GuidesPage />);
-  await waitFor(() => expect(mocked.getSpecies).toHaveBeenCalledWith('1'));
+  await waitFor(() => expect(mocked.getSpecies).toHaveBeenCalledWith('1', 'fr'));
   (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('species=2'));
   mocked.getSpecies.mockResolvedValueOnce({ scientificName: 'Felis catus', class: 'Mammalia', profile: { commonNameFr: 'Chat' } });
   rerender(<GuidesPage />);

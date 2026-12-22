@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { PHOTOS } from '@/content/photos';
 import { CATEGORY_TEXTURES } from '@/content/category-textures';
-import { ExternalLink } from '@/components/ui';
+import { ExternalLink, LicenseLabel } from '@/components/ui';
 
 /** Real photographs reflected at each tile edge, rather than an illustrated skin pattern. */
 export function CategoryBackdrop({ selectedId }: { selectedId: string | null }) {
@@ -37,6 +37,12 @@ export function CategoryTextureCredit({ selectedId }: { selectedId: string | nul
   return <p className="species-explorer__texture-credit">
     {t('textureCredit')}{' '}
     <ExternalLink href={credit.sourceUrl} rel="license">{credit.author}</ExternalLink>{' · '}
-    {credit.licenseUrl ? <ExternalLink href={credit.licenseUrl} rel="license">{credit.license}</ExternalLink> : credit.license}
+    {credit.licenseUrl ? (
+      <ExternalLink href={credit.licenseUrl} rel="license">
+        <LicenseLabel license={credit.license} />
+      </ExternalLink>
+    ) : (
+      <LicenseLabel license={credit.license} />
+    )}
   </p>;
 }
