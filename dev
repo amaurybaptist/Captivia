@@ -1,0 +1,14 @@
+#!/bin/bash
+# dev <lot> start|stop : API (31NN) + site (33NN) du lot, 4 lots au plus à la fois, arrêt automatique après 12 min.
+S=/tmp/claude-0/s/846822313995/scratchpad; L=$1; N=$(cat $S/lots/$L.port); W=$S/lots/$L
+stop(){ for f in $S/lots/$L.api.pid $S/lots/$L.web.pid $S/lots/$L.hold.pid; do [ -f $f ] && { kill -- -$(cat $f) 2>/dev/null; rm -f $f; }; done; (cd $W && git checkout -q frontend/AGENTS.md 2>/dev/null); }
+if [ "$2" = stop ]; then stop; echo arrêté; exit 0; fi
+stop; ok=
+for t in $(seq 1 90); do for i in 1 2 3 4; do
+  if flock -n $S/locks/dev.$i true; then setsid flock -n $S/locks/dev.$i sleep 720 & echo $! > $S/lots/$L.hold.pid; ok=1; break; fi; done; [ -n "$ok" ] && break; sleep 1; done
+[ -z "$ok" ] && { echo "4 lots utilisent déjà un serveur : réessayez dans une minute"; exit 1; }
+cd $W/backend && $S/heavy npx nest build || { stop; exit 1; }
+set -a; . <(sed 's/=\(.*\)$/="\1"/' $S/wt.env); DATABASE_URL="postgresql://captivia:captivia@localhost:5432/captivia_lot_$L?schema=public"; PORT=31$N; CORS_ORIGIN=http://localhost:33$N; FRONTEND_URL=http://localhost:33$N; PUBLIC_WEB_URL=http://localhost:33$N; set +a
+setsid timeout 720 node dist/src/main > $S/lots/$L.api.log 2>&1 & echo $! > $S/lots/$L.api.pid
+cd $W/frontend && NEXT_PUBLIC_API_URL=http://localhost:31$N PORT= setsid timeout 720 node node_modules/.bin/next dev -p 33$N > $S/lots/$L.web.log 2>&1 & echo $! > $S/lots/$L.web.pid
+for i in $(seq 1 40); do sleep 1; curl -sf http://localhost:31$N/health >/dev/null && curl -s -o /dev/null http://localhost:33$N/ && { echo "prêt : site http://localhost:33$N  API http://localhost:31$N (arrêt automatique dans 12 min ; journaux $S/lots/$L.{api,web}.log)"; exit 0; }; done; tail -15 $S/lots/$L.api.log; exit 1

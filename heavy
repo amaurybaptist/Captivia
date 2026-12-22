@@ -1,0 +1,17 @@
+#!/bin/bash
+# heavy <commande…> : 3 tâches lourdes au plus à la fois sur la machine, dans l'ordre d'arrivée.
+# Deux files : les longues (build, suite complète, Playwright) n'ont que 2 places, en priorité basse ;
+# il reste donc toujours une place pour les vérifications courtes (tsc, eslint, tests ciblés).
+L=/tmp/claude-0/s/846822313995/scratchpad/locks
+case "$*" in
+  *"nest build"*) lane=court;;
+  *build*|*playwright*|"npx jest"|"npm test"|"npx jest --runInBand"|"npx jest --silent") lane=long;;
+  *) lane=court;;
+esac
+if [ $lane = long ]; then slots="2 3"; pri="nice -n 5"; else slots="1 2 3"; pri=; fi
+exec 8>$L/file.$lane; flock 8
+while true; do for i in $slots; do
+  exec 9>$L/heavy.$i
+  if flock -n 9; then exec 8>&-; $pri "$@"; exit $?; fi
+  exec 9>&-
+done; sleep 0.3; done
