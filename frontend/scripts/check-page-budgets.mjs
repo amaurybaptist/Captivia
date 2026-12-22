@@ -15,16 +15,16 @@ import { gzipSync } from 'node:zlib';
 
 /** En Ko (1024 octets). `html` absent : page rendue à la demande, sans HTML produit au build. */
 export const BUDGETS = {
-  '/[locale]': { js: 300, html: 37, fonts: 165 },
-  '/[locale]/mes-animaux': { js: 425, html: 52, fonts: 165 },
-  '/[locale]/agenda': { js: 360, html: 52, fonts: 165 },
-  '/[locale]/mes-animaux/[id]': { js: 357, fonts: 165 },
-  '/[locale]/species/[id]': { js: 367, fonts: 165 },
-  '/[locale]/habitat': { js: 350, html: 62, fonts: 165 },
-  '/[locale]/dangers': { js: 360, html: 86, fonts: 165 },
-  '/[locale]/especes': { js: 342, html: 62, fonts: 165 },
-  '/[locale]/cgu': { js: 282, html: 21, fonts: 165 },
-  '/[locale]/garde': { js: 305, html: 12, fonts: 165 },
+  '/[locale]': { js: 293, html: 37, fonts: 165 },
+  '/[locale]/mes-animaux': { js: 418, html: 52, fonts: 165 },
+  '/[locale]/agenda': { js: 352, html: 52, fonts: 165 },
+  '/[locale]/mes-animaux/[id]': { js: 350, fonts: 165 },
+  '/[locale]/species/[id]': { js: 360, fonts: 165 },
+  '/[locale]/habitat': { js: 342, html: 62, fonts: 165 },
+  '/[locale]/dangers': { js: 352, html: 86, fonts: 165 },
+  '/[locale]/especes': { js: 335, html: 62, fonts: 165 },
+  '/[locale]/cgu': { js: 275, html: 21, fonts: 165 },
+  '/[locale]/garde': { js: 297, html: 12, fonts: 165 },
 };
 
 const kb = (bytes) => bytes / 1024;

@@ -29,7 +29,7 @@ navigateur ni serveur, et échoue quand une page suivie dépasse un plafond : sc
 chargement (gzip), HTML pré-rendu en français (gzip) et polices préchargées. Pages suivies : accueil,
 Aujourd'hui, agenda, fiche d'un animal, fiche espèce, atelier d'habitat, dangers, espèces, CGU,
 lien de garde. Les plafonds sont dans `frontend/scripts/check-page-budgets.mjs` (`BUDGETS`), environ
-5 % au-dessus des mesures du 2026-12-22 (l'accueil : 285 Ko de scripts, dont environ 150 Ko pour
+5 % au-dessus des mesures du 2026-12-22 (l'accueil : 279 Ko de scripts, dont environ 150 Ko pour
 React et Next). Pour un dépassement :
 
 1. chercher ce qui est entré dans la page : import d'un module volumineux dans un composant du cadre,
