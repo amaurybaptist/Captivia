@@ -6,7 +6,7 @@ jest.mock('../../../i18n/routing', () => ({
   routing: { locales: ['fr', 'en', 'es', 'de', 'it', 'pt'], defaultLocale: 'fr' },
 }));
 
-import { shareWebPage } from '../share';
+import { shareWebPage } from '../share-page';
 
 const page = { locale: 'en', path: '/communaute/publication/p1', title: 'Une publication' };
 const copy = jest.fn();

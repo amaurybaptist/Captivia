@@ -18,7 +18,7 @@ import {
   type CommunityErrorKey,
   type PostDetail,
 } from '@/lib/community';
-import { shareWebPage } from '@/lib/share';
+import { shareWebPage } from '@/lib/share-page';
 
 type Confirm = { kind: 'post' } | { kind: 'comment'; comment: CommunityComment } | { kind: 'block'; handle: string };
 
