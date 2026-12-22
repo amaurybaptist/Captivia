@@ -330,6 +330,52 @@ describe('recherche', () => {
     expect(lost).toEqual([]);
   });
 
+  it.each([
+    ['fr', 'carotte', 'et', 'sans sel'],
+    ['en', 'carrot', 'and', 'without salt'],
+    ['es', 'zanahoria', 'y', 'sin sal'],
+    ['de', 'Karotte', 'und', 'ohne Salz'],
+    ['it', 'carota', 'e', 'senza sale'],
+    ['pt', 'cenoura', 'e', 'sem sal'],
+  ] as const)('en %s, un aliment sûr (« %s ») à côté d’un danger ne rassure jamais et ne le cache pas', (locale, safe, and, without) => {
+    const index = buildIndex(DANGER_ITEMS, locale);
+    const wrong = DANGER_ITEMS.filter((item) => levelFor(item, 'dog') === 'dangerous').flatMap((item) => {
+      // « Raw, green or sprouted potato » : le premier mot seul ne nomme rien.
+      const name = item.names[locale].replace(/ ?\(.*?\)/g, '').replace(/^(Raw|Rohe),/, '$1').split(',')[0];
+      return [`${safe} ${and} ${name}`, `${safe} ${without} ${and} ${name}`].filter((query) => {
+        const { answer, matches } = searchDangers(index, query, ['dog']);
+        return (answer && levelFor(answer.item, 'dog') !== 'dangerous') || !matches.slice(0, 5).some((match) => match.item.id === item.id);
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it.each([
+    ['fr', 'beurre de cacahuète sans sucre', 'dog', 'xylitol'],
+    ['en', 'peanut butter without sugar', 'dog', 'xylitol'],
+    ['de', 'Popcorn ohne Zucker', 'dog', 'xylitol'],
+    ['it', 'burro di arachidi senza zucchero', 'dog', 'xylitol'],
+    ['fr', 'pipette antipuces', 'cat', 'permethrin'],
+    ['en', 'dog flea drops', 'cat', 'permethrin'],
+    ['en', 'roses and lilies', 'cat', 'lily'],
+    ['en', 'lillies', 'cat', 'lily'],
+    ['fr', 'ognon', 'dog', 'onion-garlic'],
+    ['en', 'narccissus', 'dog', 'daffodil'],
+    ['de', 'Zimmerpalme', 'cat', 'sago-palm'],
+    ['de', 'Eibenzweige', 'horse', 'yew'],
+    ['de', 'Nüssen', 'dog', 'macadamia-nut'],
+  ] as const)('en %s, « %s » (%s) met en tête le danger, pas son voisin', (locale, query, group, id) => {
+    const { answer, matches } = searchDangers(buildIndex(DANGER_ITEMS, locale), query, [group]);
+    expect(matches[0]?.item.id).toBe(id);
+    expect(answer === null || answer.item.id === id).toBe(true);
+  });
+
+  it('un bout de mot reconnu n’empêche pas de chercher la faute de frappe', () => {
+    const { approximate, matches } = searchDangers(buildIndex(DANGER_ITEMS, 'en'), 'metaldahyde', ['dog']);
+    expect(approximate).toBe(true);
+    expect(matches.map(({ item }) => item.id)).toContain('slug-pellets');
+  });
+
   it('une marque mène au produit le plus grave qu’elle vend, pas seulement au moins grave', () => {
     const frontline = searchDangers(buildIndex(DANGER_ITEMS, 'fr'), 'frontline', ['cat']);
     expect(frontline.answer).toBeNull();

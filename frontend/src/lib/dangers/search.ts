@@ -25,7 +25,7 @@ const list = (value: string) => value.split(' ');
 /** Mots-outils des six langues : ils ne disent rien de ce qu'on cherche. */
 const STOP = new Set(
   list(
-    'a au aux avec d da das de dei del della dem den der des di die do dos du e een ein eine el en et for gli i il in l la las le les los mit no o of oder ohne or os ou para per pour ' +
+    'a and au aux avec d da das de dei del della dem den der des di die do dos du e een ein eine el en et for gli i il in l la las le les los mit no o of oder ohne or os ou para per pour ' +
       'sans senza sem sin the to un una und une uno y z zu ' +
       // « Mon chien a mangé… » : la phrase que l'on écrit dans l'urgence.
       'mon ma mes mange avale my ate eaten swallowed mein meine hat gefressen mi ha comido tragado mio mia mangiato meu minha comeu',
@@ -59,12 +59,13 @@ const PARTS: Record<DangerLocale, Set<string>> = {
 
 /** « Fromage (sans ail ni oignon) » : ce que la fiche exclut n'est pas ce dont elle parle. */
 const WITHOUT = new Set(list('sans ni without ohne kein keine sin senza sem nem'));
-const AND = new Set(list('et ou and or y und oder e'));
+/** « Sans sucre » annonce souvent le xylitol, mortel pour le chien : le mot reste dans la recherche. */
+const SUGAR = new Set(list('sucre sucres sugar azucar azucares zucker zucchero zuccheri acucar acucares'));
 /** « non bleu », « no seeds » : une négation seulement en précision, car « non-stick » et « no comer » sont des noms. */
 const NOT = new Set(list('no not non nao'));
 
 /** Deux orthographes admises du même mot. Le lys tue des chats : la recherche ne doit pas buter dessus. */
-const SPELLINGS: Record<string, string> = { lys: 'lis', herbes: 'herbe', cocoa: 'cacao' };
+const SPELLINGS: Record<string, string> = { lys: 'lis', lillies: 'lilies', lilly: 'lily', ognon: 'oignon', ognons: 'oignons', herbes: 'herbe', cocoa: 'cacao' };
 
 const words = (value: string) => normalizeText(value).split(' ').filter(Boolean).map((word) => SPELLINGS[word] ?? word);
 const orAll = (kept: string[], all: string[]) => (kept.length > 0 ? kept : all);
@@ -77,9 +78,10 @@ function sides(label: string): { about: string; excluded: string[] } {
     let without = false;
     for (const [piece, segment] of part.split(',').entries()) {
       const kept: string[] = [];
-      for (const word of words(segment)) {
+      const said = words(segment);
+      for (const [n, word] of said.entries()) {
         if (WITHOUT.has(word) || ((at % 2 === 1 || piece > 0) && NOT.has(word))) without = true;
-        else if (!without) kept.push(word);
+        else if (!without || (SUGAR.has(word) && WITHOUT.has(said[n - 1]))) kept.push(word);
         else if (!STOP.has(word)) excluded.push(word);
       }
       about.push(kept.join(' '));
@@ -92,8 +94,8 @@ interface Query {
   text: string;
   asked: string[];
   tokens: string[];
-  /** La personne a nommé une partie de plante : la fiche de la plante ne suffit pas à la rassurer. */
-  part: boolean;
+  /** Une partie de plante, ou un « sans » : la fiche de la plante ou de l'aliment ne suffit pas à rassurer. */
+  partly: boolean;
 }
 
 function readQuery(query: string, { locale, own, phrases }: DangerIndex): Query {
@@ -101,15 +103,13 @@ function readQuery(query: string, { locale, own, phrases }: DangerIndex): Query 
   const text = all.join(' ');
   // « herbe aux chats », « water hemlock » : l'animal ou l'eau font ici partie du nom.
   const named = new Set(phrases.filter((phrase) => ` ${text} `.includes(` ${phrase} `)).flatMap(list));
-  // « fromage sans ail ni oignon » : ni l'un ni l'autre n'a été mangé.
-  const eaten = all.filter((word, at) => {
-    const before = AND.has(all[at - 1]) ? at - 3 : at - 1;
-    return !WITHOUT.has(word) && !WITHOUT.has(all[before]);
-  });
+  // « fromage sans ail ni oignon » : ni l'un ni l'autre n'a été mangé. Le mot collé à « sans » seulement :
+  // dans « carotte sans sel et raisin », le raisin l'a été.
+  const eaten = all.filter((word, at) => !WITHOUT.has(word) && (!WITHOUT.has(all[at - 1]) || SUGAR.has(word)));
   const says = (sets: Set<string>[]) => (word: string) => own.has(word) || named.has(word) || !sets.some((set) => set.has(word));
   const meant = eaten.filter((word) => own.has(word) || !STOP.has(word)).filter(says([PHRASE[locale]]));
   const tokens = meant.filter(says([PARTS[locale]]));
-  return { text, asked: all, tokens: orAll(tokens, orAll(meant, all)), part: tokens.length > 0 && tokens.length < meant.length };
+  return { text, asked: all, tokens: orAll(tokens, orAll(meant, all)), partly: eaten.length < all.length || (tokens.length > 0 && tokens.length < meant.length) };
 }
 
 /** Distance d'édition (transposition comprise), abandonnée dès qu'elle dépasse `max`. */
@@ -154,6 +154,19 @@ const NONE = Number.POSITIVE_INFINITY;
 
 type WordScore = (query: string, word: string, foreign: boolean) => number;
 
+/** Le même mot revient dans des centaines de noms : il ne se compare qu'une fois, pour rester vif sur un téléphone lent. */
+function once(score: WordScore): WordScore {
+  const known = new Map<string, [Map<string, number>, Map<string, number>]>();
+  return (query, word, foreign) => {
+    let pair = known.get(query);
+    if (!pair) known.set(query, (pair = [new Map(), new Map()]));
+    const scores = pair[foreign ? 1 : 0];
+    let value = scores.get(word);
+    if (value === undefined) scores.set(word, (value = score(query, word, foreign)));
+    return value;
+  };
+}
+
 const wordScore: WordScore = (query, word, foreign) => {
   if (query === word) return EXACT;
   if (sameStem(query, word)) return PLURAL;
@@ -165,8 +178,13 @@ const wordScore: WordScore = (query, word, foreign) => {
 };
 
 /** Écrit comme on l'entend, d'une main qui tremble : « resin » pour raisin, « ibuprofaine », « xylithol ». */
+const sounds = new Map<string, string>();
 function sound(word: string): string {
-  return word
+  const known = sounds.get(word);
+  if (known !== undefined) return known;
+  // Les noms sont en nombre fini, pas ce qui est tapé.
+  if (sounds.size > 20_000) sounds.clear();
+  const heard = word
     .replace(/(?:ai|ei|ay|ey)/g, 'e')
     .replace(/(?:eau|au)/g, 'o')
     .replace(/ph/g, 'f')
@@ -176,6 +194,8 @@ function sound(word: string): string {
     .replace(/(?:qu|ck|k)/g, 'c')
     .replace(/(?<!c)h/g, '')
     .replace(/(.)\1/g, '$1');
+  sounds.set(word, heard);
+  return heard;
 }
 
 const fuzzyScore: WordScore = (query, word, foreign) => {
@@ -223,6 +243,9 @@ export interface DangerIndex {
   entries: DangerIndexEntry[];
   /** Les noms dans la langue de la page, d'un seul mot : « os » et « thé » y sont des dangers, pas des articles. */
   own: Set<string>;
+  /** Où se trouve chaque mot, et chaque nom entier : une recherche ne relit que les fiches qui les portent. */
+  places: Map<string, { own: Set<DangerItem>; foreign: Set<DangerItem> }>;
+  texts: Map<string, Set<DangerItem>>;
   /** Les noms de plusieurs mots où l'animal, ou une partie de plante, compte. */
   phrases: string[];
 }
@@ -249,9 +272,20 @@ export function buildIndex(items: readonly DangerItem[], locale: DangerLocale): 
       ...DANGER_LOCALES.filter((l) => l !== locale).flatMap((l) => [term(item.names[l], 1, true, true), ...item.aliases[l].map((alias) => term(alias, 1.2, true, true))]),
     ],
   }));
+  const places: DangerIndex['places'] = new Map();
+  const texts: DangerIndex['texts'] = new Map();
+  for (const { item, terms } of entries)
+    for (const { words: named, text, foreign } of terms) {
+      for (const word of named) {
+        const place = places.get(word) ?? { own: new Set(), foreign: new Set() };
+        places.set(word, place);
+        place[foreign ? 'foreign' : 'own'].add(item);
+      }
+      texts.set(text, (texts.get(text) ?? new Set()).add(item));
+    }
   const inside = (name: string) => list(name).some((word) => PHRASE[locale].has(word) || PARTS[locale].has(word));
   const phrases = items.flatMap((item) => [...separateNames(item.names[locale]).map((name) => name.join(' ')), ...item.aliases[locale].map((alias) => words(alias).join(' '))]).filter((name) => name.includes(' ') && inside(name));
-  return { locale, entries, own, phrases };
+  return { locale, entries, own, phrases, places, texts };
 }
 
 export interface DangerMatch {
@@ -279,10 +313,9 @@ export interface DangerResults {
   ambiguous: boolean;
 }
 
-function scoreTerm(query: string, tokens: string[], term: Term, score: WordScore, every: boolean): number {
+function scoreTerm(query: string, tokens: string[], term: Term, score: WordScore): number {
   if (term.text === query) return term.weight;
   let total = 0;
-  let matched = 0;
   for (const token of tokens) {
     // « thé » s'écrit comme l'article anglais : un mot-outil ne trouve rien dans une autre langue.
     if (term.foreign && STOP.has(token)) return NONE;
@@ -291,22 +324,40 @@ function scoreTerm(query: string, tokens: string[], term: Term, score: WordScore
       // Le mot de tête compte plus que la suite : « lait » avant « chocolat au lait ».
       best = Math.min(best, score(token, word, term.foreign) + Math.min(index, 3) * 0.2);
     });
-    if (best === NONE) {
-      if (every) return NONE;
-      continue;
-    }
-    matched += 1;
+    if (best === NONE) return NONE;
     total += best;
   }
-  if (matched === 0) return NONE;
-  return 1 + total + term.weight + (tokens.length - matched) * 4 + Math.min(term.words.length, 6) * 0.05;
+  return 1 + total + term.weight + Math.min(term.words.length, 6) * 0.05;
 }
 
 const gravity = (item: DangerItem) => Math.min(...Object.values(item.levels).map(([level]) => DANGER_LEVELS.indexOf(level)));
 
 const holds = (term: Term, tokens: string[]) => tokens.every((token) => term.words.some((word) => token === word || sameStem(token, word)));
 
-function run({ entries }: DangerIndex, { text, asked, tokens }: Query, score: WordScore, every: boolean): DangerMatch[] {
+/** « fromage à l'ail » : la fiche du fromage sans ail répondrait le contraire de la vérité. */
+function denies(terms: Term[], tokens: string[]): boolean {
+  const own = terms.filter((term) => !term.foreign);
+  if (!own.some((term) => term.excluded.length > 0)) return false;
+  return tokens.some((token) => own.some((term) => term.excluded.some((word) => token === word || sameStem(token, word) || (word.length >= 4 && token.endsWith(word)))) && !own.some((term) => holds(term, [token])));
+}
+
+/** Les fiches qui portent chacun des mots cherchés, avant de juger lequel de leurs noms répond le mieux. */
+function candidates({ places, texts }: DangerIndex, { text, tokens }: Query, score: WordScore): Set<DangerItem> {
+  const carriers = tokens.map((token) => {
+    const items = new Set<DangerItem>();
+    for (const [word, { own, foreign }] of places) {
+      if (own.size > 0 && score(token, word, false) !== NONE) for (const item of own) items.add(item);
+      if (foreign.size > 0 && score(token, word, true) !== NONE) for (const item of foreign) items.add(item);
+    }
+    return items;
+  });
+  const [first, ...others] = carriers.sort((a, b) => a.size - b.size);
+  return new Set([...(texts.get(text) ?? []), ...[...(first ?? [])].filter((item) => others.every((items) => items.has(item)))]);
+}
+
+function run(index: DangerIndex, query: Query, score: WordScore): DangerMatch[] {
+  const { text, asked, tokens } = query;
+  const possible = candidates(index, query, score);
   // Dans une autre langue, seul le nom exact compte : l'anglais « clorox » n'est pas le pluriel de l'espagnol « cloro ».
   const same = (term: Term) =>
     term.text === text ||
@@ -316,15 +367,14 @@ function run({ entries }: DangerIndex, { text, asked, tokens }: Query, score: Wo
         return equals(asked, name) || equals(tokens, orAll(name.filter((word) => !STOP.has(word)), name));
       }));
   const found: DangerMatch[] = [];
-  for (const { item, terms } of entries) {
+  for (const { item, terms } of index.entries) {
+    if (!possible.has(item)) continue;
     const native = terms.some((term) => !term.foreign && same(term));
     const whole = native || terms.some(same);
-    // « fromage à l'ail » : la fiche du fromage sans ail répondrait le contraire de la vérité.
-    const denied = !whole && tokens.some((token) => terms.some((term) => !term.foreign && term.excluded.some((word) => token === word || sameStem(token, word) || (word.length >= 4 && token.endsWith(word)))) && !terms.some((term) => !term.foreign && holds(term, [token])));
-    if (denied) continue;
+    if (!whole && denies(terms, tokens)) continue;
     let best: { score: number; term: Term } | null = null;
     for (const term of terms) {
-      const value = scoreTerm(text, tokens, term, score, every);
+      const value = scoreTerm(text, tokens, term, score);
       if (value !== NONE && (!best || value < best.score)) best = { score: value, term };
     }
     if (!best) continue;
@@ -332,7 +382,7 @@ function run({ entries }: DangerIndex, { text, asked, tokens }: Query, score: Wo
     // « Trouvé avec « pomme » » n'apprend rien quand la fiche s'appelle déjà « Pomme ».
     const named = tokens.every((token) => terms[0].words.some((word) => word.startsWith(token) || sameStem(token, word)));
     // Dans sa langue, un mot peut être tout le début d'un nom plus long ; dans une autre, seul le nom entier compte.
-    const exact = whole || (every && terms.some((term) => !term.foreign && holds(term, tokens)));
+    const exact = whole || terms.some((term) => !term.foreign && holds(term, tokens));
     found.push({ item, score: best.score, exact, whole, native, sure: whole || !wanted.foreign, ...(wanted.alias && !named ? { via: wanted.label } : {}) });
   }
   return found.sort((a, b) => a.score - b.score || gravity(a.item) - gravity(b.item));
@@ -349,24 +399,26 @@ function carries({ terms }: DangerIndexEntry, tokens: string[], anywhere: boolea
 }
 
 /** À défaut de tous les mots, chacun à son tour : tel quel d'abord, même en deux lettres, sinon tel qu'il s'entend. */
-function runEach(index: DangerIndex, query: Query): DangerMatch[] {
+function runEach(index: DangerIndex, query: Query): { matches: DangerMatch[]; leading: Set<string> } {
   const partial: WordScore = (a, b, foreign) => {
     const value = wordScore(a, b, foreign);
     return value <= PLURAL || (value === PREFIX && a.length >= 4) ? value : NONE;
   };
   const best = new Map<string, DangerMatch>();
+  const leading = new Set<string>();
   // Une fiche écartée pour la phrase entière (« fromage à l'ail ») ne revient pas par un seul de ses mots.
-  const allowed = new Set(run(index, query, (a, b, foreign) => Math.min(partial(a, b, foreign), wordScore(a, b, foreign), fuzzyScore(a, b, foreign)), false).map(({ item }) => item.id));
+  const allowed: DangerIndex = { ...index, entries: index.entries.filter(({ terms }) => !denies(terms, query.tokens)) };
   for (const token of orAll(query.tokens.filter((word) => !PREPARED.has(word)), query.tokens)) {
-    const alone: Query = { text: token, asked: [token], tokens: [token], part: false };
-    const plain = run(index, alone, partial, true);
-    const hits = plain.length > 0 ? plain : run(index, alone, fuzzyScore, true);
+    const alone: Query = { text: token, asked: [token], tokens: [token], partly: false };
+    const plain = run(allowed, alone, once(partial));
+    const hits = plain.length > 0 ? plain : run(allowed, alone, once(fuzzyScore));
+    if (hits.length > 0) leading.add(hits[0].item.id);
     for (const match of hits) {
       const known = best.get(match.item.id);
-      if (allowed.has(match.item.id) && (!known || match.score < known.score)) best.set(match.item.id, match);
+      if (!known || match.score < known.score) best.set(match.item.id, match);
     }
   }
-  return [...best.values()];
+  return { matches: [...best.values()], leading };
 }
 
 const PROPOSED = 8;
@@ -382,10 +434,18 @@ export function searchDangers(index: DangerIndex, typed: string, selection: read
   const reassuring = (match: DangerMatch) => level(match.item) >= (selection.length > 0 ? SHOWN_LEVELS.indexOf('unknown') : DANGER_LEVELS.indexOf('safe_small'));
   const gravest = (matches: DangerMatch[]) => [...matches].sort((a, b) => level(a.item) - level(b.item) || gravity(a.item) - gravity(b.item) || a.score - b.score);
 
-  const strict = run(index, query, wordScore, true);
-  const nearly = () => {
-    const close = run(index, query, (a, b, foreign) => Math.min(wordScore(a, b, foreign), fuzzyScore(a, b, foreign)), true);
-    return close.length > strict.length || query.tokens.length === 1 ? close : runEach(index, query);
+  // Les fiches que chaque mot désigne le mieux échappent à la coupe : « roses et lis » montre le lis.
+  const propose = (matches: DangerMatch[], leading: Set<string> = new Set()): DangerResults => {
+    // La gravité d'abord, puis la fiche que le mot désigne le mieux.
+    const sorted = gravest(matches).sort((a, b) => level(a.item) - level(b.item) || Number(leading.has(b.item.id)) - Number(leading.has(a.item.id)));
+    const kept = new Set([...sorted.filter((match) => leading.has(match.item.id)), ...sorted].slice(0, Math.max(PROPOSED, leading.size)));
+    return { matches: sorted.filter((match) => kept.has(match)), approximate: true, answer: null, ambiguous: false };
+  };
+
+  const strict = run(index, query, once(wordScore));
+  const nearly = (): { matches: DangerMatch[]; leading: Set<string> } => {
+    const close = run(index, query, once((a, b, foreign) => Math.min(wordScore(a, b, foreign), fuzzyScore(a, b, foreign))));
+    return close.length > strict.length || query.tokens.length === 1 ? { matches: close, leading: new Set() } : runEach(index, query);
   };
   if (strict.length > 0) {
     const whole = strict.filter((match) => match.whole);
@@ -394,22 +454,29 @@ export function searchDangers(index: DangerIndex, typed: string, selection: read
     if (only) {
       const calm = reassuring(only);
       const carrying = index.entries.filter((entry) => carries(entry, query.tokens, calm));
-      const graver = carrying.some(({ item }) => item !== only.item && level(item) < level(only.item));
-      if (!graver && !(calm && (query.part || !only.native)) && (only.whole || carrying.some(({ item }) => item === only.item))) {
+      const unknown = selection.length > 0 && worstLevel(only.item, selection) === 'unknown';
+      const graver =
+        carrying.some(({ item }) => item !== only.item && level(item) < level(only.item)) ||
+        // « pipette antipuces » : rien de sourcé pour l'une ne doit pas cacher celle qui tue les chats.
+        (unknown && index.entries.some((entry) => level(entry.item) < level(only.item) && query.tokens.some((token) => carries(entry, [token], true))));
+      const named = index.entries.some(({ item, terms }) => item === only.item && terms.some((term) => !term.foreign && term.text === query.text));
+      if (!graver && !(calm && ((query.partly && !named) || !only.native)) && (only.whole || carrying.some(({ item }) => item === only.item))) {
         return { matches: [only, ...strict.filter((match) => match !== only)], approximate: false, answer: only, ambiguous: false };
       }
     }
-    // Rien que du rassurant, ou rien dans la langue de la page : le mot est peut-être mal écrit, et le danger à côté.
-    if (strict.every(reassuring) || !strict.some((match) => match.sure)) {
+    // Rien que du rassurant, rien dans la langue de la page, ou seulement un bout de mot (« ognon » dans « trognon ») :
+    // le mot est peut-être mal écrit, et le danger à côté.
+    const inside = run(index, query, once((a, b, foreign) => (wordScore(a, b, foreign) < INSIDE ? wordScore(a, b, foreign) : NONE))).length === 0;
+    if (inside || strict.every(reassuring) || !strict.some((match) => match.sure)) {
       const known = new Set(strict.map((match) => match.item.id));
-      const graver = nearly().filter((match) => !known.has(match.item.id) && !reassuring(match));
-      if (graver.length > 0) return { matches: [...gravest([...graver, ...strict])].slice(0, PROPOSED), approximate: true, answer: null, ambiguous: false };
+      const near = nearly();
+      const added = near.matches.filter((match) => !known.has(match.item.id) && (inside || !reassuring(match)));
+      if (inside || added.length > 0 || strict.every(reassuring)) return propose([...added, ...strict], near.leading);
     }
-    // Rien que du rassurant sans réponse sûre : « orchidée » ne vaut pas « sans danger » pour toutes les orchidées.
-    if (strict.every(reassuring)) return { matches: gravest(strict).slice(0, PROPOSED), approximate: true, answer: null, ambiguous: false };
     // Rien que du rassurant sous ce mot exact : les fiches voisines plus graves passent devant.
     const pool = exact.some((match) => !reassuring(match)) ? exact : strict;
     return { matches: [...gravest(pool), ...strict.filter((match) => !pool.includes(match))], approximate: false, answer: null, ambiguous: exact.length > 0 && pool.length > 1 };
   }
-  return { matches: gravest(nearly()).slice(0, PROPOSED), approximate: true, answer: null, ambiguous: false };
+  const near = nearly();
+  return propose(near.matches, near.leading);
 }

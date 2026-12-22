@@ -19,10 +19,12 @@ export interface MyDangerAnimals {
 
 /** Animaux de la personne et leur groupe. Sans compte ou sans réseau : liste vide, la page reste entière. */
 export function useMyDangerAnimals(): MyDangerAnimals {
-  const { token } = useAuth();
-  const [animals, setAnimals] = useState<{ token: string; mine: MyDangerAnimals } | null>(null);
+  const { token, user } = useAuth();
+  // Par compte, pas par jeton : renouveler le jeton ne vide pas la liste.
+  const account = token ? (user?.id ?? token) : null;
+  const [animals, setAnimals] = useState<{ account: string; mine: MyDangerAnimals } | null>(null);
   useEffect(() => {
-    if (!token) return;
+    if (!token || !account) return;
     let cancelled = false;
     (async () => {
       const mine = await api.getMyAnimals(token);
@@ -33,13 +35,18 @@ export function useMyDangerAnimals(): MyDangerAnimals {
         const group = groups.get(animal.speciesId);
         return group ? [{ id: animal.id, name: animal.name, group }] : [];
       });
-      setAnimals({ token, mine: { list, complete: list.length === mine.length } });
-    })().catch(() => {});
+      setAnimals({ account, mine: { list, complete: list.length === mine.length } });
+    })().catch(() => {
+      if (!cancelled) setAnimals((known) => (known?.account === account ? known : { account, mine: EMPTY }));
+    });
     return () => {
       cancelled = true;
     };
-  }, [token]);
-  return token && animals?.token === token ? animals.mine : EMPTY;
+  }, [token, account]);
+  if (!account) return EMPTY;
+  return animals?.account === account ? animals.mine : LOADING;
 }
 
 const EMPTY: MyDangerAnimals = { list: [], complete: true };
+/** En attendant la liste, aucun ancien choix ne passe pour l'animal du compte. */
+const LOADING: MyDangerAnimals = { list: [], complete: false };

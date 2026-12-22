@@ -63,6 +63,8 @@ function Explorer({ texts }: { texts: DangerTexts }) {
 
   const [query, setQuery] = useState('');
   const [choice, setChoice] = useState<Choice>(null);
+  /** Fiche ouverte par un lien : elle reste affichée tant que son nom n'est pas modifié. */
+  const [linked, setLinked] = useState<DangerItem | null>(null);
   /** Dernier groupe choisi sur cet appareil : il ne sert que sans animaux connus, qui passent avant lui. */
   const [remembered, setRemembered] = useState<DangerGroup | null>(null);
   const [kind, setKind] = useState<DangerKind | null>(null);
@@ -86,7 +88,10 @@ function Explorer({ texts }: { texts: DangerTexts }) {
       const asked = item?.names[language] ?? params.get('q')?.slice(0, 80);
       const typed = form.current?.querySelector('input')?.value || early.query;
       if (typed) setQuery(typed);
-      else if (asked) setQuery(asked);
+      else if (asked) {
+        setQuery(asked);
+        setLinked(item ?? null);
+      }
       const groups = parseGroups(params.get('groupe'));
       if (isDangerGroup(early.animal)) {
         setChoice({ value: early.animal, groups: [early.animal] });
@@ -129,23 +134,25 @@ function Explorer({ texts }: { texts: DangerTexts }) {
     storeGroup(group);
   };
 
+  const opened = linked && query === linked.names[language] ? linked : null;
+
   useEffect(() => {
     if (!ready) return;
     const timer = setTimeout(() => {
-      const path = dangersPath(selection, query.trim());
+      const path = opened ? dangersPath(selection, undefined, opened.id) : dangersPath(selection, query.trim());
       window.history.replaceState(window.history.state, '', window.location.pathname + (path.includes('?') ? path.slice(path.indexOf('?')) : ''));
     }, 400);
     return () => clearTimeout(timer);
-  }, [ready, query, selection]);
+  }, [ready, query, selection, opened]);
 
   const index = useMemo(() => buildIndex(DANGER_ITEMS, language), [language]);
   // Sans attente : la réponse passe avant la liste, qui peut encore s'installer.
   const searched = query.trim();
   const found = useMemo(() => searchDangers(index, searched, selection), [index, searched, selection]);
   const searching = searched.length >= 2;
-  const best = searching ? found.answer : null;
+  const best = !searching ? null : opened ? { item: opened, via: undefined } : found.answer;
   // La rubrique trie les listes ; elle ne cache jamais la réponse à ce qui a été cherché.
-  const others = best ? found.matches.slice(1) : found.matches;
+  const others = best ? found.matches.filter(({ item }) => item !== best.item) : found.matches;
   const rest = kind ? others.filter((match) => match.item.kinds.includes(kind)) : others;
 
   // La liste cachée par une recherche n'est pas refaite pour un nouvel animal : la réponse passe avant elle.
@@ -274,15 +281,15 @@ function Explorer({ texts }: { texts: DangerTexts }) {
               {others.length > 0 ? (
                 <section aria-labelledby="danger-rest" className="grid gap-3">
                   <h2 id="danger-rest" className="m-0 text-h4">
-                    {found.approximate ? t('results.close', { query: searched }) : best ? t('results.others') : t('results.title', { query: searched })}
+                    {best ? t('results.others') : t(found.approximate ? 'results.close' : 'results.title', { query: searched })}
                   </h2>
-                  {found.ambiguous ? <p className="m-0 text-ink-2">{t('results.ambiguous')}</p> : null}
-                  {found.approximate ? <p className="m-0 text-ink-2">{t('results.closeAdvice')}</p> : null}
+                  {found.ambiguous && !best ? <p className="m-0 text-ink-2">{t('results.ambiguous')}</p> : null}
+                  {found.approximate && !best ? <p className="m-0 text-ink-2">{t('results.closeAdvice')}</p> : null}
                   {others.length > 5 || kind ? filters : null}
                   {rest.length > 0 ? <DangerRows items={rest} selection={selection} texts={texts} /> : <p className="m-0 text-ink-2">{t('results.noneInKind')}</p>}
                 </section>
               ) : null}
-              {found.matches.length === 0 ? (
+              {found.matches.length === 0 && !best ? (
                 <Alert severity="warning" title={t('results.none', { query: searched })}>
                   {t('results.noneAdvice')}
                 </Alert>

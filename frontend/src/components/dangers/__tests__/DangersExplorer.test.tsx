@@ -238,6 +238,14 @@ describe('la réponse', () => {
     expect(screen.getAllByRole('status').map((node) => node.textContent).join(' ')).toContain('The most serious come first');
   });
 
+  it('un lien vers une fiche l’ouvre, même quand son nom en désigne plusieurs', async () => {
+    await open('/dangers?fiche=rose&groupe=cat');
+    expect(answer()).toHaveTextContent('Sans danger pour le chat');
+    await waitFor(() => expect(window.location.search).toBe('?fiche=rose&groupe=cat'));
+    search('rose ');
+    await waitFor(() => expect(screen.queryByRole('article')).toBeNull());
+  });
+
   it('se lit dans la langue de la personne, lien partagé compris', async () => {
     await open('/dangers?fiche=chocolate&groupe=dog', { locale: 'de', messages: de as unknown as typeof fr });
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toMatch(/Schokolade/);
@@ -302,6 +310,14 @@ describe('le choix de l’animal', () => {
     await waitFor(() => expect(animal().value).toBe('mine'));
     fireEvent.change(animal(), { target: { value: 'mine' } });
     expect(localStorage.getItem('captivia.dangers-group')).toBeNull();
+  });
+
+  it('en attendant les animaux du compte, ne suppose pas l’ancien choix', async () => {
+    localStorage.setItem('captivia.dangers-group', 'dog');
+    mine([]);
+    (api.getMyAnimals as jest.Mock).mockReturnValue(new Promise(() => {}));
+    await open();
+    expect(animal()).toHaveValue('');
   });
 
   it('après une déconnexion, le menu dit le même animal que la réponse', async () => {
