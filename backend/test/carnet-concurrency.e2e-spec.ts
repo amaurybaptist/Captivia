@@ -9,6 +9,7 @@ import { randomUUID } from 'crypto';
 import * as request from 'supertest';
 import { AccountService } from '../src/account/account.service';
 import { AnimalsService } from '../src/animals/animals.service';
+import { DeviceTokensService } from '../src/notifications/device-tokens.service';
 import { GradeService } from '../src/grade/grade.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { createTestApp } from './utils/create-app';
@@ -123,6 +124,33 @@ describe('Carnet, écritures simultanées (E2E)', () => {
       );
       await accounts.deleteAccount(userId, PASSWORD);
       for (const result of await Promise.all(done)) {
+        expect(result).not.toMatch(/deadlock/i);
+      }
+    }
+  });
+
+  it('supprimer le compte pendant que l’app réinscrit son appareil aboutit toujours', async () => {
+    const accounts = app.get(AccountService);
+    const devices = app.get(DeviceTokensService);
+    for (let round = 0; round < 8; round++) {
+      const { userId } = await account();
+      const token = (i: number) => `carnet-${userId}-${i}`.padEnd(120, 'x');
+      const register = (i: number) =>
+        devices.register(userId, { token: token(i % 3), platform: 'ios' }).then(
+          () => 'ok',
+          (error: { message?: string }) => error.message ?? 'erreur',
+        );
+      await register(0);
+      const pending: Promise<string>[] = [];
+      const feed = (async () => {
+        for (let i = 0; i < 10; i++) {
+          pending.push(register(i));
+          await new Promise((resolve) => setTimeout(resolve, 4));
+        }
+      })();
+      await accounts.deleteAccount(userId, PASSWORD);
+      await feed;
+      for (const result of await Promise.all(pending)) {
         expect(result).not.toMatch(/deadlock/i);
       }
     }

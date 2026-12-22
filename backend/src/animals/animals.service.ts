@@ -171,7 +171,9 @@ export class AnimalsService {
             photos: createAnimalDto.photos || [],
             notes: createAnimalDto.notes || null,
             identificationNumber: createAnimalDto.identificationNumber ?? null,
-            identificationType: createAnimalDto.identificationType ?? null,
+            identificationType: createAnimalDto.identificationNumber
+              ? (createAnimalDto.identificationType ?? null)
+              : null,
             sterilized: createAnimalDto.sterilized ?? null,
             distinctiveMarks: createAnimalDto.distinctiveMarks ?? null,
             allergies: createAnimalDto.allergies ?? null,
