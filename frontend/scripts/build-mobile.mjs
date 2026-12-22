@@ -6,7 +6,7 @@
  *
  * Étapes (voir docs/MOBILE.md) :
  *  1. Écarte temporairement les fichiers serveur incompatibles avec `output: 'export'`
- *     (route API, middleware next-intl, catch-all 404 force-dynamic, layout SEO de species/[id]).
+ *     (route API, middleware next-intl, 404 du site, images de partage, layout SEO de species/[id]).
  *  2. Copie les overlays de `mobile/app/**` dans `src/app/**` (routes à query `detail?id=`,
  *     paramètres factices des routes dynamiques).
  *  3. `next build` avec MOBILE_BUILD=1 (next.config.ts → output: 'export', trailingSlash…).
@@ -40,15 +40,16 @@ const EXCLUDED = [
   'src/proxy.ts', // middleware next-intl : aucun serveur dans l'app (localePrefix 'always' + amorce)
   'src/app/api', // route handlers (dev uniquement)
   'src/app/.well-known', // fichiers d'association Universal Links / App Links : servis par le site, pas par l'app
-  'src/app/[locale]/[...rest]', // catch-all 404 en force-dynamic
+  'src/app/global-not-found.tsx', // 404 du site : lit la langue dans les en-têtes, donc un serveur
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
   // Routes de métadonnées web (SEO / PWA) : sans objet dans l'app, et refusées par l'export
   // tant qu'elles ne déclarent pas `dynamic = 'force-static'`.
   'src/app/manifest.ts',
   'src/app/robots.ts',
   'src/app/sitemap.ts',
-  // Image Open Graph de la landing (next/og, lecture de fichier au build) : sans objet dans l'app.
-  'src/app/[locale]/(marketing)/opengraph-image.tsx',
+  // Images de partage (next/og, composées au build) : l'app partage des liens vers le site.
+  'src/app/[locale]/og.jpg',
+  'src/app/og',
 ];
 
 /**

@@ -6,6 +6,7 @@ import { hasLocale } from 'next-intl';
 import { routing } from '../../../../../../i18n/routing';
 import { API_URL } from '@/lib/config';
 import { buildPageMetadata, getSiteUrl, localizedPath } from '@/lib/seo';
+import { speciesShareImagePath } from '@/content/species-photos';
 
 type Props = { children: ReactNode; params: Promise<{ locale: string; id: string }> };
 
@@ -75,11 +76,15 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
       ? `${commonName} (${scientificName})`
       : ((locale === 'fr' ? commonName : undefined) ?? scientificName ?? commonName);
 
+  // Image composée quand une photo vérifiée existe ; sinon celle du site.
+  const shareImage = scientificName ? speciesShareImagePath(scientificName, commonName) : null;
+
   return buildPageMetadata({
     locale,
     path,
     title: name ?? t('speciesTitle'),
     description: name ? t('speciesDescription', { name }) : t('speciesFallbackDescription'),
+    image: shareImage && name ? { url: shareImage, alt: name } : null,
   });
 }
 

@@ -323,3 +323,30 @@ export function curatedSpeciesPhoto(latin: string, commonNameFr?: string): Speci
     sourceUrl: photo.credit.sourceUrl,
   };
 }
+
+/** `/images/animals/leopard-gecko-800.webp` → `leopard-gecko`. */
+const photoSlug = (base: string) => base.slice(base.lastIndexOf('/') + 1).replace(/-\d+\.\w+$/, '');
+
+/** Photos cadrées sans la tête de l'animal : à remplacer dans le catalogue avant d'en faire une image de partage. */
+const CROPPED_PHOTOS: readonly PhotoKey[] = ['antillesIguana', 'northernCardinal', 'turquoiseParrot'];
+
+/** `next/og` écrit l'hébreu et l'arabe de gauche à droite : l'auteur serait mal crédité. */
+const RIGHT_TO_LEFT = /[\u0590-\u08FF]/;
+
+/** Taxons dont la fiche a une image de partage composée (src/app/og/especes), un par photo. */
+export function speciesShareTaxa(): { slug: string; latin: string; photo: PhotoKey }[] {
+  const bySlug = new Map<string, { slug: string; latin: string; photo: PhotoKey }>();
+  for (const { latin, photo } of [...TAXA, ...REMOTE_TAXA]) {
+    if (CROPPED_PHOTOS.includes(photo) || RIGHT_TO_LEFT.test(PHOTOS[photo].credit.author)) continue;
+    const slug = photoSlug(PHOTOS[photo].base);
+    if (!bySlug.has(slug)) bySlug.set(slug, { slug, latin, photo });
+  }
+  return [...bySlug.values()];
+}
+
+/** Image de partage d'une fiche ; `null` sans photo utilisable (l'image par défaut du site la remplace). */
+export function speciesShareImagePath(latin: string, commonNameFr?: string): string | null {
+  const photo = curatedSpeciesPhoto(latin, commonNameFr);
+  const slug = photo ? photoSlug(photo.src) : null;
+  return speciesShareTaxa().some((taxon) => taxon.slug === slug) ? `/og/especes/${slug}.jpg` : null;
+}
