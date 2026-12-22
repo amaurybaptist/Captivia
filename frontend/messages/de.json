@@ -1184,16 +1184,6 @@
       "equipment": "Empfohlene Ausstattung",
       "sources": "Quellen"
     },
-    "belgium": {
-      "title": "In Belgien gelten je nach Region andere Regeln",
-      "body": "Die hier verlinkten Positivlisten betreffen nur Säugetiere. Für andere Tiere fragen Sie die Verwaltung Ihrer Region.",
-      "sources": {
-        "wallonia": "Wallonien: Positivliste der Säugetiere und Haltungsvorschriften",
-        "flanders": "Flandern: erlaubte Säugetiere",
-        "brussels": "Brüssel: Haltung und Adoption",
-        "cites": "Belgisches Gesundheitsamt: CITES"
-      }
-    },
     "review": {
       "badge": "Noch zu prüfen",
       "hint": "Noch nicht von unserem Team geprüft",
@@ -1331,11 +1321,123 @@
       "link": "Amtliche Liste, Fassung vom {date}",
       "short": "Invasive Art (EU)"
     },
-    "legalCheck": {
-      "intro": "Ob Sie dieses Tier halten dürfen, hängt vom Land ab, manchmal von der Region, und ändert sich mit der Zeit. Statt einen ungeprüften Status anzuzeigen, nennen wir Ihnen die Stellen, bei denen Sie vor der Anschaffung nachfragen können.",
-      "domestic": "Bei Haustieren betreffen die Regeln vor allem Kennzeichnung, Impfungen und manchmal die Rasse. Was bei Ihnen gilt, sagt Ihnen Ihre Tierarztpraxis oder Ihre Gemeinde.",
-      "international": "CITES und EU",
-      "speciesPlus": "{name} in Species+"
+    "law": {
+      "country": "Ihr Land",
+      "countryHint": "Seine Regeln stehen zuerst. Ihre Auswahl bleibt auf diesem Gerät.",
+      "region": {
+        "BE-WAL": "Belgien, Wallonien",
+        "BE-VLG": "Belgien, Flandern",
+        "BE-BRU": "Belgien, Brüssel-Hauptstadt"
+      },
+      "rule": {
+        "domestic": "Nach den zitierten Texten ist es ein Haustier: Die Regeln für Wildtiere gelten dafür nicht.",
+        "free": "Nach den zitierten Texten darf eine Privatperson es ohne Meldung und ohne Genehmigung halten.",
+        "freeUpTo": "Nach den zitierten Texten darf eine Privatperson bis zu {count} Tiere ohne Meldung und ohne Genehmigung halten.",
+        "freeUpToAdults": "Nach den zitierten Texten darf eine Privatperson bis zu {count, plural, one {# erwachsenes Tier} other {# erwachsene Tiere}} ohne Meldung und ohne Genehmigung halten.",
+        "declaration": "Nach den zitierten Texten meldet eine Privatperson die Haltung bei der Behörde.",
+        "declarationUpTo": "Nach den zitierten Texten genügt bis zu {count, plural, one {# Tier} other {# Tieren}} eine Meldung bei der Behörde.",
+        "declarationUpToAdults": "Nach den zitierten Texten genügt bis zu {count, plural, one {# erwachsenen Tier} other {# erwachsenen Tieren}} eine Meldung bei der Behörde.",
+        "authorisation": "Nach den zitierten Texten braucht eine Privatperson ab dem ersten Tier eine Genehmigung.",
+        "prohibited": "Nach den zitierten Texten darf eine Privatperson es nicht halten, außer mit einer Ausnahme.",
+        "trade_rules": "Die zitierten Texte regeln den Handel mit dieser Art, nicht die Haltung."
+      },
+      "above": {
+        "declaration": "Darüber ist eine Meldung erforderlich.",
+        "authorisation": "Darüber ist eine Genehmigung nötig.",
+        "prohibited": "Darüber ist die Haltung verboten."
+      },
+      "variants": "Die Regel hängt vom Tier ab",
+      "variant": {
+        "domestic_form": "Domestizierte Form",
+        "wild_form": "Wildform",
+        "male": "Männchen",
+        "female": "Weibchen",
+        "falconry": "Für die Beizjagd",
+        "azureus": "Blaue Form (azureus)",
+        "weight_gte_6kg": "Gewicht ausgewachsen ab 6 kg",
+        "weight_lt_6kg": "Gewicht ausgewachsen unter 6 kg",
+        "hybrid_within_4": "Hybride mit einem wilden Vorfahren in den letzten vier Generationen",
+        "size_lte_150cm": "Länge ausgewachsen bis 1,50 m",
+        "size_gt_150cm": "Länge ausgewachsen über 1,50 m"
+      },
+      "conditions": "Was diese Texte zusätzlich regeln",
+      "condition": {
+        "identification": "Individuelle Kennzeichnung des Tieres (Mikrochip, Ring oder andere Marke, je nach Art).",
+        "registration": "Eintrag des Tieres in ein amtliches Register.",
+        "holder_registration": "Registrierung der haltenden Person bei der zuständigen landwirtschaftlichen Stelle.",
+        "commitment_certificate": "Verpflichtungs- und Kenntnisbescheinigung, unterschrieben mindestens sieben Tage vor der Ankunft des Tieres.",
+        "positive_list_pending": "Das Gesetz erlaubt nur Arten einer amtlichen Liste als Heimtiere. Diese Liste war am Abrufdatum nicht veröffentlicht: Die Regel kann sich ändern.",
+        "vaccination": "Impfung erforderlich.",
+        "proof_of_origin": "Herkunftsnachweis des Tieres aufbewahren.",
+        "register": "Bestandsbuch über Zu- und Abgänge führen.",
+        "transfer_document": "Schriftlicher Nachweis bei jeder Abgabe, auch kostenlos.",
+        "prior_owners": "Für Tiere, die schon vor dem Verbot gehalten wurden, gelten eigene Regeln.",
+        "invasive": "Geregelte invasive gebietsfremde Art.",
+        "protected_native": "In der Natur geschützte Art: Ein der Natur entnommenes Tier darf nicht gehalten werden.",
+        "dangerous": "Von diesen Texten als gefährlich eingestuftes Tier.",
+        "breed_rules": "Für manche Rassen gelten eigene Regeln.",
+        "size_dependent": "Die Regel hängt von der Größe des ausgewachsenen Tieres ab.",
+        "sex_dependent": "Die Regel hängt vom Geschlecht ab.",
+        "origin_dependent": "Die Regel hängt von der Herkunft ab: Nachzucht oder Wildfang.",
+        "region_dependent": "Die Regel ist je nach Landesteil verschieden.",
+        "housing_rules": "Mindestanforderungen an Unterbringung oder Pflege.",
+        "insurance": "Haftpflichtversicherung.",
+        "training": "Ausbildung oder Sachkundenachweis.",
+        "confinement": "Geschlossene Haltung, ohne Entweichen in die Natur.",
+        "expert_report": "Gutachten einer unabhängigen Fachperson zum Antrag.",
+        "indoor_exempt": "Ein nur im Haus gehaltenes Tier kann ausgenommen sein.",
+        "commercial_only": "Die zitierte Regel betrifft Verkauf oder Zucht."
+      },
+      "breed": {
+        "prohibited": "Diese Rasse oder dieser Typ wird in einem Text genannt, der Erwerb oder Haltung verbietet, mit Ausnahmen.",
+        "authorisation": "Diese Rasse wird in einem Text genannt, der eine Erlaubnis verlangt.",
+        "declaration": "Diese Rasse wird in einem Text genannt, der eine Meldung verlangt.",
+        "conditions": "Für diese Rasse gelten eigene Regeln.",
+        "permit_unregistered_prohibited": "Mit anerkanntem Stammbaum braucht diese Rasse eine Halteerlaubnis. Ohne Stammbaum verbietet der Text den Erwerb eines Hundes dieses Typs.",
+        "unregistered_prohibited": "Der Text betrifft Hunde dieses Typs ohne anerkannten Stammbaum: Ihr Erwerb ist verboten.",
+        "type_assessed": "Der Text nennt diese Rasse nicht, stuft Hunde aber auch nach ihrem Körperbau ein. Eine Tierarztpraxis kann sagen, ob Ihr Hund betroffen ist.",
+        "early_generations": "Die ersten Generationen aus einer Kreuzung mit einer Wildart unterliegen den Regeln für Wildtiere. Spätere gelten als Haustiere."
+      },
+      "unknown": {
+        "default": "Aus den eingesehenen Texten geht nicht hervor, ob eine Privatperson es halten darf.",
+        "size_dependent": "Die Regel hängt von Größe oder Gewicht des ausgewachsenen Tieres ab, und die Texte nennen die Art nicht.",
+        "origin_dependent": "Die Antwort hängt von der Herkunft des Tieres ab: Nachzucht oder Wildfang.",
+        "generation_dependent": "Die Antwort hängt von der Generation ab: Die Texte behandeln frühe Kreuzungen als Wildtiere.",
+        "ambiguous_name": "Der Artname lässt nicht erkennen, welche Regel gilt.",
+        "not_stated": "Die zitierten Texte verbieten es nicht, aber keiner sagt ausdrücklich, dass eine Privatperson es halten darf.",
+        "short": "Keine gesicherte Antwort"
+      },
+      "ambiguous": "Der Text lässt bei dieser Art einen Zweifel: Die Behörde kann ihn klären.",
+      "basis": "Text:",
+      "version": "Fassung vom {date}",
+      "ask": "Zu klären mit:",
+      "quotes": "{count, plural, one {Zitierte Stelle lesen} other {# zitierte Stellen lesen}}",
+      "nothing": "Wir haben keinen Text gefunden, der für diese Art eine Antwort gibt ({place}). Das heißt nicht, dass die Haltung frei ist.",
+      "caution": {
+        "title": "Eine Lesart der Texte, keine Rechtsberatung",
+        "body": "Noch hat keine Fachperson sie geprüft. Fragen Sie vor der Aufnahme des Tieres die Behörde, was bei Ihnen gilt: Gemeinde, Region oder Vermieter können eigene Regeln haben."
+      },
+      "elsewhere": "In anderen Ländern",
+      "trade": {
+        "title": "Handel und Reisen in der Europäischen Union",
+        "listed": "Art in Anhang {annex} der Verordnung (EG) Nr. 338/97.",
+        "listedCites": "Art in Anhang {annex} der Verordnung (EG) Nr. 338/97 und in CITES-Anhang {appendix}.",
+        "A": "Kauf und Verkauf sind verboten, außer mit einer Bescheinigung für das Tier.",
+        "B": "Kauf und Verkauf setzen den Nachweis der legalen Herkunft voraus: Bewahren Sie die Papiere des Tieres auf.",
+        "C": "Für die Einfuhr in die Union sind Dokumente nötig.",
+        "D": "Für die Einfuhr in die Union ist eine Einfuhrmeldung nötig.",
+        "population": "Der Anhang hängt von der Herkunftspopulation oder der Unterart des Tieres ab.",
+        "travel": "Für Reisen zwischen Mitgliedstaaten ist das Tier individuell gekennzeichnet. Eine lesbare Tätowierung von vor dem 3. Juli 2011 wird weiter anerkannt.",
+        "chip2028": "Ab dem 31. August 2028 ist der Mikrochip in der ganzen Union Pflicht, spätestens im Alter von drei Monaten."
+      },
+      "speciesPlus": "{name} in Species+ (CITES-Anhänge)",
+      "reminder": {
+        "prohibited": "{country}: Nach den amtlichen Texten, die wir gelesen haben, darf eine Privatperson dieses Tier nicht halten, außer mit einer Ausnahme.",
+        "authorisation": "{country}: Nach den amtlichen Texten, die wir gelesen haben, braucht die Haltung dieses Tieres eine Genehmigung.",
+        "declaration": "{country}: Nach den amtlichen Texten, die wir gelesen haben, ist die Haltung dieses Tieres zu melden.",
+        "note": "Noch zu bestätigen. Sie können es trotzdem in Ihr Heft aufnehmen.",
+        "link": "Texte lesen"
+      }
     }
   },
   "store": {

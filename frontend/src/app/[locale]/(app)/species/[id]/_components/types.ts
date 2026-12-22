@@ -4,6 +4,7 @@
  * SpeciesHabitat…) ; quelques anciens noms de champs restent acceptés (`spaceRequirements`,
  * `difficulty`…) pour les fiches et jeux d'essai antérieurs.
  */
+import type { LegislationItem } from '@/lib/legislation';
 import type { SpeciesReproduction } from '@/lib/api';
 import type { SpeciesNames } from '@/lib/species';
 
@@ -137,22 +138,6 @@ export interface HealthData {
   } | null;
   inheritedFrom?: InheritedFrom | null;
   pubmed?: Array<{ pmid: string; title: string; journal?: string; pubDate?: string; url?: string }>;
-  needsReview?: boolean;
-}
-
-export interface LegislationItem {
-  country: string;
-  /** `null` tant que le statut n'a pas été relu. */
-  status?: string | null;
-  details?: {
-    citesAppendix?: string | null;
-    euAnnex?: string | null;
-    permits?: string[];
-    restrictions?: string[];
-    /** Statut issu de l'enrichissement automatique, pas encore relu. */
-    needsReview?: boolean;
-  } | null;
-  sources?: string[];
   needsReview?: boolean;
 }
 

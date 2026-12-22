@@ -1191,16 +1191,6 @@
       "equipment": "Matériel conseillé",
       "sources": "Sources"
     },
-    "belgium": {
-      "title": "En Belgique, les règles changent selon la région",
-      "body": "Les listes positives citées ici ne concernent que les mammifères. Pour les autres animaux, interrogez l'administration de votre région.",
-      "sources": {
-        "wallonia": "Wallonie : liste positive des mammifères et règles",
-        "flanders": "Flandre : mammifères autorisés",
-        "brussels": "Bruxelles : détention et adoption",
-        "cites": "SPF Santé publique : CITES en Belgique"
-      }
-    },
     "review": {
       "badge": "À confirmer",
       "hint": "Pas encore relu par notre équipe",
@@ -1338,11 +1328,123 @@
       "link": "Liste officielle, version du {date}",
       "short": "Espèce envahissante (UE)"
     },
-    "legalCheck": {
-      "intro": "Le droit de garder cet animal dépend du pays, parfois de la région, et change avec le temps. Plutôt que d'afficher un statut que nous n'avons pas vérifié, voici où le demander avant d'accueillir l'animal.",
-      "domestic": "Pour un animal domestique, les règles portent surtout sur l'identification, la vaccination et parfois la race. Votre vétérinaire ou votre mairie vous dira ce qui s'applique chez vous.",
-      "international": "CITES et Union",
-      "speciesPlus": "{name} dans Species+"
+    "law": {
+      "country": "Votre pays",
+      "countryHint": "Ses règles s'affichent en premier. Votre choix reste sur cet appareil.",
+      "region": {
+        "BE-WAL": "Belgique, Wallonie",
+        "BE-VLG": "Belgique, Flandre",
+        "BE-BRU": "Belgique, Bruxelles-Capitale"
+      },
+      "rule": {
+        "domestic": "D'après les textes cités, c'est un animal domestique : les règles sur la faune sauvage ne s'y appliquent pas.",
+        "free": "D'après les textes cités, un particulier peut en détenir sans déclaration ni autorisation.",
+        "freeUpTo": "D'après les textes cités, un particulier peut en détenir jusqu'à {count} sans déclaration ni autorisation.",
+        "freeUpToAdults": "D'après les textes cités, un particulier peut détenir jusqu'à {count, plural, one {# adulte} other {# adultes}} sans déclaration ni autorisation.",
+        "declaration": "D'après les textes cités, un particulier déclare sa détention à l'administration.",
+        "declarationUpTo": "D'après les textes cités, une déclaration à l'administration suffit jusqu'à {count, plural, one {# animal} other {# animaux}}.",
+        "declarationUpToAdults": "D'après les textes cités, une déclaration à l'administration suffit jusqu'à {count, plural, one {# adulte} other {# adultes}}.",
+        "authorisation": "D'après les textes cités, un particulier a besoin d'une autorisation, dès le premier animal.",
+        "prohibited": "D'après les textes cités, un particulier ne peut pas en détenir, sauf dérogation.",
+        "trade_rules": "Les textes cités règlent le commerce de cette espèce, pas sa détention."
+      },
+      "above": {
+        "declaration": "Au-delà, une déclaration est demandée.",
+        "authorisation": "Au-delà, il faut une autorisation.",
+        "prohibited": "Au-delà, la détention est interdite."
+      },
+      "variants": "La règle change selon l'animal",
+      "variant": {
+        "domestic_form": "Forme domestique",
+        "wild_form": "Forme sauvage",
+        "male": "Mâle",
+        "female": "Femelle",
+        "falconry": "Pour la chasse au vol",
+        "azureus": "Forme bleue (azureus)",
+        "weight_gte_6kg": "Poids adulte de 6 kg ou plus",
+        "weight_lt_6kg": "Poids adulte de moins de 6 kg",
+        "hybrid_within_4": "Hybride comptant un parent sauvage dans les quatre générations précédentes",
+        "size_lte_150cm": "Taille adulte jusqu'à 1,50 m",
+        "size_gt_150cm": "Taille adulte de plus de 1,50 m"
+      },
+      "conditions": "Ce que ces textes ajoutent",
+      "condition": {
+        "identification": "Identification individuelle de l'animal (puce, bague ou autre marque, selon l'espèce).",
+        "registration": "Inscription de l'animal dans un registre officiel.",
+        "holder_registration": "Enregistrement du détenteur auprès de l'organisme agricole compétent.",
+        "commitment_certificate": "Certificat d'engagement et de connaissance, signé au moins sept jours avant l'arrivée de l'animal.",
+        "positive_list_pending": "La loi réserve la compagnie aux espèces d'une liste officielle. Cette liste n'était pas publiée à la date de consultation : la règle peut changer.",
+        "vaccination": "Vaccination demandée.",
+        "proof_of_origin": "Preuve de l'origine de l'animal à conserver.",
+        "register": "Registre des entrées et des sorties à tenir.",
+        "transfer_document": "Attestation écrite à chaque cession, même gratuite.",
+        "prior_owners": "Des règles à part existent pour les animaux détenus avant l'interdiction.",
+        "invasive": "Espèce exotique envahissante réglementée.",
+        "protected_native": "Espèce protégée dans la nature : un animal prélevé dans le milieu naturel ne peut pas être gardé.",
+        "dangerous": "Animal classé comme dangereux par ces textes.",
+        "breed_rules": "Certaines races ont leurs propres règles.",
+        "size_dependent": "La règle dépend de la taille adulte.",
+        "sex_dependent": "La règle dépend du sexe.",
+        "origin_dependent": "La règle dépend de l'origine : animal né en captivité ou prélevé dans la nature.",
+        "region_dependent": "La règle change d'une région à l'autre du pays.",
+        "housing_rules": "Normes minimales de logement ou de soins.",
+        "insurance": "Assurance de responsabilité civile.",
+        "training": "Formation ou preuve de compétence.",
+        "confinement": "Milieu fermé, sans fuite possible dans la nature.",
+        "expert_report": "Avis d'un spécialiste indépendant joint à la demande.",
+        "indoor_exempt": "Un animal gardé uniquement en intérieur peut en être dispensé.",
+        "commercial_only": "La règle citée vise la vente ou l'élevage."
+      },
+      "breed": {
+        "prohibited": "Cette race, ou ce type, est nommée par un texte qui en interdit l'acquisition ou la détention, sauf exceptions.",
+        "authorisation": "Cette race est nommée par un texte qui demande un permis ou une autorisation.",
+        "declaration": "Cette race est nommée par un texte qui demande une déclaration.",
+        "conditions": "Cette race a des règles propres.",
+        "permit_unregistered_prohibited": "Avec un pedigree reconnu, cette race demande un permis de détention. Sans pedigree, le texte interdit d'acquérir un chien de ce type.",
+        "unregistered_prohibited": "Le texte vise les chiens de ce type sans pedigree reconnu : il en interdit l'acquisition.",
+        "type_assessed": "Le texte ne nomme pas cette race, mais il classe aussi les chiens selon leur morphologie. Un vétérinaire peut dire si le vôtre est concerné.",
+        "early_generations": "Les premières générations issues d'un croisement avec une espèce sauvage suivent les règles des animaux sauvages. Les suivantes sont des animaux domestiques."
+      },
+      "unknown": {
+        "default": "Les textes consultés ne permettent pas de dire si un particulier peut en détenir.",
+        "size_dependent": "La règle dépend de la taille ou du poids adulte, et les textes ne nomment pas l'espèce.",
+        "origin_dependent": "La réponse dépend de l'origine de l'animal : né en captivité ou prélevé dans la nature.",
+        "generation_dependent": "La réponse dépend de la génération : les textes traitent les premiers croisements comme des animaux sauvages.",
+        "ambiguous_name": "Le nom de l'espèce ne permet pas de choisir la règle qui s'applique.",
+        "not_stated": "Les textes cités ne l'interdisent pas, mais aucun ne dit expressément qu'un particulier peut en détenir.",
+        "short": "Réponse non établie"
+      },
+      "ambiguous": "Le texte laisse un doute pour cette espèce : l'administration peut le lever.",
+      "basis": "Texte :",
+      "version": "version du {date}",
+      "ask": "À confirmer auprès de :",
+      "quotes": "{count, plural, one {Lire l'extrait cité} other {Lire les # extraits cités}}",
+      "nothing": "Nous n'avons pas trouvé de texte qui réponde pour cette espèce ({place}). Cela ne veut pas dire que sa détention est libre.",
+      "caution": {
+        "title": "Une lecture des textes, pas un avis juridique",
+        "body": "Personne de qualifié ne l'a encore relue. Avant d'accueillir l'animal, demandez à l'administration ce qui s'applique chez vous : une commune, une région ou un bailleur peut ajouter ses règles."
+      },
+      "elsewhere": "Dans les autres pays",
+      "trade": {
+        "title": "Commerce et voyages dans l'Union européenne",
+        "listed": "Espèce inscrite à l'annexe {annex} du règlement (CE) n° 338/97.",
+        "listedCites": "Espèce inscrite à l'annexe {annex} du règlement (CE) n° 338/97 et à l'annexe {appendix} de la CITES.",
+        "A": "La vente et l'achat sont interdits, sauf certificat délivré pour l'animal.",
+        "B": "La vente et l'achat supposent la preuve d'une origine légale : gardez les documents de l'animal.",
+        "C": "L'entrée dans l'Union demande des documents.",
+        "D": "L'entrée dans l'Union demande une notification d'importation.",
+        "population": "L'annexe dépend de la population d'origine ou de la sous-espèce de l'animal.",
+        "travel": "Pour voyager entre États membres, l'animal est identifié individuellement. Un tatouage lisible posé avant le 3 juillet 2011 reste admis.",
+        "chip2028": "À partir du 31 août 2028, la puce électronique devient obligatoire dans toute l'Union, au plus tard à l'âge de trois mois."
+      },
+      "speciesPlus": "{name} dans Species+ (annexes CITES)",
+      "reminder": {
+        "prohibited": "{country} : d'après les textes officiels que nous avons lus, un particulier ne peut pas détenir cet animal, sauf dérogation.",
+        "authorisation": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal demande une autorisation.",
+        "declaration": "{country} : d'après les textes officiels que nous avons lus, la détention de cet animal se déclare.",
+        "note": "À confirmer. Vous pouvez quand même l'ajouter à votre carnet.",
+        "link": "Lire les textes"
+      }
     }
   },
   "store": {

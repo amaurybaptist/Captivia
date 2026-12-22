@@ -4,12 +4,13 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 let mockLocale = 'fr';
 jest.mock('next-intl', () => ({ useLocale: () => mockLocale, useTranslations: () => (key: string) => key }));
 jest.mock('@/i18n/navigation', () => ({ Link: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a> }));
-jest.mock('@/lib/api', () => ({ api: { searchSpecies: jest.fn(), getMedia: jest.fn().mockResolvedValue([]) } }));
+jest.mock('@/lib/api', () => ({ api: { searchSpecies: jest.fn(), getSpeciesLegislation: jest.fn(), getMedia: jest.fn().mockResolvedValue([]) } }));
 
 import { api } from '@/lib/api';
 import SpeciesPicker, { type PickedSpecies } from '../[locale]/(app)/mes-animaux/_components/SpeciesPicker';
 
 const search = api.searchSpecies as jest.Mock;
+const legislation = api.getSpeciesLegislation as jest.Mock;
 const boa = { key: 1, vernacularName: 'Boa constricteur', scientificName: 'Boa constrictor', category: 'reptile', group: 'snake', names: { de: 'Abgottschlange' } };
 const imperial = { key: 2, vernacularName: 'Boa impérial', scientificName: 'Boa imperator', category: 'reptile', group: 'snake', names: {} };
 
@@ -31,6 +32,8 @@ describe('choix d’une espèce', () => {
     jest.useFakeTimers();
     mockLocale = 'fr';
     picked = null;
+    localStorage.clear();
+    legislation.mockReset().mockResolvedValue({ editorial: [] });
     search.mockReset().mockResolvedValue({ results: [boa, imperial], total: 2 });
   });
   afterEach(() => jest.useRealTimers());
@@ -120,5 +123,44 @@ describe('choix d’une espèce', () => {
     expect(picked).toMatchObject({ id: 1, euInvasive: true });
     expect(screen.getByText('animals.speciesInvasive')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'animals.speciesInvasiveLink' })).toHaveAttribute('href', '/species/1#legislation');
+  });
+
+  describe('réglementation du pays de la personne', () => {
+    const cited = (details: object) => ({
+      country: 'DE',
+      needsReview: true,
+      status: null,
+      details: { citations: [{ article: '1', quote: 'x', lang: 'de', text: { title: 'BArtSchV', url: 'https://example.org/a', version: '2026-01-01' } }], ...details },
+    });
+    const pick = async (details: object) => {
+      localStorage.setItem('captivia.legal-country', 'DE');
+      legislation.mockResolvedValue({ editorial: [cited(details)] });
+      render(<Harness />);
+      await type('boa');
+      await act(async () => fireEvent.click(screen.getByRole('option', { name: /Boa constricteur/ })));
+    };
+
+    it.each(['prohibited', 'authorisation', 'declaration'])('%s : le rappelle avec un lien, sans empêcher le choix', async (regime) => {
+      await pick({ regime });
+      expect(legislation).toHaveBeenCalledWith('1', 'DE');
+      expect(screen.getByText(new RegExp(`reminder.${regime}`))).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'reminder.link' })).toHaveAttribute('href', '/species/1#legislation');
+      expect(picked).toMatchObject({ id: 1 });
+    });
+
+    it.each([{ regime: 'free' }, { regime: null }, { regime: 'authorisation', variants: [{ code: 'domestic_form', regime: 'domestic' }] }])('ne dit rien pour %j', async (details) => {
+      await pick(details);
+      expect(screen.queryByText(/reminder\./)).not.toBeInTheDocument();
+    });
+
+    it('une panne reste silencieuse', async () => {
+      legislation.mockRejectedValue(new Error('réseau'));
+      render(<Harness />);
+      await type('boa');
+      await act(async () => fireEvent.click(screen.getByRole('option', { name: /Boa constricteur/ })));
+      expect(screen.queryByText(/reminder\./)).not.toBeInTheDocument();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(picked).toMatchObject({ id: 1 });
+    });
   });
 });

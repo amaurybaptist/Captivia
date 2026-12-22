@@ -1191,16 +1191,6 @@
       "equipment": "Recommended equipment",
       "sources": "References"
     },
-    "belgium": {
-      "title": "In Belgium, the rules differ by region",
-      "body": "The positive lists below only cover mammals. For other animals, ask your regional administration.",
-      "sources": {
-        "wallonia": "Wallonia: positive mammal list and keeping rules",
-        "flanders": "Flanders: permitted mammals",
-        "brussels": "Brussels: keeping and adoption",
-        "cites": "Belgian FPS Public Health: CITES"
-      }
-    },
     "review": {
       "badge": "To be confirmed",
       "hint": "Not yet reviewed by our team",
@@ -1338,11 +1328,123 @@
       "link": "Official list, version of {date}",
       "short": "Invasive species (EU)"
     },
-    "legalCheck": {
-      "intro": "Whether you may keep this animal depends on the country, sometimes on the region, and changes over time. Rather than show a status we have not checked, here is where to ask before you take the animal in.",
-      "domestic": "For a domestic animal, the rules are mostly about identification, vaccination and sometimes the breed. Your vet or local council can tell you what applies where you live.",
-      "international": "CITES and EU",
-      "speciesPlus": "{name} on Species+"
+    "law": {
+      "country": "Your country",
+      "countryHint": "Its rules are shown first. Your choice stays on this device.",
+      "region": {
+        "BE-WAL": "Belgium, Wallonia",
+        "BE-VLG": "Belgium, Flanders",
+        "BE-BRU": "Belgium, Brussels-Capital"
+      },
+      "rule": {
+        "domestic": "According to the texts cited, this is a domestic animal: the rules on wild animals do not apply to it.",
+        "free": "According to the texts cited, a private person may keep it without a declaration or a permit.",
+        "freeUpTo": "According to the texts cited, a private person may keep up to {count} without a declaration or a permit.",
+        "freeUpToAdults": "According to the texts cited, a private person may keep up to {count, plural, one {# adult} other {# adults}} without a declaration or a permit.",
+        "declaration": "According to the texts cited, a private person has to notify the authorities.",
+        "declarationUpTo": "According to the texts cited, notifying the authorities is enough for up to {count, plural, one {# animal} other {# animals}}.",
+        "declarationUpToAdults": "According to the texts cited, notifying the authorities is enough for up to {count, plural, one {# adult} other {# adults}}.",
+        "authorisation": "According to the texts cited, a private person needs a permit, from the first animal.",
+        "prohibited": "According to the texts cited, a private person may not keep it, except under an exemption.",
+        "trade_rules": "The texts cited govern trade in this species, not keeping it."
+      },
+      "above": {
+        "declaration": "Above that, a declaration is required.",
+        "authorisation": "Above that, a permit is needed.",
+        "prohibited": "Above that, keeping it is prohibited."
+      },
+      "variants": "The rule depends on the animal",
+      "variant": {
+        "domestic_form": "Domestic form",
+        "wild_form": "Wild form",
+        "male": "Male",
+        "female": "Female",
+        "falconry": "For falconry",
+        "azureus": "Blue form (azureus)",
+        "weight_gte_6kg": "Adult weight of 6 kg or more",
+        "weight_lt_6kg": "Adult weight under 6 kg",
+        "hybrid_within_4": "Hybrid with a wild ancestor in the previous four generations",
+        "size_lte_150cm": "Adult length up to 1.50 m",
+        "size_gt_150cm": "Adult length over 1.50 m"
+      },
+      "conditions": "What these texts add",
+      "condition": {
+        "identification": "Individual identification of the animal (microchip, ring or other mark, depending on the species).",
+        "registration": "Entry of the animal in an official register.",
+        "holder_registration": "Registration of the keeper with the relevant farming body.",
+        "commitment_certificate": "Certificate of commitment and knowledge, signed at least seven days before the animal arrives.",
+        "positive_list_pending": "The law reserves companionship to species on an official list. That list had not been published on the date of consultation, so the rule may change.",
+        "vaccination": "Vaccination required.",
+        "proof_of_origin": "Proof of the animal's origin to be kept.",
+        "register": "Record of arrivals and departures to be kept.",
+        "transfer_document": "Written certificate for each transfer, even free of charge.",
+        "prior_owners": "Separate rules exist for animals kept before the ban.",
+        "invasive": "Regulated invasive alien species.",
+        "protected_native": "Species protected in the wild: an animal taken from nature may not be kept.",
+        "dangerous": "Animal classed as dangerous by these texts.",
+        "breed_rules": "Some breeds have their own rules.",
+        "size_dependent": "The rule depends on adult size.",
+        "sex_dependent": "The rule depends on sex.",
+        "origin_dependent": "The rule depends on origin: bred in captivity or taken from the wild.",
+        "region_dependent": "The rule differs between parts of the country.",
+        "housing_rules": "Minimum standards for housing or care.",
+        "insurance": "Third-party liability insurance.",
+        "training": "Training or proof of competence.",
+        "confinement": "Closed housing, with no possible escape into the wild.",
+        "expert_report": "Report from an independent specialist attached to the application.",
+        "indoor_exempt": "An animal kept only indoors may be exempt.",
+        "commercial_only": "The rule cited concerns sale or breeding."
+      },
+      "breed": {
+        "prohibited": "This breed or type is named in a text that prohibits acquiring or keeping it, with exceptions.",
+        "authorisation": "This breed is named in a text that requires a licence or permit.",
+        "declaration": "This breed is named in a text that requires a declaration.",
+        "conditions": "This breed has its own rules.",
+        "permit_unregistered_prohibited": "With a recognised pedigree, this breed needs a keeper's licence. Without one, the text prohibits acquiring a dog of this type.",
+        "unregistered_prohibited": "The text covers dogs of this type without a recognised pedigree: it prohibits acquiring them.",
+        "type_assessed": "The text does not name this breed, but it also classes dogs by their build. A vet can tell whether yours is covered.",
+        "early_generations": "The first generations from a cross with a wild species follow the rules for wild animals. Later ones are domestic animals."
+      },
+      "unknown": {
+        "default": "The texts consulted do not settle whether a private person may keep it.",
+        "size_dependent": "The rule depends on adult size or weight, and the texts do not name the species.",
+        "origin_dependent": "The answer depends on the animal's origin: bred in captivity or taken from the wild.",
+        "generation_dependent": "The answer depends on the generation: the texts treat early crosses as wild animals.",
+        "ambiguous_name": "The species name is not enough to tell which rule applies.",
+        "not_stated": "The texts cited do not prohibit it, but none expressly says a private person may keep it.",
+        "short": "No settled answer"
+      },
+      "ambiguous": "The text leaves a doubt for this species: the authority can settle it.",
+      "basis": "Text:",
+      "version": "version of {date}",
+      "ask": "To confirm with:",
+      "quotes": "{count, plural, one {Read the passage cited} other {Read the # passages cited}}",
+      "nothing": "We found no text that answers for this species ({place}). That does not mean keeping it is unrestricted.",
+      "caution": {
+        "title": "A reading of the texts, not legal advice",
+        "body": "No qualified person has reviewed it yet. Before taking the animal in, ask the authority what applies where you live: a town, a region or a landlord may add rules."
+      },
+      "elsewhere": "In other countries",
+      "trade": {
+        "title": "Trade and travel in the European Union",
+        "listed": "Species listed in Annex {annex} to Regulation (EC) No 338/97.",
+        "listedCites": "Species listed in Annex {annex} to Regulation (EC) No 338/97 and in CITES Appendix {appendix}.",
+        "A": "Buying and selling are prohibited, except with a certificate issued for the animal.",
+        "B": "Buying and selling require proof of legal origin: keep the animal's documents.",
+        "C": "Entry into the Union requires documents.",
+        "D": "Entry into the Union requires an import notification.",
+        "population": "The annex depends on the animal's population of origin or subspecies.",
+        "travel": "To travel between Member States, the animal must be individually identified. A legible tattoo applied before 3 July 2011 is still accepted.",
+        "chip2028": "From 31 August 2028, a microchip becomes compulsory throughout the Union, at three months of age at the latest."
+      },
+      "speciesPlus": "{name} on Species+ (CITES appendices)",
+      "reminder": {
+        "prohibited": "{country}: according to the official texts we have read, a private person may not keep this animal, except under an exemption.",
+        "authorisation": "{country}: according to the official texts we have read, keeping this animal requires a permit.",
+        "declaration": "{country}: according to the official texts we have read, keeping this animal must be declared.",
+        "note": "To be confirmed. You can still add it to your records.",
+        "link": "Read the texts"
+      }
     }
   },
   "store": {
