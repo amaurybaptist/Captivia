@@ -1,5 +1,9 @@
-import { renderHook, act, waitFor } from '@testing-library/react';
-import { AuthProvider, useAuth } from '../AuthContext';
+import { useEffect } from 'react';
+import { render, renderHook, act, screen, waitFor } from '@testing-library/react';
+import { ACCOUNT_SWITCHED_EVENT, AuthProvider, useAuth } from '../AuthContext';
+import { takeFlash } from '@/lib/flash';
+import { readParkedGuests } from '@/lib/parked-guests';
+import { readSessionEnd } from '@/lib/session-end';
 import { unsubscribeFromPush } from '@/lib/web-push';
 
 jest.mock('@/lib/web-push', () => ({
@@ -517,5 +521,109 @@ describe('AuthContext — revue frontend', () => {
     });
     expect(fresh).toBeNull();
     expect(result.current.user).toEqual(user);
+  });
+});
+
+describe('AuthContext — carnet sans compte, sessions terminées et autres onglets', () => {
+  const wrapper = ({ children }: { children: React.ReactNode }) => <AuthProvider>{children}</AuthProvider>;
+  const guest = { id: 'g1', email: null, isGuest: true, locale: 'fr', isPremium: false, guestRetentionDays: 30 };
+  const account = { id: 'u1', email: 'marie@example.com', locale: 'fr', isPremium: false };
+  const storage = (key: string, newValue: string | null) =>
+    act(() => {
+      if (newValue === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, newValue);
+      window.dispatchEvent(new StorageEvent('storage', { key, newValue }));
+    });
+
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    (global.fetch as jest.Mock).mockReset().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) });
+  });
+
+  it('ouvrir un compte par-dessus un carnet sans compte ne le perd pas', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('g-token', guest, 'g-refresh'));
+    act(() => result.current.login('token', account, 'refresh'));
+
+    const [parked] = readParkedGuests();
+    expect(parked.refreshToken).toBe('g-refresh');
+    const days = (Date.parse(parked.expiresAt) - Date.now()) / 86_400_000;
+    expect(Math.round(days)).toBe(30);
+  });
+
+  it('rien n’est mis de côté quand son sort est réglé, ni quand l’invité crée son compte', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('g-token', guest, 'g-refresh'));
+    act(() => result.current.login('t', account, 'r', { guestSettled: true }));
+    expect(readParkedGuests()).toEqual([]);
+
+    act(() => result.current.login('g-token', guest, 'g-refresh'));
+    act(() => result.current.login('t2', { ...account, id: 'g1' }, 'r2'));
+    expect(readParkedGuests()).toEqual([]);
+  });
+
+  it('une session révoquée ailleurs laisse un mot ; une déconnexion voulue, non', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    act(() => {
+      window.dispatchEvent(new Event('auth:logout'));
+    });
+    expect(result.current.user).toBeNull();
+    expect(readSessionEnd()).toEqual({ reason: 'ended', email: 'm•••@example.com', guest: false });
+
+    act(() => result.current.login('t', account, 'r'));
+    expect(readSessionEnd()).toBeNull();
+    act(() => result.current.logout());
+    expect(readSessionEnd()).toBeNull();
+  });
+
+  it('un autre onglet renouvelle le jeton du même compte : rien ne bouge à l’écran', () => {
+    const switched = jest.fn();
+    window.addEventListener(ACCOUNT_SWITCHED_EVENT, switched);
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    storage('token', 't2');
+    expect(result.current.token).toBe('t2');
+    expect(result.current.user).toEqual(account);
+    expect(switched).not.toHaveBeenCalled();
+    window.removeEventListener(ACCOUNT_SWITCHED_EVENT, switched);
+  });
+
+  it('un autre onglet ouvre un autre compte : utilisateur et jeton suivent, l’écran est remonté', () => {
+    const switched = jest.fn();
+    window.addEventListener(ACCOUNT_SWITCHED_EVENT, switched);
+    let mounts = 0;
+    const Screen = () => {
+      useEffect(() => {
+        mounts += 1;
+      }, []);
+      return <p>{useAuth().user?.email}</p>;
+    };
+    localStorage.setItem('token', 't');
+    localStorage.setItem('user', JSON.stringify(account));
+    render(<Screen />, { wrapper });
+    expect(screen.getByText('marie@example.com')).toBeInTheDocument();
+    expect(mounts).toBe(1);
+
+    // L'autre onglet écrit le jeton puis le profil.
+    storage('token', 'other');
+    storage('user', JSON.stringify({ ...account, id: 'u2', email: 'paul@example.com' }));
+
+    expect(screen.getByText('paul@example.com')).toBeInTheDocument();
+    expect(mounts).toBe(2);
+    expect(switched).toHaveBeenCalledTimes(1);
+    expect(takeFlash('/mes-animaux')).toMatchObject({ key: 'account.switchedElsewhere' });
+    window.removeEventListener(ACCOUNT_SWITCHED_EVENT, switched);
+  });
+
+  it('saveUser ignore la réponse d’un autre compte', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    act(() => result.current.login('t', account, 'r'));
+    act(() => result.current.saveUser({ ...account, id: 'u9', locale: 'de' }));
+    expect(result.current.user?.locale).toBe('fr');
+    act(() => result.current.saveUser({ ...account, locale: 'de' }));
+    expect(result.current.user?.locale).toBe('de');
+    expect(JSON.parse(localStorage.getItem('user')!).locale).toBe('de');
   });
 });

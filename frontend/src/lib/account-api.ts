@@ -1,42 +1,32 @@
 /**
- * Appels API « compte » (RGPD) : export des données (art. 20) et suppression
- * de compte (art. 17). Fichier volontairement indépendant de lib/api.ts.
+ * Appels API « compte » (RGPD) : export des données (art. 20) et suppression de compte (art. 17).
  */
 
 import { authFetch } from './api';
 import { API_URL } from './config';
 import { localDayKey } from './dates';
 
-/** Même timeout que lib/api.ts (non exporté de ce fichier). */
-const REQUEST_TIMEOUT_MS = 15_000;
-
-/**
- * fetch avec timeout. Volontairement sans `auth:logout` : sur DELETE /users/me, un 401 signifie
- * « mot de passe incorrect », pas « session expirée ».
- */
-function timedFetch(url: string, init: RequestInit): Promise<Response> {
-  return fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-}
-
 export class AccountApiError extends Error {
   readonly status: number;
+  readonly code?: string;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, code?: string) {
     super(message);
     this.name = 'AccountApiError';
     this.status = status;
+    if (code) this.code = code;
   }
 }
 
-async function readErrorMessage(res: Response): Promise<string> {
+async function toError(res: Response): Promise<AccountApiError> {
+  let body: { message?: unknown; code?: unknown } = {};
   try {
-    const body = (await res.json()) as { message?: string | string[] };
-    if (Array.isArray(body.message)) return body.message.join(', ');
-    if (typeof body.message === 'string') return body.message;
+    body = ((await res.json()) as typeof body | null) ?? {};
   } catch {
     // corps non JSON : message générique ci-dessous
   }
-  return `HTTP ${res.status}`;
+  const message = typeof body.message === 'string' ? body.message : `HTTP ${res.status}`;
+  return new AccountApiError(message, res.status, typeof body.code === 'string' ? body.code : undefined);
 }
 
 /** Récupère l'export JSON complet des données de l'utilisateur. */
@@ -53,7 +43,7 @@ export async function exportMyData(
     throw new AccountApiError('network', 0);
   }
   if (!res.ok) {
-    throw new AccountApiError(await readErrorMessage(res), res.status);
+    throw await toError(res);
   }
   const blob = await res.blob();
   const date = localDayKey(new Date());
@@ -74,7 +64,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
 
 /**
  * Supprime définitivement le compte (mot de passe re-vérifié côté serveur).
- * Lève AccountApiError (status 401 = mot de passe incorrect).
+ * Lève AccountApiError (`INVALID_PASSWORD` = mot de passe refusé ; un 401 sans ce code est une
+ * session expirée, renouvelée par `authFetch`).
  */
 export async function deleteMyAccount(
   token: string,
@@ -83,7 +74,7 @@ export async function deleteMyAccount(
 ): Promise<void> {
   let res: Response;
   try {
-    res = await timedFetch(`${API_URL}/users/me`, {
+    res = await authFetch(`${API_URL}/users/me`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -95,6 +86,6 @@ export async function deleteMyAccount(
     throw new AccountApiError('network', 0);
   }
   if (!res.ok) {
-    throw new AccountApiError(await readErrorMessage(res), res.status);
+    throw await toError(res);
   }
 }

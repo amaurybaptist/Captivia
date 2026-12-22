@@ -84,6 +84,7 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
   pt: new Set([
     'Bronze', 'Dose', 'Email', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
     'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe',
+    'iPhone ou iPad',
   ]),
 };
 

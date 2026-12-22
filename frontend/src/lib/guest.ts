@@ -6,19 +6,18 @@
  *   (`tokenStorage`, rafraîchissement de lib/session.ts).
  * - `POST /auth/upgrade` convertit l'invité en compte (même utilisateur, données conservées) et
  *   renvoie une nouvelle paire de jetons.
+ * - `POST /auth/claim-guest` rattache l'animal de l'invité à un compte qui existe déjà.
  * - Les actions réservées aux comptes répondent 403 `{ code: 'GUEST_ACCOUNT', action }`.
  */
-import { ApiError, BACKEND_UNAVAILABLE_MESSAGE } from './api';
+import { ApiError, isBackendUnavailable, request } from './api';
 import { API_URL } from './config';
-import { refreshAccessToken } from './session';
+import { deviceTimeZone } from './device';
 
 export const GUEST_ACCOUNT_CODE = 'GUEST_ACCOUNT';
 export const ANIMAL_LIMIT_CODE = 'ANIMAL_LIMIT';
 
 /** Page de création de compte depuis une session invité (sans perte de données). */
 export const GUEST_UPGRADE_PATH = '/sauvegarder';
-
-const REQUEST_TIMEOUT_MS = 15_000;
 
 /** Profil renvoyé par /auth/guest, /auth/upgrade, /auth/login… */
 export interface SessionUser {
@@ -28,6 +27,9 @@ export interface SessionUser {
   locale: string;
   isPremium: boolean;
   emailVerified?: boolean;
+  timezone?: string | null;
+  termsOutdated?: boolean;
+  guestRetentionDays?: number;
   role?: string;
   createdAt?: string;
 }
@@ -56,60 +58,76 @@ export function isGuestAccountError(err: unknown): boolean {
   return err instanceof ApiError && err.status === 403 && err.code === GUEST_ACCOUNT_CODE;
 }
 
-async function post(path: string, body: unknown, token?: string): Promise<Response> {
+/** Même client que le reste du site : délai, renouvellement du jeton, code et durée d'attente de l'API. */
+async function post<T>(path: string, body: unknown, token?: string): Promise<T> {
   try {
-    return await fetch(`${API_URL}${path}`, {
+    return await request<T>(`${API_URL}${path}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify(body),
-      signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(REQUEST_TIMEOUT_MS) : undefined,
     });
-  } catch {
-    throw new ApiError(0, BACKEND_UNAVAILABLE_MESSAGE);
+  } catch (err) {
+    if (err instanceof ApiError || isBackendUnavailable(err)) throw err;
+    throw new ApiError(0, 'network');
   }
 }
 
-async function parse(response: Response): Promise<AuthPayload> {
-  let data: unknown = {};
-  try {
-    data = await response.json();
-  } catch {
-    // corps vide ou non JSON
-  }
-  if (!response.ok) {
-    const { message, code } = (data ?? {}) as { message?: unknown; code?: unknown };
-    throw new ApiError(
-      response.status,
-      typeof message === 'string' && message ? message : `HTTP ${response.status}`,
-      typeof code === 'string' ? code : undefined,
-    );
-  }
-  const payload = data as Partial<AuthPayload>;
-  if (typeof payload.accessToken !== 'string' || !payload.user) {
-    throw new ApiError(response.status, 'Invalid auth response');
+function checked(payload: Partial<AuthPayload>): AuthPayload {
+  if (typeof payload?.accessToken !== 'string' || !payload.user) {
+    throw new ApiError(0, 'Invalid auth response');
   }
   return payload as AuthPayload;
 }
 
 /** Ouvre une session invité. 429 = trop de créations depuis ce réseau. */
 export async function startGuestSession(locale?: string): Promise<AuthPayload> {
-  return parse(await post('/auth/guest', locale ? { locale } : {}));
+  return checked(await post('/auth/guest', { ...(locale ? { locale } : {}), timezone: deviceTimeZone() }));
+}
+
+/** Convertit la session invité en compte. 409 = adresse déjà utilisée (voir `claimGuest`). */
+export async function upgradeGuestAccount(token: string, input: UpgradeGuestInput): Promise<AuthPayload> {
+  return checked(await post('/auth/upgrade', { ...input, timezone: deviceTimeZone() }, token));
+}
+
+export const GUEST_SESSION_INVALID_CODE = 'GUEST_SESSION_INVALID';
+
+export interface ClaimedAnimal {
+  id: string;
+  name: string;
 }
 
 /**
- * Convertit la session invité en compte. Un access token expiré est renouvelé une fois (refresh
- * token rotatif) avant de rejouer la requête. 409 = adresse déjà utilisée (aucune fusion).
+ * Rattache l'animal d'une session sans compte au compte de `accountToken`. 403 `ANIMAL_LIMIT` : le
+ * compte n'a plus de place, rien n'a bougé. 400 `GUEST_SESSION_INVALID` : session déjà rattachée ou
+ * expirée. `logoutOn401: false` : le compte n'est pas encore la session de l'appareil.
  */
-export async function upgradeGuestAccount(token: string, input: UpgradeGuestInput): Promise<AuthPayload> {
-  let response = await post('/auth/upgrade', input, token);
-  if (response.status === 401) {
-    const refreshed = await refreshAccessToken(token);
-    if (refreshed.ok) response = await post('/auth/upgrade', input, refreshed.accessToken);
-  }
-  return parse(response);
+export async function claimGuest(accountToken: string, guestRefreshToken: string): Promise<ClaimedAnimal[]> {
+  const { animals } = await request<{ animals?: ClaimedAnimal[] }>(
+    `${API_URL}/auth/claim-guest`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accountToken}` },
+      body: JSON.stringify({ guestRefreshToken }),
+    },
+    { logoutOn401: false },
+  );
+  return Array.isArray(animals) ? animals : [];
+}
+
+/** Rouvre une session sans compte mise de côté (rotation du jeton gardé, puis profil). */
+export async function resumeGuestSession(guestRefreshToken: string): Promise<AuthPayload> {
+  const pair = await post<{ accessToken: string; refreshToken: string }>('/auth/refresh', {
+    refreshToken: guestRefreshToken,
+  });
+  const user = await request<SessionUser>(
+    `${API_URL}/auth/me`,
+    { headers: { Authorization: `Bearer ${pair.accessToken}` } },
+    { logoutOn401: false },
+  );
+  return checked({ ...pair, user });
 }
 
 const BANNER_DISMISSED_KEY = 'captivia.guestBannerDismissedAt';

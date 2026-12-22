@@ -57,7 +57,7 @@ export function urlBase64ToUint8Array(base64Url: string): Uint8Array<ArrayBuffer
 /** Clé publique VAPID du backend, ou null si le push n'y est pas configuré (ou injoignable). */
 export async function fetchVapidPublicKey(): Promise<string | null> {
   try {
-    const res = await fetch(`${API_URL}/notifications/vapid-public-key`);
+    const res = await authFetch(`${API_URL}/notifications/vapid-public-key`);
     if (!res.ok) return null;
     const data = (await res.json()) as { publicKey?: unknown };
     return typeof data.publicKey === 'string' && data.publicKey.length > 0

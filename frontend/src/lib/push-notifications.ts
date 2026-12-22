@@ -1,3 +1,4 @@
+import { authFetch } from './api';
 import { API_URL } from './config';
 export interface NotificationCapabilities { push: boolean; email: boolean; publicKey: string | null }
 const apiBase = () => API_URL;
@@ -10,7 +11,7 @@ async function checked(response: Response) {
   return response;
 }
 export async function getNotificationCapabilities(token: string): Promise<NotificationCapabilities> {
-  return (await checked(await fetch(`${apiBase()}/users/me/notification-capabilities`, { headers: headers(token) }))).json();
+  return (await checked(await authFetch(`${apiBase()}/users/me/notification-capabilities`, { headers: headers(token) }))).json();
 }
 export async function hasActivePushSubscription(token: string, publicKey?: string) {
   if (!supportsPush() || Notification.permission !== 'granted') return false;
@@ -22,7 +23,7 @@ export async function hasActivePushSubscription(token: string, publicKey?: strin
     const raw = atob(publicKey.replace(/-/g, '+').replace(/_/g, '/'));
     if (previous.length !== raw.length || previous.some((value, index) => value !== raw.charCodeAt(index))) return false;
   }
-  const response = await checked(await fetch(`${apiBase()}/users/me/push-subscriptions`, { headers: headers(token) }));
+  const response = await checked(await authFetch(`${apiBase()}/users/me/push-subscriptions`, { headers: headers(token) }));
   const subscriptions: { endpoint: string }[] = await response.json();
   return subscriptions.some(item => item.endpoint === subscription.endpoint);
 }
@@ -45,7 +46,7 @@ export async function enablePush(token: string, publicKey: string) {
   const created = !subscription;
   subscription = subscription || await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   try {
-    await checked(await fetch(`${apiBase()}/users/me/push-subscriptions`, { method: 'POST', headers: headers(token), body: JSON.stringify(subscription.toJSON()) }));
+    await checked(await authFetch(`${apiBase()}/users/me/push-subscriptions`, { method: 'POST', headers: headers(token), body: JSON.stringify(subscription.toJSON()) }));
   } catch (error) {
     if (created) await subscription.unsubscribe();
     throw error;
@@ -59,10 +60,10 @@ export async function disablePush(token: string) {
   const endpoint = subscription.endpoint;
   if (!(await subscription.unsubscribe())) throw new Error('Impossible de désactiver les notifications.');
   for (const notification of await registration!.getNotifications()) notification.close();
-  await checked(await fetch(`${apiBase()}/users/me/push-subscriptions`, { method: 'DELETE', headers: headers(token), body: JSON.stringify({ endpoint }) }));
+  await checked(await authFetch(`${apiBase()}/users/me/push-subscriptions`, { method: 'DELETE', headers: headers(token), body: JSON.stringify({ endpoint }) }));
 }
 export async function testNotification(token: string): Promise<{ sent: number; failed: number }> {
-  return (await checked(await fetch(`${apiBase()}/users/me/test-notification`, { method: 'POST', headers: headers(token) }))).json();
+  return (await checked(await authFetch(`${apiBase()}/users/me/test-notification`, { method: 'POST', headers: headers(token) }))).json();
 }
 export async function syncExistingPushSubscription(token: string) {
   if (!supportsPush() || Notification.permission !== 'granted') return;
@@ -75,11 +76,11 @@ export async function syncExistingPushSubscription(token: string) {
 }
 
 export async function getNotificationTimeZone(token: string): Promise<string> {
-  const prefs = await (await checked(await fetch(`${apiBase()}/users/me/notification-preferences`, { headers: headers(token) }))).json();
+  const prefs = await (await checked(await authFetch(`${apiBase()}/users/me/notification-preferences`, { headers: headers(token) }))).json();
   return prefs.timeZone || 'Europe/Brussels';
 }
 export async function snoozeReminder(token: string, eventId: string) {
-  return (await checked(await fetch(`${apiBase()}/users/me/notification-events/${encodeURIComponent(eventId)}/snooze`, { method: 'PATCH', headers: headers(token), body: '{}' }))).json();
+  return (await checked(await authFetch(`${apiBase()}/users/me/notification-events/${encodeURIComponent(eventId)}/snooze`, { method: 'PATCH', headers: headers(token), body: '{}' }))).json();
 }
 
 /** Date civile dans le fuseau choisi, y compris autour de minuit UTC. */

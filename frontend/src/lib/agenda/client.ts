@@ -1,7 +1,7 @@
-import { getApiBase } from '@/lib/api';
+import { authFetch, getApiBase } from '@/lib/api';
 import type { Agenda, Kind } from './calendar';
 async function request(path: string, token: string, options: RequestInit = {}) {
-  const response = await fetch(`${getApiBase()}/users/me/${path}`, {
+  const response = await authFetch(`${getApiBase()}/users/me/${path}`, {
     ...options,
     cache: 'no-store',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },

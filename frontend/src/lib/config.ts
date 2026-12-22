@@ -59,6 +59,5 @@ export const API_URL: string = resolveApiUrl({
   hostname: typeof window !== 'undefined' ? window.location.hostname : undefined,
 });
 
-/** Longueur du mot de passe : alignée sur la validation backend (inscription, reset, changement). */
+/** Longueur minimale du mot de passe, alignée sur la validation backend (limite haute : `lib/password.ts`). */
 export const PASSWORD_MIN_LENGTH = 10;
-export const PASSWORD_MAX_LENGTH = 128;

@@ -1,7 +1,11 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import CareEditor from '../CareEditor';
 import type { Agenda, Source } from '@/lib/agenda/calendar';
-jest.mock('@/lib/api', () => ({ getApiBase: () => 'http://localhost:3001' }));
+jest.mock('@/lib/api', () => ({
+  getApiBase: () => 'http://localhost:3001',
+  // Le client commun (session renouvelée au besoin) a ses propres tests.
+  authFetch: (...args: Parameters<typeof fetch>) => fetch(...args),
+}));
 const agenda: Agenda = {
   today: '2026-10-18',
   timeZone: 'Europe/Brussels',

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { authFetch } from '@/lib/api';
 import { disablePush, enablePush, getNotificationCapabilities, hasActivePushSubscription, notificationCalendar, supportsPush, testNotification, type NotificationCapabilities } from '@/lib/push-notifications';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -164,7 +165,7 @@ export default function NotificationsPreferencesPage() {
     if (!authToken) return;
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${getApiBase()}/users/me/notification-preferences`,
         {
           headers: { Authorization: `Bearer ${authToken}` },
@@ -228,7 +229,7 @@ export default function NotificationsPreferencesPage() {
 
     saveQueue.current = saveQueue.current.catch(() => {}).then(async () => {
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${getApiBase()}/users/me/notification-preferences`,
         {
           method: 'PATCH',

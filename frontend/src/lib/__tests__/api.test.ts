@@ -213,6 +213,8 @@ describe('API Client', () => {
             email: 'test@captivia.com',
             password: 'password123',
             locale: 'fr',
+            // Fuseau de l'appareil : les premiers rappels arrivent à la bonne heure.
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
           }),
         }),
       );
@@ -388,12 +390,62 @@ describe('API Client', () => {
       expect(logoutListener).not.toHaveBeenCalled();
     });
 
-    it("n'émet pas auth:logout quand changePassword répond 401 (mot de passe actuel incorrect)", async () => {
-      fetchMock().mockResolvedValue(jsonResponse(401, { message: 'Mot de passe actuel incorrect' }));
+    /** Réponse dont le corps est relu par le client (`clone`), comme une vraie `Response`. */
+    const refusal = (code: string, message: string) => {
+      const response = { ...jsonResponse(401, { code, message }), clone: () => response };
+      return response;
+    };
 
-      await expect(api.changePassword('tok', 'old', 'new')).rejects.toThrow('Mot de passe actuel incorrect');
+    it.each([
+      ['changePassword', () => api.changePassword('tok', 'old', 'new')],
+      ['changeEmail', () => api.changeEmail('tok', 'n@b.fr', 'old')],
+    ])("%s : un mot de passe refusé n'est ni une session expirée, ni une déconnexion", async (_name, call) => {
+      localStorage.setItem('refreshToken', 'r1');
+      fetchMock().mockResolvedValue(refusal('INVALID_PASSWORD', 'Mot de passe actuel incorrect'));
 
+      await expect(call()).rejects.toMatchObject({ status: 401, code: 'INVALID_PASSWORD' });
+
+      // Un seul appel : pas de renouvellement de session, et surtout pas d'auth:logout.
+      expect(fetchMock()).toHaveBeenCalledTimes(1);
       expect(logoutListener).not.toHaveBeenCalled();
+      localStorage.removeItem('refreshToken');
+    });
+
+    it('changePassword avec un jeton expiré : la session est renouvelée puis la demande rejouée', async () => {
+      localStorage.setItem('token', 'expired');
+      localStorage.setItem('refreshToken', 'r1');
+      fetchMock()
+        .mockResolvedValueOnce(refusal('TOKEN_EXPIRED', 'Unauthorized'))
+        .mockResolvedValueOnce(jsonResponse(200, { accessToken: 'fresh', refreshToken: 'r2' }))
+        .mockResolvedValueOnce(jsonResponse(200, { message: 'ok', accessToken: 'after' }));
+
+      await expect(api.changePassword('expired', 'old', 'nouveau mot de passe')).resolves.toMatchObject({ accessToken: 'after' });
+      expect(fetchMock().mock.calls.at(-1)?.[1].headers.Authorization).toBe('Bearer fresh');
+      expect(logoutListener).not.toHaveBeenCalled();
+      localStorage.clear();
+    });
+
+    it('expose le délai d’attente donné par un 429', async () => {
+      fetchMock().mockResolvedValue(jsonResponse(429, { code: 'TOO_MANY_ATTEMPTS', message: 'x', retryAfter: 120 }));
+      await expect(api.login('a@b.fr', 'x')).rejects.toMatchObject({ status: 429, code: 'TOO_MANY_ATTEMPTS', retryAfter: 120 });
+    });
+
+    it('appareils, langue et conditions : routes du compte', async () => {
+      const last = () => {
+        const [url, init] = fetchMock().mock.calls.at(-1)!;
+        return `${init?.method ?? 'GET'} ${new URL(String(url)).pathname} ${init?.body ?? ''}`.trim();
+      };
+      fetchMock().mockResolvedValue(jsonResponse(200, []));
+      await api.getSessions('tok');
+      expect(last()).toBe('GET /auth/sessions');
+      await api.revokeSession('tok', 'a/b');
+      expect(last()).toBe('DELETE /auth/sessions/a%2Fb');
+      await api.updateProfile('tok', { locale: 'de' });
+      expect(last()).toBe('PATCH /users/me {"locale":"de"}');
+      await api.acceptTerms('tok', '2026-10');
+      expect(last()).toBe('POST /users/me/terms {"version":"2026-10"}');
+      await api.confirmEmailChange('abc.def');
+      expect(last()).toBe('POST /auth/confirm-email-change {"token":"abc.def"}');
     });
 
     it('changePassword renvoie le nouveau accessToken', async () => {

@@ -492,7 +492,8 @@ Route handlers `src/app/.well-known/apple-app-site-association/route.ts` et
 - Sinon : **200** `application/json`, `Cache-Control: public, max-age=3600`, sans redirection (exigé
   par Apple). `src/proxy.ts` laisse passer `/.well-known/*` sans préfixe de locale.
 - Chemins déclarés à iOS (avec et sans préfixe de locale) : `/mes-animaux`, `/mes-animaux/*`,
-  `/animal-public/*`, `/species/*`, `/especes`, `/reset-password`, `/verifier-email`. La landing et les
+  `/animal-public/*`, `/species/*`, `/especes`, `/reset-password`, `/verifier-email`,
+  `/confirmer-adresse`. La landing et les
   pages légales restent dans le navigateur.
 - Écartés de l'export mobile (`scripts/build-mobile.mjs`).
 
@@ -533,6 +534,7 @@ Dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` (déj
     <data android:path="/especes" />
     <data android:path="/reset-password" />
     <data android:path="/verifier-email" />
+    <data android:path="/confirmer-adresse" />
     <!-- Préfixe de locale (/en/…, /de/…) -->
     <data android:pathPattern="/../mes-animaux.*" />
     <data android:pathPattern="/../animal-public/.*" />
@@ -540,6 +542,7 @@ Dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` (déj
     <data android:pathPattern="/../especes" />
     <data android:pathPattern="/../reset-password" />
     <data android:pathPattern="/../verifier-email" />
+    <data android:pathPattern="/../confirmer-adresse" />
 </intent-filter>
 ```
 
@@ -574,7 +577,7 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | `/mes-animaux/<id>/carnet` | `/<locale>/mes-animaux/carnet/?id=<id>` |
 | `/species/<id>` | `/<locale>/species/?id=<id>` |
 | `/animal-public/<slug>` (QR) | `/<locale>/animal-public/?slug=<slug>` |
-| `/reset-password?token=…`, `/verifier-email?token=…` | même page, seul `token` conservé |
+| `/reset-password?token=…`, `/verifier-email?token=…`, `/confirmer-adresse?token=…` | même page, seul `token` conservé |
 | `/especes?q=…&groupe=…`, `/agenda`, `/parametres/…`, `/login`… | même page |
 | chemin inconnu, identifiant invalide | accueil de l'app `/<locale>/mes-animaux/` |
 | autre domaine, schéma non http(s), identifiants dans l'URL | `null` : lien ignoré |

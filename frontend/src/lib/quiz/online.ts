@@ -1,4 +1,4 @@
-import { getApiBase } from '@/lib/api';
+import { authFetch, getApiBase } from '@/lib/api';
 import type { QuizSettings } from './types';
 
 export interface QuizAccount {
@@ -33,7 +33,7 @@ async function request(
   if (signal?.aborted) controller.abort();
   const timeout = setTimeout(abort, 15000);
   try {
-    const response = await fetch(`${getApiBase()}/quiz/${path}`, {
+    const response = await authFetch(`${getApiBase()}/quiz/${path}`, {
       method: body ? 'POST' : 'GET',
       cache: 'no-store',
       signal: controller.signal,
