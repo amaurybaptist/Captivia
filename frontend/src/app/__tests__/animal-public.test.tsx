@@ -112,7 +112,7 @@ describe('page publique d’un animal', () => {
 
   it.each([
     [new ApiError(503, 'raw', 'SIGHTING_NOT_SENT'), 'Votre message n’est pas parti. Réessayez dans un instant.'],
-    [new ApiError(429, 'raw'), 'Plusieurs messages viennent d’être envoyés. Réessayez dans une heure.'],
+    [new ApiError(429, 'raw'), 'Trop de messages ont été envoyés. Réessayez plus tard, ou utilisez le contact affiché s’il y en a un.'],
     [new ApiError(404, 'raw'), /Cet avis n’est plus en ligne/],
   ])('message non transmis : le dire et garder le texte (%#)', async (error, expected) => {
     getPublicAnimal.mockResolvedValue({ ...profile, lost: { ...lost, contact: null } });
@@ -177,11 +177,14 @@ describe('page publique d’un animal', () => {
 
     it('ce n’est pas un lien inactif : on peut réessayer, et le retour du réseau suffit', async () => {
       getPublicAnimal.mockRejectedValue(offline);
-      renderPage();
+      const { container } = renderPage();
+      // Le numéro que `quick-contact.js` a déjà affiché reste là même si la suite échoue.
+      container.querySelector('#quick-contact')!.append('Appeler le 06');
       await wait(0);
       await wait(1600);
       await wait(4100);
       expect(getPublicAnimal).toHaveBeenCalledTimes(3);
+      expect(screen.getByText('Appeler le 06')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Réessayer' })).toBeInTheDocument();
       getPublicAnimal.mockResolvedValue(profile);
       act(() => void window.dispatchEvent(new Event('online')));

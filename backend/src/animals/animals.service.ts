@@ -394,8 +394,10 @@ export class AnimalsService {
     await ensureAnimalOwnership(this.prisma, id, userId);
 
     return this.prisma.$transaction(async (tx) => {
+      // L'animal d'abord : le même ordre de verrous que l'avis de recherche.
+      const removed = await tx.animal.delete({ where: { id } });
       await forgetLostCheck(tx, id);
-      return tx.animal.delete({ where: { id } });
+      return removed;
     });
   }
 

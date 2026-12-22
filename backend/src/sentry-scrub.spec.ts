@@ -94,6 +94,14 @@ describe('ce que les gens écrivent', () => {
     ).toBe(
       'Invalid `prisma.animal.update()` invocation: Unique constraint failed',
     );
+    for (const detail of [
+      `Failing row contains (a1, Moka (dite "Mo"), ${SECRET}, null).`,
+      `Key (email)=(${SECRET}) already exists.`,
+    ]) {
+      const out = scrubText(`violates constraint, detail: Some("${detail}")`);
+      expect(leaks(out)).toBe(false);
+      expect(out).toContain('violates constraint');
+    }
   });
 });
 

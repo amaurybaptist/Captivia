@@ -84,11 +84,17 @@ const PUBLIC_SLUG_RE =
 /** Erreur Prisma : l'extrait d'appel recopie les valeurs enregistrées, seule la raison est gardée. */
 const PRISMA_CALL_RE = /^\s*(Invalid `[^`]*` invocation)[\s\S]*\n\n([\s\S]*)$/;
 
+/** Détails de PostgreSQL : la ligne refusée ou la clé en double, valeurs comprises. */
+const PG_ROW_RE = /Failing row contains \([\s\S]*/g;
+const PG_KEY_RE = /Key \(([^)\n]*)\)=\([^\n]*/g;
+
 /** Masque les valeurs des paramètres sensibles dans un texte (URL, query string, message…). */
 export function scrubText(text: string): string {
   if (!text) return text;
   return text
     .replace(PRISMA_CALL_RE, '$1: $2')
+    .replace(PG_ROW_RE, `Failing row contains (${FILTERED})`)
+    .replace(PG_KEY_RE, `Key ($1)=(${FILTERED})`)
     .replace(PUBLIC_SLUG_RE, `$1${FILTERED}`)
     .replace(
       PARAM_RE,

@@ -65,7 +65,7 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
     (next: LostNoticeState) => {
       writes.current += 1;
       setNotice(next);
-      readLink().catch(() => undefined);
+      readLink().catch(() => setFailed((current) => ({ ...current, link: true })));
     },
     [readLink],
   );
@@ -73,7 +73,7 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
     (next: PublicLinkState) => {
       writes.current += 1;
       setLink(next);
-      readNotice().catch(() => undefined);
+      readNotice().catch(() => setFailed((current) => ({ ...current, notice: true })));
     },
     [readNotice],
   );

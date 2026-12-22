@@ -114,6 +114,8 @@ export const oneLine = (value: string, max: number) =>
 
 /** Point qu'une messagerie peut lire comme celui d'une adresse, y compris ses variantes asiatiques. */
 const DOT = /[.\u3002\uFF0E\uFF61]/;
+/** Partie locale courante : ni barre, ni « ? », ni « www. », que la norme admet. */
+const PLAIN_EMAIL = /^(?!www\.)[\p{L}\p{N}._%+'-]+@/iu;
 const WRAPPING = /^[\s(<["'«]+|[\s)>\]"'».,;:!?]+$/g;
 
 /**
@@ -124,7 +126,8 @@ const WRAPPING = /^[\s(<["'«]+|[\s)>\]"'».,;:!?]+$/g;
 export function defuseLinks(value: string): { text: string; found: boolean } {
   let found = false;
   const text = value.replace(/\S+/g, (word) => {
-    if (isEmail(word.replace(WRAPPING, ''))) return word;
+    const bare = word.replace(WRAPPING, '');
+    if (PLAIN_EMAIL.test(bare) && isEmail(bare)) return word;
     // « 06.12.34 » et « 12.5 » restent entiers ; « 1.2.3.4/x » est une adresse.
     const path = DOT.test(word) && /[/\\]/.test(word);
     const cut = word

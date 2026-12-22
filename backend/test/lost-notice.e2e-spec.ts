@@ -545,6 +545,21 @@ describe('Avis de recherche (animal perdu)', () => {
     });
   });
 
+  it('confirmer et supprimer l’animal en même temps : jamais d’erreur serveur ni de reste', async () => {
+    for (let i = 0; i < 3; i++) {
+      const o = await owner(`verrou${i}`);
+      await publish(o, { since: today() }).expect(200);
+      const [, removed] = await Promise.all([
+        confirm(o).then((res) => expect(res.status).toBeLessThan(500)),
+        request(httpServer(app))
+          .delete(`/users/me/animals/${o.animalId}`)
+          .set(auth(o.token)),
+      ]);
+      expect(removed.status).toBe(200);
+      expect(await check(o)).toBeNull();
+    }
+  });
+
   it('confirmer et « retrouvé » en même temps : jamais d’échéance sans avis', async () => {
     const o = await owner('croise');
     for (let i = 0; i < 5; i++) {
@@ -712,6 +727,13 @@ describe('Avis de recherche (animal perdu)', () => {
     const second = bodyOf<LostNoticeState>(
       await publish(other, { since: today() }).expect(200),
     );
+    // Rien n'est parti : ces essais ne comptent pas contre la personne.
+    sendMail.mockResolvedValue({ sent: false, simulated: false, attempts: 3 });
+    for (let i = 0; i < SIGHTING_LIMIT_PER_VISITOR; i++) {
+      await sighting(second.slug, { message: 'Panne' }).expect(503);
+      await sighting(second.slug, { message: '' }).expect(400);
+    }
+    sendMail.mockResolvedValue({ sent: true, simulated: false, attempts: 1 });
     for (let i = 0; i < SIGHTING_LIMIT_PER_VISITOR; i++) {
       await sighting(second.slug, { message: `Message ${i}` }).expect(202);
     }

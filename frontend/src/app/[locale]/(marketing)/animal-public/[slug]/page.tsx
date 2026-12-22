@@ -11,6 +11,9 @@ import { AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, Skeleton
 /** Attentes avant de réessayer seul, réseau coupé ou trop lent. */
 const RETRY_DELAYS_MS = [1500, 4000];
 
+/** Toujours le même objet : React ne touche pas à ce que `quick-contact.js` a posé, d'un rendu à l'autre. */
+const LEFT_ALONE = { __html: '' };
+
 type State = { status: 'loading' | 'unavailable' | 'error' } | { status: 'ready'; profile: PublicAnimalProfile };
 
 /** Lien inconnu, ancien ou désactivé : la même page dans tous les cas, utile à qui tient un animal. */
@@ -126,8 +129,8 @@ export default function AnimalPublicPage({ params }: { params: Promise<{ locale:
     // Hauteur d'écran réservée dès le chargement : le pied de page ne saute pas quand la page arrive.
     <div className="cv-container min-h-svh py-6 sm:py-10">
       <div className="mx-auto grid max-w-4xl gap-10">
-        {state.status === 'loading' ? (
-          // Rempli par `public/quick-contact.js` avant que cette page soit active.
+        {state.status === 'loading' || state.status === 'error' ? (
+          // Rempli par `public/quick-contact.js` avant que cette page soit active ; gardé si elle échoue.
           <div
             id="quick-contact"
             suppressHydrationWarning
@@ -135,7 +138,7 @@ export default function AnimalPublicPage({ params }: { params: Promise<{ locale:
             data-call={t('animalPublic.call', { number: '{number}' })}
             data-write={t('animalPublic.write')}
             data-look={buttonClasses({ wrap: true, fullWidth: true, className: 'py-2' })}
-            dangerouslySetInnerHTML={{ __html: '' }}
+            dangerouslySetInnerHTML={LEFT_ALONE}
           />
         ) : null}
 

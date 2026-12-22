@@ -158,6 +158,13 @@ abstract class BaseRateLimitGuard implements CanActivate {
     }
   }
 
+  /** Rend le point pris par une requête qui n'a rien produit. */
+  async refund(request: Request): Promise<void> {
+    await this.rateLimiter
+      .reward(this.getClientIp(request))
+      .catch(() => undefined);
+  }
+
   /**
    * Get client IP from request.
    *
@@ -273,10 +280,18 @@ export class SightingRateLimitGuard extends BaseRateLimitGuard {
   }
 
   override async canActivate(context: ExecutionContext): Promise<boolean> {
-    return (
-      (await super.canActivate(context)) &&
-      (await this.daily.canActivate(context))
-    );
+    await super.canActivate(context);
+    await this.daily.canActivate(context);
+    // Panne d'envoi ou formulaire refusé : rien n'est parti, l'essai ne compte pas.
+    const http = context.switchToHttp();
+    const request = http.getRequest<Request>();
+    const response = http.getResponse<Response>();
+    response.once('finish', () => {
+      if (response.statusCode !== 400 && response.statusCode !== 503) return;
+      void this.refund(request);
+      void this.daily.refund(request);
+    });
+    return true;
   }
 
   /** Un abonné IPv6 reçoit un réseau /64 entier : il compte pour un seul visiteur. */

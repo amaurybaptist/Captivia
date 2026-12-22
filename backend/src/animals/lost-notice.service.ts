@@ -149,21 +149,16 @@ export class LostNoticeService {
   /** « Toujours perdu » : l'avis repart pour une période, ou revient en ligne tel quel. */
   async confirm(animalId: string, userId: string): Promise<LostNoticeState> {
     const animal = await this.load(animalId, userId);
-    if (!animal.lostSince) {
-      throw new ConflictException({
-        statusCode: 409,
-        code: LOST_NOTICE_MISSING_CODE,
-        message: 'There is no lost notice to confirm.',
-      });
-    }
+    if (!animal.lostSince) this.throwMissing();
     this.ensurePublishable(animal, animal.lostContact);
     await this.prisma.$transaction(async (tx) => {
       // Retiré ou archivé entre-temps : rien à prolonger.
-      const { count } = await tx.animal.updateMany({
-        where: { id: animalId, lostSince: { not: null }, archivedAt: null },
-        data: { lostSince: animal.lostSince },
-      });
-      if (count === 1) await renewLostCheck(tx, animalId, userId);
+      const kept = await tx.$queryRaw<{ id: string }[]>`
+        SELECT "id" FROM "Animal"
+        WHERE "id" = ${animalId} AND "lostSince" IS NOT NULL AND "archivedAt" IS NULL
+        FOR UPDATE`;
+      if (kept.length === 0) this.throwMissing();
+      await renewLostCheck(tx, animalId, userId);
     });
     return this.get(animalId, userId);
   }
@@ -234,6 +229,14 @@ export class LostNoticeService {
       this.logger.warn('E-mail « Toujours perdu ? » non parti, à reprendre.');
     }
     return sent;
+  }
+
+  private throwMissing(): never {
+    throw new ConflictException({
+      statusCode: 409,
+      code: LOST_NOTICE_MISSING_CODE,
+      message: 'There is no lost notice to confirm.',
+    });
   }
 
   private ensurePublishable(

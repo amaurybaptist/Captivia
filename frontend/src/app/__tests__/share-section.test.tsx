@@ -250,6 +250,14 @@ describe('ShareQrSection', () => {
     expect(getLost).toHaveBeenCalledTimes(1);
   });
 
+  it('page permanente jamais lue : réessayer reste possible après une publication', async () => {
+    getLink.mockReset().mockReturnValueOnce(new Promise(() => undefined)).mockRejectedValue(new Error('réseau'));
+    getLost.mockResolvedValue({ ...active, askStillLost: true });
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Oui, garder l’avis en ligne' }));
+    expect(await screen.findByRole('button', { name: 'Réessayer' })).toBeInTheDocument();
+  });
+
   it('page permanente en panne : l’avis reste utilisable', async () => {
     getLink.mockRejectedValue(new Error('réseau'));
     renderSection();

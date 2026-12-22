@@ -52,6 +52,8 @@ describe('renderSighting', () => {
     'a_b.evil.test/x',
     '_evil.test/login',
     'moi@evil.test/x',
+    'www.evil.test/login@x.test',
+    'evil.test/a?b=c@mail.test',
     'evil.test@x',
     'exemple.рф/x',
     'xn--e1afmkfd.xn--p1ai',

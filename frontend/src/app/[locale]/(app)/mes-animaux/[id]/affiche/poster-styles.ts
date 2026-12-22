@@ -27,11 +27,11 @@ export const POSTER_CSS = `
 .poster-place{font-size:calc(var(--u)*6);text-align:center;overflow-wrap:anywhere}
 .poster-sheet>*{flex-shrink:0}
 .poster-sheet>.poster-text{flex-shrink:1;min-height:0;overflow:hidden}
-.poster-text{display:grid;align-content:start;gap:calc(var(--u)*2);font-size:calc(var(--u)*5);overflow-wrap:anywhere}
+.poster-text{display:grid;align-content:start;gap:calc(var(--u)*2);font-size:calc(var(--u)*5*var(--fit,1));overflow-wrap:anywhere}
 .poster-text p{white-space:pre-line}
 .poster-text strong{font-weight:600}
-.poster-sheet[data-density=medium] .poster-text{font-size:calc(var(--u)*4.2)}
-.poster-sheet[data-density=high] .poster-text{font-size:calc(var(--u)*3.6);line-height:1.25}
+.poster-sheet[data-density=medium] .poster-text{font-size:calc(var(--u)*4.2*var(--fit,1))}
+.poster-sheet[data-density=high] .poster-text{font-size:calc(var(--u)*3.6*var(--fit,1));line-height:1.25}
 .poster-sheet[data-flow] .poster-text p{white-space:normal}
 .poster-sheet[data-density=high] .poster-place{font-size:calc(var(--u)*4.4)}
 .poster-sheet[data-density=high] .poster-photo{min-height:calc(var(--u)*48)}

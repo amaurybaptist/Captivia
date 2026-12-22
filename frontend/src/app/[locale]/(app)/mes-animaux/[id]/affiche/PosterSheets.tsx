@@ -1,6 +1,6 @@
 'use client';
 
-import type { Ref } from 'react';
+import { useEffect, useRef, type Ref } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { QrCode } from '@/components/animal-share/QrCode';
@@ -26,6 +26,32 @@ const LINE_CHARS = 70;
 const printedLines = (text: string | null) => (text ? text.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 90)), 0) : 0);
 const MAX_LINES = 8;
 
+/** Plus petite taille du texte libre, en proportion : au-dessous, il ne se lit plus sur un mur. */
+const MIN_FIT = 0.6;
+
+/** Réduit le texte libre jusqu'à ce qu'il tienne : jamais de fin de message perdue à l'impression. */
+function useFittedText(content: string) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let current = true;
+    const fit = () => {
+      const block = ref.current;
+      if (!current || !block) return;
+      for (let size = 1; size >= MIN_FIT; size -= 0.05) {
+        block.style.setProperty('--fit', size.toFixed(2));
+        if (block.scrollHeight <= block.clientHeight + 1) return;
+      }
+    };
+    fit();
+    // Les polices changent la largeur des mots.
+    void document.fonts?.ready.then(fit);
+    return () => {
+      current = false;
+    };
+  }, [content]);
+  return ref;
+}
+
 /** Affiche A4 d'un avis de recherche : la photo prend la place que le texte laisse, sur une seule page. */
 export function PosterSheet({ profile, lost, url, strips, ref }: { profile: PublicAnimalProfile; lost: PublicLostNotice; url: string; strips: boolean; ref?: Ref<HTMLElement> }) {
   const t = useTranslations();
@@ -41,6 +67,7 @@ export function PosterSheet({ profile, lost, url, strips, ref }: { profile: Publ
   ].filter(Boolean);
   const length = room(lost.distinctiveMarks) + room(lost.message) + (lost.place?.length ?? 0);
   const flow = printedLines(lost.distinctiveMarks) + printedLines(lost.message) > MAX_LINES;
+  const textRef = useFittedText([profile.name, lost.place, lost.distinctiveMarks, lost.message, strips].join('\n'));
   const phone = lost.contact?.kind === 'phone' ? lost.contact.value : null;
 
   return (
@@ -70,7 +97,7 @@ export function PosterSheet({ profile, lost, url, strips, ref }: { profile: Publ
         {lost.place ? <p className="poster-place">{lost.place}</p> : null}
       </div>
       {lost.distinctiveMarks || lost.message ? (
-        <div className="poster-text">
+        <div ref={textRef} className="poster-text">
           {lost.distinctiveMarks ? (
             <p>
               <strong>{t('animalPublic.marks')}</strong>
