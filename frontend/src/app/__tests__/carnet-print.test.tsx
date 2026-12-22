@@ -197,6 +197,25 @@ describe('carnet imprimable', () => {
     }
   });
 
+  it('un traitement arrêté avant d’avoir commencé n’a pas été donné ; une fin prévue après l’archivage non plus', async () => {
+    const never = { ...carnet.sections.medications[0], id: 'd9', name: 'Jamais commencé', startDate: '2098-01-01T00:00:00.000Z', endDate: null, active: false };
+    getCarnetExport.mockResolvedValue({ ...carnet, sections: { ...carnet.sections, medications: [...carnet.sections.medications, never] } });
+    const { unmount } = render(<CarnetPrintPage />);
+    expect(await screen.findByText('Metacam')).toBeInTheDocument();
+    expect(screen.queryByText('Jamais commencé')).not.toBeInTheDocument();
+    unmount();
+
+    const planned = { ...carnet.sections.medications[0], endDate: '2026-12-31T00:00:00.000Z' };
+    getCarnetExport.mockResolvedValue({
+      ...carnet,
+      animal: { ...carnet.animal, archivedAt: '2026-10-01T09:00:00.000Z', archiveReason: 'deceased' },
+      sections: { ...carnet.sections, medications: [planned] },
+    });
+    render(<CarnetPrintPage />);
+    const row = (await screen.findByText('Metacam')).closest('tr')!;
+    expect(row).not.toHaveTextContent(/31/);
+  });
+
   it('CARNET-09 : colonne entièrement vide absente ; sur téléphone chaque valeur garde son intitulé', async () => {
     render(<CarnetPrintPage />);
     const health = (await screen.findByRole('heading', { name: 'carnetPrint.healthHistory' })).closest('section')!;

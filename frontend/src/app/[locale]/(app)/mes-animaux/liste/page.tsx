@@ -30,6 +30,7 @@ import {
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
+import { useToday } from '../_components/useToday';
 import AddAnimalFlow from '../_components/AddAnimalFlow';
 import AnimalRow from '../_components/AnimalRow';
 import ArchivedAnimals from '../_components/ArchivedAnimals';
@@ -64,7 +65,7 @@ export default function AnimalsListPage() {
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const showSuccess = useCallback((message: string) => setToast({ message, type: 'success' }), []);
   const showError = useCallback((message: string) => setToast({ message, type: 'error' }), []);
-  const [now] = useState(() => new Date());
+  const now = useToday();
 
   // Changement de photo depuis la carte
   const [photoAnimalId, setPhotoAnimalId] = useState<string | null>(null);

@@ -45,7 +45,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Link, useRouter } from '@/i18n/navigation';
 import { breedingEventKey } from '@/lib/breeding';
 import { ApiError, api } from '@/lib/api';
-import { localDayKey, formatDay } from '@/lib/dates';
+import { formatDay } from '@/lib/dates';
 import { setFlash } from '@/lib/flash';
 import { ANIMAL_LIMIT_CODE, isGuestUser } from '@/lib/guest';
 import { guidePath } from '@/lib/guides';
@@ -57,6 +57,7 @@ import { animalAlerts, commonName, formatRelativeDays, lastWeighing, latinName, 
 import { formatWeight, saveWeightUnit, weightUnitOf, type WeightUnit } from '@/lib/weight';
 import ActionMenu, { type MenuAction } from './_components/ActionMenu';
 import type { EditStart } from './_components/EditAnimalModal';
+import { useToday } from '../_components/useToday';
 import FamilySection from './_components/FamilySection';
 import IdentitySection from './_components/IdentitySection';
 import SectionSkeleton from './_components/SectionSkeleton';
@@ -90,25 +91,6 @@ type Dialog = { kind: 'edit'; start: EditStart } | { kind: 'archive' } | { kind:
 
 /** Au-delà, le nom se compose plus petit sur téléphone : les allergies restent visibles sans défiler. */
 const LONG_NAME = 28;
-
-/** Horloge de la fiche : figée entre deux rendus (statuts cohérents), recalée quand le jour change. */
-function useToday(): Date {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const refresh = () => {
-      if (document.visibilityState !== 'visible') return;
-      setNow((previous) => (localDayKey(previous) === localDayKey(new Date()) ? previous : new Date()));
-    };
-    document.addEventListener('visibilitychange', refresh);
-    // Fiche laissée ouverte à l'écran passé minuit : « aujourd'hui » suit.
-    const timer = setInterval(refresh, 60_000);
-    return () => {
-      document.removeEventListener('visibilitychange', refresh);
-      clearInterval(timer);
-    };
-  }, []);
-  return now;
-}
 
 export default function AnimalDetailPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const t = useTranslations();

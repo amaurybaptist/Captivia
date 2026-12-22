@@ -84,6 +84,7 @@ export default function AddAnimalFlow({
   const [sex, setSex] = useState('');
   const [notes, setNotes] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
+  const [photoBusy, setPhotoBusy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; birthDate?: string }>({});
@@ -111,6 +112,7 @@ export default function AddAnimalFlow({
   }, [step]);
 
   const handlePhotoFile = async (file: Blob) => {
+    setPhotoBusy(true);
     try {
       setPhotoUrl(await compressImageToDataUrl(file));
       setFormError('');
@@ -120,6 +122,8 @@ export default function AddAnimalFlow({
           : isUnsupportedImageError(err)
             ? t('animals.photoUnsupported')
             : t('animals.photoUpdateError'));
+    } finally {
+      setPhotoBusy(false);
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
@@ -127,6 +131,8 @@ export default function AddAnimalFlow({
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
+    // Photo encore en préparation : enregistrer maintenant la perdrait.
+    if (photoBusy || submitting) return;
     // Une date à moitié saisie arrive vide : seul le champ sait qu'elle est incomplète.
     const birthDateError = birthDateRef.current?.validity?.badInput
       ? t('animals.forms.dateInvalid')
@@ -215,7 +221,7 @@ export default function AddAnimalFlow({
     setAdding(true);
     setTemplatesError('');
     try {
-      await Promise.all(
+      const results = await Promise.allSettled(
         selected.map((tpl) =>
           api.createRoutine(
             createdId,
@@ -224,6 +230,15 @@ export default function AddAnimalFlow({
           ),
         ),
       );
+      const failed = selected.filter((_, i) => results[i].status === 'rejected');
+      if (failed.length > 0) {
+        // Seules les routines refusées restent proposées : un nouvel essai n'en double aucune.
+        const done = new Set(selected.filter((tpl) => !failed.includes(tpl)).map((tpl) => tpl.id));
+        setTemplates((held) => held.filter((tpl) => !done.has(tpl.id)));
+        setChecked(new Set(failed.map((tpl) => tpl.id)));
+        if (done.size > 0) onRoutinesAdded?.(done.size);
+        throw (results.find((result) => result.status === 'rejected') as PromiseRejectedResult).reason;
+      }
       onRoutinesAdded?.(selected.length);
       onClose();
     } catch (error) {
@@ -348,7 +363,7 @@ export default function AddAnimalFlow({
             </p>
           ) : null}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit" loading={submitting}>
+            <Button type="submit" loading={submitting || photoBusy}>
               {t('common.save')}
             </Button>
             <Button variant="secondary" onClick={() => setStep(0)} disabled={submitting}>

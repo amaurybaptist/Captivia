@@ -3,13 +3,18 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
-  return { ...actual, api: { ...actual.api, searchSpecies: jest.fn(), getMedia: jest.fn(), createAnimal: jest.fn() } };
+  return { ...actual, api: { ...actual.api, searchSpecies: jest.fn(), getMedia: jest.fn(), createAnimal: jest.fn(), getRoutineTemplates: jest.fn(), createRoutine: jest.fn() } };
 });
-jest.mock('@/components/usePhotoPicker', () => ({ usePhotoPicker: () => ({ inputRef: { current: null }, open: jest.fn(), onChange: jest.fn() }) }));
+jest.mock('@/components/usePhotoPicker', () => ({ usePhotoPicker: ({ onFile }: { onFile: (file: Blob) => void }) => ({ inputRef: { current: null }, open: () => onFile(new Blob(['x'])), onChange: jest.fn() }) }));
+let mockCompressed: (url: string) => void = () => {};
+jest.mock('@/lib/image', () => ({
+  ...jest.requireActual('@/lib/image'),
+  compressImageToDataUrl: () => new Promise<string>((resolve) => { mockCompressed = resolve; }),
+}));
 
 import { api } from '@/lib/api';
 import AddAnimalFlow from '../[locale]/(app)/mes-animaux/_components/AddAnimalFlow';
-const mockApi = api as typeof api & { searchSpecies: jest.Mock; getMedia: jest.Mock; createAnimal: jest.Mock };
+const mockApi = api as typeof api & { searchSpecies: jest.Mock; getMedia: jest.Mock; createAnimal: jest.Mock; getRoutineTemplates: jest.Mock; createRoutine: jest.Mock };
 
 describe('choix d’espèce dans l’ajout d’un animal', () => {
   beforeEach(() => {
@@ -60,6 +65,54 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     expect(birth).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByLabelText(/animals\.animalName/)).toHaveAttribute('aria-invalid', 'true');
     expect(mockApi.createAnimal).not.toHaveBeenCalled();
+  });
+
+  it('enregistrer pendant la préparation de la photo : on l’attend, elle n’est pas perdue', async () => {
+    mockApi.createAnimal.mockReset().mockResolvedValue({ id: 'n1' });
+    mockApi.getRoutineTemplates.mockResolvedValue([]);
+    render(<AddAnimalFlow token="token" isGuest={false} preselected={{ id: 1, name: 'Canis lupus familiaris' }} onCreated={jest.fn()} onClose={jest.fn()} />);
+    const name = screen.getByLabelText(/animals\.animalName/);
+    fireEvent.change(name, { target: { value: 'Pépito' } });
+    fireEvent.click(screen.getByRole('button', { name: 'animals.choosePhotoFile' }));
+    await act(async () => fireEvent.submit(name.closest('form')!));
+    expect(mockApi.createAnimal).not.toHaveBeenCalled();
+    await act(async () => mockCompressed('data:image/jpeg;base64,AAAA'));
+    await act(async () => fireEvent.submit(name.closest('form')!));
+    expect(mockApi.createAnimal).toHaveBeenCalledWith(expect.objectContaining({ photos: ['data:image/jpeg;base64,AAAA'] }), 'token');
+  });
+
+  it('une routine refusée sur deux : seule celle-ci est renvoyée au nouvel essai', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    mockApi.createAnimal.mockReset().mockResolvedValue({ id: 'n1' });
+    mockApi.getRoutineTemplates.mockResolvedValue(['R1', 'R2'].map((id) => ({ id, type: 'nourrissage', frequency: 'daily', schedule: {}, name: id })));
+    mockApi.createRoutine.mockImplementationOnce(() => Promise.resolve({})).mockImplementationOnce(() => Promise.reject(new Error('down'))).mockResolvedValue({});
+    const onClose = jest.fn();
+    render(<AddAnimalFlow token="token" isGuest={false} preselected={{ id: 1, name: 'Canis lupus familiaris' }} onCreated={jest.fn()} onClose={onClose} />);
+    const name = screen.getByLabelText(/animals\.animalName/);
+    fireEvent.change(name, { target: { value: 'Pépito' } });
+    await act(async () => fireEvent.submit(name.closest('form')!));
+    const add = () => act(async () => fireEvent.click(screen.getByRole('button', { name: 'animals.routineTemplates.addSelected' })));
+    await add();
+    expect(onClose).not.toHaveBeenCalled();
+    await add();
+    expect(mockApi.createRoutine.mock.calls.map((call) => call[1].name)).toEqual(['R1', 'R2', 'R2']);
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('au clavier, les flèches parcourent les espèces proposées et reviennent au champ', async () => {
+    mockApi.getMedia.mockResolvedValue({ results: [] });
+    mockApi.searchSpecies.mockResolvedValue({ results: [{ key: 1, scientificName: 'Canis lupus', vernacularName: 'Loup' }, { key: 2, scientificName: 'Canis aureus', vernacularName: 'Chacal' }] });
+    render(<AddAnimalFlow token="token" isGuest={false} onCreated={jest.fn()} onClose={jest.fn()} />);
+    const field = screen.getByRole('combobox');
+    fireEvent.change(field, { target: { value: 'canis' } });
+    const wolf = await screen.findByRole('button', { name: /Loup/ });
+    fireEvent.keyDown(field, { key: 'ArrowDown' });
+    expect(wolf).toHaveFocus();
+    fireEvent.keyDown(wolf, { key: 'ArrowDown' });
+    expect(screen.getByRole('button', { name: /Chacal/ })).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    expect(field).toHaveFocus();
   });
 
   it('recherche sans résultat ou en panne : c’est dit, au lieu d’un champ muet', async () => {

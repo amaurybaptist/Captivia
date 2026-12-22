@@ -7,8 +7,8 @@ import type { SpeciesHealthSheet, SpeciesSheet } from '@/lib/today';
 
 /** Fenêtre de la frise : aujourd'hui et les 7 jours suivants. */
 export const TIMELINE_DAYS = 8;
-/** Au-delà, le détail (pesées, vaccins, traitements) n'est chargé que pour les premiers animaux. */
-const DETAIL_LIMIT = 6;
+/** Le détail (pesées, vaccins, traitements) se charge par groupes : tous les animaux, sans rafale de requêtes. */
+const DETAIL_BATCH = 6;
 
 export interface AnimalDetail {
   /** `null` : non chargé (échec, section refusée) — aucune alerte n'en est tirée. */
@@ -39,8 +39,9 @@ const settledArray = <T,>(result: PromiseSettledResult<unknown>): T[] | null =>
  * existante), et pour chaque animal ses pesées, vaccins et traitements, plus la fiche de son
  * espèce (nom, binôme, conseil). Une section en échec reste `null` sans bloquer le reste ; un 401
  * est laissé à lib/api (refresh puis `auth:logout` si la session est révoquée), jamais de logout ici.
+ * `day` (AAAA-MM-JJ, jour local) : quand il change, tout est relu.
  */
-export function useTodayData(token: string | null, locale: string): TodayData {
+export function useTodayData(token: string | null, locale: string, day: string): TodayData {
   const [status, setStatus] = useState<TodayData['status']>('loading');
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [archived, setArchived] = useState<Animal[]>([]);
@@ -74,10 +75,13 @@ export function useTodayData(token: string | null, locale: string): TodayData {
         return;
       }
 
-      const shown = list.slice(0, DETAIL_LIMIT);
-      const speciesIds = [...new Set(shown.map((a) => a.speciesId))];
+      const seen = new Set<number>();
+      for (let start = 0; start < list.length && !stale(); start += DETAIL_BATCH) {
+      const batch = list.slice(start, start + DETAIL_BATCH);
+      const speciesIds = [...new Set(batch.map((a) => a.speciesId))].filter((id) => !seen.has(id));
+      speciesIds.forEach((id) => seen.add(id));
       await Promise.all([
-        ...shown.map(async (animal) => {
+        ...batch.map(async (animal) => {
           const [m, v, d] = await Promise.allSettled([
             api.getMeasurements(animal.id, token),
             api.getVaccinations(animal.id, token),
@@ -106,8 +110,9 @@ export function useTodayData(token: string | null, locale: string): TodayData {
           }));
         }),
       ]);
+      }
     })();
-  }, [token, locale, attempt]);
+  }, [token, locale, attempt, day]);
 
   useEffect(() => {
     if (!token) return;
@@ -129,7 +134,7 @@ export function useTodayData(token: string | null, locale: string): TodayData {
     return () => {
       cancelled = true;
     };
-  }, [token, agendaAttempt]);
+  }, [token, agendaAttempt, day]);
 
   const reload = useCallback(() => {
     setAttempt((n) => n + 1);

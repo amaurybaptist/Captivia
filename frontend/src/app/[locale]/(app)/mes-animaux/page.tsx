@@ -8,7 +8,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { isGuestUser } from '@/lib/guest';
 import { animalDetailPath } from '@/lib/platform';
 import { displayDay } from '@/lib/agenda';
-import { formatDay } from '@/lib/dates';
+import { formatDay, localDayKey } from '@/lib/dates';
+import { useToday } from './_components/useToday';
 import {
   ageOf,
   animalAlerts,
@@ -82,13 +83,12 @@ function TodayPageContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, token, isLoading: authLoading } = useAuth();
-  const data = useTodayData(user ? token : null, locale);
+  const now = useToday();
+  const data = useTodayData(user ? token : null, locale, localDayKey(now));
   const [addOpen, setAddOpen] = useState(false);
   const [addBusy, setAddBusy] = useState(false);
   const [preselected, setPreselected] = useState<{ id: number; name: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  // Horloge figée au montage : statuts et échéances cohérents pendant la visite.
-  const [now] = useState(() => new Date());
 
   const guest = isGuestUser(user);
   const { animals } = data;
@@ -430,7 +430,7 @@ function TodayPageContent() {
                     key={animal.id}
                     name={animal.name}
                     latin={latin}
-                    kind={silhouetteKindOf(species?.class ?? species?.profile?.category)}
+                    kind={silhouetteKindOf(species?.class || species?.profile?.category)}
                     photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}

@@ -121,7 +121,8 @@ export default function MeasurementsSection({ animal, token, records, now, notif
   });
   const openEdit = (m: AnimalMeasurement) => {
     setTypedUnit(unit);
-    setConfirmedKg(null);
+    // Poids déjà au carnet : corriger une note ne le remet pas en question.
+    setConfirmedKg(m.weightKg ?? null);
     form.edit(m.id, valuesOf(m));
   };
   const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });

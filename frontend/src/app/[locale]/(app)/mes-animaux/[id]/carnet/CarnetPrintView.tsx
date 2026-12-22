@@ -158,6 +158,11 @@ export default function CarnetPrintView({ id }: { id: string }) {
     };
   }, [animalName, t]);
 
+  // Dernier jour que raconte le carnet : aujourd'hui, ou celui de l'archivage (la suite prévue n'a pas eu lieu).
+  const archivedAt = carnet?.animal.archivedAt;
+  const lastDay = localDayKey(archivedAt ? new Date(archivedAt) : new Date());
+  const happened = (value?: string | null) => !archivedAt || (dayKey(value) ?? '') <= lastDay;
+
   const view = useMemo(() => {
     if (!carnet) return null;
     const s = carnet.sections ?? {};
@@ -176,14 +181,14 @@ export default function CarnetPrintView({ id }: { id: string }) {
       archived,
       treatments: medications.filter((m) => running.has(m.id)),
       pastTreatments: sortByDateDesc(
-        medications.filter((m) => !running.has(m.id) && (dayKey(m.endDate) ?? dayKey(m.startDate) ?? '') >= since),
+        medications.filter((m) => !running.has(m.id) && (dayKey(m.startDate) ?? '') <= lastDay && (dayKey(m.endDate) ?? dayKey(m.startDate) ?? '') >= since),
         (m) => m.startDate,
       ),
       appointments: sortByDateDesc(appointments, (a) => a.date),
       breeding: sortByDateDesc(s.breedingRecords ?? [], (r) => r.date),
       contacts: collectContacts(vaccinations, appointments),
     };
-  }, [carnet]);
+  }, [carnet, lastDay]);
 
   const fmtDate = (value?: string | null) => formatDay(value, locale);
   const fmtDateTime = (value: string) => {
@@ -213,7 +218,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
           mono(fmtDate(m.startDate))
         ),
     },
-    { header: t('animals.medications.endDate'), cell: (m) => mono(fmtDate(m.endDate)) },
+    { header: t('animals.medications.endDate'), cell: (m) => mono(happened(m.endDate) ? fmtDate(m.endDate) : null) },
     { header: t('animals.medications.notes'), cell: (m) => notes(m.notes) },
   ];
   const healthTypeLabel = (type: string) =>

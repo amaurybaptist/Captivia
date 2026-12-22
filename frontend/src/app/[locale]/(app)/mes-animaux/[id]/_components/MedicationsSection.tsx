@@ -77,7 +77,8 @@ interface Props {
 export default function MedicationsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
   const { formatDate } = useFormatters();
-  const today = localDayKey(now);
+  // Animal archivé : le carnet se lit au jour de l'archivage, ce qui était prévu ensuite n'a pas eu lieu.
+  const today = localDayKey(readOnly && animal.archivedAt ? new Date(animal.archivedAt) : now);
   const { reload } = records;
   const form = useRecordForm<Values>({ blank, reload, notify });
   const removal = useRemoval({ remove: (id) => api.deleteMedication(animal.id, id, token ?? ''), reload, notify });
@@ -136,10 +137,11 @@ export default function MedicationsSection({ animal, token, records, now, notify
   };
 
   /** Fins prévues, remplacées par le jour d'arrêt : un arrêt par erreur se reprend tel quel. */
-  const plannedEnds = useRef(new Map<string, string>());
+  const plannedEnds = useRef(new Map<string, { planned: string; stoppedOn: string }>());
   const stop = (m: Medication) => {
     const planned = dayKey(m.endDate);
-    if (planned && planned > today) plannedEnds.current.set(m.id, planned);
+    if (planned && planned > today) plannedEnds.current.set(m.id, { planned, stoppedOn: today });
+    else plannedEnds.current.delete(m.id);
     // Jour d'arrêt gardé au carnet ; un traitement pas encore commencé n'a pas de fin à noter.
     const started = (dayKey(m.startDate) ?? today) <= today;
     return action.run(
@@ -151,7 +153,9 @@ export default function MedicationsSection({ animal, token, records, now, notify
   const resume = (m: Medication) => {
     const end = dayKey(m.endDate);
     const past = !!end && end <= today;
-    const planned = plannedEnds.current.get(m.id) ?? null;
+    const held = plannedEnds.current.get(m.id);
+    // Fin corrigée à la main depuis l'arrêt : l'ancienne prévision ne vaut plus.
+    const planned = held && held.stoppedOn === end ? held.planned : null;
     return action.run(
       m.id,
       () => api.updateMedication(animal.id, m.id, past ? { active: true, endDate: planned } : { active: true }, token ?? ''),
@@ -195,7 +199,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
               </>
             ) : null}
             <br />
-            {m.endDate ? (
+            {m.endDate && !(readOnly && (dayKey(m.endDate) ?? '') > today) ? (
               <>
                 <Mono>{formatDate(m.startDate)}</Mono>
                 {' → '}

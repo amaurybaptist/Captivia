@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type Ref } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/api';
 import { ExternalLink, Field } from '@/components/ui';
@@ -34,7 +34,7 @@ type Credit = NonNullable<ReturnType<typeof photoCredit>>;
 
 const optionName = (species: SpeciesResult) => species.vernacularName || species.canonicalName || species.scientificName;
 
-function SpeciesOption({ species, onSelect, onCredit }: { species: SpeciesResult; onSelect: () => void; onCredit: (name: string, credit: Credit) => void }) {
+function SpeciesOption({ species, onSelect, onCredit }: { species: SpeciesResult; onSelect: () => void; onCredit: (key: number, credit: Credit) => void }) {
   const ref = useRef<HTMLLIElement>(null);
   const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
   useEffect(() => {
@@ -53,8 +53,8 @@ function SpeciesOption({ species, onSelect, onCredit }: { species: SpeciesResult
   const shown = photo.status === 'ready' ? photo.photo : null;
   useEffect(() => {
     const credit = shown ? photoCredit(shown) : null;
-    if (credit) onCredit(name, credit);
-  }, [shown, name, onCredit]);
+    if (credit) onCredit(species.key, credit);
+  }, [shown, species.key, onCredit]);
   return (
     <li ref={ref}>
       <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 rounded-control px-2 py-2 hover:bg-sunken">
@@ -71,15 +71,15 @@ function SpeciesOption({ species, onSelect, onCredit }: { species: SpeciesResult
 }
 
 /** Crédits des photos proposées, réunis sous la liste : un choix ne se fait pas au milieu de liens. */
-function PhotoCredits({ entries }: { entries: [string, Credit][] }) {
+function PhotoCredits({ entries }: { entries: { key: number; name: string; credit: Credit }[] }) {
   const t = useTranslations();
   if (entries.length === 0) return null;
   return (
     <details className="border-t border-line px-2 text-meta text-ink-2">
       <summary className="flex min-h-11 cursor-pointer items-center">{t('speciesSearch.photoCredits')}</summary>
       <ul className="m-0 grid list-none gap-2 p-0 pb-3">
-        {entries.map(([name, credit]) => (
-          <li key={name} className="break-words">
+        {entries.map(({ key, name, credit }) => (
+          <li key={key} className="break-words">
             {name} :{' '}
             <ExternalLink href={credit.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">
               {credit.author}
@@ -120,8 +120,8 @@ export default function SpeciesPicker({
   const [results, setResults] = useState<SpeciesResult[]>([]);
   const [status, setStatus] = useState<'idle' | 'searching' | 'done' | 'failed'>('idle');
   const [open, setOpen] = useState(false);
-  const [credits, setCredits] = useState<Record<string, Credit>>({});
-  const addCredit = useCallback((name: string, credit: Credit) => setCredits((held) => ({ ...held, [name]: credit })), []);
+  const [credits, setCredits] = useState<Record<number, Credit>>({});
+  const addCredit = useCallback((key: number, credit: Credit) => setCredits((held) => ({ ...held, [key]: credit })), []);
   const chosen = value !== null;
   const listed = open && results.length > 0;
 
@@ -149,6 +149,17 @@ export default function SpeciesPicker({
     };
   }, [query, chosen]);
 
+  /** Flèches : d'une espèce à l'autre, et retour au champ depuis la première. */
+  const listRef = useRef<HTMLUListElement>(null);
+  const moveInList = (event: KeyboardEvent<HTMLUListElement>) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const options = [...event.currentTarget.querySelectorAll('button')];
+    const next = options.indexOf(document.activeElement as HTMLButtonElement) + (event.key === 'ArrowDown' ? 1 : -1);
+    if (next < 0) document.getElementById(id)?.focus();
+    else options[Math.min(next, options.length - 1)]?.focus();
+  };
+
   const type = (text: string) => {
     setQuery(text);
     setResults([]);
@@ -173,12 +184,16 @@ export default function SpeciesPicker({
             role="combobox"
             aria-expanded={listed}
             aria-controls={listId}
-            aria-autocomplete="list"
             autoComplete="off"
             value={query}
             onChange={(e) => type(e.target.value)}
             onFocus={() => setOpen(true)}
             onKeyDown={(event) => {
+              if (event.key === 'ArrowDown' && listed) {
+                event.preventDefault();
+                listRef.current?.querySelector('button')?.focus();
+                return;
+              }
               // Dans une fenêtre, Échap ferme d'abord la liste.
               if (event.key !== 'Escape' || !listed) return;
               event.preventDefault();
@@ -195,12 +210,12 @@ export default function SpeciesPicker({
         ) : null}
         {listed ? (
           <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-control border border-line-strong bg-surface p-1 shadow-overlay">
-            <ul id={listId} aria-label={t('onboarding.resultsLabel')} className="m-0 list-none p-0">
+            <ul ref={listRef} id={listId} onKeyDown={moveInList} aria-label={t('onboarding.resultsLabel')} className="m-0 list-none p-0">
               {results.map((species) => (
                 <SpeciesOption key={species.key} species={species} onSelect={() => select(species)} onCredit={addCredit} />
               ))}
             </ul>
-            <PhotoCredits entries={results.map(optionName).flatMap((name): [string, Credit][] => (credits[name] ? [[name, credits[name]]] : []))} />
+            <PhotoCredits entries={results.flatMap((species) => (credits[species.key] ? [{ key: species.key, name: optionName(species), credit: credits[species.key] }] : []))} />
           </div>
         ) : null}
       </div>

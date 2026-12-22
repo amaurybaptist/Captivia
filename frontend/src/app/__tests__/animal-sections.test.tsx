@@ -128,6 +128,43 @@ describe('traitements, relecture adverse', () => {
     expect(calls.updateMedication).toHaveBeenLastCalledWith('a1', 'm1', { active: true, endDate: '2026-07-11' }, 'tok');
   });
 
+  it('fin corrigée à la main après un arrêt : l’ancienne prévision ne revient jamais', async () => {
+    const ui = (item: Medication) => (
+      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+        <MedicationsSection {...shared} records={ready([item])} />
+      </NextIntlClientProvider>
+    );
+    const pick = async (name: string) => {
+      press('Actions pour « Metacam »');
+      await act(async () => fireEvent.click(screen.getByRole('menuitem', { name })));
+    };
+    const { rerender } = render(ui(medication({ endDate: '2026-07-11T00:00:00.000Z' })));
+    await pick('Arrêter');
+    // Repris, puis fin vidée (traitement au long cours), puis arrêté et repris de nouveau.
+    rerender(ui(medication({ endDate: null })));
+    await pick('Arrêter');
+    rerender(ui(medication({ active: false, endDate: '2026-06-15T00:00:00.000Z' })));
+    await pick('Reprendre');
+    expect(calls.updateMedication).toHaveBeenLastCalledWith('a1', 'm1', { active: true, endDate: null }, 'tok');
+    expect(notify.mock.lastCall[0]).toContain('sans date de fin');
+  });
+
+  it('animal archivé : une fin prévue après l’archivage n’est pas racontée comme un fait', () => {
+    const archived: Animal = { ...animal, archivedAt: '2026-06-10T09:00:00.000Z', archiveReason: 'deceased' };
+    show(
+      <MedicationsSection
+        {...shared}
+        animal={archived}
+        now={new Date('2027-01-05T10:00:00')}
+        readOnly
+        records={ready([medication({ endDate: '2026-12-31T00:00:00.000Z' })])}
+      />,
+    );
+    expect(screen.getByText(/1 juin 2026/)).toBeInTheDocument();
+    expect(screen.queryByText(/31 déc/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Terminé')).not.toBeInTheDocument();
+  });
+
   it('« toutes les X heures » : l’heure envoyée est celle qui s’affiche', async () => {
     show(<MedicationsSection {...shared} records={ready([medication({ times: ['20:00', '08:00'] })])} />);
     choose('Metacam', 'Modifier');
@@ -341,6 +378,16 @@ describe('pesées (CARNET-15, CARNET-26)', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/12\sg/);
     await save();
     expect(calls.createMeasurement).toHaveBeenCalledWith('a1', expect.objectContaining({ weightKg: 0.012 }), 'tok');
+  });
+
+  it('classe inconnue : ajouter une note à la pesée enregistrée ne remet pas son poids en question', async () => {
+    const only = { id: 'p1', measuredAt: '2026-06-01T00:00:00.000Z', weightKg: 0.54, heightCm: null, notes: null } as AnimalMeasurement;
+    show(<MeasurementsSection {...shared} records={ready([only])} kind="other" unit="g" onUnitChange={jest.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Actions pour/ }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Modifier' }));
+    type('Notes', 'Après le repas');
+    await save();
+    expect(calls.updateMeasurement).toHaveBeenCalledWith('a1', 'p1', expect.objectContaining({ weightKg: 0.54, notes: 'Après le repas' }), 'tok');
   });
 
   it('date future refusée', async () => {
