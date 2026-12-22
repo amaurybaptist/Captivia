@@ -42,11 +42,15 @@ sien (`VetAppointment.status`).
 
 - `PUT /users/me/agenda/occurrences` : fait, ignoré, ou de nouveau à faire. Le soin est désigné par
   l'agenda (`type`, `sourceId`, `date`) ; il doit exister et appartenir au compte. Répéter un geste ne
-  change rien.
+  change rien. `snoozeMinutes` reporte le rappel, `null` annule ce report.
+- `PUT …/occurrences/batch` : jusqu'à 100 soins, tout ou rien.
 - Points et historique (`ActionLog`) sont écrits dans la même transaction, et repris si le geste est
   annulé. Seules les routines donnent des points, à moins de 24 h de l'heure prévue, et jamais plus de
   fois par jour qu'elles n'ont d'occurrences.
 - Les soins restés à faire les sept derniers jours sont rendus à part (`missed`).
+- Un événement est retrouvé par son instant. Quand le compte change de fuseau, ses événements suivent
+  donc l'heure murale des soins, dans la même transaction (`grade/care-time-zone.ts`) : ce qui est fait
+  le reste. Un traitement « toutes les N heures » rejoint la prise la plus proche.
 
 Créer, modifier ou supprimer un soin passe par les routes de la fiche de l'animal (routines,
 traitements, vaccins, rendez-vous) : l'agenda ne garde aucune copie.

@@ -6,6 +6,7 @@ import {
   localDayBounds,
   makeLocalTimeResolver,
   resolveTimeZone,
+  sameWallClock,
   timeZoneOffsetMs,
   weekdayOf,
   zonedTimeToUtc,
@@ -121,6 +122,27 @@ describe('makeLocalTimeResolver (cache par jour)', () => {
       ]) {
         expect(iso(resolve(day, h, m))).toBe(
           iso(zonedTimeToUtc(day, h, m, 'Europe/Paris')),
+        );
+      }
+    }
+  });
+});
+
+describe('sameWallClock (changement de fuseau)', () => {
+  it('garde le jour et l’heure murale, aller et retour, changements d’heure compris', () => {
+    const paris = makeLocalTimeResolver('Europe/Paris');
+    const kolkata = makeLocalTimeResolver('Asia/Kolkata');
+    for (let i = 0; i < 400; i += 1) {
+      const day = addDays('2026-01-01', i);
+      for (const [h, m] of [
+        [0, 30],
+        [8, 0],
+        [23, 45],
+      ]) {
+        const moved = sameWallClock(paris(day, h, m), 'Europe/Paris', kolkata);
+        expect(iso(moved)).toBe(iso(kolkata(day, h, m)));
+        expect(iso(sameWallClock(moved, 'Asia/Kolkata', paris))).toBe(
+          iso(paris(day, h, m)),
         );
       }
     }

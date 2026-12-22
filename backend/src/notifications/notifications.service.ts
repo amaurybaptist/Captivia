@@ -13,7 +13,12 @@ import {
   windowFromQuietHours,
 } from '../common/delivery-window';
 import { isTimeZone, localDay, resolveTimeZone } from '../common/timezone';
-import { MAX_SNOOZE_MINUTES, MIN_SNOOZE_MINUTES } from '../grade/grade.service';
+import { moveCareEvents } from '../grade/care-time-zone';
+import {
+  MAX_SNOOZE_MINUTES,
+  MIN_SNOOZE_MINUTES,
+  lockAccount,
+} from '../grade/grade.service';
 import { UpdateNotificationPreferencesDto } from './dto/notification-preferences.dto';
 import {
   DeliveryChannel,
@@ -400,11 +405,7 @@ export class NotificationsService {
       if (!isTimeZone(data.timeZone)) {
         throw new BadRequestException('Unknown time zone');
       }
-      // Une seule source : le fuseau du compte (agenda, rappels, flux iCalendar).
-      await this.prisma.user.update({
-        where: { id: userId },
-        data: { timezone: data.timeZone },
-      });
+      await this.changeTimeZone(userId, data.timeZone);
     }
     const existing = await this.storedPreferences(userId);
     const { timezone } = await this.prisma.user.findUniqueOrThrow({
@@ -448,6 +449,42 @@ export class NotificationsService {
       data: update,
     });
     return this.preferencesView(saved, timeZone);
+  }
+
+  /**
+   * Une seule source : le fuseau du compte (agenda, rappels, flux iCalendar). Ce qui est déjà fait
+   * le reste : les événements suivent, dans la même transaction.
+   */
+  private async changeTimeZone(userId: string, timeZone: string) {
+    await this.prisma.$transaction(
+      async (tx) => {
+        await lockAccount(tx, userId);
+        const { timezone } = await tx.user.findUniqueOrThrow({
+          where: { id: userId },
+          select: { timezone: true },
+        });
+        if (timezone === timeZone) return;
+        await tx.user.update({
+          where: { id: userId },
+          data: { timezone: timeZone },
+        });
+        const now = new Date();
+        await moveCareEvents(
+          tx,
+          userId,
+          resolveTimeZone(timezone),
+          timeZone,
+          now,
+        );
+        // Les rappels programmés sur un téléphone datent de l'ancien fuseau : tant qu'il ne les a
+        // pas relus, le serveur n'y compte plus (`localReminderFor`).
+        await tx.notificationPreference.updateMany({
+          where: { userId },
+          data: { updatedAt: now },
+        });
+      },
+      { timeout: 30_000 },
+    );
   }
 
   /** Heures calmes et options de réception, rangées dans la colonne `schedule` ; `null` : inchangé. */

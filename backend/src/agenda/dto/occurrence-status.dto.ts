@@ -12,6 +12,7 @@ import {
   MaxLength,
   Min,
   MinLength,
+  NotContains,
   ValidateNested,
 } from 'class-validator';
 import { CARE_TYPES, CareType } from '../../common/care-engine';
@@ -30,6 +31,8 @@ export class OccurrenceStatusDto {
   @IsString()
   @MinLength(1)
   @MaxLength(100)
+  // PostgreSQL refuse l'octet nul : une clé qui en contient n'existe pas.
+  @NotContains('\u0000', { message: 'sourceId is invalid' })
   sourceId: string;
 
   @IsString()
@@ -43,12 +46,12 @@ export class OccurrenceStatusDto {
   })
   status: CareStatus;
 
-  /** Avec `pending` : rappeler ce soin dans N minutes. */
+  /** Avec `pending` : rappeler ce soin dans N minutes ; `null` annule un report. */
   @IsOptional()
   @IsInt()
   @Min(5)
   @Max(120)
-  snoozeMinutes?: number;
+  snoozeMinutes?: number | null;
 }
 
 /** Plusieurs soins d'un coup (« tout ignorer »). */

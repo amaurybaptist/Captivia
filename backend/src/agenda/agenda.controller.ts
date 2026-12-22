@@ -119,7 +119,9 @@ export class AgendaController {
   @Put('agenda/occurrences/batch')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Statut de plusieurs soins (100 au plus)' })
+  @ApiOperation({
+    summary: 'Statut de plusieurs soins (100 au plus), tout ou rien',
+  })
   async setOccurrences(
     @Request() req: { user: { id: string } },
     @Body() body: OccurrenceStatusBatchDto,
@@ -137,7 +139,7 @@ export class AgendaController {
   private changeStatuses(userId: string, changes: OccurrenceStatusDto[]) {
     if (
       changes.some(
-        (c) => c.snoozeMinutes !== undefined && c.status !== 'pending',
+        (c) => typeof c.snoozeMinutes === 'number' && c.status !== 'pending',
       )
     ) {
       throw new BadRequestException(

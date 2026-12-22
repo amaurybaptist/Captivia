@@ -188,3 +188,21 @@ export function makeLocalTimeResolver(
     return zonedTimeToUtc(day, hour, minute, tz, offsets);
   };
 }
+
+/** Même jour et même heure murale, dans un autre fuseau (« 08:00 » à Paris → « 08:00 » à Tokyo). */
+export function sameWallClock(
+  at: Date,
+  from: string,
+  resolveTo: (day: string, hour: number, minute: number) => Date,
+): Date {
+  const ms = at.getTime();
+  const wall = new Date(ms + timeZoneOffsetMs(ms, from));
+  const rest = wall.getTime() % 60_000;
+  return new Date(
+    resolveTo(
+      wall.toISOString().slice(0, 10),
+      wall.getUTCHours(),
+      wall.getUTCMinutes(),
+    ).getTime() + rest,
+  );
+}

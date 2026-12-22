@@ -233,6 +233,7 @@ describe('Statut des soins E2E', () => {
     [{ scheduledAt: '2020-01-01T08:00:00Z' }],
     [{ snoozeMinutes: 15 }], // réservé à « pending »
     [{ status: 'pending', snoozeMinutes: 1440 }],
+    [{ sourceId: 'a\u0000b' }], // refusé par PostgreSQL : 400, pas 500
     [{ inconnu: 1 }],
   ])('refuse %j (400)', async (over) => {
     await put(occurrence(over)).expect(400);
@@ -289,6 +290,64 @@ describe('Statut des soins E2E', () => {
     expect(
       (await agenda(`from=${today}&to=${today}&view=full`)).missed,
     ).toEqual([]);
+  });
+
+  it('« plus tard » annulé : le rappel revient à son heure, sans défaire le reste', async () => {
+    const tomorrow = addDays(today, 1);
+    const later = occurrence({
+      scheduledAt: instant(tomorrow, '08:00'),
+      status: 'pending',
+      snoozeMinutes: 30,
+    });
+    await put(later).expect(200);
+    const back = bodyOf<Changed>(
+      await put({ ...later, snoozeMinutes: null }).expect(200),
+    );
+    expect(back.occurrence).toMatchObject({
+      status: 'pending',
+      snoozedUntil: null,
+    });
+    const body = await agenda(`from=${tomorrow}&to=${tomorrow}&reminders=1`);
+    expect(body.reminders?.map((r) => r.at)).toEqual([
+      instant(tomorrow, '08:00'),
+    ]);
+
+    // Heure déjà passée : le rappel annulé ne sonne pas une seconde fois.
+    const past = occurrence({
+      scheduledAt: instant(addDays(today, -1), '08:00'),
+      status: 'pending',
+      snoozeMinutes: 30,
+    });
+    await put(past).expect(200);
+    await put({ ...past, snoozeMinutes: null }).expect(200);
+    expect(
+      await prisma.notificationEvent.findFirstOrThrow({
+        where: { userId, scheduledAt: new Date(past.scheduledAt) },
+      }),
+    ).toMatchObject({ snoozedUntil: null, notifiedAt: expect.any(Date) });
+
+    // Un soin reporté, coché puis décoché garde son report : seul `null` l'annule.
+    await put(later).expect(200);
+    await put({ ...later, status: 'done', snoozeMinutes: undefined }).expect(
+      200,
+    );
+    const undone = bodyOf<Changed>(
+      await put({ ...later, snoozeMinutes: undefined }).expect(200),
+    );
+    expect(undone.occurrence.snoozedUntil).toBe(instant(tomorrow, '08:30'));
+  });
+
+  it('plusieurs soins d’un coup : tout ou rien', async () => {
+    await request(url)
+      .put('/users/me/agenda/occurrences/batch')
+      .set(auth())
+      .send({
+        occurrences: [occurrence(), occurrence({ sourceId: 'inconnue' })],
+      })
+      .expect(404);
+    expect(await prisma.notificationEvent.count({ where: { userId } })).toBe(0);
+    expect(await points()).toBe(0);
+    expect(await history()).toHaveLength(0);
   });
 
   it('rendez-vous et vaccin : cochés à leur source, un rappel de moins', async () => {
@@ -476,5 +535,169 @@ describe('Statut des soins E2E', () => {
     const body = await agenda(`from=${day}&to=${day}`);
     expect(body.timeZone).toBe('America/New_York');
     expect(body.items[0].date).toBe('2026-07-01T12:00:00.000Z');
+  });
+
+  const changeZone = (timeZone: string) =>
+    request(url)
+      .patch('/users/me/notification-preferences')
+      .set(auth())
+      .send({ timeZone })
+      .expect(200);
+
+  it('changement de fuseau : ce qui est fait le reste, sans points en double', async () => {
+    // Quatre repas par jour : une heure libérée par l'un est reprise par un autre.
+    await prisma.routine.update({
+      where: { id: routineId },
+      data: {
+        schedule: { time: '00:30', recurrence: 'hourly', intervalHours: 6 },
+      },
+    });
+    const days = [1, 2, 3, 4, 5, 6, 7].map((n) => addDays(today, -n));
+    const hours = ['00:30', '06:30', '12:30', '18:30'];
+    const done = days.flatMap((day) =>
+      hours.map((hour) => occurrence({ scheduledAt: instant(day, hour) })),
+    );
+    await request(url)
+      .put('/users/me/agenda/occurrences/batch')
+      .set(auth())
+      .send({ occurrences: done })
+      .expect(200);
+    const credited = await points();
+    const statuses = async () => {
+      const { items } = await agenda(`from=${days[6]}&to=${days[0]}`);
+      return items.map((i) => `${i.day} ${i.status}`);
+    };
+    const before = await statuses();
+    expect(before).toHaveLength(28);
+    expect(new Set(before.map((s) => s.split(' ')[1]))).toEqual(
+      new Set(['done']),
+    );
+
+    for (const zone of ['America/New_York', 'Asia/Kolkata', 'UTC']) {
+      await changeZone(zone);
+      expect(await statuses()).toEqual(before);
+    }
+    expect(await points()).toBe(credited);
+    expect(
+      await prisma.notificationEvent.findMany({
+        where: { userId },
+        select: { scheduledAt: true, sourceKey: true },
+        orderBy: { scheduledAt: 'asc' },
+      }),
+    ).toEqual(
+      done
+        .map(({ scheduledAt }) => ({
+          scheduledAt: new Date(scheduledAt),
+          sourceKey: `routine:${routineId}`,
+        }))
+        .sort((a, b) => a.scheduledAt.getTime() - b.scheduledAt.getTime()),
+    );
+  });
+
+  it('changement de fuseau : deux heures confondues par l’heure d’été n’en font qu’une, la faite', async () => {
+    await prisma.notificationEvent.createMany({
+      // 02:30 n'existe pas ce jour-là à New York : même instant que 03:30.
+      data: [
+        { at: '2026-03-08T02:30:00Z', status: 'pending' },
+        { at: '2026-03-08T03:30:00Z', status: 'done' },
+      ].map(({ at, status }) => ({
+        userId,
+        type: 'nourrissage',
+        scheduledAt: new Date(at),
+        status,
+        sourceKey: `routine:${routineId}`,
+        routineId,
+        animalId,
+      })),
+    });
+    await changeZone('America/New_York');
+    const events = await prisma.notificationEvent.findMany({
+      where: { userId },
+      select: { scheduledAt: true, status: true },
+    });
+    expect(events).toEqual([
+      { scheduledAt: new Date('2026-03-08T07:30:00Z'), status: 'done' },
+    ]);
+  });
+
+  it('changement de fuseau : un traitement « toutes les 8 heures » garde son rythme', async () => {
+    const { id } = await prisma.medication.create({
+      data: {
+        animalId,
+        name: 'Antibiotique',
+        dose: '1 ml',
+        frequency: 'every_x_hours',
+        intervalHours: 8,
+        times: ['08:00'],
+        startDate: LONG_AGO,
+        createdAt: LONG_AGO,
+      },
+    });
+    const day = addDays(today, -3);
+    const doses = async () =>
+      (await agenda(`from=${addDays(day, -1)}&to=${addDays(day, 1)}`)).items
+        .filter((i) => i.sourceId === id)
+        .map((i) => ({ at: Date.parse(i.date), status: i.status }));
+    await put({
+      type: 'medication',
+      sourceId: id,
+      scheduledAt: instant(day, '08:00'),
+      status: 'done',
+    }).expect(200);
+    await changeZone('Asia/Tokyo');
+    const after = await doses();
+    const taken = after.findIndex((d) => d.status === 'done');
+    expect(after.filter((d) => d.status === 'done')).toHaveLength(1);
+    // La prise faite est celle qui tombe le plus près de l'heure réelle.
+    expect(
+      Math.abs(after[taken].at - Date.parse(instant(day, '08:00'))),
+    ).toBeLessThanOrEqual(4 * 3_600_000);
+  });
+
+  it('changement de fuseau : le rappel encore à venir est redonné, et le téléphone relu', async () => {
+    const tomorrow = addDays(today, 1);
+    const event = await prisma.notificationEvent.create({
+      data: {
+        userId,
+        type: 'nourrissage',
+        scheduledAt: new Date(instant(tomorrow, '08:00')),
+        sourceKey: `routine:${routineId}`,
+        routineId,
+        animalId,
+        notifiedAt: new Date(),
+      },
+    });
+    const prefs = () =>
+      prisma.notificationPreference.findUniqueOrThrow({ where: { userId } });
+    await request(url)
+      .get('/users/me/notification-preferences')
+      .set(auth())
+      .expect(200);
+    const { updatedAt } = await prefs();
+    await changeZone('Pacific/Honolulu');
+    expect(
+      await prisma.notificationEvent.findUniqueOrThrow({
+        where: { id: event.id },
+      }),
+    ).toMatchObject({
+      scheduledAt: new Date(instant(tomorrow, '18:00')),
+      notifiedAt: null,
+      deliveryVersion: 1,
+    });
+    expect((await prefs()).updatedAt.getTime()).toBeGreaterThan(
+      updatedAt.getTime(),
+    );
+    // Même fuseau : rien ne bouge.
+    const same = (await prefs()).updatedAt;
+    await changeZone('Pacific/Honolulu');
+    expect((await prefs()).updatedAt).toEqual(same);
+  });
+
+  it.each([
+    'from=0000-01-01',
+    'from=9999-12-31',
+    'from=9999-12-01&to=9999-12-31&reminders=1',
+  ])('refuse une période hors calendrier : %s (400)', async (qs) => {
+    await request(url).get(`/users/me/agenda?${qs}`).set(auth()).expect(400);
   });
 });

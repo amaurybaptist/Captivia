@@ -34,8 +34,9 @@ const POINTS_PER_ROUTINE_DONE = 2;
 /** Plafond défensif d'événements générés par jour et par utilisateur (anti-DoS, W0-07). */
 export const MAX_EVENTS_PER_DAY = 200;
 
+const DAY_MS = 24 * 3_600_000;
 /** Pas de points au-delà de 24 h avant ou après l'heure prévue (ni en avance, ni antidaté). */
-const POINTS_WINDOW_MS = 24 * 3_600_000;
+const POINTS_WINDOW_MS = DAY_MS;
 /** Un soin plus ancien n'a plus d'événement (purge à 90 jours) : son statut ne se change plus. */
 export const MAX_STATUS_AGE_DAYS = 90;
 /** Un soin trop lointain ne se coche pas : aucune écriture sans borne dans l'avenir. */
@@ -111,8 +112,8 @@ export interface OccurrenceStatusChange {
   /** Instant du soin (`date` de l'élément d'agenda). */
   scheduledAt: string;
   status: CareStatus;
-  /** Avec `pending` : reporte le rappel de N minutes. */
-  snoozeMinutes?: number;
+  /** Avec `pending` : reporte le rappel de N minutes ; `null` annule un report. */
+  snoozeMinutes?: number | null;
 }
 
 export interface OccurrenceState {
@@ -124,6 +125,20 @@ export interface OccurrenceState {
   eventId: string | null;
   snoozedUntil: string | null;
   pointsAwarded: number;
+}
+
+/** Délai d'un envoi groupé de 100 soins sur une base lente. */
+const BATCH_TIMEOUT_MS = 30_000;
+
+/**
+ * Verrou du compte, pris AVANT tout événement : les gestes d'un compte (statuts, points, changement
+ * de fuseau) passent l'un après l'autre, sans interblocage.
+ */
+export async function lockAccount(
+  tx: Prisma.TransactionClient,
+  userId: string,
+): Promise<void> {
+  await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR NO KEY UPDATE`;
 }
 
 const eventKey = (sourceKey: string | null, at: Date): string =>
@@ -194,8 +209,9 @@ export class GradeService {
   /** Fuseau IANA (repli Europe/Paris) et langue de l'utilisateur (libellés des rappels). */
   private async userSettings(
     userId: string,
+    db: Prisma.TransactionClient = this.prisma,
   ): Promise<{ timeZone: string; locale: string }> {
-    const user = await this.prisma.user.findUnique({
+    const user = await db.user.findUnique({
       where: { id: userId },
       select: { timezone: true, locale: true },
     });
@@ -368,6 +384,7 @@ export class GradeService {
   async setEventStatus(userId: string, eventId: string, status: CareStatus) {
     const { timeZone } = await this.userSettings(userId);
     const event = await this.prisma.$transaction(async (tx) => {
+      await lockAccount(tx, userId);
       const locked = await this.lockEvent(tx, userId, { id: eventId });
       if (
         !locked ||
@@ -383,78 +400,84 @@ export class GradeService {
   }
 
   /**
-   * Statut d'un soin de l'agenda, désigné par sa source et son instant. L'événement est créé au
-   * besoin : un soin se coche même si aucun rappel n'a encore été généré. Le soin doit exister
-   * (même calcul que l'agenda) et appartenir au compte, sinon 404.
+   * Statut de soins de l'agenda, désignés par leur source et leur instant. L'événement est créé au
+   * besoin : un soin se coche même si aucun rappel n'a encore été généré. Chaque soin doit exister
+   * (même calcul que l'agenda) et appartenir au compte, sinon 404 ; tout ou rien.
    */
   async setOccurrenceStatuses(
     userId: string,
     changes: OccurrenceStatusChange[],
     now: Date = new Date(),
   ): Promise<OccurrenceState[]> {
-    const { timeZone, locale } = await this.userSettings(userId);
-    const resolve = makeLocalTimeResolver(timeZone);
-    const sourcesByDay = new Map<string, Promise<CareSources>>();
-    const sourcesOf = (day: string) => {
-      let sources = sourcesByDay.get(day);
-      if (!sources) {
-        sources = loadCareSources(this.prisma, {
-          userId,
-          fromDay: day,
-          toDay: day,
-          timeZone,
-        });
-        sourcesByDay.set(day, sources);
-      }
-      return sources;
-    };
-
-    const out: OccurrenceState[] = [];
-    for (const change of changes) {
+    const instants = changes.map((change) => {
       const at = new Date(change.scheduledAt);
       const age = now.getTime() - at.getTime();
-      const dayMs = 24 * 3_600_000;
       if (
         Number.isNaN(at.getTime()) ||
-        age > MAX_STATUS_AGE_DAYS * dayMs ||
-        age < -MAX_STATUS_AHEAD_DAYS * dayMs
+        age > MAX_STATUS_AGE_DAYS * DAY_MS ||
+        age < -MAX_STATUS_AHEAD_DAYS * DAY_MS
       ) {
         throw new BadRequestException(
           `scheduledAt must be between ${MAX_STATUS_AGE_DAYS} days ago and ${MAX_STATUS_AHEAD_DAYS} days ahead`,
         );
       }
-      if (change.type === 'vet_appointment') {
-        out.push(await this.setAppointmentStatus(userId, change, at));
-        continue;
-      }
+      return at;
+    });
 
-      // Un vaccin est dû un jour, sans heure : son événement est posé à 08:00 heure locale.
-      const day =
-        change.type === 'vaccination' && at.getTime() % dayMs === 0
-          ? at.toISOString().slice(0, 10)
-          : localDay(at, timeZone);
-      const sources = await sourcesOf(day);
-      const reminder = this.occurrenceReminder(
-        sources,
-        change,
-        day,
-        at,
-        timeZone,
-        resolve,
-      );
-      out.push(
-        await this.setEventStatusOf(
-          userId,
-          change,
-          at,
-          change.type === 'vaccination' ? vaccineEventAt(day, resolve) : at,
-          reminder && eventOf(userId, reminder, { locale, timeZone }),
-          timeZone,
-          now,
-        ),
-      );
-    }
-    return out;
+    return this.prisma.$transaction(
+      async (tx) => {
+        await lockAccount(tx, userId);
+        const { timeZone, locale } = await this.userSettings(userId, tx);
+        const resolve = makeLocalTimeResolver(timeZone);
+        const sourcesByDay = new Map<string, CareSources>();
+        const out: OccurrenceState[] = [];
+        for (const [i, change] of changes.entries()) {
+          const at = instants[i];
+          if (change.type === 'vet_appointment') {
+            out.push(await this.setAppointmentStatus(tx, userId, change, at));
+            continue;
+          }
+
+          // Un vaccin est dû un jour, sans heure : son événement est posé à 08:00 heure locale.
+          const day =
+            change.type === 'vaccination' && at.getTime() % DAY_MS === 0
+              ? at.toISOString().slice(0, 10)
+              : localDay(at, timeZone);
+          let sources = sourcesByDay.get(day);
+          if (!sources) {
+            sources = await loadCareSources(tx, {
+              userId,
+              fromDay: day,
+              toDay: day,
+              timeZone,
+            });
+            sourcesByDay.set(day, sources);
+          }
+          const reminder = this.occurrenceReminder(
+            sources,
+            change,
+            day,
+            at,
+            timeZone,
+            resolve,
+          );
+          out.push(
+            await this.setEventStatusOf(
+              tx,
+              userId,
+              change,
+              at,
+              change.type === 'vaccination' ? vaccineEventAt(day, resolve) : at,
+              reminder && eventOf(userId, reminder, { locale, timeZone }),
+              timeZone,
+              now,
+            ),
+          );
+        }
+        return out;
+      },
+      { timeout: BATCH_TIMEOUT_MS },
+    );
   }
 
   /** Le soin désigné existe-t-il à cet instant ? Son rappel, sinon `null`. */
@@ -487,6 +510,7 @@ export class GradeService {
   }
 
   private async setEventStatusOf(
+    tx: Prisma.TransactionClient,
     userId: string,
     change: OccurrenceStatusChange,
     at: Date,
@@ -495,29 +519,15 @@ export class GradeService {
     timeZone: string,
     now: Date,
   ): Promise<OccurrenceState> {
-    const sourceKey = careSourceKey(change.type, change.sourceId);
-    const { status, snoozeMinutes } = change;
-    const event = await this.prisma.$transaction(async (tx) => {
-      const where = { sourceKey, scheduledAt: eventAt };
-      let locked = await this.lockEvent(tx, userId, where);
-      // Un soin qui n'existe plus (horaire modifié) ne peut qu'être décoché.
-      if (!data && (!locked || locked.status === 'pending')) {
-        throw new NotFoundException('Care occurrence not found');
-      }
-      if (!locked) {
-        if (status === 'pending' && snoozeMinutes === undefined) return null;
-        await tx.notificationEvent.createMany({
-          data: [data as NewEvent],
-          skipDuplicates: true,
-        });
-        locked = await this.lockEvent(tx, userId, where);
-        if (!locked) throw new NotFoundException('Care occurrence not found');
-      }
-      const updated = await this.applyStatus(tx, locked, status, timeZone, now);
-      return snoozeMinutes === undefined
-        ? updated
-        : this.applySnooze(tx, updated, snoozeMinutes, now);
-    });
+    const event = await this.changedEvent(
+      tx,
+      userId,
+      change,
+      eventAt,
+      data,
+      timeZone,
+      now,
+    );
     return {
       id: `${change.type}:${change.sourceId}:${at.toISOString()}`,
       type: change.type,
@@ -530,13 +540,52 @@ export class GradeService {
     };
   }
 
+  /** L'événement du soin, une fois le geste appliqué ; `null` : rien à changer, rien en base. */
+  private async changedEvent(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    change: OccurrenceStatusChange,
+    scheduledAt: Date,
+    data: NewEvent | null,
+    timeZone: string,
+    now: Date,
+  ): Promise<NotificationEvent | null> {
+    const { status, snoozeMinutes } = change;
+    const where = {
+      sourceKey: careSourceKey(change.type, change.sourceId),
+      scheduledAt,
+    };
+    let locked = await this.lockEvent(tx, userId, where);
+    // Un soin qui n'existe plus (horaire modifié) ne peut qu'être décoché.
+    if (!data && (!locked || locked.status === 'pending')) {
+      throw new NotFoundException('Care occurrence not found');
+    }
+    if (!locked) {
+      if (status === 'pending' && typeof snoozeMinutes !== 'number') {
+        return null;
+      }
+      await tx.notificationEvent.createMany({
+        data: [data as NewEvent],
+        skipDuplicates: true,
+      });
+      locked = await this.lockEvent(tx, userId, where);
+      if (!locked) throw new NotFoundException('Care occurrence not found');
+    }
+    const updated = await this.applyStatus(tx, locked, status, timeZone, now);
+    if (snoozeMinutes === null) return this.clearSnooze(tx, updated, now);
+    return snoozeMinutes === undefined
+      ? updated
+      : this.applySnooze(tx, updated, snoozeMinutes, now);
+  }
+
   /** Un rendez-vous porte lui-même son statut : fait, annulé ou prévu. */
   private async setAppointmentStatus(
+    tx: Prisma.TransactionClient,
     userId: string,
     change: OccurrenceStatusChange,
     at: Date,
   ): Promise<OccurrenceState> {
-    if (change.snoozeMinutes !== undefined) {
+    if (typeof change.snoozeMinutes === 'number') {
       throw new BadRequestException('A vet appointment cannot be snoozed');
     }
     const stored = {
@@ -544,7 +593,7 @@ export class GradeService {
       skipped: 'cancelled',
       pending: 'scheduled',
     }[change.status];
-    const { count } = await this.prisma.vetAppointment.updateMany({
+    const { count } = await tx.vetAppointment.updateMany({
       where: {
         id: change.sourceId,
         date: at,
@@ -762,6 +811,26 @@ export class GradeService {
         snoozedUntil: new Date(base + delay * 60_000),
         deliveryVersion: { increment: 1 },
         notifiedAt: null,
+      },
+    });
+  }
+
+  /**
+   * Annule un report : le rappel revient à son heure. Déjà passée, elle ne sonne pas une seconde
+   * fois.
+   */
+  private async clearSnooze(
+    tx: Prisma.TransactionClient,
+    ev: NotificationEvent,
+    now: Date,
+  ): Promise<NotificationEvent> {
+    if (!ev.snoozedUntil || ev.status !== 'pending') return ev;
+    return tx.notificationEvent.update({
+      where: { id: ev.id },
+      data: {
+        snoozedUntil: null,
+        deliveryVersion: { increment: 1 },
+        notifiedAt: ev.scheduledAt.getTime() <= now.getTime() ? now : null,
       },
     });
   }

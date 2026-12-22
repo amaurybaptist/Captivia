@@ -54,7 +54,14 @@ describe('NotificationsService', () => {
       delete: jest.fn(),
       deleteMany: jest.fn(),
     },
-    notificationPreference: { upsert: jest.fn(), update: jest.fn() },
+    notificationPreference: {
+      upsert: jest.fn(),
+      update: jest.fn(),
+      updateMany: jest.fn(),
+    },
+    // Déplacement des événements au changement de fuseau : éprouvé en base (care-status.e2e).
+    notificationEvent: { findMany: jest.fn().mockResolvedValue([]) },
+    medication: { findMany: jest.fn().mockResolvedValue([]) },
     // Verrou User (SELECT … FOR UPDATE) + transaction interactive : le callback reçoit le mock.
     $queryRaw: jest.fn(),
     $transaction: jest.fn(),

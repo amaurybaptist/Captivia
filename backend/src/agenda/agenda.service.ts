@@ -86,9 +86,9 @@ export interface AgendaRange {
   end: Date;
 }
 
-/** Date calendaire stricte `YYYY-MM-DD` (rejette 2026-02-31), sinon null. */
+/** Date calendaire stricte `YYYY-MM-DD`, de 1900 à 2199 (rejette 2026-02-31), sinon null. */
 function parseStrictDay(value: string): string | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  if (!/^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(value)) return null;
   const d = new Date(`${value}T00:00:00.000Z`);
   if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value)
     return null;
