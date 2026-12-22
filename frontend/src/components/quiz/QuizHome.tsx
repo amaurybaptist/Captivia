@@ -156,7 +156,7 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
       setError(startError(reason));
       setStarting(false);
       // La partie a pu être créée sans que la réponse revienne : la relire la propose à la reprise.
-      currentRankedRun(locale, account).then(({ run }) => show(run), () => undefined);
+      currentRankedRun(locale, account).then(({ run }) => show(run), () => setKnown('failed'));
     }
   };
 

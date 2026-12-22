@@ -272,7 +272,9 @@ describe('partie classée', () => {
       .mockResolvedValueOnce({ score: 1, completed: false, answer: corrected(1, 1), question: question(2) });
     open();
     await startRanked();
-    fireEvent.click(await choice('B'));
+    const picked = await choice('B');
+    picked.focus(); // comme un vrai clic : le focus est sur le bouton, bientôt désactivé
+    fireEvent.click(picked);
     expect(screen.getByRole('status')).toHaveTextContent('Correction en cours');
     expect(await screen.findByRole('alert')).toHaveTextContent('n’a pas reçu de confirmation');
 
@@ -347,10 +349,22 @@ describe('partie classée', () => {
     expect(await screen.findByText(/n’a pas pu vérifier/)).toBeInTheDocument();
     expect(await button('Commencer une partie classée')).toBeEnabled();
     // La création a pu aboutir sans que la réponse revienne : la partie est alors proposée.
-    api.startRankedRun.mockRejectedValueOnce(new ApiError(0, 'x'));
+    api.startRankedRun.mockRejectedValue(new ApiError(0, 'x'));
     api.currentRankedRun.mockResolvedValue(server(run));
     await startRanked();
     expect(await button('Reprendre')).toBeInTheDocument();
+  });
+
+  it('prévient quand ni la création ni la relecture n’ont répondu', async () => {
+    signIn();
+    open();
+    api.startRankedRun.mockRejectedValue(new ApiError(0, 'x'));
+    const start = await button('Commencer une partie classée');
+    await waitFor(() => expect(start).toBeEnabled());
+    expect(screen.queryByText(/n’a pas pu vérifier/)).not.toBeInTheDocument();
+    api.currentRankedRun.mockRejectedValue(new ApiError(0, 'x'));
+    fireEvent.click(start);
+    expect(await screen.findByText(/n’a pas pu vérifier/)).toBeInTheDocument();
   });
 
   it('revient à la question en cours quand la partie a avancé sur un autre appareil', async () => {
@@ -375,6 +389,20 @@ describe('partie classée', () => {
     await startRanked();
     fireEvent.click(await choice('A'));
     expect(await screen.findByText(/est terminée ou n’est plus ouverte/)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['ouverte', (other: RankedRun) => server(other)],
+    ['déjà finie', (other: RankedRun) => server(null, { ...other, completed: true, question: null })],
+  ])('ne montre pas à la place de la partie remplacée celle d’un autre appareil (%s)', async (_, state) => {
+    signIn();
+    api.startRankedRun.mockResolvedValue(run);
+    api.submitRankedAnswer.mockRejectedValueOnce(new ApiError(409, 'x', 'QUIZ_RUN_EXPIRED'));
+    open();
+    await startRanked();
+    api.currentRankedRun.mockResolvedValue(state({ ...run, id: 'autre', answers: [corrected(1, 1)], question: question(2) }));
+    fireEvent.click(await choice('A'));
+    expect(await screen.findByText(/une nouvelle partie remplace la précédente/)).toBeInTheDocument();
   });
 
   it('relit la partie sur le serveur quand on y revient par l’historique, au lieu de la reprendre au début', async () => {

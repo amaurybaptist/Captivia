@@ -336,8 +336,8 @@ export function buildEnContent(locale: string): LegalContent {
                   subscription flag) for display. Both are erased when you log out.
                 </li>
                 <li>
-                  <strong>Quiz local storage</strong> — keys starting with <code>captivia:quiz</code>: free round in
-                  progress, best scores, questions already seen and last settings. They stay on your device until you
+                  <strong>Quiz local storage</strong> — keys starting with <code>captivia:quiz</code>: last free
+                  round (in progress or finished), best scores, questions already seen and last settings. They stay on your device until you
                   clear the site&apos;s data.
                 </li>
                 <li>

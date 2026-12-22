@@ -61,6 +61,18 @@ describe('partie enregistrée', () => {
     expect(keys()).toEqual([]); // rechargée, la page ne reprendra pas l'étape périmée
   });
 
+  it('stockage plein : garde sur l’appareil les records et les questions vues déjà écrits', () => {
+    saveBest('plein-records', settings, 9);
+    markSeen('plein-records', ['a'], ['a', 'b', 'c']);
+    const stored = keys().map((name) => localStorage.getItem(name!));
+    jest.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('plein', 'QuotaExceededError');
+    });
+    expect(saveBest('plein-records', { ...settings, difficulty: 'hard' }, 3).best).toBe(3);
+    markSeen('plein-records', ['b'], ['a', 'b', 'c']);
+    expect(keys().map((name) => localStorage.getItem(name!))).toEqual(stored);
+  });
+
   it('continue en mémoire quand le stockage est refusé', () => {
     const setItem = jest.spyOn(localStorage, 'setItem').mockImplementation(() => {
       throw new DOMException('plein', 'QuotaExceededError');

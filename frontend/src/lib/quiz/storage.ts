@@ -19,15 +19,17 @@ function read(name: string): unknown {
   }
 }
 
-function write(name: string, value: unknown): void {
+/** `dropStale` : si l'écriture échoue, l'ancienne valeur disparaît au lieu de ressortir au prochain chargement. */
+function write(name: string, value: unknown, dropStale = false): void {
   try {
     if (value === null) localStorage.removeItem(name);
     else localStorage.setItem(name, JSON.stringify(value));
     memory.delete(name);
   } catch {
     memory.set(name, value);
+    if (!dropStale) return;
     try {
-      localStorage.removeItem(name); // l'ancienne valeur ne doit pas ressortir au prochain chargement
+      localStorage.removeItem(name);
     } catch {
       // Stockage refusé : rien n'y est.
     }
@@ -76,7 +78,7 @@ export function readRound(owner: string, now = Date.now()): Round | null {
 
 /** Une partie terminée reste lisible : ouvrir la fiche d'un animal puis revenir retrouve son résultat. */
 export function saveRound(owner: string, round: Round | null, now = Date.now()): void {
-  write(key('round', owner), round ? { savedAt: now, round } : null);
+  write(key('round', owner), round ? { savedAt: now, round } : null, true);
 }
 
 export const readSettings = (owner: string): QuizSettings | null => parseSettings(read(key('settings', owner)));

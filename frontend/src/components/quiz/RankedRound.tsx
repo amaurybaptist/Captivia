@@ -59,7 +59,8 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
   const [run, setRun] = useState(initial);
   const [view, setView] = useState<View>(() => (initial ? viewOf(initial) : { step: 'loading' }));
   const [attempt, setAttempt] = useState(0);
-  const moved = useRef(false);
+  /** Partie dont une réponse a été refusée : la relecture dit si elle a avancé, ou si une autre l'a remplacée. */
+  const refused = useRef<string | null>(null);
 
   // Le jeton se renouvelle pendant la partie : il ne doit pas la faire relire, et effacer la correction affichée.
   const session = useRef(token);
@@ -86,10 +87,12 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
     currentRankedRun(locale, session.current).then(
       ({ run: current, finished }) => {
         if (!active) return;
+        const played = refused.current;
+        if (played && (current ?? finished)?.id !== played) return setView({ step: 'none' });
         setRun(current ?? finished);
         if (!current && finished) return void showResult(finished);
         const view = viewOf(current);
-        setView(view.step === 'question' ? { ...view, moved: moved.current } : view);
+        setView(view.step === 'question' ? { ...view, moved: played !== null } : view);
       },
       () => active && setView({ step: 'failed' }),
     );
@@ -118,7 +121,7 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
       } catch (error) {
         // Refusée par le serveur, et non perdue en route : la partie a avancé ailleurs, ou elle est close.
         if (error instanceof ApiError && (error.status === 409 || error.status === 404)) {
-          moved.current = true;
+          refused.current = run.id;
           setView({ step: 'loading' });
           setAttempt((n) => n + 1);
         } else setView({ ...view, sending: null, moved: false, unconfirmed: selected });

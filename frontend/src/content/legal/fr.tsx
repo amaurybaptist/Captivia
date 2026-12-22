@@ -350,8 +350,8 @@ export function buildFrContent(locale: string): LegalContent {
                   sont effacés lorsque vous vous déconnectez.
                 </li>
                 <li>
-                  <strong>Stockage local du quiz</strong> — clés commençant par <code>captivia:quiz</code> : partie libre
-                  en cours, meilleurs scores, questions déjà vues et derniers réglages. Ces éléments restent sur votre
+                  <strong>Stockage local du quiz</strong> — clés commençant par <code>captivia:quiz</code> : dernière
+                  partie libre (en cours ou terminée), meilleurs scores, questions déjà vues et derniers réglages. Ces éléments restent sur votre
                   appareil jusqu&apos;à ce que vous effaciez les données du site.
                 </li>
                 <li>
