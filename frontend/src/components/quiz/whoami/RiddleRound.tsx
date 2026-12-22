@@ -42,7 +42,12 @@ export default function RiddleRound({ riddle, riddles, copy, locale, round, numb
   const act = (after: Round) => {
     onChange(after);
     // Au pouce, le clavier se referme pour laisser lire le nouvel indice.
-    if (window.matchMedia?.('(pointer: coarse)').matches && after.revealed !== round.revealed) field.current?.blur();
+    if (window.matchMedia?.('(pointer: coarse)').matches) {
+      if (after.revealed !== round.revealed) field.current?.blur();
+    } else if (after.status === 'playing' && after.revealed === totalOf(after)) {
+      // Le bouton « indice suivant » disparaît : le clavier ne doit pas repartir du haut de la page.
+      field.current?.focus();
+    }
   };
   const submit = () => {
     const after = guess(round, input, riddle, riddles, locale);

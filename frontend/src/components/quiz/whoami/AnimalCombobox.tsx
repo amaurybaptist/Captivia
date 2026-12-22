@@ -47,7 +47,7 @@ export default function AnimalCombobox({ label, value, riddles, onChange, ref }:
   };
 
   return (
-    <div className="grid gap-1.5">
+    <div className="grid scroll-mt-20 gap-1.5">
       <label htmlFor={id} className="text-ui font-medium text-ink">
         {label}
       </label>
@@ -69,6 +69,10 @@ export default function AnimalCombobox({ label, value, riddles, onChange, ref }:
           onChange(event.target.value);
           setOpen(true);
           setActive(-1);
+        }}
+        // Au pouce, le champ monte en haut : les noms proposés tiennent au-dessus du clavier.
+        onFocus={(event) => {
+          if (window.matchMedia?.('(pointer: coarse)').matches) event.currentTarget.parentElement?.scrollIntoView({ block: 'start' });
         }}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
