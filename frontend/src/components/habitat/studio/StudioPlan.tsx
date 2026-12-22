@@ -1,6 +1,6 @@
 import { footprint, OUTSIDE } from '@/lib/habitat/studio/layout';
 import type { Dimensions, SceneItem } from '@/lib/habitat/studio/types';
-import type { SceneMarker } from './StudioScene';
+import type { MarkerState, SceneMarker } from './StudioScene';
 
 export interface StudioPlanProps {
   dimensions: Dimensions;
@@ -13,6 +13,35 @@ export interface StudioPlanProps {
 
 /** Deux décimales : le même texte côté serveur et côté navigateur. */
 const r = (n: number) => Math.round(n * 100) / 100;
+
+const FILL: Record<MarkerState, string> = { open: 'var(--surface)', picked: 'var(--accent)', found: 'var(--ok)', missed: 'var(--warn)', wrong: 'var(--surface)' };
+
+/** Repères du jeu, posés librement : ils s'écartent les uns des autres et restent dans la cuve. */
+function spread(markers: SceneMarker[], d: Dimensions, unit: number) {
+  const edge = unit * 0.032;
+  const gap = unit * 0.06;
+  const list = markers.flatMap((marker) => (marker.position && marker.state ? [{ marker, x: marker.position[0] * 100 + d.width / 2, y: marker.position[2] * 100 + d.depth / 2 }] : []));
+  for (let pass = 0; pass < 12; pass += 1) {
+    list.forEach((a, i) => {
+      list.slice(i + 1).forEach((b) => {
+        const dx = b.x - a.x || 0.01;
+        const dy = b.y - a.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance >= gap) return;
+        const push = (gap - distance) / 2 / distance;
+        a.x -= dx * push;
+        a.y -= dy * push;
+        b.x += dx * push;
+        b.y += dy * push;
+      });
+    });
+    for (const point of list) {
+      point.x = Math.min(d.width - edge, Math.max(edge, point.x));
+      point.y = Math.min(d.depth - edge, Math.max(edge, point.y));
+    }
+  }
+  return list.map(({ marker, x, y }) => ({ marker, x: r(x), y: r(y) }));
+}
 
 /** Plan coté vu du dessus : imprimable, et solution de repli quand la 3D n'est pas disponible. */
 export function StudioPlan({ dimensions: d, items, markers, title, measures, activeItemId }: StudioPlanProps) {
@@ -46,6 +75,14 @@ export function StudioPlan({ dimensions: d, items, markers, title, measures, act
       <rect x={0} y={0} width={d.width} height={d.depth} fill="var(--surface)" stroke="var(--ink)" strokeWidth={r(unit * 0.006)} />
       {flat.map((item) => shape(item, false))}
       {above.map((item) => shape(item, true))}
+      {spread(markers, d, unit).map(({ marker, x, y }) => (
+        <g key={marker.itemId} data-state={marker.state}>
+          <circle cx={x} cy={y} r={r(unit * 0.026)} fill={FILL[marker.state!]} stroke={marker.state === 'open' || marker.state === 'wrong' ? 'var(--accent)' : 'var(--surface)'} strokeWidth={r(unit * 0.004)} strokeDasharray={marker.state === 'wrong' ? `${r(unit * 0.008)} ${r(unit * 0.006)}` : undefined} />
+          <text x={x} y={y} fill={marker.state === 'open' || marker.state === 'wrong' ? 'var(--ink)' : 'var(--on-accent)'} fontSize={r(unit * 0.03)} textAnchor="middle" dominantBaseline="central" fontFamily="var(--font-mono)">
+            {marker.number}
+          </text>
+        </g>
+      ))}
       {/* Numéros en dernier : aucun élément ne les recouvre. */}
       {items.map((item) => {
         const marker = numbers.get(item.id);

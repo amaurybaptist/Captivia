@@ -22,10 +22,11 @@ import {
   SRGBColorSpace,
   TextureLoader,
   Vector3,
+  type Group,
   type Texture,
 } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import { groundHeight, isAquatic } from '@/lib/habitat/studio/layout';
+import { groundHeight, isAquatic, restingSpot } from '@/lib/habitat/studio/layout';
 import type { Sizing } from '@/lib/habitat/studio/sizing';
 import type { Dimensions, HabitatSpecies, SceneItem, Vec3 } from '@/lib/habitat/studio/types';
 import { creatureGeometry, swims } from './creatures';
@@ -54,7 +55,12 @@ export interface SceneMarker {
   number: number;
   /** Nom lu par les lecteurs d'écran et au survol. */
   label: string;
+  /** Jeu : repère libre, pour ce qui n'est pas un élément (le sol, la taille, un objet absent). */
+  position?: Vec3;
+  /** Jeu : choix ou correction, en plus du numéro. */
+  state?: MarkerState;
 }
+export type MarkerState = 'open' | 'picked' | 'found' | 'missed' | 'wrong';
 export interface SceneTag {
   id: string;
   text: string;
@@ -83,6 +89,10 @@ export interface StudioSceneProps {
   /** Reçoit la fonction qui photographie la scène, puis `null` au démontage. */
   onCapture: (capture: (() => Promise<Blob | null>) | null) => void;
   onFailure: () => void;
+  /** Jeu : dessine le couvercle ou son absence. Sans valeur, la cuve reste celle de l'atelier. */
+  lid?: 'closed' | 'open' | 'airtight' | null;
+  /** Jeu : filets d'eau rapides à la sortie du filtre. */
+  strongFlow?: boolean;
 }
 
 /* ── Matières ────────────────────────────────────────────────────────────────────────────────── */
@@ -576,7 +586,7 @@ function Water({ dimensions: d, level, marine }: { dimensions: Dimensions; level
   );
 }
 
-function Enclosure({ species, dimensions: d }: { species: HabitatSpecies; dimensions: Dimensions }) {
+function Enclosure({ species, dimensions: d, lid }: { species: HabitatSpecies; dimensions: Dimensions; lid?: StudioSceneProps['lid'] }) {
   const w = d.width / 100;
   const h = d.height / 100;
   const z = d.depth / 100;
@@ -630,13 +640,80 @@ function Enclosure({ species, dimensions: d }: { species: HabitatSpecies; dimens
           {pane}
         </mesh>
       ))}
-      {!aquatic ? (
+      {lid && lid !== 'open' ? <Lid w={w} h={h} z={z} frame={frame} solid={lid === 'airtight'} glazed={aquatic} /> : null}
+      {!aquatic && lid !== 'open' && lid !== 'airtight' ? (
         // Grille d'aération au-dessus des terrariums.
         <mesh position={[0, h + 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={7}>
           <planeGeometry args={[w * 0.98, z * 0.98, Math.max(6, Math.round(w / 0.03)), Math.max(4, Math.round(z / 0.03))]} />
           <meshBasicMaterial color="#39423f" wireframe transparent opacity={0.34} depthWrite={false} />
         </mesh>
       ) : null}
+    </group>
+  );
+}
+
+/** Couvercle du jeu : cadre et poignée ; plaque vitrée sur l'eau, plaque pleine quand rien n'aère. */
+function Lid({ w, h, z, frame, solid, glazed }: { w: number; h: number; z: number; frame: number; solid: boolean; glazed: boolean }) {
+  const edge = Math.max(0.008, frame * 1.4);
+  const y = h + edge / 2 + 0.002;
+  const knob = Math.min(0.03, w * 0.12);
+  return (
+    <group>
+      {[-1, 1].flatMap((side) => [
+        <mesh key={`x${side}`} position={[0, y, (side * (z - edge)) / 2]} castShadow>
+          <boxGeometry args={[w, edge, edge]} />
+          <meshStandardMaterial color="#2b3534" roughness={0.5} />
+        </mesh>,
+        <mesh key={`z${side}`} position={[(side * (w - edge)) / 2, y, 0]} castShadow>
+          <boxGeometry args={[edge, edge, z]} />
+          <meshStandardMaterial color="#2b3534" roughness={0.5} />
+        </mesh>,
+      ])}
+      {solid || glazed ? (
+        <mesh position={[0, y, 0]} renderOrder={8}>
+          <boxGeometry args={[w - edge, edge * 0.5, z - edge]} />
+          <meshStandardMaterial color={solid ? '#77837f' : '#cfe3df'} transparent opacity={solid ? 0.82 : 0.34} roughness={solid ? 0.5 : 0.08} depthWrite={false} />
+        </mesh>
+      ) : null}
+      <mesh position={[0, y + edge * 0.5 + knob * 0.25, z * 0.36]} castShadow>
+        <boxGeometry args={[knob * 2, knob * 0.5, knob * 0.5]} />
+        <meshStandardMaterial color="#1e2624" roughness={0.45} />
+      </mesh>
+    </group>
+  );
+}
+
+const STREAKS = 14;
+
+/** Courant du jeu : des filets d'eau partent du filtre ou de la pompe et traversent la cuve. */
+function StrongFlow({ items, dimensions: d, level }: { items: SceneItem[]; dimensions: Dimensions; level: number }) {
+  const group = useRef<Group>(null);
+  const source = items.find((item) => item.kind === 'filter') ?? items.find((item) => item.kind === 'pump');
+  const w = d.width / 100;
+  const z = d.depth / 100;
+  const paths = useMemo(() => {
+    const r = randomFrom(97);
+    return Array.from({ length: STREAKS }, () => ({ y: 0.86 - r() * 0.5, z: (r() - 0.5) * 0.7, phase: r(), length: 0.1 + r() * 0.12 }));
+  }, []);
+  const from = source?.position[0] ?? -w / 2;
+  const way = from < 0 ? 1 : -1;
+  useFrame(() => {
+    group.current?.children.forEach((node, i) => {
+      const { y, z: offset, phase, length } = paths[i];
+      const t = (phase + clock.value * 0.55) % 1;
+      const run = w * (0.86 - length);
+      // Le jet s'élargit et retombe en s'éloignant de la sortie.
+      node.position.set(from + way * (w * (0.06 + length / 2) + run * t), level * (y - t * t * 0.16), (source?.position[2] ?? 0) * (1 - t) + offset * z * t);
+    });
+  });
+  return (
+    <group ref={group}>
+      {paths.map(({ length }, i) => (
+        <mesh key={i} rotation={[0, 0, Math.PI / 2]} renderOrder={5}>
+          <capsuleGeometry args={[0.0022, w * length, 3, 6]} />
+          <meshBasicMaterial color="#f2fbf8" transparent opacity={0.62} depthWrite={false} />
+        </mesh>
+      ))}
     </group>
   );
 }
@@ -690,16 +767,13 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
   // Animal posé : près de son point chaud, sur sa plateforme, sa branche ou au centre dégagé.
   const w = d.width / 100;
   const z = d.depth / 100;
-  const platform = items.find((item) => item.kind === 'platform');
-  const branch = species.layout === 'arboreal' ? items.find((item) => item.kind === 'branch') : undefined;
-  const spots: { position: Vec3; rotation: Vec3 }[] = Array.from({ length: Math.min(count, 5) }, (_, i) => {
+  const spots: { position: Vec3; rotation: Vec3 }[] = Array.from({ length: Math.min(count, 6) }, (_, i) => {
+    if (i === 0) return restingSpot(species, d, sizing, items);
     const r = randomFrom(i * 53 + 5);
-    const pz = i === 0 ? z * 0.24 : (r() - 0.3) * z * 0.6;
-    const px = i === 0 ? w * 0.06 : (r() - 0.5) * w * 0.7;
-    return { position: [px, groundHeight(sizing, species, d, pz) + 0.002, pz], rotation: [0, i === 0 ? 0.5 : r() * 6, 0] };
+    const pz = (r() - 0.3) * z * 0.6;
+    const px = (r() - 0.5) * w * 0.7;
+    return { position: [px, groundHeight(sizing, species, d, pz) + 0.002, pz], rotation: [0, r() * 6, 0] };
   });
-  if (platform) spots[0] = { position: [platform.position[0], platform.position[1] + platform.size[1], platform.position[2]], rotation: [0, 0.5, 0] };
-  if (branch) spots[0] = { position: [branch.position[0], branch.position[1] + branch.size[1] * 0.5 + 0.012, branch.position[2]], rotation: [0, branch.rotation, Math.atan2(branch.size[1], branch.size[0]) * 0.92] };
   return (
     <group>
       {spots.map((spot, i) => (
@@ -943,7 +1017,7 @@ function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item:
 }
 
 export default function StudioScene(props: StudioSceneProps) {
-  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, view, zoom, animate, animals, onCapture, onFailure } = props;
+  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, view, zoom, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
   const controls = useRef<OrbitControlsImpl | null>(null);
   const shell = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
@@ -957,6 +1031,7 @@ export default function StudioScene(props: StudioSceneProps) {
   const layer = useRef<HTMLDivElement>(null);
   const lines = measureLines(d);
   const placed = markers.flatMap((marker) => {
+    if (marker.position) return [{ marker, position: marker.position }];
     const item = items.find((entry) => entry.id === marker.itemId);
     return item ? [{ marker, position: [item.position[0], item.position[1] + item.size[1] * 0.72, item.position[2]] as Vec3 }] : [];
   });
@@ -1027,9 +1102,10 @@ export default function StudioScene(props: StudioSceneProps) {
             <meshBasicMaterial color="#8a9790" side={BackSide} />
           </mesh>
         </Environment>
-        <Enclosure species={species} dimensions={d} />
+        <Enclosure species={species} dimensions={d} lid={lid} />
         <Ground species={species} dimensions={d} sizing={sizing} />
         {water !== null ? <Water dimensions={d} level={water} marine={species.layout === 'marine'} /> : null}
+        {strongFlow && water !== null ? <StrongFlow items={items} dimensions={d} level={water} /> : null}
         {items.map((item) => (
           <Movable key={item.id} item={item} selected={activeItemId === item.id} onSelect={() => onSelect(item.id)} onMove={onMove} onDrag={setDragging}>
             <ItemMesh item={item} water={aquatic || (species.layout === 'paludarium' && item.position[1] < (water ?? 0))} reach={Math.max(0.05, h - sizing.substrateCm / 100)} />
@@ -1062,7 +1138,8 @@ export default function StudioScene(props: StudioSceneProps) {
             className="habitat-studio-marker"
             aria-label={`${marker.number}. ${marker.label}`}
             title={marker.label}
-            aria-pressed={activeItemId === marker.itemId}
+            aria-pressed={marker.state ? marker.state === 'picked' : activeItemId === marker.itemId}
+            data-state={marker.state}
             onClick={() => onSelect(activeItemId === marker.itemId ? null : marker.itemId)}
           >
             {marker.number}
