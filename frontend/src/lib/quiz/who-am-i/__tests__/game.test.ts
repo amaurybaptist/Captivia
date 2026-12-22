@@ -96,6 +96,8 @@ describe('comparaison des réponses', () => {
     ['fr', 'chinchila', 'chinchilla', 'correct'],
     ['fr', 'gupy', 'guppy', 'correct'],
     ['fr', 'corydoras cuivre', 'bronze-corydoras', 'correct'],
+    ['fr', 'poisson néon', 'neon-tetra', 'correct'],
+    ['fr', 'poisson-chat', 'cat', 'wrong'],
     // Nom trop large : bonne piste, sans pénalité.
     ['fr', 'hamster', 'winter-white-hamster', 'close'],
     ['fr', 'un serpent', 'corn-snake', 'close'],

@@ -726,7 +726,7 @@
       "clues": {
         "habitat": "Je suis originaire d’Asie orientale. Je fréquente les étangs entourés de forêt et les ruisseaux rocheux.",
         "size": "Je mesure 41 à 49 cm de long, avec 65 à 75 cm d’envergure, et je pèse environ 430 à 690 g.",
-        "lifespan": "Je vis souvent 6 à 7 ans. Dans la nature, un âge d’un peu plus de 10 ans a été relevé grâce au baguage.",
+        "lifespan": "Je vis souvent 6 à 7 ans. Dans la nature, le record connu, mesuré sur un oiseau porteur d’une bague, dépasse un peu 10 ans.",
         "behaviour": "Timide, je m’abrite sous les branches et je me perche le jour. Je niche dans un trou d’arbre, d’où mes petits sautent peu après l’éclosion.",
         "feature": "En plumage nuptial, le mâle dresse sur son dos deux plumes orange en forme de voiles. Il a le bec rouge et un large croissant blanc au-dessus de l’œil."
       }
@@ -1214,7 +1214,9 @@
       "aliases": [
         "basilic à plumes",
         "lézard Jésus-Christ",
-        "basilic à double crête"
+        "basilic à double crête",
+        "lézard Jésus",
+        "basilic Jésus"
       ],
       "broad": [
         "basilic",
@@ -1225,7 +1227,7 @@
         "size": "Avec la queue, je peux atteindre 91 cm. Sans elle, je ne mesure plus que 25 cm environ.",
         "lifespan": "Le record de longévité connu pour mon espèce est de 13 ans, en captivité.",
         "behaviour": "Je suis actif le jour, aussi à l’aise dans les arbres que dans l’eau. Entre mâles, la cohabitation tourne mal : nous défendons âprement notre territoire.",
-        "feature": "Pour fuir, je cours à la surface de l’eau sans couler. Je suis d’un ton feuille éclatant, et le mâle porte trois voiles : sur la tête, le dos et la queue."
+        "feature": "Pour fuir, je cours à la surface de l’eau sans couler. J’ai la couleur d’une jeune feuille, et le mâle porte trois voiles : sur la tête, le dos et la queue."
       }
     },
     "argentine-tegu": {

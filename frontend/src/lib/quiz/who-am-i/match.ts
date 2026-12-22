@@ -260,8 +260,14 @@ export function checkAnswer(
   if (!key) return 'empty';
 
   const score = (candidate: Riddle) => {
-    const { names, latin: latinNames } = keysOf(candidate, locale);
-    return Math.min(closest(key, names), closest(latin, latinNames));
+    const { names, latin: latinNames, group } = keysOf(candidate, locale);
+    // « poisson néon » vaut « néon », pour un poisson seulement.
+    const bare = words.filter((word) => !group.includes(word)).join('');
+    return Math.min(
+      closest(key, names),
+      closest(latin, latinNames),
+      bare && bare !== key && names.includes(bare) ? 0 : 3,
+    );
   };
   let mine = score(riddle);
   if (mine === 0) return 'correct';
