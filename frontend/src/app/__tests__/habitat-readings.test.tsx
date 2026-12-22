@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/fr.json';
 
@@ -191,6 +191,7 @@ describe('page « Paramètres de vie »', () => {
     setup({ readings: [reading('r1', 90, { ammonia: 1 })] });
     show();
     expect(await screen.findByRole('heading', { name: 'Ammoniac' })).toBeInTheDocument();
+    expect(screen.queryByText(/changer la moitié de l’eau/)).toBeNull();
     expect(screen.queryByText(/appelez votre vétérinaire/)).toBeNull();
   });
 
@@ -199,6 +200,81 @@ describe('page « Paramètres de vie »', () => {
     show();
     expect(await screen.findByText(/Les changements d’eau partiels/)).toBeInTheDocument();
     expect(screen.queryByText(/changer la moitié de l’eau/)).toBeNull();
+  });
+
+  it('type d’habitat changé pendant la saisie : seules les mesures à l’écran sont lues et envoyées', async () => {
+    setup({ species: TANG });
+    mocked.createReading.mockResolvedValue(reading('x', 0, { humidity: 60 }));
+    show();
+    const kind = await screen.findByLabelText('Type d’habitat');
+    fireEvent.change(await field(/^pH/), { target: { value: 'sept' } });
+    fireEvent.click(screen.getByRole('button', { name: /^20\s%$/ }));
+    fireEvent.change(kind, { target: { value: 'terrarium' } });
+    fireEvent.change(await field(/^Humidité/), { target: { value: '60' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le relevé' }));
+    await waitFor(() => expect(mocked.createReading).toHaveBeenCalledWith('a1', 'jeton', { humidity: 60, id: expect.stringMatching(UUID) }));
+  });
+
+  it('réponse perdue le matin, autre relevé le soir : il ne remplace pas le premier', async () => {
+    setup();
+    mocked.createReading.mockRejectedValueOnce(new Error('délai dépassé')).mockResolvedValue(reading('x', 0, { ph: 7 }));
+    show();
+    fireEvent.change(await field(/^pH/), { target: { value: '7' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le relevé' }));
+    await screen.findByRole('alert');
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 10 * 3600_000);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le relevé' }));
+    });
+    clock.mockRestore();
+    const [first, second] = mocked.createReading.mock.calls.map(([, , input]) => input.id);
+    expect(second).not.toBe(first);
+  });
+
+  it('modifier : une date vidée est refusée, une mesure à zéro reste visible', async () => {
+    setup({ readings: [reading('r1', 3, { ph: 7, kh: 0 })] });
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /^Modifier le relevé/ }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('textbox', { name: /KH/ })).toHaveValue('0');
+    const date = within(dialog).getByLabelText('Date et heure du relevé');
+    fireEvent.change(date, { target: { value: '' } });
+    expect(date).toHaveValue('');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enregistrer' }));
+    expect(date).toHaveAccessibleDescription('Choisissez une date passée.');
+    expect(mocked.updateReading).not.toHaveBeenCalled();
+  });
+
+  it('« Rétablir » l’unique relevé échoue : l’erreur se lit ; le focus est sur « Rétablir »', async () => {
+    setup({ readings: [reading('r1', 0, { ph: 7 })] });
+    mocked.deleteReading.mockResolvedValue(undefined);
+    mocked.createReading.mockRejectedValue(new Error('hors ligne'));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /^Supprimer le relevé/ }));
+    const undo = await screen.findByRole('button', { name: 'Rétablir' });
+    expect(undo).toHaveFocus();
+    fireEvent.click(undo);
+    expect(await screen.findByText(messages.apiErrors.generic)).toBeInTheDocument();
+  });
+
+  it('suite de l’historique illisible : la page et la saisie restent', async () => {
+    setup();
+    mocked.loadReadings.mockImplementation(async (_id, _token, onPage: (items: Reading[], first: boolean) => boolean) => {
+      onPage([reading('r1', 0, { ph: 7 })], true);
+      throw new Error('hors ligne');
+    });
+    show();
+    expect(await screen.findByText(/momentanément indisponible/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Enregistrer le relevé' })).toBeInTheDocument();
+  });
+
+  it('nitrates au-dessus du repère : l’eau du robinet est rappelée dès la frappe et dans l’alerte', async () => {
+    setup({ readings: [reading('r1', 0, { nitrate: 30 })] });
+    show();
+    const nitrate = await field(/^Nitrates/);
+    fireEvent.change(nitrate, { target: { value: '30' } });
+    expect(nitrate).toHaveAccessibleDescription(/eau du robinet/);
+    expect(screen.getAllByText(/eau du robinet/).length).toBeGreaterThanOrEqual(3);
   });
 
   it('animal archivé : lecture seule', async () => {
@@ -217,6 +293,12 @@ describe('page « Paramètres de vie »', () => {
 });
 
 describe('carte de la fiche animal', () => {
+  it('eau de mer : la densité n’y est qu’une fois', async () => {
+    mocked.listReadings.mockResolvedValue({ items: [reading('r1', 0, { temperatureC: 25, salinity: 1.03, ph: 8 })], nextCursor: null });
+    show(<HabitatReadingsCardContent animalId="a1" scientificName="Amphiprion ocellaris" animalClass="poisson" />);
+    expect(await screen.findAllByText('Densité de l’eau')).toHaveLength(1);
+  });
+
   it('met en tête ce qui sort de la plage et mène à la page', async () => {
     mocked.listReadings.mockResolvedValue({ items: [reading('r1', 0, { temperatureC: 25, ph: 7, nitrite: 1 }), reading('r0', 8, { waterChangePercent: 20 })], nextCursor: null });
     show(<HabitatReadingsCardContent animalId="a1" scientificName="Betta splendens" animalClass="poisson" />);

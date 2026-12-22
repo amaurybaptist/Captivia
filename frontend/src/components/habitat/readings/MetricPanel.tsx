@@ -51,6 +51,7 @@ export default function MetricPanel({
   points,
   from,
   now,
+  recent,
 }: {
   field: ReadingField;
   label: string;
@@ -63,6 +64,8 @@ export default function MetricPanel({
   /** Début de la période ; `null` : depuis le premier relevé. */
   from: Date | null;
   now: Date;
+  /** Mesure assez récente pour qu'un conseil ait un sens aujourd'hui. */
+  recent: boolean;
 }) {
   const t = useTranslations('habitatReadings');
   const locale = useLocale();
@@ -99,7 +102,7 @@ export default function MetricPanel({
         <div className="grid gap-1">
           <Note>
             <span aria-hidden="true" className="mr-2 inline-block h-3 w-4 translate-y-px border-y-[1.5px] border-dashed border-ink-2 bg-accent-soft" />
-            {t(range.general ? 'rangeGeneral' : 'rangeSpecies', { range: unbroken(formatRangeText(locale, field, range)) })} <Sources urls={range.sources} />
+            {t(range.general ? 'rangeGeneral' : range.broad ? 'rangeBroad' : 'rangeSpecies', { range: unbroken(formatRangeText(locale, field, range)) })} <Sources urls={range.sources} />
           </Note>
           {range.tolerated ? (
             <Note>
@@ -122,7 +125,7 @@ export default function MetricPanel({
         <Note>{t('noRange')}</Note>
       )}
 
-      {status === 'above' && (field === 'ammonia' || field === 'nitrite' || field === 'nitrate') ? <WaterAdvice field={field} kind={kind} fish={fish} /> : null}
+      {recent && status === 'above' && (field === 'ammonia' || field === 'nitrite' || field === 'nitrate') ? <WaterAdvice field={field} kind={kind} fish={fish} /> : null}
 
       {points.length >= 2 ? (
         <>

@@ -46,7 +46,7 @@ export default function HabitatReadingsCardContent({ animalId, scientificName, a
   const kind = kindOf(profile, storedKind(animalId));
   const { main, more } = fieldsFor(kind, profile);
   const latest = readings
-    ? [...main, ...more, 'salinity' as const].flatMap((field) => {
+    ? [...new Set([...main, ...more, 'salinity' as const])].flatMap((field) => {
         const point = latestOf(readings, field);
         return point ? [{ field, point, status: assess(point.value, rangeFor(field, kind, profile), point.at) }] : [];
       })

@@ -11,7 +11,8 @@ export function identityOf(species: IdentifiableSpecies | null | undefined): { s
   if (!species) return {};
   return {
     // `canonicalName` d'une fiche Captivia est son nom français : seul `scientificName` identifie l'espèce.
-    scientificName: latinName({ scientificName: species.scientificName }),
+    // Un hybride garde son nom entier : réduit à deux mots, il passerait pour l'espèce pure.
+    scientificName: species.scientificName?.includes('×') ? species.scientificName : latinName({ scientificName: species.scientificName }),
     animalClass: species.class || species.profile?.category || (species.phylum === 'Chordata' ? 'fish' : undefined),
   };
 }

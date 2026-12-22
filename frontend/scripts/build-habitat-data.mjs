@@ -102,6 +102,7 @@ function range(section, min, max, { unit, prefer = /./ } = {}) {
   return { min: low, max: high, sources: [...new Set(sources)] };
 }
 
+const HUMIDITY = /humid|misting|mist|percent|%/i;
 const TEMPERATURE = /°|º|\bo C\b|\d ?C\b|\d[-–]\d/;
 
 /** Plafond écrit dans la fiche de l'espèce : « Nitrate: Not to exceed 40 mg per litre », « Ammonia: Zero mg ». */
@@ -125,8 +126,12 @@ const ALSO_PUBLISHED = {
   python: { cool: [22, 27] },
   hognose: { basking: [28, 35] },
 };
+/** La même page donne une plage recommandée, plus étroite que ce qu'elle admet : c'est elle, l'idéal. */
+const RECOMMENDED = { axolotl: { temperature: [17, 18] }, crested: { humidity: [40, 50] } };
+/** Citations qui parlent du groupe entier (« many praying mantids », « tarantulas »). */
+const BROAD = { mantis: ['warm'], tarantula: ['warm', 'humidity'] };
 /** Limites que la source dit supportées, autour de la plage qu'elle recommande. */
-const TOLERATED = { goldfish: { temperature: [4, 25] }, shrimp: { temperature: [17, 27] }, stickinsect: { warm: [18, 26] } };
+const TOLERATED = { goldfish: { temperature: [4, 25] }, shrimp: { temperature: [17, 27] }, stickinsect: { warm: [18, 26] }, axolotl: { temperature: [14, 22] }, crested: { humidity: [40, 80] } };
 
 /** Humidité publiée en deux temps : « 40-50% during the day, and 80-100% at night ». */
 function humidityByDay(air) {
@@ -141,10 +146,11 @@ function humidityByDay(air) {
 
 /** Plages d'une espèce, par mesure d'un relevé. */
 function readingNeeds({ id, water, air }) {
-  const wider = (key, min, max) => ALSO_PUBLISHED[id]?.[key] ?? [min, max];
-  const tolerated = (section, key) => {
+  const wider = (key, min, max) => ALSO_PUBLISHED[id]?.[key] ?? RECOMMENDED[id]?.[key] ?? [min, max];
+  const broad = (key) => (BROAD[id]?.includes(key) ? { broad: true } : {});
+  const tolerated = (section, key, unit = TEMPERATURE) => {
     const bounds = TOLERATED[id]?.[key];
-    return bounds ? { tolerated: range(section, ...bounds, { unit: TEMPERATURE }) } : {};
+    return bounds ? { tolerated: range(section, ...bounds, { unit }) } : {};
   };
   // « Nighttime temperature: 13-18°C » est une plage ; « may drop to 18°C » n'est qu'un plancher.
   const nightMax = list(air?.evidence).some(({ quote }) => /Nighttime temperature: /.test(quote)) ? air.nightMax : null;
@@ -165,9 +171,9 @@ function readingNeeds({ id, water, air }) {
         air: {
           basking: range(air, ...wider('basking', air.baskingMin, air.baskingMax), { unit: TEMPERATURE, prefer: air.baskingMin === air.baskingMax ? /maximum/i : /bask|warm hide/i }),
           cool: range(air, ...wider('cool', air.coolMin, air.coolMax), { unit: TEMPERATURE, prefer: /cool|general/i }),
-          warm: air.warmMin == null ? null : { ...range(air, air.warmMin, air.warmMax, { unit: TEMPERATURE }), ...tolerated(air, 'warm') },
+          warm: air.warmMin == null ? null : { ...range(air, air.warmMin, air.warmMax, { unit: TEMPERATURE }), ...tolerated(air, 'warm'), ...broad('warm') },
           night: range(air, air.nightMin, nightMax, { unit: TEMPERATURE, prefer: /night/i }),
-          humidity: range(air, air.humidityMin, air.humidityMax, { unit: /humid|misting|mist|percent|%/i }),
+          humidity: air.humidityMin == null && air.humidityMax == null ? null : { ...range(air, ...wider('humidity', air.humidityMin, air.humidityMax), { unit: HUMIDITY }), ...tolerated(air, 'humidity', HUMIDITY), ...broad('humidity') },
           ...humidityByDay(air),
         },
       }),

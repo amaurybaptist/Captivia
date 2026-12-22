@@ -347,11 +347,18 @@
    "layout": "freshwater",
    "water": {
     "temperature": {
-     "min": 14,
-     "max": 22,
+     "min": 17,
+     "max": 18,
      "sources": [
       "https://unusualpetvets.com.au/wp-content/uploads/2025/01/amphibian-axolotl-care-sheet.pdf"
-     ]
+     ],
+     "tolerated": {
+      "min": 14,
+      "max": 22,
+      "sources": [
+       "https://unusualpetvets.com.au/wp-content/uploads/2025/01/amphibian-axolotl-care-sheet.pdf"
+      ]
+     }
     },
     "ph": {
      "min": 7,
@@ -716,10 +723,17 @@
     },
     "humidity": {
      "min": 40,
-     "max": 80,
+     "max": 50,
      "sources": [
       "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
-     ]
+     ],
+     "tolerated": {
+      "min": 40,
+      "max": 80,
+      "sources": [
+       "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+      ]
+     }
     }
    }
   },
@@ -875,7 +889,8 @@
      "max": 30,
      "sources": [
       "https://www.thebts.co.uk/basic-guide-to-keeping/"
-     ]
+     ],
+     "broad": true
     },
     "night": null,
     "humidity": {
@@ -883,7 +898,8 @@
      "max": null,
      "sources": [
       "https://www.amentsoc.org/insects/caresheets/tarantula.html"
-     ]
+     ],
+     "broad": true
     }
    }
   },
@@ -928,7 +944,8 @@
      "max": 25,
      "sources": [
       "https://www.amentsoc.org/insects/caresheets/praying-mantids.html"
-     ]
+     ],
+     "broad": true
     },
     "night": {
      "min": 17,

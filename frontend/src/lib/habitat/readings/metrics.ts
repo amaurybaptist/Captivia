@@ -16,7 +16,7 @@ export interface SourcedRange {
 }
 
 /** `tolerated` : limites que la source dit supportées, autour de la plage qu'elle recommande. */
-type SpeciesRange = SourcedRange & { tolerated?: SourcedRange };
+type SpeciesRange = SourcedRange & { tolerated?: SourcedRange; /** Écrite pour tout le groupe (« les mantes »), pas pour cette espèce. */ broad?: boolean };
 
 interface SpeciesNeeds {
   group: string;
@@ -76,6 +76,8 @@ export interface HabitatProfile {
   fish: boolean;
   /** Point chaud attendu (reptiles, ou espèce dont une source en décrit un). */
   hotspot: boolean;
+  /** La plage publiée vaut pour tout le terrarium, pas pour son côté frais. */
+  ambient?: boolean;
 }
 
 const KIND_OF_LAYOUT: Record<string, HabitatKind> = { freshwater: 'freshwater', marine: 'marine', paludarium: 'aquaterrarium' };
@@ -93,11 +95,11 @@ export function habitatProfile(scientificName?: string | null, animalClass?: str
   const group = silhouetteKindOf(animalClass);
   if (id && known) {
     const kind = KIND_OF_LAYOUT[known.layout] ?? 'terrarium';
-    return { speciesId: id, kind, certain: true, fish: known.group === 'fish', hotspot: Boolean(known.air?.basking) };
+    return { speciesId: id, kind, certain: true, fish: known.group === 'fish', hotspot: Boolean(known.air?.basking), ambient: Boolean(known.air && !known.air.cool) };
   }
   // Un animal de l'atelier sans plage de relevé est un mammifère (hamster).
   if (id || group === 'mammal' || group === 'bird') return null;
-  const aquatic = group === 'fish' || /^(malacostraca|gastropoda|bivalvia|crust)/i.test(animalClass ?? '') || AQUATIC_GENERA.test(scientificName ?? '');
+  const aquatic = group === 'fish' || /^(elasmobranchii|malacostraca|gastropoda|bivalvia|crust)/i.test(animalClass ?? '') || AQUATIC_GENERA.test(scientificName ?? '');
   return { kind: aquatic ? 'freshwater' : 'terrarium', certain: false, fish: group === 'fish', hotspot: group === 'reptile' };
 }
 
@@ -114,6 +116,7 @@ export interface MetricRange extends SpeciesRange {
   night?: SourcedRange;
   /** Sans objet la nuit : la lampe du point chaud est éteinte. */
   dayOnly?: boolean;
+  humid?: boolean;
   /** Repère qui s'ajoute aux nitrates de l'eau du robinet. */
   aboveTap?: boolean;
 }
@@ -131,7 +134,7 @@ export function rangeFor(field: ReadingField, kind: HabitatKind, profile: Habita
     case 'hotspotC':
       return own(needs?.air?.basking, { dayOnly: true });
     case 'humidity':
-      return own(needs?.air?.humidity, { night: needs?.air?.humidityNight ?? undefined });
+      return own(needs?.air?.humidity, { night: needs?.air?.humidityNight ?? undefined, humid: true });
     case 'ph':
     case 'gh':
     case 'salinity':
@@ -156,12 +159,18 @@ export const isOutside = (status: ReadingStatus | null | undefined): boolean => 
 /** Nuit au sens des plages de nuit : relevé pris entre 20 h et 8 h, heure de l'appareil. */
 export const isNight = (at: Date) => at.getHours() >= 20 || at.getHours() < 8;
 
+/** Au lever, l'habitat se réchauffe encore : une valeur de nuit n'y est pas un écart. */
+const isDawn = (at: Date) => at.getHours() >= 8 && at.getHours() < 10;
+
 type Bounds = Pick<SourcedRange, 'min' | 'max'>;
 
 /** Bornes qui valent à cette heure : ce sont elles que l'écran écrit à côté de l'appréciation. */
 export function boundsAt(range: MetricRange, at: Date): Bounds | null {
   if (!isNight(at)) return range;
-  if (range.dayOnly) return null;
+  return range.dayOnly ? null : nightBounds(range);
+}
+
+function nightBounds(range: MetricRange): Bounds {
   if (range.night?.min == null) return range;
   if (range.night.max !== null) return range.night;
   return { min: range.min === null ? null : Math.min(range.night.min, range.min), max: range.max };
@@ -172,15 +181,18 @@ export function assess(value: number, range: MetricRange | null, at: Date): Read
   if (!range || !bounds) return null;
   const inside = ({ min, max }: Bounds) => (min === null || value >= min) && (max === null || value <= max);
   if (inside(bounds)) {
-    // Un point chaud dont la source n'écrit que le maximum : plus bas, rien ne dit s'il chauffe assez.
-    return range.dayOnly && bounds.min === null ? null : 'within';
+    // Une seule borne écrite (point chaud « 29 °C au plus », humidité « 60 % au moins ») : rien ne dit où s'arrête l'autre côté.
+    return (range.dayOnly && bounds.min === null) || (range.humid && bounds.max === null) ? null : 'within';
   }
   if (range.tolerated && inside(range.tolerated)) return 'tolerated';
-  // Au crépuscule, l'habitat passe d'une plage à l'autre : entre les deux, on ne se prononce pas.
-  if (bounds !== range && range.night?.max != null) {
-    const lows = [bounds.min, range.min].filter((v) => v !== null);
-    const highs = [bounds.max, range.max].filter((v) => v !== null);
-    if (inside({ min: Math.min(...lows), max: Math.max(...highs) })) return null;
+  // Le soir et au lever, l'habitat passe d'une plage à l'autre : entre les deux, on ne se prononce pas.
+  if (isDawn(at) && range.dayOnly && bounds.min !== null && value < bounds.min) return null;
+  const other = isDawn(at) ? nightBounds(range) : isNight(at) && range.night?.max != null ? range : null;
+  if (other) {
+    const lows = [bounds.min, other.min].filter((v) => v !== null);
+    const highs = [bounds.max, other.max].filter((v) => v !== null);
+    const between = { min: lows.length === 2 ? Math.min(...lows) : null, max: highs.length === 2 ? Math.max(...highs) : null };
+    if (inside(between)) return null;
   }
   return bounds.min !== null && value < bounds.min ? 'below' : 'above';
 }

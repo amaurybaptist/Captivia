@@ -32,8 +32,11 @@ node scripts/build-habitat-data.mjs --check   # échoue si le contenu publié n'
 `src/lib/habitat/readings/`) : chaque borne y est écrite en toutes lettres par une page citée.
 Quand deux pages citées donnent des plages différentes, l'écran retient leur réunion (`ALSO_PUBLISHED` dans le
 script). Une limite de survie, plus large que l'idéal, donne « toléré » et non « dans la plage » (`TOLERATED`).
+Quand la même page sépare l'idéal de ce qu'elle admet, l'idéal seul est la plage (`RECOMMENDED`) ; une plage écrite
+pour tout un groupe (« les mygales ») est annoncée comme telle (`BROAD`). Une seule borne écrite ne donne jamais
+« dans la plage » pour une humidité ou un point chaud.
 Un maximum de nuit n'est retenu que si la page parle de la nuit ; entre la plage de jour et celle de nuit, le
-soir, aucune appréciation n'est donnée. Un °F n'est converti que si la citation ne donne pas de °C.
+soir et de 8 h à 10 h, aucune appréciation n'est donnée. Un °F n'est converti que si la citation ne donne pas de °C.
 
 Pour ajouter une espèce ou corriger une valeur : modifier `HABITAT-SOURCES.json` avec sa citation, relancer le
 script, ajouter les textes `habitatStudio.warnings.<espèce>` dans les six langues, puis lancer

@@ -52,10 +52,10 @@ export function Sources({ urls }: { urls: string[] }) {
 /** Nom d'une mesure : la température d'un terrarium se prend du côté frais, celle d'un aquarium dans l'eau. */
 export function useFieldLabel() {
   const t = useTranslations('habitatReadings.fields');
-  return (field: ReadingField, kind: HabitatKind, profile: Pick<HabitatProfile, 'hotspot'>): string => {
+  return (field: ReadingField, kind: HabitatKind, profile: Pick<HabitatProfile, 'hotspot' | 'ambient'>): string => {
     if (field !== 'temperatureC') return t(field);
     if (kind !== 'terrarium') return t('temperatureWater');
-    return t(profile.hotspot ? 'temperatureCool' : 'temperatureAir');
+    return t(profile.hotspot && !profile.ambient ? 'temperatureCool' : 'temperatureAir');
   };
 }
 

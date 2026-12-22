@@ -34,6 +34,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const toLocalInput = (date: Date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
+const isFuture = (date: Date) => date.getTime() > Date.now() + 60_000;
+
 /** Valeur entière, sans séparateur de milliers : elle doit se relire à l'identique. */
 const toDraft = (locale: string, value: number) => new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 4 }).format(value);
 
@@ -77,7 +79,8 @@ export default function ReadingForm({
   const [draft, setDraft] = useState<Draft>(
     () => Object.fromEntries(READING_FIELDS.map((f) => [f, initial?.[f] == null ? '' : toDraft(locale, initial[f])])) as Draft,
   );
-  const [takenAt, setTakenAt] = useState(() => (initial ? toLocalInput(new Date(initial.takenAt)) : ''));
+  /** `null` : maintenant. Vide pendant la frappe d'une date : la remplir effacerait ce qui est déjà tapé. */
+  const [takenAt, setTakenAt] = useState<string | null>(() => (initial ? toLocalInput(new Date(initial.takenAt)) : null));
   const [notes, setNotes] = useState(initial?.notes ?? '');
   const [showDate, setShowDate] = useState(Boolean(initial));
   const [showNotes, setShowNotes] = useState(Boolean(initial?.notes));
@@ -86,9 +89,11 @@ export default function ReadingForm({
 
   const { main, more } = fieldsFor(kind, profile);
   // Une mesure déjà suivie ne se cache pas, même si elle est rare pour ce type d'habitat.
-  const known = (field: ReadingField) => Boolean(initial?.[field] ?? latestOf(readings, field));
+  const known = (field: ReadingField) => (initial?.[field] ?? latestOf(readings, field)) != null;
   const shown = [...main, ...more.filter((f) => showMore || known(f) || errors[f])];
   const hidden = more.filter((f) => !shown.includes(f));
+  // Le type d'habitat a pu changer pendant la saisie : seul ce qui est à l'écran s'enregistre.
+  const active: readonly ReadingField[] = initial ? READING_FIELDS : READING_FIELDS.filter((f) => (f === 'waterChangePercent' ? holdsWater(kind) : main.includes(f) || more.includes(f)));
   const at = takenAt ? new Date(takenAt) : now;
 
   const set = (field: ReadingField, value: string) => {
@@ -110,7 +115,7 @@ export default function ReadingForm({
     event.preventDefault();
     const found: typeof errors = {};
     const values: ReadingValues = {};
-    for (const field of READING_FIELDS) {
+    for (const field of active) {
       const parsed = parseReading(field, draft[field]);
       if ('error' in parsed) {
         const { min, max } = METRICS[field];
@@ -122,9 +127,9 @@ export default function ReadingForm({
       // Champ vidé lors d'une modification : la mesure est retirée.
       else if (initial && initial[field] !== null) values[field] = null;
     }
-    const filled = READING_FIELDS.some((f) => (values[f] === undefined ? initial?.[f] : values[f]) != null);
+    const filled = active.some((f) => (values[f] === undefined ? initial?.[f] : values[f]) != null);
     if (Object.keys(found).length === 0 && !filled) found.form = t('errors.empty');
-    if (takenAt && (Number.isNaN(at.getTime()) || at.getTime() > Date.now() + 60_000)) found.takenAt = t('errors.future');
+    if (takenAt !== null && (!takenAt || Number.isNaN(at.getTime()) || at.getFullYear() < 2000 || isFuture(at))) found.takenAt = t('errors.future');
     setErrors(found);
     const first = [...READING_FIELDS, 'takenAt'].find((key) => found[key as keyof typeof found]);
     if (first || found.form) {
@@ -149,13 +154,17 @@ export default function ReadingForm({
     if ('value' in parsed && parsed.value !== null) {
       const status = assess(parsed.value, range, at);
       const bounds = range && boundsAt(range, at);
-      if (!status || !bounds) return undefined;
+      if (!bounds) return undefined;
+      if (!status) return t('expected', { range: formatRangeText(locale, field, bounds) });
       return (
         <span className="inline-flex items-start gap-1">
           <span className="pt-0.5">
             <StatusIcon status={status} />
           </span>
-          {t(`hint.${status}`, { range: formatRangeText(locale, field, bounds), tolerated: range.tolerated ? formatRangeText(locale, field, range.tolerated) : '' })}
+          <span>
+            {t(`hint.${status}`, { range: formatRangeText(locale, field, bounds), tolerated: range.tolerated ? formatRangeText(locale, field, range.tolerated) : '' })}
+            {status === 'above' && range.aboveTap ? `. ${t('tapWater')}` : null}
+          </span>
         </span>
       );
     }
@@ -229,7 +238,7 @@ export default function ReadingForm({
       ) : null}
 
       {holdsWater(kind) || initial?.waterChangePercent != null ? (
-        <fieldset className="m-0 grid w-full max-w-md min-w-0 gap-1.5 border-0 p-0" aria-describedby={errors.waterChangePercent ? `${waterId}-error` : undefined}>
+        <fieldset className="m-0 grid w-full max-w-md min-w-0 gap-1.5 border-0 p-0">
           <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t('fields.waterChangePercent')}</legend>
           <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_minmax(5rem,1.3fr)] gap-2">
             {WATER_CHANGES.map((percent) => {
@@ -258,6 +267,7 @@ export default function ReadingForm({
                 maxLength={3}
                 aria-label={t('waterChangeOther')}
                 aria-invalid={errors.waterChangePercent ? true : undefined}
+                aria-describedby={errors.waterChangePercent ? `${waterId}-error` : undefined}
                 value={draft.waterChangePercent}
                 onChange={(e) => set('waterChangePercent', e.target.value)}
                 className="w-full pr-8 font-mono"
@@ -289,7 +299,7 @@ export default function ReadingForm({
             type="datetime-local"
             name="takenAt"
             className="w-full font-mono"
-            value={takenAt || toLocalInput(now)}
+            value={takenAt ?? toLocalInput(now)}
             max={toLocalInput(now)}
             onChange={(e) => {
               setTakenAt(e.target.value);

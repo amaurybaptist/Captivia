@@ -9,7 +9,7 @@ import { GuestEntry } from '@/components/guest/GuestEntry';
 import MetricPanel from '@/components/habitat/readings/MetricPanel';
 import ReadingForm from '@/components/habitat/readings/ReadingForm';
 import { useFieldLabel } from '@/components/habitat/readings/shared';
-import { Alert, AnimalSilhouette, Card, EmptyState, Field, Modal, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx, silhouetteKindOf } from '@/components/ui';
+import { Alert, AnimalSilhouette, Button, Card, EmptyState, Field, Modal, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx, silhouetteKindOf } from '@/components/ui';
 import { ApiError, api, type Animal } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { MAX_READINGS, createReading, deleteReading, loadReadings, readingInputOf, updateReading, type Reading, type ReadingField, type ReadingInput } from '@/lib/habitat/readings/api';
@@ -17,7 +17,7 @@ import { HABITAT_KINDS, assess, fieldsFor, habitatProfile, holdsWater, isOutside
 import { identityOf, type IdentifiableSpecies } from '@/lib/habitat/readings/identity';
 import { kindOf, storeKind, storedKind } from '@/lib/habitat/readings/kind';
 import { PERIODS, inPeriod, latestOf, periodStart, seriesOf, sortReadings, type Period } from '@/lib/habitat/readings/series';
-import { newId } from '@/lib/new-id';
+import { draftFor, type Draft } from '@/lib/new-id';
 import { animalDetailPath } from '@/lib/platform';
 import { daysFrom } from '@/lib/today';
 import ReadingHistory from './ReadingHistory';
@@ -49,7 +49,8 @@ export default function ReadingsView({ id }: { id: string }) {
   /** Change après chaque enregistrement : le formulaire repart vide. */
   const [formKey, setFormKey] = useState(0);
   /** Le même relevé renvoyé après une réponse perdue garde son identifiant : pas de doublon. */
-  const draftId = useRef<string | null>(null);
+  const draft = useRef<Draft | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [message, setMessage] = useState('');
@@ -61,6 +62,7 @@ export default function ReadingsView({ id }: { id: string }) {
   useEffect(() => {
     if (authLoading || !token || !id) return;
     let cancelled = false;
+    let shown = false;
     (async () => {
       try {
         const data = (await api.getAnimal(id, token)) as AnimalRecord;
@@ -75,6 +77,7 @@ export default function ReadingsView({ id }: { id: string }) {
             setSpecies(info);
             setKindChoice(storedKind(id));
             setStatus('ready');
+            shown = true;
           }
           setReadings((all) => (first ? items : sortReadings([...all, ...items.filter((item) => !all.some((known) => known.id === item.id))])));
           return true;
@@ -82,6 +85,8 @@ export default function ReadingsView({ id }: { id: string }) {
         if (!cancelled) setTruncated(!complete);
       } catch (err) {
         if (cancelled) return;
+        // Seule la suite de l'historique manque : ce qui est à l'écran, saisie comprise, y reste.
+        if (shown) return setListError(t('apiErrors.unavailable'));
         const missing = err instanceof ApiError && (err.status === 404 || err.status === 403);
         setStatus(missing ? 'notFound' : 'error');
       }
@@ -89,7 +94,7 @@ export default function ReadingsView({ id }: { id: string }) {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, token, id]);
+  }, [authLoading, token, id, attempt, t]);
 
   const { scientificName, animalClass } = identityOf(species);
   const profile = useMemo(() => habitatProfile(scientificName, animalClass), [scientificName, animalClass]);
@@ -131,9 +136,21 @@ export default function ReadingsView({ id }: { id: string }) {
           benefit={status === 'notFound' ? t('animals.sheet.errorBenefit') : t('apiErrors.unavailable')}
           illustration={<AnimalSilhouette kind="other" size={72} />}
           action={
+            status === 'error' ? (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setStatus('loading');
+                  setAttempt((n) => n + 1);
+                }}
+              >
+                {t('common.retry')}
+              </Button>
+            ) : (
             <Link href="/mes-animaux" className={buttonClasses({ variant: 'secondary' })}>
               {t('animals.sheet.back')}
             </Link>
+            )
           }
         />
       </div>
@@ -209,7 +226,10 @@ export default function ReadingsView({ id }: { id: string }) {
     });
     const out = compared.filter(({ found }) => isOutside(found));
     const parts = [r(first ? 'savedFirst' : 'saved')];
-    if (out.length > 0) parts.push(r('savedOutside', { metrics: out.map(({ field }) => fieldLabel(field, kind, profile)).join(', ') }));
+    if (out.length > 0) {
+      parts.push(r('savedOutside', { metrics: out.map(({ field }) => fieldLabel(field, kind, profile)).join(', ') }));
+      if (out.some(({ field }) => rangeFor(field, kind, profile)?.aboveTap)) parts.push(r('tapWater'));
+    }
     else if (compared.length > 0 && compared.every(({ found }) => found === 'within')) parts.push(r('savedWithin', { count: compared.length }));
     if (first) parts.push(r('savedNext'));
     return parts.join(' ');
@@ -221,14 +241,15 @@ export default function ReadingsView({ id }: { id: string }) {
     setFormError('');
     setMessage('');
     try {
-      draftId.current ??= newId();
-      const created = await createReading(animal.id, token, { ...input, id: draftId.current });
-      draftId.current = null;
+      draft.current = draftFor(draft.current);
+      const created = await createReading(animal.id, token, { ...input, id: draft.current.id });
+      draft.current = null;
       setReadings((all) => sortReadings([created, ...all.filter((item) => item.id !== created.id)]));
       refreshNow();
       setFormKey((n) => n + 1);
       setMessage(savedMessage(created, readings.length === 0));
     } catch (err) {
+      if (err instanceof ApiError && err.status === 409) draft.current = null;
       setFormError(t(errorKey(err, API_ERRORS)));
     } finally {
       setSubmitting(false);
@@ -293,7 +314,9 @@ export default function ReadingsView({ id }: { id: string }) {
       <div className="grid min-w-0 gap-8">
         <div className="grid min-w-0 gap-4">
           {archived ? (
-            <Alert severity="info" title={r('archived', { name: animal.name })} />
+            <Alert severity="info" title={r('archived', { name: animal.name })}>
+              {readings.length === 0 ? r('emptyTitle') : null}
+            </Alert>
           ) : (
             <Card as="section" title={r('formTitle')} titleId="reading-form-title" className="grid gap-1">
               {!profile.certain ? (
@@ -308,7 +331,7 @@ export default function ReadingsView({ id }: { id: string }) {
                 </Field>
               ) : null}
               <ReadingForm key={formKey} kind={kind} profile={profile} readings={readings} now={now} submitting={submitting} error={formError} onSubmit={(input) => void save(input)} />
-              <p role="status" className={cx('m-0 text-ui font-medium text-ok', message && 'mt-3')}>
+              <p role="status" className={cx('m-0 text-ui font-medium text-ink', message && 'mt-3')}>
                 {message}
               </p>
             </Card>
@@ -316,6 +339,7 @@ export default function ReadingsView({ id }: { id: string }) {
         </div>
 
         <div className="grid min-w-0 gap-8">
+          {listError ? <Alert severity="warning" title={listError} /> : null}
           {readings.length === 0 ? (
             archived ? null : <EmptyState title={r('emptyTitle')} benefit={r(holdsWater(kind) ? 'emptyWater' : 'emptyAir')} headingLevel={2} />
           ) : (
@@ -323,6 +347,7 @@ export default function ReadingsView({ id }: { id: string }) {
               {outside.length > 0 ? (
                 <Alert severity="warning" title={r('outsideTitle', { count: outside.length })}>
                   <p className="m-0">{outside.map(({ field }) => fieldLabel(field, kind, profile)).join(' · ')}</p>
+                  {outside.some(({ range }) => range?.aboveTap) ? <p className="m-0 mt-1">{r('tapWater')}</p> : null}
                   <p className="m-0 mt-1">{r('vet', { name: animal.name })}</p>
                 </Alert>
               ) : null}
@@ -362,6 +387,7 @@ export default function ReadingsView({ id }: { id: string }) {
                       points={seriesOf(visible, field)}
                       from={start}
                       now={now}
+                      recent={daysFrom(latest.at, now) >= -ALERT_DAYS}
                     />
                   ))}
                 </div>
@@ -371,7 +397,6 @@ export default function ReadingsView({ id }: { id: string }) {
                 <h2 id="history-title" className="m-0 font-display text-h3 text-ink">
                   {r('historyTitle')}
                 </h2>
-                {listError ? <Alert severity="warning" title={listError} /> : null}
                 <Card>
                   <ReadingHistory
                     readings={readings}
@@ -409,7 +434,7 @@ export default function ReadingsView({ id }: { id: string }) {
           />
         ) : null}
       </Modal>
-      {removed ? <UndoToast key={removed.id} message={r('deleted')} actionLabel={r('undo')} onUndo={() => void undo()} onClose={() => setRemoved(null)} /> : null}
+      <div role="status">{removed ? <UndoToast key={removed.id} message={r('deleted')} actionLabel={r('undo')} onUndo={() => void undo()} onClose={() => setRemoved(null)} /> : null}</div>
     </div>
   );
 }

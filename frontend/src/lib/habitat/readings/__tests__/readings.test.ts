@@ -8,6 +8,7 @@ import { inPeriod, latestOf, periodStart, seriesOf } from '../series';
 
 const NOON = new Date(2026, 9, 1, 12);
 const NIGHT = new Date(2026, 9, 1, 23);
+const DAWN = new Date(2026, 9, 1, 8);
 const profile = (name: string | null, cls: string | null) => habitatProfile(name, cls)!;
 
 describe('plages comparées aux relevés', () => {
@@ -61,6 +62,13 @@ describe('habitatProfile', () => {
 });
 
 describe('identityOf', () => {
+  it('un hybride garde son nom entier : il ne reçoit pas la plage de l’espèce pure', () => {
+    for (const scientificName of ['Carassius auratus × Cyprinus carpio', 'Amphiprion ocellaris × percula']) {
+      const identity = identityOf({ scientificName, class: '', phylum: 'Chordata' });
+      expect(habitatProfile(identity.scientificName, identity.animalClass)?.speciesId).toBeUndefined();
+    }
+  });
+
   it('lit le nom scientifique d’une fiche Captivia, dont canonicalName est le nom français', () => {
     const species = { canonicalName: 'Combattant', scientificName: 'Betta splendens', class: '', phylum: 'Chordata', profile: { category: 'poisson' } };
     expect(identityOf(species)).toEqual({ scientificName: 'Betta splendens', animalClass: 'poisson' });
@@ -129,6 +137,21 @@ describe('appréciation', () => {
     ['chameleon', 'hotspotC', 15, NOON, null],
     ['chameleon', 'hotspotC', 30, NOON, 'above'],
     ['treefrog', 'hotspotC', 20, NOON, null],
+    ['axolotl', 'temperatureC', 17.5, NOON, 'within'],
+    ['axolotl', 'temperatureC', 22, NOON, 'tolerated'],
+    ['axolotl', 'temperatureC', 22.1, NOON, 'above'],
+    ['crested', 'humidity', 45, NOON, 'within'],
+    ['crested', 'humidity', 80, NOON, 'tolerated'],
+    // Seul un minimum d'humidité est écrit : 100 % n'est pas « dans la plage ».
+    ['stickinsect', 'humidity', 100, NOON, null],
+    ['tarantula', 'humidity', 40, NOON, 'below'],
+    // À 8 h, l'habitat sort de la nuit : ses valeurs ne sont pas encore des écarts.
+    ['chameleon', 'humidity', 90, DAWN, null],
+    ['chameleon', 'temperatureC', 18, DAWN, null],
+    ['chameleon', 'temperatureC', 27, DAWN, 'above'],
+    ['leopard', 'temperatureC', 23, DAWN, null],
+    ['leopard', 'temperatureC', 17, DAWN, 'below'],
+    ['leopard', 'hotspotC', 24, DAWN, null],
   ] as const)('%s, %s à %s', (id, field, value, at, expected) => {
     const animal = profile(NAMES[id], null);
     expect(assess(value, rangeFor(field, animal.kind, animal), at)).toBe(expected);
