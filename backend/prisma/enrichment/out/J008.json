@@ -1,0 +1,2512 @@
+[
+ {
+  "speciesId": 2479662,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 60 à 70 % de la ration",
+     "notes": "La base de l’alimentation des amazones."
+    },
+    {
+     "name": "Légumes frais",
+     "frequency": "tous les jours, 40 % de la ration au plus",
+     "notes": "Courge, poivron, carotte et patate douce aident à couvrir les besoins en vitamine A."
+    },
+    {
+     "name": "Fruits frais",
+     "frequency": "10 % de la ration au plus",
+     "notes": "Pomme sans pépins, mangue ou myrtille, par exemple, bien lavés."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Très toxique pour les perroquets : n’en donnez jamais."
+    },
+    {
+     "name": "Mélange de graines comme seul repas",
+     "reason": "Trop gras et pauvre en vitamine A : il peut abréger la vie de l’oiseau."
+    },
+    {
+     "name": "Chocolat, caféine, alcool, oignon, pépins de pomme et aliments très salés",
+     "reason": "À ne jamais proposer."
+    },
+    {
+     "name": "Gravier (grit)",
+     "reason": "Inutile : il décortique ses graines. Certains oiseaux en mangent trop, et leur intestin peut se boucher, au risque d’en mourir."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Les amazones grossissent vite quand elles bougent peu : surveillez les quantités. Pour passer des graines aux granulés, comptez des semaines ou des mois, avec un vétérinaire.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Amazona_aestiva/",
+     "title": "Amazona aestiva — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/amazon-parrots---feeding",
+     "title": "Amazon Parrots: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-amazon-parrot/",
+     "title": "Basic Information Sheet: Amazon Parrot — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour une amazone : cage d’au moins 102 × 76 × 152 cm (longueur, largeur, hauteur). Plus grand est préférable. Si elle y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Des branches et des jouets à ronger, de quoi grimper, de la nourriture à chercher. L’activité est importante pour éviter l’obésité : prévoyez au moins six heures par jour hors de la cage.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Proposez-lui souvent un bain ou une douche. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/overview-of-pet-birds",
+     "title": "Overview of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-amazon-parrot/",
+     "title": "Basic Information Sheet: Amazon Parrot — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/amazon-parrots---general",
+     "title": "Amazon Parrots: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, elle vit en couple et reste proche de sa bande toute l’année. Active le jour, elle dort perchée à la cime des arbres. Chez vous, elle parle volontiers. Certaines amazones crient fort, surtout tôt le matin et en fin d’après-midi. Elle risque davantage de mordre quand elle est très excitée.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Les amazones s’adaptent en général bien à la vie de famille, mais elles peuvent se montrer agressives, surtout à la saison de reproduction.",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Mais deux grands perroquets dans la même cage risquent de se blesser : des cages séparées dans la même pièce leur permettent de se voir et de s’entendre.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Amazona_aestiva/",
+     "title": "Amazona aestiva — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/amazon-parrots---general",
+     "title": "Amazon Parrots: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-amazon-parrot/",
+     "title": "Basic Information Sheet: Amazon Parrot — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Obésité",
+     "symptoms": "Souvent difficile à voir. Certains oiseaux trop lourds boitent ou respirent mal.",
+     "prevention": "Des granulés en quantité mesurée, peu de graines, de l’exercice chaque jour.",
+     "whenToConsult": "Dès que vous avez un doute sur son poids : le vétérinaire vous dira quelle quantité donner."
+    },
+    {
+     "name": "Maladie du cœur et des artères (athérosclérose)",
+     "symptoms": "Faiblesse, manque d’énergie, respiration plus rapide ou plus difficile, tremblements, chutes soudaines comme un évanouissement.",
+     "prevention": "De l’exercice et une alimentation peu grasse : le manque d’activité et l’excès de gras favorisent la maladie.",
+     "whenToConsult": "Tout de suite, dès l’un de ces signes."
+    },
+    {
+     "name": "Carence en vitamine A",
+     "symptoms": "Nez qui coule, éternuements, gonflement autour des yeux, respiration difficile, plumage abîmé ou arraché, perte d’appétit.",
+     "prevention": "Des granulés complets comme base, avec un peu de légumes et de fruits riches en vitamine A. Pas de supplément à haute dose : il peut être dangereux.",
+     "whenToConsult": "Dès les premiers signes. Sans attendre s’il respire mal : des dépôts blancs et collants dans la bouche peuvent finir par bloquer la respiration."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/heart-and-blood-vessel-disorders-of-pet-birds",
+     "title": "Heart and Blood Vessel Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/amazon-parrots---feeding",
+     "title": "Amazon Parrots: Feeding — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5959231,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 75 à 80 % de la ration",
+     "notes": "La base de l’alimentation des aras."
+    },
+    {
+     "name": "Légumes et un peu de fruits",
+     "frequency": "tous les jours, en petites quantités",
+     "notes": "Lavés et coupés en morceaux. Retirez-les après deux heures au plus, surtout par temps chaud."
+    },
+    {
+     "name": "Noix du Brésil, noix ou amandes",
+     "frequency": "quelques-unes par jour",
+     "notes": "Les aras ont besoin d’un peu plus de gras que d’autres oiseaux, mais les noix ne doivent jamais être le seul repas."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "L’avocat est très toxique pour les perroquets, l’oignon peut l’être aussi : n’en donnez jamais."
+    },
+    {
+     "name": "Chocolat, café, thé, soda et alcool",
+     "reason": "À ne jamais proposer."
+    },
+    {
+     "name": "Pépins de pomme, aliments salés ou sucrés",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    },
+    {
+     "name": "Gravier (grit)",
+     "reason": "Inutile : il décortique ses graines. Certains oiseaux en mangent trop, et leur intestin peut se boucher, au risque d’en mourir."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Pas de supplément de vitamine D sans avis du vétérinaire : les aras y sont très sensibles et un excès peut abîmer leurs reins.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Ara_ararauna/",
+     "title": "Ara ararauna — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws-feeding",
+     "title": "Macaws: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour un grand ara : cage d’au moins 120 × 152 × 152 cm (largeur, hauteur, longueur). S’il y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Du bois dur, du carton et du cuir sans danger à détruire, de la nourriture à chercher. Au moins six heures par jour hors de la cage, pour voler en sécurité.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Proposez-lui souvent un bain ou une douche. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws---general",
+     "title": "Macaws: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-macaw/",
+     "title": "Basic Information Sheet: Macaw — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, il vit surtout en couple et rejoint de petites bandes bruyantes pour chercher sa nourriture tôt le matin. Très méfiant, il s’envole en criant au moindre danger. C’est un oiseau intelligent et sociable, qui s’attache à ses proches.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Les grands aras ne conviennent pas à beaucoup de familles : ils crient fort, détruisent les objets et demandent chaque jour beaucoup d’attention.",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Mais deux grands perroquets dans la même cage risquent de se blesser : des cages séparées dans la même pièce leur permettent de se voir et de s’entendre.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Ara_ararauna/",
+     "title": "Ara ararauna — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws---general",
+     "title": "Macaws: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Pneumopathie d’hypersensibilité",
+     "symptoms": "Maladie respiratoire proche de la bronchite chronique des humains. Elle revient souvent par épisodes, et l’oiseau supporte moins bien l’effort.",
+     "prevention": "Aérez bien la pièce et gardez-la propre. Un ara malade doit vivre loin des cacatoès et des gris d’Afrique, dont la poudre des plumes peut irriter les voies respiratoires.",
+     "whenToConsult": "Dès que sa respiration siffle ou devient difficile."
+    },
+    {
+     "name": "Obésité",
+     "symptoms": "Souvent difficile à voir. Certains oiseaux trop lourds boitent ou respirent mal.",
+     "prevention": "Une ration mesurée de granulés, des noix comptées, de l’exercice chaque jour.",
+     "whenToConsult": "Dès que vous avez un doute sur son poids : le vétérinaire vous dira quelle quantité donner."
+    },
+    {
+     "name": "Ganglionévrite aviaire (dilatation du proventricule)",
+     "symptoms": "L’oiseau maigrit, régurgite, et l’on retrouve des aliments non digérés, surtout des graines entières, dans ses fientes. Tremblements ou difficulté à se percher sont possibles.",
+     "prevention": "Cage et gamelles bien désinfectées, pièce aérée : l’infection passerait surtout par les fientes.",
+     "whenToConsult": "Dès que votre oiseau vomit, perd l’équilibre ou que ses fientes changent, allez chez le vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds",
+     "title": "Lung and Airway Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5959227,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 75 à 80 % de la ration",
+     "notes": "La base de l’alimentation des aras."
+    },
+    {
+     "name": "Légumes et un peu de fruits",
+     "frequency": "tous les jours, en petites quantités",
+     "notes": "Lavés et coupés en morceaux. Retirez-les après deux heures au plus, surtout par temps chaud."
+    },
+    {
+     "name": "Noix du Brésil, noix ou amandes",
+     "frequency": "quelques-unes par jour",
+     "notes": "Les aras ont besoin d’un peu plus de gras que d’autres oiseaux, mais les noix ne doivent jamais être le seul repas."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "L’avocat est très toxique pour les perroquets, l’oignon peut l’être aussi : n’en donnez jamais."
+    },
+    {
+     "name": "Chocolat, café, thé, soda et alcool",
+     "reason": "À ne jamais proposer."
+    },
+    {
+     "name": "Pépins de pomme, aliments salés ou sucrés",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    },
+    {
+     "name": "Gravier (grit)",
+     "reason": "Inutile : il décortique ses graines. Certains oiseaux en mangent trop, et leur intestin peut se boucher, au risque d’en mourir."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Pas de supplément de vitamine D sans avis du vétérinaire : les aras y sont très sensibles et un excès peut abîmer leurs reins.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Ara_macao/",
+     "title": "Ara macao — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws-feeding",
+     "title": "Macaws: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour un grand ara : cage d’au moins 120 × 152 × 152 cm (largeur, hauteur, longueur). S’il y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Du bois dur, du carton et du cuir sans danger à détruire, de la nourriture à chercher. Au moins six heures par jour hors de la cage, pour voler en sécurité.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Proposez-lui souvent un bain ou une douche. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws---general",
+     "title": "Macaws: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-macaw/",
+     "title": "Basic Information Sheet: Macaw — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, il forme un couple pour la vie et retrouve sa bande le soir pour dormir. Très intelligent, il a besoin d’être beaucoup stimulé. Il est connu pour son caractère affirmé, sa voix forte et son goût pour la destruction. Il est difficile à vivre pour une personne sans expérience.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Les grands aras ne conviennent pas à beaucoup de familles : ils crient fort, détruisent les objets et demandent chaque jour beaucoup d’attention.",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Mais deux grands perroquets dans la même cage risquent de se blesser : des cages séparées dans la même pièce leur permettent de se voir et de s’entendre.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Ara_macao/",
+     "title": "Ara macao — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-macaw/",
+     "title": "Basic Information Sheet: Macaw — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws---general",
+     "title": "Macaws: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie du cœur et des artères (athérosclérose)",
+     "symptoms": "Faiblesse, manque d’énergie, respiration plus rapide ou plus difficile, tremblements, chutes soudaines comme un évanouissement.",
+     "prevention": "De l’exercice et une alimentation peu grasse : le manque d’activité et l’excès de gras favorisent la maladie.",
+     "whenToConsult": "Tout de suite, dès l’un de ces signes."
+    },
+    {
+     "name": "Obésité",
+     "symptoms": "Souvent difficile à voir. Certains oiseaux trop lourds boitent ou respirent mal.",
+     "prevention": "Une ration mesurée de granulés, des noix comptées, de l’exercice chaque jour.",
+     "whenToConsult": "Dès que vous avez un doute sur son poids : le vétérinaire vous dira quelle quantité donner."
+    },
+    {
+     "name": "Ganglionévrite aviaire (dilatation du proventricule)",
+     "symptoms": "L’oiseau maigrit, régurgite, et l’on retrouve des aliments non digérés, surtout des graines entières, dans ses fientes. Tremblements ou difficulté à se percher sont possibles.",
+     "prevention": "Cage et gamelles bien désinfectées, pièce aérée : l’infection passerait surtout par les fientes.",
+     "whenToConsult": "Dès que votre oiseau vomit, perd l’équilibre ou que ses fientes changent, allez chez le vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/heart-and-blood-vessel-disorders-of-pet-birds",
+     "title": "Heart and Blood Vessel Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479365,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 75 à 80 % de la ration",
+     "notes": "La base de l’alimentation des aras."
+    },
+    {
+     "name": "Légumes et un peu de fruits",
+     "frequency": "tous les jours, en petites quantités",
+     "notes": "Lavés et coupés en morceaux. Retirez-les après deux heures au plus, surtout par temps chaud."
+    },
+    {
+     "name": "Graines et noix",
+     "frequency": "de temps en temps, en très petite quantité",
+     "notes": "À garder pour les friandises ou l’éducation. L’ara noble ne pèse que 165 g environ : ne suivez pas les portions des grands aras."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "L’avocat est très toxique pour les perroquets, l’oignon peut l’être aussi : n’en donnez jamais."
+    },
+    {
+     "name": "Chocolat, café, thé, soda et alcool",
+     "reason": "À ne jamais proposer."
+    },
+    {
+     "name": "Pépins de pomme, aliments salés ou sucrés",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    },
+    {
+     "name": "Gravier (grit)",
+     "reason": "Inutile : il décortique ses graines. Certains oiseaux en mangent trop, et leur intestin peut se boucher, au risque d’en mourir."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Pas de supplément de vitamine D sans avis du vétérinaire : les aras y sont très sensibles et un excès peut abîmer leurs reins.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://cosleyzoo.org/hahns-macaw-pouco/",
+     "title": "Hahn’s Macaw — Cosley Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws-feeding",
+     "title": "Macaws: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://parrots.org/encyclopedia/red-shouldered-macaw/",
+     "title": "Red-shouldered Macaw — World Parrot Trust"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour un ara nain comme l’ara noble : cage d’au moins 90 × 90 × 120 cm (largeur, hauteur, longueur). S’il y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Beaucoup de jouets à ronger et à détruire, de la nourriture à chercher, de la compagnie. Au moins six heures par jour hors de la cage, pour voler en sécurité.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Proposez-lui souvent un bain ou une douche. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws---general",
+     "title": "Macaws: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-macaw/",
+     "title": "Basic Information Sheet: Macaw — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "official",
+     "url": "https://cosleyzoo.org/hahns-macaw-pouco/",
+     "title": "Hahn’s Macaw — Cosley Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "L’ara noble est le plus petit des aras. L’ara de Hahn en est une sous-espèce. Actif et sociable, il a besoin de la compagnie des humains. Les aras nains sont en général plus calmes que les grands, mais ils restent bruyants. Certains imitent bien la parole.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Mais tous ne s’entendent pas et ils peuvent se battre dans une même cage. Demandez conseil à un vétérinaire avant toute rencontre.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://cosleyzoo.org/hahns-macaw-pouco/",
+     "title": "Hahn’s Macaw — Cosley Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/macaws---general",
+     "title": "Macaws: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://parrots.org/encyclopedia/red-shouldered-macaw/",
+     "title": "Red-shouldered Macaw — World Parrot Trust"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Picage (plumes arrachées)",
+     "symptoms": "Plumes mâchées, abîmées ou arrachées ; dans les cas graves, l’oiseau se blesse la peau.",
+     "prevention": "Jouets variés, renouvelés souvent, moments réguliers passés avec votre oiseau, sommeil sans interruption et alimentation équilibrée.",
+     "whenToConsult": "Dès que les plumes sont abîmées : la cause peut être une maladie. Prévoyez un suivi avec un vétérinaire spécialiste des oiseaux."
+    },
+    {
+     "name": "Obésité",
+     "symptoms": "Souvent difficile à voir. Certains oiseaux trop lourds boitent ou respirent mal.",
+     "prevention": "Une ration mesurée de granulés, des noix comptées, de l’exercice chaque jour.",
+     "whenToConsult": "Dès que vous avez un doute sur son poids : le vétérinaire vous dira quelle quantité donner."
+    },
+    {
+     "name": "Ganglionévrite aviaire (dilatation du proventricule)",
+     "symptoms": "L’oiseau maigrit, régurgite, et l’on retrouve des aliments non digérés, surtout des graines entières, dans ses fientes. Tremblements ou difficulté à se percher sont possibles.",
+     "prevention": "Cage et gamelles bien désinfectées, pièce aérée : l’infection passerait surtout par les fientes.",
+     "whenToConsult": "Dès que votre oiseau vomit, perd l’équilibre ou que ses fientes changent, allez chez le vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-macaw/",
+     "title": "Basic Information Sheet: Macaw — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479598,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 75 à 80 % de la ration",
+     "notes": "La base de l’alimentation des cacatoès en captivité, même si le rosalbin mange des graines dans la nature."
+    },
+    {
+     "name": "Légumes frais ou surgelés",
+     "frequency": "tous les jours",
+     "notes": "Lavés et coupés en petits morceaux."
+    },
+    {
+     "name": "Fruits ou graines",
+     "frequency": "de temps en temps, comme friandise",
+     "notes": "En petite quantité : ce cacatoès prend vite du poids."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "L’avocat est très toxique pour les perroquets, l’oignon peut l’être aussi : n’en donnez jamais."
+    },
+    {
+     "name": "Graines de tournesol à volonté",
+     "reason": "Beaucoup de perroquets les préfèrent, mais elles sont très grasses et pauvres en calcium."
+    },
+    {
+     "name": "Chocolat, café, thé et alcool",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    },
+    {
+     "name": "Pépins de pomme, aliments salés ou sucrés",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    },
+    {
+     "name": "Gravier (grit)",
+     "reason": "Inutile : il décortique ses graines. Certains oiseaux en mangent trop, et leur intestin peut se boucher, au risque d’en mourir."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Le rosalbin fait partie des perroquets les plus exposés à l’obésité : mesurez sa ration et faites-le bouger. Eau fraîche en permanence. Passez des graines aux granulés peu à peu.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://australian.museum/learn/animals/birds/galah/",
+     "title": "Galah — Australian Museum"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatoos-feeding",
+     "title": "Cockatoos: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatoos---general",
+     "title": "Cockatoos: General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Le mieux est une grande volière : au moins 7 m de long. Cage haute, large et profonde d’au moins deux fois son envergure s’il y passe l’essentiel de son temps.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Du bois et du carton sans danger à ronger sans cesse, de la nourriture à chercher, plusieurs gamelles éloignées pour le faire bouger. Au moins six heures par jour hors de la cage, pour voler.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Brumisez-le chaque jour : les cacatoès produisent beaucoup de poudre de plumes, gênante pour les personnes allergiques. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-cockatoo/",
+     "title": "Basic Information Sheet: Cockatoo — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatoos---general",
+     "title": "Cockatoos: General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://parrots.org/encyclopedia/galah/",
+     "title": "Galah — World Parrot Trust"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, les rosalbins vivent en grandes bandes bruyantes et forment des couples durables. Chez vous, cet oiseau plutôt doux demande beaucoup d’attention et de temps hors de la cage. S’il manque d’attention, il peut devenir très agité et détruire les meubles. Les cacatoès ne conviennent pas aux personnes sans expérience.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Les cacatoès ne conviennent pas aux familles avec de jeunes enfants : ils sursautent vite et mordent fort.",
+   "compatibilityWithOtherAnimals": "Il peut partager une grande volière avec des oiseaux compatibles, si chacun a la place de voler et de s’isoler. Prudence avec un couple : chez les cacatoès, le mâle peut blesser gravement la femelle.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://australian.museum/learn/animals/birds/galah/",
+     "title": "Galah — Australian Museum"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatoos---general",
+     "title": "Cockatoos: General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird",
+     "title": "Choosing a Pet Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Obésité",
+     "symptoms": "Souvent difficile à voir. Certains oiseaux trop lourds boitent ou respirent mal.",
+     "prevention": "Une ration mesurée de granulés, très peu de graines, de l’exercice et de la place pour voler.",
+     "whenToConsult": "Dès que vous avez un doute sur son poids : le vétérinaire vous dira quelle quantité donner."
+    },
+    {
+     "name": "Picage (plumes arrachées)",
+     "symptoms": "Plumes mâchées, abîmées ou arrachées ; dans les cas graves, l’oiseau se blesse la peau.",
+     "prevention": "Jouets variés, renouvelés souvent, moments réguliers passés avec votre oiseau, sommeil sans interruption et alimentation équilibrée.",
+     "whenToConsult": "Dès que les plumes sont abîmées : la cause peut être une maladie. Prévoyez un suivi avec un vétérinaire spécialiste des oiseaux."
+    },
+    {
+     "name": "Carence en vitamine A",
+     "symptoms": "Nez qui coule, éternuements, gonflement autour des yeux, respiration difficile, plumage abîmé ou arraché, perte d’appétit.",
+     "prevention": "Des granulés complets comme base, avec un peu de légumes et de fruits riches en vitamine A. Pas de supplément à haute dose : il peut être dangereux.",
+     "whenToConsult": "Dès les premiers signes. Sans attendre s’il respire mal : des dépôts blancs et collants dans la bouche peuvent finir par bloquer la respiration."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-cockatoo/",
+     "title": "Basic Information Sheet: Cockatoo — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatoos-feeding",
+     "title": "Cockatoos: Feeding — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479158,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 75 à 80 % de la ration",
+     "notes": "La base de l’alimentation des conures."
+    },
+    {
+     "name": "Légumes et verdure",
+     "frequency": "tous les jours, environ 20 % de la ration",
+     "notes": "Lavés et coupés en petits morceaux, dans une gamelle à part. Retirez-les après deux heures au plus."
+    },
+    {
+     "name": "Fruits frais",
+     "frequency": "tous les jours, 10 % de la ration au plus",
+     "notes": "Riches en eau et en sucres : gardez de petites portions."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "L’avocat est très toxique pour les perroquets, l’oignon peut l’être aussi : n’en donnez jamais."
+    },
+    {
+     "name": "Chocolat, café, thé, soda, alcool et aliments très salés",
+     "reason": "À ne jamais donner à un oiseau de compagnie."
+    },
+    {
+     "name": "Graines comme seul repas",
+     "reason": "Elles manquent de vitamines, de minéraux et de protéines."
+    },
+    {
+     "name": "Pépins de pomme et sucreries",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Le passage des graines aux granulés peut prendre des jours, des semaines ou des mois : demandez conseil à un vétérinaire.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Aratinga_solstitialis/",
+     "title": "Aratinga solstitialis — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures-feeding",
+     "title": "Conures: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour une conure : cage d’au moins 91 × 61 × 122 cm (longueur, largeur, hauteur). Elle doit pouvoir battre des ailes, sauter et grimper. Si elle y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Dans la nature, elle parcourt des kilomètres chaque jour : le vol lui est vital. Au moins six heures par jour hors de la cage, des jouets en bois et en papier à ronger, de la nourriture à chercher.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Proposez-lui souvent un bain ou une douche. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/overview-of-pet-birds",
+     "title": "Overview of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-conure/",
+     "title": "Basic Information Sheet: Conure — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Aratinga_solstitialis/",
+     "title": "Aratinga solstitialis — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures---general",
+     "title": "Conures: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, elle vit en couple ou en petite bande de 3 à 15 oiseaux, qu’elle ne quitte jamais. Joueuse et curieuse, elle peut pincer pour obtenir ce qu’elle veut. Son cri est très fort et aigu : pensez-y si vous avez des voisins proches.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Seule, elle s’attache très fort à une personne. En couple, elle peut devenir agressive envers les autres après la reproduction. Demandez conseil à un vétérinaire avant de réunir des oiseaux.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Aratinga_solstitialis/",
+     "title": "Aratinga solstitialis — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures---general",
+     "title": "Conures: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird",
+     "title": "Choosing a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Carence en vitamine A",
+     "symptoms": "Nez qui coule, éternuements, gonflement autour des yeux, respiration difficile, plumage abîmé ou arraché, perte d’appétit.",
+     "prevention": "Des granulés complets comme base, avec un peu de légumes et de fruits riches en vitamine A. Pas de supplément à haute dose : il peut être dangereux.",
+     "whenToConsult": "Dès les premiers signes. Sans attendre s’il respire mal : des dépôts blancs et collants dans la bouche peuvent finir par bloquer la respiration."
+    },
+    {
+     "name": "Maladie de Pacheco",
+     "symptoms": "Souvent aucun signe avant la mort. Parfois : plumes gonflées, manque d’énergie, fientes liquides.",
+     "prevention": "Isolez vite tout oiseau malade. Le stress favorise la diffusion de ce virus très contagieux.",
+     "whenToConsult": "Sans attendre, si l’oiseau vous semble abattu ou si ses fientes changent : le diagnostic doit être rapide."
+    },
+    {
+     "name": "Ganglionévrite aviaire (dilatation du proventricule)",
+     "symptoms": "L’oiseau maigrit, régurgite, et l’on retrouve des aliments non digérés, surtout des graines entières, dans ses fientes. Tremblements ou difficulté à se percher sont possibles.",
+     "prevention": "Cage et gamelles bien désinfectées, pièce aérée : l’infection passerait surtout par les fientes.",
+     "whenToConsult": "Dès que votre oiseau vomit, perd l’équilibre ou que ses fientes changent, allez chez le vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures-feeding",
+     "title": "Conures: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479804,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, 75 à 80 % de la ration",
+     "notes": "La base de l’alimentation des conures."
+    },
+    {
+     "name": "Légumes et verdure",
+     "frequency": "tous les jours, environ 20 % de la ration",
+     "notes": "Lavés et coupés en petits morceaux, dans une gamelle à part. Retirez-les après deux heures au plus."
+    },
+    {
+     "name": "Fruits frais",
+     "frequency": "tous les jours, 10 % de la ration au plus",
+     "notes": "Riches en eau et en sucres : gardez de petites portions."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "L’avocat est très toxique pour les perroquets, l’oignon peut l’être aussi : n’en donnez jamais."
+    },
+    {
+     "name": "Chocolat, café, thé, soda, alcool et aliments très salés",
+     "reason": "À ne jamais donner à un oiseau de compagnie."
+    },
+    {
+     "name": "Graines comme seul repas",
+     "reason": "Elles manquent de vitamines, de minéraux et de protéines."
+    },
+    {
+     "name": "Pépins de pomme et sucreries",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Le passage des graines aux granulés peut prendre des jours, des semaines ou des mois : demandez conseil à un vétérinaire.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Pyrrhura_molinae/",
+     "title": "Pyrrhura molinae — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures-feeding",
+     "title": "Conures: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour une conure : cage d’au moins 91 × 61 × 122 cm (longueur, largeur, hauteur). Elle doit pouvoir battre des ailes, sauter et grimper. Si elle y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Des jouets en bois et en papier à ronger, de la nourriture cachée à chercher, des perchoirs naturels de plusieurs tailles. Au moins six heures par jour hors de la cage, pour voler.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Proposez-lui souvent un bain ou une douche. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/overview-of-pet-birds",
+     "title": "Overview of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-conure/",
+     "title": "Basic Information Sheet: Conure — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures---general",
+     "title": "Conures: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, elle vit en bande de 10 à 20 oiseaux et reste rarement seule. Active le jour, elle passe le plus clair de son temps dans les grands arbres. Les petites conures comme elle sont assez discrètes, mais elles peuvent pincer ou crier pour obtenir ce qu’elles veulent.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Mais tous ne s’entendent pas et ils peuvent se battre dans une même cage. Demandez conseil à un vétérinaire avant toute rencontre.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Pyrrhura_molinae/",
+     "title": "Pyrrhura molinae — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird",
+     "title": "Choosing a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-conure/",
+     "title": "Basic Information Sheet: Conure — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures---general",
+     "title": "Conures: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Carence en vitamine A",
+     "symptoms": "Nez qui coule, éternuements, gonflement autour des yeux, respiration difficile, plumage abîmé ou arraché, perte d’appétit.",
+     "prevention": "Des granulés complets comme base, avec un peu de légumes et de fruits riches en vitamine A. Pas de supplément à haute dose : il peut être dangereux.",
+     "whenToConsult": "Dès les premiers signes. Sans attendre s’il respire mal : des dépôts blancs et collants dans la bouche peuvent finir par bloquer la respiration."
+    },
+    {
+     "name": "Maladie de Pacheco",
+     "symptoms": "Souvent aucun signe avant la mort. Parfois : plumes gonflées, manque d’énergie, fientes liquides.",
+     "prevention": "Isolez vite tout oiseau malade. Le stress favorise la diffusion de ce virus très contagieux.",
+     "whenToConsult": "Sans attendre, si l’oiseau vous semble abattu ou si ses fientes changent : le diagnostic doit être rapide."
+    },
+    {
+     "name": "Ganglionévrite aviaire (dilatation du proventricule)",
+     "symptoms": "L’oiseau maigrit, régurgite, et l’on retrouve des aliments non digérés, surtout des graines entières, dans ses fientes. Tremblements ou difficulté à se percher sont possibles.",
+     "prevention": "Cage et gamelles bien désinfectées, pièce aérée : l’infection passerait surtout par les fientes.",
+     "whenToConsult": "Dès que votre oiseau vomit, perd l’équilibre ou que ses fientes changent, allez chez le vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/conures-feeding",
+     "title": "Conures: Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5345889,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, environ les trois quarts de la ration",
+     "notes": "La base de l’alimentation : ils apportent les vitamines et les nutriments que les graines n’ont pas."
+    },
+    {
+     "name": "Légumes et fruits frais",
+     "frequency": "tous les jours, environ un quart de la ration",
+     "notes": "Lavés : carotte, brocoli, petits pois, pomme sans pépins, raisin. Retirez les restes avant qu’ils ne s’abîment."
+    },
+    {
+     "name": "Graines et noix",
+     "frequency": "de temps en temps, en très petite quantité",
+     "notes": "À garder pour les friandises ou l’éducation : elles sont grasses et pauvres en vitamines."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Très toxique pour les perroquets."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool, oignon et pépins de pomme",
+     "reason": "À ne jamais donner aux oiseaux de compagnie, comme les aliments très salés ou sucrés."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Il préfère souvent les graines, ce qui peut entraîner un manque de calcium. Une ration équilibrée et des UVB l’aident à garder assez de calcium. Eau fraîche en permanence. Tout changement d’aliments se fait peu à peu, sur plusieurs semaines ou plusieurs mois.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Psittacus_erithacus/",
+     "title": "Psittacus erithacus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-african-grey-parrot/",
+     "title": "Basic Information Sheet: African Grey Parrot — LafeberVet"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Pour un gris d’Afrique : cage d’au moins 102 × 76 × 152 cm (longueur, largeur, hauteur). Plus grand est préférable. S’il y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "Les UVB sont importants pour lui : il en dépendrait plus que d’autres pour garder assez de calcium. À l’intérieur, installez une lampe UVB conçue pour les oiseaux, avec des zones d’ombre, sans verre ni plastique devant.",
+   "activityEnrichment": "Très intelligent, il a besoin d’exercice et de jeux : branches et jouets à ronger, nourriture à chercher, au moins six heures par jour hors de la cage. Présentez les nouveaux objets doucement.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Il produit beaucoup de poudre de plumes : proposez-lui un bain ou une douche chaque jour. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/overview-of-pet-birds",
+     "title": "Overview of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-african-grey-parrot/",
+     "title": "Basic Information Sheet: African Grey Parrot — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/african-grey-parrots---general",
+     "title": "African Grey Parrots: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Dans la nature, il dort en grandes bandes bruyantes et part chercher sa nourriture en petits groupes le jour. Très intelligent, il imite la voix et les bruits de la maison. Il s’attache souvent à une seule personne. L’ennui peut le pousser à crier ou à abîmer ses plumes.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Habituez-le tôt et en douceur à voir des enfants comme des adultes. Son lien avec une personne peut le rendre agressif envers les autres.",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Mais deux grands perroquets dans la même cage risquent de se blesser : des cages séparées dans la même pièce leur permettent de se voir et de s’entendre.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Psittacus_erithacus/",
+     "title": "Psittacus erithacus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/african-grey-parrots---general",
+     "title": "African Grey Parrots: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-african-grey-parrot/",
+     "title": "Basic Information Sheet: African Grey Parrot — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Hypocalcémie (manque de calcium dans le sang)",
+     "symptoms": "Faiblesse, tremblements, convulsions.",
+     "prevention": "Évitez une ration faite surtout de graines, pauvres en calcium. Donnez-lui des UVB pour oiseaux, ou des sorties surveillées au soleil.",
+     "whenToConsult": "Sans attendre s’il tremble, convulse ou perd l’équilibre."
+    },
+    {
+     "name": "Maladie du bec et des plumes (PBFD)",
+     "symptoms": "Plumes perdues là où l’oiseau ne peut pas les atteindre, comme le dessus de la tête, plumes déformées ou décolorées. Touche surtout les jeunes oiseaux.",
+     "prevention": "Hygiène stricte, peu de poussière, dépistage et longue quarantaine pour tout nouvel oiseau.",
+     "whenToConsult": "Voyez un vétérinaire dès que le plumage paraît anormal ou que l’oiseau s’affaiblit. Gardez-le à l’écart des autres oiseaux. Cette maladie virale n’a pas de remède connu."
+    },
+    {
+     "name": "Picage (plumes abîmées ou arrachées)",
+     "symptoms": "Plumes mâchées, abîmées ou arrachées ; dans les cas graves, l’oiseau se blesse la peau.",
+     "prevention": "Jouets variés, renouvelés souvent, moments réguliers passés avec votre oiseau, sommeil sans interruption et alimentation équilibrée.",
+     "whenToConsult": "Dès que les plumes sont abîmées : la cause peut être une maladie. Prévoyez un suivi avec un vétérinaire spécialiste des oiseaux."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-african-grey-parrot/",
+     "title": "Basic Information Sheet: African Grey Parrot — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479964,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perroquet",
+     "frequency": "tous les jours, au moins 60 à 70 % de la ration",
+     "notes": "La base de l’alimentation. Servez-les dans une gamelle à part, car il trie et choisit les graines."
+    },
+    {
+     "name": "Légumes, verdure et fruits",
+     "frequency": "tous les jours, 20 à 40 % de la ration",
+     "notes": "Lavés et coupés en petits morceaux. Pas plus de 10 % de fruits."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat, oignon et pépins de pomme",
+     "reason": "L’avocat est très toxique pour les perroquets ; l’oignon et les pépins de pomme sont aussi signalés comme toxiques. N’en donnez jamais."
+    },
+    {
+     "name": "Chocolat, café, thé, soda et alcool",
+     "reason": "À ne jamais proposer."
+    },
+    {
+     "name": "Mélange de graines et de noix comme seul repas",
+     "reason": "Trop gras et pauvre en calcium et en vitamine A. Une seule sorte de noix par jour suffit."
+    },
+    {
+     "name": "Aliments salés ou sucrés",
+     "reason": "À ne jamais donner aux oiseaux de compagnie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Le passage des graines aux granulés peut prendre des semaines ou des mois : pesez-le au moins une fois par semaine pendant cette période.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Poicephalus_senegalus/",
+     "title": "Poicephalus senegalus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/senegal-parrots---feeding",
+     "title": "Feeding Senegal Parrots — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Pour un youyou : cage d’au moins 90 × 90 × 120 cm de long. S’il y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Du bois et des jouets à ronger, de la nourriture cachée dans du papier ou du carton. Au moins six heures par jour hors de la cage, pour voler en sécurité.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/overview-of-pet-birds",
+     "title": "Overview of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/senegal-parrots---general",
+     "title": "Senegal Parrots: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Poicephalus_senegalus/",
+     "title": "Poicephalus senegalus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/enrichment",
+     "title": "Enrichment for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Joueur, sûr de lui et intelligent, il apprend des mots et imite les bruits de la maison. Sa voix est plus douce que celle des grands perroquets. Il s’attache souvent à une seule personne. Dans la nature, on le voit seul, en couple ou en petite bande de 10 à 20 oiseaux.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Un oiseau élevé à la main ou bien habitué aux humains est le plus souvent doux en famille. Présentez-lui tôt des personnes de tous âges.",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Le youyou est souvent jaloux et peut mordre. Tous ne s’entendent pas et ils peuvent se battre dans une même cage. Demandez conseil à un vétérinaire avant toute rencontre.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/senegal-parrots---general",
+     "title": "Senegal Parrots: General — VCA Animal Hospitals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Poicephalus_senegalus/",
+     "title": "Poicephalus senegalus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Athérosclérose (artères encrassées)",
+     "symptoms": "Faiblesse, manque d’énergie, respiration plus rapide ou plus difficile, chutes soudaines.",
+     "prevention": "Limitez les graines et les noix, très grasses, et faites-le bouger chaque jour.",
+     "whenToConsult": "Tout de suite, dès l’un de ces signes : le cœur peut être atteint."
+    },
+    {
+     "name": "Maladie du bec et des plumes (PBFD)",
+     "symptoms": "Plumes perdues là où l’oiseau ne peut pas les atteindre, comme le dessus de la tête, plumes déformées ou décolorées. Touche surtout les jeunes oiseaux.",
+     "prevention": "Hygiène stricte, peu de poussière, dépistage et longue quarantaine pour tout nouvel oiseau.",
+     "whenToConsult": "Voyez un vétérinaire dès que le plumage paraît anormal ou que l’oiseau s’affaiblit. Gardez-le à l’écart des autres oiseaux. Cette maladie virale n’a pas de remède connu."
+    },
+    {
+     "name": "Ganglionévrite aviaire (dilatation du proventricule)",
+     "symptoms": "L’oiseau maigrit, régurgite, et l’on retrouve des aliments non digérés, surtout des graines entières, dans ses fientes. Tremblements ou difficulté à se percher sont possibles.",
+     "prevention": "Cage et gamelles bien désinfectées, pièce aérée : l’infection passerait surtout par les fientes.",
+     "whenToConsult": "Dès que votre oiseau vomit, perd l’équilibre ou que ses fientes changent, allez chez le vétérinaire."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/senegal-parrots---feeding",
+     "title": "Feeding Senegal Parrots — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/heart-and-blood-vessel-disorders-of-pet-birds",
+     "title": "Heart and Blood Vessel Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/digestive-disorders-of-pet-birds",
+     "title": "Digestive Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479795,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour petit perroquet",
+     "frequency": "tous les jours, à disposition",
+     "notes": "Ils apportent les vitamines qui manquent aux graines. Les petits perroquets doivent y avoir accès librement."
+    },
+    {
+     "name": "Graines",
+     "frequency": "tous les jours, en quantité limitée",
+     "notes": "Les petits perroquets ont besoin d’un peu de graines chaque jour, mais jamais comme seul repas."
+    },
+    {
+     "name": "Légumes et fruits frais",
+     "frequency": "tous les jours, en petites quantités",
+     "notes": "Lavés : carotte, brocoli, petits pois ou pomme sans pépins, par exemple. Retirez les restes avant qu’ils ne s’abîment."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Très toxique pour les perroquets."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool, oignon et pépins de pomme",
+     "reason": "À ne jamais donner aux oiseaux de compagnie, comme les aliments très salés ou sucrés."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Pour les petits perroquets, la part de graines conseillée varie selon les sources, de 10 % au plus à 30 ou 40 % : fixez-la avec votre vétérinaire.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Neopsephotus_bourkii/",
+     "title": "Neopsephotus bourkii — Animal Diversity Web"
+    },
+    {
+     "type": "official",
+     "url": "https://go.lpzoo.org/animals/bourkes-parrot/",
+     "title": "Bourke’s Parrot — Lincoln Park Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/management-of-pet-birds",
+     "title": "Management of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "volière",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Volière d’au moins 2,1 m de long, ou volière d’intérieur suspendue d’au moins 1,8 m. Hauteur, largeur et profondeur : au moins quatre fois son envergure. Une cage trop petite la stresse.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "De la place pour voler, surtout à l’aube et au crépuscule, quand elle cherche à manger. Des perchoirs naturels de plusieurs tailles et une brume d’eau légère le matin, tous les quelques jours : elle aime la pluie.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Neopsephotus_bourkii/",
+     "title": "Neopsephotus bourkii — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet/",
+     "title": "Basic Information Sheet: Parakeet — LafeberVet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/enrichment",
+     "title": "Enrichment for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://parrots.org/encyclopedia/bourkes-parrot/",
+     "title": "Bourke’s Parrot — World Parrot Trust"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petite perruche calme et discrète, qui vit surtout au sol. Elle mange et boit à l’aube et au crépuscule, et peut rester active toute la nuit au clair de lune. Dans la nature, elle vit en groupe de quatre à six oiseaux. Elle est plutôt craintive et ne parle pas en général.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Les perruches de ce groupe sont en général peu agressives. Mais tous les oiseaux ne s’entendent pas et ils peuvent se battre dans une même cage. Demandez conseil à un vétérinaire avant toute rencontre.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Neopsephotus_bourkii/",
+     "title": "Neopsephotus bourkii — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird",
+     "title": "Choosing a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "official",
+     "url": "https://go.lpzoo.org/animals/bourkes-parrot/",
+     "title": "Bourke’s Parrot — Lincoln Park Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie du bec et des plumes (PBFD)",
+     "symptoms": "Plumes perdues là où l’oiseau ne peut pas les atteindre, comme le dessus de la tête, plumes déformées ou décolorées. Touche surtout les jeunes oiseaux.",
+     "prevention": "Hygiène stricte, peu de poussière, dépistage et longue quarantaine pour tout nouvel oiseau.",
+     "whenToConsult": "Voyez un vétérinaire dès que le plumage paraît anormal ou que l’oiseau s’affaiblit. Gardez-le à l’écart des autres oiseaux. Cette maladie virale n’a pas de remède connu."
+    },
+    {
+     "name": "Psittacose (transmissible à l’être humain)",
+     "symptoms": "Plumes ébouriffées, manque d’énergie, respiration difficile, écoulement des yeux et du nez, perte d’appétit, fientes jaunes ou vert vif.",
+     "prevention": "Faites tester tout nouvel oiseau avant de le présenter aux autres. Nettoyez bien : la bactérie survit des mois dans les fientes sèches.",
+     "whenToConsult": "Dès les premiers signes. Portez des gants et lavez-vous les mains : cette maladie peut toucher les personnes."
+    },
+    {
+     "name": "Carence en vitamine A",
+     "symptoms": "Nez qui coule, éternuements, gonflement autour des yeux, respiration difficile, plumage abîmé ou arraché, perte d’appétit.",
+     "prevention": "Des granulés complets comme base, avec un peu de légumes et de fruits riches en vitamine A. Pas de supplément à haute dose : il peut être dangereux.",
+     "whenToConsult": "Dès les premiers signes. Sans attendre s’il respire mal : des dépôts blancs et collants dans la bouche peuvent finir par bloquer la respiration."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479509,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour petit perroquet",
+     "frequency": "tous les jours, à disposition",
+     "notes": "Ils apportent les vitamines qui manquent aux graines. Les petits perroquets doivent y avoir accès librement."
+    },
+    {
+     "name": "Graines",
+     "frequency": "tous les jours, en quantité limitée",
+     "notes": "Les petits perroquets ont besoin d’un peu de graines chaque jour, mais jamais comme seul repas."
+    },
+    {
+     "name": "Légumes et fruits frais",
+     "frequency": "tous les jours, en petites quantités",
+     "notes": "Lavés : carotte, brocoli, petits pois ou pomme sans pépins, par exemple. Retirez les restes avant qu’ils ne s’abîment."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Très toxique pour les perroquets."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool, oignon et pépins de pomme",
+     "reason": "À ne jamais donner aux oiseaux de compagnie, comme les aliments très salés ou sucrés."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Pour les petits perroquets, la part de graines conseillée varie selon les sources, de 10 % au plus à 30 ou 40 % : fixez-la avec votre vétérinaire.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://australian.museum/learn/animals/birds/turquoise-parrot/",
+     "title": "Turquoise Parrot — Australian Museum"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/management-of-pet-birds",
+     "title": "Management of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "volière",
+   "minSpaceSize": "Volière d’au moins 2 à 2,5 m de long. Hauteur, largeur et profondeur : au moins quatre fois son envergure. Une cage trop petite la stresse.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Dans la nature, elle passe presque toute la journée au sol à chercher des graines : dispersez une partie de sa nourriture pour l’occuper. Donnez-lui la place de voler et des perchoirs naturels de plusieurs tailles.",
+   "hygieneNotes": "Gamelles lavées chaque jour à l’eau chaude savonneuse, puis séchées. Pas de perchoir au-dessus de l’eau ni de la nourriture. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "official",
+     "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10555",
+     "title": "Turquoise Parrot — NSW Environment, Energy and Science"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/enrichment",
+     "title": "Enrichment for Pet Birds — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://parrots.org/encyclopedia/turquoise-parrot/",
+     "title": "Turquoise Parrot — World Parrot Trust"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petite perruche discrète, qui vit en couple ou en petit groupe et cherche sa nourriture au sol, à l’ombre d’un arbre. Dérangée, elle s’envole vers un arbre proche puis revient. Elle est plutôt craintive et ne parle pas en général.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Les perruches de ce groupe sont en général peu agressives. Mais tous les oiseaux ne s’entendent pas et ils peuvent se battre dans une même cage. Demandez conseil à un vétérinaire avant toute rencontre.",
+   "sources": [
+    {
+     "type": "official",
+     "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10555",
+     "title": "Turquoise Parrot — NSW Environment, Energy and Science"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird",
+     "title": "Choosing a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Paramyxovirose (groupe 3)",
+     "symptoms": "Maladie souvent bénigne, mais parfois mortelle en peu de temps, sans aucun signe. Quand elle dure : troubles respiratoires, tête qui se tord sur le côté.",
+     "prevention": "Faites tester tout nouvel oiseau avant de le présenter aux autres.",
+     "whenToConsult": "Dès qu’elle respire mal ou perd l’équilibre."
+    },
+    {
+     "name": "Psittacose (transmissible à l’être humain)",
+     "symptoms": "Plumes ébouriffées, manque d’énergie, respiration difficile, écoulement des yeux et du nez, perte d’appétit, fientes jaunes ou vert vif. Des troubles des yeux sont possibles chez ces perruches.",
+     "prevention": "Faites tester tout nouvel oiseau avant de le présenter aux autres. Nettoyez bien : la bactérie survit des mois dans les fientes sèches.",
+     "whenToConsult": "Dès les premiers signes. Portez des gants et lavez-vous les mains : cette maladie peut toucher les personnes."
+    },
+    {
+     "name": "Maladie du bec et des plumes (PBFD)",
+     "symptoms": "Plumes perdues là où l’oiseau ne peut pas les atteindre, comme le dessus de la tête, plumes déformées ou décolorées. Touche surtout les jeunes oiseaux.",
+     "prevention": "Hygiène stricte, peu de poussière, dépistage et longue quarantaine pour tout nouvel oiseau.",
+     "whenToConsult": "Voyez un vétérinaire dès que le plumage paraît anormal ou que l’oiseau s’affaiblit. Gardez-le à l’écart des autres oiseaux. Cette maladie virale n’a pas de remède connu."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/viral-diseases-of-pet-birds",
+     "title": "Viral Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2479226,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour perruche de taille moyenne",
+     "frequency": "tous les jours, 60 à 70 % de la ration",
+     "notes": "La base de l’alimentation en captivité. Jetez les restes avant de remplir la gamelle."
+    },
+    {
+     "name": "Légumes et fruits frais",
+     "frequency": "tous les jours, 30 % de la ration au plus",
+     "notes": "Pomme sans pépins, banane, melon, brocoli, carotte, épinards ou patate douce. Retirez les restes après quelques heures."
+    },
+    {
+     "name": "Graines",
+     "frequency": "en friandise, 10 % de la ration au plus",
+     "notes": "Elles sont grasses et pauvres en nutriments."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat, rhubarbe, chocolat, oignon et ail",
+     "reason": "Toxiques pour les perruches."
+    },
+    {
+     "name": "Pépins de fruits, caféine et alcool",
+     "reason": "Toxiques : ils peuvent la rendre gravement malade."
+    },
+    {
+     "name": "Aliments très salés, gras ou sucrés",
+     "reason": "À ne pas donner aux oiseaux de compagnie."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence, changée chaque jour. Une femelle qui pond doit toujours avoir un os de seiche, pour le calcium.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Psittacula_krameri/",
+     "title": "Psittacula krameri — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://currumbinvetservices.com.au/exotic-animal-spotlight-indian-ringnecks-as-pets/",
+     "title": "Indian Ringnecks as Pets — Currumbin Valley Vet Services"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/medium-parakeet-care-sheet",
+     "title": "Medium Parakeet Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.spca.nz/advice-and-welfare/article/caring-for-ring-necked-parakeets",
+     "title": "Caring For Ring-Necked Parakeets — SPCA New Zealand"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "volière",
+   "tempMin": 18,
+   "tempMax": 27,
+   "minSpaceSize": "Volière d’au moins 3 m de long sur 2 m de large. À défaut, une grande cage, avec la place pour deux battements d’ailes au moins entre les perchoirs et pour sa longue queue.",
+   "lightNeeds": "Une lampe UV à spectre complet pour oiseaux, 10 à 12 heures par jour, à 30 à 45 cm environ du perchoir. Une fenêtre ne suffit pas : le verre arrête les UV. Changez la lampe tous les six mois.",
+   "activityEnrichment": "Du carton et des jouets variés à ronger, de la nourriture cachée, une coupelle d’eau pour le bain. Une sortie surveillée chaque jour, fenêtres et portes fermées, ventilateur éteint.",
+   "hygieneNotes": "Fond garni de papier journal en lambeaux, changé chaque jour, car ses fientes sont liquides. Gamelles lavées chaque jour à l’eau chaude savonneuse. Pas de perchoir au-dessus de l’eau ni de la nourriture. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.spca.nz/advice-and-welfare/article/caring-for-ring-necked-parakeets",
+     "title": "Caring For Ring-Necked Parakeets — SPCA New Zealand"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/medium-parakeet-care-sheet",
+     "title": "Medium Parakeet Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Très intelligente, active et sociable, elle apprend bien à parler. Elle peut aussi être indépendante et ne pas toujours vouloir de contact. Elle peut être bruyante. Dans la nature, elle vit en grandes bandes.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Elle peut pincer : présentez-la aux enfants avec prudence, et habituez-la à la main un peu chaque jour, à son rythme.",
+   "compatibilityWithOtherAnimals": "De préférence avec une autre perruche à collier, présentée doucement et sous surveillance. Séparez-les si elles se battent. Pas d’autre espèce d’oiseau dans la même cage.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.spca.nz/advice-and-welfare/article/caring-for-ring-necked-parakeets",
+     "title": "Caring For Ring-Necked Parakeets — SPCA New Zealand"
+    },
+    {
+     "type": "vet",
+     "url": "https://currumbinvetservices.com.au/exotic-animal-spotlight-indian-ringnecks-as-pets/",
+     "title": "Indian Ringnecks as Pets — Currumbin Valley Vet Services"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/medium-parakeet-care-sheet",
+     "title": "Medium Parakeet Care Sheet — PetMD"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Intoxication au plomb ou au zinc",
+     "symptoms": "Vomissements ou régurgitations, perte d’équilibre, faiblesse.",
+     "prevention": "Elle ronge presque tout : choisissez une cage et des jouets sans plomb ni zinc, et évitez le métal galvanisé.",
+     "whenToConsult": "Immédiatement, dès l’un de ces signes."
+    },
+    {
+     "name": "Picage (plumes arrachées)",
+     "symptoms": "Elle s’arrache les plumes. L’ennui peut aussi la faire crier.",
+     "prevention": "De la compagnie, des échanges avec vous, des jouets renouvelés régulièrement : l’ennui favorise ce trouble.",
+     "whenToConsult": "Dès qu’elle s’arrache les plumes, consultez un vétérinaire spécialiste des oiseaux."
+    },
+    {
+     "name": "Maladie du bec et des plumes (PBFD)",
+     "symptoms": "Plumes perdues là où l’oiseau ne peut pas les atteindre, comme le dessus de la tête, plumes déformées ou décolorées. Touche surtout les jeunes oiseaux.",
+     "prevention": "Hygiène stricte, peu de poussière, dépistage et longue quarantaine pour tout nouvel oiseau.",
+     "whenToConsult": "Voyez un vétérinaire dès que le plumage paraît anormal ou que l’oiseau s’affaiblit. Gardez-le à l’écart des autres oiseaux. Cette maladie virale n’a pas de remède connu."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.spca.nz/advice-and-welfare/article/caring-for-ring-necked-parakeets",
+     "title": "Caring For Ring-Necked Parakeets — SPCA New Zealand"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/bird/medium-parakeet-care-sheet",
+     "title": "Medium Parakeet Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2480075,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Légumes variés, surtout orange et jaunes",
+     "frequency": "tous les jours ; avec les fruits, 60 à 70 % de la ration",
+     "notes": "Patate douce, potiron et carotte cuits à la vapeur, poivron, haricots verts. Lavez-les bien."
+    },
+    {
+     "name": "Fruits frais à chair tendre",
+     "frequency": "matin et soir, avec les légumes",
+     "notes": "Mangue, papaye, kiwi, melon ou grenade, pelés. Retirez les restes au bout d’une heure."
+    },
+    {
+     "name": "Petites graines, sans tournesol",
+     "frequency": "tous les jours, 20 % de la ration au plus",
+     "notes": "Pour l’occuper entre les repas. Jamais comme seul repas : trop grasses, elles le rendent malade."
+    },
+    {
+     "name": "Granulés pour éclectus",
+     "frequency": "20 % de la ration au plus",
+     "notes": "Une petite part seulement, contrairement aux autres perroquets. Demandez son avis à votre vétérinaire."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Cacahuètes, noix du Brésil et autres noix du commerce",
+     "reason": "L’éclectus tolère mal les excès de gras, et ces noix contiennent souvent des toxines de moisissures."
+    },
+    {
+     "name": "Fraises",
+     "reason": "Il est sensible aux moisissures, et la fraise moisit vite."
+    },
+    {
+     "name": "Avocat",
+     "reason": "Très toxique pour les perroquets."
+    },
+    {
+     "name": "Chocolat, café, thé, alcool, oignon, feuilles de rhubarbe et pépins de pomme",
+     "reason": "À ne jamais donner aux oiseaux de compagnie, comme les aliments très salés ou sucrés."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Eau fraîche en permanence. Laissez-lui un os de seiche pour le calcium, surtout à une femelle, qui peut pondre à tout moment. Fruits et légumes seuls ne suffisent pas, et les vétérinaires sont partagés sur les granulés : certains en donnent une petite part, d’autres les déconseillent. Établissez sa ration avec un vétérinaire spécialiste des oiseaux. Pas de supplément sans son avis : trop de vitamine A est dangereux.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Eclectus_roratus/",
+     "title": "Eclectus roratus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.birdhealth.com.au/eclectus",
+     "title": "Eclectus Parrots — Dr Rob Marshall, Bird Health"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/diet",
+     "title": "What to Feed Your Pet Bird — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/pet-birds/nutritional-diseases-of-pet-birds",
+     "title": "Nutritional Diseases of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://web6q.lifelearn.com/hornbyvc/pet-health-resources/pet-health-articles/articles/?rid=12191",
+     "title": "Feeding an Eclectus Parrot — Hornby Veterinary Centre"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.melbournebirdvet.com/post/diet-for-eclectus-parrots",
+     "title": "Diet for Eclectus Parrots — Melbourne Bird Veterinary Clinic"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Cage d’au moins 61 × 91 × 122 cm, mais bien plus grande est préférable : il lui faut beaucoup de place pour jouer et grimper. S’il y passe l’essentiel de son temps : au moins deux fois son envergure dans chaque sens.",
+   "lightNeeds": "À l’intérieur, un éclairage UVA et UVB, avec des zones de lumière et d’ombre. Ne placez ni verre ni plastique entre la lampe et l’oiseau : ils bloquent les rayons.",
+   "activityEnrichment": "Des vols surveillés hors de la cage chaque jour, avant les repas du matin et du soir. Des branches fraîches à écorcer, des fruits sur une brochette en inox, des balançoires. Présentez les nouveaux objets peu à peu.",
+   "hygieneNotes": "Il éparpille et trempe sa nourriture dans l’eau : enlevez les restes frais au bout d’une heure et lavez les gamelles chaque jour. Il aime se baigner : proposez une coupelle d’eau les jours chauds. Jamais de cage près d’une cuisson : un revêtement antiadhésif trop chauffé libère des gaz sans odeur qui tuent très vite un oiseau. S’il en a respiré : air frais et vétérinaire, tout de suite.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-eclectus-parrot/",
+     "title": "Basic Information Sheet: Eclectus Parrot — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.birdhealth.com.au/eclectus",
+     "title": "Eclectus Parrots — Dr Rob Marshall, Bird Health"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment",
+     "title": "Housing and Environments for Pet Birds — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Mâle vert, femelle rouge : leur caractère diffère aussi. Le mâle est souvent plus doux, parfois timide. La femelle, qui défend son nid dans la nature, peut être agressive : elle est réservée aux personnes qui connaissent déjà les perroquets. Tous deux ont besoin d’échanges réguliers et d’une routine stable.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "La plupart des oiseaux vivent mieux avec la compagnie d’autres oiseaux. Dans la nature, la femelle défend vivement son nid contre les autres femelles et contre des cacatoès. Tous les oiseaux ne s’entendent pas et ils peuvent se battre dans une même cage. Demandez conseil à un vétérinaire avant toute rencontre.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-eclectus-parrot/",
+     "title": "Basic Information Sheet: Eclectus Parrot — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.birdhealth.com.au/eclectus",
+     "title": "Eclectus Parrots — Dr Rob Marshall, Bird Health"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Eclectus_roratus/",
+     "title": "Eclectus roratus — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds/company",
+     "title": "Living With Other Birds — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie du bec et des plumes (PBFD)",
+     "symptoms": "Plumes perdues là où l’oiseau ne peut pas les atteindre, comme le dessus de la tête, plumes déformées ou décolorées. Touche surtout les jeunes oiseaux.",
+     "prevention": "Hygiène stricte, peu de poussière, dépistage et longue quarantaine pour tout nouvel oiseau.",
+     "whenToConsult": "Voyez un vétérinaire dès que le plumage paraît anormal ou que l’oiseau s’affaiblit. Gardez-le à l’écart des autres oiseaux. Cette maladie virale n’a pas de remède connu."
+    },
+    {
+     "name": "Manque de vitamine A",
+     "symptoms": "Infections des sinus à répétition. Chez les oiseaux : nez qui coule, éternuements, gonflement autour des yeux, respiration difficile.",
+     "prevention": "Des légumes riches en carotène, comme la patate douce, le potiron ou la carotte. Pas de supplément à haute dose : il peut être dangereux.",
+     "whenToConsult": "Dès les premiers signes. Sans attendre s’il respire mal : des dépôts blancs et collants dans la bouche peuvent finir par bloquer la respiration."
+    },
+    {
+     "name": "Picage (plumes arrachées)",
+     "symptoms": "Plumes mâchées, abîmées ou arrachées ; dans les cas graves, l’oiseau se blesse la peau.",
+     "prevention": "Jouets variés, renouvelés souvent, moments réguliers passés avec votre oiseau, sommeil sans interruption et alimentation équilibrée.",
+     "whenToConsult": "Dès que les plumes sont abîmées : la cause peut être une maladie. Prévoyez un suivi avec un vétérinaire spécialiste des oiseaux."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/routine-care-and-safety-of-birds/illness-in-pet-birds",
+     "title": "Illness in Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.birdhealth.com.au/eclectus",
+     "title": "Eclectus Parrots — Dr Rob Marshall, Bird Health"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ }
+]
