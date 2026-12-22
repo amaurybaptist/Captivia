@@ -87,8 +87,9 @@ export class EmailChangeService {
       });
     }
 
-    // La session gardée voyage dans le jeton (haché en entier) : la table n'a pas de colonne pour elle.
-    const token = `${generateOpaqueToken()}.${sessionId ?? ''}`;
+    // La session gardée voyage dans le jeton (haché en entier) : la table n'a pas de colonne pour
+    // elle. Sans session, pas de point final : une messagerie le laisserait hors du lien.
+    const token = generateOpaqueToken() + (sessionId ? `.${sessionId}` : '');
     const { user, taken } = await this.prisma.$transaction(async (tx) => {
       const user = await lockUserRow(tx, userId);
       // Mot de passe changé pendant la vérification : elle ne vaut plus.

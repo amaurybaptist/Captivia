@@ -18,41 +18,43 @@ describe('AttemptLimiterService', () => {
     limiter = new AttemptLimiterService();
   });
 
-  it('10 échecs depuis une adresse la bloquent, sans bloquer le titulaire ailleurs', async () => {
-    for (let i = 0; i < 10; i++) await limiter.loginFailed(EMAIL, 'attaquant');
-    await expect(
-      limiter.assertLoginAllowed(EMAIL, 'attaquant'),
-    ).rejects.toMatchObject({
+  it('10 essais depuis une adresse la bloquent, sans bloquer le titulaire ailleurs', async () => {
+    for (let i = 0; i < 10; i++) await limiter.takeLogin(EMAIL, 'attaquant');
+    await expect(limiter.takeLogin(EMAIL, 'attaquant')).rejects.toMatchObject({
       response: { code: 'TOO_MANY_ATTEMPTS', retryAfter: expect.any(Number) },
     });
-    expect(await statusOf(limiter.assertLoginAllowed(EMAIL, 'maison'))).toBe(
+    expect(await statusOf(limiter.takeLogin(EMAIL, 'maison'))).toBe(200);
+  });
+
+  it('changer d’adresse IP ne donne pas d’essais sans fin : 100 par heure et par compte', async () => {
+    for (let i = 0; i < 100; i++) await limiter.takeLogin(EMAIL, `ip-${i}`);
+    expect(await statusOf(limiter.takeLogin(EMAIL, 'ip-999'))).toBe(429);
+    expect(await statusOf(limiter.takeLogin('autre@example.com', 'ip-1'))).toBe(
       200,
     );
   });
 
-  it('changer d’adresse IP ne donne pas d’essais sans fin : 100 échecs par heure et par compte', async () => {
-    for (let i = 0; i < 100; i++) await limiter.loginFailed(EMAIL, `ip-${i}`);
-    expect(await statusOf(limiter.assertLoginAllowed(EMAIL, 'ip-999'))).toBe(
-      429,
-    );
+  it('une connexion réussie remet le compteur de l’appareil à zéro et rend l’essai du compte', async () => {
+    for (let i = 0; i < 9; i++) await limiter.takeLogin(EMAIL, 'maison');
+    await limiter.takeLogin(EMAIL, 'maison');
+    await limiter.loginSucceeded(EMAIL, 'maison');
+    for (let i = 0; i < 10; i++) {
+      expect(await statusOf(limiter.takeLogin(EMAIL, 'maison'))).toBe(200);
+    }
+    // Se connecter souvent n'use pas le plafond horaire du compte.
+    for (let i = 0; i < 150; i++) {
+      await limiter.takeLogin('fidele@example.com', 'maison');
+      await limiter.loginSucceeded('fidele@example.com', 'maison');
+    }
     expect(
-      await statusOf(limiter.assertLoginAllowed('autre@example.com', 'ip-1')),
+      await statusOf(limiter.takeLogin('fidele@example.com', 'maison')),
     ).toBe(200);
   });
 
-  it('une connexion réussie remet le compteur de l’appareil à zéro', async () => {
-    for (let i = 0; i < 9; i++) await limiter.loginFailed(EMAIL, 'maison');
-    await limiter.loginSucceeded(EMAIL, 'maison');
-    for (let i = 0; i < 9; i++) await limiter.loginFailed(EMAIL, 'maison');
-    expect(await statusOf(limiter.assertLoginAllowed(EMAIL, 'maison'))).toBe(
-      200,
-    );
-  });
-
-  it('mot de passe redemandé : 10 échecs par compte, quelle que soit l’adresse', async () => {
-    for (let i = 0; i < 10; i++) await limiter.passwordCheckFailed('u1');
-    expect(await statusOf(limiter.assertPasswordCheckAllowed('u1'))).toBe(429);
-    expect(await statusOf(limiter.assertPasswordCheckAllowed('u2'))).toBe(200);
+  it('mot de passe redemandé : 10 essais par compte, quelle que soit l’adresse', async () => {
+    for (let i = 0; i < 10; i++) await limiter.takePasswordCheck('u1');
+    expect(await statusOf(limiter.takePasswordCheck('u1'))).toBe(429);
+    expect(await statusOf(limiter.takePasswordCheck('u2'))).toBe(200);
   });
 
   it('5 e-mails de réinitialisation par heure et par adresse', async () => {

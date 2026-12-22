@@ -13,6 +13,7 @@ import { EntitlementService } from '../entitlement/entitlement.service';
 import { pointsToGrade } from '../grade/grade.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { hashOpaqueToken } from './opaque-token';
+import { unusedSuccessor } from './refresh-replay';
 import { lockUserRow } from './user-lock';
 
 const invalidGuestSession = () =>
@@ -110,13 +111,17 @@ export class GuestClaimService {
           },
         },
       });
+      const now = new Date();
       const guest = session?.user;
       if (
+        !session ||
         !guest?.isGuest ||
-        session!.revokedAt ||
-        session!.expiresAt.getTime() <= Date.now() ||
-        (session!.tokenVersion !== null &&
-          session!.tokenVersion !== guest.tokenVersion)
+        session.expiresAt.getTime() <= now.getTime() ||
+        (session.tokenVersion !== null &&
+          session.tokenVersion !== guest.tokenVersion) ||
+        // Même tolérance qu'au renouvellement : sans elle, une réponse perdue juste avant la
+        // connexion ferait perdre l'animal.
+        (session.revokedAt && !(await unusedSuccessor(tx, session, true, now)))
       ) {
         throw invalidGuestSession();
       }

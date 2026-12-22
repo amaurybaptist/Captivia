@@ -1,4 +1,5 @@
 import type { INestApplication } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import * as request from 'supertest';
 import { MailMessage, MailService } from '../src/mail/mail.service';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -266,6 +267,21 @@ describe('Sécurité du compte (e2e)', () => {
       await as(account.accessToken, 'delete', '/users/me')
         .send({ password: PASSWORD })
         .expect(429);
+    });
+
+    it('essais envoyés tous en même temps : dix vérifiés au plus', async () => {
+      const account = await register('burst');
+      const answers = await Promise.all(
+        Array.from({ length: 25 }, (_, i) =>
+          as(account.accessToken, 'post', '/auth/change-password').send({
+            currentPassword: `essai-${i}-faux`,
+            newPassword: 'nouvelle-phrase-42',
+          }),
+        ),
+      );
+      const count = (status: number) =>
+        answers.filter((res) => res.status === status).length;
+      expect([count(401), count(429)]).toEqual([10, 15]);
     });
 
     it('connexion : 10 échecs bloquent l’adresse fautive, pas le titulaire', async () => {
@@ -542,6 +558,29 @@ describe('Sécurité du compte (e2e)', () => {
       expect(Number(over.headers['retry-after'])).toBeGreaterThan(3600);
     });
 
+    it('jeton d’accès antérieur à la liste des appareils : le lien reste cliquable en entier', async () => {
+      const account = await register('legacy');
+      // Émis par la version précédente de l'API : pas de `sid`.
+      const [, body] = account.accessToken.split('.');
+      const {
+        sid: _sid,
+        exp: _exp,
+        iat: _iat,
+        ...claims
+      } = JSON.parse(Buffer.from(body, 'base64url').toString()) as Record<
+        string,
+        unknown
+      >;
+      const legacy = app.get(JwtService).sign(claims);
+      await change(legacy, email('legacy-new')).expect(200);
+      const [mail] = await mailsTo(email('legacy-new'));
+      // Un point final serait laissé hors du lien par la plupart des messageries.
+      expect(linkToken(mail)).toMatch(/[A-Za-z0-9]$/);
+      await http('post', '/auth/confirm-email-change')
+        .send({ token: linkToken(mail) })
+        .expect(200);
+    });
+
     it('invité refusé', async () => {
       const visitor = await guest();
       const res = await change(visitor.accessToken, email('guest')).expect(403);
@@ -635,6 +674,28 @@ describe('Sécurité du compte (e2e)', () => {
         code(
           await claim(account.accessToken, visitor.refreshToken).expect(400),
         ),
+      ).toBe('GUEST_SESSION_INVALID');
+    });
+
+    it('réponse perdue au dernier renouvellement : l’ancien jeton suffit encore, sauf s’il a été remplacé pour de bon', async () => {
+      const visitor = await guest();
+      await addAnimal(visitor.accessToken, 'Pixel');
+      const refresh = (refreshToken: string) =>
+        http('post', '/auth/refresh').send({ refreshToken }).expect(200);
+      // La réponse n'arrive jamais : l'appareil ne connaît que l'ancien jeton.
+      await refresh(visitor.refreshToken);
+      const account = await register('lost');
+      await claim(account.accessToken, visitor.refreshToken).expect(200);
+      expect(
+        await prisma.animal.count({ where: { userId: account.user.id } }),
+      ).toBe(1);
+
+      const other = await guest();
+      const next = bodyOf<AuthBody>(await refresh(other.refreshToken));
+      await refresh(next.refreshToken);
+      const second = await register('replayed');
+      expect(
+        code(await claim(second.accessToken, other.refreshToken).expect(400)),
       ).toBe('GUEST_SESSION_INVALID');
     });
 

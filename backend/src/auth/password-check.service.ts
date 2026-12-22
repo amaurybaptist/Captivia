@@ -27,15 +27,12 @@ export class PasswordCheckService {
   async verify(userId: string, password: string | undefined): Promise<User> {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
     if (!user) throw new UnauthorizedException();
-    await this.attempts.assertPasswordCheckAllowed(userId);
+    await this.attempts.takePasswordCheck(userId);
     const valid =
       typeof password === 'string' &&
       user.passwordHash !== null &&
       (await bcrypt.compare(password, user.passwordHash));
-    if (!valid) {
-      await this.attempts.passwordCheckFailed(userId);
-      throw invalidPassword();
-    }
+    if (!valid) throw invalidPassword();
     await this.attempts.passwordCheckSucceeded(userId);
     return user;
   }

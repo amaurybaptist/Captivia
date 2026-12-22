@@ -33,6 +33,7 @@ import {
 } from './password-check.service';
 import { assertNewPassword } from './password-policy';
 import { toPublicUser } from './public-user';
+import { unusedSuccessor } from './refresh-replay';
 import { LockedUser, isUniqueViolation, lockUserRow } from './user-lock';
 import {
   BCRYPT_ROUNDS,
@@ -43,7 +44,6 @@ import {
   EMAIL_VERIFICATION_TTL_MS,
   LAST_ACTIVE_TOUCH_INTERVAL_MS,
   PASSWORD_RESET_TTL_MS,
-  REFRESH_REPLAY_GRACE_MS,
   normalizeEmail,
   refreshTokenTtlMs,
 } from './auth.constants';
@@ -172,7 +172,8 @@ export class AuthService implements OnModuleInit {
     const { password } = loginDto;
     const email = normalizeEmail(loginDto.email);
     const ip = context.ip ?? 'unknown';
-    await this.attempts.assertLoginAllowed(email, ip);
+    // Compté avant la vérification : des essais simultanés passeraient tous le contrôle.
+    await this.attempts.takeLogin(email, ip);
 
     const user = await this.prisma.user.findUnique({
       where: { email },
@@ -188,7 +189,6 @@ export class AuthService implements OnModuleInit {
 
     // Un invité n'a ni e-mail ni mot de passe : jamais authentifié par cette route.
     if (!user || user.isGuest || !user.passwordHash || !isPasswordValid) {
-      await this.attempts.loginFailed(email, ip);
       throw new UnauthorizedException('Invalid credentials');
     }
     await this.attempts.loginSucceeded(email, ip);
@@ -602,7 +602,7 @@ export class AuthService implements OnModuleInit {
         };
 
         const lost = record.replacedById
-          ? await this.unusedSuccessor(tx, record, user.isGuest, now)
+          ? await unusedSuccessor(tx, record, user.isGuest, now)
           : null;
         if (record.replacedById && !lost) {
           return revokeFamily('réutilisation détectée');
@@ -664,22 +664,6 @@ export class AuthService implements OnModuleInit {
       accessToken: this.signAccessToken(outcome.user, outcome.familyId),
       refreshToken: newToken,
     };
-  }
-
-  /** Successeur d'un token consommé, s'il n'a jamais servi et que le délai le permet ; sinon null. */
-  private async unusedSuccessor(
-    tx: Prisma.TransactionClient,
-    record: { replacedById: string | null; revokedAt: Date | null },
-    isGuest: boolean,
-    now: Date,
-  ): Promise<{ id: string } | null> {
-    if (!record.replacedById || !record.revokedAt) return null;
-    const age = now.getTime() - record.revokedAt.getTime();
-    if (!isGuest && age > REFRESH_REPLAY_GRACE_MS) return null;
-    return tx.refreshToken.findFirst({
-      where: { id: record.replacedById, revokedAt: null, replacedById: null },
-      select: { id: true },
-    });
   }
 
   /**

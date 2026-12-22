@@ -54,27 +54,24 @@ export class AttemptLimiterService {
     duration: 60 * MINUTE,
   });
 
-  /** 429 si le compte a épuisé ses essais ; à appeler AVANT la vérification du mot de passe. */
-  async assertLoginAllowed(email: string, ip: string): Promise<void> {
-    await this.assertNotExhausted(this.loginPair, `${email}|${ip}`);
-    await this.assertNotExhausted(this.loginAccount, email);
+  /**
+   * Prend un essai de connexion, ou 429. À appeler AVANT de vérifier le mot de passe : comptés
+   * après coup, des essais envoyés ensemble passeraient tous.
+   */
+  async takeLogin(email: string, ip: string): Promise<void> {
+    await this.take(this.loginPair, `${email}|${ip}`);
+    await this.take(this.loginAccount, email);
   }
 
-  async loginFailed(email: string, ip: string): Promise<void> {
-    await this.count(this.loginPair, `${email}|${ip}`);
-    await this.count(this.loginAccount, email);
-  }
-
+  /** Bon mot de passe : l'essai est rendu, l'appareil repart de zéro. */
   async loginSucceeded(email: string, ip: string): Promise<void> {
     await this.loginPair.delete(`${email}|${ip}`);
+    await this.loginAccount.reward(email);
   }
 
-  async assertPasswordCheckAllowed(userId: string): Promise<void> {
-    await this.assertNotExhausted(this.passwordCheck, userId);
-  }
-
-  async passwordCheckFailed(userId: string): Promise<void> {
-    await this.count(this.passwordCheck, userId);
+  /** Prend un essai de mot de passe redemandé, ou 429 ; mêmes règles que `takeLogin`. */
+  async takePasswordCheck(userId: string): Promise<void> {
+    await this.take(this.passwordCheck, userId);
   }
 
   async passwordCheckSucceeded(userId: string): Promise<void> {
@@ -86,14 +83,9 @@ export class AttemptLimiterService {
     return (await this.count(this.resetMail, email)) === null;
   }
 
-  private async assertNotExhausted(
-    limiter: RateLimiterMemory,
-    key: string,
-  ): Promise<void> {
-    const state = await limiter.get(key);
-    if (state && state.consumedPoints >= limiter.points) {
-      throw tooManyAttempts(state.msBeforeNext);
-    }
+  private async take(limiter: RateLimiterMemory, key: string): Promise<void> {
+    const exceeded = await this.count(limiter, key);
+    if (exceeded) throw tooManyAttempts(exceeded.msBeforeNext);
   }
 
   /** Compte un essai ; renvoie l'état du compteur s'il est dépassé, sinon `null`. */
