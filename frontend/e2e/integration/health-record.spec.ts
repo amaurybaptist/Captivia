@@ -1,28 +1,15 @@
 import { test, expect } from '@playwright/test';
+import { openAnimal } from '../support/session';
 
 /**
  * Tests du carnet de santé : formulaire lisible, champs visibles, possibilité de cocher le type et de remplir titre/date/notes.
  */
 test.describe('Carnet de santé (health record)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/fr/mes-animaux');
-    await page.waitForLoadState('networkidle').catch(() => {});
-    if (page.url().includes('/login')) {
-      test.skip();
-    }
+    await openAnimal(page);
   });
 
   test('ouvre le modal et affiche tous les champs avec labels visibles', async ({ page }) => {
-    // Aller sur la fiche du premier animal si présent
-    const animalLink = page.locator('a[href*="/mes-animaux/"]').first();
-    const hasAnimal = await animalLink.isVisible().catch(() => false);
-    if (!hasAnimal) {
-      test.skip();
-      return;
-    }
-    await animalLink.click();
-    await page.waitForURL(/\/mes-animaux\/[^/]+/).catch(() => {});
-
     // Cliquer sur "Ajouter une entrée" (carnet de santé)
     const addEntryBtn = page.getByRole('button', { name: /ajouter une entrée|add entry/i });
     await addEntryBtn.click();
@@ -39,15 +26,11 @@ test.describe('Carnet de santé (health record)', () => {
     const radios = dialog.getByRole('radio');
     await expect(radios).toHaveCount(3);
 
-    // Labels pour Titre, Date, Notes
-    await expect(dialog.getByText(/titre de l'entrée|entry title/i)).toBeVisible();
-    await expect(dialog.getByText(/^date$/i).first()).toBeVisible();
-    await expect(dialog.getByText(/notes \(facultatif\)|notes \(optional\)/i)).toBeVisible();
-
-    // Champs de formulaire
-    await expect(dialog.locator('#health-title')).toBeVisible();
-    await expect(dialog.locator('#health-date')).toBeVisible();
-    await expect(dialog.locator('#health-notes')).toBeVisible();
+    // Champs de formulaire, chacun relié à son libellé
+    await expect(dialog.getByLabel(/titre de l'entrée|entry title/i)).toHaveAttribute('id', 'health-title');
+    await expect(dialog.getByLabel(/^date/i)).toHaveAttribute('id', 'health-date');
+    await expect(dialog.getByLabel(/^notes/i)).toHaveAttribute('id', 'health-notes');
+    for (const id of ['health-title', 'health-date', 'health-notes']) await expect(dialog.locator(`#${id}`)).toBeVisible();
 
     // Boutons Enregistrer et Annuler
     await expect(dialog.getByRole('button', { name: /enregistrer|save/i })).toBeVisible();
@@ -55,15 +38,6 @@ test.describe('Carnet de santé (health record)', () => {
   });
 
   test('permet de choisir un type (radio), remplir titre et date, et enregistrer', async ({ page }) => {
-    const animalLink = page.locator('a[href*="/mes-animaux/"]').first();
-    const hasAnimal = await animalLink.isVisible().catch(() => false);
-    if (!hasAnimal) {
-      test.skip();
-      return;
-    }
-    await animalLink.click();
-    await page.waitForURL(/\/mes-animaux\/[^/]+/).catch(() => {});
-
     const addEntryBtn = page.getByRole('button', { name: /ajouter une entrée|add entry/i });
     await addEntryBtn.click();
 
@@ -74,11 +48,13 @@ test.describe('Carnet de santé (health record)', () => {
     await expect(dialog.getByRole('radio', { name: /vaccin|vaccine/i })).toHaveCount(0);
     await dialog.getByRole('radio', { name: /opération|surgery/i }).check();
 
-    // Remplir le titre
-    await dialog.locator('#health-title').fill('Stérilisation');
+    // Titre propre à ce passage : le compte peut servir plusieurs fois.
+    const title = `Stérilisation ${Date.now()}`;
+    await dialog.locator('#health-title').fill(title);
 
     // Remplir la date (aujourd'hui)
-    const today = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     await dialog.locator('#health-date').fill(today);
 
     // Optionnel : notes
@@ -87,10 +63,14 @@ test.describe('Carnet de santé (health record)', () => {
     // Enregistrer
     await dialog.getByRole('button', { name: /enregistrer|save/i }).click();
 
-    // Le modal se ferme et soit une nouvelle entrée apparaît, soit pas d'erreur visible
+    // La fenêtre se ferme et l'entrée se relit dans la rubrique.
     await expect(dialog).not.toBeVisible({ timeout: 5000 });
-    // Pas d'alerte erreur
-    const errorAlert = page.getByRole('alert').filter({ hasText: /erreur|error/i });
-    await expect(errorAlert).not.toBeVisible().catch(() => {});
+    const section = page.getByRole('region', { name: /antécédents/i });
+    await expect(section.getByRole('heading', { name: title })).toBeVisible();
+    await expect(section.getByRole('listitem').filter({ hasText: title }).getByText('Contrôle dans dix jours')).toBeVisible();
+
+    // Relue après rechargement : elle vient bien du serveur.
+    await page.reload();
+    await expect(section.getByRole('heading', { name: title })).toBeVisible({ timeout: 20_000 });
   });
 });
