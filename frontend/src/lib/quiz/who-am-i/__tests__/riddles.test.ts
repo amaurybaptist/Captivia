@@ -23,7 +23,7 @@ const sources: {
 
 /** Nombres d'un texte, virgule décimale et espace des milliers compris, écrits à l'anglaise. */
 const numbers = (text: string) =>
-  (text.replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) ?? []).map(
+  (text.replace(/(\d)[\s\u00a0\u202f.,](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) ?? []).map(
     (value) => value.replace(',', '.'),
   );
 

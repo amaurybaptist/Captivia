@@ -1,0 +1,2554 @@
+{
+  "sourceSha256": "dfa8bfd69a0ca1669535beb0b1b7310f0c26535a8066cded1d7c65fd214fd9b5",
+  "locale": "de",
+  "questions": [
+    {
+      "id": "companions-001",
+      "animal": "Hund",
+      "prompt": "Jemand schließt einen Hund in die Arme. Der Hund dreht den Kopf weg, legt die Ohren an und gähnt. Was zeigt er damit?",
+      "options": [
+        "Dass ihm die Umarmung unangenehm ist",
+        "Dass er länger umarmt werden möchte",
+        "Dass er vor lauter Wohlgefühl einschläft",
+        "Dass er sein Futter haben will"
+      ],
+      "explanation": "In einer Umarmung kann ein Hund nicht mehr ausweichen, und viele Hunde mögen das nicht. Das zeigen sie, indem sie den Kopf wegdrehen und die Ohren anlegen. Das Gähnen dient eher dazu, Anspannung abzubauen, als dass es Müdigkeit verrät. Öffnen Sie die Arme und bieten Sie lieber eine Streicheleinheit oder ein Spiel an.",
+      "didYouKnow": "Auch wenn ein Hund sich über die Nase leckt, kann das ein Zeichen von Stress sein: Vielleicht versucht er sich zu beruhigen, ähnlich wie ein Kind, das am Daumen lutscht.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-002",
+      "animal": "Hund",
+      "prompt": "Ein Hund, den Sie nicht kennen, wedelt mit dem Schwanz. Was lässt sich daraus schließen?",
+      "options": [
+        "Dass er sich freut und spielen will",
+        "Dass er sich streicheln lässt",
+        "Dass er sich vielleicht freut oder unsicher ist",
+        "Dass er Ihnen schon einmal begegnet ist"
+      ],
+      "explanation": "Ein Hund wedelt, wenn er aufgeregt ist, aber auch, wenn er unsicher ist. Der Schwanz allein genügt also nicht: Achten Sie auf den ganzen Körper, das Gesicht und das, was ringsum geschieht. Ein lockerer Körper und ein entspanntes Gesicht sind gute Zeichen. Ein tief gehaltener Schwanz, der nur leicht wedelt, verrät meist Unsicherheit.",
+      "didYouKnow": "Ein Schwanz, der wie ein Propeller im Kreis wirbelt, gilt in der Regel nur Menschen und Hunden, die das Tier gut kennt.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-003",
+      "animal": "Hund",
+      "prompt": "Ihr Hund knurrt, wenn jemand sich seinem Körbchen nähert. Wie reagieren Sie richtig?",
+      "options": [
+        "Mit ihm schimpfen, damit er sich nicht mehr traut",
+        "Weitergehen, damit er sich daran gewöhnt",
+        "Ihn anstarren, bis er still ist",
+        "Stehen bleiben und ihm Raum lassen"
+      ],
+      "explanation": "Knurren ist eine Warnung: Der Hund fühlt sich unwohl oder hat Angst und bittet um Abstand. Wird er dafür bestraft, lernt er womöglich, nicht mehr zu warnen und gleich zu beißen. Gehen Sie weg, suchen Sie nach dem Auslöser und sprechen Sie in der Tierarztpraxis darüber, wenn es wieder vorkommt.",
+      "didYouKnow": "Unter Hunden ist ein direkter, starrer Blick eine Drohung oder eine Herausforderung. Starren Sie einem Hund deshalb besser nicht in die Augen.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-004",
+      "animal": "Hund",
+      "prompt": "Sie kommen nach Hause, finden ein zerfetztes Kissen und werden laut. Ihr Hund senkt den Kopf und legt die Ohren an. Warum?",
+      "options": [
+        "Er bereut, dass er das Kissen zerstört hat",
+        "Er reagiert auf Ihren Ärger",
+        "Er verstellt sich, damit Sie ihm verzeihen",
+        "Er gesteht Ihnen seine Untat"
+      ],
+      "explanation": "Mit diesem „schuldbewussten“ Blick versucht der Hund, einen Menschen zu beschwichtigen, der verärgert wirkt. Er bringt Ihren Ärger nicht mit dem in Verbindung, was er vorher getan hat. Wenn Sie nach der Rückkehr schimpfen, ist er beim nächsten Mal nur noch ängstlicher. Räumen Sie kommentarlos auf und suchen Sie die Ursache.",
+      "didYouKnow": "In einer Studie mit 14 Hunden zeigte sich der schuldbewusste Blick häufiger, wenn der Mensch schimpfte, und dieser Effekt war bei den Hunden stärker, die gehorcht hatten.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-005",
+      "animal": "Hund",
+      "prompt": "Es sind 22 °C und Sie fahren mit dem Auto einkaufen. Wo ist Ihr Hund sicher aufgehoben?",
+      "options": [
+        "Im Auto, im Schatten geparkt",
+        "Im Auto, die Fenster einen Spalt offen",
+        "Zu Hause, an einem kühlen Platz",
+        "Im Auto, mit laufender Klimaanlage"
+      ],
+      "explanation": "Selbst bei 22 °C Außentemperatur kann es im Auto innerhalb einer Stunde 47 °C heiß werden. Weder Schatten noch offene Fenster reichen aus, und die Klimaanlage kann ausfallen, ohne dass Sie es merken. Lassen Sie Ihren Hund bei mildem oder warmem Wetter nie allein im Auto, auch nicht für ein paar Minuten.",
+      "didYouKnow": "Das Auto ist nicht die einzige Falle: Auch ein Wintergarten, ein Wohnwagen, ein Gartenhäuschen oder ein Zelt heizt sich schnell auf.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-006",
+      "animal": "Hund",
+      "prompt": "In welcher Situation kommt es bei Hunden am häufigsten zu einem Hitzschlag?",
+      "options": [
+        "In einem geschlossenen Auto",
+        "Bei einem Schläfchen in der Sonne",
+        "Bei Anstrengung oder beim Spielen",
+        "In einem schlecht gelüfteten Zimmer"
+      ],
+      "explanation": "Man denkt zuerst an das Auto, doch in Großbritannien treten fast drei von vier Hitzschlägen beim Spielen oder bei Bewegung auf. Ein Hund schwitzt kaum und rennt oft weiter, obwohl ihm längst zu heiß ist. Gehen Sie an heißen Tagen frühmorgens oder abends hinaus und beenden Sie das Spiel, bevor er es tut.",
+      "didYouKnow": "Hunde mit flacher Schnauze wie Mops oder Bulldogge sind stärker durch Hitzschlag gefährdet: Das Hecheln kühlt sie schlechter ab.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-007",
+      "animal": "Hund",
+      "prompt": "Ihr Hund hat einen Hitzschlag. Sie haben ihn in den Schatten gebracht. Was tun Sie als Nächstes?",
+      "options": [
+        "Ihn in ein nasses Handtuch wickeln",
+        "Ohne Kühlung mit dem Auto losfahren",
+        "Kaltes Wasser über seinen Körper gießen",
+        "Ihn zwingen, viel Wasser zu trinken"
+      ],
+      "explanation": "Je länger ein Hund überhitzt bleibt, desto größer wird die Gefahr: Kühlen Sie ihn zuerst, rufen Sie in der Tierarztpraxis an und bringen Sie ihn dann unverzüglich hin. Leitungswasser ist geeignet; sparen Sie Nase und Maul aus. Ein aufgelegtes nasses Handtuch würde die Wärme stauen. Bieten Sie ihm Wasser an, ohne ihn zu zwingen.",
+      "didYouKnow": "Die normale Körpertemperatur eines Hundes liegt meist zwischen 38 und 39 °C. Über 40 °C droht ein Hitzschlag.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-008",
+      "animal": "Hund",
+      "prompt": "Ihr Hund hat ein paar Rosinen gefressen und wirkt putzmunter. Was tun Sie?",
+      "options": [
+        "Abwarten, ob er krank wird",
+        "Sofort in der Tierarztpraxis anrufen",
+        "Ihn selbst zum Erbrechen bringen",
+        "Ihm eine große Mahlzeit geben"
+      ],
+      "explanation": "Weintrauben und Rosinen können die Nieren eines Hundes schädigen, manchmal schon in sehr kleiner Menge. Manche Hunde zeigen kaum Anzeichen, andere erkranken schwer, und vorhersagen lässt sich das nicht. Rufen Sie an, bevor Symptome auftreten: Ob der Hund erbrechen soll, muss tierärztlich entschieden werden.",
+      "didYouKnow": "Hat ein Hund Trauben schon einmal gut vertragen, schützt ihn das nicht: Beim nächsten Mal kann er schwer erkranken.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-009",
+      "animal": "Hund",
+      "prompt": "Welches dieser Produkte kann Xylit enthalten, das für Hunde sehr giftig ist?",
+      "options": [
+        "In Wasser gekochter weißer Reis",
+        "Gegarte Hähnchenbrust",
+        "Zuckerfreier Kaugummi",
+        "Rohe Karotte in Stücken"
+      ],
+      "explanation": "Xylit ersetzt den Zucker in manchen Kaugummis, Bonbons, Kuchen und Zahnpasten. Bei Hunden kann schon eine kleine Menge den Blutzucker stark absinken lassen und die Leber schädigen. Bewahren Sie Taschen und Packungen außer Reichweite auf. Hat der Hund etwas davon verschluckt, rufen Sie sofort in einer Tierarztpraxis oder beim Giftnotruf an.",
+      "didYouKnow": "Auf manchen Etiketten steht Xylit unter einem anderen Namen: „Birkenzucker“.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-010",
+      "animal": "Hund",
+      "prompt": "Welche Schokolade ist bei gleicher Menge für einen Hund in der Regel am gefährlichsten?",
+      "options": [
+        "Milchschokolade",
+        "Weiße Schokolade",
+        "Milchschokolade mit Nugat",
+        "Dunkle Schokolade"
+      ],
+      "explanation": "Die Gefahr geht vor allem von Theobromin aus, einem Stoff im Kakao, den Hunde schlecht vertragen. Dunkle Schokolade, Backschokolade und Kakaopulver enthalten meist mehr davon als Milchschokolade. Keine Schokolade ist für Ihren Hund geeignet: Hat er welche gefressen, auch nur wenig, rufen Sie in Ihrer Tierarztpraxis an.",
+      "didYouKnow": "An Weihnachten zerreißt mancher Hund das Geschenkpapier, um an die Pralinen zu kommen: Bewahren Sie solche Päckchen außer Reichweite auf.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-011",
+      "animal": "Hund",
+      "prompt": "Ein Hund hat ein Gericht mit Zwiebeln gefressen. Wann zeigen sich die Anzeichen einer Vergiftung meistens?",
+      "options": [
+        "Nach einigen Tagen",
+        "Innerhalb von zehn Minuten",
+        "In der ersten Stunde",
+        "Nach mehreren Monaten"
+      ],
+      "explanation": "Zwiebeln, Knoblauch, Schnittlauch und Lauch können die roten Blutkörperchen schädigen, die den Sauerstoff transportieren. Anzeichen sind schon am ersten Tag möglich, lassen aber oft einige Tage auf sich warten. Ein Hund, der heute Abend munter ist, ist also nicht außer Gefahr: Rufen Sie unverzüglich in der Tierarztpraxis an.",
+      "didYouKnow": "Ungewöhnliche Müdigkeit, blasses Zahnfleisch oder erschwerte Atmung können auf diesen Mangel an roten Blutkörperchen hinweisen, die sogenannte Anämie.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-012",
+      "animal": "Hund",
+      "prompt": "Wenn Sie weg sind, bellt Ihr Hund nicht und macht nichts kaputt. Was beweist das?",
+      "options": [
+        "Nichts: Er kann still leiden",
+        "Dass er bis zu Ihrer Rückkehr schläft",
+        "Dass er sich gut ans Alleinsein gewöhnt hat",
+        "Dass er alt genug ist, um allein zu bleiben"
+      ],
+      "explanation": "Laut der RSPCA, einer großen britischen Tierschutzorganisation, kommen acht von zehn Hunden mit dem Alleinsein schlecht zurecht, und die Hälfte zeigt dabei keine deutlichen Anzeichen. Filmen Sie ihn ab und zu, während Sie weg sind. Läuft er im Kreis, hechelt er oder verschmäht er ein Leckerli, das er sonst mag, braucht er Hilfe, um das Alleinbleiben zu lernen.",
+      "didYouKnow": "Die RSPCA empfiehlt, einen Hund nicht länger als vier Stunden allein zu lassen, einen Welpen deutlich kürzer.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-013",
+      "animal": "Hund",
+      "prompt": "Ein Hund kaut an einem Knochen. Sie strecken die Hand aus: Er erstarrt, wird ganz steif und fixiert Sie. Was bedeutet das?",
+      "options": [
+        "Er fühlt sich bedroht und könnte beißen",
+        "Er ist folgsam und wartet auf ein Kommando",
+        "Er möchte den Knochen mit Ihnen teilen",
+        "Er entspannt sich, weil Sie da sind"
+      ],
+      "explanation": "Ein erstarrter Körper und ein starrer Blick zeigen sehr starken Stress. Hält die Bedrohung an, kann der Hund knurren, in die Luft schnappen oder beißen. Ziehen Sie die Hand ruhig zurück, gehen Sie weg und lassen Sie ihn fertig kauen. Bringen Sie Kindern bei, einen fressenden Hund nicht zu stören.",
+      "didYouKnow": "Bevor es so weit kommt, sendet ein Hund oft leise Signale: Er wendet den Kopf ab, zeigt das Weiße im Auge oder geht weg.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-014",
+      "animal": "Hund",
+      "prompt": "Wie viel Schlaf brauchen die meisten Hunde laut Tierschutzorganisationen innerhalb von 24 Stunden?",
+      "options": [
+        "Etwa 4 Stunden",
+        "Etwa 6 Stunden",
+        "Etwa 8 Stunden",
+        "Mindestens 12 Stunden"
+      ],
+      "explanation": "Diese Organisationen sprechen von 12 bis 16 Stunden am Tag, bei Welpen und alten Hunden von noch mehr. Eine Studie hat etwas weniger gemessen, rund 10 Stunden. Bieten Sie Ihrem Hund mehrere ruhige Plätze an und stören Sie ihn dort nicht, wenn er sich ausruht. Verändert sich sein Schlaf, sprechen Sie in der Tierarztpraxis darüber.",
+      "didYouKnow": "Laut einer britischen Umfrage könnten Hunde, die weniger als zehn Stunden am Tag schlafen, häufiger knurren oder beißen.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-015",
+      "animal": "Hund",
+      "prompt": "Beim Spaziergang bleibt Ihr Hund lange an einem Busch stehen und schnuppert. Was tut er?",
+      "options": [
+        "Er gehorcht Ihnen absichtlich nicht",
+        "Er zeigt, dass er hungrig ist",
+        "Er gibt zu verstehen, dass er heimwill",
+        "Er erkundet, was um ihn herum los ist"
+      ],
+      "explanation": "Schnuppern ist ein natürliches Verhalten und für einen Hund einer der wichtigsten Wege, seine Umgebung kennenzulernen. Ihn bei jedem Halt weiterzuziehen, kann sehr frustrierend für ihn sein. Lassen Sie ihm Zeit, wechseln Sie die Strecken und planen Sie regelmäßig einen Spaziergang ein, bei dem er die Gerüche aussucht.",
+      "didYouKnow": "Schnüffeln beschäftigt auch den Kopf: Ein Spaziergang, bei dem der Hund in seinem Tempo schnuppern darf, ist eine gute geistige Anregung.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-016",
+      "animal": "Hund",
+      "prompt": "Welches Anzeichen lässt bei einem großen Hund eine Magendrehung befürchten, einen lebensbedrohlichen Notfall?",
+      "options": [
+        "Würgen, ohne dass etwas herauskommt",
+        "Ein kurzer Schluckauf gleich nach dem Fressen",
+        "Ein Rülpser nach dem Trinken",
+        "Schnarchen beim Mittagsschlaf"
+      ],
+      "explanation": "Bei dieser Erkrankung füllt sich der Magen mit Gas und verdreht sich dann. Der Hund ist unruhig, würgt und bringt nichts oder nur etwas Schaum hervor. Sein Bauch kann anschwellen, doch das ist nicht immer zu sehen. Warten Sie nicht auf Besserung: Rufen Sie sofort in einer Tierarztpraxis oder Tierklinik an, bei Tag und bei Nacht.",
+      "didYouKnow": "Es kann jeden Hund treffen, vor allem aber Riesenrassen oder Rassen mit tiefem Brustkorb wie die Deutsche Dogge oder den Deutschen Schäferhund.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-017",
+      "animal": "Hund",
+      "prompt": "Ihr alter Hund wird langsamer und steht ganz steif auf. Welche Entscheidung ist die beste?",
+      "options": [
+        "Ihn länger rennen lassen",
+        "Ihn untersuchen lassen",
+        "Es auf das Alter schieben",
+        "Alle Spaziergänge streichen"
+      ],
+      "explanation": "Oft heißt es, ein Hund werde langsamer, weil er alt wird. Manchmal stimmt das, doch es können auch Schmerzen dahinterstecken, etwa durch Arthrose, einen Verschleiß der Gelenke. Eine Untersuchung bringt Klarheit und ermöglicht Hilfe. Vermeiden Sie bis dahin plötzliche Belastungen.",
+      "didYouKnow": "Manche Hunde verbergen ihre Schmerzen sehr gut: Auch eine Steifheit, die harmlos wirkt, ist einen Besuch in der Praxis wert.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-018",
+      "animal": "Hund",
+      "prompt": "Ihr Hund frisst mit Appetit. Was sagt das über den Zustand seiner Zähne?",
+      "options": [
+        "Sie sind gesund, sonst würde er nicht fressen",
+        "Sie müssen nicht kontrolliert werden",
+        "Sie reinigen sich ganz von selbst",
+        "Sie können ihm trotzdem wehtun"
+      ],
+      "explanation": "Die meisten Hunde mit Zahnproblemen fressen weiter, auch wenn sie Schmerzen haben. Der Appetit beweist also nichts. Schauen Sie ihm regelmäßig ins Maul, lassen Sie es mindestens einmal im Jahr kontrollieren und putzen Sie ihm möglichst täglich die Zähne, mit einer Zahnpasta für Hunde.",
+      "didYouKnow": "Zahnpasta für Menschen kann für einen Hund giftig sein. Für ihn gibt es eigene Sorten, mit Hühnchen- oder Lebergeschmack.",
+      "imageCaption": "Hund"
+    },
+    {
+      "id": "companions-019",
+      "animal": "Katze",
+      "prompt": "Eine Katze kommt auf Sie zu, den Schwanz senkrecht aufgestellt, den Körper entspannt. Was will sie sagen?",
+      "options": [
+        "Dass sie gleich angreift",
+        "Dass sie Angst vor Ihnen hat",
+        "Dass sie Sie freundlich begrüßt",
+        "Dass sie ihr Revier verteidigt"
+      ],
+      "explanation": "Ein steil aufgestellter Schwanz kündigt in der Regel freundliche Absichten an, gegenüber Menschen ebenso wie gegenüber anderen Katzen. Lassen Sie die Katze kommen und halten Sie ihr sanft die Hand hin, damit sie selbst über den Kontakt entscheidet. Verwechseln Sie das nicht mit einem buschigen Schwanz und gesträubtem Fell: Dann braucht sie Abstand.",
+      "didYouKnow": "Wenn eine Katze Kopf oder Wange an Ihnen reibt, hinterlässt sie dort ihren Geruch: Sie markiert Sie als jemanden, bei dem sie sich sicher fühlt.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-020",
+      "animal": "Katze",
+      "prompt": "Ihre Katze schaut Sie an, schließt langsam die Augen und öffnet sie wieder. Wie können Sie antworten?",
+      "options": [
+        "Selbst langsam blinzeln",
+        "Sie anstarren, ohne zu blinzeln",
+        "Ihr sanft auf die Nase pusten",
+        "Dicht vor ihr „pss pss“ machen"
+      ],
+      "explanation": "Dieses langsame Blinzeln zeigt, dass die Katze in Ihrer Gegenwart entspannt ist. Sie können ihr dasselbe sagen: Blinzeln Sie langsam und drehen Sie den Kopf ein wenig zur Seite. Starren Sie sie nicht an, das kann sie als Drohung auffassen, und vermeiden Sie „sss“-Laute, die wie Fauchen klingen.",
+      "didYouKnow": "In einer Studie gingen Katzen eher auf eine fremde Person zu, wenn beide sich zuvor langsam angeblinzelt hatten, als wenn die Person ein neutrales Gesicht gemacht hatte.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-021",
+      "animal": "Katze",
+      "prompt": "Ihre Katze rollt sich vor Ihnen auf den Rücken und zeigt ihren Bauch. Was bedeutet das meistens?",
+      "options": [
+        "„Hallo, ich vertraue dir“",
+        "„Streichle mir den Bauch“",
+        "„Ich ordne mich dir unter“",
+        "„Ich habe Bauchschmerzen“"
+      ],
+      "explanation": "Der Bauch ist eine sehr empfindliche Stelle. Ihn zu zeigen, ist oft ein Zeichen von Vertrauen und ein Gruß, selten eine Bitte, dort gestreichelt zu werden. Antworten Sie mit einem Streicheln am Kopf. Wenn sie nach Ihrer Hand greift, sobald Sie den Bauch berühren, ist das kein Verrat: Sie schützt sich.",
+      "didYouKnow": "Auch eine unkastrierte Kätzin kann sich während der Rolligkeit auf dem Boden wälzen.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-022",
+      "animal": "Katze",
+      "prompt": "In der Tierarztpraxis ist Ihre Katze verkrampft und schnurrt. Was ist davon zu halten?",
+      "options": [
+        "Sie ist glücklich, denn sie schnurrt",
+        "Sie hat Hunger und will fressen",
+        "Sie schläft in ihrer Transportbox ein",
+        "Sie hat vielleicht Stress oder Schmerzen"
+      ],
+      "explanation": "Katzen schnurren oft, weil sie sich wohlfühlen, manchmal aber auch, weil sie gestresst sind oder Schmerzen haben. Aufschluss geben der übrige Körper, also Muskeln, Ohren und Haltung, und die Situation. Eine Katze, die schnurrt, sich dabei aber versteckt oder weniger frisst, gehört in die Tierarztpraxis.",
+      "didYouKnow": "Eine Katzenmutter kann schnurren, um ihre Jungen zu beruhigen, und die Kätzchen schnurren manchmal beim Saugen.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-023",
+      "animal": "Katze",
+      "prompt": "Wie viele Katzentoiletten brauchen zwei Katzen laut der Organisation iCatCare mindestens?",
+      "options": [
+        "Drei Toiletten",
+        "Eine einzige Toilette",
+        "Zwei Toiletten",
+        "Fünf Toiletten"
+      ],
+      "explanation": "iCatCare empfiehlt eine Toilette pro Katze plus eine weitere. Bei zwei Katzen sind das drei. Ist eine Toilette schmutzig, besetzt oder von der anderen Katze bewacht, verrichtet eine von beiden ihr Geschäft womöglich anderswo. Entfernen Sie Kot und Klumpen mindestens einmal täglich, besser zweimal.",
+      "didYouKnow": "Viele Katzentoiletten im Handel sind zu klein. Ideal ist das Anderthalbfache der Katzenlänge, gemessen von der Nase bis zum Schwanzansatz.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-024",
+      "animal": "Katze",
+      "prompt": "Alle Toiletten Ihrer Katzen stehen direkt nebeneinander. Wo liegt das Problem?",
+      "options": [
+        "Die Katzen verwechseln die Toiletten",
+        "Die Katzen verbrauchen mehr Streu",
+        "Die Katzen spielen darin nur noch",
+        "Die Katzen sehen darin eine einzige große"
+      ],
+      "explanation": "Toiletten, die dicht an dicht stehen, zählen wie eine einzige: Eine Katze kann der anderen den Zugang versperren, ohne dass Sie es bemerken. Verteilen Sie sie auf mehrere ruhige Plätze, weit weg von Futternäpfen, Durchgängen und einer lauten Waschmaschine.",
+      "didYouKnow": "Eine Toilette neben einer Katzenklappe oder einem bodentiefen Fenster wird oft gemieden: Die Katze fühlt sich dort dem Geschehen draußen ausgesetzt.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-025",
+      "animal": "Katze",
+      "prompt": "Ihr Kater geht ständig auf die Toilette, presst, und es kommt fast nichts. Was tun Sie?",
+      "options": [
+        "Schnell in der Tierarztpraxis anrufen",
+        "Bis morgen abwarten",
+        "Eine andere Katzenstreu kaufen",
+        "Ihm mehr Trockenfutter geben"
+      ],
+      "explanation": "Vielleicht sind seine Harnwege verstopft. Der Urin staut sich, und der Kater kann daran sterben, wenn er nicht rechtzeitig behandelt wird. Warten Sie nicht ab, ob es von selbst vergeht: Rufen Sie sofort an, auch nachts. Ein täglicher Blick in die Toilette hilft, eine solche Veränderung sehr früh zu erkennen.",
+      "didYouKnow": "Kater sind viel häufiger betroffen als Kätzinnen: Ihre Harnröhre, durch die der Urin abfließt, ist länger und enger.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-026",
+      "animal": "Katze",
+      "prompt": "Welches Getränk genügt einer gesunden erwachsenen Katze?",
+      "options": [
+        "Kuhmilch",
+        "Verdünnte Sahne",
+        "Laktosefreie Milch",
+        "Frisches Wasser"
+      ],
+      "explanation": "Die Katze vor der Milchschale ist ein Bild aus dem Zeichentrickfilm. Die meisten erwachsenen Katzen verdauen Laktose, den Milchzucker, schlecht und können davon Durchfall bekommen. Laktosefreie Milch vermeidet dieses Problem, enthält aber sehr viele Kalorien. Stellen Sie Tag und Nacht sauberes Wasser bereit.",
+      "didYouKnow": "Kätzchen verdauen die Muttermilch gut, dank eines Stoffes namens Laktase, von dem ihr Körper beim Heranwachsen oft weniger bildet.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-027",
+      "animal": "Katze",
+      "prompt": "Welcher Teil einer echten Lilie ist für Katzen gefährlich?",
+      "options": [
+        "Nur die Zwiebel in der Erde",
+        "Die ganze Pflanze samt Blumenwasser",
+        "Nur die verwelkten Blüten",
+        "Nur die abgeschnittenen Stängel"
+      ],
+      "explanation": "Stängel, Blätter, Blüten, Pollen, Blumenwasser: Alles ist giftig. Schon ein paar vom Fell geleckte Pollenkörner können in weniger als drei Tagen zu tödlichem Nierenversagen führen. Verzichten Sie auf Lilien und Taglilien, wenn Sie mit einer Katze leben. Rufen Sie schon beim kleinsten Kontakt sofort in einer Tierarztpraxis an.",
+      "didYouKnow": "Das Maiglöckchen ist keine echte Lilie, aber für Katzen und Hunde ebenfalls sehr gefährlich: Es bringt den Herzschlag aus dem Takt.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-028",
+      "animal": "Katze",
+      "prompt": "Eine erwachsene Katze frisst gar nichts mehr. Wann sollten Sie spätestens in der Tierarztpraxis anrufen?",
+      "options": [
+        "Nach einem Tag",
+        "Nach drei Tagen",
+        "Nach einer Woche",
+        "Nach zwei Wochen"
+      ],
+      "explanation": "Eine Katze hört nicht ohne Grund auf zu fressen. Nach einigen Tagen ohne Futter kann sich Körperfett in der Leber einlagern und sie lahmlegen, was tödlich enden kann. Rufen Sie nach 24 Stunden an, und früher, wenn sie erbricht, matt wirkt oder noch ein Kätzchen ist.",
+      "didYouKnow": "Übergewichtige Katzen sind für diese Lebererkrankung anfälliger: Ihre Fettreserven schützen sie nicht, wenn sie nichts fressen.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-029",
+      "animal": "Katze",
+      "prompt": "Ein Feuerwerk kracht und Ihre Katze flitzt unter das Bett. Was tun Sie?",
+      "options": [
+        "Sie in ihrem Versteck lassen",
+        "Sie hervorholen, um sie zu trösten",
+        "Das Versteck für die Zukunft versperren",
+        "Sie rufen, bis sie herauskommt"
+      ],
+      "explanation": "Sich zu verstecken, hilft einer Katze, sich sicher zu fühlen. Sie hervorzuholen, würde ihr nur noch mehr Angst machen. Lassen Sie sie herauskommen, wenn sie so weit ist, und halten Sie immer mehrere Rückzugsorte bereit: Ein auf die Seite gelegter Karton oder ein offen stehender Schrank eignet sich bestens.",
+      "didYouKnow": "Eine Katze, die sich ohne erkennbaren Grund öfter versteckt als sonst, hat vielleicht Schmerzen: Lassen Sie das tierärztlich abklären.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-030",
+      "animal": "Katze",
+      "prompt": "Warum macht es sich eine Katze gern oben auf dem Schrank bequem?",
+      "options": [
+        "Sie will über Sie herrschen",
+        "Sie schmollt nach einem Streit",
+        "Sie behält die Fütterungszeit im Blick",
+        "Sie fühlt sich dort sicherer"
+      ],
+      "explanation": "Von dort oben beobachtet eine Katze ihre Umgebung, und das beruhigt sie, besonders wenn sie ängstlich ist. Bieten Sie ihr ein stabiles Regalbrett, eine Fensterbank oder einen Platz mit Decke auf dem Schrank an. Ein Hocker daneben erleichtert ihr den Aufstieg, vor allem im Alter.",
+      "didYouKnow": "Eine Katze, die vor einem Sprung zögert, der ihr früher leichtfiel, hat vielleicht Schmerzen: Sprechen Sie in Ihrer Tierarztpraxis darüber.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-031",
+      "animal": "Katze",
+      "prompt": "Welche Kratzsäule eignet sich für die meisten erwachsenen Katzen?",
+      "options": [
+        "Eine hohe, sehr stabile",
+        "Eine niedrige, sehr stabile",
+        "Eine hohe, aber wackelige",
+        "Eine niedrige für Kätzchen"
+      ],
+      "explanation": "Beim Kratzen streckt sich eine Katze in voller Länge und stemmt sich mit ihrem ganzen Gewicht dagegen. Sie braucht eine standfeste, ausreichend hohe Säule, etwa 60 cm für eine mittelgroße Katze. Stellen Sie sie in die Nähe ihres Schlafplatzes oder des Möbelstücks, an dem sie kratzt. Mag sie lieber Teppiche, versuchen Sie es mit einem liegenden Kratzbrett.",
+      "didYouKnow": "Kratzen pflegt die Krallen und hinterlässt zugleich eine Botschaft: Drüsen zwischen den Zehen geben den Geruch der Katze ab.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-032",
+      "animal": "Katze",
+      "prompt": "Ihre beiden Katzen kämpfen nie miteinander. Woran erkennen Sie, dass sie sich wirklich mögen?",
+      "options": [
+        "Sie lecken sich gegenseitig",
+        "Sie leben auf verschiedenen Etagen",
+        "Sie nutzen das Wohnzimmer abwechselnd",
+        "Sie fressen, ohne sich anzusehen"
+      ],
+      "explanation": "Dass es keinen Streit gibt, beweist noch keine Freundschaft. Vertraute Katzen schlafen aneinandergeschmiegt, reiben sich aneinander und putzen sich gegenseitig. Katzen, die sich Räume oder Zeiten aufteilen, dulden einander nur, manchmal unter Stress. Geben Sie jeder ihre eigenen Näpfe, Toiletten und Schlafplätze, an getrennten Orten.",
+      "didYouKnow": "Selbst Katzen aus derselben Familie können sich entfremden, wenn sie erwachsen werden, im Alter zwischen 18 Monaten und 4 Jahren, oder nach einem Umzug.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-033",
+      "animal": "Katze",
+      "prompt": "Ihre Katze schläft mehr, spielt weniger und springt nicht mehr aufs Sofa, hinkt aber nicht. Was ist davon zu halten?",
+      "options": [
+        "Sie hat keine Schmerzen, denn sie hinkt nicht",
+        "Sie schmollt, das geht von allein vorbei",
+        "Sie ist mit dem Alter bequem geworden",
+        "Sie hat vielleicht Schmerzen und muss untersucht werden"
+      ],
+      "explanation": "Katzen verbergen Schmerzen. Statt zu hinken, ändern sie oft ihre Gewohnheiten: Sie springen und spielen weniger, schlafen mehr oder lassen sich nicht mehr so gern anfassen. Notieren Sie, was sich verändert hat, filmen Sie Ihre Katze, wenn möglich, und lassen Sie sie tierärztlich untersuchen. Eine Schmerzbehandlung kann ihren Alltag völlig verändern.",
+      "didYouKnow": "Auch ein ungepflegtes oder verfilztes Fell, vor allem an schwer erreichbaren Stellen, kann auf Schmerzen hinweisen.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-034",
+      "animal": "Katze",
+      "prompt": "Wo steht der Wassernapf einer Katze am besten?",
+      "options": [
+        "Direkt am Futternapf",
+        "Gleich neben der Katzentoilette",
+        "Ein Stück vom Futternapf entfernt",
+        "Zwischen Futternapf und Katzentoilette"
+      ],
+      "explanation": "Katzen trinken in der Regel lieber nicht dort, wo sie fressen. Stellen Sie das Wasser an einen anderen Platz in der Wohnung, auch weit weg von der Toilette, und wechseln Sie es häufig. Das ist umso wichtiger, wenn sie Trockenfutter bekommt, das viel weniger Wasser enthält als Nassfutter. Ein Doppelnapf ist also nicht ideal.",
+      "didYouKnow": "Katzen fressen gern wenig und oft: Mehrere kleine Mahlzeiten am Tag sind besser als eine einzige große.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-035",
+      "animal": "Katze",
+      "prompt": "Ihr Hund hat gerade ein Flohmittel mit Permethrin bekommen. Was tun Sie für Ihre Katze?",
+      "options": [
+        "Ihr eine halbe Dosis des Mittels geben",
+        "Jeden Kontakt zwischen beiden vermeiden",
+        "Nichts, behandelt wurde nur der Hund",
+        "Beide ruhig zusammen schlafen lassen"
+      ],
+      "explanation": "Permethrin steckt in manchen Flohmitteln für Hunde und ist für Katzen sehr giftig, selbst in winziger Menge. Es kann genügen, dass die Katze sich am Hund reibt oder auf demselben Sofa liegt. Die Organisation iCatCare rät, beide 72 Stunden lang zu trennen. Kommt es doch zum Kontakt, rufen Sie sofort in einer Tierarztpraxis an.",
+      "didYouKnow": "Die Leber der Katze kann bestimmte Stoffe nicht unschädlich machen: Ein Mittel, das für Hunde harmlos ist, kann sie deshalb vergiften.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-036",
+      "animal": "Katze",
+      "prompt": "Sie nehmen eine zweite Katze auf. Sie hat sich in ihrem eigenen Zimmer eingelebt. Was ist der nächste Schritt?",
+      "options": [
+        "Beide eine Stunde zusammen einsperren",
+        "Ihre Decken untereinander tauschen",
+        "Beide aus demselben Napf füttern",
+        "Sie auf dem Arm Nase an Nase halten"
+      ],
+      "explanation": "Katzen erkennen sich zuerst am Geruch. Werden Decken getauscht, gewöhnt sich jede an die andere, bevor sie sie sieht. Faucht eine den Stoff an oder meidet sie ihn, gehen Sie langsamer vor. Katzen, die zu schnell aufeinandertreffen, können ihr Leben lang verfeindet bleiben.",
+      "didYouKnow": "Die Katze ist von Natur aus Einzelgängerin, und viele sind am liebsten das einzige Tier im Haus: Eine zweite Katze ist nicht immer ein Geschenk.",
+      "imageCaption": "Katze"
+    },
+    {
+      "id": "companions-037",
+      "animal": "Kaninchen",
+      "prompt": "Was sollte ein Kaninchen jeden Tag hauptsächlich fressen?",
+      "options": [
+        "Heu und Gras",
+        "Pellets",
+        "Karotten und Obst",
+        "Eine Körnermischung"
+      ],
+      "explanation": "Heu und Gras sollten etwa 85 % der Nahrung eines Kaninchens ausmachen. Das lange Kauen nutzt die Zähne ab, die ein Leben lang wachsen. Bieten Sie ihm sauberes, duftendes Heu zur freien Verfügung an, Pellets dagegen nur in kleinen Portionen.",
+      "didYouKnow": "Als Faustregel für die Heumenge gilt: jeden Tag ein Bündel, das mindestens so groß ist wie das Kaninchen selbst.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-038",
+      "animal": "Kaninchen",
+      "prompt": "Im Zeichentrickfilm lebt das Kaninchen nur von Karotten. Wie viel darf es in Wirklichkeit davon sein?",
+      "options": [
+        "Eine ganze Karotte pro Tag",
+        "Ab und zu ein kleines Stück",
+        "Täglich Karotten, dafür kein Heu",
+        "Ausschließlich gekochte Karotten"
+      ],
+      "explanation": "Karotten enthalten viel Zucker: In großen Mengen schaden sie den Zähnen des Kaninchens und machen es dick. Ein kleines Stück bleibt eine gelegentliche Leckerei. Setzen Sie im Alltag auf Heu und frisches Grün.",
+      "didYouKnow": "Das Karottengrün ist als Leckerei viel besser geeignet als die Wurzel.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-039",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen springt hoch, dreht sich in der Luft und landet wieder auf den Pfoten. Was empfindet es?",
+      "options": [
+        "Freude",
+        "Angst",
+        "Wut",
+        "Schmerz"
+      ],
+      "explanation": "Dieser Luftsprung mit Drehung heißt „Binky“: So zeigt sich ein sehr glückliches Kaninchen. Zum Anlaufnehmen braucht es Platz und einen rutschfesten Boden. Lassen Sie es nach Lust und Laune springen, ohne es dazu zu drängen.",
+      "didYouKnow": "Ein zufriedenes Kaninchen kann auch ganz leise mit den Zähnen mahlen. Das sanfte Geräusch erinnert an das Schnurren einer Katze.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-040",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen erstarrt und trommelt dann mit den Hinterläufen auf den Boden. Was sagt es?",
+      "options": [
+        "„Streichle mich lange“",
+        "„Ich bin rundum froh“",
+        "„Irgendetwas beunruhigt mich“",
+        "„Ich möchte schlafen“"
+      ],
+      "explanation": "Mit dem Trommeln warnt ein Kaninchen die anderen vor einer möglichen Gefahr. Es kann damit auch Angst oder Ärger ausdrücken. Suchen Sie nach dem, was es stört, etwa einem Geräusch, einem Geruch oder einer Bewegung, und lassen Sie ihm einen Unterschlupf, in den es sich zurückziehen kann.",
+      "didYouKnow": "Ein Kaninchen, dessen Nase ständig zuckt, fühlt sich meist wohl. Sitzt es reglos da, das Kinn eingezogen und die Nase still, ist ihm oft unbehaglich zumute.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-041",
+      "animal": "Kaninchen",
+      "prompt": "Welche Gesellschaft ist für ein Kaninchen die beste?",
+      "options": [
+        "Ein Meerschweinchen",
+        "Ein anderes Kaninchen",
+        "Eine ruhige Katze",
+        "Eine zahme Ratte"
+      ],
+      "explanation": "Kaninchen sind sehr gesellige Tiere, und selbst viel Zuwendung von Ihnen ersetzt keinen Artgenossen. Ein Männchen und ein Weibchen, beide kastriert, verstehen sich oft gut. Führen Sie die beiden Schritt für Schritt zusammen und lassen Sie sich dabei tierärztlich beraten.",
+      "didYouKnow": "Ein einzelnes Kaninchen kann so sehr leiden, dass es Verhaltensstörungen entwickelt. Trotzdem lebten in Großbritannien 2024 noch 42 % der Heimkaninchen ohne Artgenossen.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-042",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen reibt sein Kinn an einem Tischbein. Warum?",
+      "options": [
+        "Es kratzt sich an einem Zahn",
+        "Es bettelt um sein Abendfutter",
+        "Es hinterlässt dort seinen Geruch",
+        "Ihm ist zu warm"
+      ],
+      "explanation": "Unter dem Kinn hat das Kaninchen kleine Drüsen, die seinen Geruch abgeben. Reibt es sich an Gegenständen, markiert es sie als sein Eigentum, und der Ort wird ihm vertraut und gibt ihm Sicherheit. Geben Sie nach dem Saubermachen etwas gebrauchte Einstreu zurück, damit es sich wieder zurechtfindet.",
+      "didYouKnow": "Kaninchen markieren ihr Revier auch mit Kot und Urin.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-043",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen kauert flach am Boden, die Muskeln angespannt, die Ohren angelegt, die Pupillen geweitet. Was tun Sie?",
+      "options": [
+        "Es hochnehmen und beruhigen",
+        "Es länger streicheln",
+        "Ihm Abstand lassen",
+        "Es auf den Rücken drehen"
+      ],
+      "explanation": "So sieht ein sehr verängstigtes Kaninchen aus, das niemanden an sich heranlassen will. Gehen Sie zurück, sorgen Sie für Ruhe und lassen Sie ihm ein Versteck. Bleibt es in dieser Haltung oder verändert sich sein Verhalten, holen Sie tierärztlichen Rat ein. Auf den Rücken gedreht, bekäme es noch mehr Angst.",
+      "didYouKnow": "Auch ein entspanntes Kaninchen kann sich lang ausstrecken. Der Unterschied: Sein Körper ist locker, und die Augen sind manchmal halb geschlossen.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-044",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen rührt seit heute Morgen kein Heu mehr an und setzt keinen Kot mehr ab. Was tun Sie?",
+      "options": [
+        "Bis morgen warten, ob der Appetit zurückkommt",
+        "Unverzüglich in der Tierarztpraxis anrufen",
+        "Ihm eine ganze Karotte anbieten",
+        "Ihm das Heu bis zum Abend wegnehmen"
+      ],
+      "explanation": "Frisst ein Kaninchen nicht mehr, ist das ein Notfall. Nach mehr als sechs Stunden ohne Futter kann seine Verdauung zum Stillstand kommen, und das kann tödlich sein. Rufen Sie sofort in der Tierarztpraxis an, auch wenn Ihr Kaninchen nur ein wenig ruhiger wirkt als sonst.",
+      "didYouKnow": "Kaninchen sind Beutetiere: Sie verbergen Schmerzen oft, um nicht schwach zu wirken. Ein veränderter Appetit oder veränderter Kot ist deshalb ein wertvoller Hinweis.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-045",
+      "animal": "Kaninchen",
+      "prompt": "Wie viel Bodenfläche brauchen zwei mittelgroße Kaninchen laut RSPCA Tag und Nacht mindestens?",
+      "options": [
+        "2 m mal 1 m",
+        "1,5 m mal 60 cm",
+        "3 m mal 2 m",
+        "1 m mal 50 cm"
+      ],
+      "explanation": "Die RSPCA, eine britische Tierschutzorganisation, fordert mindestens 3 m mal 2 m bei 1 m Höhe, Schutzhütte inbegriffen. Kaninchen müssen rennen, springen und sich aufrichten können, ohne ans Dach zu stoßen. Ein Stall allein ist zu klein: Verbinden Sie ihn dauerhaft mit einem Auslauf.",
+      "didYouKnow": "Kaninchen sind vor allem am frühen Morgen, am späten Nachmittag und in der Nacht aktiv: Dann brauchen sie ihren Auslauf am meisten.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-046",
+      "animal": "Kaninchen",
+      "prompt": "Was sollten Sie bei einem Kaninchen an warmen Tagen zweimal täglich kontrollieren?",
+      "options": [
+        "Sein Hinterteil",
+        "Seine Tasthaare",
+        "Seine Pfoten",
+        "Seine Krallen"
+      ],
+      "explanation": "Festklebender Urin oder Kot lockt Fliegen an. Sie legen dort ihre Eier ab, und die Maden können die Haut innerhalb eines einzigen Tages schwer schädigen. Halten Sie die Einstreu sauber und wenden Sie sich sofort an eine Tierarztpraxis, wenn Sie Eier oder Maden entdecken.",
+      "didYouKnow": "Verwenden Sie kein gewöhnliches Insektenschutzmittel: Viele sind für Kaninchen ungeeignet und können sie töten. In der Tierarztpraxis kennt man die passenden Mittel.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-047",
+      "animal": "Kaninchen",
+      "prompt": "Welches Anzeichen lässt an einem Sommertag bei einem Kaninchen einen Hitzschlag befürchten?",
+      "options": [
+        "Rote, glühend heiße Ohren",
+        "Kalte, blasse Ohren",
+        "Schweißnasse Pfoten",
+        "Viele Luftsprünge mit Drehung"
+      ],
+      "explanation": "Kaninchen geben Wärme vor allem über die Haut und die Ohren ab. Rote, heiße Ohren, schnelle Atmung oder ein kraftloses Tier sind Alarmzeichen. Bringen Sie es sofort in den Schatten, befeuchten Sie seine Ohren mit kaltem Wasser und rufen Sie dann gleich in der Tierarztpraxis an.",
+      "didYouKnow": "Wildkaninchen schützen sich vor Hitze, indem sie in ihrem Bau bleiben. Bei Ihnen zu Hause sind 10 bis 20 °C ideal.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-048",
+      "animal": "Kaninchen",
+      "prompt": "Auf den Rücken gelegt, rührt sich ein Kaninchen nicht mehr. Was geschieht da wirklich?",
+      "options": [
+        "Es stellt sich aus Angst tot",
+        "Es entspannt sich voller Vertrauen",
+        "Es schläft sofort ein",
+        "Es möchte gestreichelt werden"
+      ],
+      "explanation": "Diese Starre ist der Reflex eines Beutetiers, das von einem Raubtier gepackt wird. Das Kaninchen wirkt ruhig, ist aber in Alarmbereitschaft, und sein Körper steht unter Stress. Drehen Sie es nicht um: Müssen Sie es tragen, stützen Sie Brust und Hinterteil und halten Sie es dicht am Körper.",
+      "didYouKnow": "Heben Sie ein Kaninchen niemals an den Ohren oder am Nackenfell hoch: Das bedeutet großen Stress und kann es verletzen.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-049",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen sitzt zusammengekauert da, bewegt sich nicht und knirscht laut mit den Zähnen. Was bedeutet das?",
+      "options": [
+        "Es schnurrt vor Vergnügen",
+        "Es schleift seine Zähne ab",
+        "Es ruft nach einem Freund",
+        "Es hat vielleicht Schmerzen"
+      ],
+      "explanation": "Lautes Zähneknirschen kann ein Zeichen für Schmerzen sein und sollte umgehend tierärztlich abgeklärt werden. Verwechseln Sie es nicht mit dem ganz leisen Mahlen eines entspannten Kaninchens. Achten Sie auch darauf, ob es frisst, sich bewegt und Kot absetzt.",
+      "didYouKnow": "Die Schneidezähne eines Kaninchens wachsen 2 bis 3 mm pro Woche. Dass sie sich abnutzen, liegt vor allem am Heu, das es den ganzen Tag über kaut.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-050",
+      "animal": "Kaninchen",
+      "prompt": "Ihr Kaninchen frisst weiche, glänzende Kotkügelchen direkt vom After weg. Was tun Sie?",
+      "options": [
+        "Es daran hindern",
+        "Nichts, es braucht sie",
+        "Die Einstreu wechseln",
+        "Weniger Heu geben"
+      ],
+      "explanation": "Kaninchen bilden zwei Sorten Kot: trockene Kügelchen und weiche, glänzende, die reich an Nährstoffen sind. Letztere fressen sie, und das gehört ganz normal zu ihrer Ernährung. Bleiben sie im Fell kleben, sprechen Sie in der Tierarztpraxis darüber.",
+      "didYouKnow": "Das Meerschweinchen macht es genauso: Es frisst ebenfalls einen Teil seines Kots, und zwar den weichsten, um alle Nährstoffe zu verwerten.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-051",
+      "animal": "Kaninchen",
+      "prompt": "Warum sind bunte, müsliartige Futtermischungen für ein Kaninchen nicht zu empfehlen?",
+      "options": [
+        "Es riecht und schmeckt sie nicht",
+        "Sie enthalten zu viel Heu",
+        "Sie nutzen die Zähne zu schnell ab",
+        "Es pickt sich das Süßeste heraus"
+      ],
+      "explanation": "Aus einer Mischung sucht sich das Kaninchen oft die süßen Stücke heraus und lässt den Rest liegen. Auf Dauer drohen Übergewicht sowie Probleme mit Zähnen und Verdauung. Nehmen Sie besser Pellets, die alle gleich sind, und stellen Sie das Futter nach und nach um.",
+      "didYouKnow": "Auch gute Pellets gibt man nur in kleinen Mengen: Ist der Napf immer voll, lässt das Kaninchen womöglich das Heu links liegen.",
+      "imageCaption": "Kaninchen"
+    },
+    {
+      "id": "companions-052",
+      "animal": "Meerschweinchen",
+      "prompt": "Ihr Meerschweinchen ruft laut „quiek, quiek“, wenn die Kühlschranktür aufgeht. Warum?",
+      "options": [
+        "Es hofft auf Futter",
+        "Es hat große Angst",
+        "Es ist wütend",
+        "Es will schlafen"
+      ],
+      "explanation": "Dieses helle Quieken folgt oft auf ein Geräusch, das Futter oder Spiel ankündigt. Nutzen Sie die Gelegenheit für die tägliche Portion Grünfutter. Ein kürzerer, schrillerer Schrei kann dagegen Angst oder Schmerz ausdrücken: Sehen Sie dann nach, was los ist.",
+      "didYouKnow": "Dieser Ruf scheint vor allem den Menschen zu gelten: Bei wilden Meerschweinchen wurde er nur selten gehört.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-053",
+      "animal": "Meerschweinchen",
+      "prompt": "Ihr Meerschweinchen lebt allein. Welcher Gefährte würde am besten zu ihm passen?",
+      "options": [
+        "Ein Zwergkaninchen",
+        "Ein Hamster",
+        "Ein Meerschweinchen",
+        "Ein Frettchen"
+      ],
+      "explanation": "Meerschweinchen sind am liebsten mit ihresgleichen zusammen, denn diese sprechen dieselbe Sprache. Ein Kaninchen kann sie anrempeln oder verletzen, auch ohne es zu wollen. Gewöhnen Sie die beiden Meerschweinchen nach und nach aneinander, mit genügend Verstecken für jedes.",
+      "didYouKnow": "Ein gesundes Kaninchen kann ein Bakterium in sich tragen, das ihm selbst nicht schadet, beim Meerschweinchen aber eine schwere Atemwegserkrankung auslösen kann.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-054",
+      "animal": "Meerschweinchen",
+      "prompt": "Ihr Meerschweinchen hüpft plötzlich auf der Stelle wie Popcorn im Topf. Was ist los?",
+      "options": [
+        "Es ist aufgedreht und fröhlich",
+        "Es versucht, Sie zu beißen",
+        "Ihm ist kalt, es wärmt sich auf",
+        "Es versucht, sich zu kratzen"
+      ],
+      "explanation": "Diese kleinen Sprünge, manchmal mit einer Drehung, sind bei einem zufriedenen Meerschweinchen ganz normal. Bieten Sie ihm dafür genug Platz und Höhe. Hören die Sprünge nicht mehr auf oder scheint es die Kontrolle über sich zu verlieren, rufen Sie in der Tierarztpraxis an.",
+      "didYouKnow": "Bei seinen wilden Vorfahren diente dieser Sprung vielleicht dazu, auf der Flucht einen Fressfeind zu verwirren.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-055",
+      "animal": "Meerschweinchen",
+      "prompt": "Wie nähern Sie sich einem Meerschweinchen, ohne es zu erschrecken?",
+      "options": [
+        "Von oben, mit schnellem Griff",
+        "Von hinten, ganz leise",
+        "Von vorn, die Hand dicht am Boden",
+        "Mit Klopfen an den Käfig"
+      ],
+      "explanation": "Viele seiner natürlichen Feinde sind Vögel: Eine Hand, die von oben kommt, macht ihm schnell Angst. Nähern Sie sich von vorn und dicht am Boden, ohne hastige Bewegung. Stützen Sie beim Tragen Brust und Hinterteil und bleiben Sie nah am Boden.",
+      "didYouKnow": "Die seitlich sitzenden Augen des Meerschweinchens überblicken ein weites Feld, doch was direkt vor seiner Nase liegt, sieht es unter Umständen schlecht: Bewegen Sie die Hand langsam auf es zu.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-056",
+      "animal": "Meerschweinchen",
+      "prompt": "Ihr Meerschweinchen klappert vor seinem Gefährten mit den Zähnen. Was sagt es ihm?",
+      "options": [
+        "„Bleib weg“",
+        "„Komm spielen“",
+        "„Mir ist kalt“",
+        "„Ich habe Hunger“"
+      ],
+      "explanation": "Dieses Klappern ist eine Warnung: Das Tier ist verärgert und will Abstand. Prüfen Sie, ob jedes seinen eigenen Unterschlupf, sein Wasser und seinen Futterplatz hat. Ist das Geräusch oft zu hören oder sträubt sich das Fell, lässt sich mit einer tierärztlichen Untersuchung ein Gesundheitsproblem ausschließen.",
+      "didYouKnow": "Dieselbe Botschaft kann auch Ihnen gelten: Klappert es beim Streicheln mit den Zähnen, hören Sie auf.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-057",
+      "animal": "Meerschweinchen",
+      "prompt": "Ein lautes Geräusch ertönt und Ihr Meerschweinchen wird starr wie eine Statue. Warum?",
+      "options": [
+        "Es ist gerade eingeschlafen",
+        "Es wittert eine Gefahr",
+        "Es schmollt in seiner Ecke",
+        "Es hört genüsslich zu"
+      ],
+      "explanation": "Bei Gefahr erstarrt ein Meerschweinchen oder rennt blitzschnell davon. Nehmen Sie es in diesem Moment nicht hoch: Sorgen Sie für Ruhe und warten Sie, bis es sich wieder bewegt. Ein Versteck für jedes Tier und dazu noch eines mehr hilft ihm, sich sicher zu fühlen.",
+      "didYouKnow": "Manchmal genügt schon etwas Neues: Auch bei einem unbekannten Geruch oder Gegenstand erstarrt es im ersten Moment.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-058",
+      "animal": "Meerschweinchen",
+      "prompt": "Warum braucht ein Meerschweinchen jeden Tag Grünfutter mit viel Vitamin C?",
+      "options": [
+        "Sein Körper stellt es nicht her",
+        "Es ersetzt das Heu am Morgen",
+        "Es erspart ihm das Trinken",
+        "Es bremst das Zahnwachstum"
+      ],
+      "explanation": "Die meisten Säugetiere bilden ihr Vitamin C selbst, das Meerschweinchen nicht: Es muss es mit der Nahrung aufnehmen. Fehlt es ihm, kann es matt werden, abmagern oder geschwollene Gelenke bekommen. Geben Sie ihm Grünfutter und passende Pellets und suchen Sie im Zweifel eine Tierarztpraxis auf.",
+      "didYouKnow": "Paprika und Petersilie sind reich an Vitamin C und dürfen oft auf den Speiseplan. Auch Brokkoli enthält es, doch davon gibt man nur kleine Mengen, ein paarmal pro Woche.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-059",
+      "animal": "Meerschweinchen",
+      "prompt": "Ab welcher Temperatur droht einem Meerschweinchen ein Hitzschlag?",
+      "options": [
+        "Über 32 °C",
+        "Über 36 °C",
+        "Über 26 °C",
+        "Über 40 °C"
+      ],
+      "explanation": "Sobald die Luft wärmer als 26 °C ist, kann ein Meerschweinchen einen Hitzschlag bekommen. Halten Sie es im Schatten, an einem gut belüfteten Ort, fern von sonnigen Fenstern und Heizkörpern. Wirkt es bei großer Hitze matt, bringen Sie es ins Kühle und rufen Sie sofort in einer Tierarztpraxis an.",
+      "didYouKnow": "Auch Kälte macht ihm zu schaffen: Unter 15 °C holen Sie es besser ins Haus. Ein Raum mit 17 bis 20 °C ist sehr gut geeignet.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-060",
+      "animal": "Meerschweinchen",
+      "prompt": "Warum sollten Sie alte Pellets aus dem Napf des Meerschweinchens entfernen, bevor Sie neue hineingeben?",
+      "options": [
+        "Ihr Zuckergehalt steigt an der Luft",
+        "Ihre Fasern werden an der Luft zu hart",
+        "Ihr Vitamin C zerfällt an der Luft",
+        "Ihr Salz setzt sich oben ab"
+      ],
+      "explanation": "Das Vitamin C in den Pellets baut sich mit der Zeit ab, an der Luft noch schneller. Entfernen Sie deshalb jeden Tag die Reste und geben Sie dann eine frische Portion. Achten Sie auch auf das Datum auf der Packung.",
+      "didYouKnow": "Vitamin C ins Trinkwasser zu geben, ist keine gute Idee: Es zerfällt dort schnell, und der Geschmack kann dem Tier das Trinken verleiden.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-061",
+      "animal": "Meerschweinchen",
+      "prompt": "Ihr Meerschweinchen wiegt vor einem Neuankömmling die Hüften und brummt ganz tief. Was tut es?",
+      "options": [
+        "Es ruft ihn zum Fressen",
+        "Es will sich behaupten",
+        "Es zittert vor Kälte",
+        "Es schläft gleich ein"
+      ],
+      "explanation": "Mit diesem tiefen Brummen, dem Brommseln, und dem wiegenden Gang klären Meerschweinchen die Rangordnung oder umwerben einander. Oft ist das zu beobachten, wenn sich zwei Tiere kennenlernen. Bleiben Sie dabei und sorgen Sie für Platz und mehrere Verstecke, damit jedes ausweichen kann.",
+      "didYouKnow": "Auch Weibchen brommseln, unter anderem, um zu zeigen, dass sie brünstig sind.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-062",
+      "animal": "Meerschweinchen",
+      "prompt": "Sie streicheln Ihr Meerschweinchen: Es macht sich steif und schnurrt kurz und hoch. Was tun Sie?",
+      "options": [
+        "Weitermachen, es genießt es",
+        "Es an sich drücken",
+        "Es kräftiger streicheln",
+        "Aufhören, es fühlt sich gestört"
+      ],
+      "explanation": "Beim Meerschweinchen ist nicht jedes Schnurren ein Dankeschön. Klingt es tief und sanft und ist der Körper locker, steht es meist für Wohlbefinden. Ist es kurz und hoch und der Körper angespannt, kann es Unmut ausdrücken: Hören Sie auf oder streicheln Sie eine andere Stelle.",
+      "didYouKnow": "Das leise, wiederholte Glucksen beim Umherlaufen ist dagegen meistens ein Zeichen von Zufriedenheit.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-063",
+      "animal": "Meerschweinchen",
+      "prompt": "Beim Atmen Ihres Meerschweinchens ist ein leises Knistern zu hören. Was ist davon zu halten?",
+      "options": [
+        "Es schnurrt vor Vergnügen",
+        "Es ruft seinen Nachbarn",
+        "Es verdaut sein Futter",
+        "Es ist vielleicht krank"
+      ],
+      "explanation": "Laute Atmung ist keine Form der Verständigung. Pfeifen, Knistern, Niesen oder eine laufende Nase können auf eine Atemwegsinfektion hinweisen. Rufen Sie rasch in der Tierarztpraxis an und warten Sie nicht ab, ob es von selbst vergeht.",
+      "didYouKnow": "Meerschweinchen verbergen geschickt, dass es ihnen schlecht geht. Wer ihre üblichen Laute kennt, in Ruhe und beim Fressen, bemerkt Veränderungen schneller.",
+      "imageCaption": "Meerschweinchen"
+    },
+    {
+      "id": "companions-064",
+      "animal": "Frettchen",
+      "prompt": "Ihr Frettchen hüpft mit rundem Rücken kreuz und quer und gackert dabei. Was tut es?",
+      "options": [
+        "Es greift Sie gleich an",
+        "Es hat Bauchschmerzen",
+        "Es will schlafen",
+        "Es spielt ganz aufgedreht"
+      ],
+      "explanation": "Der sogenannte Kriegstanz trägt seinen Namen zu Unrecht: Er ist ein Spiel, und so gackert ein aufgeregtes Frettchen. Im Überschwang kann es gegen Möbel stoßen. Schaffen Sie Platz und spielen Sie dann mit ihm.",
+      "didYouKnow": "Ein schriller, anhaltender Schrei hat mit Gackern nichts zu tun: Er zeigt, dass ein Frettchen Gefahr wittert.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-065",
+      "animal": "Frettchen",
+      "prompt": "Woraus sollte das Futter eines Frettchens hauptsächlich bestehen?",
+      "options": [
+        "Aus Fleisch",
+        "Aus Gemüse",
+        "Aus Getreide",
+        "Aus Obst"
+      ],
+      "explanation": "Das Frettchen ist ein reiner Fleischfresser: Sein Futter muss auf Fleisch basieren. Ballaststoffe, Brot und Getreide verdaut es schlecht. Am sichersten ist ein Alleinfutter für Frettchen, das Sie mit tierärztlichem Rat auswählen.",
+      "didYouKnow": "Frettchen verbrauchen ihre Energie schnell und fressen wenig auf einmal, dafür oft. Sie brauchen den ganzen Tag über Zugang zu Futter.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-066",
+      "animal": "Frettchen",
+      "prompt": "Welcher Gefährte passt am besten zu einem Frettchen?",
+      "options": [
+        "Ein Kaninchen",
+        "Ein Meerschweinchen",
+        "Ein Wellensittich",
+        "Ein anderes Frettchen"
+      ],
+      "explanation": "Die meisten Frettchen sind gesellig und freuen sich über einen Artgenossen. Sorgen Sie dafür, dass jedes eigenes Futter, Wasser und Verstecke hat. Mit einem Frettchen, das allein lebt, müssen Sie jeden Tag spielen.",
+      "didYouKnow": "Schon der Geruch eines Frettchens kann ein Kaninchen oder ein Nagetier stressen: Die britische Tierschutzorganisation Blue Cross rät davon ab, sie im selben Haus zu halten.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-067",
+      "animal": "Frettchen",
+      "prompt": "Ihr Frettchen schläft so fest, dass es nicht reagiert. Welches Zeichen beruhigt Sie?",
+      "options": [
+        "Es ist warm und atmet regelmäßig",
+        "Es ist kalt und atmet kaum",
+        "Sein Maul ist blass und trocken",
+        "Es atmet schnell mit offenem Maul"
+      ],
+      "explanation": "Ein Frettchen, vor allem ein junges, kann so tief schlafen, dass man es für bewusstlos hält. Ist es warm, das Maul rosig und feucht und der Atem langsam und gleichmäßig, dann schläft es. Ist es kalt oder blass oder atmet es schlecht, rufen Sie sofort in einer Tierarztpraxis an.",
+      "didYouKnow": "Nach dem Aufwachen kann ein Frettchen eine Weile zittern: Das ist bei ihm üblich und harmlos.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-068",
+      "animal": "Frettchen",
+      "prompt": "Welche Gegenstände müssen vor allem außer Reichweite eines Frettchens sein?",
+      "options": [
+        "Solche aus dicker Pappe",
+        "Solche aus weichem Gummi",
+        "Solche aus schwerem Metall",
+        "Solche aus dickem Glas"
+      ],
+      "explanation": "Frettchen erkunden alles mit dem Maul und verschlucken oft kleine Stücke aus Gummi, Schaumstoff oder Plastik, die den Darm verstopfen können. Räumen Sie Radiergummis, Stöpsel, Ohrhörer und weiches Spielzeug weg. Hat es etwas verschluckt, rufen Sie in der Tierarztpraxis an, ohne auf Anzeichen zu warten.",
+      "didYouKnow": "Schauen Sie in die Trommel, bevor Sie eine Maschine starten: Frettchen schlafen gern an dunklen, geschlossenen Plätzen, auch in Waschmaschinen und Wäschetrocknern.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-069",
+      "animal": "Frettchen",
+      "prompt": "Warum leidet ein Frettchen bei großer Hitze so schnell?",
+      "options": [
+        "Es kann nicht schwitzen",
+        "Es will bei Hitze nicht trinken",
+        "Es schläft im Sommer zu wenig",
+        "Es verliert sein ganzes Fell"
+      ],
+      "explanation": "Frettchen können sich nicht durch Schwitzen abkühlen: Mehr als 26 °C vertragen sie schlecht, ab 30 °C können sie sterben. Bieten Sie ihm Schatten, Wasser und einen kühlen Platz. Hechelt es oder bricht es zusammen, rufen Sie sofort in der Tierarztpraxis an.",
+      "didYouKnow": "Ein Frettchen, dem zu warm ist, legt sich oft lang ausgestreckt und ganz flach auf eine kühle Fläche.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-070",
+      "animal": "Frettchen",
+      "prompt": "Ihr kastriertes Frettchen riecht noch immer etwas streng. Was hilft am meisten?",
+      "options": [
+        "Es jede Woche baden",
+        "Sein Fell parfümieren",
+        "Seine Decken oft waschen",
+        "Ihm weniger Wasser geben"
+      ],
+      "explanation": "Der Geruch sitzt meistens in Decken und Hängematten. Waschen Sie sie jede Woche und reinigen Sie die Toilette täglich. Häufiges Baden dagegen trocknet die Haut aus und verursacht Juckreiz, und Wasser muss immer frei verfügbar sein.",
+      "didYouKnow": "Besonders stark riechen unkastrierte Rüden. Eine Kastration oder ein Hormonimplantat, über das Sie in der Tierarztpraxis sprechen können, mildert den Geruch.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-071",
+      "animal": "Frettchen",
+      "prompt": "Eine unkastrierte Frettchenfähe bleibt ohne Paarung in der Ranz. Welche Gefahr besteht?",
+      "options": [
+        "Eine Gewichtszunahme",
+        "Eine schwere Anämie",
+        "Eine Sehschwäche",
+        "Zu lange Zähne"
+      ],
+      "explanation": "Bei der Fähe kann die Ranz, also die Paarungsbereitschaft, so lange dauern, bis sie gedeckt wird. Die dabei gebildeten Hormone können eine Anämie auslösen, einen manchmal tödlichen Mangel an roten Blutkörperchen. Sprechen Sie vor der Saison in der Tierarztpraxis darüber: Es gibt mehrere Lösungen, die Sie dort gemeinsam abwägen können.",
+      "didYouKnow": "Bei einer Fähe in der Ranz ist die Vulva geschwollen. Dieses sichtbare Zeichen ist einen Anruf in der Tierarztpraxis wert.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-072",
+      "animal": "Frettchen",
+      "prompt": "Ihr Frettchen ist sehr matt, frisst wenig und setzt wenig Kot ab, erbricht aber nicht. Was ist zu befürchten?",
+      "options": [
+        "Ein Gegenstand, der im Bauch festsitzt",
+        "Ein harmloser Anfall von Faulheit",
+        "Ein Mangel an Obst und Gemüse",
+        "Der Beginn des Fellwechsels im Sommer"
+      ],
+      "explanation": "Beim Frettchen kann ein verschluckter Gegenstand den Darm verstopfen, ohne dass das Tier erbricht. Große Mattigkeit, wenig Appetit und wenig Kot sind daher Warnzeichen. Wenden Sie sich unverzüglich an eine Tierarztpraxis: Werden sie früh operiert, erholen sich die meisten Frettchen gut.",
+      "didYouKnow": "Ein gesundes Frettchen kann 18 bis 20 Stunden am Tag schlafen. Achten Sie deshalb darauf, wie munter es ist, wenn es wach ist.",
+      "imageCaption": "Frettchen"
+    },
+    {
+      "id": "companions-073",
+      "animal": "Ratte",
+      "prompt": "Welche Gesellschaft braucht eine Farbratte jeden Tag?",
+      "options": [
+        "Die eines Hamsters",
+        "Die eines Zwergkaninchens",
+        "Nur die eines Menschen",
+        "Die anderer Ratten"
+      ],
+      "explanation": "Ratten leben in Gruppen. Allein kann eine Ratte teilnahmslos werden und Verhaltensstörungen entwickeln, selbst wenn Sie viel Zeit mit ihr verbringen. Halten Sie zwei Tiere oder eine kleine Gruppe, alle vom selben Geschlecht: Ratten, die zusammenleben, bleiben auch den Menschen zugewandt.",
+      "didYouKnow": "Eine Ratte merkt sich, dass ihr eine andere geholfen hat, und hilft danach ihren Artgenossen häufiger.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-074",
+      "animal": "Ratte",
+      "prompt": "Ihre Ratte sitzt ruhig auf Ihrem Schoß, knirscht schnell und leise mit den Zähnen, und ihre Augen scheinen zu vibrieren. Was sagt sie damit meistens?",
+      "options": [
+        "Sie wird gleich zubeißen",
+        "Sie ist hungrig und bettelt um Futter",
+        "Sie ist entspannt und zufrieden",
+        "Ihr ist auf Ihrem Schoß zu warm"
+      ],
+      "explanation": "Dieses Knirschen ist oft Ausdruck von Wohlbefinden, ähnlich wie das Schnurren einer Katze. Die Augen bewegen sich mit, weil ein Kiefermuskel hinter ihnen verläuft. Doch auch Stress oder Schmerzen können zum Zähneknirschen führen: Frisst Ihre Ratte nicht mehr oder verhält sie sich ungewöhnlich, wenden Sie sich an eine Tierarztpraxis.",
+      "didYouKnow": "Lauteres Zähneklappern mit Knackgeräuschen verrät eher Ärger oder einen drohenden Streit mit einer anderen Ratte. Es tritt auch bei manchen Krankheiten auf.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-075",
+      "animal": "Ratte",
+      "prompt": "Um Augen und Nase Ihrer Ratte zeigen sich immer wieder rote Spuren. Worauf können sie hinweisen?",
+      "options": [
+        "Auf ein Fell, das abfärbt",
+        "Auf den Fellwechsel im Frühjahr",
+        "Auf Stress oder eine Krankheit",
+        "Auf Futter mit Farbstoffen"
+      ],
+      "explanation": "Solche farbigen Spuren entstehen, wenn eine Ratte unter Stress steht, sei es durch ihre Umgebung oder ein gesundheitliches Problem. Eine einzelne kleine Spur sollten Sie im Auge behalten. Kommt sie wieder oder ist sie stark ausgeprägt, gehen Sie schnell in eine Tierarztpraxis: Es kann etwas Ernstes dahinterstecken.",
+      "didYouKnow": "Diese roten Tränen sehen aus wie getrocknetes Blut, doch ihre Farbe stammt von einem Pigment, dem Porphyrin.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-076",
+      "animal": "Ratte",
+      "prompt": "Forschende haben Ratten gekitzelt, um herauszufinden, ob sie das mögen. Welches Anzeichen gab den besten Aufschluss?",
+      "options": [
+        "Rufe, die für uns zu hoch sind",
+        "Wie schnell sie zur Hand kamen",
+        "Ihre Stille während des Spiels",
+        "Ihr gesträubtes Rückenfell"
+      ],
+      "explanation": "Je mehr Ultraschallrufe die Ratten beim Kitzeln ausstießen, desto angenehmer war es für sie. Wie schnell sie zur Hand kamen, stand dagegen in keinem klaren Zusammenhang damit. Jede Ratte reagiert auf ihre Weise: Bieten Sie ein kurzes Spiel mit der Hand an und hören Sie auf, wenn Ihre sich entfernt.",
+      "didYouKnow": "Das Kitzeln der Forschenden ahmt die spielerischen Raufereien junger Ratten nach.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-077",
+      "animal": "Ratte",
+      "prompt": "Die Schneidezähne Ihrer erwachsenen Ratte sind gelborange. Was ist davon zu halten?",
+      "options": [
+        "Das ist ihre normale Farbe",
+        "Sie haben Karies",
+        "Sie müssten geputzt werden",
+        "Sie frisst zu viel Süßes"
+      ],
+      "explanation": "Bei Ratten sind gelborange Schneidezähne normal, und mit dem Alter können sie dunkler werden. Achten Sie eher auf die Form: Die Zähne müssen sich aneinander abnutzen und dürfen nicht schief wachsen. Wirken sie zu lang, gehen Sie in eine Tierarztpraxis und kürzen Sie sie nicht selbst: Der Zahn kann splittern.",
+      "didYouKnow": "Auch die Schneidezähne der Maus sind gelb.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-078",
+      "animal": "Ratte",
+      "prompt": "Warum ist selbst eine kleine Menge eines giftigen Stoffes für eine Ratte so gefährlich?",
+      "options": [
+        "Sie riecht überhaupt nichts",
+        "Sie verdaut in einer Minute",
+        "Sie kann sich nicht übergeben",
+        "Sie trinkt niemals Wasser"
+      ],
+      "explanation": "Eine Ratte kann nicht wieder herausbringen, was sie geschluckt hat: Manchmal reicht eine kleine Dosis, um sie zu töten. Räumen Sie vor jedem Freilauf Pflanzen, Putzmittel und Medikamente weg. Hat sie etwas Gefährliches berührt oder gefressen, rufen Sie unverzüglich in einer Tierarztpraxis an.",
+      "didYouKnow": "Zwiebeln, Zitrusfrüchte, Walnüsse, Rhabarber, Weintrauben und Schokolade gehören zu den Lebensmitteln, die Ratten nicht bekommen sollten.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-079",
+      "animal": "Ratte",
+      "prompt": "Zu welcher Zeit füttern Sie Ihre Ratten am besten und spielen mit ihnen?",
+      "options": [
+        "Nur mittags",
+        "Den ganzen Tag über stündlich",
+        "Nachmittags, nur einmal",
+        "Morgens und abends"
+      ],
+      "explanation": "Ratten schlafen vor allem tagsüber und sind nachts sowie in der Morgen- und Abenddämmerung aktiv. Füttern, Saubermachen und Spielen passen deshalb am besten in den Morgen oder den Abend. Stellen Sie den Käfig so auf, dass er tagsüber abseits des Trubels steht und sie sich ausruhen können.",
+      "didYouKnow": "Ratten trinken vor allem nachts: Kontrollieren Sie ihre Trinkflaschen morgens und abends.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-080",
+      "animal": "Ratte",
+      "prompt": "Wie heben Sie Ihre Ratte hoch, ohne ihr wehzutun?",
+      "options": [
+        "Am Schwanz, mit einem schnellen Griff",
+        "Am Nackenfell, mit festem Griff",
+        "Eine Hand unter den Körper, eine auf den Rücken",
+        "An den Vorderpfoten, mit ausgestrecktem Arm"
+      ],
+      "explanation": "Lassen Sie sie zuerst an Ihrer Hand schnuppern und stützen Sie dann ihren ganzen Körper. Eine Ratte am Schwanz oder am Nackenfell zu packen, bedeutet Stress für sie und kann sie verletzen. Bleiben Sie nah an einer festen Unterlage: Ein Sturz aus der Höhe ist gefährlich.",
+      "didYouKnow": "Der Schwanz hilft der Ratte, das Gleichgewicht zu halten und ihre Körpertemperatur zu regulieren.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-081",
+      "animal": "Ratte",
+      "prompt": "Warum ist für Ratten ein Keramiknapf besser als ein Metallnapf?",
+      "options": [
+        "Metall lockt Flöhe an",
+        "Metall erzeugt Ultraschall",
+        "Keramik nutzt ihre Zähne ab",
+        "Keramik hält das Wasser lauwarm"
+      ],
+      "explanation": "Ein Metallnapf kann Töne erzeugen, die für unsere Ohren zu hoch sind, von Ratten aber gehört werden. Stellen Sie den Käfig auch nicht in die Nähe von Lautsprechern, Staubsaugern oder Spülbecken, in denen Wasser auf Metall fällt.",
+      "didYouKnow": "Um sich richtig zu ernähren, muss eine Ratte einen Teil ihres frischen Kots fressen: Dieses Verhalten ist natürlich.",
+      "imageCaption": "Ratte"
+    },
+    {
+      "id": "companions-082",
+      "animal": "Goldhamster",
+      "prompt": "Wie viele Goldhamster können in einem Käfig zusammenleben?",
+      "options": [
+        "Zwei Schwestern",
+        "Ein Paar",
+        "Nur einer",
+        "Drei Jungtiere"
+      ],
+      "explanation": "Der Goldhamster, auch Syrischer Hamster genannt, lebt in der Natur allein. Trifft er auf einen anderen, kommt es zum Kampf, manchmal mit tödlichen Verletzungen. Ein Hamster pro Käfig ist keine Strafe: Er leidet nicht unter Einsamkeit.",
+      "didYouKnow": "Selbst in zwei getrennten Käfigen kann die Nachbarschaft für Hamster, die sich nicht kennen, Stress bedeuten.",
+      "imageCaption": "Goldhamster"
+    },
+    {
+      "id": "companions-083",
+      "animal": "Hamster",
+      "prompt": "Ihr Hamster schläft mitten am Nachmittag und Sie würden gern mit ihm spielen. Was tun Sie?",
+      "options": [
+        "Ihn mit sanftem Streicheln wecken",
+        "Warten, bis er von selbst aufwacht",
+        "Ihn samt Nest hochheben",
+        "Mit der Körnertüte rascheln"
+      ],
+      "explanation": "Hamster schlafen einen großen Teil des Tages und sind vor allem nachts aktiv. Wird einer geweckt, kann er erschrecken und beißen. Warten Sie bis zum Abend, wenn er von selbst herauskommt, und greifen Sie nie in sein Nest.",
+      "didYouKnow": "In der Natur kann ein Hamster bis zu acht Kilometer am Tag zurücklegen, vor allem in der Dämmerung und in der Nacht.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-084",
+      "animal": "Hamster",
+      "prompt": "Wozu dienen die dicken Backen eines Hamsters vor allem?",
+      "options": [
+        "Zum Speichern von Wasser für die Nacht",
+        "Zum Transportieren von Futter",
+        "Zum Anpusten eines Rivalen",
+        "Zum schnelleren Kauen"
+      ],
+      "explanation": "In den Backen verbergen sich zwei Beutel, die Backentaschen. Der Hamster füllt sie, kehrt ins Nest zurück und leert sie dort, um geschützt zu fressen oder Vorräte anzulegen. Bleibt eine Backe dauerhaft dick, steckt vielleicht Futter fest: Lassen Sie sie tierärztlich untersuchen.",
+      "didYouKnow": "Mit vollen Backentaschen können Kopf und Schultern des Hamsters mehr als doppelt so breit sein.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-085",
+      "animal": "Hamster",
+      "prompt": "Hamster graben gern. Wie tief muss die Einstreu laut der Organisation PDSA mindestens sein?",
+      "options": [
+        "Etwa 3 cm",
+        "Etwa 25 cm",
+        "Etwa 6 cm",
+        "Etwa 10 cm"
+      ],
+      "explanation": "Bei mindestens 25 cm kann er einen Bau graben, um zu schlafen, sich zu verstecken und Vorräte zu lagern. Wählen Sie eine Einstreu aus Papier, in der die Gänge nicht einstürzen. Für Goldhamster empfiehlt das tiermedizinische Handbuch von Merck sogar 40 bis 80 cm.",
+      "didYouKnow": "Gewöhnliche Holzspäne und Sägemehl sind nicht zu empfehlen: Sie stauben stark und können dem Hamster das Atmen erschweren.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-086",
+      "animal": "Hamster",
+      "prompt": "Ihr Hamster läuft in seinem Rad. Woran erkennen Sie, dass es groß genug ist?",
+      "options": [
+        "Es dreht sich völlig geräuschlos",
+        "Er passt zusammengerollt hinein",
+        "Er kommt ohne Sprung heraus",
+        "Sein Rücken bleibt ganz gerade"
+      ],
+      "explanation": "In einem zu kleinen Rad läuft der Hamster mit durchgebogenem Rücken, was ihm auf Dauer Schmerzen bereiten kann. Benutzen wird er es trotzdem: Es liegt an Ihnen, auf seine Haltung zu achten. Wählen Sie eine geschlossene Lauffläche ohne Sprossen, zwischen denen eine Pfote hängen bleiben könnte.",
+      "didYouKnow": "Das Rad allein reicht als Beschäftigung nicht aus: Er braucht auch etwas zum Graben, Stöbern, Nagen und Verstecken.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-087",
+      "animal": "Hamster",
+      "prompt": "Welches dieser Nistmaterialien bringt Ihren Hamster in Gefahr?",
+      "options": [
+        "Dünnes Toilettenpapier",
+        "Heu von guter Qualität",
+        "Watte aus Baumwolle",
+        "Zerrissenes weißes Papier"
+      ],
+      "explanation": "Die feinen Fasern der Watte wickeln sich um die Beinchen und können die Durchblutung abschnüren. Verschluckt können sie den Darm verstopfen. Lassen Sie Watte im Laden, auch wenn sie für Hamster verkauft wird: Papier ohne Duftstoffe und Druckfarbe, das er zerreißen kann, genügt.",
+      "didYouKnow": "Parfümierte Einstreu kann die Nase und die Bronchien eines Hamsters reizen.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-088",
+      "animal": "Goldhamster",
+      "prompt": "An einem Wintermorgen ist Ihr Hamster kalt und schlaff, atmet aber noch, ganz langsam. Was tun Sie?",
+      "options": [
+        "Ihn langsam wärmen und in der Tierarztpraxis anrufen",
+        "Ihn einfach bis zum Frühling weiterschlafen lassen",
+        "Ihn in ein lauwarmes Wasserbad tauchen",
+        "Ihn direkt auf einen Heizkörper legen"
+      ],
+      "explanation": "Zu viel Kälte kann einen Hamster in Torpor versetzen, eine Kältestarre, die für ihn tödlich enden kann. Bringen Sie ihn in einen wärmeren Raum, ohne direkten Kontakt zu einer Wärmequelle, und niemals ins Wasser. Lassen Sie ihn so bald wie möglich tierärztlich untersuchen, auch wenn er wieder aufwacht.",
+      "didYouKnow": "Ein Hamster im Torpor atmet unter Umständen nur einmal alle zwei Minuten: Manchmal wird er für tot gehalten.",
+      "imageCaption": "Goldhamster"
+    },
+    {
+      "id": "companions-089",
+      "animal": "Hamster",
+      "prompt": "Sie reinigen den ganzen Käfig. Warum geben Sie etwas von der alten, sauberen Einstreu zurück?",
+      "options": [
+        "Damit er etwas zu fressen hat",
+        "Damit der Käfig warm bleibt",
+        "Damit sein vertrauter Geruch bleibt",
+        "Damit er keine Parasiten bekommt"
+      ],
+      "explanation": "Ein Hamster orientiert sich am Geruch und fühlt sich zwischen bekannten Düften sicher. Behalten Sie etwa ein Drittel der Einstreu, sofern sie nicht verschmutzt ist. Reinigen Sie den Käfig, wenn er wach ist, nie während seines Schlafs am Tag.",
+      "didYouKnow": "Ein Großputz ein- oder zweimal im Monat reicht meistens aus, wenn Sie Verschmutzungen alle paar Tage entfernen.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-090",
+      "animal": "Hamster",
+      "prompt": "Warum ist für einen Hamster ein niedriger, großflächiger Käfig besser als ein hoher mit mehreren Etagen?",
+      "options": [
+        "Er hat Angst vor dem Klettern",
+        "Er sieht schlecht und kann abstürzen",
+        "Er bekommt in der Höhe schlecht Luft",
+        "Er schläft im Hellen besser"
+      ],
+      "explanation": "Hamster sehen schlecht und können Entfernungen kaum einschätzen: Von einer hohen Etage können sie stürzen und sich verletzen. Bieten Sie Ihrem Hamster lieber viel Bodenfläche. Dieselbe Gefahr besteht auf einem Tisch oder in Ihren Händen: Bleiben Sie immer dicht über einer festen Unterlage.",
+      "didYouKnow": "Eine deutsche tierärztliche Vereinigung nennt für einen Hamsterkäfig eine Mindestgröße von 100 × 50 cm Bodenfläche.",
+      "imageCaption": "Hamster"
+    },
+    {
+      "id": "companions-091",
+      "animal": "Wellensittich",
+      "prompt": "Mit wem lebt ein Wellensittich gern zusammen?",
+      "options": [
+        "Allein vor einem Spiegel",
+        "Mit einem großen Papagei",
+        "Mit einem Hamster",
+        "Mit anderen Wellensittichen"
+      ],
+      "explanation": "Wellensittiche leben in großen Schwärmen: Ein oder zwei Artgenossen tun ihnen gut. Sorgen Sie dann für einen größeren Käfig, in dem alle fliegen und einander ausweichen können. Auch Ihre Gesellschaft zählt, mit täglichem Spiel.",
+      "didYouKnow": "Ein Spiegel ist nicht immer ein Freund: Manche Vögel mögen ihn, andere werden davon gereizt oder aggressiv.",
+      "imageCaption": "Wellensittich"
+    },
+    {
+      "id": "companions-092",
+      "animal": "Wellensittich",
+      "prompt": "Ein Wellensittich frisst nur Körner. Wo liegt das Problem?",
+      "options": [
+        "Ihm fehlen Fette",
+        "Ihm fehlen Vitamine",
+        "Er bekommt zu viele Vitamine",
+        "Er frisst zu viel Gemüse"
+      ],
+      "explanation": "Körnermischungen sind fettreich und arm an Vitaminen und Mineralstoffen, und der Vogel pickt sich seine Lieblingskörner heraus. Pellets für kleine Vögel, frisches Gemüse und ein paar Körner ergeben einen besseren Speiseplan. Stellen Sie das Futter nach und nach und mit tierärztlichem Rat um: Ein Vogel kann das neue Futter verweigern.",
+      "didYouKnow": "Honigstangen sind mit Zucker verklebte Körner: Sie ergänzen das Futter nicht sinnvoll.",
+      "imageCaption": "Wellensittich"
+    },
+    {
+      "id": "companions-093",
+      "animal": "Papageien und Sittiche",
+      "prompt": "Warum gehören Sitzstangen in verschiedenen Stärken in den Käfig eines Papageis?",
+      "options": [
+        "Um den Freiflug zu ersetzen",
+        "Um ihm die Mauser zu ersparen",
+        "Um sein Gewicht zu senken",
+        "Um die Füße fit zu halten"
+      ],
+      "explanation": "Sind alle Stangen gleich, belastet der Vogel immer dieselben Stellen und kann wunde Fußsohlen bekommen. Wechseln Sie die Durchmesser ab, zum Beispiel mit gewaschenen und desinfizierten Ästen aus ungiftigem Holz. Seine Zehen sollten die Stange etwa zu drei Vierteln umfassen.",
+      "didYouKnow": "Überzüge aus Sandpapier für Sitzstangen reizen die Füße und nutzen die Krallen kaum ab.",
+      "imageCaption": "Papageien und Sittiche"
+    },
+    {
+      "id": "companions-094",
+      "animal": "Wellensittich",
+      "prompt": "Abends döst Ihr Wellensittich und knirscht leise mit dem Schnabel. Was bedeutet das?",
+      "options": [
+        "Er fühlt sich wohl und schläft gleich ein",
+        "Sein zu langer Schnabel stört ihn sehr",
+        "Er bettelt um Körner",
+        "Er droht seinem Nachbarn"
+      ],
+      "explanation": "Viele gesunde Vögel reiben kurz vor dem Einschlafen die beiden Schnabelhälften aneinander. Das ist ein Zeichen von Wohlbefinden. Dämpfen Sie Licht und Geräusche und lassen Sie ihn ruhen.",
+      "didYouKnow": "Kurze Nickerchen am Tag sind normal, vor allem wenn der Vogel dabei auf einem Bein sitzt. Sitzt er auf beiden Beinen und ist aufgeplustert, friert er vielleicht oder ist krank.",
+      "imageCaption": "Wellensittich"
+    },
+    {
+      "id": "companions-095",
+      "animal": "Wellensittich",
+      "prompt": "Ihr Wellensittich lebt im Wohnzimmer, wo jeden Abend lange Licht brennt. Welche Folge können diese langen Tage haben?",
+      "options": [
+        "Schärfere Augen",
+        "Kürzere Krallen",
+        "Weniger Appetit",
+        "Übermäßige Mauser"
+      ],
+      "explanation": "Zu viel Licht am Tag kann eine übermäßige Mauser auslösen und den Fortpflanzungstrieb anregen. Richten Sie sich nach der natürlichen Tageslänge: Decken Sie den Käfig bei Sonnenuntergang ab und stellen Sie ihn in einen dunklen, ruhigen Raum.",
+      "didYouKnow": "Vögel schlafen oft zur selben Zeit wie wir, brauchen aber auch Nickerchen.",
+      "imageCaption": "Wellensittich"
+    },
+    {
+      "id": "companions-096",
+      "animal": "Wellensittich",
+      "prompt": "Ihr Wellensittich hinkt auf einem Bein, ohne sich gestoßen zu haben. Warum gehört er in die Tierarztpraxis?",
+      "options": [
+        "Ein innerer Tumor kann auf einen Nerv drücken",
+        "Ein Bein wächst langsamer als das andere",
+        "Bei jeder Mauser löst sich eine Kralle",
+        "Seine Füße nutzen sich auf den Stangen ab"
+      ],
+      "explanation": "Beim Wellensittich kann ein Tumor der Niere oder der Fortpflanzungsorgane auf einen Nerv drücken, sodass er auf einer Seite hinkt. Oft wird dann ein verletztes Bein vermutet. Nur eine Untersuchung bringt Klarheit: Vereinbaren Sie umgehend einen Termin.",
+      "didYouKnow": "Ein Wellensittichweibchen kann auch ohne Männchen Eier legen, sogar wenn es ganz allein lebt.",
+      "imageCaption": "Wellensittich"
+    },
+    {
+      "id": "companions-097",
+      "animal": "Papagei",
+      "prompt": "Die Pupillen Ihres Papageis werden in schnellem Wechsel kleiner und größer. Was tun Sie?",
+      "options": [
+        "Ihm den Kopf kraulen",
+        "Das Licht ausmachen",
+        "Mit den Fingern wegbleiben",
+        "Ihm Augentropfen geben"
+      ],
+      "explanation": "Dieses Pupillenspiel zeigt starke Erregung, ob freudig oder nicht. In diesem Zustand kann ein Papagei zwicken, auch ohne wütend zu sein. Lassen Sie ihn zur Ruhe kommen und achten Sie dann auf die übrigen Zeichen: gefächerter Schwanz, gesträubte Federn, offener Schnabel.",
+      "didYouKnow": "Ein aufgefächerter Schwanz ist eine ernste Warnung, auch wenn er manchmal zur Balz gehört.",
+      "imageCaption": "Papagei"
+    },
+    {
+      "id": "companions-098",
+      "animal": "Papagei",
+      "prompt": "Ihr Papagei ist kerngesund, nickt mit dem Kopf und würgt dann vor Ihnen etwas Futter hoch. Was zeigt er damit?",
+      "options": [
+        "Ekel vor der letzten Mahlzeit",
+        "Eine starke Bindung an Sie",
+        "Den Wunsch, allein zu sein",
+        "Angst vor Ihrer Hand"
+      ],
+      "explanation": "So füttert ein erwachsener Vogel seinen Partner oder seine Jungen. Hat er Sie auserkoren, gehen Sie ruhig weg, statt dieses Verhalten zu fördern. Nicht zu verwechseln mit Erbrechen, bei dem die Kopffedern verklebt sind: Dann ist der Vogel krank und muss in die Tierarztpraxis.",
+      "didYouKnow": "Wird ein Papagei am Rücken gestreichelt, kann das Fortpflanzungsverhalten wecken und ihn frustrieren.",
+      "imageCaption": "Papagei"
+    },
+    {
+      "id": "companions-099",
+      "animal": "Papageien und Sittiche",
+      "prompt": "Ihr Sittich sitzt den ganzen Tag aufgeplustert wie eine Kugel da. Was ist zu befürchten?",
+      "options": [
+        "Zu viel Schlaf",
+        "Zu viel Spiel",
+        "Eine Krankheit",
+        "Ein Wutanfall"
+      ],
+      "explanation": "Ein Vogel plustert sich nach dem Putzen kurz auf oder wenn ihm kalt ist. Bleibt er aufgeplustert, ist er vielleicht krank und versucht, seine Wärme zu halten. Wenden Sie sich schnell an eine Tierarztpraxis, vor allem wenn er matt wirkt.",
+      "didYouKnow": "Ein Vogel, der sein Gefieder nicht mehr putzt, ist vielleicht krank oder fühlt sich in seiner Umgebung sehr unwohl.",
+      "imageCaption": "Papageien und Sittiche"
+    },
+    {
+      "id": "companions-100",
+      "animal": "Papageien und Sittiche",
+      "prompt": "Ihr Papagei rupft sich die Federn aus. Womit fangen Sie an?",
+      "options": [
+        "Mit einem strengen „Nein“ bei jedem Mal",
+        "Mit einem zweiten Vogel im Käfig",
+        "Mit einer tierärztlichen Untersuchung",
+        "Mit einem Bitterspray auf den Federn"
+      ],
+      "explanation": "Langeweile und Einsamkeit können die Ursache sein, aber auch eine Krankheit oder falsche Ernährung. Deshalb muss zuerst eine körperliche Ursache ausgeschlossen werden. Helfen Sie ihm danach mit Beschäftigung, Gesellschaft und gutem Schlaf. Schimpfen Sie nicht: Ihre Aufmerksamkeit kann die Gewohnheit verstärken.",
+      "didYouKnow": "Eine in der Mauser ausgefallene Feder ist unversehrt, eine ausgerupfte kann zerrissen oder zerkaut sein.",
+      "imageCaption": "Papageien und Sittiche"
+    },
+    {
+      "id": "companions-101",
+      "animal": "Papageien und Sittiche",
+      "prompt": "Obwohl Ihr Vogel ruht, wippt sein Schwanz bei jedem Atemzug auf und ab. Was tun Sie?",
+      "options": [
+        "Das Ende der Mauser abwarten",
+        "Ihn fliegen lassen, das übt die Atmung",
+        "Ihm mehr Körner geben",
+        "Sofort in einer Tierarztpraxis anrufen"
+      ],
+      "explanation": "Ein Schwanz, der im Takt der Atmung wippt, zeigt, dass der Vogel nur schwer Luft bekommt. Warten Sie nicht: Er muss sofort tierärztlich untersucht werden. Fassen Sie ihn bis dahin möglichst nicht an, lassen Sie ihn nicht fliegen und halten Sie Rauch und Sprays von ihm fern.",
+      "didYouKnow": "Laut den Tierärztinnen und Tierärzten von VCA, einer amerikanischen Klinikkette, macht ein bloßer Luftzug einen Vogel nicht krank. Stellen Sie den Käfig trotzdem nicht direkt unter einen Lüftungsauslass.",
+      "imageCaption": "Papageien und Sittiche"
+    },
+    {
+      "id": "companions-102",
+      "animal": "Papageien und Sittiche",
+      "prompt": "Welche Frucht dürfen Papageien und Sittiche niemals bekommen?",
+      "options": [
+        "Mango",
+        "Banane",
+        "Avocado",
+        "Erdbeere"
+      ],
+      "explanation": "Avocado ist für diese Vögel sehr giftig: Sie kann ihr Herz schädigen. Das gilt für die ganze Pflanze: die Frucht, auch zerdrückt als Guacamole, den Kern, die Stängel und die Blätter. Hat Ihr Vogel davon gefressen, rufen Sie unverzüglich in einer Tierarztpraxis oder beim Giftnotruf an.",
+      "didYouKnow": "Am giftigsten sind beim Avocadobaum die Blätter.",
+      "imageCaption": "Papageien und Sittiche"
+    },
+    {
+      "id": "companions-103",
+      "animal": "Nymphensittich",
+      "prompt": "Ihr Nymphensittich stellt mit einem Mal seine Haube auf. Was will er sagen?",
+      "options": [
+        "Er schläft gerade ein",
+        "Er kommt gleich in die Mauser",
+        "Etwas regt ihn gerade auf",
+        "Er hat großen Durst"
+      ],
+      "explanation": "Die Haube richtet sich bei starken Gefühlen auf, ob angenehm oder nicht: ein Spielzeug, Ihre Rückkehr, ein plötzliches Geräusch. Achten Sie darauf, was gerade geschehen ist und was sein übriger Körper zeigt, bevor Sie die Hand ausstrecken.",
+      "didYouKnow": "Ein erschrockener Vogel streckt sich kerzengerade und legt die Federn eng an: Er wirkt plötzlich ganz schlank.",
+      "imageCaption": "Nymphensittich"
+    },
+    {
+      "id": "companions-104",
+      "animal": "Wellensittich",
+      "prompt": "Braucht ein Wellensittich kleine Steinchen, um seine Körner zu verdauen?",
+      "options": [
+        "Ja, genau wie eine Taube",
+        "Nein, außer in der Mauser",
+        "Nein, er entspelzt seine Körner",
+        "Ja, wenn er im Käfig lebt"
+      ],
+      "explanation": "Die Steinchen, Grit genannt, helfen Vögeln, die ihre Körner ganz schlucken, etwa Tauben. Der Wellensittich dagegen entfernt vor dem Fressen die Hülle. Manche Tiere nehmen zu viel Grit auf, was den Darm verstopfen kann. Noch immer ist auch der gegenteilige Rat zu lesen: Fragen Sie in einer Tierarztpraxis nach, bevor Sie welchen anbieten.",
+      "didYouKnow": "In der Natur frisst der Wellensittich am Boden oder dicht darüber: Es kann ihm gefallen, wenn Sie seine Pellets auf einer flachen Unterlage verstreuen.",
+      "imageCaption": "Wellensittich"
+    },
+    {
+      "id": "companions-105",
+      "animal": "Huhn",
+      "prompt": "Ihr Huhn wälzt sich in trockener Erde und wirft sie sich ins Gefieder. Was tut es da?",
+      "options": [
+        "Es hat einen Schwächeanfall",
+        "Es baut ein Nest zum Legen",
+        "Es versteckt Körner",
+        "Es pflegt sein Gefieder"
+      ],
+      "explanation": "Das Staubbad hilft ihm, Parasiten loszuwerden, und hält Haut und Federn in gutem Zustand. Bieten Sie ihm das ganze Jahr über eine Stelle mit trockener Erde oder Spänen an, geschützt vor Regen.",
+      "didYouKnow": "Ein Huhn, dem der Staub fehlt, macht die Bewegungen des Staubbads trotzdem, sozusagen im Leerlauf.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-106",
+      "animal": "Huhn",
+      "prompt": "Wo verbringt ein Huhn am liebsten die Nacht?",
+      "options": [
+        "Auf der Stange, mit den anderen",
+        "Allein im Gras",
+        "Am Boden, nahe beim Wasser",
+        "In einer gescharrten Mulde"
+      ],
+      "explanation": "In der Natur schützt das Aufbaumen in der Nacht vor Raubtieren und hilft, die Wärme zu halten. Bringen Sie Sitzstangen mit abgerundeten Kanten an, 3 bis 5 cm breit und lang genug, dass alle Hühner gleichzeitig darauf Platz finden.",
+      "didYouKnow": "Hühner suchen ihre Stange etwa eine halbe Stunde vor der Dämmerung auf, bei trübem Himmel früher.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-107",
+      "animal": "Huhn",
+      "prompt": "Sie möchten Hühner halten. Wie viele sollten es mindestens sein, damit es ihnen gut geht?",
+      "options": [
+        "Ein einziges",
+        "Drei",
+        "Eines und eine Ente",
+        "Eines und ein Kaninchen"
+      ],
+      "explanation": "Hühner suchen gemeinsam Futter, sitzen gemeinsam auf der Stange und baden gemeinsam im Staub. Bei drei Hühnern bleibt keines allein zurück, wenn eines stirbt. Wählen Sie möglichst Hühner, die sich bereits vertragen.",
+      "didYouKnow": "Manche Hennen besuchen vor dem Legen mehrere Nester, bevor sie sich für eines entscheiden.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-108",
+      "animal": "Huhn",
+      "prompt": "Ein neues, gesundes Huhn kommt in die Gruppe und wird gehackt. Warum meistens?",
+      "options": [
+        "Die anderen halten es für krank",
+        "Die anderen halten es für einen Hahn",
+        "Die Gruppe hat zu wenig Wasser",
+        "Die Gruppe klärt die Rangordnung"
+      ],
+      "explanation": "Hühner haben eine soziale Ordnung: Bei jedem Neuzugang muss die Gruppe die Ränge neu verteilen. Lassen Sie sie einander zuerst nur sehen, ohne direkten Kontakt, und dann jeden Tag eine Weile zusammen sein. Dauern die Angriffe an und blutet die Haut, trennen Sie die Tiere.",
+      "didYouKnow": "Hühner erkennen einander: Nur so wissen sie, wer vor wem an der Reihe ist.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-109",
+      "animal": "Huhn",
+      "prompt": "Ihre gesunde Henne hat fast ein Jahr lang gelegt, nun verliert sie Federn und legt nicht mehr. Was geschieht da meistens?",
+      "options": [
+        "Sie legt nie wieder",
+        "Sie ist in der Mauser",
+        "Sie brütet heimlich",
+        "Ihr ist zu warm"
+      ],
+      "explanation": "Am Ende einer Legeperiode wechselt die Henne ihr Gefieder und macht eine Pause, bevor sie wieder anfängt. Lassen Sie sie in Ruhe und geben Sie ihr ein Alleinfutter. Ist sie matt, frisst sie weniger oder verliert sie zu einer anderen Zeit Federn, holen Sie tierärztlichen Rat ein.",
+      "didYouKnow": "Wenn die Tage kürzer werden, hören viele Hennen im Herbst und Winter ebenfalls auf zu legen.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-110",
+      "animal": "Huhn",
+      "prompt": "Eine junge Henne ist unruhig und steckt den Kopf in jedes Nest im Stall. Was sucht sie?",
+      "options": [
+        "Übrig gebliebene Körner",
+        "Eine Rivalin, die sie verjagen kann",
+        "Einen Platz zum Eierlegen",
+        "Eine Ecke für die Mauser"
+      ],
+      "explanation": "Vor dem Legen wird eine Henne unruhig und begutachtet die Nester, oft schon ein bis zwei Stunden vorher. Bieten Sie ihr ein geschlossenes, ruhiges Nest mit Stroh oder Spänen an. Planen Sie ein Nest für je fünf Hennen ein, mindestens aber zwei.",
+      "didYouKnow": "Versperrt eine ranghohe Henne den Zugang zu den Nestern, legt eine andere ihr Ei womöglich auf den Boden.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-111",
+      "animal": "Huhn",
+      "prompt": "Warum sollten Hühner neben ihrem Alleinfutter nur wenig Mais und Weizen bekommen?",
+      "options": [
+        "Sie machen die Eier giftig",
+        "Sie bringen die Ration aus dem Gleichgewicht",
+        "Sie lassen die Eierschale zu dick werden",
+        "Sie enthalten zu viel Eiweiß"
+      ],
+      "explanation": "Diese Körner liefern viel Energie, aber wenig Eiweiß. Ein Huhn, das sich damit satt frisst, nimmt weniger Alleinfutter auf. Eine kleine Handvoll, am Boden verstreut, bleibt eine gute Beschäftigung: Sie regt zum Scharren an.",
+      "didYouKnow": "In der Europäischen Union und in Großbritannien ist es verboten, Hühnern Küchenabfälle zu geben, selbst wenn sie als Haustiere leben: Die Abfälle können Krankheiten übertragen.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-112",
+      "animal": "Huhn",
+      "prompt": "Welcher Zaun schützt Ihre Hühner am besten vor einem Fuchs?",
+      "options": [
+        "Straff gespannter Hühnerdraht",
+        "Eine dichte, jeden Monat gestutzte Hecke",
+        "Ein weiches Netz, an Pfosten befestigt",
+        "Ein geschweißtes Gitter, im Boden versenkt"
+      ],
+      "explanation": "Trotz seines Namens hält Hühnerdraht nicht stand: Ein Fuchs kann ihn durchbeißen. Ein geschweißtes Drahtgitter, etwa 30 cm tief eingegraben und mindestens 1,80 m hoch, hindert ihn am Durchbeißen, Graben und Klettern. Sperren Sie Ihre Hühner außerdem jeden Abend in den Stall.",
+      "didYouKnow": "Die Gefahr kann vom Himmel ebenso kommen wie vom Boden: Sträucher oder ein überdachter Unterstand geben Hühnern Sicherheit.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-113",
+      "animal": "Huhn",
+      "prompt": "Sie befürchten Rote Vogelmilben im Hühnerstall. Wo suchen Sie am helllichten Tag danach?",
+      "options": [
+        "In der Erde des Auslaufs",
+        "Im Trinkwasser",
+        "Unten im Futtertrog",
+        "In den Ritzen im Holz"
+      ],
+      "explanation": "Diese winzigen Spinnentiere stechen die Hühner nachts und verstecken sich tagsüber im Stall. Untersuchen Sie Ritzen und die Enden der Sitzstangen: Ein weißliches Pulver kann sie verraten. Bei einem blassen Kamm oder einem müden Huhn rufen Sie in einer Tierarztpraxis an, denn die Milben können eine Anämie verursachen, einen Mangel an roten Blutkörperchen.",
+      "didYouKnow": "Die Rote Vogelmilbe kann sechs Monate ohne Nahrung überleben: Ein Stall, der leer gestanden hat, ist nicht unbedingt milbenfrei.",
+      "imageCaption": "Huhn"
+    },
+    {
+      "id": "companions-114",
+      "animal": "Nagetiere",
+      "prompt": "Warum muss ein Nagetier jeden Tag nagen?",
+      "options": [
+        "Seine Zähne wachsen ständig nach",
+        "Seine Zähne fallen jeden Winter aus",
+        "Es muss seine Krallen schärfen",
+        "Es sucht vor allem etwas zu trinken"
+      ],
+      "explanation": "Die Schneidezähne wachsen ein Leben lang und nutzen sich beim Nagen ab. Sind sie zu lang, kann das Tier nicht mehr fressen. Geben Sie ihm unbehandeltes Holz oder andere ungefährliche Dinge zum Nagen und lassen Sie seine Zähne tierärztlich untersuchen, wenn sie lang oder schief wirken.",
+      "didYouKnow": "Beim Nagen schärfen sich die Schneidezähne von selbst: Die weichere Rückseite nutzt sich schneller ab als die Vorderseite.",
+      "imageCaption": "Nagetiere"
+    },
+    {
+      "id": "companions-115",
+      "animal": "Nagetiere",
+      "prompt": "Sie bekommen für Ihr kleines Nagetier eine geschlossene Laufkugel geschenkt. Was machen Sie damit?",
+      "options": [
+        "Sie abends benutzen",
+        "Sie auf der Treppe benutzen",
+        "Sie nicht benutzen",
+        "Sie zehn Minuten lang benutzen"
+      ],
+      "explanation": "In der Kugel eingeschlossen, kann das Tier seine Umgebung weder berühren noch erkunden, und der Stress kann sehr groß sein. Besser ist ein beaufsichtigter Auslauf in einem sicheren Raum oder Gehege, mit Tunneln, Verstecken und Futter zum Suchen.",
+      "didYouKnow": "Nagetiere sind in der Natur Beutetiere und zeigen Schmerzen oder Krankheiten erst sehr spät: Achten Sie auf jede kleine Veränderung.",
+      "imageCaption": "Nagetiere"
+    },
+    {
+      "id": "companions-116",
+      "animal": "Vögel",
+      "prompt": "Eine leere Pfanne mit Antihaftbeschichtung wird auf dem Herd zu heiß. Warum ist das für einen Vogel im Haus gefährlich?",
+      "options": [
+        "Sie macht ein schrilles Geräusch",
+        "Sie trocknet sein Gefieder aus",
+        "Sie setzt ein giftiges Gas frei",
+        "Sie lockt Insekten an"
+      ],
+      "explanation": "Wird die Beschichtung namens PTFE überhitzt, setzt sie geruch- und farblose Gase frei, die einen Vogel schlagartig töten können, selbst in einem anderen Raum. Am sichersten ist es, so etwas gar nicht im Haus zu haben. Bringen Sie den Vogel im Verdachtsfall an die frische Luft und rufen Sie sofort in einer Tierarztpraxis oder beim Giftnotruf an.",
+      "didYouKnow": "Auch Bügeleisen, Waffeleisen und Wärmelampen können PTFE enthalten.",
+      "imageCaption": "Vögel"
+    },
+    {
+      "id": "companions-117",
+      "animal": "Vögel",
+      "prompt": "Sobald Sie näher kommen, wirkt Ihr Vogel munter. Warum sollten Sie ihn auch aus der Ferne beobachten?",
+      "options": [
+        "Er verbirgt Krankheitszeichen",
+        "Er hört Sie nicht kommen",
+        "Er sieht schlecht, was ganz nah ist",
+        "Er atmet nur gut, wenn er allein ist"
+      ],
+      "explanation": "In der Natur lockt ein geschwächter Vogel Raubtiere an: Er tut deshalb so, als ginge es ihm gut, auch vor Ihnen. Die meisten halten das nur wenige Minuten durch. Beobachten Sie ihn in Ruhe, ohne ihn zu stören, und wenden Sie sich beim ersten ungewöhnlichen Anzeichen an eine Tierarztpraxis.",
+      "didYouKnow": "Wer seinen Vogel regelmäßig wiegt, kann ein Problem erkennen, bevor es sichtbar wird.",
+      "imageCaption": "Vögel"
+    },
+    {
+      "id": "companions-118",
+      "animal": "Griechische Landschildkröte",
+      "prompt": "Spürt eine Landschildkröte etwas durch ihren Panzer?",
+      "options": [
+        "Nein, ihr Panzer ist totes Material",
+        "Nein, nur ihre Beine haben Nerven",
+        "Ja, aber nur während der Häutung",
+        "Ja, ihr Panzer nimmt Vibrationen wahr"
+      ],
+      "explanation": "Der Panzer ist mit dem Nervensystem verbunden: Forschende haben dort Reaktionen auf Vibrationen gemessen. Unter der harten Schicht liegt lebender Knochen. Bemalen, durchbohren oder beklopfen Sie ihn deshalb vorsichtshalber nicht.",
+      "didYouKnow": "Der Panzer gehört zum Skelett und ist mit der Wirbelsäule verwachsen: Eine Schildkröte kann ihn nicht verlassen.",
+      "imageCaption": "Griechische Landschildkröte"
+    },
+    {
+      "id": "companions-119",
+      "animal": "Griechische Landschildkröte",
+      "prompt": "Was sollte eine Griechische Landschildkröte hauptsächlich fressen?",
+      "options": [
+        "Jeden Tag Kopfsalat",
+        "Erbsen und grüne Bohnen",
+        "Eingeweichtes Katzentrockenfutter",
+        "Gut gewaschenen Löwenzahn und Klee"
+      ],
+      "explanation": "Ihre Nahrung sollte wenig Fett und Eiweiß, aber viele Ballaststoffe und Mineralstoffe enthalten. Bieten Sie verschiedene ungefährliche Wildpflanzen an und waschen Sie sie, um Dünger und Pestizide zu entfernen. Kopfsalat besteht größtenteils aus Wasser, Erbsen enthalten zu viel Eiweiß.",
+      "didYouKnow": "Über die Pflanzen geriebene Sepiaschale versorgt die Schildkröte mit Kalzium.",
+      "imageCaption": "Griechische Landschildkröte"
+    },
+    {
+      "id": "companions-120",
+      "animal": "Griechische Landschildkröte",
+      "prompt": "Warum muss eine Schildkröte vor der Winterstarre fertig verdaut haben?",
+      "options": [
+        "Mit vollem Bauch könnte sie nicht einschlafen",
+        "Das Futter könnte in ihr gären",
+        "Sie wäre zu schwer, um sich einzugraben",
+        "Ihr Panzer würde in der Kälte zu schnell wachsen"
+      ],
+      "explanation": "In der Kälte kann unverdautes Futter im Magen gären und die Schildkröte schwer krank machen. Wie lange sie vorher fasten muss, hängt von ihrer Größe ab: Fragen Sie in der Tierarztpraxis nach. Dort wird auch geprüft, ob die Schildkröte fit genug für die Winterstarre ist.",
+      "didYouKnow": "Während der Winterstarre wird eine Schildkröte mindestens einmal im Monat gewogen: Verliert sie in einem Monat mehr als 1 % ihres Gewichts, ist das ein Grund, sie früher zu wecken.",
+      "imageCaption": "Griechische Landschildkröte"
+    },
+    {
+      "id": "companions-121",
+      "animal": "Griechische Landschildkröte",
+      "prompt": "Halten alle Landschildkröten Winterstarre?",
+      "options": [
+        "Nein, das hängt von der Art ab",
+        "Ja, alle, in jedem Winter",
+        "Nein, in Menschenobhut keine",
+        "Ja, sobald es früh dunkel wird"
+      ],
+      "explanation": "Manche Arten halten nie Winterstarre. Und selbst bei den Arten, die es tun, darf eine kranke oder zu magere Schildkröte nicht in die Winterstarre gehen. Klären Sie, zu welcher Art Ihre gehört, und lassen Sie sie tierärztlich untersuchen, bevor Sie entscheiden.",
+      "didYouKnow": "Selbst eine sehr große Schildkröte sollte nicht länger als 16 Wochen in Winterstarre bleiben, eine kleine eher 8 bis 10 Wochen.",
+      "imageCaption": "Griechische Landschildkröte"
+    },
+    {
+      "id": "companions-122",
+      "animal": "Griechische Landschildkröte",
+      "prompt": "Kann eine Schildkröte mit dem Hund der Familie allein im Garten bleiben?",
+      "options": [
+        "Ja, ihr Panzer hält Hundezähnen gut stand",
+        "Nein, er könnte die Schildkröte annagen",
+        "Ja, wenn der Hund sie gut kennt",
+        "Nein, ihr Geruch macht ihn krank"
+      ],
+      "explanation": "Panzerverletzungen stammen am häufigsten von einem Hund aus dem eigenen Haushalt: Er kaut darauf herum, durchlöchert den Panzer oder bricht Stücke heraus. Trennen Sie die beiden, sobald Sie nicht hinschauen. Jede Verletzung des Panzers muss unverzüglich tierärztlich behandelt werden.",
+      "didYouKnow": "Schildkröten können klettern und graben: Die Umzäunung ihres Geheges muss deshalb auch in den Boden hineinreichen.",
+      "imageCaption": "Griechische Landschildkröte"
+    },
+    {
+      "id": "companions-123",
+      "animal": "Griechische Landschildkröte",
+      "prompt": "Die UVB-Lampe einer Schildkröte leuchtet noch sehr gut. Wann sollte sie ausgetauscht werden?",
+      "options": [
+        "Wenn sie nicht mehr leuchtet",
+        "Wenn ihr Licht gelb wird",
+        "Zu dem Termin, den der Hersteller empfiehlt",
+        "Wenn die Schildkröte weniger zu fressen beginnt"
+      ],
+      "explanation": "UVB-Strahlen sind unsichtbar und nehmen mit dem Alter der Lampe ab, auch wenn sie noch leuchtet. Je nach Lampe wird tierärztlich ein Austausch alle 6 bis 12 Monate empfohlen. Notieren Sie sich das Datum des Einbaus im Kalender.",
+      "didYouKnow": "Mithilfe von UVB bildet die Haut des Reptils Vitamin D3, das es braucht, um das Kalzium aus dem Futter aufzunehmen.",
+      "imageCaption": "Griechische Landschildkröte"
+    },
+    {
+      "id": "companions-124",
+      "animal": "Rotwangen-Schmuckschildkröte",
+      "prompt": "Warum braucht eine Rotwangen-Schmuckschildkröte einen trockenen Landteil unter einer Lampe?",
+      "options": [
+        "Um dort im Trockenen zu fressen",
+        "Um sich bei Angst dorthin zu flüchten",
+        "Um dort saubereres Wasser zu trinken",
+        "Um sich außerhalb des Wassers zu wärmen"
+      ],
+      "explanation": "Eine Rotwangen-Schmuckschildkröte sonnt sich viele Stunden lang außerhalb des Wassers. Häufige Landgänge fördern auch die Häutung von Haut und Panzer und beugen Pilzinfektionen vor. Der Landteil muss ihren ganzen Körper tragen und über eine Rampe erreichbar sein.",
+      "didYouKnow": "Eine Wasserschildkröte schluckt ihr Futter mit dem Kopf unter Wasser: An Land frisst sie nicht.",
+      "imageCaption": "Rotwangen-Schmuckschildkröte"
+    },
+    {
+      "id": "companions-125",
+      "animal": "Rotwangen-Schmuckschildkröte",
+      "prompt": "Die Augen Ihrer Rotwangen-Schmuckschildkröte sind geschwollen und bleiben geschlossen. Was tun Sie?",
+      "options": [
+        "Das Ende der Häutung abwarten",
+        "Ihr Vitamin A geben",
+        "Sie tierärztlich untersuchen lassen",
+        "Das Licht im Becken dimmen"
+      ],
+      "explanation": "Geschwollene, geschlossene Augen deuten oft auf Flüssigkeitsmangel, zu wenig Nahrung oder einen Mangel an Vitamin A hin. Auch schmutziges Wasser kann schuld sein. Nur eine Untersuchung in einer reptilienkundigen Praxis bringt Klarheit. Geben Sie Vitamin A nicht ohne tierärztlichen Rat: Eine Überdosierung ist möglich.",
+      "didYouKnow": "Süßkartoffeln enthalten Betacarotin, das der Rotwangen-Schmuckschildkröte hilft, einem Mangel an Vitamin A vorzubeugen.",
+      "imageCaption": "Rotwangen-Schmuckschildkröte"
+    },
+    {
+      "id": "companions-126",
+      "animal": "Rotwangen-Schmuckschildkröte",
+      "prompt": "Das Wasser im Becken einer Rotwangen-Schmuckschildkröte wird schnell schmutzig. Was ist die Hauptursache?",
+      "options": [
+        "Zu viel Futter",
+        "Zu wenig Licht",
+        "Zu tiefes Wasser",
+        "Zu viele lebende Pflanzen"
+      ],
+      "explanation": "Futterreste verfaulen im Wasser und belasten es. Geben Sie so viel, wie die Schildkröte in fünf Minuten frisst, und fischen Sie den Rest mit einem Kescher heraus. Ein guter Filter und regelmäßige Wasserwechsel bleiben nötig, denn sie macht viel Schmutz.",
+      "didYouKnow": "Spülen Sie den Filterschwamm in etwas Beckenwasser aus: So bleiben die nützlichen Bakterien erhalten, die Abfallstoffe abbauen.",
+      "imageCaption": "Rotwangen-Schmuckschildkröte"
+    },
+    {
+      "id": "companions-127",
+      "animal": "Rotwangen-Schmuckschildkröte",
+      "prompt": "Weißliche Fetzen lösen sich von der unversehrten Haut einer munteren Rotwangen-Schmuckschildkröte. Was ist das meistens?",
+      "options": [
+        "Kalk aus dem Wasser",
+        "Beginnender Schimmel",
+        "Haut, die sich erneuert",
+        "Futterreste"
+      ],
+      "explanation": "Die Haut einer Schildkröte erneuert sich in kleinen Stücken, die unter Wasser weiß und watteartig aussehen. Manchmal werden sie mit einem Pilz verwechselt. Wunde oder blutende Haut ist dagegen nicht normal: Lassen Sie sie tierärztlich untersuchen.",
+      "didYouKnow": "Auch die Hornschilde des Panzers lösen sich, einer nach dem anderen, wenn die Schildkröte wächst.",
+      "imageCaption": "Rotwangen-Schmuckschildkröte"
+    },
+    {
+      "id": "companions-128",
+      "animal": "Rotwangen-Schmuckschildkröte",
+      "prompt": "Warum sollten Sie sich die Hände waschen, nachdem Sie ein sauber und gesund wirkendes Reptil angefasst haben?",
+      "options": [
+        "Seine Haut enthält ein schwaches Gift",
+        "Seine Schuppen verursachen Warzen",
+        "Es kann Flöhe übertragen",
+        "Es kann Salmonellen in sich tragen"
+      ],
+      "explanation": "Ein Reptil kann diese Bakterien in sich tragen, ohne krank zu sein, und bei Menschen können sie schweren Durchfall auslösen. Waschen Sie sich die Hände gleich mit Seife, nachdem Sie das Tier oder sein Becken berührt haben. Kinder unter fünf Jahren sollten es nicht anfassen.",
+      "didYouKnow": "Küchenspüle und Badewanne eignen sich nicht, um ein Reptil oder sein Becken zu waschen: Nehmen Sie besser eine Wanne, die nur dafür da ist.",
+      "imageCaption": "Rotwangen-Schmuckschildkröte"
+    },
+    {
+      "id": "companions-129",
+      "animal": "Leopardgecko",
+      "prompt": "Was zeigt der schön dicke Schwanz eines Leopardgeckos?",
+      "options": [
+        "Er verdaut sein Futter schlecht",
+        "Er steht kurz vor der Häutung",
+        "Er hat gute Fettreserven",
+        "Er hat Angst und bläht ihn auf"
+      ],
+      "explanation": "Der Leopardgecko speichert Fett in seinem Schwanz. Ein dicker Schwanz ist daher das Zeichen eines gut genährten Tiers. Wird er dünner, wiegen Sie den Gecko und holen Sie Rat in einer reptilienkundigen Tierarztpraxis ein.",
+      "didYouKnow": "Ein gesunder Leopardgecko lässt den Bauch nicht über den Boden schleifen, außer wenn er ruht.",
+      "imageCaption": "Leopardgecko"
+    },
+    {
+      "id": "companions-130",
+      "animal": "Leopardgecko",
+      "prompt": "Warum dürfen Sie eine Echse niemals am Schwanz packen?",
+      "options": [
+        "Sie braucht ihn im Versteck zum Atmen",
+        "Er ist mit einem reizenden Stoff überzogen",
+        "Er würde für immer steif bleiben",
+        "Bei vielen Arten kann er abbrechen"
+      ],
+      "explanation": "Bei vielen Echsen löst sich der Schwanz, wenn er gepackt wird: So können sie einem Raubtier entkommen. Schieben Sie lieber beide Hände unter den Körper und stützen Sie dabei alle vier Beine.",
+      "didYouKnow": "Wächst der Schwanz einer Echse nach, kann er anders aussehen als der ursprüngliche.",
+      "imageCaption": "Leopardgecko"
+    },
+    {
+      "id": "companions-131",
+      "animal": "Kronengecko",
+      "prompt": "Ein Kronengecko hat seinen Schwanz verloren. Was geschieht nun?",
+      "options": [
+        "Er wächst kürzer nach",
+        "Er wächst in einem Monat nach",
+        "Er wächst nicht nach",
+        "Er wächst bei der Häutung nach"
+      ],
+      "explanation": "Anders als andere Geckos bildet der Kronengecko keinen neuen Schwanz. Mit dem Schwanz verliert er auch eine nützliche Fettreserve. Berühren Sie ihn dort möglichst nicht und lassen Sie das Tier von selbst auf Ihre Hand klettern.",
+      "didYouKnow": "Ein Kronengecko, der oft kopfüber an der Scheibe schläft, kann seinen Schwanz schädigen: Dann fehlt es ihm an Klettermöglichkeiten.",
+      "imageCaption": "Kronengecko"
+    },
+    {
+      "id": "companions-132",
+      "animal": "Leopardgecko",
+      "prompt": "Wozu dient das feuchte Versteck eines Leopardgeckos vor allem?",
+      "options": [
+        "Als Ersatz für den Wassernapf",
+        "Zum Befeuchten des ganzen Terrariums",
+        "Zum Aufweichen der Haut vor der Häutung",
+        "Zum Kühlhalten seiner Futterinsekten"
+      ],
+      "explanation": "Vor der Häutung zieht er sich dorthin zurück, damit seine alte Haut geschmeidig wird und sich leichter löst. Legen Sie feuchtes Moos hinein und besprühen Sie es alle paar Tage. Der Rest des Terrariums sollte eher trocken bleiben.",
+      "didYouKnow": "Nach der Häutung frisst der Leopardgecko normalerweise seine alte Haut: Das ist kein Zeichen von Hunger.",
+      "imageCaption": "Leopardgecko"
+    },
+    {
+      "id": "companions-133",
+      "animal": "Leopardgecko",
+      "prompt": "Um eine Zehe des Leopardgeckos bleibt ein Ring aus alter Haut zurück. Welche Gefahr besteht?",
+      "options": [
+        "Dass die Zehe nicht mehr durchblutet wird",
+        "Dass die Zehe an der Scheibe kleben bleibt",
+        "Dass die Haut ihre Farbe verändert",
+        "Dass der Gecko nicht mehr wächst"
+      ],
+      "explanation": "Diese Haut kann die Zehe so stark einschnüren, dass die Durchblutung stockt und der Gecko die Zehe verliert. Sehen Sie sich nach jeder Häutung seine Füße an. Ziehen Sie nicht daran: Die neue Haut würde einreißen. Fragen Sie in einer reptilienkundigen Tierarztpraxis um Rat.",
+      "didYouKnow": "Ein junger Gecko, der noch stark wächst, häutet sich öfter als ein erwachsener.",
+      "imageCaption": "Leopardgecko"
+    },
+    {
+      "id": "companions-134",
+      "animal": "Leopardgecko",
+      "prompt": "Braucht ein Leopardgecko einen Gefährten, um glücklich zu sein?",
+      "options": [
+        "Ja, sonst langweilt er sich",
+        "Nein, er lebt gut allein",
+        "Ja, zum gegenseitigen Wärmen",
+        "Nein, außer in der Nacht"
+      ],
+      "explanation": "Der Leopardgecko braucht keine Gesellschaft und kann einen anderen Gecko sogar angreifen. Halten Sie ihn einzeln und gestalten Sie sein Terrarium abwechslungsreich: mit mehreren Verstecken, niedrigen Ästen und standfesten Steinen zum Klettern.",
+      "didYouKnow": "Leopardgeckos sind vor allem in der Morgen- und Abenddämmerung aktiv: Bleibt einer tagsüber versteckt, ist das normal.",
+      "imageCaption": "Leopardgecko"
+    },
+    {
+      "id": "companions-135",
+      "animal": "Leopardgecko",
+      "prompt": "Der Leopardgecko versteckt sich am Tag. Nützt ihm schwaches UVB-Licht?",
+      "options": [
+        "Nein, UVB dringt kaum durch seine Haut",
+        "Nein, es nützt nur tagaktiven Echsen",
+        "Ja, es hilft ihm, Vitamin D zu bilden",
+        "Ja, es ersetzt seine Wärmequelle"
+      ],
+      "explanation": "Auch bei einem dämmerungsaktiven Reptil steigt der Vitamin-D-Spiegel, wenn es UVB erhält. Wählen Sie eine schwache, für ihn geeignete Lampe und lassen Sie schattige Bereiche. Bei einem Gecko mit roten Augen holen Sie tierärztlichen Rat ein: Helles Licht kann ihm schaden.",
+      "didYouKnow": "Eine andere ultraviolette Strahlung, UVA, lässt Reptilien mehr Farben sehen.",
+      "imageCaption": "Leopardgecko"
+    },
+    {
+      "id": "companions-136",
+      "animal": "Kronengecko",
+      "prompt": "Welche Frucht sollte ein Kronengecko nicht bekommen?",
+      "options": [
+        "Papaya",
+        "Orange",
+        "Mango",
+        "Birne"
+      ],
+      "explanation": "Laut RSPCA, einer britischen Tierschutzorganisation, behindern Zitrusfrüchte wie Orange und Zitrone die Aufnahme von Kalzium. Sie rät auch von Bananen ab, die andere Ratgeber erlauben. Papaya, Mango oder Birne sind geeignet, und zwar zerdrückt, zusammen mit lebenden Insekten und passenden Ergänzungsmitteln.",
+      "didYouKnow": "Ist die Luft zu trocken, können die Zehen des Kronengeckos ihre Haftkraft an den Wänden verlieren.",
+      "imageCaption": "Kronengecko"
+    },
+    {
+      "id": "companions-137",
+      "animal": "Bartagame",
+      "prompt": "Vor einer dominanten Bartagame hebt eine andere ein Vorderbein und winkt langsam. Was sagt sie?",
+      "options": [
+        "„Verschwinde aus meinem Revier“",
+        "„Komm, friss mit mir“",
+        "„Mir tut dieses Bein weh“",
+        "„Ich will keinen Streit“"
+      ],
+      "explanation": "Dieses Winken ist ein Zeichen der Unterwerfung, das einen Streit oft entschärft. Sehen Sie es bei zwei Bartagamen, weicht eine der anderen: Halten Sie die beiden besser getrennt, denn sie können sich verletzen.",
+      "didYouKnow": "Auch ein Weibchen kann mit dem Arm winken, um einem Männchen zu antworten, und dabei langsam mit dem Kopf nicken.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-138",
+      "animal": "Bartagame",
+      "prompt": "Sie nähern sich mit der Hand: Die Bartagame bläht ihre Kehle auf, die sich schwarz färbt. Was empfindet sie?",
+      "options": [
+        "Sie hat Lust zu spielen",
+        "Sie bettelt um Futter",
+        "Sie fühlt sich bedroht",
+        "Ihr ist zu warm"
+      ],
+      "explanation": "Der aufgeblähte schwarze „Bart“ lässt sie eindrucksvoller aussehen, wenn sie beunruhigt ist. Ziehen Sie die Hand zurück und versuchen Sie es später noch einmal. Bleibt er oft ohne erkennbaren Grund schwarz, sprechen Sie in der Tierarztpraxis darüber: Auch eine Krankheit kann ihn dunkel färben.",
+      "didYouKnow": "Eine gesunde Bartagame zeigt kräftigere Farben, nachdem sie sich aufgewärmt hat.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-139",
+      "animal": "Bartagame",
+      "prompt": "Unter ihrer Lampe hält eine ruhige Bartagame das Maul offen, ohne Geräusche und ohne Bläschen. Was tut sie meistens?",
+      "options": [
+        "Sie wartet darauf, gefüttert zu werden",
+        "Sie gibt überschüssige Wärme ab",
+        "Sie droht ihrem Spiegelbild in der Scheibe",
+        "Sie hat einen Zahn, der sie stört"
+      ],
+      "explanation": "Echsen schwitzen nicht: Hat sich die Bartagame gut aufgewärmt, kann sie über das offene Maul Wärme abgeben. Prüfen Sie, ob sie einen kühleren Bereich erreichen kann. Offenes Maul fern der Lampe, Bläschen oder schnelle Atmung: Rufen Sie in der Tierarztpraxis an.",
+      "didYouKnow": "Sitzt die Bartagame auf ihrem warmen Stein, sollte der Abstand zwischen Rücken und Lampe nicht weniger als 25 bis 30 cm betragen.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-140",
+      "animal": "Bartagame",
+      "prompt": "Welche Insekten darf eine Bartagame niemals fressen?",
+      "options": [
+        "Glühwürmchen",
+        "Grillen",
+        "Heuschrecken",
+        "Seidenraupen"
+      ],
+      "explanation": "Nordamerikanische Glühwürmchen haben schon Bartagamen getötet: Ein einziges kann genügen. Verfüttern Sie vorsichtshalber keine Art davon. Geben Sie ihr keine draußen gefangenen Insekten und beaufsichtigen Sie sie im Garten. Hat sie ein Glühwürmchen verschluckt, rufen Sie unverzüglich in einer Tierarztpraxis an.",
+      "didYouKnow": "Nicht gefressene Grillen gehören aus dem Terrarium entfernt: Manche Insekten können die Bartagame beißen.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-141",
+      "animal": "Bartagame",
+      "prompt": "Ein Terrarium steht an einem geschlossenen Fenster in der Sonne. Bekommt das Tier dabei UVB-Strahlung ab?",
+      "options": [
+        "Ja, wenn mittags die Sonne scheint",
+        "Ja, das Glas macht sie nur milder",
+        "Nein, das Glas hält sie fast völlig zurück",
+        "Nein, Sonnenlicht enthält keine"
+      ],
+      "explanation": "Glas lässt sichtbares Licht durch, UVB aber fast gar nicht. Arten, die UVB brauchen, benötigen eine geeignete Lampe, ohne Glas oder Plastik zwischen Lampe und Tier. Außerdem kann die Sonne hinter einer Scheibe das Terrarium überhitzen.",
+      "didYouKnow": "Schon ein paar Grad zu viel reichen aus: Wird die Höchsttemperatur um etwa 6 °C überschritten, kann das für manche Reptilien tödlich sein.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-142",
+      "animal": "Bartagame",
+      "prompt": "Wie verändert sich das Futter einer Bartagame, wenn sie erwachsen wird?",
+      "options": [
+        "Mehr Insekten und weniger Grünfutter",
+        "Mehr Grünfutter und weniger Insekten",
+        "Ausschließlich Insekten",
+        "Ausschließlich Obst"
+      ],
+      "explanation": "Ein Jungtier braucht viele Insekten, mit dem Alter steigt dann der Anteil an Grünfutter. Bieten Sie täglich verschiedene Blätter an, zum Beispiel Rucola, Brunnenkresse oder Löwenzahn, und entfernen Sie die Reste.",
+      "didYouKnow": "Füttern Sie eine Bartagame am besten morgens: Dann hat sie den ganzen Tag Zeit, um in der Wärme zu verdauen.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-143",
+      "animal": "Bartagame",
+      "prompt": "In der kalten Jahreszeit schläft eine Bartagame mehr und frisst weniger. Welches Anzeichen ist beunruhigend?",
+      "options": [
+        "Sie nimmt ab",
+        "Sie bewegt sich langsamer",
+        "Sie steht später auf",
+        "Sie bleibt öfter im Kühlen"
+      ],
+      "explanation": "Dass eine Bartagame es in der kalten Jahreszeit ruhiger angehen lässt, kann normal sein: Diese Winterruhe heißt Brumation. Abmagern sollte sie dabei aber nicht. Wiegen Sie sie regelmäßig und rufen Sie in der Tierarztpraxis an, wenn ihr Gewicht sinkt oder sie gar nichts mehr frisst: Eine Krankheit kann dieser Ruhe ähneln.",
+      "didYouKnow": "Bei einer gut genährten Bartagame ist der Schwanzansatz dick, und die Hüftknochen stehen nicht hervor.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-144",
+      "animal": "Bartagame",
+      "prompt": "Beim Laufen zittern einer Bartagame die Beine, und ihr Kiefer schwillt an. Was könnte ihr fehlen?",
+      "options": [
+        "Sand zum Graben",
+        "Tierisches Eiweiß",
+        "Feuchtigkeit im Terrarium",
+        "Kalzium oder UVB"
+      ],
+      "explanation": "Ohne genügend UVB oder Kalzium werden die Knochen schwach: Das ist die metabolische Knochenerkrankung, die bei Reptilien in Menschenobhut häufig vorkommt. Lassen Sie sich dringend einen Termin in einer reptilienkundigen Tierarztpraxis geben und notieren Sie, wie alt die UVB-Lampe ist.",
+      "didYouKnow": "Spinat ist für Bartagamen nicht zu empfehlen: Er verhindert, dass Kalzium gut aufgenommen wird.",
+      "imageCaption": "Bartagame"
+    },
+    {
+      "id": "companions-145",
+      "animal": "Königspython",
+      "prompt": "Warum hat das Terrarium eines Reptils eine warme und eine kühlere Seite?",
+      "options": [
+        "Damit es seine Wärme selbst reguliert",
+        "Damit Futter- und Schlafplatz getrennt sind",
+        "Damit sein Wasser immer lauwarm bleibt",
+        "Damit es den ganzen Tag schläft"
+      ],
+      "explanation": "Reptilien erzeugen ihre Wärme nicht wie wir: Sie wärmen sich auf oder kühlen sich ab, indem sie den Platz wechseln. Bringen Sie die Wärmequelle nur auf einer Seite an, mit einem Thermometer an jedem Ende, und kontrollieren Sie beide täglich.",
+      "didYouKnow": "Der richtige Temperaturbereich hilft dem Reptil auch bei der Verdauung und der Abwehr von Krankheiten.",
+      "imageCaption": "Königspython"
+    },
+    {
+      "id": "companions-146",
+      "animal": "Königspython",
+      "prompt": "Warum raten Tierärztinnen und Tierärzte bei Reptilien von elektrischen Heizsteinen ab?",
+      "options": [
+        "Sie geben zu viel UVB ab",
+        "Ihre Hitze kann das Tier verbrennen",
+        "Sie locken Milben an",
+        "Sie trocknen die Haut zu sehr aus"
+      ],
+      "explanation": "Ihre Temperatur ist ungleichmäßig, und ein Reptil auf der Suche nach Wärme bleibt womöglich zu lange darauf liegen. Besser ist eine Wärmequelle, die durch ein Gitter geschützt und über ein Thermostat geregelt wird. Suchen Sie bei Verbrennungen eine Tierarztpraxis auf.",
+      "didYouKnow": "Auch eine entwischte Schlange kann sich verbrennen, wenn sie sich um einen Heizkörper oder eine Glühbirne wickelt.",
+      "imageCaption": "Königspython"
+    },
+    {
+      "id": "companions-147",
+      "animal": "Königspython",
+      "prompt": "Ihr Königspython hat gut gefressen und verweigert plötzlich seine Futtertiere. Welche Reaktion ist richtig?",
+      "options": [
+        "Den Frühling abwarten, im Winter fastet er immer",
+        "Das Terrarium prüfen und in einer Tierarztpraxis anrufen",
+        "Ihm als Anreiz eine lebende Maus anbieten",
+        "Ihn öfter in die Hand nehmen, um Appetit zu wecken"
+      ],
+      "explanation": "Der Königspython ist für seine Fastenzeiten bekannt, die manchmal mit der Jahreszeit zusammenhängen. Aber auch ein falsch eingestelltes Terrarium, Stress oder eine Krankheit können dahinterstecken. Wiegen Sie ihn, kontrollieren Sie Wärme und Verstecke und lassen Sie sich beraten. Ein lebendes Futtertier könnte ihn beißen.",
+      "didYouKnow": "Ein Königspython verbraucht wenig Energie: Er kommt mit weniger Mahlzeiten aus als manche andere Schlange.",
+      "imageCaption": "Königspython"
+    },
+    {
+      "id": "companions-148",
+      "animal": "Kornnatter",
+      "prompt": "Die Haut Ihrer Schlange ist matt, ihre Augen sind bläulich. Was geschieht da meistens?",
+      "options": [
+        "Sie häutet sich bald",
+        "Sie wird blind",
+        "Sie hat zu viel gefressen",
+        "Sie bekommt zu wenig Licht"
+      ],
+      "explanation": "Vor der Häutung wird die Haut blass, dann trüben sich die Augen blaugrau. Danach werden sie wieder klar. Nehmen Sie die Schlange in diesen Tagen möglichst nicht in die Hand, denn sie kann abwehrend reagieren. Stellen Sie ihr ein feuchtes Versteck bereit.",
+      "didYouKnow": "Prüfen Sie nach der Häutung, ob sich auch die Haut über den Augen gelöst hat. Ist sie noch da, kann sie in einer reptilienkundigen Tierarztpraxis gefahrlos entfernt werden.",
+      "imageCaption": "Kornnatter"
+    },
+    {
+      "id": "companions-149",
+      "animal": "Kornnatter",
+      "prompt": "Warum sollte eine Schlange ein bereits totes statt eines lebenden Futtertiers bekommen?",
+      "options": [
+        "Lebende Beute macht sie weniger satt",
+        "Lebende Beute kann sie verletzen",
+        "Lebende Beute ist zu warm",
+        "Sie kann ihre Beute nicht töten"
+      ],
+      "explanation": "Selbst eine kleine, verängstigte Maus kann die Schlange beißen, und die Wunde kann sich schwer entzünden. Auch das Beutetier leidet. Bieten Sie ein aufgetautes Futtertier mit einer Pinzette an. Ein Biss muss unverzüglich tierärztlich behandelt werden.",
+      "didYouKnow": "Waschen Sie sich die Hände, nachdem Sie ein Futtertier angefasst haben: Die Schlange könnte das Futter riechen und zubeißen wollen.",
+      "imageCaption": "Kornnatter"
+    },
+    {
+      "id": "companions-150",
+      "animal": "Kornnatter",
+      "prompt": "Ihre Schlange hat gerade gefressen. Wie lange warten Sie mindestens, bevor Sie sie in die Hand nehmen?",
+      "options": [
+        "Zehn Minuten",
+        "Zwei Tage",
+        "Eine Stunde",
+        "Drei Stunden"
+      ],
+      "explanation": "Wird eine Schlange zu früh in die Hand genommen, kann sie ihr Futter wieder hochwürgen. Lassen Sie sie 48 Stunden lang in Ruhe und Wärme verdauen. Danach genügen 10 bis 15 Minuten, damit ihr Körper nicht auskühlt.",
+      "didYouKnow": "Legen Sie beim Tragen einer Schlange eine Hand in die Nähe des Kopfes und die andere weiter hinten zum Schwanz hin, damit der ganze Körper gestützt ist.",
+      "imageCaption": "Kornnatter"
+    },
+    {
+      "id": "companions-151",
+      "animal": "Königspython",
+      "prompt": "Eine ruhende, ungestörte Schlange pfeift beim Atmen und hält das Maul offen. Woran ist zu denken?",
+      "options": [
+        "An eine baldige Häutung",
+        "An ein Atemproblem",
+        "An eine normale Verdauung",
+        "An tiefen Schlaf"
+      ],
+      "explanation": "Pfeifender Atem, ein offenes Maul oder Schleim sind mögliche Anzeichen einer Atemwegsinfektion. Wenden Sie sich rasch an eine reptilienkundige Tierarztpraxis. Prüfen Sie auch die Luft im Terrarium: Zu viel Feuchtigkeit und zu wenig Belüftung begünstigen solche Infektionen.",
+      "didYouKnow": "Schlangen haben kein Zwerchfell: Die Muskeln an Rippen und Körper lassen die Luft ein- und ausströmen.",
+      "imageCaption": "Königspython"
+    },
+    {
+      "id": "companions-152",
+      "animal": "Kornnatter",
+      "prompt": "Sie öffnen das Terrarium: Die Schlange zieht den Kopf zurück und biegt den Hals zu einem S. Was tun Sie?",
+      "options": [
+        "Sie schnell hinter dem Kopf packen",
+        "Ihr oben über den Hals streicheln",
+        "Ihr die offene Hand hinhalten",
+        "Es später noch einmal versuchen"
+      ],
+      "explanation": "Der S-förmige Hals zeigt, dass sie sich bedroht fühlt: Sie könnte beißen. Schließen Sie das Terrarium behutsam und kommen Sie zu einem anderen Zeitpunkt wieder. Ein plötzlicher Griff würde nur ihren Stress und das Bissrisiko erhöhen.",
+      "didYouKnow": "Ein beunruhigter Königspython wehrt sich anders: Er rollt sich zu einer Kugel zusammen. Daher kommt sein englischer Name „ball python“.",
+      "imageCaption": "Kornnatter"
+    },
+    {
+      "id": "companions-153",
+      "animal": "Kornnatter",
+      "prompt": "Eine Schlange liegt neuerdings sehr lange in ihrem Wasserbecken. Wonach suchen Sie auf ihren Schuppen?",
+      "options": [
+        "Nach silbrigem Schimmer",
+        "Nach kleinen schwarzen Punkten",
+        "Nach helleren Flecken",
+        "Nach Fetttröpfchen"
+      ],
+      "explanation": "Solche Punkte können Milben sein, winzige Parasiten, die unter den Schuppen sitzen und Blut saugen. Langes Baden ist manchmal ein Hinweis darauf. Schauen Sie auch rund um das Wasserbecken nach und lassen Sie den Verdacht in einer reptilienkundigen Tierarztpraxis bestätigen.",
+      "didYouKnow": "Manche Schlangen baden auch einfach gern: Ihr Becken muss dafür groß genug sein, und das Wasser wird mindestens einmal täglich gewechselt.",
+      "imageCaption": "Kornnatter"
+    },
+    {
+      "id": "companions-154",
+      "animal": "Goldfisch",
+      "prompt": "Warum ist ein Goldfischglas für einen Goldfisch ungeeignet?",
+      "options": [
+        "Das gewölbte Glas macht ihn blind",
+        "Das Wasser enthält zu viel Sauerstoff",
+        "Er wächst darin viel zu schnell",
+        "Es ist zu klein für ihn"
+      ],
+      "explanation": "Ein Goldfisch verschmutzt sein Wasser stark. In wenig Wasser sammeln sich die Abfallstoffe an, die Temperatur schwankt schnell und der Sauerstoff wird knapp. Er braucht ein richtiges Aquarium mit Filter: Die RSPCA, eine britische Tierschutzorganisation, rechnet mit mindestens 60 Litern pro Fisch.",
+      "didYouKnow": "Bei guter Haltung wird ein Goldfisch im Schnitt 10 bis 15 Jahre alt, manche Zuchtformen sogar bis zu 30 Jahre.",
+      "imageCaption": "Goldfisch"
+    },
+    {
+      "id": "companions-155",
+      "animal": "Goldfisch",
+      "prompt": "Wie lange kann sich ein Goldfisch an etwas erinnern?",
+      "options": [
+        "Etwa drei Sekunden",
+        "Höchstens eine Stunde",
+        "Mehrere Monate",
+        "Nur bis zum Abend"
+      ],
+      "explanation": "Das „Drei-Sekunden-Gedächtnis“ ist eine Legende. Ein Goldfisch kann sich eine Information bis zu fünf Monate lang merken und kennt seine Fütterungszeiten. Bieten Sie ihm Platz, Pflanzen und feste Gewohnheiten: Er stellt sich darauf ein.",
+      "didYouKnow": "Ein Goldfisch kann lernen, die Menschen zu erkennen, die sich um ihn kümmern.",
+      "imageCaption": "Goldfisch"
+    },
+    {
+      "id": "companions-156",
+      "animal": "Goldfisch",
+      "prompt": "Welcher Fehler wird beim Füttern von Goldfischen am häufigsten gemacht?",
+      "options": [
+        "Ihm abwechslungsreiches Futter anbieten",
+        "Ihn zu festen Zeiten füttern",
+        "Ihm zu viel Futter geben",
+        "Die Reste zu früh entfernen"
+      ],
+      "explanation": "Bei zu viel Futter kann er stark verfetten, und die Reste zersetzen sich im Wasser. Geben Sie eine kleine Portion, die in etwa zwei Minuten gefressen ist, auch wenn er bettelt. Wie oft gefüttert werden soll, wird je nach Quelle unterschiedlich angegeben: Folgen Sie dem Rat einer Tierarztpraxis, die sich mit Fischen auskennt.",
+      "didYouKnow": "Für einen Fisch ist eine etwas zu kleine Portion weniger riskant als eine zu große: Schmutziges Wasser verträgt er schlechter als leichten Futtermangel.",
+      "imageCaption": "Goldfisch"
+    },
+    {
+      "id": "companions-157",
+      "animal": "Goldfisch",
+      "prompt": "Sie können Ihren Goldfisch nicht mehr behalten. Was ist die richtige Lösung?",
+      "options": [
+        "Ein neues Zuhause für ihn suchen",
+        "Ihn in einem großen See aussetzen",
+        "Ihn in einen ruhigen Fluss setzen",
+        "Ihn in einen Parkteich setzen"
+      ],
+      "explanation": "Schon ein einziger ausgesetzter Goldfisch kann groß werden, den Lebensraum schädigen und Krankheiten auf wilde Fische übertragen. In manchen Ländern ist das Aussetzen außerdem verboten. Fragen Sie in einem Zoofachgeschäft, bei einem Aquarienverein oder einer Tierschutzorganisation nach, ob er dort aufgenommen werden kann.",
+      "didYouKnow": "Ein ausgesetzter Goldfisch wühlt im Schlamm, trübt so das Wasser und entwurzelt Pflanzen, die andere Tiere brauchen.",
+      "imageCaption": "Goldfisch"
+    },
+    {
+      "id": "companions-158",
+      "animal": "Kampffisch",
+      "prompt": "Ein munterer Kampffisch schwimmt ab und zu nach oben, schnappt Luft und schwimmt weiter. Was bedeutet das?",
+      "options": [
+        "Er bettelt um eine weitere Mahlzeit",
+        "Er atmet so, das ist normal",
+        "Er will aus zu warmem Wasser fliehen",
+        "Er hat versehentlich Luft geschluckt"
+      ],
+      "explanation": "Der Kampffisch besitzt ein besonderes Organ, das Labyrinth, mit dem er auch Luft an der Oberfläche atmen kann. Halten Sie einen Teil der Wasseroberfläche frei und lassen Sie etwas Luft unter der Abdeckung. Ist er dagegen matt oder schwimmt er schlecht, testen Sie das Wasser und holen Sie tierärztlichen Rat ein.",
+      "didYouKnow": "Der Kampffisch springt ausgezeichnet: Sein Aquarium braucht eine Abdeckung.",
+      "imageCaption": "Kampffisch"
+    },
+    {
+      "id": "companions-159",
+      "animal": "Kampffisch",
+      "prompt": "Können zwei Kampffischmännchen im selben Aquarium leben?",
+      "options": [
+        "Nein, sie würden wohl kämpfen",
+        "Ja, wenn sie gleich alt sind",
+        "Ja, damit sie nicht einsam sind",
+        "Nein, sie würden zu schnell fressen"
+      ],
+      "explanation": "Kampffische verteidigen ihr Revier. Zwei Männchen in einem Becken bekämpfen und verletzen sich, oft bis zum Tod. Ein Männchen lebt sehr gut ohne Artgenossen: Bieten Sie ihm lieber Platz, Pflanzen und Verstecke.",
+      "didYouKnow": "In einem ausreichend großen, gut gefilterten Aquarium kann ein Kampffisch manchmal mit Schnecken oder bestimmten kleinen, friedlichen Fischen zusammenleben.",
+      "imageCaption": "Kampffisch"
+    },
+    {
+      "id": "companions-160",
+      "animal": "Kampffisch",
+      "prompt": "Im Winter hat Ihr Wohnzimmer 19 °C. Welches Wasser braucht Ihr Kampffisch?",
+      "options": [
+        "Beheiztes Wasser mit 24 bis 27 °C",
+        "Wasser mit 19 °C, wie das Zimmer",
+        "Kühles Wasser mit 14 bis 16 °C",
+        "Sehr warmes Wasser mit 33 bis 35 °C"
+      ],
+      "explanation": "Der Kampffisch ist ein tropischer Fisch, was viele Menschen nicht wissen. Die meisten Wohnungen sind ihm zu kühl: Eine Aquarienheizung ist also nötig. Kontrollieren Sie die Temperatur jeden Tag mit einem Thermometer, denn ein Gerät kann ausfallen.",
+      "didYouKnow": "Temperaturschwankungen bedeuten für Fische großen Stress: Gleichmäßige Wärme ist ebenso wichtig wie der richtige Wert.",
+      "imageCaption": "Kampffisch"
+    },
+    {
+      "id": "companions-161",
+      "animal": "Kampffisch",
+      "prompt": "Ein Kampffisch lebt in einer Vase unter einer Grünpflanze. Wovon muss er sich ernähren?",
+      "options": [
+        "Von den Wurzeln der Pflanze",
+        "Von Algen am Glas",
+        "Von Insekten und Larven",
+        "Von Blättern, die ins Wasser fallen"
+      ],
+      "explanation": "Der Kampffisch ist ein Fleischfresser: Keine Pflanze kann ihn ernähren. Geben Sie ihm täglich eine kleine Menge ausgewogenes Granulat oder Flockenfutter, das für ihn bestimmt ist. Eine Vase ist zudem viel zu klein: Er braucht ein gefiltertes, beheiztes Aquarium.",
+      "didYouKnow": "Nützlich sind Pflanzen für ihn trotzdem: Sie bieten ihm Verstecke und etwas zum Erkunden.",
+      "imageCaption": "Kampffisch"
+    },
+    {
+      "id": "companions-162",
+      "animal": "Neonsalmler",
+      "prompt": "Mit wem fühlt sich ein Neonsalmler sicher?",
+      "options": [
+        "Mit einem einzigen Artgenossen",
+        "Mit einem großen Fisch als Beschützer",
+        "Ganz allein, ohne jeden Nachbarn",
+        "Mit mindestens fünf Artgenossen"
+      ],
+      "explanation": "Neonsalmler leben im Schwarm. Ist die Gruppe zu klein, können sie gestresst sein und sich ständig verstecken. Halten Sie mindestens sechs, und mehr, wenn das Aquarium es zulässt: Dann sind sie entspannter und zeigen sich öfter.",
+      "didYouKnow": "Eine Fachwebsite empfiehlt sogar Gruppen von mindestens acht bis zehn Neonsalmlern, mit Männchen und Weibchen.",
+      "imageCaption": "Neonsalmler"
+    },
+    {
+      "id": "companions-163",
+      "animal": "Neonsalmler",
+      "prompt": "Ein Neonsalmler hängt an der Oberfläche und schnappt ununterbrochen nach Luft. Worauf weist das hin?",
+      "options": [
+        "Auf schlechtes, sauerstoffarmes Wasser",
+        "Auf normalen Hunger vor dem Füttern",
+        "Auf das Werben um ein Weibchen",
+        "Auf ein Spiel mit den Filterblasen"
+      ],
+      "explanation": "Ein Neonsalmler sollte unter Wasser mit seinen Kiemen atmen. Schnappt er an der Oberfläche nach Luft, verstärken Sie sofort die Belüftung, testen Sie das Wasser und prüfen Sie seine Temperatur. Bessert es sich nicht schnell, rufen Sie in einer Tierarztpraxis an, die Fische behandelt.",
+      "didYouKnow": "Je wärmer das Wasser, desto weniger Sauerstoff enthält es. Auch deshalb sollte das Aquarium nicht in der direkten Sonne stehen.",
+      "imageCaption": "Neonsalmler"
+    },
+    {
+      "id": "companions-164",
+      "animal": "Neonsalmler",
+      "prompt": "Auf Haut und Flossen Ihrer Neonsalmler erscheinen winzige weiße Punkte. Was tun Sie?",
+      "options": [
+        "Warten, bis sie von selbst abfallen",
+        "Sie vorsichtig mit Watte abreiben",
+        "Einen kranken Fisch an Freunde abgeben",
+        "Das Wasser testen und tierärztlichen Rat holen"
+      ],
+      "explanation": "Die Punkte können auf die Weißpünktchenkrankheit hinweisen, die ein sehr ansteckender Parasit verursacht. Sie kann schnell töten, also warten Sie nicht. Testen Sie das Wasser, setzen Sie keinen Fisch in ein anderes Becken um und holen Sie tierärztlichen Rat ein, bevor Sie irgendein Mittel verwenden.",
+      "didYouKnow": "Dieser Parasit kann auch mit einem Kescher weitergetragen werden: Benutzen Sie dasselbe Zubehör nicht für zwei Aquarien.",
+      "imageCaption": "Neonsalmler"
+    },
+    {
+      "id": "companions-165",
+      "animal": "Guppy",
+      "prompt": "Ein neues Aquarium ist gefüllt und der Filter läuft. Warum sollten Sie mit dem Einsetzen der Fische noch warten?",
+      "options": [
+        "Algen müssen das Wasser erst grün färben",
+        "Dem Filter fehlen noch nützliche Bakterien",
+        "Neues Wasser enthält zu viel Sauerstoff",
+        "Der Bodengrund muss sich erst auflösen"
+      ],
+      "explanation": "Fische scheiden Ammoniak aus, einen giftigen Abfallstoff. Bakterien im Filter wandeln ihn um, brauchen aber Zeit, um sich anzusiedeln: mindestens zwei Wochen, oft länger. Testen Sie das Wasser und setzen Sie erst dann Fische ein, wenn Ammoniak und Nitrit wieder auf null gesunken sind.",
+      "didYouKnow": "Glasklares Wasser ist nicht unbedingt gesund: Nur Tests zeigen Ammoniak und Nitrit an.",
+      "imageCaption": "Guppy"
+    },
+    {
+      "id": "companions-166",
+      "animal": "Metallpanzerwels",
+      "prompt": "Wie erneuern Sie jede Woche das Wasser in einem Süßwasseraquarium?",
+      "options": [
+        "Alles ablassen, dann chlorfreies Wasser einfüllen",
+        "Chlorfreies Wasser zugeben, ohne altes abzulassen",
+        "Einen Teil durch chlorfreies Wasser ersetzen",
+        "Einen Teil durch gechlortes Wasser ersetzen"
+      ],
+      "explanation": "Wird ein Teil des Wassers ausgetauscht, oft 10 bis 30 %, verdünnt das die Abfallstoffe, ohne das Becken durcheinanderzubringen. Chlor aus dem Leitungswasser ist für Fische und nützliche Bakterien gefährlich: Geben Sie einen Wasseraufbereiter gegen Chlor in das neue Wasser und füllen Sie es dann mit derselben Temperatur wie im Becken ein.",
+      "didYouKnow": "Spülen Sie den Filterschwamm in dem abgelassenen Aquarienwasser aus, nie unter dem Wasserhahn: So bleiben die nützlichen Bakterien erhalten.",
+      "imageCaption": "Metallpanzerwels"
+    },
+    {
+      "id": "companions-167",
+      "animal": "Guppy",
+      "prompt": "Ein Süßwasserfisch hält die Flossen den ganzen Tag eng an den Körper gelegt. Was ist davon zu halten?",
+      "options": [
+        "Er ist satt und entspannt",
+        "Er zeigt, dass er der Chef ist",
+        "Er bereitet sich aufs Laichen vor",
+        "Er ist vielleicht krank"
+      ],
+      "explanation": "Ein gesunder Fisch hält seine Flossen vom Körper abgespreizt. Bleiben sie angelegt, testen Sie zuerst das Wasser, denn oft ist schlechte Wasserqualität die Ursache. Wenden Sie sich an eine Tierarztpraxis, wenn er weniger frisst, sich absondert oder Flecken bekommt.",
+      "didYouKnow": "Auch ein Schwarmfisch, der sich von seiner Gruppe entfernt, kann krank sein. Ein paar Minuten Beobachtung am Tag helfen, das zu bemerken.",
+      "imageCaption": "Guppy"
+    },
+    {
+      "id": "companions-168",
+      "animal": "Metallpanzerwels",
+      "prompt": "Sie bringen einen Süßwasserfisch im Beutel nach Hause. Was tun Sie, bevor Sie ihn ins Aquarium lassen?",
+      "options": [
+        "Den Fisch unter dem Wasserhahn abspülen",
+        "Ihn eine Nacht lang im Beutel lassen",
+        "Den ganzen Beutelinhalt ins Becken gießen",
+        "Den Beutel eine halbe Stunde ins Wasser legen"
+      ],
+      "explanation": "Einen plötzlichen Temperaturwechsel verträgt der Fisch schlecht. Schalten Sie das Licht aus, lassen Sie den Beutel eine halbe Stunde auf dem Wasser treiben und setzen Sie den Fisch dann mit einem Kescher um. Schütten Sie das Wasser aus dem Beutel weg und lassen Sie das Licht bis zum nächsten Tag aus.",
+      "didYouKnow": "Ein guter Transportbeutel enthält etwa ein Drittel Wasser und zwei Drittel Luft.",
+      "imageCaption": "Metallpanzerwels"
+    },
+    {
+      "id": "companions-169",
+      "animal": "Metallpanzerwels",
+      "prompt": "Warum ist für einen Metallpanzerwels feiner Sand besser als scharfkantiger Kies?",
+      "options": [
+        "Kies macht das Wasser zu kalt",
+        "Er legt seine Eier unter den Sand",
+        "Sand wärmt das Wasser im Becken",
+        "Kies kann seine Barteln verletzen"
+      ],
+      "explanation": "Der Panzerwels durchwühlt den Boden mit seinen Barteln, kleinen Bartfäden, mit denen er sein Futter findet. Im Kies können sie verletzt werden und sich entzünden. Bieten Sie ihm feinen Sand und halten Sie ihn sauber. Außerdem braucht er das Leben in der Gruppe.",
+      "didYouKnow": "Manchmal schwimmt ein Panzerwels nach oben, schluckt eine Luftblase und taucht wieder ab. Das ist normal, solange es nur gelegentlich vorkommt.",
+      "imageCaption": "Metallpanzerwels"
+    },
+    {
+      "id": "companions-170",
+      "animal": "Clownfisch",
+      "prompt": "Braucht ein Clownfisch aus Nachzucht eine Anemone in seinem Aquarium?",
+      "options": [
+        "Ja, sie versorgt ihn mit Nahrung",
+        "Ja, ohne sie hört er auf zu atmen",
+        "Nein, er kann gut ohne sie leben",
+        "Nein, alle Anemonen töten ihn"
+      ],
+      "explanation": "Im Meer schützt die Anemone den Clownfisch und ist für ihn unverzichtbar. Im Aquarium, ohne Fressfeinde, kommt er ohne sie aus. Die Anemone wiederum ist schwer am Leben zu halten, selbst für erfahrene Aquarianer: Stecken Sie Ihre Mühe lieber in die Wasserqualität.",
+      "didYouKnow": "Stirbt in einer Gruppe von Clownfischen das Weibchen, wird das fortpflanzungsfähige Männchen zum Weibchen.",
+      "imageCaption": "Clownfisch"
+    },
+    {
+      "id": "companions-171",
+      "animal": "Axolotl",
+      "prompt": "Welches Wasser ist für einen Axolotl geeignet?",
+      "options": [
+        "Eiskaltes Wasser mit 1 bis 3 °C",
+        "Kühles Wasser mit 16 bis 18 °C",
+        "Lauwarmes Wasser mit 25 bis 27 °C",
+        "Warmes Wasser mit 30 bis 32 °C"
+      ],
+      "explanation": "Der Axolotl ist ein Kaltwassertier. Über 24 °C ist die Gefahr groß, dass er krank wird: Er kann den Appetit verlieren oder unkontrolliert im Wasser treiben. Behalten Sie das Thermometer im Blick, vor allem im Sommer, und wenden Sie sich an eine Tierarztpraxis, wenn Sie solche Anzeichen sehen.",
+      "didYouKnow": "Der Axolotl mag es am liebsten schummrig. Bieten Sie ihm Verstecke an, wenn sein Aquarium beleuchtet ist.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-172",
+      "animal": "Axolotl",
+      "prompt": "Die Kiemen eines Axolotls bleiben nach vorn gebogen, und er frisst weniger. Welche Ursache prüfen Sie zuerst?",
+      "options": [
+        "Zu ruhiges Wasser",
+        "Eine zu starke Strömung",
+        "Ein zu großes Aquarium",
+        "Zu schwaches Licht"
+      ],
+      "explanation": "Der Axolotl mag stehendes oder sehr langsam fließendes Wasser: Eine deutliche Strömung stresst ihn und kann ihn auf Dauer krank machen. Richten Sie den Filterauslass gegen eine Scheibe oder ein Dekoelement. Prüfen Sie auch Qualität und Temperatur des Wassers und wenden Sie sich an eine Tierarztpraxis, wenn er am nächsten Tag immer noch weniger frisst.",
+      "didYouKnow": "Der Axolotl behält seine federartigen Kiemen ein Leben lang, während viele andere Salamander sich in Landtiere verwandeln.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-173",
+      "animal": "Axolotl",
+      "prompt": "Welche Gefahr droht einem Axolotl auf Kiesboden?",
+      "options": [
+        "Dass er die Farbe wechselt",
+        "Dass er kalte Füße bekommt",
+        "Dass er seine Kiemen verliert",
+        "Dass er kleine Steine verschluckt"
+      ],
+      "explanation": "Der Axolotl saugt sein Futter ruckartig ein, samt allem, was drum herum liegt. Verschluckter Kies kann seinen Darm verstopfen und ihn töten. Wählen Sie einen nackten Boden, Steine, die größer sind als sein Kopf, oder feinen Aquariensand, bei dem die Gefahr einer Verstopfung geringer ist. Hat er einen Stein verschluckt, rufen Sie schnell in einer Tierarztpraxis an.",
+      "didYouKnow": "Ein erwachsenes Tier frisst nur zwei- bis dreimal pro Woche: Bei zu viel Futter droht starkes Übergewicht.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-174",
+      "animal": "Axolotl",
+      "prompt": "Ihr Axolotl lebt allein in seinem Aquarium. Braucht er einen Gefährten?",
+      "options": [
+        "Ja, einen kleinen Fisch",
+        "Nein, er lebt gut allein",
+        "Nein, außer im Winter",
+        "Ja, eine Wasserschildkröte"
+      ],
+      "explanation": "Der Axolotl ist kein geselliges Tier, und ein Gefährte bringt ihm nichts. Ein Fisch kann seine Kiemen verletzen oder gefressen werden, und ein kleinerer Axolotl läuft Gefahr, gebissen zu werden. Bieten Sie ihm lieber kühles Wasser, Ruhe und Verstecke.",
+      "didYouKnow": "Ständiges Vorbeilaufen am Aquarium kann ihn stressen: Stellen Sie es an einen ruhigen Ort.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-175",
+      "animal": "Axolotl",
+      "prompt": "Ein Axolotl hat einen Teil eines Beins verloren. Was kann danach geschehen?",
+      "options": [
+        "Eine Flosse tritt an seine Stelle",
+        "Das Bein kann nachwachsen",
+        "Er wird zum Landtier",
+        "Auch seine Kiemen fallen ab"
+      ],
+      "explanation": "Ein Axolotl kann ein ganzes Bein neu bilden, mitsamt Muskeln und Skelett. Trotzdem kann sich eine Wunde entzünden: Halten Sie ihn einzeln, in sauberem, kühlem Wasser, und lassen Sie ihn tierärztlich untersuchen. Suchen Sie auch nach der Ursache, oft ist es der Biss eines anderen Axolotls.",
+      "didYouKnow": "Mittel für Aquarienfische können für einen Axolotl giftig sein. Verwenden Sie sie nie ohne tierärztlichen Rat.",
+      "imageCaption": "Axolotl"
+    },
+    {
+      "id": "companions-176",
+      "animal": "Korallenfinger-Laubfrosch",
+      "prompt": "Warum sollten Sie eine Amphibie nicht mit bloßen Händen anfassen?",
+      "options": [
+        "Unsere Hände sind zu kalt für sie",
+        "Ihre Haut ist empfindlich und durchlässig",
+        "Sie verliert für immer ihre Farbe",
+        "Ihre Haut muss immer trocken bleiben"
+      ],
+      "explanation": "Die Haut einer Amphibie lässt Wasser durch, aber auch Seife, Creme und andere Stoffe an Ihren Händen. Fassen Sie sie so selten wie möglich an. Ist es unumgänglich, tragen Sie puderfreie Handschuhe, die mit chlorfreiem Wasser befeuchtet sind, und waschen Sie sich danach die Hände.",
+      "didYouKnow": "Handschuhe schützen auch Sie: Manche Amphibien sondern über die Haut reizende Stoffe ab.",
+      "imageCaption": "Korallenfinger-Laubfrosch"
+    },
+    {
+      "id": "companions-177",
+      "animal": "Glatter Krallenfrosch",
+      "prompt": "Welches Wasser gehört ins Becken oder in die Wasserschale einer Amphibie?",
+      "options": [
+        "Destilliertes Wasser, so rein wie möglich",
+        "Leitungswasser, frisch aus dem Hahn",
+        "Leicht gesalzenes Wasser, gut für die Haut",
+        "Leitungswasser, das von Chlor befreit wurde"
+      ],
+      "explanation": "Eine Amphibie nimmt Wasser über die Haut auf, samt allen Stoffen darin. Verwenden Sie einen für Amphibien geeigneten Wasseraufbereiter gegen Chlor. Manches Leitungswasser enthält ein anderes Desinfektionsmittel, Chloramin: Dann muss das Wasser zusätzlich gefiltert werden. Fragen Sie beim Wasserversorger oder in einer Tierarztpraxis nach.",
+      "didYouKnow": "Auch eine Amphibie, die an Land lebt, braucht eine flache Schale mit Wasser.",
+      "imageCaption": "Glatter Krallenfrosch"
+    },
+    {
+      "id": "companions-178",
+      "animal": "Korallenfinger-Laubfrosch",
+      "prompt": "Ein Korallenfinger-Laubfrosch schläft den ganzen Tag und wird abends munter. Was lässt sich daraus schließen?",
+      "options": [
+        "Er ist vor allem nachtaktiv",
+        "Er langweilt sich im Terrarium",
+        "Er hat mit der Winterstarre begonnen",
+        "Er bekommt zu wenig Licht"
+      ],
+      "explanation": "Dieser Laubfrosch ruht am Tag und geht bei Sonnenuntergang auf die Jagd. Lassen Sie ihn schlafen und füttern Sie ihn abends, wenn er aktiv ist. Sorgen Sie auch für Verstecke und erhöhte Sitzplätze, an denen er sich geschützt fühlt.",
+      "didYouKnow": "In Australien, wo er wild lebt, findet man ihn sogar in Gärten, Wassertanks und selbst in Badezimmern.",
+      "imageCaption": "Korallenfinger-Laubfrosch"
+    },
+    {
+      "id": "companions-179",
+      "animal": "Korallenfinger-Laubfrosch",
+      "prompt": "Die Wülste über den Augen eines Korallenfinger-Laubfroschs sind so dick, dass sie seine Sicht behindern. Was verraten sie?",
+      "options": [
+        "Eine baldige Häutung",
+        "Großen Durst",
+        "Schlafmangel",
+        "Übergewicht"
+      ],
+      "explanation": "Ein kleiner Wulst ist bei erwachsenen Tieren normal. Wird der Frosch aber zu reichlich gefüttert, lagert er dort Fett ein, manchmal so viel, dass er schlecht sieht. Ein erwachsenes Tier frisst zwei- bis dreimal pro Woche, nicht jeden Tag. Lassen Sie seinen Zustand tierärztlich beurteilen und besprechen Sie dabei auch die Futtermenge.",
+      "didYouKnow": "Der Korallenfinger-Laubfrosch stürzt sich auf seine Beute und stopft sie sich mit beiden Händen ins Maul. Sein Appetit verrät also nicht, wie viel er wirklich braucht.",
+      "imageCaption": "Korallenfinger-Laubfrosch"
+    },
+    {
+      "id": "companions-180",
+      "animal": "Korallenfinger-Laubfrosch",
+      "prompt": "Wozu dient eine UVB-Lampe im Terrarium eines Korallenfinger-Laubfroschs?",
+      "options": [
+        "Sie hält die Luft im Terrarium feucht",
+        "Sie lässt ihn nachts sehen",
+        "Sie tötet Keime im Wasser ab",
+        "Sie hilft ihm, starke Knochen zu behalten"
+      ],
+      "explanation": "UVB hilft dem Tier, Vitamin D3 zu bilden, das einer Krankheit vorbeugt, bei der die Knochen brüchig werden. Manche Halter verzichten darauf, doch tiermedizinische Leitfäden empfehlen es. Lassen Sie sich beraten, welches Modell geeignet ist, und sorgen Sie für schattige Bereiche.",
+      "didYouKnow": "Eine UVB-Lampe verbraucht sich, ohne dass man es sieht: Sie leuchtet noch, gibt aber weniger UVB ab. In der Regel wird sie alle 6 bis 12 Monate ausgetauscht.",
+      "imageCaption": "Korallenfinger-Laubfrosch"
+    },
+    {
+      "id": "companions-181",
+      "animal": "Färberfrosch",
+      "prompt": "Ein in Menschenobhut geborener Färberfrosch frisst nur Fruchtfliegen und Grillen. Ist er giftig?",
+      "options": [
+        "Nein, sein Gift stammt aus Beute in der Natur",
+        "Ja, er stellt sein Gift selbst her",
+        "Ja, sobald er erwachsen ist",
+        "Nein, sein Gift verschwindet bei jeder Häutung"
+      ],
+      "explanation": "Der Färberfrosch stellt seine Giftstoffe nicht selbst her: In der Natur nimmt er sie vor allem über Ameisen und andere kleine Beutetiere auf. Bekommt er gezüchtete Insekten, hat er keine. Seine Haut bleibt empfindlich: Berühren Sie ihn möglichst nicht und seien Sie vorsichtig, wenn Sie seine Herkunft nicht kennen.",
+      "didYouKnow": "Der Färberfrosch ist tagsüber sehr aktiv: Sie können ihn durch die Scheibe beobachten, ohne ihn zu berühren.",
+      "imageCaption": "Färberfrosch"
+    },
+    {
+      "id": "companions-182",
+      "animal": "Färberfrosch",
+      "prompt": "Warum muss die Luft im Terrarium eines Färberfroschs sehr feucht bleiben?",
+      "options": [
+        "Damit er keine Wasserschale braucht",
+        "Damit seine Haut feucht bleibt",
+        "Damit die Algen wachsen, die er frisst",
+        "Damit das Terrarium warm wird"
+      ],
+      "explanation": "Amphibien atmen auch über die Haut, und dafür muss sie feucht bleiben. Ein Färberfrosch braucht etwa 80 bis 100 % Luftfeuchtigkeit. Sprühen Sie täglich mit geeignetem Wasser, kontrollieren Sie die Werte mit einem Hygrometer, dem Messgerät für Luftfeuchtigkeit, und sorgen Sie für gute Belüftung.",
+      "didYouKnow": "Eine Amphibie, die aus ihrem Terrarium entwischt, kann schnell austrocknen: Eine gut schließende Abdeckung bewahrt sie davor.",
+      "imageCaption": "Färberfrosch"
+    }
+  ]
+}

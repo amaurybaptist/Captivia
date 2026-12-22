@@ -1,0 +1,2554 @@
+{
+  "sourceSha256": "dfa8bfd69a0ca1669535beb0b1b7310f0c26535a8066cded1d7c65fd214fd9b5",
+  "locale": "es",
+  "questions": [
+    {
+      "id": "companions-001",
+      "animal": "Perro",
+      "prompt": "Alguien abraza a un perro, que gira la cabeza, agacha las orejas y bosteza. ¿Qué está mostrando?",
+      "options": [
+        "Que ese abrazo lo incomoda",
+        "Que querría un abrazo más largo",
+        "Que se duerme de puro bienestar",
+        "Que está pidiendo su comida"
+      ],
+      "explanation": "Entre los brazos de alguien, un perro ya no puede alejarse, y a muchos no les gusta. Lo dicen al girar la cabeza y agachar las orejas; el bostezo suele servir más para aliviar la tensión que para mostrar cansancio. Abre los brazos y ofrécele, en su lugar, una caricia o un juego.",
+      "didYouKnow": "Lamerse la trufa también puede ser una señal de estrés: quizá el perro intenta calmarse, un poco como un niño que se chupa el dedo.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-002",
+      "animal": "Perro",
+      "prompt": "Un perro que no conoces mueve la cola. ¿Qué se puede deducir?",
+      "options": [
+        "Que está contento y quiere jugar",
+        "Que acepta que lo acaricies",
+        "Que quizá esté contento, o inquieto",
+        "Que ya te ha visto antes"
+      ],
+      "explanation": "Un perro mueve la cola cuando está excitado, pero también cuando está inquieto. Por eso la cola sola no basta: mira todo el cuerpo, la cara y lo que ocurre alrededor. Un cuerpo suelto y una cara relajada tranquilizan; una cola baja que se mueve un poco suele indicar inquietud.",
+      "didYouKnow": "La cola que gira en círculos como una hélice suele reservarse para las personas y los perros que el animal conoce bien.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-003",
+      "animal": "Perro",
+      "prompt": "Tu perro gruñe cuando alguien se acerca a su cama. ¿Cuál es la reacción adecuada?",
+      "options": [
+        "Regañarlo para que no se atreva más",
+        "Seguir avanzando para acostumbrarlo",
+        "Mirarlo fijamente hasta que se calle",
+        "Detenerse y dejarle espacio"
+      ],
+      "explanation": "El gruñido es una advertencia: el perro está incómodo o tiene miedo, y pide espacio. Si lo castigas, puede aprender a no avisar y pasar directamente al mordisco. Aléjate, busca qué le ha molestado y, si se repite, coméntalo con un veterinario.",
+      "didYouKnow": "Entre perros, una mirada directa y fija es una amenaza o un desafío. Es mejor no mirar fijamente a un perro a los ojos.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-004",
+      "animal": "Perro",
+      "prompt": "Al volver a casa encuentras un cojín roto y levantas la voz. Tu perro baja la cabeza, con las orejas hacia atrás. ¿Por qué?",
+      "options": [
+        "Lamenta haber roto el cojín",
+        "Reacciona a tu enfado",
+        "Finge para que lo perdones",
+        "Te confiesa su travesura"
+      ],
+      "explanation": "Ese aire de «culpable» es una forma de apaciguar a una persona que parece enfadada. El perro no relaciona tu enfado con lo que hizo antes: regañarlo al volver solo hará que la próxima vez esté más ansioso. Recoge sin decir nada y busca la causa.",
+      "didYouKnow": "En un estudio con 14 perros, el aire de culpa aparecía más cuando el dueño regañaba, y el efecto era más marcado en los perros que habían obedecido.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-005",
+      "animal": "Perro",
+      "prompt": "Hace 22 °C y vas a hacer un recado en coche. ¿Dónde estará seguro tu perro?",
+      "options": [
+        "En el coche, aparcado a la sombra",
+        "En el coche, con las ventanillas entreabiertas",
+        "En casa, en un lugar fresco",
+        "En el coche, con el aire acondicionado puesto"
+      ],
+      "explanation": "Incluso con 22 °C fuera, el interior de un coche puede alcanzar los 47 °C en una hora. No bastan ni la sombra ni las ventanillas abiertas, y el aire acondicionado puede averiarse sin que te enteres. Si el tiempo es templado o caluroso, nunca dejes a tu perro solo en el coche, ni siquiera unos minutos.",
+      "didYouKnow": "El coche no es la única trampa: una galería acristalada, una caravana, un cobertizo o una tienda de campaña también se calientan deprisa.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-006",
+      "animal": "Perro",
+      "prompt": "¿En qué situación se producen la mayoría de los golpes de calor en los perros?",
+      "options": [
+        "Dentro de un coche cerrado",
+        "Durante una siesta al sol",
+        "Durante un esfuerzo o un juego",
+        "En una habitación mal ventilada"
+      ],
+      "explanation": "Lo primero que viene a la mente es el coche, pero en el Reino Unido casi tres de cada cuatro golpes de calor aparecen durante el juego o el ejercicio. Un perro suda muy poco y puede seguir corriendo aunque tenga demasiado calor. Los días calurosos, sal temprano por la mañana o por la noche, y detén el juego antes de que lo haga él.",
+      "didYouKnow": "Los perros de hocico chato, como el carlino o el bulldog, corren más riesgo de sufrir un golpe de calor: jadear los refresca menos.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-007",
+      "animal": "Perro",
+      "prompt": "Tu perro sufre un golpe de calor. Ya lo has llevado a la sombra. ¿Qué haces a continuación?",
+      "options": [
+        "Envolverlo en una toalla mojada",
+        "Salir en coche sin haberlo enfriado",
+        "Echarle agua fría sobre el cuerpo",
+        "Obligarlo a beber mucha agua"
+      ],
+      "explanation": "Cuanto más tiempo pasa un perro con demasiado calor, mayor es el peligro: primero enfríalo, llama al veterinario y luego llévalo sin demora. El agua del grifo sirve; evita la nariz y la boca. Una toalla mojada puesta encima retendría el calor. Ofrécele agua, sin forzarlo.",
+      "didYouKnow": "La temperatura normal de un perro suele estar entre 38 y 39 °C. Por encima de 40 °C, corre riesgo de sufrir un golpe de calor.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-008",
+      "animal": "Perro",
+      "prompt": "Tu perro se ha comido unas cuantas pasas y parece estar perfectamente. ¿Qué haces?",
+      "options": [
+        "Esperar a ver si se pone enfermo",
+        "Llamar enseguida al veterinario",
+        "Hacerlo vomitar en casa",
+        "Darle una comida abundante"
+      ],
+      "explanation": "Las uvas y las pasas pueden dañar los riñones de un perro, a veces en cantidades muy pequeñas. Algunos perros apenas muestran síntomas y otros enferman gravemente, y no se puede prever. Llama antes de que aparezca ningún síntoma: es el veterinario quien decide si hay que provocar el vómito.",
+      "didYouKnow": "Haber comido uvas antes sin problemas no protege: el perro puede enfermar gravemente la siguiente vez.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-009",
+      "animal": "Perro",
+      "prompt": "¿Cuál de estos productos puede contener xilitol, muy tóxico para los perros?",
+      "options": [
+        "El arroz blanco hervido",
+        "La pechuga de pollo cocida",
+        "El chicle sin azúcar",
+        "La zanahoria cruda en trozos"
+      ],
+      "explanation": "El xilitol sustituye al azúcar en chicles, caramelos, pasteles o pastas de dientes. En los perros, incluso una cantidad pequeña puede desplomar el azúcar en la sangre y dañar el hígado. Guarda bolsos y paquetes fuera de su alcance; si se traga algo, llama enseguida a un veterinario o a un centro de información toxicológica.",
+      "didYouKnow": "En algunas etiquetas, el xilitol aparece con otro nombre: «azúcar de abedul».",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-010",
+      "animal": "Perro",
+      "prompt": "A igual cantidad, ¿qué chocolate suele ser el más peligroso para un perro?",
+      "options": [
+        "El chocolate con leche",
+        "El chocolate blanco",
+        "El chocolate con leche y praliné",
+        "El chocolate negro"
+      ],
+      "explanation": "El peligro viene sobre todo de la teobromina, una sustancia del cacao que los perros toleran mal. El chocolate negro, el de repostería y el cacao en polvo suelen contener más que el chocolate con leche. Ningún chocolate es para él: si come, aunque sea poco, llama a tu veterinario.",
+      "didYouKnow": "En Navidad, un perro puede romper el papel de regalo para llegar a los bombones: guarda esos paquetes fuera de su alcance.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-011",
+      "animal": "Perro",
+      "prompt": "Un perro se ha comido un plato con cebolla. ¿Cuándo suelen verse los síntomas de intoxicación?",
+      "options": [
+        "Al cabo de unos días",
+        "En menos de diez minutos",
+        "Durante la primera hora",
+        "Al cabo de varios meses"
+      ],
+      "explanation": "La cebolla, el ajo, el cebollino y el puerro pueden dañar los glóbulos rojos, que transportan el oxígeno. Puede haber síntomas desde el primer día, pero a menudo tardan unos días en aparecer. Por eso, que el perro esté bien esta noche no significa que esté fuera de peligro: llama al veterinario sin esperar.",
+      "didYouKnow": "Un cansancio inusual, unas encías pálidas o la dificultad para respirar pueden revelar esa falta de glóbulos rojos, llamada anemia.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-012",
+      "animal": "Perro",
+      "prompt": "Cuando no estás, tu perro no ladra ni destroza nada. ¿Qué demuestra eso?",
+      "options": [
+        "Nada: puede pasarlo mal sin mostrarlo",
+        "Que duerme hasta que vuelves",
+        "Que se ha acostumbrado a la soledad",
+        "Que ya tiene edad para quedarse solo"
+      ],
+      "explanation": "Según una gran asociación británica, la RSPCA, ocho de cada diez perros llevan mal la soledad y la mitad no muestra ninguna señal evidente. Grábalo de vez en cuando mientras estás fuera. Si da vueltas, jadea o rechaza una golosina que le gusta, necesita ayuda para aprender a quedarse solo.",
+      "didYouKnow": "La RSPCA recomienda no dejar a un perro solo más de cuatro horas, y mucho menos tiempo si es un cachorro.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-013",
+      "animal": "Perro",
+      "prompt": "Un perro mordisquea un hueso. Acercas la mano: se queda inmóvil, muy rígido, y te mira fijamente. ¿Qué significa?",
+      "options": [
+        "Se siente amenazado y puede morder",
+        "Es obediente y espera una orden",
+        "Te ofrece compartir su hueso",
+        "Se relaja al ver que te acercas"
+      ],
+      "explanation": "Un cuerpo inmóvil y una mirada fija indican un estrés muy fuerte. Si la amenaza sigue ahí, el perro puede gruñir, lanzar una dentellada al aire o morder. Retira la mano con calma, aléjate y deja que termine. Enseña a los niños a no molestar a un perro que está comiendo.",
+      "didYouKnow": "Antes de llegar a ese punto, un perro suele dar señales discretas: aparta la cabeza, enseña el blanco de los ojos o se marcha.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-014",
+      "animal": "Perro",
+      "prompt": "Según las asociaciones de protección animal, ¿cuánto necesitan dormir la mayoría de los perros cada 24 horas?",
+      "options": [
+        "Unas 4 horas",
+        "Unas 6 horas",
+        "Unas 8 horas",
+        "Al menos 12 horas"
+      ],
+      "explanation": "Estas asociaciones hablan de 12 a 16 horas al día, y aún más para los cachorros y los perros mayores. Un estudio midió algo menos, unas 10 horas. Ofrece a tu perro varios rincones tranquilos y no lo molestes cuando descansa en ellos. Si su sueño cambia, coméntaselo al veterinario.",
+      "didYouKnow": "Según una encuesta británica, los perros que duermen menos de diez horas al día podrían gruñir o morder más a menudo.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-015",
+      "animal": "Perro",
+      "prompt": "Durante el paseo, tu perro se para un buen rato a olfatear un arbusto. ¿Qué hace?",
+      "options": [
+        "Te desobedece a propósito",
+        "Te muestra que tiene hambre",
+        "Te avisa de que quiere volver",
+        "Se informa de lo que lo rodea"
+      ],
+      "explanation": "Olfatear es un comportamiento natural y una de las principales maneras que tiene un perro de conocer su entorno. Tirar de él en cada parada puede resultarle muy frustrante. Dale tiempo, varía los recorridos y reserva con regularidad un paseo en el que sea él quien elija los olores.",
+      "didYouKnow": "Olfatear también hace trabajar la mente: un paseo en el que el perro huele a su ritmo es un buen estímulo mental.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-016",
+      "animal": "Perro",
+      "prompt": "¿Qué señal en un perro grande hace temer un estómago dilatado y torcido, una urgencia vital?",
+      "options": [
+        "Arcadas sin llegar a vomitar nada",
+        "Un hipo breve justo después de comer",
+        "Un eructo después de beber",
+        "Unos ronquidos durante la siesta"
+      ],
+      "explanation": "En esta enfermedad, el estómago se llena de gas y luego se tuerce. El perro está agitado, tiene arcadas y no expulsa nada, o solo un poco de espuma. El vientre puede hincharse, pero no siempre se nota. No esperes a que mejore: llama de inmediato a un veterinario, sea de día o de noche.",
+      "didYouKnow": "Puede afectar a cualquier perro, pero sobre todo a las razas gigantes o de pecho profundo, como el gran danés o el pastor alemán.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-017",
+      "animal": "Perro",
+      "prompt": "Tu perro mayor va más despacio y se levanta con rigidez. ¿Cuál es la mejor decisión?",
+      "options": [
+        "Hacerlo correr más tiempo",
+        "Llevarlo al veterinario",
+        "Achacarlo a la edad",
+        "Suprimir todos sus paseos"
+      ],
+      "explanation": "Se suele creer que un perro va más despacio porque envejece. A veces es verdad, pero detrás puede esconderse un dolor, como el de la artrosis, un desgaste de las articulaciones. Una revisión permite saberlo y ayudarlo. Mientras tanto, evita los esfuerzos bruscos.",
+      "didYouKnow": "Algunos perros ocultan muy bien el dolor: una rigidez que parece leve también merece una visita.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-018",
+      "animal": "Perro",
+      "prompt": "Tu perro come con apetito. ¿Qué se puede decir del estado de sus dientes?",
+      "options": [
+        "Están sanos; si no, ayunaría",
+        "No hace falta que se los revisen",
+        "Se limpian por sí solos",
+        "Aun así, pueden dolerle"
+      ],
+      "explanation": "La mayoría de los perros con problemas dentales siguen comiendo, incluso cuando les duele. Así que el apetito no demuestra nada. Mírale la boca con regularidad, haz que se la revisen al menos una vez al año y cepíllale los dientes a diario si es posible, con una pasta de dientes para perros.",
+      "didYouKnow": "La pasta de dientes para personas puede ser tóxica para un perro. Las hay especiales para él, con sabor a pollo o a hígado.",
+      "imageCaption": "Perro"
+    },
+    {
+      "id": "companions-019",
+      "animal": "Gato",
+      "prompt": "Un gato viene hacia ti con la cola levantada en vertical y el cuerpo relajado. ¿Qué quiere decir?",
+      "options": [
+        "Que se dispone a atacar",
+        "Que tiene miedo de ti",
+        "Que te saluda amistosamente",
+        "Que defiende su territorio"
+      ],
+      "explanation": "Una cola erguida suele anunciar intenciones amistosas, tanto hacia una persona como hacia otro gato. Deja que se acerque y tiende la mano con suavidad para que él decida si quiere contacto. No lo confundas con una cola hinchada, con el pelo erizado: en ese caso, necesita espacio.",
+      "didYouKnow": "Cuando un gato frota la cabeza o la mejilla contra ti, deja ahí su olor: te marca como una persona de confianza.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-020",
+      "animal": "Gato",
+      "prompt": "Tu gato te mira y luego cierra y abre los ojos despacio. ¿Cómo puedes responderle?",
+      "options": [
+        "Parpadeando despacio tú también",
+        "Mirándolo fijamente sin parpadear",
+        "Soplándole suavemente en la nariz",
+        "Haciendo «pss, pss» muy cerca de él"
+      ],
+      "explanation": "Ese parpadeo lento muestra que el gato está relajado en tu presencia. Puedes decirle lo mismo: parpadea despacio y gira un poco la cabeza. Evita mirarlo fijamente, porque puede verlo como una amenaza, y también los sonidos en «sss», que se parecen a un bufido.",
+      "didYouKnow": "En un estudio, los gatos estaban más dispuestos a acercarse a una persona desconocida tras un intercambio de parpadeos lentos que tras una cara neutra.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-021",
+      "animal": "Gato",
+      "prompt": "Tu gato se tumba boca arriba delante de ti y enseña la barriga. ¿Cuál suele ser el mensaje?",
+      "options": [
+        "«Confío en ti, hola»",
+        "«Acaríciame la barriga»",
+        "«Me someto, tú mandas»",
+        "«Me duele la barriga»"
+      ],
+      "explanation": "La barriga es una zona muy delicada. Enseñarla suele ser una señal de confianza y un saludo, y rara vez una petición de caricias en ese lugar. Responde acariciándole la cabeza. Si te agarra la mano cuando le tocas la barriga, no te está traicionando: se protege.",
+      "didYouKnow": "Una gata sin esterilizar también puede revolcarse por el suelo durante el celo.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-022",
+      "animal": "Gato",
+      "prompt": "En el veterinario, tu gato está tenso y ronronea. ¿Qué debes pensar?",
+      "options": [
+        "Es feliz, puesto que ronronea",
+        "Tiene hambre y pide comida",
+        "Se está durmiendo en el transportín",
+        "Quizá esté estresado o dolorido"
+      ],
+      "explanation": "Un gato ronronea a menudo por bienestar, pero también puede hacerlo cuando está estresado o le duele algo. El resto del cuerpo ayuda a distinguirlo: los músculos, las orejas, la postura y la situación. Un gato que ronronea mientras se esconde o come menos necesita una visita al veterinario.",
+      "didYouKnow": "La madre puede ronronear para tranquilizar a sus crías, y los gatitos a veces ronronean mientras maman.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-023",
+      "animal": "Gato",
+      "prompt": "Según la asociación iCatCare, ¿cuántos areneros hacen falta como mínimo para dos gatos?",
+      "options": [
+        "Tres areneros",
+        "Un solo arenero",
+        "Dos areneros",
+        "Cinco areneros"
+      ],
+      "explanation": "iCatCare aconseja un arenero por gato, más uno. Con dos gatos, son tres. Un arenero sucio, ocupado o vigilado por el otro gato puede empujar a uno de ellos a hacer sus necesidades en otro sitio. Retira los desechos al menos una vez al día, y mejor aún dos.",
+      "didYouKnow": "Muchos areneros que se venden son demasiado pequeños. Lo ideal: una vez y media la longitud del gato, desde la nariz hasta la base de la cola.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-024",
+      "animal": "Gato",
+      "prompt": "Todos los areneros de tus gatos están en fila, uno al lado del otro. ¿Cuál es el problema?",
+      "options": [
+        "Los gatos se equivocan de arenero",
+        "Los gatos ensucian más arena",
+        "Los gatos juegan en ellos en vez de usarlos",
+        "Los gatos los ven como uno solo y grande"
+      ],
+      "explanation": "Varios areneros pegados cuentan como uno solo: un gato puede cerrarle el paso al otro sin que te des cuenta. Repártelos por varios lugares tranquilos, lejos de los comederos, de las zonas de paso y de una lavadora ruidosa.",
+      "didYouKnow": "Los gatos suelen evitar un arenero colocado cerca de una gatera o de un ventanal: allí se sienten expuestos a lo que ocurre fuera.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-025",
+      "animal": "Gato",
+      "prompt": "Tu gato macho va una y otra vez al arenero, hace fuerza y apenas sale nada. ¿Qué haces?",
+      "options": [
+        "Llamar rápido a un veterinario",
+        "Esperar a mañana a ver qué pasa",
+        "Cambiar la marca de arena",
+        "Darle más cantidad de pienso"
+      ],
+      "explanation": "Puede que tenga la vejiga obstruida. La orina se acumula y el gato puede morir si no se le atiende a tiempo. No esperes a ver si se le pasa: llama de inmediato, aunque sea de noche. Mirar el arenero cada día ayuda a detectar este cambio muy pronto.",
+      "didYouKnow": "Los machos se ven mucho más afectados que las hembras: su uretra, el conducto por el que sale la orina, es más larga y más estrecha.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-026",
+      "animal": "Gato",
+      "prompt": "¿Qué bebida le basta a un gato adulto con buena salud?",
+      "options": [
+        "Leche de vaca",
+        "Nata diluida",
+        "Leche sin lactosa",
+        "Agua fresca"
+      ],
+      "explanation": "El gato con su cuenco de leche es una imagen de dibujos animados. La mayoría de los gatos adultos digieren mal la lactosa, el azúcar de la leche, que puede causarles diarrea. La leche sin lactosa evita ese problema, pero tiene muchas calorías. Deja agua limpia a su disposición, de día y de noche.",
+      "didYouKnow": "Los gatitos digieren bien la leche de su madre gracias a una sustancia, la lactasa, que su cuerpo suele producir en menor cantidad al crecer.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-027",
+      "animal": "Gato",
+      "prompt": "¿Qué parte de un lirio auténtico (género Lilium, como la azucena) es peligrosa para un gato?",
+      "options": [
+        "Solo el bulbo oculto en la tierra",
+        "Toda la planta, y el agua del jarrón",
+        "Solo las flores marchitas",
+        "Solo los tallos cortados"
+      ],
+      "explanation": "Tallo, hojas, flores, polen, agua del jarrón: todo es tóxico. Unos pocos granos de polen lamidos del pelo pueden causar un fallo renal mortal en menos de tres días. No tengas ni lirios ni hemerocalis («lirios de día») si vives con un gato. Al menor contacto, llama enseguida a un veterinario.",
+      "didYouKnow": "El lirio de los valles no es un lirio auténtico, pero también es muy peligroso para gatos y perros: altera los latidos del corazón.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-028",
+      "animal": "Gato",
+      "prompt": "Un gato adulto ha dejado de comer por completo. ¿Cuándo hay que llamar al veterinario, como muy tarde?",
+      "options": [
+        "Al cabo de un día",
+        "Al cabo de tres días",
+        "Al cabo de una semana",
+        "Al cabo de dos semanas"
+      ],
+      "explanation": "Un gato no deja de comer sin motivo. Tras unos días de ayuno, la grasa de su cuerpo puede invadir el hígado y bloquearlo, lo que puede ser mortal. Llama al cabo de 24 horas, y antes si vomita, parece decaído o se trata de un gatito.",
+      "didYouKnow": "Los gatos con sobrepeso están más expuestos a esta enfermedad del hígado: sus reservas de grasa no los protegen del ayuno.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-029",
+      "animal": "Gato",
+      "prompt": "Estallan unos fuegos artificiales y tu gato corre a meterse debajo de la cama. ¿Qué haces?",
+      "options": [
+        "Dejarlo en su escondite",
+        "Sacarlo de ahí para calmarlo",
+        "Tapar su escondite para otra vez",
+        "Llamarlo hasta que salga"
+      ],
+      "explanation": "Esconderse ayuda a un gato a sentirse seguro. Sacarlo de ahí sumaría un nuevo susto al primero. Deja que salga cuando esté listo y ten siempre varios refugios disponibles: una caja de cartón tumbada de lado o un armario entreabierto sirven muy bien.",
+      "didYouKnow": "Un gato que se esconde más de lo habitual, sin motivo visible, quizá tenga dolor: es una señal que conviene consultar con el veterinario.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-030",
+      "animal": "Gato",
+      "prompt": "¿Por qué a un gato le gusta instalarse en lo alto de un armario?",
+      "options": [
+        "Quiere dominarte",
+        "Está enfadado tras una pelea",
+        "Vigila la hora de la comida",
+        "Se siente más seguro allí"
+      ],
+      "explanation": "Desde ahí arriba, un gato observa lo que lo rodea, y eso lo tranquiliza, sobre todo si está inquieto. Ofrécele un estante sólido, el alféizar de una ventana o la parte de arriba de un armario con una manta. Un taburete al lado lo ayuda a subir, en especial si es mayor.",
+      "didYouKnow": "Un gato que duda antes de saltar, cuando antes lo hacía sin problema, quizá tenga dolor: coméntaselo a tu veterinario.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-031",
+      "animal": "Gato",
+      "prompt": "¿Qué rascador vertical es adecuado para la mayoría de los gatos adultos?",
+      "options": [
+        "Un modelo alto y bien estable",
+        "Un modelo bajo y bien estable",
+        "Un modelo alto pero que se tambalea",
+        "Un modelo bajo, pensado para gatitos"
+      ],
+      "explanation": "Un gato se estira cuan largo es y apoya todo su peso cuando araña. Necesita un poste bastante alto, de unos 60 cm para un gato mediano, y que no se mueva. Colócalo cerca de donde duerme o del mueble que araña. Si prefiere las alfombras, prueba con un rascador horizontal.",
+      "didYouKnow": "Arañar mantiene las uñas en buen estado y también deja un mensaje: unas glándulas situadas entre los dedos depositan el olor del gato.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-032",
+      "animal": "Gato",
+      "prompt": "Tus dos gatos no se pelean nunca. ¿Qué señal muestra que se llevan bien de verdad?",
+      "options": [
+        "Se lamen el uno al otro",
+        "Viven en plantas distintas",
+        "Usan el salón por turnos",
+        "Comen sin mirarse"
+      ],
+      "explanation": "Que no haya peleas no demuestra que haya amistad. Los gatos que tienen un vínculo duermen pegados, se frotan y se acicalan mutuamente. Los que se reparten las habitaciones o los horarios se toleran, a veces con estrés. Da a cada uno sus comederos, areneros y camas, en lugares separados.",
+      "didYouKnow": "Incluso los gatos de una misma familia pueden distanciarse al hacerse adultos, entre los 18 meses y los 4 años, o después de una mudanza.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-033",
+      "animal": "Gato",
+      "prompt": "Tu gato duerme más, juega menos y ya no salta al sofá, aunque no cojea. ¿Qué debes pensar?",
+      "options": [
+        "No le duele nada, puesto que no cojea",
+        "Está enfadado, ya se le pasará",
+        "Se ha vuelto perezoso con la edad",
+        "Quizá tenga dolor, hay que consultar"
+      ],
+      "explanation": "Un gato oculta su dolor. Más que cojear, suele cambiar de costumbres: salta menos, juega menos, duerme más o se deja tocar menos. Anota lo que ha cambiado, grábalo si puedes y llévalo al veterinario. Aliviar el dolor puede transformar su día a día.",
+      "didYouKnow": "Un pelaje descuidado o enredado, sobre todo en las zonas difíciles de alcanzar, también puede indicar dolor.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-034",
+      "animal": "Gato",
+      "prompt": "¿Dónde conviene poner el cuenco de agua de un gato?",
+      "options": [
+        "Pegado a su comedero",
+        "Justo al lado de su arenero",
+        "Apartado de su comedero",
+        "Entre su comedero y su arenero"
+      ],
+      "explanation": "Los gatos suelen preferir no beber donde comen. Pon el agua en otro lugar de la casa, lejos también del arenero, y cámbiala a menudo. Es aún más útil si come pienso, mucho más seco que la comida húmeda. Por eso, un comedero doble no es lo ideal.",
+      "didYouKnow": "A los gatos les gusta comer poco y a menudo: son mejores varias comidas pequeñas al día que una sola grande.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-035",
+      "animal": "Gato",
+      "prompt": "Acabas de ponerle a tu perro un antipulgas con permetrina. ¿Qué haces con tu gato?",
+      "options": [
+        "Darle media dosis del producto",
+        "Evitar todo contacto entre ellos",
+        "Nada, solo se ha tratado al perro",
+        "Dejar que duerman juntos"
+      ],
+      "explanation": "La permetrina, presente en algunos antipulgas para perros, es muy tóxica para los gatos, incluso en cantidades muy pequeñas. Puede bastar con que se frote contra el perro o comparta su sofá. La asociación iCatCare aconseja separarlos 72 horas. Si hay contacto, llama enseguida a un veterinario.",
+      "didYouKnow": "El hígado del gato no es capaz de neutralizar ciertas sustancias: por eso, un producto seguro para un perro puede envenenarlo.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-036",
+      "animal": "Gato",
+      "prompt": "Llega a casa un segundo gato. Una vez instalado en su habitación, ¿cuál es el siguiente paso?",
+      "options": [
+        "Encerrarlos juntos una hora",
+        "Intercambiar una manta entre ellos",
+        "Darles de comer en el mismo comedero",
+        "Presentarlos cara a cara, en brazos"
+      ],
+      "explanation": "Los gatos se reconocen ante todo por el olor. Al intercambiar una manta, cada uno se acostumbra al otro antes de verlo. Si uno bufa a la tela o la evita, ve más despacio. Dos gatos puestos frente a frente demasiado pronto pueden seguir en conflicto toda la vida.",
+      "didYouKnow": "El gato es solitario por naturaleza y muchos prefieren ser el único animal de la casa: un segundo gato no siempre es un regalo.",
+      "imageCaption": "Gato"
+    },
+    {
+      "id": "companions-037",
+      "animal": "Conejo",
+      "prompt": "¿Qué debe comer sobre todo un conejo, todos los días?",
+      "options": [
+        "Heno y hierba",
+        "Pienso en gránulos",
+        "Zanahorias y fruta",
+        "Una mezcla de semillas"
+      ],
+      "explanation": "El heno y la hierba deberían suponer alrededor del 85 % de lo que come un conejo. Masticarlos durante mucho tiempo le desgasta los dientes, que crecen toda la vida. Déjale heno limpio y aromático sin límite, y dale el pienso en raciones pequeñas.",
+      "didYouKnow": "Para saber cuánto heno darle, calcula cada día un montón al menos tan grande como el propio conejo.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-038",
+      "animal": "Conejo",
+      "prompt": "En los dibujos animados, el conejo vive solo de zanahorias. ¿Qué lugar deben tener en realidad?",
+      "options": [
+        "Una zanahoria entera cada día",
+        "Un trocito, de vez en cuando",
+        "Zanahorias a diario, sin heno",
+        "Solo zanahorias cocidas"
+      ],
+      "explanation": "La zanahoria tiene mucho azúcar: en gran cantidad, daña los dientes del conejo y lo hace engordar. Un trozo pequeño es un premio ocasional. Para el día a día, apuesta por el heno y las verduras de hoja frescas.",
+      "didYouKnow": "Las hojas de la zanahoria, en cambio, son un premio mucho mejor que la raíz.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-039",
+      "animal": "Conejo",
+      "prompt": "Tu conejo brinca, se retuerce en el aire y cae sobre las patas. ¿Qué siente?",
+      "options": [
+        "Alegría",
+        "Miedo",
+        "Enfado",
+        "Dolor"
+      ],
+      "explanation": "Ese salto con giro se llama «binky» y es la señal de un conejo muy feliz. Para lanzarse necesita sitio y un suelo que no resbale. Deja que lo haga a su ritmo, sin intentar provocar el salto.",
+      "didYouKnow": "Un conejo contento también puede rechinar los dientes muy suavemente, con un ruidito que recuerda al ronroneo del gato.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-040",
+      "animal": "Conejo",
+      "prompt": "Tu conejo se queda inmóvil y luego golpea el suelo con las patas traseras. ¿Qué dice?",
+      "options": [
+        "«Quiero una caricia larga»",
+        "«Estoy muy contento»",
+        "«Algo me preocupa»",
+        "«Tengo ganas de dormir»"
+      ],
+      "explanation": "Golpear el suelo sirve para avisar a los demás de un posible peligro. El conejo también puede mostrar así su miedo o su irritación. Busca qué lo molesta, un ruido, un olor, un gesto, y déjale un refugio donde meterse.",
+      "didYouKnow": "Un conejo que mueve el hocico sin parar suele encontrarse a gusto. Si se queda inmóvil, con la barbilla metida y la nariz quieta, a menudo es que está incómodo.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-041",
+      "animal": "Conejo",
+      "prompt": "¿Cuál es la mejor compañía para un conejo?",
+      "options": [
+        "Una cobaya",
+        "Otro conejo",
+        "Un gato tranquilo",
+        "Una rata mansa"
+      ],
+      "explanation": "El conejo es un animal muy social, y ni siquiera muchísima atención por tu parte sustituye a un compañero de su especie. Un macho y una hembra esterilizados suelen llevarse bien. El encuentro se prepara poco a poco, con los consejos de un veterinario.",
+      "didYouKnow": "Un conejo solo puede sufrir hasta el punto de desarrollar comportamientos anormales. Aun así, en el Reino Unido, el 42 % de los conejos domésticos vivían sin otro conejo en 2024.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-042",
+      "animal": "Conejo",
+      "prompt": "Tu conejo frota la barbilla contra la pata de una mesa. ¿Por qué?",
+      "options": [
+        "Se rasca un diente",
+        "Pide su ración de la noche",
+        "Deja allí su olor",
+        "Tiene demasiado calor"
+      ],
+      "explanation": "El conejo tiene bajo la barbilla unas pequeñas glándulas que dejan su olor. Al frotarse con los objetos, los marca como suyos, y el lugar se le vuelve familiar y tranquilizador. Después de limpiar, vuelve a poner un poco del lecho ya usado para que recupere sus referencias.",
+      "didYouKnow": "El conejo también marca su territorio dejando heces y orina.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-043",
+      "animal": "Conejo",
+      "prompt": "Tu conejo está agazapado en el suelo, con los músculos tensos, las orejas pegadas y las pupilas dilatadas. ¿Qué haces?",
+      "options": [
+        "Tomarlo en brazos para calmarlo",
+        "Acariciarlo más rato",
+        "Dejarle espacio",
+        "Ponerlo boca arriba"
+      ],
+      "explanation": "Esta postura muestra a un conejo muy asustado, que no quiere que nadie se acerque. Retrocede, reduce el ruido y déjale un escondite. Si sigue así o cambia de comportamiento, consulta al veterinario. Ponerlo boca arriba lo asustaría aún más.",
+      "didYouKnow": "Un conejo relajado también puede tumbarse cuan largo es. La diferencia: tiene el cuerpo suelto y, a veces, los ojos entrecerrados.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-044",
+      "animal": "Conejo",
+      "prompt": "Desde esta mañana, tu conejo no toca el heno y ya no hace heces. ¿Qué haces?",
+      "options": [
+        "Esperar a mañana a que recupere el apetito",
+        "Llamar al veterinario sin esperar",
+        "Ofrecerle una zanahoria entera",
+        "Quitarle el heno hasta la noche"
+      ],
+      "explanation": "En un conejo, dejar de comer es una urgencia. Si pasa más de seis horas sin alimento, su tránsito puede detenerse, lo que puede ser mortal. Llama enseguida al veterinario, aunque tu conejo solo parezca un poco apagado.",
+      "didYouKnow": "El conejo es una presa: suele ocultar su dolor para no parecer débil. Por eso, un cambio en el apetito o en las heces es una pista muy valiosa.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-045",
+      "animal": "Conejo",
+      "prompt": "Según la RSPCA, ¿qué superficie necesitan como mínimo dos conejos medianos, día y noche?",
+      "options": [
+        "2 m por 1 m",
+        "1,5 m por 60 cm",
+        "3 m por 2 m",
+        "1 m por 50 cm"
+      ],
+      "explanation": "La RSPCA, una asociación británica de protección animal, pide al menos 3 m por 2 m, y 1 m de altura, refugio incluido. Los conejos deben poder correr, saltar y erguirse sin tocar el techo. Una conejera sola es demasiado pequeña: conéctala de forma permanente a un recinto.",
+      "didYouKnow": "Los conejos están activos sobre todo a primera hora de la mañana, al final de la tarde y por la noche: es cuando más necesitan su recinto.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-046",
+      "animal": "Conejo",
+      "prompt": "Cuando hace calor, ¿qué hay que revisarle dos veces al día a un conejo?",
+      "options": [
+        "El trasero",
+        "Los bigotes",
+        "Las patas",
+        "Las uñas"
+      ],
+      "explanation": "La orina o las heces pegadas atraen a las moscas. Estas ponen allí sus huevos, y las larvas pueden dañar gravemente la piel en un solo día. Mantén limpio el lecho y, si ves huevos o larvas, contacta de inmediato con un veterinario.",
+      "didYouKnow": "No uses repelentes de insectos corrientes: muchos no son aptos para conejos y pueden matarlos. El veterinario conoce los productos adecuados.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-047",
+      "animal": "Conejo",
+      "prompt": "Un día de verano, ¿qué señal debe hacer temer un golpe de calor en un conejo?",
+      "options": [
+        "Las orejas rojas y muy calientes",
+        "Las orejas frías y pálidas",
+        "Las patas cubiertas de sudor",
+        "Los brincos repetidos, con giro"
+      ],
+      "explanation": "El conejo elimina el calor sobre todo por la piel y las orejas. Unas orejas rojas y muy calientes, una respiración rápida o un conejo sin fuerzas deben alertarte. Llévalo enseguida a la sombra, mójale las orejas con agua fría y llama sin demora al veterinario.",
+      "didYouKnow": "Los conejos silvestres se protegen del calor quedándose en su madriguera. En casa, lo ideal es de 10 a 20 °C.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-048",
+      "animal": "Conejo",
+      "prompt": "Puesto boca arriba, un conejo deja de moverse. ¿Qué le ocurre en realidad?",
+      "options": [
+        "Se hace el muerto, por miedo",
+        "Por fin se relaja, confiado",
+        "Se duerme al instante",
+        "Está pidiendo caricias"
+      ],
+      "explanation": "Esa inmovilidad es un reflejo de presa atrapada por un depredador. El conejo parece tranquilo, pero sigue alerta y su cuerpo está estresado. No le des la vuelta: si tienes que llevarlo en brazos, sujétale el pecho y el trasero, bien pegado a ti.",
+      "didYouKnow": "Nunca hay que levantar a un conejo por las orejas ni por la piel del cuello: es muy estresante y puede hacerle daño.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-049",
+      "animal": "Conejo",
+      "prompt": "Tu conejo permanece encogido, sin moverse, y rechina con fuerza los dientes. ¿Qué le ocurre?",
+      "options": [
+        "Ronronea de gusto",
+        "Se desgasta los dientes",
+        "Llama a un amigo",
+        "Quizá le duela algo"
+      ],
+      "explanation": "Un rechinar fuerte puede ser una señal de dolor y exige consultar a un veterinario, sin tardar. No hay que confundirlo con el rechinar muy suave del conejo relajado. Fíjate también en si come, si se mueve y si hace heces.",
+      "didYouKnow": "Los dientes delanteros de un conejo crecen de 2 a 3 mm por semana. El heno que mastica a lo largo del día ayuda a desgastarlos.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-050",
+      "animal": "Conejo",
+      "prompt": "Tu conejo se come unas heces blandas y brillantes, que toma directamente de debajo de su cuerpo. ¿Qué haces?",
+      "options": [
+        "Impedírselo",
+        "Nada, las necesita",
+        "Cambiarle el lecho",
+        "Reducirle el heno"
+      ],
+      "explanation": "El conejo produce dos tipos de heces: unas bolitas secas y otras blandas y brillantes, ricas en nutrientes. Se come estas últimas, y es una parte normal de su alimentación. Si se le quedan pegadas al pelo, coméntaselo al veterinario.",
+      "didYouKnow": "La cobaya hace lo mismo: también se come una parte de sus heces, las más blandas, para aprovechar todos los nutrientes.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-051",
+      "animal": "Conejo",
+      "prompt": "¿Por qué hay que evitar las mezclas de colores, tipo muesli, para un conejo?",
+      "options": [
+        "No percibe ni su olor ni su sabor",
+        "Contienen demasiado heno",
+        "Le desgastan los dientes muy deprisa",
+        "Escoge y se queda con lo más dulce"
+      ],
+      "explanation": "Ante una mezcla, el conejo suele elegir los trozos dulces y dejar el resto. A la larga, puede engordar y tener problemas de dientes y de barriga. Elige un pienso de gránulos todos iguales, y pasa de uno a otro poco a poco.",
+      "didYouKnow": "Incluso un buen pienso se da en pequeña cantidad: si el comedero está siempre lleno, el conejo puede dejar de lado el heno.",
+      "imageCaption": "Conejo"
+    },
+    {
+      "id": "companions-052",
+      "animal": "Cobaya",
+      "prompt": "Tu cobaya lanza unos fuertes «cuic, cuic» cuando se abre la puerta de la nevera. ¿Por qué?",
+      "options": [
+        "Espera algo de comer",
+        "Tiene mucho miedo",
+        "Está enfadada",
+        "Quiere dormir"
+      ],
+      "explanation": "Este grito agudo suele acompañar a un ruido que anuncia la comida o el juego. Aprovecha para darle su verdura del día. Un grito más corto y penetrante puede, en cambio, expresar miedo o dolor: en ese caso, ve a ver qué ocurre.",
+      "didYouKnow": "Este grito parece dirigido sobre todo a las personas: rara vez se ha oído en las cobayas silvestres.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-053",
+      "animal": "Cobaya",
+      "prompt": "Tu cobaya vive sola. ¿Qué compañía le vendría mejor?",
+      "options": [
+        "Un conejo enano",
+        "Un hámster",
+        "Otra cobaya",
+        "Un hurón"
+      ],
+      "explanation": "La cobaya prefiere la compañía de sus semejantes, que hablan su mismo idioma. Un conejo puede empujarla o herirla, incluso sin querer. Presenta a las dos cobayas poco a poco, con escondites suficientes para cada una.",
+      "didYouKnow": "Un conejo sano puede llevar una bacteria inofensiva para él, pero capaz de causar una enfermedad respiratoria grave a la cobaya.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-054",
+      "animal": "Cobaya",
+      "prompt": "De repente, tu cobaya salta en el sitio como una palomita de maíz. ¿Qué ocurre?",
+      "options": [
+        "Está entusiasmada y alegre",
+        "Intenta morderte",
+        "Tiene frío y busca entrar en calor",
+        "Intenta rascarse"
+      ],
+      "explanation": "Estos saltitos, a veces con giro, son un comportamiento normal de una cobaya contenta. Dale sitio y altura suficientes para que los haga. Si los saltos no cesan o parece que ya no los controla, llama al veterinario.",
+      "didYouKnow": "En sus antepasados silvestres, este salto quizá servía para despistar a un depredador durante la huida.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-055",
+      "animal": "Cobaya",
+      "prompt": "¿Cómo acercarse a una cobaya sin asustarla?",
+      "options": [
+        "Desde arriba, con un gesto rápido",
+        "Por detrás, sin hacer ruido",
+        "De frente, con la mano cerca del suelo",
+        "Dando golpecitos en la jaula"
+      ],
+      "explanation": "Muchos de sus depredadores naturales son aves: una mano que baja del cielo la asusta enseguida. Acércate de frente y desde abajo, sin gestos bruscos. Para levantarla, sujétale el pecho y el trasero, y quédate cerca del suelo.",
+      "didYouKnow": "Los ojos de la cobaya, situados a los lados, vigilan un amplio horizonte, pero puede ver mal lo que tiene justo delante de la nariz: acerca la mano despacio.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-056",
+      "animal": "Cobaya",
+      "prompt": "Tu cobaya castañetea los dientes frente a su compañera. ¿Qué le dice?",
+      "options": [
+        "«Apártate»",
+        "«Ven a jugar»",
+        "«Tengo frío»",
+        "«Tengo hambre»"
+      ],
+      "explanation": "Ese castañeteo es una advertencia: está molesta y quiere distancia. Comprueba que cada una tenga su refugio, su agua y su rincón para comer. Si el ruido se repite a menudo o se les eriza el pelo, una revisión veterinaria permite descartar un problema de salud.",
+      "didYouKnow": "La cobaya puede enviarte a ti el mismo mensaje: si castañetea los dientes mientras la acaricias, para.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-057",
+      "animal": "Cobaya",
+      "prompt": "Suena un ruido y tu cobaya se queda rígida como una estatua. ¿Por qué?",
+      "options": [
+        "Acaba de dormirse",
+        "Percibe un peligro",
+        "Está enfurruñada",
+        "Escucha con agrado"
+      ],
+      "explanation": "Ante un peligro, la cobaya se queda inmóvil o sale disparada. No la levantes en ese momento: reduce el ruido y espera a que vuelva a moverse. Un escondite para cada cobaya, e incluso uno más, la ayuda a sentirse segura.",
+      "didYouKnow": "A veces basta con una novedad: ante un olor o un objeto desconocido, su primer reflejo también es quedarse quieta.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-058",
+      "animal": "Cobaya",
+      "prompt": "¿Por qué hay que dar cada día a la cobaya verduras ricas en vitamina C?",
+      "options": [
+        "Su cuerpo no la fabrica",
+        "Sustituye al heno de la mañana",
+        "Le evita tener que beber",
+        "Frena sus dientes"
+      ],
+      "explanation": "La mayoría de los mamíferos fabrican su propia vitamina C, pero la cobaya no: tiene que obtenerla de la comida. Si le falta, puede estar cansada, adelgazar o tener las articulaciones hinchadas. Dale verdura y un pienso adecuado, y consulta ante la menor duda.",
+      "didYouKnow": "El pimiento y el perejil son ricos en vitamina C y pueden aparecer a menudo en el menú. El brócoli también la contiene, pero se da en poca cantidad, unas pocas veces por semana.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-059",
+      "animal": "Cobaya",
+      "prompt": "¿A partir de qué temperatura puede sufrir una cobaya un golpe de calor?",
+      "options": [
+        "Por encima de 32 °C",
+        "Por encima de 36 °C",
+        "Por encima de 26 °C",
+        "Por encima de 40 °C"
+      ],
+      "explanation": "En cuanto el aire supera los 26 °C, la cobaya puede sufrir un golpe de calor. Mantenla a la sombra, en un lugar ventilado, lejos de las ventanas soleadas y de los radiadores. Si parece decaída con mucho calor, llévala a un sitio fresco y llama enseguida a un veterinario.",
+      "didYouKnow": "El frío también la afecta: por debajo de 15 °C, es mejor meterla en casa. Una habitación entre 17 y 20 °C le va muy bien.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-060",
+      "animal": "Cobaya",
+      "prompt": "¿Por qué hay que vaciar el comedero de pienso de la cobaya antes de volver a llenarlo?",
+      "options": [
+        "Su azúcar aumenta con el aire",
+        "Su fibra se endurece con el aire",
+        "Su vitamina C se pierde con el aire",
+        "Su sal sube a la superficie"
+      ],
+      "explanation": "La vitamina C del pienso se destruye con el tiempo, y más deprisa en contacto con el aire. Por eso, sirve cada día una ración fresca después de retirar los restos. Mira también la fecha que figura en el paquete.",
+      "didYouKnow": "Añadir vitamina C al agua no es buena idea: se degrada enseguida y el sabor puede quitarle las ganas de beber.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-061",
+      "animal": "Cobaya",
+      "prompt": "Tu cobaya contonea las caderas y emite un ronroneo grave ante una recién llegada. ¿Qué hace?",
+      "options": [
+        "La llama para comer",
+        "Trata de imponerse",
+        "Tiembla de frío",
+        "Está a punto de dormirse"
+      ],
+      "explanation": "Ese sonido sordo, acompañado de un andar contoneante, sirve para fijar el lugar de cada una o para seducir. Se ve a menudo cuando dos cobayas se conocen. Quédate cerca, y deja espacio y varios escondites para que cada una pueda alejarse.",
+      "didYouKnow": "Las hembras también emiten ese sonido, sobre todo para indicar que están en celo.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-062",
+      "animal": "Cobaya",
+      "prompt": "Acaricias a tu cobaya: se pone rígida y emite un ronroneo breve y agudo. ¿Qué haces?",
+      "options": [
+        "Seguir, le encanta",
+        "Estrecharla contra ti",
+        "Acariciarla más fuerte",
+        "Parar, está incómoda"
+      ],
+      "explanation": "En la cobaya, no todos los ronroneos son un «gracias». Si es grave y suave, y el cuerpo está suelto, suele expresar bienestar. Si es breve y agudo, y el cuerpo está tenso, puede expresar irritación: para, o acaríciala en otra zona.",
+      "didYouKnow": "El ruidito suave y repetido que hace mientras pasea, en cambio, suele ser una señal de satisfacción.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-063",
+      "animal": "Cobaya",
+      "prompt": "Tu cobaya respira con pequeños crujidos. ¿Qué debes pensar?",
+      "options": [
+        "Ronronea de gusto",
+        "Llama a su vecina",
+        "Digiere la comida",
+        "Quizá esté enferma"
+      ],
+      "explanation": "Una respiración ruidosa no es una forma de hablar. Silbidos, crujidos, estornudos o secreción nasal pueden indicar una infección respiratoria. Llama pronto al veterinario, sin esperar a ver si se le pasa.",
+      "didYouKnow": "A la cobaya se le da bien ocultar que se encuentra mal. Escuchar sus ruidos habituales, cuando descansa y cuando come, ayuda a detectar pronto un cambio.",
+      "imageCaption": "Cobaya"
+    },
+    {
+      "id": "companions-064",
+      "animal": "Hurón",
+      "prompt": "Tu hurón da saltos en todas direcciones, con el lomo arqueado y cloqueando. ¿Qué hace?",
+      "options": [
+        "Va a atacarte",
+        "Le duele la barriga",
+        "Tiene ganas de dormir",
+        "Juega, entusiasmado"
+      ],
+      "explanation": "Esta «danza de guerra» tiene un nombre engañoso: es un juego, y el cloqueo es el ruido de un hurón entusiasmado. Con el impulso puede chocar contra los muebles. Despeja el espacio y juega con él.",
+      "didYouKnow": "Un grito agudo y continuo no tiene nada que ver con el cloqueo: indica un hurón en alerta ante un peligro.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-065",
+      "animal": "Hurón",
+      "prompt": "¿De qué debe componerse sobre todo la comida de un hurón?",
+      "options": [
+        "De carne",
+        "De verduras",
+        "De cereales",
+        "De fruta"
+      ],
+      "explanation": "El hurón es un carnívoro estricto: su comida debe estar hecha a base de carne. Digiere mal la fibra, el pan y los cereales. Un alimento completo para hurones, elegido con tu veterinario, es la opción más segura.",
+      "didYouKnow": "El hurón gasta deprisa su energía y come poco cada vez, pero a menudo. Necesita tener comida a su disposición todo el día.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-066",
+      "animal": "Hurón",
+      "prompt": "¿Qué compañía es la mejor para un hurón?",
+      "options": [
+        "Un conejo",
+        "Una cobaya",
+        "Un periquito",
+        "Otro hurón"
+      ],
+      "explanation": "La mayoría de los hurones son sociables y agradecen tener un amigo de su especie. Prevé para cada uno comida, agua y un escondite. Un hurón que vive solo necesita que juegues con él todos los días.",
+      "didYouKnow": "El olor de un hurón puede bastar para estresar a un conejo o a un roedor: la Blue Cross, una asociación británica, desaconseja que vivan en la misma casa.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-067",
+      "animal": "Hurón",
+      "prompt": "Tu hurón duerme tan profundamente que no reacciona. ¿Qué señal te tranquiliza?",
+      "options": [
+        "Está caliente y respira con regularidad",
+        "Está frío y apenas respira",
+        "Tiene la boca pálida y seca",
+        "Respira deprisa, con la boca muy abierta"
+      ],
+      "explanation": "Un hurón, sobre todo si es joven, puede dormir tan profundamente que parece desmayado. Si está caliente, con la boca rosada y húmeda y una respiración lenta y regular, está dormido. Si está frío, pálido o respira mal, llama enseguida a un veterinario.",
+      "didYouKnow": "Al despertar, un hurón puede temblar un rato: es habitual en él y no tiene importancia.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-068",
+      "animal": "Hurón",
+      "prompt": "¿Qué objetos hay que poner sobre todo fuera del alcance de un hurón?",
+      "options": [
+        "Los de cartón bien grueso",
+        "Los de goma blanda",
+        "Los de metal pesado",
+        "Los de cristal grueso"
+      ],
+      "explanation": "El hurón explora con la boca y a menudo se traga trocitos de goma, espuma o plástico, que pueden obstruirle el intestino. Guarda gomas de borrar, tapones, auriculares y juguetes blandos. Si se ha tragado algo, llama al veterinario sin esperar a que haya síntomas.",
+      "didYouKnow": "Antes de poner la lavadora o la secadora, mira dentro: al hurón le gusta dormir en sitios oscuros y cerrados, incluidos esos dos.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-069",
+      "animal": "Hurón",
+      "prompt": "¿Por qué un hurón lo pasa mal enseguida cuando hace mucho calor?",
+      "options": [
+        "No puede sudar",
+        "Se niega a beber si tiene calor",
+        "Duerme muy poco en verano",
+        "Pierde todo el pelo"
+      ],
+      "explanation": "El hurón no suda para refrescarse: soporta mal más de 26 °C y puede morir a partir de 30 °C. Ofrécele sombra, agua y un rincón fresco. Si jadea o se desploma, llama de inmediato al veterinario.",
+      "didYouKnow": "Un hurón que tiene demasiado calor suele tumbarse cuan largo es sobre una superficie fresca.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-070",
+      "animal": "Hurón",
+      "prompt": "Tu hurón esterilizado todavía huele un poco fuerte. ¿Qué es lo que más ayuda?",
+      "options": [
+        "Bañarlo cada semana",
+        "Perfumarle el pelaje",
+        "Lavar a menudo su cama",
+        "Darle menos agua"
+      ],
+      "explanation": "El olor suele venir de las mantas y las hamacas. Lávalas cada semana y limpia su bandeja todos los días. Los baños frecuentes, en cambio, resecan la piel y le provocan picor; y el agua no debe faltarle nunca.",
+      "didYouKnow": "El olor es fuerte sobre todo en el macho sin esterilizar. La esterilización o un implante hormonal, que debes consultar con el veterinario, lo reduce.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-071",
+      "animal": "Hurón",
+      "prompt": "Una hurona sin esterilizar sigue en celo, sin apareamiento. ¿Cuál es el riesgo?",
+      "options": [
+        "Un aumento de peso",
+        "Una anemia grave",
+        "Una pérdida de vista",
+        "Unos dientes muy largos"
+      ],
+      "explanation": "En la hurona, el celo puede durar mientras no haya apareamiento. Las hormonas que produce pueden entonces causar una anemia, una falta de glóbulos rojos a veces mortal. Coméntaselo al veterinario antes de la temporada: hay varias soluciones, que debéis elegir juntos.",
+      "didYouKnow": "En la hurona en celo, la vulva está hinchada. Esta señal visible merece una llamada al veterinario.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-072",
+      "animal": "Hurón",
+      "prompt": "Tu hurón está muy decaído, come poco y hace pocas heces, sin vomitar. ¿Qué hay que temer?",
+      "options": [
+        "Un objeto atascado en el vientre",
+        "Un simple ataque de pereza",
+        "Una falta de fruta y verdura",
+        "Un comienzo de la muda de verano"
+      ],
+      "explanation": "En el hurón, un objeto tragado puede obstruir el intestino sin provocar vómitos. Un gran decaimiento, poco apetito y pocas heces deben alertarte. Contacta con un veterinario sin demora: si se operan pronto, la mayoría de los hurones se recuperan bien.",
+      "didYouKnow": "Un hurón sano puede dormir de 18 a 20 horas al día. Por eso, hay que fijarse en su vitalidad cuando está despierto.",
+      "imageCaption": "Hurón"
+    },
+    {
+      "id": "companions-073",
+      "animal": "Rata",
+      "prompt": "¿Qué compañía necesita cada día una rata doméstica?",
+      "options": [
+        "La de un hámster",
+        "La de un conejo enano",
+        "Solo la de una persona",
+        "La de otras ratas"
+      ],
+      "explanation": "La rata vive en grupo. Sola, puede decaer y adoptar comportamientos anormales, aunque pases mucho tiempo con ella. Prevé una pareja o un grupo pequeño del mismo sexo: las ratas que viven juntas también siguen siendo cercanas a las personas.",
+      "didYouKnow": "Una rata recuerda que otra la ha ayudado, y después ayuda más a sus semejantes.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-074",
+      "animal": "Rata",
+      "prompt": "Tu rata, tranquila en tu regazo, rechina los dientes con golpecitos rápidos y los ojos parecen vibrarle. ¿Qué te suele decir?",
+      "options": [
+        "Va a morder muy pronto",
+        "Tiene hambre y te pide comida",
+        "Está relajada y contenta",
+        "Tiene demasiado calor contigo"
+      ],
+      "explanation": "Este rechinar suele acompañar al bienestar, un poco como el ronroneo del gato. Los ojos se mueven porque un músculo de la mandíbula pasa por detrás de ellos. Pero el estrés o el dolor también pueden hacer rechinar los dientes: si tu rata deja de comer o se comporta de forma inusual, contacta con un veterinario.",
+      "didYouKnow": "Un castañeteo más fuerte, con chasquidos, indica más bien irritación o una pelea inminente con otra rata. También acompaña a algunas enfermedades.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-075",
+      "animal": "Rata",
+      "prompt": "A tu rata le salen una y otra vez manchas rojas alrededor de los ojos y la nariz. ¿Qué pueden revelar?",
+      "options": [
+        "Un pelaje que destiñe",
+        "Una muda de primavera",
+        "Estrés o una enfermedad",
+        "Una comida con colorantes"
+      ],
+      "explanation": "Estas manchas de color aparecen cuando una rata está estresada, por su entorno o por un problema de salud. Una mancha pequeña y aislada se vigila. Si reaparece, o si es abundante, consulta pronto a un veterinario: puede revelar un problema grave.",
+      "didYouKnow": "Estas lágrimas rojas parecen sangre seca, pero su color se debe a un pigmento, la porfirina.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-076",
+      "animal": "Rata",
+      "prompt": "Unos investigadores hicieron cosquillas a unas ratas para saber si les gustaba. ¿Qué pista daba la mejor respuesta?",
+      "options": [
+        "Sus gritos demasiado agudos para oírlos",
+        "Su rapidez para acudir a la mano",
+        "Su silencio durante el juego",
+        "Su pelo erizado en el lomo"
+      ],
+      "explanation": "Cuantos más gritos ultrasónicos emitían las ratas durante las cosquillas, más agradable les resultaba la experiencia. La rapidez para acudir a la mano, en cambio, no mostraba una relación clara. Cada rata reacciona a su manera: proponle un juego breve con la mano y para si la tuya se aleja.",
+      "didYouKnow": "Las cosquillas de los investigadores imitan los juegos de pelea de las ratas jóvenes.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-077",
+      "animal": "Rata",
+      "prompt": "Los dientes delanteros de tu rata adulta son de color amarillo anaranjado. ¿Qué debes pensar?",
+      "options": [
+        "Es su color normal",
+        "Tienen caries",
+        "Les falta cepillado",
+        "Come demasiado dulce"
+      ],
+      "explanation": "En la rata, los incisivos de color amarillo anaranjado son normales, y pueden oscurecerse con la edad. Fíjate más bien en su forma: deben desgastarse unos contra otros, sin crecer torcidos. Si parecen demasiado largos, acude a un veterinario y no los cortes por tu cuenta: el diente puede rajarse.",
+      "didYouKnow": "Los dientes delanteros del ratón también son amarillos.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-078",
+      "animal": "Rata",
+      "prompt": "¿Por qué incluso una pequeña cantidad de un producto tóxico es tan grave para una rata?",
+      "options": [
+        "No percibe ningún olor",
+        "Digiere en un minuto",
+        "No puede vomitar",
+        "Nunca bebe agua"
+      ],
+      "explanation": "Una rata no puede expulsar lo que se ha tragado: a veces basta una dosis pequeña para matarla. Antes de cada salida de la jaula, aparta plantas, productos de limpieza y medicamentos. Si ha tocado o comido algo peligroso, llama a un veterinario sin esperar.",
+      "didYouKnow": "La cebolla, los cítricos, las nueces, el ruibarbo, las uvas y el chocolate son algunos de los alimentos que no hay que dar a las ratas.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-079",
+      "animal": "Rata",
+      "prompt": "¿En qué momentos es mejor dar de comer a tus ratas y jugar con ellas?",
+      "options": [
+        "Solo a mediodía",
+        "A todas las horas del día",
+        "Por la tarde, una sola vez",
+        "Por la mañana y por la noche"
+      ],
+      "explanation": "Las ratas duermen sobre todo de día y se activan de noche, al amanecer y al anochecer. Por eso, la comida, la limpieza y los juegos se dejan para la mañana o la noche. Mantén su jaula apartada del bullicio durante el día, para que descansen.",
+      "didYouKnow": "Las ratas beben sobre todo de noche: revisa sus bebederos por la mañana y por la noche.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-080",
+      "animal": "Rata",
+      "prompt": "¿Cómo levantar a tu rata sin hacerle daño?",
+      "options": [
+        "Por la cola, con un gesto rápido",
+        "Por la piel del cuello, bien apretada",
+        "Con una mano debajo y otra en el lomo",
+        "Por las patas delanteras, con el brazo estirado"
+      ],
+      "explanation": "Primero deja que te huela la mano y luego sostén todo su cuerpo. Agarrar a una rata por la cola o por la piel del cuello la estresa y puede hacerle daño. Quédate cerca de una superficie estable: una caída desde lo alto es peligrosa.",
+      "didYouKnow": "La cola de la rata la ayuda a mantener el equilibrio y a regular la temperatura del cuerpo.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-081",
+      "animal": "Rata",
+      "prompt": "¿Por qué es mejor un comedero de cerámica que uno de metal para las ratas?",
+      "options": [
+        "El metal atrae a las pulgas",
+        "El metal emite ultrasonidos",
+        "La cerámica les desgasta los dientes",
+        "La cerámica mantiene el agua tibia"
+      ],
+      "explanation": "Un comedero de metal puede producir sonidos demasiado agudos para nuestros oídos, pero que las ratas oyen. Aparta también su jaula de los altavoces, las aspiradoras y los fregaderos donde el agua cae sobre metal.",
+      "didYouKnow": "Para alimentarse correctamente, una rata necesita comer una parte de sus heces frescas: es un comportamiento natural.",
+      "imageCaption": "Rata"
+    },
+    {
+      "id": "companions-082",
+      "animal": "Hámster dorado",
+      "prompt": "¿Cuántos hámsteres dorados pueden vivir en una misma jaula?",
+      "options": [
+        "Dos hermanas",
+        "Una pareja",
+        "Uno solo",
+        "Tres jóvenes"
+      ],
+      "explanation": "El hámster dorado, también llamado hámster sirio, vive solo en la naturaleza. Si se encuentra con otro, estalla una pelea, con heridas a veces mortales. Un hámster por jaula no es un castigo: no sufre por la soledad.",
+      "didYouKnow": "Incluso en dos jaulas separadas, los hámsteres que no se conocen pueden estresarse por ser vecinos.",
+      "imageCaption": "Hámster dorado"
+    },
+    {
+      "id": "companions-083",
+      "animal": "Hámster",
+      "prompt": "Tu hámster duerme en plena tarde y te gustaría jugar. ¿Qué haces?",
+      "options": [
+        "Despertarlo con una caricia suave",
+        "Esperar a que se despierte solo",
+        "Levantarlo junto con su nido",
+        "Agitar su bolsa de semillas"
+      ],
+      "explanation": "Un hámster duerme gran parte del día y se activa sobre todo de noche. Si lo despiertas, puede asustarse y morder. Espera a la noche, cuando sale por sí mismo, y nunca metas la mano en su nido.",
+      "didYouKnow": "En la naturaleza, un hámster puede recorrer hasta ocho kilómetros al día, sobre todo al anochecer y por la noche.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-084",
+      "animal": "Hámster",
+      "prompt": "¿Para qué sirven sobre todo los grandes mofletes de un hámster?",
+      "options": [
+        "Para guardar agua para la noche",
+        "Para transportar su comida",
+        "Para soplarle a un rival",
+        "Para masticar más deprisa"
+      ],
+      "explanation": "Sus mejillas esconden dos bolsas, los abazones. Los llena, vuelve al nido y los vacía para comer a salvo o hacer reservas. Si una mejilla sigue siempre hinchada, quizá haya comida atascada: haz que la examine un veterinario.",
+      "didYouKnow": "Llenos, los abazones pueden más que duplicar la anchura de la cabeza y los hombros del hámster.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-085",
+      "animal": "Hámster",
+      "prompt": "A un hámster le gusta excavar. ¿Qué grosor de lecho necesita como mínimo, según la asociación PDSA?",
+      "options": [
+        "Unos 3 cm",
+        "Unos 25 cm",
+        "Unos 6 cm",
+        "Unos 10 cm"
+      ],
+      "explanation": "Con al menos 25 cm, puede excavar una madriguera para dormir, esconderse y guardar sus reservas. Elige un lecho de papel que se mantenga firme. Para un hámster dorado, el manual veterinario Merck aconseja incluso de 40 a 80 cm.",
+      "didYouKnow": "Conviene evitar las virutas de madera y el serrín corrientes: sueltan mucho polvo y pueden dificultar la respiración del hámster.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-086",
+      "animal": "Hámster",
+      "prompt": "Tu hámster corre en su rueda. ¿En qué se nota que es lo bastante grande?",
+      "options": [
+        "Gira sin hacer ningún ruido",
+        "Cabe dentro hecho una bola",
+        "Sale de ella sin saltar",
+        "Mantiene el lomo bien recto"
+      ],
+      "explanation": "En una rueda demasiado pequeña, el hámster corre con el lomo encorvado, y eso puede causarle dolor a la larga. Aun así la usará: eres tú quien debe fijarse en su postura. Elige una superficie lisa y cerrada, sin barrotes donde pueda atascarse una pata.",
+      "didYouKnow": "La rueda no basta para entretenerlo: también necesita dónde excavar, rebuscar, roer y esconderse.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-087",
+      "animal": "Hámster",
+      "prompt": "De estos materiales para el nido, ¿cuál pone en peligro a tu hámster?",
+      "options": [
+        "El papel higiénico fino",
+        "El heno de buena calidad",
+        "La guata de algodón",
+        "El papel blanco rasgado"
+      ],
+      "explanation": "Las fibras finas de la guata se enrollan en las patas y pueden cortar la circulación de la sangre. Si se las traga, pueden obstruirle el intestino. Aunque se venda para hámsteres, déjala en la tienda: basta con papel sin perfume ni tinta para que lo rasgue.",
+      "didYouKnow": "Un lecho perfumado puede irritar la nariz y los bronquios de un hámster.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-088",
+      "animal": "Hámster dorado",
+      "prompt": "Una mañana de invierno, tu hámster está frío y flácido, pero respira muy despacio. ¿Qué haces?",
+      "options": [
+        "Calentarlo poco a poco y llamar al veterinario",
+        "Dejarlo dormir así hasta la primavera",
+        "Meterlo en un baño de agua tibia",
+        "Ponerlo directamente sobre un radiador"
+      ],
+      "explanation": "El frío excesivo puede sumir a un hámster en el torpor, un letargo que puede resultarle mortal. Llévalo a una habitación más cálida, sin contacto directo con una fuente de calor, y nunca al agua. Haz que lo vea un veterinario lo antes posible, aunque se despierte.",
+      "didYouKnow": "Un hámster en torpor puede respirar solo una vez cada dos minutos: a veces se le da por muerto.",
+      "imageCaption": "Hámster dorado"
+    },
+    {
+      "id": "companions-089",
+      "animal": "Hámster",
+      "prompt": "Limpias toda la jaula. ¿Por qué hay que volver a poner un poco del lecho anterior, si está limpio?",
+      "options": [
+        "Para que le sirva de comida",
+        "Para mantener la jaula caliente",
+        "Para conservar su olor familiar",
+        "Para evitarle los parásitos"
+      ],
+      "explanation": "Un hámster se orienta por el olfato y se siente seguro entre olores conocidos. Conserva más o menos un tercio del lecho, siempre que no esté sucio. Limpia cuando esté despierto, nunca mientras duerme durante el día.",
+      "didYouKnow": "Una limpieza a fondo una o dos veces al mes suele bastar, si retiras la suciedad cada pocos días.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-090",
+      "animal": "Hámster",
+      "prompt": "¿Por qué una jaula baja y amplia es mejor para el hámster que una alta con pisos?",
+      "options": [
+        "Tiene miedo a trepar",
+        "Ve mal y puede caerse",
+        "Respira mal en las alturas",
+        "Duerme mejor con luz"
+      ],
+      "explanation": "El hámster tiene mala vista y calcula mal las distancias: desde un piso elevado puede caerse y hacerse daño. Ofrécele mejor una gran superficie de suelo. El mismo riesgo existe en una mesa o en tus manos: quédate siempre muy cerca de una superficie estable.",
+      "didYouKnow": "Una asociación veterinaria alemana fija el tamaño mínimo de una jaula de hámster en 100 × 50 cm de suelo.",
+      "imageCaption": "Hámster"
+    },
+    {
+      "id": "companions-091",
+      "animal": "Periquito",
+      "prompt": "¿Con quién le gusta vivir a un periquito?",
+      "options": [
+        "Solo, ante un espejo",
+        "Con un loro grande",
+        "Con un hámster",
+        "Con otros periquitos"
+      ],
+      "explanation": "El periquito vive en grandes grupos: uno o dos compañeros de su especie le vienen bien. En ese caso, prevé una jaula más grande, donde todos puedan volar y alejarse unos de otros. Tu presencia también cuenta, con juegos cada día.",
+      "didYouKnow": "Un espejo no siempre es un amigo: a algunas aves les gusta y a otras las irrita o las vuelve agresivas.",
+      "imageCaption": "Periquito"
+    },
+    {
+      "id": "companions-092",
+      "animal": "Periquito",
+      "prompt": "Un periquito solo come semillas. ¿Cuál es el problema?",
+      "options": [
+        "Le faltan grasas",
+        "Le faltan vitaminas",
+        "Ingiere demasiadas vitaminas",
+        "Come demasiadas verduras"
+      ],
+      "explanation": "Las mezclas de semillas son grasas y pobres en vitaminas y minerales, y el ave escoge sus preferidas. Un pienso para aves pequeñas, verduras frescas y unas pocas semillas forman un menú mejor. Cambia poco a poco, con el consejo de un veterinario: un ave puede rechazar el alimento nuevo.",
+      "didYouKnow": "Las barritas con miel son semillas pegadas con azúcar: no completan la alimentación.",
+      "imageCaption": "Periquito"
+    },
+    {
+      "id": "companions-093",
+      "animal": "Loros y periquitos",
+      "prompt": "¿Por qué hay que instalar perchas de varios grosores en la jaula de un loro?",
+      "options": [
+        "Para sustituir sus salidas de la jaula",
+        "Para evitarle la muda de las plumas",
+        "Para hacerle perder peso",
+        "Para descansar y ejercitar sus patas"
+      ],
+      "explanation": "Si todas las perchas son iguales, el ave apoya siempre las mismas zonas y pueden salirle heridas en la planta de las patas. Varía los diámetros, con ramas de madera no tóxica, lavadas y desinfectadas. Los dedos deben rodear unas tres cuartas partes de la percha.",
+      "didYouKnow": "Las fundas de papel de lija para perchas irritan las patas y no desgastan de verdad las uñas.",
+      "imageCaption": "Loros y periquitos"
+    },
+    {
+      "id": "companions-094",
+      "animal": "Periquito",
+      "prompt": "Por la noche, tu periquito dormita y hace rechinar suavemente el pico. ¿Qué indica?",
+      "options": [
+        "Está a gusto, a punto de dormirse",
+        "El pico, muy largo, le molesta mucho",
+        "Está pidiendo semillas",
+        "Amenaza a su vecino"
+      ],
+      "explanation": "Muchas aves sanas frotan las dos partes del pico justo antes de dormirse. Es una señal de comodidad. Baja la luz y el ruido, y deja que descanse.",
+      "didYouKnow": "Las siestas cortas durante el día son normales, sobre todo si el ave duerme sobre una pata. Si está sobre las dos y con las plumas ahuecadas, quizá tenga frío o esté enferma.",
+      "imageCaption": "Periquito"
+    },
+    {
+      "id": "companions-095",
+      "animal": "Periquito",
+      "prompt": "Tu periquito vive en el salón, con luz hasta tarde cada noche. ¿Qué efecto pueden tener esos días tan largos?",
+      "options": [
+        "Una vista más aguda",
+        "Unas uñas más cortas",
+        "Una pérdida de apetito",
+        "Una muda excesiva"
+      ],
+      "explanation": "Demasiadas horas de luz pueden desencadenar una muda excesiva y estimular la reproducción. Sigue la duración natural del día: al ponerse el sol, cubre la jaula y colócala en una habitación oscura y tranquila.",
+      "didYouKnow": "Las aves suelen dormir al mismo tiempo que nosotros, pero también necesitan siestas.",
+      "imageCaption": "Periquito"
+    },
+    {
+      "id": "companions-096",
+      "animal": "Periquito",
+      "prompt": "Tu periquito cojea de una pata sin haberse dado ningún golpe. ¿Por qué hay que consultar a un veterinario?",
+      "options": [
+        "Un tumor interno puede presionar un nervio",
+        "Una pata crece más despacio que la otra",
+        "Una uña se desprende en cada muda",
+        "Sus patas se desgastan en las perchas"
+      ],
+      "explanation": "En el periquito, un tumor del riñón o de los órganos reproductores puede presionar un nervio y hacerlo cojear de un solo lado. A menudo se cree que tiene la pata herida. Solo una exploración permite saberlo: pide cita sin tardar.",
+      "didYouKnow": "Una hembra de periquito puede poner huevos sin macho, incluso si vive sola.",
+      "imageCaption": "Periquito"
+    },
+    {
+      "id": "companions-097",
+      "animal": "Loro",
+      "prompt": "Las pupilas de tu loro se contraen y se dilatan muy deprisa. ¿Qué haces?",
+      "options": [
+        "Rascarle la cabeza",
+        "Apagar la luz",
+        "Mantener los dedos a distancia",
+        "Ponerle gotas en los ojos"
+      ],
+      "explanation": "Ese vaivén de las pupilas indica una fuerte excitación, alegre o no. En ese estado, un loro puede picar, incluso sin estar enfadado. Deja que se calme y luego observa lo demás: la cola en abanico, las plumas erizadas, el pico abierto.",
+      "didYouKnow": "La cola abierta en abanico es una advertencia seria, aunque a veces forma parte de un cortejo.",
+      "imageCaption": "Loro"
+    },
+    {
+      "id": "companions-098",
+      "animal": "Loro",
+      "prompt": "Tu loro, en plena forma, mueve la cabeza arriba y abajo y regurgita un poco de comida delante de ti. ¿Qué muestra?",
+      "options": [
+        "Asco por su última comida",
+        "Un fuerte apego a ti",
+        "Ganas de estar solo",
+        "Miedo de tu mano"
+      ],
+      "explanation": "Un ave adulta alimenta así a su pareja o a sus crías. Si te ha elegido a ti, aléjate con calma en vez de fomentar ese gesto. No hay que confundirlo con un vómito, que se pega a las plumas de la cabeza: en ese caso, el ave está enferma y debe verla un veterinario.",
+      "didYouKnow": "Acariciar el dorso de un loro puede despertar un comportamiento reproductor y frustrarlo.",
+      "imageCaption": "Loro"
+    },
+    {
+      "id": "companions-099",
+      "animal": "Loros y periquitos",
+      "prompt": "Tu periquito pasa todo el día encogido, con las plumas ahuecadas. ¿Qué hay que temer?",
+      "options": [
+        "Un exceso de sueño",
+        "Un exceso de juego",
+        "Una enfermedad",
+        "Un ataque de ira"
+      ],
+      "explanation": "Un ave ahueca las plumas un momento después de acicalarse o cuando tiene frío. Si sigue así, quizá esté enferma e intente conservar el calor. Contacta pronto con un veterinario, sobre todo si está decaída.",
+      "didYouKnow": "Un ave que ya no se arregla las plumas quizá esté enferma, o muy incómoda en el lugar donde vive.",
+      "imageCaption": "Loros y periquitos"
+    },
+    {
+      "id": "companions-100",
+      "animal": "Loros y periquitos",
+      "prompt": "Tu loro se arranca las plumas. ¿Por dónde empezar?",
+      "options": [
+        "Por un «no» firme cada vez",
+        "Por otra ave en la jaula",
+        "Por una revisión veterinaria",
+        "Por un espray amargo en las plumas"
+      ],
+      "explanation": "Puede deberse al aburrimiento y a la soledad, pero también a una enfermedad o a una mala alimentación. Por eso, primero hay que descartar una causa física. Después, ayúdalo con juegos, compañía y un buen descanso. No lo regañes: tu atención puede reforzar la costumbre.",
+      "didYouKnow": "Una pluma caída en la muda está entera; una pluma arrancada puede estar rota o mordisqueada.",
+      "imageCaption": "Loros y periquitos"
+    },
+    {
+      "id": "companions-101",
+      "animal": "Loros y periquitos",
+      "prompt": "En reposo, la cola de tu ave sube y baja con cada respiración. ¿Qué haces?",
+      "options": [
+        "Esperar al final de la muda",
+        "Hacerla volar para que gane fuelle",
+        "Darle más cantidad de semillas",
+        "Llamar enseguida a un veterinario"
+      ],
+      "explanation": "Esa cola que se mueve al ritmo de la respiración muestra que le cuesta respirar. No esperes: un veterinario debe verla de inmediato. Mientras tanto, evita manipularla o hacerla volar, y aléjala del humo y los aerosoles.",
+      "didYouKnow": "Según los veterinarios de VCA, una red estadounidense de clínicas, una simple corriente de aire no basta para que un ave enferme. Aun así, evita colocar la jaula justo debajo de una salida de ventilación.",
+      "imageCaption": "Loros y periquitos"
+    },
+    {
+      "id": "companions-102",
+      "animal": "Loros y periquitos",
+      "prompt": "¿Qué fruta no hay que dar nunca a un loro o a un periquito?",
+      "options": [
+        "El mango",
+        "El plátano",
+        "El aguacate",
+        "La fresa"
+      ],
+      "explanation": "El aguacate es muy tóxico para estas aves: puede dañarles el corazón. El peligro está en toda la planta: el fruto, incluso triturado en guacamole, el hueso, los tallos y las hojas. Si tu ave ha comido, llama sin esperar a un veterinario o a un centro de información toxicológica.",
+      "didYouKnow": "Las hojas son la parte más tóxica del árbol del aguacate.",
+      "imageCaption": "Loros y periquitos"
+    },
+    {
+      "id": "companions-103",
+      "animal": "Ninfa",
+      "prompt": "Tu ninfa levanta de golpe la cresta. ¿Qué quiere decir?",
+      "options": [
+        "Se está durmiendo",
+        "Va a empezar la muda",
+        "Algo la emociona",
+        "Tiene sed"
+      ],
+      "explanation": "La cresta se levanta por una emoción intensa, agradable o no: un juguete, tu regreso, un ruido repentino. Fíjate en lo que acaba de pasar y en el resto de su cuerpo antes de acercar la mano.",
+      "didYouKnow": "Un ave asustada se estira muy erguida y pega las plumas al cuerpo: de pronto parece muy delgada.",
+      "imageCaption": "Ninfa"
+    },
+    {
+      "id": "companions-104",
+      "animal": "Periquito",
+      "prompt": "¿Necesita un periquito piedrecitas para digerir las semillas?",
+      "options": [
+        "Sí, igual que una paloma",
+        "No, salvo durante la muda",
+        "No, pela las semillas",
+        "Sí, si vive en una jaula"
+      ],
+      "explanation": "La grava ayuda a las aves que se tragan las semillas enteras, como las palomas. El periquito, en cambio, les quita la cáscara antes de comerlas. Algunos tragan demasiada grava, y eso puede obstruirles el intestino. Todavía se lee el consejo contrario: háblalo con un veterinario antes de ofrecérsela.",
+      "didYouKnow": "En la naturaleza, el periquito come en el suelo o muy cerca de él: puede gustarle que esparzas su pienso sobre una superficie plana.",
+      "imageCaption": "Periquito"
+    },
+    {
+      "id": "companions-105",
+      "animal": "Gallina",
+      "prompt": "Tu gallina se revuelca en la tierra seca y se cubre con ella las plumas. ¿Qué hace?",
+      "options": [
+        "Sufre un desmayo",
+        "Prepara un nido para poner",
+        "Esconde unas semillas",
+        "Se está aseando"
+      ],
+      "explanation": "Este baño de polvo la ayuda a librarse de los parásitos y mantiene la piel y las plumas en buen estado. Ofrécele durante todo el año un rincón de tierra seca o de virutas, protegido de la lluvia.",
+      "didYouKnow": "Una gallina sin polvo a su alcance hace igualmente los gestos del baño, en el vacío.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-106",
+      "animal": "Gallina",
+      "prompt": "¿Dónde prefiere pasar la noche una gallina?",
+      "options": [
+        "En una percha, con las demás",
+        "Sola, sobre la hierba",
+        "Echada en el suelo, junto al agua",
+        "En un hoyo excavado"
+      ],
+      "explanation": "En la naturaleza, dormir en alto protege de los depredadores y ayuda a conservar el calor. Instala perchas de bordes redondeados, de 3 a 5 cm de ancho, con sitio suficiente para que todas las gallinas quepan a la vez.",
+      "didYouKnow": "Las gallinas se suben a la percha alrededor de media hora antes del anochecer, y más temprano cuando el cielo está gris.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-107",
+      "animal": "Gallina",
+      "prompt": "Quieres adoptar gallinas. ¿Cuántas hacen falta como mínimo para que vivan bien?",
+      "options": [
+        "Una sola",
+        "Tres",
+        "Una y un pato",
+        "Una y un conejo"
+      ],
+      "explanation": "Las gallinas buscan comida, se suben a la percha y se dan baños de polvo juntas. Con tres gallinas, ninguna se queda sola si una muere. Elige, si puedes, gallinas que ya se lleven bien.",
+      "didYouKnow": "Antes de poner, algunas gallinas visitan varios nidos hasta elegir el suyo.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-108",
+      "animal": "Gallina",
+      "prompt": "Llega una gallina nueva, sana, y recibe picotazos. ¿Por qué, casi siempre?",
+      "options": [
+        "Las otras la ven enferma",
+        "Las otras la toman por un gallo",
+        "Al grupo le falta agua",
+        "El grupo fija su jerarquía"
+      ],
+      "explanation": "Las gallinas tienen un orden social: cada llegada obliga al grupo a rehacer la jerarquía. Deja primero que se vean sin tocarse y luego que convivan un poco cada día. Si los ataques duran y la piel sangra, sepáralas.",
+      "didYouKnow": "Las gallinas se reconocen entre sí: gracias a eso saben quién pasa delante de quién.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-109",
+      "animal": "Gallina",
+      "prompt": "Tras casi un año de puesta, tu gallina, en buena forma, pierde plumas y ya no pone. ¿Qué suele ocurrir?",
+      "options": [
+        "No volverá a poner nunca",
+        "Está mudando las plumas",
+        "Incuba a escondidas",
+        "Tiene demasiado calor"
+      ],
+      "explanation": "Al final de un ciclo de puesta, la gallina cambia las plumas y hace una pausa antes de volver a empezar. Déjala tranquila, con un pienso completo. Si está decaída, come menos o pierde plumas en otro momento, consulta a un veterinario.",
+      "didYouKnow": "Cuando los días se acortan, muchas gallinas también dejan de poner en otoño e invierno.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-110",
+      "animal": "Gallina",
+      "prompt": "Una gallina joven se agita y asoma la cabeza a cada nido del gallinero. ¿Qué busca?",
+      "options": [
+        "Unos restos de grano",
+        "Una rival a la que echar del nido",
+        "Un sitio donde poner",
+        "Un rincón para mudar"
+      ],
+      "explanation": "Antes de poner, una gallina se inquieta e inspecciona los nidos, a menudo con una o dos horas de antelación. Ofrécele un nido cerrado, tranquilo y con paja o virutas. Calcula un nido por cada cinco gallinas, y dos como mínimo.",
+      "didYouKnow": "Si una gallina dominante bloquea la entrada de los nidos, otra puede acabar poniendo en el suelo.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-111",
+      "animal": "Gallina",
+      "prompt": "¿Por qué hay que limitar el maíz y el trigo que se echan a las gallinas, además de su pienso completo?",
+      "options": [
+        "Vuelven tóxicos los huevos",
+        "Desequilibran su ración",
+        "Engrosan demasiado la cáscara",
+        "Contienen demasiadas proteínas"
+      ],
+      "explanation": "Estos granos aportan mucha energía, pero pocas proteínas. Una gallina que se llena con ellos come menos de su pienso completo. Un puñadito para buscar por el suelo sigue siendo un buen juego: la invita a escarbar.",
+      "didYouKnow": "En la Unión Europea y en el Reino Unido está prohibido dar restos de cocina a las gallinas, incluso a las de compañía: pueden transmitir enfermedades.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-112",
+      "animal": "Gallina",
+      "prompt": "¿Qué cercado protege mejor a tus gallinas de un zorro?",
+      "options": [
+        "Una malla gallinera, bien tensada",
+        "Un seto tupido, podado cada mes",
+        "Una red flexible, sujeta con estacas",
+        "Una malla soldada, hundida en el suelo"
+      ],
+      "explanation": "Pese a su nombre, la malla gallinera no resiste: un zorro puede romperla con los dientes. Una malla metálica soldada, enterrada unos 30 cm y con al menos 1,80 m de altura, le impide morder, excavar y trepar. Encierra también a tus gallinas cada noche.",
+      "didYouKnow": "El peligro puede venir tanto del cielo como del suelo: unos arbustos o un refugio cubierto tranquilizan a las gallinas.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-113",
+      "animal": "Gallina",
+      "prompt": "Temes que haya ácaros rojos en el gallinero. ¿Dónde buscarlos en pleno día?",
+      "options": [
+        "En la tierra del corral",
+        "En el agua de beber",
+        "En el fondo del comedero",
+        "En las grietas de la madera"
+      ],
+      "explanation": "Estos pequeños ácaros pican a las gallinas por la noche y de día se esconden en el gallinero. Inspecciona las grietas y los extremos de las perchas: un polvo blanquecino puede delatarlos. Si ves una cresta pálida o una gallina cansada, llama a un veterinario, porque pueden causar una anemia, una falta de glóbulos rojos.",
+      "didYouKnow": "El ácaro rojo puede sobrevivir seis meses sin comer: un gallinero que ha estado vacío no está necesariamente libre de él.",
+      "imageCaption": "Gallina"
+    },
+    {
+      "id": "companions-114",
+      "animal": "Roedores",
+      "prompt": "¿Por qué necesita un roedor roer todos los días?",
+      "options": [
+        "Sus dientes crecen sin parar",
+        "Sus dientes se caen cada invierno",
+        "Tiene que afilarse las uñas",
+        "Busca sobre todo algo de beber"
+      ],
+      "explanation": "Los incisivos, sus dientes delanteros, crecen toda la vida y se desgastan cuando roe. Si son demasiado largos, le impiden comer. Dale madera sin tratar u otros objetos seguros para roer, y haz que un veterinario le vea los dientes si parecen largos o torcidos.",
+      "didYouKnow": "Al roer, los incisivos se afilan solos: la parte de atrás, más blanda, se desgasta antes que la de delante.",
+      "imageCaption": "Roedores"
+    },
+    {
+      "id": "companions-115",
+      "animal": "Roedores",
+      "prompt": "Te regalan una bola de ejercicio cerrada para tu pequeño roedor. ¿Qué haces con ella?",
+      "options": [
+        "Usarla por la noche",
+        "Usarla en la escalera",
+        "No usarla",
+        "Usarla diez minutos"
+      ],
+      "explanation": "Encerrado en la bola, ya no puede tocar ni explorar lo que lo rodea, y el estrés puede ser muy fuerte. Es mejor una salida vigilada en una habitación segura o un recinto, con túneles, escondites y comida que buscar.",
+      "didYouKnow": "Los roedores, que en la naturaleza son presas, muestran muy tarde un dolor o una enfermedad: anota cualquier pequeño cambio.",
+      "imageCaption": "Roedores"
+    },
+    {
+      "id": "companions-116",
+      "animal": "Aves",
+      "prompt": "Una sartén antiadherente se calienta vacía. ¿Por qué es grave para un ave que vive en casa?",
+      "options": [
+        "Hace un ruido estridente",
+        "Le reseca las plumas",
+        "Desprende un gas tóxico",
+        "Atrae a los insectos"
+      ],
+      "explanation": "Si se calienta demasiado, el revestimiento llamado PTFE libera gases sin olor ni color que pueden matar a un ave de golpe, incluso en otra habitación. Lo más seguro es no tenerlo en casa. En caso de duda, saca al ave al aire fresco y llama enseguida a un veterinario o a un centro de información toxicológica.",
+      "didYouKnow": "Las planchas de ropa, las gofreras y las lámparas de calor también pueden contener PTFE.",
+      "imageCaption": "Aves"
+    },
+    {
+      "id": "companions-117",
+      "animal": "Aves",
+      "prompt": "Tu ave parece estar bien en cuanto te acercas. ¿Por qué conviene observarla también de lejos?",
+      "options": [
+        "Oculta sus signos de enfermedad",
+        "No te oye llegar",
+        "Ve mal lo que está muy cerca",
+        "Solo respira bien si está sola"
+      ],
+      "explanation": "En la naturaleza, un ave debilitada atrae a los depredadores: por eso finge estar bien, incluso delante de ti. La mayoría no aguantan más de unos minutos. Obsérvala con calma, sin molestarla, y contacta con un veterinario ante el primer signo inusual.",
+      "didYouKnow": "Pesar con regularidad a tu ave es una buena manera de detectar un problema antes de que se vea.",
+      "imageCaption": "Aves"
+    },
+    {
+      "id": "companions-118",
+      "animal": "Tortuga mediterránea",
+      "prompt": "¿Siente algo una tortuga terrestre a través del caparazón?",
+      "options": [
+        "No, el caparazón es materia muerta",
+        "No, solo tiene nervios en las patas",
+        "Sí, pero únicamente cuando muda",
+        "Sí, el caparazón percibe vibraciones"
+      ],
+      "explanation": "El caparazón está conectado al sistema nervioso: unos investigadores midieron en él reacciones a las vibraciones. Bajo su capa dura hay hueso vivo. Por prudencia, evita pintarlo, perforarlo o darle golpecitos.",
+      "didYouKnow": "El caparazón forma parte del esqueleto y está unido a la columna vertebral: una tortuga no puede salir de él.",
+      "imageCaption": "Tortuga mediterránea"
+    },
+    {
+      "id": "companions-119",
+      "animal": "Tortuga mediterránea",
+      "prompt": "¿Qué hay que dar de comer sobre todo a una tortuga mediterránea?",
+      "options": [
+        "Lechuga todos los días",
+        "Guisantes y judías verdes",
+        "Pienso para gatos ablandado",
+        "Dientes de león y trébol lavados"
+      ],
+      "explanation": "Su alimentación debe ser pobre en grasas y proteínas, pero rica en fibra y minerales. Varía las plantas silvestres inofensivas y lávalas para eliminar abonos y pesticidas. La lechuga contiene sobre todo agua, y los guisantes, demasiadas proteínas.",
+      "didYouKnow": "El jibión rallado sobre las plantas aporta calcio a la tortuga.",
+      "imageCaption": "Tortuga mediterránea"
+    },
+    {
+      "id": "companions-120",
+      "animal": "Tortuga mediterránea",
+      "prompt": "¿Por qué debe una tortuga haber terminado de digerir antes de hibernar?",
+      "options": [
+        "La barriga llena le impediría dormirse",
+        "Los alimentos podrían fermentar",
+        "Pesaría demasiado para enterrarse",
+        "El caparazón crecería muy deprisa con el frío"
+      ],
+      "explanation": "Con el frío, los alimentos sin digerir pueden fermentar en su estómago y ponerla muy enferma. La duración del ayuno depende de su tamaño: pregúntasela al veterinario, que comprobará también que la tortuga está en condiciones de hibernar.",
+      "didYouKnow": "Durante la hibernación, hay que pesar a la tortuga al menos una vez al mes: una pérdida de más del 1 % de su peso en un mes es motivo para despertarla antes.",
+      "imageCaption": "Tortuga mediterránea"
+    },
+    {
+      "id": "companions-121",
+      "animal": "Tortuga mediterránea",
+      "prompt": "¿Hibernan todas las tortugas terrestres?",
+      "options": [
+        "No, depende de la especie",
+        "Sí, todas, cada invierno",
+        "No, ninguna en cautividad",
+        "Sí, en cuanto anochece pronto"
+      ],
+      "explanation": "Algunas especies no hibernan nunca. E incluso entre las que sí lo hacen, una tortuga enferma o demasiado delgada no debe hibernar. Comprueba de qué especie es la tuya y pide una revisión al veterinario antes de decidir.",
+      "didYouKnow": "Ni siquiera una tortuga muy grande debería hibernar más de 16 semanas, y una pequeña, más bien de 8 a 10 semanas.",
+      "imageCaption": "Tortuga mediterránea"
+    },
+    {
+      "id": "companions-122",
+      "animal": "Tortuga mediterránea",
+      "prompt": "¿Puede quedarse una tortuga sola en el jardín con el perro de la casa?",
+      "options": [
+        "Sí, el caparazón resiste bien los colmillos",
+        "No, el perro podría roer a la tortuga",
+        "Sí, si el perro la conoce bien",
+        "No, el olor de la tortuga lo pone enfermo"
+      ],
+      "explanation": "La mayoría de las heridas del caparazón las causa un perro de la casa: lo mordisquea, lo perfora o le rompe trozos. Sepáralos en cuanto dejes de vigilarlos. Cualquier herida en el caparazón exige acudir al veterinario sin esperar.",
+      "didYouKnow": "Una tortuga sabe trepar y excavar: la valla de su recinto también debe hundirse en el suelo.",
+      "imageCaption": "Tortuga mediterránea"
+    },
+    {
+      "id": "companions-123",
+      "animal": "Tortuga mediterránea",
+      "prompt": "La lámpara UVB de una tortuga sigue iluminando muy bien. ¿Cuándo hay que cambiarla?",
+      "options": [
+        "Cuando deje de iluminar",
+        "Cuando su luz se vuelva amarilla",
+        "En la fecha que aconseja el fabricante",
+        "Cuando la tortuga empiece a comer menos"
+      ],
+      "explanation": "Los rayos UVB son invisibles y disminuyen a medida que la bombilla envejece, aunque siga dando luz. Según la lámpara, los veterinarios hablan de cambiarla cada 6 a 12 meses. Anota la fecha de instalación en tu agenda.",
+      "didYouKnow": "Gracias a los UVB, la piel del reptil fabrica la vitamina D3, necesaria para absorber el calcio de los alimentos.",
+      "imageCaption": "Tortuga mediterránea"
+    },
+    {
+      "id": "companions-124",
+      "animal": "Tortuga de Florida",
+      "prompt": "¿Por qué necesita una tortuga de Florida una zona seca bajo una lámpara?",
+      "options": [
+        "Para tragar la comida en seco",
+        "Para refugiarse cuando tiene miedo",
+        "Para beber allí agua más limpia",
+        "Para calentarse fuera del agua"
+      ],
+      "explanation": "Una tortuga de Florida pasa muchas horas calentándose fuera del agua. Salir a menudo también ayuda a que la piel y el caparazón muden, y evita infecciones por hongos. La zona seca debe sostener todo su cuerpo y tener una rampa para subir.",
+      "didYouKnow": "Una tortuga acuática traga los alimentos con la cabeza bajo el agua: no come en tierra.",
+      "imageCaption": "Tortuga de Florida"
+    },
+    {
+      "id": "companions-125",
+      "animal": "Tortuga de Florida",
+      "prompt": "Tu tortuga de Florida tiene los ojos hinchados y no los abre. ¿Qué haces?",
+      "options": [
+        "Esperar al final de la muda",
+        "Darle más vitamina A",
+        "Consultar a un veterinario de reptiles",
+        "Bajar la luz del acuario"
+      ],
+      "explanation": "Unos ojos hinchados y cerrados suelen indicar deshidratación, falta de alimento o de vitamina A. El agua sucia también puede ser la causa. Solo una exploración permite aclararlo. No le des vitamina A sin consultar: puede haber un exceso.",
+      "didYouKnow": "El boniato contiene betacaroteno, útil para que a la tortuga de Florida no le falte vitamina A.",
+      "imageCaption": "Tortuga de Florida"
+    },
+    {
+      "id": "companions-126",
+      "animal": "Tortuga de Florida",
+      "prompt": "El agua del acuario de una tortuga de Florida se ensucia enseguida. ¿Cuál es la causa principal?",
+      "options": [
+        "Demasiada comida",
+        "Muy poca luz",
+        "Demasiada profundidad",
+        "Demasiadas plantas vivas"
+      ],
+      "explanation": "Los restos de comida se pudren en el agua y la contaminan. Da lo que la tortuga coma en cinco minutos y retira lo que sobre con una red. Un buen filtro y los cambios de agua regulares siguen siendo necesarios, porque ensucia mucho.",
+      "didYouKnow": "Aclara la esponja del filtro en un poco de agua del acuario: así conservarás las bacterias útiles que degradan los desechos.",
+      "imageCaption": "Tortuga de Florida"
+    },
+    {
+      "id": "companions-127",
+      "animal": "Tortuga de Florida",
+      "prompt": "Unos jirones blanquecinos flotan sobre la piel intacta de una tortuga de Florida activa. ¿Qué suele ser?",
+      "options": [
+        "Cal del agua",
+        "Un inicio de moho",
+        "Piel que se muda",
+        "Restos de comida"
+      ],
+      "explanation": "La piel de una tortuga se renueva a trocitos, que bajo el agua parecen blancos y algodonosos. A veces se confunden con un hongo. En cambio, una piel en carne viva o que sangra no es normal: lleva la tortuga a un veterinario.",
+      "didYouKnow": "Las placas del caparazón también se desprenden, una a una, cuando la tortuga crece.",
+      "imageCaption": "Tortuga de Florida"
+    },
+    {
+      "id": "companions-128",
+      "animal": "Tortuga de Florida",
+      "prompt": "¿Por qué hay que lavarse las manos después de tocar un reptil que parece limpio y sano?",
+      "options": [
+        "Su piel contiene un veneno leve",
+        "Sus escamas causan verrugas",
+        "Puede transmitir pulgas",
+        "Puede llevar salmonelas"
+      ],
+      "explanation": "Un reptil puede llevar estas bacterias sin estar enfermo, y a las personas pueden causarles fuertes diarreas. Lávate las manos con jabón justo después de tocarlo, o de tocar su acuario o terrario. Los niños menores de cinco años no deberían manipularlo.",
+      "didYouKnow": "El fregadero de la cocina y la bañera no son lugares para lavar a un reptil ni su acuario o terrario: es mejor un barreño reservado para ello.",
+      "imageCaption": "Tortuga de Florida"
+    },
+    {
+      "id": "companions-129",
+      "animal": "Gecko leopardo",
+      "prompt": "¿Qué muestra la cola bien gruesa de un gecko leopardo?",
+      "options": [
+        "Digiere mal su última comida",
+        "Se prepara para mudar la piel",
+        "Tiene buenas reservas de grasa",
+        "Tiene miedo y la hincha"
+      ],
+      "explanation": "El gecko leopardo almacena grasa en la cola. Por eso, una cola gruesa es señal de un animal bien alimentado. Si adelgaza, pésalo y consulta a un veterinario especializado en reptiles.",
+      "didYouKnow": "Un gecko leopardo sano no arrastra el vientre por el suelo, salvo cuando descansa.",
+      "imageCaption": "Gecko leopardo"
+    },
+    {
+      "id": "companions-130",
+      "animal": "Gecko leopardo",
+      "prompt": "¿Por qué no hay que agarrar nunca a un lagarto por la cola?",
+      "options": [
+        "Le sirve para respirar cuando se esconde",
+        "Está cubierta de un producto irritante",
+        "Se quedaría rígida para siempre",
+        "En muchas especies, puede desprenderse"
+      ],
+      "explanation": "En muchos lagartos, la cola se desprende al agarrarla: eso les permite escapar de un depredador. Desliza mejor las dos manos por debajo del cuerpo, sosteniendo las cuatro patas.",
+      "didYouKnow": "Cuando a un lagarto le vuelve a crecer la cola, puede ser distinta de la original.",
+      "imageCaption": "Gecko leopardo"
+    },
+    {
+      "id": "companions-131",
+      "animal": "Gecko crestado",
+      "prompt": "Un gecko crestado ha perdido la cola. ¿Qué va a pasar?",
+      "options": [
+        "Le crecerá otra más corta",
+        "Le crecerá otra en un mes",
+        "No le volverá a crecer",
+        "Le crecerá otra con la muda"
+      ],
+      "explanation": "A diferencia de otros geckos, el gecko crestado no regenera la cola. Al perderla, pierde también una reserva de grasa útil. Evita tocársela y deja que se suba a tu mano por sí mismo.",
+      "didYouKnow": "Un gecko crestado que duerme a menudo cabeza abajo contra el cristal puede dañarse la cola: es que le falta sitio para trepar.",
+      "imageCaption": "Gecko crestado"
+    },
+    {
+      "id": "companions-132",
+      "animal": "Gecko leopardo",
+      "prompt": "¿Para qué sirve sobre todo el escondite húmedo de un gecko leopardo?",
+      "options": [
+        "Para sustituir su cuenco de agua",
+        "Para humedecer todo el terrario",
+        "Para ablandarle la piel antes de la muda",
+        "Para mantener frescos sus insectos"
+      ],
+      "explanation": "Antes de mudar, se mete en él para ablandar la piel vieja, que así se desprende con más facilidad. Pon dentro musgo húmedo y rocíalo cada pocos días. El resto del terrario debe seguir más bien seco.",
+      "didYouKnow": "Después de quitársela, el gecko leopardo suele comerse la piel vieja: no es señal de hambre.",
+      "imageCaption": "Gecko leopardo"
+    },
+    {
+      "id": "companions-133",
+      "animal": "Gecko leopardo",
+      "prompt": "Queda un anillo de piel muerta alrededor de un dedo del gecko leopardo. ¿Cuál es el riesgo?",
+      "options": [
+        "Que no llegue sangre al dedo",
+        "Que el dedo se pegue al cristal",
+        "Que la piel cambie de color",
+        "Que el gecko deje de crecer"
+      ],
+      "explanation": "Esa piel puede apretar el dedo hasta cortar la circulación, y el gecko puede perderlo. Mírale las patas después de cada muda. No tires de ella: la piel nueva se desgarraría. Pide consejo a un veterinario especializado en reptiles.",
+      "didYouKnow": "Un gecko joven en pleno crecimiento muda más a menudo que un adulto.",
+      "imageCaption": "Gecko leopardo"
+    },
+    {
+      "id": "companions-134",
+      "animal": "Gecko leopardo",
+      "prompt": "¿Necesita un gecko leopardo un compañero para ser feliz?",
+      "options": [
+        "Sí; si no, se aburre",
+        "No, vive bien solo",
+        "Sí, para darse calor",
+        "No, salvo por la noche"
+      ],
+      "explanation": "El gecko leopardo no necesita compañía e incluso puede atacar a otro gecko. Tenlo solo y haz que su terrario sea interesante: varios escondites, ramas bajas y piedras estables donde trepar.",
+      "didYouKnow": "Un gecko leopardo está activo sobre todo al amanecer y al anochecer: si pasa el día escondido, es normal.",
+      "imageCaption": "Gecko leopardo"
+    },
+    {
+      "id": "companions-135",
+      "animal": "Gecko leopardo",
+      "prompt": "El gecko leopardo se esconde de día. ¿Le resulta útil una luz UVB débil?",
+      "options": [
+        "No, los UVB apenas atraviesan su piel",
+        "No, solo sirve a los lagartos diurnos",
+        "Sí, lo ayuda a fabricar vitamina D",
+        "Sí, sustituye a su fuente de calor"
+      ],
+      "explanation": "Incluso un reptil activo al anochecer aumenta su vitamina D cuando recibe UVB. Elige una lámpara débil, adecuada para él, y deja rincones de sombra. Si el gecko tiene los ojos rojos, consulta al veterinario: la luz intensa puede perjudicarlo.",
+      "didYouKnow": "Otro rayo ultravioleta, el UVA, permite a los reptiles ver más colores.",
+      "imageCaption": "Gecko leopardo"
+    },
+    {
+      "id": "companions-136",
+      "animal": "Gecko crestado",
+      "prompt": "¿Qué fruta no hay que dar a un gecko crestado?",
+      "options": [
+        "La papaya",
+        "La naranja",
+        "El mango",
+        "La pera"
+      ],
+      "explanation": "Según la RSPCA, una asociación británica de protección animal, los cítricos como la naranja y el limón dificultan la absorción del calcio. También desaconseja el plátano, que otras guías aceptan. La papaya, el mango o la pera son adecuados, triturados, junto con insectos vivos y suplementos adaptados.",
+      "didYouKnow": "Si el aire es demasiado seco, los dedos del gecko crestado pueden perder su capacidad de adherirse a las paredes.",
+      "imageCaption": "Gecko crestado"
+    },
+    {
+      "id": "companions-137",
+      "animal": "Dragón barbudo",
+      "prompt": "Ante un dragón barbudo dominante, otro levanta una pata delantera y la agita despacio. ¿Qué dice?",
+      "options": [
+        "«Aléjate de mi territorio»",
+        "«Ven a compartir mi comida»",
+        "«Me duele esta pata»",
+        "«No busco pelea»"
+      ],
+      "explanation": "Este gesto del brazo es una señal de sumisión, que a menudo calma la disputa. Si lo ves entre dos dragones barbudos, uno cede el sitio al otro: es mejor alojarlos por separado, porque pueden hacerse daño.",
+      "didYouKnow": "Una hembra también puede agitar el brazo para responder a un macho, mientras mueve despacio la cabeza arriba y abajo.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-138",
+      "animal": "Dragón barbudo",
+      "prompt": "Acercas la mano: el dragón barbudo hincha la garganta, que se vuelve negra. ¿Qué siente?",
+      "options": [
+        "Tiene ganas de jugar",
+        "Está pidiendo comida",
+        "Se siente amenazado",
+        "Tiene demasiado calor"
+      ],
+      "explanation": "Su «barba» hinchada y negra lo hace parecer más imponente cuando se inquieta. Retira la mano y vuelve a intentarlo más tarde. Si sigue negra a menudo sin motivo visible, coméntaselo al veterinario: una enfermedad también puede oscurecerla.",
+      "didYouKnow": "Un dragón barbudo sano adquiere colores más vivos después de calentarse.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-139",
+      "animal": "Dragón barbudo",
+      "prompt": "Bajo su lámpara, un dragón barbudo tranquilo mantiene la boca abierta, sin ruidos ni burbujas. ¿Qué suele hacer?",
+      "options": [
+        "Espera a que le den de comer",
+        "Elimina el exceso de calor",
+        "Amenaza a su reflejo en el cristal",
+        "Tiene un diente que le molesta"
+      ],
+      "explanation": "Un lagarto no suda: abrir la boca le permite perder calor una vez que se ha calentado bien. Comprueba que pueda ir a un rincón más fresco. Si abre la boca lejos de la lámpara, hace burbujas o respira deprisa, llama al veterinario.",
+      "didYouKnow": "Sobre su piedra caliente, el lomo del dragón barbudo no debería quedar a menos de 25 a 30 cm de la lámpara.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-140",
+      "animal": "Dragón barbudo",
+      "prompt": "¿Qué insecto no hay que dejar comer nunca a un dragón barbudo?",
+      "options": [
+        "La luciérnaga",
+        "El grillo",
+        "La langosta",
+        "El gusano de seda"
+      ],
+      "explanation": "Algunas luciérnagas de Norteamérica ya han matado a dragones barbudos: puede bastar con una sola. Por prudencia, no le des ninguna, sea del tipo que sea. No le ofrezcas insectos capturados fuera y vigila sus salidas al jardín. Si se traga una, llama a un veterinario sin esperar.",
+      "didYouKnow": "Hay que retirar del terrario los grillos que no se coma: algunos insectos pueden morder al dragón barbudo.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-141",
+      "animal": "Dragón barbudo",
+      "prompt": "Un terrario situado junto a una ventana cerrada recibe sol. ¿Aprovecha el animal los UVB?",
+      "options": [
+        "Sí, si el sol brilla a mediodía",
+        "Sí, el cristal los hace más suaves",
+        "No, el cristal los frena casi todos",
+        "No, el sol no los contiene"
+      ],
+      "explanation": "El cristal deja pasar la luz visible, pero casi nada de UVB. La especie que los necesita requiere una lámpara adecuada, sin cristal ni plástico delante del animal. Además, el sol a través de un cristal puede sobrecalentar el terrario.",
+      "didYouKnow": "Bastan unos pocos grados de más: superar en unos 6 °C la temperatura máxima puede ser mortal para algunos reptiles.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-142",
+      "animal": "Dragón barbudo",
+      "prompt": "¿Cómo cambia la alimentación de un dragón barbudo cuando se hace adulto?",
+      "options": [
+        "Más insectos y menos verdura",
+        "Más verdura y menos insectos",
+        "Solo insectos",
+        "Solo fruta"
+      ],
+      "explanation": "Un ejemplar joven necesita muchos insectos, y después la parte de verdura aumenta con la edad. Ofrécele cada día hojas variadas, como rúcula, berros o diente de león, y retira los restos.",
+      "didYouKnow": "Es mejor dar de comer a un dragón barbudo por la mañana: así tiene todo el día, bien caliente, para digerir.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-143",
+      "animal": "Dragón barbudo",
+      "prompt": "En la estación fría, un dragón barbudo duerme más y come menos. ¿Qué señal debe preocuparte?",
+      "options": [
+        "Pierde peso",
+        "Se mueve menos deprisa",
+        "Se levanta más tarde",
+        "Pasa más tiempo al fresco"
+      ],
+      "explanation": "Bajar el ritmo en la estación fría puede ser normal en el dragón barbudo: este reposo se llama brumación. Pero no debería adelgazar. Pésalo con regularidad y llama al veterinario si baja de peso o deja de comer del todo: una enfermedad puede parecerse a este reposo.",
+      "didYouKnow": "Un dragón barbudo bien alimentado tiene gruesa la base de la cola, y no se le marcan los huesos de las caderas.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-144",
+      "animal": "Dragón barbudo",
+      "prompt": "A un dragón barbudo le tiemblan las patas al andar y se le hincha la mandíbula. ¿Qué puede faltarle?",
+      "options": [
+        "Arena para excavar",
+        "Proteínas animales",
+        "Humedad en el terrario",
+        "Calcio o rayos UVB"
+      ],
+      "explanation": "Sin suficientes UVB o calcio, los huesos se debilitan: es la enfermedad ósea metabólica, frecuente en los reptiles de compañía. Pide cita urgente con un veterinario especializado en reptiles y anota la antigüedad de la lámpara UVB.",
+      "didYouKnow": "Conviene evitar las espinacas para un dragón barbudo: impiden que el calcio se absorba bien.",
+      "imageCaption": "Dragón barbudo"
+    },
+    {
+      "id": "companions-145",
+      "animal": "Pitón real",
+      "prompt": "¿Por qué el terrario de un reptil tiene un lado cálido y otro más fresco?",
+      "options": [
+        "Para que regule él mismo su calor",
+        "Para separar su comida de su cama",
+        "Para que el agua esté siempre tibia",
+        "Para que duerma todo el día"
+      ],
+      "explanation": "Un reptil no produce calor como nosotros: se calienta o se refresca cambiando de sitio. Pon la fuente de calor en un solo lado, con un termómetro en cada extremo, y compruébalos todos los días.",
+      "didYouKnow": "Un buen abanico de temperaturas también ayuda al reptil a digerir y a defenderse de las enfermedades.",
+      "imageCaption": "Pitón real"
+    },
+    {
+      "id": "companions-146",
+      "animal": "Pitón real",
+      "prompt": "¿Por qué los veterinarios desaconsejan las piedras calefactoras eléctricas para un reptil?",
+      "options": [
+        "Emiten demasiados UVB",
+        "Su calor puede quemarlo",
+        "Atraen a los ácaros",
+        "Resecan demasiado la piel"
+      ],
+      "explanation": "Su temperatura no es regular, y un reptil que busca calor puede quedarse encima demasiado tiempo. Es mejor una fuente de calor protegida con una rejilla y regulada por un termostato. En caso de quemadura, consulta a un veterinario.",
+      "didYouKnow": "Una serpiente que se ha escapado también puede quemarse al enroscarse en un radiador o una bombilla.",
+      "imageCaption": "Pitón real"
+    },
+    {
+      "id": "companions-147",
+      "animal": "Pitón real",
+      "prompt": "Tu pitón real comía bien y de pronto rechaza sus presas. ¿Cuál es la reacción adecuada?",
+      "options": [
+        "Esperar a la primavera, siempre ayuna en invierno",
+        "Revisar el terrario y llamar a un veterinario",
+        "Ofrecerle un ratón vivo para tentarla",
+        "Manipularla más para abrirle el apetito"
+      ],
+      "explanation": "La pitón real es conocida por sus ayunos, a veces ligados a la estación. Pero un terrario mal ajustado, el estrés o una enfermedad también pueden ser la causa. Pésala, comprueba el calor y los escondites, y consulta. Una presa viva podría morderla.",
+      "didYouKnow": "Una pitón real gasta poca energía: puede comer con menos frecuencia que otras serpientes.",
+      "imageCaption": "Pitón real"
+    },
+    {
+      "id": "companions-148",
+      "animal": "Serpiente del maíz",
+      "prompt": "Tu serpiente tiene la piel apagada y los ojos azulados. ¿Qué suele ocurrir?",
+      "options": [
+        "Pronto va a mudar la piel",
+        "Se está quedando ciega",
+        "Ha comido demasiado",
+        "Le falta luz"
+      ],
+      "explanation": "Antes de la muda, la piel palidece y luego los ojos se velan de un gris azulado. Después vuelven a aclararse. Durante esos días, evita manipularla, porque puede ponerse a la defensiva. Déjale un escondite húmedo.",
+      "didYouKnow": "Después de la muda, comprueba que también se haya desprendido la piel de los ojos. Si sigue ahí, un veterinario especializado en reptiles sabrá retirarla sin peligro.",
+      "imageCaption": "Serpiente del maíz"
+    },
+    {
+      "id": "companions-149",
+      "animal": "Serpiente del maíz",
+      "prompt": "¿Por qué conviene dar a una serpiente una presa ya muerta en lugar de viva?",
+      "options": [
+        "Una presa viva la alimenta menos",
+        "Una presa viva puede herirla",
+        "Una presa viva está demasiado caliente",
+        "No sabe matar a su presa"
+      ],
+      "explanation": "Hasta un ratoncito asustado puede morder a la serpiente, y la herida puede infectarse gravemente. La presa también sufre. Ofrécele una presa descongelada, con unas pinzas. Una mordedura exige acudir al veterinario sin esperar.",
+      "didYouKnow": "Después de tocar una presa, lávate las manos: la serpiente podría notar el olor a comida e intentar morder.",
+      "imageCaption": "Serpiente del maíz"
+    },
+    {
+      "id": "companions-150",
+      "animal": "Serpiente del maíz",
+      "prompt": "Tu serpiente acaba de comer. ¿Cuánto hay que esperar, como mínimo, antes de manipularla?",
+      "options": [
+        "Diez minutos",
+        "Dos días",
+        "Una hora",
+        "Tres horas"
+      ],
+      "explanation": "Si se manipula demasiado pronto, una serpiente puede regurgitar la comida. Deja que digiera tranquila y caliente durante 48 horas. Después, basta con una sesión de 10 a 15 minutos, para que su cuerpo no se enfríe.",
+      "didYouKnow": "Para llevar una serpiente, pon una mano cerca de la cabeza y la otra hacia la cola, para sostener todo su cuerpo.",
+      "imageCaption": "Serpiente del maíz"
+    },
+    {
+      "id": "companions-151",
+      "animal": "Pitón real",
+      "prompt": "En reposo y sin que nadie la moleste, una serpiente silba al respirar y mantiene la boca abierta. ¿En qué hay que pensar?",
+      "options": [
+        "En una muda que empezará pronto",
+        "En un problema respiratorio",
+        "En una digestión normal",
+        "En un sueño profundo"
+      ],
+      "explanation": "La respiración sibilante, la boca abierta o las mucosidades son posibles signos de infección respiratoria. Contacta pronto con un veterinario especializado en reptiles. Revisa también el aire del terrario: demasiada humedad y poca ventilación favorecen estas infecciones.",
+      "didYouKnow": "Una serpiente no tiene diafragma: son los músculos de las costillas y del cuerpo los que hacen entrar y salir el aire.",
+      "imageCaption": "Pitón real"
+    },
+    {
+      "id": "companions-152",
+      "animal": "Serpiente del maíz",
+      "prompt": "Abres el terrario: la serpiente echa la cabeza hacia atrás y dobla el cuello en forma de S. ¿Qué haces?",
+      "options": [
+        "Agarrarla deprisa por detrás de la cabeza",
+        "Acariciarle la parte alta del cuello",
+        "Acercarle la mano abierta",
+        "Dejarla e intentarlo más tarde"
+      ],
+      "explanation": "Ese cuello en S muestra que se siente amenazada: podría morder. Cierra con suavidad y vuelve en otro momento. Agarrarla de golpe solo aumentaría su estrés y el riesgo de mordedura.",
+      "didYouKnow": "Una pitón real asustada tiene otra defensa: se enrolla como una bola. De ahí su nombre en inglés, «ball python».",
+      "imageCaption": "Serpiente del maíz"
+    },
+    {
+      "id": "companions-153",
+      "animal": "Serpiente del maíz",
+      "prompt": "Una serpiente empieza a pasar mucho tiempo en su recipiente de agua. ¿Qué hay que buscar en sus escamas?",
+      "options": [
+        "Reflejos plateados",
+        "Puntitos negros",
+        "Manchas más claras",
+        "Gotas de grasa"
+      ],
+      "explanation": "Esos puntos pueden ser ácaros, unos parásitos minúsculos que se alojan bajo las escamas y chupan la sangre. A veces, los baños prolongados son una pista. Mira también alrededor del recipiente de agua, y pide a un veterinario especializado en reptiles que lo confirme.",
+      "didYouKnow": "A algunas serpientes también les gusta bañarse: su recipiente debe ser lo bastante grande para ello, con agua que se cambie al menos una vez al día.",
+      "imageCaption": "Serpiente del maíz"
+    },
+    {
+      "id": "companions-154",
+      "animal": "Pez dorado",
+      "prompt": "¿Por qué una pecera redonda no es adecuada para un pez dorado?",
+      "options": [
+        "El cristal curvo lo deja ciego",
+        "El agua tiene demasiado oxígeno",
+        "Crece demasiado deprisa en ella",
+        "Es demasiado pequeña para él"
+      ],
+      "explanation": "Un pez dorado ensucia mucho el agua. En poco volumen, los desechos se acumulan, la temperatura cambia deprisa y falta oxígeno. Necesita un acuario de verdad con filtro: la RSPCA, una asociación británica de protección animal, calcula al menos 60 litros por pez.",
+      "didYouKnow": "Bien alojado, un pez dorado vive de media de 10 a 15 años, y algunas variedades, hasta 30 años.",
+      "imageCaption": "Pez dorado"
+    },
+    {
+      "id": "companions-155",
+      "animal": "Pez dorado",
+      "prompt": "¿Cuánto tiempo puede conservar un recuerdo un pez dorado?",
+      "options": [
+        "Unos tres segundos",
+        "Una hora como máximo",
+        "Varios meses",
+        "Hasta esa misma noche"
+      ],
+      "explanation": "La «memoria de tres segundos» es una leyenda. Un pez dorado puede retener una información hasta cinco meses y conoce la hora de sus comidas. Ofrécele espacio, plantas y costumbres regulares: las tiene en cuenta.",
+      "didYouKnow": "Un pez dorado puede aprender a reconocer a las personas que lo cuidan.",
+      "imageCaption": "Pez dorado"
+    },
+    {
+      "id": "companions-156",
+      "animal": "Pez dorado",
+      "prompt": "¿Cuál es el error más frecuente al alimentar a un pez dorado?",
+      "options": [
+        "Ofrecerle alimentos variados",
+        "Darle de comer a horas fijas",
+        "Darle demasiada comida",
+        "Retirar los restos muy pronto"
+      ],
+      "explanation": "Si come demasiado, puede volverse obeso, y los restos se descomponen en el agua. Dale una ración pequeña, que se coma en unos dos minutos, aunque pida más. El número de comidas aconsejado varía según las fuentes: sigue el consejo de un veterinario que conozca los peces.",
+      "didYouKnow": "Para un pez, una ración algo escasa es menos arriesgada que una excesiva: tolera peor el agua sucia que una ligera falta de comida.",
+      "imageCaption": "Pez dorado"
+    },
+    {
+      "id": "companions-157",
+      "animal": "Pez dorado",
+      "prompt": "Ya no puedes quedarte con tu pez dorado. ¿Cuál es la solución correcta?",
+      "options": [
+        "Buscarle un nuevo hogar",
+        "Soltarlo en un lago grande",
+        "Dejarlo en un río tranquilo",
+        "Meterlo en el estanque de un parque"
+      ],
+      "explanation": "Incluso un solo pez dorado liberado puede crecer mucho, dañar el medio y transmitir enfermedades a los peces silvestres. En algunos países, además, está prohibido soltarlo. Pregunta en una tienda de animales, en un club de acuariofilia o en una asociación si pueden hacerse cargo de él.",
+      "didYouKnow": "Al remover el fango, un pez dorado liberado enturbia el agua y arranca plantas que otros animales necesitan.",
+      "imageCaption": "Pez dorado"
+    },
+    {
+      "id": "companions-158",
+      "animal": "Pez luchador siamés",
+      "prompt": "Un betta activo sube de vez en cuando a tragar aire y luego sigue nadando. ¿Cómo interpretarlo?",
+      "options": [
+        "Está pidiendo otra comida",
+        "Respira así, es normal",
+        "Intenta huir de un agua demasiado caliente",
+        "Ha tragado aire por error"
+      ],
+      "explanation": "El betta tiene un órgano, el laberinto, que le permite respirar también el aire de la superficie. Mantén despejada una parte de la superficie y deja un poco de aire bajo la tapa. En cambio, si está decaído o nada mal, analiza el agua y pide consejo a un veterinario.",
+      "didYouKnow": "El betta es un excelente saltador: su acuario necesita una tapa.",
+      "imageCaption": "Pez luchador siamés"
+    },
+    {
+      "id": "companions-159",
+      "animal": "Pez luchador siamés",
+      "prompt": "¿Se pueden tener dos bettas macho en el mismo acuario?",
+      "options": [
+        "No, es probable que se peleen",
+        "Sí, si tienen la misma edad",
+        "Sí, para evitar la soledad",
+        "No, comerían demasiado deprisa"
+      ],
+      "explanation": "Los bettas defienden su territorio. Dos machos juntos se pelean y se hieren, a menudo hasta la muerte. Un macho vive muy bien sin otros de su especie: ofrécele mejor espacio, plantas y escondites.",
+      "didYouKnow": "En un acuario bastante grande y bien filtrado, un betta puede convivir a veces con caracoles o con algunos peces pequeños y pacíficos.",
+      "imageCaption": "Pez luchador siamés"
+    },
+    {
+      "id": "companions-160",
+      "animal": "Pez luchador siamés",
+      "prompt": "En invierno, tu salón está a 19 °C. ¿Qué agua necesita tu betta?",
+      "options": [
+        "Agua calentada, de 24 a 27 °C",
+        "Agua a 19 °C, como la habitación",
+        "Agua fresca, de 14 a 16 °C",
+        "Agua muy caliente, de 33 a 35 °C"
+      ],
+      "explanation": "El betta es un pez tropical, algo que mucha gente ignora. La mayoría de las casas son demasiado frescas para él: por eso necesita un calentador de acuario. Comprueba cada día la temperatura con un termómetro, porque un aparato puede averiarse.",
+      "didYouKnow": "Los cambios de temperatura estresan mucho a los peces: un calor estable cuenta tanto como la cifra correcta.",
+      "imageCaption": "Pez luchador siamés"
+    },
+    {
+      "id": "companions-161",
+      "animal": "Pez luchador siamés",
+      "prompt": "Un betta vive en un jarrón, bajo una planta verde. ¿Qué necesita para alimentarse?",
+      "options": [
+        "Las raíces de la planta",
+        "Las algas del cristal",
+        "Insectos y larvas",
+        "Hojas caídas en el agua"
+      ],
+      "explanation": "El betta es carnívoro: ninguna planta puede alimentarlo. Dale cada día gránulos o escamas equilibrados, pensados para él, en poca cantidad. Un jarrón es además demasiado pequeño: necesita un acuario con filtro y calentador.",
+      "didYouKnow": "Las plantas también le son útiles: le ofrecen escondites y lugares que explorar.",
+      "imageCaption": "Pez luchador siamés"
+    },
+    {
+      "id": "companions-162",
+      "animal": "Tetra neón",
+      "prompt": "¿Con quién se siente seguro un neón?",
+      "options": [
+        "Con un solo neón más",
+        "Con un pez grande que lo proteja",
+        "Solo, sin ningún vecino",
+        "Con al menos otros cinco neones"
+      ],
+      "explanation": "El neón vive en bancos. En un grupo demasiado reducido, puede estresarse y quedarse escondido. Prevé al menos seis neones, y más si el acuario lo permite: estarán más relajados y los verás nadar más a menudo.",
+      "didYouKnow": "Un sitio web especializado aconseja incluso grupos de al menos ocho a diez neones, con machos y hembras.",
+      "imageCaption": "Tetra neón"
+    },
+    {
+      "id": "companions-163",
+      "animal": "Tetra neón",
+      "prompt": "Un neón se queda en la superficie y boquea sin parar. ¿Qué indica?",
+      "options": [
+        "Agua pobre en oxígeno o contaminada",
+        "Un hambre normal antes de comer",
+        "Un cortejo para seducir",
+        "Un juego con las burbujas del filtro"
+      ],
+      "explanation": "Un neón debería respirar bajo el agua, con las branquias. Si boquea en la superficie, aumenta la aireación, analiza el agua y comprueba su temperatura sin esperar. Si no mejora pronto, llama a un veterinario que atienda a peces.",
+      "didYouKnow": "Cuanto más caliente está el agua, menos oxígeno contiene. Es una razón para mantener el acuario lejos del sol directo.",
+      "imageCaption": "Tetra neón"
+    },
+    {
+      "id": "companions-164",
+      "animal": "Tetra neón",
+      "prompt": "Aparecen puntos blancos minúsculos en la piel y las aletas de tus neones. ¿Qué haces?",
+      "options": [
+        "Esperar a que se caigan solos",
+        "Frotarlos suavemente con algodón",
+        "Regalar un pez afectado a un amigo",
+        "Analizar el agua y llamar a un veterinario"
+      ],
+      "explanation": "Estos puntos pueden revelar la enfermedad del punto blanco, causada por un parásito muy contagioso. Puede matar deprisa, así que no esperes. Analiza el agua, no pases ningún pez a otro acuario y consulta a un veterinario antes de usar cualquier producto.",
+      "didYouKnow": "Este parásito también puede viajar en una red: no compartas el material entre dos acuarios.",
+      "imageCaption": "Tetra neón"
+    },
+    {
+      "id": "companions-165",
+      "animal": "Guppy",
+      "prompt": "Un acuario nuevo está lleno y su filtro funciona. ¿Por qué hay que esperar antes de meter peces?",
+      "options": [
+        "Las algas deben teñir antes el agua de verde",
+        "Al filtro aún le faltan bacterias útiles",
+        "El agua nueva tiene demasiado oxígeno",
+        "El sustrato debe disolverse primero"
+      ],
+      "explanation": "Los peces expulsan amoníaco, un desecho tóxico. Unas bacterias del filtro lo transforman, pero tardan en instalarse: al menos dos semanas, a menudo más. Analiza el agua y no añadas peces hasta que el amoníaco y los nitritos hayan vuelto a cero.",
+      "didYouKnow": "Un agua muy transparente no es necesariamente sana: solo los test revelan el amoníaco y los nitritos.",
+      "imageCaption": "Guppy"
+    },
+    {
+      "id": "companions-166",
+      "animal": "Coridora bronceada",
+      "prompt": "¿Cómo se renueva cada semana el agua de un acuario de agua dulce?",
+      "options": [
+        "Vaciándolo del todo y llenándolo con agua sin cloro",
+        "Añadiendo agua sin cloro, sin retirar nada",
+        "Sustituyendo una parte por agua sin cloro",
+        "Sustituyendo una parte por agua con cloro"
+      ],
+      "explanation": "Retirar una parte del agua, a menudo del 10 al 30 %, diluye los desechos sin alterar el acuario. El cloro del grifo es peligroso para los peces y para las bacterias útiles: añade un anticloro al agua nueva y viértela a la temperatura del acuario.",
+      "didYouKnow": "Aclara la esponja del filtro en el agua retirada del acuario, nunca bajo el grifo: conservarás sus bacterias útiles.",
+      "imageCaption": "Coridora bronceada"
+    },
+    {
+      "id": "companions-167",
+      "animal": "Guppy",
+      "prompt": "Un pez de agua dulce pasa todo el día con las aletas pegadas al cuerpo. ¿Qué debes pensar?",
+      "options": [
+        "Está saciado y relajado",
+        "Muestra que es el jefe",
+        "Se prepara para poner huevos",
+        "Quizá esté enfermo"
+      ],
+      "explanation": "Un pez en buena forma mantiene las aletas separadas del cuerpo. Si siguen plegadas, empieza por analizar el agua, porque a menudo la causa es su mala calidad. Contacta con un veterinario si come menos, se aísla o tiene manchas.",
+      "didYouKnow": "Un pez de banco que abandona su grupo también puede estar enfermo. Observarlos unos minutos al día ayuda a notarlo.",
+      "imageCaption": "Guppy"
+    },
+    {
+      "id": "companions-168",
+      "animal": "Coridora bronceada",
+      "prompt": "Traes a casa un pez de agua dulce en su bolsa. ¿Qué haces antes de soltarlo en el acuario?",
+      "options": [
+        "Enjuagar el pez bajo el grifo",
+        "Dejarlo una noche en su bolsa",
+        "Vaciar toda la bolsa en el acuario",
+        "Poner la bolsa en el agua media hora"
+      ],
+      "explanation": "El pez tolera mal un cambio brusco de temperatura. Con la luz apagada, deja flotar la bolsa media hora y luego pasa el pez con una red. Tira el agua de la bolsa y mantén la luz apagada hasta el día siguiente.",
+      "didYouKnow": "Para el trayecto, una buena bolsa contiene alrededor de un tercio de agua y dos tercios de aire.",
+      "imageCaption": "Coridora bronceada"
+    },
+    {
+      "id": "companions-169",
+      "animal": "Coridora bronceada",
+      "prompt": "¿Por qué es mejor la arena fina que una grava cortante para una coridora bronceada?",
+      "options": [
+        "La grava enfría demasiado el agua",
+        "Pone sus huevos bajo la arena",
+        "La arena calienta el agua del acuario",
+        "La grava puede dañar sus barbillones"
+      ],
+      "explanation": "La coridora rebusca en el fondo con sus barbillones, unos bigotitos que la ayudan a encontrar comida. Con la grava, pueden herirse e infectarse. Ofrécele arena fina y mantenla limpia. También necesita vivir en grupo.",
+      "didYouKnow": "A veces, una coridora sube a tragar una burbuja de aire a la superficie y vuelve a bajar. Es un gesto normal si es ocasional.",
+      "imageCaption": "Coridora bronceada"
+    },
+    {
+      "id": "companions-170",
+      "animal": "Pez payaso",
+      "prompt": "¿Necesita un pez payaso de criadero una anémona en su acuario?",
+      "options": [
+        "Sí, es ella quien lo alimenta",
+        "Sí, sin ella deja de respirar",
+        "No, puede vivir muy bien sin ella",
+        "No, todas las anémonas lo matan"
+      ],
+      "explanation": "En el océano, la anémona protege al pez payaso y le resulta indispensable. En un acuario, sin depredadores, puede prescindir de ella. La anémona, en cambio, es difícil de mantener con vida, incluso para acuariófilos experimentados: es mejor que dediques tus esfuerzos a la calidad del agua.",
+      "didYouKnow": "En un grupo de peces payaso, si muere la hembra, el macho reproductor se convierte en hembra.",
+      "imageCaption": "Pez payaso"
+    },
+    {
+      "id": "companions-171",
+      "animal": "Ajolote",
+      "prompt": "¿Qué agua es adecuada para un ajolote?",
+      "options": [
+        "Agua helada, de 1 a 3 °C",
+        "Agua fresca, de 16 a 18 °C",
+        "Agua templada, de 25 a 27 °C",
+        "Agua caliente, de 30 a 32 °C"
+      ],
+      "explanation": "El ajolote es un animal de agua fresca. Por encima de 24 °C, es muy probable que enferme: puede perder el apetito o flotar sin control. Vigila el termómetro, sobre todo en verano, y contacta con un veterinario si ves estos signos.",
+      "didYouKnow": "El ajolote prefiere una luz muy suave. Ofrécele escondites si su acuario está iluminado.",
+      "imageCaption": "Ajolote"
+    },
+    {
+      "id": "companions-172",
+      "animal": "Ajolote",
+      "prompt": "Las branquias de un ajolote siguen curvadas hacia delante y come menos. ¿Qué causa hay que comprobar primero?",
+      "options": [
+        "Un agua demasiado quieta",
+        "Una corriente demasiado fuerte",
+        "Un acuario demasiado grande",
+        "Una luz demasiado débil"
+      ],
+      "explanation": "Al ajolote le gusta el agua quieta o muy lenta: una corriente marcada lo estresa y puede acabar por enfermarlo. Dirige la salida del filtro hacia una pared o un adorno. Comprueba también la calidad y la temperatura del agua, y contacta con un veterinario si al día siguiente sigue comiendo menos.",
+      "didYouKnow": "El ajolote conserva sus branquias plumosas toda la vida, mientras que muchas otras salamandras se transforman en animales terrestres.",
+      "imageCaption": "Ajolote"
+    },
+    {
+      "id": "companions-173",
+      "animal": "Ajolote",
+      "prompt": "¿Qué riesgo corre un ajolote sobre un fondo de grava?",
+      "options": [
+        "Cambiar de color",
+        "Enfriarse las patas",
+        "Perder las branquias",
+        "Tragarse las piedrecitas"
+      ],
+      "explanation": "El ajolote aspira la comida de golpe, junto con lo que hay alrededor. La grava que se traga puede obstruirle el intestino y matarlo. Elige un fondo desnudo, piedras más grandes que su cabeza o una arena fina para acuario, con menos riesgo de obstrucción. Si se ha tragado una piedra, llama pronto a un veterinario.",
+      "didYouKnow": "Un adulto come solo dos o tres veces por semana: si se le da demasiado, puede volverse obeso.",
+      "imageCaption": "Ajolote"
+    },
+    {
+      "id": "companions-174",
+      "animal": "Ajolote",
+      "prompt": "Tu ajolote vive solo en su acuario. ¿Necesita un compañero?",
+      "options": [
+        "Sí, un pez pequeño",
+        "No, vive bien solo",
+        "No, salvo en invierno",
+        "Sí, una tortuga acuática"
+      ],
+      "explanation": "El ajolote no es un animal social y un compañero no le aporta nada. Un pez puede dañarle las branquias o acabar devorado, y un ajolote más pequeño puede recibir mordiscos. Ofrécele mejor agua fresca, calma y escondites.",
+      "didYouKnow": "El trasiego constante delante del acuario puede estresarlo: instálalo en un lugar tranquilo.",
+      "imageCaption": "Ajolote"
+    },
+    {
+      "id": "companions-175",
+      "animal": "Ajolote",
+      "prompt": "Un ajolote ha perdido parte de una pata. ¿Qué puede ocurrir después?",
+      "options": [
+        "Una aleta ocupa su lugar",
+        "La pata puede volver a crecer",
+        "Se convierte en un animal terrestre",
+        "Se le caen también las branquias"
+      ],
+      "explanation": "El ajolote es capaz de rehacer una pata entera, con músculos y esqueleto incluidos. Eso no impide que una herida se infecte: tenlo solo, en agua limpia y fresca, y llévalo a un veterinario. Busca también la causa, a menudo un mordisco de otro ajolote.",
+      "didYouKnow": "Los productos para peces de acuario pueden ser tóxicos para un ajolote. No los uses nunca sin consultar a un veterinario.",
+      "imageCaption": "Ajolote"
+    },
+    {
+      "id": "companions-176",
+      "animal": "Rana arborícola de White",
+      "prompt": "¿Por qué conviene evitar tocar a un anfibio con las manos desnudas?",
+      "options": [
+        "Nuestras manos están muy frías para él",
+        "Su piel es frágil y permeable",
+        "Pierde el color para siempre",
+        "Su piel debe estar siempre seca"
+      ],
+      "explanation": "La piel de un anfibio deja pasar el agua, pero también el jabón, la crema u otros productos que tengas en las manos. Manipúlalo lo menos posible. Si es indispensable, ponte guantes sin polvo, mojados con agua sin cloro, y después lávate las manos.",
+      "didYouKnow": "Los guantes también te protegen a ti: algunos anfibios liberan por la piel sustancias irritantes.",
+      "imageCaption": "Rana arborícola de White"
+    },
+    {
+      "id": "companions-177",
+      "animal": "Rana de uñas africana",
+      "prompt": "¿Qué agua hay que dar a un anfibio, para su acuario o su platito?",
+      "options": [
+        "Agua destilada, lo más pura posible",
+        "Agua del grifo, recién sacada",
+        "Agua ligeramente salada, para la piel",
+        "Agua del grifo tratada contra el cloro"
+      ],
+      "explanation": "El anfibio absorbe el agua por la piel, junto con los productos que contiene. Usa un anticloro apto para anfibios. Algunas aguas del grifo contienen otro desinfectante, la cloramina: en ese caso, también hay que filtrar el agua. Pregunta a la compañía de aguas o a un veterinario.",
+      "didYouKnow": "Incluso un anfibio que vive en tierra firme necesita un platito de agua poco profundo.",
+      "imageCaption": "Rana de uñas africana"
+    },
+    {
+      "id": "companions-178",
+      "animal": "Rana arborícola de White",
+      "prompt": "Una rana arborícola de White duerme todo el día y se activa por la noche. ¿Qué hay que concluir?",
+      "options": [
+        "Vive sobre todo de noche",
+        "Se aburre en el terrario",
+        "Ha entrado en hibernación",
+        "Le falta luz"
+      ],
+      "explanation": "Esta rana descansa de día y sale a cazar al ponerse el sol. Déjala dormir y dale de comer por la noche, cuando está activa. Prevé también escondites y ramas donde se sienta a salvo.",
+      "didYouKnow": "En libertad, en Australia, aparece hasta en los jardines, las cisternas e incluso los cuartos de baño.",
+      "imageCaption": "Rana arborícola de White"
+    },
+    {
+      "id": "companions-179",
+      "animal": "Rana arborícola de White",
+      "prompt": "A una rana arborícola de White se le hinchan los pliegues de encima de los ojos hasta estorbarle la vista. ¿Qué revelan?",
+      "options": [
+        "Una muda inminente",
+        "Una gran sed",
+        "Una falta de sueño",
+        "Un exceso de peso"
+      ],
+      "explanation": "Un pliegue pequeño es normal en el adulto. Pero una rana demasiado alimentada acumula grasa en él, a veces hasta ver mal. Un adulto come dos o tres veces por semana, no todos los días. Pide a un veterinario que confirme su estado y revisa con él la ración.",
+      "didYouKnow": "La rana arborícola de White se abalanza sobre sus presas y se las mete en la boca con las dos manos. Por eso, su apetito no indica lo que necesita.",
+      "imageCaption": "Rana arborícola de White"
+    },
+    {
+      "id": "companions-180",
+      "animal": "Rana arborícola de White",
+      "prompt": "¿Para qué sirve una lámpara UVB en el terrario de una rana arborícola de White?",
+      "options": [
+        "Para mantener húmedo el aire del terrario",
+        "Para permitirle ver de noche",
+        "Para matar los microbios del agua",
+        "Para ayudarla a tener huesos fuertes"
+      ],
+      "explanation": "Los UVB ayudan al animal a fabricar la vitamina D3, necesaria para prevenir una enfermedad que debilita los huesos. Algunos criadores prescinden de ellos, pero las guías veterinarias los aconsejan. Pregunta qué modelo elegir y prevé rincones de sombra.",
+      "didYouKnow": "Una lámpara UVB se gasta sin que se note: sigue iluminando, pero produce menos UVB. Suele cambiarse cada 6 a 12 meses.",
+      "imageCaption": "Rana arborícola de White"
+    },
+    {
+      "id": "companions-181",
+      "animal": "Rana flecha tintada",
+      "prompt": "Una rana flecha nacida en cautividad solo come moscas de la fruta y grillos. ¿Es tóxica?",
+      "options": [
+        "No, su veneno procede de sus presas silvestres",
+        "Sí, ella misma fabrica su veneno",
+        "Sí, en cuanto se hace adulta",
+        "No, su veneno desaparece en cada muda"
+      ],
+      "explanation": "La rana flecha no fabrica sus toxinas: en la naturaleza, las obtiene sobre todo de las hormigas y otras presas pequeñas. Con insectos de criadero, no las tiene. Su piel sigue siendo frágil: evita tocarla, y toma precauciones si no sabes de dónde viene.",
+      "didYouKnow": "La rana flecha tintada es muy activa de día: puedes observarla a través del cristal, sin tocarla.",
+      "imageCaption": "Rana flecha tintada"
+    },
+    {
+      "id": "companions-182",
+      "animal": "Rana flecha tintada",
+      "prompt": "¿Por qué debe mantenerse muy húmedo el aire del terrario de una rana flecha?",
+      "options": [
+        "Para sustituir el agua de su platito",
+        "Para que su piel siga húmeda",
+        "Para que crezcan las algas que come",
+        "Para calentar el terrario"
+      ],
+      "explanation": "Los anfibios también respiran por la piel, que debe estar húmeda para ello. Una rana flecha necesita alrededor del 80 al 100 % de humedad. Pulveriza cada día un agua adecuada, controla la humedad con un higrómetro, el aparato que la mide, y mantén una buena ventilación.",
+      "didYouKnow": "Un anfibio que se escapa del terrario puede resecarse deprisa: una tapa bien cerrada le evita ese peligro.",
+      "imageCaption": "Rana flecha tintada"
+    }
+  ]
+}
