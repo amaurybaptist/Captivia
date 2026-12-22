@@ -7,7 +7,7 @@ import { Alert, Button, Card, SectionHeader } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from '@/i18n/navigation';
 import { localDayKey } from '@/lib/dates';
-import { quizLocale } from '@/lib/quiz/content';
+import { quizLocale } from '@/lib/quiz/locale';
 import { loadRiddles } from '@/lib/quiz/who-am-i/catalog';
 import { dailyRiddle, freeRiddles } from '@/lib/quiz/who-am-i/daily';
 import { resultOf, startRound } from '@/lib/quiz/who-am-i/engine';

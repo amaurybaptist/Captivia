@@ -7,7 +7,7 @@ import { Button, SectionHeader } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from '@/i18n/navigation';
 import { isGuestUser } from '@/lib/guest';
-import { quizLocale } from '@/lib/quiz/content';
+import { quizLocale } from '@/lib/quiz/locale';
 import type { RankedRun } from '@/lib/quiz/ranked';
 import { drawRound, practiceRound, type Round } from '@/lib/quiz/session';
 import { dropLegacyRecords, readSeen, saveRound } from '@/lib/quiz/storage';

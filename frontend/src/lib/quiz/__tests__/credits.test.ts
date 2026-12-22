@@ -1,5 +1,5 @@
 import { quizPhotoCredits } from '../credits';
-import { QUIZ_LOCALES } from '../content';
+import { QUIZ_LOCALES } from '../locale';
 import manifest from '../image-assets.json';
 
 describe('crédits des photos du quiz', () => {

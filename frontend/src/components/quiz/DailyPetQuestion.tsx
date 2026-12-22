@@ -6,7 +6,7 @@ import { ChevronDown, Check, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, cx } from '@/components/ui';
 import { localDayKey } from '@/lib/dates';
-import { quizLocale } from '@/lib/quiz/content';
+import { quizLocale } from '@/lib/quiz/locale';
 import type { CompanionQuestion } from '@/lib/quiz/companions/types';
 import CompanionLink from './CompanionLink';
 
