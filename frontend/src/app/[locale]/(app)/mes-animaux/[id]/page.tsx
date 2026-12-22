@@ -43,6 +43,7 @@ import {
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useRouter } from '@/i18n/navigation';
+import { breedingEventKey } from '@/lib/breeding';
 import { ApiError, api } from '@/lib/api';
 import { localDayKey, formatDay } from '@/lib/dates';
 import { setFlash } from '@/lib/flash';
@@ -86,6 +87,9 @@ const DeleteAnimalDialog = dynamic(() => import('./_components/DeleteAnimalDialo
 /** Rubriques dont le formulaire s'ouvre depuis le menu « Ajouter ». */
 type Creatable = 'treatment' | 'vaccine' | 'weighing' | 'appointment' | 'note' | 'breeding';
 type Dialog = { kind: 'edit'; start: EditStart } | { kind: 'archive' } | { kind: 'delete' } | { kind: 'photo' };
+
+/** Au-delà, le nom se compose plus petit sur téléphone : les allergies restent visibles sans défiler. */
+const LONG_NAME = 28;
 
 /** Horloge de la fiche : figée entre deux rendus (statuts cohérents), recalée au retour sur la page un autre jour. */
 function useToday(): Date {
@@ -246,11 +250,13 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
       measurements: measurements.items,
       healthRecords: healthRecords.items,
       medications: medications.items,
+      breeding: breeding.items,
     },
     now,
     (kg) => formatWeight(kg, locale, false, unit),
+    (type) => t(breedingEventKey(type, kind)),
   ).filter((entry) => !archived || entry.status === 'done');
-  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications];
+  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, breeding];
   const timelineLoading = timeline.length === 0 && timelineSources.some((records) => records.status === 'loading');
 
   const alertText = (alert: AnimalAlert) => {
@@ -345,7 +351,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const shared = { animal, token, now, notify, readOnly: archived };
 
   return (
-    <div className="cv-container grid gap-5 py-5 pb-36 sm:gap-6 sm:py-8 sm:pb-36 lg:pb-8">
+    <div className="cv-container grid grid-cols-1 gap-5 py-5 pb-36 sm:gap-6 sm:py-8 sm:pb-36 lg:pb-8">
       <nav aria-label={t('animals.sheet.breadcrumb')} className="text-ui text-ink-2">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
           <li>
@@ -376,7 +382,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           ) : null}
         </div>
         <SectionHeader
-          title={animal.name}
+          title={animal.name.length > LONG_NAME ? <span className="max-md:text-h4">{animal.name}</span> : animal.name}
           latin={
             latin ? (
               <Link href={speciesPath(animal.speciesId)} className="text-ink-2 no-underline hover:underline">
@@ -470,7 +476,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
 
       <SheetSummary animal={animal} measurements={measurements} medications={medications} vaccinations={vaccinations} appointments={appointments} unit={unit} now={now} locale={locale} />
 
-      <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
         <Card as="section" title={t(archived ? 'animals.sheet.lastEvents' : 'animals.sheet.timelineTitle')} titleId="sheet-timeline-title" className="lg:col-span-7">
           {timelineLoading ? (
             <SkeletonGroup label={t('common.loading')}>

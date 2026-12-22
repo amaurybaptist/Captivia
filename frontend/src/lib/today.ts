@@ -3,7 +3,7 @@
  * des soins, dernière pesée, conseil « Bon à savoir », âge, poids). Aucun appel réseau ici :
  * les pages chargent les données, ce module les interprète (testé dans lib/__tests__/today.test.ts).
  */
-import type { AnimalMeasurement, Medication, Vaccination, VetAppointment } from './api';
+import type { AnimalMeasurement, BreedingEventType, BreedingRecord, Medication, Vaccination, VetAppointment } from './api';
 import { currentBoosters, currentMedications } from './carnet';
 import { displayDay, type AgendaItem } from './agenda';
 import { dayKey, daysBetween, localDayKey } from './dates';
@@ -287,7 +287,7 @@ export function speciesTip(
 // Frise de la fiche animal (à partir des données déjà chargées par la fiche)
 // ---------------------------------------------------------------------------
 
-export type SheetEventKind = 'visit' | 'vaccine' | 'vaccineDue' | 'weighing' | 'health' | 'treatmentStart' | 'treatmentEnd';
+export type SheetEventKind = 'visit' | 'vaccine' | 'vaccineDue' | 'weighing' | 'health' | 'treatmentStart' | 'treatmentEnd' | 'breeding';
 
 export interface SheetEvent {
   id: string;
@@ -306,6 +306,7 @@ export interface SheetTimelineInput {
   measurements: AnimalMeasurement[];
   healthRecords: Array<{ id: string; title: string; date: string; notes?: string | null }>;
   medications: Medication[];
+  breeding?: BreedingRecord[];
 }
 
 /** Date calendaire → midi local du même jour (la frise trie et groupe des instants). */
@@ -314,14 +315,15 @@ function calendarNoon(value: string): string {
 }
 
 /**
- * Frise de la fiche : les 3 derniers repères (pesée, vaccin, acte de santé, rendez-vous passé)
+ * Frise de la fiche : les 3 derniers repères (pesée, vaccin, acte de santé, reproduction, visite passée)
  * puis les 5 prochaines échéances (rendez-vous, rappels de vaccin, fin de traitement), dans
  * l'ordre chronologique. `weight` met en forme les pesées dans la locale de l'utilisateur.
  */
 export function sheetTimeline(
-  { vetAppointments, vaccinations, measurements, healthRecords, medications }: SheetTimelineInput,
+  { vetAppointments, vaccinations, measurements, healthRecords, medications, breeding = [] }: SheetTimelineInput,
   now: Date = new Date(),
   weight: (kg: number) => string = (kg) => `${kg} kg`,
+  breedingLabel: (type: BreedingEventType) => string = (type) => type,
 ): SheetEvent[] {
   const events: SheetEvent[] = [];
   const statusOf = (date: string, allDay: boolean): CareStatus => {
@@ -355,6 +357,10 @@ export function sheetTimeline(
   for (const r of healthRecords) {
     if (Number.isNaN(time(r.date))) continue;
     events.push({ id: `health-${r.id}`, date: calendarNoon(r.date), allDay: true, title: r.title, status: 'done', kind: 'health' });
+  }
+  for (const b of breeding) {
+    if (Number.isNaN(time(b.date))) continue;
+    events.push({ id: `breeding-${b.id}`, date: calendarNoon(b.date), allDay: true, title: breedingLabel(b.eventType), detail: b.partnerName ?? undefined, status: 'done', kind: 'breeding' });
   }
   for (const m of medications) {
     if (!m.active) continue;

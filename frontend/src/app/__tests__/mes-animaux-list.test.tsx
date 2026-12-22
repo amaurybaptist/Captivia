@@ -100,6 +100,14 @@ describe('mes-animaux : cartes', () => {
     expect(screen.getByRole('button', { name: 'animals.addAnimal' })).toBeInTheDocument();
   });
 
+  it('vingt animaux : une ligne chacun, qui mène à la fiche', async () => {
+    getAllAnimals.mockReset().mockResolvedValue(Array.from({ length: 20 }, (_, i) => ({ id: `n${i}`, name: `Diamant ${i}`, speciesId: 1, photos: [], groupName: 'Volière' })));
+    const { container } = render(<MyAnimalsPage />);
+    expect(await screen.findByRole('link', { name: /Diamant 7/ })).toHaveAttribute('href', '/mes-animaux/n7');
+    expect(screen.getAllByRole('link', { name: /Diamant/ })).toHaveLength(20);
+    expect(container.querySelectorAll('article')).toHaveLength(0);
+  });
+
   it('CARNET-21 : la confirmation d’une suppression survit au retour à la liste', async () => {
     setFlash('Le carnet de Kaa a été supprimé.');
     render(<MyAnimalsPage />);

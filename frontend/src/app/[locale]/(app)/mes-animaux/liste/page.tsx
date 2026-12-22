@@ -31,6 +31,7 @@ import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import AddAnimalFlow from '../_components/AddAnimalFlow';
+import AnimalRow from '../_components/AnimalRow';
 import ArchivedAnimals from '../_components/ArchivedAnimals';
 
 interface Animal extends ApiAnimal {
@@ -40,6 +41,9 @@ interface Animal extends ApiAnimal {
     history: number;
   };
 }
+
+/** Au-delà, une carte illustrée par animal ferait défiler vingt écrans : la liste passe en lignes. */
+const MAX_CARDS = 6;
 
 /**
  * Tous les animaux (secondaire : l'onglet « Mes animaux » ouvre « Aujourd'hui »). Une carte par
@@ -160,7 +164,7 @@ export default function AnimalsListPage() {
     `animals.family.${animal.sex === 'female' ? 'daughterOf' : animal.sex === 'male' ? 'sonOf' : 'childOf'}`;
 
   return (
-    <div className="cv-container grid gap-6 py-6 sm:py-8">
+    <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
       <GuestSaveBanner animalName={animals[0]?.name} />
       <SectionHeader
         title={t('animals.myAnimals')}
@@ -226,6 +230,30 @@ export default function AnimalsListPage() {
           illustration={<AnimalSilhouette kind="reptile" size={72} />}
           action={<Button onClick={() => setAddOpen(true)}>{t('animals.addAnimal')}</Button>}
         />
+      ) : animals.length > MAX_CARDS ? (
+        <>
+          <ul className="m-0 grid list-none grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line p-0 lg:grid-cols-2">
+            {animals.map((animal) => {
+              const sheet = species[animal.speciesId];
+              const age = ageOf(animal.birthDate, now);
+              const sex = animal.sex === 'male' || animal.sex === 'female' ? t(`animals.${animal.sex}`) : null;
+              return (
+                <li key={animal.id} className="grid bg-surface lg:last:odd:col-span-2">
+                  <AnimalRow
+                    name={animal.name}
+                    latin={latinName(sheet, animal.speciesName)}
+                    detail={[sex, age ? formatAge(age, locale) : null].filter(Boolean).join(' · ') || undefined}
+                    group={animal.groupName ?? undefined}
+                    photo={animal.photos?.[0]}
+                    kind={silhouetteKindOf(sheet?.class ?? sheet?.profile?.category)}
+                    href={animalDetailPath(animal.id)}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+          {!canAddAnimal ? <AddAnimalLockedSlot isGuest={guest} /> : null}
+        </>
       ) : (
         <>
           <input ref={cardPhotoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onCardPhotoInputChange} />

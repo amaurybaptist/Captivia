@@ -193,7 +193,7 @@ function TodayPageContent() {
 
   if (authLoading || data.status === 'loading') {
     return (
-      <div className="cv-container grid gap-6 py-6 sm:py-8">
+      <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
         <TodaySkeleton label={t('today.loading')} />
       </div>
     );
@@ -201,7 +201,7 @@ function TodayPageContent() {
 
   if (data.status === 'error') {
     return (
-      <div className="cv-container grid gap-6 py-6 sm:py-8">
+      <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
         {header}
         <Alert
           severity="urgent"
@@ -228,7 +228,7 @@ function TodayPageContent() {
   const hiddenAlerts = view.alerts.length - shownAlerts.length;
 
   return (
-    <div className="cv-container grid gap-6 py-6 sm:py-8">
+    <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
       <GuestSaveBanner animalName={animals[0]?.name} />
       {header}
 

@@ -214,4 +214,15 @@ describe('frise de la fiche', () => {
     // Date sans heure : midi local du jour (aucun glissement à la veille selon le fuseau).
     expect(events[3].date).toBe('2026-10-06T12:00:00');
   });
+
+  it('une ponte figure dans la frise, nommée par la fiche', () => {
+    const laying = { id: 'b1', eventType: 'laying' as const, date: '2026-01-05T00:00:00.000Z', partnerName: 'Mangue' };
+    const events = sheetTimeline(
+      { vetAppointments: [], vaccinations: [], measurements: [], healthRecords: [], medications: [], breeding: [laying] },
+      new Date('2026-01-20T10:00:00'),
+      undefined,
+      () => 'Ponte',
+    );
+    expect(events).toEqual([expect.objectContaining({ kind: 'breeding', title: 'Ponte', detail: 'Mangue', status: 'done', date: '2026-01-05T12:00:00' })]);
+  });
 });
