@@ -645,7 +645,7 @@ la barre finale de l'export statique (`trailingSlash`).
 Entrées : `api_url`, `site_url` (défaut `https://captivia.net`), `version_name`, `android_bundle` (défaut `false`), `ios`
 (défaut `false`). Le `versionCode` est le numéro du run : il augmente à chaque lancement.
 
-**Variables GitHub** (facultatives) : `SITE_URL`, `SENTRY_DSN`, `MEDIA_BASE_URL`, `COMMUNITY_ENABLED`, `NATIVE_PUSH`,
+**Variables GitHub** (facultatives) : `SENTRY_DSN`, `MEDIA_BASE_URL`, `COMMUNITY_ENABLED`, `NATIVE_PUSH`,
 `REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY`, `REVENUECAT_ENTITLEMENT_ID`.
 
 **Secrets du job `android-release`** (Settings, Secrets and variables, Actions) :
@@ -675,7 +675,7 @@ Les sources sont versionnées dans `frontend/mobile/assets/` ; elles viennent du
 | --- | --- | --- |
 | `icon-only.png` | 1024², opaque, plein cadre | iOS, icône « classique » Android |
 | `icon-foreground.png` / `icon-background.png` | 1024² | icône adaptative Android (motif réduit dans la zone sûre de 66 %) |
-| `splash.png` / `splash-dark.png` | 2732² | écran de lancement iOS clair / sombre (Android affiche l'icône sur le papier du thème, sans image) |
+| `splash.png` / `splash-dark.png` | 2732² | écran de lancement iOS clair / sombre (Android affiche l'icône sur la mousse `#2F5D46`, sans image) |
 | `store/play-icon-512.png` | 512² | icône haute résolution de la Play Console |
 
 ```bash

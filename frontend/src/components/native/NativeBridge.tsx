@@ -154,8 +154,6 @@ export function NativeBridgeEffects() {
           if (isActive && state.current) void syncDevice(state.current);
         }),
       );
-      // Émis une fois au démarrage si Android avait fermé l'app pendant une prise de vue.
-      keep(await App.addListener('appRestoredResult', (result) => setRestored(result as RestoredResult)));
       keep(
         await App.addListener('backButton', ({ canGoBack }) => {
           handleBackButton(canGoBack, { leaveApp: () => void App.minimizeApp() });
@@ -173,6 +171,10 @@ export function NativeBridgeEffects() {
         const launch = await App.getLaunchUrl();
         if (launch?.url && !disposed) openUrl(launch.url);
       }
+      // Émis une fois au démarrage si Android avait fermé l'app pendant une prise de vue. Retenu par
+      // Capacitor jusqu'à cette écoute, placée après l'URL de lancement : Android la rejoue alors, et
+      // l'écran de la photo doit s'ouvrir en dernier.
+      keep(await App.addListener('appRestoredResult', (result) => setRestored(result as RestoredResult)));
     })().catch(() => {
       // Plugin absent (projet natif non synchronisé) : l'app reste utilisable sans ces intégrations.
     });

@@ -398,3 +398,11 @@ describe('NativeBridge', () => {
     });
   });
 });
+
+it('écoute la photo rendue par Android après l’URL de lancement, que le système rejoue', async () => {
+  mockApp.addListener.mockClear();
+  render(<NativeBridgeEffects />);
+  await flush();
+  const names = mockApp.addListener.mock.calls.map(([name]) => name);
+  expect(names.at(-1)).toBe('appRestoredResult');
+});

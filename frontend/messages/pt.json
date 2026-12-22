@@ -1770,7 +1770,7 @@
     "cancel": "Cancelar",
     "accessDenied": "A Captivia não tem acesso à câmara nem às suas fotos. Permita o acesso nas definições do telemóvel e tente novamente.",
     "error": "Não foi possível carregar esta foto. Tente com outra imagem.",
-    "recovered": "A app fechou-se enquanto tirava a fotografia. A sua fotografia foi recuperada."
+    "recovered": "A sua fotografia foi recuperada depois de a app se fechar. Se estava a preencher um formulário, terá de introduzir o resto novamente."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3320,6 +3320,6 @@
     "quiz": "Quiz"
   },
   "files": {
-    "ready": "Ficheiro pronto a partilhar."
+    "ready": "Ficheiro partilhado."
   }
 }

@@ -137,6 +137,25 @@ describe('lecture native tardive', () => {
     expect(localStorage.getItem('refreshToken')).toBe('invité');
   });
 
+  it('laisse intacte la session déjà affichée, dont le renouvellement est peut-être en cours', async () => {
+    const { tokenStorage } = await lateStart({ token: 'n', refreshToken: 'n' });
+    localStorage.setItem('token', 'local');
+    localStorage.setItem('refreshToken', 'local');
+    const onLate = jest.fn();
+    await tokenStorage.hydrate(['token', 'refreshToken'], onLate);
+    await tokenStorage.settled();
+    expect(onLate).not.toHaveBeenCalled();
+    expect(localStorage.getItem('refreshToken')).toBe('local');
+  });
+
+  it('settled : attend la lecture en retard', async () => {
+    const { tokenStorage } = await lateStart({ token: 'invité' });
+    await tokenStorage.hydrate(['token']);
+    expect(localStorage.getItem('token')).toBeNull();
+    await tokenStorage.settled();
+    expect(localStorage.getItem('token')).toBe('invité');
+  });
+
   it('ne remplace pas une session ouverte entre-temps', async () => {
     const { tokenStorage } = await lateStart({ token: 'ancien' });
     const onLate = jest.fn();

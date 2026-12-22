@@ -106,9 +106,18 @@ export async function recoverPhoto(result: RestoredResult, userId: string | null
   return photoTargetPath(pending.target);
 }
 
-/** Une photo reprise attend-elle cet écran ? */
-export const hasRecoveredPhoto = (userId: string, target: PhotoTarget): boolean =>
+const hasRecoveredPhoto = (userId: string, target: PhotoTarget): boolean =>
   recovered !== null && recovered.userId === userId && sameTarget(recovered.target, target);
+
+/** Prévient, sans la consommer, qu'une photo attend cet écran (déjà là ou à venir). Renvoie l'arrêt de l'écoute. */
+export function whenPhotoRecovered(userId: string, target: PhotoTarget, notify: () => void): () => void {
+  const check = () => {
+    if (hasRecoveredPhoto(userId, target)) notify();
+  };
+  listeners.add(check);
+  check();
+  return () => void listeners.delete(check);
+}
 
 /** Reçoit, une seule fois, la photo reprise pour cet écran et ce compte. Renvoie l'arrêt de l'écoute. */
 export function onRecoveredPhoto(userId: string, target: PhotoTarget, receive: (blob: Blob) => void): () => void {

@@ -30,10 +30,10 @@ import { usePhotoPicker } from '@/components/usePhotoPicker';
 import {
   PENDING_PHOTO_MAX_AGE_MS,
   dropRecoveredPhoto,
-  hasRecoveredPhoto,
   onRecoveredPhoto,
   recoverPhoto,
   rememberPhoto,
+  whenPhotoRecovered,
 } from '../pending-photo';
 
 const animal: PhotoTarget = { kind: 'animal', id: 'a1' };
@@ -82,7 +82,9 @@ describe('reprise au redémarrage', () => {
     jest.spyOn(Date, 'now').mockReturnValue(now + elapsed);
     await expect(recoverPhoto(result as RestoredResult, userId as string | null)).resolves.toBeNull();
     expect(store.size).toBe(0);
-    expect(hasRecoveredPhoto('u1', animal)).toBe(false);
+    const waiting = jest.fn();
+    whenPhotoRecovered('u1', animal, waiting)();
+    expect(waiting).not.toHaveBeenCalled();
   });
 
   it('résultat d’un autre plugin : la note reste', async () => {

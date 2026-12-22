@@ -14,6 +14,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Sauvegarde temporaire de scripts/build-mobile.mjs (fichiers web écartés le temps du build).
     "mobile/.build-stash/**",
+    // Sorties de Gradle et copies de l'export par Capacitor (ignorées par git).
+    "mobile/android/app/src/main/assets/**",
+    "mobile/android/**/build/**",
+    "mobile/ios/**",
   ]),
 ]);
 

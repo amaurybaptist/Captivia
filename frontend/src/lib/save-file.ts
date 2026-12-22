@@ -15,6 +15,9 @@ export type SaveOutcome = 'downloaded' | 'shared' | 'cancelled';
 /** Délai avant de libérer l'URL : certains navigateurs lisent le blob bien après le clic. */
 export const REVOKE_DELAY_MS = 60_000;
 
+/** Partage en cours : le système n'en accepte qu'un, et le dossier du premier ne doit pas être vidé. */
+let sharing = false;
+
 /** Sous-dossier du cache de l'app, vidé avant chaque partage. */
 const SHARE_DIR = 'partage';
 
@@ -60,6 +63,7 @@ function download(blob: Blob, fileName: string): void {
 }
 
 /**
+ * App native : un second appui pendant un partage est ignoré (`cancelled`).
  * @param title Titre de la feuille de partage (app native) ; le nom du fichier par défaut.
  * @throws si le fichier n'a pas pu être écrit ou partagé.
  */
@@ -68,6 +72,16 @@ export async function saveOrShareFile(blob: Blob, fileName: string, title = file
     download(blob, fileName);
     return 'downloaded';
   }
+  if (sharing) return 'cancelled';
+  sharing = true;
+  try {
+    return await share(blob, fileName, title);
+  } finally {
+    sharing = false;
+  }
+}
+
+async function share(blob: Blob, fileName: string, title: string): Promise<SaveOutcome> {
   const [{ Filesystem, Directory }, { Share }, data] = await Promise.all([
     import('@capacitor/filesystem'),
     import('@capacitor/share'),

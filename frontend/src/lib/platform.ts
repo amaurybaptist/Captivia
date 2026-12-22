@@ -79,12 +79,26 @@ function persistNative(key: string, value: string | null): void {
 /** Au-delà, l'app démarre avec localStorage : un pont natif muet ne doit pas retenir l'écran. */
 export const HYDRATE_TIMEOUT_MS = 2_000;
 
+/** Attente maximale d'une lecture native en retard avant de créer une nouvelle session d'invité. */
+export const NATIVE_SETTLE_TIMEOUT_MS = 8_000;
+
+/** Lecture native en cours, ou terminée. */
+let nativeRead: Promise<void> = Promise.resolve();
+
 /** Valeurs natives des clés, lues ensemble : jamais un jeton récent avec un ancien. */
 async function readNative(keys: readonly string[]): Promise<Array<[string, string | null]>> {
   const { Preferences } = await importPreferences();
   return Promise.all(
     keys.map(async (key): Promise<[string, string | null]> => [key, (await Preferences.get({ key })).value]),
   );
+}
+
+function holdsAny(keys: readonly string[]): boolean {
+  try {
+    return keys.some((key) => localStorage.getItem(key) !== null);
+  } catch {
+    return false;
+  }
 }
 
 /** @returns vrai si une valeur native a été recopiée. */
@@ -132,8 +146,9 @@ export const tokenStorage = {
   /**
    * Natif : restaure dans localStorage les clés persistées par Preferences. Sans effet sur le web.
    * Aboutit toujours, en `HYDRATE_TIMEOUT_MS` au plus (repli sur localStorage). Si la réponse native
-   * arrive après ce délai et que rien n'a été écrit entre-temps, elle est appliquée quand même et
-   * `onLate` prévient l'appelant : une session d'invité ne se retrouve pas autrement.
+   * arrive après ce délai, elle n'est appliquée que si localStorage est vide et que rien n'a été écrit
+   * entre-temps (une session déjà affichée peut être en cours de renouvellement) ; `onLate` prévient
+   * alors l'appelant : une session d'invité ne se retrouve pas autrement.
    */
   async hydrate(keys: readonly string[], onLate?: () => void): Promise<void> {
     if (!isNative()) return;
@@ -142,11 +157,13 @@ export const tokenStorage = {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const read = readNative(keys)
       .then((values) => {
-        if (writesOf(keys) === before && applyNative(values) && timedOut) onLate?.();
+        if (writesOf(keys) !== before || (timedOut && holdsAny(keys))) return;
+        if (applyNative(values) && timedOut) onLate?.();
       })
       .catch(() => {
         // Plugin indisponible : on reste sur localStorage.
       });
+    nativeRead = read;
     const guard = new Promise<void>((resolve) => {
       timer = setTimeout(() => {
         timedOut = true;
@@ -154,6 +171,20 @@ export const tokenStorage = {
       }, HYDRATE_TIMEOUT_MS);
     });
     await Promise.race([read, guard]);
+    clearTimeout(timer);
+  },
+  /**
+   * Aboutit quand la lecture native lancée par `hydrate()` est terminée, en `NATIVE_SETTLE_TIMEOUT_MS`
+   * au plus. À attendre avant de créer un compte d'invité, qui remplacerait celui de l'appareil.
+   */
+  async settled(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      nativeRead,
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, NATIVE_SETTLE_TIMEOUT_MS);
+      }),
+    ]);
     clearTimeout(timer);
   },
 };

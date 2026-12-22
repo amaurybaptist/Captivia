@@ -1770,7 +1770,7 @@
     "cancel": "Annuler",
     "accessDenied": "Captivia n’a pas accès à l’appareil photo ou à vos photos. Autorisez-le dans les réglages du téléphone, puis réessayez.",
     "error": "Impossible de récupérer cette photo. Réessayez avec une autre image.",
-    "recovered": "L’app s’était fermée pendant la prise de vue. Votre photo a été retrouvée."
+    "recovered": "Votre photo a été retrouvée après la fermeture de l’app. Si vous remplissiez un formulaire, le reste est à ressaisir."
   },
   "nativeReminders": {
     "body": "{type} : {title}",
@@ -3320,6 +3320,6 @@
     "quiz": "Quiz"
   },
   "files": {
-    "ready": "Fichier prêt à partager."
+    "ready": "Fichier transmis."
   }
 }

@@ -51,6 +51,18 @@ describe('saveOrShareFile', () => {
     await expect(saveOrShareFile(new Blob(['x']), 'a.json')).rejects.toThrow('disk full');
   });
 
+  it('app : un second appui pendant un partage est ignoré, le fichier du premier reste en place', async () => {
+    let close = () => undefined as void;
+    share.mockImplementationOnce(() => new Promise<void>((resolve) => (close = resolve)));
+    const first = saveOrShareFile(new Blob(['x']), 'a.json');
+    await expect(saveOrShareFile(new Blob(['y']), 'b.json')).resolves.toBe('cancelled');
+    while (share.mock.calls.length === 0) await new Promise((resolve) => setTimeout(resolve, 5));
+    close();
+    await expect(first).resolves.toBe('shared');
+    expect(rmdir).toHaveBeenCalledTimes(1);
+    await expect(saveOrShareFile(new Blob(['y']), 'b.json')).resolves.toBe('shared');
+  });
+
   it('site : télécharge, et ne libère l’URL que bien après le clic', async () => {
     jest.useFakeTimers();
     mockNative = false;

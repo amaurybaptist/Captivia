@@ -57,6 +57,7 @@ const FEATURES = [
   { name: 'aliments et plantes dangereux', routes: ['dangers'] },
   { name: 'avis « animal perdu »', routes: ['mes-animaux/[id]/avis', 'mes-animaux/[id]/perdu', 'avis', 'perdu'] },
   { name: 'quiz', routes: ['jeu'] },
+  { name: 'carnet et agenda relus sans réseau', files: ['src/lib/offline/reads.ts'] },
 ];
 const RELEASE = process.argv.includes('--release');
 
@@ -116,9 +117,10 @@ for (const lang of Object.keys(BANNED)) {
 }
 
 const APP_ROUTES = path.join(root, 'frontend', 'src', 'app', '[locale]', '(app)');
-for (const { name, routes } of FEATURES) {
+for (const { name, routes = [], files = [] } of FEATURES) {
+  if (files.some((file) => existsSync(file))) continue;
   if (routes.some((route) => existsSync(path.join(APP_ROUTES, route, 'page.tsx')))) continue;
-  const message = `« ${name} » est annoncé dans les fiches, mais sa page est introuvable dans l'app`;
+  const message = `« ${name} » est annoncé dans les fiches, mais absent de l'app`;
   if (RELEASE) fail(message);
   else console.warn(`\n  A CONFIRMER avant publication : ${message}`);
 }

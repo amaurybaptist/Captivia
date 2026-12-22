@@ -1770,7 +1770,7 @@
     "cancel": "Annulla",
     "accessDenied": "Captivia non ha accesso alla fotocamera o alle tue foto. Consenti l’accesso nelle impostazioni del telefono, poi riprova.",
     "error": "Impossibile caricare questa foto. Prova con un’altra immagine.",
-    "recovered": "L’app si è chiusa durante lo scatto. La tua foto è stata recuperata."
+    "recovered": "La tua foto è stata recuperata dopo la chiusura dell’app. Se stavi compilando un modulo, il resto va inserito di nuovo."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3320,6 +3320,6 @@
     "quiz": "Quiz"
   },
   "files": {
-    "ready": "File pronto da condividere."
+    "ready": "File condiviso."
   }
 }
