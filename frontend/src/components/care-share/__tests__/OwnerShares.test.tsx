@@ -86,6 +86,33 @@ it('crée : contacts repris de la dernière garde, aperçu avant envoi, erreur t
   expect(sent).toMatchObject({ label: 'Garde de Moka', endsOn: '2026-12-28', animalIds: ['a1'], instructions: null, vetPhone: null, canCheck: true });
 });
 
+it('modifier enregistre sans aperçu ; nouveau lien et effacement se confirment', async () => {
+  await open();
+  fireEvent.click(screen.getByRole('button', { name: 'Modifier ou prolonger' }));
+  const dialog = within(screen.getByRole('dialog'));
+  fireEvent.change(dialog.getByLabelText('Dernier jour'), { target: { value: '2026-12-30' } });
+  fireEvent.click(dialog.getByRole('button', { name: 'Enregistrer' }));
+  await settle();
+  expect(calls.find((call) => call.method === 'PATCH')).toMatchObject({ body: { endsOn: '2026-12-30', startsOn: '2026-12-22' } });
+  expect(screen.queryByRole('dialog')).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Nouveau lien' }));
+  expect(screen.getByText(/L’ancien lien cesse de répondre/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Créer un nouveau lien' }));
+  await settle();
+  expect(calls.some((call) => call.method === 'POST' && call.path.endsWith('/s1/link'))).toBe(true);
+});
+
+it('une garde passée s’efface après confirmation', async () => {
+  shares = [share({ phase: 'ended' })];
+  await open();
+  expect(screen.getByRole('button', { name: 'Prolonger' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Effacer' }));
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Effacer' }));
+  await settle();
+  expect(calls.some((call) => call.method === 'DELETE' && call.path.endsWith('/s1'))).toBe(true);
+});
+
 it('un invité reçoit l’invitation à créer un compte, sans appel', async () => {
   mockUser.current = { id: 'g', isGuest: true };
   await open();
