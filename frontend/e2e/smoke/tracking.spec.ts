@@ -14,7 +14,7 @@ test.describe('Suivi : relevés et dépenses', () => {
     await page.getByRole('region', { name: 'Paramètres de vie' }).getByRole('link', { name: 'Voir et ajouter' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Paramètres de vie' })).toBeVisible();
 
-    await page.getByLabel(/^Humidité/).fill('58');
+    await page.getByRole('textbox', { name: /^Humidité/ }).fill('58');
     await page.getByRole('button', { name: 'Enregistrer le relevé' }).click();
     await expect(page.getByText('Relevé enregistré.')).toBeVisible();
     expect(api.callsTo('POST', '/users/me/animals/animal-e2e-1/readings').at(-1)?.body).toEqual({ humidity: 58 });
