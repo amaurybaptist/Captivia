@@ -33,7 +33,6 @@ const COST = ['faible', 'moyen', 'élevé'];
 const SOCIABILITY = ['solitaire', 'grégaire', 'semi-grégaire'];
 const DIFFICULTY = ['débutant', 'intermédiaire', 'expert'];
 const MEAL_FREQ = ['daily', 'every_2_days', 'weekly', 'variable'];
-const LEGAL_STATUS = ['allowed', 'permit_required', 'prohibited'];
 const BREEDING = ['facile', 'modere', 'avance'];
 const MAX_TEXT = 800;
 
@@ -278,37 +277,6 @@ export async function importEnrichment(
           });
           bump('health');
         } else skip(speciesId, 'health invalide ou non sourcé');
-      });
-
-      // Législation (France)
-      if (isObj(e.legislation)) await section('legislation', async () => {
-        const l = e.legislation as Json;
-        const country = str(l.country, 2) ?? 'FR';
-        const status = str(l.status, 20);
-        const sources = cleanSources(l.sources);
-        const exists = await prisma.speciesLegislation.findUnique({ where: { speciesId_country: { speciesId, country } } });
-        if (!exists) {
-          if (status && LEGAL_STATUS.includes(status) && sources.length) {
-            const d = isObj(l.details) ? l.details : {};
-            await prisma.speciesLegislation.create({
-              data: {
-                speciesId,
-                country,
-                status,
-                details: {
-                  citesAppendix: str(d.citesAppendix, 60) ?? null,
-                  euAnnex: str(d.euAnnex, 60) ?? null,
-                  permits: Array.isArray(d.permits) ? d.permits.filter((x) => typeof x === 'string').slice(0, 10) : [],
-                  restrictions: Array.isArray(d.restrictions) ? d.restrictions.filter((x) => typeof x === 'string').slice(0, 10) : [],
-                  // Contenu issu du pipeline d'enrichissement : statut légal à faire valider par un humain.
-                  needsReview: true,
-                } as never,
-                sources: sources.map((s) => s.url as string),
-              },
-            });
-            bump('legislation');
-          } else skip(speciesId, 'legislation invalide ou non sourcée');
-        }
       });
 
       // Reproduction

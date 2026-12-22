@@ -4,6 +4,7 @@ import { RETIRED_SPECIES } from '../src/species/retired-species';
 import { importBreedsBulk } from './breeds-bulk';
 import { catalogProfile } from './catalog-profile';
 import { importEnrichment } from './import-enrichment';
+import { importLegislation } from './import-legislation';
 import { importNames } from './import-names';
 
 // ============================================
@@ -311,6 +312,12 @@ export async function main() {
   if (enrichment.skipped.length) {
     console.log(`  ⚠️  ${enrichment.skipped.length} section(s) ignorée(s) (invalides ou non sourcées)`);
   }
+
+  // ============================================
+  // Réglementation (prisma/legislation/<PAYS>.json) : seule source des lignes non relues
+  // ============================================
+  const legislation = await importLegislation(prisma);
+  console.log(`✅ Legislation: ${legislation.written} écrites, ${legislation.unchanged} inchangées, ${legislation.removed} retirées, ${legislation.kept} relues conservées`);
 
   // ============================================
   // Noms par langue, puis texte de recherche de toutes les fiches

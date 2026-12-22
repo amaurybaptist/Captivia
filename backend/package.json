@@ -31,6 +31,7 @@
     "vapid:generate": "ts-node scripts/generate-vapid.ts",
     "seed:prod": "ts-node prisma/seed-prod.ts",
     "seed:names": "ts-node prisma/import-names.ts",
+    "seed:legislation": "ts-node prisma/import-legislation.ts",
     "seed:dev": "ts-node prisma/seed-dev.ts",
     "migrate:deploy": "prisma migrate deploy"
   },
