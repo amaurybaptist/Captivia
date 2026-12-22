@@ -42,6 +42,7 @@ const EXCLUDED = [
   'src/app/.well-known', // fichiers d'association Universal Links / App Links : servis par le site, pas par l'app
   'src/app/global-not-found.tsx', // 404 du site : lit la langue dans les en-têtes, donc un serveur
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
+  'src/app/[locale]/(app)/mes-animaux/[id]/layout.tsx', // textes de la fiche, sans objet ici → remplacé par l'overlay
   'src/app/[locale]/(marketing)/page.tsx', // page d'accueil commerciale → l'overlay renvoie vers « Aujourd'hui »
   'src/app/[locale]/(marketing)/animal-public/[slug]/layout.tsx', // aperçu de lien du site → remplacé par l'overlay
   // Routes de métadonnées web (SEO) : sans objet dans l'app, et refusées par l'export
