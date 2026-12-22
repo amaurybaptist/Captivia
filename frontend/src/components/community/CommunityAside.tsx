@@ -77,7 +77,7 @@ export default function CommunityAside({ className }: { className?: string }) {
             <CommunityAvatar url={profile.avatarUrl} size={48} />
             <div className="grid min-w-0 gap-0.5">
               <p className="m-0 truncate font-display text-h4 font-semibold text-ink">@{profile.handle}</p>
-              <Link href={communityProfilePath(profile.handle)} className="text-ui text-accent-text underline underline-offset-2">
+              <Link href={communityProfilePath(profile.handle)} className="cv-hit justify-self-start text-ui text-accent-text underline underline-offset-2">
                 {t('aside.seePublicProfile')}
               </Link>
             </div>

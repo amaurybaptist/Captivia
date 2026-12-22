@@ -243,7 +243,7 @@
     "unknown": "Inconnu",
     "vaccinations": {
       "add": "Ajouter un vaccin",
-      "batchNumber": "N° de lot",
+      "batchNumber": "Numéro de lot",
       "date": "Date",
       "delete": "Supprimer",
       "deleteConfirm": "Supprimer cette vaccination ?",
@@ -260,7 +260,7 @@
       "nextDueBeforeDate": "Le rappel ne peut pas être antérieur à la date du vaccin."
     },
     "vetAppointments": {
-      "add": "Ajouter un RDV",
+      "add": "Ajouter un rendez-vous",
       "cancel": "Annuler",
       "date": "Date et heure",
       "delete": "Supprimer",
@@ -269,13 +269,13 @@
       "noData": "Aucun rendez-vous vétérinaire.",
       "notes": "Notes",
       "reason": "Motif",
-      "reminderJ1": "Rappel J-1",
-      "reminderJ7": "Rappel J-7",
+      "reminderJ1": "Rappel la veille",
+      "reminderJ7": "Rappel une semaine avant",
       "reminders": "Rappels",
       "statusCancelled": "Annulé",
       "statusDone": "Fait",
       "statusScheduled": "À venir",
-      "title": "RDV vétérinaires",
+      "title": "Rendez-vous vétérinaires",
       "vetName": "Vétérinaire",
       "statusToConfirm": "À confirmer"
     },
@@ -309,7 +309,6 @@
       "back": "Retour à mes animaux",
       "errorBenefit": "La fiche a peut-être été supprimée, ou la connexion a été interrompue.",
       "breadcrumb": "Fil d'Ariane",
-      "gbifLabel": "Identifiant GBIF de l'espèce",
       "summaryTitle": "En bref",
       "unknownValue": "Non renseigné",
       "bornOn": "Naissance : {date}",
@@ -1406,7 +1405,9 @@
     "communityTitle": "Communauté",
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
     "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
-    "offlineTitle": "Hors ligne"
+    "offlineTitle": "Hors ligne",
+    "guidesTitle": "Guides d’aménagement",
+    "guidesDescription": "Préparez un lieu de vie adapté à votre animal : espace, matériel, installation et entretien, avec des sources pour aller plus loin."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -1764,7 +1765,8 @@
     "photoBy": "Photo",
     "more": "{count, plural, one {Voir la dernière fiche} other {Voir # fiches de plus}}",
     "moreFailed": "La suite n'a pas pu être chargée. Réessayez.",
-    "textureCredit": "Texture photographique, répétée par réflexion :"
+    "textureCredit": "Texture photographique, répétée par réflexion :",
+    "photoCredits": "Crédits des photos"
   },
   "photoPicker": {
     "header": "Photo de votre animal",

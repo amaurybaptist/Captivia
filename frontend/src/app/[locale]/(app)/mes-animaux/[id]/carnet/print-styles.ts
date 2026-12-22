@@ -34,8 +34,8 @@ export const CARNET_CSS = `
 .carnet-identity dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .carnet-mono{font-family:var(--c-mono);font-variant-numeric:tabular-nums slashed-zero}
 .carnet-table-wrap{overflow-x:auto}
-.carnet-table{width:100%;border-collapse:collapse;font-size:.85rem}
-.carnet-table th,.carnet-table td{padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.carnet-table{width:100%;min-width:36rem;border-collapse:collapse;font-size:.85rem}
+.carnet-table th,.carnet-table td{padding:.4rem .5rem .4rem 0;text-align:left;vertical-align:top;overflow-wrap:break-word}
 .carnet-table th{font-size:.72rem;font-weight:500;color:var(--c-ink-2);border-bottom:1px solid var(--c-line-strong)}
 .carnet-table td{border-bottom:1px dotted var(--c-line-strong)}
 .carnet-table tr:last-child td{border-bottom:0}
@@ -58,6 +58,8 @@ export const CARNET_CSS = `
   .carnet-keep{break-inside:avoid}
   .carnet-h2{break-after:avoid}
   .carnet-table-wrap{overflow:visible}
+  .carnet-table{min-width:0}
+  .carnet-table th,.carnet-table td{overflow-wrap:anywhere}
   .carnet-table{font-size:9pt}
   .carnet-table thead{display:table-header-group}
   .carnet-table tr{break-inside:avoid}

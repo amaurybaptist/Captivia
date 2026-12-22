@@ -53,9 +53,10 @@ function Section({
   );
 }
 
-function Table({ headers, rows }: { headers: string[]; rows: ReactNode[][] }) {
+function Table({ label, headers, rows }: { label: string; headers: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="carnet-table-wrap">
+    // Plus large que l'écran d'un téléphone : la zone défile, au doigt comme au clavier.
+    <div className="carnet-table-wrap" role="region" aria-label={label} tabIndex={0}>
       <table className="carnet-table">
         <thead>
           <tr>
@@ -313,6 +314,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <p className="carnet-empty">{t('animals.vaccinations.noData')}</p>
             ) : (
               <Table
+                label={t('animals.vaccinations.title')}
                 headers={[
                   t('animals.vaccinations.name'),
                   t('animals.vaccinations.date'),
@@ -338,6 +340,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <p className="carnet-empty">{t('carnetPrint.noTreatments')}</p>
             ) : (
               <Table
+                label={t('carnetPrint.currentTreatments')}
                 headers={[
                   t('animals.medications.name'),
                   t('animals.medications.dose'),
@@ -363,6 +366,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <p className="carnet-empty">{t('animals.healthRecordEmpty')}</p>
             ) : (
               <Table
+                label={t('carnetPrint.healthHistory')}
                 headers={[
                   t('animals.healthRecordDate'),
                   t('carnetPrint.type'),
@@ -384,6 +388,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <p className="carnet-empty">{t('animals.measurements.noData')}</p>
             ) : (
               <Table
+                label={t('animals.measurements.title')}
                 headers={[
                   t('animals.measurements.date'),
                   t('animals.measurements.weightKg'),
@@ -405,6 +410,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <p className="carnet-empty">{t('animals.vetAppointments.noData')}</p>
             ) : (
               <Table
+                label={t('animals.vetAppointments.title')}
                 headers={[
                   t('animals.vetAppointments.date'),
                   t('animals.vetAppointments.vetName'),

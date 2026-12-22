@@ -309,7 +309,6 @@
       "back": "Volver a mis animales",
       "errorBenefit": "Puede que la ficha se haya eliminado o que la conexión se haya interrumpido.",
       "breadcrumb": "Ruta de navegación",
-      "gbifLabel": "Identificador GBIF de la especie",
       "summaryTitle": "En resumen",
       "unknownValue": "Sin indicar",
       "bornOn": "Nacimiento: {date}",
@@ -1406,7 +1405,9 @@
     "communityTitle": "Comunidad",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
     "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
-    "offlineTitle": "Sin conexión"
+    "offlineTitle": "Sin conexión",
+    "guidesTitle": "Guías de hábitat",
+    "guidesDescription": "Prepara un entorno adecuado para tu animal: espacio, material, instalación y mantenimiento, con fuentes para ampliar la información."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -1764,7 +1765,8 @@
     "photoBy": "Foto",
     "more": "{count, plural, one {Ver la última ficha} other {Ver # fichas más}}",
     "moreFailed": "No se han podido cargar más resultados. Inténtalo de nuevo.",
-    "textureCredit": "Textura fotográfica, repetida por reflexión:"
+    "textureCredit": "Textura fotográfica, repetida por reflexión:",
+    "photoCredits": "Créditos de las fotos"
   },
   "photoPicker": {
     "header": "Foto de tu animal",

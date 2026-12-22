@@ -309,7 +309,6 @@
       "back": "Back to my animals",
       "errorBenefit": "The profile may have been deleted, or the connection was interrupted.",
       "breadcrumb": "Breadcrumb",
-      "gbifLabel": "GBIF species identifier",
       "summaryTitle": "At a glance",
       "unknownValue": "Not specified",
       "bornOn": "Born: {date}",
@@ -1406,7 +1405,9 @@
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
     "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
-    "offlineTitle": "Offline"
+    "offlineTitle": "Offline",
+    "guidesTitle": "Habitat guides",
+    "guidesDescription": "Set up a home that suits your animal: space, equipment, setup and care, with sources for further reading."
   },
   "agenda": {
     "title": "Care agenda",
@@ -1764,7 +1765,8 @@
     "photoBy": "Photo",
     "more": "{count, plural, one {Show the last guide} other {Show # more guides}}",
     "moreFailed": "The next results couldn't be loaded. Try again.",
-    "textureCredit": "Photographic texture, repeated by reflection:"
+    "textureCredit": "Photographic texture, repeated by reflection:",
+    "photoCredits": "Photo credits"
   },
   "photoPicker": {
     "header": "Your animal’s photo",

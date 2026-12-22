@@ -36,6 +36,10 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
 
     const photo = await screen.findByRole('img');
     expect(photo.getAttribute('src')).toContain('/images/animals/leopard-gecko');
+    // Les crédits sont sous la liste, hors des choix : toucher une espèce n'ouvre plus un autre site.
+    expect(photo.closest('li')!.querySelector('a')).toBeNull();
+    fireEvent.click(screen.getByText('photoCredits'));
+    screen.getByText('photoCredits').closest('details')!.open = true;
     expect(screen.getByRole('link', { name: 'George Chernilevsky' })).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org/wiki/File:'));
     expect(screen.getByRole('link', { name: 'Domaine public' }).getAttribute('rel')).toContain('license');
     fireEvent.click(screen.getByRole('button', { name: /Gecko Léopard/ }));

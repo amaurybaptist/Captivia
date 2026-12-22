@@ -155,9 +155,9 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
       <header className="flex items-center gap-3 px-4 pt-4 pb-3">
         <CommunityAvatar url={post.author.avatarUrl} size={36} />
         <div className="grid min-w-0 flex-1 gap-0.5">
-          <Heading id={`post-${post.id}-title`} className="m-0 truncate font-sans text-ui font-semibold text-ink">
+          <Heading id={`post-${post.id}-title`} className="-my-3 truncate py-3 font-sans text-ui font-semibold text-ink">
             {handle ? (
-              <Link href={communityProfilePath(handle)} className="relative z-10 text-ink no-underline hover:text-accent-text hover:underline">
+              <Link href={communityProfilePath(handle)} className="cv-hit z-10 text-ink no-underline hover:text-accent-text hover:underline">
                 @{handle}
               </Link>
             ) : (

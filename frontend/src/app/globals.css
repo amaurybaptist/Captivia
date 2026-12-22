@@ -451,6 +451,18 @@
   }
 }
 
+/* Lien court : la zone à toucher dépasse la ligne de texte (44 px), sans changer la mise en page. */
+.cv-hit {
+  position: relative;
+}
+.cv-hit::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
 /* Mouvement réduit : transitions et animations neutralisées. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1221,10 +1233,15 @@
   :root[data-theme='dark'] .cv-photo[data-treatment='duotone'] img {
     filter: grayscale(1) sepia(0.28) hue-rotate(62deg) saturate(0.55) brightness(0.45) contrast(1.1);
   }
+  .cv-photo__fallback svg {
+    max-width: 70%;
+    max-height: 70%;
+  }
   .cv-photo__fallback {
     position: absolute;
     inset: 0;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     color: var(--ink-3);
   }

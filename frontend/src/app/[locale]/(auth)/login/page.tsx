@@ -95,7 +95,7 @@ export default function LoginPage() {
                 autoComplete="current-password"
               />
             </Field>
-            <Link href="/forgot-password" className="justify-self-end text-ui text-accent-text underline underline-offset-2">
+            <Link href="/forgot-password" className="-mb-2 inline-flex min-h-11 items-center justify-self-end text-ui text-accent-text underline underline-offset-2">
               {t('auth.forgotPassword')}
             </Link>
           </div>

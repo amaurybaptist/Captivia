@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { api, ApiError, type SpeciesRoutineTemplate } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
@@ -58,8 +58,11 @@ const ROUTINE_TYPE_KEYS: Record<string, string> = {
 
 const FREQUENCIES = ['daily', 'every_2_days', 'every_3_days', 'weekly', 'monthly', 'once', 'hourly', 'custom'];
 
-function SpeciesOption({ species, onSelect }: { species: SpeciesResult; onSelect: () => void }) {
-  const t = useTranslations();
+type Credit = NonNullable<ReturnType<typeof photoCredit>>;
+
+const optionName = (species: SpeciesResult) => species.vernacularName || species.canonicalName || species.scientificName;
+
+function SpeciesOption({ species, onSelect, onCredit }: { species: SpeciesResult; onSelect: () => void; onCredit: (name: string, credit: Credit) => void }) {
   const ref = useRef<HTMLLIElement>(null);
   const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
   useEffect(() => {
@@ -70,9 +73,13 @@ function SpeciesOption({ species, onSelect }: { species: SpeciesResult; onSelect
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [near]);
-  const name = species.vernacularName || species.canonicalName || species.scientificName;
+  const name = optionName(species);
   const photo = useSpeciesPhoto(species.key, near, { latin: species.scientificName, commonNameFr: name });
-  const credit = photo.status === 'ready' && photo.photo ? photoCredit(photo.photo) : null;
+  const shown = photo.status === 'ready' ? photo.photo : null;
+  useEffect(() => {
+    const credit = shown ? photoCredit(shown) : null;
+    if (credit) onCredit(name, credit);
+  }, [shown, name, onCredit]);
   return (
     <li ref={ref}>
       <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 rounded-control px-2 py-2 hover:bg-sunken">
@@ -82,15 +89,28 @@ function SpeciesOption({ species, onSelect }: { species: SpeciesResult; onSelect
           <i lang="la" className="latin truncate text-ui text-ink-2">{species.scientificName}</i>
         </button>
       </div>
-      {credit ? (
-        <p className="m-0 pl-[4.25rem] font-mono text-meta break-words text-ink-2">
-          {t('speciesSearch.photoBy')}{' '}
-          <ExternalLink href={credit.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">{credit.author}</ExternalLink>
-          {' · '}
-          <ExternalLink href={credit.licenseUrl} rel="license" className="text-ink-2 underline decoration-1 underline-offset-2">{credit.license}</ExternalLink>
-        </p>
-      ) : null}
     </li>
+  );
+}
+
+/** Crédits des photos proposées, réunis sous la liste : un choix ne se fait pas au milieu de liens. */
+function PhotoCredits({ entries }: { entries: [string, Credit][] }) {
+  const t = useTranslations('speciesSearch');
+  if (entries.length === 0) return null;
+  return (
+    <details className="border-t border-line px-2 text-meta text-ink-2">
+      <summary className="flex min-h-11 cursor-pointer items-center">{t('photoCredits')}</summary>
+      <ul className="m-0 grid list-none gap-2 p-0 pb-3">
+        {entries.map(([name, credit]) => (
+          <li key={name} className="break-words">
+            {name} :{' '}
+            <ExternalLink href={credit.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">{credit.author}</ExternalLink>
+            {' · '}
+            <ExternalLink href={credit.licenseUrl} rel="license" className="text-ink-2 underline decoration-1 underline-offset-2">{credit.license}</ExternalLink>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -125,6 +145,8 @@ export default function AddAnimalFlow({
   const [results, setResults] = useState<SpeciesResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const [credits, setCredits] = useState<Record<string, Credit>>({});
+  const addCredit = useCallback((name: string, credit: Credit) => setCredits((held) => ({ ...held, [name]: credit })), []);
 
   // Étape 2 : identité
   const [name, setName] = useState('');
@@ -363,13 +385,14 @@ export default function AddAnimalFlow({
               </span>
             ) : null}
             {showResults && results.length > 0 ? (
-              <ul
-                id={listId}
-                aria-label={t('onboarding.resultsLabel')}
-                className="absolute z-20 mt-1 max-h-64 w-full list-none overflow-y-auto rounded-control border border-line-strong bg-surface p-1 shadow-overlay"
-              >
-                {results.map((species) => <SpeciesOption key={species.key} species={species} onSelect={() => selectSpecies(species)} />)}
-              </ul>
+              <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-control border border-line-strong bg-surface p-1 shadow-overlay">
+                <ul id={listId} aria-label={t('onboarding.resultsLabel')} className="m-0 list-none p-0">
+                  {results.map((species) => (
+                    <SpeciesOption key={species.key} species={species} onSelect={() => selectSpecies(species)} onCredit={addCredit} />
+                  ))}
+                </ul>
+                <PhotoCredits entries={results.map(optionName).flatMap((name): [string, Credit][] => (credits[name] ? [[name, credits[name]]] : []))} />
+              </div>
             ) : null}
           </div>
           {speciesId ? (

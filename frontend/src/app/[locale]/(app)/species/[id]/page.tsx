@@ -227,7 +227,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
       <nav aria-label={t('species.breadcrumb')} className="text-ui text-ink-2">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
           <li>
-            <Link href="/especes" className="text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
+            <Link href="/especes" className="cv-hit text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
               {t('nav.species')}
             </Link>
           </li>

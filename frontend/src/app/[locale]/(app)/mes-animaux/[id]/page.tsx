@@ -61,7 +61,8 @@ import type {
 } from './_components/types';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { isGuestUser } from '@/lib/guest';
-import { isGbifKey, sameName } from '@/lib/species';
+import { sameName } from '@/lib/species';
+import { useDocumentTitle } from '@/lib/use-document-title';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
@@ -117,6 +118,7 @@ export default function AnimalDetailPage({
     id: string;
   } | null>(null);
   const [animal, setAnimal] = useState<Animal | null>(null);
+  useDocumentTitle(animal?.name);
   const [species, setSpecies] = useState<Species | null>(null);
   const [routines, setRoutines] = useState<Routine[]>([]);
   const [loading, setLoading] = useState(true);
@@ -611,7 +613,7 @@ export default function AnimalDetailPage({
       <nav aria-label={t('animals.sheet.breadcrumb')} className="text-ui text-ink-2">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
           <li>
-            <Link href="/mes-animaux" className="text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
+            <Link href="/mes-animaux" className="cv-hit text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
               {t('animals.myAnimals')}
             </Link>
           </li>
@@ -647,9 +649,7 @@ export default function AnimalDetailPage({
           <SectionHeader
             title={animal.name}
             latin={latin ? <Link href={speciesPath(animal.speciesId)} className="text-ink-2 no-underline hover:underline">{latin}</Link> : undefined}
-            // Race : identifiant interne (hors GBIF), aucun « GBIF n° » ; nom courant non répété.
-            marginNote={isGbifKey(animal.speciesId) ? `GBIF ${animal.speciesId}` : undefined}
-            marginLabel={t('animals.sheet.gbifLabel')}
+            // Nom courant non répété quand c'est déjà le nom latin.
             description={[sameName(common, latin) ? undefined : common, getSexName(animal.sex)].filter(Boolean).join(' · ')}
             actions={
               <div className="hidden flex-wrap gap-2 lg:flex">
