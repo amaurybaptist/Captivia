@@ -8,6 +8,7 @@ import {
   Max,
   MaxLength,
   Min,
+  ValidateIf,
   registerDecorator,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
@@ -80,12 +81,12 @@ function IsPastInstant() {
 
 export class CreateExpenseDto {
   /** Choisi par l'appareil : le même envoi répété ne crée qu'une dépense. */
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsUUID()
   id?: string;
 
   /** Date de saisie d'une dépense supprimée puis rétablie : elle reprend sa place dans la liste. */
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsPastInstant()
   createdAt?: string;
 
@@ -109,12 +110,13 @@ export class CreateExpenseDto {
   @IsOptional()
   @IsString()
   @MaxLength(64)
+  @Matches(/^[\w-]*$/)
   animalId?: string | null;
 
   @IsOptional()
   @Transform(({ value }: { value: unknown }) =>
     typeof value === 'string'
-      ? value.replace(/\s+/g, ' ').trim() || null
+      ? value.replaceAll('\0', ' ').replace(/\s+/g, ' ').trim() || null
       : value,
   )
   @IsString()
@@ -140,6 +142,7 @@ class ExpenseFiltersDto {
   @IsOptional()
   @IsString()
   @MaxLength(64)
+  @Matches(/^[\w-]*$/)
   animalId?: string;
 
   @IsOptional()

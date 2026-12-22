@@ -78,7 +78,7 @@ function OptionalNumber(min: number, max: number) {
 /** Bornes identiques aux CHECK SQL de la table "EnvironmentReading". */
 export class CreateEnvironmentReadingDto {
   /** Choisi par l'appareil : le même envoi répété ne crée qu'un relevé. */
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsUUID()
   id?: string;
 
@@ -127,7 +127,9 @@ export class CreateEnvironmentReadingDto {
 
   @IsOptional()
   @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() || null : value,
+    typeof value === 'string'
+      ? value.replaceAll('\0', ' ').trim() || null
+      : value,
   )
   @IsString()
   @MaxLength(500)

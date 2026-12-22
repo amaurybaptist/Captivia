@@ -23,6 +23,12 @@ describe('Pagination par clés décroissantes', () => {
   it.each([
     ['texte quelconque', 'pas-un-curseur'],
     ['nombre de clés différent', encodeKeyset([DAY, ID])],
+    [
+      'année hors de la base',
+      Buffer.from(
+        `+200000-01-01T00:00:00.000Z|${DAY.toISOString()}|${ID}`,
+      ).toString('base64url'),
+    ],
     ['date illisible', Buffer.from(`x|y|${ID}`).toString('base64url')],
     [
       'identifiant illisible',

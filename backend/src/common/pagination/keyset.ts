@@ -15,6 +15,9 @@ export function encodeKeyset(values: KeysetValue[]): string {
   return Buffer.from(parts.join('|'), 'utf8').toString('base64url');
 }
 
+const isoOrEmpty = (day: Date) =>
+  Number.isNaN(day.getTime()) ? '' : day.toISOString();
+
 /** Valeurs du curseur : `dates` dates puis un UUID. `null` sans curseur, 400 s'il est illisible. */
 export function decodeKeyset(
   raw: string | undefined,
@@ -26,7 +29,8 @@ export function decodeKeyset(
   const days = parts.slice(0, dates).map((part) => new Date(part));
   if (
     parts.length !== dates + 1 ||
-    days.some((day) => Number.isNaN(day.getTime())) ||
+    // Hors des années à quatre chiffres, la base refuserait la date.
+    days.some((day) => !/^\d{4}-/.test(isoOrEmpty(day))) ||
     !/^[0-9a-f-]{36}$/i.test(id)
   ) {
     throw new BadRequestException({

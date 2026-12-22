@@ -30,6 +30,15 @@ const invalid = (
   ).map((error) => error.property);
 
 describe('Dépenses : validation', () => {
+  it('identifiant et date de saisie : absents ou valides, jamais null', () => {
+    expect(invalid({ id: null })).toEqual(['id']);
+    expect(invalid({ createdAt: null })).toEqual(['createdAt']);
+    expect(invalid({ animalId: 'a\0b' })).toEqual(['animalId']);
+    expect(
+      plainToInstance(CreateExpenseDto, { ...VALID, label: 'a\0b' }).label,
+    ).toBe('a b');
+  });
+
   it.each([0, -5, 12.5, '1234', 100_000_001, null, undefined])(
     'montant %p refusé',
     (amountCents) => {
