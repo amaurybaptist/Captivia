@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 jest.mock('next-intl', () => ({ useLocale: () => 'fr', useTranslations: () => (key: string) => key }));
+jest.mock('@/i18n/navigation', () => ({ Link: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a> }));
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
   return { ...actual, api: { ...actual.api, searchSpecies: jest.fn(), getMedia: jest.fn() } };
@@ -44,5 +46,18 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     fireEvent.click(screen.getByRole('option', { name: /Gecko Léopard/ }));
     expect(await screen.findByText(/onboarding\.speciesChosen/)).toBeInTheDocument();
     expect(mockApi.getMedia).not.toHaveBeenCalled();
+  });
+
+  it('rappelle la règle du pays à qui arrive d’une fiche espèce, sans l’étape du choix', async () => {
+    localStorage.setItem('captivia.legal-country', 'BE');
+    const citations = [{ article: 'art. 77', quote: 'x', lang: 'fr', text: { title: 'Ordonnance', url: 'https://example.org/a', version: '2012-04-17' } }];
+    const rules = jest.spyOn(api, 'getSpeciesLegislation').mockResolvedValue({ editorial: [{ country: 'BE-BRU', details: { regime: null, reasonCode: 'acquisition_banned', citations } }] } as never);
+    render(<AddAnimalFlow token="token" isGuest preselected={{ id: 2498388, name: 'Aix galericulata' }} onCreated={jest.fn()} onClose={jest.fn()} />);
+
+    expect(await screen.findByText(/reminder\.acquisition/)).toBeInTheDocument();
+    expect(rules).toHaveBeenCalledWith('2498388', 'BE');
+    expect(screen.getByRole('link', { name: 'reminder.link' })).toHaveAttribute('href', '/species/2498388#legislation');
+    localStorage.clear();
+    rules.mockRestore();
   });
 });
