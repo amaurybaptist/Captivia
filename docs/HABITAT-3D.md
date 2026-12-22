@@ -24,7 +24,7 @@ la page consultée. Une valeur sans citation vaut `null` et ne s'affiche pas.
 
 ```sh
 cd frontend
-node scripts/build-habitat-data.mjs           # régénère src/content/habitat/{species,rules,match,readings}.json
+node scripts/build-habitat-data.mjs           # régénère src/content/habitat/{species,rules,match,readings,game}.json
 node scripts/build-habitat-data.mjs --check   # échoue si le contenu publié n'est plus à jour (lancé par Jest)
 ```
 

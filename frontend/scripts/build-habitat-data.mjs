@@ -2,6 +2,7 @@
 /**
  * Données de l'atelier d'habitat : docs/HABITAT-SOURCES.json (citations complètes, relues) →
  * src/content/habitat/{species,rules,match,readings}.json (valeurs et liens seulement, chargés par le navigateur).
+ * docs/HABITAT-JEU.json (erreurs que le jeu peut mettre en scène, chacune adossée à une citation) → game.json.
  *
  *   node scripts/build-habitat-data.mjs          écrit les fichiers
  *   node scripts/build-habitat-data.mjs --check  échoue s'ils ne sont pas à jour (test Jest)
@@ -11,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 const SOURCE = path('../../docs/HABITAT-SOURCES.json');
+const GAME_SOURCE = path('../../docs/HABITAT-JEU.json');
 const OUT = {
   species: path('../src/content/habitat/species.json'),
   rules: path('../src/content/habitat/rules.json'),
@@ -18,6 +20,8 @@ const OUT = {
   match: path('../src/content/habitat/match.json'),
   // Plages comparées aux relevés d'habitat, chacune avec la page qui écrit ses chiffres.
   readings: path('../src/content/habitat/readings.json'),
+  // Jeu « Qu'est-ce qui cloche ? » : erreurs prouvées par espèce.
+  game: path('../src/content/habitat/game.json'),
 };
 
 const GROUPS = {
@@ -209,10 +213,55 @@ function readings(data) {
   };
 }
 
+/** Citations d'une espèce : `[{ quote, url }]`, espaces normalisés. */
+function quotesOf(node, found = []) {
+  if (Array.isArray(node)) node.forEach((child) => quotesOf(child, found));
+  else if (node && typeof node === 'object') {
+    if (typeof node.url === 'string' && typeof node.quote === 'string') found.push({ quote: flat(node.quote), url: node.url });
+    else Object.values(node).forEach((child) => quotesOf(child, found));
+  }
+  return found;
+}
+const flat = (text) => text.replace(/\s+/g, ' ').trim();
+
+/** Une erreur ou un conseil du jeu sans citation retrouvée dans HABITAT-SOURCES.json arrête la construction. */
+function game(species) {
+  const planned = JSON.parse(readFileSync(GAME_SOURCE, 'utf8'));
+  const known = new Map(species.map((entry) => [entry.id, entry]));
+  const entryOf = (id) => {
+    if (!known.has(id)) throw new Error(`HABITAT-JEU.json : espèce inconnue « ${id} »`);
+    return known.get(id);
+  };
+  const each = (section, turn) => Object.fromEntries(Object.entries(planned[section]).map(([id, lines]) => [id, lines.map((entry) => turn(id, entry))]));
+  const sourceOf = (id, { text, quote }) => {
+    const entry = entryOf(id);
+    const [kind, code] = text.split('.');
+    const warning = kind === 'warnings' ? (entry.warnings ?? []).find((w) => w.code === code) : undefined;
+    if (kind === 'warnings' && !warning) throw new Error(`HABITAT-JEU.json : ${id}, avertissement inconnu « ${code} »`);
+    const source = quote ? quotesOf(entry).find((q) => q.quote.includes(flat(quote)))?.url : url(warning?.evidence);
+    if (!source) throw new Error(`HABITAT-JEU.json : ${id}, citation introuvable : « ${quote ?? text} »`);
+    return source;
+  };
+  Object.keys(planned.right).forEach(entryOf);
+  return {
+    proofs: each('species', (id, { fault, text, quote, types, atLeast, males }) => ({
+      fault,
+      text,
+      source: sourceOf(id, { text, quote }),
+      ...(types ? { types } : {}),
+      ...(atLeast ? { atLeast } : {}),
+      ...(males ? { males } : {}),
+    })),
+    advice: each('advice', (id, { topic, text, quote }) => ({ topic, text, source: sourceOf(id, { text, quote }) })),
+    right: planned.right,
+  };
+}
+
 function build() {
   const data = JSON.parse(readFileSync(SOURCE, 'utf8'));
   const adults = new Map((data.adultSizes ?? []).map((a) => [a.id, a.adultLengthCm]));
   return {
+    game: game(data.species),
     match: data.species.map(({ id, scientificName, synonyms }) => [id, scientificName, ...(synonyms ?? [])]),
     species: data.species.map((entry) => species(entry, adults.get(entry.id))),
     rules: Object.fromEntries(

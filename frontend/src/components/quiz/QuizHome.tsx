@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl';
 import { Button, Card, Field, buttonClasses } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
+import HabitatGameEntry from '@/components/habitat/game/HabitatGameEntry';
 import { useAuth } from '@/contexts/AuthContext';
 import { ApiError } from '@/lib/api';
 import { GUEST_UPGRADE_PATH, isGuestUser } from '@/lib/guest';
@@ -233,6 +234,9 @@ export default function QuizHome({ locale, onRanked, rankedLevel, ...free }: Qui
     <div className="grid items-start gap-6 lg:grid-cols-2">
       <FreeSetup {...free} />
       <RankedSetup locale={locale} rankedLevel={rankedLevel} onRanked={onRanked} />
+      <div className="lg:col-span-2">
+        <HabitatGameEntry />
+      </div>
     </div>
   );
 }

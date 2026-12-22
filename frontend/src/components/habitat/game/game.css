@@ -1,0 +1,148 @@
+/* Jeu « Qu'est-ce qui cloche ? » : ce que la scène de l'atelier n'a pas. Uniquement les jetons du système. */
+
+@media (min-width: 1024px) {
+  .habitat-game-bench {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+  .habitat-game-bench > .habitat-studio-stage {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* Ce qui reçoit le focus se place sous la scène, collée en haut des petits écrans, et au-dessus de la barre d'action. */
+.habitat-game-anchor {
+  scroll-margin-block: 8px 24px;
+}
+@media (max-width: 1023px) {
+  .habitat-game-bench {
+    --scene-h: clamp(13rem, 36svh, 24rem);
+  }
+  .habitat-game-bench .habitat-studio-canvas {
+    height: var(--scene-h);
+  }
+  .habitat-game-anchor {
+    scroll-margin-bottom: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom, 0px) + var(--bar-h, 88px) + 12px);
+  }
+}
+@media (max-width: 1023px) and (min-height: 600px) {
+  .habitat-game-anchor {
+    scroll-margin-top: calc(var(--scene-h) + 4px);
+  }
+}
+
+.habitat-game-plan {
+  display: grid;
+  align-items: center;
+  padding: 16px;
+}
+.habitat-game-plan svg {
+  max-height: clamp(14rem, 38svh, 34rem);
+}
+
+/* Une seule ligne d'outils : elle défile sur un téléphone au lieu de repousser la liste. */
+.habitat-game-tools {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Place du contour de focus, que le défilement couperait. */
+  margin: -4px;
+  padding: 4px;
+}
+.habitat-game-tools::-webkit-scrollbar {
+  display: none;
+}
+.habitat-game-tools > * {
+  flex: none;
+}
+
+/* Image de l'habitat fautif, effacée en fondu par la version corrigée. */
+.habitat-game-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--sunken) center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: habitat-game-reveal 800ms var(--ease) forwards;
+}
+@keyframes habitat-game-reveal {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .habitat-game-veil {
+    display: none;
+  }
+}
+
+/* Repères : la forme change avec l'état, pas seulement la couleur. */
+.habitat-game-frame .habitat-studio-marker:is([data-state='open'], [data-state='due']) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='open']:hover {
+  background: var(--accent-soft);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='picked'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--surface);
+  outline: 2px solid var(--accent);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='found'] {
+  background: var(--ok);
+  color: var(--surface);
+  border-color: var(--surface);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='missed'] {
+  border-radius: 6px;
+  background: var(--warn);
+  color: var(--surface);
+  border-color: var(--surface);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='wrong'] {
+  border-style: dashed;
+  border-color: var(--ink-2);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.habitat-game-frame .habitat-studio-marker[data-state]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Un repère qui porte un relevé : le numéro et sa mesure ne se séparent jamais. */
+.habitat-game-frame .habitat-studio-marker:has(> span) {
+  grid-template-columns: auto auto;
+  gap: 6px;
+  width: auto;
+  padding: 0 8px 0 6px;
+}
+.habitat-game-frame .habitat-studio-marker > b {
+  font-weight: 600;
+}
+.habitat-game-frame .habitat-studio-marker > span {
+  padding-left: 6px;
+  border-left: 1px solid currentcolor;
+  white-space: nowrap;
+}
+.habitat-game-frame .habitat-studio-marker[data-state='open'][data-tone='warm'] {
+  background: var(--warn-soft);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='open'][data-tone='water'] {
+  background: var(--info-soft);
+}
+
+/* Sur téléphone, ce qui défile sous la scène ne dépasse pas autour d'elle. */
+@media (max-width: 1023px) and (min-height: 600px) {
+  .habitat-game-bench .habitat-game-frame {
+    box-shadow: 0 0 0 9px var(--paper);
+  }
+}

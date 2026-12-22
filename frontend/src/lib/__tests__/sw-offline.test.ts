@@ -80,6 +80,15 @@ it('une page de l’app déjà ouverte se relit sans réseau, avec ses scripts e
   expect(await (await sw.get(`${ORIGIN}/_next/static/chunks/app.js`))!.text()).toBe('js');
 });
 
+it('le jeu des habitats, qui ne demande rien au serveur, est gardé ; l’accueil du quiz non', async () => {
+  const sw = load();
+  online(sw);
+  await sw.navigate('/jeu/habitat?partie=jour');
+  await sw.navigate('/jeu');
+  await sw.settle();
+  expect([...sw.stores.get('captivia-pages-v1')!.store.keys()]).toEqual([`${ORIGIN}/jeu/habitat`]);
+});
+
 it('en ligne, la page vient du réseau, jamais de la copie', async () => {
   const sw = load();
   online(sw, 'ancienne');

@@ -12,6 +12,7 @@ const PUBLIC_PATHS = [
   '/especes',
   '/habitat',
   '/jeu',
+  '/jeu/habitat',
   '/guides',
   ...(SHOP_ENABLED ? ['/magasin'] : []),
   '/transparency',

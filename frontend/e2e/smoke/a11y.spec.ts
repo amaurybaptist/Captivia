@@ -16,6 +16,8 @@ const PUBLIC_PAGES = [
   '/guides?category=reptiles',
   '/guides?category=marine',
   '/jeu',
+  '/jeu/habitat',
+  '/jeu/habitat?partie=jour',
   '/mentions-legales',
   '/confidentialite',
   '/cgu',

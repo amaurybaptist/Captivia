@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Copy, ImageDown, Minus, Pause, Play, Plus, Printer, Share2, Shuffle, X } from 'lucide-react';
-import { Alert, Button, ErrorBoundary, ExternalLink, SectionHeader, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
+import { Alert, Button, ErrorBoundary, ExternalLink, SectionHeader, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from '@/i18n/navigation';
 import { api, type Animal } from '@/lib/api';
@@ -23,6 +23,7 @@ import { fitOf, isAquatic, speciesFitting, startingDimensions } from '@/lib/habi
 import { MAX_ITEMS, fromQuery, newSnapshot, toQuery, type HabitatSnapshot } from '@/lib/habitat/studio/snapshot';
 import { HABITAT_RULES, HABITAT_SPECIES, HABITAT_SPECIES_IDS, getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
 import { CHECKLIST_GROUPS, type Dimensions, type SceneItem, type Vec3 } from '@/lib/habitat/studio/types';
+import { SceneLoading, webglAvailable } from './SceneLoading';
 import { StudioChecklist, useQuantityLabel } from './StudioChecklist';
 import { StudioControls } from './StudioControls';
 import { StudioEditor } from './StudioEditor';
@@ -33,14 +34,6 @@ import { formatDimensions, formatNeed, formatQuantity, sourceHost } from './form
 import { useMotionAllowed } from './useMotionAllowed';
 import './studio.css';
 
-function SceneLoading() {
-  const t = useTranslations('habitatStudio');
-  return (
-    <SkeletonGroup label={t('scene.loading')} className="habitat-studio-canvas">
-      <Skeleton className="size-full" />
-    </SkeletonGroup>
-  );
-}
 const StudioScene = dynamic(() => import('./StudioScene'), { ssr: false, loading: SceneLoading });
 
 /** Codes portés par un repère numéroté, du plus utile au moins utile (12 au plus). */
@@ -51,15 +44,6 @@ const MARKER_ORDER = [
 ];
 const DEFAULT_SPECIES = 'betta';
 const HISTORY_LIMIT = 40;
-
-function webglAvailable(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
 
 function initialSnapshot(): HabitatSnapshot {
   const species = getHabitatSpecies(DEFAULT_SPECIES) ?? HABITAT_SPECIES[0];

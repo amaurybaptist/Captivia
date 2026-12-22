@@ -58,6 +58,27 @@ export function clampItem(item: SceneItem, d: Dimensions): SceneItem {
   return next;
 }
 
+/** Où se tient l'animal posé : sur sa plateforme, sa branche, sinon au centre dégagé. */
+export function restingSpot(species: HabitatSpecies, d: Dimensions, sizing: Pick<Sizing, 'substrateCm'>, items: SceneItem[], index = 0): { position: Vec3; rotation: Vec3 } | null {
+  const platform = items.find((item) => item.kind === 'platform');
+  const branches = species.layout === 'arboreal' ? items.filter((item) => item.kind === 'branch') : [];
+  if (branches.length) {
+    const branch = branches[index % branches.length];
+    // Le premier au milieu de chaque branche, les suivants plus haut puis plus bas.
+    const along = [0, 0.24, -0.24][Math.floor(index / branches.length)];
+    if (along === undefined) return null;
+    const [w, h] = branch.size;
+    return {
+      position: [branch.position[0] + along * w * Math.cos(branch.rotation), branch.position[1] + h * (0.5 + along) + 0.012, branch.position[2] - along * w * Math.sin(branch.rotation)],
+      rotation: [0, branch.rotation, Math.atan2(h, w) * 0.92],
+    };
+  }
+  if (index > 0) return null;
+  if (platform) return { position: [platform.position[0], platform.position[1] + platform.size[1], platform.position[2]], rotation: [0, 0.5, 0] };
+  const pz = (d.depth / 100) * 0.24;
+  return { position: [(d.width / 100) * 0.06, groundHeight(sizing, species, d, pz) + 0.002, pz], rotation: [0, 0.5, 0] };
+}
+
 export interface Scene {
   items: SceneItem[];
   sizing: Sizing;
@@ -184,6 +205,7 @@ export function buildScene(species: HabitatSpecies, d: Dimensions, rules: RuleSe
       if (has('hide_warm')) add('hide_warm', 'cork_hide', -0.66, -0.4, hide, { rotation: 0.15 });
       if (has('hide_cool')) add('hide_cool', 'cork_hide', 0.68, -0.38, hide, { rotation: -0.2 });
       if (has('hide_humid')) add('hide_humid', 'cave', 0.04, -0.42, [hide[0] * 0.8, hide[1], hide[2] * 0.85]);
+      else if (has('caves')) add('caves', 'cave', 0.04, -0.42, [hide[0] * 0.8, hide[1], hide[2] * 0.85]);
       if (has('basking_platform') || (heated && !snake && species.group === 'reptile')) {
         const s = clamp(body * 0.9, 0.12, w * 0.24);
         add('basking_platform', 'rock', -0.6, 0.36, [s, Math.min(s * 0.4, h * 0.16), Math.min(s * 0.8, z * 0.36)], { sink: 0.01 });

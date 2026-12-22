@@ -1825,7 +1825,7 @@
    "extraPerAnimal": {
     "litres": 7.6,
     "evidence": {
-     "quote": "For each additional guppy, provide at least two extra gallons of water volume.",
+     "quote": "One adult guppy requires a minimum aquarium size of 5 gallons. For each additional guppy, provide at least two extra gallons of water volume.",
      "url": "https://www.petmd.com/fish/guppy-fish-care-sheet",
      "converted": "2 US gallons"
     }
@@ -1834,7 +1834,7 @@
     "mode": "group",
     "groupMin": 3,
     "evidence": {
-     "quote": "Instead, they thrive when kept in groups of three or more guppies of the same species.",
+     "quote": "Guppies are highly social fish and should never be housed alone. Instead, they thrive when kept in groups of three or more guppies of the same species.",
      "url": "https://www.petmd.com/fish/guppy-fish-care-sheet"
     }
    },
@@ -4165,7 +4165,7 @@
       "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-substrate"
      },
      {
-      "quote": "Mulch Wood shavings or chips of all kinds Coconut fiber/coir (ex: Eco Earth, Plantation Soil, etc.) Coconut husk",
+      "quote": "Bad leopard gecko substrates Linoleum Shelf liner Reptile carpet Mulch Wood shavings or chips of all kinds Coconut fiber/coir (ex: Eco Earth, Plantation Soil, etc.) Coconut husk",
       "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-substrate"
      },
      {
@@ -4186,10 +4186,16 @@
     {
      "code": "hide_cool",
      "required": true,
-     "evidence": {
-      "quote": "Ideally a leopard gecko should have minimum 2 hides placed at different spots around the enclosure to facilitate thermoregulation: one on the warm end near the heat source, and one on the cool end.",
-      "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
-     }
+     "evidence": [
+      {
+       "quote": "Ideally a leopard gecko should have minimum 2 hides placed at different spots around the enclosure to facilitate thermoregulation: one on the warm end near the heat source, and one on the cool end.",
+       "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity"
+      },
+      {
+       "quote": "Hides or shelters must be provided in different areas across the thermogradient.",
+       "url": "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/selling-animals-as-pets-licensing-statutory-guidance-for-local-authorities--2"
+      }
+     ]
     },
     {
      "code": "hide_humid",
@@ -4472,10 +4478,16 @@
     {
      "code": "hide_cool",
      "required": true,
-     "evidence": {
-      "quote": "Provide stones and branches for climbing, and a hide at both ends of the vivarium so the bearded dragon can feel secure.",
-      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
-     }
+     "evidence": [
+      {
+       "quote": "Provide stones and branches for climbing, and a hide at both ends of the vivarium so the bearded dragon can feel secure.",
+       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+      },
+      {
+       "quote": "Hides or shelters must be provided in different areas across the thermogradient.",
+       "url": "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/selling-animals-as-pets-licensing-statutory-guidance-for-local-authorities--2"
+      }
+     ]
     },
     {
      "code": "climbing_branches",
@@ -4660,6 +4672,10 @@
      {
       "quote": "Corn snakes require a gradient of UVB within their enclosure ranging from UVI 1.0 in the basking zone to zero in the shade.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+     },
+     {
+      "quote": "Corn snakes thrive with an average humidity of 65-75%",
+      "url": "https://reptifiles.com/corn-snake/care-guide/corn-snake-temperatures-humidity"
      }
     ]
    },
@@ -5444,6 +5460,10 @@
      {
       "quote": "Crested geckos need a gradient of UVB in their enclosure, ranging from UVI 0.7 in the basking zone to zero in the shade.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
+     },
+     {
+      "quote": "Crested geckos thrive between 60-80% humidity",
+      "url": "https://reptifiles.com/crested-gecko/care-guide/crested-gecko-temperatures-humidity"
      }
     ]
    },

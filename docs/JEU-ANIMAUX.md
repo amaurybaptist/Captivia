@@ -131,3 +131,47 @@ Le manifeste complet n'est jamais importé par un composant client.
 cd frontend && npx jest src/lib/quiz src/components/quiz
 cd backend && npx jest src/quiz test/quiz.e2e-spec.ts test/maintenance.e2e-spec.ts
 ```
+
+## Jeu « Qu'est-ce qui cloche ? » (habitats)
+
+Page `/jeu/habitat`, ouverte sans compte, sur le site comme dans l'app. Un habitat de l'atelier 3D contient de une à quatre erreurs ; la personne les désigne dans la scène ou dans la liste, valide, lit pourquoi avec la source, puis « Réparer l'habitat » corrige la scène, une erreur après l'autre (d'un coup si la réduction des animations est active). Pas de chronomètre, pas de point de soin, pas de série, aucune requête réseau.
+
+- **Habitat du jour** : un habitat, le même pour tout le monde à la même date (jour civil de l'appareil). Chaque espèce revient une fois par cycle de 27 jours.
+- **Partie libre** : cinq habitats de une à quatre erreurs (1, 2, 2, 3, 4). Leur nombre est annoncé pour les trois premiers. La difficulté monte par la nature des erreurs (`FAULT_KIND`) : d'abord ce qui se voit, puis ce qui se lit sur un appareil, puis ce qu'il faut savoir de l'espèce. Un sujet déjà en faute dans la partie est repris en dernier, et une nouvelle partie évite les espèces de la précédente. Milieu au choix : tous, dans l'eau, au sec.
+
+- **Observer** : un sujet qui se juge à l'œil n'est pas décrit dans la liste (« À observer dans l'image ») ; « Décrire ce qui se voit » donne le texte, que le lecteur d'écran reçoit toujours. Couvercle, sol, et abris quand il en faut plusieurs restent décrits : l'image ne suffit pas à en juger.
+- **Relevés** : températures, humidité, pH et densité s'écrivent dans le repère numéroté de leur sujet.
+- **Un indice** : deux lignes à comparer à ce que demande l'espèce, dont une seule ne va pas. Le bilan compte les indices.
+
+### Ce qui a le droit d'être une erreur
+
+`docs/HABITAT-JEU.json` liste, espèce par espèce, les seules erreurs permises. Chaque ligne porte un code d'erreur, l'explication à afficher et un passage exact d'une citation de `docs/HABITAT-SOURCES.json` ; sans `quote`, la citation est celle de l'avertissement nommé. `node scripts/build-habitat-data.mjs` retrouve la page de chaque citation, écrit `src/content/habitat/game.json`, et s'arrête si une citation est introuvable. Le fichier a trois parties :
+
+- `species` : les erreurs. La source doit imposer, interdire, décrire un dommage ou publier une plage ou un minimum.
+- `advice` : une préférence ou une suggestion (« prefer », « appreciate », « provide branches »). Jamais une erreur ; elle s'affiche après la réponse, sous « Bon à savoir ».
+- `right` : valeurs choisies là où plusieurs plages publiées se rejoignent, et `unjudged` pour un sujet sur lequel les sources se contredisent (humidité du serpent des blés), que le jeu n'affiche pas. `contested` : les sources s'accordent sur l'erreur, pas sur la bonne valeur (point chaud du gecko léopard et du serpent des blés, humidité du gecko à crête) ; le sujet peut être une erreur, jamais une ligne donnée pour correcte. « La taille » ne l'est pas non plus quand il y a trop d'animaux.
+
+Une erreur vraie « en général » mais absente des sources de l'espèce ne s'ajoute pas : hognose sans UVB (seulement conseillés), gecko diurne à deux (admis selon le sexe), rainette seule ne sont donc jamais comptés comme des erreurs.
+
+Le reste de l'habitat vient des données de l'atelier (`rightState`) et doit être conforme. Les relevés fautifs sortent franchement de la plage : 4 °C, 15 points d'humidité ou 0,8 de pH au moins ; une cuve trop petite l'est d'au moins 20 %. Ce que la scène ne dessine pas (couche de drainage, garde d'aspiration, points d'accroche) n'est jamais jugé.
+
+Une partie enregistrée porte l'empreinte de `game.json` : si les erreurs publiées changent, elle recommence au lieu d'être rejugée autrement.
+
+### Carte du code
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/habitat/game/state.ts` | habitat correct, effet de chaque erreur, scène, place des repères |
+| `src/lib/habitat/game/scenario.ts` | tirage déterministe : une graine donne toujours la même partie |
+| `src/lib/habitat/game/round.ts`, `storage.ts` | déroulé, reprise ; `captivia:habitat-game:{daily,free}:v1:<compte>` sur l'appareil |
+| `src/components/habitat/game/` | écrans ; `HabitatGameEntry` est l'entrée à poser ailleurs, sans charger la 3D |
+
+La scène et le plan sont ceux de l'atelier. Trois options de `StudioScene` ne servent qu'au jeu : des repères libres avec un état (`markers[].position`, `markers[].state`), le couvercle (`lid`) et un courant fort (`strongFlow`). Sans elles, l'atelier est inchangé. Sans WebGL, le plan coté remplace la scène, avec les mêmes repères à toucher ; la liste donne toutes les mesures dans les deux cas.
+
+### Ajouter ou corriger une erreur
+
+1. Vérifier la citation dans `docs/HABITAT-SOURCES.json` (l'ajouter d'abord, avec sa page, si elle manque).
+2. Ajouter la ligne dans `docs/HABITAT-JEU.json`. `text` renvoie à `habitatStudio.warnings.<espèce>`, à `habitatStudio.items.<code>.why` ou à `habitatGame.reasons` (`habitatGame.advice` pour un conseil), dans les six langues.
+3. `node scripts/build-habitat-data.mjs`, puis `npx jest src/lib/habitat src/components/habitat`.
+
+Les tests relisent les données brutes sans passer par le code du jeu : ils échouent si une erreur n'en est pas une, si un habitat contient un défaut qui n'est pas annoncé, si un relevé fautif entre dans une plage écrite dans une citation, ou si un texte manque dans une langue.

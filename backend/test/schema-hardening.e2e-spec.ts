@@ -244,7 +244,7 @@ describe('Schema hardening E2E (W1-09 / W5-04)', () => {
   });
 
   describe('Index trigram', () => {
-    it('existent sur SpeciesProfile.commonNameFr et scientificName (GIN gin_trgm_ops)', async () => {
+    it('existent sur SpeciesProfile.commonNameFr, scientificName et searchText (GIN gin_trgm_ops)', async () => {
       const rows = await prisma.$queryRaw<
         { indexname: string; indexdef: string }[]
       >`
@@ -253,6 +253,7 @@ describe('Schema hardening E2E (W1-09 / W5-04)', () => {
       expect(rows.map((r) => r.indexname).sort()).toEqual([
         'SpeciesProfile_commonNameFr_trgm_idx',
         'SpeciesProfile_scientificName_trgm_idx',
+        'SpeciesProfile_searchText_trgm_idx',
       ]);
       for (const r of rows) {
         expect(r.indexdef).toMatch(/USING gin/i);
