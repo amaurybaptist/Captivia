@@ -131,3 +131,64 @@ QUIZ_BROWSER=webkit node scripts/check-photo-quiz-local.mjs
 ```
 
 Les scripts refusent les hôtes distants et interceptent le classement public initial avec un tableau vide; aucun compte ni résultat serveur n’est créé par ces parcours photo. Aucune CI ni publication n’est autorisée sans nouveau feu vert de l’utilisateur.
+
+## « Comprendre son animal » et « Qui suis-je ? »
+
+Contenu et fonctions pures, prêts à brancher. Aucun écran, aucun appel réseau : tout est calculé sur l’appareil.
+
+### Le thème « Comprendre son animal »
+
+182 questions sur les animaux que l’on garde chez soi : besoins, comportement, alimentation, dangers de la maison, signes d’alerte, idées reçues. Faciles : 61, moyennes : 63, difficiles : 58. Aucune ne pose de diagnostic, ne donne de dose ni ne conseille un traitement ; toute urgence renvoie au vétérinaire ou au centre antipoison.
+
+| Fichier (`frontend/src/lib/quiz/`) | Rôle |
+|---|---|
+| `data/companions.json` | Banque française, au format des autres banques, avec `species`, `group`, `scope`, `topic`, `page` et `photo` en plus. |
+| `data/translations/<langue>/companions.json` | Cinq traductions, avec l’empreinte du français dont elles partent. |
+| `companions/bank.ts` | `loadCompanionQuestions(locale)` : questions prêtes pour le moteur, photo créditée comprise. |
+| `companions/daily.ts` | `dailyQuestion` (un animal), `dailyQuestionForAnimals` (tous mes animaux), `questionsForAnimal`. |
+| `companions/links.ts` | `companionPath` : fiche, atelier d’habitat ou page des dangers à ouvrir après la réponse. |
+
+`species` liste les espèces pour lesquelles la question est vraie. `scope` n’est rempli que si elle l’est pour tout un groupe (`parrot`, `rodent`, `freshwater-fish`…) : c’est le seul repli de la question du jour. Un animal sans question à lui et sans question de groupe reçoit `null`, jamais une question hors sujet.
+
+La question du jour dépend de la date locale (`AAAA-MM-JJ`), de l’identifiant de l’animal et de son espèce. Elle ne revient pas avant que toutes les questions de l’animal soient passées. Ajouter des questions change l’ordre à la mise à jour de l’app : une question récente peut alors revenir plus tôt.
+
+Les photos viennent de `src/content/photos.ts`. `photo` vaut `null` quand aucune ne montre bien l’animal.
+
+### Les sources
+
+`docs/QUIZ-SOURCES.json` donne, pour chaque question, les pages consultées, la citation exacte et ce qu’elle prouve (`for` : réponse, explication ou anecdote), puis la raison pour laquelle chaque autre choix est faux. `docs/QUI-SUIS-JE-SOURCES.json` fait de même pour chaque indice. `converted` détaille une conversion d’unités.
+
+```sh
+python3 frontend/scripts/check-companions.py            # hors ligne : traductions et empreintes
+python3 frontend/scripts/check-companions.py --online   # rouvre chaque page, cherche chaque citation mot pour mot
+python3 frontend/scripts/check-companions.py --stamp    # après reprise des traductions
+```
+
+Le contrôle en ligne n’inscrit sa date et son empreinte que si toutes les citations sont retrouvées. Les tests refusent ensuite une citation modifiée sans nouveau contrôle, une question sans source et une traduction plus ancienne que le français. Une citation retrouvée ne suffit pas : à chaque ajout, relire aussi si elle prouve la réponse et si les autres choix sont vraiment faux.
+
+### Le jeu « Qui suis-je ? »
+
+110 espèces, sept indices dans cet ordre : milieu, taille, longévité, comportement, signe particulier, début du nom latin, photo. Les fichiers sont dans `frontend/src/lib/quiz/who-am-i/`.
+
+| Fonction | Rôle |
+|---|---|
+| `loadRiddles(locale)`, `loadWhoAmICopy(locale)` | Énigmes et mots du jeu dans la langue. |
+| `dailyRiddle(riddles, date)` | Énigme du jour, la même pour tous, et son numéro. |
+| `freeRiddles(riddles, n, { exclude })` | Partie libre. |
+| `cluesOf(riddle, round.revealed)` | Indices visibles. |
+| `startRound`, `guess`, `revealNext`, `giveUp`, `resultOf` | Déroulé et résultat : 7 points dès le premier indice, 1 devant la photo. |
+| `shareText(result, copy, { number, url })` | Partage sans nom, indice ni réponse essayée. |
+
+La comparaison des réponses ignore accents, majuscules, articles, pluriels et petites fautes, et accepte les synonymes et le nom latin. Un nom juste mais trop large (« hamster » pour le hamster russe, « poisson » pour le guppy) ou une espèce voisine absente du jeu (« cygne blanc ») donne `close` : ni erreur ni indice perdu. Une faute de frappe qui ressemble autant à une autre espèce du jeu est refusée.
+
+Quelques espèces ont une voisine presque identique, que le nom courant ne distingue pas : *Brachypelma hamorii* pour la mygale à genoux rouges, *Amphiprion percula* pour le poisson-clown. Ne pas ajouter la voisine au jeu.
+
+Pour ajouter des espèces : les placer À LA FIN de `riddles.json`, puis ajouter à `DAILY_EDITIONS` une édition qui commence quand la mise à jour est largement installée. Sans cela, deux versions de l’app n’auraient pas la même énigme du jour.
+
+### Brancher le thème
+
+1. Ajouter `companions` à `CategoryId` (`types.ts`) et au catalogue des thèmes, avec son nom dans les six langues. `loadCompanionQuestions` remplace le chargeur commun : les images viennent de `photos.ts`, pas de `companions-image-subjects.json`.
+2. `check-quiz-content.py` attend au moins 200 questions par banque et une image pour chacune : laisser ce thème à `check-companions.py`, ou adapter la règle.
+3. Pour les parties classées, le serveur doit connaître le thème : liste des catégories du DTO et `node scripts/generate-quiz-bank.cjs`. À défaut, le garder en partie libre.
+4. Question du jour : `dailyQuestionForAnimals(banque, mesAnimaux, jourLocal)`, avec `{ id, scientificName, class, category }` pour chaque animal, puis `companionPath(question, { animal, dangersPath })`.
+5. « Qui suis-je ? » : garder l’objet `Round` tel quel dans le stockage local, avec la date du jour, pour reprendre une partie.
