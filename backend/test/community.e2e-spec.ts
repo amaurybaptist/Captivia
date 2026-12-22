@@ -1760,7 +1760,7 @@ describe('Communauté (E2E)', () => {
         .get('/users/me/export')
         .set(bearer(carol))
         .expect(200);
-      expect(bodyOf<CommunityExport>(carolExport).exportVersion).toBe(4);
+      expect(bodyOf<CommunityExport>(carolExport).exportVersion).toBe(5);
       const c = bodyOf<CommunityExport>(carolExport).community;
       expect(c.profile).toMatchObject({
         handle: handle('carol'),

@@ -253,6 +253,66 @@ describe('Maintenance — registre, rétention et purge (W2-08)', () => {
       });
     });
 
+    it('quiz : ne garde que la meilleure partie encore classée et les parties récentes', async () => {
+      const user = await createUser(`quiz-${randomUUID().slice(0, 8)}`);
+      const run = async (
+        ageDays: number,
+        score: number,
+        {
+          completed = true,
+          prefix = 'ranked-',
+          difficulty = 'hard',
+        }: { completed?: boolean; prefix?: string; difficulty?: string } = {},
+      ) => {
+        const at = new Date(Date.now() - ageDays * DAY_MS);
+        const { id } = await prisma.quizRun.create({
+          data: {
+            userId: user.id,
+            category: 'all',
+            difficulty,
+            questionIds: Array.from({ length: 20 }, (_, i) => `${prefix}${i}`),
+            score,
+            createdAt: at,
+            expiresAt: at,
+            completedAt: completed ? at : null,
+            answers: {
+              create: {
+                questionId: `${prefix}0`,
+                position: 0,
+                selected: 0,
+                correct: true,
+              },
+            },
+          },
+        });
+        return id;
+      };
+      const kept = [
+        await run(200, 18), // meilleure du niveau
+        await run(200, 4, { difficulty: 'easy' }), // seule de son niveau
+        await run(3, 2), // récente
+        await run(2, 1, { completed: false }), // abandonnée depuis peu
+      ];
+      const purged = [
+        await run(40, 12),
+        await run(40, 18), // même score, obtenu plus tard
+        await run(400, 20), // sortie du classement
+        await run(40, 20, { prefix: 'birds-' }), // ancienne banque
+        await run(8, 5, { completed: false }),
+      ];
+
+      await maintenance.runOnce();
+
+      const left = await prisma.quizRun.findMany({
+        where: { userId: user.id },
+        select: { id: true },
+      });
+      expect(left.map(({ id }) => id).sort()).toEqual([...kept].sort());
+      expect(
+        await prisma.quizRunAnswer.count({ where: { runId: { in: purged } } }),
+      ).toBe(0);
+    });
+
     it('deux exécutions simultanées : une seule prend le verrou', async () => {
       const [a, b] = await Promise.all([
         maintenance.runOnce(),

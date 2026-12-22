@@ -7,11 +7,13 @@ import {
   CommunityModerationService,
   NotificationRetryCounts,
 } from '../community/community-moderation.service';
+import { RANKED_ID_PREFIX } from '../quiz/quiz.constants';
 import {
   MAINTENANCE_BATCH_SIZE,
   MAINTENANCE_LOCK_KEY,
   MAINTENANCE_MAX_PER_TABLE,
   maintenanceCutoffs,
+  type MaintenanceCutoffs,
 } from './maintenance.constants';
 
 /** Nombre de lignes supprimées par catégorie lors d'une exécution. */
@@ -32,6 +34,8 @@ export interface MaintenanceCounts {
   communityHandleHolds: number;
   /** Communauté : tentatives de téléversement de plus de 24 h (limite horaire). */
   communityUploadAttempts: number;
+  /** Quiz : parties classées abandonnées ou qui ne comptent plus au classement. */
+  quizRuns: number;
 }
 
 export interface MaintenanceResult {
@@ -56,6 +60,7 @@ const EMPTY_COUNTS: MaintenanceCounts = {
   communityMedia: 0,
   communityHandleHolds: 0,
   communityUploadAttempts: 0,
+  quizRuns: 0,
 };
 
 const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
@@ -72,7 +77,9 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
  * - communauté : décisions de modération (sauf recours en attente) et signalements traités de plus
  *   de 365 jours, images orphelines (ni publication ni avatar ; propriétaire supprimé ou
  *   téléversées depuis plus de 24 h), fichier compris (1 000 au plus par exécution), réservations
- *   de pseudos expirées, tentatives de téléversement de plus de 24 h.
+ *   de pseudos expirées, tentatives de téléversement de plus de 24 h ;
+ * - quiz : parties classées abandonnées depuis 7 jours, parties terminées depuis 30 jours sauf la
+ *   meilleure de chaque joueur à chaque niveau, gardée 12 mois (réponses supprimées en cascade).
  *
  * Puis, hors transaction, relance les notifications de modération en échec de moins de 7 jours
  * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL).
@@ -123,7 +130,8 @@ export class MaintenanceService {
           `${d.deviceTokens} jeton(s) de push natif inactif(s), ` +
           `${d.communityModerationActions} décision(s) de modération, ${d.communityReports} signalement(s) ` +
           `traité(s), ${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
-          `${d.communityUploadAttempts} tentative(s) de téléversement supprimé(s) ; ` +
+          `${d.communityUploadAttempts} tentative(s) de téléversement, ` +
+          `${d.quizRuns} partie(s) de quiz supprimé(s) ; ` +
           `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s) en ${res.durationMs} ms.`,
       );
     } catch (error) {
@@ -195,6 +203,11 @@ export class MaintenanceService {
             Prisma.sql`"CommunityUploadAttempt"`,
             Prisma.sql`"createdAt" < ${cutoffs.uploadAttemptsBefore}`,
           ),
+          quizRuns: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"QuizRun"`,
+            this.staleQuizRuns(cutoffs),
+          ),
         };
         return { locked: true, deleted };
       },
@@ -207,6 +220,26 @@ export class MaintenanceService {
         ? await this.communityModeration.retryNotifications(now)
         : { ...NO_RETRY };
     return { ...result, retried, durationMs: Date.now() - started };
+  }
+
+  /** Une partie terminée reste tant qu'aucune autre, encore classée, ne la dépasse. */
+  private staleQuizRuns(cutoffs: MaintenanceCutoffs): Prisma.Sql {
+    const ranked = `${RANKED_ID_PREFIX}%`;
+    return Prisma.sql`
+      ("completedAt" IS NULL AND "expiresAt" < ${cutoffs.quizOpenRunsBefore})
+      OR ("completedAt" < ${cutoffs.quizRunsBefore} AND (
+        "completedAt" <= ${cutoffs.quizRankingSince}
+        OR "questionIds"[1] NOT LIKE ${ranked}
+        OR EXISTS (
+          SELECT 1 FROM "QuizRun" b
+          WHERE b."userId" = "QuizRun"."userId"
+            AND b."difficulty" = "QuizRun"."difficulty"
+            AND b."questionIds"[1] LIKE ${ranked}
+            AND b."completedAt" > ${cutoffs.quizRankingSince}
+            AND (b."score" > "QuizRun"."score" OR (b."score" = "QuizRun"."score"
+              AND (b."completedAt", b."id") < ("QuizRun"."completedAt", "QuizRun"."id")))
+        )
+      ))`;
   }
 
   /**
