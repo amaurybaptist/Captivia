@@ -86,8 +86,8 @@ export class CareAgendaService {
       })),
       ...medications.map((m) => ({
         key: `medication:${m.id}`,
-        kind: 'medication',
         ...m,
+        kind: 'medication',
         title: m.name,
       })),
       ...appointments.map((a) => ({
