@@ -1,40 +1,35 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button, buttonClasses, cx } from '@/components/ui';
+import { Button, buttonClasses } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { indexOf, reduceRound, scenariosOf, type GameRound, type RoundAction } from '@/lib/habitat/game/round';
-import { MOST_FAULTS, judge } from '@/lib/habitat/game/scenario';
+import { MOST_FAULTS, judge, repairedState } from '@/lib/habitat/game/scenario';
 import { speciesOf } from '@/lib/habitat/game/state';
 import type { Scenario, Topic } from '@/lib/habitat/game/types';
+import { webglAvailable } from '../studio/SceneLoading';
+import { useMotionAllowed } from '../studio/useMotionAllowed';
+import { ActionBar } from './ActionBar';
 import { GameAnswer, findingId } from './GameAnswer';
+import { GameSearch } from './GameSearch';
 import { GameStage, type StageMark } from './GameStage';
 import { GameSummary } from './GameSummary';
 import { studioHref } from './links';
 import { useGameText } from './useGameText';
 
-function marksOf(scenario: Scenario, round: GameRound, status: (key: 'found' | 'missed' | 'wrong') => string): StageMark[] {
+/** Temps laissé à chaque réparation : le fondu, puis de quoi voir ce qui a changé. */
+const REPAIR_MS = 1500;
+
+function marksOf(scenario: Scenario, round: GameRound, repaired: number, status: (key: 'found' | 'missed' | 'wrong') => string): StageMark[] {
   const number = (topic: Topic) => scenario.rows.indexOf(topic) + 1;
   if (round.phase === 'search') {
     return scenario.rows.map((topic) => ({ topic, number: number(topic), state: round.picks.includes(topic) ? 'picked' : 'open' }));
   }
-  // Une fois réparé, l'habitat n'a plus que des points réglés.
-  if (round.phase === 'repaired') return scenario.faults.map(({ topic }) => ({ topic, number: number(topic), state: 'found' }));
+  // Chaque erreur réparée passe au vert ; une fois tout réparé, il ne reste que des points réglés.
+  if (round.phase === 'repaired') return scenario.faults.map(({ topic }, i) => ({ topic, number: number(topic), state: i < repaired ? 'found' : 'missed' }));
   const { found, missed, wrong } = judge(scenario, round.answers[round.answers.length - 1] ?? []);
   return (['found', 'missed', 'wrong'] as const).flatMap((state) => ({ found, missed, wrong })[state].map((topic) => ({ topic, number: number(topic), state, status: status(state) })));
-}
-
-/** Barre d'action : sous le pouce au-dessus des onglets, dans la page sur un grand écran. */
-function ActionBar({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <div aria-hidden="true" className="h-16 lg:hidden" />
-      <div className="noprint fixed inset-x-0 bottom-[calc(var(--tabbar-h,60px)+env(safe-area-inset-bottom,0px))] z-20 border-t border-line-strong bg-paper px-[max(var(--gutter,16px),env(safe-area-inset-left,0px))] py-2 lg:static lg:border-0 lg:p-0">
-        <div className="flex gap-2 lg:flex-wrap">{children}</div>
-      </div>
-    </>
-  );
 }
 
 interface GamePlayProps {
@@ -58,6 +53,13 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
   const { phase, picks, answers } = round;
   const index = indexOf(round);
   const scenario = scenarios[index];
+  const motionAllowed = useMotionAllowed();
+  const [supported, setSupported] = useState(webglAvailable);
+  const [plan, setPlan] = useState(false);
+  const [described, setDescribed] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  /** Nombre d'erreurs déjà réparées pendant la réparation ; `null` quand rien n'est en cours. */
+  const [step, setStep] = useState<number | null>(null);
 
   // La capture avant réparation prend un instant : l'action part toujours de l'état le plus récent.
   const latest = useRef(initial);
@@ -71,11 +73,42 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
     },
     [onChange],
   );
-  /** Garde l'image d'avant le temps du fondu, puis change la scène. */
-  const change = async (action: RoundAction) => {
-    await hold.current?.();
-    act(action);
+  /** Si la scène a défilé hors de vue, elle revient : c'est elle qui change. */
+  const showStage = () => {
+    const box = stage.current?.querySelector('figure')?.getBoundingClientRect();
+    if (box && box.bottom < box.height * 0.6) stage.current?.querySelector('figure')?.scrollIntoView?.({ block: 'start' });
   };
+  /** Garde l'image d'avant le temps du fondu, puis change la scène. */
+  const compare = async () => {
+    showStage();
+    await hold.current?.();
+    setStep(null);
+    act({ type: 'compare' });
+  };
+  const repair = () => {
+    showStage();
+    setStep(motionAllowed && supported && !plan ? 0 : null);
+    act({ type: 'repair' });
+  };
+  const repaired = step ?? scenario.faults.length;
+  const habitat = useMemo(() => (phase === 'repaired' ? repairedState(scenario, repaired) : scenario.found), [phase, repaired, scenario]);
+  // Une erreur après l'autre, chacune en fondu ; passer à la suite ou revenir en arrière interrompt la réparation.
+  const steps = scenario.faults.length;
+  useEffect(() => {
+    if (step === null || phase !== 'repaired') return;
+    let current = true;
+    const timer = setTimeout(
+      async () => {
+        await hold.current?.();
+        if (current) setStep(step + 1 < steps ? step + 1 : null);
+      },
+      step === 0 ? 250 : REPAIR_MS,
+    );
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [phase, step, steps]);
 
   // Le clavier et le lecteur d'écran suivent la partie : l'habitat, puis sa correction.
   const searching = phase === 'search';
@@ -103,7 +136,10 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
     row?.scrollIntoView?.({ block: 'start' });
   };
   const nextButton = (variant: 'primary' | 'secondary') => (
-    <Button size="lg" variant={variant} wrap className="flex-1 lg:flex-none" onClick={() => act({ type: 'next', total: scenarios.length })}>
+    <Button size="lg" variant={variant} wrap className="flex-1 lg:flex-none" onClick={() => {
+        setStep(null);
+        act({ type: 'next', total: scenarios.length });
+      }}>
       {t(last ? 'finish' : 'next')}
     </Button>
   );
@@ -139,59 +175,35 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
       </div>
 
       <div className="habitat-studio-bench habitat-game-bench">
-        <GameStage key={index} habitat={phase === 'repaired' ? scenario.right : scenario.found} marks={marksOf(scenario, round, (key) => t(`status.${key}`))} onTouch={touch} onReady={keepHold} />
+        <div ref={stage} className="contents">
+          <GameStage
+            key={index}
+            supported={supported}
+            plan={plan}
+            onPlan={setPlan}
+            onFailure={() => setSupported(false)}
+            habitat={habitat}
+            marks={marksOf(scenario, round, repaired, (key) => t(`status.${key}`))}
+            onTouch={touch}
+            onReady={keepHold}
+          />
+        </div>
         <div className="grid min-w-0 content-start gap-5">
           {searching ? (
-            <form
-              className="grid gap-5"
-              onSubmit={(event) => {
-                event.preventDefault();
-                act({ type: 'check' });
-              }}
-            >
-              <fieldset className="m-0 min-w-0 border-0 p-0" aria-describedby="habitat-game-hint">
-                <legend className="p-0 font-display text-h4 font-semibold text-ink">{t('question')}</legend>
-                <p id="habitat-game-hint" className="m-0 mt-1 mb-3 text-ui text-ink-2">
-                  {t('hint')}
-                </p>
-                <ul className="m-0 grid list-none gap-2 p-0">
-                  {scenario.rows.map((topic, i) => {
-                    const checked = picks.includes(topic);
-                    return (
-                      <li key={topic}>
-                        <label
-                          className={cx(
-                            'flex min-h-13 cursor-pointer items-center gap-3 rounded-control border px-3 py-2 transition-colors',
-                            'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-focus',
-                            checked ? 'border-accent bg-accent-soft' : 'border-line-field bg-surface hover:border-accent hover:bg-sunken',
-                          )}
-                        >
-                          <span aria-hidden="true" className={cx('w-4 shrink-0 text-center font-mono text-ui', checked ? 'text-accent-text' : 'text-ink-2')}>
-                            {i + 1}
-                          </span>
-                          <span className="grid min-w-0 flex-1">
-                            <span className="text-body font-medium text-ink">{t(`topics.${topic}`)}</span>
-                            <span className="text-ui text-ink-2">{text.value(scenario.found, topic)}</span>
-                          </span>
-                          <input type="checkbox" className="habitat-game-anchor size-5 shrink-0 accent-accent" checked={checked} onChange={() => act({ type: 'toggle', topic })} />
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </fieldset>
-              <p role="status" className="m-0 text-ui text-ink-2">
-                {picks.length ? t('picked', { count: picks.length }) : t('pickFirst')}
-              </p>
-              <ActionBar>
-                <Button type="submit" size="lg" disabled={picks.length === 0} className="flex-1 lg:flex-none">
-                  {t('check')}
-                </Button>
-              </ActionBar>
-            </form>
+            <GameSearch
+              scenario={scenario}
+              picks={picks}
+              hints={round.hints}
+              pictured={supported && !plan}
+              described={described}
+              onDescribe={setDescribed}
+              onToggle={(topic) => act({ type: 'toggle', topic })}
+              onHint={() => act({ type: 'hint', scenario })}
+              onCheck={() => act({ type: 'check' })}
+            />
           ) : (
             <>
-              <GameAnswer scenario={scenario} picks={answers[index]} repaired={phase === 'repaired'} verdictRef={verdict} />
+              <GameAnswer scenario={scenario} picks={answers[index]} repair={phase !== 'repaired' ? null : { done: repaired, next: step === null ? null : scenario.faults[repaired].topic }} verdictRef={verdict} />
               <p className="m-0 text-ui">
                 <Link href={studioHref(scenario)} className={buttonClasses({ variant: 'quiet', size: 'sm', wrap: true, className: '-ml-3' })}>
                   {t('openStudio')}
@@ -200,14 +212,14 @@ export function GamePlay({ initial, onChange, onNewRound, onLeave }: GamePlayPro
               <ActionBar>
                 {phase === 'answer' ? (
                   <>
-                    <Button size="lg" wrap className="flex-1 lg:flex-none" onClick={() => void change({ type: 'repair' })}>
+                    <Button size="lg" wrap className="flex-1 lg:flex-none" onClick={repair}>
                       {t('repair')}
                     </Button>
                     {nextButton('secondary')}
                   </>
                 ) : (
                   <>
-                    <Button size="lg" variant="secondary" wrap className="flex-1 lg:flex-none" onClick={() => void change({ type: 'compare' })}>
+                    <Button size="lg" variant="secondary" wrap className="flex-1 lg:flex-none" onClick={() => void compare()}>
                       {t('compare')}
                     </Button>
                     {nextButton('primary')}

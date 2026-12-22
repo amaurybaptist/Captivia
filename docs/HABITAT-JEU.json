@@ -1,27 +1,25 @@
 {
-  "_note": "Jeu « Qu'est-ce qui cloche ? » : les seules erreurs que le jeu a le droit de mettre en scène, espèce par espèce. Chaque ligne s'appuie sur une citation de docs/HABITAT-SOURCES.json : `quote` en reprend un passage exact, `text` dit pourquoi (warnings.* et items.* : textes de l'atelier ; reasons.* : habitatGame.reasons). Sans `quote`, la citation est celle de l'avertissement nommé dans `text`. `types` : sols concernés. `atLeast` : valeur lue dans la citation. `node scripts/build-habitat-data.mjs` refuse une citation introuvable.",
+  "_note": "Jeu « Qu'est-ce qui cloche ? » : ce que le jeu a le droit de dire, espèce par espèce, toujours adossé à une citation de docs/HABITAT-SOURCES.json (`quote` en reprend un passage exact). `species` : les seules erreurs permises. Une erreur exige une source qui impose, interdit, décrit un dommage, ou publie une plage dont le relevé sort franchement. `advice` : une préférence ou une suggestion (« prefer », « appreciate », « provide branches ») n'est jamais une erreur ; elle s'affiche après la réponse, comme conseil. `right` : `unjudged` retire un sujet sur lequel les sources citées se contredisent ; les autres valeurs fixent l'habitat correct là où elles se rejoignent. `text` : warnings.* et items.* (textes de l'atelier), reasons.* et advice.* (habitatGame). Sans `quote`, la citation est celle de l'avertissement nommé dans `text`. `types` : sols concernés. `atLeast` : valeur lue dans la citation. `males` : l'erreur ne vaut que pour des mâles, le jeu l'écrit. `node scripts/build-habitat-data.mjs` refuse une citation introuvable.",
   "species": {
     "betta": [
       { "fault": "size_small", "text": "warnings.bowl_too_small" },
       { "fault": "water_cold", "text": "warnings.room_temperature_too_cold" },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "Siamese fighting fish prefer low flow as this mimics their natural habitat." },
-      { "fault": "company_many", "text": "warnings.two_males_fight" },
+      { "fault": "company_many", "males": true, "text": "warnings.two_males_fight" },
       { "fault": "lid_missing", "text": "reasons.jumps_out", "quote": "Siamese fighting fish are excellent jumpers, so the tank should be fitted with a lid to prevent escape." }
     ],
     "neon": [
-      { "fault": "size_small", "text": "reasons.below_minimum", "quote": "An aquarium with base dimensions of 60 ∗ 30 cm 24 ∗ 12 in or larger is recommended." },
+      { "fault": "size_small", "text": "reasons.below_advised", "quote": "An aquarium with base dimensions of 60 ∗ 30 cm 24 ∗ 12 in or larger is recommended." },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "With tropical fish, you must include a tank heater and set it to the correct temperature for the species." },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "Keep in mind that tetras generally prefer slow to moderate water flow, so avoid overly strong currents." },
+      { "fault": "flow_strong", "text": "reasons.strong_current", "quote": "avoid overly strong currents" },
       { "fault": "company_few", "text": "warnings.small_group_stress" },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Tetras tend to like dark, shady habitats with lots of cover." },
-      { "fault": "lid_missing", "text": "reasons.lid_essential", "quote": "Aquarium lighting (full-spectrum recommended) Tank cover" }
+      { "fault": "lid_missing", "text": "reasons.lid_essential", "quote": "Essential supplies include: An appropriately sized aquarium Quality food (both dry and frozen options) Water filter Heater and thermometer Water conditioner Water test kit Substrate (gravel, sand, or planted substrate) Aquarium lighting (full-spectrum recommended) Tank cover" }
     ],
     "guppy": [
-      { "fault": "size_small", "text": "reasons.below_minimum", "quote": "For a group of six to ten males I would be comfortable stocking them in a 54-litre (12 gal) 60x30x30cm" },
+      { "fault": "size_small", "text": "reasons.below_advised", "quote": "For a group of six to ten males I would be comfortable stocking them in a 54-litre (12 gal) 60x30x30cm" },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "For example, guppies can tolerate 22–28ºC" },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "For a guppy tank, you don't want excessive flow" },
+      { "fault": "flow_strong", "text": "reasons.strong_current", "quote": "you don't want excessive flow, so choose a filter appropriate for the aquarium and avoid creating a strong current" },
       { "fault": "ph_low", "text": "warnings.soft_water_unsuitable" },
-      { "fault": "company_few", "text": "reasons.better_in_group", "quote": "Instead, they thrive when kept in groups of three or more guppies of the same species." },
+      { "fault": "company_few", "text": "reasons.never_alone", "quote": "Guppies are highly social fish and should never be housed alone." },
       { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Guppies require plenty of plants and hiding places to feel safe in their environment." },
       { "fault": "lid_missing", "text": "reasons.jumps_out", "quote": "Use a fitted lid or canopy to prevent escape and injury." }
     ],
@@ -36,7 +34,6 @@
       { "fault": "size_small", "text": "warnings.bowl_too_small" },
       { "fault": "water_hot", "text": "warnings.not_tropical" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.gravel_swallowed", "quote": "Avoid gravel that's small enough for the fish to swallow." },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "Generally, goldfish prefer water with slow to moderate circulation." },
       { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Goldfish are prey animals and thus require adequate plant cover to prevent stress and facilitate activity." },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "All fish tanks for goldfish should be secured with a tightly fitting lid to prevent escape." }
     ],
@@ -49,25 +46,21 @@
     "angelfish": [
       { "fault": "size_small", "text": "warnings.tall_tank_needed" },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "A heater is required to maintain a suitable temperature all year round." },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "Gentle water flow preferred." },
       { "fault": "company_few", "text": "warnings.stress_if_single" }
     ],
     "platy": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "It is recommended that an aquarium of at least 45 litres for a small group of platies" },
       { "fault": "water_hot", "text": "reasons.out_of_range", "quote": "Temperature : 20 – 26 °C" },
-      { "fault": "ph_low", "text": "warnings.soft_acidic_water" },
-      { "fault": "company_few", "text": "reasons.better_in_group", "quote": "it is suggested that at least three are kept together (two females to each male) to reduce stress on females" }
+      { "fault": "ph_low", "text": "warnings.soft_acidic_water" }
     ],
     "dwarfgourami": [
-      { "fault": "size_small", "text": "reasons.below_minimum", "quote": "56 litre tank is just about big enough for a pair provided it is set up correctly" },
+      { "fault": "size_small", "text": "reasons.below_advised", "quote": "56 litre tank is just about big enough for a pair provided it is set up correctly" },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "A heater is required to maintain a suitable temperature all year round." },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "dwarf gouramis do not appreciate fast-moving or turbulent water." },
       { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "provided they have sufficient hiding places and shady areas" }
     ],
     "shrimp": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "as small as 15 l/3.3 gal. Anything less is not really suitable" },
-      { "fault": "water_hot", "text": "reasons.out_of_range", "quote": "I find they live longest and breed best between 21-26°C" },
-      { "fault": "company_few", "text": "reasons.better_in_group", "quote": "I prefer to keep them in groups of at least six, as in smaller numbers they can become shy." }
+      { "fault": "water_hot", "text": "reasons.out_of_range", "quote": "I find they live longest and breed best between 21-26°C" }
     ],
     "axolotl": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "adult axolotls should be kept in a minimum 78 liter (20 gallon) aquarium" },
@@ -88,7 +81,6 @@
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "It is recommended that an aquarium of at least a metre long is used for the smaller species of freshwater turtles (under 15cm)." },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "A submersible heater should be used to maintain water temperature at 72 to 78 degrees." },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.gravel_swallowed", "quote": "Larger gravel can be used, provided it is too large to fit in the mouth." },
-      { "fault": "flow_strong", "text": "reasons.gentle_flow", "quote": "keep in mind that common musk turtles like slow-flowing conditions" },
       { "fault": "platform_missing", "text": "warnings.no_dry_basking_area" },
       { "fault": "uvb_missing", "text": "warnings.uvb_even_if_rarely_basking", "quote": "High-quality UVB bulbs are especially necessary for helping turtles metabolize calcium" },
       { "fault": "company_many", "text": "reasons.feeding_injuries", "quote": "Most nonbreeding pet snakes and aquatic turtles are best maintained as single pets, because trauma while feeding is common in groups." }
@@ -97,7 +89,7 @@
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "would require an enclosure of at least 90 x 45 x 45cm" },
       { "fault": "ground_avoid", "types": ["coco", "aspen"], "text": "reasons.ground_not_advised", "quote": "Wood shavings or chips of all kinds Coconut fiber/coir" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.ground_blocks_gut", "quote": "Gravel and pebbles are not recommended for terrestrial species" },
-      { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "Include several hides throughout either end of the vivarium so the gecko can choose the temperature without having to compromise feeling secure." },
+      { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "Hides or shelters must be provided in different areas across the thermogradient." },
       { "fault": "shelter_no_humid", "text": "items.hide_humid", "quote": "A humid hide is also required to provide a local area of usable humidity" },
       { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "Basking surface temperature: 94-97°F (34-36°C)" },
       { "fault": "cool_high", "text": "reasons.no_cool_side", "quote": "The other end should be cooler, 24-26°C." },
@@ -112,8 +104,7 @@
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "A 120cm long x 60cm high x 60 cm wide vivarium is the minimum size you'll need for one adult dragon." },
       { "fault": "ground_avoid", "types": ["cypress", "aspen"], "text": "reasons.ground_blocks_gut", "quote": "Wood products (bark, shavings, etc.) — causes impaction if accidentally ingested" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.ground_blocks_gut", "quote": "Gravel and pebbles are not recommended for terrestrial species" },
-      { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "a hide at both ends of the vivarium so the bearded dragon can feel secure" },
-      { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "Provide stones and branches for climbing" },
+      { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "Hides or shelters must be provided in different areas across the thermogradient." },
       { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "Basking side surface temperature — 108-113°F (42-45°C)" },
       { "fault": "cool_high", "text": "reasons.no_cool_side", "quote": "to a cooler (22–26°C) shaded end" },
       { "fault": "humidity_high", "text": "reasons.out_of_range", "quote": "which should normally be around 30–40 percent" },
@@ -129,10 +120,8 @@
       { "fault": "ground_avoid", "types": ["cypress"], "text": "reasons.ground_blocks_gut", "quote": "Bark/Wood chips (of any kind) — These can cause legitimate impaction" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.ground_blocks_gut", "quote": "Gravel and pebbles are not recommended for terrestrial species" },
       { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "Include at least two hides, one at either end of the vivarium" },
-      { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "Corn snakes are active and will climb if given the opportunity, so provide branches" },
-      { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "Adjust the thermostat while checking the basking temperature using a digital thermometer until the basking zone reaches 28–30°C." },
+      { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "Basking temperature: 90°F (32°C)" },
       { "fault": "cool_high", "text": "reasons.no_cool_side", "quote": "The cool end should be 20–24°C." },
-      { "fault": "humidity_high", "text": "reasons.out_of_range", "quote": "which should be around 40–50 percent" },
       { "fault": "uvb_missing", "text": "reasons.uvb_required", "quote": "Corn snakes require a gradient of UVB within their enclosure" },
       { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Provide a dish filled with clean, fresh water at the cool end of the vivarium" },
       { "fault": "company_many", "text": "reasons.solitary", "quote": "You should keep corn snakes on their own because they lead a solitary life in the wild." },
@@ -146,8 +135,7 @@
       { "fault": "ground_avoid", "types": ["paper_bedding"], "text": "reasons.ground_too_dry", "quote": "Carefresh — Dusty, can’t hold humidity" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.ground_blocks_gut", "quote": "Gravel and pebbles are not recommended for terrestrial species" },
       { "fault": "shelter_none", "text": "warnings.bare_open_space_stress" },
-      { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "add several hides at both ends of the vivarium" },
-      { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "Royal pythons love to climb in the open in low light, so include decorations such as branches in the vivarium." },
+      { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "ball pythons need at least 2 hides : one on the cool end of the enclosure, and the other on the warm end" },
       { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "check the basking zone temperature using a digital thermometer until it reaches 30–32°C" },
       { "fault": "cool_high", "text": "reasons.no_cool_side", "quote": "another at the cool end, which should measure 24–26°C" },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "which should normally be around 50–60 percent" },
@@ -172,24 +160,24 @@
     "crested": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "An adult requires a 45cm wide by 60 cm tall and 45cm deep enclosure at minimum." },
       { "fault": "ground_avoid", "types": ["cypress"], "text": "reasons.ground_blocks_gut", "quote": "bark and wood chips (impaction risk)" },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Crested geckos will typically hide during the day so provide half coconut shells or cork bark tubes for this." },
+      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "plants are a must. They’re attractive and provide great hiding and climbing opportunities for your pet." },
       { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "You will need to provide branches or vines to allow them to do this." },
       { "fault": "heat_high", "text": "warnings.overheating" },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "The normal level of humidity should be 40-50%" },
       { "fault": "uvb_missing", "text": "reasons.uvb_required", "quote": "Crested geckos need a gradient of UVB in their enclosure" },
       { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "you must provide a dish of clean, fresh water at all times" },
-      { "fault": "company_many", "text": "reasons.best_alone", "quote": "It is best to keep these geckos singly and you must not keep males with others permanently." },
+      { "fault": "company_many", "males": true, "text": "warnings.male_aggression" },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "The vivarium must be secure to prevent escape" },
       { "fault": "lid_airtight", "text": "reasons.stale_air", "quote": "Good ventilation is essential to prevent bacterial infections." }
     ],
     "daygecko": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "the minimum recommended enclosure size for a single giant day gecko is" },
       { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "They also need places to hide that are not on the ground." },
-      { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "mehrere verzweigte Kletteräste" },
+      { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "Versteckplatz; mehrere verzweigte Kletteräste; Wasserbecken" },
       { "fault": "heat_high", "text": "reasons.out_of_range", "quote": "Basking area temperature: 85-90°F (29-32°C)" },
       { "fault": "humidity_low", "text": "warnings.humidity_extremes" },
       { "fault": "uvb_missing", "text": "warnings.uvb_vital" },
-      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "always keep a bowl of clean water available" }
+      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Versteckplatz; mehrere verzweigte Kletteräste; Wasserbecken" }
     ],
     "chameleon": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "the minimum recommended enclosure size for a single veiled chameleon is" },
@@ -203,13 +191,11 @@
       { "fault": "lid_airtight", "text": "reasons.stagnant_air", "quote": "Stagnant air, regardless of how humid, is unhealthy." }
     ],
     "dartfrog": [
-      { "fault": "size_small", "text": "reasons.below_minimum", "quote": "an 18x18x18-inch terrarium is a good starting size" },
       { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Das Gehege muss Versteckmöglichkeiten wie Höhlen, Spalten, echte oder künstliche Pflanzen, Laub oder vergleichbare Strukturen aufweisen." },
       { "fault": "air_high", "text": "reasons.out_of_range", "quote": "Provide a temperature gradient of 72-80°F (22-27°C) during the day." },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "Strive for a relative humidity of 80-100%." },
       { "fault": "uvb_missing", "text": "reasons.uvb_bones", "quote": "Ultraviolet B (UVB) lighting is required to prevent metabolic bone disease in amphibians" },
-      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Provide a shallow water dish and lightly mist the enclosure regularly." },
-      { "fault": "company_many", "text": "warnings.territorial_aggression" },
+      { "fault": "company_many", "text": "warnings.territorial_aggression", "quote": "Dendrobates tinctorius, are better kept in pairs or individually due to territorial aggression" },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "Die Gehege müssen ausbruchsicher konstruiert sein." }
     ],
     "treefrog": [
@@ -236,7 +222,7 @@
     "stickinsect": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "a cage of at least 30 x 30 x 60 cm height should be provided for 3 – 4 adult couples" },
       { "fault": "branches_missing", "text": "reasons.lives_on_branches", "quote": "Make sure the stick insects have enough strong branches with leaves to hang from and eat of." },
-      { "fault": "air_low", "text": "reasons.out_of_range", "quote": "This species will do best at 22 – 26° C" },
+      { "fault": "air_low", "text": "reasons.out_of_range", "quote": "This species will do best at 22 – 26° C, but will tolerate 18 – 20° C and have a slower growth rate." },
       { "fault": "humidity_low", "text": "warnings.failed_moult" },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "The door needs to open easily and seal snugly." },
       { "fault": "lid_airtight", "text": "warnings.stagnant_humid_air" }
@@ -244,7 +230,7 @@
     "mantis": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "For an adult this means is at least 27 cm in height and 18 cm in width." },
       { "fault": "branches_missing", "text": "reasons.hangs_to_moult", "quote": "a stick or branch should be provided for the insect to hang from when it sheds its skin" },
-      { "fault": "air_low", "text": "reasons.out_of_range", "quote": "as a general rule 20°C to 25°C will be ideal" },
+      { "fault": "air_low", "text": "reasons.out_of_range", "quote": "At night it can be cooler than daytime but at least 17 ° C." },
       { "fault": "humidity_high", "text": "warnings.excess_humidity_kills" },
       { "fault": "company_many", "text": "reasons.eat_each_other", "quote": "Sooner or later there will only be one left in the group enclosure." },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "For most bugs this means the enclosure needs a lid" },
@@ -260,5 +246,52 @@
       { "fault": "company_many", "text": "warnings.fights_can_kill" },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "A secure lid and doors" }
     ]
+  },
+  "advice": {
+    "betta": [
+      { "topic": "flow", "text": "advice.calm_water", "quote": "Siamese fighting fish prefer low flow as this mimics their natural habitat." }
+    ],
+    "neon": [
+      { "topic": "shelter", "text": "advice.shady_cover", "quote": "Tetras tend to like dark, shady habitats with lots of cover." }
+    ],
+    "goldfish": [
+      { "topic": "flow", "text": "advice.calm_water", "quote": "Generally, goldfish prefer water with slow to moderate circulation." }
+    ],
+    "angelfish": [
+      { "topic": "flow", "text": "advice.calm_water", "quote": "Gentle water flow preferred." }
+    ],
+    "platy": [
+      { "topic": "company", "text": "advice.three_or_more", "quote": "it is suggested that at least three are kept together (two females to each male) to reduce stress on females" }
+    ],
+    "dwarfgourami": [
+      { "topic": "flow", "text": "advice.calm_water", "quote": "dwarf gouramis do not appreciate fast-moving or turbulent water. Try to keep flow to a minimum in any set-up containing them." }
+    ],
+    "shrimp": [
+      { "topic": "company", "text": "advice.six_or_more", "quote": "I prefer to keep them in groups of at least six, as in smaller numbers they can become shy." }
+    ],
+    "muskturtle": [
+      { "topic": "flow", "text": "advice.calm_water", "quote": "keep in mind that common musk turtles like slow-flowing conditions" }
+    ],
+    "bearded": [
+      { "topic": "branches", "text": "advice.climbing", "quote": "Provide stones and branches for climbing" }
+    ],
+    "corn": [
+      { "topic": "branches", "text": "advice.climbing", "quote": "Corn snakes are active and will climb if given the opportunity, so provide branches" }
+    ],
+    "python": [
+      { "topic": "branches", "text": "advice.climbing", "quote": "Royal pythons love to climb in the open in low light, so include decorations such as branches in the vivarium." }
+    ],
+    "hognose": [
+      { "topic": "uvb", "text": "advice.uvb", "quote": "For these reasons ReptiFiles recommends providing UVB as part of your hognose snake’s setup." }
+    ],
+    "dartfrog": [
+      { "topic": "dish", "text": "advice.shallow_dish", "quote": "Provide a shallow water dish and lightly mist the enclosure regularly." }
+    ]
+  },
+  "right": {
+    "guppy": { "company": 5 },
+    "bearded": { "basking": 42 },
+    "corn": { "unjudged": ["humidity"], "cool": 24 },
+    "crested": { "humidity": 60 }
   }
 }

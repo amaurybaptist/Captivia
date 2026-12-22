@@ -2,8 +2,8 @@
  * Fabrique les habitats du jeu. La même graine donne toujours la même partie : elle se reprend après
  * un rechargement sans enregistrer autre chose que la graine, et l'habitat du jour est le même partout.
  */
-import { GAME_PROOFS, GAME_SPECIES_IDS, rightState, speciesOf, topicsOf, withFault } from './state';
-import { FAULT_TOPIC, TOPICS, type Judgement, type Proof, type Scenario, type Scope, type Topic } from './types';
+import { GAME_ADVICE, GAME_PROOFS, GAME_SPECIES_IDS, rightState, speciesOf, topicsOf, withFault } from './state';
+import { FAULT_KIND, FAULT_TOPIC, TOPICS, type Fault, type FaultKind, type HabitatState, type Judgement, type Scenario, type Scope, type Topic } from './types';
 
 /** Suite de nombres entre 0 et 1, entièrement fixée par le texte donné. */
 export function randomOf(text: string): () => number {
@@ -29,35 +29,51 @@ function shuffled<T>(list: readonly T[], random: () => number): T[] {
 const faultTopics = (speciesId: string): Topic[] => [...new Set(GAME_PROOFS[speciesId].map((proof) => FAULT_TOPIC[proof.fault]))];
 
 interface Difficulty {
-  faults: number;
+  /** Nature voulue de chaque erreur ; à défaut, une autre erreur prouvée la remplace. */
+  faults: readonly (FaultKind | 'any')[];
   rows: number;
   announced: boolean;
 }
 
-/** Cinq habitats, de une à quatre erreurs ; leur nombre est annoncé pour les trois premiers. */
+/** On commence par ce qui se voit, puis viennent les relevés, puis ce qu'il faut savoir de l'espèce. */
 export const LEVELS: readonly Difficulty[] = [
-  { faults: 1, rows: 5, announced: true },
-  { faults: 2, rows: 6, announced: true },
-  { faults: 2, rows: 6, announced: true },
-  { faults: 3, rows: 7, announced: false },
-  { faults: 4, rows: 8, announced: false },
+  { faults: ['seen'], rows: 5, announced: true },
+  { faults: ['seen', 'read'], rows: 6, announced: true },
+  { faults: ['read', 'known'], rows: 6, announced: true },
+  { faults: ['known', 'read', 'seen'], rows: 7, announced: false },
+  { faults: ['known', 'known', 'read', 'any'], rows: 8, announced: false },
 ];
-export const MOST_FAULTS = Math.max(...LEVELS.map((level) => level.faults));
+export const MOST_FAULTS = Math.max(...LEVELS.map((level) => level.faults.length));
 
-export function buildScenario(speciesId: string, seed: string, level: Difficulty): Scenario {
+/** `seen` : sujets déjà en faute plus tôt dans la partie, choisis en dernier pour varier. */
+export function buildScenario(speciesId: string, seed: string, level: Difficulty, seen: ReadonlySet<Topic> = new Set()): Scenario {
   const random = randomOf(`${seed}:${speciesId}`);
   const right = rightState(speciesId, Math.floor(random() * 4));
-  const chosen = shuffled(faultTopics(speciesId), random).slice(0, level.faults);
-  let found = right;
-  const faults = TOPICS.filter((topic) => chosen.includes(topic)).map((topic) => {
-    const options = GAME_PROOFS[speciesId].filter((proof) => FAULT_TOPIC[proof.fault] === topic);
-    const proof: Proof = options[Math.floor(random() * options.length)];
-    found = withFault(found, proof, random());
-    return { topic, code: proof.fault, proof };
-  });
-  const others = shuffled(topicsOf(right).filter((topic) => !chosen.includes(topic)), random).slice(0, Math.max(0, level.rows - faults.length));
-  return { speciesId, found, right, faults, rows: TOPICS.filter((topic) => chosen.includes(topic) || others.includes(topic)), announced: level.announced };
+  const proofs = shuffled(GAME_PROOFS[speciesId], random).sort((a, b) => Number(seen.has(FAULT_TOPIC[a.fault])) - Number(seen.has(FAULT_TOPIC[b.fault])));
+  const chosen = new Map<Topic, Fault>();
+  for (const kind of level.faults) {
+    const free = proofs.filter((proof) => !chosen.has(FAULT_TOPIC[proof.fault]));
+    const proof = free.find((entry) => kind === 'any' || FAULT_KIND[entry.fault] === kind) ?? free[0];
+    if (proof) chosen.set(FAULT_TOPIC[proof.fault], { topic: FAULT_TOPIC[proof.fault], code: proof.fault, proof, pick: random() });
+  }
+  const faults = TOPICS.flatMap((topic) => chosen.get(topic) ?? []);
+  const others = shuffled(topicsOf(right).filter((topic) => !chosen.has(topic)), random).slice(0, Math.max(1, level.rows - faults.length));
+  const advice = shuffled((GAME_ADVICE[speciesId] ?? []).filter((entry) => !chosen.has(entry.topic)), random)[0] ?? null;
+  return {
+    speciesId,
+    found: withFaults(right, faults),
+    right,
+    faults,
+    rows: TOPICS.filter((topic) => chosen.has(topic) || others.includes(topic)),
+    announced: level.announced,
+    advice,
+  };
 }
+
+const withFaults = (right: HabitatState, faults: readonly Fault[]) => faults.reduce((state, { proof, pick }) => withFault(state, proof, pick), right);
+
+/** L'habitat une fois les `count` premières erreurs réparées, dans l'ordre de la liste. */
+export const repairedState = ({ right, faults }: Scenario, count: number): HabitatState => (count >= faults.length ? right : withFaults(right, faults.slice(count)));
 
 const isWater = (speciesId: string) => ['freshwater', 'marine', 'paludarium'].includes(speciesOf(speciesId).layout);
 const inScope = (scope: Scope) => (speciesId: string) => scope === 'all' || (scope === 'water') === isWater(speciesId);
@@ -70,10 +86,29 @@ export function buildRound(seed: string, scope: Scope): Scenario[] {
   const picked: string[] = Array.from({ length: LEVELS.length }, () => '');
   // Le dernier habitat d'abord : il lui faut une espèce avec assez de sujets d'erreur.
   for (let i = LEVELS.length - 1; i >= 0; i -= 1) {
-    const enough = pool.filter((id) => !picked.includes(id) && faultTopics(id).length >= LEVELS[i].faults);
+    const enough = pool.filter((id) => !picked.includes(id) && faultTopics(id).length >= LEVELS[i].faults.length);
     picked[i] = enough.find((id) => scope !== 'all' || isWater(id) === ((i % 2 === 0) === waterFirst)) ?? enough[0];
   }
-  return picked.map((speciesId, i) => buildScenario(speciesId, `${seed}:${i}`, LEVELS[i]));
+  const seen = new Set<Topic>();
+  return picked.map((speciesId, i) => {
+    const scenario = buildScenario(speciesId, `${seed}:${i}`, LEVELS[i], seen);
+    scenario.faults.forEach((fault) => seen.add(fault.topic));
+    return scenario;
+  });
+}
+
+/**
+ * Un indice : deux lignes à comparer avec ce que demande l'espèce, dont une seule ne va pas.
+ * Vide quand il ne reste plus rien à désigner.
+ */
+export function nextHint({ faults, rows, found }: Scenario, picks: readonly Topic[], given: readonly Topic[]): Topic[] {
+  const wrong = faults.map((fault) => fault.topic);
+  const open = wrong.filter((topic) => !given.includes(topic));
+  const target = open.find((topic) => !picks.includes(topic)) ?? open[0];
+  if (!target) return [];
+  const random = randomOf(`indice:${found.speciesId}:${found.variant}:${target}`);
+  const decoy = shuffled(rows.filter((topic) => !wrong.includes(topic) && !given.includes(topic)), random)[0];
+  return rows.filter((topic) => topic === target || topic === decoy);
 }
 
 /** Jour civil de l'appareil, « 2026-12-22 » : à la même date, le même habitat pour tout le monde. */
@@ -93,7 +128,7 @@ export function dailyScenario(day: string): Scenario {
   const before = shuffled(GAME_SPECIES_IDS, randomOf(`cycle:${cycle - 1}`));
   if (order[0] === before[count - 1]) [order[0], order[1]] = [order[1], order[0]];
   const random = randomOf(`day:${day}`);
-  return buildScenario(order[number - cycle * count], `day:${day}`, { faults: random() < 0.5 ? 2 : 3, rows: 7, announced: true });
+  return buildScenario(order[number - cycle * count], `day:${day}`, { faults: random() < 0.5 ? ['seen', 'read'] : ['seen', 'read', 'known'], rows: 7, announced: true });
 }
 
 export function judge(scenario: Scenario, picks: readonly Topic[]): Judgement {

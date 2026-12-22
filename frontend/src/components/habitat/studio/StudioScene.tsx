@@ -59,6 +59,9 @@ export interface SceneMarker {
   position?: Vec3;
   /** Jeu : choix ou correction, en plus du numéro. */
   state?: MarkerState;
+  /** Jeu : relevé de l'appareil, écrit dans le repère lui-même. */
+  reading?: string;
+  tone?: SceneTag['tone'];
 }
 export type MarkerState = 'open' | 'picked' | 'found' | 'missed' | 'wrong';
 export interface SceneTag {
@@ -789,6 +792,8 @@ function Creatures({ species, dimensions: d, sizing, items, count, animate }: { 
 interface Point {
   key: string;
   position: Vec3;
+  /** Texte dont dépend la largeur du repère. */
+  text?: string;
 }
 
 /** Traits de cote autour de la cuve, et position de leur valeur. */
@@ -813,7 +818,7 @@ const EDGE = 6;
 function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDivElement | null> }) {
   const invalidate = useThree((state) => state.invalidate);
   const boxes = useRef<{ node: HTMLElement; point: Vector3; w: number; h: number; x: number; y: number }[]>([]);
-  const signature = points.map((point) => `${point.key}@${point.position.map((n) => n.toFixed(3)).join()}`).join('|');
+  const signature = points.map((point) => `${point.key}${point.text ?? ''}@${point.position.map((n) => n.toFixed(3)).join()}`).join('|');
   useEffect(() => {
     const nodes = new Map([...(layer.current?.querySelectorAll<HTMLElement>('[data-point]') ?? [])].map((node) => [node.dataset.point, node]));
     boxes.current = points.flatMap(({ key, position }) => {
@@ -1037,7 +1042,7 @@ export default function StudioScene(props: StudioSceneProps) {
     return item ? [{ marker, position: [item.position[0], item.position[1] + item.size[1] * 0.72, item.position[2]] as Vec3 }] : [];
   });
   const points: Point[] = [
-    ...placed.map(({ marker, position }) => ({ key: marker.itemId, position })),
+    ...placed.map(({ marker, position }) => ({ key: marker.itemId, position, text: marker.reading })),
     ...tags.map((tag) => ({ key: `tag-${tag.id}`, position: tag.position })),
     ...(measures ? (['width', 'depth', 'height'] as const).map((side) => ({ key: `measure-${side}`, position: lines[side].at })) : []),
   ];
@@ -1141,9 +1146,17 @@ export default function StudioScene(props: StudioSceneProps) {
             title={marker.label}
             aria-pressed={marker.state === undefined ? activeItemId === marker.itemId : marker.state === 'open' || marker.state === 'picked' ? marker.state === 'picked' : undefined}
             data-state={marker.state}
+            data-tone={marker.tone}
             onClick={() => onSelect(activeItemId === marker.itemId ? null : marker.itemId)}
           >
-            {marker.number}
+            {marker.reading ? (
+              <>
+                <b>{marker.number}</b>
+                <span>{marker.reading}</span>
+              </>
+            ) : (
+              marker.number
+            )}
           </button>
         ))}
         {/* Mêmes valeurs dans « Les réglages à viser » : inutile de les lire deux fois. */}

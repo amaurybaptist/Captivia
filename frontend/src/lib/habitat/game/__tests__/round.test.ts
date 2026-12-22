@@ -33,6 +33,19 @@ describe('déroulé d’une partie', () => {
     expect(tallyOf(scenarios, round.answers)).toEqual({ found: 12, total: 12, wrong: 0 });
   });
 
+  it('un indice s’ajoute à la recherche, se compte, puis s’efface une fois la réponse validée', () => {
+    let round = newRound('free', 'abc');
+    const [scenario] = scenariosOf(round);
+    round = reduceRound(round, { type: 'hint', scenario });
+    expect(round.hints).toHaveLength(2);
+    expect(round.hinted).toBe(1);
+    // Une seule erreur dans cet habitat : rien de plus à désigner.
+    expect(reduceRound(round, { type: 'hint', scenario })).toBe(round);
+    round = play(round, [scenario.faults[0].topic]);
+    expect(round).toMatchObject({ hints: [], hinted: 1 });
+    expect(reduceRound(round, { type: 'hint', scenario })).toBe(round);
+  });
+
   it('l’habitat du jour tient en un seul habitat', () => {
     let round = newRound('daily', '2026-12-22');
     const [scenario] = scenariosOf(round);
@@ -49,7 +62,7 @@ describe('reprise', () => {
   it('retrouve la partie exacte après un rechargement, à chaque étape', () => {
     let round = newRound('free', 'abc', 'land');
     const [first] = scenariosOf(round);
-    for (const step of [{ type: 'toggle', topic: first.rows[0] }, { type: 'check' }, { type: 'repair' }, { type: 'next', total: 5 }] as const) {
+    for (const step of [{ type: 'hint', scenario: first }, { type: 'toggle', topic: first.rows[0] }, { type: 'check' }, { type: 'repair' }, { type: 'next', total: 5 }] as const) {
       round = reduceRound(round, step);
       saveRound('free', '7', round);
       expect(readRound('free', '7', '2026-12-22')).toEqual(round);
@@ -68,7 +81,7 @@ describe('reprise', () => {
     const round = newRound('free', 'abc');
     const [scenario] = scenariosOf(round);
     const absent = (['wheel', 'salinity', 'nest'] as const).find((topic) => !scenario.rows.includes(topic))!;
-    for (const bad of [null, 'x', {}, { ...round, seed: '../x' }, { ...round, kind: 'daily' }, { ...round, picks: ['inconnu'] }, { ...round, picks: ['size', 'size'] }, { ...round, picks: [absent] }, { ...round, phase: 'answer' }, { ...round, phase: 'finished', answers: [[scenario.rows[0]]] }]) {
+    for (const bad of [null, 'x', {}, { ...round, seed: '../x' }, { ...round, kind: 'daily' }, { ...round, picks: ['inconnu'] }, { ...round, picks: ['size', 'size'] }, { ...round, picks: [absent] }, { ...round, hints: [absent], hinted: 1 }, { ...round, hints: [scenario.rows[0]] }, { ...round, hinted: -1 }, { ...round, hinted: undefined }, { ...round, phase: 'answer' }, { ...round, phase: 'finished', answers: [[scenario.rows[0]]] }]) {
       expect(parseRound(bad)).toBeNull();
     }
     expect(parseRound(round)).toEqual(round);

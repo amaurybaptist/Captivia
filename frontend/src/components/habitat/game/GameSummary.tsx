@@ -64,7 +64,7 @@ export function GameSummary({ round, scenarios, onNewRound, onLeave }: GameSumma
           <h2 id="habitat-game-result" ref={heading} tabIndex={-1} className="m-0 scroll-mt-24 font-display text-h2 font-semibold text-ink outline-none">
             {t('summary.title', { found, total })}
           </h2>
-          <p className="m-0 text-body text-ink-2">{t('summary.wrong', { count: wrong })}</p>
+          <p className="m-0 text-body text-ink-2">{[t('summary.wrong', { count: wrong }), round.hinted ? t('summary.hints', { count: round.hinted }) : null].filter(Boolean).join(' ')}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button onClick={onNewRound}>{t(daily ? 'summary.tryFree' : 'summary.again')}</Button>

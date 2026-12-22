@@ -55,6 +55,13 @@
     top: calc(56px + env(safe-area-inset-top, 0px) + 8px);
     z-index: 20;
   }
+  /* `hidden` sur la racine ferait de body un conteneur de défilement : la scène ne collerait plus à la fenêtre. */
+  @supports (overflow: clip) {
+    html:has(.habitat-studio-bench),
+    html:has(.habitat-studio-bench) body {
+      overflow-x: clip;
+    }
+  }
 }
 
 /* Les repères sont posés par la scène (translate) ; le calque laisse passer les gestes. */

@@ -3353,11 +3353,19 @@
     "countHidden": "Hay entre 1 y {most} errores.",
     "question": "¿Qué hay que corregir?",
     "hint": "Toca un número en la imagen o marca las líneas correspondientes.",
+    "observe": "Obsérvalo en la imagen",
+    "describe": "Describir lo que se ve",
+    "hintAction": "Una pista",
+    "hintNeed": "Necesita: {value}",
+    "hintPair": "Compara las líneas {a} y {b}: una de las dos no está bien.",
+    "hintOne": "Mira con más atención la línea {a}.",
     "planHint": "La vista 3D no funciona en este dispositivo. El plano muestra el mismo hábitat y la lista recoge todas las mediciones.",
     "pickFirst": "Marca al menos una línea para comprobar.",
     "picked": "{count, plural, one {# línea marcada} other {# líneas marcadas}}",
+    "pickedMore": "{count, plural, one {# línea marcada} other {# líneas marcadas}} para {total, plural, one {un error} other {# errores}}",
     "check": "Comprobar",
     "verdict": {
+      "perfect": "{total, plural, one {Has encontrado el error, sin falsas alarmas} other {Has encontrado los # errores, sin falsas alarmas}}",
       "all": "{total, plural, one {Has encontrado el error} other {Has encontrado los # errores}}",
       "some": "{found, plural, one {# error encontrado} other {# errores encontrados}} de {total}",
       "none": "{total, plural, one {El error estaba en otra parte} other {Los errores estaban en otra parte}}"
@@ -3371,7 +3379,9 @@
     "wanted": "Lo que hace falta",
     "fine": "Aquí no hay nada que corregir.",
     "restFine": "Lo demás está bien: {list}.",
+    "adviceTitle": "Un consejo más",
     "repair": "Corregir el hábitat",
+    "repairing": "Reparando: {topic}",
     "repaired": "El hábitat está corregido.",
     "compare": "Volver a ver los errores",
     "next": "Hábitat siguiente",
@@ -3380,6 +3390,7 @@
     "summary": {
       "title": "{found, plural, one {# error encontrado} other {# errores encontrados}} de {total}",
       "wrong": "{count, plural, =0 {Ninguna falsa alarma.} one {# falsa alarma.} other {# falsas alarmas.}}",
+      "hints": "{count, plural, one {# pista usada.} other {# pistas usadas.}}",
       "habitats": "{count, plural, one {El hábitat} other {Los hábitats de la partida}}",
       "allFound": "Todo encontrado",
       "missed": "Para recordar: {list}",
@@ -3454,12 +3465,10 @@
     },
     "reasons": {
       "below_minimum": "Está muy por debajo del tamaño mínimo publicado para esta especie.",
-      "gentle_flow": "Esta especie prefiere un agua tranquila, sin corriente marcada.",
       "jumps_out": "Esta especie puede saltar fuera del agua: una tapa bien ajustada lo evita.",
       "lid_essential": "Una tapa forma parte del equipo básico de su acuario.",
       "heater_needed": "Sin calentador, el agua no se mantiene a la temperatura que necesita esta especie.",
       "feels_exposed": "Esta especie necesita lugares donde esconderse para sentirse segura.",
-      "better_in_group": "Esta especie vive mejor en grupo.",
       "barbels_need_ground": "Sus barbillas son delicadas: arena o grava fina en el fondo les evita heridas.",
       "gravel_swallowed": "Los granos lo bastante pequeños como para tragarlos no son adecuados.",
       "out_of_range": "La medición queda fuera del intervalo publicado para esta especie.",
@@ -3482,7 +3491,6 @@
       "eat_each_other": "Juntos, estos animales acaban comiéndose entre sí.",
       "solitary": "En la naturaleza, esta serpiente vive sola: un solo animal por terrario.",
       "solitary_stress": "La presencia de otra serpiente es una fuente de estrés.",
-      "best_alone": "Mejor un solo geco por terrario; un macho nunca comparte el suyo mucho tiempo.",
       "territorial": "Esta especie es tan territorial que cada animal vive solo.",
       "escapes": "Un hábitat bien cerrado evita una fuga.",
       "stale_air": "Una buena ventilación frena la proliferación de bacterias.",
@@ -3495,7 +3503,19 @@
       "hangs_to_moult": "El insecto se cuelga de una rama para mudar la piel.",
       "needs_dry_air": "Esta serpiente necesita un aire más bien seco.",
       "dark_shelter": "Un refugio oscuro le permite esconderse durante el día.",
-      "cold_sluggish": "Por debajo de este intervalo, el animal se vuelve lento y puede dejar de comer."
+      "cold_sluggish": "Por debajo de este intervalo, el animal se vuelve lento y puede dejar de comer.",
+      "below_advised": "Es mucho menos que el tamaño aconsejado para este número de animales.",
+      "strong_current": "Conviene evitar una corriente fuerte con esta especie.",
+      "never_alone": "Este pez tan sociable nunca vive solo."
+    },
+    "advice": {
+      "calm_water": "Esta especie prefiere el agua tranquila.",
+      "shady_cover": "A esta especie le gustan los rincones oscuros y bien cubiertos.",
+      "three_or_more": "En un grupo de tres o más, con dos hembras por macho, las hembras sufren menos acoso.",
+      "six_or_more": "En un grupo de seis o más, estas gambas son menos tímidas.",
+      "climbing": "A esta especie le gusta trepar: unas ramas la mantienen activa.",
+      "shallow_dish": "Un plato de agua poco profundo complementa la nebulización.",
+      "uvb": "Se aconseja una lámpara UVB para esta especie."
     }
   },
   "learnNav": {

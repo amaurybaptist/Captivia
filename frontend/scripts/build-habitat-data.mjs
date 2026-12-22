@@ -88,28 +88,37 @@ function quotesOf(node, found = []) {
 }
 const flat = (text) => text.replace(/\s+/g, ' ').trim();
 
-/** Une erreur du jeu sans citation retrouvée dans HABITAT-SOURCES.json arrête la construction. */
+/** Une erreur ou un conseil du jeu sans citation retrouvée dans HABITAT-SOURCES.json arrête la construction. */
 function game(species) {
-  const { species: planned } = JSON.parse(readFileSync(GAME_SOURCE, 'utf8'));
+  const planned = JSON.parse(readFileSync(GAME_SOURCE, 'utf8'));
   const known = new Map(species.map((entry) => [entry.id, entry]));
-  return Object.fromEntries(
-    Object.entries(planned).map(([id, faults]) => {
-      const entry = known.get(id);
-      if (!entry) throw new Error(`HABITAT-JEU.json : espèce inconnue « ${id} »`);
-      const quotes = quotesOf(entry);
-      return [
-        id,
-        faults.map(({ fault, text, quote, types, atLeast }) => {
-          const [kind, code] = text.split('.');
-          const warning = kind === 'warnings' ? (entry.warnings ?? []).find((w) => w.code === code) : undefined;
-          if (kind === 'warnings' && !warning) throw new Error(`HABITAT-JEU.json : ${id}, avertissement inconnu « ${code} »`);
-          const source = quote ? quotes.find((q) => q.quote.includes(flat(quote)))?.url : url(warning?.evidence);
-          if (!source) throw new Error(`HABITAT-JEU.json : ${id} / ${fault}, citation introuvable : « ${quote ?? text} »`);
-          return { fault, text, source, ...(types ? { types } : {}), ...(atLeast ? { atLeast } : {}) };
-        }),
-      ];
-    }),
-  );
+  const entryOf = (id) => {
+    if (!known.has(id)) throw new Error(`HABITAT-JEU.json : espèce inconnue « ${id} »`);
+    return known.get(id);
+  };
+  const each = (section, turn) => Object.fromEntries(Object.entries(planned[section]).map(([id, lines]) => [id, lines.map((entry) => turn(id, entry))]));
+  const sourceOf = (id, { text, quote }) => {
+    const entry = entryOf(id);
+    const [kind, code] = text.split('.');
+    const warning = kind === 'warnings' ? (entry.warnings ?? []).find((w) => w.code === code) : undefined;
+    if (kind === 'warnings' && !warning) throw new Error(`HABITAT-JEU.json : ${id}, avertissement inconnu « ${code} »`);
+    const source = quote ? quotesOf(entry).find((q) => q.quote.includes(flat(quote)))?.url : url(warning?.evidence);
+    if (!source) throw new Error(`HABITAT-JEU.json : ${id}, citation introuvable : « ${quote ?? text} »`);
+    return source;
+  };
+  Object.keys(planned.right).forEach(entryOf);
+  return {
+    proofs: each('species', (id, { fault, text, quote, types, atLeast, males }) => ({
+      fault,
+      text,
+      source: sourceOf(id, { text, quote }),
+      ...(types ? { types } : {}),
+      ...(atLeast ? { atLeast } : {}),
+      ...(males ? { males } : {}),
+    })),
+    advice: each('advice', (id, { topic, text, quote }) => ({ topic, text, source: sourceOf(id, { text, quote }) })),
+    right: planned.right,
+  };
 }
 
 function build() {

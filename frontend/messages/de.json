@@ -3353,11 +3353,19 @@
     "countHidden": "Es gibt 1 bis {most} Fehler.",
     "question": "Was muss geändert werden?",
     "hint": "Tippen Sie im Bild auf eine Nummer oder haken Sie die passenden Zeilen an.",
+    "observe": "Im Bild zu sehen",
+    "describe": "Sichtbares beschreiben",
+    "hintAction": "Ein Tipp",
+    "hintNeed": "Das braucht das Tier: {value}",
+    "hintPair": "Vergleichen Sie die Zeilen {a} und {b}: Eine von beiden stimmt nicht.",
+    "hintOne": "Sehen Sie sich Zeile {a} genauer an.",
     "planHint": "Die 3D-Ansicht funktioniert auf diesem Gerät nicht. Der Grundriss zeigt dasselbe Habitat, und die Liste nennt alle Messwerte.",
     "pickFirst": "Haken Sie mindestens eine Zeile an, um zu prüfen.",
     "picked": "{count, plural, one {# Zeile angehakt} other {# Zeilen angehakt}}",
+    "pickedMore": "{count, plural, one {# Zeile markiert} other {# Zeilen markiert}} bei {total, plural, one {einem Fehler} other {# Fehlern}}",
     "check": "Prüfen",
     "verdict": {
+      "perfect": "{total, plural, one {Fehler gefunden, ohne Fehlalarm} other {Alle # Fehler gefunden, ohne Fehlalarm}}",
       "all": "{total, plural, one {Der Fehler ist gefunden} other {Alle # Fehler sind gefunden}}",
       "some": "{found, plural, one {# Fehler gefunden} other {# Fehler gefunden}} von {total}",
       "none": "{total, plural, one {Der Fehler lag woanders} other {Die Fehler lagen woanders}}"
@@ -3371,7 +3379,9 @@
     "wanted": "So sollte es sein",
     "fine": "Hier gibt es nichts zu ändern.",
     "restFine": "Alles andere passt: {list}.",
+    "adviceTitle": "Noch ein Rat",
     "repair": "In Ordnung bringen",
+    "repairing": "Wird behoben: {topic}",
     "repaired": "Das Habitat ist in Ordnung gebracht.",
     "compare": "Fehler noch einmal ansehen",
     "next": "Nächstes Habitat",
@@ -3380,6 +3390,7 @@
     "summary": {
       "title": "{found, plural, one {# Fehler gefunden} other {# Fehler gefunden}} von {total}",
       "wrong": "{count, plural, =0 {Kein Fehlalarm.} one {# Fehlalarm.} other {# Fehlalarme.}}",
+      "hints": "{count, plural, one {# Tipp genutzt.} other {# Tipps genutzt.}}",
       "habitats": "{count, plural, one {Das Habitat} other {Die Habitate dieser Runde}}",
       "allFound": "Alles gefunden",
       "missed": "Zum Merken: {list}",
@@ -3454,12 +3465,10 @@
     },
     "reasons": {
       "below_minimum": "Das liegt deutlich unter der Mindestgröße, die für diese Art veröffentlicht ist.",
-      "gentle_flow": "Diese Art mag ruhiges Wasser ohne kräftige Strömung.",
       "jumps_out": "Diese Art kann aus dem Wasser springen: Ein gut sitzender Deckel verhindert das.",
       "lid_essential": "Eine Abdeckung gehört zur Grundausstattung ihres Aquariums.",
       "heater_needed": "Ohne Heizer hält das Wasser nicht die Temperatur, die diese Art braucht.",
       "feels_exposed": "Diese Art braucht Verstecke, um sich sicher zu fühlen.",
-      "better_in_group": "Dieser Art geht es in der Gruppe besser.",
       "barbels_need_ground": "Ihre Barteln sind empfindlich: Sand oder feiner Kies am Boden beugt Verletzungen vor.",
       "gravel_swallowed": "Körner, die klein genug zum Verschlucken sind, eignen sich nicht.",
       "out_of_range": "Der Wert liegt außerhalb des Bereichs, der für diese Art veröffentlicht ist.",
@@ -3482,7 +3491,6 @@
       "eat_each_other": "Zusammen gehalten fressen sich diese Tiere am Ende gegenseitig.",
       "solitary": "In der Natur lebt diese Schlange allein: ein Tier pro Terrarium.",
       "solitary_stress": "Eine zweite Schlange bedeutet Stress.",
-      "best_alone": "Am besten lebt ein Gecko allein im Terrarium; ein Männchen teilt seines nie auf Dauer.",
       "territorial": "Diese Art ist so territorial, dass jedes Tier allein lebt.",
       "escapes": "Ein gut verschlossenes Habitat verhindert, dass das Tier entwischt.",
       "stale_air": "Eine gute Belüftung bremst die Vermehrung von Bakterien.",
@@ -3495,7 +3503,19 @@
       "hangs_to_moult": "Zum Häuten hängt sich das Insekt an einen Ast.",
       "needs_dry_air": "Diese Schlange braucht eher trockene Luft.",
       "dark_shelter": "In einem dunklen Unterschlupf kann sie sich tagsüber verstecken.",
-      "cold_sluggish": "Unterhalb dieses Bereichs wird das Tier träge und frisst womöglich nicht mehr."
+      "cold_sluggish": "Unterhalb dieses Bereichs wird das Tier träge und frisst womöglich nicht mehr.",
+      "below_advised": "Das liegt deutlich unter der Größe, die für diese Anzahl Tiere empfohlen wird.",
+      "strong_current": "Eine starke Strömung ist bei dieser Art zu vermeiden.",
+      "never_alone": "Dieser sehr gesellige Fisch lebt nie allein."
+    },
+    "advice": {
+      "calm_water": "Diese Art bevorzugt ruhiges Wasser.",
+      "shady_cover": "Diese Art mag dunkle, gut geschützte Ecken.",
+      "three_or_more": "Zu dritt oder mehr, mit zwei Weibchen je Männchen, werden die Weibchen weniger bedrängt.",
+      "six_or_more": "Ab sechs Tieren sind diese Garnelen weniger scheu.",
+      "climbing": "Diese Art klettert gern: Äste bieten ihr Beschäftigung.",
+      "shallow_dish": "Eine flache Wasserschale ergänzt das Besprühen.",
+      "uvb": "Für diese Art wird eine UVB-Lampe empfohlen."
     }
   },
   "learnNav": {

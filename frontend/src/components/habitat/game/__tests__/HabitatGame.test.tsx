@@ -10,7 +10,7 @@ import pt from '../../../../../messages/pt.json';
 import { useAuth } from '@/contexts/AuthContext';
 import { newRound } from '@/lib/habitat/game/round';
 import { buildRound, dailyScenario, dayOf } from '@/lib/habitat/game/scenario';
-import { GAME_PROOFS, GAME_SPECIES_IDS, rightState, topicsOf, withFault } from '@/lib/habitat/game/state';
+import { GAME_ADVICE, GAME_PROOFS, GAME_SPECIES_IDS, rightState, topicsOf, withFault } from '@/lib/habitat/game/state';
 import { saveRound } from '@/lib/habitat/game/storage';
 import { TOPICS, type Topic } from '@/lib/habitat/game/types';
 import { useGameText } from '../useGameText';
@@ -124,7 +124,7 @@ describe('Qu’est-ce qui cloche ?', () => {
     expect(plan()).toContain(`${scenario.found.dimensions.width} × ${scenario.found.dimensions.depth}`);
     fireEvent.click(line('size'));
     await press('Valider');
-    expect(screen.getByRole('heading', { level: 3, name: 'L’erreur est trouvée' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'L’erreur est trouvée, sans fausse alerte' })).toBeInTheDocument();
     await press('Réparer l’habitat');
     expect(plan()).toContain(`${scenario.right.dimensions.width} × ${scenario.right.dimensions.depth}`);
   });
@@ -196,6 +196,18 @@ describe('Qu’est-ce qui cloche ?', () => {
     scenario.faults.forEach(({ topic }) => expect(shared).not.toContain(TOPIC[topic]));
   });
 
+  it('un indice montre ce qu’il faut à l’espèce, et le bilan le compte', async () => {
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    await press('Un indice');
+    expect(screen.getAllByText(/^Il lui faut/)).toHaveLength(2);
+    expect(screen.getByText(/^Comparez les lignes \d et \d/)).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+    await press('Valider');
+    await press('Voir le bilan');
+    expect(screen.getByText(/1 indice/)).toBeInTheDocument();
+  });
+
   it('n’envoie rien sur le réseau', async () => {
     const fetch = jest.fn();
     const before = global.fetch;
@@ -229,6 +241,7 @@ function Everything({ onText }: { onText: (text: string) => void }) {
       onText(text.value(right, topic));
       onText(text.expected(right, topic));
     }
+    for (const advice of GAME_ADVICE[id] ?? []) onText(text.why(id, advice));
     for (const proof of GAME_PROOFS[id]) {
       onText(text.why(id, proof));
       for (const topic of TOPICS.filter((t) => topicsOf(right).includes(t))) onText(text.value(withFault(right, proof, 0.6), topic));

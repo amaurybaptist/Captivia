@@ -59,6 +59,39 @@ export const FAULT_TOPIC = {
 } as const satisfies Record<string, Topic>;
 export type FaultCode = keyof typeof FAULT_TOPIC;
 
+/** Comment une erreur se découvre : d'un coup d'œil, sur un relevé, ou en connaissant l'espèce. */
+export type FaultKind = 'seen' | 'read' | 'known';
+export const FAULT_KIND: Record<FaultCode, FaultKind> = {
+  size_small: 'read',
+  ground_avoid: 'known',
+  ground_shallow: 'known',
+  shelter_none: 'seen',
+  shelter_one_end: 'known',
+  shelter_no_humid: 'known',
+  branches_missing: 'seen',
+  wheel_small: 'known',
+  nest_missing: 'seen',
+  platform_missing: 'seen',
+  heat_low: 'read',
+  heat_high: 'read',
+  cool_high: 'read',
+  air_low: 'read',
+  air_high: 'read',
+  water_cold: 'read',
+  water_hot: 'read',
+  ph_low: 'read',
+  salinity_high: 'read',
+  humidity_low: 'read',
+  humidity_high: 'read',
+  uvb_missing: 'seen',
+  flow_strong: 'seen',
+  dish_missing: 'seen',
+  lid_missing: 'seen',
+  lid_airtight: 'known',
+  company_few: 'known',
+  company_many: 'known',
+};
+
 /** Une erreur que les sources prouvent pour une espèce (docs/HABITAT-JEU.json). */
 export interface Proof {
   fault: FaultCode;
@@ -69,6 +102,25 @@ export interface Proof {
   types?: string[];
   /** Mesure minimale lue dans la citation (diamètre de la roue, en centimètres). */
   atLeast?: number;
+  /** L'erreur ne vaut que pour des mâles : le jeu le dit. */
+  males?: boolean;
+}
+
+/** Une préférence ou une suggestion de la source : jamais une erreur, un conseil après la réponse. */
+export interface Advice {
+  topic: Topic;
+  /** `advice.<code>`. */
+  text: string;
+  source: string;
+}
+
+/** Réglages de l'habitat correct, là où les sources divergent (docs/HABITAT-JEU.json, `right`). */
+export interface RightChoice {
+  unjudged?: Topic[];
+  company?: number;
+  basking?: number;
+  cool?: number;
+  humidity?: number;
 }
 
 export type Lid = 'closed' | 'open' | 'airtight';
@@ -80,6 +132,7 @@ export interface HabitatState {
   dimensions: Dimensions;
   ground: { type: string; depthCm: number | null };
   company: number | null;
+  males: boolean;
   /** Codes d'aménagement ou de matériel retirés de la scène. */
   missing: string[];
   lid: Lid | null;
@@ -96,16 +149,25 @@ export interface HabitatState {
   wheelCm: number | null;
 }
 
+export interface Fault {
+  topic: Topic;
+  code: FaultCode;
+  proof: Proof;
+  /** Tirage entre 0 et 1 : la forme prise par l'erreur. */
+  pick: number;
+}
+
 export interface Scenario {
   speciesId: string;
   /** L'habitat tel qu'on le trouve, puis tel qu'il devrait être. */
   found: HabitatState;
   right: HabitatState;
-  faults: { topic: Topic; code: FaultCode; proof: Proof }[];
+  faults: Fault[];
   /** Lignes de la liste : les erreurs et d'autres éléments, tous conformes. */
   rows: Topic[];
   /** Le nombre d'erreurs est annoncé avant de chercher. */
   announced: boolean;
+  advice: Advice | null;
 }
 
 export const SCOPES = ['all', 'water', 'land'] as const;

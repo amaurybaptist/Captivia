@@ -27,7 +27,7 @@
 }
 @media (max-width: 1023px) and (min-height: 600px) {
   .habitat-game-anchor {
-    scroll-margin-top: calc(var(--scene-h) + 12px);
+    scroll-margin-top: calc(var(--scene-h) + 4px);
   }
 }
 
@@ -116,4 +116,33 @@
 .habitat-game-frame .habitat-studio-marker[data-state]:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Un repère qui porte un relevé : le numéro et sa mesure ne se séparent jamais. */
+.habitat-game-frame .habitat-studio-marker:has(> span) {
+  grid-template-columns: auto auto;
+  gap: 6px;
+  width: auto;
+  padding: 0 8px 0 6px;
+}
+.habitat-game-frame .habitat-studio-marker > b {
+  font-weight: 600;
+}
+.habitat-game-frame .habitat-studio-marker > span {
+  padding-left: 6px;
+  border-left: 1px solid currentcolor;
+  white-space: nowrap;
+}
+.habitat-game-frame .habitat-studio-marker[data-state='open'][data-tone='warm'] {
+  background: var(--warn-soft);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='open'][data-tone='water'] {
+  background: var(--info-soft);
+}
+
+/* Sur téléphone, ce qui défile sous la scène ne dépasse pas autour d'elle. */
+@media (max-width: 1023px) and (min-height: 600px) {
+  .habitat-game-bench .habitat-game-frame {
+    box-shadow: 0 0 0 9px var(--paper);
+  }
 }

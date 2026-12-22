@@ -74,8 +74,7 @@ export function useGameText() {
         case 'lid':
           return t(`values.${state.lid === 'closed' && species.furnishings.some((f) => f.code === 'ventilation') ? 'vented' : state.lid!}`);
         case 'company':
-          // Pour le combattant, la source parle des mâles : le jeu montre exactement ce cas.
-          return state.speciesId === 'betta' && state.company! > 1 ? t('values.males', { count: state.company! }) : t('values.animals', { count: state.company! });
+          return state.males ? t('values.males', { count: state.company! }) : t('values.animals', { count: state.company! });
       }
     };
 
@@ -125,10 +124,10 @@ export function useGameText() {
       }
     };
 
-    const why = (speciesId: string, proof: Proof): string => {
+    const why = (speciesId: string, proof: Pick<Proof, 'text'>): string => {
       const [kind, code] = proof.text.split('.');
       if (kind === 'warnings') return studio(`warnings.${speciesId}.${code}`);
-      return kind === 'items' ? studio(`items.${code}.why`) : t(`reasons.${code}`);
+      return kind === 'items' ? studio(`items.${code}.why`) : t(`${kind}.${code}`);
     };
 
     const adult = (species: HabitatSpecies): string | null => {
@@ -145,9 +144,7 @@ export function useGameText() {
       humidity: state.humidity === null ? null : unit(state.humidity, '%'),
       ph: state.ph === null ? null : `pH${NBSP}${nf.format(state.ph)}`,
       salinity: state.salinity === null ? null : nf.format(state.salinity),
-      flow: state.flow === null ? null : t(`values.${state.flow}`),
       wheel: state.wheelCm === null ? null : unit(state.wheelCm, 'cm'),
-      ground: state.ground.depthCm === null ? null : unit(state.ground.depthCm, 'cm'),
     });
 
     const day = (key: string) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${key}T12:00:00Z`));

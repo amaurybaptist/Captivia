@@ -7,8 +7,7 @@ import { Minus, Plus } from 'lucide-react';
 import { Button, ErrorBoundary, buttonClasses } from '@/components/ui';
 import { anchorOf, sceneOf, topicOfItem, type GameScene } from '@/lib/habitat/game/state';
 import type { HabitatState, Topic } from '@/lib/habitat/game/types';
-import type { Vec3 } from '@/lib/habitat/studio/types';
-import { SceneLoading, webglAvailable } from '../studio/SceneLoading';
+import { SceneLoading } from '../studio/SceneLoading';
 import { StudioPlan } from '../studio/StudioPlan';
 import type { MarkerState, SceneMarker, SceneTag, SceneView } from '../studio/StudioScene';
 import { formatDimensions } from '../studio/format';
@@ -28,6 +27,11 @@ export interface StageMark {
 }
 
 interface GameStageProps {
+  /** Faux sans WebGL : le plan coté remplace la scène. */
+  supported: boolean;
+  plan: boolean;
+  onPlan: (plan: boolean) => void;
+  onFailure: () => void;
   habitat: HabitatState;
   /** Sujets que l'on peut toucher dans l'image, avec leur numéro dans la liste. */
   marks: StageMark[];
@@ -36,39 +40,41 @@ interface GameStageProps {
   onReady: (hold: (() => Promise<void>) | null) => void;
 }
 
-/** Relevés posés près de leur appareil ; la liste donne les mêmes valeurs à qui ne voit pas l'image. */
-function tagsOf(scene: GameScene, habitat: HabitatState, reading: ReturnType<ReturnType<typeof useGameText>['reading']>): SceneTag[] {
-  const w = scene.dimensions.width / 100;
-  const h = scene.dimensions.height / 100;
-  const z = scene.dimensions.depth / 100;
+type Reading = ReturnType<ReturnType<typeof useGameText>['reading']>;
+
+/** Le relevé d'un sujet s'écrit dans son repère : un numéro ne peut pas passer pour celui du voisin. */
+function readingOf(topic: Topic, reading: Reading): Pick<SceneMarker, 'reading' | 'tone'> {
+  switch (topic) {
+    case 'heat':
+      return { reading: reading.hot ?? undefined, tone: 'warm' };
+    case 'air':
+      return { reading: reading.air ?? undefined, tone: 'warm' };
+    case 'water':
+      return { reading: reading.water ?? undefined, tone: 'water' };
+    case 'humidity':
+    case 'ph':
+    case 'salinity':
+    case 'wheel':
+      return { reading: reading[topic] ?? undefined, tone: 'neutral' };
+    default:
+      return {};
+  }
+}
+
+/** Le côté frais a son propre relevé, en face du point chaud, sous le même numéro. */
+function coolTag(scene: GameScene, habitat: HabitatState, reading: Reading, number: number): SceneTag[] {
+  const { width, depth, height } = scene.dimensions;
   const mirror = habitat.variant % 2 === 0 ? 1 : -1;
-  const near = (topic: Topic, dy = 0.03): Vec3 => {
-    const [x, y, pz] = anchorOf(scene, topic);
-    return [x, y + dy, pz];
-  };
-  const all: [string, string | null, Vec3, SceneTag['tone']][] = [
-    ['hot', reading.hot, [-w * 0.31 * mirror, h * 0.74, z * 0.2], 'warm'],
-    ['cool', reading.cool, [w * 0.33 * mirror, h * 0.74, z * 0.2], 'cool'],
-    ['air', reading.air, near('air'), 'warm'],
-    ['water', reading.water, near('water'), 'water'],
-    ['humidity', reading.humidity, near('humidity'), 'neutral'],
-    ['ph', reading.ph, near('ph'), 'neutral'],
-    ['salinity', reading.salinity, near('salinity'), 'neutral'],
-    ['flow', reading.flow, near('flow'), 'water'],
-    ['wheel', reading.wheel, near('wheel', 0.08), 'neutral'],
-  ];
-  return all.flatMap(([id, text, position, tone]) => (text ? [{ id, text, position, tone }] : []));
+  return reading.cool ? [{ id: 'cool', text: `${number} | ${reading.cool}`, position: [(width / 100) * 0.33 * mirror, (height / 100) * 0.74, (depth / 100) * 0.2], tone: 'cool' }] : [];
 }
 
 /** L'habitat à examiner : la scène de l'atelier, ou son plan coté sans WebGL. */
-export function GameStage({ habitat, marks, onTouch, onReady }: GameStageProps) {
+export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, onTouch, onReady }: GameStageProps) {
   const t = useTranslations('habitatGame');
   const studio = useTranslations('habitatStudio');
   const locale = useLocale();
   const text = useGameText();
   const motionAllowed = useMotionAllowed();
-  const [failed, setFailed] = useState(() => !webglAvailable());
-  const [plan, setPlan] = useState(false);
   const [view, setView] = useState<{ name: SceneView; key: number }>({ name: 'three-quarter', key: 0 });
   const [zoom, setZoom] = useState({ step: 0, key: 0 });
   const [veil, setVeil] = useState<string | null>(null);
@@ -79,14 +85,15 @@ export function GameStage({ habitat, marks, onTouch, onReady }: GameStageProps) 
 
   const scene = useMemo(() => sceneOf(habitat), [habitat]);
   const { species, dimensions, items, sizing } = scene;
-  const sceneOn = !failed && !plan;
+  const sceneOn = supported && !plan;
   const reading = useMemo(() => text.reading(habitat), [habitat, text]);
   const markers = useMemo<SceneMarker[]>(
-    () => marks.map(({ topic, number, state, status }) => ({ itemId: `topic-${topic}`, number, state, label: [t(`topics.${topic}`), status].filter(Boolean).join(', '), position: anchorOf(scene, topic) })),
-    [marks, scene, t],
+    () => marks.map(({ topic, number, state, status }) => ({ itemId: `topic-${topic}`, number, state, label: [t(`topics.${topic}`), status].filter(Boolean).join(', '), position: anchorOf(scene, topic), ...readingOf(topic, reading) })),
+    [marks, reading, scene, t],
   );
-  const tags = useMemo(() => tagsOf(scene, habitat, reading), [habitat, reading, scene]);
   const topics = useMemo(() => marks.map((mark) => mark.topic), [marks]);
+  const heat = marks.find((mark) => mark.topic === 'heat')?.number;
+  const tags = useMemo(() => (heat ? coolTag(scene, habitat, reading, heat) : []), [habitat, heat, reading, scene]);
 
   const touch = (id: string | null) => {
     if (!id) return;
@@ -141,7 +148,7 @@ export function GameStage({ habitat, marks, onTouch, onReady }: GameStageProps) 
               animate={motionAllowed}
               animals={habitat.company ?? 1}
               onCapture={keepCapture}
-              onFailure={() => setFailed(true)}
+              onFailure={onFailure}
               lid={habitat.lid}
               strongFlow={habitat.flow === 'strong'}
             />
@@ -151,7 +158,7 @@ export function GameStage({ habitat, marks, onTouch, onReady }: GameStageProps) 
         )}
         {veil ? <div aria-hidden="true" className="habitat-game-veil" style={{ backgroundImage: `url(${veil})` }} /> : null}
       </figure>
-      {failed ? (
+      {!supported ? (
         <p className="noprint m-0 text-meta text-ink-2">{t('planHint')}</p>
       ) : (
         <div className="habitat-game-tools noprint" role="group" aria-label={studio('scene.toolbar')}>
@@ -174,7 +181,7 @@ export function GameStage({ habitat, marks, onTouch, onReady }: GameStageProps) 
             type="button"
             className={buttonClasses({ size: 'sm', variant: 'secondary', className: 'aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-text' })}
             aria-pressed={plan}
-            onClick={() => setPlan((value) => !value)}
+            onClick={() => onPlan(!plan)}
           >
             {studio('scene.plan')}
           </button>

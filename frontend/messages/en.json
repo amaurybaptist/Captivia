@@ -3353,11 +3353,19 @@
     "countHidden": "There are 1 to {most} mistakes.",
     "question": "What needs fixing?",
     "hint": "Tap a number in the picture or tick the lines concerned.",
+    "observe": "Look at the picture",
+    "describe": "Describe what can be seen",
+    "hintAction": "A hint",
+    "hintNeed": "It needs: {value}",
+    "hintPair": "Compare lines {a} and {b}: one of them is wrong.",
+    "hintOne": "Take a closer look at line {a}.",
     "planHint": "The 3D view does not work on this device. The plan shows the same habitat, and the list gives every measurement.",
     "pickFirst": "Tick at least one line to check your answer.",
     "picked": "{count, plural, one {# line ticked} other {# lines ticked}}",
+    "pickedMore": "{count, plural, one {# line ticked} other {# lines ticked}} for {total, plural, one {one mistake} other {# mistakes}}",
     "check": "Check",
     "verdict": {
+      "perfect": "{total, plural, one {You found the mistake, with no false alarm} other {You found all # mistakes, with no false alarm}}",
       "all": "{total, plural, one {You found the mistake} other {You found all # mistakes}}",
       "some": "{found, plural, one {# mistake found} other {# mistakes found}} out of {total}",
       "none": "{total, plural, one {The mistake was elsewhere} other {The mistakes were elsewhere}}"
@@ -3371,7 +3379,9 @@
     "wanted": "What it takes",
     "fine": "Nothing to fix here.",
     "restFine": "Everything else is fine: {list}.",
+    "adviceTitle": "One more tip",
     "repair": "Fix the habitat",
+    "repairing": "Repairing: {topic}",
     "repaired": "The habitat is fixed.",
     "compare": "See the mistakes again",
     "next": "Next habitat",
@@ -3380,6 +3390,7 @@
     "summary": {
       "title": "{found, plural, one {# mistake found} other {# mistakes found}} out of {total}",
       "wrong": "{count, plural, =0 {No false alarms.} one {# false alarm.} other {# false alarms.}}",
+      "hints": "{count, plural, one {# hint used.} other {# hints used.}}",
       "habitats": "{count, plural, one {The habitat} other {Habitats in this round}}",
       "allFound": "All found",
       "missed": "Worth remembering: {list}",
@@ -3454,12 +3465,10 @@
     },
     "reasons": {
       "below_minimum": "This is well under the minimum size published for this species.",
-      "gentle_flow": "This species prefers calm water without a strong current.",
       "jumps_out": "This species can jump out of the water: a well-fitting lid prevents that.",
       "lid_essential": "A tank cover is part of the basic equipment for its aquarium.",
       "heater_needed": "Without a heater, the water does not stay at the temperature this species needs.",
       "feels_exposed": "This species needs places to hide in order to feel safe.",
-      "better_in_group": "This species does better in a group.",
       "barbels_need_ground": "Its barbels are delicate: sand or fine gravel on the bottom helps prevent injuries.",
       "gravel_swallowed": "Grains small enough to be swallowed are not suitable.",
       "out_of_range": "The reading is outside the range published for this species.",
@@ -3482,7 +3491,6 @@
       "eat_each_other": "Kept together, these animals end up eating one another.",
       "solitary": "This snake lives alone in the wild: one animal per vivarium.",
       "solitary_stress": "The presence of another snake is a source of stress.",
-      "best_alone": "One gecko per vivarium is best; a male should never share his for long.",
       "territorial": "This species is so territorial that each animal lives alone.",
       "escapes": "A well-closed habitat prevents escapes.",
       "stale_air": "Good ventilation limits the build-up of bacteria.",
@@ -3495,7 +3503,19 @@
       "hangs_to_moult": "The insect hangs from a branch to shed its skin.",
       "needs_dry_air": "This snake needs fairly dry air.",
       "dark_shelter": "A dark shelter lets it hide during the day.",
-      "cold_sluggish": "Below this range, the animal slows down and may stop feeding."
+      "cold_sluggish": "Below this range, the animal slows down and may stop feeding.",
+      "below_advised": "This is far below the size advised for this number of animals.",
+      "strong_current": "A strong current should be avoided for this species.",
+      "never_alone": "This very social fish should never live alone."
+    },
+    "advice": {
+      "calm_water": "This species prefers calm water.",
+      "shady_cover": "This species likes dark, well-covered corners.",
+      "three_or_more": "In a group of three or more, with two females per male, the females are pestered less.",
+      "six_or_more": "In a group of six or more, these shrimp are less shy.",
+      "climbing": "This species likes to climb: branches give it something to do.",
+      "shallow_dish": "A shallow water dish goes well with misting.",
+      "uvb": "A UVB lamp is advised for this species."
     }
   },
   "learnNav": {

@@ -3,14 +3,16 @@
  * (content/habitat/species.json) ; `withFault` n'y change qu'une chose, prouvée par game.json.
  * Fonctions pures : aucun texte, aucune valeur qui ne découle pas des données.
  */
-import proofs from '@/content/habitat/game.json';
+import data from '@/content/habitat/game.json';
 import { buildScene, footprint, groundHeight, restingSpot } from '../studio/layout';
 import { dimensionsFor, grossLitres, holdsWater, isAquatic, type Sizing } from '../studio/sizing';
 import { HABITAT_RULES, getHabitatSpecies } from '../studio/species';
 import type { Dimensions, HabitatSpecies, SceneItem, Vec3 } from '../studio/types';
-import { FAULT_TOPIC, TOPICS, type HabitatState, type Proof, type Topic } from './types';
+import { FAULT_TOPIC, TOPICS, type Advice, type HabitatState, type Proof, type RightChoice, type Topic } from './types';
 
-export const GAME_PROOFS = proofs as unknown as Record<string, Proof[]>;
+export const GAME_PROOFS = data.proofs as unknown as Record<string, Proof[]>;
+export const GAME_ADVICE = data.advice as unknown as Record<string, Advice[] | undefined>;
+export const RIGHT_CHOICES = data.right as unknown as Record<string, RightChoice | undefined>;
 /** Espèces du jeu : celles qui ont au moins deux sujets d'erreur prouvés, dans l'ordre des données. */
 export const GAME_SPECIES_IDS: readonly string[] = Object.keys(GAME_PROOFS).filter((id) => new Set(GAME_PROOFS[id].map((p) => FAULT_TOPIC[p.fault])).size > 1);
 
@@ -69,7 +71,8 @@ const rightHumidity = (min: number, max: number | null) => Math.round(min + Math
 export function rightState(speciesId: string, variant: number): HabitatState {
   const species = speciesOf(speciesId);
   const { water, air, substrate } = species;
-  const company = rightCompany(species);
+  const choice = RIGHT_CHOICES[speciesId] ?? {};
+  const company = choice.company ?? rightCompany(species);
   const spot = air !== null && air.baskingMin !== null;
   return {
     speciesId,
@@ -77,14 +80,15 @@ export function rightState(speciesId: string, variant: number): HabitatState {
     dimensions: rightDimensions(species, company),
     ground: { type: substrate.types[0], depthCm: substrate.depthMinCm },
     company,
+    males: false,
     missing: [],
     lid: lists(species, 'secure_lid') || lists(species, 'ventilation') ? 'closed' : null,
     waterTemp: water && holdsWater(species) && water.tempMin !== null && water.tempMax !== null ? middle(water.tempMin, water.tempMax) : null,
     heater: water?.heater === 'required' ? true : null,
-    basking: spot ? middle(air.baskingMin!, air.baskingMax ?? air.baskingMin!) : null,
-    cool: spot && air.coolMin !== null && air.coolMax !== null ? middle(air.coolMin, air.coolMax) : null,
+    basking: spot ? (choice.basking ?? middle(air.baskingMin!, air.baskingMax ?? air.baskingMin!)) : null,
+    cool: spot && air.coolMin !== null && air.coolMax !== null ? (choice.cool ?? middle(air.coolMin, air.coolMax)) : null,
     air: air && !spot && air.warmMin !== null && air.warmMax !== null ? middle(air.warmMin, air.warmMax) : null,
-    humidity: air && air.humidityMin !== null ? rightHumidity(air.humidityMin, air.humidityMax) : null,
+    humidity: air && air.humidityMin !== null ? (choice.humidity ?? rightHumidity(air.humidityMin, air.humidityMax)) : null,
     uvb: air?.uvb === 'required' || air?.uvb === 'recommended' ? true : null,
     flow: water?.flow === 'low' || water?.flow === 'still' ? 'gentle' : null,
     ph: water && water.phMin !== null && water.phMax !== null ? rightPh(water.phMin, water.phMax) : null,
@@ -94,7 +98,7 @@ export function rightState(speciesId: string, variant: number): HabitatState {
 }
 
 /** Écart entre un mauvais relevé et la plage : l'erreur se voit, elle ne se joue pas à un degré. */
-const OFF = { water: 5, heat: 7, air: 7, ph: 1, salinity: 0.007, humidity: 25 };
+const OFF = { water: 5, heat: 7, scorching: 10, air: 7, ph: 1, salinity: 0.007, humidity: 25 };
 
 /** `pick` : tirage entre 0 et 1, quand une même erreur a plusieurs formes. */
 export function withFault(state: HabitatState, proof: Proof, pick = 0): HabitatState {
@@ -130,7 +134,7 @@ export function withFault(state: HabitatState, proof: Proof, pick = 0): HabitatS
       // Aucun point chaud : la lampe ne chauffe guère plus que le côté frais.
       return { ...state, basking: Math.max(air!.baskingMin! - OFF.heat, Math.min(state.cool ?? 0, air!.baskingMin! - 4)) };
     case 'heat_high':
-      return { ...state, basking: air!.baskingMax! + OFF.heat };
+      return { ...state, basking: air!.baskingMax! + OFF.scorching };
     case 'cool_high':
       return { ...state, cool: Math.min(air!.coolMax! + OFF.heat, state.basking!) };
     case 'air_low':
@@ -160,7 +164,7 @@ export function withFault(state: HabitatState, proof: Proof, pick = 0): HabitatS
     case 'company_few':
       return { ...state, company: Math.max(1, Math.floor((social?.groupMin ?? 2) / 3)) };
     case 'company_many':
-      return { ...state, company: social?.mode === 'pair' ? 5 : 2 };
+      return { ...state, company: social?.mode === 'pair' ? 5 : 2, males: proof.males ?? false };
   }
 }
 
@@ -220,7 +224,15 @@ export function topicsOf(state: HabitatState): Topic[] {
     lid: state.lid !== null,
     company: state.company !== null,
   };
-  return TOPICS.filter((topic) => known[topic]);
+  const unjudged = RIGHT_CHOICES[state.speciesId]?.unjudged ?? [];
+  return TOPICS.filter((topic) => known[topic] && !unjudged.includes(topic));
+}
+
+/** Sujets qui se jugent à l'œil : leur description n'est donnée qu'à qui la demande ou ne voit pas l'image. */
+export function isObserved({ speciesId }: HabitatState, topic: Topic): boolean {
+  // Deux cachettes plutôt que trois, une vitre plutôt qu'une grille : l'image ne suffit pas à en juger.
+  if (topic === 'shelter') return !GAME_PROOFS[speciesId].some(({ fault }) => fault === 'shelter_one_end' || fault === 'shelter_no_humid');
+  return topic === 'branches' || topic === 'nest' || topic === 'platform' || topic === 'dish' || topic === 'uvb' || topic === 'flow';
 }
 
 const ITEM_OF: Partial<Record<Topic, string[]>> = {
@@ -264,6 +276,11 @@ export function anchorOf(scene: GameScene, topic: Topic): Vec3 {
   if (topic === 'lid') return [w * 0.26, h, z * 0.3];
   if (topic === 'ph') return [w * 0.36, level * 0.86, z / 2];
   if (topic === 'salinity') return [-w * 0.36, level * 0.86, z / 2];
-  if (topic === 'company') return isAquatic(species) ? [w * 0.04, level * 0.52, z * 0.2] : restingSpot(species, d, sizing, items)!.position;
+  if (topic === 'company') {
+    if (isAquatic(species)) return [w * 0.04, level * 0.52, z * 0.2];
+    // Au-dessus de l'animal : posé dessus, le repère le cacherait.
+    const [x, y, depth] = restingSpot(species, d, sizing, items)!.position;
+    return [x, Math.min(h, y + 0.05 + h * 0.2), depth];
+  }
   return [0, h * 0.5, 0];
 }

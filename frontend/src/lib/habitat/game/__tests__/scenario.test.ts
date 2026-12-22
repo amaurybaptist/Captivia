@@ -8,9 +8,10 @@ import rawSpecies from '@/content/habitat/species.json';
 import sources from '../../../../../../docs/HABITAT-SOURCES.json';
 import { meetsReference } from '../../studio/sizing';
 import type { HabitatSpecies } from '../../studio/types';
-import { LEVELS, buildRound, buildScenario, dailyScenario, dayOf, judge } from '../scenario';
-import { GAME_PROOFS, GAME_SPECIES_IDS, anchorOf, rightState, sceneOf, sheltersIn, topicOfItem, topicsOf, withFault } from '../state';
-import { FAULT_TOPIC, SCOPES, TOPICS, type HabitatState, type Topic } from '../types';
+import planned from '../../../../../../docs/HABITAT-JEU.json';
+import { LEVELS, buildRound, buildScenario, dailyScenario, dayOf, judge, nextHint, repairedState } from '../scenario';
+import { GAME_ADVICE, GAME_PROOFS, GAME_SPECIES_IDS, RIGHT_CHOICES, anchorOf, rightState, sceneOf, sheltersIn, topicOfItem, topicsOf, withFault } from '../state';
+import { FAULT_KIND, FAULT_TOPIC, SCOPES, TOPICS, type HabitatState, type Topic } from '../types';
 
 const SPECIES = new Map((rawSpecies as unknown as HabitatSpecies[]).map((s) => [s.id, s]));
 const required = (s: HabitatSpecies, code: string) => s.furnishings.some((f) => f.code === code && f.required);
@@ -20,6 +21,8 @@ const inside = (value: number, min: number | null | undefined, max: number | nul
 function isRight(state: HabitatState, topic: Topic): boolean {
   const s = SPECIES.get(state.speciesId)!;
   const { air, water } = s;
+  // Les sources citées se contredisent sur ce sujet : le jeu ne l'affiche pas et n'en juge pas.
+  if (RIGHT_CHOICES[s.id]?.unjudged?.includes(topic)) return !topicsOf(state).includes(topic);
   const scene = sceneOf(state);
   const has = (code: string) => scene.items.some((item) => item.code === code);
   const solitary = s.social?.mode === 'solitary' || s.cohabitation?.mode === 'alone';
@@ -67,7 +70,7 @@ function isRight(state: HabitatState, topic: Topic): boolean {
   }
 }
 
-const seeds = Array.from({ length: 40 }, (_, i) => `graine-${i}`);
+const seeds = Array.from({ length: 150 }, (_, i) => `graine-${i}`);
 
 describe('erreurs prouvées', () => {
   it('game.json et les données de l’atelier sont à jour avec leurs sources', () => {
@@ -103,6 +106,55 @@ describe('erreurs prouvées', () => {
         }
       }
     }
+  });
+
+  it('une préférence de la source n’est jamais une erreur', () => {
+    const weak = /\b(prefers?|preferred|appreciates?|ideal(ly)?|enjoys?|likes?|perhaps|good starting|provide branches)\b/i;
+    const strong = /\b(must|should|need(s|ed)?|never|not|require[sd]?|minimum|at least|essential|avoid|kill|death|die|recommend(ed|s)?)\b/i;
+    for (const [id, entries] of Object.entries(planned.species)) {
+      for (const entry of entries as { fault: string; quote?: string }[]) {
+        if (entry.quote && weak.test(entry.quote)) expect({ id, fault: entry.fault, quote: entry.quote, firm: strong.test(entry.quote) }).toMatchObject({ firm: true });
+      }
+    }
+    for (const [id, entries] of Object.entries(GAME_ADVICE)) {
+      const faults = GAME_PROOFS[id].map((proof) => FAULT_TOPIC[proof.fault]);
+      for (const entry of entries ?? []) expect({ id, text: entry.text, both: faults.includes(entry.topic) && !['company', 'shelter'].includes(entry.topic) }).toMatchObject({ both: false });
+    }
+  });
+
+  it('un relevé fautif sort de toutes les plages écrites dans les citations, et le bon relevé y entre', () => {
+    const quotesOf = (value: unknown): string[] =>
+      Array.isArray(value) ? value.flatMap(quotesOf) : value && typeof value === 'object' ? Object.entries(value).flatMap(([key, v]) => (key === 'quote' ? [String(v)] : quotesOf(v))) : [];
+    const range = (text: string, unit: string) => [...text.matchAll(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*(?:°C|°|%)?\\s*(?:[–-]|to|and)\\s*(\\d+(?:[.,]\\d+)?)\\s*${unit}`, 'g'))].map((m) => [m[1], m[2]].map((n) => Number(n.replace(',', '.'))));
+    let compared = 0;
+    for (const entry of sources.species) {
+      const text = quotesOf([entry.air, entry.water]).join(' ¶ ');
+      const celsius = range(text, '°?\\s*C\\b');
+      const humid = range(text, '(?:%|percent)');
+      const acid = [...text.matchAll(/pH[^\d¶]{0,20}(\d+(?:\.\d+)?)\s*(?:[–-]|to|and)\s*(\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+      const within = (value: number, ranges: number[][]) => ranges.some(([min, max]) => value >= min && value <= max);
+      const right = rightState(entry.id, 0);
+      const check = (value: number | null, ranges: number[][], expected: boolean, label: string) => {
+        if (value === null || !ranges.length) return;
+        compared += 1;
+        expect({ id: entry.id, label, value, within: within(value, ranges) }).toEqual({ id: entry.id, label, value, within: expected });
+      };
+      check(right.waterTemp, celsius, true, 'eau');
+      if (entry.id !== 'treefrog') check(right.air, celsius, true, 'air');
+      check(right.ph, acid, true, 'pH');
+      if (!RIGHT_CHOICES[entry.id]?.unjudged?.includes('humidity')) check(right.humidity, humid, true, 'humidité');
+      for (const proof of GAME_PROOFS[entry.id]) {
+        for (const pick of [0, 0.5, 0.99]) {
+          const state = withFault(right, proof, pick);
+          if (proof.fault === 'water_cold' || proof.fault === 'water_hot') check(state.waterTemp, celsius, false, proof.fault);
+          if (proof.fault === 'air_low' || proof.fault === 'air_high') check(state.air, celsius, false, proof.fault);
+          if (proof.fault === 'heat_high') check(state.basking, celsius, false, proof.fault);
+          if (proof.fault === 'ph_low') check(state.ph, acid, false, proof.fault);
+          if (proof.fault === 'humidity_low' || proof.fault === 'humidity_high') check(state.humidity, humid, false, proof.fault);
+        }
+      }
+    }
+    expect(compared).toBeGreaterThan(100);
   });
 
   it('les sols proposés comme erreur sont déconseillés par la source', () => {
@@ -155,7 +207,7 @@ describe('habitats fabriqués', () => {
         round.forEach((scenario, i) => {
           played.add(scenario.speciesId);
           const topics = scenario.faults.map((fault) => fault.topic);
-          expect(topics).toHaveLength(LEVELS[i].faults);
+          expect(topics).toHaveLength(LEVELS[i].faults.length);
           expect(TOPICS.filter((topic) => !isRight(scenario.found, topic))).toEqual(topics);
           expect(TOPICS.filter((topic) => !isRight(scenario.right, topic))).toEqual([]);
           // Toujours une réponse possible, et toujours autre chose que des erreurs dans la liste.
@@ -206,6 +258,56 @@ describe('habitats fabriqués', () => {
     const [first, ...rest] = scenario.faults.map((fault) => fault.topic);
     const fine = scenario.rows.find((topic) => !scenario.faults.some((fault) => fault.topic === topic))!;
     expect(judge(scenario, [fine, first])).toEqual({ found: [first], missed: rest, wrong: [fine] });
+  });
+});
+
+describe('difficulté, indices et réparation', () => {
+  it('commence par une erreur qui se voit, finit par ce qu’il faut savoir de l’espèce', () => {
+    const kinds = seeds.map((seed) => buildRound(seed, 'all').map((s) => s.faults.map((fault) => FAULT_KIND[fault.code])));
+    const share = (level: number, kind: string) => kinds.filter((round) => round[level].includes(kind as never)).length / kinds.length;
+    expect(share(0, 'seen')).toBeGreaterThan(0.75);
+    expect(share(0, 'known')).toBe(0);
+    expect(share(4, 'known')).toBeGreaterThan(0.9);
+  });
+
+  it('varie les sujets d’erreur : aucun ne domine, et peu reviennent dans une même partie', () => {
+    const count = new Map<Topic, number>();
+    let total = 0;
+    let distinct = 0;
+    for (const seed of seeds) {
+      const topics = buildRound(seed, 'all').flatMap((s) => s.faults.map((fault) => fault.topic));
+      topics.forEach((topic) => count.set(topic, (count.get(topic) ?? 0) + 1));
+      total += topics.length;
+      distinct += new Set(topics).size;
+    }
+    expect(Math.max(...count.values()) / total).toBeLessThan(0.2);
+    expect(distinct / seeds.length).toBeGreaterThan(8);
+  });
+
+  it('un indice désigne deux lignes dont une seule ne va pas, jusqu’à épuisement', () => {
+    for (const seed of seeds.slice(0, 40)) {
+      for (const scenario of buildRound(seed, 'all')) {
+        const wrong = scenario.faults.map((fault) => fault.topic);
+        const given: Topic[] = [];
+        for (let hint = nextHint(scenario, [], given); hint.length; hint = nextHint(scenario, [], given)) {
+          expect(hint.filter((topic) => wrong.includes(topic))).toHaveLength(1);
+          expect(hint.some((topic) => given.includes(topic))).toBe(false);
+          given.push(...hint);
+        }
+        expect(given).toEqual(expect.arrayContaining(wrong));
+      }
+    }
+  });
+
+  it('la réparation va de l’habitat fautif à l’habitat conforme, une erreur à la fois', () => {
+    for (const seed of seeds.slice(0, 40)) {
+      for (const scenario of buildRound(seed, 'all')) {
+        const topics = scenario.faults.map((fault) => fault.topic);
+        expect(repairedState(scenario, 0)).toEqual(scenario.found);
+        topics.forEach((_, done) => expect(TOPICS.filter((topic) => !isRight(repairedState(scenario, done), topic))).toEqual(topics.slice(done)));
+        expect(repairedState(scenario, topics.length)).toEqual(scenario.right);
+      }
+    }
   });
 });
 

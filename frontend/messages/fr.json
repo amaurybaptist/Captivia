@@ -3353,11 +3353,19 @@
     "countHidden": "Il y a de 1 à {most} erreurs.",
     "question": "Que faut-il corriger ?",
     "hint": "Touchez un numéro dans l’image ou cochez les lignes concernées.",
+    "observe": "À observer dans l’image",
+    "describe": "Décrire ce qui se voit",
+    "hintAction": "Un indice",
+    "hintNeed": "Il lui faut : {value}",
+    "hintPair": "Comparez les lignes {a} et {b} : l’une des deux ne va pas.",
+    "hintOne": "Regardez de plus près la ligne {a}.",
     "planHint": "La vue 3D ne fonctionne pas sur cet appareil. Le plan montre le même habitat, et la liste donne toutes les mesures.",
     "pickFirst": "Cochez au moins une ligne pour valider.",
     "picked": "{count, plural, one {# ligne cochée} other {# lignes cochées}}",
+    "pickedMore": "{count, plural, one {# ligne cochée} other {# lignes cochées}} pour {total, plural, one {une erreur} other {# erreurs}}",
     "check": "Valider",
     "verdict": {
+      "perfect": "{total, plural, one {L’erreur est trouvée, sans fausse alerte} other {Les # erreurs sont trouvées, sans fausse alerte}}",
       "all": "{total, plural, one {L’erreur est trouvée} other {Les # erreurs sont trouvées}}",
       "some": "{found, plural, one {# erreur trouvée} other {# erreurs trouvées}} sur {total}",
       "none": "{total, plural, one {L’erreur était ailleurs} other {Les erreurs étaient ailleurs}}"
@@ -3371,7 +3379,9 @@
     "wanted": "Ce qu’il faut",
     "fine": "Rien à corriger ici.",
     "restFine": "Le reste convient : {list}.",
+    "adviceTitle": "Un conseil en plus",
     "repair": "Réparer l’habitat",
+    "repairing": "Réparation : {topic}",
     "repaired": "L’habitat est réparé.",
     "compare": "Revoir les erreurs",
     "next": "Habitat suivant",
@@ -3380,6 +3390,7 @@
     "summary": {
       "title": "{found, plural, one {# erreur trouvée} other {# erreurs trouvées}} sur {total}",
       "wrong": "{count, plural, =0 {Aucune fausse alerte.} one {# fausse alerte.} other {# fausses alertes.}}",
+      "hints": "{count, plural, one {# indice utilisé.} other {# indices utilisés.}}",
       "habitats": "{count, plural, one {L’habitat} other {Les habitats de la partie}}",
       "allFound": "Tout est trouvé",
       "missed": "À retenir : {list}",
@@ -3454,12 +3465,10 @@
     },
     "reasons": {
       "below_minimum": "C’est nettement moins que la taille minimale publiée pour cette espèce.",
-      "gentle_flow": "Cette espèce préfère une eau calme, sans courant marqué.",
       "jumps_out": "Cette espèce peut sauter hors de l’eau : un couvercle bien ajusté l’en empêche.",
       "lid_essential": "Un couvercle fait partie de l’équipement de base de son aquarium.",
       "heater_needed": "Sans chauffage, l’eau ne reste pas à la température qu’il faut à cette espèce.",
       "feels_exposed": "Cette espèce a besoin d’endroits où se cacher pour se sentir en sécurité.",
-      "better_in_group": "Cette espèce se porte mieux en groupe.",
       "barbels_need_ground": "Ses barbillons sont fragiles : du sable ou du gravier fin au fond leur évite des blessures.",
       "gravel_swallowed": "Des grains assez petits pour être avalés ne conviennent pas.",
       "out_of_range": "La mesure sort de la plage publiée pour cette espèce.",
@@ -3482,7 +3491,6 @@
       "eat_each_other": "Réunis, ces animaux finissent par se manger entre eux.",
       "solitary": "Dans la nature, ce serpent vit seul : un seul animal par terrarium.",
       "solitary_stress": "La présence d’un autre serpent est une source de stress.",
-      "best_alone": "Mieux vaut un seul gecko par terrarium ; un mâle ne partage jamais durablement le sien.",
       "territorial": "Cette espèce est si territoriale que chaque animal vit seul.",
       "escapes": "Un habitat bien fermé évite une évasion.",
       "stale_air": "Une bonne aération limite le développement des bactéries.",
@@ -3495,7 +3503,19 @@
       "hangs_to_moult": "L’insecte se suspend à une branche pour changer de peau.",
       "needs_dry_air": "Ce serpent a besoin d’un air plutôt sec.",
       "dark_shelter": "Un abri sombre lui permet de se cacher pendant la journée.",
-      "cold_sluggish": "Sous cette plage, l’animal ralentit et peut cesser de se nourrir."
+      "cold_sluggish": "Sous cette plage, l’animal ralentit et peut cesser de se nourrir.",
+      "below_advised": "C’est nettement moins que la taille conseillée pour ce nombre d’animaux.",
+      "strong_current": "Un courant fort est à éviter pour cette espèce.",
+      "never_alone": "Ce poisson très sociable ne vit jamais seul."
+    },
+    "advice": {
+      "calm_water": "Cette espèce préfère une eau calme.",
+      "shady_cover": "Cette espèce aime les coins sombres et bien couverts.",
+      "three_or_more": "À trois ou plus, avec deux femelles pour un mâle, les femelles sont moins sollicitées.",
+      "six_or_more": "À six ou plus, ces crevettes se montrent moins timides.",
+      "climbing": "Cette espèce grimpe volontiers : des branches lui donnent de quoi s’occuper.",
+      "shallow_dish": "Une coupelle d’eau peu profonde complète la brumisation.",
+      "uvb": "Une lampe UVB est conseillée pour cette espèce."
     }
   },
   "learnNav": {
