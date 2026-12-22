@@ -163,10 +163,10 @@ function tabFor(
   kind: OperatorAlertKind,
   { reports, members, appeals }: PendingCounts,
 ): string {
-  if (kind === 'appeal') return '?tab=appeals';
+  if (kind === 'appeal') return '?onglet=recours';
   if (reports > 0) return '';
-  if (members > 0) return '?tab=members';
-  return appeals > 0 ? '?tab=appeals' : '';
+  if (members > 0) return '?onglet=membres';
+  return appeals > 0 ? '?onglet=recours' : '';
 }
 
 function windowStart(): Date {

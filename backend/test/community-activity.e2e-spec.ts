@@ -1115,7 +1115,7 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       expect(alerts(op)).toHaveLength(3);
       expect(alerts(op)[2].text).toContain('conteste une décision');
       expect(alerts(op)[2].text).toContain(
-        '/communaute/moderation?tab=appeals',
+        '/communaute/moderation?onglet=recours',
       );
     });
 
@@ -1141,7 +1141,7 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       expect(await remind()).toBeGreaterThanOrEqual(1);
       expect(alerts(op)[0].text).toContain('Membres signalés : 1');
       expect(alerts(op)[0].text).toContain(
-        '/communaute/moderation?tab=members',
+        '/communaute/moderation?onglet=membres',
       );
       process.env.COMMUNITY_ENABLED = 'false';
       try {

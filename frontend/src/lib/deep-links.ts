@@ -52,6 +52,8 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
   '/guides': ['category', 'species'],
   '/communaute': ['type', 'espece', 'q'],
+  '/communaute/nouvelle': ['type'],
+  '/communaute/moderation': ['onglet'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
 };

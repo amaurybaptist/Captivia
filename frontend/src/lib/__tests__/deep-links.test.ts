@@ -206,6 +206,9 @@ describe('mapWebUrlToAppRoute — communauté', () => {
     expect(map('/communaute')).toBe('/fr/communaute/');
     expect(map('/communaute/decisions')).toBe('/fr/communaute/decisions/');
     expect(map('/communaute/nouvelle')).toBe('/fr/communaute/nouvelle/');
+    expect(map('/communaute/nouvelle?type=questions&autre=1')).toBe('/fr/communaute/nouvelle/?type=questions');
+    // Lien de l'e-mail d'alerte aux opérateurs.
+    expect(map('/en/communaute/moderation?onglet=recours')).toBe('/en/communaute/moderation/?onglet=recours');
     expect(map('/communaute/activite')).toBe('/fr/communaute/activite/');
     expect(map('/communaute?type=questions&espece=reptiles&q=mue&autre=1')).toBe('/fr/communaute/?type=questions&espece=reptiles&q=mue');
   });
