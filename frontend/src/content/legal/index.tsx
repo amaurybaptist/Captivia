@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Alert, SectionHeader } from '@/components/ui';
 import { LEGAL, hasPendingLegalMarkers } from '@/lib/legal';
@@ -17,14 +16,6 @@ export function isTranslationFallback(locale: string): boolean {
 
 export function getLegalContent(locale: string): LegalContent {
   return locale === 'fr' ? buildFrContent(locale) : buildEnContent(locale);
-}
-
-export function legalMetadata(locale: string, key: LegalDocKey): Metadata {
-  const doc = getLegalContent(locale)[key];
-  return {
-    title: doc.title,
-    description: doc.description,
-  };
 }
 
 /**

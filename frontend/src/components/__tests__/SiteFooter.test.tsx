@@ -21,6 +21,7 @@ jest.mock('@/lib/legal', () => ({
     privacy: '/confidentialite',
     terms: '/cgu',
     sources: '/sources-et-licences',
+    accessibility: '/accessibilite',
     transparency: '/transparency',
     accountDeletion: '/suppression-compte',
   },
@@ -37,7 +38,7 @@ describe('SiteFooter', () => {
     expect(screen.getByRole('contentinfo')).toHaveClass('noprint');
   });
 
-  it('navigation légale nommée par son titre visible, 6 pages + contact', () => {
+  it('navigation légale nommée par son titre visible, 7 pages + contact', () => {
     renderFooter();
     const nav = screen.getByRole('navigation', { name: 'footer.navLabel' });
     expect(within(nav).getByRole('heading', { level: 2, name: 'footer.navLabel' })).toBeInTheDocument();
@@ -47,10 +48,17 @@ describe('SiteFooter', () => {
       '/confidentialite',
       '/cgu',
       '/sources-et-licences',
+      '/accessibilite',
       '/transparency',
       '/suppression-compte',
       'mailto:contact@captivia.test',
     ]);
+  });
+
+  it('pages ouvertes à tous, dans une zone à part', () => {
+    renderFooter();
+    const nav = screen.getByRole('navigation', { name: 'footer.exploreLabel' });
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/especes', '/habitat', '/dangers', '/guides', '/jeu']);
   });
 
   it('marque, description et copyright de l’année, sans mention d’affiliation (aucun lien affilié affiché)', () => {

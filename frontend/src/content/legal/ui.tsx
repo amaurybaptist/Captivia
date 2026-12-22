@@ -13,7 +13,6 @@ export interface LegalSection {
 
 export interface LegalDoc {
   title: string;
-  description: string;
   sections: LegalSection[];
 }
 
@@ -25,6 +24,21 @@ export interface LegalContent {
 }
 
 export type LegalDocKey = keyof LegalContent;
+
+/** Section numérotée des pages d'information (accessibilité, suppression de compte), à la façon des documents légaux. */
+export function NumberedSection({ id, index, title, children }: { id: string; index: number; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="grid gap-3">
+      <h2 id={id} className="m-0 flex items-baseline gap-3 text-h3 text-ink">
+        <span aria-hidden="true" className="font-mono text-meta font-normal text-ink-2">
+          {String(index).padStart(2, '0')}
+        </span>
+        <span>{title}</span>
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export function P({ children }: { children: ReactNode }) {
   return <p className="m-0 max-w-prose leading-relaxed">{children}</p>;

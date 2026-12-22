@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -7,12 +6,6 @@ import { Field } from '@/content/legal/ui';
 import { LEGAL, LEGAL_ROUTES, contactMailto } from '@/lib/legal';
 
 type Props = { params: Promise<{ locale: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'transparency' });
-  return { title: t('title'), description: t('metaDescription') };
-}
 
 const linkClass = 'font-medium text-accent-text underline decoration-1 underline-offset-[0.18em] transition-colors hover:text-ink';
 
