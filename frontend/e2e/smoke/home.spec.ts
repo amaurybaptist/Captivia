@@ -73,7 +73,8 @@ test.describe('Accueil et langue', () => {
     const results = page.getByTestId('species-result');
     await expect(results).toHaveCount(2);
     await expect(results.first()).toContainText('Boa constricteur');
-    await expect(results.first()).toContainText('Boa constrictor Linnaeus, 1758');
+    await expect(results.first()).toContainText('Boa constrictor');
+    await expect(results.first()).not.toContainText('Linnaeus');
 
     const queries = api.callsTo('GET', '/species/search').map((c) => c.query.get('q'));
     expect(queries).toContain('boa');

@@ -6,7 +6,8 @@ const categories = [
   'Reptiles',
   'Amphibiens',
   'Poissons',
-  'Insectes',
+  'Insectes et autres invertébrés',
+  'Arachnides',
 ];
 
 test.describe('Catégories illustrées de la recherche', () => {
@@ -16,10 +17,10 @@ test.describe('Catégories illustrées de la recherche', () => {
     const cards = page.locator('.species-category-card');
     await expect(cards).toHaveCount(categories.length);
     for (const name of categories) {
-      const card = page.getByRole('button', { name: new RegExp(`^${name}\\b`) });
-      await card.scrollIntoViewIfNeeded();
+      const card = page.getByRole('button', { name, exact: true });
+      // Le contenu statique est remplacé à l'hydratation : le premier défilement peut viser l'ancien nœud.
+      await expect(() => card.scrollIntoViewIfNeeded({ timeout: 1000 })).toPass();
       await expect(card).toBeVisible();
-      await expect(card).toHaveAttribute('aria-pressed', 'false');
       const image = card.locator('img');
       await expect(image).toBeVisible();
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -29,7 +30,10 @@ test.describe('Catégories illustrées de la recherche', () => {
     const explorer = page.locator('.species-explorer');
     await expect(explorer).toHaveAttribute('data-category-texture', 'none');
     await page.getByRole('button', { name: /^Reptiles\b/ }).click();
+    // Les photos ont servi d'entrée : les résultats remontent sous le champ, avec une rangée de filtres.
+    await expect(cards).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Reptiles\b/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { level: 2, name: 'Reptiles' })).toBeFocused();
     await expect(explorer).toHaveAttribute('data-category-texture', 'reptiles');
     await expect(page).toHaveURL(/groupe=reptiles/);
     await expect.poll(() => api.callsTo('GET', '/species/search').some((call) => call.query.get('class') === 'Reptilia')).toBe(true);
@@ -74,6 +78,8 @@ test.describe('Catégories illustrées de la recherche', () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
 
+    // Les animaux courants viennent d'abord : les photos sont plus bas que l'écran.
+    await expect(() => cards.first().scrollIntoViewIfNeeded({ timeout: 1000 })).toPass();
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
     const box = (await cards.first().boundingBox())!;
@@ -88,7 +94,7 @@ test.describe('Catégories illustrées de la recherche', () => {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect.poll(() => rail.evaluate((element) => element.scrollLeft)).toBeGreaterThan(before + 30);
     await expect(page.locator('.species-explorer')).toHaveAttribute('data-category-texture', 'none');
-    await expect(page.locator('.species-category-card[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page).not.toHaveURL(/groupe=/);
     await cdp.detach();
   });
 
@@ -96,23 +102,24 @@ test.describe('Catégories illustrées de la recherche', () => {
     await page.goto('/especes');
     const cards = page.locator('.species-category-card');
     await expect(cards.first()).toBeVisible();
-    await cards.first().scrollIntoViewIfNeeded();
+    await expect(() => cards.first().scrollIntoViewIfNeeded({ timeout: 1000 })).toPass();
     const initiallySelected = await page.locator('.species-explorer').getAttribute('data-category-texture');
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
     const box = (await cards.first().boundingBox())!;
     const x = Math.floor(box.x + box.width / 2);
-    const start = Math.floor(box.y + box.height * 0.7);
+    const start = Math.floor(box.y + box.height * 0.3);
     const before = await page.evaluate(() => window.scrollY);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: start }] });
     for (let step = 1; step <= 8; step++) {
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: start - step * 24 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: start + step * 24 }] });
       await page.waitForTimeout(16);
     }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 30);
+    // Vers le bas : la rangée de photos ferme la page, il n'y a plus rien à faire monter.
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(before - 30);
     await expect(page.locator('.species-explorer')).toHaveAttribute('data-category-texture', initiallySelected!);
-    await expect(page.locator('.species-category-card[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page).not.toHaveURL(/groupe=/);
     await cdp.detach();
   });
 });

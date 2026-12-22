@@ -58,7 +58,7 @@ test.describe('Vérification des modals (Carnet de santé + Modifier l\'animal)'
         await addModal.locator('#animal-name').fill('E2E Test');
         await addModal.locator('#animal-species').fill('chat');
         await page.waitForTimeout(2000);
-        await addModal.locator('button').filter({ hasText: /felis|Felis|chat/i }).first().click({ timeout: 5000 }).catch(() => {});
+        await addModal.getByRole('option').filter({ hasText: /felis|chat/i }).first().click({ timeout: 5000 }).catch(() => {});
         await addModal.getByRole('button', { name: /enregistrer|save|ajouter/i }).click();
         await addModal.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
         await page.waitForLoadState('networkidle').catch(() => {});

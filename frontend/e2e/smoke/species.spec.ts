@@ -31,14 +31,22 @@ async function expectNoSeriousViolations(page: Page) {
 }
 
 test.describe("Recherche d'espèces dans l'app", () => {
-  test('cartes illustrées, filtre par groupe, recherche et ouverture de la fiche', async ({ page, api }) => {
+  test('à l’arrivée : les animaux courants à un appui, sans recherche', async ({ page, api }) => {
     await page.goto('/especes');
+    const common = page.getByRole('region', { name: 'Les plus courants' });
+    await expect(common.getByRole('link')).toHaveCount(12);
+    await expect(common.getByRole('link', { name: 'Chien', exact: true })).toHaveAttribute('href', '/species/5287871');
+    await common.getByRole('button', { name: /autres animaux courants/ }).click();
+    await expect(common.getByRole('link', { name: 'Axolotl' })).toBeVisible();
+    expect(api.callsTo('GET', '/species/search')).toHaveLength(0);
+  });
+
+  test('cartes illustrées, filtre par groupe, recherche et ouverture de la fiche', async ({ page, api }) => {
+    await page.goto('/especes?groupe=mammals');
     await expect(page.getByRole('heading', { level: 1, name: 'Espèces' })).toBeVisible();
 
-    // Sans critère : toutes les fiches (l'API exige un filtre, la page envoie le règne animal).
     const cards = page.getByTestId('species-card');
     await expect(cards).toHaveCount(2);
-    expect(api.callsTo('GET', '/species/search')[0].query.get('kingdom')).toBe('Animalia');
     await expect(page.getByText('2 fiches')).toBeVisible();
 
     // Photo locale libre créditée ; un taxon sans photo locale et avec seulement du NC garde sa silhouette.
@@ -92,6 +100,9 @@ test.describe("Recherche d'espèces dans l'app", () => {
 
   test('axe : aucune violation sérieuse', async ({ page }) => {
     await page.goto('/especes');
+    await expect(page.getByRole('region', { name: 'Les plus courants' })).toBeVisible();
+    await expectNoSeriousViolations(page);
+    await page.goto('/especes?q=boa');
     await expect(page.getByTestId('species-card').first()).toBeVisible();
     await expectNoSeriousViolations(page);
   });
@@ -107,7 +118,7 @@ test.describe('Fiche espèce', () => {
     await expect(header.getByText('GBIF 2435099')).toBeVisible();
     await expect(header.getByText('Espèce', { exact: true })).toBeVisible();
     await expect(header.getByText('Préoccupation mineure')).toBeVisible();
-    await expect(page.getByText('SPECIES')).toHaveCount(0);
+    await expect(page.getByText('SPECIES', { exact: true })).toHaveCount(0);
 
     // Photo locale vérifiée : sa source et son auteur priment sur les médias externes.
     await expect(header.getByRole('img', { name: 'Boa constricteur, photographie' })).toBeVisible();
@@ -117,7 +128,7 @@ test.describe('Fiche espèce', () => {
 
     await expect(page.getByTestId('add-species-animal')).toHaveAttribute(
       'href',
-      '/mes-animaux?addSpecies=2435099&speciesName=Boa%20constrictor',
+      '/mes-animaux?addSpecies=2435099&speciesName=Boa%20constrictor&speciesLabel=Boa%20constricteur',
     );
 
     // Sections, chiffres et avertissements.
@@ -129,13 +140,15 @@ test.describe('Fiche espèce', () => {
     await expect(health).toContainText('ne remplacent pas un avis vétérinaire');
     await expect(health.getByRole('heading', { name: 'Stomatite infectieuse' })).toBeVisible();
     // Références PubMed : signalées « en anglais », titre en lang="en", lien externe sans opener.
+    await health.getByText('Pour les professionnels : 1 article scientifique').click();
     await expect(health).toContainText('Articles de PubMed (NCBI), en anglais');
     const article = health.getByRole('link', { name: /Stomatitis in captive boid snakes/ });
     await expect(article).toHaveAttribute('lang', 'en');
     await expect(article).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(page.getByRole('region', { name: 'Sources' }).getByRole('link', { name: 'Articles de PubMed (NCBI), en anglais' })).toHaveAttribute('href', '#sante');
+    // Ces articles n'ont pas servi à écrire la fiche : ils ne figurent pas dans ses sources.
+    await expect(page.getByRole('region', { name: 'Sources' })).not.toContainText('PubMed');
     const legal = page.getByRole('region', { name: 'Législation' });
-    await expect(legal).toContainText('Vérifiez toujours la réglementation locale');
+    await expect(legal).toContainText('Le droit de garder cet animal dépend du pays');
     await expect(legal).toContainText('Certificat de capacité requis (fixture)');
     await expect(page.getByRole('region', { name: 'Sources' }).getByRole('link', { name: "Guide d'élevage de test" })).toHaveCount(1);
 
@@ -168,14 +181,15 @@ test.describe('Fiche espèce', () => {
     await expect(page.getByText('CC BY 4.0')).toHaveCount(0);
   });
 
-  test('statut réglementaire non relu : mention « À confirmer »', async ({ page }) => {
+  test('statut réglementaire non relu : aucun statut affiché, où le demander', async ({ page }) => {
     const legislation = fixture<{ editorial: Array<{ details: Record<string, unknown> }> }>('species-legislation');
     legislation.editorial[0].details.needsReview = true;
     await overrideApi(page, '/species/2435099/legislation', legislation);
     await page.goto('/species/2435099');
     const legal = page.getByRole('region', { name: 'Législation' });
-    await expect(legal.getByText('À confirmer')).toBeVisible();
-    await expect(legal).toContainText("n'a pas encore été vérifié");
+    await expect(legal).toContainText("Plutôt que d'afficher un statut que nous n'avons pas vérifié");
+    await expect(legal).not.toContainText('Certificat de capacité requis (fixture)');
+    await expect(legal.getByRole('link', { name: 'Boa constrictor dans Species+' })).toHaveAttribute('href', /^https:\/\/(www\.)?speciesplus\.net\//);
   });
 
   test('depuis la recherche de la landing', async ({ page }) => {
