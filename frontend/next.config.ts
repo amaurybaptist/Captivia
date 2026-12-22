@@ -56,6 +56,9 @@ const webConfig: NextConfig = {
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
   // Aucun composant next/image n'est utilisé : on évite l'optimiseur (sharp, remotePatterns).
   images: { unoptimized: true },
+  poweredByHeader: false,
+  // 404 des adresses inconnues : document complet rendu par le serveur (src/app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   /**
    * Notifications de modération (backend, `decisionUrl`) : liens `/community/decisions/<id>`, sans
    * locale. La page vit sous `/communaute/decisions/<id>` : redirection permanente, locale gardée.
@@ -68,6 +71,9 @@ const webConfig: NextConfig = {
         destination: '/:locale/communaute/decisions/:id',
         permanent: true,
       },
+      // Ancienne adresse de l'atelier d'habitat (favoris, liens déjà partagés) ; `?animal=` est gardé.
+      { source: '/guide', destination: '/habitat', permanent: true },
+      { source: '/:locale(en|es|de|it|pt)/guide', destination: '/:locale/habitat', permanent: true },
     ];
   },
   async headers() {

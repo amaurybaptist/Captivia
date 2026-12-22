@@ -10,6 +10,7 @@ const PUBLIC_PATHS = [
   '',
   '/especes',
   '/habitat',
+  '/jeu',
   '/guides',
   '/magasin',
   '/transparency',
@@ -18,6 +19,7 @@ const PUBLIC_PATHS = [
   '/mentions-legales',
   '/sources-et-licences',
   '/suppression-compte',
+  '/accessibilite',
 ];
 
 const absolute = (site: string, relative: string) => `${site}${relative === '/' ? '' : relative}`;

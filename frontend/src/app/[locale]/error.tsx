@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { MarketingFrame } from '@/components/frames/MarketingFrame';
-import { Button, buttonClasses } from '@/components/ui';
+import Button, { buttonClasses } from '@/components/ui/Button';
 
 /**
  * Erreur de rendu d'un segment de route (rendue dans le layout [locale], à la place du layout du groupe
