@@ -30,6 +30,10 @@ node scripts/build-habitat-data.mjs --check   # échoue si le contenu publié n'
 
 `readings.json` porte les seules plages comparées aux relevés d'un animal (page « Paramètres de vie »,
 `src/lib/habitat/readings/`) : chaque borne y est écrite en toutes lettres par une page citée.
+Quand deux pages citées donnent des plages différentes, l'écran retient leur réunion (`ALSO_PUBLISHED` dans le
+script). Une limite de survie, plus large que l'idéal, donne « toléré » et non « dans la plage » (`TOLERATED`).
+Un maximum de nuit n'est retenu que si la page parle de la nuit ; entre la plage de jour et celle de nuit, le
+soir, aucune appréciation n'est donnée. Un °F n'est converti que si la citation ne donne pas de °C.
 
 Pour ajouter une espèce ou corriger une valeur : modifier `HABITAT-SOURCES.json` avec sa citation, relancer le
 script, ajouter les textes `habitatStudio.warnings.<espèce>` dans les six langues, puis lancer

@@ -397,8 +397,11 @@ au format long court, formulaires en `Modal` + `Field`. Sous 1024 px, barre d'ac
 Le **carnet imprimable** (`carnet/`) ne lit aucun jeton : palette papier / encre en valeurs fixes,
 reste clair en sombre, masque la coquille à l'impression.
 
-**Paramètres de vie** (`releves/`, aquariums et terrariums) : saisie à gauche (deux champs par ligne,
-dernière valeur ou plage sous chacun, comparaison pendant la frappe), courbes puis relevés à droite.
+**Paramètres de vie** (`releves/`, aquariums et terrariums) : saisie sur toute la largeur (deux champs
+par ligne au téléphone ; sous chacun, la dernière valeur à reprendre d'un appui ou la plage ; comparaison
+pendant la frappe ; touche « Suivant » du clavier), puis courbes sur deux ou trois colonnes, puis relevés.
+Après l'envoi, le message nomme les mesures hors de leur plage. Statuts : dans la plage, toléré, au-dessus,
+au-dessous, toujours avec un mot et une icône.
 Une mesure n'est appréciée que si une plage publiée existe pour l'espèce ou pour tout aquarium ; la
 source est liée sur la même ligne. La fiche porte `HabitatReadingsCard` et `AnimalExpensesLink`, deux
 cartes autonomes.

@@ -17,7 +17,7 @@ test.describe('Suivi : relevés et dépenses', () => {
     await page.getByRole('textbox', { name: /^Humidité/ }).fill('58');
     await page.getByRole('button', { name: 'Enregistrer le relevé' }).click();
     await expect(page.getByText('Relevé enregistré.')).toBeVisible();
-    expect(api.callsTo('POST', '/users/me/animals/animal-e2e-1/readings').at(-1)?.body).toEqual({ humidity: 58 });
+    expect(api.callsTo('POST', '/users/me/animals/animal-e2e-1/readings').at(-1)?.body).toEqual({ id: expect.stringMatching(/^[0-9a-f-]{36}$/), humidity: 58 });
 
     const chart = page.getByRole('slider', { name: /^Humidité/ });
     await chart.focus();

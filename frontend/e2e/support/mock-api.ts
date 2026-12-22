@@ -585,7 +585,7 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       if (method === 'POST') {
         const fields = ['temperatureC', 'hotspotC', 'humidity', 'ph', 'salinity', 'ammonia', 'nitrite', 'nitrate', 'gh', 'kh', 'waterChangePercent', 'notes'];
         const empty = Object.fromEntries(fields.map((field) => [field, null]));
-        const created = { ...empty, takenAt: new Date().toISOString(), ...((body ?? {}) as object), id: `reading-e2e-${api.readings.length + 1}` };
+        const created = { ...empty, id: `reading-e2e-${api.readings.length + 1}`, takenAt: new Date().toISOString(), ...((body ?? {}) as object) };
         api.readings.unshift(created);
         return json(route, 201, created);
       }
@@ -598,9 +598,9 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         return json(route, 200, { items: api.expenses.filter((e) => e.spentAt.startsWith(year)), nextCursor: null });
       }
       if (method === 'POST') {
-        const { animalId, ...data } = (body ?? {}) as Omit<MockExpense, 'id' | 'createdAt' | 'animal'> & { animalId: string | null };
+        const { animalId, ...data } = (body ?? {}) as Omit<MockExpense, 'createdAt' | 'animal'> & { animalId: string | null; createdAt?: string };
         const animal = api.animals.find((a) => a.id === animalId);
-        const created = { ...data, id: `expense-e2e-${api.expenses.length + 1}`, createdAt: new Date().toISOString(), animal: animal ? { id: animal.id, name: animal.name } : null };
+        const created = { createdAt: new Date().toISOString(), ...data, animal: animal ? { id: animal.id, name: animal.name } : null };
         api.expenses.unshift(created);
         return json(route, 201, created);
       }
