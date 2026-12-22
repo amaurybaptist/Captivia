@@ -40,4 +40,4 @@ chaque écran touché doit être clair, beau, rapide, utilisable au pouce sur un
 
 ## Avant de rendre
 - Une refonte visuelle complète est en préparation et s'appliquera ensuite à tous les écrans (jetons, polices, composants). Soignez la fonction, les parcours, les textes, la justesse et l'accessibilité ; restez sur les composants existants et ne passez pas de temps sur la décoration.
-- `travail/<lot>` poussée, rien de non commité. Notes du lot dans `$S/lots/<lot>.notes.md` ET dans un DERNIER commit séparé « chore: notes du lot » sous `.travail/<lot>.md` (il sera retiré à la fusion ; pas de détail de sécurité dedans).
+- `travail/<lot>` poussée, rien de non commité. Notes du lot dans `$S/lots/<lot>.notes.md` ; leur contenu part dans le message final à la session principale, pas dans le dépôt.

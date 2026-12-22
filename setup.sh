@@ -1,7 +1,7 @@
 #!/bin/bash
 # setup.sh <lot> <NN> <branche distante> : prépare une machine neuve (base, dépendances, espace de travail du lot). À lancer depuis le dépôt cloné.
 set -e; S=/tmp/claude-0/s/846822313995/scratchpad; L=$1; REPO=$(git rev-parse --show-toplevel); K=$(cd "$(dirname "$0")" && pwd)
-mkdir -p $S/{lots,locks,logs,shots2,mail,live/media}; cp $K/{heavy,dev,commit.sh,shot.mjs,smtp.js} $S/; cp $K/BRIEF.md $S/lots/; chmod +x $S/heavy $S/dev $S/commit.sh; echo $2 > $S/lots/$L.port
+mkdir -p $S/{lots,locks,logs,shots2,mail,live/media}; cp $K/{heavy,dev,commit.sh,shot.mjs,smtp.js} $S/; cp $K/BRIEF.md $S/lots/; cp $K/FINIR.md $S/lots/; chmod +x $S/heavy $S/dev $S/commit.sh; echo $2 > $S/lots/$L.port
 cd $REPO; git fetch -q origin travail/base "$3"; git branch -f work/base origin/travail/base
 [ -d $S/lots/$L ] || git worktree add -q -B lot/$L $S/lots/$L "origin/$3"
 (pg_lsclusters | grep -q "16 main.*online") || pg_ctlcluster 16 main start; sleep 2
