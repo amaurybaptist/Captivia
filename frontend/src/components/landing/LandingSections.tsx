@@ -3,15 +3,28 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LEGAL_ROUTES } from '@/lib/legal';
 import { COMMUNITY_BUILD_FLAG } from '@/lib/community-flag';
-import { Badge, buttonClasses, cx, Figure, PremiumBadge, SectionHeader, type SilhouetteKind } from '@/components/ui';
+import { OFFER_FEATURES, type OfferCell } from '@/lib/offer';
+import { publishedStoreLinks } from '@/lib/store-links';
+import type { SilhouetteKind } from '@/components/ui/AnimalSilhouette';
+import Badge from '@/components/ui/Badge';
+import { buttonClasses } from '@/components/ui/Button';
+import { cx } from '@/components/ui/cx';
+import Figure from '@/components/ui/Figure';
+import { PremiumBadge } from '@/components/ui/Pills';
+import SectionHeader from '@/components/ui/SectionHeader';
 import { photoSources, type PhotoKey } from '@/content/photos';
-import { CommunityPreview, HealthRecordPreview, RemindersPreview, SpeciesPreview, TodayPreview } from './AppPreviews';
+import { HealthRecordPreview, RemindersPreview, SpeciesPreview, TodayPreview } from './AppPreviews';
+import { HabitatShowcase } from './HabitatShowcase';
 import { SpeciesSearch } from './SpeciesSearch';
 
 /*
- * Sections de la landing, dans l'ordre de lecture : accroche et aperçu réel → aperçus du carnet,
- * de l'agenda, des fiches et de la communauté → espèces → mise en route → offre → confiance →
- * recherche → questions → dernier appel. Textes : namespace `landing` (docs/MESSAGING.md).
+ * Sections de la landing, dans l'ordre de lecture : accroche et aperçu réel → atelier d'habitat,
+ * carnet, rappels, fiches, puis le reste en une ligne chacun → espèces → mise en route → offre →
+ * confiance → recherche → questions → dernier appel. Textes : namespace `landing`
+ * (docs/MESSAGING.md).
+ *
+ * Composants importés fichier par fichier, ici et dans les aperçus : le barillet `@/components/ui`
+ * enverrait à l'accueil la molette de saisie, la modale et les champs, dont il ne se sert pas.
  */
 
 /** Entrée de l'app : elle propose l'essai sans compte (mode invité). */
@@ -95,7 +108,7 @@ export async function Hero({ locale }: Props) {
           />
           <TodayPreview
             locale={locale}
-            className="relative mx-3 -mt-12 sm:mx-auto sm:w-[25rem] lg:absolute lg:-bottom-18 lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[22rem]"
+            className="relative mx-3 -mt-12 sm:mx-auto sm:w-[25rem] lg:absolute lg:-bottom-18 lg:-left-4 lg:mx-0 lg:mt-0 lg:w-[22rem]"
           />
         </div>
       </div>
@@ -110,8 +123,6 @@ function TourRow({
   label,
   title,
   body,
-  badge,
-  action,
   preview,
   reverse = false,
 }: {
@@ -119,9 +130,6 @@ function TourRow({
   label: string;
   title: string;
   body: string;
-  badge?: ReactNode;
-  /** Lien sous le texte (communauté ouverte). */
-  action?: ReactNode;
   preview: ReactNode;
   reverse?: boolean;
 }) {
@@ -131,49 +139,79 @@ function TourRow({
         <p className="m-0 flex items-center gap-3 font-mono text-meta text-ink-2">
           <span aria-hidden="true">{String(index).padStart(2, '0')}</span>
           <span>{label}</span>
-          {badge}
         </p>
         <h3 className="mt-3 mb-0 text-h3 text-ink">{title}</h3>
         <p className="mt-3 mb-0 max-w-[32rem] text-body text-ink-2">{body}</p>
-        {action ? <div className="mt-5">{action}</div> : null}
       </div>
       <div className={cx('min-w-0 lg:col-span-7', reverse && 'lg:order-1 lg:col-start-1 lg:row-start-1')}>{preview}</div>
     </li>
   );
 }
 
+/** Ce que l'app fait aussi, en une ligne ; `account` : ce qu'il faut pour s'en servir. */
+const MORE: { key: 'dangers' | 'sitter' | 'lost' | 'quiz' | 'community'; href?: string; access: 'free' | 'account' }[] = [
+  { key: 'dangers', href: '/dangers', access: 'free' },
+  { key: 'sitter', access: 'account' },
+  { key: 'lost', access: 'account' },
+  { key: 'quiz', href: '/jeu', access: 'free' },
+  { key: 'community', href: '/communaute', access: 'account' },
+];
+
+export async function TourMore({ locale }: Props) {
+  const t = await getTranslations({ locale, namespace: 'landing.tour' });
+  return (
+    <div className="mt-12 sm:mt-18">
+      <h3 id="landing-more" className="m-0 border-t-2 border-ink pt-4 text-h3 text-ink">
+        {t('more.title')}
+      </h3>
+      <ul aria-labelledby="landing-more" className="m-0 mt-2 grid list-none gap-x-12 p-0 lg:grid-cols-2">
+        {MORE.map(({ key, href, access }) => {
+          // La communauté n'est ouverte, donc reliée, qu'avec NEXT_PUBLIC_COMMUNITY_ENABLED=true.
+          const soon = key === 'community' && COMMUNITY_BUILD_FLAG !== 'on';
+          return (
+            <li key={key} className="grid content-start gap-1 border-b border-line py-4 lg:last:odd:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <h4 className="m-0 font-display text-h4 font-semibold text-ink">
+                  {href && !soon ? (
+                    <Link href={href} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-accent-text no-underline hover:text-ink">
+                      <span className="underline decoration-1 underline-offset-4">{t(`more.${key}.title`)}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center">{t(`more.${key}.title`)}</span>
+                  )}
+                </h4>
+                {soon ? (
+                  <Badge tone="accent" dot>
+                    {t('soon')}
+                  </Badge>
+                ) : (
+                  <span className="font-mono text-meta text-ink-2">{t(`more.${access}`)}</span>
+                )}
+              </div>
+              <p className="m-0 text-body text-ink-2">{t(`more.${key}.body`)}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 export async function Tour({ locale }: Props) {
   const t = await getTranslations({ locale, namespace: 'landing' });
-  const soon = (
-    <Badge tone="accent" dot>
-      {t('tour.soon')}
-    </Badge>
-  );
   return (
     <Section labelledBy="landing-tour" tone="surface">
       <SectionHeader level={2} id="landing-tour" title={t('tour.title')} description={t('tour.intro')} />
       <ol className="m-0 mt-12 grid list-none gap-12 p-0 sm:gap-18">
-        <TourRow index={1} label={t('tour.record.label')} title={t('tour.record.title')} body={t('tour.record.body')} preview={<HealthRecordPreview locale={locale} />} />
-        <TourRow index={2} reverse label={t('tour.reminders.label')} title={t('tour.reminders.title')} body={t('tour.reminders.body')} preview={<RemindersPreview locale={locale} />} />
-        <TourRow index={3} label={t('tour.species.label')} title={t('tour.species.title')} body={t('tour.species.body')} preview={<SpeciesPreview locale={locale} />} />
-        {/* « Bientôt » tant que NEXT_PUBLIC_COMMUNITY_ENABLED n'est pas `true` (src/lib/community.ts). */}
-        <TourRow
-          index={4}
-          reverse
-          label={t('tour.community.label')}
-          title={t('tour.community.title')}
-          body={t('tour.community.body')}
-          badge={COMMUNITY_BUILD_FLAG === 'on' ? undefined : soon}
-          action={
-            COMMUNITY_BUILD_FLAG === 'on' ? (
-              <Link href="/communaute" className={buttonClasses({ variant: 'secondary' })}>
-                {t('tour.community.cta')}
-              </Link>
-            ) : undefined
-          }
-          preview={<CommunityPreview locale={locale} />}
-        />
+        <li>
+          <HabitatShowcase locale={locale} />
+        </li>
+        <TourRow index={2} label={t('tour.record.label')} title={t('tour.record.title')} body={t('tour.record.body')} preview={<HealthRecordPreview locale={locale} />} />
+        <TourRow index={3} reverse label={t('tour.reminders.label')} title={t('tour.reminders.title')} body={t('tour.reminders.body')} preview={<RemindersPreview locale={locale} />} />
+        <TourRow index={4} label={t('tour.species.label')} title={t('tour.species.title')} body={t('tour.species.body')} preview={<SpeciesPreview locale={locale} />} />
       </ol>
+      <TourMore locale={locale} />
     </Section>
   );
 }
@@ -262,25 +300,20 @@ function Mark({ included, label }: { included: boolean; label: string }) {
 }
 
 export async function Offer({ locale }: Props) {
-  const t = await getTranslations({ locale, namespace: 'landing' });
-  const yes = t('offer.included');
-  const no = t('offer.notIncluded');
-  const rows: { label: string; cells: [ReactNode, ReactNode, ReactNode] }[] = [
-    {
-      label: t('offer.rows.animals'),
-      cells: [
-        <span key="g" className="font-mono">1</span>,
-        <span key="f" className="font-mono">1</span>,
-        <span key="p">{t('offer.several')}</span>,
-      ],
-    },
-    ...(['record', 'reminders', 'species'] as const).map((key) => ({
-      label: t(`offer.rows.${key}`),
-      cells: [<Mark key="g" included label={yes} />, <Mark key="f" included label={yes} />, <Mark key="p" included label={yes} />] as [ReactNode, ReactNode, ReactNode],
-    })),
-    { label: t('offer.rows.sync'), cells: [<Mark key="g" included={false} label={no} />, <Mark key="f" included label={yes} />, <Mark key="p" included label={yes} />] },
-    { label: t('offer.rows.qr'), cells: [<Mark key="g" included={false} label={no} />, <Mark key="f" included={false} label={no} />, <Mark key="p" included label={yes} />] },
-  ];
+  const [t, tp] = await Promise.all([getTranslations({ locale, namespace: 'landing' }), getTranslations({ locale, namespace: 'plans' })]);
+  // Premium s'achète dans l'application mobile : sans app publiée, on le dit, sans date ni prix.
+  const onSale = publishedStoreLinks().length > 0;
+  const cell = (value: OfferCell): ReactNode => {
+    if (value === 'one') return <span className="font-mono">1</span>;
+    if (value === 'unlimited') return tp('unlimited');
+    return <Mark included={value} label={t(value ? 'offer.included' : 'offer.notIncluded')} />;
+  };
+  const rows = OFFER_FEATURES.filter((feature) => !feature.detail).map((feature) => ({
+    key: feature.key,
+    label: tp(`features.${feature.key}`),
+    cells: [cell(feature.guest), cell(feature.free), cell(feature.premium)],
+  }));
+  const premiumHint = t(onSale ? 'offer.premiumHint' : 'offer.premiumHintLater');
   const plans = [
     { name: t('offer.guest'), price: t('offer.guestPrice'), hint: t('offer.guestHint') },
     { name: t('offer.free'), price: t('offer.freePrice'), hint: t('offer.freeHint') },
@@ -293,8 +326,8 @@ export async function Offer({ locale }: Props) {
           </span>
         </>
       ),
-      price: t('offer.premiumPrice'),
-      hint: t('offer.premiumHint'),
+      price: t(onSale ? 'offer.premiumPrice' : 'offer.premiumPriceLater'),
+      hint: premiumHint,
     },
   ];
 
@@ -305,7 +338,9 @@ export async function Offer({ locale }: Props) {
           <h2 id="landing-offer" className="m-0 text-h2 text-ink">
             {t('offer.title')}
           </h2>
-          <p className="mt-4 mb-0 text-body text-ink-2">{t('offer.intro')}</p>
+          <p className="mt-4 mb-0 text-body text-ink-2">
+            {t('offer.intro')} {t(onSale ? 'offer.introPremium' : 'offer.introPremiumLater')}
+          </p>
           <p className="mt-4 mb-0 border-l border-line-strong pl-4 text-ui text-ink">{t('offer.keepData')}</p>
           <Link href={APP_ENTRY} className={cx(cta(), 'mt-8')}>
             {t('offer.cta')}
@@ -327,7 +362,7 @@ export async function Offer({ locale }: Props) {
                     <span className="sr-only">{t('offer.feature')}</span>
                   </th>
                   {plans.map((plan, i) => (
-                    <th key={i} scope="col" className="px-1 py-3 text-center font-normal sm:p-4">
+                    <th key={i} scope="col" className="px-1 py-3 text-center font-normal last:pr-2 sm:p-4 sm:last:pr-4">
                       <span className="block font-display text-ui font-semibold text-ink sm:text-h4">{plan.name}</span>
                       <span className="mt-1 block text-meta font-medium text-ink">{plan.price}</span>
                       <span className="mt-0.5 hidden text-meta text-ink-2 sm:block">{plan.hint}</span>
@@ -337,7 +372,7 @@ export async function Offer({ locale }: Props) {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.label} className="border-b border-line last:border-0">
+                  <tr key={row.key} className="border-b border-line last:border-0">
                     <th scope="row" className="py-3 pr-2 pl-3 text-left text-meta font-normal text-ink sm:p-4 sm:text-ui">
                       {row.label}
                     </th>
@@ -351,7 +386,8 @@ export async function Offer({ locale }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 mb-0 text-meta text-ink-2 sm:hidden">{t('offer.premiumHint')}</p>
+          {/* L'en-tête n'a pas la place de ce détail sur téléphone ; sans app publiée, l'introduction le dit déjà. */}
+          {onSale ? <p className="mt-3 mb-0 text-meta text-ink-2 sm:hidden">{premiumHint}</p> : null}
         </div>
       </div>
     </Section>
@@ -446,6 +482,13 @@ const FAQ_KEYS = ['free', 'account', 'upgrade', 'animals', 'vet', 'data', 'devic
 
 export async function Faq({ locale }: Props) {
   const t = await getTranslations({ locale, namespace: 'landing' });
+  const stores = publishedStoreLinks();
+  // Une app n'est nommée qu'une fois sa fiche en ligne (`src/lib/store-links.ts`).
+  const platforms = new Intl.ListFormat(locale, { type: 'conjunction' }).format(stores.map((store) => store.platform));
+  const complement: Partial<Record<(typeof FAQ_KEYS)[number], string>> = {
+    free: t(stores.length > 0 ? 'faq.free.premium' : 'faq.free.premiumLater'),
+    devices: stores.length > 0 ? t('faq.devices.apps', { platforms }) : undefined,
+  };
   return (
     <Section labelledBy="landing-faq">
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
@@ -461,7 +504,7 @@ export async function Faq({ locale }: Props) {
                   <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </summary>
-              <p className="m-0 max-w-prose pb-5 text-body text-ink-2">{t(`faq.${key}.a`)}</p>
+              <p className="m-0 max-w-prose pb-5 text-body text-ink-2">{[t(`faq.${key}.a`), complement[key]].filter(Boolean).join(' ')}</p>
             </details>
           ))}
         </div>

@@ -19,6 +19,8 @@ export interface CareTimelineItem {
   date: string | Date;
   /** Soin sur la journée entière : on écrit `allDayLabel` au lieu de l'heure. */
   allDay?: boolean;
+  /** Jour écrit à la place de la date (« demain ») : `date` ne sert plus qu'à l'heure. */
+  dayLabel?: string;
   title: ReactNode;
   /** Précision courte : animal, dose, praticien… */
   detail?: ReactNode;
@@ -119,6 +121,11 @@ export default function CareTimeline({
   const timeFormat = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone });
   const keyFormat = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone });
 
+  // « lun. 12 mars » tient sur une ligne ; un jour relatif est plus court et peut en prendre deux.
+  const columns = items.some((item) => item.dayLabel)
+    ? 'grid-cols-[5.5rem_1rem_minmax(0,1fr)]'
+    : 'grid-cols-[4.75rem_1rem_minmax(0,1fr)] sm:grid-cols-[7.25rem_1rem_minmax(0,1fr)] sm:gap-x-4';
+
   return (
     <ol
       aria-label={label}
@@ -130,30 +137,35 @@ export default function CareTimeline({
     >
       {items.map((item, index) => {
         const date = toDate(item.date);
-        const day = keyFormat.format(date);
-        const previous = index > 0 ? keyFormat.format(toDate(items[index - 1].date)) : null;
-        const newDay = day !== previous;
+        const keyOf = (entry: CareTimelineItem) => entry.dayLabel ?? keyFormat.format(toDate(entry.date));
+        const newDay = index === 0 || keyOf(item) !== keyOf(items[index - 1]);
         const isLast = index === items.length - 1;
+        // Sans date réelle, pas de `<time>` : un robot y lirait un jour inventé.
+        const Moment = item.dayLabel ? 'span' : 'time';
 
         return (
           <li
             key={item.id}
             data-status={item.status}
-            className="relative grid grid-cols-[4.75rem_1rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[7.25rem_1rem_minmax(0,1fr)] sm:gap-x-4"
+            className={cx('relative grid gap-x-3', columns)}
           >
             {/* Colonne date (mono, chiffres tabulaires) */}
             <div className={cx('pb-6 text-right font-mono text-meta leading-5', newDay ? 'text-ink' : 'text-ink-2')}>
-              <time dateTime={date.toISOString()} className="block">
+              <Moment {...(item.dayLabel ? {} : { dateTime: date.toISOString() })} className="block">
                 {newDay ? (
-                  <span className="block whitespace-nowrap">
-                    <span className="hidden text-ink-2 sm:inline">{weekdayFormat.format(date)} </span>
-                    {dayFormat.format(date)}
-                  </span>
+                  item.dayLabel ? (
+                    <span className="block text-pretty">{item.dayLabel}</span>
+                  ) : (
+                    <span className="block whitespace-nowrap">
+                      <span className="hidden text-ink-2 sm:inline">{weekdayFormat.format(date)} </span>
+                      {dayFormat.format(date)}
+                    </span>
+                  )
                 ) : null}
                 <span className={cx('block', newDay ? 'text-ink-2' : undefined)}>
                   {item.allDay ? (allDayLabel ?? '—') : timeFormat.format(date)}
                 </span>
-              </time>
+              </Moment>
             </div>
 
             {/* Rail : trait à l'encre continu + pastille */}

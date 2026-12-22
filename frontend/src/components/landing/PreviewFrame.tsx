@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
-import { BrandMark, ExternalLink, cx, type PhotoCredit } from '@/components/ui';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { cx } from '@/components/ui/cx';
+import ExternalLink from '@/components/ui/ExternalLink';
+import type { PhotoCredit } from '@/components/ui/Figure';
 import { DeferredMount } from './DeferredMount';
 
 export interface PreviewFrameProps {

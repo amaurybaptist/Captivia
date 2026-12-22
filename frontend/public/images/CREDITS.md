@@ -113,7 +113,17 @@ Chaque fichier existe en `.avif` et en `.webp`. Licences : CC BY-SA 4.0
 
 | Fichier | Usage | Origine |
 | --- | --- | --- |
-| `src/assets/og-golden-retriever.jpg` | Fond de l'image Open Graph (1200×630) générée par `opengraph-image.tsx` | `dog-golden-retriever` ci-dessus (Dietmar Rabich, CC BY-SA 4.0), recadrée ; le crédit est écrit sur l'image |
+| `src/assets/og-golden-retriever.jpg` | Fond de l'image de partage du site (1200×630), composée par `src/app/[locale]/og.jpg/route.tsx` | `dog-golden-retriever` ci-dessus (Dietmar Rabich, CC BY-SA 4.0), recadrée ; le crédit est écrit sur l'image |
+
+| `src/assets/fonts/*.ttf` | Textes des images de partage | Fraunces et IBM Plex Sans, licence SIL Open Font 1.1 (`src/assets/fonts/OFL.txt`) |
+| `/og/especes/<espèce>.jpg` (au build) | Image de partage d'une fiche | photo du catalogue ci-dessus, recadrée ; auteur et licence écrits sur l'image |
+
+## Vues de l'atelier d'habitat
+
+`habitat/{leopard,neon}-{480,960}.{avif,webp}` : captures de la scène 3D de Captivia (`/habitat`), dont
+les formes sont dessinées par le code du dépôt et les sols couverts de textures ambientCG (CC0, provenance
+dans `public/textures/habitat/`). Aucune image générée. Pour les refaire :
+`node scripts/capture-habitat.mjs <adresse du site>` depuis `frontend/`.
 
 ## Photos HD des catégories — vérifiées le 2026-10-04
 

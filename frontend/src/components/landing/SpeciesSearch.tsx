@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import { api, type SearchSpeciesFilters } from '@/lib/api';
 import { Link } from '@/i18n/navigation';
 import { speciesPath } from '@/lib/platform';
-import { Button, cx } from '@/components/ui';
+import { Button } from '@/components/ui/Button';
+import { cx } from '@/components/ui/cx';
 
 /** Groupes proposés en raccourci (classes GBIF). */
 const GROUPS = ['Mammalia', 'Aves', 'Reptilia', 'Amphibia', 'Actinopterygii', 'Insecta'];
@@ -52,7 +53,12 @@ export function SpeciesSearch() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<SpeciesSearchResult[] | null>(null);
+  /** Une recherche a répondu : sans résultat, on le dit. */
+  const [searched, setSearched] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const suggestTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Dernière demande de suggestions : une réponse en retard ne rouvre pas la liste. */
+  const suggestRequest = useRef(0);
 
   const groupLabel = (value?: string) => {
     if (!value) return '';
@@ -60,12 +66,21 @@ export function SpeciesSearch() {
     return t.has(key) ? t(key) : value;
   };
 
+  const cancelSuggestions = () => {
+    suggestRequest.current += 1;
+    if (suggestTimer.current) clearTimeout(suggestTimer.current);
+  };
+  const closeSuggestions = () => {
+    cancelSuggestions();
+    setSuggestions(null);
+  };
+
   /**
    * La requête est passée en paramètre : un clic sur un groupe vide le champ et doit chercher
    * sans l'ancienne requête (l'état `query` n'est pas encore à jour dans ce rendu).
    */
   const runSearch = async (nextOffset: number, nextGroup: string | null = group, nextQuery: string = query) => {
-    setSuggestions(null);
+    closeSuggestions();
     setLoading(true);
     setError(null);
     try {
@@ -76,9 +91,11 @@ export function SpeciesSearch() {
       setTotal(data.total ?? found.length);
       setOffset(nextOffset);
       setSearchedQuery(nextQuery);
+      setSearched(true);
     } catch {
       setResults([]);
       setTotal(0);
+      setSearched(false);
       setError(t('landing.search.unavailable'));
     } finally {
       setLoading(false);
@@ -94,19 +111,29 @@ export function SpeciesSearch() {
   const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setQuery(value);
-    if (suggestTimer.current) clearTimeout(suggestTimer.current);
+    cancelSuggestions();
     if (value.trim().length <= 2) {
       setSuggestions(null);
       return;
     }
+    const request = suggestRequest.current;
     suggestTimer.current = setTimeout(async () => {
-      try {
-        const data = await api.searchSpecies(value, 8, 0);
-        setSuggestions(normalize(data.results));
-      } catch {
-        setSuggestions([]);
-      }
+      // Demande en échec : pas de liste. « Aucun résultat » serait faux.
+      const found = await api.searchSpecies(value, 8, 0).then((data) => normalize(data.results), () => null);
+      if (request === suggestRequest.current) setSuggestions(found);
     }, SUGGEST_DELAY_MS);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Escape' || suggestions === null) return;
+    // Sans quoi Échap viderait aussi le champ (`type="search"`).
+    event.preventDefault();
+    closeSuggestions();
+    inputRef.current?.focus();
+  };
+
+  const onBlur = (event: React.FocusEvent<HTMLFormElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) closeSuggestions();
   };
 
   const onGroup = async (value: string) => {
@@ -114,23 +141,31 @@ export function SpeciesSearch() {
     setGroup(next);
     if (next) {
       setQuery('');
-      if (suggestTimer.current) clearTimeout(suggestTimer.current);
       await runSearch(0, next, '');
     } else {
       setResults([]);
       setTotal(0);
       setOffset(0);
+      setSearched(false);
     }
   };
 
+  const noResults = searched && !loading && results.length === 0;
+  let status = '';
+  if (suggestions !== null) status = t('landing.search.suggestionCount', { count: suggestions.length });
+  else if (loading) status = t('common.loading');
+  else if (noResults) status = t('home.noResults');
+  else if (results.length > 0) status = t('landing.search.results', { count: total || results.length });
+
   return (
     <div className="grid gap-6">
-      <form onSubmit={onSubmit} role="search" className="relative grid gap-2">
+      <form onSubmit={onSubmit} onKeyDown={onKeyDown} onBlur={onBlur} role="search" className="relative grid gap-2">
         <label htmlFor={inputId} className="text-ui font-medium text-ink">
           {t('landing.search.label')}
         </label>
         <div className="flex gap-2">
           <input
+            ref={inputRef}
             id={inputId}
             type="search"
             value={query}
@@ -142,7 +177,11 @@ export function SpeciesSearch() {
           <Button type="submit">{t('landing.search.submit')}</Button>
         </div>
         {suggestions !== null && query.trim().length > 2 ? (
-          <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-card border border-line-strong bg-surface shadow-overlay">
+          <div
+            // Safari ne donne pas le focus aux liens cliqués : sans cela, la liste se fermerait avant le clic.
+            onMouseDown={(event) => event.preventDefault()}
+            className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-card border border-line-strong bg-surface shadow-overlay"
+          >
             {suggestions.length === 0 ? (
               <p className="m-0 px-4 py-3 text-ui text-ink-2">{t('home.noResults')}</p>
             ) : (
@@ -151,8 +190,8 @@ export function SpeciesSearch() {
                   <li key={s.key}>
                     <Link
                       href={speciesPath(s.key)}
-                      onClick={() => setSuggestions(null)}
-                      className="flex items-baseline justify-between gap-3 rounded-control px-3 py-2 text-ink no-underline hover:bg-sunken"
+                      onClick={closeSuggestions}
+                      className="flex min-h-11 items-baseline justify-between gap-3 rounded-control px-3 py-2 text-ink no-underline hover:bg-sunken"
                     >
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{displayName(s)}</span>
@@ -169,6 +208,9 @@ export function SpeciesSearch() {
           </div>
         ) : null}
       </form>
+      <p role="status" className="sr-only">
+        {status}
+      </p>
 
       <fieldset className="m-0 grid gap-2 border-0 p-0">
         <legend className="mb-2 p-0 text-ui font-medium text-ink">{t('landing.search.browse')}</legend>
@@ -193,8 +235,9 @@ export function SpeciesSearch() {
         </div>
       </fieldset>
 
-      <div aria-live="polite" className="grid gap-4">
+      <div className="grid gap-4">
         {loading && results.length === 0 ? <p className="m-0 text-ui text-ink-2">{t('common.loading')}</p> : null}
+        {noResults ? <p className="m-0 text-ui text-ink-2">{t('home.noResults')}</p> : null}
         {error && !loading ? (
           <p role="alert" className="m-0 rounded-control bg-danger-soft px-4 py-3 text-ui text-ink shadow-[inset_3px_0_0_var(--danger)]">
             {error}

@@ -105,5 +105,6 @@ export const LEGAL_ROUTES = {
   sources: '/sources-et-licences',
   transparency: '/transparency',
   accountDeletion: '/suppression-compte',
+  accessibility: '/accessibilite',
   accountSettings: '/parametres/compte',
 } as const;

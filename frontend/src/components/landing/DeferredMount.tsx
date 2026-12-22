@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { cx } from '@/components/ui';
+import { cx } from '@/components/ui/cx';
 
 /** Distance avant le viewport à partir de laquelle le contenu est monté. */
 const ROOT_MARGIN = '900px 0px';

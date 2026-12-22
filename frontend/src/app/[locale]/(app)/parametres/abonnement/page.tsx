@@ -7,23 +7,12 @@ import { useAuth } from '@/contexts/AuthContext';
 import { api, type SubscriptionStatusView } from '@/lib/api';
 import { isGuestUser } from '@/lib/guest';
 import { useIsNative } from '@/lib/platform';
-import { isPendingStoreLink, storeLinks } from '@/lib/store-links';
+import { OFFER_FEATURES, type OfferCell } from '@/lib/offer';
+import { publishedStoreLinks } from '@/lib/store-links';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { NativePaywall } from '@/components/purchases/NativePaywall';
 import { Alert, Badge, Card, ExternalLink, PremiumBadge, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import { SettingsHeader } from '../_components/SettingsHeader';
-
-/** Lignes du comparatif : ce que chaque formule comprend (API : limite d'animaux, page publique, reproduction). */
-const FEATURES: { key: string; free: boolean | 'one'; premium: boolean | 'unlimited' }[] = [
-  { key: 'animals', free: 'one', premium: 'unlimited' },
-  { key: 'record', free: true, premium: true },
-  { key: 'reminders', free: true, premium: true },
-  { key: 'print', free: true, premium: true },
-  { key: 'species', free: true, premium: true },
-  { key: 'export', free: true, premium: true },
-  { key: 'publicPage', free: false, premium: true },
-  { key: 'breeding', free: false, premium: true },
-];
 
 function Check({ label }: { label: string }) {
   return (
@@ -105,27 +94,18 @@ function PlanCard({ name, audience, price, priceNote, points, current, currentLa
   );
 }
 
-/** Fiches de l'app sur les stores (web) ; marqueur `[À COMPLÉTER]` tant que l'app n'est pas publiée. */
+/** Fiches de l'app sur les stores où elle est publiée (web). */
 function StoreLinks({ label }: { label: string }) {
   return (
-    <ul aria-label={label} className="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-ui">
-      {storeLinks().map((link) => (
+    <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-ui">
+      {publishedStoreLinks().map((link) => (
         <li key={link.key}>
-          {isPendingStoreLink(link) ? (
-            <span className="text-ink">
-              {link.name}{' '}
-              <mark className="rounded-control bg-warn-soft px-1 font-medium text-ink shadow-[inset_0_-1px_0_var(--warn)]">
-                {link.href}
-              </mark>
-            </span>
-          ) : (
-            <ExternalLink
-              href={link.href}
-              className="font-medium text-accent-text underline decoration-1 underline-offset-[0.18em] hover:text-ink"
-            >
-              {link.name}
-            </ExternalLink>
-          )}
+          <ExternalLink
+            href={link.href}
+            className="inline-flex min-h-11 items-center font-medium text-accent-text underline decoration-1 underline-offset-[0.18em] hover:text-ink"
+          >
+            {link.name}
+          </ExternalLink>
         </li>
       ))}
     </ul>
@@ -137,7 +117,8 @@ function StoreLinks({ label }: { label: string }) {
  * (achats intégrés App Store / Google Play, RevenueCat). Dans l'app native : paywall du store
  * (`NativePaywall`). Le web affiche l'état et le lien de gestion, jamais de bouton d'achat. Offre (docs/PRODUCT.md) : gratuit = 1 animal et son carnet complet ;
  * Premium = plusieurs animaux (+ page publique, reproduction). Aucun prix affiché sur le web :
- * le tarif vient des stores (RevenueCat) et s'affiche dans l'app avant tout achat.
+ * le tarif vient des stores (RevenueCat) et s'affiche dans l'app avant tout achat. Tant qu'aucune
+ * fiche de store n'est en ligne, la page dit que Premium arrivera avec l'app, sans date.
  */
 export default function AbonnementPage() {
   const t = useTranslations();
@@ -183,6 +164,14 @@ export default function AbonnementPage() {
     ? new Date(status.currentPeriodEnd).toLocaleDateString(locale, { dateStyle: 'long' })
     : null;
   const currentLabel = t('plans.yourPlan');
+  const stores = publishedStoreLinks();
+  const onSale = native || stores.length > 0;
+
+  const offerCell = (value: OfferCell) => {
+    if (value === 'one') return <span className="font-mono text-ink">1</span>;
+    if (value === 'unlimited') return <span className="font-mono text-ink">{t('plans.unlimited')}</span>;
+    return value ? <Check label={t('plans.included')} /> : <Dash label={t('plans.notIncluded')} />;
+  };
 
   const freeFooter = !premium && !guest ? <p className="m-0 text-ui text-ink-2">{t('plans.freeFooter')}</p> : null;
 
@@ -206,9 +195,13 @@ export default function AbonnementPage() {
   } else {
     premiumFooter = (
       <div className="grid gap-1 rounded-control bg-sunken px-4 py-3" role="note">
-        <p className="m-0 font-medium text-ink">{t('plans.whereTitle')}</p>
-        <p className="m-0 text-ui text-ink-2">{t('plans.whereText')}</p>
-        <StoreLinks label={t('plans.storeLinksLabel')} />
+        <p className="m-0 font-medium text-ink">{t(onSale ? 'plans.whereTitle' : 'plans.whereTitleLater')}</p>
+        <p className="m-0 text-ui text-ink-2">
+          {onSale
+            ? t('plans.whereText', { platforms: new Intl.ListFormat(locale, { type: 'conjunction' }).format(stores.map((store) => store.platform)) })
+            : t('plans.whereTextLater')}
+        </p>
+        {onSale ? <StoreLinks label={t('plans.storeLinksLabel')} /> : null}
       </div>
     );
   }
@@ -281,7 +274,7 @@ export default function AbonnementPage() {
             audience={t('plans.premiumAudience')}
             // Aucun prix codé en dur : le tarif réel vient des stores (RevenueCat) et s'affiche dans l'app.
             price={<span className="font-display text-h3 font-semibold">{t('plans.premiumPrice')}</span>}
-            priceNote={t('plans.premiumPriceNote')}
+            priceNote={t(onSale ? 'plans.premiumPriceNote' : 'plans.premiumPriceNoteLater')}
             points={[t('plans.premiumPoint1'), t('plans.premiumPoint2'), t('plans.premiumPoint3')]}
             current={premium}
             currentLabel={currentLabel}
@@ -310,27 +303,13 @@ export default function AbonnementPage() {
               </tr>
             </thead>
             <tbody>
-              {FEATURES.map((feature) => (
+              {OFFER_FEATURES.map((feature) => (
                 <tr key={feature.key} className="border-b border-line">
                   <th scope="row" className="py-3 pr-4 font-normal text-ink">
                     {t(`plans.features.${feature.key}`)}
                   </th>
-                  <td className="py-3 text-center">
-                    {feature.free === 'one' ? (
-                      <span className="font-mono text-ink">1</span>
-                    ) : feature.free ? (
-                      <Check label={t('plans.included')} />
-                    ) : (
-                      <Dash label={t('plans.notIncluded')} />
-                    )}
-                  </td>
-                  <td className="py-3 text-center">
-                    {feature.premium === 'unlimited' ? (
-                      <span className="font-mono text-ink">{t('plans.unlimited')}</span>
-                    ) : (
-                      <Check label={t('plans.included')} />
-                    )}
-                  </td>
+                  <td className="py-3 text-center">{offerCell(feature.free)}</td>
+                  <td className="py-3 text-center">{offerCell(feature.premium)}</td>
                 </tr>
               ))}
             </tbody>
@@ -346,7 +325,7 @@ export default function AbonnementPage() {
           {[1, 2, 3].map((n) => (
             <div key={n} className="grid gap-1 border-t border-line py-4">
               <dt className="font-medium text-ink">{t(`plans.faq${n}Q`)}</dt>
-              <dd className="m-0 text-ui text-ink-2">{t(`plans.faq${n}A`)}</dd>
+              <dd className="m-0 text-ui text-ink-2">{t(n === 1 && !onSale ? 'plans.faq1ALater' : `plans.faq${n}A`)}</dd>
             </div>
           ))}
         </dl>
