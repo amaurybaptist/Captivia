@@ -11,6 +11,7 @@ import {
   RateLimiterMemory,
   RateLimiterRes,
 } from 'rate-limiter-flexible';
+import { isIPv6 } from 'net';
 import Redis from 'ioredis';
 import { Request, Response } from 'express';
 
@@ -157,7 +158,7 @@ abstract class BaseRateLimitGuard implements CanActivate {
    * On ne lit JAMAIS directement le header X-Forwarded-For fourni par le client :
    * un attaquant pourrait le forger pour contourner la limite.
    */
-  private getClientIp(request: Request): string {
+  protected getClientIp(request: Request): string {
     const ip =
       request.ip ||
       request.socket?.remoteAddress ||
@@ -217,6 +218,24 @@ export class GuestCreationRateLimitGuard extends BaseRateLimitGuard {
   }
 }
 
+/** Adresse IPv4 telle quelle ; IPv6 ramenée à son réseau /64. */
+export function visitorKey(ip: string): string {
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (mapped) return mapped[1];
+  if (!isIPv6(ip)) return ip;
+  const [head, tail] = ip.toLowerCase().split('%')[0].split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = Array<string>(Math.max(0, 8 - left.length - right.length)).fill(
+    '0',
+  );
+  const groups = tail === undefined ? left : [...left, ...zeros, ...right];
+  return `${groups
+    .slice(0, 4)
+    .map((group) => parseInt(group, 16).toString(16))
+    .join(':')}::/64`;
+}
+
 /** Messages « J'ai vu cet animal » acceptés par visiteur et par heure. */
 export const SIGHTING_LIMIT_PER_VISITOR = 5;
 export const SIGHTING_WINDOW_SECONDS = 60 * 60;
@@ -226,5 +245,10 @@ export const SIGHTING_WINDOW_SECONDS = 60 * 60;
 export class SightingRateLimitGuard extends BaseRateLimitGuard {
   constructor() {
     super('sighting', SIGHTING_LIMIT_PER_VISITOR, SIGHTING_WINDOW_SECONDS);
+  }
+
+  /** Un abonné IPv6 reçoit un réseau /64 entier : il compte pour un seul visiteur. */
+  protected override getClientIp(request: Request): string {
+    return visitorKey(super.getClientIp(request));
   }
 }

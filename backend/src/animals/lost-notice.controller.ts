@@ -3,9 +3,10 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
+  Post,
   Put,
-  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -13,7 +14,6 @@ import {
   ApiBearerAuth,
   ApiOperation,
   ApiParam,
-  ApiQuery,
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
@@ -28,18 +28,13 @@ type AuthRequest = { user: { id: string } };
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth()
 @ApiParam({ name: 'id', description: 'Animal ID' })
-@ApiQuery({ name: 'locale', required: false })
 export class LostNoticeController {
   constructor(private readonly lostNotice: LostNoticeService) {}
 
   @Get()
   @ApiOperation({ summary: 'Lost notice of an animal, as its owner sees it.' })
-  get(
-    @Request() req: AuthRequest,
-    @Param('id') id: string,
-    @Query('locale') locale?: string,
-  ) {
-    return this.lostNotice.get(id, req.user.id, locale);
+  get(@Request() req: AuthRequest, @Param('id') id: string) {
+    return this.lostNotice.get(id, req.user.id);
   }
 
   @Put()
@@ -57,20 +52,29 @@ export class LostNoticeController {
     @Request() req: AuthRequest,
     @Param('id') id: string,
     @Body() dto: LostNoticeDto,
-    @Query('locale') locale?: string,
   ) {
-    return this.lostNotice.publish(id, req.user.id, dto, locale);
+    return this.lostNotice.publish(id, req.user.id, dto);
+  }
+
+  @Post('confirm')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      'Still lost: keep the notice public for another period, or put a lapsed one back online.',
+  })
+  @ApiResponse({
+    status: 409,
+    description: 'LOST_NOTICE_MISSING or ANIMAL_ARCHIVED',
+  })
+  confirm(@Request() req: AuthRequest, @Param('id') id: string) {
+    return this.lostNotice.confirm(id, req.user.id);
   }
 
   @Delete()
   @ApiOperation({
     summary: 'The animal is back: erase everything the notice made public.',
   })
-  close(
-    @Request() req: AuthRequest,
-    @Param('id') id: string,
-    @Query('locale') locale?: string,
-  ) {
-    return this.lostNotice.close(id, req.user.id, locale);
+  close(@Request() req: AuthRequest, @Param('id') id: string) {
+    return this.lostNotice.close(id, req.user.id);
   }
 }

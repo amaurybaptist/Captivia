@@ -3,10 +3,12 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { MailService } from '../mail/mail.service';
 import { ensureNotGuest } from '../common/guest';
 import {
   effectivePremium,
@@ -23,13 +25,35 @@ import {
 } from './public-animal.service';
 import { parsePublicContact, PublicContact } from './lost-contact';
 import { LostNoticeDto } from './dto/lost-notice.dto';
+import {
+  dueChecks,
+  eraseLostNotice,
+  isCheckDue,
+  isNoticeOnline,
+  LOST_CHECK_TYPE,
+  offlineAt,
+  renewLostCheck,
+} from './lost-notice.policy';
+import { renderLostCheck } from './lost-check.mail';
 
 /** Code de la 400 : ni contact public, ni message relayé possible, l'avis ne servirait à rien. */
 export const LOST_CONTACT_REQUIRED_CODE = 'LOST_CONTACT_REQUIRED';
+/** Code de la 409 : rien à confirmer, l'avis a été retiré (autre appareil, animal retrouvé). */
+export const LOST_NOTICE_MISSING_CODE = 'LOST_NOTICE_MISSING';
+
+/** E-mails « Toujours perdu ? » par exécution ; le reste part le lendemain. */
+const MAX_CHECKS_PER_RUN = 200;
 
 /** État de l'avis, vu par le propriétaire (la photo et le nom viennent de la fiche). */
 export interface LostNoticeState {
+  /** Avis publié et visible de tous. */
   active: boolean;
+  /** Avis resté sans réponse : plus public, gardé en brouillon avec tous ses champs. */
+  lapsed: boolean;
+  /** « Toujours perdu ? » est à demander. */
+  askStillLost: boolean;
+  /** Jour où l'avis sort de la page publique sans nouvelle confirmation (AAAA-MM-JJ). */
+  onlineUntil: string | null;
   /** La page publique répond en ce moment (avis en cours, ou lien permanent actif). */
   online: boolean;
   slug: string | null;
@@ -43,6 +67,8 @@ export interface LostNoticeState {
   identified: boolean;
   /** Le message « J'ai vu cet animal » peut-il arriver au propriétaire ? */
   relay: boolean;
+  /** Faux si aucun e-mail ne part de ce serveur : le message relayé n'est même pas proposé. */
+  relayOffered: boolean;
   species: PublicSpecies | null;
 }
 
@@ -77,18 +103,17 @@ type AnimalState = Prisma.AnimalGetPayload<{
  */
 @Injectable()
 export class LostNoticeService {
+  private readonly logger = new Logger(LostNoticeService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly animals: AnimalsService,
     private readonly publicAnimals: PublicAnimalService,
+    private readonly mail: MailService,
   ) {}
 
-  async get(
-    animalId: string,
-    userId: string,
-    locale?: string,
-  ): Promise<LostNoticeState> {
-    return this.toState(await this.load(animalId, userId), locale);
+  async get(animalId: string, userId: string): Promise<LostNoticeState> {
+    return this.toState(await this.load(animalId, userId));
   }
 
   /** Publie l'avis ou le remplace en entier. */
@@ -96,9 +121,118 @@ export class LostNoticeService {
     animalId: string,
     userId: string,
     dto: LostNoticeDto,
-    locale?: string,
   ): Promise<LostNoticeState> {
     const animal = await this.load(animalId, userId);
+    this.ensurePublishable(animal, dto.contact);
+
+    // L'adresse de la page d'abord : un avis publié a toujours un lien à partager.
+    await this.animals.ensurePublicSlug(animalId);
+    await this.prisma.$transaction(async (tx) => {
+      await tx.animal.update({
+        where: { id: animalId },
+        data: {
+          lostSince: new Date(`${dto.since}T00:00:00.000Z`),
+          lostPlace: dto.place ?? null,
+          lostMessage: dto.message ?? null,
+          lostContact: dto.contact ?? null,
+          ...(dto.distinctiveMarks !== undefined
+            ? { distinctiveMarks: dto.distinctiveMarks }
+            : {}),
+        },
+        select: { id: true },
+      });
+      await renewLostCheck(tx, animalId, userId);
+    });
+    return this.get(animalId, userId);
+  }
+
+  /** « Toujours perdu » : l'avis repart pour une période, ou revient en ligne tel quel. */
+  async confirm(animalId: string, userId: string): Promise<LostNoticeState> {
+    const animal = await this.load(animalId, userId);
+    if (!animal.lostSince) {
+      throw new ConflictException({
+        statusCode: 409,
+        code: LOST_NOTICE_MISSING_CODE,
+        message: 'There is no lost notice to confirm.',
+      });
+    }
+    this.ensurePublishable(animal, animal.lostContact);
+    await renewLostCheck(this.prisma, animalId, userId);
+    return this.get(animalId, userId);
+  }
+
+  /** « Il est retrouvé » : tout ce que l'avis rendait public est effacé, pas seulement masqué. */
+  async close(animalId: string, userId: string): Promise<LostNoticeState> {
+    await this.load(animalId, userId);
+    await this.prisma.$transaction((tx) => eraseLostNotice(tx, animalId));
+    return this.get(animalId, userId);
+  }
+
+  /**
+   * Maintenance quotidienne : demande « Toujours perdu ? » par e-mail, une seule fois par période.
+   * `notifiedAt` est posé avant l'envoi (aucun doublon entre deux instances) et retiré si l'envoi
+   * échoue, pour réessayer le lendemain. Renvoie le nombre d'e-mails partis.
+   */
+  async askStillLost(now: Date = new Date()): Promise<number> {
+    const checks = await this.prisma.notificationEvent.findMany({
+      where: {
+        type: LOST_CHECK_TYPE,
+        scheduledAt: dueChecks(now),
+        notifiedAt: null,
+        animal: { lostSince: { not: null }, archivedAt: null },
+        user: { emailVerifiedAt: { not: null } },
+      },
+      orderBy: { scheduledAt: 'asc' },
+      take: MAX_CHECKS_PER_RUN,
+      select: {
+        id: true,
+        scheduledAt: true,
+        animal: { select: { id: true, name: true } },
+        user: { select: { email: true, locale: true, emailVerifiedAt: true } },
+      },
+    });
+    let sent = 0;
+    for (const { id, scheduledAt, animal, user } of checks) {
+      if (!animal || !user.email || !this.publicAnimals.canRelay(user)) {
+        continue;
+      }
+      // Confirmé ou retiré depuis la lecture : l'échéance a changé, rien à demander.
+      const claimed = await this.prisma.notificationEvent.updateMany({
+        where: { id, scheduledAt, notifiedAt: null },
+        data: { notifiedAt: now },
+      });
+      if (claimed.count !== 1) continue;
+      const result = await this.mail.send({
+        to: user.email,
+        ...renderLostCheck(user.locale, {
+          animalName: animal.name,
+          offlineAt: offlineAt({
+            lostSince: scheduledAt,
+            notificationEvents: [{ scheduledAt }],
+          })!,
+          sheetUrl: this.animals.buildAppUrl(
+            `/mes-animaux/${animal.id}#avis`,
+            user.locale,
+          ),
+        }),
+      });
+      if (result.sent) {
+        sent++;
+        continue;
+      }
+      await this.prisma.notificationEvent.updateMany({
+        where: { id, scheduledAt, notifiedAt: now },
+        data: { notifiedAt: null },
+      });
+      this.logger.warn('E-mail « Toujours perdu ? » non parti, à reprendre.');
+    }
+    return sent;
+  }
+
+  private ensurePublishable(
+    animal: AnimalState,
+    contact: string | null | undefined,
+  ): void {
     ensureNotGuest(animal.user, 'lost_notice');
     if (animal.archivedAt) {
       throw new ConflictException({
@@ -107,50 +241,13 @@ export class LostNoticeService {
         message: 'This animal is archived.',
       });
     }
-    if (!dto.contact && !this.publicAnimals.canRelay(animal.user)) {
+    if (!contact && !this.publicAnimals.canRelay(animal.user)) {
       throw new BadRequestException({
         statusCode: 400,
         code: LOST_CONTACT_REQUIRED_CODE,
         message: 'Add a phone number or an email address, or verify your own.',
       });
     }
-
-    // L'adresse de la page d'abord : un avis publié a toujours un lien à partager.
-    await this.animals.ensurePublicSlug(animalId);
-    await this.prisma.animal.update({
-      where: { id: animalId },
-      data: {
-        lostSince: new Date(`${dto.since}T00:00:00.000Z`),
-        lostPlace: dto.place ?? null,
-        lostMessage: dto.message ?? null,
-        lostContact: dto.contact ?? null,
-        ...(dto.distinctiveMarks !== undefined
-          ? { distinctiveMarks: dto.distinctiveMarks }
-          : {}),
-      },
-      select: { id: true },
-    });
-    return this.get(animalId, userId, locale);
-  }
-
-  /** « Il est retrouvé » : tout ce que l'avis rendait public est effacé, pas seulement masqué. */
-  async close(
-    animalId: string,
-    userId: string,
-    locale?: string,
-  ): Promise<LostNoticeState> {
-    await this.load(animalId, userId);
-    await this.prisma.animal.update({
-      where: { id: animalId },
-      data: {
-        lostSince: null,
-        lostPlace: null,
-        lostMessage: null,
-        lostContact: null,
-      },
-      select: { id: true },
-    });
-    return this.get(animalId, userId, locale);
   }
 
   private async load(animalId: string, userId: string): Promise<AnimalState> {
@@ -163,15 +260,19 @@ export class LostNoticeService {
     return animal;
   }
 
-  private toState(animal: AnimalState, locale?: string): LostNoticeState {
-    const active = animal.lostSince !== null;
+  private toState(animal: AnimalState): LostNoticeState {
+    const active = isNoticeOnline(animal);
+    const end = active ? offlineAt(animal) : null;
     const permanent = animal.publicEnabled && effectivePremium(animal.user);
     return {
       active,
+      lapsed: animal.lostSince !== null && !active,
+      askStillLost: isCheckDue(animal),
+      onlineUntil: end ? dayOf(end) : null,
       online: animal.archivedAt === null && (active || permanent),
       slug: animal.publicSlug,
       url: animal.publicSlug
-        ? this.animals.buildPublicUrl(animal.publicSlug, locale)
+        ? this.animals.buildPublicUrl(animal.publicSlug)
         : null,
       since: animal.lostSince ? dayOf(animal.lostSince) : null,
       place: animal.lostPlace,
@@ -181,6 +282,7 @@ export class LostNoticeService {
       sterilized: animal.sterilized === true,
       identified: Boolean(animal.identificationNumber),
       relay: this.publicAnimals.canRelay(animal.user),
+      relayOffered: this.publicAnimals.mailDelivers,
       species: toPublicSpecies(animal.speciesProfile),
     };
   }

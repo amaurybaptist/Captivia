@@ -408,8 +408,12 @@ export class AnimalsService {
     return `${publicWebBaseUrl()}/${normalizePublicLocale(locale)}${path}`;
   }
 
-  buildPublicUrl(slug: string, locale?: string): string {
-    return this.buildAppUrl(`/animal-public/${slug}`, locale);
+  /**
+   * Lien partagé, imprimé ou gravé. Sans langue : le site sert celle de la personne qui l'ouvre,
+   * pas celle du propriétaire.
+   */
+  buildPublicUrl(slug: string): string {
+    return `${publicWebBaseUrl()}/animal-public/${slug}`;
   }
 
   /** Slug de la page publique, créé s'il n'existe pas (l'avis de recherche ne demande pas Premium). */
@@ -417,21 +421,16 @@ export class AnimalsService {
     await this.assignNewSlug(animalId, false);
   }
 
-  private toPublicLinkState(
-    animal: {
-      publicEnabled: boolean;
-      publicShowHealth: boolean;
-      publicSlug: string | null;
-    },
-    locale?: string,
-  ): PublicLinkState {
+  private toPublicLinkState(animal: {
+    publicEnabled: boolean;
+    publicShowHealth: boolean;
+    publicSlug: string | null;
+  }): PublicLinkState {
     return {
       enabled: animal.publicEnabled,
       showHealth: animal.publicShowHealth,
       slug: animal.publicSlug,
-      url: animal.publicSlug
-        ? this.buildPublicUrl(animal.publicSlug, locale)
-        : null,
+      url: animal.publicSlug ? this.buildPublicUrl(animal.publicSlug) : null,
     };
   }
 
@@ -464,24 +463,22 @@ export class AnimalsService {
 
   private async readPublicLinkState(
     animalId: string,
-    locale?: string,
   ): Promise<PublicLinkState> {
     const fresh = await this.prisma.animal.findUnique({
       where: { id: animalId },
       select: { publicEnabled: true, publicShowHealth: true, publicSlug: true },
     });
     if (!fresh) throw new NotFoundException('Animal not found');
-    return this.toPublicLinkState(fresh, locale);
+    return this.toPublicLinkState(fresh);
   }
 
   /** État du lien public (sans effet de bord : ne crée jamais de slug). */
   async getPublicLink(
     animalId: string,
     userId: string,
-    locale?: string,
   ): Promise<PublicLinkState> {
     const animal = await ensureAnimalOwnership(this.prisma, animalId, userId);
-    return this.toPublicLinkState(animal, locale);
+    return this.toPublicLinkState(animal);
   }
 
   /**
@@ -493,7 +490,6 @@ export class AnimalsService {
     animalId: string,
     userId: string,
     input: { enabled?: boolean; showHealth?: boolean },
-    locale?: string,
   ): Promise<PublicLinkState> {
     const animal = await ensureAnimalOwnership(this.prisma, animalId, userId);
 
@@ -515,19 +511,18 @@ export class AnimalsService {
       await this.assignNewSlug(animalId, false);
     }
 
-    return this.readPublicLinkState(animalId, locale);
+    return this.readPublicLinkState(animalId);
   }
 
   /** Génère un nouveau slug : l'ancien lien (QR imprimé) cesse immédiatement de fonctionner. */
   async regeneratePublicLink(
     animalId: string,
     userId: string,
-    locale?: string,
   ): Promise<PublicLinkState> {
     await ensureAnimalOwnership(this.prisma, animalId, userId);
     await this.assertPremium(userId);
     await this.assignNewSlug(animalId, true);
-    return this.readPublicLinkState(animalId, locale);
+    return this.readPublicLinkState(animalId);
   }
 
   private async assignNewSlug(

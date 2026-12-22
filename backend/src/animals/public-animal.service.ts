@@ -17,6 +17,7 @@ import { AnimalsService, PUBLIC_SLUG_PATTERN } from './animals.service';
 import { parsePublicContact, PublicContact } from './lost-contact';
 import { renderSighting } from './sighting.mail';
 import { SightingDto } from './dto/lost-notice.dto';
+import { isNoticeOnline, LOST_CHECK_SELECT } from './lost-notice.policy';
 
 /** Avis de recherche tel que le voit une personne qui a trouvé l'animal. */
 export interface PublicLostNotice {
@@ -48,6 +49,8 @@ export interface PublicAnimalProfile {
   sex: string | null;
   birthYear: number | null;
   photo: string | null;
+  /** Photo laissée de côté (`photo=0`), à demander ensuite : le contact n'attend pas l'image. */
+  photoLater?: true;
   vaccinations?: { name: string; date: Date }[];
   /** Présent uniquement pendant un avis de recherche. */
   lost?: PublicLostNotice;
@@ -55,6 +58,8 @@ export interface PublicAnimalProfile {
 
 /** Messages relayés à un même propriétaire, toutes personnes confondues, par heure. */
 export const SIGHTING_LIMIT_PER_ANIMAL = 10;
+/** Et par jour : une boîte de réception reste utilisable même si quelqu'un s'acharne. */
+export const SIGHTING_DAILY_LIMIT_PER_ANIMAL = 40;
 
 /** Code de la 503 : l'e-mail n'est pas parti, la personne doit le savoir. */
 export const SIGHTING_NOT_SENT_CODE = 'SIGHTING_NOT_SENT';
@@ -88,6 +93,7 @@ export const LOST_SELECT = {
   distinctiveMarks: true,
   sterilized: true,
   identificationNumber: true,
+  notificationEvents: LOST_CHECK_SELECT,
 } satisfies Prisma.AnimalSelect;
 
 type LostFields = Prisma.AnimalGetPayload<{ select: typeof LOST_SELECT }>;
@@ -108,6 +114,11 @@ export class PublicAnimalService {
     SIGHTING_LIMIT_PER_ANIMAL,
     60 * 60,
   );
+  private readonly perAnimalDaily = createRateLimiter(
+    'sighting-animal-day',
+    SIGHTING_DAILY_LIMIT_PER_ANIMAL,
+    24 * 60 * 60,
+  );
 
   constructor(
     private readonly prisma: PrismaService,
@@ -120,13 +131,19 @@ export class PublicAnimalService {
    * envoi d'e-mails configuré : on ne propose jamais un formulaire dont le message se perdrait.
    */
   canRelay(owner: { emailVerifiedAt: Date | null }): boolean {
-    const delivers =
-      !this.mail.simulated || process.env.NODE_ENV !== 'production';
-    return owner.emailVerifiedAt !== null && delivers;
+    return owner.emailVerifiedAt !== null && this.mailDelivers;
+  }
+
+  /** Faux en production sans SMTP : confirmer son adresse n'y changerait rien. */
+  get mailDelivers(): boolean {
+    return !this.mail.simulated || process.env.NODE_ENV !== 'production';
   }
 
   /** Profil public — LISTE BLANCHE stricte : ni identifiant, ni notes, ni numéro de puce, ni propriétaire. */
-  async getProfile(slug: string): Promise<PublicAnimalProfile> {
+  async getProfile(
+    slug: string,
+    { withPhoto = true }: { withPhoto?: boolean } = {},
+  ): Promise<PublicAnimalProfile> {
     if (!PUBLIC_SLUG_PATTERN.test(slug)) {
       throw new NotFoundException('Animal not found');
     }
@@ -175,13 +192,17 @@ export class PublicAnimalService {
       throw new NotFoundException('Animal not found');
     }
 
+    // Une photo enregistrée dans la fiche pèse plus que tout le reste ; un lien https ne coûte rien.
+    const photo = animal.photos?.[0] ?? null;
+    const later = !withPhoto && photo?.startsWith('data:') === true;
     const profile: PublicAnimalProfile = {
       name: animal.name,
       species: toPublicSpecies(animal.speciesProfile),
       sex: animal.sex,
       birthYear: animal.birthDate ? animal.birthDate.getUTCFullYear() : null,
-      photo: animal.photos?.[0] ?? null,
+      photo: later ? null : photo,
     };
+    if (later) profile.photoLater = true;
     if (lost) profile.lost = lost;
 
     // Les vaccins suivent le lien permanent : un avis seul ne les rend jamais publics.
@@ -207,13 +228,19 @@ export class PublicAnimalService {
           select: {
             id: true,
             name: true,
+            lostSince: true,
+            notificationEvents: LOST_CHECK_SELECT,
             user: {
               select: { email: true, locale: true, emailVerifiedAt: true },
             },
           },
         })
       : null;
-    if (!animal?.user.email || !this.canRelay(animal.user)) {
+    if (
+      !animal?.user.email ||
+      !isNoticeOnline(animal) ||
+      !this.canRelay(animal.user)
+    ) {
       throw new NotFoundException('Animal not found');
     }
     // Un robot a rempli le champ invisible : même réponse, rien ne part.
@@ -221,6 +248,7 @@ export class PublicAnimalService {
 
     try {
       await this.perAnimal.consume(animal.id);
+      await this.perAnimalDaily.consume(animal.id);
     } catch {
       throw new HttpException(
         {
@@ -256,7 +284,7 @@ export class PublicAnimalService {
     animal: LostFields,
     owner: { emailVerifiedAt: Date | null },
   ): PublicLostNotice | null {
-    if (!animal.lostSince) return null;
+    if (!animal.lostSince || !isNoticeOnline(animal)) return null;
     return {
       since: dayOf(animal.lostSince),
       place: animal.lostPlace,

@@ -15,6 +15,8 @@ interface SightingText {
   intro: (name: string) => string;
   reply: string;
   noReply: string;
+  /** Le message contenait une adresse web, coupée par des espaces. */
+  link: string;
   caution: (name: string) => string;
   found: (name: string) => string;
 }
@@ -27,6 +29,7 @@ const TEXT = {
       `Une personne a laissé ce message depuis la page de ${name} :`,
     reply: 'Pour lui répondre :',
     noReply: "Cette personne n'a pas laissé de moyen de la joindre.",
+    link: "Ce message contient un lien. Nous l'avons coupé par des espaces : ne l'ouvrez que si vous savez où il mène, et ne donnez jamais de mot de passe ni de code.",
     caution: (name) =>
       `Captivia ne connaît pas cette personne et n'a pas gardé son message. Retrouvez-vous dans un lieu passant, et n'envoyez pas d'argent avant d'avoir ${name} avec vous.`,
     found: (name) =>
@@ -38,6 +41,7 @@ const TEXT = {
     intro: (name) => `Someone left this message on ${name}'s page:`,
     reply: 'To reply:',
     noReply: 'They did not leave a way to reach them.',
+    link: 'This message contains a link. We split it with spaces: open it only if you know where it leads, and never give out a password or a code.',
     caution: (name) =>
       `Captivia does not know this person and has not kept their message. Meet in a public place, and do not send money before ${name} is back with you.`,
     found: (name) =>
@@ -50,6 +54,7 @@ const TEXT = {
       `Una persona ha dejado este mensaje en la página de ${name}:`,
     reply: 'Para responderle:',
     noReply: 'Esta persona no ha dejado ninguna forma de contacto.',
+    link: 'Este mensaje contiene un enlace. Lo hemos separado con espacios: ábrelo solo si sabes adónde lleva y nunca des una contraseña ni un código.',
     caution: (name) =>
       `Captivia no conoce a esta persona y no ha guardado su mensaje. Queda con ella en un lugar concurrido y no envíes dinero hasta tener a ${name} contigo.`,
     found: (name) =>
@@ -62,6 +67,7 @@ const TEXT = {
       `auf der Seite von ${name} wurde diese Nachricht für Sie hinterlassen:`,
     reply: 'So erreichen Sie die Person:',
     noReply: 'Die Person hat keine Kontaktmöglichkeit hinterlassen.',
+    link: 'Diese Nachricht enthält einen Link. Wir haben ihn durch Leerzeichen getrennt: Öffnen Sie ihn nur, wenn Sie wissen, wohin er führt, und geben Sie nie ein Passwort oder einen Code weiter.',
     caution: (name) =>
       `Captivia kennt diese Person nicht und hat ihre Nachricht nicht gespeichert. Treffen Sie sich an einem belebten Ort und überweisen Sie kein Geld, bevor ${name} wieder bei Ihnen ist.`,
     found: (name) =>
@@ -74,6 +80,7 @@ const TEXT = {
       `una persona ha lasciato questo messaggio sulla pagina di ${name}:`,
     reply: 'Per rispondere:',
     noReply: 'Questa persona non ha lasciato un recapito.',
+    link: 'Questo messaggio contiene un link. Lo abbiamo separato con degli spazi: aprilo solo se sai dove porta e non dare mai una password o un codice.',
     caution: (name) =>
       `Captivia non conosce questa persona e non ha conservato il suo messaggio. Incontratevi in un luogo frequentato e non inviare denaro prima di avere ${name} con te.`,
     found: (name) =>
@@ -85,6 +92,7 @@ const TEXT = {
     intro: (name) => `Uma pessoa deixou esta mensagem na página de ${name}:`,
     reply: 'Para responder:',
     noReply: 'Esta pessoa não deixou nenhum contacto.',
+    link: 'Esta mensagem contém uma ligação. Separámo-la com espaços: abra-a apenas se souber para onde leva e nunca forneça uma palavra-passe nem um código.',
     caution: (name) =>
       `A Captivia não conhece esta pessoa e não guardou a mensagem. Encontrem-se num local movimentado e não envie dinheiro antes de ter ${name} consigo.`,
     found: (name) =>
@@ -94,13 +102,32 @@ const TEXT = {
 
 type SightingLocale = keyof typeof TEXT;
 
-function resolveLocale(locale?: string | null): SightingLocale {
+/** Langue du compte parmi les six ; anglais si elle est inconnue. */
+export function resolveLostMailLocale(locale?: string | null): SightingLocale {
   const base = (locale ?? '').trim().toLowerCase().split(/[-_]/)[0];
   return base in TEXT ? (base as SightingLocale) : 'en';
 }
 
-const oneLine = (value: string, max: number) =>
+export const oneLine = (value: string, max: number) =>
   value.replace(/\s+/g, ' ').trim().slice(0, max);
+
+/** Adresse web, avec ou sans protocole ; une adresse e-mail (réponse possible) n'en est pas une. */
+const LINK =
+  /(?:\b[a-z][a-z0-9+.-]*:\/\/|\bwww\.)\S+|(?<![@\p{L}\p{N}._-])(?:[\p{L}\p{N}-]+\.)+[a-z]{2,}(?![\p{L}\p{N}@-])(?:[/?#:]\S*)?/giu;
+
+/**
+ * Rend les adresses web non cliquables : les messageries transforment en lien tout ce qui y ressemble,
+ * et un inconnu écrit ici. Le texte reste lisible (un lien de carte peut servir), des espaces le coupent.
+ */
+export function defuseLinks(value: string): { text: string; found: boolean } {
+  let found = false;
+  const text = value.replace(LINK, (link) => {
+    // « hier.Merci » n'est qu'une espace oubliée : séparé, mais pas annoncé comme un lien.
+    if (/^www\.|\//i.test(link)) found = true;
+    return link.replace(/:\/\//g, ': //').replace(/\.(?=\S)/g, '. ');
+  });
+  return { text, found };
+}
 
 /**
  * « Quelqu'un a vu votre animal » : message d'un inconnu, relayé au propriétaire. Le texte reçu est
@@ -111,13 +138,16 @@ export function renderSighting(
   locale: string | null | undefined,
   data: SightingMailData,
 ): RenderedMail {
-  const lang = resolveLocale(locale);
+  const lang = resolveLostMailLocale(locale);
   const t: SightingText = TEXT[lang];
   const name = oneLine(data.animalName, 100);
-  const contact = data.contact ? oneLine(data.contact, 120) : null;
+  const message = defuseLinks(data.message);
+  const contactText = defuseLinks(oneLine(data.contact ?? '', 120));
+  const contact = contactText.text || null;
+  const linkNote = message.found || contactText.found ? t.link : null;
   const reply = contact ? `${t.reply} ${contact}` : t.noReply;
 
-  const quoted = data.message
+  const quoted = message.text
     .split('\n')
     .map((line) => `> ${line}`)
     .join('\n');
@@ -126,6 +156,7 @@ export function renderSighting(
     t.intro(name),
     quoted,
     reply,
+    ...(linkNote ? [linkNote] : []),
     t.caution(name),
     `${t.found(name)}\n${data.sheetUrl}`,
     'Captivia',
@@ -137,8 +168,9 @@ export function renderSighting(
     `<body style="font-family:Arial,Helvetica,sans-serif;color:#1d2b24;line-height:1.5">` +
     `<p>${escapeHtml(t.hello)}</p><p>${escapeHtml(t.intro(name))}</p>` +
     `<blockquote style="margin:16px 0;padding:8px 16px;border-left:3px solid #2f5d46">` +
-    `${escapeHtml(data.message).replace(/\n/g, '<br>')}</blockquote>` +
+    `${escapeHtml(message.text).replace(/\n/g, '<br>')}</blockquote>` +
     `<p><strong>${escapeHtml(reply)}</strong></p>` +
+    (linkNote ? `<p>${escapeHtml(linkNote)}</p>` : '') +
     `<p style="color:#5b655e">${escapeHtml(t.caution(name))}</p>` +
     `<p>${escapeHtml(t.found(name))}<br><a href="${url}">${url}</a></p>` +
     `<p style="color:#5b655e;font-size:12px">Captivia</p></body></html>`;

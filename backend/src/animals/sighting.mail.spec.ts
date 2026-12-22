@@ -1,4 +1,4 @@
-import { renderSighting } from './sighting.mail';
+import { defuseLinks, renderSighting } from './sighting.mail';
 
 const data = {
   animalName: 'Moka',
@@ -33,6 +33,33 @@ describe('renderSighting', () => {
     expect(mail.html).not.toMatch(/<img|href="https:\/\/evil/);
     expect(mail.html).toContain('&lt;img src=x onerror=alert(1)&gt;');
     expect(mail.subject).not.toMatch(/[\r\n]/);
+  });
+
+  it('coupe les liens : aucune messagerie ne les rend cliquables, et l’e-mail le dit', () => {
+    const mail = renderSighting('fr', {
+      ...data,
+      message: 'Il est ici https://evil.test/a.b?c=1 ou www.evil.test',
+      contact: 'evil.test/login',
+    });
+    for (const body of [mail.text, mail.html]) {
+      expect(body).not.toMatch(/evil\.test|:\/\/evil/);
+      expect(body).toContain('contient un lien');
+    }
+    expect(renderSighting('fr', data).text).not.toContain('contient un lien');
+  });
+
+  it('garde intacts une adresse e-mail, un numéro, une heure et une phrase', () => {
+    for (const text of [
+      'jean.dupont@mail.example.test',
+      '06.12.34.56.78',
+      'vers 18.30, près du n° 4. Il boitait',
+    ]) {
+      expect(defuseLinks(text)).toEqual({ text, found: false });
+    }
+    expect(defuseLinks('vu hier.merci')).toEqual({
+      text: 'vu hier. merci',
+      found: false,
+    });
   });
 
   it('écrit dans la langue du compte, en anglais pour une langue inconnue', () => {

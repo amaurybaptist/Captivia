@@ -16,7 +16,13 @@ import {
   PublicAnimalProfile,
   SIGHTING_LIMIT_PER_ANIMAL,
 } from '../src/animals/public-animal.service';
-import type { LostNoticeState } from '../src/animals/lost-notice.service';
+import {
+  LostNoticeService,
+  type LostNoticeState,
+} from '../src/animals/lost-notice.service';
+import { eraseLostNotice } from '../src/animals/lost-notice.policy';
+
+const DAY_MS = 86_400_000;
 
 /** Avis de recherche : ouvert à tout compte, page publique pendant l'avis, message relayé. */
 describe('Avis de recherche (animal perdu)', () => {
@@ -175,7 +181,7 @@ describe('Avis de recherche (animal perdu)', () => {
       relay: true,
     });
     expect(state.url).toBe(
-      `https://app.example.test/fr/animal-public/${state.slug}`,
+      `https://app.example.test/animal-public/${state.slug}`,
     );
 
     const page = await publicPage(state.slug).expect(200);
@@ -397,6 +403,255 @@ describe('Avis de recherche (animal perdu)', () => {
     sendMail.mockResolvedValue({ sent: false, simulated: false, attempts: 3 });
     const res = await sighting(slug, { message: 'Je l’ai vu' }).expect(503);
     expect(bodyOf<{ code: string }>(res).code).toBe('SIGHTING_NOT_SENT');
+  });
+
+  const check = (o: Owner) =>
+    prisma.notificationEvent.findUnique({
+      where: { occurrenceKey: `lost-notice:${o.animalId}` },
+    });
+  /** Recule l'échéance de l'avis, comme si `days` jours étaient passés depuis sa confirmation. */
+  const age = async (o: Owner, days: number) => {
+    await prisma.notificationEvent.update({
+      where: { occurrenceKey: `lost-notice:${o.animalId}` },
+      data: { scheduledAt: new Date(Date.now() + (30 - days) * DAY_MS) },
+    });
+  };
+  const state = async (o: Owner) =>
+    bodyOf<LostNoticeState>(
+      await request(httpServer(app))
+        .get(`/users/me/animals/${o.animalId}/lost-notice`)
+        .set(auth(o.token))
+        .expect(200),
+    );
+  const confirm = (o: Owner) =>
+    request(httpServer(app))
+      .post(`/users/me/animals/${o.animalId}/lost-notice/confirm`)
+      .set(auth(o.token));
+  const mailsTo = (o: Owner) =>
+    (sendMail.mock.calls as [{ to: string; text: string }][]).filter(
+      ([mail]) => mail.to === o.email,
+    );
+
+  it('« Toujours perdu ? » : demandé après 30 jours, par un seul e-mail, puis l’avis repart', async () => {
+    const o = await owner('question');
+    // Perdu depuis longtemps mais avis publié aujourd'hui : c'est la publication qui compte.
+    const { slug } = bodyOf<LostNoticeState>(
+      await publish(o, { since: '2020-01-01' }).expect(200),
+    );
+    const service = app.get(LostNoticeService);
+    await age(o, 29);
+    expect(await state(o)).toMatchObject({ active: true, askStillLost: false });
+    await service.askStillLost();
+    expect(mailsTo(o)).toHaveLength(0);
+
+    await age(o, 31);
+    expect(await state(o)).toMatchObject({ active: true, askStillLost: true });
+    // Envoi en panne : rien n'est noté, l'e-mail repart à l'exécution suivante.
+    sendMail.mockResolvedValue({ sent: false, simulated: false, attempts: 3 });
+    await service.askStillLost();
+    sendMail.mockClear();
+    sendMail.mockResolvedValue({ sent: true, simulated: true, attempts: 1 });
+    await Promise.all([service.askStillLost(), service.askStillLost()]);
+    await service.askStillLost();
+    expect(mailsTo(o)).toHaveLength(1);
+    expect(mailsTo(o)[0][0].text).toContain(`/mes-animaux/${o.animalId}#avis`);
+    await publicPage(slug).expect(200);
+
+    const renewed = bodyOf<LostNoticeState>(await confirm(o).expect(200));
+    expect(renewed).toMatchObject({ active: true, askStillLost: false });
+    expect(renewed.onlineUntil).toBe(
+      new Date(Date.now() + 90 * DAY_MS).toISOString().slice(0, 10),
+    );
+  });
+
+  it('90 jours sans réponse : plus rien de public, brouillon gardé, remis en ligne en un geste', async () => {
+    const o = await owner('brouillon');
+    const { slug } = bodyOf<LostNoticeState>(
+      await publish(o, {
+        since: today(),
+        place: 'Rue des Lilas',
+        contact: '06 12 34 56 78',
+      }).expect(200),
+    );
+    await age(o, 89);
+    await publicPage(slug).expect(200);
+    await age(o, 91);
+    await publicPage(slug).expect(404);
+    await sighting(slug, { message: 'Je l’ai vu' }).expect(404);
+    await app.get(LostNoticeService).askStillLost();
+    expect(mailsTo(o)).toHaveLength(0);
+    expect(await state(o)).toMatchObject({
+      active: false,
+      online: false,
+      lapsed: true,
+      askStillLost: false,
+      onlineUntil: null,
+      place: 'Rue des Lilas',
+      contact: { kind: 'phone', value: '06 12 34 56 78' },
+    });
+
+    // La purge des événements passe sur l'échéance : le brouillon reste un brouillon.
+    await prisma.notificationEvent.deleteMany({
+      where: { animalId: o.animalId },
+    });
+    expect(await state(o)).toMatchObject({ active: false, lapsed: true });
+
+    expect(bodyOf<LostNoticeState>(await confirm(o).expect(200))).toMatchObject(
+      { active: true, lapsed: false, slug },
+    );
+    await publicPage(slug).expect(200);
+  });
+
+  it('confirmer : propriétaire seulement, avis existant, animal non archivé', async () => {
+    const o = await owner('confirme');
+    const other = await owner('confirme2');
+    const missing = await confirm(o).expect(409);
+    expect(bodyOf<{ code: string }>(missing).code).toBe('LOST_NOTICE_MISSING');
+    await publish(o, { since: today() }).expect(200);
+    await request(httpServer(app))
+      .post(`/users/me/animals/${o.animalId}/lost-notice/confirm`)
+      .set(auth(other.token))
+      .expect(403);
+    await prisma.animal.update({
+      where: { id: o.animalId },
+      data: { archivedAt: new Date() },
+    });
+    await confirm(o).expect(409);
+  });
+
+  it('l’échéance reste hors des rappels de soins et disparaît avec l’avis', async () => {
+    const o = await owner('echeance');
+    await publish(o, { since: today() }).expect(200);
+    await publish(o, { since: today(), place: 'Gare' }).expect(200);
+    expect(
+      await prisma.notificationEvent.count({ where: { animalId: o.animalId } }),
+    ).toBe(1);
+    // Jamais `pending` : ni envoyée par le planificateur, ni cochable, ni comptée en points.
+    expect((await check(o))?.status).toBe('skipped');
+    await age(o, 30);
+    const day = await request(httpServer(app))
+      .get(`/users/me/notification-events?date=${today()}`)
+      .set(auth(o.token))
+      .expect(200);
+    expect(JSON.stringify(day.body)).not.toContain('LostNotice');
+
+    await prisma.$transaction((tx) => eraseLostNotice(tx, o.animalId));
+    expect(await check(o)).toBeNull();
+    expect(await state(o)).toMatchObject({ active: false, lapsed: false });
+  });
+
+  it('archivé, supprimé, compte supprimé, retiré : la réponse exacte d’un lien inconnu', async () => {
+    const reply = async (slug: string | null) => {
+      const res = await publicPage(slug);
+      // Ce qui change à chaque requête, y compris pour un même lien inconnu.
+      const {
+        date: _date,
+        'x-ratelimit-remaining': _left,
+        'x-ratelimit-reset': _reset,
+        'x-request-id': _id,
+        ...headers
+      } = res.headers as Record<string, string>;
+      return {
+        status: res.status,
+        headers,
+        body: res.text.split(String(slug)).join('SLUG'),
+      };
+    };
+    const unknown = await reply('BBBBBBBBBBBBBBBBBBBBBBBB');
+    expect(unknown.status).toBe(404);
+    expect(unknown.headers['cache-control']).toBe('no-store');
+
+    const slugs: Record<string, string | null> = {};
+    const lost = async (key: string) => {
+      const o = await owner(key);
+      const res = await publish(o, {
+        since: today(),
+        contact: '06 12 34 56 78',
+      }).expect(200);
+      slugs[key] = bodyOf<LostNoticeState>(res).slug;
+      return o;
+    };
+    const archived = await lost('archive');
+    await prisma.animal.update({
+      where: { id: archived.animalId },
+      data: { archivedAt: new Date(), archiveReason: 'deceased' },
+    });
+    const removed = await lost('supprime');
+    await request(httpServer(app))
+      .delete(`/users/me/animals/${removed.animalId}`)
+      .set(auth(removed.token))
+      .expect(200);
+    const account = await lost('compte');
+    await request(httpServer(app))
+      .delete('/users/me')
+      .set(auth(account.token))
+      .send({ password: 'password123' })
+      .expect((res) => expect(res.status).toBeLessThan(300));
+    expect(await prisma.user.count({ where: { id: account.id } })).toBe(0);
+    const found = await lost('rentre');
+    await request(httpServer(app))
+      .delete(`/users/me/animals/${found.animalId}/lost-notice`)
+      .set(auth(found.token))
+      .expect(200);
+    for (const [key, slug] of Object.entries(slugs)) {
+      expect({ key, ...(await reply(slug)) }).toEqual({ key, ...unknown });
+    }
+  });
+
+  it('production sans SMTP : un contact public suffit, et rien ne promet un message', async () => {
+    const o = await owner('sans-smtp');
+    const env = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+      expect(app.get(MailService).simulated).toBe(true);
+      const refused = await publish(o, { since: today() }).expect(400);
+      expect(bodyOf<{ code: string }>(refused).code).toBe(
+        'LOST_CONTACT_REQUIRED',
+      );
+      const { slug, relay, relayOffered } = bodyOf<LostNoticeState>(
+        await publish(o, { since: today(), contact: '06 12 34 56 78' }).expect(
+          200,
+        ),
+      );
+      expect({ relay, relayOffered }).toEqual({
+        relay: false,
+        relayOffered: false,
+      });
+      expect(
+        bodyOf<PublicAnimalProfile>(await publicPage(slug).expect(200)).lost,
+      ).toMatchObject({ relay: false, contact: { kind: 'phone' } });
+      await sighting(slug, { message: 'Je l’ai vu' }).expect(404);
+      await age(o, 31);
+      expect(await app.get(LostNoticeService).askStillLost()).toBe(0);
+      expect(sendMail).not.toHaveBeenCalled();
+      expect((await check(o))?.notifiedAt).toBeNull();
+    } finally {
+      process.env.NODE_ENV = env;
+    }
+  });
+
+  it('réseau lent : la photo de la fiche peut venir après le contact', async () => {
+    const o = await owner('photo');
+    const photo = `data:image/webp;base64,${'A'.repeat(400)}`;
+    await prisma.animal.update({
+      where: { id: o.animalId },
+      data: { photos: [photo] },
+    });
+    const { slug } = bodyOf<LostNoticeState>(
+      await publish(o, { since: today(), contact: '06 12 34 56 78' }).expect(
+        200,
+      ),
+    );
+    const light = bodyOf<PublicAnimalProfile>(
+      await publicPage(`${slug}?photo=0`).expect(200),
+    );
+    expect(light).toMatchObject({ photo: null, photoLater: true });
+    expect(light.lost?.contact?.value).toBe('06 12 34 56 78');
+    const full = bodyOf<PublicAnimalProfile>(
+      await publicPage(slug).expect(200),
+    );
+    expect(full.photo).toBe(photo);
+    expect(full.photoLater).toBeUndefined();
   });
 
   it('limite les messages par animal, puis par visiteur', async () => {

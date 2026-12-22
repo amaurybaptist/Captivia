@@ -29,6 +29,7 @@ import { MailModule } from '../mail/mail.module';
     PublicAnimalService,
     LostNoticeService,
   ],
-  exports: [AnimalsService],
+  // Avis de recherche : la maintenance quotidienne demande « Toujours perdu ? ».
+  exports: [AnimalsService, LostNoticeService],
 })
 export class AnimalsModule {}

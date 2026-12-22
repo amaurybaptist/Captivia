@@ -7,6 +7,7 @@ import {
   CommunityModerationService,
   NotificationRetryCounts,
 } from '../community/community-moderation.service';
+import { LostNoticeService } from '../animals/lost-notice.service';
 import {
   MAINTENANCE_BATCH_SIZE,
   MAINTENANCE_LOCK_KEY,
@@ -40,6 +41,8 @@ export interface MaintenanceResult {
   deleted: MaintenanceCounts;
   /** Notifications de modération relancées (DSA art. 16(5) et 17), après la purge. */
   retried: NotificationRetryCounts;
+  /** E-mails « Toujours perdu ? » envoyés (avis de recherche sans nouvelle depuis 30 jours). */
+  lostNoticesAsked: number;
   durationMs: number;
 }
 
@@ -75,7 +78,8 @@ const NO_RETRY: NotificationRetryCounts = { decisions: 0, reports: 0 };
  *   de pseudos expirées, tentatives de téléversement de plus de 24 h.
  *
  * Puis, hors transaction, relance les notifications de modération en échec de moins de 7 jours
- * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL).
+ * (auteurs des contenus : `notificationPending` ; auteurs des signalements : `notifiedAt` NULL), et
+ * demande « Toujours perdu ? » aux propriétaires d'un avis de recherche ancien (lost-notice.policy).
  *
  * Ne touche JAMAIS à `PaymentEvent` : journal des notifications de paiement des stores, conservé
  * au titre des obligations comptables et de la preuve des transactions (cf. registre).
@@ -95,6 +99,7 @@ export class MaintenanceService {
     @Optional() private readonly communityMedia?: CommunityMediaService,
     @Optional()
     private readonly communityModeration?: CommunityModerationService,
+    @Optional() private readonly lostNotices?: LostNoticeService,
   ) {}
 
   get enabled(): boolean {
@@ -124,7 +129,8 @@ export class MaintenanceService {
           `${d.communityModerationActions} décision(s) de modération, ${d.communityReports} signalement(s) ` +
           `traité(s), ${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
           `${d.communityUploadAttempts} tentative(s) de téléversement supprimé(s) ; ` +
-          `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s) en ${res.durationMs} ms.`,
+          `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s) en ${res.durationMs} ms ; ` +
+          `${res.lostNoticesAsked} avis de recherche à confirmer.`,
       );
     } catch (error) {
       this.logger.error(
@@ -206,7 +212,22 @@ export class MaintenanceService {
       result.locked && this.communityModeration
         ? await this.communityModeration.retryNotifications(now)
         : { ...NO_RETRY };
-    return { ...result, retried, durationMs: Date.now() - started };
+    // Un échec ici ne masque pas la purge déjà faite : l'envoi reprend le lendemain.
+    const lostNoticesAsked =
+      result.locked && this.lostNotices
+        ? await this.lostNotices.askStillLost(now).catch((error: unknown) => {
+            this.logger.error(
+              `Avis de recherche à confirmer : ${error instanceof Error ? error.message : 'erreur inconnue'}`,
+            );
+            return 0;
+          })
+        : 0;
+    return {
+      ...result,
+      retried,
+      lostNoticesAsked,
+      durationMs: Date.now() - started,
+    };
   }
 
   /**
