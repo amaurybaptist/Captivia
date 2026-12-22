@@ -6,6 +6,7 @@ import {
 } from './notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { PushDispatcher } from './push-dispatcher';
+import * as webPush from 'web-push';
 
 describe('NotificationsService', () => {
   let service: NotificationsService;
@@ -86,6 +87,34 @@ describe('NotificationsService', () => {
 
   it('should be defined', () => {
     expect(service).toBeDefined();
+  });
+
+  describe('getCapabilities', () => {
+    const saved = { ...process.env };
+    afterEach(() => {
+      process.env = { ...saved };
+    });
+
+    it('accepte des clés VAPID collées avec un retour à la ligne, comme le reste du push', () => {
+      const keys = webPush.generateVAPIDKeys();
+      process.env.VAPID_PUBLIC_KEY = `${keys.publicKey}\n`;
+      process.env.VAPID_PRIVATE_KEY = ` ${keys.privateKey}\n`;
+      expect(service.getCapabilities()).toMatchObject({
+        push: true,
+        publicKey: keys.publicKey,
+      });
+    });
+
+    it('annonce le push éteint sans clés, ou avec une paire dépareillée', () => {
+      delete process.env.VAPID_PUBLIC_KEY;
+      delete process.env.VAPID_PRIVATE_KEY;
+      const off = { push: false, publicKey: null };
+      expect(service.getCapabilities()).toMatchObject(off);
+
+      process.env.VAPID_PUBLIC_KEY = webPush.generateVAPIDKeys().publicKey;
+      process.env.VAPID_PRIVATE_KEY = webPush.generateVAPIDKeys().privateKey;
+      expect(service.getCapabilities()).toMatchObject(off);
+    });
   });
 
   describe('subscribeToPush', () => {

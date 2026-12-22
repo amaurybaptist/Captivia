@@ -1,5 +1,4 @@
 import { localDay } from '../common/timezone';
-import { createECDH } from 'crypto';
 import * as nodemailer from 'nodemailer';
 import { validTimeZone } from './notification-schedule';
 import {
@@ -15,6 +14,7 @@ import { UpdateNotificationPreferencesDto } from './dto/notification-preferences
 import { PushReminderPayload } from './push-sender';
 import { PushDispatcher } from './push-dispatcher';
 import { isAllowedPushEndpoint } from './push-endpoint';
+import { readVapidConfig, vapidProblem } from './vapid.config';
 
 /** Nombre maximal d'abonnements push par compte : au-delà, le plus ancien est remplacé. */
 export const MAX_PUSH_SUBSCRIPTIONS_PER_USER = 10;
@@ -29,26 +29,8 @@ export class NotificationsService {
     private readonly pushSender: PushDispatcher,
   ) {}
 
-  private vapidDetails() {
-    const publicKey = process.env.VAPID_PUBLIC_KEY || '';
-    const privateKey = process.env.VAPID_PRIVATE_KEY || '';
-    const subject = process.env.VAPID_SUBJECT || 'mailto:contact@captivia.net';
-    try {
-      const pair = createECDH('prime256v1');
-      pair.setPrivateKey(Buffer.from(privateKey, 'base64url'));
-      if (
-        pair.getPublicKey().toString('base64url') !== publicKey ||
-        !/^(mailto:|https:\/\/)/.test(subject)
-      )
-        return null;
-      return { publicKey, privateKey, subject };
-    } catch {
-      return null;
-    }
-  }
-
   getCapabilities() {
-    const vapid = this.vapidDetails();
+    const vapid = vapidProblem() ? null : readVapidConfig();
     return {
       push: !!vapid,
       email: !!(process.env.MAIL_HOST && process.env.MAIL_FROM),
