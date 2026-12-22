@@ -76,8 +76,8 @@ YOUR DATA STAYS YOURS
 
 Available in French, English, Spanish, German, Italian and Portuguese.
 
-Terms of use: https://captivia-app.netlify.app/en/cgu
-Privacy policy: https://captivia-app.netlify.app/en/confidentialite
+Terms of use: https://captivia.net/en/cgu
+Privacy policy: https://captivia.net/en/confidentialite
 ```
 
 ### `whatsnew` — Release notes 1.0 (4,000 max on the App Store; 500 max on Google Play)
@@ -95,11 +95,11 @@ First release of Captivia.
 
 | Field | Value |
 | --- | --- |
-| Support URL (App Store) / Website (Play) | `https://captivia-app.netlify.app/en/mentions-legales` (publisher contact details, including the email; a dedicated support page is worth considering, see README) |
-| Marketing URL (App Store, optional) | `https://captivia-app.netlify.app/en` |
-| Privacy policy URL | `https://captivia-app.netlify.app/en/confidentialite` |
-| Terms of use (custom EULA, App Store) | `https://captivia-app.netlify.app/en/cgu` |
-| Account deletion (Play "Delete account" field) | `https://captivia-app.netlify.app/en/suppression-compte` |
+| Support URL (App Store) / Website (Play) | `https://captivia.net/en/mentions-legales` (publisher contact details, including the email; a dedicated support page is worth considering, see README) |
+| Marketing URL (App Store, optional) | `https://captivia.net/en` |
+| Privacy policy URL | `https://captivia.net/en/confidentialite` |
+| Terms of use (custom EULA, App Store) | `https://captivia.net/en/cgu` |
+| Account deletion (Play "Delete account" field) | `https://captivia.net/en/suppression-compte` |
 | Contact email (Play, required) | `[TO COMPLETE: contact address, D-01 — same as LEGAL.contactEmail in src/lib/legal.ts]` |
 | Copyright (App Store) | `© 2026 [TO COMPLETE: company name, D-01]` |
 

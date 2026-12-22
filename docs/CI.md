@@ -1,30 +1,56 @@
-# Vérifications GitHub et locales
+# Vérifications GitHub
 
-Les workflows `CI` et `Security` se lancent sur les PR, sur les poussées vers `main` et manuellement depuis GitHub Actions.
+Ce que chaque workflow vérifie, et ce qu'il peut bloquer. Les commandes à lancer en local avant de
+pousser sont dans [`../AGENTS.md`](../AGENTS.md) § 4 ; les secrets et l'ordre de mise en production dans
+[`DEPLOY.md`](DEPLOY.md) § 1 et § 3.2.
 
-## CI fonctionnelle
+## `ci.yml` : bloquant
 
-- Backend : installation verrouillée, migrations, seed éditorial, build, puis toutes les suites Jest unitaires et HTTP/PostgreSQL (`npm test -- --runInBand`).
-- Frontend : installation verrouillée, build et tests Jest.
-- PostgreSQL utilise une base jetable `captivia_ci_test`. Ne jamais fournir une URL de production aux tests.
-- Les suites agenda/habitats conservent leurs bases locales dédiées et acceptent la base CI uniquement avec `CI=true` et une adresse loopback. Les gardes sont couvertes par des tests de refus des bases distantes/partagées.
-- Les suites HTTP concurrentes maintiennent un listener jusqu’à la fin de la suite pour éviter les fermetures concurrentes par Supertest.
-- Les intégrations backend sont déjà comprises dans la commande Jest complète : aucun second job manuel redondant n’est nécessaire.
+Sur chaque PR prête (rien ne tourne en brouillon) et chaque push sur `main`. Un changement purement
+documentaire ne lance rien. Le job `changes` choisit les jobs utiles selon les fichiers modifiés.
 
-## Sécurité des dépendances
+| Job | Vérifie |
+|---|---|
+| `scripts` | ShellCheck et tests des scripts de sauvegarde, de restauration et de supervision (`scripts/`) |
+| `test-backend` | build, `tsc`, migrations et seed sur un PostgreSQL 17 jetable, puis toutes les suites Jest, unitaires et e2e. Une garde échoue si une suite `test/*e2e-spec.ts` n'est plus exécutée |
+| `lint-backend` | ESLint sur `src/` et `test/`, 0 erreur |
+| `build-frontend` | `tsc`, Jest (dont la parité des six langues), build de production |
+| `quality` | ESLint du frontend, 0 erreur ; garde-fou du système visuel |
+| `e2e` | smoke Playwright : build de production face à une API simulée, sur ordinateur et téléphone. Accessibilité (axe), CSP, espèces, animaux, agenda et calendrier des soins, atelier d'habitat (avec et sans 3D), quiz, communauté, adresse publique et hreflang |
+| `docker-build` | les deux images se construisent (`main` et lancement manuel seulement) |
+| `migrate-production` | push sur `main` seulement, si rien n'a échoué : applique les migrations sur Neon et contrôle que la base est à jour. Rouge sans secret ou si une migration ne passe pas, et Render ne déploie alors pas |
 
-Les audits backend et frontend sont indépendants et incluent les dépendances de développement. Le seuil reste `npm audit --audit-level=high`. Aucune alerte élevée n’est ignorée.
+## Autres workflows
 
-Au 18 octobre 2026, les mises à jour éliminent toutes les alertes élevées/critiques backend. L’audit de production frontend ne signale aucune vulnérabilité ; celui du backend conserve des alertes modérées dans Swagger/js-yaml, sans alerte élevée ou critique.
+| Workflow | Quand | Rôle |
+|---|---|---|
+| `security.yml` | PR prête, `main`, chaque lundi | `npm audit --audit-level=high`, outils de développement compris, sur la racine, l'API et le site. Bloquant |
+| `codeql.yml` | `main`, chaque mardi | analyse de sécurité du code (*Security → Code scanning*) |
+| `backup.yml` | chaque jour, 03:17 UTC | sauvegarde chiffrée de la base, après une restauration de contrôle. Manque ou échec : ticket « Sauvegarde de la base absente » |
+| `uptime.yml` | chaque heure | site, API, adresse publique, notifications, version déployée ; la base toutes les 6 heures. Tickets « Production : panne en cours » et « Production : points à régler » |
+| `seed-production.yml` | à la main | migrations puis catalogue en production (idempotent) |
+| `mobile.yml` | à la main | export statique et projets natifs ([`MOBILE.md`](MOBILE.md) § 10) |
+| `release.yml` | à la main | changelogs et versions (release-please) |
 
-L’audit complet frontend reste en échec pour [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) : `braces` (<=3.0.3), via `eslint-config-next` → `@next/eslint-plugin-next` → `fast-glob` → `micromatch`. La version publiée la plus récente de `braces` est 3.0.3 et aucune version corrigée n’est déclarée dans l’avis. Cette dépendance sert à l’outillage de développement, pas aux dépendances de production. Reprendre la mise à jour dès publication d’un correctif compatible ; ne pas abaisser le seuil ni supprimer cet audit pour obtenir artificiellement un résultat vert.
+**Une PR ne peut pas écrire en production** : `migrate-production`, `seed-production.yml` et
+`backup.yml` ne tournent que depuis `main`, et leurs secrets sont rangés dans l'environnement GitHub
+`production`, limité à cette branche.
 
-`deepmerge-ts` est surchargé en version 8 pour corriger la dépendance de configuration de Prisma 6. Les migrations, le seed, le build et les tests vérifient cette combinaison. Nodemailer est mis à jour en version 10 et ses tests de livraison sont exécutés.
+## Dépendances
 
-## Lint facultatif
+- Seuil : aucune vulnérabilité haute ou critique, sans exception ni abaissement du seuil. Au
+  2026-12-22 : aucune à la racine, dans l'API ni dans le site ; il reste des alertes modérées dans des
+  outils de développement.
+- `overrides` des `package.json` : versions corrigées de dépendances indirectes que leur parent n'a pas
+  encore prises. À retirer quand le parent est à jour.
+- Dependabot n'ouvre que des correctifs de sécurité, groupés par partie du dépôt
+  (`.github/dependabot.yml`). Il doit être activé dans *Settings → Advanced Security*.
 
-Le lint était déjà non bloquant et ses erreurs étaient masquées par `|| true`, sans installation des dépendances. Les jobs installent désormais les outils verrouillés et exposent leur véritable résultat, en conservant leur caractère informatif. L’état initial après ces corrections contient 1 901 erreurs backend et 76 erreurs frontend (formatage, typage et règles React). Ces résultats ne sont pas présentés comme une validation réussie du lint ; leur résorption complète constitue un chantier distinct.
+## Scripts du dossier `scripts/ci`
 
-## Résultats locaux
+Tous se lancent aussi à la main, sans rien écrire en production :
 
-Après les mises à jour : 492 tests backend (31 suites), 205 tests frontend (22 suites) et les deux builds réussis. Les migrations et le seed sont exécutés exclusivement sur une base PostgreSQL jetable. Aucune base de production n’est modifiée.
+```bash
+node scripts/ci/check-production.mjs   # contrôle du site et de l'API en ligne, lecture anonyme
+node --test scripts/ci/*.test.mjs      # leurs tests
+```

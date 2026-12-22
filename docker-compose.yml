@@ -118,7 +118,7 @@ services:
       GUEST_PURGE_ENABLED: "${GUEST_PURGE_ENABLED:-true}"
       GUEST_RETENTION_DAYS: "${GUEST_RETENTION_DAYS:-90}"
       QUIZ_ALIAS_SECRET: "${QUIZ_ALIAS_SECRET:-}"
-      # Communauté : en production, elle exige MEDIA_DRIVER=s3 (docs/DEPLOY.md § 6.8).
+      # Communauté : en production, elle exige MEDIA_DRIVER=s3 (docs/DEPLOY.md § 5, « Communauté »).
       COMMUNITY_ENABLED: "${COMMUNITY_ENABLED:-false}"
       COMMUNITY_CONTACT_EMAIL: "${COMMUNITY_CONTACT_EMAIL:-}"
       COMMUNITY_HIDE_THRESHOLD: "${COMMUNITY_HIDE_THRESHOLD:-3}"

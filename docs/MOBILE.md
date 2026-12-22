@@ -202,7 +202,7 @@ seulement si `isNative()` :
 Ajouter les origines de la WebView à `CORS_ORIGIN` (Render), séparées par des virgules :
 
 ```
-CORS_ORIGIN=https://captivia-app.netlify.app,capacitor://localhost,https://localhost
+CORS_ORIGIN=https://captivia.net,https://www.captivia.net,https://captivia-app.netlify.app,capacitor://localhost,https://localhost
 ```
 
 - iOS : `capacitor://localhost` (`server.iosScheme`) ;
@@ -509,11 +509,11 @@ curl -s  http://127.0.0.1:3000/.well-known/assetlinks.json
 
 1. developer.apple.com → *Identifiers* → `app.captivia` : cocher **Associated Domains**.
 2. Xcode → cible App → *Signing & Capabilities* → **+ Capability → Associated Domains** :
-   `applinks:captivia-app.netlify.app` (puis le domaine définitif ; un domaine par ligne). Le fichier
+   `applinks:captivia.net`. Le fichier
    `App.entitlements` est versionné avec le projet iOS.
 3. Apple récupère le fichier via son CDN à l'installation :
-   `https://app-site-association.cdn-apple.com/a/v1/captivia-app.netlify.app`. En développement,
-   `applinks:captivia-app.netlify.app?mode=developer` + *Réglages → Développeur → Associated Domains
+   `https://app-site-association.cdn-apple.com/a/v1/captivia.net`. En développement,
+   `applinks:captivia.net?mode=developer` + *Réglages → Développeur → Associated Domains
    Development* contournent le cache.
 
 ### 8.3 Android : intent-filter `autoVerify`
@@ -526,7 +526,7 @@ Dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` (déj
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
     <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="https" android:host="captivia-app.netlify.app" />
+    <data android:scheme="https" android:host="captivia.net" />
     <data android:pathPrefix="/mes-animaux" />
     <data android:pathPrefix="/animal-public/" />
     <data android:pathPrefix="/species/" />
@@ -545,7 +545,7 @@ Dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` (déj
 
 Vérification sur appareil : `adb shell pm verify-app-links --re-verify app.captivia` puis
 `adb shell pm get-app-links app.captivia` (état `verified`), ou l'API
-`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://captivia-app.netlify.app&relation=delegate_permission/common.handle_all_urls`.
+`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://captivia.net&relation=delegate_permission/common.handle_all_urls`.
 
 ### 8.4 Empreintes SHA-256 (Play App Signing)
 
@@ -580,7 +580,8 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | autre domaine, schéma non http(s), identifiants dans l'URL | `null` : lien ignoré |
 
 Sans préfixe, la locale courante de l'app est utilisée. Domaines acceptés : hôte de
-`NEXT_PUBLIC_SITE_URL`, `captivia-app.netlify.app`, et leurs variantes `www.`. Les routes produites ont
+`NEXT_PUBLIC_SITE_URL` (`captivia.net`), l'ancienne adresse `captivia-app.netlify.app` (liens déjà envoyés,
+QR codes imprimés), et leurs variantes `www.`. Les routes produites ont
 la barre finale de l'export statique (`trailingSlash`).
 
 ## 9. Checklist stores
@@ -624,8 +625,8 @@ la barre finale de l'export statique (`trailingSlash`).
 
 ## 10. CI (W6-12)
 
-`.github/workflows/mobile.yml` : **`workflow_dispatch` uniquement** (quota GitHub Actions limité : ne pas ajouter
-`push` / `pull_request` / `schedule` avant son déblocage).
+`.github/workflows/mobile.yml` : **`workflow_dispatch` uniquement** (une construction native est longue et ne sert
+qu'à préparer une version).
 
 | Job | Rôle | Condition |
 | --- | --- | --- |

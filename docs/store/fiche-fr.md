@@ -76,8 +76,8 @@ VOS DONNÉES RESTENT LES VÔTRES
 
 Disponible en français, anglais, espagnol, allemand, italien et portugais.
 
-Conditions d'utilisation : https://captivia-app.netlify.app/cgu
-Politique de confidentialité : https://captivia-app.netlify.app/confidentialite
+Conditions d'utilisation : https://captivia.net/cgu
+Politique de confidentialité : https://captivia.net/confidentialite
 ```
 
 ### `whatsnew` — Notes de version 1.0 (4 000 max sur l'App Store ; 500 max sur Google Play)
@@ -95,11 +95,11 @@ Première version de Captivia.
 
 | Champ | Valeur |
 | --- | --- |
-| URL d'assistance (App Store) / Site web (Play) | `https://captivia-app.netlify.app/mentions-legales` (coordonnées de l'éditeur, dont le courriel ; page d'assistance dédiée à envisager, voir README) |
-| URL marketing (App Store, facultative) | `https://captivia-app.netlify.app` |
-| URL de la politique de confidentialité | `https://captivia-app.netlify.app/confidentialite` |
-| Conditions d'utilisation (EULA personnalisé, App Store) | `https://captivia-app.netlify.app/cgu` |
-| Suppression de compte (Play : champ « Supprimer le compte ») | `https://captivia-app.netlify.app/suppression-compte` |
+| URL d'assistance (App Store) / Site web (Play) | `https://captivia.net/mentions-legales` (coordonnées de l'éditeur, dont le courriel ; page d'assistance dédiée à envisager, voir README) |
+| URL marketing (App Store, facultative) | `https://captivia.net` |
+| URL de la politique de confidentialité | `https://captivia.net/confidentialite` |
+| Conditions d'utilisation (EULA personnalisé, App Store) | `https://captivia.net/cgu` |
+| Suppression de compte (Play : champ « Supprimer le compte ») | `https://captivia.net/suppression-compte` |
 | E-mail de contact (Play, obligatoire) | `[À COMPLÉTER : adresse de contact, D-01 — la même que LEGAL.contactEmail dans src/lib/legal.ts]` |
 | Copyright (App Store) | `© 2026 [À COMPLÉTER : raison sociale, D-01]` |
 

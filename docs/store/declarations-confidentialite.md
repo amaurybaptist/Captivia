@@ -52,7 +52,7 @@ Localisation (précise ou approximative), contacts, nom, téléphone, adresse po
 
 3. **Aucune** autre catégorie (Données d'utilisation, Localisation, Santé et forme, Informations financières, Informations sensibles, Historique de navigation, Recherche… : « Non collectées »).
 4. Résumé attendu sur la fiche : *Données liées à vous* (e-mail, identifiants, photos, contenu, achats) ; *Données non liées à vous* (diagnostics) ; **aucune donnée utilisée pour vous suivre**.
-5. URL de la politique de confidentialité : `https://captivia-app.netlify.app/confidentialite`. Option « Choix de confidentialité de l'utilisateur » : facultative, laisser vide.
+5. URL de la politique de confidentialité : `https://captivia.net/confidentialite`. Option « Choix de confidentialité de l'utilisateur » : facultative, laisser vide.
 
 Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`EmailAddress`, `UserID`, `DeviceID`, `PhotosorVideos`, `OtherUserContent`, `PurchaseHistory`, `CrashData`, `PerformanceData`, `OtherDiagnosticData`), avec `NSPrivacyTracking = false`.
 
@@ -80,7 +80,7 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 | L'app collecte ou partage-t-elle des données utilisateur requises ? | Oui |
 | Toutes les données sont-elles chiffrées en transit ? | **Oui** (HTTPS / TLS partout, HSTS) |
 | Les utilisateurs peuvent-ils demander la suppression de leurs données ? | **Oui** : dans l'app (Compte → Supprimer mon compte) et sur le web |
-| URL de suppression de compte | `https://captivia-app.netlify.app/suppression-compte` |
+| URL de suppression de compte | `https://captivia.net/suppression-compte` |
 | Méthode de création de compte | Adresse e-mail et mot de passe (le mode invité n'en demande aucun) |
 | Respect de la politique Familles de Google Play | Non (app non conçue pour les enfants) |
 | Examen de sécurité indépendant | Non |
@@ -105,7 +105,7 @@ Cohérence avec `PrivacyInfo.xcprivacy` : les neuf types ci-dessus y figurent (`
 ## 5. Suppression des données (exigence Apple 5.1.1(v) et Google Play)
 
 - **Dans l'app** : Compte → paramètres du compte (`/parametres/compte`) → « Supprimer mon compte » (`DELETE /users/me`, mot de passe exigé hors invité) ; export JSON préalable (`GET /users/me/export`).
-- **Sur le web, sans connexion** : `https://captivia-app.netlify.app/suppression-compte` (explique la voie dans l'app et la demande par e-mail). Nécessite le courriel de contact (D-01) pour que la voie « par e-mail » soit exploitable.
+- **Sur le web, sans connexion** : `https://captivia.net/suppression-compte` (explique la voie dans l'app et la demande par e-mail). Nécessite le courriel de contact (D-01) pour que la voie « par e-mail » soit exploitable.
 - **Effet** : suppression immédiate en base en cascade ; les sauvegardes chiffrées disparaissent sous 30 jours ; `PaymentEvent` est conservé sans lien au compte (registre T6, durée à fixer).
 - **Invité** : aucune suppression manuelle requise, purge automatique à 90 jours d'inactivité ; le compte invité peut aussi être supprimé depuis l'app.
 

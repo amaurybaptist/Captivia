@@ -122,15 +122,17 @@ frontend/                     Next.js 16 App Router + next-intl, Capacitor 7
   docs/DESIGN.md              système visuel
 docs/                         produit, message, plan, déploiement, exploitation, mobile, paiements,
                               legal/ (registre RGPD), store/ (fiches), archive/ (périmé, ne pas suivre)
-.github/workflows/            ci.yml (bloquant), security.yml, codeql.yml, mobile.yml (manuel),
-                              deploy.yml (seed manuel), backup.yml, release.yml, keep-warm.yml (manuel)
+.github/workflows/            ci.yml et security.yml (bloquants), codeql.yml, backup.yml (quotidien), uptime.yml
+                              (horaire), seed-production.yml, mobile.yml, release.yml (manuels) ; docs/CI.md
+scripts/                      sauvegarde et restauration de la base ; ci/ : scripts des workflows, testés
 render.yaml, netlify.toml, docker-compose.yml
 ```
 
 ## 4. Vérifier avant de livrer (mêmes commandes que la CI)
 
 La CI (`.github/workflows/ci.yml`) ignore les changements purement documentaires (`docs/**`,
-`**/*.md`). Son quota GitHub Actions est actuellement épuisé : **lancez ces commandes en local**.
+`**/*.md`). **Lancez ces commandes en local** avant de pousser. Détail des jobs :
+[`docs/CI.md`](docs/CI.md).
 
 **Backend** (`cd backend`, PostgreSQL local, base dédiée) :
 
@@ -208,7 +210,8 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
 - **CI verte obligatoire** avant fusion (`test-backend`, `lint-backend`, `build-frontend`,
   `docker-build`, `quality`, `e2e`, audit `security.yml`).
 - Après fusion sur `main` : le job `migrate-production` applique les migrations sur Neon (secret
-  `NEON_DATABASE_URL_DIRECT`), puis **Render** déploie l'API quand tous les checks sont verts
+  `NEON_DATABASE_URL_DIRECT` ; s'il manque ou si une migration échoue, le job est rouge et Render ne
+  déploie pas), puis **Render** déploie l'API quand tous les checks sont verts
   (`autoDeployTrigger: checksPass`) ; **Netlify**, relié à GitHub, construit et publie le site (et
   une preview par PR). Le seed du catalogue est manuel (workflow « Seed production »).
 - Commits en **français**, petits et clairs, au format Conventional Commits (`feat:`, `fix:`,
