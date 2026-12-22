@@ -31,6 +31,7 @@ test.describe('Calendrier des soins', () => {
     // Clavier : deux jours plus loin, le soin de l'autre animal.
     await today.focus();
     await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('button', { name: /jeudi 15 octobre 2026/ })).toBeFocused();
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('button', { name: /vendredi 16 octobre 2026/ })).toBeFocused();
     await expect(page.getByRole('button', { name: /Repas de Pogo, Pogo, 08:00/ })).toBeVisible();

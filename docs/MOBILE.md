@@ -4,6 +4,9 @@ Vague 6 du plan (`docs/PLAN-PRODUCTION.md`), décision **D-11** : le web reste u
 embarquent l'**export statique** du frontend Next.js dans Capacitor 7. L'app ne charge **jamais** de
 contenu distant (`server.url` interdit : rejet Apple 4.2). Elle parle à l'API publique comme le site web.
 
+Capacitor est la seule voie. Le gabarit Expo vierge de `apps/mobile` (paquet `net.captivia.app`), jamais
+utilisé, a été supprimé : l'identifiant de l'app est `app.captivia`, et il ne change plus une fois publié.
+
 | Élément | Emplacement |
 | --- | --- |
 | Configuration Capacitor | `frontend/capacitor.config.ts` (appId `app.captivia`, webDir `out`) |
