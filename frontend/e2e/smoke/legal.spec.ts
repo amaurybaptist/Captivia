@@ -5,6 +5,7 @@ const LEGAL_PAGES = [
   { path: '/confidentialite', footerLink: 'Confidentialité' },
   { path: '/cgu', footerLink: "Conditions d'utilisation" },
   { path: '/sources-et-licences', footerLink: 'Sources et licences' },
+  { path: '/accessibilite', footerLink: 'Accessibilité' },
   { path: '/transparency', footerLink: 'Transparence & affiliation' },
   { path: '/suppression-compte', footerLink: 'Supprimer mon compte' },
 ];
