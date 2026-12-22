@@ -165,8 +165,11 @@
       "errors": {
         "descendant": "Ce parent descend déjà de votre animal. Choisissez-en un autre.",
         "bornAfter": "Un parent ne peut pas être né après son petit. Vérifiez les dates de naissance.",
-        "otherGroup": "Un parent ou un petit relié appartient à un autre groupe d'animaux. Retirez d'abord ce lien."
-      }
+        "otherGroup": "Un parent ou un petit relié appartient à un autre groupe d'animaux. Retirez d'abord ce lien.",
+        "sameAnimal": "Le même animal ne peut pas être à la fois le père et la mère.",
+        "sexConflict": "Cet animal est noté père ou mère d'un petit, et ce sexe le contredit. Retirez d'abord ce lien sur la fiche du petit."
+      },
+      "relatedSpecies": "Espèces et races proches"
     },
     "female": "Femelle",
     "healthRecordAdd": "Ajouter une entrée",
@@ -267,7 +270,10 @@
       "addTime": "Ajouter une heure",
       "removeTime": "Retirer la prise {index}",
       "since": "Depuis le {date}",
-      "from": "À partir du {date}"
+      "from": "À partir du {date}",
+      "nextIntake": "Prochaine dose : {date}",
+      "intakeToday": "À donner aujourd'hui, pour la dernière fois",
+      "intakeTodayThen": "À donner aujourd'hui, puis le {date}"
     },
     "myAnimals": "Mes animaux",
     "namePlaceholder": "ex. Rango",
@@ -319,7 +325,9 @@
       "nextDueBeforeDate": "Le rappel ne peut pas être antérieur à la date du vaccin.",
       "superseded": "Remplacé",
       "nameRequired": "Indiquez le nom du vaccin.",
-      "nameHint": "Gardez le même nom d'une injection à l'autre : la nouvelle remplace alors l'ancien rappel."
+      "nameHint": "Gardez le même nom d'une injection à l'autre : la nouvelle remplace alors l'ancien rappel.",
+      "renew": "Noter le rappel fait",
+      "renewShort": "Rappel fait"
     },
     "vetAppointments": {
       "add": "Ajouter un rendez-vous",
@@ -507,9 +515,9 @@
     },
     "archive": {
       "action": "Archiver",
-      "title": "Archiver {name}",
-      "text": "Son carnet est conservé en entier et reste lisible. Les rappels s'arrêtent, et la fiche quitte votre quotidien. Vous pourrez la réactiver.",
-      "reason": "Que s’est-il passé ?",
+      "title": "Archiver le carnet de {name}",
+      "text": "Son carnet est conservé en entier et reste lisible. Les rappels s'arrêtent, et la fiche quitte votre quotidien. Vous pourrez revenir sur ce choix.",
+      "reason": "Choisissez ce qui correspond",
       "reasonRequired": "Choisissez un motif pour continuer.",
       "reasons": {
         "deceased": "Nous a quittés",
@@ -540,7 +548,7 @@
       "reactivate": "Réactiver la fiche",
       "reactivated": "La fiche de {name} est de nouveau active.",
       "reactivateFailed": "La réactivation a échoué. Réessayez.",
-      "limit": "Votre formule suit un animal à la fois. Pour réactiver {name}, archivez l'autre fiche ou passez à Premium.",
+      "limit": "Votre formule suit un animal à la fois. Pour réactiver la fiche de {name}, archivez d'abord l'autre.",
       "listTitle": "Carnets archivés"
     },
     "remove": {

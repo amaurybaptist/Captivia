@@ -10,13 +10,14 @@ export interface WeightPoint {
 export type WeightPeriod = '3m' | '1y' | 'all';
 const PERIOD_MONTHS: Record<Exclude<WeightPeriod, 'all'>, number> = { '3m': 3, '1y': 12 };
 
-/** Pesées dans l'ordre du temps. Une taille sans poids n'est pas un point de la courbe. */
+/** Pesées dans l'ordre du temps ; le même jour, l'API donne la dernière saisie en tête. Une taille sans poids n'est pas un point de la courbe. */
 export function weightPoints(measurements: Array<{ measuredAt: string; weightKg?: number | null }>): WeightPoint[] {
   return measurements
     .flatMap((m) => {
       const day = dayKey(m.measuredAt);
       return day && typeof m.weightKg === 'number' ? [{ day, kg: m.weightKg }] : [];
     })
+    .reverse()
     .sort((a, b) => a.day.localeCompare(b.day));
 }
 

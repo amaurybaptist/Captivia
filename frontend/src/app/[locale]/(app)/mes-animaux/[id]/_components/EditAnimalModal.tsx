@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { api, type Animal, type IdentificationType } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { localDayKey } from '@/lib/dates';
+import { latinName } from '@/lib/today';
 import { checkPhotoUrl, compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { Button, Field, cx } from '@/components/ui';
@@ -21,6 +22,8 @@ const LINEAGE_ERROR_CODES: Record<string, string> = {
   PARENT_IS_DESCENDANT: 'animals.family.errors.descendant',
   PARENT_BORN_AFTER_CHILD: 'animals.family.errors.bornAfter',
   LINEAGE_SPECIES_MISMATCH: 'animals.family.errors.otherGroup',
+  SAME_ANIMAL_BOTH_PARENTS: 'animals.family.errors.sameAnimal',
+  SEX_CONFLICTS_WITH_OFFSPRING: 'animals.family.errors.sexConflict',
 };
 
 interface Props {
@@ -83,6 +86,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 /** Modale « Modifier l'animal » (montée uniquement quand elle est ouverte). */
 export default function EditAnimalModal({ animal, species, hasOffspring = false, token, start = 'essentials', onClose, onSaved }: Props) {
   const t = useTranslations();
+  const locale = useLocale();
   const [values, setValues] = useState<AnimalEditValues>(() => animalEditValues(animal));
   const [errors, setErrors] = useState<{ name?: string; species?: string; birthDate?: string }>({});
   /** Correction de l'espèce en cours : `picked` reste `null` tant qu'aucune n'est choisie. */
@@ -175,19 +179,34 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
     await onSaved();
   };
 
-  // Parents possibles : même espèce, sexe compatible. Le parent actuel reste proposé (même s'il
+  // Parents possibles : même espèce, puis espèces et races proches, nommées. Le parent actuel reste proposé (même s'il
   // ne correspond plus) pour ne jamais être retiré à l'insu de l'utilisateur.
   const loaded = candidates !== null;
-  const parentOptions = (role: 'father' | 'mother') => (
-    <>
-      <option value="">{t('animals.family.none')}</option>
-      {parentCandidates(animal, candidates, role, values).map((parent) => (
-        <option key={parent.id} value={parent.id}>
-          {parent.name}
-        </option>
-      ))}
-    </>
-  );
+  const parentOptions = (role: 'father' | 'mother') => {
+    const parents = parentCandidates(animal, candidates, role, values, picked?.name);
+    const related = parents.filter((parent) => parent.relatedSpecies);
+    return (
+      <>
+        <option value="">{t('animals.family.none')}</option>
+        {parents
+          .filter((parent) => !parent.relatedSpecies)
+          .map((parent) => (
+            <option key={parent.id} value={parent.id}>
+              {parent.name}
+            </option>
+          ))}
+        {related.length > 0 ? (
+          <optgroup label={t('animals.family.relatedSpecies')}>
+            {related.map(({ id, name, relatedSpecies }) => (
+              <option key={id} value={id}>
+                {[name, (locale === 'fr' && relatedSpecies?.commonNameFr) || latinName(relatedSpecies)].filter(Boolean).join(' · ')}
+              </option>
+            ))}
+          </optgroup>
+        ) : null}
+      </>
+    );
+  };
 
   return (
     <FormDialog
@@ -316,7 +335,7 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
         </details>
       </Group>
 
-      {/* Père et mère : animaux du compte, de la même espèce. */}
+      {/* Père et mère : animaux du compte. */}
       <Group title={t('animals.family.title')}>
         <FieldRow>
           <Field label={t('animals.edit.father')} id="edit-animal-father">

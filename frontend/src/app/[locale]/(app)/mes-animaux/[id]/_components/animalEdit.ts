@@ -1,5 +1,5 @@
 // Modification d'un animal : corps du PATCH et parents proposés (logique pure, testée).
-import type { Animal, AnimalParent, IdentificationType } from '@/lib/api';
+import type { Animal, AnimalParent, AnimalSpeciesNames, IdentificationType } from '@/lib/api';
 import { dayKey } from '@/lib/dates';
 
 /** Valeurs du formulaire « Modifier l'animal » (chaînes brutes des champs). */
@@ -84,28 +84,54 @@ function descent(animalId: string, animals: Animal[]): Set<string> {
   return found;
 }
 
+/** Groupe d'espèces qui se croisent couramment : le genre, et les canards, dont les races n'ont pas de nom latin. */
+function kinship(species: AnimalSpeciesNames | null | undefined): string | null {
+  const genus = species?.scientificName.trim().split(/\s+/)[0]?.toLowerCase();
+  if (!genus) return null;
+  return species?.subcategory === 'Anatiné' || ['canard', 'anas', 'cairina'].includes(genus) ? 'canard' : genus;
+}
+
+export interface ParentCandidate extends Pick<AnimalParent, 'id' | 'name'> {
+  /** Espèce ou race voisine : proposée à part, avec son nom. */
+  relatedSpecies?: AnimalSpeciesNames;
+}
+
 /**
- * Parents proposés : animaux de la même espèce, de sexe compatible (inconnu accepté), qui ne
- * descendent pas de l'animal et ne sont pas nés après lui. Le parent actuel est toujours conservé
- * dans la liste. Avant chargement (`null`), seul le parent actuel.
+ * Parents proposés : animaux de la même espèce, puis d'espèces et de races proches (un caniche et un
+ * labrador ont chacun leur fiche), de sexe compatible (inconnu accepté), qui ne descendent pas de
+ * l'animal, ne sont pas nés après lui et ne tiennent pas déjà l'autre rôle. Le parent actuel est
+ * toujours conservé dans la liste. Avant chargement (`null`), seul le parent actuel.
  */
 export function parentCandidates(
   animal: Animal,
   candidates: Animal[] | null,
   role: 'father' | 'mother',
-  { speciesId, birthDate }: Pick<AnimalEditValues, 'speciesId' | 'birthDate'> = animalEditValues(animal),
-): Array<Pick<AnimalParent, 'id' | 'name'>> {
+  values: Pick<AnimalEditValues, 'speciesId' | 'birthDate'> & Partial<Pick<AnimalEditValues, 'fatherId' | 'motherId'>> = animalEditValues(animal),
+  /** Nom scientifique de l'espèce choisie en correction, absente de la liste. */
+  pickedScientificName?: string,
+): ParentCandidate[] {
+  const { speciesId, birthDate } = values;
+  const all = candidates ?? [];
   const currentId = role === 'father' ? animal.fatherId : animal.motherId;
   const current = role === 'father' ? animal.father : animal.mother;
+  const otherId = role === 'father' ? values.motherId : values.fatherId;
   const excludedSex = role === 'father' ? 'female' : 'male';
-  const excluded = descent(animal.id, candidates ?? []);
+  const excluded = descent(animal.id, all);
+  const ownKin = kinship(pickedScientificName ? { scientificName: pickedScientificName } : all.find((a) => a.speciesId === speciesId)?.speciesProfile);
   const bornAfter = (parent: Animal) => {
     const born = dayKey(parent.birthDate);
     return !!born && !!birthDate && born > birthDate;
   };
-  const list: Array<Pick<AnimalParent, 'id' | 'name'>> = (candidates ?? []).filter(
-    (a) => a.id === currentId || (!excluded.has(a.id) && a.speciesId === speciesId && a.sex !== excludedSex && !bornAfter(a)),
-  );
-  if (currentId && !list.some((a) => a.id === currentId) && current) list.unshift(current);
-  return list;
+  const same: ParentCandidate[] = [];
+  const related: ParentCandidate[] = [];
+  for (const candidate of all) {
+    const { id, name, speciesProfile } = candidate;
+    const kept = id === currentId;
+    if (!kept && (excluded.has(id) || id === otherId || candidate.sex === excludedSex || bornAfter(candidate))) continue;
+    if (candidate.speciesId === speciesId) same.push({ id, name });
+    else if (speciesProfile && (kept || (ownKin && kinship(speciesProfile) === ownKin))) related.push({ id, name, relatedSpecies: speciesProfile });
+    else if (kept) same.push({ id, name });
+  }
+  if (currentId && current && !all.some((a) => a.id === currentId)) same.unshift({ id: current.id, name: current.name });
+  return [...same, ...related];
 }

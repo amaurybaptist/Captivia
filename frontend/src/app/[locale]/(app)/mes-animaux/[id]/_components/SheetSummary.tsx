@@ -3,7 +3,8 @@ import { useTranslations } from 'next-intl';
 import { Skeleton, cx } from '@/components/ui';
 import type { Animal, AnimalMeasurement, Medication, Vaccination, VetAppointment } from '@/lib/api';
 import { currentBoosters, currentMedications } from '@/lib/carnet';
-import { dayKey, formatDay } from '@/lib/dates';
+import { dayKey, formatDay, localDayKey } from '@/lib/dates';
+import { nextIntakeText } from '@/lib/medications';
 import { ageOf, daysFrom, formatAge, formatRelativeDays, lastWeighing, nextAppointment, weightTrend } from '@/lib/today';
 import { formatWeight, type WeightUnit } from '@/lib/weight';
 import type { Records } from './useRecords';
@@ -90,7 +91,11 @@ export default function SheetSummary({ animal, measurements, medications, vaccin
           label: t('animals.sheet.treatments'),
           blank: treatments.length === 0,
           value: known(medications, () => (treatments.length > 0 ? treatments.map((m) => m.name).join(', ') : t('animals.sheet.noTreatment'))),
-          note: treatments.length === 1 && treatments[0].endDate ? t('animals.sheet.until', { date: shortDate(treatments[0].endDate) }) : undefined,
+          note:
+            treatments.length === 1
+              ? (nextIntakeText(treatments[0], localDayKey(now), t, shortDate) ??
+                (treatments[0].endDate ? t('animals.sheet.until', { date: shortDate(treatments[0].endDate) }) : undefined))
+              : undefined,
         },
         {
           key: 'vaccine',

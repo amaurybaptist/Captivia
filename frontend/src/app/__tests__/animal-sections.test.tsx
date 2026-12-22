@@ -161,6 +161,54 @@ describe('vaccins (CARNET-04)', () => {
   });
 });
 
+describe('un vermifuge noté en quelques gestes, relu six mois plus tard', () => {
+  it('le rythme passe aux mois, le nombre reste à dire ; un choix déjà fait n’est pas touché', () => {
+    show(<MedicationsSection {...shared} records={ready<Medication>([])} createRequest={1} />);
+    type('Type', 'dewormer');
+    expect(screen.getByLabelText(/Fréquence/)).toHaveValue('every_x_months');
+    expect(screen.getByLabelText(/Nombre de mois/)).toHaveValue('');
+    type('Type', 'treatment');
+    expect(screen.getByLabelText(/Fréquence/)).toHaveValue('daily');
+    type(/Fréquence/, 'every_x_days');
+    type(/Nombre de jours/, '15');
+    type('Type', 'antiparasitic');
+    expect(screen.getByLabelText(/Fréquence/)).toHaveValue('every_x_days');
+    expect(screen.getByLabelText(/Nombre de jours/)).toHaveValue('15');
+  });
+
+  it('la prochaine dose est datée, celle du jour aussi ; rien pour un traitement clos', () => {
+    const monthly = (over: Partial<Medication>) => medication({ kind: 'dewormer', frequency: 'every_x_months', intervalCount: 1, ...over });
+    show(
+      <MedicationsSection
+        {...shared}
+        records={ready([
+          monthly({ id: 'm1', name: 'Milbemax', startDate: '2026-01-31T00:00:00.000Z' }),
+          monthly({ id: 'm2', name: 'Drontal', startDate: '2026-05-15T00:00:00.000Z' }),
+          monthly({ id: 'm3', name: 'Ancien', active: false }),
+        ])}
+      />,
+    );
+    expect(screen.getByText('Prochaine dose : 30 juin 2026')).toBeInTheDocument();
+    expect(screen.getByText("À donner aujourd'hui, puis le 15 juil. 2026")).toBeInTheDocument();
+    expect(screen.getAllByText(/Prochaine dose|À donner/)).toHaveLength(2);
+  });
+});
+
+describe('rappel de vaccin fait', () => {
+  const rabies = { id: 'v1', name: 'Rage', date: '2025-06-01T00:00:00.000Z', nextDueDate: '2026-06-01T00:00:00.000Z', vetName: 'Dr Lemaire' } as Vaccination;
+
+  it.each(['menu', 'alerte'])('depuis le %s : nom et vétérinaire repris, nouvelle entrée créée', async (from) => {
+    show(<VaccinationsSection {...shared} records={ready([rabies])} {...(from === 'alerte' ? { createRequest: 1, renewName: 'Rage' } : {})} />);
+    if (from === 'menu') choose('Rage', 'Noter le rappel fait');
+    expect(screen.getByLabelText(/Nom du vaccin/)).toHaveValue('Rage');
+    expect(screen.getByLabelText('Vétérinaire')).toHaveValue('Dr Lemaire');
+    expect(screen.getByLabelText('Prochain rappel')).toHaveValue('');
+    await save();
+    expect(calls.createVaccination).toHaveBeenCalledWith('a1', expect.objectContaining({ name: 'Rage', date: '2026-06-15', vetName: 'Dr Lemaire' }), 'tok');
+    expect(calls.updateVaccination).toBeUndefined();
+  });
+});
+
 describe('rendez-vous', () => {
   const visit: VetAppointment = { id: 'r1', vetName: 'Dr Lemaire', reason: 'Bilan', date: '2026-06-01T08:00:00.000Z', location: null, status: 'scheduled', reminderDays: [7, 1], reminderHours: 2, notes: null } as VetAppointment;
 

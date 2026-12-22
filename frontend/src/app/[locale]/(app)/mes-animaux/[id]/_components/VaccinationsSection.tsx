@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Syringe, Trash2 } from 'lucide-react';
 import { api, type Animal, type Vaccination } from '@/lib/api';
 import { currentBoosters, sortByDateDesc } from '@/lib/carnet';
 import { dayKey, localDayKey } from '@/lib/dates';
@@ -42,9 +42,11 @@ interface Props {
   notify: Notify;
   readOnly?: boolean;
   createRequest?: number;
+  /** Vaccin dont on note le rappel fait, quand la demande vient d'une alerte. */
+  renewName?: string | null;
 }
 
-export default function VaccinationsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0 }: Props) {
+export default function VaccinationsSection({ animal, token, records, now, notify, readOnly = false, createRequest = 0, renewName = null }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const { formatDate } = useFormatters();
@@ -52,7 +54,12 @@ export default function VaccinationsSection({ animal, token, records, now, notif
   const { reload } = records;
   const form = useRecordForm<Values>({ blank, reload, notify });
   const removal = useRemoval({ remove: (id) => api.deleteVaccination(animal.id, id, token ?? ''), reload, notify });
-  useCreateRequest(createRequest, () => form.create());
+  /** Rappel fait : même vaccin (son nom relie les injections), même praticien ; la date et la suite restent à dire. */
+  const renew = (name: string) => {
+    const last = currentBoosters(records.items).find((v) => v.name === name);
+    form.create({ name, vetName: last?.vetName ?? '' });
+  };
+  useCreateRequest(createRequest, () => (renewName ? renew(renewName) : form.create()));
   const { values, set } = form;
 
   const handleSave = async (event: React.FormEvent) => {
@@ -142,6 +149,7 @@ export default function VaccinationsSection({ animal, token, records, now, notif
                 <RecordMenu
                   subject={v.name}
                   actions={[
+                    ...(boosters.has(v.id) ? [{ key: 'renew', label: t('animals.vaccinations.renew'), icon: Syringe, onSelect: () => renew(v.name) }] : []),
                     { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(v.id, valuesOf(v)) },
                     { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(v.id, v.name) },
                   ]}

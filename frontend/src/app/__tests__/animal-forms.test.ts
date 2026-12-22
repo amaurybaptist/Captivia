@@ -133,4 +133,27 @@ describe('modification d’un animal', () => {
     expect(parentCandidates(animal, null, 'father').map((a) => a.id)).toEqual(['p1']);
     expect(parentCandidates(animal, null, 'mother')).toEqual([]);
   });
+
+  it('races et espèces proches proposées ensuite, nommées ; les lointaines jamais', () => {
+    const sheet = (scientificName: string, commonNameFr: string, subcategory?: string) => ({ scientificName, commonNameFr, subcategory });
+    const puppy: Animal = { id: 'pup', name: 'Oslo', speciesId: 1, birthDate: '2026-05-01T00:00:00.000Z' };
+    const animals: Animal[] = [
+      { ...puppy, speciesProfile: sheet('Canis lupus familiaris', 'Beagle') },
+      { id: 'lab', name: 'Iris', speciesId: 2, sex: 'female', speciesProfile: sheet('Canis familiaris', 'Labrador') },
+      { id: 'same', name: 'Uma', speciesId: 1, sex: 'female', speciesProfile: sheet('Canis lupus familiaris', 'Beagle') },
+      { id: 'cat', name: 'Mia', speciesId: 3, sex: 'female', speciesProfile: sheet('Felis catus', 'Chat domestique') },
+    ];
+    expect(parentCandidates(puppy, animals, 'mother').map((p) => [p.id, p.relatedSpecies?.commonNameFr])).toEqual([
+      ['same', undefined],
+      ['lab', 'Labrador'],
+    ]);
+    // Déjà choisie comme père (sexe inconnu) : plus proposée comme mère.
+    const values = { ...animalEditValues(puppy), fatherId: 'same' };
+    expect(parentCandidates(puppy, animals, 'mother', values).map((p) => p.id)).toEqual(['lab']);
+    // Espèce corrigée dans le formulaire : les parents proposés suivent le nouveau choix.
+    expect(parentCandidates(puppy, animals, 'mother', { speciesId: 77, birthDate: '' }, 'Felis silvestris').map((p) => p.id)).toEqual(['cat']);
+    const duck: Animal = { id: 'duck', name: 'Colvert', speciesId: 5, speciesProfile: sheet('Anas platyrhynchos', 'Canard colvert') };
+    const rouen: Animal = { id: 'rouen', name: 'Rosa', speciesId: 6, sex: 'female', speciesProfile: sheet('Canard de Rouen', 'Canard de Rouen', 'Anatiné') };
+    expect(parentCandidates(duck, [duck, rouen, ...animals], 'mother').map((p) => p.id)).toEqual(['rouen']);
+  });
 });

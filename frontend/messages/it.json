@@ -165,8 +165,11 @@
       "errors": {
         "descendant": "Questo genitore discende già dal tuo animale. Scegline un altro.",
         "bornAfter": "Un genitore non può essere nato dopo il suo piccolo. Verifica le date di nascita.",
-        "otherGroup": "Un genitore o un piccolo collegato appartiene a un altro gruppo di animali. Rimuovi prima questo legame."
-      }
+        "otherGroup": "Un genitore o un piccolo collegato appartiene a un altro gruppo di animali. Rimuovi prima questo legame.",
+        "sameAnimal": "Lo stesso animale non può essere insieme padre e madre.",
+        "sexConflict": "Questo animale risulta padre o madre di un piccolo e questo sesso lo contraddice. Rimuovi prima il legame dalla scheda del piccolo."
+      },
+      "relatedSpecies": "Specie e razze affini"
     },
     "female": "Femmina",
     "healthRecordAdd": "Aggiungi una voce",
@@ -267,7 +270,10 @@
       "addTime": "Aggiungi un orario",
       "removeTime": "Rimuovi la somministrazione {index}",
       "since": "Dal {date}",
-      "from": "A partire dal {date}"
+      "from": "A partire dal {date}",
+      "nextIntake": "Prossima dose: {date}",
+      "intakeToday": "Da dare oggi, per l’ultima volta",
+      "intakeTodayThen": "Da dare oggi, poi il {date}"
     },
     "myAnimals": "I miei animali",
     "namePlaceholder": "es. Rango",
@@ -319,7 +325,9 @@
       "nextDueBeforeDate": "Il richiamo non può precedere la data del vaccino.",
       "superseded": "Sostituito",
       "nameRequired": "Indica il nome del vaccino.",
-      "nameHint": "Usa sempre lo stesso nome: così la nuova dose sostituisce il richiamo precedente."
+      "nameHint": "Usa sempre lo stesso nome: così la nuova dose sostituisce il richiamo precedente.",
+      "renew": "Annota il richiamo fatto",
+      "renewShort": "Richiamo fatto"
     },
     "vetAppointments": {
       "add": "Aggiungi un appuntamento",
@@ -507,9 +515,9 @@
     },
     "archive": {
       "action": "Archivia",
-      "title": "Archivia {name}",
-      "text": "Il libretto resta intero e leggibile. I promemoria si fermano e la scheda esce dalla tua quotidianità. Potrai riattivarla.",
-      "reason": "Che cosa è successo?",
+      "title": "Archivia il libretto di {name}",
+      "text": "Il libretto resta intero e leggibile. I promemoria si fermano e la scheda esce dalla tua quotidianità. Potrai tornare su questa scelta.",
+      "reason": "Scegli ciò che corrisponde",
       "reasonRequired": "Scegli un motivo per continuare.",
       "reasons": {
         "deceased": "Ci ha lasciati",
@@ -540,7 +548,7 @@
       "reactivate": "Riattiva la scheda",
       "reactivated": "La scheda di {name} è di nuovo attiva.",
       "reactivateFailed": "Riattivazione non riuscita. Riprova.",
-      "limit": "Il tuo piano segue un animale alla volta. Per riattivare {name}, archivia l’altra scheda o passa a Premium.",
+      "limit": "Il tuo piano segue un animale alla volta. Per riattivare la scheda di {name}, archivia prima l’altra.",
       "listTitle": "Libretti archiviati"
     },
     "remove": {

@@ -165,8 +165,11 @@
       "errors": {
         "descendant": "Dieses Elternteil stammt bereits von Ihrem Tier ab. Wählen Sie ein anderes.",
         "bornAfter": "Ein Elternteil kann nicht nach seinem Jungtier geboren sein. Prüfen Sie die Geburtsdaten.",
-        "otherGroup": "Ein verknüpftes Eltern- oder Jungtier gehört zu einer anderen Tiergruppe. Entfernen Sie zuerst diese Verknüpfung."
-      }
+        "otherGroup": "Ein verknüpftes Eltern- oder Jungtier gehört zu einer anderen Tiergruppe. Entfernen Sie zuerst diese Verknüpfung.",
+        "sameAnimal": "Dasselbe Tier kann nicht zugleich Vater und Mutter sein.",
+        "sexConflict": "Dieses Tier ist als Vater oder Mutter eines Jungtiers eingetragen, was diesem Geschlecht widerspricht. Entfernen Sie zuerst die Verknüpfung im Profil des Jungtiers."
+      },
+      "relatedSpecies": "Verwandte Arten und Rassen"
     },
     "female": "Weiblich",
     "healthRecordAdd": "Eintrag hinzufügen",
@@ -267,7 +270,10 @@
       "addTime": "Uhrzeit hinzufügen",
       "removeTime": "Gabe {index} entfernen",
       "since": "Seit dem {date}",
-      "from": "Ab dem {date}"
+      "from": "Ab dem {date}",
+      "nextIntake": "Nächste Gabe: {date}",
+      "intakeToday": "Heute fällig, zum letzten Mal",
+      "intakeTodayThen": "Heute fällig, danach am {date}"
     },
     "myAnimals": "Meine Tiere",
     "namePlaceholder": "z.B. Rango",
@@ -319,7 +325,9 @@
       "nextDueBeforeDate": "Die Auffrischung darf nicht vor dem Impfdatum liegen.",
       "superseded": "Ersetzt",
       "nameRequired": "Geben Sie den Namen des Impfstoffs an.",
-      "nameHint": "Verwenden Sie bei jeder Impfung denselben Namen: So ersetzt die neue die alte Auffrischung."
+      "nameHint": "Verwenden Sie bei jeder Impfung denselben Namen: So ersetzt die neue die alte Auffrischung.",
+      "renew": "Auffrischung eintragen",
+      "renewShort": "Auffrischung erfolgt"
     },
     "vetAppointments": {
       "add": "Termin hinzufügen",
@@ -507,12 +515,12 @@
     },
     "archive": {
       "action": "Archivieren",
-      "title": "{name} archivieren",
-      "text": "Die Akte bleibt vollständig erhalten und lesbar. Erinnerungen enden, und das Tier erscheint nicht mehr in Ihrem Alltag. Sie können es wieder aktivieren.",
-      "reason": "Was ist der Anlass?",
+      "title": "Akte von {name} archivieren",
+      "text": "Die Akte bleibt vollständig erhalten und lesbar. Erinnerungen enden, und das Tier erscheint nicht mehr in Ihrem Alltag. Sie können diese Entscheidung später ändern.",
+      "reason": "Wählen Sie, was zutrifft",
       "reasonRequired": "Wählen Sie einen Grund, um fortzufahren.",
       "reasons": {
-        "deceased": "Das Tier ist verstorben",
+        "deceased": "Ist von uns gegangen",
         "rehomed": "Hat ein neues Zuhause",
         "other": "Anderer Grund"
       },
@@ -540,7 +548,7 @@
       "reactivate": "Profil reaktivieren",
       "reactivated": "Das Profil von {name} ist wieder aktiv.",
       "reactivateFailed": "Reaktivierung fehlgeschlagen. Versuchen Sie es erneut.",
-      "limit": "Ihr Tarif umfasst ein Tier. Um {name} zu reaktivieren, archivieren Sie das andere Profil oder wechseln Sie zu Premium.",
+      "limit": "Ihr Tarif umfasst jeweils ein Tier. Um das Profil von {name} zu reaktivieren, archivieren Sie zuerst das andere.",
       "listTitle": "Archivierte Akten"
     },
     "remove": {

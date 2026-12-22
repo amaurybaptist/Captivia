@@ -165,8 +165,11 @@
       "errors": {
         "descendant": "Ese progenitor ya desciende de tu animal. Elige otro.",
         "bornAfter": "Un progenitor no puede haber nacido después de su cría. Revisa las fechas de nacimiento.",
-        "otherGroup": "Un progenitor o una cría vinculada pertenece a otro grupo de animales. Quita primero ese vínculo."
-      }
+        "otherGroup": "Un progenitor o una cría vinculada pertenece a otro grupo de animales. Quita primero ese vínculo.",
+        "sameAnimal": "El mismo animal no puede ser a la vez el padre y la madre.",
+        "sexConflict": "Este animal figura como padre o madre de una cría, y este sexo lo contradice. Quita primero ese vínculo en la ficha de la cría."
+      },
+      "relatedSpecies": "Especies y razas cercanas"
     },
     "female": "Hembra",
     "healthRecordAdd": "Añadir una entrada",
@@ -267,7 +270,10 @@
       "addTime": "Añadir una hora",
       "removeTime": "Quitar la toma {index}",
       "since": "Desde el {date}",
-      "from": "A partir del {date}"
+      "from": "A partir del {date}",
+      "nextIntake": "Próxima dosis: {date}",
+      "intakeToday": "Toca hoy, por última vez",
+      "intakeTodayThen": "Toca hoy y después el {date}"
     },
     "myAnimals": "Mis animales",
     "namePlaceholder": "ej. Rango",
@@ -319,7 +325,9 @@
       "nextDueBeforeDate": "El recordatorio no puede ser anterior a la fecha de la vacuna.",
       "superseded": "Sustituida",
       "nameRequired": "Indica el nombre de la vacuna.",
-      "nameHint": "Usa siempre el mismo nombre: así la nueva dosis sustituye al refuerzo anterior."
+      "nameHint": "Usa siempre el mismo nombre: así la nueva dosis sustituye al refuerzo anterior.",
+      "renew": "Anotar el refuerzo puesto",
+      "renewShort": "Refuerzo puesto"
     },
     "vetAppointments": {
       "add": "Añadir una cita",
@@ -507,9 +515,9 @@
     },
     "archive": {
       "action": "Archivar",
-      "title": "Archivar a {name}",
-      "text": "Su cartilla se conserva entera y sigue siendo legible. Los recordatorios se detienen y la ficha sale de tu día a día. Podrás reactivarla.",
-      "reason": "¿Qué ha pasado?",
+      "title": "Archivar la cartilla de {name}",
+      "text": "Su cartilla se conserva entera y sigue siendo legible. Los recordatorios se detienen y la ficha sale de tu día a día. Podrás cambiar de opinión.",
+      "reason": "Elige lo que corresponda",
       "reasonRequired": "Elige un motivo para continuar.",
       "reasons": {
         "deceased": "Nos ha dejado",
@@ -540,7 +548,7 @@
       "reactivate": "Reactivar la ficha",
       "reactivated": "La ficha de {name} vuelve a estar activa.",
       "reactivateFailed": "No se ha podido reactivar. Vuelve a intentarlo.",
-      "limit": "Tu plan sigue a un solo animal. Para reactivar a {name}, archiva la otra ficha o pasa a Premium.",
+      "limit": "Tu plan sigue a un solo animal a la vez. Para reactivar la ficha de {name}, archiva antes la otra.",
       "listTitle": "Cartillas archivadas"
     },
     "remove": {

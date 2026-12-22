@@ -65,7 +65,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
   });
 
   it('sans animal : le parcours du premier animal en trois étapes', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([]));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve([]));
     render(<TodayPage />);
 
     expect(await screen.findByRole('heading', { level: 2, name: 'onboarding.title' })).toBeInTheDocument();
@@ -75,8 +75,18 @@ describe('tableau de bord « Aujourd’hui »', () => {
     expect(screen.getByRole('button', { name: 'common.next' })).toBeDisabled();
   });
 
+  it('plus que des carnets archivés : ils restent à portée, sans parcours du premier animal', async () => {
+    apiMock.getAllAnimals = jest.fn(() =>
+      Promise.resolve([{ id: 'a3', name: 'Moka', speciesId: 7, photos: [], archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'deceased' }]),
+    );
+    render(<TodayPage />);
+    expect(await screen.findByRole('link', { name: /Moka/ })).toHaveAttribute('href', '/mes-animaux/a3');
+    expect(screen.queryByText('onboarding.title')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'animals.addAnimal' })).toBeInTheDocument();
+  });
+
   it('un animal : agenda des 8 jours, frise, alertes, carte et emplacement verrouillé (compte gratuit)', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
     apiMock.getVaccinations = jest.fn(() =>
       Promise.resolve([{ id: 'v1', name: 'Rage', date: '2025-01-01T00:00:00.000Z', nextDueDate: at(12, -2).toISOString() }]),
     );
@@ -117,7 +127,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
   });
 
   it('échec de l’agenda : la frise propose de réessayer, le reste s’affiche', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
+    apiMock.getAllAnimals = jest.fn(() => Promise.resolve([{ id: 'a1', name: 'Kaa', speciesId: 7, photos: [] }]));
     fetchAgenda.mockRejectedValue(new Error('network'));
     jest.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -130,7 +140,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
   });
 
   it('un 401 au chargement ne déconnecte pas (lib/api gère la session)', async () => {
-    apiMock.getMyAnimals = jest.fn(() => Promise.reject(new ApiError(401, 'Unauthorized')));
+    apiMock.getAllAnimals = jest.fn(() => Promise.reject(new ApiError(401, 'Unauthorized')));
     render(<TodayPage />);
 
     expect(await screen.findByText('today.loadError')).toBeInTheDocument();
@@ -142,7 +152,7 @@ describe('tableau de bord « Aujourd’hui »', () => {
     render(<TodayPage />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'entryTitle' })).toBeInTheDocument();
-    expect(apiMock.getMyAnimals).toBeUndefined();
+    expect(apiMock.getAllAnimals).toBeUndefined();
     expect(fetchAgenda).not.toHaveBeenCalled();
   });
 });

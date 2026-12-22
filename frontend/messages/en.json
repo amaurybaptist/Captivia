@@ -165,8 +165,11 @@
       "errors": {
         "descendant": "This parent already descends from your animal. Choose another one.",
         "bornAfter": "A parent can't be born after its young. Check the dates of birth.",
-        "otherGroup": "A linked parent or offspring belongs to another group of animals. Remove that link first."
-      }
+        "otherGroup": "A linked parent or offspring belongs to another group of animals. Remove that link first.",
+        "sameAnimal": "The same animal can't be both the father and the mother.",
+        "sexConflict": "This animal is recorded as the father or mother of its young, and this sex contradicts it. Remove that link first on the young animal's profile."
+      },
+      "relatedSpecies": "Related species and breeds"
     },
     "female": "Female",
     "healthRecordAdd": "Add entry",
@@ -267,7 +270,10 @@
       "addTime": "Add a time",
       "removeTime": "Remove dose {index}",
       "since": "Since {date}",
-      "from": "From {date}"
+      "from": "From {date}",
+      "nextIntake": "Next dose: {date}",
+      "intakeToday": "Due today, for the last time",
+      "intakeTodayThen": "Due today, then on {date}"
     },
     "myAnimals": "My Animals",
     "namePlaceholder": "e.g. Rango",
@@ -319,7 +325,9 @@
       "nextDueBeforeDate": "The booster date can't be before the vaccination date.",
       "superseded": "Replaced",
       "nameRequired": "Enter the vaccine name.",
-      "nameHint": "Keep the same name each time: the new shot then replaces the old booster date."
+      "nameHint": "Keep the same name each time: the new shot then replaces the old booster date.",
+      "renew": "Record the booster",
+      "renewShort": "Booster done"
     },
     "vetAppointments": {
       "add": "Add appointment",
@@ -507,9 +515,9 @@
     },
     "archive": {
       "action": "Archive",
-      "title": "Archive {name}",
-      "text": "The full record is kept and stays readable. Reminders stop, and the profile leaves your daily view. You can reactivate it.",
-      "reason": "What happened?",
+      "title": "Archive {name}'s record",
+      "text": "The full record is kept and stays readable. Reminders stop, and the profile leaves your daily view. You can change your mind later.",
+      "reason": "Choose what applies",
       "reasonRequired": "Choose a reason to continue.",
       "reasons": {
         "deceased": "Has passed away",
@@ -540,7 +548,7 @@
       "reactivate": "Reactivate profile",
       "reactivated": "{name}'s profile is active again.",
       "reactivateFailed": "Reactivation failed. Please try again.",
-      "limit": "Your plan covers one animal at a time. To reactivate {name}, archive the other profile or switch to Premium.",
+      "limit": "Your plan covers one animal at a time. To reactivate {name}'s profile, archive the other one first.",
       "listTitle": "Archived records"
     },
     "remove": {

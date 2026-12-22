@@ -120,6 +120,11 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const closeDialog = () => setDialog(null);
   const [requests, setRequests] = useState<Partial<Record<Creatable, number>>>({});
   const request = (kind: Creatable) => setRequests((previous) => ({ ...previous, [kind]: (previous[kind] ?? 0) + 1 }));
+  const [renewName, setRenewName] = useState<string | null>(null);
+  const requestVaccine = (name: string | null) => {
+    setRenewName(name);
+    request('vaccine');
+  };
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoError, setPhotoError] = useState('');
   const [reactivating, setReactivating] = useState(false);
@@ -290,7 +295,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     { key: 'care', label: t('animals.sheet.add.care'), icon: Repeat, onSelect: showRoutines },
     { key: 'weighing', label: t('animals.sheet.add.weighing'), icon: Scale, onSelect: () => request('weighing') },
     { key: 'treatment', label: t('animals.sheet.add.treatment'), icon: Pill, onSelect: () => request('treatment') },
-    { key: 'vaccine', label: t('animals.sheet.add.vaccine'), icon: Syringe, onSelect: () => request('vaccine') },
+    { key: 'vaccine', label: t('animals.sheet.add.vaccine'), icon: Syringe, onSelect: () => requestVaccine(null) },
     { key: 'appointment', label: t('animals.sheet.add.appointment'), icon: CalendarPlus, onSelect: () => request('appointment') },
     { key: 'note', label: t('animals.sheet.add.note'), icon: NotebookPen, onSelect: () => request('note') },
     ...(premium && breeding.status !== 'locked'
@@ -320,7 +325,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     { key: 'delete', label: t('animals.deleteAnimal'), icon: Trash2, tone: 'danger', onSelect: () => setDialog({ kind: 'delete' }) },
   ];
 
-  /** Rubriques de la fiche, dans l'ordre ; archivé, celles qui n'ont rien à montrer disparaissent. */
+  /** Rubriques du sommaire, dans l'ordre ; archivé, celles qui n'ont rien à montrer disparaissent. */
   const has = (records: { items: unknown[]; status: string }) => !archived || records.items.length > 0 || records.status === 'error';
   const guest = isGuestUser(user);
   const family = !archived || !!animal.father || !!animal.mother || !!animal.groupName || offspring.items.length > 0;
@@ -331,12 +336,10 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     ...(has(vaccinations) ? [{ id: 'vaccins', label: t('animals.vaccinations.title'), count: vaccinations.items.length }] : []),
     ...(has(appointments) ? [{ id: 'rendez-vous', label: t('animals.sheet.visitsTitle'), count: appointments.items.length }] : []),
     ...(has(healthRecords) ? [{ id: 'sante', label: t('animals.sheet.healthTitle'), count: healthRecords.items.length }] : []),
-    ...(has(breeding) && (premium || !archived) ? [{ id: 'reproduction', label: t('animals.breeding.title'), count: breeding.items.length }] : []),
+    ...(has(breeding) && premium ? [{ id: 'reproduction', label: t('animals.breeding.title'), count: breeding.items.length }] : []),
     { id: 'identite', label: t('animals.identity.title') },
     ...(family ? [{ id: 'famille', label: t('animals.family.title'), count: offspring.items.length }] : []),
-    { id: 'carnet', label: t('animals.sheet.carnetTitle') },
     ...(archived || guest ? [] : [{ id: 'partage', label: t('premiumLock.qrCode') }]),
-    ...(archived ? [] : [{ id: 'espece', label: t('animals.sheet.speciesTitle') }]),
   ];
 
   const shared = { animal, token, now, notify, readOnly: archived };
@@ -412,12 +415,17 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           </h2>
           <p className="m-0 mt-1 max-w-prose text-body text-ink-2">{t(`animals.archive.banner.${reason}.text`, { name: animal.name })}</p>
           <p className="m-0 mt-2 text-meta text-ink-2">{t('animals.archive.since', { date: formatDay(animal.archivedAt, locale) ?? '' })}</p>
-          <div className="mt-4 grid justify-items-start gap-3">
-            {limitReached ? <LockedNote message={t('animals.archive.limit', { name: animal.name })} /> : null}
-            <Button variant="quiet" size="sm" onClick={() => void reactivate()} loading={reactivating} iconStart={<ArchiveRestore size={16} strokeWidth={1.75} />}>
+          {limitReached ? (
+            <p role="alert" className="m-0 mt-3 max-w-prose text-ui text-ink">
+              {t('animals.archive.limit', { name: animal.name })}
+            </p>
+          ) : null}
+          {/* Après un décès, le geste reste dans le menu : personne ne propose de « réactiver ». */}
+          {reason === 'deceased' ? null : (
+            <Button variant="quiet" size="sm" className="mt-3" onClick={() => void reactivate()} loading={reactivating} iconStart={<ArchiveRestore size={16} strokeWidth={1.75} />}>
               {t('animals.archive.reactivate')}
             </Button>
-          </div>
+          )}
         </Card>
       ) : null}
 
@@ -432,6 +440,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           {alerts.map((alert) => {
             const text = alertText(alert);
             const weighing = alert.kind === 'weighingOld';
+            const vaccine = alert.kind === 'vaccineOverdue' || alert.kind === 'vaccineSoon' ? alert.subject : undefined;
             return (
               <li key={`${alert.kind}-${alert.subject ?? ''}`}>
                 <Alert
@@ -439,9 +448,16 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
                   severityLabel={alert.level === 'urgent' ? t('today.urgent') : undefined}
                   title={text.title}
                   action={
-                    <Button variant="secondary" size="sm" onClick={() => request(weighing ? 'weighing' : 'appointment')}>
-                      {t(weighing ? 'animals.measurements.add' : 'animals.vetAppointments.add')}
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="secondary" size="sm" onClick={() => request(weighing ? 'weighing' : 'appointment')}>
+                        {t(weighing ? 'animals.measurements.add' : 'animals.vetAppointments.add')}
+                      </Button>
+                      {vaccine ? (
+                        <Button variant="quiet" size="sm" onClick={() => requestVaccine(vaccine)}>
+                          {t('animals.vaccinations.renewShort')}
+                        </Button>
+                      ) : null}
+                    </div>
                   }
                 >
                   {text.body}
@@ -486,7 +502,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           )}
         </Card>
 
-        {/* Sommaire : toutes les rubriques, d'un coup d'œil, avec ce qu'elles contiennent. */}
+        {/* Sommaire : ce que l'on vient lire ou noter ; le carnet imprimable a son bouton en haut et en bas d'écran. */}
         <nav aria-label={t('animals.sheet.sectionsNav')} className="noprint lg:order-first lg:col-span-12">
           <ul className="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line p-0 sm:grid-cols-3 lg:-mx-3 lg:flex lg:flex-wrap lg:gap-1 lg:border-0 lg:bg-transparent">
             {sections.map(({ id, label, count }) => (
@@ -512,7 +528,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           )}
           <MedicationsSection {...shared} records={medications} createRequest={requests.treatment} />
           <MeasurementsSection {...shared} records={measurements} kind={kind} unit={unit} onUnitChange={changeUnit} createRequest={requests.weighing} />
-          <VaccinationsSection {...shared} records={vaccinations} createRequest={requests.vaccine} />
+          <VaccinationsSection {...shared} records={vaccinations} createRequest={requests.vaccine} renewName={renewName} />
           <VetAppointmentsSection {...shared} records={appointments} createRequest={requests.appointment} />
           <HealthRecordsSection {...shared} records={healthRecords} createRequest={requests.note} />
           {premium ? (

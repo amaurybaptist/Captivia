@@ -47,6 +47,7 @@ import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import AddAnimalFlow from './_components/AddAnimalFlow';
+import ArchivedAnimals from './_components/ArchivedAnimals';
 import { useTodayData } from './_components/useTodayData';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
 
@@ -104,9 +105,9 @@ function TodayPageContent() {
     if (Number.isNaN(id)) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- ouverture pilotée par l'URL
     setPreselected({ id, name: speciesName });
-    if (animals.length > 0) setAddOpen(true);
+    if (animals.length + data.archived.length > 0) setAddOpen(true);
     router.replace(pathname, { scroll: false });
-  }, [searchParams, user, authLoading, data.status, animals.length, pathname, router]);
+  }, [searchParams, user, authLoading, data.status, animals.length, data.archived.length, pathname, router]);
 
   const onCreated = useCallback(
     (name: string) => {
@@ -161,6 +162,9 @@ function TodayPageContent() {
   // Sans session : « Essayer sans compte » ou connexion (jamais de redirection forcée).
   if (!authLoading && !user) return <GuestEntry />;
 
+  /** Il ne reste que des carnets archivés, peut-être après un deuil : pas d'accueil de débutant. */
+  const onlyArchived = animals.length === 0 && data.archived.length > 0;
+
   const dateLabel = new Intl.DateTimeFormat(locale, { weekday: 'short', day: '2-digit', month: 'short' }).format(now);
   const timeFormat = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -178,7 +182,11 @@ function TodayPageContent() {
       marginNote={dateLabel}
       marginLabel={t('today.dateLabel')}
       actions={
-        animals.length > 0 && canAddAnimal ? <Button onClick={() => setAddOpen(true)}>{t('animals.addAnimal')}</Button> : undefined
+        animals.length + data.archived.length > 0 && canAddAnimal ? (
+          <Button variant={onlyArchived ? 'secondary' : 'primary'} onClick={() => setAddOpen(true)}>
+            {t('animals.addAnimal')}
+          </Button>
+        ) : undefined
       }
     />
   );
@@ -224,7 +232,9 @@ function TodayPageContent() {
       <GuestSaveBanner animalName={animals[0]?.name} />
       {header}
 
-      {animals.length === 0 ? (
+      {onlyArchived ? (
+        <ArchivedAnimals animals={data.archived} />
+      ) : animals.length === 0 ? (
         <section aria-labelledby="onboarding-title" className="grid gap-8 md:grid-cols-12">
           <Card padding="lg" className="md:col-span-7">
             <div className="mb-6 grid gap-2">

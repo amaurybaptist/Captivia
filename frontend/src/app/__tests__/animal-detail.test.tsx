@@ -185,7 +185,7 @@ describe('fiche animal', () => {
     await show();
     const links = within(screen.getByRole('navigation', { name: 'animals.sheet.sectionsNav' })).getAllByRole('link');
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      ['soins', 'traitements', 'mesures', 'vaccins', 'rendez-vous', 'sante', 'reproduction', 'identite', 'famille', 'carnet', 'partage', 'espece'].map((id) => `#${id}`),
+      ['soins', 'traitements', 'mesures', 'vaccins', 'rendez-vous', 'sante', 'reproduction', 'identite', 'famille', 'partage'].map((id) => `#${id}`),
     );
   });
 
@@ -203,16 +203,26 @@ describe('fiche animal', () => {
       expect(screen.queryByRole('list', { name: 'today.alertsTitle' })).not.toBeInTheDocument();
     });
 
-    it('réactivation refusée faute de place : la limite est expliquée, la fiche reste archivée', async () => {
+    it('après un décès, « réactiver » n’est pas proposé : le geste reste dans le menu', async () => {
       await show(archived);
+      expect(screen.queryByRole('button', { name: 'animals.archive.reactivate' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getAllByRole('button', { name: 'animals.sheet.moreActions' })[0]);
+      await act(async () => fireEvent.click(screen.getByRole('menuitem', { name: 'animals.archive.reactivate' })));
+      expect(apiMock.unarchiveAnimal).toHaveBeenCalledWith('a1', 'tok');
+    });
+
+    it('réactivation refusée faute de place : la limite est expliquée, la fiche reste archivée', async () => {
+      await show({ ...archived, archiveReason: 'other' });
       apiMock.unarchiveAnimal = jest.fn(() => Promise.reject(new ApiError(403, 'limit', 'ANIMAL_LIMIT')));
       await act(async () => fireEvent.click(screen.getByRole('button', { name: 'animals.archive.reactivate' })));
-      expect(screen.getByText('animals.archive.limit')).toBeInTheDocument();
+      expect(screen.getByRole('alert')).toHaveTextContent('animals.archive.limit');
+      // La limite se dit sans rien vendre.
+      expect(screen.queryByRole('link', { name: /premium/i })).not.toBeInTheDocument();
       expect(apiMock.getAnimal).toHaveBeenCalledTimes(1);
     });
 
     it('réactivation acceptée : la fiche est relue', async () => {
-      await show(archived);
+      await show({ ...archived, archiveReason: 'rehomed' });
       await act(async () => fireEvent.click(screen.getByRole('button', { name: 'animals.archive.reactivate' })));
       expect(apiMock.unarchiveAnimal).toHaveBeenCalledWith('a1', 'tok');
       expect(apiMock.getAnimal).toHaveBeenCalledTimes(2);

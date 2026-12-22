@@ -369,6 +369,14 @@ export interface Animal {
   groupName?: string | null;
   father?: AnimalParent | null;
   mother?: AnimalParent | null;
+  /** Fourni par la liste seulement : noms de l'espèce ou de la race. */
+  speciesProfile?: AnimalSpeciesNames | null;
+}
+
+export interface AnimalSpeciesNames {
+  commonNameFr?: string | null;
+  scientificName: string;
+  subcategory?: string | null;
 }
 
 /** Routine par défaut proposée pour une espèce (module D). */

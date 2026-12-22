@@ -89,6 +89,17 @@ describe('mes-animaux : cartes', () => {
     expect(container.querySelectorAll('article')).toHaveLength(1);
   });
 
+  it('plus que des carnets archivés : ni accueil de débutant, ni illustration, un ajout discret', async () => {
+    getAllAnimals.mockReset().mockResolvedValue([
+      { id: 'a3', name: 'Moka', speciesId: 1, photos: [], archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'deceased' },
+    ]);
+    render(<MyAnimalsPage />);
+    expect(await screen.findByRole('link', { name: /Moka/ })).toBeInTheDocument();
+    expect(screen.queryByText('animals.noAnimals')).not.toBeInTheDocument();
+    expect(screen.queryByText('animals.list.emptyBenefit')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'animals.addAnimal' })).toBeInTheDocument();
+  });
+
   it('CARNET-21 : la confirmation d’une suppression survit au retour à la liste', async () => {
     setFlash('Le carnet de Kaa a été supprimé.');
     render(<MyAnimalsPage />);

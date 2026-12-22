@@ -165,8 +165,11 @@
       "errors": {
         "descendant": "Este progenitor já descende do seu animal. Escolha outro.",
         "bornAfter": "Um progenitor não pode ter nascido depois da sua cria. Verifique as datas de nascimento.",
-        "otherGroup": "Um progenitor ou uma cria associada pertence a outro grupo de animais. Remova primeiro essa ligação."
-      }
+        "otherGroup": "Um progenitor ou uma cria associada pertence a outro grupo de animais. Remova primeiro essa ligação.",
+        "sameAnimal": "O mesmo animal não pode ser ao mesmo tempo pai e mãe.",
+        "sexConflict": "Este animal está registado como pai ou mãe de uma cria, e este sexo contradi-lo. Remova primeiro essa ligação na ficha da cria."
+      },
+      "relatedSpecies": "Espécies e raças próximas"
     },
     "female": "Fêmea",
     "healthRecordAdd": "Adicionar uma entrada",
@@ -267,7 +270,10 @@
       "addTime": "Adicionar uma hora",
       "removeTime": "Remover a toma {index}",
       "since": "Desde {date}",
-      "from": "A partir de {date}"
+      "from": "A partir de {date}",
+      "nextIntake": "Próxima dose: {date}",
+      "intakeToday": "A dar hoje, pela última vez",
+      "intakeTodayThen": "A dar hoje e depois a {date}"
     },
     "myAnimals": "Os meus animais",
     "namePlaceholder": "ex. Rango",
@@ -319,7 +325,9 @@
       "nextDueBeforeDate": "O reforço não pode ser anterior à data da vacina.",
       "superseded": "Substituída",
       "nameRequired": "Indique o nome da vacina.",
-      "nameHint": "Use sempre o mesmo nome: assim a nova dose substitui o reforço anterior."
+      "nameHint": "Use sempre o mesmo nome: assim a nova dose substitui o reforço anterior.",
+      "renew": "Registar o reforço dado",
+      "renewShort": "Reforço dado"
     },
     "vetAppointments": {
       "add": "Adicionar uma consulta",
@@ -507,9 +515,9 @@
     },
     "archive": {
       "action": "Arquivar",
-      "title": "Arquivar {name}",
-      "text": "O boletim é conservado na íntegra e continua legível. Os lembretes param e a ficha sai do seu dia a dia. Poderá reativá-la.",
-      "reason": "O que aconteceu?",
+      "title": "Arquivar o boletim de {name}",
+      "text": "O boletim é conservado na íntegra e continua legível. Os lembretes param e a ficha sai do seu dia a dia. Poderá voltar atrás nesta escolha.",
+      "reason": "Escolha o que corresponde",
       "reasonRequired": "Escolha um motivo para continuar.",
       "reasons": {
         "deceased": "Deixou-nos",
@@ -540,7 +548,7 @@
       "reactivate": "Reativar a ficha",
       "reactivated": "A ficha de {name} está novamente ativa.",
       "reactivateFailed": "Não foi possível reativar. Tente novamente.",
-      "limit": "O seu plano acompanha um animal de cada vez. Para reativar {name}, arquive a outra ficha ou passe a Premium.",
+      "limit": "O seu plano acompanha um animal de cada vez. Para reativar a ficha de {name}, arquive primeiro a outra.",
       "listTitle": "Boletins arquivados"
     },
     "remove": {

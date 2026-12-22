@@ -9,7 +9,7 @@ import { collectContacts, currentBoosters, currentMedications, sortByDateDesc, t
 import { buildCarnetHtml, canShareCarnetOnWeb, carnetFileName, isShareCancelled, shareCarnetFile, shareCarnetOnWeb } from '@/lib/carnet-share';
 import { addMonths, dayKey, formatDay, localDayKey } from '@/lib/dates';
 import { breedingCounted, breedingEventKey } from '@/lib/breeding';
-import { frequencyText } from '@/lib/medications';
+import { frequencyText, nextIntakeText } from '@/lib/medications';
 import { commonName, latinName, type SpeciesSheet } from '@/lib/today';
 import { animalDetailPath, isNative } from '@/lib/platform';
 import { formatWeight, weightUnitOf } from '@/lib/weight';
@@ -197,7 +197,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
     { header: t('animals.medications.dose'), cell: (m) => [m.dose, m.unit].filter(Boolean).join(' ') },
     {
       header: t('animals.medications.frequency'),
-      cell: (m) => [frequencyText(m, t), m.times?.join(', ')].filter(Boolean).join(' · '),
+      cell: (m) => [frequencyText(m, t), m.times?.join(', '), carnet?.animal.archivedAt ? null : nextIntakeText(m, localDayKey(new Date()), t, (day) => fmtDate(day) ?? day)].filter(Boolean).join(' · '),
     },
     { header: t('animals.medications.startDate'), cell: (m) => mono(fmtDate(m.startDate)) },
     { header: t('animals.medications.endDate'), cell: (m) => mono(fmtDate(m.endDate)) },

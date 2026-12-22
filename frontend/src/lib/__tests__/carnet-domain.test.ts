@@ -53,6 +53,11 @@ describe('courbe de poids', () => {
     ]);
   });
 
+  it('deux pesées le même jour : la courbe finit sur la dernière saisie, que l’API donne en tête', () => {
+    const day = '2026-03-01T00:00:00.000Z';
+    expect(weightPoints([measured(day, 6.4), measured(day, 64)]).map((point) => point.kg)).toEqual([64, 6.4]);
+  });
+
   it('période comptée depuis la dernière pesée, et proposée seulement si elle change la courbe', () => {
     const points = ['2024-01-10', '2025-06-10', '2025-12-10', '2026-03-10'].map((day) => ({ day, kg: 1 }));
     expect(withinPeriod(points, '3m').map((p) => p.day)).toEqual(['2025-12-10', '2026-03-10']);

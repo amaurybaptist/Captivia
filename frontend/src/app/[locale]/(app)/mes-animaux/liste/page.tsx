@@ -7,7 +7,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { animalCarnetPath, animalDetailPath } from '@/lib/platform';
 import { api, ApiError, type Animal as ApiAnimal } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
-import { formatDay } from '@/lib/dates';
 import { takeFlash } from '@/lib/flash';
 import { isGuestUser } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
@@ -32,6 +31,7 @@ import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
 import AddAnimalFlow from '../_components/AddAnimalFlow';
+import ArchivedAnimals from '../_components/ArchivedAnimals';
 
 interface Animal extends ApiAnimal {
   speciesName?: string;
@@ -93,6 +93,8 @@ export default function AnimalsListPage() {
 
   const animals = everyAnimal.filter((animal) => !animal.archivedAt);
   const archived = everyAnimal.filter((animal) => animal.archivedAt);
+  /** Il ne reste que des carnets archivés, peut-être après un deuil : ni invitation, ni illustration. */
+  const onlyArchived = animals.length === 0 && archived.length > 0;
 
   // Fiches d'espèce (binôme latin, silhouette) : une requête par espèce, facultative.
   const speciesKey = [...new Set(everyAnimal.map((a) => a.speciesId))].sort().join(',');
@@ -162,10 +164,14 @@ export default function AnimalsListPage() {
       <GuestSaveBanner animalName={animals[0]?.name} />
       <SectionHeader
         title={t('animals.myAnimals')}
-        marginNote={loading || (failed && everyAnimal.length === 0) ? undefined : t('animals.list.count', { count: animals.length })}
+        marginNote={loading || onlyArchived || (failed && everyAnimal.length === 0) ? undefined : t('animals.list.count', { count: animals.length })}
         description={t('animals.list.description')}
         actions={
-          canAddAnimal && animals.length > 0 ? <Button onClick={() => setAddOpen(true)}>{t('animals.addAnimal')}</Button> : undefined
+          canAddAnimal && everyAnimal.length > 0 ? (
+            <Button variant={onlyArchived ? 'secondary' : 'primary'} onClick={() => setAddOpen(true)}>
+              {t('animals.addAnimal')}
+            </Button>
+          ) : undefined
         }
       />
 
@@ -211,7 +217,7 @@ export default function AnimalsListPage() {
             </Button>
           }
         />
-      ) : animals.length === 0 ? (
+      ) : onlyArchived ? null : animals.length === 0 ? (
         <EmptyState
           size="page"
           headingLevel={2}
@@ -294,31 +300,7 @@ export default function AnimalsListPage() {
         </>
       )}
 
-      {/* Animaux archivés : hors du quotidien, leur carnet reste à portée. */}
-      {!loading && archived.length > 0 ? (
-        <section aria-labelledby="archived-animals-title" className="grid gap-3 border-t border-line pt-6">
-          <h2 id="archived-animals-title" className="m-0 font-display text-h3 font-semibold text-ink">
-            {t('animals.archive.listTitle')}
-          </h2>
-          <ul className="m-0 grid list-none gap-px overflow-hidden rounded-card border border-line bg-line p-0">
-            {archived.map((animal) => (
-              <li key={animal.id} className="bg-surface">
-                <Link
-                  href={animalDetailPath(animal.id)}
-                  className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 text-ink no-underline transition-colors hover:bg-sunken"
-                >
-                  <span className="font-medium">{animal.name}</span>
-                  <span className="text-ui text-ink-2">
-                    {/* La date est celle de l'archivage : dite telle quelle, elle ne passe pas pour celle du décès. */}
-                    {animal.archiveReason === 'deceased' || animal.archiveReason === 'rehomed' ? <>{t(`animals.archive.status.${animal.archiveReason}`)} · </> : null}
-                    {t('animals.archive.since', { date: formatDay(animal.archivedAt, locale) ?? '' })}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      {!loading && archived.length > 0 ? <ArchivedAnimals animals={archived} /> : null}
 
       <Modal open={addOpen} onClose={() => setAddOpen(false)} size="lg" title={t('animals.addAnimal')} dismissible={!addBusy} closeOnOverlayClick={false}>
         {addOpen && token ? (

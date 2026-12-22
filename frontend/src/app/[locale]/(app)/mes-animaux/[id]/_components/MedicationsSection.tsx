@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Pencil, Play, Plus, Square, Trash2, X } from 'lucide-react';
 import { api, type Animal, type Medication, type MedicationFrequency, type MedicationKind } from '@/lib/api';
 import { dayKey, localDayKey } from '@/lib/dates';
-import { FREQUENCY_KEYS, frequencyText, treatmentState, type TreatmentState } from '@/lib/medications';
+import { FREQUENCY_KEYS, frequencyText, nextIntakeText, treatmentState, type TreatmentState } from '@/lib/medications';
 import { Badge, Button, Field } from '@/components/ui';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
@@ -60,8 +60,8 @@ const valuesOf = (m: Medication): Values => ({
   notes: m.notes ?? '',
 });
 
-/** Valeur proposée en choisissant une fréquence : modifiable, jamais une posologie. */
-const SUGGESTED_INTERVAL: Partial<Record<MedicationFrequency, string>> = { every_x_hours: '8', every_x_days: '2', every_x_months: '3' };
+/** Vermifuges et antiparasitaires se donnent rarement chaque jour : le rythme passe aux mois, leur nombre reste à saisir. */
+const SPACED_KINDS: MedicationKind[] = ['dewormer', 'antiparasitic'];
 
 interface Props {
   animal: Animal;
@@ -86,6 +86,12 @@ export default function MedicationsSection({ animal, token, records, now, notify
   const { values, set } = form;
   const everyHours = values.frequency === 'every_x_hours';
   const counted = values.frequency === 'every_x_days' || values.frequency === 'every_x_months' ? values.frequency : null;
+
+  const chooseKind = (kind: MedicationKind) => {
+    const spaced = SPACED_KINDS.includes(kind);
+    const untouched = !form.editing && !values.interval && values.frequency === (spaced ? 'daily' : 'every_x_months');
+    set(untouched ? { kind, frequency: spaced ? 'every_x_months' : 'daily' } : { kind });
+  };
 
   const handleSave = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -154,6 +160,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
   const renderItem = (m: Medication) => {
     const state = treatmentState(m, today);
     const closed = state === 'ended' || state === 'stopped';
+    const next = readOnly ? null : nextIntakeText(m, today, t, formatDate);
     return (
       <RecordItem
         key={m.id}
@@ -186,6 +193,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
             ) : (
               t(state === 'upcoming' ? 'animals.medications.from' : 'animals.medications.since', { date: formatDate(m.startDate) })
             )}
+            {next ? <span className="block font-medium text-ink">{next}</span> : null}
           </>
         }
         notes={m.notes}
@@ -234,7 +242,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
       >
         <FieldRow>
           <Field label={t('animals.medications.kind')} id="medication-kind">
-            <select value={values.kind} onChange={(e) => set({ kind: e.target.value as MedicationKind })}>
+            <select value={values.kind} onChange={(e) => chooseKind(e.target.value as MedicationKind)}>
               {MEDICATION_KINDS.map((kind) => (
                 <option key={kind} value={kind}>
                   {t(`animals.medications.kinds.${kind}`)}
@@ -258,10 +266,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
           <Field label={t('animals.medications.frequency')} required id="medication-frequency">
             <select
               value={values.frequency}
-              onChange={(e) => {
-                const frequency = e.target.value as MedicationFrequency;
-                set({ frequency, interval: SUGGESTED_INTERVAL[frequency] ?? '' });
-              }}
+              onChange={(e) => set({ frequency: e.target.value as MedicationFrequency, interval: '' })}
             >
               {FREQUENCIES.map((frequency) => (
                 <option key={frequency} value={frequency}>

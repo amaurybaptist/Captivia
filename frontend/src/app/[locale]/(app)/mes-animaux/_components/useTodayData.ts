@@ -19,7 +19,9 @@ export interface AnimalDetail {
 
 export interface TodayData {
   status: 'loading' | 'ready' | 'error';
+  /** Animaux du quotidien, sans ceux qui sont archivés. */
   animals: Animal[];
+  archived: Animal[];
   details: Record<string, AnimalDetail>;
   species: Record<number, SpeciesSheet | null>;
   speciesHealth: Record<number, SpeciesHealthSheet | null>;
@@ -41,6 +43,7 @@ const settledArray = <T,>(result: PromiseSettledResult<unknown>): T[] | null =>
 export function useTodayData(token: string | null, locale: string): TodayData {
   const [status, setStatus] = useState<TodayData['status']>('loading');
   const [animals, setAnimals] = useState<Animal[]>([]);
+  const [archived, setArchived] = useState<Animal[]>([]);
   const [details, setDetails] = useState<Record<string, AnimalDetail>>({});
   const [species, setSpecies] = useState<Record<number, SpeciesSheet | null>>({});
   const [speciesHealth, setSpeciesHealth] = useState<Record<number, SpeciesHealthSheet | null>>({});
@@ -57,10 +60,12 @@ export function useTodayData(token: string | null, locale: string): TodayData {
     (async () => {
       let list: Animal[];
       try {
-        const data = await api.getMyAnimals(token);
+        const data = await api.getAllAnimals(token);
         if (stale()) return;
-        list = Array.isArray(data) ? (data as Animal[]) : [];
+        const all = Array.isArray(data) ? data : [];
+        list = all.filter((animal) => !animal.archivedAt);
         setAnimals(list);
+        setArchived(all.filter((animal) => animal.archivedAt));
         setStatus('ready');
       } catch (err) {
         if (stale()) return;
@@ -132,5 +137,5 @@ export function useTodayData(token: string | null, locale: string): TodayData {
   }, []);
   const reloadAgenda = useCallback(() => setAgendaAttempt((n) => n + 1), []);
 
-  return { status, animals, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
+  return { status, animals, archived, details, species, speciesHealth, agenda, agendaStatus, reload, reloadAgenda };
 }
