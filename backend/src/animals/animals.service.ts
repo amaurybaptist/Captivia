@@ -17,6 +17,7 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
 import { currentSpeciesId } from '../species/retired-species';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
+import { speciesGroup } from '../species/species-groups';
 
 /**
  * D-16 : le carnet de santé est complet pour tous ; la seule limite de l'offre gratuite est le
@@ -573,7 +574,13 @@ export class AnimalsService {
           },
         },
         speciesProfile: {
-          select: { commonNameFr: true, scientificName: true },
+          select: {
+            commonNameFr: true,
+            scientificName: true,
+            category: true,
+            subcategory: true,
+            names: { select: { locale: true, name: true } },
+          },
         },
         vaccinations: {
           select: { name: true, date: true },
@@ -595,7 +602,14 @@ export class AnimalsService {
 
     const result: {
       name: string;
-      species: { commonName: string; scientificName: string } | null;
+      species: {
+        commonName: string;
+        scientificName: string;
+        /** Noms sourcés dans les autres langues : la page publique suit celle du visiteur. */
+        names: Record<string, string>;
+        /** Animal courant (« dog ») ou, à défaut, catégorie : silhouette sans photo. */
+        group: string;
+      } | null;
       sex: string | null;
       birthYear: number | null;
       photo: string | null;
@@ -606,6 +620,14 @@ export class AnimalsService {
         ? {
             commonName: animal.speciesProfile.commonNameFr,
             scientificName: animal.speciesProfile.scientificName,
+            names: Object.fromEntries(
+              animal.speciesProfile.names.map((n) => [n.locale, n.name]),
+            ),
+            group:
+              speciesGroup(
+                animal.speciesProfile.scientificName,
+                animal.speciesProfile.subcategory,
+              ) ?? animal.speciesProfile.category,
           }
         : null,
       sex: animal.sex,
