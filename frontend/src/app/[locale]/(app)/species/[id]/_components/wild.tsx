@@ -49,12 +49,13 @@ export const hasWildBehavior = (behavior: SpeciesBehavior | null | undefined): b
 export const wildReproduction = (reproduction: ReproductionData | null): ReproductionData | null =>
   reproduction && { ...reproduction, breedingDifficulty: null, notes: null };
 
-export function WildFeedingSection({ feeding }: { feeding: SpeciesFeeding }) {
+/** Régime et proies dans la nature, sans ration : aussi l'onglet « Alimentation » d'un animal suivi. */
+export function WildFeedingBody({ feeding }: { feeding: SpeciesFeeding }) {
   const t = useTranslations('species');
   const lang = useContentLang(feeding.locale);
   const foods = foodNames(feeding);
   return (
-    <SheetSection id="alimentation" title={t('sections.feeding')}>
+    <>
       <ContentNotes contentLocale={feeding.locale} />
       <FactList items={[feeding.dietType && { label: t('dietType'), value: <EditorialValue group="diet" value={feeding.dietType} lang={lang} /> }]} />
       {foods.length > 0 ? (
@@ -64,6 +65,15 @@ export function WildFeedingSection({ feeding }: { feeding: SpeciesFeeding }) {
         </div>
       ) : null}
       <SourceNote sources={feeding.sources} />
+    </>
+  );
+}
+
+export function WildFeedingSection({ feeding }: { feeding: SpeciesFeeding }) {
+  const t = useTranslations('species');
+  return (
+    <SheetSection id="alimentation" title={t('sections.feeding')}>
+      <WildFeedingBody feeding={feeding} />
     </SheetSection>
   );
 }

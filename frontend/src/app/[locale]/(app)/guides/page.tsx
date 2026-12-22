@@ -13,8 +13,10 @@ import { speciesPath } from '@/lib/platform';
 import { photoSources } from '@/content/photos';
 import { HabitatPlan, parseHabitatDimensions } from '@/components/guides/HabitatPlan';
 import { GUIDE_SOURCES } from '@/content/habitat-guides';
+import { isWildSpecies } from '@/content/wild-species';
 import { Alert, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses } from '@/components/ui';
 import { HabitatSection, EquipmentSection, FeedingSection, BehaviorSection } from '../species/[id]/_components/sections';
+import { WildBehaviorSection, WildFeedingSection, WildHabitatSection, WildNotice, hasWildBehavior, hasWildFeeding, hasWildHabitat } from '../species/[id]/_components/wild';
 import type { EquipmentData, SpeciesData } from '../species/[id]/_components/types';
 
 type Sheet = { id: string; species: SpeciesData; equipment: EquipmentData | null };
@@ -79,7 +81,9 @@ function GuideView() {
   const chosen = GUIDE_CATEGORIES.find((c) => c.id === category);
   const personalAnimals = token && animals?.token === token ? animals.items : [];
   const invalidId = id !== null && !/^\d+$/.test(id);
-  const needsCategoryChoice = current && !category;
+  // Un animal sauvage n'a ni guide d'installation, ni matériel à acheter.
+  const wild = current && isWildSpecies(current.species.profile?.scientificName || current.species.scientificName) ? current : null;
+  const needsCategoryChoice = current && !wild && !category;
   const needsWaterChoice = needsCategoryChoice && isFish;
   const habitat = current?.species.habitat;
   const documentedHabitat = habitat?.sources?.some((source) => source.url?.startsWith('https://')) ? habitat : null;
@@ -146,7 +150,15 @@ function GuideView() {
       </Alert> : id && !current ? <LoadingPage /> : null}
       {needsCategoryChoice ? <Alert severity="info" title={t(needsWaterChoice ? 'guides.chooseWater' : 'guides.unknownCategory')} /> : null}
 
-      {current ? <Card as="section" title={<SpeciesName display={speciesDisplayName(locale, current.species.profile?.commonNameFr, current.species.profile?.scientificName || current.species.scientificName, current.species.names)} />} titleId="guide-selected-species">
+      {wild ? <Card as="section" title={<SpeciesName display={speciesDisplayName(locale, wild.species.profile?.commonNameFr, wild.species.profile?.scientificName || wild.species.scientificName, wild.species.names)} />} titleId="guide-selected-species">
+        <div className="grid gap-6">
+          <WildNotice />
+          {hasWildFeeding(wild.species.feeding) ? <WildFeedingSection feeding={wild.species.feeding} /> : null}
+          {hasWildHabitat(wild.species.habitat, null) ? <WildHabitatSection habitat={wild.species.habitat ?? null} distribution={null} /> : null}
+          {hasWildBehavior(wild.species.behavior) ? <WildBehaviorSection behavior={wild.species.behavior} /> : null}
+          <Link href={speciesPath(wild.id)} className={buttonClasses({ variant: 'secondary', className: 'justify-self-start' })}>{t('guides.fullSpecies')}</Link>
+        </div>
+      </Card> : current ? <Card as="section" title={<SpeciesName display={speciesDisplayName(locale, current.species.profile?.commonNameFr, current.species.profile?.scientificName || current.species.scientificName, current.species.names)} />} titleId="guide-selected-species">
         <p className="mt-0 text-ink-2">{t('guides.speciesIntro')}</p>
         {documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />}
         {!documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="text-ink-2">{t('guides.noDimensions')}</p> : null}
@@ -158,7 +170,7 @@ function GuideView() {
         <Link href={speciesPath(current.id)} className={buttonClasses({ variant: 'secondary' })}>{t('guides.fullSpecies')}</Link>
       </Card> : null}
 
-      {chosen && category ? <div className="grid gap-6" key={`${category}:${id ?? 'general'}`}>
+      {wild ? null : chosen && category ? <div className="grid gap-6" key={`${category}:${id ?? 'general'}`}>
         <Card as="section" title={t(`guides.categories.${category}.title`)} titleId="guide-category-title">
           <p className="mt-0 text-ink-2">{t('guides.categoryScope')}</p>
           {chosen.photo ? <Figure {...photoSources(chosen.photo)} ratio="16/9" alt={t(`guides.categories.${category}.title`)} className="mb-5 max-w-2xl" /> : null}
