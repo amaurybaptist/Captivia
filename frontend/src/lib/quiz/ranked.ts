@@ -58,7 +58,11 @@ const call = <T>(path: string, token?: string, body?: object) =>
 
 export const startRankedRun = (difficulty: Difficulty, locale: QuizLocale, token: string) => call<RankedRun>('runs', token, { difficulty, locale });
 
-export const currentRankedRun = async (locale: QuizLocale, token: string) => (await call<{ run?: RankedRun | null }>(`runs/current?locale=${locale}`, token)).run ?? null;
+/** Partie ouverte, ou à défaut celle terminée depuis moins de deux heures (`finished`). */
+export const currentRankedRun = async (locale: QuizLocale, token: string): Promise<{ run: RankedRun | null; finished: RankedRun | null }> => {
+  const { run = null, finished = null } = await call<{ run?: RankedRun | null; finished?: RankedRun | null }>(`runs/current?locale=${locale}`, token);
+  return { run, finished };
+};
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -80,7 +84,12 @@ export async function submitRankedAnswer(
   }
 }
 
-export const loadLeaderboard = (difficulty: Difficulty) => call<Leaderboard>(`leaderboard?difficulty=${difficulty}`);
+export async function loadLeaderboard(difficulty: Difficulty): Promise<Leaderboard> {
+  const board = await call<Leaderboard>(`leaderboard?difficulty=${difficulty}`);
+  // Une API plus ancienne que le site ne donne pas de code : classement indisponible, plutôt qu'une page en panne.
+  if (board.entries.some(({ code }) => !code)) throw new Error('Classement sans code de joueur.');
+  return board;
+}
 export const loadMyRank = (difficulty: Difficulty, token: string) => call<MyRank>(`leaderboard/me?difficulty=${difficulty}`, token);
 
 /** Animaux des noms de joueur ; l'ordre est figé, le modifier renommerait tout le monde. */

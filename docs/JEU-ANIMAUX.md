@@ -2,7 +2,8 @@
 
 Page `/jeu`, ouverte sans compte, dans les six langues. Deux façons de jouer :
 
-- **partie libre** : dix questions, sans réseau ni compte ; rien ne quitte l'appareil ;
+- **partie libre** : dix questions, ou autant que le chronomètre le permet, sans compte. Les questions et
+  les photos se téléchargent avec le site ; réponses et scores ne quittent pas l'appareil ;
 - **partie classée** : vingt questions choisies et corrigées par le serveur, réservée aux comptes.
 
 ## Règles
@@ -20,7 +21,8 @@ Page `/jeu`, ouverte sans compte, dans les six langues. Deux façons de jouer :
   Captivia quand elle existe, Wikipédia dans la langue, Animal Diversity Web quand l'animal y a un compte rendu.
 - La fin de partie liste les animaux à relire et propose de rejouer les questions manquées.
 - La partie en cours est gardée sur l'appareil (`localStorage`) et l'adresse porte `?partie=libre` :
-  un rechargement reprend à la même question. Le chronomètre redémarre en pause.
+  un rechargement reprend à la même question, ou retrouve le résultat d'une partie finie. Le
+  chronomètre redémarre en pause.
 
 ### Partie classée
 
@@ -32,14 +34,13 @@ Page `/jeu`, ouverte sans compte, dans les six langues. Deux façons de jouer :
 - Deux secondes au moins entre deux réponses (`MIN_ANSWER_MS`), dix parties par vingt-quatre heures
   (`RUNS_PER_DAY`), deux heures pour finir (`RUN_LIFETIME_MS`). Commencer une partie abandonne la
   précédente.
+- Une réponse partie sans confirmation (réseau coupé) reste affichée et ne peut être que renvoyée.
 - Une réponse enregistrée ne change plus ; renvoyer la même est sans effet, deux envois simultanés ne
   comptent qu'une fois (verrou de ligne).
 - La partie se joue sur plusieurs écrans : si elle a avancé ailleurs, le site relit son état et montre
   la question en cours ; si elle est terminée ou remplacée, il le dit.
 - Le classement garde le meilleur score de chaque joueur sur douze mois. Les cinquante premiers sont
   publics ; un joueur connecté voit aussi son rang.
-- Limite connue : un joueur patient peut noter les réponses au fil de ses parties, ou chercher
-  pendant qu'il joue. Le serveur empêche de fabriquer un score, pas de se renseigner.
 
 ### Noms des joueurs
 
@@ -53,7 +54,7 @@ secret utilisé renomme tous les joueurs**.
 | Route | Accès | Rôle |
 | --- | --- | --- |
 | `POST /quiz/runs` | compte | commence une partie (`difficulty`, `locale`) |
-| `GET /quiz/runs/current` | compte | partie encore ouverte, réponses données comprises |
+| `GET /quiz/runs/current` | compte | `run` : partie encore ouverte, réponses données comprises ; à défaut `finished` : partie terminée depuis moins de deux heures |
 | `POST /quiz/runs/:id/answers` | compte | enregistre une réponse, renvoie la correction et la suite |
 | `GET /quiz/leaderboard?difficulty=` | public | cinquante premiers, nombre de joueurs |
 | `GET /quiz/leaderboard/me?difficulty=` | compte | code public et rang du joueur |
@@ -88,15 +89,19 @@ Les parties sont supprimées avec le compte et figurent dans l'export des donné
 | `image-assets.json` | photo de chaque animal : auteur, licence, page source, empreintes |
 | `images/<thème>.json` | extrait du précédent chargé par le jeu, généré |
 
-Règles d'écriture, vérifiées par `src/lib/quiz/__tests__/content.test.ts` et `backend/src/quiz/quiz.bank.spec.ts` :
+Règles vérifiées par `src/lib/quiz/__tests__/content.test.ts` et `backend/src/quiz/quiz.bank.spec.ts` :
 
-- les six langues portent les mêmes questions ; aucune n'est traduite à la volée ;
-- quatre réponses distinctes, une seule juste, sans « toutes ces réponses » ;
+- les six langues portent les mêmes questions ;
+- quatre réponses distinctes ;
 - la bonne réponse n'est la plus longue ni plus souvent ni moins souvent que le hasard ne le veut ;
-- au jeu photo, les autres propositions ressemblent à l'animal : une au moins en facile, deux en moyen
-  et en difficile, sans deux espèces qu'une photo ne départage pas (à relire à la main) ;
-- portugais du Portugal ; ni point d'exclamation, ni superlatif de réclame ;
 - une question classée n'existe pas dans la banque libre.
+
+Règles à relire à la main :
+
+- une seule réponse juste, sans « toutes ces réponses », et des réponses fausses plausibles ;
+- au jeu photo, les autres propositions ressemblent à l'animal : une au moins en facile, deux en moyen
+  et en difficile, sans deux espèces que la photo ne départage pas ;
+- portugais du Portugal ; ni point d'exclamation, ni superlatif de réclame.
 
 Ces tests ne disent rien de l'exactitude. Avant d'ajouter une question : vérifier le fait dans deux
 sources, écarter ce qui se discute (« le plus intelligent », un record contesté), écrire l'explication

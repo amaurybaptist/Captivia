@@ -6,6 +6,7 @@ import { rankedQuestion } from '../src/quiz/quiz.bank';
 import {
   MIN_ANSWER_MS,
   QuizService,
+  QUESTION_COUNT,
   RUNS_PER_DAY,
   RUN_LIFETIME_MS,
   type QuestionView,
@@ -84,13 +85,15 @@ describe('Quiz — parties classées et classement', () => {
       .post('/quiz/runs')
       .set('Authorization', who.auth)
       .send({ difficulty, locale });
-  const current = async (who: Player, locale = 'fr') =>
-    bodyOf<{ run: RunState | null }>(
+  const opened = async (who: Player, locale = 'fr') =>
+    bodyOf<{ run: RunState | null; finished: RunState | null }>(
       await request(url)
         .get(`/quiz/runs/current?locale=${locale}`)
         .set('Authorization', who.auth)
         .expect(200),
-    ).run;
+    );
+  const current = async (who: Player, locale = 'fr') =>
+    (await opened(who, locale)).run;
   const send = (
     who: Player,
     runId: string,
@@ -235,6 +238,33 @@ describe('Quiz — parties classées et classement', () => {
     expect(await current(who)).toBeNull();
   });
 
+  it('rend pendant deux heures la partie terminée, tant qu’aucune autre n’est ouverte', async () => {
+    const who = await anyPlayer();
+    const last = await play(who, 'easy', 7);
+    const { run, finished } = await opened(who, 'es');
+    expect(run).toBeNull();
+    expect(finished).toMatchObject({
+      id: last.id,
+      score: 7,
+      completed: true,
+      question: null,
+    });
+    expect(finished!.answers).toHaveLength(QUESTION_COUNT);
+    const service = app.get(QuizService);
+    expect(await service.currentRun(randomUUID(), 'fr')).toEqual({
+      run: null,
+      finished: null,
+    });
+
+    const next = bodyOf<RunState>(await start(who).expect(201));
+    expect(await opened(who)).toMatchObject({
+      run: { id: next.id },
+      finished: null,
+    });
+    clock += RUN_LIFETIME_MS;
+    expect(await opened(who)).toEqual({ run: null, finished: null });
+  });
+
   it('n’ouvre une partie qu’à son joueur, et aux comptes seulement', async () => {
     const owner = await player('proprietaire');
     const stranger = await player('autre');
@@ -295,9 +325,9 @@ describe('Quiz — parties classées et classement', () => {
         locale: 'fr',
       }),
     ).rejects.toMatchObject({ status: 404 });
-    await expect(
-      service.createRun(who.id, 'easy', 'fr'),
-    ).rejects.toMatchObject({ status: 401 });
+    await expect(service.createRun(who.id, 'easy', 'fr')).rejects.toMatchObject(
+      { status: 401 },
+    );
   });
 
   it('sans langue indiquée, répond en français ; une langue inconnue reste refusée', async () => {

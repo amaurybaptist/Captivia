@@ -24,14 +24,19 @@ describe('partie enregistrée', () => {
     expect(readRound('moi')).toMatchObject({ phase: 'paused', remainingMs: 17_000 });
   });
 
-  it('disparaît une fois terminée, ou après une semaine', () => {
+  it('garde son résultat une fois terminée, et disparaît après une semaine', () => {
     const round = startRound(['a'], settings);
     saveRound('moi', round, 0);
     expect(readRound('moi', 6 * DAY)).not.toBeNull();
     expect(readRound('moi', 8 * DAY)).toBeNull();
     saveRound('moi', round);
     saveRound('moi', { ...round, answers: [0], phase: 'finished' });
+    expect(readRound('moi')).toMatchObject({ phase: 'finished', answers: [0] });
+    saveRound('moi', { ...round, phase: 'finished' }); // ni répondue, ni arrêtée par le chronomètre
     expect(readRound('moi')).toBeNull();
+    const timed = startRound(['a', 'b'], { ...settings, pace: 30 });
+    saveRound('moi', { ...timed, phase: 'finished', remainingMs: 0, timedOut: true });
+    expect(readRound('moi')).toMatchObject({ phase: 'finished', timedOut: true });
   });
 
   it.each([
@@ -44,6 +49,16 @@ describe('partie enregistrée', () => {
     const [key] = keys();
     localStorage.setItem(key!, raw);
     expect(readRound('moi')).toBeNull();
+  });
+
+  it('ne ressort pas une ancienne étape quand la nouvelle n’a pas pu être écrite', () => {
+    saveRound('plein', startRound(['ancienne'], settings));
+    jest.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('plein', 'QuotaExceededError');
+    });
+    saveRound('plein', startRound(['nouvelle'], settings));
+    expect(readRound('plein')?.items[0].id).toBe('nouvelle');
+    expect(keys()).toEqual([]); // rechargée, la page ne reprendra pas l'étape périmée
   });
 
   it('continue en mémoire quand le stockage est refusé', () => {

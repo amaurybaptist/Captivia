@@ -52,7 +52,7 @@ const mockLoadQuestions = jest.fn();
 jest.mock('@/lib/quiz/content', () => ({
   quizLocale: (value: string) => value,
   loadQuestions: (...args: unknown[]) => mockLoadQuestions(...args),
-  loadPhotoQuestions: jest.fn(),
+  loadPhotoQuestions: (...args: unknown[]) => mockLoadQuestions(...args),
   loadAnimal: async () => ostrich,
 }));
 const api = {
@@ -82,7 +82,16 @@ function open() {
   return view;
 }
 const button = (name: string | RegExp) => screen.findByRole('button', { name });
+/** Le bouton attend de savoir si une partie est déjà ouverte. */
+async function startRanked() {
+  const start = await button('Commencer une partie classée');
+  await waitFor(() => expect(start).toBeEnabled());
+  fireEvent.click(start);
+}
 const choice = (label: string) => screen.findByRole('button', { name: new RegExp(`^${label}`) });
+
+/** `GET /quiz/runs/current` : partie ouverte, ou à défaut la dernière terminée. */
+const server = (run: RankedRun | null, finished: RankedRun | null = null) => ({ run, finished });
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -92,7 +101,7 @@ beforeEach(() => {
   mockLoadQuestions.mockResolvedValue(bank);
   api.loadLeaderboard.mockResolvedValue({ entries: [], totalPlayers: 0 });
   api.loadMyRank.mockResolvedValue({ code: '', best: null });
-  api.currentRankedRun.mockResolvedValue(null);
+  api.currentRankedRun.mockResolvedValue(server(null));
 });
 
 describe('partie libre', () => {
@@ -174,14 +183,17 @@ describe('partie libre', () => {
     await screen.findByRole('heading', { name: 'Prêt ?' });
     jest.useFakeTimers();
     try {
+      expect(screen.getByRole('heading', { name: 'Prêt ?' })).toHaveFocus();
       fireEvent.click(screen.getByRole('button', { name: 'Lancer le chronomètre' }));
+      // Le clavier reprend la main tout de suite : la question a le focus.
+      expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
       act(() => jest.advanceTimersByTime(10_000));
       expect(screen.getByRole('timer')).toHaveTextContent('20 s');
 
       const hidden = jest.spyOn(document, 'hidden', 'get').mockReturnValue(true);
       act(() => void document.dispatchEvent(new Event('visibilitychange')));
       hidden.mockRestore();
-      expect(screen.getByRole('heading', { name: 'Partie en pause' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Partie en pause' })).toHaveFocus();
       act(() => jest.advanceTimersByTime(60_000));
       expect(screen.getByRole('timer')).toHaveTextContent('20 s');
 
@@ -192,6 +204,37 @@ describe('partie libre', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  it('garde son résultat quand on revient d’une fiche, sans le proposer comme partie en cours', async () => {
+    const first = open();
+    fireEvent.click(await button('Commencer'));
+    for (let i = 0; i < 10; i++) await play(i > 0);
+    expect(await screen.findByRole('heading', { name: '9 bonnes réponses sur 10' })).toBeInTheDocument();
+    first.unmount();
+
+    const second = open(); // « Précédent » depuis une fiche : même adresse, page rechargée
+    expect(await screen.findByRole('heading', { name: '9 bonnes réponses sur 10' })).toBeInTheDocument();
+    expect(screen.getByText('Votre meilleur score à ce réglage : 9.')).toBeInTheDocument();
+    second.unmount();
+
+    search = '';
+    open();
+    await button('Commencer');
+    expect(screen.queryByText('Une partie est en cours')).not.toBeInTheDocument();
+  });
+
+  it('au jeu photo, la page source du crédit attend la réponse : son adresse nomme l’animal', async () => {
+    const image = { src: '/a.webp', width: 4, height: 3, creator: 'Ana Lys', licenseName: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', sourcePage: 'https://commons.wikimedia.org/wiki/File:Autruche.jpg' };
+    mockLoadQuestions.mockResolvedValue(bank.map((row) => ({ ...row, animal: { ...row.animal, image } })));
+    open();
+    fireEvent.click(await screen.findByRole('radio', { name: 'Photos' }));
+    fireEvent.click(await button('Commencer'));
+    await choice('Juste');
+    expect(screen.getByText(/Ana Lys/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Ana Lys/ })).not.toBeInTheDocument();
+    fireEvent.click(await choice('Juste'));
+    expect(screen.getByRole('link', { name: /Ana Lys/ })).toHaveAttribute('href', image.sourcePage);
   });
 
   it('dit quand les questions ne se chargent pas, et permet de réessayer', async () => {
@@ -228,12 +271,16 @@ describe('partie classée', () => {
       .mockRejectedValueOnce(new ApiError(0, 'hors ligne'))
       .mockResolvedValueOnce({ score: 1, completed: false, answer: corrected(1, 1), question: question(2) });
     open();
-    fireEvent.click(await button('Commencer une partie classée'));
+    await startRanked();
     fireEvent.click(await choice('B'));
     expect(screen.getByRole('status')).toHaveTextContent('Correction en cours');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Votre réponse n’est pas partie');
+    expect(await screen.findByRole('alert')).toHaveTextContent('n’a pas reçu de confirmation');
 
-    fireEvent.click(await choice('B'));
+    // La réponse a pu arriver : seule la même peut être renvoyée.
+    expect(await choice('A')).toBeDisabled();
+    expect(screen.getByRole('heading', { name: 'Classée 1' })).toHaveFocus();
+    fireEvent.click(await button('Renvoyer ma réponse'));
+    expect(api.submitRankedAnswer.mock.calls.map(([, input]) => input.selected)).toEqual([1, 1]);
     expect(await screen.findByRole('heading', { name: 'Bonne réponse' })).toBeInTheDocument();
     expect(screen.getByText('Correction 1')).toBeInTheDocument();
     expect(screen.getByText('Score : 1')).toBeInTheDocument();
@@ -244,7 +291,7 @@ describe('partie classée', () => {
   it('reprend la partie en cours sur le serveur après un rechargement, jusqu’au rang final', async () => {
     signIn();
     search = 'partie=classee';
-    api.currentRankedRun.mockResolvedValue({ ...run, score: 0, answers: Array.from({ length: 19 }, (_, i) => corrected(i + 1, 0)), question: question(20) });
+    api.currentRankedRun.mockResolvedValue(server({ ...run, score: 0, answers: Array.from({ length: 19 }, (_, i) => corrected(i + 1, 0)), question: question(20) }));
     api.submitRankedAnswer.mockResolvedValue({ score: 1, completed: true, answer: corrected(20, 1), question: null });
     api.loadMyRank.mockResolvedValue({ code: '00014F2A9B', best: { rank: 3, score: 12, total: 20 } });
     open();
@@ -255,13 +302,64 @@ describe('partie classée', () => {
     expect(screen.getByText('Vous êtes au rang 3 du classement, avec un meilleur score de 12 sur 20.')).toBeInTheDocument();
   });
 
+  it('garde la correction affichée quand la session se renouvelle', async () => {
+    signIn();
+    search = 'partie=classee';
+    api.currentRankedRun.mockResolvedValue(server(run));
+    api.submitRankedAnswer.mockResolvedValue({ score: 1, completed: false, answer: corrected(1, 1), question: question(2) });
+    open();
+    fireEvent.click(await choice('B'));
+    await screen.findByText('Correction 1');
+    auth.token = 'jeton-suivant';
+    act(() => rerenderPage());
+    await act(async () => undefined);
+    expect(screen.getByText('Correction 1')).toBeInTheDocument();
+    fireEvent.click(await button('Question suivante'));
+    fireEvent.click(await choice('B'));
+    await waitFor(() => expect(api.submitRankedAnswer).toHaveBeenLastCalledWith(expect.anything(), expect.anything(), 'jeton-suivant'));
+  });
+
+  it('retrouve le résultat d’une partie terminée, et le montre sans attendre le rang', async () => {
+    signIn();
+    search = 'partie=classee';
+    const done = { ...run, score: 1, completed: true, question: null, answers: Array.from({ length: 20 }, (_, i) => corrected(i + 1, i ? 0 : 1)) };
+    api.currentRankedRun.mockResolvedValue(server(null, done));
+    api.loadMyRank.mockReturnValue(new Promise(() => undefined));
+    open();
+    expect(await screen.findByRole('heading', { name: '1 bonne réponse sur 20' })).toBeInTheDocument();
+  });
+
+  it('ne propose de commencer qu’une fois l’état connu, ou dit ce qui n’a pas pu être vérifié', async () => {
+    signIn();
+    let answer: (state: unknown) => void = () => undefined;
+    api.currentRankedRun.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    const first = open();
+    expect(await button(/Commencer une partie classée/)).toBeDisabled();
+    // Le niveau choisi entre-temps n'est pas remplacé par celui de la partie en cours.
+    fireEvent.click(screen.getAllByRole('radio', { name: 'Moyen' })[1]);
+    await act(async () => answer(server(run)));
+    expect(await button('Reprendre')).toBeInTheDocument();
+    expect(screen.getAllByRole('radio', { name: 'Moyen' })[1]).toBeChecked();
+    first.unmount();
+
+    api.currentRankedRun.mockRejectedValueOnce(new ApiError(0, 'x'));
+    open();
+    expect(await screen.findByText(/n’a pas pu vérifier/)).toBeInTheDocument();
+    expect(await button('Commencer une partie classée')).toBeEnabled();
+    // La création a pu aboutir sans que la réponse revienne : la partie est alors proposée.
+    api.startRankedRun.mockRejectedValueOnce(new ApiError(0, 'x'));
+    api.currentRankedRun.mockResolvedValue(server(run));
+    await startRanked();
+    expect(await button('Reprendre')).toBeInTheDocument();
+  });
+
   it('revient à la question en cours quand la partie a avancé sur un autre appareil', async () => {
     signIn();
     api.startRankedRun.mockResolvedValue(run);
     api.submitRankedAnswer.mockRejectedValueOnce(new ApiError(409, 'This answer is already recorded.'));
-    api.currentRankedRun.mockResolvedValue({ ...run, score: 1, answers: [corrected(1, 1), corrected(2, 0)], question: question(3) });
+    api.currentRankedRun.mockResolvedValue(server({ ...run, score: 1, answers: [corrected(1, 1), corrected(2, 0)], question: question(3) }));
     open();
-    fireEvent.click(await button('Commencer une partie classée'));
+    await startRanked();
     fireEvent.click(await choice('A'));
     expect(await screen.findByRole('heading', { name: 'Classée 3' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('La partie a avancé sur un autre écran');
@@ -274,7 +372,7 @@ describe('partie classée', () => {
     api.startRankedRun.mockResolvedValue(run);
     api.submitRankedAnswer.mockRejectedValueOnce(new ApiError(409, 'x', 'QUIZ_RUN_EXPIRED'));
     open();
-    fireEvent.click(await button('Commencer une partie classée'));
+    await startRanked();
     fireEvent.click(await choice('A'));
     expect(await screen.findByText(/est terminée ou n’est plus ouverte/)).toBeInTheDocument();
   });
@@ -284,10 +382,10 @@ describe('partie classée', () => {
     api.startRankedRun.mockResolvedValue(run);
     api.submitRankedAnswer.mockResolvedValue({ score: 1, completed: false, answer: corrected(1, 1), question: question(2) });
     open();
-    fireEvent.click(await button('Commencer une partie classée'));
+    await startRanked();
     fireEvent.click(await choice('B'));
     fireEvent.click(await button('Question suivante'));
-    api.currentRankedRun.mockResolvedValue({ ...run, score: 1, answers: [corrected(1, 1)], question: question(2) });
+    api.currentRankedRun.mockResolvedValue(server({ ...run, score: 1, answers: [corrected(1, 1)], question: question(2) }));
     act(() => navigate('/jeu'));
     act(() => navigate('/jeu?partie=classee'));
     expect(await screen.findByRole('heading', { name: 'Classée 2' })).toBeInTheDocument();
@@ -295,14 +393,14 @@ describe('partie classée', () => {
   });
 
   it.each([
-    [new ApiError(429, 'x', 'QUIZ_DAILY_LIMIT'), /dix parties classées du jour/],
+    [new ApiError(429, 'x', 'QUIZ_DAILY_LIMIT'), /dix parties classées en vingt-quatre heures/],
     [new ApiError(0, 'x'), /Pas de connexion/],
     [new ApiError(500, 'Internal server error'), /n’a pas pu commencer/],
   ])('explique pourquoi une partie ne commence pas (%#)', async (error, text) => {
     signIn();
     api.startRankedRun.mockRejectedValue(error);
     open();
-    fireEvent.click(await button('Commencer une partie classée'));
+    await startRanked();
     expect(await screen.findByRole('alert')).toHaveTextContent(text);
   });
 

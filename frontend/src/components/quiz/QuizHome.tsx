@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, Card, Field, buttonClasses } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -30,7 +30,10 @@ interface QuizHomeProps {
 function FreeSetup({ owner, starting, startFailed, onStart, onResume }: Omit<QuizHomeProps, 'locale' | 'onRanked' | 'rankedLevel'>) {
   const t = useTranslations('quiz');
   const [settings, setSettings] = useState<QuizSettings>(() => readSettings(owner) ?? DEFAULTS);
-  const [saved] = useState(() => readRound(owner));
+  const [saved] = useState(() => {
+    const round = readRound(owner);
+    return round?.phase === 'finished' ? null : round;
+  });
   const { game, theme, difficulty, pace } = settings;
   const best = readBest(owner, settings);
   const set = (change: Partial<QuizSettings>) => setSettings((current) => ({ ...current, ...change }));
@@ -118,26 +121,30 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
   const { user, token } = useAuth();
   const [difficulty, setDifficulty] = useState(rankedLevel);
   const [current, setCurrent] = useState<RankedRun | null>(null);
+  /** Tant que l'état est inconnu, commencer pourrait abandonner sans le dire une partie ouverte. */
+  const [known, setKnown] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const levelChosen = useRef(false);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const guest = isGuestUser(user);
   const account = user && token && !guest ? token : null;
 
+  const show = useCallback((run: RankedRun | null) => {
+    setKnown('ready');
+    setCurrent(run);
+    if (run && !levelChosen.current) setDifficulty(run.difficulty);
+  }, []);
   useEffect(() => {
     if (!account) return;
     let active = true;
     currentRankedRun(locale, account).then(
-      (run) => {
-        if (!active || !run) return;
-        setCurrent(run);
-        setDifficulty(run.difficulty);
-      },
-      () => undefined, // Sans réponse, le bouton « Commencer » reste proposé.
+      ({ run }) => active && show(run),
+      () => active && setKnown((state) => (state === 'ready' ? state : 'failed')),
     );
     return () => {
       active = false;
     };
-  }, [account, locale]);
+  }, [account, locale, show]);
 
   const start = async () => {
     if (!account) return;
@@ -148,6 +155,8 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
     } catch (reason) {
       setError(startError(reason));
       setStarting(false);
+      // La partie a pu être créée sans que la réponse revienne : la relire la propose à la reprise.
+      currentRankedRun(locale, account).then(({ run }) => show(run), () => undefined);
     }
   };
 
@@ -164,10 +173,10 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
           </div>
         ) : null}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Button variant="secondary" onClick={start} loading={starting}>
+          <Button variant="secondary" onClick={start} loading={starting || known === 'loading'}>
             {t('startRanked')}
           </Button>
-          {current ? <p className="m-0 text-ui text-ink-2">{t('startReplaces')}</p> : null}
+          {current || known === 'failed' ? <p className="m-0 text-ui text-ink-2">{t(current ? 'startReplaces' : 'mayReplace')}</p> : null}
         </div>
         {error ? (
           <p role="alert" className="m-0 text-ui text-danger">
@@ -197,7 +206,15 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
     <Card as="section" title={t('rankedTitle')} titleId="quiz-ranked">
       <div className="grid gap-5">
         <p className="m-0 text-body text-ink-2">{t('rankedIntro')}</p>
-        <ChoiceGroup legend={t('levelLabel')} value={difficulty} options={DIFFICULTIES.map((value) => ({ value, label: t(`levels.${value}`) }))} onChange={setDifficulty} />
+        <ChoiceGroup
+          legend={t('levelLabel')}
+          value={difficulty}
+          options={DIFFICULTIES.map((value) => ({ value, label: t(`levels.${value}`) }))}
+          onChange={(value) => {
+            levelChosen.current = true;
+            setDifficulty(value);
+          }}
+        />
         {action}
         <section aria-labelledby="quiz-ranking" className="grid gap-3 border-t border-line pt-5">
           <h3 id="quiz-ranking" className="m-0 font-display text-h4 font-semibold text-ink">

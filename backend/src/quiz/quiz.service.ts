@@ -138,22 +138,34 @@ export class QuizService {
     return this.state(run, locale);
   }
 
+  /**
+   * Partie ouverte, ou à défaut la dernière terminée depuis moins de deux heures : son résultat se
+   * retrouve après un rechargement, ou quand la dernière réponse est partie sans confirmation.
+   */
   async currentRun(
     userId: string,
     locale: QuizLocale,
-  ): Promise<RunState | null> {
-    const run = await this.prisma.quizRun.findFirst({
-      where: {
-        userId,
-        completedAt: null,
-        expiresAt: { gt: new Date(this.now()) },
-      },
-      orderBy: { createdAt: 'desc' },
-      include: { answers: { orderBy: { position: 'asc' } } },
+  ): Promise<{ run: RunState | null; finished: RunState | null }> {
+    const now = this.now();
+    const latest = async (where: Prisma.QuizRunWhereInput) => {
+      const run = await this.prisma.quizRun.findFirst({
+        where: { userId, ...where },
+        orderBy: { createdAt: 'desc' },
+        include: { answers: { orderBy: { position: 'asc' } } },
+      });
+      // Une partie dont une question a quitté la banque ne se relit pas.
+      return run?.questionIds.every((id) => rankedQuestion(id))
+        ? this.state(run, locale)
+        : null;
+    };
+    const run = await latest({
+      completedAt: null,
+      expiresAt: { gt: new Date(now) },
     });
-    // Une partie d'avant la banque réservée ne se reprend pas : ses questions n'existent plus ici.
-    if (!run || !run.questionIds.every((id) => rankedQuestion(id))) return null;
-    return this.state(run, locale);
+    const finished = run
+      ? null
+      : await latest({ completedAt: { gt: new Date(now - RUN_LIFETIME_MS) } });
+    return { run, finished };
   }
 
   async submitAnswer(

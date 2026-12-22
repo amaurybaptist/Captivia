@@ -5,7 +5,7 @@ import { Pause } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Alert, Button } from '@/components/ui';
 import { answeredQuestions, currentIndex, presentQuestion, reduceRound, scoreOf, type Round } from '@/lib/quiz/session';
-import { markSeen, readRound, saveBest, saveRound } from '@/lib/quiz/storage';
+import { markSeen, readBest, readRound, saveBest, saveRound } from '@/lib/quiz/storage';
 import type { QuizLocale, QuizSettings } from '@/lib/quiz/types';
 import QuestionBoard from './QuestionBoard';
 import QuestionSkeleton from './QuestionSkeleton';
@@ -37,7 +37,11 @@ export default function FreeRound(props: FreeRoundProps) {
 function PlayedRound({ owner, initial, locale, starting, startFailed, onStart, onPractice, onLeave }: FreeRoundProps & { initial: Round }) {
   const t = useTranslations('quiz');
   const [round, dispatch] = useReducer(reduceRound, initial);
-  const [record, setRecord] = useState<{ best: number; previous: number | null } | null>(null);
+  const [record, setRecord] = useState<{ best: number; previous: number | null } | null>(() => {
+    // Partie déjà finie, retrouvée en revenant d'une fiche : son score est enregistré, sans annonce de record.
+    const best = initial.phase === 'finished' && !initial.practice ? readBest(owner, initial.settings) : null;
+    return best === null ? null : { best, previous: best };
+  });
   const { content, failed, retry } = useQuestions(round.settings, locale);
   const remaining = useRef(initial.remainingMs);
   const { settings, phase } = round;
@@ -169,7 +173,7 @@ function PlayedRound({ owner, initial, locale, starting, startFailed, onStart, o
     >
       {phase === 'paused' ? (
         <div className="grid justify-items-start gap-3 rounded-card border border-dashed border-line-strong px-5 py-8">
-          <h2 id="quiz-question" className="m-0 font-display text-h3 font-semibold text-ink">
+          <h2 id="quiz-question" tabIndex={-1} className="m-0 font-display text-h3 font-semibold text-ink outline-none">
             {t(started ? 'paused' : 'ready')}
           </h2>
           <p className="m-0 max-w-prose text-body text-ink-2">{t('timerRules')}</p>

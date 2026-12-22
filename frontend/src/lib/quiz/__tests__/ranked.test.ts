@@ -1,4 +1,4 @@
-import { PLAYER_ANIMALS, playerName, submitRankedAnswer } from '../ranked';
+import { PLAYER_ANIMALS, loadLeaderboard, playerName, submitRankedAnswer } from '../ranked';
 
 const run = { id: 'partie-1', minAnswerMs: 2_000 };
 const input = { questionId: 'ranked-birds-easy-01', selected: 2, locale: 'fr' as const, shownForMs: 5_000 };
@@ -46,4 +46,12 @@ describe('réponse d’une partie classée', () => {
     global.fetch = jest.fn().mockResolvedValue(reply(409, { code: 'QUIZ_RUN_EXPIRED', message: 'x' }));
     await expect(submitRankedAnswer(run, input, 'jeton')).rejects.toMatchObject({ code: 'QUIZ_RUN_EXPIRED' });
   });
+});
+
+it('dit le classement indisponible quand l’API ne donne pas encore de code de joueur', async () => {
+  const entry = { rank: 1, score: 19, total: 20 };
+  global.fetch = jest.fn().mockResolvedValueOnce(reply(200, { entries: [{ ...entry, alias: 'Naturalist 12' }], totalPlayers: 1 }));
+  await expect(loadLeaderboard('easy')).rejects.toThrow();
+  global.fetch = jest.fn().mockResolvedValueOnce(reply(200, { entries: [{ ...entry, code: '00014F2A9B' }], totalPlayers: 1 }));
+  await expect(loadLeaderboard('easy')).resolves.toMatchObject({ totalPlayers: 1 });
 });

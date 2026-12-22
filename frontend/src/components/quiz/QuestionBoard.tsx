@@ -25,6 +25,7 @@ interface QuestionBoardProps {
   onAnswer: (selected: number) => void;
   onNext: () => void;
   timer?: ReactNode;
+  /** Remplace la question (chronomètre à l'arrêt) ; son titre porte `id="quiz-question"`. */
   children?: ReactNode;
 }
 
@@ -35,19 +36,22 @@ interface QuestionBoardProps {
 export default function QuestionBoard(props: QuestionBoardProps) {
   const { game, difficulty, question, position, total, score, selected, pending = false, last, onAnswer, onNext, timer, children } = props;
   const t = useTranslations('quiz');
-  const heading = useRef<HTMLHeadingElement>(null);
   const verdict = useRef<HTMLHeadingElement>(null);
   const board = useRef<HTMLElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const corrected = selected !== null && question.answer !== null && !pending;
   const good = corrected && selected === question.answer;
 
-  // Le lecteur d'écran et le clavier suivent la partie : la question, puis sa correction.
+  const covered = Boolean(children);
+
+  // Le lecteur d'écran et le clavier suivent la partie : la pause, la question, puis sa correction.
+  // Un bouton désactivé ou retiré perd le focus : il revient au titre à chaque changement d'état.
   useEffect(() => {
-    (corrected ? verdict : heading).current?.focus({ preventScroll: true });
+    if (pending) return;
+    (corrected ? verdict.current : board.current?.querySelector<HTMLElement>('#quiz-question'))?.focus({ preventScroll: true });
     // « nearest » : rien ne bouge si tout est déjà visible ; la marge réserve la place de la barre du bas.
     (corrected ? feedback : board).current?.scrollIntoView?.({ block: 'nearest' });
-  }, [question.id, corrected]);
+  }, [question.id, corrected, covered, pending]);
 
   const handleKey = useCallback(
     (event: KeyboardEvent<HTMLElement>) => {
@@ -66,6 +70,7 @@ export default function QuestionBoard(props: QuestionBoardProps) {
   );
 
   const photoRound = game === 'photos';
+  const photoCredit = question.animal.image;
   return (
     <section ref={board} aria-labelledby="quiz-question" onKeyDown={handleKey} className="grid scroll-mt-28 gap-5">
       <div className="grid gap-2">
@@ -90,9 +95,25 @@ export default function QuestionBoard(props: QuestionBoardProps) {
       {children ?? (
         <>
           {photoRound ? (
-            <Figure key={question.id} {...photoOf(question.animal, corrected ? question.animal.name : t('photoAlt'))} ratio="4/3" fallbackKind={SILHOUETTE[question.theme]} sizes="(min-width: 768px) 32rem, 100vw" className="md:max-w-lg" priority />
+            <div className="grid gap-2 md:max-w-lg">
+              <Figure
+                key={question.id}
+                {...photoOf(question.animal, corrected ? question.animal.name : t('photoAlt'))}
+                ratio="4/3"
+                fallbackKind={SILHOUETTE[question.theme]}
+                sizes="(min-width: 768px) 32rem, 100vw"
+                creditPlacement={corrected ? 'caption' : 'external'}
+                priority
+              />
+              {photoCredit && !corrected ? (
+                // L'adresse de la page source nomme l'animal : le lien vient avec la correction.
+                <p className="m-0 font-mono text-meta text-ink-2">
+                  © {photoCredit.creator} · {photoCredit.licenseName}
+                </p>
+              ) : null}
+            </div>
           ) : null}
-          <h2 id="quiz-question" ref={heading} tabIndex={-1} className={cx('m-0 font-display font-semibold text-balance text-ink outline-none', photoRound ? 'text-h4' : 'text-h3')}>
+          <h2 id="quiz-question" tabIndex={-1} className={cx('m-0 font-display font-semibold text-balance text-ink outline-none', photoRound ? 'text-h4' : 'text-h3')}>
             {question.prompt}
           </h2>
           <ol className={cx('m-0 grid list-none gap-2 p-0', photoRound ? 'grid-cols-2' : 'sm:grid-cols-2')}>
@@ -165,7 +186,7 @@ export default function QuestionBoard(props: QuestionBoardProps) {
               </div>
             </>
           ) : null}
-          <p className="m-0 text-ui text-ink-2 pointer-coarse:hidden">{t(corrected ? 'keyboardNext' : 'keyboardAnswer')}</p>
+          {corrected || selected === null ? <p className="m-0 text-ui text-ink-2 pointer-coarse:hidden">{t(corrected ? 'keyboardNext' : 'keyboardAnswer')}</p> : null}
         </>
       )}
     </section>

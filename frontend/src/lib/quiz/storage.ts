@@ -26,6 +26,11 @@ function write(name: string, value: unknown): void {
     memory.delete(name);
   } catch {
     memory.set(name, value);
+    try {
+      localStorage.removeItem(name); // l'ancienne valeur ne doit pas ressortir au prochain chargement
+    } catch {
+      // Stockage refusé : rien n'y est.
+    }
   }
 }
 
@@ -47,15 +52,18 @@ function parseRound(value: unknown): Round | null {
   if (!isRecord(value)) return null;
   const settings = parseSettings(value.settings);
   const { items, answers, phase, remainingMs, practice } = value;
+  const timedOut = value.timedOut === true;
   if (!settings || !Array.isArray(items) || !items.length || !Array.isArray(answers) || !answers.every(isRank)) return null;
   const itemsValid = items.every(
     (item) => isRecord(item) && typeof item.id === 'string' && Array.isArray(item.order) && [...item.order].sort().join() === '0,1,2,3',
   );
   const timed = settings.pace !== 'free';
-  const phaseValid = phase === 'question' || phase === 'feedback' || phase === 'paused';
-  if (!itemsValid || !phaseValid || answers.length > items.length || (phase === 'feedback' ? !answers.length : answers.length === items.length)) return null;
+  const complete = answers.length === items.length;
+  const phaseValid =
+    phase === 'finished' ? complete || timedOut : phase === 'feedback' ? answers.length > 0 : (phase === 'question' || phase === 'paused') && !complete;
+  if (!itemsValid || !phaseValid || answers.length > items.length) return null;
   if (timed ? typeof remainingMs !== 'number' || remainingMs < 0 : remainingMs !== null) return null;
-  return { settings, items, answers, phase, remainingMs, ...(practice === true ? { practice } : {}) } as Round;
+  return { settings, items, answers, phase, remainingMs, ...(timedOut ? { timedOut } : {}), ...(practice === true ? { practice } : {}) } as Round;
 }
 
 /** Une partie chronométrée se retrouve toujours en pause : le temps ne court pas avant que le joueur soit là. */
@@ -66,9 +74,9 @@ export function readRound(owner: string, now = Date.now()): Round | null {
   return round?.phase === 'question' && round.remainingMs !== null ? { ...round, phase: 'paused' } : round;
 }
 
-/** Une partie terminée n'est plus à reprendre. */
+/** Une partie terminée reste lisible : ouvrir la fiche d'un animal puis revenir retrouve son résultat. */
 export function saveRound(owner: string, round: Round | null, now = Date.now()): void {
-  write(key('round', owner), round && round.phase !== 'finished' ? { savedAt: now, round } : null);
+  write(key('round', owner), round ? { savedAt: now, round } : null);
 }
 
 export const readSettings = (owner: string): QuizSettings | null => parseSettings(read(key('settings', owner)));

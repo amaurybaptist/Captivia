@@ -44,12 +44,13 @@ type View =
   | { step: 'loading' }
   | { step: 'none' }
   | { step: 'failed' }
-  | { step: 'question'; question: RankedQuestion; since: number; sending: number | null; error: string | null; moved?: boolean }
+  | { step: 'question'; question: RankedQuestion; since: number; sending: number | null; unconfirmed: number | null; moved?: boolean }
   | { step: 'correction'; answered: AnsweredQuestion; next: RankedQuestion | null }
+  // `unconfirmed` : réponse partie sans confirmation ; le serveur l'a peut-être, seule la même peut être renvoyée.
   | { step: 'finished'; answers: AnsweredQuestion[]; me: MyRank | null };
 
 const viewOf = (run: RankedRun | null): View =>
-  run?.question ? { step: 'question', question: run.question, since: Date.now(), sending: null, error: null } : { step: 'none' };
+  run?.question ? { step: 'question', question: run.question, since: Date.now(), sending: null, unconfirmed: null } : { step: 'none' };
 
 /** Partie classée : chaque réponse est corrigée par le serveur, qui garde la partie en cours. */
 export default function RankedRound({ token, locale, initial: created, onOpened, onLeave }: RankedRoundProps) {
@@ -60,15 +61,33 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
   const [attempt, setAttempt] = useState(0);
   const moved = useRef(false);
 
+  // Le jeton se renouvelle pendant la partie : il ne doit pas la faire relire, et effacer la correction affichée.
+  const session = useRef(token);
+  useEffect(() => {
+    session.current = token;
+  }, [token]);
+
   useEffect(onOpened, [onOpened]);
+
+  /** Le score s'affiche tout de suite ; le rang le rejoint quand il arrive. */
+  const showResult = useCallback(
+    async (run: RankedRun) => {
+      const answers = await Promise.all(run.answers.map((row) => review(row, locale)));
+      setView({ step: 'finished', answers, me: null });
+      const me = await loadMyRank(run.difficulty, session.current).catch(() => null);
+      setView((view) => (view.step === 'finished' ? { ...view, me } : view));
+    },
+    [locale],
+  );
 
   useEffect(() => {
     if (initial && attempt === 0) return;
     let active = true;
-    currentRankedRun(locale, token).then(
-      (current) => {
+    currentRankedRun(locale, session.current).then(
+      ({ run: current, finished }) => {
         if (!active) return;
-        setRun(current);
+        setRun(current ?? finished);
+        if (!current && finished) return void showResult(finished);
         const view = viewOf(current);
         setView(view.step === 'question' ? { ...view, moved: moved.current } : view);
       },
@@ -77,7 +96,7 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
     return () => {
       active = false;
     };
-  }, [attempt, initial, locale, token]);
+  }, [attempt, initial, locale, showResult]);
 
   const theme = view.step === 'question' ? view.question.category : null;
   useEffect(() => {
@@ -88,10 +107,11 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
   const answer = useCallback(
     async (selected: number) => {
       if (!run || view.step !== 'question' || view.sending !== null) return;
-      const { question, since } = view;
-      setView({ ...view, sending: selected, error: null });
+      const { question, since, unconfirmed } = view;
+      if (unconfirmed !== null && unconfirmed !== selected) return;
+      setView({ ...view, sending: selected, unconfirmed: null });
       try {
-        const outcome = await submitRankedAnswer(run, { questionId: question.id, selected, locale, shownForMs: Date.now() - since }, token);
+        const outcome = await submitRankedAnswer(run, { questionId: question.id, selected, locale, shownForMs: Date.now() - since }, session.current);
         const answered = await review(outcome.answer, locale);
         setRun({ ...run, score: outcome.score, completed: outcome.completed, question: outcome.question, answers: [...run.answers, outcome.answer] });
         setView({ step: 'correction', answered, next: outcome.question });
@@ -101,22 +121,21 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
           moved.current = true;
           setView({ step: 'loading' });
           setAttempt((n) => n + 1);
-        } else setView({ ...view, sending: null, moved: false, error: t('answerFailed') });
+        } else setView({ ...view, sending: null, moved: false, unconfirmed: selected });
       }
     },
-    [locale, run, t, token, view],
+    [locale, run, view],
   );
 
   const next = useCallback(async () => {
     if (!run || view.step !== 'correction') return;
     if (view.next) {
-      setView({ step: 'question', question: view.next, since: Date.now(), sending: null, error: null });
+      setView({ step: 'question', question: view.next, since: Date.now(), sending: null, unconfirmed: null });
       return;
     }
     setView({ step: 'loading' });
-    const [answers, me] = await Promise.all([Promise.all(run.answers.map((row) => review(row, locale))), loadMyRank(run.difficulty, token).catch(() => null)]);
-    setView({ step: 'finished', answers, me });
-  }, [locale, run, token, view]);
+    await showResult(run);
+  }, [run, showResult, view]);
 
   if (view.step === 'loading') return <QuestionSkeleton />;
   if (view.step === 'failed' || view.step === 'none' || !run)
@@ -165,16 +184,19 @@ export default function RankedRound({ token, locale, initial: created, onOpened,
         position={run.answers.length + (correction ? 0 : 1)}
         total={run.total}
         score={run.score}
-        selected={correction ? view.answered.selected : view.sending}
+        selected={correction ? view.answered.selected : (view.sending ?? view.unconfirmed)}
         pending={!correction && view.sending !== null}
         last={correction && !view.next}
         onAnswer={answer}
         onNext={next}
       />
-      {view.step === 'question' && view.error ? (
-        <p role="alert" className="m-0 text-ui font-medium text-danger">
-          {view.error}
-        </p>
+      {view.step === 'question' && view.unconfirmed !== null ? (
+        <div className="grid justify-items-start gap-3">
+          <p role="alert" className="m-0 text-ui font-medium text-danger">
+            {t('answerFailed')}
+          </p>
+          <Button onClick={() => answer(view.unconfirmed!)}>{t('resendAnswer')}</Button>
+        </div>
       ) : null}
     </div>
   );

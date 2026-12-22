@@ -96,6 +96,7 @@ Si `NEON_DATABASE_URL_DIRECT` est absent, `migrate-production` et « Seed produc
 |---|---|---|---|
 | `DATABASE_URL` | Render | Neon **pooled** + `pgbouncer=true&connect_timeout=15` | Oui |
 | `JWT_SECRET` | Render | généré par Render (≥ 32 caractères) | Oui |
+| `QUIZ_ALIAS_SECRET` | Render | chaîne aléatoire (≥ 16 caractères) ; fixe les noms de joueur du quiz, sinon tirés de `JWT_SECRET` (`docs/JEU-ANIMAUX.md`) | Non |
 | `NODE_ENV` | Render | `production` | Oui |
 | `CORS_ORIGIN` | Render | URL Netlify + `capacitor://localhost,https://localhost` (app mobile, déjà dans `render.yaml`) | Oui (*) |
 | `FRONTEND_URL` | Render | URL publique du site | Oui (*) |

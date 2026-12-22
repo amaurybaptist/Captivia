@@ -38,17 +38,14 @@ export class QuizController {
     return this.service.createRun(req.user.id, body.difficulty, body.locale);
   }
 
-  /** Partie commencée et encore ouverte, pour la reprendre après un rechargement ou sur un autre appareil. */
+  /** Partie encore ouverte, sinon celle qui vient de finir : après un rechargement ou sur un autre appareil. */
   @Get('runs/current')
   @ApiBearerAuth()
   @GuestForbidden('quiz_ranking')
   @UseGuards(JwtAuthGuard, NoGuestGuard)
   @Header('Cache-Control', 'private, no-store')
-  async currentRun(
-    @Req() req: AuthRequest,
-    @Query() query: QuizLocaleQueryDto,
-  ) {
-    return { run: await this.service.currentRun(req.user.id, query.locale) };
+  currentRun(@Req() req: AuthRequest, @Query() query: QuizLocaleQueryDto) {
+    return this.service.currentRun(req.user.id, query.locale);
   }
 
   @Post('runs/:id/answers')

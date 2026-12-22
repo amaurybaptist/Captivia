@@ -179,6 +179,11 @@ export function buildEnContent(locale: string): LegalContent {
                   address and encryption keys).
                 </li>
                 <li>
+                  <strong>Ranked quiz rounds</strong>: the questions asked, your answers, your score and the dates of the
+                  round. The public ranking shows only your score and a pseudonym assigned automatically (an animal name
+                  and a code), never your name or email address. Free rounds are not sent to us.
+                </li>
+                <li>
                   <strong>Password reset</strong>: a single-use token, valid for one hour.
                 </li>
                 <li>
@@ -207,6 +212,10 @@ export function buildEnContent(locale: string): LegalContent {
                 ],
                 [
                   'Send emails required by the service (password reset, account information)',
+                  'Performance of the contract — art. 6(1)(b)',
+                ],
+                [
+                  'Mark your ranked quiz rounds and keep the ranking, if you choose to play them',
                   'Performance of the contract — art. 6(1)(b)',
                 ],
                 ['Send push notifications', 'Consent, given through the browser permission and revocable at any time — art. 6(1)(a)'],
@@ -292,6 +301,11 @@ export function buildEnContent(locale: string): LegalContent {
                 date, then erased automatically.
               </li>
               <li>
+                Ranked quiz rounds: an unfinished round is erased seven days after it closes, a finished round after 30
+                days. Your best round at each level is kept for as long as it counts towards the ranking, 12 months at
+                most.
+              </li>
+              <li>
                 Password reset tokens (valid for one hour) and email verification tokens (valid for 24 hours): erased
                 automatically once expired (daily purge).
               </li>
@@ -320,6 +334,11 @@ export function buildEnContent(locale: string): LegalContent {
                   <strong>Browser local storage (localStorage)</strong> — <code>token</code>: login token that keeps
                   you signed in; <code>user</code>: a copy of your profile (identifier, email, language, points, grade,
                   subscription flag) for display. Both are erased when you log out.
+                </li>
+                <li>
+                  <strong>Quiz local storage</strong> — keys starting with <code>captivia:quiz</code>: free round in
+                  progress, best scores, questions already seen and last settings. They stay on your device until you
+                  clear the site&apos;s data.
                 </li>
                 <li>
                   <strong>
