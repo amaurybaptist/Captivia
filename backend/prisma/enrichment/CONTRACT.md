@@ -71,3 +71,42 @@ Mêmes règles, même schéma et même preuve que les lots G (citation exacte ob
 - `feeding` : il faut au moins deux aliments recommandés cités, un régime, une fréquence valide et une source. `foodsToAvoid` peut rester vide si les sources consultées n'identifient pas d'aliments à éviter ; ne pas en inventer pour remplir la fiche.
 - **Isolation** : travaille UNIQUEMENT dans `scratchpad/<ton-lot-en-minuscules>/` (ex. `scratchpad/h003/`). Ne lance jamais un script situé ailleurs, n'écris aucun fichier directement dans `scratchpad/`.
 - Avant de terminer, lance le contrôle mécanique : `python3 /home/user/Captivia/backend/prisma/enrichment/check_quotes.py <LOT>` (env `QUOTECHECK_DIR=<ton dossier>/qc`). Toute citation `fail` doit être corrigée (recopiée depuis la page) ou retirée avec le champ qu'elle appuie.
+
+## Lots « J » (fiches vides, deux lecteurs)
+
+Mêmes règles et même preuve que les lots G, avec en plus :
+
+- **Deux personnes** : un rédacteur, puis un relecteur qui rouvre chaque page et cherche à réfuter la fiche.
+- **Sources** : vétérinaires (Merck, LafeberVet, PDSA), RSPCA, universités, zoos accrédités, Animal Diversity Web,
+  FishBase, associations spécialisées. Ni forum, ni boutique, ni Wikipédia, ni page d'accueil. Un PDF public
+  se cite aussi : `check_quotes.py` le lit avec `pdftotext`.
+- Une source qui parle du groupe ne prouve rien pour l'espèce : le texte nomme alors le groupe
+  (« chez tous les serpents »). Une limite de sécurité ne s'arrondit jamais dans le sens dangereux.
+- `behavior.sociability` est obligatoire en base : sans source qui la donne, toute la section reste `null`.
+
+### Animal sauvage
+
+Les espèces de `frontend/src/content/wild-species.ts` sont décrites dans la nature, jamais élevées :
+`habitat` vaut `{"habitatType": "libre", "minSpaceSize": "<milieu de vie>", "sources": […]}`, sans température
+ni enclos ; `feeding` ne liste que ce que l'animal mange dans la nature ; `behavior` n'a pas de difficulté.
+
+### Contrôles
+
+Depuis `backend/` :
+
+| Contrôle | Commande |
+|---|---|
+| Champs, valeurs, sources, mots interdits | `python3 prisma/enrichment/check_lot.py J001` |
+| Citations retrouvées dans les pages | `python3 prisma/enrichment/check_quotes.py J001` |
+| Fiches, atelier d'habitat et aliments dangereux d'accord | `npx ts-node prisma/species-consistency.ts` (base à jour) |
+| Tableau de couverture | `npx ts-node prisma/species-coverage.ts` (écrit `docs/COUVERTURE-FICHES.md`) |
+
+Certains sites renvoient parfois une page de vérification : une citation « fail » se rejoue après une
+minute, cache vidé, avant d'être jugée fausse.
+
+## Corriger une valeur déjà en ligne
+
+L'import n'écrase jamais une section sourcée. Une valeur fausse se corrige dans `corrections.json` :
+`was` (valeur attendue en base), `set` (nouvelle valeur et ses sources), et la citation dans
+`verify/CORR.json`. Si la base ne contient plus `was`, la correction est laissée de côté et signalée.
+`vides.json` note pourquoi une section reste vide.

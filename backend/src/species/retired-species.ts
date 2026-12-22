@@ -115,12 +115,16 @@ export const CORRECTED_SCIENTIFIC_NAMES: Readonly<Record<string, string>> = {
 /** Noms français corrigés des fiches gardées (nom d'origine faux ou moins usuel). */
 export const RENAMED_SPECIES: Readonly<Record<number, string>> = {
   2153712: 'Mygale rose', // « Tarentule de Gordon »
+  2370102: 'Cichlidé de Midas', // « Cichlidé perroquet » : c'est un hybride, un autre poisson
   2427573: 'Rainette verte', // « Rainette à doigts de cuivre »
+  2446584: 'Gecko géant de Nouvelle-Calédonie', // « Gecko de l'ouest »
   2455644: 'Pantherophis emoryi', // « Serpent des blés »
   2455676: 'Couleuvre ratière', // « Serpent des blés de l'Ouest »
   5289002: 'Souris domestique', // « Souris blanche domestique »
   5289010: 'Souris grise', // « Souris Sylvestre »
   5289028: 'Gerbille de Mongolie', // « Gerbille »
+  104093507: 'Coronelle girondine', // « Couleuvre de Vigneau »
+  104232708: 'Scorpion languedocien', // « Scorpion des Pyrénées »
   2000000004: 'Bouledogue français', // « Bulldog Français »
   2000000033: 'Welsh Corgi Pembroke', // « Corgi Gallois »
   2000000037: 'Petit lévrier italien', // « Lévrier Whippet Italien »
