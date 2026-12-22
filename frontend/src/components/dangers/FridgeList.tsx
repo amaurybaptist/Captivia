@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type Ref } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { DANGER_ITEMS, DANGER_KINDS, dangerLocale, levelFor, type DangerItem } from '@/lib/dangers/data';
+import { DANGER_ITEMS, DANGER_KINDS, dangerLocale, isDisputed, levelFor, type DangerItem } from '@/lib/dangers/data';
 import type { DangerGroup } from '@/lib/dangers/groups';
 import { OTHER_COUNTRY, defaultCountry, emergencyCountry, readCountry, subscribeCountry } from '@/lib/dangers/emergency';
 import { webPageUrl } from '@/lib/site-url';
@@ -45,6 +45,7 @@ export function FridgeList({ selection, texts, ref }: { selection: readonly Dang
                 <li key={item.id}>
                   {item.names[names]}
                   {item.latin ? <> <i lang="la">{item.latin}</i></> : null}
+                  {selection.some((group) => isDisputed(item, group)) ? ` (${t('level.disputed').toLocaleLowerCase(locale)})` : null}
                 </li>
               ))}
             </ul>

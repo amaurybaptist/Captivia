@@ -5,11 +5,17 @@
  *
  *   node scripts/build-dangers-data.mjs                   écrit les fichiers publiés
  *   node scripts/build-dangers-data.mjs --check           échoue s'ils ne sont pas à jour (test Jest)
- *   node scripts/build-dangers-data.mjs --import <dossier> relit toxic-foods.json, toxic-plants.json et
- *                                                          emergency.json, puis écrit la source et les fichiers
+ *
+ * Champs de la source propres à la lecture d'une fiche :
+ *   signsFor        à quels animaux la source attribue quels signes ; absent = elle ne le précise pas
+ *   delay.groups    même chose pour le délai
+ *   disputed        une autre source dit le contraire (`evidence`), ou le relecteur doute sans l'avoir trouvée (null)
+ *   subjects        espèces de rongeurs dont parle la source ; absent = les rongeurs en général
+ *   generalRule     niveau tiré d'une règle générale (« toutes les plantes d'intérieur »), pas de la plante
+ *   publicHolidays  jours fériés officiels, quand le centre leur donne l'horaire du week-end
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
@@ -23,6 +29,9 @@ const LOCALES = ['fr', 'en', 'es', 'de', 'it', 'pt'];
 const GROUPS = ['dog', 'cat', 'rabbit', 'rodent', 'ferret', 'horse', 'bird', 'reptile', 'amphibian', 'fish', 'invertebrate'];
 /** Du plus grave au moins grave : en cas de fiches jumelles, le niveau le plus grave l'emporte. */
 const LEVELS = ['dangerous', 'caution', 'safe_small', 'safe'];
+/** Un niveau rassurant contredit par une autre source ne rassure plus. */
+const REASSURING = ['safe_small', 'safe'];
+const RODENTS = ['guinea_pig', 'hamster', 'gerbil', 'rat', 'mouse'];
 const KINDS = ['food', 'plant', 'medicine', 'household', 'other'];
 const SIGNS = [
   'vomiting', 'diarrhoea', 'seizures', 'tremors', 'ataxia', 'lethargy', 'loss_of_appetite', 'breathing_difficulty', 'weakness', 'depression',
@@ -71,6 +80,23 @@ function buildItems({ foods, plants }) {
   };
   const slug = (id) => id.replace(/_/g, '-');
 
+  const animals = (groups, where) => {
+    for (const group of groups ?? []) if (!GROUPS.includes(group)) fail(`groupe inconnu ${group} (${where})`);
+    return GROUPS.filter((group) => groups?.includes(group));
+  };
+  /** Signes par animal décrit. Aucun signe de la source ne se perd, aucun ne s'ajoute. */
+  const signStatements = (entry) => {
+    const all = entry.signs ?? [];
+    for (const sign of all) if (!SIGNS.includes(sign)) fail(`signe inconnu ${sign} (${entry.id})`);
+    if (all.length === 0) return [];
+    const statements = entry.signsFor ?? [{ groups: [], signs: all }];
+    const said = new Set(statements.flatMap(({ signs }) => signs));
+    if (said.size !== all.length || all.some((sign) => !said.has(sign))) fail(`signes par animal incomplets (${entry.id})`);
+    if (entry.signsFor?.some(({ groups }) => groups.length === 0)) fail(`animal manquant pour un signe (${entry.id})`);
+    const source = sourceIndex(entry.signsEvidence, `${entry.id}/signes`);
+    return statements.map(({ groups, signs }) => ({ groups: animals(groups, `${entry.id}/signes`), signs: SIGNS.filter((sign) => signs.includes(sign)), source }));
+  };
+
   const publish = (entry, id) => {
     if (!KINDS.includes(entry.kind)) fail(`rubrique inconnue ${entry.kind} (${entry.id})`);
     const names = Object.fromEntries(LOCALES.map((l) => [l, entry.names?.[l]?.trim().replaceAll("'", '’') || fail(`nom ${l} manquant (${entry.id})`)]));
@@ -82,15 +108,28 @@ function buildItems({ foods, plants }) {
       }),
     );
     const levels = {};
-    for (const { group, level, evidence } of entry.species) {
+    const disputed = {};
+    let subjects;
+    let rabbitRule;
+    for (const { group, level, evidence, disputed: dispute, subjects: rodents, generalRule } of entry.species) {
+      const where = `${entry.id}/${group}`;
       if (!GROUPS.includes(group)) fail(`groupe inconnu ${group} (${entry.id})`);
       if (!LEVELS.includes(level)) fail(`niveau inconnu ${level} (${entry.id})`);
       if (levels[group]) fail(`groupe ${group} en double (${entry.id})`);
-      levels[group] = [level, sourceIndex(evidence, `${entry.id}/${group}`)];
+      levels[group] = [dispute && REASSURING.includes(level) ? 'caution' : level, sourceIndex(evidence, where)];
+      if (dispute) disputed[group] = dispute.evidence ? sourceIndex(dispute.evidence, `${where}/désaccord`) : null;
+      if (rodents) {
+        if (group !== 'rodent' || rodents.length === 0 || rodents.some((name) => !RODENTS.includes(name))) fail(`espèces de rongeurs inconnues (${where})`);
+        subjects = rodents;
+      }
+      // « Petite quantité admise » ne vaut que pour l'espèce dont parle la source : elle est toujours nommée.
+      if (group === 'rodent' && REASSURING.includes(level) && !rodents) fail(`espèce de rongeur non précisée (${where})`);
+      if (generalRule) {
+        if (group !== 'rabbit') fail(`règle générale hors du lapin (${where})`);
+        rabbitRule = true;
+      }
     }
     if (Object.keys(levels).length === 0) fail(`aucun niveau sourcé (${entry.id})`);
-    const signs = entry.signs ?? [];
-    for (const sign of signs) if (!SIGNS.includes(sign)) fail(`signe inconnu ${sign} (${entry.id})`);
     return {
       id,
       kinds: [entry.kind],
@@ -98,9 +137,11 @@ function buildItems({ foods, plants }) {
       names,
       aliases,
       levels,
-      signs,
-      signsSources: signs.length > 0 ? [sourceIndex(entry.signsEvidence, `${entry.id}/signes`)] : [],
-      ...(entry.delay ? { delaySource: sourceIndex(entry.delay.evidence, `${entry.id}/délai`) } : {}),
+      ...(Object.keys(disputed).length > 0 ? { disputed } : {}),
+      ...(subjects ? { subjects } : {}),
+      ...(rabbitRule ? { rabbitRule } : {}),
+      signs: signStatements(entry),
+      ...(entry.delay ? { delay: { groups: animals(entry.delay.groups, `${entry.id}/délai`), source: sourceIndex(entry.delay.evidence, `${entry.id}/délai`) } } : {}),
     };
   };
 
@@ -125,12 +166,11 @@ function buildItems({ foods, plants }) {
       const current = target.levels[group];
       if (!current || LEVELS.indexOf(value[0]) < LEVELS.indexOf(current[0])) target.levels[group] = value;
     }
-    target.signs = [...new Set([...target.signs, ...plant.signs])];
-    target.signsSources = [...new Set([...target.signsSources, ...plant.signsSources])];
+    if (plant.disputed) target.disputed = { ...plant.disputed, ...target.disputed };
+    target.signs.push(...plant.signs);
   }
   for (const item of items) {
     item.levels = Object.fromEntries(GROUPS.filter((g) => item.levels[g]).map((g) => [g, item.levels[g]]));
-    item.signs = SIGNS.filter((s) => item.signs.includes(s));
   }
   const ids = items.map((item) => item.id);
   if (new Set(ids).size !== ids.length) fail(`identifiant en double : ${ids.find((id, i) => ids.indexOf(id) !== i)}`);
@@ -143,10 +183,19 @@ function vetPhone(entry) {
   return phone;
 }
 
+/** « 12-25 » ou « easter+1 » (jours après Pâques). */
+function holidays({ country, publicHolidays: { dates, evidence } }) {
+  if (!evidence?.quote?.trim()) fail(`citation manquante (${country}/jours fériés)`);
+  httpsUrl(evidence.url, `${country}/jours fériés`);
+  if (dates.length === 0 || dates.some((date) => !/^(\d{2}-\d{2}|easter\+\d{1,2})$/.test(date))) fail(`jour férié invalide (${country})`);
+  return dates;
+}
+
 function buildEmergency({ emergency }) {
   return emergency.map((entry) => ({
     country: entry.country,
     ...(TIME_ZONES[entry.country] ? { timeZone: TIME_ZONES[entry.country] } : {}),
+    ...(entry.publicHolidays ? { holidays: holidays(entry) } : {}),
     // Un centre réservé aux professionnels n'est jamais donné à un propriétaire.
     services: entry.services
       .filter((service) => service.audience !== 'vets_only')
@@ -174,15 +223,6 @@ function buildEmergency({ emergency }) {
   }));
 }
 
-const args = process.argv.slice(2);
-const importAt = args.indexOf('--import');
-if (importAt >= 0) {
-  const folder = args[importAt + 1] ?? fail('dossier manquant après --import');
-  const read = (name) => JSON.parse(readFileSync(join(folder, name), 'utf8'));
-  const data = { foods: read('toxic-foods.json'), plants: read('toxic-plants.json'), emergency: read('emergency.json') };
-  writeFileSync(SOURCE, JSON.stringify(data, null, 1) + '\n');
-}
-
 const data = JSON.parse(readFileSync(SOURCE, 'utf8'));
 const built = { items: buildItems(data), emergency: buildEmergency(data) };
 // Une fiche par ligne : le fichier reste compact et un changement se lit dans le diff.
@@ -192,7 +232,7 @@ const content = {
   emergency: `${lines(built.emergency)}\n`,
 };
 
-if (args.includes('--check')) {
+if (process.argv.includes('--check')) {
   const stale = Object.keys(OUT).filter((key) => {
     try {
       return readFileSync(OUT[key], 'utf8') !== content[key];

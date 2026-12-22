@@ -24,7 +24,7 @@ function useEmergency(locale: string) {
   // Inconnu pendant le rendu statique : la page affiche alors l'horaire, sans dire si c'est ouvert.
   const minute = useSyncExternalStore(everyMinute, currentMinute, () => null);
   const entry = emergencyCountry(code);
-  const services = (entry?.services ?? []).map((service) => ({ service, open: minute === null ? null : isOpen(service, new Date(minute * 60_000), entry?.timeZone) }));
+  const services = (entry?.services ?? []).map((service) => ({ service, open: minute === null ? null : isOpen(service, new Date(minute * 60_000), entry?.timeZone, entry?.holidays) }));
   const lead = services.find(({ service, open }) => !service.vetFirst && open !== false) ?? null;
   return { code, entry, lead, others: services.filter((candidate) => candidate !== lead) };
 }
@@ -40,7 +40,7 @@ export function CallButton({ service, className }: { service: Pick<EmergencyServ
 }
 
 /** Nom, ouverture, coût et horaires tels que la source les donne. */
-function ServiceFacts({ service, open, texts }: { service: EmergencyService; open: boolean | null; texts: DangerTexts }) {
+function ServiceFacts({ service, open, holidays, texts }: { service: EmergencyService; open: boolean | null; holidays: boolean; texts: DangerTexts }) {
   const t = useTranslations('dangers.call');
   const extra = texts.services[service.id];
   const facts = [
@@ -48,6 +48,8 @@ function ServiceFacts({ service, open, texts }: { service: EmergencyService; ope
     ...(service.open && service.open !== 'always' && open !== null ? [<strong key="open" className={open ? 'text-ok' : undefined}>{t(open ? 'openNow' : 'closedNow')}</strong>] : []),
     <span key="cost">{extra?.cost ?? t(`cost.${service.cost}`)}</span>,
     <span key="hours">{t(`hours.${service.hours}`)}</span>,
+    // Sans calendrier officiel relié au centre, « ouvert » n'est pas sûr un jour férié.
+    ...(Array.isArray(service.open) && !holidays ? [<span key="holidays">{t('holidays')}</span>] : []),
   ];
   return (
     <p className="danger-call__facts">
@@ -103,6 +105,8 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
     return () => observer.disconnect();
   }, []);
 
+  // La nuit, sans centre ouvert, la consigne reste sous les yeux : le numéro d'urgence vétérinaire s'il existe, sinon les mots.
+  const quick = lead?.service ?? entry?.vetPhone ?? null;
   const vet = texts.vets[entry ? code : OTHER_COUNTRY];
   const vetLink = entry ? <ExternalLink href={entry.vetUrl}>{sourceName(entry.vetUrl)}</ExternalLink> : null;
   const neverSource = (
@@ -134,7 +138,7 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
           <div className="danger-call__lead">
             <CallButton service={lead.service} className="danger-call__button" />
             <div>
-              <ServiceFacts service={lead.service} open={lead.open} texts={texts} />
+              <ServiceFacts service={lead.service} open={lead.open} holidays={entry?.holidays !== undefined} texts={texts} />
               {lead.service.animalsOnly && !texts.services[lead.service.id]?.note ? null : <ServiceScope service={lead.service} texts={texts} />}
             </div>
           </div>
@@ -170,7 +174,7 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
                         <span className="font-mono">{service.display}</span>
                       </a>
                       <div>
-                        <ServiceFacts service={service} open={open} texts={texts} />
+                        <ServiceFacts service={service} open={open} holidays={entry?.holidays !== undefined} texts={texts} />
                         <ServiceScope service={service} texts={texts} />
                       </div>
                     </li>
@@ -184,11 +188,11 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
           neverSource
         )}
       </section>
-      {out && lead ? (
+      {out ? (
         <aside aria-label={t('strip')} className="danger-strip noprint">
           <div>
-            <span>{t('strip')}</span>
-            <CallButton service={lead.service} className="min-h-11" />
+            <span>{t(quick ? 'strip' : 'titleVet')}</span>
+            {quick ? <CallButton service={quick} className="min-h-11" /> : null}
           </div>
         </aside>
       ) : null}

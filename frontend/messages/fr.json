@@ -3415,7 +3415,8 @@
         "free": "Appel gratuit",
         "unknown": "Coût non précisé par le centre",
         "consultation_fee": "Consultation payante"
-      }
+      },
+      "holidays": "peut changer un jour férié"
     },
     "animal": "Pour quel animal ?",
     "anyAnimal": "Tous les animaux",
@@ -3463,12 +3464,34 @@
       "invertebrate": "les invertébrés",
       "other": "cet animal"
     },
+    "among": {
+      "dog": "chez le chien",
+      "cat": "chez le chat",
+      "rabbit": "chez le lapin",
+      "rodent": "chez les rongeurs",
+      "ferret": "chez le furet",
+      "horse": "chez le cheval",
+      "bird": "chez les oiseaux",
+      "reptile": "chez les reptiles",
+      "amphibian": "chez les amphibiens",
+      "fish": "chez les poissons",
+      "invertebrate": "chez les invertébrés",
+      "other": "chez cet animal"
+    },
+    "rodents": {
+      "guinea_pig": "le cobaye",
+      "hamster": "le hamster",
+      "gerbil": "la gerbille",
+      "rat": "le rat",
+      "mouse": "la souris"
+    },
     "level": {
       "dangerous": "Dangereux",
       "caution": "Prudence",
       "safe_small": "Petite quantité admise",
       "safe": "Sans danger selon la source",
-      "unknown": "Rien de sourcé"
+      "unknown": "Rien de sourcé",
+      "disputed": "Sources en désaccord"
     },
     "answer": {
       "dangerous": "Dangereux pour {animal}",
@@ -3477,6 +3500,7 @@
       "safe": "Sans danger pour {animal}, selon la source",
       "unknown": "Rien de sourcé pour {animal}"
     },
+    "disputed": "Sources en désaccord pour {animal}",
     "anyLevel": {
       "dangerous": "Dangereux pour au moins un animal",
       "caution": "Prudence pour au moins un animal",
@@ -3487,20 +3511,35 @@
     "unknownAdvice": "Cela ne prouve pas qu’il n’y a pas de danger. Gardez-le hors de sa portée et demandez l’avis de votre vétérinaire.",
     "notes": {
       "rabbitPlants": "Pour un lapin, la Rabbit Welfare Association conseille de considérer toutes les plantes d’intérieur comme toxiques.",
-      "safePlants": "Cela vaut pour de petites quantités et une plante non traitée.",
-      "rodents": "Les sources parlent souvent d’une seule espèce de rongeur. Ouvrez la source pour vérifier la vôtre."
+      "safePlants": "Cela vaut pour de petites quantités et une plante non traitée. Un même nom désigne parfois une plante dangereuse : comparez le nom latin avec l’étiquette.",
+      "rodents": "La source parle des rongeurs ou des petits animaux en général. Un cobaye, un hamster et un rat peuvent réagir autrement.",
+      "rodentSpecies": "Espèce dont parle la source : {species}. Un autre rongeur peut réagir autrement.",
+      "small": "La source fixe la quantité et la préparation : lisez-la avant d’en donner.",
+      "rabbitRule": "Pour cette plante, la source du lapin donne seulement une règle générale.",
+      "rabbitFloor": "Elle est dangereuse pour d’autres animaux : ici, « prudence » est un minimum.",
+      "disputed": "Les sources se contredisent pour {animal}. Dans le doute, traitez-le comme un danger : gardez-le hors de portée et appelez s’il en a avalé.",
+      "doubted": "Pour {animal}, la source le dit sans danger, mais ce point reste discuté et nous n’avons pas trouvé de seconde source. Dans le doute, gardez-le hors de portée."
     },
     "details": {
-      "signs": "Signes possibles, décrits parfois chez une autre espèce",
+      "signs": {
+        "named": "Signes possibles {among}",
+        "elsewhere": "Signes décrits {among}. La source n’en décrit pas {mine}",
+        "unspecified": "Signes possibles. La source ne précise pas chez quel animal"
+      },
       "noSigns": "La source ne décrit pas de signes. N’attendez pas d’en voir pour appeler.",
-      "delay": "Délai",
+      "delay": {
+        "named": "Délai {among}",
+        "elsewhere": "Délai décrit {among}, pas {mine}",
+        "unspecified": "Délai. La source ne précise pas pour quel animal"
+      },
       "others": "Pour les autres animaux",
       "levels": "Selon l’animal",
       "sources": "{count, plural, one {Lire la source :} other {Lire les sources :}}",
       "share": "Partager cette fiche",
       "copied": "Lien copié",
       "copyFailed": "Copie impossible : l’adresse est {url}",
-      "via": "Trouvé avec « {name} »"
+      "via": "Trouvé avec « {name} »",
+      "signsTitle": "Signes possibles"
     },
     "results": {
       "count": "{count, plural, one {# fiche} other {# fiches}}",
@@ -3509,7 +3548,10 @@
       "close": "Rien d’exact pour « {query} ». Vous cherchiez peut-être :",
       "none": "Nous n’avons pas de fiche sur « {query} »",
       "noneInKind": "Aucune fiche dans cette rubrique.",
-      "browse": "Toutes les fiches"
+      "browse": "Toutes les fiches",
+      "ambiguous": "Ce mot peut désigner plusieurs fiches. Les plus graves sont en premier : trouvez la vôtre avant de vous rassurer.",
+      "closeAdvice": "Si ce n’est aucune de ces fiches et qu’il en a avalé, appelez sans attendre.",
+      "noneAdvice": "Cela ne prouve pas qu’il n’y a pas de danger. S’il en a avalé, appelez sans attendre, avec l’emballage ou la plante sous les yeux."
     },
     "about": {
       "title": "Comment lire ces fiches",

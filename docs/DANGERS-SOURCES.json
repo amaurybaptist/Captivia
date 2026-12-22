@@ -196,7 +196,21 @@
     "quote": "Symptoms include: vomiting diarrhoea dehydration hyperactivity high temperature and blood pressure abnormal heart rhythm and tremors",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/poisoning/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "hyperthermia",
+      "abnormal_heart_rhythm",
+      "tremors"
+     ]
+    }
+   ]
   },
   {
    "id": "caffeine",
@@ -402,6 +416,12 @@
      "evidence": {
       "quote": "Don't give your pets grapes or rhubarb, as these are poisonous to rodents.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/diet"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Rabbits and guinea pigs can eat very small quantities of grapes",
+       "url": "https://www.rspca.org.uk/adviceandwelfare/seasonal/christmas"
+      }
      }
     },
     {
@@ -427,8 +447,23 @@
     "evidence": {
      "quote": "Most dogs with grape, raisin, or tamarind toxicosis develop vomiting or diarrhea within 6–12 hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/food-hazards/raisin-and-grape-toxicosis-in-dogs"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "kidney_failure"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "tamarind",
@@ -489,8 +524,21 @@
     "evidence": {
      "quote": "Most dogs with grape, raisin, or tamarind toxicosis develop vomiting or diarrhea within 6–12 hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/food-hazards/raisin-and-grape-toxicosis-in-dogs"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "kidney_failure"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "onion_garlic",
@@ -700,6 +748,12 @@
      "evidence": {
       "quote": "xylitol does not seem to be as dangerous for cats and other pets.",
       "url": "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "cats are not at risk for hypoglycemia or liver injury from xylitol toxicosis",
+       "url": "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs"
+      }
      }
     }
    ],
@@ -720,8 +774,26 @@
     "evidence": {
      "quote": "Clinical signs of hypoglycemia can develop within 30 minutes after ingesting xylitol or may be delayed up to 12–18 hours",
      "url": "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "low_blood_sugar",
+      "vomiting",
+      "weakness",
+      "ataxia",
+      "lethargy",
+      "seizures"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "avocado",
@@ -804,7 +876,12 @@
      "evidence": {
       "quote": "Cattle, goats, horses, mice, rabbits, guinea pigs, rats, sheep, budgerigars, canaries, cockatiels, ostriches, chickens, turkeys, lemurs, aye-ayes, and fish are susceptible to these conditions after avocado ingestion.",
       "url": "https://www.merckvetmanual.com/toxicology/food-hazards/avocado-persea-spp-toxicosis-in-animals"
-     }
+     },
+     "subjects": [
+      "mouse",
+      "guinea_pig",
+      "rat"
+     ]
     },
     {
      "group": "fish",
@@ -845,8 +922,29 @@
     "evidence": {
      "quote": "In mammals and birds, heart muscle can be damaged within 24 to 48 hours of eating avocado.",
      "url": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards"
+    },
+    "groups": [
+     "dog",
+     "cat",
+     "rabbit",
+     "rodent",
+     "ferret",
+     "horse",
+     "bird"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "bird"
+     ],
+     "signs": [
+      "lethargy",
+      "breathing_difficulty",
+      "loss_of_appetite"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "macadamia_nut",
@@ -922,8 +1020,26 @@
     "evidence": {
      "quote": "Within 12 hours after ingestion, dogs with macadamia nut toxicosis typically develop weakness, CNS depression, vomiting, ataxia, tremors, or hyperthermia.",
      "url": "https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "weakness",
+      "depression",
+      "vomiting",
+      "ataxia",
+      "tremors",
+      "hyperthermia"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "other_nuts",
@@ -989,7 +1105,10 @@
      "evidence": {
       "quote": "Avoid harmful foods such as onion, citrus fruits, walnuts, rhubarb, grapes, raisins and chocolate.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats/diet"
-     }
+     },
+     "subjects": [
+      "rat"
+     ]
     },
     {
      "group": "rabbit",
@@ -1098,7 +1217,10 @@
      "evidence": {
       "quote": "Avoid giving your cats, dogs or small furries (such as rabbits and guinea pigs) these foods as they can make them unwell: Chocolate Mince pies Christmas pudding Onion gravy Alcohol",
       "url": "https://www.rspca.org.uk/adviceandwelfare/seasonal/christmas"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     }
    ],
    "signs": [
@@ -1271,7 +1393,17 @@
     "quote": "Larger pieces of bone can also cause blockages in the throat or bowel, which is life-threatening.",
     "url": "https://www.pdsa.org.uk/press-office/latest-news/dont-give-a-dog-a-bone"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "blockage"
+     ]
+    }
+   ]
   },
   {
    "id": "corn_cob",
@@ -1329,7 +1461,17 @@
     "quote": "never give your dog corn on the cob. A swallowed corn cob can cause a serious intestinal obstruction and may require emergency treatment.",
     "url": "https://www.akc.org/expert-advice/nutrition/human-foods-dogs-can-and-cant-eat/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "blockage"
+     ]
+    }
+   ]
   },
   {
    "id": "fruit_pits",
@@ -1404,7 +1546,18 @@
     "quote": "Ingestion of a peach pit by a small breed dog or cat may result in a gastrointestinal obstruction.",
     "url": "https://www.petpoisonhelpline.com/poison/peach-pits/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "blockage"
+     ]
+    }
+   ]
   },
   {
    "id": "apple_seeds",
@@ -1537,7 +1690,10 @@
      "evidence": {
       "quote": "Avoid sugars and high-fat foods such as dairy. Rats like sweet and fatty food, but it can cause health problems if they eat too much of it",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats/diet"
-     }
+     },
+     "subjects": [
+      "rat"
+     ]
     },
     {
      "group": "rabbit",
@@ -1557,7 +1713,19 @@
     "quote": "They can get vomiting, diarrhoea and stomach pain from drinking it",
     "url": "https://www.pdsa.org.uk/what-we-do/blog/vet-qa-can-cats-drink-milk"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "raw_green_potato",
@@ -1632,7 +1800,10 @@
      "evidence": {
       "quote": "Avoid giving them potatoes, rhubarb or tomato leaves as these are poisonous.",
       "url": "https://www.bluecross.org.uk/advice/gerbil/caring-for-your-gerbil"
-     }
+     },
+     "subjects": [
+      "gerbil"
+     ]
     },
     {
      "group": "horse",
@@ -1707,7 +1878,10 @@
      "evidence": {
       "quote": "Avoid giving them potatoes, rhubarb or tomato leaves as these are poisonous.",
       "url": "https://www.bluecross.org.uk/advice/gerbil/caring-for-your-gerbil"
-     }
+     },
+     "subjects": [
+      "gerbil"
+     ]
     },
     {
      "group": "horse",
@@ -1783,6 +1957,12 @@
      "evidence": {
       "quote": "All parts of the plant can be irritant and are potentially poisonous when animals eat them raw. Common signs of rhubarb poisoning include irritation of the mouth, loss of appetite, lethargy, diarrhoea, abdominal tenderness and severe dehydration.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/health/poisoning/common"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -1791,6 +1971,12 @@
      "evidence": {
       "quote": "Don't give your pets grapes or rhubarb, as these are poisonous to rodents.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/diet"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -1799,6 +1985,12 @@
      "evidence": {
       "quote": "Scientific Name: Rheum rhabarbarium Family: Polygonaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/rhubarb"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -1807,6 +1999,12 @@
      "evidence": {
       "quote": "Scientific Name: Rheum rhabarbarium Family: Polygonaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/rhubarb"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -1815,6 +2013,12 @@
      "evidence": {
       "quote": "Scientific Name: Rheum rhabarbarium Family: Polygonaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/rhubarb"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     }
    ],
@@ -1828,7 +2032,20 @@
     "quote": "Common signs of rhubarb poisoning include irritation of the mouth, loss of appetite, lethargy, diarrhoea, abdominal tenderness and severe dehydration.",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/health/poisoning/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "rabbit"
+     ],
+     "signs": [
+      "loss_of_appetite",
+      "lethargy",
+      "diarrhoea",
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "salt",
@@ -1937,7 +2154,10 @@
     "evidence": {
      "quote": "Excess salt intake in dogs results in vomiting within several hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/salt-toxicosis/salt-toxicosis-in-animals"
-    }
+    },
+    "groups": [
+     "dog"
+    ]
    }
   },
   {
@@ -2011,7 +2231,20 @@
     "quote": "Ingestion can result in a high blood sodium concentration which can cause thirst, vomiting and lethargy, and in severe cases convulsions and kidney damage.",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/poisoning"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "thirst",
+      "vomiting",
+      "lethargy",
+      "seizures"
+     ]
+    }
+   ]
   },
   {
    "id": "wild_mushrooms",
@@ -2218,8 +2451,27 @@
     "evidence": {
      "quote": "Onset of clinical signs can be within 1–2 hours or up to several hours.",
      "url": "https://www.merckvetmanual.com/toxicology/mycotoxicoses/tremorgenic-neuromycotoxicosis-in-dogs"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "hyperthermia",
+      "ataxia",
+      "fast_heart_rate",
+      "tremors",
+      "seizures"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "blue_cheese",
@@ -2286,7 +2538,20 @@
     "quote": "It can cause vomiting, diarrhoea, high temperatures and even seizures in rare cases.",
     "url": "https://www.bluecross.org.uk/advice/dog/can-dogs-eat-cheese"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "hyperthermia",
+      "seizures"
+     ]
+    }
+   ]
   },
   {
    "id": "hops",
@@ -2348,7 +2613,20 @@
     "quote": "Ingestion of used hops by dogs can result in rapid onset, life-threatening high fever with clinical signs of panting, racing heart rate, vomiting, seizure, and death.",
     "url": "https://www.petpoisonhelpline.com/poison/hops/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "hyperthermia",
+      "fast_heart_rate",
+      "vomiting",
+      "seizures"
+     ]
+    }
+   ]
   },
   {
    "id": "nutmeg",
@@ -2562,7 +2840,10 @@
      "evidence": {
       "quote": "Avoid harmful foods such as onion, citrus fruits, walnuts, rhubarb, grapes, raisins and chocolate.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/rats/diet"
-     }
+     },
+     "subjects": [
+      "rat"
+     ]
     },
     {
      "group": "rabbit",
@@ -2640,7 +2921,10 @@
      "evidence": {
       "quote": "Avoid these as they can be harmful or poisonous to Guinea pigs. For example: Iceberg lettuce Potato Garlic Avocado Coconut Citrus fruits",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     },
     {
      "group": "dog",
@@ -2733,7 +3017,20 @@
     "quote": "Affected cats typically exhibit brain dysfunction characterized by vestibular signs, head tremor, ataxia, depression, severe ventroflexion of the head, seizures, and death.",
     "url": "https://www.merckvetmanual.com/nervous-system/diseases-of-the-spinal-column-and-cord/nutritional-disorders-of-the-spinal-column-and-cord-in-animals"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "tremors",
+      "ataxia",
+      "depression",
+      "seizures"
+     ]
+    }
+   ]
   },
   {
    "id": "liver_excess",
@@ -2853,7 +3150,10 @@
      "evidence": {
       "quote": "Avoid these as they can be harmful or poisonous to Guinea pigs. For example: Iceberg lettuce Potato Garlic Avocado Coconut Citrus fruits",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     },
     {
      "group": "rabbit",
@@ -2929,7 +3229,10 @@
      "evidence": {
       "quote": "Never feed your guinea pigs lawnmower clippings, which will upset their digestive systems and make them ill.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     }
    ],
    "signs": [],
@@ -3000,8 +3303,21 @@
     "evidence": {
      "quote": "Fireflies contain a toxin called lucibufagin which causes severe nausea, is cardiotoxic—meaning it can damage and weaken the heart—and will often result in death within a few hours.",
      "url": "https://www.aspca.org/news/common-toxins-birds-reptiles-and-amphibians"
+    },
+    "groups": [
+     "reptile"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "reptile"
+     ],
+     "signs": [
+      "sudden_death"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "paracetamol",
@@ -3104,8 +3420,27 @@
     "evidence": {
      "quote": "Cats develop methemoglobinemia within a few hours, and Heinz body formation follows.",
      "url": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals"
+    },
+    "groups": [
+     "cat"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "loss_of_appetite",
+      "weakness",
+      "depression",
+      "breathing_difficulty",
+      "fast_heart_rate",
+      "liver_failure",
+      "kidney_failure"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "ibuprofen",
@@ -3196,7 +3531,23 @@
     "quote": "Eating NSAIDs can cause depression, weakness, tremor, vomiting, diarrhoea, bleeding from the gut, weight loss, coma and kidney failure in ferrets.",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/ferrets/health/poisons/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "ferret"
+     ],
+     "signs": [
+      "depression",
+      "weakness",
+      "tremors",
+      "vomiting",
+      "diarrhoea",
+      "bleeding",
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "naproxen_diclofenac",
@@ -3279,7 +3630,20 @@
     "quote": "Ibuprofen and naproxen are examples of NSAIDs. Keep all drugs out of the reach of pets Symptoms include: Vomiting Diarrhoea Bleeding from the gut Stomach ulceration Kidney failure",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/poisoning/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "bleeding",
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "aspirin",
@@ -3449,8 +3813,26 @@
     "evidence": {
      "quote": "Clinical signs can develop within hours or may be delayed up to 72 hours.",
      "url": "https://www.aspcapro.org/sites/default/files/d-veccs_april00_0.pdf"
+    },
+    "groups": [
+     "cat"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "drooling",
+      "vomiting",
+      "tremors",
+      "seizures",
+      "weakness",
+      "breathing_difficulty"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "fipronil",
@@ -3519,8 +3901,23 @@
     "evidence": {
      "quote": "The onset of seizures was often markedly delayed from the exposure, starting as soon as a couple hours after exposure to as long as 20 days later",
      "url": "https://www.dvm360.com/fipronil-toxicosis-rabbits"
+    },
+    "groups": [
+     "rabbit"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "rabbit"
+     ],
+     "signs": [
+      "seizures",
+      "loss_of_appetite",
+      "lethargy"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "minoxidil",
@@ -3597,8 +3994,25 @@
     "evidence": {
      "quote": "Signs usually occur within 45 minutes to a few hours.",
      "url": "https://www.petpoisonhelpline.com/toxintails/hair-loss-drug-can-be-deadly-to-pets/"
+    },
+    "groups": [
+     "dog",
+     "cat"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "loss_of_appetite",
+      "vomiting",
+      "lethargy",
+      "breathing_difficulty"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "antidepressants",
@@ -3762,7 +4176,17 @@
     "quote": "Ingestion of these medications can cause stomach upset, diarrhoea and bone marrow suppression, while topical exposure can result in hair loss.",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/ferrets/health/poisons/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "ferret"
+     ],
+     "signs": [
+      "diarrhoea"
+     ]
+    }
+   ]
   },
   {
    "id": "vitamin_d",
@@ -3993,8 +4417,25 @@
     "evidence": {
      "quote": "These clinical signs usually appear within 30 minutes to 4 hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-cold-and-allergy-medications/toxicoses-in-animals-from-human-cold-and-allergy-medications"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "abnormal_heart_rhythm",
+      "depression",
+      "weakness",
+      "tremors"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "amitraz_collar",
@@ -4078,7 +4519,11 @@
     "evidence": {
      "quote": "Acute amitraz poisonings are mostly encountered in dogs and cats due to accidental ingestion of tick collars. Clinical signs typically appear within 30 minutes to 2 hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/insecticide-and-acaricide-organic-toxicity/triazapentadiene-amitraz-toxicosis-in-animals"
-    }
+    },
+    "groups": [
+     "dog",
+     "cat"
+    ]
    }
   },
   {
@@ -4164,8 +4609,25 @@
     "evidence": {
      "quote": "Ingestion of THC results in clinical signs within 1–2 hours (up to 4 hours in fasted dogs)",
      "url": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-recreational-drugs/toxicosis-in-dogs-and-cats-from-tetrahydrocannabinol-thc"
+    },
+    "groups": [
+     "dog",
+     "cat"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "lethargy",
+      "ataxia",
+      "vomiting"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "antifreeze",
@@ -4252,8 +4714,28 @@
     "evidence": {
      "quote": "Cats and dogs, 30 minutes to 12 hours after ingestion: Clinical signs mimic ethanol (alcohol) intoxication Gastrointestinal signs: vomiting Polydipsia, polyuria CNS signs: depression, stupor, ataxia, knuckling, decreased proprioception",
      "url": "https://www.merckvetmanual.com/toxicology/ethylene-glycol-toxicosis/ethylene-glycol-toxicosis-in-animals"
+    },
+    "groups": [
+     "dog",
+     "cat"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "depression",
+      "ataxia",
+      "seizures",
+      "thirst",
+      "vomiting",
+      "kidney_failure"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "windscreen_washer_fluid",
@@ -4321,7 +4803,20 @@
     "quote": "When ingested by dogs and cats, the methanol causes signs similar to regular alcohol which include mild to severe neurologic signs, acting intoxicated with incoordination, low blood sugar, slow or shallow breathing and low blood pressure.",
     "url": "https://www.petpoisonhelpline.com/poison/windshield-wiper-fluid/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "ataxia",
+      "low_blood_sugar",
+      "breathing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "essential_oils",
@@ -4616,7 +5111,19 @@
     "quote": "very toxic to ferrets and can result in vomiting, diarrhoea and severe blistering and/or ulceration of the mouth and throat, which may cause difficulties with breathing and swallowing.",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/ferrets/health/poisons/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "ferret"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "breathing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "drain_oven_cleaners",
@@ -4764,7 +5271,19 @@
     "quote": "Vomiting is the most common sign in dogs that ingest detergent pods. Of those patients, some develop more severe signs of dyspnea, weakness, collapse, and shock.",
     "url": "https://www.merckvetmanual.com/toxicology/toxicoses-from-household-hazards/toxicoses-from-household-cleaners-and-personal-care-products-in-animals"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "breathing_difficulty",
+      "weakness"
+     ]
+    }
+   ]
   },
   {
    "id": "batteries",
@@ -5018,7 +5537,10 @@
     "evidence": {
      "quote": "may cause a convulsant syndrome in dogs within 4–36 hours.",
      "url": "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/bromethalin-poisoning-in-animals"
-    }
+    },
+    "groups": [
+     "dog"
+    ]
    }
   },
   {
@@ -5193,7 +5715,10 @@
     "evidence": {
      "quote": "In dogs, neurological signs, which predominate, develop 30 minutes to 6 hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/metaldehyde-poisoning/metaldehyde-poisoning-in-animals"
-    }
+    },
+    "groups": [
+     "dog"
+    ]
    }
   },
   {
@@ -5304,8 +5829,28 @@
     "evidence": {
      "quote": "Nicotine has a rapid-onset of clinical signs, generally within 15 minutes to an hour of ingestion.",
      "url": "https://www.petpoisonhelpline.com/uncategorized/e-cigarette-poisoning-dogs/"
+    },
+    "groups": [
+     "dog"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "fast_heart_rate",
+      "depression",
+      "tremors",
+      "ataxia",
+      "weakness",
+      "seizures"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "ptfe_fumes",
@@ -5379,8 +5924,25 @@
     "evidence": {
      "quote": "toxins like PTFE (Teflon), which will kill a small bird within a few minutes of exposure when overheated.",
      "url": "https://www.aspca.org/news/common-toxins-birds-reptiles-and-amphibians"
+    },
+    "groups": [
+     "bird"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "bird"
+     ],
+     "signs": [
+      "sudden_death",
+      "breathing_difficulty",
+      "ataxia",
+      "weakness",
+      "seizures"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "air_fresheners_aerosols",
@@ -5531,7 +6093,19 @@
     "quote": "In pet birds, clinical signs may include dyspnea, ataxia, depression, and nausea.",
     "url": "https://www.petpoisonhelpline.com/uncategorized/wildlife-exotics-poisoning-concerns/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "bird"
+     ],
+     "signs": [
+      "breathing_difficulty",
+      "ataxia",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "mothballs",
@@ -5704,8 +6278,26 @@
     "evidence": {
      "quote": "These GI clinical signs can develop within minutes to several hours or even several days, depending on the source of the zinc.",
      "url": "https://www.merckvetmanual.com/toxicology/zinc-toxicosis/zinc-toxicosis-in-animals"
+    },
+    "groups": [
+     "dog",
+     "cat"
+    ]
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "loss_of_appetite",
+      "lethargy"
+     ]
     }
-   }
+   ]
   },
   {
    "id": "lead",
@@ -5805,7 +6397,21 @@
     "quote": "In dogs and cats, acute lead poisoning is characterized by anorexia, behavior changes, ataxia, tremors, and seizures",
     "url": "https://www.merckvetmanual.com/toxicology/lead-poisoning/lead-poisoning-in-animals"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "loss_of_appetite",
+      "ataxia",
+      "tremors",
+      "seizures"
+     ]
+    }
+   ]
   },
   {
    "id": "copper",
@@ -5868,6 +6474,12 @@
      "evidence": {
       "quote": "If household plumbing includes copper piping, some copper may leach into the water. If released in sufficient volume, this may result in fish death.",
       "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquatic-systems/environmental-diseases-of-aquatic-animals-in-aquatic-systems"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Use of copper in freshwater systems can be dangerous if the dose is not carefully calculated.",
+       "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fish/management-of-aquarium-fish"
+      }
      }
     }
    ],
@@ -5941,7 +6553,17 @@
     "quote": "Fish affected by chlorine toxicity typically exhibit respiratory signs and acute death.",
     "url": "https://www.petpoisonhelpline.com/uncategorized/wildlife-exotics-poisoning-concerns/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "fish"
+     ],
+     "signs": [
+      "sudden_death"
+     ]
+    }
+   ]
   },
   {
    "id": "insecticide_sprays",
@@ -6108,7 +6730,21 @@
     "quote": "Poisoned rabbits often become lethargic and weak, and may lose their appetite. Some develop obvious abdominal pain and breathing difficulties.",
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/health/poisoning/common"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "rabbit"
+     ],
+     "signs": [
+      "lethargy",
+      "weakness",
+      "loss_of_appetite",
+      "abdominal_pain",
+      "breathing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "fertilizer",
@@ -6327,7 +6963,19 @@
     "quote": "The result is a dog with a painful belly, vomiting, and an obstructed GI tract",
     "url": "https://www.petpoisonhelpline.com/uncategorized/gorilla-glue-hidden-danger/"
    },
-   "delay": null
+   "delay": null,
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "abdominal_pain",
+      "vomiting",
+      "blockage"
+     ]
+    }
+   ]
   },
   {
    "id": "iron_products",
@@ -6402,7 +7050,22 @@
      "quote": "Clinical signs of iron toxicosis usually develop within 6 hours after exposure.",
      "url": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-vitamins-minerals-and-dietary-supplements/toxicoses-in-animals-from-human-multivitamins-and-supplements"
     }
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "bleeding",
+      "lethargy",
+      "abdominal_pain",
+      "tremors"
+     ]
+    }
+   ]
   },
   {
    "id": "silica_gel",
@@ -6674,7 +7337,10 @@
      "evidence": {
       "quote": "Offer small amounts of carrot or high-fiber fruit (apple, pear) only as treats",
       "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     },
     {
      "group": "horse",
@@ -6749,7 +7415,10 @@
      "evidence": {
       "quote": "Small quantities of greens, cleaned root vegetables and pieces of fruit such as apples. Don't give them grapes or rhubarb, as these can be poisonous to rodents.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet"
-     }
+     },
+     "subjects": [
+      "hamster"
+     ]
     },
     {
      "group": "horse",
@@ -6810,7 +7479,10 @@
      "evidence": {
       "quote": "Offer small amounts of carrot or high-fiber fruit (apple, pear) only as treats",
       "url": "https://www.merckvetmanual.com/all-other-pets/guinea-pigs/diet-for-a-guinea-pig"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     }
    ],
    "signs": [],
@@ -7116,7 +7788,10 @@
      "evidence": {
       "quote": "Give them plenty of variety - fruit (such as pear, melon, apple, oranges) and vegetables (such as cucumber, carrot, pumpkin and fennel) can be used to supplement your gerbils' food pellets.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/diet"
-     }
+     },
+     "subjects": [
+      "gerbil"
+     ]
     }
    ],
    "signs": [],
@@ -7178,7 +7853,10 @@
      "evidence": {
       "quote": "Give them plenty of variety - fruit (such as pear, melon, apple, oranges) and vegetables (such as cucumber, carrot, pumpkin and fennel) can be used to supplement your gerbils' food pellets.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/gerbils/diet"
-     }
+     },
+     "subjects": [
+      "gerbil"
+     ]
     }
    ],
    "signs": [],
@@ -7406,7 +8084,10 @@
      "evidence": {
       "quote": "These can be given in small amounts a few times a week. Their high sugar or calcium content can cause health issues. For example: Broccoli",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet"
-     }
+     },
+     "subjects": [
+      "guinea_pig"
+     ]
     }
    ],
    "signs": [],
@@ -8000,7 +8681,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, inappetence, lethargy, kidney failure, and death is possible. Cats are only species known to be affected.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/easter-lily"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "lethargy",
+      "kidney_failure",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "daylily",
@@ -8042,6 +8736,12 @@
      "evidence": {
       "quote": "Scientific Name: Hemerocallis spp. Family: Xanthorrhoeaceae Toxicity: Toxic to Cats Non-Toxicity: Non-Toxic to Dogs",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/day-lilies-many-varieties"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "même à forte dose on n’observe que des troubles gastro-intestinaux modérés",
+       "url": "https://www.centre-antipoison-animal.com/le-lys.html"
+      }
      }
     },
     {
@@ -8062,7 +8762,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Cats: Vomiting, inappetence, lethargy, kidney failure, death.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/day-lilies-many-varieties"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "lethargy",
+      "kidney_failure",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "lily-of-the-valley",
@@ -8151,7 +8864,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, irregular heart beat, low blood pressure, disorientation, coma, seizures",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lily-valley"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "seizures",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "oleander",
@@ -8245,7 +8972,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Drooling, abdominal pain, diarrhea, colic, depression, death",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oleander"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "drooling",
+      "abdominal_pain",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "dieffenbachia",
@@ -8331,7 +9073,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, intense burning and irritation of mouth , tongue and lips, excessive drooling, vomiting, difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dieffenbachia"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "monstera",
@@ -8415,7 +9171,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ceriman"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "pothos",
@@ -8515,7 +9295,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/devils-ivy"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "philodendron",
@@ -8604,7 +9408,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "snake-plant",
@@ -8666,7 +9494,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -8676,7 +9505,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Nausea, vomiting, diarrhea.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/snake-plant"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea"
+     ]
+    }
+   ]
   },
   {
    "id": "aloe-vera",
@@ -8755,7 +9596,29 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting (not horses), lethargy, diarrhea. The gel is considered edible.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aloe"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "lethargy"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "lethargy"
+     ]
+    }
+   ]
   },
   {
    "id": "weeping-fig",
@@ -8842,7 +9705,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Gastrointestinal and dermal irritation",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fig"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "cyclamen",
@@ -8918,7 +9793,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Salivation, vomiting, diarrhea. Following large ingestions of tubers: heart rhythm abnormalities, seizures, death",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cyclamen"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "seizures",
+      "drooling",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "azalea",
@@ -9015,7 +9906,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, hypersalivation, weakness, coma, hypotension, CNS depression, cardiovascular collapse and death.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rhododendron"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "weakness",
+      "drooling",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "tulip",
@@ -9096,7 +10003,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, depression, diarrhea, hypersalivation. Highest concentration of toxin in bulb.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tulip"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "drooling",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "daffodil",
@@ -9194,7 +10116,24 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, salvation, diarrhea; large ingestions cause convulsions, low blood pressure, tremors and cardiac arrhythmias. Bulbs are the most poisonous part.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/daffodil"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "drooling",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "hyacinth",
@@ -9281,7 +10220,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Intense vomiting, diarrhea, occassionally with blood, depression and tremors.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hyacinth"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "tremors",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "yew",
@@ -9374,7 +10328,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Sudden death from acute cardiac failure, early signs -- muscular tremors, dyspnea, seizures in dogs",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/yew"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "tremors",
+      "seizures",
+      "breathing_difficulty",
+      "sudden_death"
+     ]
+    },
+    {
+     "groups": [
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "tremors",
+      "breathing_difficulty",
+      "sudden_death"
+     ]
+    }
+   ]
   },
   {
    "id": "castor-bean",
@@ -9468,7 +10446,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Beans are very toxic: oral irritation, burning of mouth and throat, increase in thirst, vomiting, diarrhea, kidney failure, convulsions.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/castor-bean-plant"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "seizures",
+      "oral_irritation",
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "sago-palm",
@@ -9485,7 +10479,8 @@
    "aliases": {
     "fr": [
      "sagoutier du Japon",
-     "cycas du Japon"
+     "cycas du Japon",
+     "palmier sagou"
     ],
     "en": [
      "king sago",
@@ -9493,7 +10488,8 @@
     ],
     "es": [
      "palma de sagú",
-     "cicas"
+     "cicas",
+     "palmera de sagú"
     ],
     "de": [
      "Japanischer Palmfarn",
@@ -9538,7 +10534,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     },
     {
      "group": "bird",
@@ -9564,7 +10561,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, melena, icterus, increased thirst, hemorrhagic gastroenteritis, bruising, coagulopathy, liver damage, liver failure, death.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sago-palm"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "liver_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "hydrangea",
@@ -9623,6 +10633,12 @@
      "evidence": {
       "quote": "Les intoxications sont rencontrées surtout chez les animaux de compagnie (chats, chiens, lapins).",
       "url": "https://www.centre-antipoison-animal.com/hortensia.html"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Big Leaf Hydrangea, Hortensia All parts are toxic",
+       "url": "https://www.medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
+      }
      }
     },
     {
@@ -9650,7 +10666,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, depression, diarrhea. Cyanide intoxication is rare - usually produces more of a gastrointestinal disturbance.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hydrangea"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "foxglove",
@@ -9744,7 +10774,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Cardiac arrhythmias, vomiting, diarrhea, weakness, cardiac failure, death.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/foxglove"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "weakness",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "holly",
@@ -9832,7 +10877,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea and depression. Leaves and berries are low toxicity.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/english-holly"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "mistletoe",
@@ -9926,7 +10985,21 @@
    "signsEvidence": {
     "quote": "Hund: Salivation, Vomitus, Diarrhoe, Polyurie, Hypothermie, Ataxie, Mydriasis, Hyperästhesie, Muskelzuckungen, Todesfälle.",
     "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0125_vet.htm"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "ataxia",
+      "drooling",
+      "dilated_pupils"
+     ]
+    }
+   ]
   },
   {
    "id": "american-mistletoe",
@@ -10101,7 +11174,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Irritating to the mouth and stomach, sometimes causing vomiting, but generally over-rated in toxicity.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/poinsettia"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "oral_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "kalanchoe",
@@ -10177,7 +11263,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, abnormal heart rhythm (rare).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/kalanchoe"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "amaryllis",
@@ -10273,7 +11372,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, salvation, diarrhea; large ingestions cause convulsions, low blood pressure, tremors and cardiac arrhythmias. Bulbs are the most poisonous part.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/barbados-lily"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "drooling",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "english-ivy",
@@ -10367,7 +11482,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, abdominal pain, hypersalivation, diarrhea. Foliage is more toxic than berries",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/english-ivy"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "drooling",
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "peace-lily",
@@ -10446,7 +11576,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peace-lily"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "calla-lily",
@@ -10533,7 +11677,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, intense burning and irritation of mouth, tongue and lips, excessive drooling, vomiting, difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calla-lily"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "alocasia",
@@ -10619,7 +11777,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/alocasia"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "caladium",
@@ -10711,7 +11893,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/caladium"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "taro",
@@ -10739,10 +11945,12 @@
      "oreja de elefante"
     ],
     "de": [
-     "Wasserbrotwurzel"
+     "Wasserbrotwurzel",
+     "Elefantenohr"
     ],
     "it": [
-     "colocasia"
+     "colocasia",
+     "orecchio di elefante"
     ],
     "pt": [
      "inhame",
@@ -10808,7 +12016,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/elephant-ears-colocasia-esculenta"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "arrowhead-vine",
@@ -10884,7 +12116,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/arrow-head-vine"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "anthurium",
@@ -10962,7 +12218,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/flamingo-flower"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "chinese-evergreen",
@@ -11025,7 +12305,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -11037,7 +12318,31 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, pain and swelling of mouth, tongue and lips, excessive drooling, vomiting (not horses), difficulty swallowing",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chinese-evergreen"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "schefflera",
@@ -11108,7 +12413,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Oral irritation, intense burning and irritation of the mouth, lips, tongue, excessive drooling, vomiting, difficulty in swallowing.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/schefflera"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "oral_irritation",
+      "swallowing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "dracaena",
@@ -11184,7 +12503,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -11197,7 +12517,32 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting (occasionally with blood), depression, anorexia, hypersalivation, dilated pupils (cats).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dracaena"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "depression",
+      "loss_of_appetite",
+      "dilated_pupils"
+     ]
+    },
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "depression",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "jade-plant",
@@ -11264,7 +12609,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     },
     {
      "group": "bird",
@@ -11291,7 +12637,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, depression, incoordination",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/jade-plant"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "ataxia",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "asparagus-fern",
@@ -11349,7 +12709,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -11361,7 +12722,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Allergic dermatitis with repeated dermal exposure. Berry ingestion could result in gastric upset (vomiting, abdominal pain, or diarrhea).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/asparagus-fern"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "abdominal_pain",
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "begonia",
@@ -11427,7 +12802,27 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Kidney failure (in grazing animals), vomiting, salivation in dogs/cats. Most toxic part is underground.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/begonia"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "geranium",
@@ -11494,7 +12889,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -11506,7 +12902,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, anorexia, depression, dermatitis",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/geranium"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "skin_irritation",
+      "depression",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "lantana",
@@ -11597,7 +13008,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, labored breathing, weakness. Liver failure - more common in livestock.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lantana"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "weakness",
+      "breathing_difficulty",
+      "liver_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "morning-glory",
@@ -11690,7 +13117,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, large amounts of seeds may cause hallucinations",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/morning-glory"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting"
+     ]
+    }
+   ]
   },
   {
    "id": "autumn-crocus",
@@ -11780,7 +13219,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Bloody vomiting, diarrhea, shock, multi-organ damage, bone marrow suppression",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/autumn-crocus"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea"
+     ]
+    }
+   ]
   },
   {
    "id": "hellebore",
@@ -11867,7 +13319,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Drooling, abdominal pain and diarrhea, colic, depression.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hellebore"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "drooling",
+      "abdominal_pain",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "larkspur",
@@ -11962,7 +13429,24 @@
    "signsEvidence": {
     "quote": "clinical effects include constipation, colic, increased salivation, muscle tremors, stiffness, weakness, recumbency, and convulsions. Cardiac failure may occur, as can death from respiratory paralysis.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/larkspur"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "weakness",
+      "tremors",
+      "seizures",
+      "drooling",
+      "breathing_difficulty",
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "horse-chestnut",
@@ -12056,7 +13540,24 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Severe vomiting and diarrhea, depression or excitement, dilated pupils, coma, convulsions, wobbly",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/buckeye"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "seizures",
+      "ataxia",
+      "depression",
+      "dilated_pupils"
+     ]
+    }
+   ]
   },
   {
    "id": "boxwood",
@@ -12144,7 +13645,30 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Dogs and cats: vomiting, diarrhea; Horses: colic, diarrhea, respiratory failure, seizures",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/boxwood"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "seizures",
+      "breathing_difficulty",
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "privet",
@@ -12231,7 +13755,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Gastrointestinal upset (most common), incoordination, increased heart rate, death (rare).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/privet"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "ataxia",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "wisteria",
@@ -12313,7 +13850,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting (sometimes with blood), diarrhea, depression",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/wisteria"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "buttercup",
@@ -12411,7 +13962,25 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, depression, anorexia, hypersalivation, oral ulcers and wobbly gait.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/buttercup"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "ataxia",
+      "drooling",
+      "oral_irritation",
+      "depression",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "clematis",
@@ -12504,7 +14073,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Salivation, vomiting, diarrhea.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/clematis"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "drooling"
+     ]
+    }
+   ]
   },
   {
    "id": "chrysanthemum",
@@ -12574,7 +14157,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, hypersalivation, incoordination, dermatitis",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chrysanthemum"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "ataxia",
+      "drooling",
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "dahlia",
@@ -12636,7 +14235,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Mild gastrointestinal signs, mild dermatitis",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dahlia"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "iris",
@@ -12728,7 +14339,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Salivation, vomiting, drooling,lethargy, diarrhea. Highest concentration in rhizomes.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/iris"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "lethargy",
+      "drooling"
+     ]
+    }
+   ]
   },
   {
    "id": "gladiolus",
@@ -12798,7 +14424,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Salivation, vomiting, drooling,lethargy, diarrhea. Highest concentration in corms (bulbs).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/gladiola"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "lethargy",
+      "drooling"
+     ]
+    }
+   ]
   },
   {
    "id": "hosta",
@@ -12865,7 +14506,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, depression.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hosta"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "peony",
@@ -12945,7 +14600,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, depression",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peony"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "periwinkle",
@@ -13041,7 +14710,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, low blood pressure, depression, tremors, seizures, coma, death.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/periwinkle"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "primrose",
@@ -13132,7 +14817,19 @@
    "signsEvidence": {
     "quote": "Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses Toxic Principles: Unknown Clinical Signs: Mild vomiting",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/primrose"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting"
+     ]
+    }
+   ]
   },
   {
    "id": "black-nightshade",
@@ -13225,7 +14922,26 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Hypersalivation, inappetence, severe gastrointestinal upset, diarrhea, drowsiness, CNS depression, confusion, behavioral change, weakness, dilated pupils, slow heart rate.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/black-nightshade"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "lethargy",
+      "weakness",
+      "drooling",
+      "abnormal_heart_rhythm",
+      "depression",
+      "loss_of_appetite",
+      "dilated_pupils"
+     ]
+    }
+   ]
   },
   {
    "id": "jerusalem-cherry",
@@ -13315,7 +15031,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Gastrointestinal disturbances, possible ulceration of the gastrointestinal system, seizures, depression, respiratory depression, and shock.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/jerusalem-cherry"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "seizures",
+      "breathing_difficulty",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "tobacco",
@@ -13409,7 +15139,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Hyperexcitability then depression, vomiting, incoordination, paralysis, death is possible.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tobacco"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "ataxia",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "tomato-plant",
@@ -13502,7 +15246,24 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Hypersalivation, inappetence, severe gastrointestinal upset, depression, weakness, dilated pupils, slow heart rate; ripe fruit is non-toxic",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tomato-plant"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "weakness",
+      "drooling",
+      "abnormal_heart_rhythm",
+      "depression",
+      "loss_of_appetite",
+      "dilated_pupils"
+     ]
+    }
+   ]
   },
   {
    "id": "rhubarb",
@@ -13535,6 +15296,12 @@
      "evidence": {
       "quote": "Scientific Name: Rheum rhabarbarium Family: Polygonaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rhubarb"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -13543,6 +15310,12 @@
      "evidence": {
       "quote": "Scientific Name: Rheum rhabarbarium Family: Polygonaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rhubarb"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -13551,6 +15324,12 @@
      "evidence": {
       "quote": "Scientific Name: Rheum rhabarbarium Family: Polygonaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rhubarb"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -13559,6 +15338,12 @@
      "evidence": {
       "quote": "Rhubarb poisoning can cause death, but this is rare.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/health/poisoning/common"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -13567,6 +15352,12 @@
      "evidence": {
       "quote": "Rhododendron Rhododendron spp. All parts Rhubarb Rheum spp. Leaves",
       "url": "https://parrots.org/wp-content/uploads/2025/02/Common-Household-Poisons-for-Parrots.pdf"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     },
     {
@@ -13575,6 +15366,12 @@
      "evidence": {
       "quote": "Rheum rhaponticum (RHUBARB); leaf blades; plant contains cathartic toxins, including oxalic acid.",
       "url": "https://www.anapsid.org/resources/plants-oz.html"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "garden rhubarb ( Rheum rhabarbarum ) - stalks are edible and not a concern",
+       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+      }
      }
     }
    ],
@@ -13586,7 +15383,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Kidney failure, tremors, salivation.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rhubarb"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "tremors",
+      "drooling",
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "cannabis",
@@ -13688,7 +15499,25 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Prolonged depression, vomiting, incoordination, sleepiness or excitation, hypersalivaton, dilated pupils, low blood pressure, low body temperature, seizure, coma, death (rare)",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/marijuana"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "lethargy",
+      "seizures",
+      "ataxia",
+      "drooling",
+      "depression",
+      "dilated_pupils"
+     ]
+    }
+   ]
   },
   {
    "id": "carnation",
@@ -13758,7 +15587,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Mild gastrointestinal signs, mild dermatitis",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/carnation"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "gardenia",
@@ -13819,7 +15660,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -13830,7 +15672,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Mild vomiting and/or diarrhea, hives.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/gardenia"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "eucalyptus",
@@ -13892,7 +15748,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Salivation, vomiting, diarrhea, depression, weakness",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/eucalyptus"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "weakness",
+      "drooling",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "desert-rose",
@@ -13950,7 +15822,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     },
     {
      "group": "reptile",
@@ -13971,7 +15844,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, anorexia, depression, irregular heart beat, death",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/desert-rose"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "abnormal_heart_rhythm",
+      "depression",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "pencil-cactus",
@@ -14050,7 +15939,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Irritating to the mouth and stomach, sometimes causing vomiting, but generally over-rated in toxicity.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pencil-cactus"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "oral_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "inch-plant",
@@ -14117,7 +16019,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -14126,7 +16029,19 @@
    "signsEvidence": {
     "quote": "Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses Clinical Signs: Dermatitis",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/inch-plant"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "yucca",
@@ -14183,7 +16098,8 @@
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
+     },
+     "generalRule": true
     }
    ],
    "signs": [
@@ -14193,7 +16109,26 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Dogs, cats: Vomiting; Horses: liver disease, dermatitis",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/yucca"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "heavenly-bamboo",
@@ -14265,7 +16200,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Weakness, incoordination, seizures, coma, respiratory failure, death (rare in pets).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/heavenly-bamboo"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "weakness",
+      "seizures",
+      "ataxia",
+      "breathing_difficulty"
+     ]
+    }
+   ]
   },
   {
    "id": "rosary-pea",
@@ -14358,7 +16308,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Severe vomiting and diarrhea (sometimes bloody), tremors, high heart rate, fever, shock, death. Seeds are very toxic (seed coat must be broken).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosary-pea"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "tremors",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "poison-hemlock",
@@ -14446,7 +16411,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Agitation, tremors, drooling, diarrhea, paralysis, death",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/poison-hemlock"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "tremors",
+      "drooling"
+     ]
+    }
+   ]
   },
   {
    "id": "water-hemlock",
@@ -14538,7 +16517,24 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Diarrhea, seizures, tremors, extreme stomach pain, dilated pupils, fever, bloat, respiratory depression, and death",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/water-hemlock"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "breathing_difficulty",
+      "abdominal_pain",
+      "dilated_pupils"
+     ]
+    }
+   ]
   },
   {
    "id": "mountain-laurel",
@@ -14612,7 +16608,24 @@
    "signsEvidence": {
     "quote": "acute digestive upset, excessive drooling, loss of appetite, frequent bowel movements/diarrhea, colic, depression, weakness, loss of coordination, stupor, leg paralysis, weak heart rate and recumbency for 2 or more days",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mountain-laurel"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "weakness",
+      "ataxia",
+      "drooling",
+      "abnormal_heart_rhythm",
+      "abdominal_pain",
+      "depression",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "bracken-fern",
@@ -14676,7 +16689,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Thiamine deficiency: weakness, weight loss, staggers, tremors, death",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bracken-fern"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "weakness",
+      "tremors",
+      "ataxia"
+     ]
+    }
+   ]
   },
   {
    "id": "ragwort",
@@ -14850,7 +16875,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Photosensitization (ulcerative and exudative dermatitis).",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/st-johns-wort"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "red-maple",
@@ -14918,7 +16955,21 @@
    "signsEvidence": {
     "quote": "Damage to red blood cells, resulting in decreased ability to carry oxygen to tissues; darkening of the membranes around the eyes/mouth, weakness, anorexia, central nervous system depression, abdominal discomfort",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/red-maple"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "weakness",
+      "anaemia",
+      "abdominal_pain",
+      "depression",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "oak",
@@ -14995,7 +17046,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Abdominal pain, constipation then diarrhea (occasionally bloody), depression, frequent urination, discolored urine, jaundice; acorns can obstruct the digestive tract",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oak"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "abdominal_pain",
+      "depression"
+     ]
+    }
+   ]
   },
   {
    "id": "spindle-tree",
@@ -15089,7 +17152,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, diarrhea, abdominal pain, weakness. Heart rhythm abnormalities with large doses.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/burning-bush"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "weakness",
+      "abnormal_heart_rhythm",
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "oxalis",
@@ -15184,7 +17263,21 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Kidney failure (rare in dogs/cats), tremors, salivation.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/shamrock-plant"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "tremors",
+      "drooling",
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "clivia",
@@ -15247,7 +17340,23 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting, salvation, diarrhea; large ingestions cause convulsions, low blood pressure, tremors and cardiac arrhythmias. Bulbs are the most poisonous part.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/clivia-lily"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "drooling",
+      "abnormal_heart_rhythm"
+     ]
+    }
+   ]
   },
   {
    "id": "gloriosa-lily",
@@ -15324,7 +17433,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Salivation, vomiting (bloody), diarrhea (bloody), shock, kidney failure, liver damage, bone marrow suppression.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/gloriosa-lily"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "drooling",
+      "kidney_failure"
+     ]
+    }
+   ]
   },
   {
    "id": "bird-of-paradise",
@@ -15400,7 +17524,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Mild nausea, vomiting, drowsiness; caused mainly by fruit and seeds",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/bird-paradise-flower"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "lethargy"
+     ]
+    }
+   ]
   },
   {
    "id": "black-walnut",
@@ -15457,7 +17594,27 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Dogs: moldy nuts/hulls can cause tremors and seizures, ingestion of shavings can cause incoordination; Horses: laminitis, colic",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/black-walnut"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog"
+     ],
+     "signs": [
+      "tremors",
+      "seizures",
+      "ataxia"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "abdominal_pain"
+     ]
+    }
+   ]
   },
   {
    "id": "catnip",
@@ -15518,7 +17675,18 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Many cats love catnip, but it can cause vomiting and diarrhea. It makes some cats sedated and others stimulated.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/catnip"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea"
+     ]
+    }
+   ]
   },
   {
    "id": "lavender",
@@ -15591,7 +17759,27 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Nausea, vomiting (not in horses), inappetant",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "loss_of_appetite"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "mint",
@@ -15668,7 +17856,20 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Vomiting and diarrhea with large ingestions",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea"
+     ]
+    }
+   ]
   },
   {
    "id": "parsley",
@@ -15740,7 +17941,19 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Photosensitization (sunburn, dermatitis), large amounts are needed to cause this effect",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/parsley"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "skin_irritation"
+     ]
+    }
+   ]
   },
   {
    "id": "chamomile",
@@ -15818,7 +18031,22 @@
    "signsEvidence": {
     "quote": "Clinical Signs: Contact dermatitis, vomiting, diarrhea, anorexia, allergic reactions. Long term use can lead to bleeding tendencies.",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chamomile"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "dog",
+      "cat",
+      "horse"
+     ],
+     "signs": [
+      "vomiting",
+      "diarrhoea",
+      "skin_irritation",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "spider-plant",
@@ -15869,6 +18097,12 @@
      "evidence": {
       "quote": "Vomiting, salivation, retching, and transient anorexia occur in cats within hours of ingestion.",
       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Scientific Name: Chlorophytum comosum Family: Asparagaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
+       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spider-plant"
+      }
      }
     },
     {
@@ -15896,7 +18130,19 @@
    "signsEvidence": {
     "quote": "Vomiting, salivation, retching, and transient anorexia occur in cats within hours of ingestion.",
     "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting",
+      "drooling",
+      "loss_of_appetite"
+     ]
+    }
+   ]
   },
   {
    "id": "calathea",
@@ -17718,6 +19964,12 @@
      "evidence": {
       "quote": "Scientific Name: Salvia officinalis Family: Lamiaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sage"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Salvia officinalis L. - schwach giftig",
+       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0071_vet.htm"
+      }
      }
     },
     {
@@ -17726,6 +19978,12 @@
      "evidence": {
       "quote": "Scientific Name: Salvia officinalis Family: Lamiaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sage"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Salvia officinalis L. - schwach giftig",
+       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0071_vet.htm"
+      }
      }
     },
     {
@@ -17734,6 +19992,12 @@
      "evidence": {
       "quote": "Scientific Name: Salvia officinalis Family: Lamiaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sage"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Salvia officinalis L. - schwach giftig",
+       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0071_vet.htm"
+      }
      }
     },
     {
@@ -18183,6 +20447,12 @@
      "evidence": {
       "quote": "Scientific Name: Hoya carnosa Family: Asclepiadaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honey-plant"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "in Ausnahmefällen sehr stark giftig",
+       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0228_vet.htm"
+      }
      }
     },
     {
@@ -18254,6 +20524,12 @@
      "evidence": {
       "quote": "Eine Katze musste mehr als 24 Stunden lang heftig erbrechen, nachdem sie an einer Beaucarnea gefressen hatte (Tox Info Suisse).",
       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0191_vet.htm"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Scientific Name: Beaucarnea recurvata Family: Agavaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
+       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pony-tail"
+      }
      }
     },
     {
@@ -18279,7 +20555,17 @@
    "signsEvidence": {
     "quote": "Eine Katze musste mehr als 24 Stunden lang heftig erbrechen, nachdem sie an einer Beaucarnea gefressen hatte (Tox Info Suisse).",
     "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0191_vet.htm"
-   }
+   },
+   "signsFor": [
+    {
+     "groups": [
+      "cat"
+     ],
+     "signs": [
+      "vomiting"
+     ]
+    }
+   ]
   },
   {
    "id": "lipstick-plant",
@@ -19206,6 +21492,9 @@
      "evidence": {
       "quote": "Scientific Name: Cissus rhombifolia Family: Vitaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/grape-ivy"
+     },
+     "disputed": {
+      "evidence": null
      }
     },
     {
@@ -19214,6 +21503,9 @@
      "evidence": {
       "quote": "Scientific Name: Cissus rhombifolia Family: Vitaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/grape-ivy"
+     },
+     "disputed": {
+      "evidence": null
      }
     },
     {
@@ -19222,6 +21514,9 @@
      "evidence": {
       "quote": "Scientific Name: Cissus rhombifolia Family: Vitaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/grape-ivy"
+     },
+     "disputed": {
+      "evidence": null
      }
     }
    ],
@@ -19563,7 +21858,25 @@
      "url": "https://www.centreantipoisons.be/animaux/"
     }
    },
-   "note_fr": "Pas de centre antipoison réservé aux animaux : c'est le centre humain, qui donne la priorité aux personnes."
+   "note_fr": "Pas de centre antipoison réservé aux animaux : c'est le centre humain, qui donne la priorité aux personnes.",
+   "publicHolidays": {
+    "dates": [
+     "01-01",
+     "easter+1",
+     "05-01",
+     "easter+39",
+     "easter+50",
+     "07-21",
+     "08-15",
+     "11-01",
+     "11-11",
+     "12-25"
+    ],
+    "evidence": {
+     "quote": "Le 1er janvier, Le lundi de Pâques, Le 1er mai (Fête du travail), L'Ascension, Le lundi de Pentecôte, Le 21 juillet (Fête nationale), Le 15 août (l'Assomption), Le 1er novembre (la Toussaint), Le 11 novembre (l'Armistice), Le 25 décembre (Noël).",
+     "url": "https://emploi.belgique.be/fr/themes/jours-feries-et-conges/jours-feries"
+    }
+   }
   },
   {
    "country": "LU",

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, Printer, Share2, X } from 'lucide-react';
 import { Alert, Button, Field, SectionHeader, buttonClasses } from '@/components/ui';
 import { buildCarnetHtml, isShareCancelled, shareCarnetFile } from '@/lib/carnet-share';
-import { DANGER_ITEMS, DANGER_KINDS, SHOWN_LEVELS, dangerLocale, worstLevel, type DangerItem, type DangerKind, type ShownLevel } from '@/lib/dangers/data';
+import { DANGER_ITEMS, DANGER_KINDS, SHOWN_LEVELS, breakdown, dangerLocale, worstLevel, type DangerItem, type DangerKind, type ShownLevel } from '@/lib/dangers/data';
 import { DANGER_GROUPS, dangersPath, isDangerGroup, parseGroups, type DangerGroup } from '@/lib/dangers/groups';
 import { buildIndex, searchDangers } from '@/lib/dangers/search';
 import { useIsNative } from '@/lib/platform';
@@ -122,9 +122,9 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
 
   const index = useMemo(() => buildIndex(DANGER_ITEMS, language), [language]);
   const searched = useDeferredValue(query.trim());
-  const found = useMemo(() => searchDangers(index, searched), [index, searched]);
+  const found = useMemo(() => searchDangers(index, searched, selection), [index, searched, selection]);
   const searching = searched.length >= 2;
-  const best = searching && !found.approximate && found.matches[0]?.exact ? found.matches[0] : null;
+  const best = searching ? found.answer : null;
   // La rubrique trie les listes ; elle ne cache jamais la réponse à ce qui a été cherché.
   const others = best ? found.matches.slice(1) : found.matches;
   const rest = kind ? others.filter((match) => match.item.kinds.includes(kind)) : others;
@@ -135,6 +135,15 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
     return SHOWN_LEVELS.map((level) => ({ level, items: items.filter((item) => worstLevel(item, selection) === level) })).filter((section) => section.items.length > 0);
   }, [kind, language, locale, selection]);
   const sectionTitle = (level: ShownLevel) => (selection.length === 1 ? answer(level, selection) : t(`anyLevel.${level}`));
+
+  // Lu à voix haute dès la réponse : le verdict d'abord, ou ce qu'il faut faire quand il n'y en a pas.
+  const announced = !searching
+    ? ''
+    : best
+      ? `${best.item.names[language]}. ${breakdown(best.item, selection).map(({ level, groups }) => answer(level, groups, best.item)).join('. ')}`
+      : found.matches.length === 0
+        ? `${t('results.none', { query: searched })}. ${t('results.noneAdvice')}`
+        : `${t(found.approximate ? 'results.close' : 'results.title', { query: searched })} ${t('results.count', { count: found.matches.length })}`;
 
   const rows = (items: { item: DangerItem; via?: string }[], anchored = false) => (
     <ul className="danger-list">
@@ -236,7 +245,7 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
 
         <div ref={results} className="danger-results">
           <p role="status" className="sr-only">
-            {searching ? t('results.count', { count: found.matches.length }) : ''}
+            {announced}
           </p>
           {searching ? (
             <>
@@ -246,13 +255,15 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
                   <h2 id="danger-rest" className="m-0 text-h4">
                     {found.approximate ? t('results.close', { query: searched }) : best ? t('results.others') : t('results.title', { query: searched })}
                   </h2>
+                  {found.ambiguous ? <p className="m-0 text-ink-2">{t('results.ambiguous')}</p> : null}
+                  {found.approximate ? <p className="m-0 text-ink-2">{t('results.closeAdvice')}</p> : null}
                   {others.length > 5 || kind ? filters : null}
                   {rest.length > 0 ? rows(rest) : <p className="m-0 text-ink-2">{t('results.noneInKind')}</p>}
                 </section>
               ) : null}
               {found.matches.length === 0 ? (
                 <Alert severity="warning" title={t('results.none', { query: searched })}>
-                  {t('unknownAdvice')}
+                  {t('results.noneAdvice')}
                 </Alert>
               ) : null}
             </>

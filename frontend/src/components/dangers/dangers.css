@@ -272,6 +272,16 @@
 .danger-row__level > span {
   color: var(--ink-2);
 }
+.danger-disputed {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.danger-body > .danger-doubt {
+  padding-left: 10px;
+  border-left: 3px solid var(--warn);
+}
 .danger-row__chevron {
   grid-row: 1;
   grid-column: 3;

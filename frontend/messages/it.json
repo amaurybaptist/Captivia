@@ -3415,7 +3415,8 @@
         "free": "Chiamata gratuita",
         "unknown": "Costo non indicato dal centro",
         "consultation_fee": "Consulenza a pagamento"
-      }
+      },
+      "holidays": "può cambiare nei giorni festivi"
     },
     "animal": "Per quale animale?",
     "anyAnimal": "Tutti gli animali",
@@ -3463,12 +3464,34 @@
       "invertebrate": "gli invertebrati",
       "other": "questo animale"
     },
+    "among": {
+      "dog": "nel cane",
+      "cat": "nel gatto",
+      "rabbit": "nel coniglio",
+      "rodent": "nei roditori",
+      "ferret": "nel furetto",
+      "horse": "nel cavallo",
+      "bird": "negli uccelli",
+      "reptile": "nei rettili",
+      "amphibian": "negli anfibi",
+      "fish": "nei pesci",
+      "invertebrate": "negli invertebrati",
+      "other": "in questo animale"
+    },
+    "rodents": {
+      "guinea_pig": "la cavia",
+      "hamster": "il criceto",
+      "gerbil": "il gerbillo",
+      "rat": "il ratto",
+      "mouse": "il topo"
+    },
     "level": {
       "dangerous": "Pericoloso",
       "caution": "Prudenza",
       "safe_small": "Piccola quantità ammessa",
       "safe": "Senza pericolo secondo la fonte",
-      "unknown": "Nessuna fonte"
+      "unknown": "Nessuna fonte",
+      "disputed": "Fonti in disaccordo"
     },
     "answer": {
       "dangerous": "Pericoloso per {animal}",
@@ -3477,6 +3500,7 @@
       "safe": "Senza pericolo per {animal}, secondo la fonte",
       "unknown": "Nessuna fonte per {animal}"
     },
+    "disputed": "Fonti in disaccordo per {animal}",
     "anyLevel": {
       "dangerous": "Pericoloso per almeno un animale",
       "caution": "Prudenza per almeno un animale",
@@ -3487,20 +3511,35 @@
     "unknownAdvice": "Questo non prova che non ci sia pericolo. Tienilo fuori dalla sua portata e chiedi al tuo veterinario.",
     "notes": {
       "rabbitPlants": "Per un coniglio, la Rabbit Welfare Association consiglia di considerare tossiche tutte le piante da interno.",
-      "safePlants": "Vale per piccole quantità e per una pianta non trattata.",
-      "rodents": "Le fonti parlano spesso di una sola specie di roditore. Apri la fonte per verificare la tua."
+      "safePlants": "Vale per piccole quantità e una pianta non trattata. Lo stesso nome indica a volte una pianta pericolosa: confronta il nome latino con l’etichetta.",
+      "rodents": "La fonte parla dei roditori o dei piccoli animali in generale. Una cavia, un criceto e un ratto possono reagire in modo diverso.",
+      "rodentSpecies": "Specie di cui parla la fonte: {species}. Un altro roditore può reagire in modo diverso.",
+      "small": "La fonte fissa la quantità e la preparazione: leggila prima di darne.",
+      "rabbitRule": "Per questa pianta, la fonte sul coniglio dà solo una regola generale.",
+      "rabbitFloor": "È pericolosa per altri animali: qui «prudenza» è un minimo.",
+      "disputed": "Le fonti si contraddicono per {animal}. Nel dubbio, trattalo come un pericolo: tienilo fuori portata e chiama se ne ha ingerito.",
+      "doubted": "La fonte lo dà senza pericolo per {animal}, ma il punto è discusso e non abbiamo trovato una seconda fonte. Nel dubbio, tienilo fuori portata."
     },
     "details": {
-      "signs": "Sintomi possibili, a volte descritti in un’altra specie",
+      "signs": {
+        "named": "Sintomi possibili {among}",
+        "elsewhere": "Sintomi descritti {among}. La fonte non ne descrive {mine}",
+        "unspecified": "Sintomi possibili. La fonte non precisa in quale animale"
+      },
       "noSigns": "La fonte non descrive sintomi. Non aspettare di vederli per chiamare.",
-      "delay": "Tempi",
+      "delay": {
+        "named": "Tempo {among}",
+        "elsewhere": "Tempo descritto {among}, non {mine}",
+        "unspecified": "Tempo. La fonte non precisa per quale animale"
+      },
       "others": "Per altri animali",
       "levels": "Secondo l’animale",
       "sources": "{count, plural, one {Leggi la fonte:} other {Leggi le fonti:}}",
       "share": "Condividi questa scheda",
       "copied": "Link copiato",
       "copyFailed": "Copia non riuscita: l’indirizzo è {url}",
-      "via": "Trovato con «{name}»"
+      "via": "Trovato con «{name}»",
+      "signsTitle": "Sintomi possibili"
     },
     "results": {
       "count": "{count, plural, one {# scheda} other {# schede}}",
@@ -3509,7 +3548,10 @@
       "close": "Nessun risultato esatto per «{query}». Forse cercavi:",
       "none": "Non abbiamo una scheda su «{query}»",
       "noneInKind": "Nessuna scheda in questa categoria.",
-      "browse": "Tutte le schede"
+      "browse": "Tutte le schede",
+      "ambiguous": "Questa parola può indicare più schede. Le più gravi sono in cima: trova la tua prima di concludere che non c’è pericolo.",
+      "closeAdvice": "Se non è nessuna di queste schede e ne ha ingerito, chiama senza aspettare.",
+      "noneAdvice": "Questo non prova che non ci sia pericolo. Se ne ha ingerito, chiama senza aspettare, con la confezione o la pianta sotto gli occhi."
     },
     "about": {
       "title": "Come leggere queste schede",

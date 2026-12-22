@@ -3415,7 +3415,8 @@
         "free": "Kostenlos",
         "unknown": "Kosten nicht angegeben",
         "consultation_fee": "Kostenpflichtige Beratung"
-      }
+      },
+      "holidays": "an Feiertagen eventuell anders"
     },
     "animal": "Für welches Tier?",
     "anyAnimal": "Alle Tiere",
@@ -3463,20 +3464,43 @@
       "invertebrate": "Wirbellose",
       "other": "dieses Tier"
     },
+    "among": {
+      "dog": "bei Hunden",
+      "cat": "bei Katzen",
+      "rabbit": "bei Kaninchen",
+      "rodent": "bei Nagetieren",
+      "ferret": "bei Frettchen",
+      "horse": "bei Pferden",
+      "bird": "bei Vögeln",
+      "reptile": "bei Reptilien",
+      "amphibian": "bei Amphibien",
+      "fish": "bei Fischen",
+      "invertebrate": "bei Wirbellosen",
+      "other": "bei diesem Tier"
+    },
+    "rodents": {
+      "guinea_pig": "Meerschweinchen",
+      "hamster": "Hamster",
+      "gerbil": "Rennmäuse",
+      "rat": "Ratten",
+      "mouse": "Mäuse"
+    },
     "level": {
       "dangerous": "Gefährlich",
       "caution": "Vorsicht",
       "safe_small": "Kleine Menge erlaubt",
       "safe": "Laut Quelle ungefährlich",
-      "unknown": "Keine Quelle"
+      "unknown": "Keine Quelle",
+      "disputed": "Quellen uneinig"
     },
     "answer": {
       "dangerous": "Gefährlich für {animal}",
-      "caution": "Vorsicht bei {animal}",
+      "caution": "Bedenklich für {animal}",
       "safe_small": "Kleine Menge erlaubt für {animal}",
       "safe": "Laut Quelle ungefährlich für {animal}",
       "unknown": "Keine Quelle für {animal}"
     },
+    "disputed": "Quellen uneinig für {animal}",
     "anyLevel": {
       "dangerous": "Für mindestens ein Tier gefährlich",
       "caution": "Bei mindestens einem Tier Vorsicht",
@@ -3487,20 +3511,35 @@
     "unknownAdvice": "Das beweist nicht, dass keine Gefahr besteht. Halten Sie es außer Reichweite und fragen Sie Ihre Tierarztpraxis.",
     "notes": {
       "rabbitPlants": "Für Kaninchen rät die Rabbit Welfare Association, alle Zimmerpflanzen als giftig zu betrachten.",
-      "safePlants": "Das gilt für kleine Mengen und eine unbehandelte Pflanze.",
-      "rodents": "Quellen beziehen sich oft auf eine einzige Nagetierart. Prüfen Sie in der Quelle, ob Ihre gemeint ist."
+      "safePlants": "Das gilt für kleine Mengen und eine unbehandelte Pflanze. Derselbe Name meint manchmal eine gefährliche Pflanze: Vergleichen Sie den lateinischen Namen mit dem Etikett.",
+      "rodents": "Die Quelle spricht von Nagetieren oder Kleintieren allgemein. Meerschweinchen, Hamster und Ratten können unterschiedlich reagieren.",
+      "rodentSpecies": "Tierart, von der die Quelle spricht: {species}. Ein anderes Nagetier kann anders reagieren.",
+      "small": "Die Quelle legt Menge und Zubereitung fest: Lesen Sie sie, bevor Sie etwas davon geben.",
+      "rabbitRule": "Für diese Pflanze nennt die Kaninchen-Quelle nur eine allgemeine Regel.",
+      "rabbitFloor": "Für andere Tiere ist sie gefährlich: „Vorsicht“ ist hier das Mindeste.",
+      "disputed": "Die Quellen widersprechen sich für {animal}. Behandeln Sie es im Zweifel als Gefahr: außer Reichweite halten und anrufen, wenn das Tier davon gefressen hat.",
+      "doubted": "Laut Quelle ungefährlich für {animal}, doch der Punkt ist umstritten und wir haben keine zweite Quelle gefunden. Halten Sie es im Zweifel außer Reichweite."
     },
     "details": {
-      "signs": "Mögliche Anzeichen, teils bei einer anderen Tierart beschrieben",
+      "signs": {
+        "named": "Mögliche Anzeichen {among}",
+        "elsewhere": "Anzeichen {among} beschrieben. {mine} beschreibt die Quelle keine",
+        "unspecified": "Mögliche Anzeichen. Die Quelle nennt die Tierart nicht"
+      },
       "noSigns": "Die Quelle beschreibt keine Anzeichen. Warten Sie mit dem Anruf nicht, bis Sie welche sehen.",
-      "delay": "Zeitraum",
+      "delay": {
+        "named": "Zeit bis zu den Anzeichen {among}",
+        "elsewhere": "Zeit bis zu den Anzeichen {among}, nicht {mine}",
+        "unspecified": "Zeit bis zu den Anzeichen. Die Quelle nennt die Tierart nicht"
+      },
       "others": "Für andere Tiere",
       "levels": "Je nach Tier",
       "sources": "{count, plural, one {Quelle lesen:} other {Quellen lesen:}}",
       "share": "Diesen Eintrag teilen",
       "copied": "Link kopiert",
       "copyFailed": "Kopieren nicht möglich: Die Adresse lautet {url}",
-      "via": "Gefunden über „{name}“"
+      "via": "Gefunden über „{name}“",
+      "signsTitle": "Mögliche Anzeichen"
     },
     "results": {
       "count": "{count, plural, one {# Eintrag} other {# Einträge}}",
@@ -3509,7 +3548,10 @@
       "close": "Kein genauer Treffer für „{query}“. Vielleicht meinten Sie:",
       "none": "Zu „{query}“ haben wir keinen Eintrag",
       "noneInKind": "Kein Eintrag in diesem Bereich.",
-      "browse": "Alle Einträge"
+      "browse": "Alle Einträge",
+      "ambiguous": "Dieses Wort kann mehrere Einträge meinen. Die schwersten stehen zuerst: Finden Sie Ihren, bevor Sie sich beruhigen.",
+      "closeAdvice": "Wenn keiner dieser Einträge passt und das Tier davon gefressen hat, rufen Sie sofort an.",
+      "noneAdvice": "Das beweist nicht, dass keine Gefahr besteht. Wenn das Tier davon gefressen hat, rufen Sie sofort an und halten Sie die Verpackung oder die Pflanze bereit."
     },
     "about": {
       "title": "So lesen Sie diese Einträge",

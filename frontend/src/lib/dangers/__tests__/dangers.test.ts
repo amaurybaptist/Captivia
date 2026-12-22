@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DANGER_ITEMS, DANGER_LEVELS, DANGER_LOCALES, DANGER_SOURCES, EMERGENCY, breakdown, levelFor, worstLevel } from '../data';
+import { DANGER_ITEMS, DANGER_LEVELS, DANGER_LOCALES, DANGER_SOURCES, EMERGENCY, breakdown, isDisputed, levelFor, settledDangers, signsFor, worstLevel, type DangerItem } from '../data';
 import { DANGER_GROUPS, dangerGroupOf, dangersPath, isDangerGroup, parseGroups } from '../groups';
-import { emergencyCountry, guessCountry, isOpen, localTime } from '../emergency';
+import { countryOfZone, countryToShow, emergencyCountry, guessCountry, isHoliday, isOpen, localTime } from '../emergency';
 import { buildIndex, normalizeText, searchDangers } from '../search';
 
 const frontend = join(__dirname, '../../../..');
@@ -25,7 +25,10 @@ describe('données publiées', () => {
         expect(DANGER_LEVELS).toContain(level);
         expect(DANGER_SOURCES[at]).toMatch(/^https:\/\//);
       }
-      if (item.signs.length > 0) expect(item.signsSources.length).toBeGreaterThan(0);
+      for (const { signs, source: at } of item.signs) {
+        expect(signs.length).toBeGreaterThan(0);
+        expect(DANGER_SOURCES[at]).toMatch(/^https:\/\//);
+      }
       for (const locale of DANGER_LOCALES) expect(item.names[locale]).toBeTruthy();
       if (item.kinds.includes('plant')) expect(item.latin).toBeTruthy();
     }
@@ -59,7 +62,64 @@ describe('données publiées', () => {
   });
 });
 
+describe('ce que la source dit, et pour quel animal', () => {
+  it('n’attribue l’insuffisance rénale du lis qu’au chat', () => {
+    const lily = byId('lily');
+    expect(signsFor(lily, ['cat'])).toEqual([{ about: 'named', groups: ['cat'], signs: expect.arrayContaining(['kidney_failure']) }]);
+    expect(signsFor(lily, ['rabbit'])).toEqual([{ about: 'elsewhere', groups: ['cat'], signs: expect.any(Array) }]);
+  });
+
+  it('retire au cheval les vomissements que la source exclut, et au chien les signes du cheval', () => {
+    expect(signsFor(byId('monstera'), ['horse'])[0].signs).not.toContain('vomiting');
+    expect(signsFor(byId('monstera'), ['dog'])[0].signs).toContain('vomiting');
+    expect(signsFor(byId('begonia'), ['dog'])).toEqual([{ about: 'named', groups: ['dog'], signs: ['vomiting', 'drooling'] }]);
+    expect(signsFor(byId('begonia'), ['horse'])).toEqual([{ about: 'named', groups: ['horse'], signs: ['kidney_failure'] }]);
+  });
+
+  it('dit quand la source ne précise pas l’animal', () => {
+    expect(signsFor(byId('chocolate'), ['dog'])[0].about).toBe('unspecified');
+  });
+
+  it('montre chaque désaccord entre sources, et ne le laisse jamais rassurer', () => {
+    const pairs = DANGER_ITEMS.flatMap((item) => Object.keys(item.disputed ?? {}).map((group) => `${item.id}/${group}`));
+    for (const pair of ['grape-raisin/rodent', 'xylitol/cat', 'rhubarb/dog', 'copper/fish', 'spider-plant/cat', 'ponytail-palm/cat', 'sage/dog', 'grape-ivy/dog', 'hoya/horse', 'daylily/dog', 'hydrangea/rabbit']) {
+      expect(pairs).toContain(pair);
+    }
+    for (const item of DANGER_ITEMS) for (const group of DANGER_GROUPS) if (isDisputed(item, group)) expect(['dangerous', 'caution']).toContain(levelFor(item, group));
+  });
+
+  it('nomme l’espèce de rongeur pour toute petite quantité admise', () => {
+    const allowed = Object.fromEntries(DANGER_ITEMS.filter((item) => levelFor(item, 'rodent') === 'safe_small').map((item) => [item.id, item.subjects]));
+    expect(allowed).toEqual({ carrot: ['guinea_pig'], pear: ['guinea_pig'], broccoli: ['guinea_pig'], 'apple-flesh': ['hamster'], pumpkin: ['gerbil'], cucumber: ['gerbil'] });
+  });
+
+  it('signale les onze plantes que la source du lapin ne couvre que par une règle générale', () => {
+    const ruled = DANGER_ITEMS.filter((item) => item.rabbitRule);
+    expect(ruled).toHaveLength(11);
+    expect(ruled.map((item) => item.id)).toEqual(expect.arrayContaining(['sago-palm', 'desert-rose']));
+  });
+
+  it('ne donne à un jeu que des réponses sourcées et non contestées', () => {
+    const ids = (group: Parameters<typeof settledDangers>[0]) => settledDangers(group).map(({ item }) => item.id);
+    expect(ids('cat')).toEqual(expect.arrayContaining(['lily', 'paracetamol']));
+    for (const id of ['xylitol', 'rhubarb', 'spider-plant', 'ponytail-palm', 'sage', 'grape-ivy']) expect(ids('cat')).not.toContain(id);
+    expect(ids('rabbit')).not.toContain('sago-palm');
+    expect(ids('rodent')).not.toContain('carrot');
+    expect(ids('amphibian')).toEqual([]);
+    expect(ids('other')).toEqual([]);
+    for (const group of DANGER_GROUPS) {
+      for (const { item, level, signs, source: url } of settledDangers(group)) {
+        expect(item.levels[group]).toEqual([level, DANGER_SOURCES.indexOf(url)]);
+        expect(url).toMatch(/^https:\/\//);
+        for (const sign of signs) expect(item.signs.some((entry) => entry.groups.includes(group) && entry.signs.includes(sign))).toBe(true);
+      }
+    }
+    expect(settledDangers('horse').find(({ item }) => item.id === 'monstera')!.signs).not.toContain('vomiting');
+  });
+});
+
 describe('recherche', () => {
+  const gravest = (item: DangerItem) => DANGER_LEVELS.find((level) => Object.values(item.levels).some(([value]) => value === level))!;
   const fr = buildIndex(DANGER_ITEMS, 'fr');
   const top = (query: string, index = fr) => searchDangers(index, query).matches[0]?.item.id;
 
@@ -92,7 +152,15 @@ describe('recherche', () => {
     for (const locale of DANGER_LOCALES) {
       const index = buildIndex(DANGER_ITEMS, locale);
       const missed = DANGER_ITEMS.filter((item) => !searchDangers(index, item.names[locale]).matches.slice(0, 3).some((match) => match.item.id === item.id));
-      expect(missed.map((item) => item.names[locale])).toEqual([]);
+      // Le nom d'une fiche rassurante peut laisser passer devant elle des plantes plus graves qui le portent : elle suit.
+      const behind = missed.filter((item) => searchDangers(index, item.names[locale]).ambiguous);
+      for (const item of behind) {
+        const matches = searchDangers(index, item.names[locale]).matches;
+        const at = matches.findIndex((match) => match.item.id === item.id);
+        expect(at).toBeGreaterThan(0);
+        expect(matches.slice(0, 3).every((match) => DANGER_LEVELS.indexOf(gravest(match.item)) < DANGER_LEVELS.indexOf(gravest(item)))).toBe(true);
+      }
+      expect(missed.filter((item) => !behind.includes(item)).map((item) => item.names[locale])).toEqual([]);
     }
   });
 
@@ -119,6 +187,62 @@ describe('recherche', () => {
       expect(ids[0]).toBe('lily');
       expect(ids).toContain('iris');
     }
+  });
+
+  it.each([
+    ['fr', 'palmier', 'sago-palm'],
+    ['fr', 'bambou', 'heavenly-bamboo'],
+    ['fr', 'rose', 'desert-rose'],
+    ['fr', 'pomme de terre', 'raw-green-potato'],
+    ['fr', 'fougère', 'bracken-fern'],
+    ['fr', 'jasmin', 'gardenia'],
+    ['de', 'Bambus', 'heavenly-bamboo'],
+    ['de', 'Palme', 'sago-palm'],
+    ['de', 'Apfel', 'apple-seeds'],
+    ['en', 'palm', 'sago-palm'],
+    ['it', 'palma', 'sago-palm'],
+    ['es', 'palmera', 'sago-palm'],
+    ['pt', 'palmeira', 'sago-palm'],
+  ] as const)('en %s, « %s » ne rassure pas : la fiche la plus grave vient en premier', (locale, query, id) => {
+    const { answer, matches } = searchDangers(buildIndex(DANGER_ITEMS, locale), query);
+    expect(answer).toBeNull();
+    expect(matches[0].item.id).toBe(id);
+  });
+
+  it('« oreille d’éléphant » nomme deux plantes dans les six langues', () => {
+    const names = { fr: 'oreille d’éléphant', en: 'elephant’s ear', es: 'oreja de elefante', de: 'Elefantenohr', it: 'orecchio di elefante', pt: 'orelha de elefante' };
+    for (const locale of DANGER_LOCALES) {
+      const { matches, ambiguous } = searchDangers(buildIndex(DANGER_ITEMS, locale), names[locale]);
+      expect(ambiguous).toBe(true);
+      expect(matches.slice(0, 2).map((match) => match.item.id).sort()).toEqual(['alocasia', 'taro']);
+    }
+  });
+
+  it('juge la gravité pour l’animal choisi', () => {
+    const en = buildIndex(DANGER_ITEMS, 'en');
+    expect(searchDangers(en, 'lily', ['cat']).answer?.item.id).toBe('lily');
+    // Le lis inquiète moins chez le chien que le muguet, que l'anglais appelle aussi « lily ».
+    expect(searchDangers(en, 'lily', ['dog']).matches[0].item.id).toBe('lily-of-the-valley');
+  });
+
+  it('ne répond pas « sans danger » pour un mot que la fiche contient seulement', () => {
+    // « caillou » : la plante caillou ne dit rien du caillou que le chien vient d'avaler.
+    expect(searchDangers(fr, 'caillou').answer).toBeNull();
+    expect(searchDangers(fr, 'coca').approximate).toBe(true);
+    expect(searchDangers(buildIndex(DANGER_ITEMS, 'de'), 'Kirschlorbeer').matches.map((match) => match.item.id)).not.toContain('chlorinated-tap-water');
+  });
+
+  it.each([
+    ['resin', 'grape-raisin'],
+    ['raizin', 'grape-raisin'],
+    ['oignion', 'onion-garlic'],
+    ['iboprofene', 'ibuprofen'],
+    ['xylithol', 'xylitol'],
+    ['chcolat', 'chocolate'],
+    ['antijel', 'antifreeze'],
+    ['mon chien a mangé un oignon', 'onion-garlic'],
+  ])('retrouve « %s », tapé d’une main qui tremble', (query, id) => {
+    expect(top(query)).toBe(id);
   });
 
   it('dit par quel synonyme la fiche a été trouvée', () => {
@@ -194,6 +318,32 @@ describe('numéro d’urgence', () => {
     expect(isOpen(be.services[0], new Date('2026-12-26T09:00:00Z'), be.timeZone)).toBe(true);
     expect(isOpen(emergencyCountry('LU')!.services[0], new Date(), undefined)).toBeNull();
     expect(isOpen(emergencyCountry('CH')!.services[0], new Date(), undefined)).toBe(true);
-    expect(localTime(new Date('2026-12-27T12:00:00Z'), 'Europe/Paris')).toEqual({ day: 7, minute: 780 });
+    expect(localTime(new Date('2026-12-27T12:00:00Z'), 'Europe/Paris')).toEqual({ date: '2026-12-27', day: 7, minute: 780 });
+  });
+
+  it('suit les jours fériés officiels belges, où le centre ouvre comme le week-end', () => {
+    const be = emergencyCountry('BE')!;
+    const holidays = be.holidays!;
+    for (const date of ['2026-01-01', '2026-04-06', '2026-05-01', '2026-05-14', '2026-05-25', '2026-07-21', '2026-08-15', '2026-11-01', '2026-11-11', '2026-12-25', '2027-03-29', '2027-05-06', '2027-05-17']) {
+      expect([date, isHoliday(date, holidays)]).toEqual([date, true]);
+    }
+    for (const date of ['2026-04-05', '2026-12-24', '2026-12-26', '2027-04-06']) expect([date, isHoliday(date, holidays)]).toEqual([date, false]);
+    // Vendredi 25 décembre 2026, 9 h puis 10 h à Bruxelles : fermé puis ouvert, alors qu'un vendredi ordinaire ouvre à 8 h.
+    expect(isOpen(be.services[0], new Date('2026-12-25T08:00:00Z'), be.timeZone, holidays)).toBe(false);
+    expect(isOpen(be.services[0], new Date('2026-12-25T09:00:00Z'), be.timeZone, holidays)).toBe(true);
+    expect(isOpen(be.services[0], new Date('2026-12-18T08:00:00Z'), be.timeZone, holidays)).toBe(true);
+    expect(emergencyCountry('FR')!.holidays).toBeUndefined();
+  });
+
+  it('en voyage, donne le numéro du lieu, puis rend le choix au retour', () => {
+    const home = { code: 'BE', place: 'FR' };
+    expect(countryToShow(home, 'FR', 'FR')).toBe('BE');
+    expect(countryToShow(home, 'ES', 'ES')).toBe('ES');
+    expect(countryToShow(home, 'OTHER', 'OTHER')).toBe('OTHER');
+    expect(countryToShow({ code: 'BE', place: null }, 'ES', 'ES')).toBe('BE');
+    expect(countryToShow(home, null, 'FR')).toBe('BE');
+    expect(countryToShow(null, 'ES', 'ES')).toBe('ES');
+    expect(countryOfZone('Europe/Madrid')).toBe('ES');
+    expect(countryOfZone('UTC')).toBeNull();
   });
 });

@@ -3415,7 +3415,8 @@
         "free": "Free call",
         "unknown": "Cost not stated by the centre",
         "consultation_fee": "A consultation fee applies"
-      }
+      },
+      "holidays": "may change on a public holiday"
     },
     "animal": "For which animal?",
     "anyAnimal": "All animals",
@@ -3463,12 +3464,34 @@
       "invertebrate": "invertebrates",
       "other": "this animal"
     },
+    "among": {
+      "dog": "in dogs",
+      "cat": "in cats",
+      "rabbit": "in rabbits",
+      "rodent": "in rodents",
+      "ferret": "in ferrets",
+      "horse": "in horses",
+      "bird": "in birds",
+      "reptile": "in reptiles",
+      "amphibian": "in amphibians",
+      "fish": "in fish",
+      "invertebrate": "in invertebrates",
+      "other": "in this animal"
+    },
+    "rodents": {
+      "guinea_pig": "guinea pigs",
+      "hamster": "hamsters",
+      "gerbil": "gerbils",
+      "rat": "rats",
+      "mouse": "mice"
+    },
     "level": {
       "dangerous": "Dangerous",
       "caution": "Caution",
       "safe_small": "Small amounts allowed",
       "safe": "Safe according to the source",
-      "unknown": "No source found"
+      "unknown": "No source found",
+      "disputed": "Sources disagree"
     },
     "answer": {
       "dangerous": "Dangerous for {animal}",
@@ -3477,6 +3500,7 @@
       "safe": "Safe for {animal}, according to the source",
       "unknown": "No source found for {animal}"
     },
+    "disputed": "Sources disagree for {animal}",
     "anyLevel": {
       "dangerous": "Dangerous for at least one animal",
       "caution": "Caution for at least one animal",
@@ -3487,20 +3511,35 @@
     "unknownAdvice": "This does not prove there is no danger. Keep it out of reach and ask your vet.",
     "notes": {
       "rabbitPlants": "For a rabbit, the Rabbit Welfare Association advises treating all house plants as toxic.",
-      "safePlants": "This applies to small amounts and an untreated plant.",
-      "rodents": "Sources often cover a single rodent species. Open the source to check yours."
+      "safePlants": "This applies to small amounts and an untreated plant. The same name sometimes means a dangerous plant: compare the Latin name with the label.",
+      "rodents": "The source covers rodents or small pets in general. A guinea pig, a hamster and a rat may react differently.",
+      "rodentSpecies": "Species the source covers: {species}. Another rodent may react differently.",
+      "small": "The source sets the amount and the preparation: read it before giving any.",
+      "rabbitRule": "For this plant, the rabbit source gives only a general rule.",
+      "rabbitFloor": "It is dangerous for other animals: here, “caution” is a minimum.",
+      "disputed": "The sources contradict each other for {animal}. When in doubt, treat it as a danger: keep it out of reach and call if any was swallowed.",
+      "doubted": "The source calls it safe for {animal}, but this is still debated and we found no second source. When in doubt, keep it out of reach."
     },
     "details": {
-      "signs": "Possible signs, sometimes described in another species",
+      "signs": {
+        "named": "Possible signs {among}",
+        "elsewhere": "Signs described {among}. The source describes none {mine}",
+        "unspecified": "Possible signs. The source does not say in which animal"
+      },
       "noSigns": "The source does not describe any signs. Do not wait to see some before you call.",
-      "delay": "Timing",
+      "delay": {
+        "named": "Delay {among}",
+        "elsewhere": "Delay described {among}, not {mine}",
+        "unspecified": "Delay. The source does not say for which animal"
+      },
       "others": "For other animals",
       "levels": "By animal",
       "sources": "{count, plural, one {Read the source:} other {Read the sources:}}",
       "share": "Share this entry",
       "copied": "Link copied",
       "copyFailed": "Could not copy: the address is {url}",
-      "via": "Found through “{name}”"
+      "via": "Found through “{name}”",
+      "signsTitle": "Possible signs"
     },
     "results": {
       "count": "{count, plural, one {# entry} other {# entries}}",
@@ -3509,7 +3548,10 @@
       "close": "Nothing exact for “{query}”. You may be looking for:",
       "none": "We have no entry for “{query}”",
       "noneInKind": "No entry in this category.",
-      "browse": "All entries"
+      "browse": "All entries",
+      "ambiguous": "This word can mean several entries. The most serious come first: find yours before feeling reassured.",
+      "closeAdvice": "If it is none of these entries and your animal swallowed some, call without waiting.",
+      "noneAdvice": "This does not prove there is no danger. If your animal swallowed some, call without waiting, with the packaging or the plant in front of you."
     },
     "about": {
       "title": "How to read these entries",
