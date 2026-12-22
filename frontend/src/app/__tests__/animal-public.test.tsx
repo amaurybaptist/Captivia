@@ -72,11 +72,13 @@ describe('page publique d’un animal', () => {
 
   it('pendant un avis : depuis quand, où, comment le reconnaître, comment appeler', async () => {
     getPublicAnimal.mockResolvedValue({ ...profile, lost });
-    renderPage();
+    const { container } = renderPage();
     expect(await screen.findByText('Perdue depuis le 1 décembre 2026')).toBeInTheDocument();
     for (const text of ['Rue des Lilas', 'Collier rouge', 'Très craintive', 'Animal identifié', 'Stérilisée']) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }
+    // Sans photo, pas de silhouette de groupe : elle ferait chercher un autre animal.
+    expect(container.querySelector('svg[data-kind]')).toBeNull();
     expect(screen.getByRole('link', { name: 'Appeler le 06 12 34 56 78' })).toHaveAttribute('href', 'tel:0612345678');
     expect(screen.getByRole('link', { name: 'Envoyer un SMS' })).toHaveAttribute('href', 'sms:0612345678');
   });

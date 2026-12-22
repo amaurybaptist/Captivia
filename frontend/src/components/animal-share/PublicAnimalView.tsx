@@ -148,8 +148,9 @@ export function PublicAnimalView({ profile, preview, children }: PublicAnimalVie
     ].filter((fact) => fact !== null);
 
     return (
-      <article className={cx('grid gap-6', !preview && 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-10')}>
-        <div className={cx('w-full', preview && 'max-w-56')}>{photo}</div>
+      <article className={cx('grid gap-6', !preview && (profile.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-10' : 'max-w-prose'))}>
+        {/* Sans photo, aucune silhouette : celle du groupe (un lapin pour un chat) ferait chercher un autre animal. */}
+        {profile.photo ? <div className={cx('w-full', preview && 'max-w-56')}>{photo}</div> : null}
         <div className="flex min-w-0 flex-col gap-3">
           {header}
           <div className="mt-3 grid gap-1 rounded-control bg-danger-soft px-4 py-3 shadow-[inset_3px_0_0_var(--danger)]">

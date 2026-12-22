@@ -17,7 +17,7 @@ export const POSTER_CSS = `
 .poster-title[data-long]{font-size:calc(var(--u)*25)}
 .poster-photo{flex:1 1 0;min-height:calc(var(--u)*58);display:flex;align-items:center;justify-content:center;border-top:calc(var(--u)*1) solid var(--p-ink);border-bottom:calc(var(--u)*1) solid var(--p-ink);padding:calc(var(--u)*3) 0}
 .poster-photo img{display:block;width:100%;height:100%;object-fit:contain}
-.poster-photo svg{width:calc(var(--u)*60);height:calc(var(--u)*60);color:var(--p-soft)}
+.poster-photo .poster-photo-spot{display:flex;align-items:center;justify-content:center;height:100%;aspect-ratio:1;border:calc(var(--u)*.4) dashed var(--p-soft);font-size:calc(var(--u)*5);text-align:center;color:var(--p-soft)}
 .poster-photo>div{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .poster-photo>div>img{position:absolute;inset:0}
 .poster-name{font-family:var(--font-fraunces,'Iowan Old Style','Palatino Linotype',Georgia,serif);font-size:calc(var(--u)*17);font-weight:600;line-height:1;text-align:center;overflow-wrap:anywhere}

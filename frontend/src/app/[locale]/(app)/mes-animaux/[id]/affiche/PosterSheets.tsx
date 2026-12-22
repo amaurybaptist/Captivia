@@ -3,11 +3,9 @@
 import type { Ref } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { AnimalSilhouette } from '@/components/ui';
 import { QrCode } from '@/components/animal-share/QrCode';
 import { formatDay, sexKey, speciesLabel } from '@/components/animal-share/format';
 import type { PublicAnimalProfile, PublicLostNotice } from '@/lib/api';
-import { speciesGroupOf } from '@/lib/species';
 
 const STRIPS = 9;
 /** Tailles usuelles d'une médaille (mm) ; en dessous de 25 mm, un module du QR code devient trop fin. */
@@ -44,7 +42,8 @@ export function PosterSheet({ profile, lost, url, strips, ref }: { profile: Publ
             // Chargée d'emblée : une image différée manquerait à l'impression.
             <Image src={profile.photo} alt={profile.name} fill unoptimized loading="eager" />
           ) : (
-            <AnimalSilhouette kind={speciesGroupOf({ category: profile.species?.category })?.silhouette ?? 'other'} size={200} />
+            // Pas de silhouette de groupe : un lapin dessiné sur l'affiche d'un chat ferait chercher un lapin.
+            <p className="poster-photo-spot">{t('poster.photoSpot')}</p>
           )}
         </div>
       </div>

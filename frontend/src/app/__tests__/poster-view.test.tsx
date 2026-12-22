@@ -79,6 +79,13 @@ describe('affiche et étiquette à imprimer', () => {
     expect(getPublic).toHaveBeenCalledWith('abc');
   });
 
+  it('sans photo : un emplacement à compléter, jamais la silhouette d’un autre animal', async () => {
+    getPublic.mockResolvedValue({ ...profile, photo: null });
+    const { container } = renderPoster();
+    expect(await screen.findByText('Photo à coller ici')).toBeInTheDocument();
+    expect(container.querySelector('.poster-sheet svg[data-kind]')).toBeNull();
+  });
+
   it('languettes facultatives, impression par le navigateur', async () => {
     const print = jest.fn();
     window.print = print;
