@@ -1,7 +1,7 @@
 import { API_URL } from './config';
 import type { CarnetExport } from './carnet';
 import { refreshAccessToken } from './session';
-import { notifyCareScheduled } from './care-events';
+import { notifyCareChanged, notifyCareScheduled } from './care-events';
 
 const NETWORK_ERROR_MESSAGES = ['Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource'];
 
@@ -353,6 +353,14 @@ function careCreated<T>(value: T): T {
   return value;
 }
 
+/** Soin modifié ou supprimé : les rappels programmés sur le téléphone ne sont plus à jour. */
+function careChanged<T>(value: T): T {
+  notifyCareChanged();
+  return value;
+}
+
+const localeQuery = (locale?: string) => (locale ? `?locale=${encodeURIComponent(locale)}` : '');
+
 export const api = {
   // Species endpoints
   searchSpecies: async (
@@ -524,68 +532,18 @@ export const api = {
     return Array.isArray(data) ? (data as Animal[]) : [];
   },
 
-  // Grade & notification events
+  // Grade
   getGrade: async (token: string) => {
     return request(`${API_URL}/users/me/grade`, {
       headers: { Authorization: `Bearer ${token}` },
     });
   },
 
-  getNotificationEvents: async (token: string, date?: string, refresh = false) => {
-    const params = new URLSearchParams();
-    if (date) params.set('date', date);
-    if (refresh) params.set('refresh', 'true');
-    const qs = params.toString();
-    const url = `${API_URL}/users/me/notification-events${qs ? `?${qs}` : ''}`;
-    return request(url, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-  },
-
-  setNotificationEventStatus: async (
-    eventId: string,
-    status: 'done' | 'skipped',
-    token: string
-  ) => {
-    const url = `${API_URL}/users/me/notification-events/${eventId}`;
-    return request(
-      url,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ status }),
-      }
-    );
-  },
-
-  deleteNotificationEvent: async (eventId: string, token: string) => {
-    const authToken = (token || (typeof window !== 'undefined' ? localStorage.getItem('token') : null))?.trim();
-    if (!authToken) throw new Error('Non connecté');
-    const id = String(eventId ?? '').trim();
-    if (!id) throw new Error('ID du rappel invalide');
-    try {
-      return await request<{ deleted?: boolean }>(
-        `${API_URL}/users/me/notification-events/${id}`,
-        {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${authToken}` },
-        }
-      );
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 404) {
-        throw new ApiError(404, 'Rappel introuvable.');
-      }
-      throw err;
-    }
-  },
-
   // Routines endpoints
-  getAnimalRoutines: async (animalId: string, token: string) => {
+  /** `locale` : langue des noms recommandés (défaut : celle du compte). */
+  getAnimalRoutines: async (animalId: string, token: string, locale?: string) => {
     return request(
-      `${API_URL}/users/me/animals/${animalId}/routines`,
+      `${API_URL}/users/me/animals/${animalId}/routines${localeQuery(locale)}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -594,10 +552,10 @@ export const api = {
     );
   },
 
-  getRoutineTemplates: async (animalId: string, token: string) => {
+  getRoutineTemplates: async (animalId: string, token: string, locale?: string) => {
     try {
       const data = await request(
-        `${API_URL}/users/me/animals/${animalId}/routine-templates`,
+        `${API_URL}/users/me/animals/${animalId}/routine-templates${localeQuery(locale)}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -642,7 +600,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteRoutine: async (
@@ -658,7 +616,7 @@ export const api = {
           Authorization: `Bearer ${token}`,
         },
       }
-    );
+    ).then(careChanged);
   },
 
   // Health records (carnet de santé)
@@ -770,7 +728,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteMedication: async (
@@ -784,7 +742,7 @@ export const api = {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       }
-    );
+    ).then(careChanged);
   },
 
   // Vet appointments (rendez-vous vétérinaires)
@@ -834,7 +792,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteVetAppointment: async (
@@ -848,7 +806,7 @@ export const api = {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       }
-    );
+    ).then(careChanged);
   },
 
   // Measurements (poids & mesures)
@@ -962,7 +920,7 @@ export const api = {
         },
         body: JSON.stringify(data),
       }
-    );
+    ).then(careChanged);
   },
 
   deleteVaccination: async (
@@ -976,7 +934,7 @@ export const api = {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       }
-    );
+    ).then(careChanged);
   },
 
   // Breeding records (suivi de reproduction)
@@ -1084,9 +1042,9 @@ export const api = {
   },
 
   // History endpoints
-  getAnimalHistory: async (animalId: string, token: string, limit = 100) => {
+  getAnimalHistory: async (animalId: string, token: string, limit = 100, locale?: string) => {
     return request(
-      `${API_URL}/users/me/animals/${animalId}/history?limit=${limit}`,
+      `${API_URL}/users/me/animals/${animalId}/history?limit=${limit}${locale ? `&locale=${encodeURIComponent(locale)}` : ''}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

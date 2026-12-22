@@ -1,12 +1,10 @@
 /**
- * Tableau de bord « Aujourd'hui » et fiche animal : fonctions pures (alertes graduées, statut
- * des soins, dernière pesée, conseil « Bon à savoir », âge, poids). Aucun appel réseau ici :
- * les pages chargent les données, ce module les interprète (testé dans lib/__tests__/today.test.ts).
+ * Fiche animal et repères partagés : fonctions pures (alertes graduées, dernière pesée, conseil
+ * « Bon à savoir », âge, poids). Aucun appel réseau ici : les pages chargent les données, ce module
+ * les interprète. L'écran « Aujourd'hui » a les siennes dans `day.ts`.
  */
 import type { AnimalMeasurement, Medication, Vaccination, VetAppointment } from './api';
 import { currentMedications } from './carnet';
-import { displayDay, type AgendaItem } from './agenda';
-import { localDayKey } from './dates';
 import { formatRange } from './units';
 import type { CareStatus } from '@/components/ui/CareTimeline';
 
@@ -31,58 +29,6 @@ function startOfDay(date: Date): number {
 export function daysFrom(value: string | Date, now: Date = new Date()): number {
   const d = value instanceof Date ? value : new Date(value);
   return Math.round((startOfDay(d) - startOfDay(now)) / DAY_MS);
-}
-
-// ---------------------------------------------------------------------------
-// Agenda → frise
-// ---------------------------------------------------------------------------
-
-/**
- * Statut d'un soin de l'agenda pour la frise : fait, sauté, en retard (échéance passée encore à
- * faire), à faire aujourd'hui, prévu plus tard.
- */
-export function careStatusOf(item: AgendaItem, now: Date = new Date()): CareStatus {
-  if (item.status === 'done') return 'done';
-  if (item.status === 'skipped' || item.status === 'cancelled') return 'skipped';
-  const today = localDayKey(now);
-  const day = displayDay(item);
-  if (day < today) return 'overdue';
-  if (day > today) return 'planned';
-  // Aujourd'hui : une prise à heure fixe dépassée depuis plus d'une heure est en retard.
-  if (!item.allDay && time(item.date) < now.getTime() - 3_600_000) return 'overdue';
-  return 'due';
-}
-
-export interface DaySummary {
-  /** Soins du jour restant à faire. */
-  due: number;
-  /** Soins en retard (jours précédents ou heure dépassée). */
-  overdue: number;
-  /** Soins du jour déjà faits. */
-  done: number;
-  /** Rendez-vous vétérinaires à venir sur la période. */
-  appointments: number;
-}
-
-export function summarizeAgenda(items: AgendaItem[], now: Date = new Date()): DaySummary {
-  const summary: DaySummary = { due: 0, overdue: 0, done: 0, appointments: 0 };
-  const today = localDayKey(now);
-  for (const item of items) {
-    const status = careStatusOf(item, now);
-    if (status === 'overdue') summary.overdue++;
-    else if (status === 'due') summary.due++;
-    else if (status === 'done' && displayDay(item) === today) summary.done++;
-    if (item.type === 'vet_appointment' && (status === 'planned' || status === 'due')) summary.appointments++;
-  }
-  return summary;
-}
-
-/** Frise : retards d'abord (au plus `overdueLimit`), puis le jour et les jours suivants, triés. */
-export function timelineItems(items: AgendaItem[], now: Date = new Date(), limit = 8): AgendaItem[] {
-  const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-  const overdue = sorted.filter((i) => careStatusOf(i, now) === 'overdue');
-  const rest = sorted.filter((i) => careStatusOf(i, now) !== 'overdue');
-  return [...overdue.slice(-3), ...rest].slice(0, limit);
 }
 
 // ---------------------------------------------------------------------------

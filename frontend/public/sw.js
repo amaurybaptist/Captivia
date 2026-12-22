@@ -13,32 +13,53 @@ function readPayload(event) {
   if (!event.data) return {};
   try {
     return event.data.json() || {};
-  } catch (e) {
+  } catch {
     return { body: event.data.text() };
   }
 }
 
-// URL ouverte au clic : préfixe de locale si fourni dans la charge utile (data.locale,
-// ex. "fr", "pt"), sinon sans préfixe ; fiche de l'animal si animalId est présent.
-function targetUrl(data) {
-  const prefix = /^[a-z]{2}(-[A-Za-z]{2})?$/.test((data && data.locale) || '') ? '/' + data.locale : '';
-  return data && data.animalId
-    ? prefix + '/mes-animaux/' + encodeURIComponent(data.animalId)
-    : prefix + '/mes-animaux';
+// Adresse ouverte au toucher : le soin dans l'agenda, avec l'action choisie. Préfixe de langue si la
+// charge utile en donne une. Miroir de src/lib/care-link.ts.
+function careUrl(data, action) {
+  const prefix = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(data.locale || '') ? '/' + data.locale : '';
+  const params = new URLSearchParams();
+  if (data.eventId) params.set('soin', data.eventId);
+  if (data.careType && data.sourceId && data.occurrenceAt) {
+    params.set('soinType', data.careType);
+    params.set('source', data.sourceId);
+    params.set('heure', data.occurrenceAt);
+  }
+  if (params.toString() && ACTIONS[action]) params.set('action', action);
+  const query = params.toString();
+  return prefix + '/agenda' + (query ? '?' + query : '');
+}
+
+// Actions proposées sur la notification d'un soin. Le service worker n'a pas les textes de l'app.
+const ACTIONS = {
+  done: { fr: 'Fait', de: 'Erledigt', en: 'Done', es: 'Hecho', it: 'Fatto', pt: 'Feito' },
+  snooze: { fr: 'Plus tard', de: 'Später', en: 'Later', es: 'Más tarde', it: 'Più tardi', pt: 'Mais tarde' },
+};
+function careActions(data) {
+  if (!data.eventId || !data.sourceId) return [];
+  return Object.keys(ACTIONS).map(function (action) {
+    return { action: action, title: ACTIONS[action][data.locale] || ACTIONS[action].fr };
+  });
 }
 
 self.addEventListener('push', function (event) {
   const payload = readPayload(event);
 
   const title = payload.title || 'Captivia';
+  const data = payload.data || {};
   const options = {
     body: payload.body || 'Notification',
     icon: payload.icon || '/icons/icon-192.png',
     badge: '/badge.png',
-    data: payload.data || {},
+    data: data,
+    actions: careActions(data),
   };
   // Un même rappel reçu deux fois remplace la notification précédente au lieu de s'empiler.
-  if (payload.data && payload.data.eventId) options.tag = String(payload.data.eventId);
+  if (data.eventId) options.tag = String(data.eventId);
 
   event.waitUntil(self.registration.showNotification(title, options));
 });
@@ -46,7 +67,7 @@ self.addEventListener('push', function (event) {
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
 
-  const url = targetUrl(event.notification.data || {});
+  const url = careUrl(event.notification.data || {}, event.action);
 
   event.waitUntil(
     self.clients

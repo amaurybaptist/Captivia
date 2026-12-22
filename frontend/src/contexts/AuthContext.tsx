@@ -15,7 +15,7 @@ import {
   removeStorage,
   writeStorage,
 } from '@/lib/session';
-import { unsubscribeFromPush } from '@/lib/web-push';
+import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
 import { PUSH_TOKEN_KEY, currentNativePushToken, unregisterNativePush } from '@/lib/native-push';
 
 interface User {
@@ -266,12 +266,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = (newToken: string, newUser: User, newRefreshToken?: string) => {
+    const previousToken = readStorage(TOKEN_KEY);
+    const previousUser = parseStoredUser(readStorage(USER_KEY) ?? '');
     setToken(newToken);
     setUser(newUser);
     writeStorage(TOKEN_KEY, newToken);
     writeStorage(USER_KEY, JSON.stringify(newUser));
     if (newRefreshToken) writeStorage(REFRESH_TOKEN_KEY, newRefreshToken);
     else removeStorage(REFRESH_TOKEN_KEY);
+    // Un autre compte recevait ses rappels ici (essai sans compte, session expirée) : ils cessent.
+    // Dans l'app, l'API retire elle-même le jeton du téléphone à l'ancien compte (device-tokens).
+    if (previousUser?.id === newUser.id) return;
+    void (previousToken && previousUser ? unsubscribeFromPush(previousToken) : releaseForeignSubscription(newToken)).catch(() => undefined);
   };
 
   const updateToken = (newToken: string, newRefreshToken?: string) => {

@@ -88,11 +88,12 @@ function sameKey(subscription: PushSubscription, publicKey: string): boolean {
   return a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
+/** Statut HTTP de la réponse, 0 si le serveur est injoignable. */
 async function sendToBackend(
   token: string,
   method: 'POST' | 'DELETE',
   body: unknown,
-): Promise<boolean> {
+): Promise<number> {
   try {
     // authFetch : jeton expiré → refresh puis rejeu (W1-01).
     const res = await authFetch(`${API_URL}/users/me/push-subscriptions`, {
@@ -103,10 +104,15 @@ async function sendToBackend(
       },
       body: JSON.stringify(body),
     });
-    return res.ok;
+    return res.status;
   } catch {
-    return false;
+    return 0;
   }
+}
+
+function register(token: string, subscription: PushSubscription): Promise<number> {
+  const { endpoint, keys } = subscription.toJSON();
+  return sendToBackend(token, 'POST', { endpoint, keys: { p256dh: keys?.p256dh, auth: keys?.auth } });
 }
 
 /**
@@ -177,18 +183,23 @@ export async function subscribeToPush(
       await subscription.unsubscribe();
       subscription = null;
     }
-    const created = subscription === null;
-    subscription ??= await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(publicKey),
-    });
+    const subscribe = () =>
+      registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey),
+      });
+    let created = subscription === null;
+    subscription ??= await subscribe();
 
-    const json = subscription.toJSON();
-    const ok = await sendToBackend(token, 'POST', {
-      endpoint: json.endpoint,
-      keys: { p256dh: json.keys?.p256dh, auth: json.keys?.auth },
-    });
-    if (!ok) {
+    let status = await register(token, subscription);
+    if (status === 403 && !created) {
+      // Abonnement laissé par un autre compte sur ce navigateur : il lui est retiré, un neuf le remplace.
+      await subscription.unsubscribe();
+      subscription = await subscribe();
+      created = true;
+      status = await register(token, subscription);
+    }
+    if (status < 200 || status >= 300) {
       // Le serveur ne connaît pas cet abonnement : on ne garde pas un abonnement orphelin.
       if (created) await subscription.unsubscribe().catch(() => false);
       return { status: 'error' };
@@ -211,4 +222,15 @@ export async function unsubscribeFromPush(token: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/**
+ * Après une connexion : abandonne l'abonnement qu'un autre compte a laissé dans ce navigateur, sans
+ * quoi ses rappels continueraient d'arriver ici. Le serveur oublie l'ancienne adresse au premier
+ * envoi refusé (404/410).
+ */
+export async function releaseForeignSubscription(token: string): Promise<void> {
+  const subscription = await getCurrentSubscription();
+  if (!subscription || (await isEndpointOwned(token, subscription.endpoint)) !== false) return;
+  await subscription.unsubscribe().catch(() => false);
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { api, ApiError, type SpeciesRoutineTemplate } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { ANIMAL_LIMIT_CODE } from '@/lib/guest';
@@ -10,6 +10,7 @@ import { Button, ExternalLink, Field, Steps, cx } from '@/components/ui';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
 import { photoCredit, SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
+import FirstCareStep from './FirstCareStep';
 
 interface SpeciesResult {
   key: number;
@@ -38,25 +39,6 @@ export interface AddAnimalFlowProps {
   cancellable?: boolean;
   className?: string;
 }
-
-const ROUTINE_TYPE_KEYS: Record<string, string> = {
-  nourrissage: 'routines.types.feeding',
-  nettoyage: 'routines.types.cleaning',
-  uvb: 'routines.types.uvb',
-  controle: 'routines.types.health',
-  entretien: 'routines.types.cleaning',
-  changement_eau: 'routines.types.waterChange',
-  nettoyage_habitat: 'routines.types.habitatCleaning',
-  litiere: 'routines.types.litter',
-  promenade: 'routines.types.walk',
-  exercice: 'routines.types.exercise',
-  brossage: 'routines.types.brushing',
-  hygiene: 'routines.types.hygiene',
-  entrainement: 'routines.types.training',
-  controle_materiel: 'routines.types.equipmentCheck',
-};
-
-const FREQUENCIES = ['daily', 'every_2_days', 'every_3_days', 'weekly', 'monthly', 'once', 'hourly', 'custom'];
 
 function SpeciesOption({ species, onSelect }: { species: SpeciesResult; onSelect: () => void }) {
   const t = useTranslations();
@@ -113,6 +95,7 @@ export default function AddAnimalFlow({
   className,
 }: AddAnimalFlowProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const uid = useId();
   const [step, setStep] = useState(preselected ? 1 : 0);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -138,9 +121,7 @@ export default function AddAnimalFlow({
   // Étape 3 : premier soin (routines recommandées de l'espèce, module D)
   const [createdId, setCreatedId] = useState<string | null>(null);
   const [templates, setTemplates] = useState<SpeciesRoutineTemplate[]>([]);
-  const [checked, setChecked] = useState<Set<string>>(new Set());
   const [adding, setAdding] = useState(false);
-  const [templatesError, setTemplatesError] = useState('');
 
   useEffect(() => {
     onBusyChange?.(submitting || adding);
@@ -233,16 +214,13 @@ export default function AddAnimalFlow({
       const id = (created as { id?: string })?.id;
       if (id) {
         try {
-          const list = await api.getRoutineTemplates(id, token);
-          if (list.length > 0) {
-            setCreatedId(id);
-            setTemplates(list);
-            setChecked(new Set(list.map((tpl) => tpl.id)));
-            setStep(2);
-            return;
-          }
+          const list = await api.getRoutineTemplates(id, token, locale);
+          setCreatedId(id);
+          setTemplates(list);
+          setStep(2);
+          return;
         } catch (err) {
-          // Backend sans module D (404/erreur) : le parcours se termine normalement.
+          // Soins conseillés indisponibles : l'animal est créé, le parcours s'arrête là.
           console.error('Error fetching routine templates:', err);
         }
       }
@@ -274,48 +252,6 @@ export default function AddAnimalFlow({
       setSubmitting(false);
     }
   };
-
-  const handleAddRoutines = async () => {
-    if (!createdId || adding) return;
-    const selected = templates.filter((tpl) => checked.has(tpl.id));
-    if (selected.length === 0) {
-      onClose();
-      return;
-    }
-    setAdding(true);
-    setTemplatesError('');
-    try {
-      await Promise.all(
-        selected.map((tpl) =>
-          api.createRoutine(
-            createdId,
-            { type: tpl.type, frequency: tpl.frequency, schedule: tpl.schedule ?? {}, name: tpl.name || undefined, active: true },
-            token,
-          ),
-        ),
-      );
-      onRoutinesAdded?.(selected.length);
-      onClose();
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) return;
-      console.error('Error adding routine templates:', error);
-      setTemplatesError(t(errorKey(error, { fallback: 'animals.errorAdding' })));
-    } finally {
-      setAdding(false);
-    }
-  };
-
-  const toggle = (id: string) =>
-    setChecked((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
-  const typeLabel = (type: string) => (ROUTINE_TYPE_KEYS[type] ? t(ROUTINE_TYPE_KEYS[type]) : type);
-  const frequencyLabel = (frequency: string) =>
-    FREQUENCIES.includes(frequency) ? t(`routines.frequencies.${frequency}`) : frequency;
 
   const stepLabels = [t('onboarding.stepSpecies'), t('onboarding.stepIdentity'), t('onboarding.stepCare')];
   const Heading = `h${headingLevel}` as const;
@@ -473,61 +409,18 @@ export default function AddAnimalFlow({
         </form>
       ) : null}
 
-      {step === 2 ? (
-        <div className="grid gap-4">
-          <div className="grid gap-1">
-            <Heading ref={headingRef} tabIndex={-1} className="m-0 font-display text-h4 font-semibold text-ink outline-none">
-              {t('onboarding.careTitle', { name })}
-            </Heading>
-            <p className="m-0 text-ui text-ink-2">{t('onboarding.careText')}</p>
-          </div>
-          <fieldset className="m-0 grid gap-2 border-0 p-0">
-            <legend className="sr-only">{t('animals.routineTemplates.title')}</legend>
-            {templates.map((tpl) => {
-              const time = (tpl.schedule as { time?: string } | null)?.time;
-              return (
-                <label
-                  key={tpl.id}
-                  className={cx(
-                    'flex cursor-pointer items-start gap-3 rounded-control border px-3 py-3 transition-colors',
-                    checked.has(tpl.id) ? 'border-accent bg-accent-soft' : 'border-line hover:bg-sunken',
-                  )}
-                >
-                  <input type="checkbox" checked={checked.has(tpl.id)} onChange={() => toggle(tpl.id)} className="mt-1 size-4 shrink-0" />
-                  <span className="grid min-w-0 gap-0.5">
-                    <span className="font-medium text-ink">{tpl.name || typeLabel(tpl.type)}</span>
-                    <span className="text-ui text-ink-2">
-                      {tpl.name ? `${typeLabel(tpl.type)} · ` : ''}
-                      {frequencyLabel(tpl.frequency)}
-                      {time ? (
-                        <>
-                          {' · '}
-                          <span className="font-mono">{time}</span>
-                        </>
-                      ) : null}
-                    </span>
-                  </span>
-                </label>
-              );
-            })}
-          </fieldset>
-          <p className="m-0 font-mono text-meta text-ink-2">
-            {t('onboarding.careCount', { checked: checked.size, total: templates.length })}
-          </p>
-          {templatesError ? (
-            <p role="alert" className="m-0 text-ui font-medium text-danger">
-              {templatesError}
-            </p>
-          ) : null}
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={handleAddRoutines} loading={adding} disabled={checked.size === 0}>
-              {t('animals.routineTemplates.addSelected')}
-            </Button>
-            <Button variant="secondary" onClick={onClose} disabled={adding}>
-              {t('onboarding.careLater')}
-            </Button>
-          </div>
-        </div>
+      {step === 2 && createdId ? (
+        <FirstCareStep
+          animalId={createdId}
+          name={name}
+          token={token}
+          templates={templates}
+          headingRef={headingRef}
+          headingLevel={headingLevel}
+          onAdded={onRoutinesAdded}
+          onClose={onClose}
+          onBusyChange={setAdding}
+        />
       ) : null}
     </div>
   );
