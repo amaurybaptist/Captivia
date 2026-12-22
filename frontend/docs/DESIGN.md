@@ -637,7 +637,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
   sans layout de groupe, ils portent leur cadre ; `SiteFooter` devient isomorphe (`useTranslations`)
   pour être importable depuis le composant client `error.tsx`.
 - **Export mobile** : les routes miroir de `mobile/app/` suivent les groupes
-  (`mobile/app/[locale]/(marketing)/animal-public/`) ; `[...rest]` reste écarté du build.
+  (`mobile/app/[locale]/(marketing)/animal-public/`) ; `global-not-found.tsx` est écarté du build.
 
 ### 10.8 Choix du thème (octobre 2026)
 

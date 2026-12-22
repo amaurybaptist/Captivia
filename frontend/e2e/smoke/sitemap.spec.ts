@@ -80,8 +80,15 @@ for (const { path, lang, heading } of [
   });
 }
 
-test('adresse inconnue avec une extension : 404, pas une erreur du serveur', async ({ request }) => {
-  expect((await request.get('/fichier-inconnu.png')).status()).toBe(404);
+test('adresse inconnue avec une extension : la vraie page 404, sans JavaScript', async ({ request }) => {
+  for (const path of ['/fichier-inconnu.png', '/wp-login.php']) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(404);
+    const html = await response.text();
+    expect(html).toContain('<html lang="fr"');
+    expect(html).toContain('<title>Page introuvable');
+    expect(html).toMatch(/<h1[^>]*>Page introuvable/);
+  }
 });
 
 test('404 : la langue de l’adresse voyage aussi dans l’en-tête, que l’hébergeur transmet', async ({ request }) => {

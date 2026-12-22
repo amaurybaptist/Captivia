@@ -32,7 +32,7 @@
 
 Version longue (présentation, dossier presse) : *Captivia est le carnet de santé et l'agenda de vos
 animaux. Vous y notez vaccins, traitements, pesées et rendez-vous ; l'application vous prévient
-avant chaque échéance et vous explique, sources à l'appui, ce que chaque espèce demande.*
+à chaque échéance et vous explique, sources à l'appui, ce que chaque espèce demande.*
 
 ## 2. Accroche
 
@@ -52,7 +52,7 @@ L'ordre est celui de la visite : d'abord ce qu'on ne trouve pas ailleurs, et qu'
 | « Quelle taille de terrarium, quelle température ? Je vais acheter au hasard. » | **Voyez son terrarium ou son aquarium avant de l'acheter.** | Deux vraies scènes de l'atelier d'habitat (gecko léopard, néons) et leurs chiffres, lus dans les données sourcées de l'atelier ; un lien ouvre la même cuve, sans compte. |
 | « Le vétérinaire me demande la date du dernier vaccin, je ne la retrouve pas. » | **Tout ce que le vétérinaire vous demandera, déjà noté.** | Aperçu réel du carnet : vaccins datés avec la prochaine échéance, courbe de poids tracée à chaque pesée, carnet imprimable. |
 | « J'oublie le vermifuge une fois sur deux. » | **Le bon rappel, au bon moment.** | Aperçu réel de l'agenda (frise des soins) : statut de chaque soin (fait, à faire, en retard), rappel par notification ; par e-mail et dans l'agenda du téléphone avec un compte gratuit. |
-| « Sur les forums, chacun dit le contraire. » | **Des réponses sourcées, pas des on-dit.** | Aperçu d'une fiche espèce : statut Liste rouge UICN, besoins chiffrés, sources citées. |
+| « Sur les forums, chacun dit le contraire. » | **Des réponses sourcées, pas des on-dit.** | Aperçu d'une fiche espèce : statut Liste rouge UICN, alimentation, sources citées ; ses valeurs sont celles de la vraie fiche. |
 
 Le reste tient en une ligne chacun, sous « Et aussi », avec ce qu'il faut pour s'en servir (« Sans
 compte » ou « Compte gratuit »). Une ligne n'apparaît que si la fonction est livrée : un interrupteur
@@ -102,11 +102,12 @@ réponses (`landing.paper`) : il ne prévient pas, il reste dans un tiroir, il n
    et atelier d'habitat compris. Premium devient utile quand vous suivez plusieurs animaux.
    *App publiée* : il se souscrit dans l'application mobile, et son tarif y est affiché avant tout
    achat. *Sinon* : il arrivera avec l'application mobile, qui n'est pas encore publiée.
-2. **Faut-il créer un compte ?** — Non. Vous commencez tout de suite, sans compte. Un compte gratuit
-   sert à sauvegarder vos données et à les retrouver sur un autre appareil.
+2. **Faut-il créer un compte ?** — Non. Vous commencez tout de suite, sans compte. Le carnet est
+   alors effacé après 90 jours sans visite (`GUEST_RETENTION_DAYS`). Un compte gratuit le garde et vous le
+   rend sur un autre appareil.
 3. **Quels animaux puis-je suivre ?** — Chiens, chats, lapins et rongeurs, oiseaux, reptiles,
    amphibiens, poissons, chevaux, volailles… Les fiches s'appuient sur GBIF, la base mondiale de
-   la biodiversité, et s'enrichissent régulièrement.
+   la biodiversité, et s'enrichissent régulièrement. Un banc de poissons tient dans une seule fiche.
 4. **Captivia remplace-t-il mon vétérinaire ?** — Non, et ce n'est pas son rôle. Captivia vous aide
    à ne rien oublier et à arriver en consultation avec un historique complet. Les fiches santé
    indiquent ce qui doit vous amener à consulter.
@@ -114,7 +115,8 @@ réponses (`landing.paper`) : il ne prévient pas, il reste dans un tiroir, il n
    à Francfort, en Allemagne. Elles ne sont ni vendues ni louées, et vous pouvez les supprimer à
    tout moment.
 6. **Sur quels appareils fonctionne Captivia ?** — Sur ordinateur, tablette et téléphone, dans le
-   navigateur. *Par store en ligne* : l'app existe aussi pour Android et iOS, avec le même compte.
+   navigateur. *Tant que l'app iOS n'est pas publiée* : sur iPhone, ajoutez Captivia à l'écran d'accueil
+   pour recevoir les notifications. *Par store en ligne* : l'app existe aussi pour Android et iOS, avec le même compte.
 
 ## 6. Micro-copies des boutons et liens
 
@@ -139,7 +141,7 @@ réponses (`landing.paper`) : il ne prévient pas, il reste dans un tiroir, il n
 | 4 | Son habitat, son carnet, ses rappels. | atelier d'habitat, 3 aperçus réels (carnet, agenda, fiche), puis « Et aussi » |
 | 5 | Du chat du salon au gecko du terrarium. | diversité des espèces, photos |
 | 6 | Gratuit pour un animal. Premium quand la famille s'agrandit. | offre Sans compte / Gratuit / Premium ; lignes de `src/lib/offer.ts`, les mêmes que la page Abonnement |
-| 7 | Le carnet de votre animal ne regarde que vous. | confiance : vie privée, Europe, sources |
+| 7 | Le carnet de votre animal ne regarde que vous. | confiance : vie privée, lieu des données, aucun cookie publicitaire |
 | 8 | Une espèce en tête ? | recherche de fiches (fonction réelle, secondaire) |
 | 9 | Les questions qu'on nous pose | FAQ |
 | 10 | Commencez par celui qui dort sur le canapé. | dernier appel à l'action |

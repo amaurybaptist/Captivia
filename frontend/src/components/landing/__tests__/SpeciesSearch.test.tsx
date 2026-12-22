@@ -107,3 +107,44 @@ describe('SpeciesSearch', () => {
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('home.noResults'));
   });
 });
+
+/** Deux recherches rapprochées : seule la dernière a le droit d'écrire. */
+describe('SpeciesSearch : réponses en retard', () => {
+  const answers: ((value: unknown) => void)[] = [];
+  const group = (name: string) => screen.getByRole('button', { name });
+  const species = (key: number, scientificName: string) => ({ results: [{ key, scientificName }], total: 1 });
+
+  beforeEach(() => {
+    answers.length = 0;
+    searchSpecies.mockReset().mockImplementation(() => new Promise((resolve) => answers.push(resolve)));
+  });
+
+  it('un groupe choisi ensuite garde ses propres résultats', async () => {
+    render(<SpeciesSearch />);
+    fireEvent.click(group('Mammalia'));
+    fireEvent.click(group('Aves'));
+    await act(async () => answers[1](species(2, 'Aves test')));
+    await act(async () => answers[0](species(1, 'Mammalia test')));
+    expect(document.body).toHaveTextContent('Aves test');
+    expect(document.body).not.toHaveTextContent('Mammalia test');
+  });
+
+  it('un groupe désélectionné pendant la recherche n’affiche rien', async () => {
+    render(<SpeciesSearch />);
+    fireEvent.click(group('Mammalia'));
+    fireEvent.click(group('Mammalia'));
+    await act(async () => answers[0](species(1, 'Mammalia test')));
+    expect(document.body).not.toHaveTextContent('Mammalia test');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('Échap avant l’arrivée des suggestions les annule', async () => {
+    jest.useFakeTimers();
+    render(<SpeciesSearch />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'boa' } });
+    fireEvent.keyDown(screen.getByRole('searchbox'), { key: 'Escape' });
+    await act(async () => void (await jest.advanceTimersByTimeAsync(400)));
+    expect(searchSpecies).not.toHaveBeenCalled();
+    jest.useRealTimers();
+  });
+});

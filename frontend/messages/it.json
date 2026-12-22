@@ -639,10 +639,10 @@
       },
       "dog": {
         "title": "Un cane anziano",
-        "treatment": "Un promemoria per ogni dose della sua terapia.",
-        "vaccines": "La data del prossimo vaccino, segnalata prima che passi.",
+        "treatment": "Un promemoria per la sua terapia, ogni giorno o ogni poche ore.",
+        "vaccines": "Il prossimo vaccino visibile un mese prima, e una notifica il giorno stesso.",
         "print": "Vaccini, dosi e pesate su un foglio da stampare prima della visita.",
-        "cta": "Apri il suo libretto"
+        "cta": "Crea il suo libretto"
       }
     },
     "paper": {
@@ -689,7 +689,7 @@
       },
       "care": {
         "dewormTitle": "Sverminazione",
-        "dewormDetail": "Moka · 1 compressa",
+        "dewormDetail": "Moka · compressa",
         "feedTitle": "Pasto",
         "feedDetail": "Pixel · 5 grilli spolverati di calcio",
         "terrariumTitle": "Pulizia del terrario",
@@ -714,13 +714,19 @@
       "geckoStatus": "Stato IUCN",
       "geckoLc": "Minor preoccupazione",
       "geckoTipLabel": "Buono a sapersi",
-      "geckoTip": "Una coda spessa indica un geco ben nutrito. Se si assottiglia, parlane con il veterinario.",
-      "vaccineCore": "Cimurro, parvovirosi, leptospirosi",
-      "publicDomain": "Pubblico dominio"
+      "geckoTip": "Dimagrisce senza motivo o la coda diventa molto sottile? Portalo dal veterinario.",
+      "vaccineCore": "Leptospirosi",
+      "publicDomain": "Pubblico dominio",
+      "geckoDiet": "Alimentazione",
+      "geckoDietValue": "insetti vivi, calcio",
+      "geckoActivity": "Attività",
+      "geckoActivityValue": "di notte",
+      "geckoLevel": "Livello",
+      "geckoLevelValue": "principiante"
     },
     "tour": {
       "title": "Il suo habitat, il suo libretto, i suoi promemoria.",
-      "intro": "Schermate dell’app con animali di esempio: Moka il cane, Pixel il geco leopardo e un banco di neon.",
+      "intro": "Schermate dell’app con animali di esempio: Moka il cane, Pixel il geco leopardo e un banco di neon. Per seguirne più di uno serve Premium.",
       "previewNote": "Anteprima dell’app, dati di esempio",
       "soon": "Presto",
       "record": {
@@ -804,7 +810,7 @@
       "horse": "Testa di un cavallo grigio chiaro con la cavezza, dalla lunga criniera",
       "hen": "Gallina rossiccia con cresta rossa, di profilo",
       "catStraw": "Gatto rosso e bianco sdraiato al sole sulla paglia",
-      "leopardGecko": "Geco leopardino maculato sulla sabbia",
+      "leopardGecko": "Geco leopardo maculato sulla sabbia",
       "cockatiels": "Tre calopsiti in fila su un ramo"
     },
     "galleryNames": {
@@ -819,12 +825,11 @@
     },
     "offer": {
       "title": "Gratis per un animale. Premium quando la famiglia cresce.",
-      "intro": "Inizia senza account, poi creane uno per salvare i tuoi dati.",
       "caption": "Cosa include ogni formula",
       "feature": "Cosa include",
       "guest": "Senza account",
       "guestPrice": "Gratis",
-      "guestHint": "Su questo dispositivo",
+      "guestHint": "Eliminato dopo 90 giorni senza visite",
       "free": "Account gratuito",
       "freePrice": "Gratis",
       "freeHint": "Salvato e sincronizzato",
@@ -843,16 +848,12 @@
     "trust": {
       "title": "Il libretto del tuo animale riguarda solo te.",
       "private": {
-        "title": "Privato per impostazione",
+        "title": "Privato per impostazione predefinita",
         "body": "Solo tu vedi il libretto. Decidi tu cosa condividere, e puoi smettere in qualsiasi momento."
       },
       "europe": {
-        "title": "Ospitato in Europa",
+        "title": "I tuoi dati a Francoforte",
         "body": "Il server e il database di Captivia si trovano a Francoforte, in Germania."
-      },
-      "sources": {
-        "title": "Fonti, non voci",
-        "body": "Wikipedia, GBIF, Lista rossa IUCN, CITES: ogni scheda cita le proprie."
       },
       "noAds": {
         "title": "Nessun cookie pubblicitario",
@@ -883,11 +884,11 @@
       },
       "account": {
         "q": "Serve un account?",
-        "a": "No. Inizi subito, senza account. Un account gratuito serve a salvare i tuoi dati e a ritrovarli su un altro dispositivo."
+        "a": "No. Inizi subito, senza account; in quel caso il libretto viene eliminato dopo 90 giorni senza visite. Un account gratuito lo conserva e te lo porta su un altro dispositivo."
       },
       "animals": {
         "q": "Quali animali posso seguire?",
-        "a": "Cani, gatti, conigli e roditori, uccelli, rettili, anfibi, pesci, cavalli, pollame… Le schede si basano su GBIF, il database mondiale della biodiversità, e si arricchiscono regolarmente."
+        "a": "Cani, gatti, conigli e roditori, uccelli, rettili, anfibi, pesci, cavalli, pollame… Le schede si basano su GBIF, il database mondiale della biodiversità, e si arricchiscono regolarmente. Un banco di pesci sta in un solo libretto."
       },
       "vet": {
         "q": "Captivia sostituisce il mio veterinario?",
@@ -900,7 +901,8 @@
       "devices": {
         "q": "Su quali dispositivi funziona Captivia?",
         "a": "Su computer, tablet e telefono, nel browser.",
-        "apps": "C’è anche un’app per {platforms}, con lo stesso account."
+        "apps": "C’è anche un’app per {platforms}, con lo stesso account.",
+        "iphone": "Su iPhone, aggiungi Captivia alla schermata Home per ricevere le notifiche."
       }
     },
     "final": {
@@ -1440,7 +1442,7 @@
     "registerTitle": "Registrati",
     "resetPasswordTitle": "Reimposta la password",
     "settingsTitle": "Impostazioni",
-    "speciesDescription": "{name}: scheda pratica completa su habitat, alimentazione, comportamento, salute e normativa.",
+    "speciesDescription": "{name}: habitat, alimentazione, comportamento, salute e normativa.",
     "speciesFallbackDescription": "Scheda pratica di una specie: habitat, alimentazione, comportamento, salute e normativa.",
     "speciesTitle": "Scheda della specie",
     "storeDescription": "Attrezzatura, alimenti e accessori consigliati in base alle esigenze di ogni specie, con link di affiliazione chiaramente indicati.",
@@ -1754,7 +1756,7 @@
     "statusPlan": "Piano",
     "renewsLabel": "Rinnovo il",
     "endsLabel": "Accesso fino al",
-    "choiceTitle": "Due piani, la stessa cura",
+    "choiceTitle": "Gratis o Premium",
     "freeName": "Gratis",
     "freeAudience": "Per un animale",
     "freePrice": "0 €",
@@ -1773,7 +1775,7 @@
     "featureColumn": "Funzione",
     "features": {
       "animals": "Animali seguiti",
-      "record": "Libretto sanitario: vaccini, trattamenti, pesate, visite",
+      "record": "Libretto sanitario: vaccini, terapie, pesate, visite",
       "reminders": "Promemoria e agenda delle cure",
       "print": "Libretto stampabile per il veterinario",
       "species": "Schede delle specie, con le fonti",
@@ -1781,7 +1783,7 @@
       "publicPage": "Pagina pubblica e codice QR dell’animale",
       "breeding": "Monitoraggio della riproduzione",
       "habitat": "Progettazione dell’habitat in 3D",
-      "sync": "Backup, più dispositivi, agenda del telefono",
+      "sync": "Backup, più dispositivi, promemoria via e-mail, agenda del telefono",
       "habitatProjects": "Habitat: spostare l’arredo e salvare i progetti",
       "dangers": "Pericoli: alimenti, piante e prodotti",
       "readings": "Misurazioni dell’acquario o del terrario",
@@ -1803,7 +1805,9 @@
     "premiumPriceNoteLater": "Disponibile con l’app mobile, non ancora pubblicata.",
     "whereTitleLater": "Premium arriverà con l’app mobile",
     "whereTextLater": "Non è ancora pubblicata, e il sito non accetta pagamenti. Fino ad allora, il tuo piano gratuito non cambia.",
-    "faq1ALater": "Nell’app mobile Captivia, quando sarà pubblicata. Il sito mostrerà il tuo abbonamento, ma non vende nulla."
+    "faq1ALater": "Nell’app mobile Captivia, quando sarà pubblicata. Il sito mostrerà il tuo abbonamento, ma non vende nulla.",
+    "faq3ALater": "La prova senza account copre un animale. Crea un account quando vuoi: il tuo animale e il suo libretto restano salvati.",
+    "premiumPriceLater": "In arrivo"
   },
   "speciesSearch": {
     "title": "Specie",

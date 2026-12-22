@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '../../i18n/routing';
 import { getSiteUrl, languageAlternates, localizedPath } from '@/lib/seo';
+import { shippedPublicPaths } from '@/lib/shipped-features';
 
 /**
  * Pages publiques indexables ('' = accueil). Les pages privées (connexion, inscription,
@@ -10,7 +11,6 @@ const PUBLIC_PATHS = [
   '',
   '/especes',
   '/habitat',
-  '/jeu',
   '/guides',
   '/magasin',
   '/transparency',
@@ -20,6 +20,7 @@ const PUBLIC_PATHS = [
   '/sources-et-licences',
   '/suppression-compte',
   '/accessibilite',
+  ...shippedPublicPaths(),
 ];
 
 const absolute = (site: string, relative: string) => `${site}${relative === '/' ? '' : relative}`;

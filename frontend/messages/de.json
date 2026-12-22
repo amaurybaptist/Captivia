@@ -639,10 +639,10 @@
       },
       "dog": {
         "title": "Ein alter Hund",
-        "treatment": "Eine Erinnerung an jede Gabe seines Medikaments.",
-        "vaccines": "Der nächste Impftermin, angekündigt, bevor er verstreicht.",
-        "print": "Impfungen, Dosen und Gewicht auf einem Blatt, zum Ausdrucken vor dem Tierarzttermin.",
-        "cta": "Sein Heft öffnen"
+        "treatment": "Eine Erinnerung an sein Medikament, täglich oder alle paar Stunden.",
+        "vaccines": "Die nächste Impfung einen Monat vorher angezeigt, und eine Benachrichtigung am Tag selbst.",
+        "print": "Impfungen, Dosierungen und Gewicht auf einem Blatt, zum Ausdrucken vor dem Tierarzttermin.",
+        "cta": "Sein Heft anlegen"
       }
     },
     "paper": {
@@ -689,7 +689,7 @@
       },
       "care": {
         "dewormTitle": "Entwurmung",
-        "dewormDetail": "Moka · 1 Tablette",
+        "dewormDetail": "Moka · Tablette",
         "feedTitle": "Fütterung",
         "feedDetail": "Pixel · 5 mit Kalzium bestäubte Heimchen",
         "terrariumTitle": "Terrarium reinigen",
@@ -714,13 +714,19 @@
       "geckoStatus": "IUCN-Status",
       "geckoLc": "Nicht gefährdet",
       "geckoTipLabel": "Gut zu wissen",
-      "geckoTip": "Ein dicker Schwanz zeigt einen gut genährten Gecko. Wird er dünner, sprechen Sie mit dem Tierarzt.",
-      "vaccineCore": "Staupe, Parvovirose, Leptospirose",
-      "publicDomain": "Gemeinfrei"
+      "geckoTip": "Nimmt er grundlos ab oder wird der Schwanz sehr dünn? Dann gehört er zum Tierarzt.",
+      "vaccineCore": "Leptospirose",
+      "publicDomain": "Gemeinfrei",
+      "geckoDiet": "Ernährung",
+      "geckoDietValue": "lebende Insekten, Kalzium",
+      "geckoActivity": "Aktiv",
+      "geckoActivityValue": "nachts",
+      "geckoLevel": "Erfahrung",
+      "geckoLevelValue": "für Einsteiger"
     },
     "tour": {
       "title": "Habitat, Gesundheitsheft, Erinnerungen.",
-      "intro": "Bildschirme aus der App mit Beispieltieren: Moka der Hund, Pixel der Leopardgecko und ein Schwarm Neonsalmler.",
+      "intro": "Bildschirme aus der App mit Beispieltieren: Moka der Hund, Pixel der Leopardgecko und ein Schwarm Neonsalmler. Mehrere Tiere gleichzeitig: mit Premium.",
       "previewNote": "App-Vorschau, Beispieldaten",
       "soon": "Demnächst",
       "record": {
@@ -819,12 +825,11 @@
     },
     "offer": {
       "title": "Kostenlos für ein Tier. Premium, wenn die Familie wächst.",
-      "intro": "Starten Sie ohne Konto und legen Sie eines an, um Ihre Daten zu sichern.",
       "caption": "Was in welcher Variante enthalten ist",
       "feature": "Leistungen",
       "guest": "Ohne Konto",
       "guestPrice": "Kostenlos",
-      "guestHint": "Auf diesem Gerät",
+      "guestHint": "Wird nach 90 Tagen ohne Besuch gelöscht",
       "free": "Kostenloses Konto",
       "freePrice": "Kostenlos",
       "freeHint": "Gesichert und synchronisiert",
@@ -847,12 +852,8 @@
         "body": "Nur Sie sehen das Heft. Sie entscheiden, was Sie teilen, und können es jederzeit beenden."
       },
       "europe": {
-        "title": "In Europa gehostet",
+        "title": "Ihre Daten in Frankfurt",
         "body": "Server und Datenbank von Captivia stehen in Frankfurt am Main."
-      },
-      "sources": {
-        "title": "Quellen statt Gerüchte",
-        "body": "Wikipedia, GBIF, die Rote Liste der IUCN, CITES: Jedes Porträt nennt seine eigenen."
       },
       "noAds": {
         "title": "Keine Werbe-Cookies",
@@ -883,15 +884,15 @@
       },
       "account": {
         "q": "Brauche ich ein Konto?",
-        "a": "Nein. Sie legen sofort los, ohne Konto. Ein kostenloses Konto sichert Ihre Daten, damit Sie sie auf einem anderen Gerät wiederfinden."
+        "a": "Nein. Sie legen sofort los, ohne Konto; das Heft wird dann nach 90 Tagen ohne Besuch gelöscht. Ein kostenloses Konto bewahrt es auf und bringt es auf ein anderes Gerät."
       },
       "animals": {
         "q": "Welche Tiere kann ich erfassen?",
-        "a": "Hunde, Katzen, Kaninchen und Nager, Vögel, Reptilien, Amphibien, Fische, Pferde, Geflügel … Die Porträts stützen sich auf GBIF, die weltweite Biodiversitätsdatenbank, und werden laufend ergänzt."
+        "a": "Hunde, Katzen, Kaninchen und Nager, Vögel, Reptilien, Amphibien, Fische, Pferde, Geflügel … Die Porträts stützen sich auf GBIF, die weltweite Biodiversitätsdatenbank, und werden laufend ergänzt. Ein Fischschwarm passt in ein einziges Heft."
       },
       "vet": {
         "q": "Ersetzt Captivia meinen Tierarzt?",
-        "a": "Nein, das ist auch nicht ihre Aufgabe. Captivia hilft Ihnen, nichts zu vergessen und mit einer vollständigen Krankengeschichte in die Praxis zu kommen. Die Gesundheitsporträts sagen, wann ein Besuch angezeigt ist."
+        "a": "Nein, das ist auch nicht der Zweck. Captivia hilft Ihnen, nichts zu vergessen und mit einer vollständigen Krankengeschichte in die Praxis zu kommen. Die Gesundheitsporträts sagen, wann ein Besuch angezeigt ist."
       },
       "data": {
         "q": "Wo werden die Daten meines Tieres gespeichert?",
@@ -900,7 +901,8 @@
       "devices": {
         "q": "Auf welchen Geräten läuft Captivia?",
         "a": "Auf Computer, Tablet und Smartphone, im Browser.",
-        "apps": "Es gibt auch eine App für {platforms}, mit demselben Konto."
+        "apps": "Es gibt auch eine App für {platforms}, mit demselben Konto.",
+        "iphone": "Fügen Sie Captivia auf dem iPhone zum Home-Bildschirm hinzu, um Benachrichtigungen zu erhalten."
       }
     },
     "final": {
@@ -1382,13 +1384,13 @@
   "subscription": {
     "monthly": "Monatlich",
     "yearly": "Jährlich",
-    "statusTitle": "Dein Abonnement",
+    "statusTitle": "Ihr Abonnement",
     "sourceLabel": "Abgeschlossen über",
     "sourceAPPLE": "App Store",
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Vom Captivia-Team aktiviert",
     "billingIssue": "Zahlungsproblem: Aktualisieren Sie Ihre Zahlungsmethode im Store.",
-    "expired": "Dein Abonnement ist abgelaufen.",
+    "expired": "Ihr Abonnement ist abgelaufen.",
     "manage": "Abonnement verwalten"
   },
   "legal": {
@@ -1432,7 +1434,7 @@
     "accountDeletionDescription": "So löschen Sie Ihr Captivia-Konto und Ihre personenbezogenen Daten, in der App oder per E-Mail.",
     "accountDeletionTitle": "Konto löschen",
     "animalsTitle": "Meine Tiere",
-    "carnetTitle": "Gesundheitsakte",
+    "carnetTitle": "Gesundheitsheft",
     "defaultTitle": "Captivia — Gesundheitsheft und Erinnerungen für Ihre Tiere",
     "description": "Impfungen, Behandlungen, Wiegen, Tierarzttermine: Captivia merkt sie sich für Sie und erinnert Sie zur rechten Zeit. Artenporträts mit Quellen, kostenlos für ein Tier.",
     "forgotPasswordTitle": "Passwort vergessen",
@@ -1440,15 +1442,15 @@
     "registerTitle": "Registrieren",
     "resetPasswordTitle": "Passwort zurücksetzen",
     "settingsTitle": "Einstellungen",
-    "speciesDescription": "{name}: praktisches Artenporträt zu Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
+    "speciesDescription": "{name}: Haltung, Ernährung, Verhalten, Gesundheit und Vorschriften.",
     "speciesFallbackDescription": "Praktisches Artenporträt: Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
     "speciesTitle": "Artenporträt",
     "storeDescription": "Ausstattung, Futter und Zubehör, empfohlen nach den Bedürfnissen jeder Art, mit klar gekennzeichneten Affiliate-Links.",
     "storeTitle": "Shop",
     "agendaTitle": "Pflegekalender",
     "verifyEmailTitle": "Bestätigung der E-Mail-Adresse",
-    "speciesSearchTitle": "Artensteckbriefe",
-    "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihren Steckbrief: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
+    "speciesSearchTitle": "Artenporträts",
+    "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihr Porträt: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
     "communityTitle": "Community",
     "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
     "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
@@ -1754,7 +1756,7 @@
     "statusPlan": "Tarif",
     "renewsLabel": "Verlängerung am",
     "endsLabel": "Zugang bis",
-    "choiceTitle": "Zwei Tarife, dieselbe Sorgfalt",
+    "choiceTitle": "Kostenlos oder Premium",
     "freeName": "Kostenlos",
     "freeAudience": "Für ein Tier",
     "freePrice": "0 €",
@@ -1781,7 +1783,7 @@
       "publicPage": "Öffentliche Seite und QR-Code des Tieres",
       "breeding": "Zuchtdokumentation",
       "habitat": "Habitatplaner in 3D",
-      "sync": "Sicherung, mehrere Geräte, Smartphone-Kalender",
+      "sync": "Sicherung, mehrere Geräte, Erinnerungen per E-Mail, Smartphone-Kalender",
       "habitatProjects": "Planer: Einrichtung umstellen, Projekte speichern",
       "dangers": "Gefahren: Lebensmittel, Pflanzen und Produkte",
       "readings": "Messwerte für Aquarium oder Terrarium",
@@ -1803,7 +1805,9 @@
     "premiumPriceNoteLater": "Erhältlich mit der mobilen App, die noch nicht erschienen ist.",
     "whereTitleLater": "Premium kommt mit der mobilen App",
     "whereTextLater": "Sie ist noch nicht erschienen, und auf der Website gibt es keine Zahlungen. Bis dahin bleibt Ihre kostenlose Variante unverändert.",
-    "faq1ALater": "In der mobilen Captivia-App, sobald sie erschienen ist. Die Website wird Ihr Abo anzeigen, verkauft aber nichts."
+    "faq1ALater": "In der mobilen Captivia-App, sobald sie erschienen ist. Die Website wird Ihr Abo anzeigen, verkauft aber nichts.",
+    "faq3ALater": "Ohne Konto können Sie ein Tier erfassen. Legen Sie ein Konto an, wann Sie möchten: Ihr Tier und sein Heft bleiben erhalten.",
+    "premiumPriceLater": "Kommt noch"
   },
   "speciesSearch": {
     "title": "Arten",

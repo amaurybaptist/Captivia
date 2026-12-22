@@ -7,6 +7,12 @@ import { publishedStoreLinks } from '@/lib/store-links';
 import { buildPageMetadata, defaultShareImage, getSiteUrl, localizedPath, SITE_NAME } from '@/lib/seo';
 import { Faq, FinalCta, Gallery, Hero, Offer, Paper, Profiles, SearchSection, Tour, Trust } from '@/components/landing/LandingSections';
 
+/**
+ * `/inconnu.png` : le middleware laisse passer les adresses à extension, et celle-ci serait prise pour une langue.
+ * Refusée avant le rendu, elle reçoit la vraie page 404 (`global-not-found.tsx`) et non un document vide.
+ */
+export const dynamicParams = false;
+
 type Props = { params: Promise<{ locale: string }> };
 
 /** Accueil : titre complet (sans le suffixe du template), description, carte sociale grand format. */
@@ -37,7 +43,7 @@ function StructuredData({ locale, description, offer }: { locale: string; descri
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': organization, name: SITE_NAME, url: site, logo: `${site}/icon.png` },
-      { '@type': 'WebSite', '@id': `${site}/#website`, name: SITE_NAME, url, inLanguage: locale, publisher: { '@id': organization } },
+      { '@type': 'WebSite', '@id': `${site}/#website`, name: SITE_NAME, url: site, inLanguage: [...routing.locales], publisher: { '@id': organization } },
       {
         '@type': 'SoftwareApplication',
         name: SITE_NAME,
@@ -62,7 +68,6 @@ function StructuredData({ locale, description, offer }: { locale: string; descri
 
 export default async function LandingPage({ params }: Props) {
   const { locale } = await params;
-  // `/inconnu.png` : le middleware laisse passer les adresses à extension, et celle-ci est alors prise pour une langue.
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'landing' });

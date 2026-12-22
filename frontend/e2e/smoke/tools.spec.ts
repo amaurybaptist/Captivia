@@ -130,7 +130,7 @@ test.describe('Outils du compte', () => {
     const premium = page.getByRole('article', { name: /Premium/ });
     await expect(free.getByText('Votre formule', { exact: true })).toBeVisible();
     await expect(premium.getByText('Votre formule', { exact: true })).toHaveCount(0);
-    await expect(premium.getByText('Abonnement mensuel ou annuel')).toBeVisible();
+    await expect(premium.getByText('À venir', { exact: true })).toBeVisible();
     await expect(premium.getByText('Proposé avec l’application mobile, pas encore publiée.')).toBeVisible();
     // Le tarif vient des stores : aucun montant d'abonnement codé en dur, aucun achat sur le site.
     await expect(premium).not.toContainText(/\d+[,.]\d{2}\s?€|€\s?\d/);

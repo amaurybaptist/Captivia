@@ -32,7 +32,7 @@ export interface SampleCare {
 export const TODAY_CARE: SampleCare[] = [
   { id: 't1', day: -1, care: 'terrarium', kind: 'cleaning', status: 'overdue' },
   { id: 't2', day: 0, time: '08:00', care: 'deworm', kind: 'medication', status: 'done' },
-  { id: 't3', day: 0, time: '12:30', care: 'feed', kind: 'feeding', status: 'due', actionable: true },
+  { id: 't3', day: 0, time: '19:30', care: 'feed', kind: 'feeding', status: 'due', actionable: true },
 ];
 
 /** Agenda : les jours suivants. */
@@ -47,6 +47,9 @@ export const UPCOMING_CARE: SampleCare[] = [
 export const DOG_WEIGHTS = [28.6, 29.1, 28.9, 29.4, 29.8];
 export const LAST_WEIGHING_DAYS = -12;
 export const NEXT_VACCINE_DAYS = 6;
+
+/** Fiche du gecko : sources que cite sa partie santé (`backend/prisma/species-data.ts`). */
+export const GECKO_SHEET_SOURCES = ['pubmed.ncbi.nlm.nih.gov', 'ivis.org'];
 
 /** Vaccins de Moka : ancienneté du dernier acte, en mois. */
 export const DOG_VACCINES = [

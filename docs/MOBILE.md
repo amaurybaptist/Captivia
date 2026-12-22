@@ -58,8 +58,8 @@ joints par le code natif : rien à ajouter à la CSP non plus.
 
 1. Écarte temporairement les fichiers web incompatibles avec `output: 'export'` :
    `src/proxy.ts` (middleware next-intl), `src/app/api/**`, `src/app/.well-known/**` (fichiers
-   d'association, servis par le site), `src/app/[locale]/[...rest]` (404 en
-   `force-dynamic`), le layout SEO de `species/[id]` (fetch API), `manifest.ts`, `robots.ts`, `sitemap.ts`.
+   d'association, servis par le site), `src/app/global-not-found.tsx` (404 du
+   site), les images de partage (`[locale]/og.jpg`, `og/`), le layout SEO de `species/[id]` (fetch API), `manifest.ts`, `robots.ts`, `sitemap.ts`.
 2. Copie les overlays de `mobile/app/**` dans `src/app/**`.
 3. Lance `next build` avec `MOBILE_BUILD=1` : `output: 'export'`, `trailingSlash: true`,
    `images.unoptimized`, sans `headers()`/rewrites, `NEXT_PUBLIC_MOBILE_BUILD=1` inliné.

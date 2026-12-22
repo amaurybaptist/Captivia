@@ -9,9 +9,7 @@ import Figure from '@/components/ui/Figure';
 import { TaskPill } from '@/components/ui/Pills';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Tip from '@/components/ui/Tip';
-import { formatDimensions, formatNeed, sourceHost } from '@/components/habitat/studio/format';
 import { PHOTOS, photoSources } from '@/content/photos';
-import { startingDimensions } from '@/lib/habitat/studio/sizing';
 import { getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
 import { PreviewFrame } from './PreviewFrame';
 import { WeightCurve } from './WeightCurve';
@@ -19,6 +17,7 @@ import {
   DOG_VACCINES,
   DOG_WEIGHTS,
   GECKO_LAST_WEIGHING_MONTHS,
+  GECKO_SHEET_SOURCES,
   LAST_WEIGHING_DAYS,
   NEXT_VACCINE_DAYS,
   SAMPLE_DOG,
@@ -67,7 +66,8 @@ async function loadSample(locale: string) {
 /** Écran « Aujourd'hui » (haut de page) : pastilles du jour, frise des soins. */
 export async function TodayPreview({ locale, className }: Props & { className?: string }) {
   const { t, statusLabels, toItems } = await loadSample(locale);
-  const due = TODAY_CARE.filter((c) => c.day === 0).length;
+  // Comme le tableau de bord : un soin fait ne compte plus.
+  const due = TODAY_CARE.filter((c) => c.day === 0 && c.status === 'due').length;
   const overdue = TODAY_CARE.filter((c) => c.status === 'overdue').length;
   const dueLabel = t('sample.dueToday', { count: due });
   const overdueLabel = t('sample.overdue', { count: overdue });
@@ -189,21 +189,14 @@ export async function RemindersPreview({ locale }: Props) {
 }
 
 /**
- * Fiche espèce du gecko léopard. Tailles et réglages viennent des données de l'atelier d'habitat,
- * sources comprises : l'accueil ne peut pas annoncer une autre température que l'app.
+ * Fiche espèce du gecko léopard, telle que `/species` l'affiche (`backend/prisma/species-data.ts`). Aucune
+ * température ici : celles de la fiche et de l'atelier d'habitat diffèrent encore.
  */
 export async function SpeciesPreview({ locale }: Props) {
   const [{ t }, th] = await Promise.all([loadSample(locale), getTranslations({ locale, namespace: 'habitatStudio' })]);
   const species = getHabitatSpecies('leopard')!;
-  const { air } = species;
   const name = habitatSpeciesName(species, locale);
-  const facts: [string, string | null][] = [
-    [th('dimensions.useRecommended'), formatDimensions(locale, startingDimensions(species))],
-    [th('conditions.basking'), formatNeed(locale, air?.baskingMin, air?.baskingMax, '°C')],
-    [th('conditions.cool'), formatNeed(locale, air?.coolMin, air?.coolMax, '°C')],
-    [th('conditions.humidity'), formatNeed(locale, air?.humidityMin, air?.humidityMax, '%')],
-  ];
-  const hosts = [...new Set(species.sources.map(sourceHost))];
+  const facts = (['geckoDiet', 'geckoActivity', 'geckoLevel'] as const).map((key) => [t(`sample.${key}`), t(`sample.${key}Value`)]);
 
   return (
     <PreviewFrame
@@ -211,21 +204,19 @@ export async function SpeciesPreview({ locale }: Props) {
       description={`${name}, ${species.scientificName}. ${t('tour.species.title')}`}
       // Le catalogue note cette licence en français.
       credits={[{ ...PHOTOS.leopardGecko.credit, license: t('sample.publicDomain') }]}
-      deferred="min-h-[39.5rem] sm:min-h-[25rem]"
+      deferred="min-h-[37rem] sm:min-h-[24rem]"
     >
       <div className="grid gap-4">
         <SectionHeader level={3} title={name} latin={species.scientificName} authority="(Blyth, 1854)" />
         <div className="grid gap-4 sm:grid-cols-2">
           <Figure {...photoSources('leopardGecko')} alt="" ratio="3/2" creditPlacement="external" fallbackKind="reptile" sizes="(min-width: 1024px) 260px, 90vw" />
           <dl className="m-0 grid content-start gap-1.5 text-ui">
-            {facts.map(([label, value]) =>
-              value ? (
-                <div key={label} className="flex items-baseline justify-between gap-3 border-b border-dotted border-line pb-1.5">
-                  <dt className="text-ink-2">{label}</dt>
-                  <dd className="m-0 text-right font-mono text-meta text-ink">{value}</dd>
-                </div>
-              ) : null,
-            )}
+            {facts.map(([label, value]) => (
+              <div key={label} className="flex items-baseline justify-between gap-3 border-b border-dotted border-line pb-1.5">
+                <dt className="text-ink-2">{label}</dt>
+                <dd className="m-0 text-right text-ink">{value}</dd>
+              </div>
+            ))}
             <div className="flex items-center justify-between gap-3 pt-0.5">
               <dt className="text-ink-2">{t('sample.geckoStatus')}</dt>
               <dd className="m-0">
@@ -234,7 +225,7 @@ export async function SpeciesPreview({ locale }: Props) {
             </div>
           </dl>
         </div>
-        <Tip label={t('sample.geckoTipLabel')} source={`${th('conditions.sources')} ${hosts.join(' · ')}`}>
+        <Tip label={t('sample.geckoTipLabel')} source={`${th('conditions.sources')} ${GECKO_SHEET_SOURCES.join(' · ')}`}>
           {t('sample.geckoTip')}
         </Tip>
       </div>

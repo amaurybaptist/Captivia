@@ -30,10 +30,10 @@ jest.mock('@/lib/community-flag', () => ({
 }));
 
 import { Faq, Offer, Paper, Profiles, TourMore } from '../LandingSections';
-import { RemindersPreview, SpeciesPreview } from '../AppPreviews';
+import { RemindersPreview, SpeciesPreview, TodayPreview } from '../AppPreviews';
 import { NextIntlClientProvider } from 'next-intl';
 import { WEIGHING_OLD_DAYS } from '@/lib/today';
-import { GECKO_LAST_WEIGHING_MONTHS } from '../sample';
+import { GECKO_LAST_WEIGHING_MONTHS, GECKO_SHEET_SOURCES } from '../sample';
 import { HabitatShowcase } from '../HabitatShowcase';
 
 const STORE_WORDS = /android|\bios\b|app store|google play/i;
@@ -72,6 +72,18 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
     await show(Faq({ locale: 'fr' }));
     expect(document.body).toHaveTextContent('L’app existe aussi pour Android');
     expect(document.body).not.toHaveTextContent(/\biOS\b/);
+  });
+
+  it('dans l’app installée, l’accueil ne dit pas que l’app n’existe pas encore', async () => {
+    process.env.NEXT_PUBLIC_MOBILE_BUILD = '1';
+    render(
+      <>
+        {await Offer({ locale: 'fr' })}
+        {await Faq({ locale: 'fr' })}
+      </>,
+    );
+    delete process.env.NEXT_PUBLIC_MOBILE_BUILD;
+    expect(document.body).not.toHaveTextContent(/arrivera|À venir|pas encore publiée|écran d’accueil/);
   });
 
   it('les deux en ligne : le tarif est annoncé comme affiché dans l’app', async () => {
@@ -123,7 +135,7 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
     expect(screen.getByText(/pour 8 néons, comptez au moins 54 L/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /terrarium en 3D/ })).toHaveAttribute('href', '/habitat?espece=leopard');
     expect(screen.getByRole('link', { name: /aquarium en 3D/ })).toHaveAttribute('href', '/habitat?espece=neon');
-    expect(screen.getByRole('link', { name: /Ouvrir son carnet/ })).toHaveAttribute('href', '/mes-animaux');
+    expect(screen.getByRole('link', { name: /Commencer son carnet/ })).toHaveAttribute('href', '/mes-animaux');
   });
 
   it.each(['fr', 'en', 'es', 'de', 'it', 'pt'])('%s : aucune valeur manquante dans les foyers et le papier', async (locale) => {
@@ -146,5 +158,25 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
       </NextIntlClientProvider>,
     );
     expect(document.body).toHaveTextContent('Dernière pesée de Pixel il y a 4 mois');
+  });
+
+  it('fiche d’exemple du gecko : ce que dit la vraie fiche, et rien d’autre', async () => {
+    const seed = readFileSync(path.join(process.cwd(), '..', 'backend', 'prisma', 'species-data.ts'), 'utf8');
+    const sheet = seed.slice(seed.indexOf("commonNameFr: 'Gecko Léopard'"), seed.indexOf("commonNameFr: 'Iguane Vert'"));
+    for (const fact of ['Insectes vivants', 'Calcium', 'nocturne', "difficultyLevel: 'débutant'", 'queue très fine', ...GECKO_SHEET_SOURCES]) {
+      expect(sheet).toContain(fact);
+    }
+    await show(SpeciesPreview({ locale: 'fr' }));
+    expect(document.body).not.toHaveTextContent('°C');
+  });
+
+  it('tableau de bord d’exemple : un soin déjà fait n’est plus à faire', async () => {
+    const messages = JSON.parse(readFileSync(path.join(process.cwd(), 'messages', 'fr.json'), 'utf8'));
+    render(
+      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+        {await TodayPreview({ locale: 'fr' })}
+      </NextIntlClientProvider>,
+    );
+    expect(document.body).toHaveTextContent('1 soin aujourd’hui');
   });
 });

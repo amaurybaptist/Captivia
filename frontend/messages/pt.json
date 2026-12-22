@@ -613,7 +613,7 @@
     "hero": {
       "titleLead": "Gosta deles.",
       "titleRest": "A Captivia lembra-se do resto.",
-      "lead": "O boletim de saúde e os lembretes dos seus animais. Regista uma vez a vacina, o tratamento ou a mudança de água; a Captivia avisa-o quando voltar a ser altura.",
+      "lead": "O boletim de saúde e os lembretes dos seus animais. Regista uma vez a vacina, o tratamento ou a mudança de água; recebe um aviso quando voltar a ser altura.",
       "ctaPrimary": "Começar grátis",
       "ctaSecondary": "Já tenho conta",
       "reassurance": "Sem conta, sem cartão. Grátis para um animal.",
@@ -639,10 +639,10 @@
       },
       "dog": {
         "title": "Um cão velhote",
-        "treatment": "Um lembrete para cada toma do tratamento.",
-        "vaccines": "A data da próxima vacina, avisada antes de passar.",
+        "treatment": "Um lembrete para o tratamento, todos os dias ou de poucas em poucas horas.",
+        "vaccines": "A próxima vacina visível um mês antes, e uma notificação no próprio dia.",
         "print": "Vacinas, doses e pesagens numa folha para imprimir antes da consulta.",
-        "cta": "Abrir o boletim dele"
+        "cta": "Criar o boletim dele"
       }
     },
     "paper": {
@@ -661,7 +661,7 @@
       },
       "lost": {
         "title": "Perde-se",
-        "body": "Com uma conta gratuita, fica tudo guardado e acompanha-o noutro dispositivo."
+        "body": "Com uma conta gratuita, fica tudo guardado e fica disponível noutro dispositivo."
       },
       "note": "E se gosta de papel, o boletim imprime-se."
     },
@@ -689,7 +689,7 @@
       },
       "care": {
         "dewormTitle": "Desparasitação",
-        "dewormDetail": "Moka · 1 comprimido",
+        "dewormDetail": "Moka · comprimido",
         "feedTitle": "Refeição",
         "feedDetail": "Pixel · 5 grilos polvilhados com cálcio",
         "terrariumTitle": "Limpeza do terrário",
@@ -714,13 +714,19 @@
       "geckoStatus": "Estado UICN",
       "geckoLc": "Pouco preocupante",
       "geckoTipLabel": "Bom saber",
-      "geckoTip": "Uma cauda grossa indica uma osga bem alimentada. Se emagrecer, fale com o veterinário.",
-      "vaccineCore": "Esgana, parvovirose, leptospirose",
-      "publicDomain": "Domínio público"
+      "geckoTip": "Emagrece sem razão ou a cauda fica muito fina? Leve-a ao veterinário.",
+      "vaccineCore": "Leptospirose",
+      "publicDomain": "Domínio público",
+      "geckoDiet": "Alimentação",
+      "geckoDietValue": "insetos vivos, cálcio",
+      "geckoActivity": "Atividade",
+      "geckoActivityValue": "de noite",
+      "geckoLevel": "Nível",
+      "geckoLevelValue": "principiante"
     },
     "tour": {
       "title": "O habitat, o boletim, os lembretes.",
-      "intro": "Ecrãs da app com animais de exemplo: o cão Moka, a osga-leopardo Pixel e um cardume de néons.",
+      "intro": "Ecrãs da app com animais de exemplo: o cão Moka, a osga-leopardo Pixel e um cardume de néons. Acompanhar vários ao mesmo tempo requer o Premium.",
       "previewNote": "Pré-visualização da app, dados de exemplo",
       "soon": "Em breve",
       "record": {
@@ -731,7 +737,7 @@
       "reminders": {
         "label": "Lembretes e agenda",
         "title": "O lembrete certo, na hora certa.",
-        "body": "Um comprimido por dia, uma refeição dia sim, dia não, uma mudança de água por semana: a Captivia gere o calendário e avisa-o por notificação. Com uma conta gratuita, também por e-mail e na agenda do telemóvel."
+        "body": "Um comprimido por dia, uma refeição de dois em dois dias, uma mudança de água por semana: a Captivia gere o calendário e envia-lhe uma notificação. Com uma conta gratuita, também por e-mail e na agenda do telemóvel."
       },
       "species": {
         "label": "Fichas de espécies",
@@ -804,7 +810,7 @@
       "horse": "Cabeça de um cavalo cinzento-claro com cabeção e crina comprida",
       "hen": "Galinha ruiva de crista vermelha, de perfil",
       "catStraw": "Gato ruivo e branco deitado ao sol sobre palha",
-      "leopardGecko": "Gecko-leopardo malhado na areia",
+      "leopardGecko": "Osga-leopardo malhada na areia",
       "cockatiels": "Três caturras alinhadas num ramo"
     },
     "galleryNames": {
@@ -819,12 +825,11 @@
     },
     "offer": {
       "title": "Grátis para um animal. Premium quando a família cresce.",
-      "intro": "Comece sem conta e crie uma para guardar os seus dados.",
       "caption": "O que inclui cada opção",
       "feature": "O que inclui",
       "guest": "Sem conta",
       "guestPrice": "Grátis",
-      "guestHint": "Neste dispositivo",
+      "guestHint": "Apagado após 90 dias sem visitas",
       "free": "Conta gratuita",
       "freePrice": "Grátis",
       "freeHint": "Guardado e sincronizado",
@@ -847,12 +852,8 @@
         "body": "O boletim só é visível para si. Decide o que partilha, e pode parar a qualquer momento."
       },
       "europe": {
-        "title": "Alojado na Europa",
+        "title": "Os seus dados em Frankfurt",
         "body": "O servidor e a base de dados da Captivia ficam em Frankfurt, na Alemanha."
-      },
-      "sources": {
-        "title": "Fontes, não rumores",
-        "body": "Wikipédia, GBIF, Lista Vermelha da UICN, CITES: cada ficha cita as suas."
       },
       "noAds": {
         "title": "Nenhum cookie publicitário",
@@ -862,7 +863,7 @@
     },
     "search": {
       "title": "Tem uma espécie em mente?",
-      "body": "Abra uma ficha antes mesmo de criar o boletim: jiboia, osga-leopardo, caturra, coelho-anão orelhudo…",
+      "body": "Abra uma ficha antes mesmo de criar o boletim: jiboia, osga-leopardo, caturra, coelho de orelhas caídas…",
       "label": "Pesquisar uma espécie",
       "placeholder": "Ex.: osga-leopardo",
       "submit": "Pesquisar",
@@ -883,15 +884,15 @@
       },
       "account": {
         "q": "É preciso criar conta?",
-        "a": "Não. Pode começar logo, sem conta. Uma conta gratuita serve para guardar os seus dados e encontrá-los noutro dispositivo."
+        "a": "Não. Começa logo, sem conta; nesse caso, o boletim é apagado após 90 dias sem visitas. Uma conta gratuita guarda-o e leva-o para outro dispositivo."
       },
       "animals": {
         "q": "Que animais posso acompanhar?",
-        "a": "Cães, gatos, coelhos e roedores, aves, répteis, anfíbios, peixes, cavalos, aves de capoeira… As fichas baseiam-se no GBIF, a base de dados mundial da biodiversidade, e são enriquecidas regularmente."
+        "a": "Cães, gatos, coelhos e roedores, aves, répteis, anfíbios, peixes, cavalos, aves de capoeira… As fichas baseiam-se no GBIF, a base de dados mundial da biodiversidade, e são enriquecidas regularmente. Um cardume cabe num só boletim."
       },
       "vet": {
         "q": "A Captivia substitui o meu veterinário?",
-        "a": "Não, e não é esse o seu papel. A Captivia ajuda-o a não esquecer nada e a chegar à consulta com um historial completo. As fichas de saúde indicam o que deve levá-lo a consultar."
+        "a": "Não, e não é esse o seu papel. A Captivia ajuda a não esquecer nada e a chegar à consulta com um historial completo. As fichas de saúde indicam o que justifica uma consulta."
       },
       "data": {
         "q": "Onde ficam guardados os dados do meu animal?",
@@ -900,7 +901,8 @@
       "devices": {
         "q": "Em que dispositivos funciona a Captivia?",
         "a": "No computador, tablet e telemóvel, no navegador.",
-        "apps": "Há também uma app para {platforms}, com a mesma conta."
+        "apps": "Há também uma app para {platforms}, com a mesma conta.",
+        "iphone": "No iPhone, adicione a Captivia ao ecrã principal para receber notificações."
       }
     },
     "final": {
@@ -1440,7 +1442,7 @@
     "registerTitle": "Criar conta",
     "resetPasswordTitle": "Repor a palavra-passe",
     "settingsTitle": "Definições",
-    "speciesDescription": "{name}: ficha prática completa sobre habitat, alimentação, comportamento, saúde e legislação.",
+    "speciesDescription": "{name}: habitat, alimentação, comportamento, saúde e legislação.",
     "speciesFallbackDescription": "Ficha prática de uma espécie: habitat, alimentação, comportamento, saúde e legislação.",
     "speciesTitle": "Ficha da espécie",
     "storeDescription": "Material, alimentação e acessórios recomendados conforme as necessidades de cada espécie, com ligações de afiliação claramente identificadas.",
@@ -1754,7 +1756,7 @@
     "statusPlan": "Plano",
     "renewsLabel": "Renova a",
     "endsLabel": "Acesso até",
-    "choiceTitle": "Dois planos, o mesmo cuidado",
+    "choiceTitle": "Grátis ou Premium",
     "freeName": "Grátis",
     "freeAudience": "Para um animal",
     "freePrice": "0 €",
@@ -1781,7 +1783,7 @@
       "publicPage": "Página pública e código QR do animal",
       "breeding": "Acompanhamento da reprodução",
       "habitat": "Oficina de habitats em 3D",
-      "sync": "Cópia de segurança, vários dispositivos, agenda do telemóvel",
+      "sync": "Cópia de segurança, vários dispositivos, lembretes por e-mail, agenda do telemóvel",
       "habitatProjects": "Oficina: mover a decoração e guardar projetos",
       "dangers": "Perigos: alimentos, plantas e produtos",
       "readings": "Medições do aquário ou do terrário",
@@ -1803,7 +1805,9 @@
     "premiumPriceNoteLater": "Disponível com a aplicação móvel, ainda por publicar.",
     "whereTitleLater": "O Premium chegará com a aplicação móvel",
     "whereTextLater": "Ainda não foi publicada, e o site não aceita pagamentos. Até lá, o seu plano gratuito não muda.",
-    "faq1ALater": "Na aplicação móvel Captivia, quando for publicada. O site mostrará a sua subscrição, mas não vende nada."
+    "faq1ALater": "Na aplicação móvel Captivia, quando for publicada. O site mostrará a sua subscrição, mas não vende nada.",
+    "faq3ALater": "A experiência sem conta abrange um animal. Crie uma conta quando quiser: o seu animal e o boletim dele são mantidos.",
+    "premiumPriceLater": "Em breve"
   },
   "speciesSearch": {
     "title": "Espécies",

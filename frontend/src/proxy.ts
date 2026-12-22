@@ -23,12 +23,6 @@ export default function proxy(request: NextRequest) {
     headers.set('x-next-intl-locale', locale);
     return NextResponse.next({ request: { headers } });
   }
-  // Images Open Graph (`/<locale>/opengraph-image-…`) : servies telles quelles, y compris pour la
-  // locale par défaut — sans quoi `og:image` répondrait par une redirection 307 vers l'URL sans
-  // préfixe.
-  if (/^\/[a-z]{2}\/opengraph-image/.test(pathname)) {
-    return NextResponse.next();
-  }
 
   const response = intlMiddleware(request);
   // L'adaptateur Netlify oublie les en-têtes de requête du middleware quand l'adresse ne change pas

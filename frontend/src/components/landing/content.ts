@@ -173,13 +173,17 @@ export async function galleryContent(locale: string) {
   };
 }
 
+/** L'accueil fait aussi partie de l'app installée : là, elle est forcément publiée. */
+const inApp = () => process.env.NEXT_PUBLIC_MOBILE_BUILD === '1';
+const appIsOut = () => inApp() || publishedStoreLinks().length > 0;
+
 export async function offerContent(locale: string) {
   const [t, tp] = await Promise.all([landing(locale), getTranslations({ locale, namespace: 'plans' })]);
   // Premium s'achète dans l'application mobile : sans app publiée, on le dit, sans date ni prix.
-  const onSale = publishedStoreLinks().length > 0;
+  const onSale = appIsOut();
   return {
     title: t('offer.title'),
-    intro: `${t('offer.intro')} ${t(onSale ? 'offer.introPremium' : 'offer.introPremiumLater')}`,
+    intro: t(onSale ? 'offer.introPremium' : 'offer.introPremiumLater'),
     keepData: t('offer.keepData'),
     action: { label: t('offer.cta'), href: APP_ENTRY },
     caption: t('offer.caption'),
@@ -204,7 +208,7 @@ export async function offerContent(locale: string) {
   };
 }
 
-const TRUST_KEYS = ['private', 'europe', 'sources', 'noAds'] as const;
+const TRUST_KEYS = ['private', 'europe', 'noAds'] as const;
 export type TrustKey = (typeof TRUST_KEYS)[number];
 
 export async function trustContent(locale: string) {
@@ -229,8 +233,14 @@ export async function faqContent(locale: string) {
   // Une app n'est nommée qu'une fois sa fiche en ligne (`src/lib/store-links.ts`).
   const platforms = new Intl.ListFormat(locale, { type: 'conjunction' }).format(stores.map((store) => store.platform));
   const complement: Partial<Record<(typeof FAQ_KEYS)[number], string>> = {
-    free: t(stores.length > 0 ? 'faq.free.premium' : 'faq.free.premiumLater'),
-    devices: stores.length > 0 ? t('faq.devices.apps', { platforms }) : undefined,
+    free: t(appIsOut() ? 'faq.free.premium' : 'faq.free.premiumLater'),
+    devices: [
+      stores.length > 0 && t('faq.devices.apps', { platforms }),
+      // Dans Safari, les notifications demandent d'installer le site (docs/NOTIFICATIONS.md).
+      !inApp() && !stores.some((store) => store.platform === 'iOS') && t('faq.devices.iphone'),
+    ]
+      .filter(Boolean)
+      .join(' '),
   };
   return {
     title: t('faq.title'),

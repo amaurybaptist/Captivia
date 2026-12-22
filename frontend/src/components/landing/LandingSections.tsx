@@ -401,12 +401,6 @@ const TRUST_ICONS: Record<TrustKey, ReactNode> = {
       <path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5Z" />
     </>
   ),
-  sources: (
-    <>
-      <path d="M5 4.5h9.5L19 9v10.5H5Z" />
-      <path d="M14.5 4.5V9H19M8.5 13h7M8.5 16.5h5" />
-    </>
-  ),
   noAds: (
     <>
       <circle cx="12" cy="12" r="8.5" />
@@ -420,7 +414,7 @@ export async function Trust({ locale }: Props) {
   return (
     <Section labelledBy="landing-trust">
       <SectionHeader level={2} id="landing-trust" title={title} />
-      <ul className="m-0 mt-8 grid list-none gap-x-8 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="m-0 mt-8 grid list-none gap-x-8 gap-y-8 p-0 md:grid-cols-3">
         {items.map((item) => (
           <li key={item.key} className="grid content-start gap-2">
             <svg viewBox="0 0 24 24" className="size-6 text-accent-text" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

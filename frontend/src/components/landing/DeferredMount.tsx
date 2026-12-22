@@ -36,7 +36,8 @@ export function DeferredMount({ children, placeholderClassName }: { children: Re
 
   return (
     <div ref={ref} className={cx(!visible && placeholderClassName)}>
-      {visible ? children : null}
+      {/* Sans JavaScript, rien ne viendra remplir cette place : elle se referme. */}
+      {visible ? children : <noscript><style>{'div:has(> noscript){min-height:0!important}'}</style></noscript>}
     </div>
   );
 }

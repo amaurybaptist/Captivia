@@ -60,6 +60,9 @@ export function SpeciesSearch() {
   /** Dernière demande de suggestions : une réponse en retard ne rouvre pas la liste. */
   const suggestRequest = useRef(0);
 
+  /** Dernière recherche : une réponse en retard n'écrase pas la suivante. */
+  const searchRequest = useRef(0);
+
   const groupLabel = (value?: string) => {
     if (!value) return '';
     const key = `home.taxonomy.${value}`;
@@ -81,11 +84,13 @@ export function SpeciesSearch() {
    */
   const runSearch = async (nextOffset: number, nextGroup: string | null = group, nextQuery: string = query) => {
     closeSuggestions();
+    const request = (searchRequest.current += 1);
     setLoading(true);
     setError(null);
     try {
       const filters: SearchSpeciesFilters = nextGroup ? { class: nextGroup } : {};
       const data = await api.searchSpecies(nextQuery.trim(), PAGE_SIZE, nextOffset, filters);
+      if (request !== searchRequest.current) return;
       const found = normalize(data.results);
       setResults((prev) => (nextOffset === 0 ? found : [...prev, ...found]));
       setTotal(data.total ?? found.length);
@@ -93,12 +98,13 @@ export function SpeciesSearch() {
       setSearchedQuery(nextQuery);
       setSearched(true);
     } catch {
+      if (request !== searchRequest.current) return;
       setResults([]);
       setTotal(0);
       setSearched(false);
       setError(t('landing.search.unavailable'));
     } finally {
-      setLoading(false);
+      if (request === searchRequest.current) setLoading(false);
     }
   };
 
@@ -125,7 +131,9 @@ export function SpeciesSearch() {
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key !== 'Escape' || suggestions === null) return;
+    if (event.key !== 'Escape') return;
+    cancelSuggestions();
+    if (suggestions === null) return;
     // Sans quoi Échap viderait aussi le champ (`type="search"`).
     event.preventDefault();
     closeSuggestions();
@@ -143,6 +151,8 @@ export function SpeciesSearch() {
       setQuery('');
       await runSearch(0, next, '');
     } else {
+      searchRequest.current += 1;
+      setLoading(false);
       setResults([]);
       setTotal(0);
       setOffset(0);

@@ -273,7 +273,7 @@ export default function AbonnementPage() {
             }
             audience={t('plans.premiumAudience')}
             // Aucun prix codé en dur : le tarif réel vient des stores (RevenueCat) et s'affiche dans l'app.
-            price={<span className="font-display text-h3 font-semibold">{t('plans.premiumPrice')}</span>}
+            price={<span className="font-display text-h3 font-semibold">{t(onSale ? 'plans.premiumPrice' : 'plans.premiumPriceLater')}</span>}
             priceNote={t(onSale ? 'plans.premiumPriceNote' : 'plans.premiumPriceNoteLater')}
             points={[t('plans.premiumPoint1'), t('plans.premiumPoint2'), t('plans.premiumPoint3')]}
             current={premium}
@@ -325,7 +325,7 @@ export default function AbonnementPage() {
           {[1, 2, 3].map((n) => (
             <div key={n} className="grid gap-1 border-t border-line py-4">
               <dt className="font-medium text-ink">{t(`plans.faq${n}Q`)}</dt>
-              <dd className="m-0 text-ui text-ink-2">{t(n === 1 && !onSale ? 'plans.faq1ALater' : `plans.faq${n}A`)}</dd>
+              <dd className="m-0 text-ui text-ink-2">{t(n !== 2 && !onSale ? `plans.faq${n}ALater` : `plans.faq${n}A`)}</dd>
             </div>
           ))}
         </dl>

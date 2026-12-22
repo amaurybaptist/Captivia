@@ -501,11 +501,11 @@
   },
   "errors": {
     "notFoundTitle": "Page introuvable",
-    "notFoundDescription": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "notFoundDescription": "La page que vous cherchez n’existe pas ou a été déplacée.",
     "errorTitle": "Une erreur est survenue",
-    "errorDescription": "Un problème inattendu s'est produit. Vous pouvez réessayer ; si le problème persiste, revenez à l'accueil.",
+    "errorDescription": "Un problème inattendu s’est produit. Vous pouvez réessayer ; si le problème persiste, revenez à l’accueil.",
     "retry": "Réessayer",
-    "backHome": "Retour à l'accueil",
+    "backHome": "Retour à l’accueil",
     "reference": "Référence : {digest}",
     "notFoundElsewhere": "Ou ouvrez une de ces pages"
   },
@@ -518,9 +518,9 @@
     "privacy": "Confidentialité",
     "sources": "Sources et licences",
     "tagline": "Vous les aimez, on se souvient du reste.",
-    "terms": "Conditions d'utilisation",
+    "terms": "Conditions d’utilisation",
     "transparency": "Transparence & affiliation",
-    "description": "Le carnet de santé, les rappels de soins et les fiches d'espèces sourcées de vos animaux, au même endroit.",
+    "description": "Le carnet de santé, les rappels de soins et les fiches d’espèces sourcées de vos animaux, au même endroit.",
     "exploreLabel": "À consulter librement",
     "species": "Fiches espèces",
     "habitat": "Atelier d’habitat",
@@ -639,10 +639,10 @@
       },
       "dog": {
         "title": "Un vieux chien",
-        "treatment": "Un rappel pour chaque prise de son traitement.",
-        "vaccines": "La date du prochain vaccin, annoncée avant qu’elle ne passe.",
+        "treatment": "Un rappel pour son traitement, chaque jour ou toutes les quelques heures.",
+        "vaccines": "Le prochain vaccin affiché un mois avant, et une notification le jour venu.",
         "print": "Vaccins, doses et pesées sur une feuille à imprimer avant la consultation.",
-        "cta": "Ouvrir son carnet"
+        "cta": "Commencer son carnet"
       }
     },
     "paper": {
@@ -689,7 +689,7 @@
       },
       "care": {
         "dewormTitle": "Vermifuge",
-        "dewormDetail": "Moka · 1 comprimé",
+        "dewormDetail": "Moka · comprimé",
         "feedTitle": "Nourrissage",
         "feedDetail": "Pixel · 5 grillons poudrés de calcium",
         "terrariumTitle": "Nettoyage du terrarium",
@@ -714,13 +714,19 @@
       "geckoStatus": "Statut UICN",
       "geckoLc": "Préoccupation mineure",
       "geckoTipLabel": "Bon à savoir",
-      "geckoTip": "Une queue épaisse signale un gecko bien nourri. Si elle s’affine, parlez-en au vétérinaire.",
-      "vaccineCore": "Carré, parvovirose, leptospirose",
-      "publicDomain": "Domaine public"
+      "geckoTip": "Il maigrit sans raison ou sa queue devient très fine ? Montrez-le à un vétérinaire.",
+      "vaccineCore": "Leptospirose",
+      "publicDomain": "Domaine public",
+      "geckoDiet": "Alimentation",
+      "geckoDietValue": "insectes vivants, calcium",
+      "geckoActivity": "Activité",
+      "geckoActivityValue": "la nuit",
+      "geckoLevel": "Niveau",
+      "geckoLevelValue": "débutant"
     },
     "tour": {
       "title": "Son habitat, son carnet, ses rappels.",
-      "intro": "Des écrans de l’app avec des animaux d’exemple : Moka le chien, Pixel le gecko léopard et un banc de néons.",
+      "intro": "Des écrans de l’app avec des animaux d’exemple : Moka le chien, Pixel le gecko léopard et un banc de néons. En suivre plusieurs à la fois demande Premium.",
       "previewNote": "Aperçu de l’app, données d’exemple",
       "soon": "Bientôt",
       "record": {
@@ -819,12 +825,11 @@
     },
     "offer": {
       "title": "Gratuit pour un animal. Premium quand la famille s’agrandit.",
-      "intro": "Commencez sans compte, puis créez-en un pour sauvegarder vos données.",
       "caption": "Ce qui est inclus selon la formule",
       "feature": "Ce qui est compris",
       "guest": "Sans compte",
       "guestPrice": "Gratuit",
-      "guestHint": "Sur cet appareil",
+      "guestHint": "Effacé après 90 jours sans visite",
       "free": "Compte gratuit",
       "freePrice": "Gratuit",
       "freeHint": "Sauvegardé et synchronisé",
@@ -847,12 +852,8 @@
         "body": "Vous seul voyez le carnet. Vous décidez de ce que vous partagez, et vous pouvez arrêter à tout moment."
       },
       "europe": {
-        "title": "Hébergé en Europe",
+        "title": "Vos données à Francfort",
         "body": "Le serveur et la base de données de Captivia sont à Francfort, en Allemagne."
-      },
-      "sources": {
-        "title": "Des sources, pas des rumeurs",
-        "body": "Wikipédia, GBIF, Liste rouge de l’UICN, CITES : chaque fiche cite les siennes."
       },
       "noAds": {
         "title": "Aucun cookie publicitaire",
@@ -883,11 +884,11 @@
       },
       "account": {
         "q": "Faut-il créer un compte ?",
-        "a": "Non. Vous commencez tout de suite, sans compte. Un compte gratuit sert à sauvegarder vos données et à les retrouver sur un autre appareil."
+        "a": "Non. Vous commencez tout de suite, sans compte ; le carnet est alors effacé après 90 jours sans visite. Un compte gratuit le garde et vous le rend sur un autre appareil."
       },
       "animals": {
         "q": "Quels animaux puis-je suivre ?",
-        "a": "Chiens, chats, lapins et rongeurs, oiseaux, reptiles, amphibiens, poissons, chevaux, volailles… Les fiches s’appuient sur GBIF, la base mondiale de la biodiversité, et s’enrichissent régulièrement."
+        "a": "Chiens, chats, lapins et rongeurs, oiseaux, reptiles, amphibiens, poissons, chevaux, volailles… Les fiches s’appuient sur GBIF, la base mondiale de la biodiversité, et s’enrichissent régulièrement. Un banc de poissons tient dans une seule fiche."
       },
       "vet": {
         "q": "Captivia remplace-t-il mon vétérinaire ?",
@@ -900,7 +901,8 @@
       "devices": {
         "q": "Sur quels appareils fonctionne Captivia ?",
         "a": "Sur ordinateur, tablette et téléphone, dans le navigateur.",
-        "apps": "L’app existe aussi pour {platforms}, avec le même compte."
+        "apps": "L’app existe aussi pour {platforms}, avec le même compte.",
+        "iphone": "Sur iPhone, ajoutez Captivia à l’écran d’accueil pour recevoir les notifications."
       }
     },
     "final": {
@@ -1393,7 +1395,7 @@
     "sourceLabel": "Souscrit via",
     "sourceAPPLE": "App Store",
     "sourceGOOGLE": "Google Play",
-    "sourceMANUAL": "Activation par l'équipe Captivia",
+    "sourceMANUAL": "Activation par l’équipe Captivia",
     "billingIssue": "Problème de paiement : mettez à jour votre moyen de paiement dans le store.",
     "expired": "Votre abonnement a expiré.",
     "manage": "Gérer mon abonnement"
@@ -1429,26 +1431,26 @@
     "title": "Transparence et affiliation"
   },
   "seo": {
-    "accountDeletionDescription": "Comment supprimer votre compte Captivia et vos données personnelles, dans l'application ou par e-mail.",
+    "accountDeletionDescription": "Comment supprimer votre compte Captivia et vos données personnelles, dans l’application ou par e-mail.",
     "accountDeletionTitle": "Suppression de compte",
     "animalsTitle": "Mes animaux",
     "carnetTitle": "Carnet de santé",
     "defaultTitle": "Captivia — carnet de santé et rappels pour vos animaux",
-    "description": "Vaccins, traitements, pesées, rendez-vous chez le vétérinaire : Captivia s'en souvient pour vous et vous prévient au bon moment. Fiches espèces sourcées, gratuit pour un animal.",
+    "description": "Vaccins, traitements, pesées, rendez-vous chez le vétérinaire : Captivia s’en souvient pour vous et vous prévient au bon moment. Fiches espèces sourcées, gratuit pour un animal.",
     "forgotPasswordTitle": "Mot de passe oublié",
     "loginTitle": "Connexion",
     "registerTitle": "Inscription",
     "resetPasswordTitle": "Réinitialisation du mot de passe",
     "settingsTitle": "Paramètres",
-    "speciesDescription": "{name} : fiche pratique complète sur l'habitat, l'alimentation, le comportement, la santé et la législation.",
-    "speciesFallbackDescription": "Fiche pratique d'une espèce : habitat, alimentation, comportement, santé et législation.",
+    "speciesDescription": "{name} : habitat, alimentation, comportement, santé et réglementation.",
+    "speciesFallbackDescription": "Fiche pratique d’une espèce : habitat, alimentation, comportement, santé et législation.",
     "speciesTitle": "Fiche espèce",
-    "storeDescription": "Matériel, alimentation et accessoires recommandés selon les besoins de chaque espèce, avec des liens d'affiliation clairement signalés.",
+    "storeDescription": "Matériel, alimentation et accessoires recommandés selon les besoins de chaque espèce, avec des liens d’affiliation clairement signalés.",
     "storeTitle": "Magasin",
     "agendaTitle": "Agenda des soins",
-    "verifyEmailTitle": "Vérification de l'adresse e-mail",
+    "verifyEmailTitle": "Vérification de l’adresse e-mail",
     "speciesSearchTitle": "Fiches espèces",
-    "speciesSearchDescription": "Cherchez une espèce et ouvrez sa fiche : alimentation, habitat, comportement, santé et réglementation, sources à l'appui.",
+    "speciesSearchDescription": "Cherchez une espèce et ouvrez sa fiche : alimentation, habitat, comportement, santé et réglementation, sources à l’appui.",
     "communityTitle": "Communauté",
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
     "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
@@ -1754,7 +1756,7 @@
     "statusPlan": "Formule",
     "renewsLabel": "Renouvellement le",
     "endsLabel": "Accès jusqu’au",
-    "choiceTitle": "Deux formules, le même soin",
+    "choiceTitle": "Gratuit ou Premium",
     "freeName": "Gratuit",
     "freeAudience": "Pour un animal",
     "freePrice": "0 €",
@@ -1781,7 +1783,7 @@
       "publicPage": "Page publique et QR code de l’animal",
       "breeding": "Suivi de la reproduction",
       "habitat": "Atelier d’habitat en 3D",
-      "sync": "Sauvegarde, plusieurs appareils, agenda du téléphone",
+      "sync": "Sauvegarde, plusieurs appareils, rappels par e-mail, agenda du téléphone",
       "habitatProjects": "Atelier : déplacer le décor et garder ses projets",
       "dangers": "Dangers : aliments, plantes et produits",
       "readings": "Relevés de l’aquarium ou du terrarium",
@@ -1803,7 +1805,9 @@
     "premiumPriceNoteLater": "Proposé avec l’application mobile, pas encore publiée.",
     "whereTitleLater": "Premium arrivera avec l’application mobile",
     "whereTextLater": "Elle n’est pas encore publiée, et le site ne propose aucun paiement. D’ici là, votre formule gratuite ne change pas.",
-    "faq1ALater": "Dans l’application mobile Captivia, quand elle sera publiée. Le site affichera votre abonnement, mais ne vend rien."
+    "faq1ALater": "Dans l’application mobile Captivia, quand elle sera publiée. Le site affichera votre abonnement, mais ne vend rien.",
+    "faq3ALater": "L’essai sans compte couvre un animal. Créez un compte quand vous voulez : votre animal et son carnet sont conservés.",
+    "premiumPriceLater": "À venir"
   },
   "speciesSearch": {
     "title": "Espèces",

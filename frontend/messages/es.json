@@ -639,10 +639,10 @@
       },
       "dog": {
         "title": "Un perro mayor",
-        "treatment": "Un aviso para cada toma de su tratamiento.",
-        "vaccines": "La fecha de la próxima vacuna, avisada antes de que se pase.",
+        "treatment": "Un aviso para su tratamiento, cada día o cada pocas horas.",
+        "vaccines": "La próxima vacuna, visible un mes antes, y una notificación el mismo día.",
         "print": "Vacunas, dosis y pesajes en una hoja para imprimir antes de la consulta.",
-        "cta": "Abrir su cartilla"
+        "cta": "Crear su cartilla"
       }
     },
     "paper": {
@@ -689,7 +689,7 @@
       },
       "care": {
         "dewormTitle": "Desparasitación",
-        "dewormDetail": "Moka · 1 comprimido",
+        "dewormDetail": "Moka · comprimido",
         "feedTitle": "Comida",
         "feedDetail": "Pixel · 5 grillos espolvoreados con calcio",
         "terrariumTitle": "Limpieza del terrario",
@@ -714,13 +714,19 @@
       "geckoStatus": "Estado UICN",
       "geckoLc": "Preocupación menor",
       "geckoTipLabel": "Conviene saber",
-      "geckoTip": "Una cola gruesa indica un gecko bien alimentado. Si adelgaza, coméntalo con el veterinario.",
-      "vaccineCore": "Moquillo, parvovirosis, leptospirosis",
-      "publicDomain": "Dominio público"
+      "geckoTip": "¿Adelgaza sin motivo o la cola se le queda muy fina? Llévalo al veterinario.",
+      "vaccineCore": "Leptospirosis",
+      "publicDomain": "Dominio público",
+      "geckoDiet": "Alimentación",
+      "geckoDietValue": "insectos vivos, calcio",
+      "geckoActivity": "Actividad",
+      "geckoActivityValue": "de noche",
+      "geckoLevel": "Nivel",
+      "geckoLevelValue": "principiante"
     },
     "tour": {
       "title": "Su hábitat, su cartilla, sus avisos.",
-      "intro": "Pantallas de la app con animales de ejemplo: Moka el perro, Pixel el gecko leopardo y un banco de neones.",
+      "intro": "Pantallas de la app con animales de ejemplo: Moka el perro, Pixel el gecko leopardo y un banco de neones. Para llevar varios a la vez hace falta Premium.",
       "previewNote": "Vista de la app, datos de ejemplo",
       "soon": "Muy pronto",
       "record": {
@@ -819,12 +825,11 @@
     },
     "offer": {
       "title": "Gratis para un animal. Premium cuando la familia crece.",
-      "intro": "Empieza sin cuenta y crea una para guardar tus datos.",
       "caption": "Qué incluye cada opción",
       "feature": "Qué incluye",
       "guest": "Sin cuenta",
       "guestPrice": "Gratis",
-      "guestHint": "En este dispositivo",
+      "guestHint": "Se borra tras 90 días sin visitas",
       "free": "Cuenta gratuita",
       "freePrice": "Gratis",
       "freeHint": "Guardado y sincronizado",
@@ -847,12 +852,8 @@
         "body": "Solo tú ves la cartilla. Tú decides qué compartes, y puedes dejar de hacerlo cuando quieras."
       },
       "europe": {
-        "title": "Alojado en Europa",
+        "title": "Tus datos en Fráncfort",
         "body": "El servidor y la base de datos de Captivia están en Fráncfort, Alemania."
-      },
-      "sources": {
-        "title": "Fuentes, no rumores",
-        "body": "Wikipedia, GBIF, la Lista Roja de la UICN, CITES: cada ficha cita las suyas."
       },
       "noAds": {
         "title": "Ninguna cookie publicitaria",
@@ -883,11 +884,11 @@
       },
       "account": {
         "q": "¿Hace falta crear una cuenta?",
-        "a": "No. Empiezas al momento, sin cuenta. Una cuenta gratuita sirve para guardar tus datos y recuperarlos en otro dispositivo."
+        "a": "No. Empiezas enseguida, sin cuenta; en ese caso, la cartilla se borra tras 90 días sin visitas. Una cuenta gratuita la conserva y te la lleva a otro dispositivo."
       },
       "animals": {
         "q": "¿Qué animales puedo seguir?",
-        "a": "Perros, gatos, conejos y roedores, aves, reptiles, anfibios, peces, caballos, aves de corral… Las fichas se basan en GBIF, la base de datos mundial de la biodiversidad, y se amplían con regularidad."
+        "a": "Perros, gatos, conejos y roedores, aves, reptiles, anfibios, peces, caballos, aves de corral… Las fichas se basan en GBIF, la base de datos mundial de la biodiversidad, y se amplían con regularidad. Un banco de peces cabe en una sola cartilla."
       },
       "vet": {
         "q": "¿Captivia sustituye a mi veterinario?",
@@ -900,7 +901,8 @@
       "devices": {
         "q": "¿En qué dispositivos funciona Captivia?",
         "a": "En ordenador, tableta y móvil, desde el navegador.",
-        "apps": "También hay una app para {platforms}, con la misma cuenta."
+        "apps": "También hay una app para {platforms}, con la misma cuenta.",
+        "iphone": "En iPhone, añade Captivia a la pantalla de inicio para recibir notificaciones."
       }
     },
     "final": {
@@ -1440,7 +1442,7 @@
     "registerTitle": "Crear una cuenta",
     "resetPasswordTitle": "Restablecer la contraseña",
     "settingsTitle": "Ajustes",
-    "speciesDescription": "{name}: ficha práctica completa sobre hábitat, alimentación, comportamiento, salud y legislación.",
+    "speciesDescription": "{name}: hábitat, alimentación, comportamiento, salud y normativa.",
     "speciesFallbackDescription": "Ficha práctica de una especie: hábitat, alimentación, comportamiento, salud y legislación.",
     "speciesTitle": "Ficha de especie",
     "storeDescription": "Material, alimentación y accesorios recomendados según las necesidades de cada especie, con enlaces de afiliación claramente indicados.",
@@ -1754,19 +1756,19 @@
     "statusPlan": "Plan",
     "renewsLabel": "Se renueva el",
     "endsLabel": "Acceso hasta el",
-    "choiceTitle": "Dos planes, el mismo cuidado",
+    "choiceTitle": "Gratis o Premium",
     "freeName": "Gratis",
     "freeAudience": "Para un animal",
     "freePrice": "0 €",
     "freePriceNote": "Sin límite de tiempo, sin tarjeta bancaria.",
     "freePoint1": "La cartilla de salud completa de tu animal",
-    "freePoint2": "Los recordatorios, la agenda de cuidados y la suscripción de calendario",
+    "freePoint2": "Los avisos, la agenda de cuidados y la suscripción de calendario",
     "freePoint3": "El taller de hábitat en 3D y las fichas de especies, con sus fuentes",
     "premiumTag": "Varios animales",
     "premiumAudience": "Para todos tus animales",
     "premiumPrice": "Suscripción mensual o anual",
     "premiumPriceNote": "Precio mostrado en la app antes de cualquier compra.",
-    "premiumPoint1": "Todos los animales que quieras, cada uno con su cartilla y sus recordatorios",
+    "premiumPoint1": "Todos los animales que quieras, cada uno con su cartilla y sus avisos",
     "premiumPoint2": "Una página pública y un código QR para cada animal",
     "premiumPoint3": "Los proyectos de hábitat guardados y el seguimiento de la reproducción",
     "compareTitle": "Qué incluye",
@@ -1781,7 +1783,7 @@
       "publicPage": "Página pública y código QR del animal",
       "breeding": "Seguimiento de la reproducción",
       "habitat": "Taller de hábitat en 3D",
-      "sync": "Copia de seguridad, varios dispositivos, agenda del móvil",
+      "sync": "Copia de seguridad, varios dispositivos, avisos por correo, agenda del móvil",
       "habitatProjects": "Taller: mover la decoración y guardar proyectos",
       "dangers": "Peligros: alimentos, plantas y productos",
       "readings": "Mediciones del acuario o del terrario",
@@ -1803,7 +1805,9 @@
     "premiumPriceNoteLater": "Disponible con la aplicación móvil, todavía sin publicar.",
     "whereTitleLater": "Premium llegará con la aplicación móvil",
     "whereTextLater": "Todavía no está publicada, y la web no admite pagos. Hasta entonces, tu plan gratuito no cambia.",
-    "faq1ALater": "En la aplicación móvil Captivia, cuando se publique. La web mostrará tu suscripción, pero no vende nada."
+    "faq1ALater": "En la aplicación móvil Captivia, cuando se publique. La web mostrará tu suscripción, pero no vende nada.",
+    "faq3ALater": "La prueba sin cuenta cubre un animal. Crea una cuenta cuando quieras: tu animal y su cartilla se conservan.",
+    "premiumPriceLater": "Más adelante"
   },
   "speciesSearch": {
     "title": "Especies",
@@ -3397,7 +3401,7 @@
     "title": "Accesibilidad",
     "lead": "Captivia debe poder usarse con el teclado, con un lector de pantalla, con letra grande o con el tema oscuro. Así estamos hoy.",
     "levelTitle": "El nivel que buscamos",
-    "levelBody": "Seguimos las <link>pautas internacionales WCAG 2.2</link>, en el nivel AA. Ningún organismo independiente ha auditado todavía el sitio completo: por eso no lo declaramos conforme.",
+    "levelBody": "Seguimos las <link>pautas internacionales WCAG 2.2</link>, en el nivel AA. Ningún organismo independiente ha auditado todavía la web completa: por eso no lo declaramos conforme.",
     "checksTitle": "Qué comprobamos",
     "checksAutomated": "La herramienta axe-core analiza las páginas públicas y las de la cartilla, con el tema claro y el oscuro. Corregimos los defectos que clasifica como graves o críticos.",
     "checksKeyboard": "Con el teclado, un enlace lleva directamente al contenido, el elemento activo se ve siempre y la tecla Escape cierra las ventanas.",
