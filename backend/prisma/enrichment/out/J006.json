@@ -1,0 +1,1666 @@
+[
+ {
+  "speciesId": 5289389,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin d’herbe",
+     "frequency": "À disposition en permanence",
+     "notes": "Un bon foin de graminées suffit en général à garder un alpaga adulte en forme."
+    },
+    {
+     "name": "Herbe de pâture",
+     "frequency": "En plus du foin, ou à sa place",
+     "notes": "L’alpaga est un brouteur strict : l’herbe est sa nourriture naturelle."
+    },
+    {
+     "name": "Sel et minéraux en vrac",
+     "notes": "Il les lèche mieux en vrac qu’en bloc."
+    },
+    {
+     "name": "Aliment formulé pour lamas et alpagas",
+     "notes": "Seulement pour un animal qui a besoin de calories en plus."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Granulés et mélanges de céréales pour bovins ou autres ruminants",
+     "reason": "Beaucoup contiennent des additifs, les ionophores, très toxiques pour l’alpaga."
+    },
+    {
+     "name": "Fourrages de légumineuses",
+     "reason": "Ils sont rarement utiles et peuvent favoriser l’obésité."
+    },
+    {
+     "name": "Cumul de plusieurs compléments minéraux",
+     "reason": "Les apports de cuivre s’additionnent et peuvent finir par l’intoxiquer."
+    },
+    {
+     "name": "Rhododendron, laurier-cerise et if",
+     "reason": "Ces plantes d’ornement ont déjà empoisonné des camélidés comme l’alpaga. Gardez-les hors de portée. En cas de doute, appelez votre vétérinaire en urgence."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Donnez une eau propre, contrôlée et renouvelée chaque jour. Sa toison cache sa silhouette : palpez l’encolure, le bas du dos et les côtes pour savoir s’il maigrit ou s’il grossit.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/alpaca",
+     "title": "Smithsonian’s National Zoo – Alpaca"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/management-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Management of Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "guide",
+     "url": "https://njaes.rutgers.edu/fs917",
+     "title": "Rutgers Cooperative Extension – Llamas and Alpacas"
+    },
+    {
+     "type": "scientific",
+     "url": "https://link.springer.com/article/10.1007/s11259-024-10334-y",
+     "title": "Veterinary Research Communications – Rhododendron poisoning in alpacas in Northern Germany"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Au pâturage, prévoyez un peu plus de 0,8 hectare au minimum, et davantage si possible. Un petit enclos en terre peut convenir, mais sans herbe à brouter, pour limiter les parasites. Une clôture de 1,2 m suffit en général, sans fil barbelé : sa toison s’y accroche.",
+   "lightNeeds": "Il vit dehors, avec de l’ombre toujours accessible. En hiver, un manque de soleil peut provoquer une carence en vitamine D chez les animaux à toison épaisse.",
+   "activityEnrichment": "Offrez-lui la compagnie d’au moins un autre alpaga. Il apprend sans peine à marcher en longe et à obéir à quelques consignes. Par temps chaud, certains apprécient un ventilateur ou un peu d’eau sur le corps.",
+   "hygieneNotes": "Les alpagas font leurs besoins sur un tas commun : retirez-le de temps en temps pour éliminer les œufs de parasites. Prévoyez une tonte au moins une fois par an et contrôlez régulièrement leurs pieds. L’abri doit être aéré et offrir de l’ombre à tous.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/alpaca-care",
+     "title": "Texas A&M Veterinary Medicine – First-Time Alpaca Ownership"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/management-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Management of Llamas and Alpacas"
+    },
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/alpaca",
+     "title": "Smithsonian’s National Zoo – Alpaca"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/herd-health-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Herd Health of Llamas and Alpacas"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal de troupeau, l’alpaga communique par un doux fredonnement et par la position du cou, des oreilles et de la queue. Il crache surtout quand il a peur, quand il est en détresse ou pour s’imposer. En cas de danger, il prévient les autres par un cri d’alarme.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Un alpaga habitué au licol est assez docile pour être approché et manipulé par des enfants. Restez prudent s’il est stressé ou s’il a mal : il peut alors blesser.",
+   "compatibilityWithOtherAnimals": "Il peut vivre avec des lamas, des chèvres ou des moutons, mais il est très sensible à des vers digestifs qu’ils partagent. Pour les chevaux, les avis divergent : une vétérinaire de Texas A&M conseille de l’en séparer, à cause des parasites. Les mâles non castrés se battent parfois. Tenez les chiens à distance, car ils peuvent le blesser gravement.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Lama_pacos/",
+     "title": "Animal Diversity Web – Lama pacos"
+    },
+    {
+     "type": "guide",
+     "url": "https://nationalzoo.si.edu/animals/alpaca",
+     "title": "Smithsonian’s National Zoo – Alpaca"
+    },
+    {
+     "type": "guide",
+     "url": "https://njaes.rutgers.edu/fs917",
+     "title": "Rutgers Cooperative Extension – Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/management-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Management of Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/alpaca-care",
+     "title": "Texas A&M Veterinary Medicine – First-Time Alpaca Ownership"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Coup de chaleur",
+     "symptoms": "Respiration rapide, gueule ouverte, tremblements, écume à la bouche. L’animal peut s’effondrer.",
+     "prevention": "Tondez-le quand il fait chaud, donnez-lui de l’ombre et habituez-le peu à peu aux températures élevées. Un ventilateur aide aussi.",
+     "whenToConsult": "Appelez votre vétérinaire sans attendre : c’est une urgence qui peut être mortelle."
+    },
+    {
+     "name": "Vers digestifs",
+     "symptoms": "Amaigrissement, abattement, perte d’appétit et toison de mauvaise qualité. Certains vers provoquent une anémie grave.",
+     "prevention": "Ramassez les crottes dans les petits espaces et ne laissez pas d’herbe à brouter dans un petit enclos.",
+     "whenToConsult": "Faites analyser ses crottes tous les trois à six mois, et plus souvent s’il a déjà eu des parasites."
+    },
+    {
+     "name": "Gale",
+     "symptoms": "Perte de poils, peau épaissie, squames et démangeaisons.",
+     "prevention": "Demandez à votre vétérinaire quel protocole préventif prévoir pour tout animal qui rejoint le troupeau.",
+     "whenToConsult": "Faites examiner toute zone sans poils qui démange : une biopsie de la peau est généralement nécessaire pour confirmer la gale."
+    },
+    {
+     "name": "Abcès dentaire",
+     "symptoms": "Des gonflements durs apparaissent sur le côté de la mâchoire inférieure. La zone est rarement douloureuse au toucher.",
+     "prevention": "Prévoyez un suivi dentaire régulier : les incisives trop longues doivent être raccourcies.",
+     "whenToConsult": "Montrez tout gonflement de la mâchoire à votre vétérinaire : des radios du crâne et des dents aident au diagnostic."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/diseases-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Diseases of Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/alpaca-care",
+     "title": "Texas A&M Veterinary Medicine – First-Time Alpaca Ownership"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/herd-health-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Herd Health of Llamas and Alpacas"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 166400276,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin et herbe",
+     "frequency": "Base de tous les repas",
+     "notes": "La chèvre est un ruminant : le fourrage forme la plus grande part de son alimentation."
+    },
+    {
+     "name": "Feuilles et arbustes comestibles",
+     "notes": "Les chèvres trient leur nourriture et préfèrent les feuilles et les arbustes à l’herbe."
+    },
+    {
+     "name": "Pierre à lécher ou minéraux en vrac pour chèvres",
+     "frequency": "En libre accès",
+     "notes": "Ils équilibrent une ration de foin ou d’herbe. Choisissez un produit conçu pour les chèvres."
+    },
+    {
+     "name": "Granulés ou céréales",
+     "frequency": "En quantité minime",
+     "notes": "La chèvre naine prend vite du poids."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Restes de table",
+     "reason": "Les aliments préparés pour les humains ne lui conviennent pas."
+    },
+    {
+     "name": "Plantes de jardin : if, rhododendron, azalée",
+     "reason": "Elles peuvent la tuer, même en petite quantité pour le rhododendron et l’azalée. Ne donnez jamais de tailles de haie et ne laissez pas la chèvre sortir de son enclos sans surveillance."
+    },
+    {
+     "name": "Excès de granulés ou de céréales",
+     "reason": "Ils favorisent les calculs urinaires, surtout chez le mâle."
+    },
+    {
+     "name": "Aliments pour moutons",
+     "reason": "Certains contiennent du molybdate de sodium, qui peut provoquer un manque de cuivre chez la chèvre."
+    },
+    {
+     "name": "Compléments de cuivre sans avis vétérinaire",
+     "reason": "La chèvre a besoin de cuivre, mais l’excès s’accumule dans son foie et peut l’intoxiquer."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Laissez-lui de l’eau fraîche en permanence. Si vous donnez des concentrés, préférez de petites quantités réparties dans la journée à un seul gros repas.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/pet-pygmy-goats/",
+     "title": "Texas A&M Veterinary Medicine – Pet Pygmy Goats"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.aces.edu/blog/topics/urban-agriculture/pet-goats/",
+     "title": "Alabama Cooperative Extension System – Pet Goats"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/management-and-nutrition/nutrition-goats/nutritional-diseases-of-goats",
+     "title": "Merck Veterinary Manual – Nutritional Diseases of Goats"
+    },
+    {
+     "type": "guide",
+     "url": "https://cals.cornell.edu/nys-4-h-animal-science-programs/livestock/goats/goat-educational-resources/poisonous-plants",
+     "title": "Cornell University 4-H – Poisonous Plants (Goats)"
+    },
+    {
+     "type": "guide",
+     "url": "https://goats.langston.edu/?p=553",
+     "title": "Langston University, American Institute for Goat Research – Plant toxicities in goats"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Pour une chèvre adulte, toutes races confondues, comptez au moins 1 à 1,4 m² de couchage par animal, plus 2,4 m² pour bouger. Entourez l’espace d’une clôture conçue pour les chèvres : elles poussent sur les barrières et s’échappent volontiers.",
+   "lightNeeds": "Elle vit dehors, avec un abri contre le soleil et la pluie. En été, il lui faut un coin frais.",
+   "activityEnrichment": "Curieuse et joueuse, elle aime sauter et grimper. Installez des structures d’escalade et des jouets, et passez du temps avec elle chaque jour.",
+   "hygieneNotes": "Garnissez l’abri de foin, de paille ou de copeaux et changez cette litière régulièrement. Un sol propre et sec aide à éviter le piétin, une infection des sabots. Taillez aussi les sabots régulièrement.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/pet-pygmy-goats/",
+     "title": "Texas A&M Veterinary Medicine – Pet Pygmy Goats"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.umass.edu/agriculture-food-environment/crops-dairy-livestock-equine/fact-sheets/housing-working-facilites-for-goats",
+     "title": "UMass Extension – Housing and Working Facilities for Goats"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.aces.edu/blog/topics/urban-agriculture/pet-goats/",
+     "title": "Alabama Cooperative Extension System – Pet Goats"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Joueuse et curieuse, la chèvre naine explore, grimpe et donne des coups de tête pour jouer ou établir la hiérarchie. Elle communique par la voix et les postures. Élevée au biberon, elle est souvent plus familière, mais un mâle peut alors se montrer brusque.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Amicale et adaptable, elle convient bien aux enfants. Surveillez les jeux avec un mâle élevé au biberon : il peut donner des coups de tête.",
+   "compatibilityWithOtherAnimals": "Gardez au moins deux chèvres ensemble : la compagnie réduit leur stress. Si des moutons partagent le pré, tenez-les loin des minéraux pour chèvres : ils sont les plus sensibles à l’excès de cuivre. Les chiens errants sont souvent la première menace, d’où l’importance d’une clôture solide. Un âne ou un lama peut jouer le rôle de gardien.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/pet-pygmy-goats/",
+     "title": "Texas A&M Veterinary Medicine – Pet Pygmy Goats"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.aces.edu/blog/topics/urban-agriculture/pet-goats/",
+     "title": "Alabama Cooperative Extension System – Pet Goats"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/toxicology/copper-poisoning/copper-poisoning-in-animals",
+     "title": "Merck Veterinary Manual – Copper Poisoning in Animals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Calculs urinaires",
+     "symptoms": "L’animal force pour uriner, urine lentement, tape des pieds ou donne des coups vers son ventre. Les mâles sont les plus touchés.",
+     "prevention": "Limitez les granulés et les céréales. Laissez toujours de l’eau propre et fraîche.",
+     "whenToConsult": "Regardez chaque jour si votre mâle urine normalement. Au moindre doute, appelez tout de suite votre vétérinaire : si l’urine est bloquée, la vessie peut se rompre et l’animal mourir."
+    },
+    {
+     "name": "Entérotoxémie (maladie de l’excès de nourriture)",
+     "symptoms": "Diarrhée, abattement, perte de coordination et troubles digestifs, parfois jusqu’au coma.",
+     "prevention": "Évitez les gros repas de céréales et donnez un fourrage de bonne qualité. Un vaccin annuel existe : parlez-en à votre vétérinaire.",
+     "whenToConsult": "Contactez votre vétérinaire sans attendre : les formes rapides sont le plus souvent mortelles."
+    },
+    {
+     "name": "Parasites digestifs",
+     "symptoms": "Anémie et diarrhée.",
+     "whenToConsult": "Établissez avec votre vétérinaire un programme de lutte contre les vers."
+    },
+    {
+     "name": "Sabots trop longs",
+     "symptoms": "Gêne, difficultés à se déplacer et parfois infection.",
+     "prevention": "Taillez les sabots régulièrement.",
+     "whenToConsult": "Profitez des visites de contrôle chez votre vétérinaire pour faire vérifier les pieds."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/management-and-nutrition/nutrition-goats/nutritional-diseases-of-goats",
+     "title": "Merck Veterinary Manual – Nutritional Diseases of Goats"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/pet-pygmy-goats/",
+     "title": "Texas A&M Veterinary Medicine – Pet Pygmy Goats"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.aces.edu/blog/topics/urban-agriculture/pet-goats/",
+     "title": "Alabama Cooperative Extension System – Pet Goats"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 9104700,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour cochons miniatures",
+     "frequency": "Au moins deux repas par jour",
+     "notes": "Choisissez un aliment adapté à son âge et suivez la quantité conseillée pour son poids."
+    },
+    {
+     "name": "Légumes-feuilles, luzerne et herbe verte",
+     "frequency": "En complément de la ration",
+     "notes": "Ils calment son appétit."
+    },
+    {
+     "name": "Pomme sans pépins et raisin",
+     "frequency": "De temps en temps, en récompense",
+     "notes": "Gardez les fruits pour l’éducation."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Aliments pour porcs d’élevage",
+     "reason": "Ils contiennent trop de protéines et de matières grasses pour un petit cochon."
+    },
+    {
+     "name": "Légumes en conserve",
+     "reason": "Ils sont très salés."
+    },
+    {
+     "name": "Chou, brocoli, chou-fleur, navet",
+     "reason": "Ils peuvent déranger son estomac."
+    },
+    {
+     "name": "Aliments moisis",
+     "reason": "Leurs toxines abîment les organes et peuvent être mortelles."
+    },
+    {
+     "name": "Mauvaises herbes, plantes d’intérieur et de jardin",
+     "reason": "Beaucoup sont toxiques, et le cochon nain goûte à tout."
+    },
+    {
+     "name": "Avocat, rhubarbe, pommes de terre vertes, tomates vertes, champignons sauvages",
+     "reason": "PetMD les classe parmi les aliments à ne pas donner à un cochon nain."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Laissez toujours de l’eau : un cochon qui en manque risque une intoxication au sel. S’il en a été privé longtemps, appelez votre vétérinaire : boire beaucoup d’un coup est dangereux. Évitez la gamelle et dispersez plutôt ses repas dans l’herbe ou dans un bac à fouiller. Limitez les friandises riches, car il prend vite du poids.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/diseases-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Diseases of Miniature Pet Pigs"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/feeding-and-nutrition-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Feeding and Nutrition of Miniature Pet Pigs"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/care/guide-owning-potbellied-pig",
+     "title": "PetMD – 10 Things To Know about Having a Potbellied Pig"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/management-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Management of Miniature Pet Pigs"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "tempMin": 18.3,
+   "tempMax": 23.9,
+   "minSpaceSize": "Dehors, donnez-lui le plus d’espace possible, avec des zones séparées pour manger, jouer et faire ses besoins. Deux enclos utilisés en alternance laissent l’herbe repousser. À l’intérieur, réservez-lui une pièce ou un coin à lui.",
+   "lightNeeds": "Sa peau prend des coups de soleil : prévoyez beaucoup d’ombre et limitez les sorties aux heures où le soleil tape fort. Au-delà de 29 °C, un adulte souffre de la chaleur. Une forte chaleur humide qui dure peut le tuer.",
+   "activityEnrichment": "Fouiller le sol est un besoin pour lui. Offrez-lui un coin de terre ou un bac rempli de terre, de paillis ou de grosses pierres lisses. Une petite piscine d’enfant lui permet de se rafraîchir. Sortez-le chaque jour, en harnais si besoin.",
+   "hygieneNotes": "Retirez régulièrement les crottes. Faites tailler ses onglons, en général une fois par an. L’abri doit être propre, sec et sans courants d’air, avec de la paille ou des couvertures. Pour un bac à litière, choisissez du papier déchiqueté, des copeaux, de la paille ou du foin : il risque d’en manger.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/management-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Management of Miniature Pet Pigs"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/care/guide-owning-potbellied-pig",
+     "title": "PetMD – 10 Things To Know about Having a Potbellied Pig"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il ne reste pas petit : il grandit jusqu’à 2 ou 3 ans et peut dépasser 54 kg. Curieux, actif et bavard, le cochon nain explore tout avec son groin. S’il s’ennuie, il peut mâchonner, creuser et abîmer la maison. En grandissant, certains deviennent agressifs. Ne le punissez pas : la peur aggrave ce comportement. Récompensez plutôt ce qui est bien.",
+   "sociability": "grégaire",
+   "difficultyLevel": "expert",
+   "compatibilityWithChildren": "Restez prudent : en devenant adultes, certains cochons nains menacent les personnes. S’il montre ce comportement, tenez-le en laisse ou à l’écart des visiteurs.",
+   "compatibilityWithOtherAnimals": "Prévoyez au moins deux cochons, de préférence dès le départ : introduire un nouveau venu plus tard est plus délicat. Méfiez-vous des chiens et des chevaux, dont les morsures et les coups de pied peuvent lui causer des fractures.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/care/guide-owning-potbellied-pig",
+     "title": "PetMD – 10 Things To Know about Having a Potbellied Pig"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/management-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Management of Miniature Pet Pigs"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/diseases-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Diseases of Miniature Pet Pigs"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Obésité",
+     "symptoms": "Prise de poids, boiterie et douleurs articulaires. Chez un animal très gros, les plis de graisse peuvent cacher les yeux.",
+     "prevention": "Mesurez ses rations, limitez les friandises riches et faites-le bouger chaque jour.",
+     "whenToConsult": "Faites-le examiner au moins une fois par an, et plus souvent s’il est malade."
+    },
+    {
+     "name": "Gale sarcoptique",
+     "symptoms": "Démangeaisons intenses et peau irritée. Vous pouvez aussi avoir des boutons qui grattent sur les bras ou le ventre.",
+     "whenToConsult": "Consultez votre vétérinaire : l’examen de raclages de peau confirme généralement la maladie."
+    },
+    {
+     "name": "Objet avalé",
+     "symptoms": "Perte d’appétit, vomissements, mal de ventre. Les crottes peuvent se raréfier. Les signes sont parfois discrets et s’aggravent en quelques jours ou semaines.",
+     "prevention": "Laissez-le fouiller dehors : un cochon enfermé cherche sans cesse de quoi manger.",
+     "whenToConsult": "Appelez votre vétérinaire en urgence si vous pensez qu’il a avalé un objet."
+    },
+    {
+     "name": "Cystite et calculs urinaires",
+     "symptoms": "Il urine souvent ou force pour uriner.",
+     "prevention": "Une analyse d’urine lors de la visite annuelle aide à repérer le problème tôt.",
+     "whenToConsult": "Appelez votre vétérinaire en urgence s’il force sans arriver à uriner. Dans les autres cas, consultez dès ces signes : analyses et imagerie l’aident à trouver la cause."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/feeding-and-nutrition-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Feeding and Nutrition of Miniature Pet Pigs"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/management-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Management of Miniature Pet Pigs"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/care/guide-owning-potbellied-pig",
+     "title": "PetMD – 10 Things To Know about Having a Potbellied Pig"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/potbellied-pigs/diseases-of-potbellied-pigs",
+     "title": "Merck Veterinary Manual – Diseases of Miniature Pet Pigs"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104054375,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour hamster",
+     "frequency": "Chaque jour, le soir",
+     "notes": "Ils forment la base de ses repas."
+    },
+    {
+     "name": "Mélange de graines pour hamster",
+     "frequency": "En petite quantité, en complément",
+     "notes": "Dans la nature, les graines sont son aliment principal. Seul, un mélange le pousse à trier et à laisser les fibres."
+    },
+    {
+     "name": "Légumes verts et légumes-racines",
+     "frequency": "Une cuillère à café par jour",
+     "notes": "Lavez-les et coupez-les en petits morceaux."
+    },
+    {
+     "name": "Fruit frais, comme la pomme",
+     "frequency": "Au plus une cuillère à café, une à trois fois par semaine",
+     "notes": "Restez sur de petites quantités : trop nourris ou nourris trop sucré, les hamsters nains risquent surtout le diabète."
+    },
+    {
+     "name": "Vers de farine",
+     "frequency": "De temps en temps",
+     "notes": "Dans la nature, il mange aussi quelques insectes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Raisin et rhubarbe",
+     "reason": "Ils peuvent être toxiques pour les rongeurs."
+    },
+    {
+     "name": "Ail, oignon, tomate verte, haricots crus, pomme de terre",
+     "reason": "PetMD déconseille d’en donner aux hamsters nains."
+    },
+    {
+     "name": "Fruits avec leurs noyaux ou leurs pépins, agrumes",
+     "reason": "Ils font partie des fruits à ne jamais donner à un hamster."
+    },
+    {
+     "name": "Chocolat, caféine, alcool, friandises grasses ou sucrées",
+     "reason": "Ils sont toxiques pour lui et peuvent provoquer une maladie grave, voire la mort."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Laissez-lui toujours de l’eau propre. Dispersez ou cachez une partie de sa nourriture : la chercher l’occupe. Changez son alimentation petit à petit.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phodopus_roborovskii/",
+     "title": "Animal Diversity Web – Phodopus roborovskii"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/dwarf-hamster-care-sheet",
+     "title": "PetMD – Dwarf Hamster Care Sheet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet",
+     "title": "RSPCA – What To Feed a Pet Hamster"
+    },
+    {
+     "type": "guide",
+     "url": "https://woodgreen.org.uk/pet-advice/hamster/your-hamsters-health-what-to-look-out-for/",
+     "title": "Woodgreen – Your hamster’s health: what to look out for"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 21,
+   "minSpaceSize": "Prévoyez au moins 100 x 50 cm au sol, et plus grand si possible. Il lui faut 25 cm de litière au minimum pour creuser. Si la cage a des barreaux, leur écart ne doit pas dépasser 6 mm.",
+   "lightNeeds": "Gardez la cage à l’abri du soleil direct. Éteignez la lumière à peu près à la même heure chaque soir : il a besoin de repères réguliers. Une pièce trop chaude peut provoquer un coup de chaleur, une pièce trop froide une torpeur dangereuse.",
+   "activityEnrichment": "Installez une roue pleine d’au moins 20 cm de diamètre, sans axe central, des cachettes et de quoi ronger. Un petit bain de sable plaît à certains hamsters nains. C’est un coureur très actif.",
+   "hygieneNotes": "Retirez chaque jour la litière mouillée et les restes. Un grand nettoyage une ou deux fois par mois suffit le plus souvent. Remettez un peu de litière propre d’avant : son odeur le rassure. Évitez le coton et les nids duveteux, qui peuvent le blesser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/environment",
+     "title": "RSPCA – Creating a Good Home for Hamsters"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.co.uk/article/looking-after-small-mammals-hamster-care-cpdrodents",
+     "title": "Vet Times – Looking After Small Mammals: Hamster Care"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/behaviour",
+     "title": "RSPCA – Hamster Behaviour"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/dwarf-hamster-care-sheet",
+     "title": "PetMD – Dwarf Hamster Care Sheet"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phodopus_roborovskii/",
+     "title": "Animal Diversity Web – Phodopus roborovskii"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Ce petit hamster est actif la nuit. Vif et grand coureur, il reste pourtant timide et se fige quand il est inquiet. Dans la nature, il creuse des terriers dans le sable. Il s’observe plus qu’il ne se manipule, car il est difficile à apprivoiser.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Un adulte doit toujours être présent. Mieux vaut que l’enfant lui donne une friandise ou le caresse dans sa cage, sans le porter : il se manipule avec précaution et peut mordre.",
+   "compatibilityWithOtherAnimals": "Il vit très bien seul. La RSPCA admet parfois un duo ou un trio de Roborovski, formé jeune et dans la même portée. Beaucoup finissent par se disputer : prévoyez une seconde cage. Ne mélangez ni les espèces ni les sexes, et tenez chats et chiens à l’écart.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phodopus_roborovskii/",
+     "title": "Animal Diversity Web – Phodopus roborovskii"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.co.uk/article/looking-after-small-mammals-hamster-care-cpdrodents",
+     "title": "Vet Times – Looking After Small Mammals: Hamster Care"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company",
+     "title": "RSPCA – Keeping Hamsters Together"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Diarrhée (« queue mouillée »)",
+     "symptoms": "Arrière-train mouillé ou souillé, diarrhée, appétit en baisse, fatigue et déshydratation.",
+     "prevention": "Évitez le stress et les changements brusques d’alimentation.",
+     "whenToConsult": "Contactez votre vétérinaire tout de suite s’il mange moins ou si ses crottes deviennent molles : une mort soudaine est possible."
+    },
+    {
+     "name": "Dents trop longues",
+     "symptoms": "Il bave, maigrit, a mal ou n’arrive plus à manger.",
+     "prevention": "Donnez-lui de quoi ronger et regardez souvent ses dents de devant.",
+     "whenToConsult": "Emmenez-le chez votre vétérinaire si ses dents semblent trop longues."
+    },
+    {
+     "name": "Plaies et abcès",
+     "symptoms": "Un gonflement rouge, chaud et douloureux apparaît d’un coup, souvent après une bagarre ou une coupure.",
+     "prevention": "Retirez les objets coupants de la cage et séparez les hamsters qui se battent.",
+     "whenToConsult": "Prenez rendez-vous dès que possible : un abcès fait très mal."
+    },
+    {
+     "name": "Grosseurs et tumeurs",
+     "symptoms": "Une boule apparaît, souvent sous le ventre. L’animal peut être abattu et maigrir. Les hamsters nains y sont plus exposés que les autres.",
+     "whenToConsult": "Montrez toute nouvelle grosseur à votre vétérinaire : plus elle est examinée tôt, meilleures sont ses chances."
+    },
+    {
+     "name": "Diabète",
+     "symptoms": "Il boit et urine plus que d’habitude, et maigrit sans raison apparente.",
+     "prevention": "Limitez les aliments sucrés et ne le suralimentez pas : les hamsters nains y sont particulièrement exposés.",
+     "whenToConsult": "Contactez votre vétérinaire tout de suite si son comportement ou son apparence change."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters",
+     "title": "Merck Veterinary Manual – Disorders and Diseases of Hamsters"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet",
+     "title": "RSPCA – What To Feed a Pet Hamster"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/health",
+     "title": "RSPCA – Hamster Health & Welfare Tips"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.co.uk/article/looking-after-small-mammals-hamster-care-cpdrodents",
+     "title": "Vet Times – Looking After Small Mammals: Hamster Care"
+    },
+    {
+     "type": "guide",
+     "url": "https://woodgreen.org.uk/pet-advice/hamster/your-hamsters-health-what-to-look-out-for/",
+     "title": "Woodgreen – Your hamster’s health: what to look out for"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2437847,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour hamster",
+     "frequency": "Chaque jour, le soir",
+     "notes": "Chaque granulé est identique : il ne peut pas trier et mange équilibré."
+    },
+    {
+     "name": "Mélange de graines pour hamster",
+     "frequency": "En petite quantité, en complément",
+     "notes": "Il mange beaucoup de graines dans la nature. Seul, un mélange le pousse à choisir ce qui est sucré."
+    },
+    {
+     "name": "Brocoli, concombre ou épinard",
+     "frequency": "Au plus une cuillère à café par jour",
+     "notes": "Lavez-les et coupez-les en petits morceaux. Limitez les légumes sucrés, à cause du diabète."
+    },
+    {
+     "name": "Vers de farine",
+     "frequency": "De temps en temps",
+     "notes": "Dans la nature, il complète ses repas avec de petits insectes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Excès de fruits et de légumes sucrés",
+     "reason": "Ils peuvent mener à l’obésité ou au diabète, auquel les hamsters nains russes sont particulièrement sujets."
+    },
+    {
+     "name": "Raisin et rhubarbe",
+     "reason": "Ils peuvent être toxiques pour les rongeurs."
+    },
+    {
+     "name": "Ail, oignon, tomate verte, haricots crus, pomme de terre",
+     "reason": "PetMD déconseille d’en donner aux hamsters nains."
+    },
+    {
+     "name": "Fruits avec leurs noyaux ou leurs pépins, agrumes",
+     "reason": "Ils font partie des fruits à ne jamais donner à un hamster."
+    },
+    {
+     "name": "Chocolat, caféine, alcool, friandises grasses ou sucrées",
+     "reason": "Ils sont toxiques pour lui et peuvent provoquer une maladie grave, voire la mort."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Laissez-lui toujours de l’eau propre. Limitez le sucre, car les hamsters nains russes sont sujets au diabète. Dispersez ou cachez une partie de sa nourriture pour l’occuper.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phodopus_campbelli/",
+     "title": "Animal Diversity Web – Phodopus campbelli"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/dwarf-hamster-care-sheet",
+     "title": "PetMD – Dwarf Hamster Care Sheet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet",
+     "title": "RSPCA – What To Feed a Pet Hamster"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company",
+     "title": "RSPCA – Keeping Hamsters Together"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 21,
+   "minSpaceSize": "Prévoyez au moins 100 x 50 cm au sol, et plus grand si possible. Il lui faut 25 cm de litière au minimum pour creuser. Si la cage a des barreaux, leur écart ne doit pas dépasser 6 mm.",
+   "lightNeeds": "Gardez la cage à l’abri du soleil direct. Éteignez la lumière à peu près à la même heure chaque soir : il a besoin de repères réguliers. Une pièce trop chaude peut provoquer un coup de chaleur, une pièce trop froide une torpeur dangereuse.",
+   "activityEnrichment": "Installez une roue pleine d’au moins 20 cm de diamètre, sans axe central, des cachettes et de quoi ronger. Donnez-lui aussi du matériau pour son nid : il aime creuser et s’y abriter. Un petit bain de sable plaît à certains hamsters nains.",
+   "hygieneNotes": "Retirez chaque jour la litière mouillée et les restes. Un grand nettoyage une ou deux fois par mois suffit le plus souvent. Remettez un peu de litière propre d’avant : son odeur le rassure. Évitez le coton et les nids duveteux, qui peuvent le blesser.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/environment",
+     "title": "RSPCA – Creating a Good Home for Hamsters"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.co.uk/article/looking-after-small-mammals-hamster-care-cpdrodents",
+     "title": "Vet Times – Looking After Small Mammals: Hamster Care"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/behaviour",
+     "title": "RSPCA – Hamster Behaviour"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/dwarf-hamster-care-sheet",
+     "title": "PetMD – Dwarf Hamster Care Sheet"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif surtout la nuit, il se déplace vite et par à-coups. Il se repère d’abord à l’odorat et transporte sa nourriture dans ses joues. Laissez-le se réveiller seul : surpris, il peut mordre.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Un adulte doit toujours être présent. Mieux vaut que l’enfant lui donne une friandise ou le caresse dans sa cage, sans le porter. Les hamsters nains russes sont rapides et peuvent mordre fort.",
+   "compatibilityWithOtherAnimals": "Le plus sûr est de le garder seul : le PDSA déconseille de réunir des hamsters nains russes, à cause des bagarres. La RSPCA admet parfois un duo ou un trio de Campbell formé très jeune, avec une cage de secours. Ne mélangez ni les espèces ni les sexes. Tenez chats et chiens à l’écart.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Phodopus_campbelli/",
+     "title": "Animal Diversity Web – Phodopus campbelli"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/dwarf-hamster-care-sheet",
+     "title": "PetMD – Dwarf Hamster Care Sheet"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.co.uk/article/looking-after-small-mammals-hamster-care-cpdrodents",
+     "title": "Vet Times – Looking After Small Mammals: Hamster Care"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company",
+     "title": "RSPCA – Keeping Hamsters Together"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Diarrhée (« queue mouillée »)",
+     "symptoms": "Arrière-train mouillé ou souillé, diarrhée, appétit en baisse, fatigue et déshydratation.",
+     "prevention": "Évitez le stress et les changements brusques d’alimentation.",
+     "whenToConsult": "Contactez votre vétérinaire tout de suite s’il mange moins ou si ses crottes deviennent molles : une mort soudaine est possible."
+    },
+    {
+     "name": "Dents trop longues",
+     "symptoms": "Il bave, maigrit, a mal ou n’arrive plus à manger.",
+     "prevention": "Donnez-lui de quoi ronger et regardez souvent ses dents de devant.",
+     "whenToConsult": "Emmenez-le chez votre vétérinaire si ses dents semblent trop longues."
+    },
+    {
+     "name": "Plaies et abcès",
+     "symptoms": "Un gonflement rouge, chaud et douloureux apparaît d’un coup, souvent après une bagarre ou une coupure.",
+     "prevention": "Retirez les objets coupants de la cage et séparez les hamsters qui se battent.",
+     "whenToConsult": "Prenez rendez-vous dès que possible : un abcès fait très mal."
+    },
+    {
+     "name": "Diabète",
+     "symptoms": "Il boit et urine plus que d’habitude, et maigrit sans raison apparente.",
+     "prevention": "Limitez les fruits et les légumes sucrés : les hamsters nains russes y sont particulièrement sujets.",
+     "whenToConsult": "Contactez votre vétérinaire tout de suite si son comportement ou son apparence change."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/your-hamsters-diet",
+     "title": "PDSA – Hamsters as pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters",
+     "title": "Merck Veterinary Manual – Disorders and Diseases of Hamsters"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet",
+     "title": "RSPCA – What To Feed a Pet Hamster"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/health",
+     "title": "RSPCA – Hamster Health & Welfare Tips"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company",
+     "title": "RSPCA – Keeping Hamsters Together"
+    },
+    {
+     "type": "guide",
+     "url": "https://woodgreen.org.uk/pet-advice/hamster/your-hamsters-health-what-to-look-out-for/",
+     "title": "Woodgreen – Your hamster’s health: what to look out for"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5220190,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin d’herbe",
+     "frequency": "À disposition en permanence",
+     "notes": "Un foin de graminées suffit en général à garder un lama adulte en bonne condition."
+    },
+    {
+     "name": "Herbe de pâture",
+     "frequency": "Quand la pâture le permet, sinon du foin",
+     "notes": "L’herbe et le foin forment l’essentiel de ses repas."
+    },
+    {
+     "name": "Sel et minéraux en vrac",
+     "notes": "Il les lèche mieux en vrac qu’en bloc."
+    },
+    {
+     "name": "Aliment formulé pour lamas et alpagas",
+     "notes": "Réservé aux animaux qui ont besoin de calories en plus."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Granulés et mélanges de céréales pour bovins ou autres ruminants",
+     "reason": "Beaucoup contiennent des additifs, les ionophores, très toxiques pour le lama."
+    },
+    {
+     "name": "Fourrages de légumineuses",
+     "reason": "Ils sont rarement nécessaires et peuvent favoriser l’obésité."
+    },
+    {
+     "name": "Cumul de plusieurs compléments minéraux",
+     "reason": "Le cuivre qu’ils apportent s’accumule et peut l’intoxiquer."
+    },
+    {
+     "name": "Rhododendron, laurier-cerise et if",
+     "reason": "Ces plantes d’ornement ont déjà empoisonné des camélidés comme le lama. Gardez-les hors de portée. En cas de doute, appelez votre vétérinaire en urgence."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Vérifiez et changez son eau chaque jour : bien boire l’aide à supporter la chaleur. Pour suivre son poids, palpez l’encolure, le bas du dos et les côtes.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/management-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Management of Llamas and Alpacas"
+    },
+    {
+     "type": "guide",
+     "url": "https://njaes.rutgers.edu/fs917",
+     "title": "Rutgers Cooperative Extension – Llamas and Alpacas"
+    },
+    {
+     "type": "scientific",
+     "url": "https://link.springer.com/article/10.1007/s11259-024-10334-y",
+     "title": "Veterinary Research Communications – Rhododendron poisoning in alpacas in Northern Germany"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Au pâturage, prévoyez un peu plus de 0,8 hectare au minimum, et davantage si possible. Un petit enclos en terre peut convenir, mais sans herbe à brouter, pour limiter les parasites. Une clôture de 1,5 m suffit en général.",
+   "lightNeeds": "Il vit au pré, avec de l’ombre toujours accessible en été. En hiver, un manque de soleil peut provoquer une carence en vitamine D chez les animaux à toison épaisse.",
+   "activityEnrichment": "Le lama apprend bien : marche en longe, position couchée sur demande, soins des pieds. Une petite récompense alimentaire le motive. La présence de congénères compte aussi beaucoup pour lui.",
+   "hygieneNotes": "Offrez-lui un abri à trois côtés, à l’abri du vent en hiver et ombragé en été. Ramassez les crottes si l’espace est réduit. Prévoyez une tonte au moins une fois par an et surveillez ses ongles : certains lamas en ont besoin tous les 2 à 3 mois.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/management-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Management of Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "guide",
+     "url": "https://njaes.rutgers.edu/fs917",
+     "title": "Rutgers Cooperative Extension – Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/herd-health-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Herd Health of Llamas and Alpacas"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Très sociable, le lama vit en groupe et utilise des coins communs pour ses crottins. Il défend son territoire et prévient les autres quand un prédateur approche. Il crache surtout lorsqu’il se sent menacé ou contrarié.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Restez prudent : un lama stressé ou qui souffre peut mordre, cracher et donner des coups de pied assez forts pour casser un os. Il frappe en général vers l’avant ou sur le côté.",
+   "compatibilityWithOtherAnimals": "Il s’entend souvent bien avec chèvres, moutons, ânes et chevaux, et sert même de gardien de troupeau. Il est toutefois très sensible à des vers digestifs que les moutons et les chèvres portent aussi. Il ne peut pas repousser une meute de chiens, qui risque de le blesser gravement.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Lama_glama/",
+     "title": "Animal Diversity Web – Lama glama"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/management-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Management of Llamas and Alpacas"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Coup de chaleur",
+     "symptoms": "Respiration rapide, gueule ouverte, tremblements, écume à la bouche, puis effondrement dans les cas graves.",
+     "prevention": "Tondez-le par temps chaud et donnez-lui de l’ombre et un point d’eau où se rafraîchir. Laissez-lui le temps de s’habituer à la chaleur.",
+     "whenToConsult": "Appelez votre vétérinaire sans attendre : c’est une urgence qui peut être mortelle."
+    },
+    {
+     "name": "Vers digestifs",
+     "symptoms": "Animal maigre et abattu, appétit en baisse, toison de mauvaise qualité. Certains vers provoquent une anémie grave.",
+     "prevention": "Retirez les crottes dans les petits espaces et évitez de le faire brouter dans un enclos réduit.",
+     "whenToConsult": "Faites analyser ses crottes tous les trois à six mois, et plus souvent s’il a déjà eu des parasites."
+    },
+    {
+     "name": "Gale",
+     "symptoms": "Zones sans poils, peau épaissie, squames et démangeaisons.",
+     "prevention": "Demandez à votre vétérinaire quel protocole préventif prévoir pour tout animal qui rejoint le troupeau.",
+     "whenToConsult": "Faites examiner toute zone sans poils qui démange : une biopsie de la peau est généralement nécessaire pour confirmer la gale."
+    },
+    {
+     "name": "Abcès dentaire",
+     "symptoms": "Des gonflements durs apparaissent sur le côté de la mâchoire inférieure. La zone est rarement douloureuse au toucher.",
+     "prevention": "Prévoyez un suivi dentaire régulier : les incisives trop longues doivent être raccourcies.",
+     "whenToConsult": "Montrez tout gonflement de la mâchoire à votre vétérinaire : des radios du crâne et des dents aident au diagnostic."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/diseases-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Diseases of Llamas and Alpacas"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.tamu.edu/news/pet-talk/a-whole-llama-fun-alpacas-and-llamas-as-pets",
+     "title": "Texas A&M Veterinary Medicine – Alpacas and Llamas as Pets"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/llamas-and-alpacas/herd-health-of-llamas-and-alpacas",
+     "title": "Merck Veterinary Manual – Herd Health of Llamas and Alpacas"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104072356,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Nectar artificiel pour phalanger",
+     "frequency": "Environ la moitié de la ration",
+     "notes": "Il imite la sève et le nectar que l’animal lèche dans la nature."
+    },
+    {
+     "name": "Granulés pour phalanger",
+     "frequency": "Chaque jour, en complément du nectar",
+     "notes": "Ils font partie de sa ration de base."
+    },
+    {
+     "name": "Insectes d’élevage : grillons, vers de farine",
+     "frequency": "Chaque jour, en complément du nectar",
+     "notes": "Nourrissez-les d’aliments riches en calcium ou saupoudrez-les de calcium."
+    },
+    {
+     "name": "Fruits et légumes frais",
+     "frequency": "10 % de la ration au maximum",
+     "notes": "Pomme, melon, carotte ou patate douce, bien lavés et en petite quantité."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Chocolat, café, thé et sodas",
+     "reason": "Le chocolat est toxique pour le phalanger. Les autres font aussi partie des produits dangereux pour lui."
+    },
+    {
+     "name": "Noyaux et pépins de fruits",
+     "reason": "Merck les classe parmi les aliments dangereux."
+    },
+    {
+     "name": "Bonbons et fruits en conserve",
+     "reason": "Ils sont trop riches en sucre et en conservateurs."
+    },
+    {
+     "name": "Viande crue, œufs crus et insectes capturés dehors",
+     "reason": "Ils figurent parmi les aliments dangereux pour lui."
+    },
+    {
+     "name": "Excès de noix",
+     "reason": "Les noix sont grasses : gardez-les pour une friandise occasionnelle."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Servez-lui deux repas par jour et laissez toujours de l’eau fraîche. L’équilibre de sa ration est délicat : demandez à un vétérinaire qui connaît l’espèce un plan de repas et les compléments utiles.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Petaurus_breviceps/",
+     "title": "Animal Diversity Web – Petaurus breviceps"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/providing-a-home-for-a-sugar-glider",
+     "title": "Merck Veterinary Manual – Providing a Home for a Sugar Glider"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/sugar-glider-quick-start-guide-to-ownership",
+     "title": "Merck Veterinary Manual – Sugar Glider Quick-Start Guide"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/sugar-gliders-owning",
+     "title": "VCA Animal Hospitals – Sugar Gliders: Owning"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 27,
+   "tempMax": 31,
+   "minSpaceSize": "La cage mesure au moins 61 cm de long, 91 cm de large et 91 cm de haut. L’écart entre les fils ne dépasse pas 2,5 x 1,2 cm. Choisissez-la solide et bien fermée : il se glisse dans de toutes petites ouvertures.",
+   "lightNeeds": "Il préfère une température de 27 à 31 °C. Il tolère de 16 à 32 °C : ce sont des limites, pas des températures à viser. Actif la nuit, il dort le jour dans un nid ou une pochette. Placez la cage loin du soleil direct et des bouches d’aération.",
+   "activityEnrichment": "Installez des branches, des balançoires et des cachettes en hauteur. Le pommier non traité convient, mais pas le cerisier, le pêcher, l’abricotier ni l’amandier. Passez au moins 2 heures avec lui chaque soir et surveillez toute sortie hors de la cage.",
+   "hygieneNotes": "Lavez les gamelles chaque jour et retirez les restes et la litière sale. Nettoyez toute la cage une fois par semaine. Utilisez du papier ou des copeaux de tremble, jamais de pin ni de coton.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/providing-a-home-for-a-sugar-glider",
+     "title": "Merck Veterinary Manual – Providing a Home for a Sugar Glider"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/sugar-gliders-owning",
+     "title": "VCA Animal Hospitals – Sugar Gliders: Owning"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/sugar-glider-quick-start-guide-to-ownership",
+     "title": "Merck Veterinary Manual – Sugar Glider Quick-Start Guide"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/care/all-about-sugar-gliders",
+     "title": "PetMD – All About Sugar Gliders"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Ce petit marsupial nocturne grimpe, plane et explore dès la nuit tombée. Vif et curieux, il s’attache à ses proches s’il reçoit de l’attention chaque jour. Il marque son territoire et ses compagnons avec son odeur. Dérangé en plein jour, il peut s’agiter.",
+   "sociability": "grégaire",
+   "difficultyLevel": "intermédiaire",
+   "compatibilityWithChildren": "Restez à côté des jeunes enfants : il peut mordre s’il a peur ou s’il est mal tenu.",
+   "compatibilityWithOtherAnimals": "Il a besoin d’au moins un autre phalanger avec qui il s’entend. Présentez les nouveaux avec prudence : le groupe peut les attaquer. Faites castrer les mâles qui vivent en groupe : non castrés, ils ont tendance à se mutiler. Ne le laissez pas approcher vos autres animaux.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/sugar-glider-quick-start-guide-to-ownership",
+     "title": "Merck Veterinary Manual – Sugar Glider Quick-Start Guide"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/sugar-gliders-owning",
+     "title": "VCA Animal Hospitals – Sugar Gliders: Owning"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/providing-a-home-for-a-sugar-glider",
+     "title": "Merck Veterinary Manual – Providing a Home for a Sugar Glider"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/exotic/care/all-about-sugar-gliders",
+     "title": "PetMD – All About Sugar Gliders"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Les pattes arrière faiblissent, puis peuvent se paralyser. Des fractures ou des convulsions sont possibles.",
+     "prevention": "Donnez une ration équilibrée, avec des insectes enrichis en calcium et les compléments conseillés par votre vétérinaire.",
+     "whenToConsult": "Consultez vite s’il est faible ou traîne les pattes arrière. Prise tôt, la maladie peut régresser."
+    },
+    {
+     "name": "Abcès de la mâchoire",
+     "symptoms": "Mâchoire gonflée et douloureuse, parfois avec du pus, ou boules dures sur la face ou le cou.",
+     "prevention": "Limitez les aliments mous et sucrés. Des insectes à carapace dure aident à garder les dents propres.",
+     "whenToConsult": "Montrez toute boule sur la face ou le cou à votre vétérinaire. Un abcès négligé peut être mortel."
+    },
+    {
+     "name": "Diarrhée et parasites digestifs",
+     "symptoms": "Diarrhée, vomissements, amaigrissement, crampes et déshydratation.",
+     "prevention": "Lavez bien les fruits et légumes crus. Isolez un animal malade et nettoyez sa cage à fond.",
+     "whenToConsult": "Un phalanger déshydraté ou très malade doit voir un vétérinaire immédiatement : son état se dégrade vite."
+    },
+    {
+     "name": "Obésité",
+     "symptoms": "Un poids excessif, qui augmente le risque de maladies du cœur et du foie.",
+     "prevention": "Surveillez sa ration et offrez-lui de l’espace pour bouger.",
+     "whenToConsult": "Demandez à votre vétérinaire comment adapter ses repas et son activité."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/disorders-and-diseases-of-sugar-gliders",
+     "title": "Merck Veterinary Manual – Disorders and Diseases of Sugar Gliders"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/sugar-glider-quick-start-guide-to-ownership",
+     "title": "Merck Veterinary Manual – Sugar Glider Quick-Start Guide"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/sugar-gliders/providing-a-home-for-a-sugar-glider",
+     "title": "Merck Veterinary Manual – Providing a Home for a Sugar Glider"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2441022,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Herbe de pâture",
+     "frequency": "Chaque jour, tant que la prairie en fournit assez",
+     "notes": "Au pré, les bovins broutent 6 à 10 heures par jour. Une petite vache entretient bien l’herbe."
+    },
+    {
+     "name": "Foin",
+     "frequency": "Chaque jour quand l’herbe manque, surtout en hiver",
+     "notes": "Une vache miniature en mange moins qu’une vache de taille courante."
+    },
+    {
+     "name": "Mélange minéral pour bovins",
+     "frequency": "En libre accès au pré",
+     "notes": "Il complète l’herbe et le foin."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Céréales en grande quantité",
+     "reason": "Un excès soudain dérègle la panse et peut être mortel. Tout changement de ration se fait sur une semaine au moins."
+    },
+    {
+     "name": "Luzerne et trèfle frais en abondance",
+     "reason": "Ils peuvent provoquer un gonflement dangereux de la panse."
+    },
+    {
+     "name": "Pommes, pommes de terre, carottes ou oignons entiers",
+     "reason": "Avalés tout rond, ils peuvent bloquer l’œsophage et empêcher les gaz de sortir."
+    },
+    {
+     "name": "If (arbuste de haie)",
+     "reason": "Cette plante peut tuer un bovin en moins de 24 heures, souvent sans signe annonciateur. Ne laissez aucune branche ni taille de haie à sa portée."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "L’eau doit être fraîche, propre et toujours disponible : une eau sale ou en quantité insuffisante coupe l’appétit des bovins. Surveillez l’état corporel de votre vache pour vérifier que sa ration lui convient.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/behavior/behavior-of-production-animals/behavior-of-cattle",
+     "title": "Merck Veterinary Manual – Behavior of Cattle"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/blogs/thedailyvet/aobriendvm/2014/october/make-way-mini-cows-32102",
+     "title": "PetMD (The Daily Vet) – Make Way for Mini Cows"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.colostate.edu/resource/livestock-management",
+     "title": "Colorado State University Extension – Livestock Management"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.psu.edu/so-you-want-to-raise-beef-cattle",
+     "title": "Penn State Extension – So You Want to Raise Beef Cattle"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1514-beef-production-small-farms",
+     "title": "Oregon State University Extension – Beef Production for Small Farms"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vet.cornell.edu/about-us/news/20240220/taxus-spp-toxicosis",
+     "title": "Cornell University Animal Health Diagnostic Center – Taxus spp. toxicosis"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Une vache miniature demande moins de place qu’une grande, mais il lui faut un vrai pré clôturé. La surface dépend de la quantité d’herbe qui pousse chez vous. Comptez aussi le foin que vous pouvez apporter en plus.",
+   "lightNeeds": "Elle vit dehors, avec de l’ombre à disposition. Quelques arbres aident les bovins à mieux supporter la chaleur, qui devient risquée au-delà de 29 °C environ.",
+   "activityEnrichment": "Le plus important est la compagnie : gardez-la avec au moins un autre bovin. Brouter plusieurs heures par jour fait partie de son rythme naturel. S’il y a des arbres ou des arbustes, elle peut aussi en manger les feuilles : retirez l’if, qui est mortel.",
+   "hygieneNotes": "Prévoyez une zone sans boue, protégée du vent et de la pluie : un abri à trois côtés convient. Un bâtiment fermé doit être bien ventilé. Faites tourner les parcelles pour garder une herbe en bon état.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://extension.colostate.edu/resource/livestock-management",
+     "title": "Colorado State University Extension – Livestock Management"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/blogs/thedailyvet/aobriendvm/2014/october/make-way-mini-cows-32102",
+     "title": "PetMD (The Daily Vet) – Make Way for Mini Cows"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/behavior/behavior-of-production-animals/behavior-of-cattle",
+     "title": "Merck Veterinary Manual – Behavior of Cattle"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1514-beef-production-small-farms",
+     "title": "Oregon State University Extension – Beef Production for Small Farms"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vet.cornell.edu/about-us/news/20240220/taxus-spp-toxicosis",
+     "title": "Cornell University Animal Health Diagnostic Center – Taxus spp. toxicosis"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Haute de 91 à 107 cm environ, la vache miniature est plutôt docile, d’autant plus si elle est souvent manipulée. Les bovins vivent en troupeau, et broutent ou se reposent en même temps que les autres. Seule, une vache stresse et meugle.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Même petite et plutôt docile, elle reste un bovin. La vétérinaire qui décrit ces vaches évite de s’agenouiller à côté d’elles : gardez la même prudence avec un enfant.",
+   "compatibilityWithOtherAnimals": "Gardez-la avec d’autres bovins, au moins par deux. S’il faut sortir un animal du troupeau, laissez-lui un compagnon.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/blogs/thedailyvet/aobriendvm/2014/october/make-way-mini-cows-32102",
+     "title": "PetMD (The Daily Vet) – Make Way for Mini Cows"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/behavior/behavior-of-production-animals/behavior-of-cattle",
+     "title": "Merck Veterinary Manual – Behavior of Cattle"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Météorisation (panse gonflée de gaz)",
+     "symptoms": "Le flanc gauche gonfle d’un coup. La vache respire mal, souffle par la bouche et tire la langue.",
+     "prevention": "Donnez du foin avant une mise à l’herbe et privilégiez les prairies dominées par les graminées.",
+     "whenToConsult": "Appelez votre vétérinaire immédiatement : la mort peut survenir en quelques heures."
+    },
+    {
+     "name": "Acidose après un excès de céréales",
+     "symptoms": "Perte d’appétit, diarrhée, abattement, démarche hésitante. Dans les cas graves, l’animal se couche.",
+     "prevention": "Mettez les céréales hors de portée et changez la ration petit à petit, sur une semaine ou plus.",
+     "whenToConsult": "Appelez votre vétérinaire sans attendre si elle a mangé beaucoup de céréales : les cas graves peuvent être mortels."
+    },
+    {
+     "name": "Coup de chaleur",
+     "symptoms": "Elle halète, tend le cou, reste longtemps debout et peut cesser de brouter.",
+     "prevention": "Offrez de l’ombre et de l’eau propre en permanence. Évitez de la transporter aux heures chaudes.",
+     "whenToConsult": "Appelez votre vétérinaire immédiatement si elle respire très vite ou halète gueule ouverte."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants",
+     "title": "Merck Veterinary Manual – Bloat in Ruminants"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1514-beef-production-small-farms",
+     "title": "Oregon State University Extension – Beef Production for Small Farms"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants",
+     "title": "Merck Veterinary Manual – Grain Overload in Ruminants"
+    },
+    {
+     "type": "guide",
+     "url": "https://extension.colostate.edu/resource/livestock-management",
+     "title": "Colorado State University Extension – Livestock Management"
+    },
+    {
+     "type": "guide",
+     "url": "https://extensionpubs.unl.edu/publication/g2121/na/html/view",
+     "title": "University of Nebraska–Lincoln Extension – Heat Stress: What You Should Know to Make Livestock Shows a Success"
+    },
+    {
+     "type": "guide",
+     "url": "https://animalscience.tamu.edu/?p=23005",
+     "title": "Texas A&M Animal Science – Recognizing and Avoiding Heat Stress in Cattle"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104053321,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Céréales : avoine, blé, orge, maïs, millet",
+     "frequency": "Chaque jour, jusqu’à la moitié de la ration",
+     "notes": "Le millet peut être donné en épi."
+    },
+    {
+     "name": "Graines et noix non salées",
+     "notes": "Les pignons de pin, par exemple."
+    },
+    {
+     "name": "Fruits et légumes frais",
+     "frequency": "En petite quantité",
+     "notes": "Pomme, poire, carotte ou patate douce, lavées et coupées. Retirez chaque jour ce qu’il a caché et qui peut pourrir."
+    },
+    {
+     "name": "Herbes et plantes non traitées",
+     "notes": "Le mouron des oiseaux ou la bourse-à-pasteur, par exemple."
+    },
+    {
+     "name": "Os de seiche propre",
+     "notes": "Il apporte du calcium et aide à user les dents."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Noyaux de pêche, de prune et autres fruits à noyau",
+     "reason": "Ils sont toxiques : retirez-les avant de servir le fruit."
+    },
+    {
+     "name": "Aliments pour rongeurs à base de graines",
+     "reason": "La RSPCA les juge inadaptés à cette espèce."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Gardez son eau fraîche et contrôlez le biberon deux fois par jour. Il a besoin de faire des réserves : laissez-lui de quoi cacher sa nourriture. Changez son alimentation très progressivement.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Tamias_sibiricus/",
+     "title": "Animal Diversity Web – Tamias sibiricus"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chipmunks",
+     "title": "RSPCA – How To Care For Pet Chipmunks"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "volière",
+   "minSpaceSize": "Offrez-lui un grand espace bien fermé, idéalement de la taille d’une grande volière, assez haute pour que vous y entriez sans vous baisser. Le sol est plein et couvert d’une litière assez épaisse pour creuser.",
+   "lightNeeds": "Il est actif le jour. À l’intérieur, éloignez-le du soleil direct, des radiateurs et des appareils à ultrasons comme la télévision. Dehors, protégez-le des courants d’air et donnez-lui de l’ombre.",
+   "activityEnrichment": "Multipliez les branches non traitées et les cordes pour grimper, la litière pour creuser, les tuyaux et les bûches creuses pour se cacher. Prévoyez un nid garni par animal, plus un.",
+   "hygieneNotes": "Retirez souvent les saletés : il utilise en général toujours le même coin comme toilettes. Faites un grand nettoyage tous les trois mois, rincez et laissez bien sécher. Remettez ensuite un peu de litière propre d’avant pour limiter son stress.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chipmunks",
+     "title": "RSPCA – How To Care For Pet Chipmunks"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Tamias_sibiricus/",
+     "title": "Animal Diversity Web – Tamias sibiricus"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour, il grimpe, creuse, fouille et cache de la nourriture. En hiver, il peut tomber en torpeur, une sorte de sommeil profond, et se réveiller pour manger. Il se laisse rarement manipuler et stresse vite s’il s’ennuie ou manque de place.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithChildren": "C’est un animal à observer plutôt qu’à porter : être manipulé le stresse, et il peut mordre. Ne laissez pas un enfant seul avec lui, et demandez-lui de rester calme et doux.",
+   "compatibilityWithOtherAnimals": "Il peut vivre en couple ou en groupe si l’entente dure : un mâle avec une à trois femelles, ou des femelles entre elles. Faites stériliser les groupes mixtes. Deux mâles adultes se battent le plus souvent. Tenez chiens, chats et furets loin de lui : leur odeur suffit à le stresser.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Tamias_sibiricus/",
+     "title": "Animal Diversity Web – Tamias sibiricus"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chipmunks",
+     "title": "RSPCA – How To Care For Pet Chipmunks"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Dents trop longues",
+     "symptoms": "Le tour de la bouche est humide.",
+     "prevention": "Donnez-lui un os de seiche à ronger et regardez ses dents chaque semaine.",
+     "whenToConsult": "Seul un vétérinaire doit corriger des dents trop longues ou mal alignées."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Il respire difficilement.",
+     "prevention": "De bonnes conditions de vie et peu de stress réduisent le risque de pneumonie.",
+     "whenToConsult": "Consultez votre vétérinaire au moindre signe de maladie."
+    },
+    {
+     "name": "Stress",
+     "symptoms": "Gestes répétitifs, agressivité, tendance à se cacher sans cesse. Il peut aussi être abattu, avoir le poil terne et ne plus manger.",
+     "prevention": "Offrez-lui de l’espace, de l’occupation et des cachettes, loin des chats, chiens et furets.",
+     "whenToConsult": "Parlez-en à votre vétérinaire dès que son comportement change."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chipmunks",
+     "title": "RSPCA – How To Care For Pet Chipmunks"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.vettimes.com/clinical/exotics/treating-and-maintaining-exotic-squirrels-as-companion-animals-cpdrodents",
+     "title": "Vet Times – Treating and Maintaining Exotic Squirrels"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5289010,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Graines"
+    },
+    {
+     "name": "Racines, feuilles et tiges"
+    },
+    {
+     "name": "Insectes : coléoptères, chenilles et blattes"
+    },
+    {
+     "name": "Nourriture laissée par les humains, près des habitations"
+    }
+   ],
+   "mealFrequency": "variable",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://biokids.umich.edu/critters/Mus_musculus",
+     "title": "BioKIDS (University of Michigan) – Mus musculus"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "La souris grise vit surtout près des humains : maisons, granges, greniers et champs cultivés. Dans la nature, elle niche dans une fissure de roche ou un terrier à plusieurs chambres. Sans doute née entre la Méditerranée et la Chine, elle a suivi l’homme dans le monde entier.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://biokids.umich.edu/critters/Mus_musculus",
+     "title": "BioKIDS (University of Michigan) – Mus musculus"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Mus_musculus/",
+     "title": "Animal Diversity Web – Mus musculus"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "La souris grise sort surtout la nuit. Rapide, elle court, grimpe, saute et nage bien, mais s’éloigne rarement de son nid. Elle fait des réserves de nourriture. Elle communique par des odeurs et de petits cris, et reste à couvert pour échapper aux chats, renards et rapaces.",
+   "sociability": "semi-grégaire",
+   "compatibilityWithOtherAnimals": "Elle vit en groupe familial : le plus souvent un mâle, plusieurs femelles et leurs petits. Les membres se tolèrent bien, mais défendent leur territoire contre les souris étrangères.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://biokids.umich.edu/critters/Mus_musculus",
+     "title": "BioKIDS (University of Michigan) – Mus musculus"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Mus_musculus/",
+     "title": "Animal Diversity Web – Mus musculus"
+    }
+   ]
+  }
+ }
+]
