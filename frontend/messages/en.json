@@ -1568,9 +1568,6 @@
     "deleteGuestHint": "No password to enter: you are using Captivia without an account.",
     "loginGuestWarning": "You are using Captivia without an account. Logging in opens another account: this session's data is not added to it.",
     "loginGuestUpgrade": "Create an account with this data",
-    "welcomeTitle": "Welcome to Captivia",
-    "welcomeText": "Start now, no e-mail or password: 1 animal, its health record, reminders and care calendar.",
-    "welcomeLater": "Later",
     "upgradeDoneTitle": "Your record is safe",
     "keptLabel": "What comes with you",
     "keptTitle": "Your animal comes with you, with its whole record",
@@ -1776,7 +1773,8 @@
     "library": "Choose from gallery",
     "cancel": "Cancel",
     "accessDenied": "Captivia can’t access the camera or your photos. Allow access in your phone’s settings, then try again.",
-    "error": "This photo couldn’t be loaded. Try another image."
+    "error": "This photo couldn’t be loaded. Try another image.",
+    "recovered": "Your photo was recovered after the app closed. If you were filling in a form, the rest needs to be entered again."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3057,7 +3055,9 @@
       "heading": "{species}, {size} enclosure",
       "copied": "The list and a link to this enclosure have been copied.",
       "copyFailed": "The list could not be copied. Print it, or copy the page address.",
-      "imageFailed": "The image could not be saved. Try again once the scene has loaded."
+      "imageFailed": "The image could not be saved. Try again once the scene has loaded.",
+      "sheet": "Share plan and list",
+      "sheetFailed": "The plan and list could not be shared. Try again in a moment."
     },
     "editor": {
       "start": "Edit layout",
@@ -3525,5 +3525,8 @@
       "add": "Add an expense",
       "empty": "Food, vet, equipment: keep track of what {name} costs."
     }
+  },
+  "files": {
+    "ready": "File shared."
   }
 }

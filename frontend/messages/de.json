@@ -446,7 +446,7 @@
     "noContacts": "Keine Kontakte gespeichert.",
     "share": "Gesundheitsakte teilen",
     "shareHint": "Das Gesundheitsheft wird als HTML-Datei gesendet, die jeder Browser öffnen und drucken kann: ideal für Ihre Tierarztpraxis.",
-    "shareError": "Die Gesundheitsakte konnte nicht geteilt werden. Bitte versuche es erneut."
+    "shareError": "Die Gesundheitsakte konnte nicht geteilt werden. Versuchen Sie es noch einmal."
   },
   "common": {
     "account": "Konto",
@@ -1568,9 +1568,6 @@
     "deleteGuestHint": "Kein Passwort erforderlich: Sie nutzen Captivia ohne Konto.",
     "loginGuestWarning": "Sie nutzen Captivia ohne Konto. Die Anmeldung öffnet ein anderes Konto: Die Daten dieser Sitzung werden ihm nicht hinzugefügt.",
     "loginGuestUpgrade": "Mit diesen Daten ein Konto erstellen",
-    "welcomeTitle": "Willkommen bei Captivia",
-    "welcomeText": "Starte jetzt, ohne E-Mail und Passwort: 1 Tier, sein Gesundheitsheft, Erinnerungen und Pflegekalender.",
-    "welcomeLater": "Später",
     "upgradeDoneTitle": "Ihr Heft ist in Sicherheit",
     "keptLabel": "Was Sie mitnehmen",
     "keptTitle": "Ihr Tier kommt mit, samt seinem ganzen Heft",
@@ -1776,7 +1773,8 @@
     "library": "Aus der Galerie wählen",
     "cancel": "Abbrechen",
     "accessDenied": "Captivia hat keinen Zugriff auf die Kamera oder Ihre Fotos. Erlauben Sie den Zugriff in den Einstellungen Ihres Telefons und versuchen Sie es erneut.",
-    "error": "Dieses Foto konnte nicht geladen werden. Versuchen Sie es mit einem anderen Bild."
+    "error": "Dieses Foto konnte nicht geladen werden. Versuchen Sie es mit einem anderen Bild.",
+    "recovered": "Ihr Foto wurde nach dem Schließen der App wiederhergestellt. Falls Sie gerade ein Formular ausgefüllt haben, geben Sie die übrigen Angaben erneut ein."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3057,7 +3055,9 @@
       "heading": "{species}, Becken {size}",
       "copied": "Die Liste und der Link zu diesem Becken sind kopiert.",
       "copyFailed": "Das Kopieren hat nicht geklappt. Drucken Sie die Liste aus oder kopieren Sie die Adresse der Seite.",
-      "imageFailed": "Das Bild konnte nicht gespeichert werden. Versuchen Sie es erneut, sobald die Ansicht zu sehen ist."
+      "imageFailed": "Das Bild konnte nicht gespeichert werden. Versuchen Sie es erneut, sobald die Ansicht zu sehen ist.",
+      "sheet": "Plan und Liste teilen",
+      "sheetFailed": "Plan und Liste konnten nicht geteilt werden. Versuchen Sie es gleich noch einmal."
     },
     "editor": {
       "start": "Einrichtung ändern",
@@ -3525,5 +3525,8 @@
       "add": "Ausgabe eintragen",
       "empty": "Futter, Tierarzt, Ausstattung: Behalten Sie im Blick, was {name} kostet."
     }
+  },
+  "files": {
+    "ready": "Datei weitergegeben."
   }
 }

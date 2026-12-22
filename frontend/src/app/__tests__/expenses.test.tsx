@@ -21,12 +21,12 @@ jest.mock('@/lib/expenses/api', () => ({
   updateExpense: jest.fn(),
   deleteExpense: jest.fn(),
 }));
-jest.mock('@/lib/save-file', () => ({ saveTextFile: jest.fn() }));
+jest.mock('@/lib/save-file', () => ({ saveOrShareFile: jest.fn() }));
 
 import { ApiError, api } from '@/lib/api';
 import * as expensesApi from '@/lib/expenses/api';
 import type { CurrencySummary, Expense } from '@/lib/expenses/api';
-import { saveTextFile } from '@/lib/save-file';
+import { saveOrShareFile } from '@/lib/save-file';
 import AnimalExpensesLink from '@/components/expenses/AnimalExpensesLink';
 import ExpensesView from '../[locale]/(app)/depenses/ExpensesView';
 
@@ -382,11 +382,16 @@ describe('page Dépenses', () => {
     mocked.listAllExpenses.mockResolvedValue([expense(), expense({ id: 'e2', label: '=1+1' })]);
     show();
     fireEvent.click(await screen.findByRole('button', { name: 'Exporter en CSV' }));
-    await waitFor(() => expect(saveTextFile).toHaveBeenCalled());
-    const file = (saveTextFile as jest.Mock).mock.calls[0][0];
-    expect(file.fileName).toBe(`captivia-depenses-${YEAR}.csv`);
-    expect(file.content).toContain(`"Date";"Montant";"Devise";"Catégorie";"Animal";"Libellé"`);
-    expect(file.content).toContain(`"'=1+1"`);
+    await waitFor(() => expect(saveOrShareFile).toHaveBeenCalled());
+    const [blob, fileName] = (saveOrShareFile as jest.Mock).mock.calls[0] as [Blob, string];
+    const content = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.readAsText(blob);
+    });
+    expect(fileName).toBe(`captivia-depenses-${YEAR}.csv`);
+    expect(content).toContain(`"Date";"Montant";"Devise";"Catégorie";"Animal";"Libellé"`);
+    expect(content).toContain(`"'=1+1"`);
   });
 
   it('service indisponible : on peut réessayer', async () => {

@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Card, Field } from '@/components/ui';
+import { saveOrShareFile } from '@/lib/save-file';
 
 /** Geometry only; no stocking density or husbandry minimum is inferred. */
 export function habitatVolume(length: number, width: number, height: number): number | null {
@@ -62,13 +63,12 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
     } catch { setSaveState('error'); }
   }
 
-  function exportPlan() {
+  async function exportPlan() {
     const data = { version: 1, dimensionsCm: { length, width, height }, equipment: equipment.slice(0, 5).map((name, index) => ({ name, position: positions[index] ?? 'none' })) };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url; anchor.download = `captivia-plan-${storageKey.replace(/[^a-z0-9_-]/gi, '-')}.json`;
-    anchor.click(); URL.revokeObjectURL(url);
+    try {
+      await saveOrShareFile(blob, `captivia-plan-${storageKey.replace(/[^a-z0-9_-]/gi, '-')}.json`);
+    } catch { setSaveState('error'); }
   }
 
   function view(vertical: number, label: string, dimension: number, topView = false) {
@@ -101,7 +101,7 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
     <p className="mt-0 text-ink-2">{t('planIntro')}</p>
     <div className="mb-4 flex flex-wrap items-center gap-3">
       <Button type="button" variant="secondary" onClick={savePlan}>{t('planSave')}</Button>
-      <Button type="button" variant="quiet" onClick={exportPlan}>{t('planExport')}</Button>
+      <Button type="button" variant="quiet" onClick={() => void exportPlan()}>{t('planExport')}</Button>
       <span role="status" className="text-meta text-ink-2">{saveState === 'saved' ? t('planSaved') : saveState === 'error' ? t('planSaveError') : ''}</span>
     </div>
     <details className="mb-4">

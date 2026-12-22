@@ -1233,7 +1233,8 @@ export function photoSources(key: PhotoKey) {
   return {
     src: `${p.base}-${fallback}.webp`,
     srcSet: srcSetOf(p, 'webp'),
-    sources: [{ type: 'image/avif', srcSet: srcSetOf(p, 'avif') }],
+    // App mobile : WebP seul (les AVIF ne sont pas embarqués, scripts/build-mobile.mjs).
+    sources: process.env.NEXT_PUBLIC_MOBILE_BUILD === '1' ? [] : [{ type: 'image/avif', srcSet: srcSetOf(p, 'avif') }],
     credit: p.credit,
   };
 }

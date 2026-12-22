@@ -11,7 +11,7 @@ const addListener = (name: string, fn: Listener) => {
 };
 const mockApp = {
   addListener: jest.fn(addListener),
-  exitApp: jest.fn(async () => undefined),
+  minimizeApp: jest.fn(async () => undefined),
   getLaunchUrl: jest.fn(async () => ({ url: 'https://captivia-app.netlify.app/en/animal-public/kaa-1' })),
 };
 jest.mock('@capacitor/app', () => ({ App: mockApp }));
@@ -22,10 +22,13 @@ jest.mock('@capacitor/push-notifications', () => ({
   PushNotifications: { addListener: (name: string, fn: Listener) => addListener(name, fn) },
 }));
 
+jest.mock('@/lib/native-appearance', () => ({ followAppearance: () => () => undefined }));
+
 const mockIsNative = jest.fn(() => true);
 jest.mock('@/lib/platform', () => ({
   IS_MOBILE_BUILD: false,
   isNative: () => mockIsNative(),
+  tokenStorage: { settled: async () => undefined },
   animalDetailPath: (id: string) => `/mes-animaux/detail?id=${encodeURIComponent(id)}`,
 }));
 
@@ -102,27 +105,27 @@ describe('handleBackButton', () => {
     const onKey = jest.fn();
     document.addEventListener('keydown', onKey);
     const back = jest.fn();
-    const exitApp = jest.fn();
-    expect(handleBackButton(true, { exitApp, history: { back } as unknown as History })).toBe('dismiss');
+    const leaveApp = jest.fn();
+    expect(handleBackButton(true, { leaveApp, history: { back } as unknown as History })).toBe('dismiss');
     expect(onKey).toHaveBeenCalledWith(expect.objectContaining({ key: 'Escape' }));
     expect(back).not.toHaveBeenCalled();
-    expect(exitApp).not.toHaveBeenCalled();
+    expect(leaveApp).not.toHaveBeenCalled();
     document.removeEventListener('keydown', onKey);
   });
 
   it("revient dans l'historique quand c'est possible", () => {
     const back = jest.fn();
-    const exitApp = jest.fn();
-    expect(handleBackButton(true, { exitApp, history: { back } as unknown as History })).toBe('back');
+    const leaveApp = jest.fn();
+    expect(handleBackButton(true, { leaveApp, history: { back } as unknown as History })).toBe('back');
     expect(back).toHaveBeenCalled();
-    expect(exitApp).not.toHaveBeenCalled();
+    expect(leaveApp).not.toHaveBeenCalled();
   });
 
   it("sinon quitte l'app", () => {
     const back = jest.fn();
-    const exitApp = jest.fn();
-    expect(handleBackButton(false, { exitApp, history: { back } as unknown as History })).toBe('exit');
-    expect(exitApp).toHaveBeenCalled();
+    const leaveApp = jest.fn();
+    expect(handleBackButton(false, { leaveApp, history: { back } as unknown as History })).toBe('leave');
+    expect(leaveApp).toHaveBeenCalled();
     expect(back).not.toHaveBeenCalled();
   });
 });
@@ -163,6 +166,7 @@ describe('NativeBridge', () => {
     await flush();
     expect([...listeners.keys()].sort()).toEqual(
       [
+        'appRestoredResult',
         'appStateChange',
         'appUrlOpen',
         'backButton',
@@ -221,7 +225,7 @@ describe('NativeBridge', () => {
     fire('backButton', { canGoBack: true });
     expect(back).toHaveBeenCalled();
     fire('backButton', { canGoBack: false });
-    expect(mockApp.exitApp).toHaveBeenCalled();
+    expect(mockApp.minimizeApp).toHaveBeenCalled();
     back.mockRestore();
   });
 
@@ -393,5 +397,42 @@ describe('NativeBridge', () => {
       expect(mockSyncPurchases).toHaveBeenLastCalledWith({ id: 'g1', isGuest: false });
       expect(mockSyncPurchases).toHaveBeenCalledTimes(2);
     });
+  });
+});
+
+it('écoute la photo rendue par Android après l’URL de lancement, que le système rejoue', async () => {
+  mockApp.addListener.mockClear();
+  render(<NativeBridgeEffects />);
+  await flush();
+  const names = mockApp.addListener.mock.calls.map(([name]) => name);
+  expect(names.at(-1)).toBe('appRestoredResult');
+});
+
+describe('lien de lancement', () => {
+  const url = 'https://captivia.net/de/jeu';
+  beforeEach(() => {
+    sessionStorage.clear();
+    mockApp.getLaunchUrl.mockResolvedValue({ url });
+  });
+
+  it('n’est pas rejoué après un rechargement de la page', async () => {
+    const first = render(<NativeBridgeEffects />);
+    await flush();
+    expect(mockPush).toHaveBeenCalledTimes(1);
+    first.unmount();
+    render(<NativeBridgeEffects />);
+    await flush();
+    expect(mockPush).toHaveBeenCalledTimes(1);
+  });
+
+  it('déjà apporté par appUrlOpen : ouvert une seule fois', async () => {
+    mockApp.addListener.mockImplementation((name: string, fn: Listener) => {
+      if (name === 'appUrlOpen') (fn as (p: unknown) => void)({ url });
+      return addListener(name, fn);
+    });
+    render(<NativeBridgeEffects />);
+    await flush();
+    expect(mockPush).toHaveBeenCalledTimes(1);
+    mockApp.addListener.mockImplementation(addListener);
   });
 });

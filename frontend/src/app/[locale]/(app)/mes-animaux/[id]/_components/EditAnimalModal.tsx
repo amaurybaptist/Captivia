@@ -66,7 +66,7 @@ export default function EditAnimalModal({ animal, token, onClose, onRefresh }: P
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
-  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handleProfilePhotoFile, onError: setEditAnimalError });
+  const { inputRef: photoInputRef, open: openPhotoPicker, onChange: onPhotoInputChange } = usePhotoPicker({ onFile: handleProfilePhotoFile, onError: setEditAnimalError, target: animal ? { kind: 'animal', id: animal.id } : undefined });
 
   const handleSaveEditAnimal = async (e: React.FormEvent) => {
     e.preventDefault();

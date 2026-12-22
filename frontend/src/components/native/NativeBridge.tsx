@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { PluginListenerHandle } from '@capacitor/core';
 import { useAuth } from '@/contexts/AuthContext';
 import { CARE_SCHEDULED_EVENT } from '@/lib/care-events';
+import { followAppearance } from '@/lib/native-appearance';
 import { appRoute, mapWebUrlToAppRoute } from '@/lib/deep-links';
 import {
   areLocalRemindersEnabled,
@@ -20,19 +21,23 @@ import {
   type SyncResult,
 } from '@/lib/local-reminders';
 import { forgetNativePushSession, pushNotificationRoute, syncNativePush } from '@/lib/native-push';
-import { IS_MOBILE_BUILD, animalDetailPath, isNative } from '@/lib/platform';
+import { IS_MOBILE_BUILD, animalDetailPath, isNative, tokenStorage } from '@/lib/platform';
+import { TOKEN_KEY, readStorage } from '@/lib/session';
+import { dropRecoveredPhoto, recoverPhoto, type RestoredResult } from '@/lib/pending-photo';
 import { syncPurchasesUser } from '@/lib/purchases';
+import { Toast } from '@/components/ui';
 import { NotificationPrimer } from './NotificationPrimer';
 import { useReminderTexts } from './useReminderTexts';
 
 /**
  * Bouton retour Android : ferme d'abord une fenêtre modale ouverte (Échap, comme au clavier), sinon
- * revient dans l'historique, sinon quitte l'app (comportement attendu par Android).
+ * revient dans l'historique, sinon rend la main à l'écran d'accueil. L'app reste ouverte en arrière-plan,
+ * comme le fait Android depuis sa version 12 : la rouvrir ne perd ni la page ni la saisie.
  */
 export function handleBackButton(
   canGoBack: boolean,
-  { exitApp, doc = document, history = window.history }: { exitApp: () => void; doc?: Document; history?: History },
-): 'dismiss' | 'back' | 'exit' {
+  { leaveApp, doc = document, history = window.history }: { leaveApp: () => void; doc?: Document; history?: History },
+): 'dismiss' | 'back' | 'leave' {
   if (doc.querySelector('[role="dialog"], [role="alertdialog"]')) {
     const target = doc.activeElement ?? doc.body;
     target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
@@ -42,8 +47,8 @@ export function handleBackButton(
     history.back();
     return 'back';
   }
-  exitApp();
-  return 'exit';
+  leaveApp();
+  return 'leave';
 }
 
 interface BridgeState {
@@ -80,8 +85,21 @@ async function mayOfferPermission(): Promise<boolean> {
   return areLocalRemindersEnabled();
 }
 
-/** L'URL de lancement (Universal Link à froid) n'est traitée qu'une fois par exécution de l'app. */
-let launchUrlHandled = false;
+const LAUNCH_URL_KEY = 'captivia.launchUrlHandled';
+
+/**
+ * Vrai la première fois par exécution de l'app. Le système rend la même URL de lancement jusqu'à la
+ * fermeture : gardé dans sessionStorage, qui survit à un rechargement de la page, pas à l'app.
+ */
+function takeLaunchUrl(): boolean {
+  try {
+    if (sessionStorage.getItem(LAUNCH_URL_KEY)) return false;
+    sessionStorage.setItem(LAUNCH_URL_KEY, '1');
+  } catch {
+    // Stockage indisponible : l'URL est traitée.
+  }
+  return true;
+}
 
 /**
  * Pont avec le système, monté une seule fois (layout racine), actif seulement dans l'app native :
@@ -93,17 +111,22 @@ let launchUrlHandled = false;
  *   au premier soin créé ou juste après une connexion s'il y a des soins à rappeler (une fois) ;
  * - achats intégrés (W6-08) : compte connecté → RevenueCat `configure` / `logIn` (appUserID = id du
  *   compte) ; invité ou déconnexion → `logOut` ;
- * - bouton retour Android.
+ * - photo prise pendant qu'Android fermait l'app (`appRestoredResult`) → l'écran qui l'attendait ;
+ * - bouton retour Android ;
+ * - barres du système accordées au thème de l'app (`native-appearance.ts`).
  */
 export function NativeBridgeEffects() {
   const router = useRouter();
   const locale = useLocale();
   const { user, token, isLoading } = useAuth();
   const texts = useReminderTexts();
+  const t = useTranslations('photoPicker');
   const userId = user?.id ?? null;
   const isGuest = user?.isGuest === true;
   const [primerOpen, setPrimerOpen] = useState(false);
   const [primerBusy, setPrimerBusy] = useState(false);
+  const [restored, setRestored] = useState<RestoredResult | null>(null);
+  const [photoRecovered, setPhotoRecovered] = useState(false);
 
   const state = useRef<BridgeState | null>(null);
   useEffect(() => {
@@ -114,6 +137,9 @@ export function NativeBridgeEffects() {
     if (await mayOfferPermission()) setPrimerOpen(true);
   });
 
+  // Barres du système et fond de la fenêtre : suivent le thème choisi dans l'app.
+  useEffect(() => followAppearance(), []);
+
   // Écouteurs natifs : enregistrés une fois, lisent l'état courant via la ref.
   useEffect(() => {
     if (!isNative()) return;
@@ -123,7 +149,9 @@ export function NativeBridgeEffects() {
       if (disposed) void handle.remove();
       else handles.push(handle);
     };
+    const opened = new Set<string>();
     const openUrl = (url: string) => {
+      opened.add(url);
       const current = state.current;
       if (!current) return;
       const route = mapWebUrlToAppRoute(url, { locale: current.locale });
@@ -144,7 +172,7 @@ export function NativeBridgeEffects() {
       );
       keep(
         await App.addListener('backButton', ({ canGoBack }) => {
-          handleBackButton(canGoBack, { exitApp: () => void App.exitApp() });
+          handleBackButton(canGoBack, { leaveApp: () => void App.minimizeApp() });
         }),
       );
       keep(
@@ -154,11 +182,15 @@ export function NativeBridgeEffects() {
           if (animalId && current) current.push(appRoute(current.locale, animalDetailPath(animalId)));
         }),
       );
-      if (!launchUrlHandled) {
-        launchUrlHandled = true;
+      if (takeLaunchUrl()) {
         const launch = await App.getLaunchUrl();
-        if (launch?.url && !disposed) openUrl(launch.url);
+        // À froid, `appUrlOpen` a souvent déjà apporté ce même lien.
+        if (launch?.url && !disposed && !opened.has(launch.url)) openUrl(launch.url);
       }
+      // Émis une fois au démarrage si Android avait fermé l'app pendant une prise de vue. Retenu par
+      // Capacitor jusqu'à cette écoute, placée après l'URL de lancement : Android la rejoue alors, et
+      // l'écran de la photo doit s'ouvrir en dernier.
+      keep(await App.addListener('appRestoredResult', (result) => setRestored(result as RestoredResult)));
     })().catch(() => {
       // Plugin absent (projet natif non synchronisé) : l'app reste utilisable sans ces intégrations.
     });
@@ -212,6 +244,7 @@ export function NativeBridgeEffects() {
     if (!userId) {
       sawSignedOut.current = true;
       forgetNativePushSession();
+      dropRecoveredPhoto();
       if (previous) void clearLocalReminders();
       return;
     }
@@ -223,6 +256,28 @@ export function NativeBridgeEffects() {
       }
     });
   }, [isLoading, userId]);
+
+  // Photo prise juste avant la fermeture de l'app : rendue à son écran, une fois la session connue.
+  useEffect(() => {
+    if (!restored || isLoading) return;
+    let superseded = false;
+    void (async () => {
+      if (!userId) {
+        // Session lue en retard : l'effet repasse quand elle est connue, sans perdre la photo.
+        await tokenStorage.settled();
+        if (superseded || readStorage(TOKEN_KEY)) return;
+      }
+      setRestored(null);
+      const path = await recoverPhoto(restored, userId);
+      const current = state.current;
+      if (!path || !current) return;
+      setPhotoRecovered(true);
+      current.push(appRoute(current.locale, path));
+    })().catch(() => undefined);
+    return () => {
+      superseded = true;
+    };
+  }, [restored, isLoading, userId]);
 
   // Achats intégrés : identité RevenueCat alignée sur la session (jamais pour un invité).
   useEffect(() => {
@@ -240,12 +295,18 @@ export function NativeBridgeEffects() {
     }
   };
 
+  const closePhotoToast = useCallback(() => setPhotoRecovered(false), []);
   const laterPrimer = () => {
     setPrimerOpen(false);
     void markReminderPermissionAsked();
   };
 
-  return <NotificationPrimer open={primerOpen} busy={primerBusy} onAccept={() => void acceptPrimer()} onLater={laterPrimer} />;
+  return (
+    <>
+      <NotificationPrimer open={primerOpen} busy={primerBusy} onAccept={() => void acceptPrimer()} onLater={laterPrimer} />
+      {photoRecovered ? <Toast message={t('recovered')} type="success" onClose={closePhotoToast} /> : null}
+    </>
+  );
 }
 
 /** Monté dans le layout racine ; rien sur le web (hors export mobile). */

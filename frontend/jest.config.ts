@@ -35,7 +35,7 @@ const config: Config = {
 // puisse charger le vrai `next-intl` (paquets ESM) au lieu du remplaçant de `jest.setup.ts`.
 const jestConfig = async (): Promise<Config> => ({
   ...(await createJestConfig(config)()),
-  transformIgnorePatterns: ['/node_modules/(?!(next-intl|use-intl|intl-messageformat|@formatjs|icu-minify)/)', '^.+\\.module\\.(css|sass|scss)$'],
+  transformIgnorePatterns: ['/node_modules/(?!(next-intl|use-intl|intl-messageformat|@formatjs|icu-minify|@revenuecat)/)', '^.+\\.module\\.(css|sass|scss)$'],
 });
 
 export default jestConfig;

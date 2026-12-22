@@ -1568,9 +1568,6 @@
     "deleteGuestHint": "Aucun mot de passe à saisir : vous utilisez Captivia sans compte.",
     "loginGuestWarning": "Vous utilisez Captivia sans compte. Se connecter ouvre un autre compte : les données de cette session n'y sont pas ajoutées.",
     "loginGuestUpgrade": "Créer un compte avec ces données",
-    "welcomeTitle": "Bienvenue dans Captivia",
-    "welcomeText": "Commencez maintenant, sans e-mail ni mot de passe : 1 animal, son carnet de santé, ses rappels et son agenda.",
-    "welcomeLater": "Plus tard",
     "upgradeDoneTitle": "Votre carnet est à l’abri",
     "keptLabel": "Ce qui vous suit",
     "keptTitle": "Votre animal vous suit, avec tout son carnet",
@@ -1776,7 +1773,8 @@
     "library": "Choisir dans la galerie",
     "cancel": "Annuler",
     "accessDenied": "Captivia n’a pas accès à l’appareil photo ou à vos photos. Autorisez-le dans les réglages du téléphone, puis réessayez.",
-    "error": "Impossible de récupérer cette photo. Réessayez avec une autre image."
+    "error": "Impossible de récupérer cette photo. Réessayez avec une autre image.",
+    "recovered": "Votre photo a été retrouvée après la fermeture de l’app. Si vous remplissiez un formulaire, le reste est à ressaisir."
   },
   "nativeReminders": {
     "body": "{type} : {title}",
@@ -3057,7 +3055,9 @@
       "heading": "{species}, cuve de {size}",
       "copied": "La liste et le lien vers cette cuve sont copiés.",
       "copyFailed": "La copie n’a pas fonctionné. Imprimez la liste ou copiez l’adresse de la page.",
-      "imageFailed": "L’image n’a pas pu être enregistrée. Réessayez une fois la scène affichée."
+      "imageFailed": "L’image n’a pas pu être enregistrée. Réessayez une fois la scène affichée.",
+      "sheet": "Partager le plan et la liste",
+      "sheetFailed": "Le plan et la liste n’ont pas pu être partagés. Réessayez dans un instant."
     },
     "editor": {
       "start": "Modifier le décor",
@@ -3525,5 +3525,8 @@
       "add": "Noter une dépense",
       "empty": "Alimentation, vétérinaire, matériel : gardez le compte de ce que coûte {name}."
     }
+  },
+  "files": {
+    "ready": "Fichier transmis."
   }
 }

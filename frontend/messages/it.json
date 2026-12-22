@@ -1568,9 +1568,6 @@
     "deleteGuestHint": "Nessuna password da inserire: stai usando Captivia senza account.",
     "loginGuestWarning": "Stai usando Captivia senza account. Accedere apre un altro account: i dati di questa sessione non vi vengono aggiunti.",
     "loginGuestUpgrade": "Crea un account con questi dati",
-    "welcomeTitle": "Benvenuto in Captivia",
-    "welcomeText": "Inizia subito, senza e-mail né password: 1 animale, il suo libretto sanitario, i promemoria e l'agenda.",
-    "welcomeLater": "Più tardi",
     "upgradeDoneTitle": "Il tuo libretto è al sicuro",
     "keptLabel": "Cosa ti segue",
     "keptTitle": "Il tuo animale ti segue, con tutto il suo libretto",
@@ -1776,7 +1773,8 @@
     "library": "Scegli dalla galleria",
     "cancel": "Annulla",
     "accessDenied": "Captivia non ha accesso alla fotocamera o alle tue foto. Consenti l’accesso nelle impostazioni del telefono, poi riprova.",
-    "error": "Impossibile caricare questa foto. Prova con un’altra immagine."
+    "error": "Impossibile caricare questa foto. Prova con un’altra immagine.",
+    "recovered": "La tua foto è stata recuperata dopo la chiusura dell’app. Se stavi compilando un modulo, il resto va inserito di nuovo."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3057,7 +3055,9 @@
       "heading": "{species}, habitat da {size}",
       "copied": "L’elenco e il link a questo habitat sono stati copiati.",
       "copyFailed": "La copia non è riuscita. Stampa l’elenco o copia l’indirizzo della pagina.",
-      "imageFailed": "Non è stato possibile salvare l’immagine. Riprova quando la scena è visibile."
+      "imageFailed": "Non è stato possibile salvare l’immagine. Riprova quando la scena è visibile.",
+      "sheet": "Condividi pianta ed elenco",
+      "sheetFailed": "Non è stato possibile condividere la pianta e l’elenco. Riprova tra poco."
     },
     "editor": {
       "start": "Modifica l’arredo",
@@ -3525,5 +3525,8 @@
       "add": "Annota una spesa",
       "empty": "Cibo, veterinario, attrezzatura: tieni il conto di quanto costa {name}."
     }
+  },
+  "files": {
+    "ready": "File condiviso."
   }
 }

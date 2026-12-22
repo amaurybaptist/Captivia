@@ -33,7 +33,7 @@ import {
 } from '@/lib/expenses/api';
 import { expensesToCsv } from '@/lib/expenses/csv';
 import { draftFor, type Draft } from '@/lib/new-id';
-import { saveTextFile } from '@/lib/save-file';
+import { saveOrShareFile } from '@/lib/save-file';
 
 interface NamedAnimal {
   id: string;
@@ -323,7 +323,7 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
         },
         category: (category) => x(`categories.${category}`),
       });
-      await saveTextFile({ fileName: `captivia-${x('export.fileName')}-${filters.year}.csv`, content, type: 'text/csv;charset=utf-8', title: x('title') });
+      await saveOrShareFile(new Blob([content], { type: 'text/csv;charset=utf-8' }), `captivia-${x('export.fileName')}-${filters.year}.csv`, x('title'));
     } catch {
       setListError(x('errors.export'));
     } finally {

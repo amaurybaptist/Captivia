@@ -323,6 +323,29 @@ describe('AuthContext', () => {
       expect(unsubscribeMock).not.toHaveBeenCalled();
     });
 
+    it('renouvellement lent : la session connue est affichée sans attendre la réponse du serveur', async () => {
+      localStorage.setItem('token', makeJwt(Math.floor(Date.now() / 1000) - 60));
+      localStorage.setItem('refreshToken', 'refresh-1');
+      localStorage.setItem('user', JSON.stringify(user));
+      let answer: (r: Response) => void = () => undefined;
+      global.fetch = jest.fn(() => new Promise<Response>((resolve) => (answer = resolve)));
+      jest.useFakeTimers();
+      try {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        expect(result.current.isLoading).toBe(true);
+        await act(async () => void jest.advanceTimersByTime(2_600));
+        expect(result.current.isLoading).toBe(false);
+        expect(result.current.user).toEqual(user);
+        // La session s'avère révoquée : l'écran suit.
+        await act(async () => answer({ ok: false, status: 401, json: async () => ({}) } as Response));
+        await act(async () => void jest.advanceTimersByTime(1));
+        expect(result.current.user).toBeNull();
+        expect(localStorage.getItem('token')).toBeNull();
+      } finally {
+        jest.useRealTimers();
+      }
+    });
+
     it('W1-01 : JWT expiré + refresh token → rotation au démarrage au lieu de déconnecter', async () => {
       const fresh = makeJwt(nowSec() + 1800);
       localStorage.setItem('token', makeJwt(nowSec() - 10));

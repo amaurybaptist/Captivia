@@ -427,7 +427,7 @@
     "print": "Imprimir / Guardar como PDF",
     "loading": "Preparando la cartilla de salud…",
     "loadError": "No se pudo cargar la cartilla de salud.",
-    "printHint": "En el cuadro de impresión, elija «Guardar como PDF» para obtener un archivo que entregar a su veterinario.",
+    "printHint": "En el cuadro de impresión, elige «Guardar como PDF» para obtener un archivo que entregar a tu veterinario.",
     "editedOn": "Emitido el {date}",
     "disclaimer": "Documento informativo; no sustituye el consejo de un veterinario.",
     "identity": "Identidad del animal",
@@ -1568,9 +1568,6 @@
     "deleteGuestHint": "No hay contraseña que introducir: usas Captivia sin cuenta.",
     "loginGuestWarning": "Usas Captivia sin cuenta. Iniciar sesión abre otra cuenta: los datos de esta sesión no se añaden a ella.",
     "loginGuestUpgrade": "Crear una cuenta con estos datos",
-    "welcomeTitle": "Te damos la bienvenida a Captivia",
-    "welcomeText": "Empieza ahora, sin correo ni contraseña: 1 animal, su cartilla sanitaria, sus recordatorios y su agenda.",
-    "welcomeLater": "Más tarde",
     "upgradeDoneTitle": "Tu cartilla está a salvo",
     "keptLabel": "Lo que te acompaña",
     "keptTitle": "Tu animal te acompaña, con toda su cartilla",
@@ -1776,7 +1773,8 @@
     "library": "Elegir de la galería",
     "cancel": "Cancelar",
     "accessDenied": "Captivia no tiene acceso a la cámara ni a tus fotos. Permítelo en los ajustes del teléfono y vuelve a intentarlo.",
-    "error": "No se ha podido cargar esta foto. Prueba con otra imagen."
+    "error": "No se ha podido cargar esta foto. Prueba con otra imagen.",
+    "recovered": "Hemos recuperado tu foto después de que se cerrara la app. Si estabas rellenando un formulario, tendrás que volver a escribir el resto."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3057,7 +3055,9 @@
       "heading": "{species}, recinto de {size}",
       "copied": "La lista y el enlace a este recinto se han copiado.",
       "copyFailed": "No se ha podido copiar. Imprime la lista o copia la dirección de la página.",
-      "imageFailed": "No se ha podido guardar la imagen. Inténtalo de nuevo cuando se vea la escena."
+      "imageFailed": "No se ha podido guardar la imagen. Inténtalo de nuevo cuando se vea la escena.",
+      "sheet": "Compartir plano y lista",
+      "sheetFailed": "No se han podido compartir el plano y la lista. Inténtalo de nuevo en un momento."
     },
     "editor": {
       "start": "Editar decoración",
@@ -3525,5 +3525,8 @@
       "add": "Anotar un gasto",
       "empty": "Alimentación, veterinario, equipamiento: lleva la cuenta de lo que cuesta {name}."
     }
+  },
+  "files": {
+    "ready": "Archivo compartido."
   }
 }

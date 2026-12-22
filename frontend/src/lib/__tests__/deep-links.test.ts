@@ -5,7 +5,7 @@ jest.mock('../../../i18n/routing', () => ({
 
 import { APP_HOME_PATH, appRoute, defaultAllowedHosts, mapWebUrlToAppRoute } from '../deep-links';
 
-const SITE = 'https://captivia-app.netlify.app';
+const SITE = 'https://captivia.net';
 const map = (path: string, locale?: string) => mapWebUrlToAppRoute(`${SITE}${path}`, { locale });
 
 it('le mock des locales suit i18n/routing.ts', () => {
@@ -36,6 +36,9 @@ describe('appRoute', () => {
 describe('defaultAllowedHosts', () => {
   it("contient l'hôte du site et sa variante www", () => {
     const hosts = defaultAllowedHosts();
+    expect(hosts).toContain('captivia.net');
+    expect(hosts).toContain('www.captivia.net');
+    // Adresse Netlify : liens déjà partagés et QR codes imprimés.
     expect(hosts).toContain('captivia-app.netlify.app');
     expect(hosts).toContain('www.captivia-app.netlify.app');
   });

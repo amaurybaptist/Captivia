@@ -45,7 +45,8 @@ export function isNativePushBuild(): boolean {
 }
 
 type PushApi = typeof import('@capacitor/push-notifications').PushNotifications;
-const loadPush = (): Promise<PushApi> => import('@capacitor/push-notifications').then((m) => m.PushNotifications);
+/** Module à déstructurer au point d'usage, jamais le plugin lui-même (voir `platform.ts`). */
+const importPush = () => import('@capacitor/push-notifications');
 
 export interface PushSession {
   /** Jeton d'accès de l'API. */
@@ -154,12 +155,9 @@ function obtainToken(push: PushApi): Promise<string> {
 
 async function doRegister(next: PushSession): Promise<PushRegisterOutcome> {
   if (!isNative() || getPlatform() === 'web' || !isNativePushBuild()) return 'unsupported';
-  let push: PushApi;
-  try {
-    push = await loadPush();
-  } catch {
-    return 'unsupported';
-  }
+  const plugin = await importPush().catch(() => null);
+  if (!plugin) return 'unsupported';
+  const { PushNotifications: push } = plugin;
   try {
     const { receive } = await push.checkPermissions();
     if (receive !== 'granted') return 'no-permission';
@@ -204,7 +202,8 @@ function unregisterPlugin(): Promise<void> {
 
 async function doUnregisterPlugin(): Promise<void> {
   try {
-    await (await loadPush()).unregister();
+    const { PushNotifications } = await importPush();
+    await PushNotifications.unregister();
   } catch {
     // plugin absent ou jeton déjà invalidé
   }

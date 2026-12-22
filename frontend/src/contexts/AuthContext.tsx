@@ -53,6 +53,13 @@ interface AuthContextType {
   reloadUser: () => Promise<User | null>;
 }
 
+/**
+ * Au lancement, attente maximale du renouvellement de session avant d'afficher l'app : l'API peut
+ * mettre longtemps à répondre (réveil du serveur, réseau faible) et le jeton d'accès, court, est
+ * presque toujours expiré à l'ouverture de l'app.
+ */
+const RESTORE_WAIT_MS = 2_500;
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 function clearStoredSession() {
@@ -100,7 +107,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [nativeHydrated, setNativeHydrated] = useState(false);
+  /** 0 : stockage natif pas encore lu ; augmente si une session arrive après le délai de garde. */
+  const [nativeHydration, setNativeHydration] = useState(0);
 
   const clearSession = useCallback(() => {
     setToken(null);
@@ -152,11 +160,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Natif : la session persistée (Preferences) est recopiée dans localStorage avant la lecture.
-    if (isNative() && !nativeHydrated) {
+    if (isNative() && nativeHydration === 0) {
       let cancelled = false;
-      tokenStorage.hydrate([TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY, PUSH_TOKEN_KEY]).finally(() => {
-        if (!cancelled) setNativeHydrated(true);
-      });
+      const reread = () => {
+        if (!cancelled) setNativeHydration((n) => n + 1);
+      };
+      void tokenStorage
+        .hydrate([TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY, PUSH_TOKEN_KEY], () => {
+          // Session retrouvée en retard : l'écran attend sa restauration au lieu de proposer un essai.
+          setIsLoading(true);
+          setNativeHydration((n) => n + 1);
+        })
+        .finally(reread);
       return () => {
         cancelled = true;
       };
@@ -176,15 +191,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           // W1-01 : access token expiré mais refresh token présent → rotation avant de restaurer.
           let cancelled = false;
+          // Passé ce délai, la session connue est affichée ; les appels attendent le même renouvellement.
+          const slow = setTimeout(() => {
+            setToken(storedToken);
+            setUser(storedUser);
+            setIsLoading(false);
+          }, RESTORE_WAIT_MS);
           void refreshAccessToken(storedToken)
             .then((refreshed) => {
+              clearTimeout(slow);
               if (cancelled) return;
+              // App déjà affichée, session changée depuis : le résultat concerne l'ancienne.
+              if (parseStoredUser(readStorage(USER_KEY) ?? '')?.id !== storedUser.id) return;
               if (refreshed.ok) {
                 setToken(refreshed.accessToken);
                 setUser(storedUser);
                 void refreshProfile(refreshed.accessToken, false);
               } else if (refreshed.revoked) {
-                clearStoredSession();
+                clearSession();
               } else {
                 // Backend injoignable : on garde la session, les appels réessaieront.
                 setToken(storedToken);
@@ -196,6 +220,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             });
           return () => {
             cancelled = true;
+            clearTimeout(slow);
           };
         }
       } else {
@@ -212,7 +237,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     setIsLoading(false);
-  }, [refreshProfile, nativeHydrated]);
+  }, [clearSession, refreshProfile, nativeHydration]);
 
   useEffect(() => {
     // Émis par lib/api.ts sur une réponse 401 authentifiée (jamais sur 403).
@@ -231,14 +256,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Synchronisation entre onglets : rotation (nouveau jeton) ou déconnexion (clé vidée) faite
-    // dans un autre onglet. `storage` n'est jamais émis dans l'onglet qui a écrit.
+    // Synchronisation entre onglets : rotation (nouveau jeton), connexion (jeton et compte) ou
+    // déconnexion (clé vidée) faite dans un autre onglet. `storage` n'est jamais émis dans l'onglet qui a écrit.
     const onStorage = (event: StorageEvent) => {
       // `key === null` : localStorage.clear() dans un autre onglet.
-      if (event.key !== null && event.key !== TOKEN_KEY) return;
-      const next = event.key === null ? null : event.newValue;
+      if (event.key !== null && event.key !== TOKEN_KEY && event.key !== USER_KEY) return;
+      const next = event.key === null ? null : event.key === TOKEN_KEY ? event.newValue : readStorage(TOKEN_KEY);
       if (next) {
         setToken(next);
+        const storedUser = parseStoredUser(readStorage(USER_KEY) ?? '');
+        if (storedUser) setUser(storedUser);
       } else {
         setToken(null);
         setUser(null);

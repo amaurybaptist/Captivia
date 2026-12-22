@@ -1568,9 +1568,6 @@
     "deleteGuestHint": "Nenhuma palavra-passe a introduzir: está a usar a Captivia sem conta.",
     "loginGuestWarning": "Está a usar a Captivia sem conta. Iniciar sessão abre outra conta: os dados desta sessão não lhe são adicionados.",
     "loginGuestUpgrade": "Criar uma conta com estes dados",
-    "welcomeTitle": "Bem-vindo à Captivia",
-    "welcomeText": "Comece agora, sem e-mail nem palavra-passe: 1 animal, o seu boletim de saúde, lembretes e agenda.",
-    "welcomeLater": "Mais tarde",
     "upgradeDoneTitle": "O seu caderno está em segurança",
     "keptLabel": "O que vem consigo",
     "keptTitle": "O seu animal vem consigo, com todo o caderno",
@@ -1776,7 +1773,8 @@
     "library": "Escolher da galeria",
     "cancel": "Cancelar",
     "accessDenied": "A Captivia não tem acesso à câmara nem às suas fotos. Permita o acesso nas definições do telemóvel e tente novamente.",
-    "error": "Não foi possível carregar esta foto. Tente com outra imagem."
+    "error": "Não foi possível carregar esta foto. Tente com outra imagem.",
+    "recovered": "A sua fotografia foi recuperada depois de a app se fechar. Se estava a preencher um formulário, terá de introduzir o resto novamente."
   },
   "nativeReminders": {
     "body": "{type}: {title}",
@@ -3057,7 +3055,9 @@
       "heading": "{species}, habitat de {size}",
       "copied": "A lista e o link para este habitat foram copiados.",
       "copyFailed": "Não foi possível copiar. Imprima a lista ou copie o endereço da página.",
-      "imageFailed": "Não foi possível guardar a imagem. Tente novamente quando a cena estiver visível."
+      "imageFailed": "Não foi possível guardar a imagem. Tente novamente quando a cena estiver visível.",
+      "sheet": "Partilhar a planta e a lista",
+      "sheetFailed": "Não foi possível partilhar a planta e a lista. Tente novamente dentro de momentos."
     },
     "editor": {
       "start": "Editar a decoração",
@@ -3525,5 +3525,8 @@
       "add": "Registar uma despesa",
       "empty": "Alimentação, veterinário, equipamento: tenha noção de quanto custa {name}."
     }
+  },
+  "files": {
+    "ready": "Ficheiro partilhado."
   }
 }

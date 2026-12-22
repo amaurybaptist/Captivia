@@ -12,9 +12,9 @@ import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@/lib/config';
 import {
   AccountApiError,
   deleteMyAccount,
-  downloadBlob,
   exportMyData,
 } from '@/lib/account-api';
+import { saveOrShareFile } from '@/lib/save-file';
 import { isGuestUser } from '@/lib/guest';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
@@ -198,8 +198,8 @@ export default function ComptePage() {
     setExportLoading(true);
     try {
       const { blob, filename } = await exportMyData(token);
-      downloadBlob(blob, filename);
-      setToast(t('account.exportSuccess'));
+      const outcome = await saveOrShareFile(blob, filename);
+      if (outcome !== 'cancelled') setToast(t(outcome === 'shared' ? 'files.ready' : 'account.exportSuccess'));
     } catch {
       setExportError(t('account.exportError'));
     } finally {

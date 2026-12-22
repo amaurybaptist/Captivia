@@ -3,7 +3,7 @@ import path from 'node:path';
 import { chromium, defineConfig, devices } from '@playwright/test';
 
 /**
- * Deux familles de tests (voir e2e/README ci-dessous) :
+ * Trois familles de tests (voir e2e/README ci-dessous) :
  *
  *  - SMOKE (`e2e/smoke`, projets `smoke` + `smoke-mobile`) : le frontend de production
  *    (build standalone, e2e/support/serve.js) face à une API SIMULÉE (page.route + e2e/fixtures). Aucun backend ni base
@@ -12,6 +12,12 @@ import { chromium, defineConfig, devices } from '@playwright/test';
  *      npx playwright test --project=smoke --project=smoke-mobile
  *    L'URL de l'API doit être celle du build : elle est inlinée dans le bundle et dans la CSP.
  *
+ *  - APP NATIVE (`e2e/native`, projet `native`) : l'export statique de l'app (`out/`), servi comme par
+ *    la WebView de Capacitor, avec le vrai pont JavaScript Android et des plugins simulés
+ *    (e2e/support/android-bridge.ts). Hors CI (le build mobile y est manuel).
+ *      NEXT_PUBLIC_API_URL=http://127.0.0.1:4010 npm run build:mobile
+ *      E2E_NATIVE=1 npx playwright test --project=native
+ *
  *  - INTÉGRATION (`e2e/integration`, projets `chromium` + `Mobile Chrome`) : suppose un vrai
  *    backend + base seedée sur :3001. Hors CI. E2E_INTEGRATION=1 démarre `next dev` sur :3000 ;
  *    PLAYWRIGHT_SKIP_WEBSERVER=1 suppose un frontend déjà lancé.
@@ -19,6 +25,7 @@ import { chromium, defineConfig, devices } from '@playwright/test';
 
 const SMOKE_PORT = Number(process.env.E2E_SMOKE_PORT ?? 3100);
 const SMOKE_URL = `http://localhost:${SMOKE_PORT}`;
+const NATIVE_URL = 'http://localhost:3110';
 const INTEGRATION_URL = process.env.BASE_URL ?? 'http://localhost:3000';
 
 /**
@@ -83,6 +90,15 @@ export default defineConfig({
       testMatch: 'smoke/**/*.spec.ts',
       use: { ...devices['Pixel 5'], ...smokeUse },
     },
+    ...(process.env.E2E_NATIVE
+      ? [
+          {
+            name: 'native',
+            testMatch: 'native/**/*.spec.ts',
+            use: { ...devices['Pixel 5'], ...smokeUse, baseURL: NATIVE_URL, viewport: { width: 360, height: 740 } },
+          },
+        ]
+      : []),
     {
       name: 'chromium',
       testMatch: integrationMatch,
@@ -98,6 +114,8 @@ export default defineConfig({
   /* Frontend de production pour le smoke (le build est une étape préalable, cf. en-tête). */
   webServer: process.env.PLAYWRIGHT_SKIP_WEBSERVER
     ? undefined
+    : process.env.E2E_NATIVE
+    ? { command: 'node e2e/support/serve-mobile.mjs', url: NATIVE_URL, reuseExistingServer: true, env: { PORT: '3110' } }
     : [
         {
           command: 'node e2e/support/serve.js',

@@ -341,7 +341,7 @@ bibliothèque. Une seule série par graphique, en `--accent` ; textes en `--ink`
 ### 6.1 Trois cadres, un par groupe de routes
 
 Le layout `src/app/[locale]/layout.tsx` ne pose aucun cadre : polices, fournisseurs (`AuthProvider`,
-next-intl), `ErrorBoundary`, `NativeWelcome` et `NativeBridge` seulement. Chaque groupe de routes
+next-intl), `ErrorBoundary` et `NativeBridge` seulement. Chaque groupe de routes
 apporte le sien (les groupes ne changent pas les URL) :
 
 | Groupe | Cadre | Pages |
@@ -626,7 +626,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
 
 - **`SiteChrome` supprimé**, ainsi que `APP_ROUTE_GROUP` / `MARKETING_ROUTE_GROUP` : plus de cadre
   deviné d'après le segment actif. Le layout racine ne garde que `<html>`, polices, fournisseurs,
-  `ErrorBoundary`, `NativeWelcome` et `NativeBridge` ; chaque groupe pose son cadre (§ 6.1).
+  `ErrorBoundary` et `NativeBridge` ; chaque groupe pose son cadre (§ 6.1).
 - **Groupe `(auth)` plutôt que `(marketing)`** pour les six écrans de compte. Le cadre marketing
   affichait « Connexion » et « S'inscrire » au-dessus d'un formulaire de connexion ou d'inscription,
   une navigation complète qui détourne d'une tâche à une seule issue, et un pied de six liens plus une

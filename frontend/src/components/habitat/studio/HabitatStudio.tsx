@@ -4,19 +4,25 @@ import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Copy, ImageDown, Minus, Pause, Play, Plus, Printer, Shuffle, X } from 'lucide-react';
+import { Copy, ImageDown, Minus, Pause, Play, Plus, Printer, Share2, Shuffle, X } from 'lucide-react';
 import { Alert, Button, ErrorBoundary, ExternalLink, SectionHeader, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from '@/i18n/navigation';
 import { api, type Animal } from '@/lib/api';
+import { buildCarnetHtml } from '@/lib/carnet-share';
+import { copyText } from '@/lib/clipboard';
+import { isNative, useIsNative } from '@/lib/platform';
+import { fileSlug, saveOrShareFile } from '@/lib/save-file';
+import { webPageUrl } from '@/lib/site-url';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
+import { HABITAT_CSS, habitatBodyHtml } from '@/lib/habitat/studio/printable';
 import { DECOR_CATALOG, buildScene, clampItem, groundHeight, overlaps } from '@/lib/habitat/studio/layout';
 import { readDraft, writeDraft } from '@/lib/habitat/studio/projects';
 import { fitOf, isAquatic, speciesFitting, startingDimensions } from '@/lib/habitat/studio/sizing';
 import { MAX_ITEMS, fromQuery, newSnapshot, toQuery, type HabitatSnapshot } from '@/lib/habitat/studio/snapshot';
 import { HABITAT_RULES, HABITAT_SPECIES, HABITAT_SPECIES_IDS, getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
-import type { Dimensions, SceneItem, Vec3 } from '@/lib/habitat/studio/types';
+import { CHECKLIST_GROUPS, type Dimensions, type SceneItem, type Vec3 } from '@/lib/habitat/studio/types';
 import { StudioChecklist, useQuantityLabel } from './StudioChecklist';
 import { StudioControls } from './StudioControls';
 import { StudioEditor } from './StudioEditor';
@@ -60,15 +66,6 @@ function initialSnapshot(): HabitatSnapshot {
   return newSnapshot(species.id, startingDimensions(species));
 }
 
-function download(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 /**
  * Atelier d'habitat : choisir une espèce et une taille, voir la cuve en 3D avec ses repères, et repartir
  * avec la liste de ce qu'il faut. Ouvert à tous, sans compte ; Premium ajoute la modification du décor
@@ -96,6 +93,8 @@ export default function HabitatStudio() {
   const [view, setView] = useState<{ name: SceneView; key: number }>({ name: 'three-quarter', key: 0 });
   const [zoom, setZoom] = useState({ step: 0, key: 0 });
   const [notice, setNotice] = useState('');
+  const native = useIsNative();
+  const printPlan = useRef<HTMLDivElement>(null);
   const [animals, setAnimals] = useState<{ id: string; name: string; speciesId: string }[]>([]);
   const capture = useRef<(() => Promise<Blob | null>) | null>(null);
   const keepCapture = useCallback((take: (() => Promise<Blob | null>) | null) => {
@@ -304,6 +303,11 @@ export default function HabitatStudio() {
     setActive(id);
   };
 
+  // Dans l'app, l'origine de la WebView n'est pas une adresse à partager.
+  const pageLink = () => {
+    const path = `/habitat?${toQuery(snapshot)}`;
+    return isNative() ? webPageUrl(locale, path) : `${window.location.origin}/${locale}${path}`;
+  };
   const listText = () =>
     [
       t('share.heading', { species: name, size: formatDimensions(locale, dimensions) }),
@@ -313,20 +317,54 @@ export default function HabitatStudio() {
         return `${checked.has(entry.code) ? '☑' : '☐'} ${t(`items.${entry.code}.name`)}${quantity ? ` (${quantity})` : ''}${entry.required ? '' : ` — ${t('checklist.optional')}`}`;
       }),
       '',
-      `${window.location.origin}/${locale}/habitat?${toQuery(snapshot)}`,
+      pageLink(),
     ].join('\n');
   const copyList = async () => {
     try {
-      await navigator.clipboard.writeText(listText());
+      await copyText(listText());
       setNotice(t('share.copied'));
     } catch {
       setNotice(t('share.copyFailed'));
     }
   };
+  const heading = () => t('share.heading', { species: name, size: formatDimensions(locale, dimensions) });
+  const fileBase = `habitat-${fileSlug(species.id, 'cuve')}-${dimensions.width}x${dimensions.depth}x${dimensions.height}`;
   const saveImage = async () => {
-    const blob = await capture.current?.();
-    if (blob) download(blob, `habitat-${species.id}-${dimensions.width}x${dimensions.depth}x${dimensions.height}.png`);
-    else setNotice(t('share.imageFailed'));
+    try {
+      const blob = await capture.current?.();
+      if (!blob) throw new Error('no image');
+      await saveOrShareFile(blob, `${fileBase}.png`, heading());
+    } catch {
+      setNotice(t('share.imageFailed'));
+    }
+  };
+  /** App native, où l'impression est sans effet : le plan et la liste dans un fichier imprimable. */
+  const shareSheet = async () => {
+    const body = habitatBodyHtml({
+      heading: heading(),
+      planSvg: printPlan.current?.innerHTML ?? '',
+      groups: CHECKLIST_GROUPS.map((group) => ({
+        title: t(`groups.${group}`),
+        lines: checklist
+          .filter((entry) => entry.group === group)
+          .map((entry) => ({
+            name: t(`items.${entry.code}.name`),
+            why: t(`items.${entry.code}.why`),
+            quantity: quantityLabel(entry),
+            checked: checked.has(entry.code),
+            number: entry.sceneItemId ? numbers.get(entry.sceneItemId) : undefined,
+            note: entry.required ? undefined : t('checklist.optional'),
+          })),
+      })).filter((group) => group.lines.length > 0),
+      link: pageLink(),
+    });
+    const html = buildCarnetHtml({ lang: locale, title: heading(), css: HABITAT_CSS, bodyHtml: body });
+    try {
+      await saveOrShareFile(new Blob([html], { type: 'text/html' }), `${fileBase}.html`, heading());
+    } catch (err) {
+      console.error('Error sharing habitat sheet:', err);
+      setNotice(t('share.sheetFailed'));
+    }
   };
 
   const plan = <StudioPlan dimensions={dimensions} items={items} markers={markers} measures={measures} activeItemId={active} title={t('plan.title', { species: name, size: formatDimensions(locale, dimensions) })} />;
@@ -516,9 +554,15 @@ export default function HabitatStudio() {
           description={t('checklist.progress', { done, total: checklist.length })}
           actions={
             <span className="noprint flex flex-wrap gap-2">
-              <Button size="sm" variant="secondary" iconStart={<Printer size={16} />} onClick={() => window.print()}>
-                {t('share.print')}
-              </Button>
+              {native ? (
+                <Button size="sm" variant="secondary" iconStart={<Share2 size={16} />} onClick={() => void shareSheet()}>
+                  {t('share.sheet')}
+                </Button>
+              ) : (
+                <Button size="sm" variant="secondary" iconStart={<Printer size={16} />} onClick={() => window.print()}>
+                  {t('share.print')}
+                </Button>
+              )}
               <Button size="sm" variant="secondary" iconStart={<Copy size={16} />} onClick={() => void copyList()}>
                 {t('share.copy')}
               </Button>
@@ -530,7 +574,7 @@ export default function HabitatStudio() {
             </span>
           }
         />
-        <div className="hidden max-w-xl print:block">{plan}</div>
+        <div ref={printPlan} className="hidden max-w-xl print:block">{plan}</div>
         <StudioChecklist
           entries={checklist}
           checked={checked}

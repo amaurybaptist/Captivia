@@ -11,7 +11,8 @@ import {
   sortByDateDesc,
   type CarnetExport,
 } from '@/lib/carnet';
-import { buildCarnetHtml, carnetFileName, isShareCancelled, shareCarnetFile } from '@/lib/carnet-share';
+import { buildCarnetHtml, carnetFileName } from '@/lib/carnet-share';
+import { saveOrShareFile } from '@/lib/save-file';
 import { localDayKey } from '@/lib/dates';
 import { commonName, latinName, type SpeciesSheet } from '@/lib/today';
 import { animalDetailPath, isNative } from '@/lib/platform';
@@ -208,16 +209,11 @@ export default function CarnetPrintView({ id }: { id: string }) {
     setSharing(true);
     setShareError(false);
     try {
-      await shareCarnetFile({
-        fileName: carnetFileName(carnet.animal.name, localDayKey(new Date())),
-        html: buildCarnetHtml({ lang: locale, title, css: CARNET_CSS, bodyHtml: sheet.outerHTML }),
-        title,
-      });
+      const html = buildCarnetHtml({ lang: locale, title, css: CARNET_CSS, bodyHtml: sheet.outerHTML });
+      await saveOrShareFile(new Blob([html], { type: 'text/html' }), carnetFileName(carnet.animal.name, localDayKey(new Date())), title);
     } catch (err) {
-      if (!isShareCancelled(err)) {
-        console.error('Error sharing carnet:', err);
-        setShareError(true);
-      }
+      console.error('Error sharing carnet:', err);
+      setShareError(true);
     } finally {
       setSharing(false);
     }

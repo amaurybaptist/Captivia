@@ -108,6 +108,6 @@ describe('NewTabPageLink', () => {
     render(<NewTabPageLink href="/confidentialite">Confidentialité</NewTabPageLink>);
     expect(click(screen.getByRole('link', { name: 'Confidentialité' }))).toBe(false);
     // Locale du mock next-intl : fr (locale par défaut, sans préfixe sur le site).
-    expect(mockOpenExternal).toHaveBeenCalledWith('https://captivia-app.netlify.app/confidentialite');
+    expect(mockOpenExternal).toHaveBeenCalledWith('https://captivia.net/confidentialite');
   });
 });

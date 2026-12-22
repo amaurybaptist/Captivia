@@ -7,7 +7,9 @@ import { Link } from '@/i18n/navigation';
 import { api, type Animal } from '@/lib/api';
 import { animalCarnetPath } from '@/lib/platform';
 import { Button, Card, buttonClasses } from '@/components/ui';
+import { carnetFileName } from '@/lib/carnet-share';
 import { localDayKey } from '@/lib/dates';
+import { saveOrShareFile } from '@/lib/save-file';
 import { isPremiumLocked } from './sectionErrors';
 
 interface Props {
@@ -24,14 +26,9 @@ export default function CarnetExportSection({ animal, token, onToast }: Props) {
     if (!animal || !token) return;
     setExportingCarnet(true);
     try {
-      const blobUrl = await api.exportCarnet(animal.id, token);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = `carnet-${animal.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${localDayKey(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      onToast(t('animals.carnet.exportSuccess'));
+      const blob = await api.exportCarnet(animal.id, token);
+      const outcome = await saveOrShareFile(blob, carnetFileName(animal.name, localDayKey(new Date()), 'json'));
+      if (outcome !== 'cancelled') onToast(t(outcome === 'shared' ? 'files.ready' : 'animals.carnet.exportSuccess'));
     } catch (err) {
       console.error('Error exporting carnet:', err);
       if (isPremiumLocked(err)) {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import { copyText } from '@/lib/clipboard';
 import { isGuestUser } from '@/lib/guest';
 import { api, type Animal } from '@/lib/api';
 import { careStatusOf, summarizeAgenda } from '@/lib/today';
@@ -159,7 +160,7 @@ export default function AgendaPage() {
 
   const copy = async (url: string, successKey: 'copied' | 'regenerated') => {
     try {
-      await navigator.clipboard.writeText(url);
+      await copyText(url);
       setFeedMessage({ text: t(`sub.${successKey}`), error: false });
     } catch {
       setFeedMessage({ text: t('sub.copyFailed'), error: false });
