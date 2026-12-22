@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { agendaPeriodRange, filterItems, filterPeriodItems, type AgendaItem } from '@/lib/agenda';
 import { isGuestUser } from '@/lib/guest';
+import { DEFAULT_SNOOZE, loadReminderSettings } from '@/lib/reminder-settings';
 import { dayInZone, deviceTimeZone, formatDay, formatTime, monthCells } from '@/lib/zoned-time';
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
@@ -25,6 +26,7 @@ import { MonthView } from './_components/MonthView';
 import { useAgendaParams, type AgendaTarget, type AgendaView } from './_components/useAgendaParams';
 
 const VIEWS: AgendaView[] = ['liste', 'mois'];
+const deviceDay = () => dayInZone(new Date(), deviceTimeZone() ?? 'UTC');
 
 function AgendaSkeleton({ label }: { label: string }) {
   return (
@@ -64,10 +66,19 @@ function AgendaContent() {
 
   const [animals, setAnimals] = useState<{ id: string; name: string }[] | null>(null);
   const [accountZone, setAccountZone] = useState<string | null>(null);
-  // Une période part de l'instant où elle est choisie, pas du dernier rendu.
+  // Une période part de l'instant où elle est choisie, pas du dernier rendu ; page restée ouverte la
+  // nuit : elle repart du nouveau jour.
   const periodKey = `${period.unit}${period.value}`;
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- nouvel instant à chaque période
-  const now = useMemo(() => new Date(), [periodKey]);
+  const [openedOn, setOpenedOn] = useState(deviceDay);
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setOpenedOn(deviceDay());
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- nouvel instant à chaque période et chaque jour
+  const now = useMemo(() => new Date(), [periodKey, openedOn]);
   const zone = accountZone ?? deviceTimeZone() ?? 'UTC';
   const day = params.day ?? dayInZone(now, zone);
   const month = day.slice(0, 7);
@@ -132,13 +143,19 @@ function AgendaContent() {
       return;
     }
     if (target.action === 'done' && found.status === 'pending') void mark([found], 'done');
-    else if (target.action === 'snooze' && found.status === 'pending') void snooze(found, snoozeMinutes);
+    else if (target.action === 'snooze' && found.status === 'pending' && session) {
+      // Le délai réglé par la personne : la page vient de s'ouvrir, il n'est peut-être pas encore lu.
+      void loadReminderSettings(session)
+        .then((settings) => settings.snooze)
+        .catch(() => DEFAULT_SNOOZE)
+        .then((minutes) => snooze(found, minutes));
+    }
     requestAnimationFrame(() => {
       const row = document.querySelector<HTMLElement>(`[data-care="${CSS.escape(found.id)}"]`);
       row?.scrollIntoView({ block: 'center' });
       row?.querySelector<HTMLElement>('input, button')?.focus({ preventScroll: true });
     });
-  }, [target, agenda, status, clearTarget, announce, mark, snooze, snoozeMinutes, tCare]);
+  }, [target, agenda, status, clearTarget, announce, mark, snooze, session, tCare]);
 
   // Sans session : « Essayer sans compte » ou connexion (plus de redirection vers /login).
   if (!authLoading && !user) return <GuestEntry />;

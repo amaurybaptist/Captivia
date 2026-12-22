@@ -39,7 +39,7 @@ jest.mock('../platform', () => ({
 }));
 jest.mock('../config', () => ({ API_URL: 'https://api.test' }));
 
-const mockAuthFetch = jest.fn(async (..._args: unknown[]) => ({ ok: true, status: 200 }) as Response);
+const mockAuthFetch = jest.fn<Promise<Response>, unknown[]>(async () => ({ ok: true, status: 200 }) as Response);
 jest.mock('../api', () => ({ authFetch: (...args: unknown[]) => mockAuthFetch(...args) }));
 
 import {
@@ -296,11 +296,13 @@ describe('syncNativePush', () => {
 });
 
 describe('pushNotificationRoute', () => {
-  it('fiche de l’animal, sinon agenda ; ignore les notifications étrangères', () => {
-    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, animalId: 'a 1' })).toBe('/mes-animaux/detail?id=a%201');
-    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, animalId: '' })).toBe('/agenda');
-    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND })).toBe('/agenda');
-    expect(pushNotificationRoute({ kind: 'autre', animalId: 'a1' })).toBeNull();
+  it('ouvre le soin dans l’agenda ; ignore les notifications étrangères', () => {
+    const at = '2026-10-04T06:00:00.000Z';
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, eventId: 'ev 1', careType: 'routine', sourceId: 'r1', occurrenceAt: at, animalId: 'a1' })).toBe(
+      `/agenda?soin=ev+1&soinType=routine&source=r1&heure=${encodeURIComponent(at)}`,
+    );
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, animalId: 'a1' })).toBe('/agenda');
+    expect(pushNotificationRoute({ kind: 'autre', eventId: 'ev1' })).toBeNull();
     expect(pushNotificationRoute(null)).toBeNull();
     expect(pushNotificationRoute('x')).toBeNull();
   });

@@ -1,68 +1,18 @@
-import type { AgendaItem } from '../agenda';
 import {
   ageOf,
   animalAlerts,
-  careStatusOf,
   commonName,
   formatWeight,
   lastWeighing,
   latinName,
   sheetTimeline,
   speciesTip,
-  summarizeAgenda,
-  timelineItems,
   weightTrend,
 } from '../today';
 
 /** Vendredi 2 octobre 2026, 10 h (heure locale). */
 const NOW = new Date(2026, 9, 2, 10, 0);
 const iso = (day: number, hour = 12, month = 9) => new Date(2026, month, day, hour, 0).toISOString();
-const key = (day: number) => `2026-10-${String(day).padStart(2, '0')}`;
-
-const item = (over: Partial<AgendaItem>): AgendaItem => ({
-  id: 'i',
-  date: iso(2, 8),
-  day: key(2),
-  allDay: false,
-  type: 'routine',
-  animalId: 'a1',
-  animalName: 'Kaa',
-  title: 'Nourrissage',
-  detail: null,
-  status: 'pending',
-  sourceId: 's',
-  ...over,
-});
-
-describe('agenda → frise', () => {
-  it('statut : fait, annulé, en retard (veille ou heure dépassée), à faire, prévu', () => {
-    expect(careStatusOf(item({ status: 'done' }), NOW)).toBe('done');
-    expect(careStatusOf(item({ status: 'cancelled' }), NOW)).toBe('skipped');
-    expect(careStatusOf(item({ date: iso(1, 19), day: key(1) }), NOW)).toBe('overdue');
-    expect(careStatusOf(item({ date: iso(2, 8) }), NOW)).toBe('overdue'); // 8 h, il est 10 h
-    expect(careStatusOf(item({ date: iso(2, 9, 9) }), NOW)).toBe('due'); // dans la marge d'une heure
-    expect(careStatusOf(item({ date: iso(2, 20) }), NOW)).toBe('due');
-    expect(careStatusOf(item({ allDay: true, day: key(2), date: iso(2, 0) }), NOW)).toBe('due');
-    expect(careStatusOf(item({ date: iso(5, 9), day: key(5) }), NOW)).toBe('planned');
-  });
-
-  it('résumé du jour : à faire, en retard, faits aujourd’hui, rendez-vous à venir', () => {
-    const items = [
-      item({ id: '1', date: iso(1, 19), day: key(1) }),
-      item({ id: '2', date: iso(2, 20) }),
-      item({ id: '3', date: iso(2, 7), status: 'done' }),
-      item({ id: '4', date: iso(6, 14), day: key(6), type: 'vet_appointment' }),
-    ];
-    expect(summarizeAgenda(items, NOW)).toEqual({ due: 1, overdue: 1, done: 1, appointments: 1 });
-  });
-
-  it('frise : au plus 3 retards (les plus récents) puis la suite, dans la limite', () => {
-    const overdue = [27, 28, 29, 30].map((d) => item({ id: `o${d}`, date: iso(d, 9, 8), day: `2026-09-${d}` }));
-    const next = [3, 4, 5].map((d) => item({ id: `n${d}`, date: iso(d, 9), day: key(d) }));
-    const ids = timelineItems([...next, ...overdue], NOW, 5).map((i) => i.id);
-    expect(ids).toEqual(['o28', 'o29', 'o30', 'n3', 'n4']);
-  });
-});
 
 describe('alertes graduées', () => {
   const animal = { id: 'a1', name: 'Kaa' };

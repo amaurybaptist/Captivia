@@ -110,8 +110,8 @@ export function DeliveryCard({ token, native, reach }: Props) {
   }
 
   const { reachability } = capabilities;
-  const here = pushStatus === 'subscribed';
-  const otherBrowsers = Math.max(0, reachability.browsers - (here ? 1 : 0));
+  const subscribed = pushStatus === 'subscribed' || pushStatus === 'paused';
+  const otherBrowsers = Math.max(0, reachability.browsers - (subscribed ? 1 : 0));
   const others = [
     otherBrowsers > 0 ? t('browsers', { count: otherBrowsers }) : null,
     reachability.phones > 0 ? t('phones', { count: reachability.phones }) : null,
@@ -126,7 +126,7 @@ export function DeliveryCard({ token, native, reach }: Props) {
           ? 'browserOff'
           : needsHomeScreen()
             ? 'browserHomeScreen'
-            : pushStatus === 'unavailable'
+            : pushStatus === 'unavailable' || pushStatus === 'paused'
               ? 'browserUnavailable'
               : 'browserUnsupported';
 
@@ -146,7 +146,7 @@ export function DeliveryCard({ token, native, reach }: Props) {
                 name={t('browser')}
                 text={t(browser)}
                 action={
-                  pushStatus === 'subscribed' ? (
+                  subscribed ? (
                     <Button variant="secondary" size="sm" className="min-h-11" loading={busy === 'push'} onClick={() => void togglePush(false)}>
                       {t('disable')}
                     </Button>

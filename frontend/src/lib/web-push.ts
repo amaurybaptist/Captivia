@@ -16,6 +16,7 @@ export const SERVICE_WORKER_URL = '/sw.js';
 export type PushStatus =
   | 'unsupported' // navigateur sans Service Worker / Push / Notification, ou app native
   | 'unavailable' // backend sans clés VAPID (clé publique absente)
+  | 'paused' // comme `unavailable`, mais ce navigateur est abonné : on peut encore l'en retirer
   | 'denied' // permission refusée dans le navigateur
   | 'subscribed'
   | 'unsubscribed';
@@ -144,7 +145,7 @@ export async function resolvePushStatus(
   token?: string | null,
 ): Promise<PushStatus> {
   if (!isWebPushSupported()) return 'unsupported';
-  if (!publicKey) return 'unavailable';
+  if (!publicKey) return (await getCurrentSubscription()) ? 'paused' : 'unavailable';
   if (Notification.permission === 'denied') return 'denied';
   if (Notification.permission === 'granted') {
     const sub = await getCurrentSubscription();

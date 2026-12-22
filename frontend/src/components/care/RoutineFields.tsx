@@ -1,8 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { ROUTINE_FREQUENCIES, ROUTINE_TYPES, WEEK_DAYS, routineTypeKey, type RoutineDraft, type RoutineDraftError } from '@/lib/routines';
-import { formatDay } from '@/lib/zoned-time';
+import { ROUTINE_FREQUENCIES, ROUTINE_TYPES, WEEK_DAYS, routineTypeKey, weekDayName, type RoutineDraft, type RoutineDraftError } from '@/lib/routines';
 import { Field, cx } from '@/components/ui';
 
 interface Props {
@@ -17,10 +16,6 @@ interface RhythmProps extends Props {
   /** Un seul jour par semaine (rappels personnels). */
   singleDay?: boolean;
 }
-
-/** 7 janvier 2024 : un dimanche, pour nommer les jours dans la langue de la personne. */
-const dayName = (day: number, locale: string, weekday: 'long' | 'short') =>
-  formatDay(`2024-01-${String(7 + day).padStart(2, '0')}`, locale, { weekday });
 
 /** Champs d'une routine : ce qu'il y a à faire, son rythme et son heure. */
 export function RoutineFields(props: Props) {
@@ -101,9 +96,9 @@ export function RhythmFields({ draft, onChange, error, idPrefix, singleDay = fal
                     className="absolute inset-0 size-full cursor-pointer opacity-0"
                     checked={checked}
                     onChange={() => onChange({ days: singleDay ? [day] : checked ? draft.days.filter((d) => d !== day) : [...draft.days, day] })}
-                    aria-label={dayName(day, locale, 'long')}
+                    aria-label={weekDayName(day, locale, 'long')}
                   />
-                  <span aria-hidden="true">{dayName(day, locale, 'short')}</span>
+                  <span aria-hidden="true">{weekDayName(day, locale, 'short')}</span>
                 </label>
               );
             })}

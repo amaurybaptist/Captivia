@@ -2,7 +2,7 @@
  * Routines : libellés, et passage de l'horaire de l'API au formulaire (et retour). Partagé par la
  * fiche de l'animal, l'agenda et l'ajout d'un animal, pour qu'un même soin s'y règle pareil.
  */
-import { weekDayOf } from './zoned-time';
+import { formatDay, weekDayOf } from './zoned-time';
 
 /** Types proposés, dans l'ordre du menu. */
 export const ROUTINE_TYPES = [
@@ -179,12 +179,16 @@ export function routineSchedule(draft: RoutineDraft, original?: RoutineSource): 
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-/** Rythme en clair : « Lundi et jeudi », « Toutes les 4 heures », « Le 15 du mois ». */
+/** Jour de la semaine (0 : dimanche) dans la langue de la personne ; le 7 janvier 2024 en est un. */
+export const weekDayName = (day: number, locale: string, weekday: 'long' | 'short') =>
+  formatDay(`2024-01-${String(7 + day).padStart(2, '0')}`, locale, { weekday });
+
+/** Rythme en clair : « Chaque semaine : lundi et jeudi », « Toutes les 4 heures », « Le 15 du mois ». */
 export function routineRhythm(draft: RoutineDraft, t: Translate, locale: string, formatDate: (day: string) => string): string {
   switch (draft.frequency) {
     case 'weekly': {
       if (draft.days.length === 7) return t('routines.frequencies.daily');
-      const names = draft.days.map((day) => t(`notifications.weekDay${day}`));
+      const names = draft.days.map((day) => weekDayName(day, locale, 'long'));
       const list = new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
       return t('care.rhythm.weekly', { days: list });
     }
