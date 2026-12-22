@@ -76,5 +76,34 @@
       ]
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-fr.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La journée de vos animaux"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-fr.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "L’agenda des soins"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-fr.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La fiche d’un animal"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-fr.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "La journée de vos animaux"
+    }
+  ]
 }

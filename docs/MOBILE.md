@@ -59,7 +59,7 @@ joints par le code natif : rien à ajouter à la CSP non plus.
 1. Écarte temporairement les fichiers web incompatibles avec `output: 'export'` :
    `src/proxy.ts` (middleware next-intl), `src/app/api/**`, `src/app/.well-known/**` (fichiers
    d'association, servis par le site), `src/app/[locale]/[...rest]` (404 en
-   `force-dynamic`), le layout SEO de `species/[id]` (fetch API), `manifest.ts`, `robots.ts`, `sitemap.ts`.
+   `force-dynamic`), le layout SEO de `species/[id]` (fetch API), `robots.ts`, `sitemap.ts`.
 2. Copie les overlays de `mobile/app/**` dans `src/app/**`.
 3. Lance `next build` avec `MOBILE_BUILD=1` : `output: 'export'`, `trailingSlash: true`,
    `images.unoptimized`, sans `headers()`/rewrites, `NEXT_PUBLIC_MOBILE_BUILD=1` inliné.
@@ -132,6 +132,9 @@ rechargement du shell local). Pour une navigation instantanée, utiliser les hel
   pour les lecteurs synchrones (`api.ts`). `AuthContext` attend `tokenStorage.hydrate()` au démarrage
   natif. Évolution prévue (W6-04) : Keychain / Keystore chiffré.
 - `useIsNative()` : `isNative()` lu après l'hydratation (le HTML exporté est celui du web).
+- **Hors ligne** : les pages sont embarquées, sans service worker ; les données déjà lues viennent du même
+  cache IndexedDB que sur le site, branché dans `src/lib/api.ts` (voir
+  [`frontend/docs/OFFLINE.md`](../frontend/docs/OFFLINE.md)).
 
 Tout ce qui suit est **sans effet sur le web** : garde-fous `isNative()` / `IS_MOBILE_BUILD`, plugins
 importés dynamiquement (`import('@capacitor/…')`), donc absents du bundle web.
@@ -621,6 +624,8 @@ la barre finale de l'export statique (`trailingSlash`).
   rappel (pas de doublon local + distant), toucher → fiche, jeton retiré à la déconnexion.
 - Liens universels : lien de réinitialisation et QR public ouverts depuis Mail / Gmail / l'appareil
   photo, à froid et app ouverte ; lien d'un autre domaine ignoré.
+- Hors ligne : mode avion, app relancée à froid : « Aujourd'hui », agenda et fiche d'un animal ouverts plus tôt,
+  mention datée ; un enregistrement est refusé et la saisie reste ; après déconnexion, plus rien à relire.
 - Bouton retour Android : modale fermée, puis historique, puis sortie de l'app.
 
 ## 10. CI (W6-12)

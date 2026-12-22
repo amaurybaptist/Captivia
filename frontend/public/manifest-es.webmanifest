@@ -76,5 +76,34 @@
       ]
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-es.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "El día de tus animales"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-es.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La agenda de cuidados"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-es.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La ficha de un animal"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-es.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "El día de tus animales"
+    }
+  ]
 }

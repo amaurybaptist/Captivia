@@ -156,7 +156,7 @@ export function AppHeader() {
                     <span className="site-account__initials" aria-hidden="true">
                       {initials}
                     </span>
-                    <span className="site-account__label">{t('common.settings')}</span>
+                    <span className="site-account__label">{t('nav.account')}</span>
                   </Link>
                   {guestSession ? (
                     <Link href={GUEST_UPGRADE_PATH} className="site-header__cta site-header__nav-only">
@@ -226,7 +226,7 @@ export function AppHeader() {
                       aria-current={settingsActive ? 'page' : undefined}
                       onClick={closeMenu}
                     >
-                      {t('common.settings')}
+                      {t('nav.account')}
                     </Link>
                   </li>
                 )}

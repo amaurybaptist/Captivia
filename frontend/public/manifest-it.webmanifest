@@ -76,5 +76,34 @@
       ]
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-it.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La giornata dei tuoi animali"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-it.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "L’agenda delle cure"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-it.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La scheda di un animale"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-it.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "La giornata dei tuoi animali"
+    }
+  ]
 }

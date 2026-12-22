@@ -75,7 +75,7 @@ describe('AppHeader', () => {
       .map((a) => a.textContent);
     expect(labels).toEqual(['nav.today', 'nav.agenda', 'nav.species']);
 
-    const account = screen.getByRole('link', { name: 'common.settings' });
+    const account = screen.getByRole('link', { name: 'nav.account' });
     expect(account).toHaveAttribute('href', '/parametres');
     expect(account).toHaveAttribute('title', 'smoke@captivia.test');
 
@@ -102,7 +102,7 @@ describe('AppHeader', () => {
     const nav = screen.getByRole('navigation', { name: 'home.mainNavigation' });
     expect(within(nav).getByRole('link', { name: 'nav.today' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'nav.createAccount' })).toHaveAttribute('href', '/sauvegarder');
-    expect(screen.getByRole('link', { name: 'common.settings' })).toHaveAttribute('title', 'nav.guest');
+    expect(screen.getByRole('link', { name: 'nav.account' })).toHaveAttribute('title', 'nav.guest');
     expect(screen.queryByRole('button', { name: 'common.logout' })).not.toBeInTheDocument();
   });
 
@@ -136,7 +136,7 @@ describe('AppHeader', () => {
     expect(button).toHaveAccessibleName('home.closeMenu');
     expect(within(dialog).getAllByRole('link')[0]).toHaveFocus();
     expect(within(dialog).getByText('smoke@captivia.test')).toBeInTheDocument();
-    expect(within(dialog).getByRole('link', { name: 'common.settings' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: 'nav.account' })).toBeInTheDocument();
     expect(document.documentElement.style.overflow).toBe('hidden');
 
     fireEvent.keyDown(document, { key: 'Escape' });
@@ -159,6 +159,6 @@ describe('AppHeader', () => {
     mockedAuth.mockReturnValue({ user: null, isLoading: true, logout });
     render(<AppHeader />);
     expect(screen.queryByRole('link', { name: 'common.login' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'common.settings' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'nav.account' })).not.toBeInTheDocument();
   });
 });

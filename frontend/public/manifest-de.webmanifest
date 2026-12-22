@@ -76,5 +76,34 @@
       ]
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-de.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Der Tag Ihrer Tiere"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-de.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Der Pflegekalender"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-de.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Die Akte eines Tieres"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-de.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Der Tag Ihrer Tiere"
+    }
+  ]
 }

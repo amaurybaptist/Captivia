@@ -76,5 +76,34 @@
       ]
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "src": "/images/pwa/aujourdhui-narrow-en.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Your animals’ day"
+    },
+    {
+      "src": "/images/pwa/agenda-narrow-en.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "The care schedule"
+    },
+    {
+      "src": "/images/pwa/animal-narrow-en.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "An animal’s record"
+    },
+    {
+      "src": "/images/pwa/aujourdhui-wide-en.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Your animals’ day"
+    }
+  ]
 }
