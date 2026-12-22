@@ -437,6 +437,7 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
   Sur téléphone, le bouton de contact reste sous le pouce tant qu'il est plus bas que l'écran. Lien
   inactif : page utile (que faire d'un animal trouvé), sans dire si l'animal existe. Le contact s'affiche
   avant la photo, chargée ensuite : sur un mauvais réseau, on doit pouvoir appeler tout de suite.
+  `public/quick-contact.js` affiche le bouton avant même les polices ; le HTML, lui, ne contient rien de l'animal.
 - **Carte « Avis de recherche »** de la fiche : `#avis` y mène, `#signaler` ouvre le formulaire
   (`requestLostNotice()`, `components/animal-share/useNoticeAnchor.ts`, pour un menu ou un raccourci).
 - **Affiche et étiquette à imprimer** (`mes-animaux/[id]/affiche`) : une page A4, cotes en `--u`

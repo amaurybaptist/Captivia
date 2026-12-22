@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { API_URL } from '@/lib/config';
 import { seoPageMetadata } from '@/lib/seo';
 
 type Props = { children: ReactNode; params: Promise<{ locale: string; slug: string }> };
@@ -25,6 +26,13 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   };
 }
 
-export default function PublicAnimalSlugLayout({ children }: Pick<Props, 'children'>) {
-  return children;
+export default async function PublicAnimalSlugLayout({ children, params }: Props) {
+  const { slug } = await params;
+  return (
+    <>
+      {/* Rien de l'animal dans le HTML : le contact est demandé par le navigateur, avant tout le reste. */}
+      <script async fetchPriority="high" src="/quick-contact.js" data-url={`${API_URL}/public/animal/${encodeURIComponent(slug)}?photo=0`} />
+      {children}
+    </>
+  );
 }

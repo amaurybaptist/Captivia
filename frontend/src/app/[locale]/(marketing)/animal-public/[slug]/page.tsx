@@ -127,6 +127,19 @@ export default function AnimalPublicPage({ params }: { params: Promise<{ locale:
     <div className="cv-container min-h-svh py-6 sm:py-10">
       <div className="mx-auto grid max-w-4xl gap-10">
         {state.status === 'loading' ? (
+          // Rempli par `public/quick-contact.js` avant que cette page soit active.
+          <div
+            id="quick-contact"
+            suppressHydrationWarning
+            className="empty:hidden"
+            data-call={t('animalPublic.call', { number: '{number}' })}
+            data-write={t('animalPublic.write')}
+            data-look={buttonClasses({ wrap: true, fullWidth: true, className: 'py-2' })}
+            dangerouslySetInnerHTML={{ __html: '' }}
+          />
+        ) : null}
+
+        {state.status === 'loading' ? (
           <SkeletonGroup label={t('common.loading')} className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-10">
             <Skeleton shape="block" className="aspect-square w-full" />
             <div className="grid content-start gap-6">
