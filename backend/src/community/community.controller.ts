@@ -160,9 +160,11 @@ export class CommunityController {
 
   @Post('me/notifications/read')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Mark activity as read (all rows if no ids)' })
+  @ApiOperation({
+    summary: 'Mark activity as read: given rows, one post, or everything',
+  })
   markRead(@Request() req: AuthedRequest, @Body() dto: MarkReadDto) {
-    return this.activity.markRead(req.user.id, dto.ids);
+    return this.activity.markRead(req.user.id, dto);
   }
 
   // -------------------------------------------------------------- Blocages

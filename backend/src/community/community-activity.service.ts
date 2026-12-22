@@ -512,12 +512,23 @@ export class CommunityActivityService implements OnModuleDestroy {
     };
   }
 
-  /** Marque comme lues les lignes données, ou toutes. `updatedAt` (ordre de la page) est conservé. */
-  async markRead(userId: string, ids?: string[]): Promise<{ count: number }> {
+  /**
+   * Marque comme lues les lignes données, celles d'une publication ouverte (hors décisions, lues sur
+   * leur propre page), ou toutes. `updatedAt` (ordre de la page) est conservé.
+   *
+   * Ouvrir la publication compte comme une lecture : sinon une conversation suivie depuis les
+   * notifications push resterait « non lue » et n'en enverrait plus.
+   */
+  async markRead(
+    userId: string,
+    only: { ids?: string[]; postId?: string } = {},
+  ): Promise<{ count: number }> {
+    const { ids, postId } = only;
     await this.prisma.$executeRaw`
       UPDATE "CommunityNotification" SET "readAt" = CURRENT_TIMESTAMP
       WHERE "userId" = ${userId} AND "readAt" IS NULL
-      ${ids ? Prisma.sql`AND "id" = ANY(${ids}::text[])` : Prisma.empty}`;
+      ${ids ? Prisma.sql`AND "id" = ANY(${ids}::text[])` : Prisma.empty}
+      ${postId ? Prisma.sql`AND "postId" = ${postId} AND "kind" <> 'moderation'` : Prisma.empty}`;
     return this.unread(userId);
   }
 

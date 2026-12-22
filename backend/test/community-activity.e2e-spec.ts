@@ -497,6 +497,16 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
         data: { communityPostId: q.id, locale: 'de' },
       });
 
+      // Publication ouverte : la conversation est lue, la réponse suivante sonne de nouveau.
+      push.mockClear();
+      const seen = await post(ann, '/me/notifications/read', {
+        postId: q.id,
+      }).expect(200);
+      expect(bodyOf<{ count: number }>(seen).count).toBe(0);
+      await reply(cleo, q.id, 'Et une minuterie.');
+      await settled();
+      expect(push).toHaveBeenCalledTimes(1);
+
       // Hors des heures choisies : l'activité est enregistrée, le téléphone reste silencieux.
       push.mockClear();
       const hour = new Date().getUTCHours();

@@ -280,6 +280,13 @@ export class MarkReadDto {
   @ArrayMaxSize(FEED_MAX_LIMIT)
   @IsUUID('all', { each: true })
   ids?: string[];
+
+  @ApiPropertyOptional({
+    description: 'Publication ouverte : ses lignes sont lues, sauf les décisions',
+  })
+  @IsOptional()
+  @IsUUID()
+  postId?: string;
 }
 
 // ---------------------------------------------------------------------------
