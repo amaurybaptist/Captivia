@@ -83,6 +83,25 @@ const PARENT_SELECT = {
   photos: true,
 } as const;
 
+/**
+ * Les photos sont stockées en data URL (jusqu'à 3 Mo par animal) : une liste ou un parent n'en montre
+ * qu'une, les autres ne quittent pas le serveur. La fiche de l'animal garde les siennes.
+ */
+const withFirstPhoto = <T extends { photos: string[] }>(animal: T): T => ({
+  ...animal,
+  photos: animal.photos.slice(0, 1),
+});
+const withLightParents = <
+  P extends { photos: string[] },
+  T extends { father?: P | null; mother?: P | null },
+>(
+  animal: T,
+): T => ({
+  ...animal,
+  ...(animal.father ? { father: withFirstPhoto(animal.father) } : {}),
+  ...(animal.mother ? { mother: withFirstPhoto(animal.mother) } : {}),
+});
+
 /** Code de la 400 « référence inconnue » (espèce ou parent supprimé entre-temps). */
 export const ANIMAL_REFERENCE_CODE = 'SPECIES_NOT_FOUND';
 
@@ -204,11 +223,12 @@ export class AnimalsService {
           },
         });
       })
+      .then(withLightParents)
       .catch(rethrowForeignKeyError);
   }
 
   async findAll(userId: string, page?: PaginationQueryDto) {
-    return this.prisma.animal.findMany({
+    const animals = await this.prisma.animal.findMany({
       where: { userId },
       include: {
         routines: {
@@ -227,6 +247,7 @@ export class AnimalsService {
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
+    return animals.map((animal) => withLightParents(withFirstPhoto(animal)));
   }
 
   async findOne(id: string, userId: string) {
@@ -253,7 +274,7 @@ export class AnimalsService {
       throw new ForbiddenException('Access denied');
     }
 
-    return animal;
+    return withLightParents(animal);
   }
 
   async update(id: string, userId: string, updateAnimalDto: UpdateAnimalDto) {
@@ -333,6 +354,7 @@ export class AnimalsService {
           mother: { select: PARENT_SELECT },
         },
       })
+      .then(withLightParents)
       .catch(rethrowForeignKeyError);
   }
 
@@ -340,7 +362,7 @@ export class AnimalsService {
   async getOffspring(id: string, userId: string, page?: PaginationQueryDto) {
     await ensureAnimalOwnership(this.prisma, id, userId);
 
-    return this.prisma.animal.findMany({
+    const offspring = await this.prisma.animal.findMany({
       where: { userId, OR: [{ fatherId: id }, { motherId: id }] },
       select: {
         id: true,
@@ -354,6 +376,7 @@ export class AnimalsService {
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       ...toPage(page),
     });
+    return offspring.map(withFirstPhoto);
   }
 
   /**
