@@ -1300,6 +1300,15 @@ export class CommunityModerationService {
         'This decision has already been appealed.',
       );
     }
+    if (action.targetType === 'USER' && action.action === 'HIDE') {
+      // Pseudo contesté : retenu le temps de l'examen, même si le recours arrive le dernier jour.
+      await this.prisma.communityHandleHold.updateMany({
+        where: { handleKey: handleKey(action.targetId), userId: null },
+        data: {
+          expiresAt: new Date(Date.now() + APPEAL_WINDOW_DAYS * DAY_MS),
+        },
+      });
+    }
     this.alerts.appealed(actionId);
     return this.myDecision(userId, actionId);
   }

@@ -768,19 +768,24 @@ function editLocked() {
   );
 }
 
+/** Prisma transmet `%`, `_` et `\` tels quels à ILIKE : sans échappement, « __ » trouverait tout. */
+function literal(term: string): string {
+  return term.replace(/[\\%_]/g, '\\$&');
+}
+
 /**
  * Recherche simple : chaque mot doit figurer dans le texte, le pseudo de l'auteur ou le nom de
  * l'espèce montrée.
  */
 function searchTerms(q: string | undefined): Prisma.CommunityPostWhereInput[] {
-  return (q ?? '')
-    .trim()
+  // Nettoyé comme le texte enregistré : même forme Unicode, aucun caractère de contrôle.
+  return cleanText(q)
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, SEARCH_MAX_TERMS)
     .map((term) => {
       const contains = {
-        contains: term.replace(/^@/, '') || term,
+        contains: literal(term.replace(/^@/, '') || term),
         mode: 'insensitive' as const,
       };
       return {

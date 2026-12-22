@@ -458,6 +458,19 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       });
       await patch(ann, '/profile', { notifyReplies: true }).expect(200);
       await patch(ann, '/profile', { handle: 'autre_pseudo' }).expect(403);
+      // `null` d'un client approximatif : rien ne change, et surtout pas une erreur 500.
+      const kept = await patch(ann, '/profile', {
+        handle: null,
+        notifyReplies: null,
+        notifyReactions: null,
+        notifyPush: null,
+      }).expect(200);
+      expect(kept.body).toMatchObject({
+        handle: ann.handle,
+        notifyReplies: true,
+        notifyReactions: true,
+        notifyPush: false,
+      });
     });
 
     it('push facultatif : une seule notification par conversation non lue, dans la langue du membre', async () => {
@@ -503,9 +516,24 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
         postId: q.id,
       }).expect(200);
       expect(bodyOf<{ count: number }>(seen).count).toBe(0);
-      await reply(cleo, q.id, 'Et une minuterie.');
+      const answer = await reply(cleo, q.id, 'Et une minuterie.');
       await settled();
       expect(push).toHaveBeenCalledTimes(1);
+
+      // « J'aime » et réponse utile : la page Activité, jamais le téléphone (c'est écrit au profil).
+      push.mockClear();
+      await patch(cleo, '/profile', { notifyPush: true }).expect(200);
+      await http()
+        .put(`/community/comments/${answer}/helpful`)
+        .set(bearer(ann))
+        .expect(200);
+      await http()
+        .put(`/community/posts/${q.id}/like`)
+        .set(bearer(ben))
+        .expect(200);
+      await settled();
+      expect((await activity(cleo)).map((a) => a.kind)).toEqual(['helpful']);
+      expect(push).not.toHaveBeenCalled();
 
       // Hors des heures choisies : l'activité est enregistrée, le téléphone reste silencieux.
       push.mockClear();
@@ -634,6 +662,14 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       expect(await found(`@${ann.handle}`)).toEqual([b.id, a.id]);
       expect(await found(`${word} introuvable`)).toEqual([]);
       await get(ann, '/posts?q=x', 400);
+      // Ni joker SQL, ni caractère que la base refuse.
+      for (const literal of ['__', '%%', `xylo%${tag}`, '\\\\']) {
+        expect(await found(literal)).toEqual([]);
+      }
+      expect(await found(`\0${word}\0`)).toEqual([b.id, a.id]);
+      const c = await question(ann, `Une remise de 20% sur un ${word}_c`);
+      expect(await found(`${word}_`)).toEqual([c.id]);
+      expect(await found(`20% ${word}`)).toEqual([c.id]);
     });
 
     it('le compteur de réponses ne compte que ce que le lecteur peut lire', async () => {
@@ -750,10 +786,22 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       // L'ancien pseudo n'est à personne, pas même à son ancien titulaire…
       const retake = await patch(ben, '/profile', { handle: ben.handle });
       expect(retake.status).toBe(409);
-      // … jusqu'à un recours accueilli.
+      // … jusqu'à un recours accueilli, même déposé le dernier jour et tranché bien après.
+      const hold = {
+        where: { handleKey: ben.handle.toLowerCase() },
+      };
+      await prisma.communityHandleHold.update({
+        ...hold,
+        data: { expiresAt: new Date(Date.now() + 60_000) },
+      });
       await post(ben, `/me/decisions/${reset.id}/appeal`, {
         text: 'Ce pseudo est le mien depuis longtemps.',
       }).expect(201);
+      expect(
+        (
+          await prisma.communityHandleHold.findUniqueOrThrow(hold)
+        ).expiresAt.getTime(),
+      ).toBeGreaterThan(Date.now() + 90 * DAY_MS);
       await post(
         await operator('opmem2'),
         `/moderation/appeals/${reset.id}/resolve`,

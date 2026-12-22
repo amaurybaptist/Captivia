@@ -116,7 +116,7 @@ export class UpdateProfileDto {
 
   @ApiPropertyOptional({
     description:
-      'Notification push pour une nouvelle réponse ou une réponse utile (désactivée par défaut)',
+      'Notification push pour une nouvelle réponse (désactivée par défaut)',
   })
   @IsOptional()
   @IsBoolean()

@@ -9,7 +9,7 @@ const base = {
 
 describe('renderCommunityPush', () => {
   it('a un texte propre à chaque langue, et la publication à ouvrir', () => {
-    for (const kind of ['comment', 'reply', 'helpful'] as const) {
+    for (const kind of ['comment', 'reply'] as const) {
       const payloads = ['fr', 'en', 'de', 'es', 'it', 'pt'].map((locale) =>
         renderCommunityPush({ ...base, kind, locale }),
       );
@@ -25,8 +25,7 @@ describe('renderCommunityPush', () => {
     }
   });
 
-  it('ne fait pas sonner pour un « j’aime » ni pour une décision (déjà envoyée par e-mail)', () => {
-    expect(PUSHABLE_KINDS).not.toContain('like');
-    expect(PUSHABLE_KINDS).not.toContain('moderation');
+  it('ne fait sonner que pour une réponse, comme le réglage du profil le promet', () => {
+    expect(PUSHABLE_KINDS).toEqual(['comment', 'reply']);
   });
 });

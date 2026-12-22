@@ -176,7 +176,10 @@ export class CommunityMediaService {
     }
   }
 
-  /** Images des publications masquées depuis `since` : retrait rejoué (sans effet s'il a réussi). */
+  /**
+   * Publications masquées ou rétablies depuis `since` : déplacement de leurs images rejoué (sans
+   * effet s'il avait réussi). Une image restée à l'écart serait cassée pour tout le monde.
+   */
   async reconcile(since: Date): Promise<void> {
     if (this.storage.driver === 'local') return;
     const posts = await this.prisma.communityPost.findMany({
@@ -188,6 +191,24 @@ export class CommunityMediaService {
       select: { id: true },
     });
     for (const post of posts) await this.withdraw(post.id);
+
+    const restored = await this.prisma.communityModerationAction.findMany({
+      where: {
+        action: 'RESTORE',
+        targetType: 'POST',
+        createdAt: { gte: since },
+      },
+      select: { targetId: true },
+    });
+    const visible = await this.prisma.communityPost.findMany({
+      where: {
+        status: 'VISIBLE',
+        id: { in: restored.map((a) => a.targetId) },
+        media: { some: {} },
+      },
+      select: { id: true },
+    });
+    for (const post of visible) await this.republish(post.id);
   }
 
   /**

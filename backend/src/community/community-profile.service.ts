@@ -163,9 +163,9 @@ export class CommunityProfileService {
     // Préférences d'activité : toujours modifiables, même suspendu ou avant d'accepter de nouvelles
     // règles (recevoir moins de notifications n'est jamais un droit de publier).
     const data: Prisma.CommunityProfileUncheckedUpdateInput = {
-      notifyReplies: dto.notifyReplies,
-      notifyReactions: dto.notifyReactions,
-      notifyPush: dto.notifyPush,
+      notifyReplies: dto.notifyReplies ?? undefined,
+      notifyReactions: dto.notifyReactions ?? undefined,
+      notifyPush: dto.notifyPush ?? undefined,
     };
     let rulesVersion = actor.profile.rulesVersion;
     if (dto.acceptRulesVersion !== undefined) {
@@ -179,8 +179,10 @@ export class CommunityProfileService {
       data.rulesAcceptedAt = new Date();
       rulesVersion = COMMUNITY_RULES_VERSION;
     }
+    // `null` ne retire que l'avatar ; ailleurs, il vaut « absent ».
+    const newHandle = dto.handle ?? undefined;
     const changesIdentity =
-      dto.handle !== undefined || dto.avatarMediaId !== undefined;
+      newHandle !== undefined || dto.avatarMediaId !== undefined;
     if (changesIdentity && rulesVersion !== COMMUNITY_RULES_VERSION) {
       throw forbidden(
         CommunityErrorCode.RULES_NOT_ACCEPTED,
@@ -193,8 +195,8 @@ export class CommunityProfileService {
         'Your profile cannot be changed while publishing is suspended.',
       );
     }
-    if (dto.handle !== undefined) {
-      const handle = this.checkedHandle(dto.handle);
+    if (newHandle !== undefined) {
+      const handle = this.checkedHandle(newHandle);
       data.handle = handle.handle;
       data.handleKey = handle.key;
     }
