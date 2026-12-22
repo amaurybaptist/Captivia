@@ -15,6 +15,7 @@ import { buildCarnetHtml, carnetFileName, isShareCancelled, shareCarnetFile } fr
 import { localDayKey } from '@/lib/dates';
 import { commonName, latinName, type SpeciesSheet } from '@/lib/today';
 import { animalDetailPath, isNative } from '@/lib/platform';
+import { loginHref } from '@/lib/return-path';
 import { Button, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
 import { CARNET_CSS } from './print-styles';
 
@@ -98,7 +99,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
   useEffect(() => {
     if (authLoading) return;
     if (!user || !token) {
-      router.push('/login');
+      router.push(loginHref());
       return;
     }
     if (!id) return;

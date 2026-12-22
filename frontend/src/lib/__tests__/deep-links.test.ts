@@ -206,6 +206,12 @@ describe('mapWebUrlToAppRoute — communauté', () => {
     expect(map('/communaute')).toBe('/fr/communaute/');
     expect(map('/communaute/decisions')).toBe('/fr/communaute/decisions/');
     expect(map('/communaute/nouvelle')).toBe('/fr/communaute/nouvelle/');
+    expect(map('/communaute/activite')).toBe('/fr/communaute/activite/');
+    expect(map('/communaute?type=questions&espece=reptiles&q=mue&autre=1')).toBe('/fr/communaute/?type=questions&espece=reptiles&q=mue');
+  });
+
+  it("lien d'une réponse : l'ancre est gardée", () => {
+    expect(map(`/communaute/publication/${ID}#reponse-${ID}`)).toBe(`/fr/communaute/publication/?id=${ID}#reponse-${ID}`);
   });
 
   it('paramètres invalides ou chemins inconnus → accueil', () => {

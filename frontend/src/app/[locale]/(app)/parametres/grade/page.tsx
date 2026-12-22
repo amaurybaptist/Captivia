@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { reminderLabelKey } from '@/lib/reminder-labels';
+import { loginHref } from '@/lib/return-path';
 import {
   Alert,
   Button,
@@ -97,7 +98,7 @@ export default function GradePage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/login');
+      router.push(loginHref());
     }
   }, [user, authLoading, router]);
 

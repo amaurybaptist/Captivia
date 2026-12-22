@@ -62,6 +62,7 @@ import type {
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { isGuestUser } from '@/lib/guest';
 import { isGbifKey, sameName } from '@/lib/species';
+import { loginHref } from '@/lib/return-path';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
@@ -163,7 +164,7 @@ export default function AnimalDetailPage({
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/login');
+      router.push(loginHref());
     }
   }, [user, authLoading, router]);
 

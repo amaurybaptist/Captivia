@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { GUEST_UPGRADE_PATH, isGuestUser } from '@/lib/guest';
+import { useNextPath, withNext } from '@/lib/return-path';
 import { useStartGuest } from '@/components/guest/useStartGuest';
 import { AuthFrame, OrDivider } from '@/components/auth/AuthFrame';
 import { Alert, Button, ExternalLink, Field, buttonClasses } from '@/components/ui';
@@ -15,6 +16,7 @@ export default function LoginPage() {
   const t = useTranslations();
   const router = useRouter();
   const { login, user } = useAuth();
+  const next = useNextPath();
   const tGuest = useTranslations('guest');
   const { start: startGuest, starting: guestStarting, error: guestError } = useStartGuest();
   const [email, setEmail] = useState('');
@@ -44,7 +46,7 @@ export default function LoginPage() {
 
       if (response.accessToken && response.user) {
         login(response.accessToken, response.user, response.refreshToken);
-        router.push('/mes-animaux');
+        router.push(next ?? '/mes-animaux');
       } else {
         setError(t('auth.invalidCredentials'));
       }
@@ -65,7 +67,7 @@ export default function LoginPage() {
             severity="warning"
             title={tGuest('loginGuestWarning')}
             action={
-              <Link href={GUEST_UPGRADE_PATH} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              <Link href={withNext(GUEST_UPGRADE_PATH, next)} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
                 {tGuest('loginGuestUpgrade')}
               </Link>
             }
@@ -123,7 +125,7 @@ export default function LoginPage() {
               fullWidth
               loading={guestStarting}
               onClick={async () => {
-                if (await startGuest()) router.push('/mes-animaux');
+                if (await startGuest()) router.push(next ?? '/mes-animaux');
               }}
             >
               {guestStarting ? tGuest('entryStarting') : tGuest('entryTry')}
@@ -134,7 +136,7 @@ export default function LoginPage() {
 
         <p className="m-0 border-t border-line pt-6 text-ui text-ink-2">
           {t('auth.noAccount')}{' '}
-          <Link href="/register" className="font-medium text-accent-text underline underline-offset-2">
+          <Link href={withNext('/register', next)} className="font-medium text-accent-text underline underline-offset-2">
             {t('auth.createAccountLink')}
           </Link>
         </p>

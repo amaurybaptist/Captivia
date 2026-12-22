@@ -6,6 +6,7 @@
  * `src/lib/platform.ts` et `docs/MOBILE.md` § 3). Fonctions pures, sans dépendance au navigateur.
  */
 import { routing } from '../../i18n/routing';
+import { IS_MOBILE_BUILD } from './platform';
 import { DEFAULT_SITE_URL, getSiteUrl } from './site-url';
 
 const LOCALES: readonly string[] = routing.locales;
@@ -27,13 +28,16 @@ const STATIC_ROUTES = new Set([
   '/parametres',
   '/parametres/compte',
   '/parametres/notifications',
+  '/parametres/notifications/avance',
   '/parametres/abonnement',
   '/parametres/grade',
+  '/parametres/grade/rapports',
   '/login',
   '/register',
   '/forgot-password',
   '/sauvegarder',
   '/communaute',
+  '/communaute/activite',
   '/communaute/nouvelle',
   '/communaute/profil',
   '/communaute/blocages',
@@ -47,6 +51,7 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/especes': ['q', 'groupe'],
   '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
   '/guides': ['category', 'species'],
+  '/communaute': ['type', 'espece', 'q'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
 };
@@ -207,4 +212,46 @@ export function mapWebUrlToAppRoute(url: string, options: DeepLinkOptions = {}):
   if (!route) return appRoute(locale, APP_HOME_PATH);
   const hash = SAFE_HASH.test(parsed.hash) ? parsed.hash : '';
   return `${appRoute(locale, route)}${hash}`;
+}
+
+/** Fiches de l'app ouvertes par `?id=` : sans équivalent de même adresse sur le web. */
+const RECORD_PAGES = new Set(['/mes-animaux/detail', '/mes-animaux/carnet', '/species', '/animal-public', '/communaute/publication', '/communaute/u', '/communaute/decisions']);
+
+/** Pages de session : y revenir après la connexion n'aurait pas de sens. */
+const AUTH_PAGES = new Set(['/login', '/register', '/forgot-password', '/sauvegarder', '/reset-password', '/verifier-email']);
+
+/**
+ * Chemin interne sûr (sans locale) à partir d'une valeur non fiable comme `?next=`, ou null.
+ *
+ * Seules les pages de la liste blanche passent : ni autre domaine (`//hote`, `/\\hote`, `https:`), ni
+ * page inconnue, ni page de session. Les paramètres non prévus sont retirés.
+ */
+export function internalPath(raw: string | null | undefined): string | null {
+  if (!raw || !/^\/(?![/\\])/.test(raw)) return null;
+  const base = 'https://app.invalid';
+  let parsed: URL;
+  try {
+    parsed = new URL(raw, base);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== base) return null;
+  const segments: string[] = [];
+  for (const segment of parsed.pathname.split('/').filter(Boolean)) {
+    const decoded = decodeSegment(segment);
+    if (decoded === null) return null;
+    segments.push(decoded);
+  }
+  if (segments.length && LOCALES.includes(segments[0])) segments.shift();
+  const route = routeForSegments(segments, parsed.searchParams);
+  if (!route) return null;
+  const [page, query = ''] = route.split('?');
+  if (AUTH_PAGES.has(page)) return null;
+  const hash = SAFE_HASH.test(parsed.hash) ? parsed.hash : '';
+  if (IS_MOBILE_BUILD) return `${route}${hash}`;
+  // Web : la fiche garde son identifiant dans le chemin (`/communaute/publication/<id>`), la route à
+  // query n'existe que dans l'app.
+  const path = `/${segments.map(enc).join('/')}`;
+  if (page !== path) return `${path}${hash}`;
+  return RECORD_PAGES.has(page) && query ? null : `${route}${hash}`;
 }

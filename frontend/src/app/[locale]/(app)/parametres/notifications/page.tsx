@@ -111,6 +111,7 @@ import {
   unsubscribeFromPush,
   type PushStatus,
 } from '@/lib/web-push';
+import { loginHref } from '@/lib/return-path';
 
 const getApiBase = () => API_URL;
 
@@ -144,7 +145,7 @@ export default function NotificationsPreferencesPage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/login');
+      router.push(loginHref());
     }
   }, [user, authLoading, router]);
 

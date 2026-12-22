@@ -8,6 +8,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { api } from '@/lib/api';
 import { getNotificationTimeZone, snoozeReminder } from '@/lib/push-notifications';
+import { loginHref } from '@/lib/return-path';
 
 const BADGE_IMAGES: Record<string, string> = {
   bronze: '/badges/bronze.svg',
@@ -60,7 +61,7 @@ export default function GradePage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/login');
+      router.push(loginHref());
     }
   }, [user, authLoading, router]);
 

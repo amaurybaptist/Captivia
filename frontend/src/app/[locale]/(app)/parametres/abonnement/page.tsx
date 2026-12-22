@@ -8,6 +8,7 @@ import { api, type SubscriptionStatusView } from '@/lib/api';
 import { isGuestUser } from '@/lib/guest';
 import { useIsNative } from '@/lib/platform';
 import { isPendingStoreLink, storeLinks } from '@/lib/store-links';
+import { loginHref } from '@/lib/return-path';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { NativePaywall } from '@/components/purchases/NativePaywall';
 import { Alert, Badge, Card, ExternalLink, PremiumBadge, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
@@ -148,7 +149,7 @@ export default function AbonnementPage() {
   const [status, setStatus] = useState<SubscriptionStatusView | null>(null);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/login');
+    if (!authLoading && !user) router.push(loginHref());
   }, [user, authLoading, router]);
 
   const loadStatus = useCallback(() => {

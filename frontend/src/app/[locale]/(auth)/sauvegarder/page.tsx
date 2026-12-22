@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { isGuestUser } from '@/lib/guest';
+import { useNextPath } from '@/lib/return-path';
 import { Alert, SkeletonGroup, Skeleton, buttonClasses } from '@/components/ui';
 import { AuthFrame, AuthPanel } from '@/components/auth/AuthFrame';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
@@ -43,6 +44,7 @@ function KeptPanel({ animalName }: { animalName?: string }) {
 export default function SaveGuestDataPage() {
   const t = useTranslations('guest');
   const { user, token, isLoading } = useAuth();
+  const next = useNextPath();
   const [animalName, setAnimalName] = useState<string | undefined>();
   const [upgradedEmail, setUpgradedEmail] = useState<string | null>(null);
   const guest = isGuestUser(user);
@@ -90,8 +92,8 @@ export default function SaveGuestDataPage() {
             severity="info"
             title={upgradedEmail ? t('upgradeSuccess', { email: upgradedEmail }) : t('upgradeAlreadyAccount', { email: user.email ?? '' })}
           />
-          <Link href="/mes-animaux" className={buttonClasses({ size: 'lg', fullWidth: true })}>
-            {t('upgradeBack')}
+          <Link href={next ?? '/mes-animaux'} className={buttonClasses({ size: 'lg', fullWidth: true })}>
+            {next ? t('upgradeResume') : t('upgradeBack')}
           </Link>
         </div>
       ) : (

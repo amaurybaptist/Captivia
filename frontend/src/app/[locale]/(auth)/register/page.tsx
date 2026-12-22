@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { GUEST_UPGRADE_PATH, isGuestUser } from '@/lib/guest';
+import { useNextPath, withNext } from '@/lib/return-path';
 import { useStartGuest } from '@/components/guest/useStartGuest';
 import { AuthFrame, OrDivider } from '@/components/auth/AuthFrame';
 import { Alert, Button, Field } from '@/components/ui';
@@ -18,6 +19,7 @@ export default function RegisterPage() {
   const locale = useLocale();
   const router = useRouter();
   const { login, user } = useAuth();
+  const next = useNextPath();
   const { start: startGuest, starting: guestStarting, error: guestError } = useStartGuest();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -29,8 +31,8 @@ export default function RegisterPage() {
 
   // Session invité : créer un compte = convertir l'invité (données conservées), pas en ouvrir un autre.
   useEffect(() => {
-    if (isGuestUser(user)) router.replace(GUEST_UPGRADE_PATH);
-  }, [user, router]);
+    if (isGuestUser(user)) router.replace(withNext(GUEST_UPGRADE_PATH, next));
+  }, [user, router, next]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +58,7 @@ export default function RegisterPage() {
 
       if (response.accessToken && response.user) {
         login(response.accessToken, response.user, response.refreshToken);
-        router.push('/mes-animaux');
+        router.push(next ?? '/mes-animaux');
       } else {
         setError(t('auth.registerError'));
       }
@@ -170,7 +172,7 @@ export default function RegisterPage() {
               fullWidth
               loading={guestStarting}
               onClick={async () => {
-                if (await startGuest()) router.push('/mes-animaux');
+                if (await startGuest()) router.push(next ?? '/mes-animaux');
               }}
             >
               {guestStarting ? tGuest('entryStarting') : tGuest('entryTry')}
@@ -181,7 +183,7 @@ export default function RegisterPage() {
 
         <p className="m-0 border-t border-line pt-6 text-ui text-ink-2">
           {t('auth.hasAccount')}{' '}
-          <Link href="/login" className="font-medium text-accent-text underline underline-offset-2">
+          <Link href={withNext('/login', next)} className="font-medium text-accent-text underline underline-offset-2">
             {t('auth.loginButton')}
           </Link>
         </p>

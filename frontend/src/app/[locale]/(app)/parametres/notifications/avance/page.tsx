@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { disablePush, enablePush, getNotificationCapabilities, hasActivePushSubscription, notificationCalendar, supportsPush, testNotification, type NotificationCapabilities } from '@/lib/push-notifications';
+import { loginHref } from '@/lib/return-path';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -153,7 +154,7 @@ export default function NotificationsPreferencesPage() {
 
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push('/login');
+      router.push(loginHref());
     }
   }, [user, authLoading, router]);
 

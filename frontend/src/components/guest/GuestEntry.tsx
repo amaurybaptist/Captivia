@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Button, Card, buttonClasses } from '@/components/ui';
+import { useAuthHref } from '@/lib/return-path';
 import { useStartGuest } from './useStartGuest';
 
 export interface GuestEntryProps {
@@ -19,6 +20,8 @@ export interface GuestEntryProps {
 export function GuestEntry({ onStarted, className }: GuestEntryProps) {
   const t = useTranslations('guest');
   const { start, starting, error } = useStartGuest();
+  const loginLink = useAuthHref('/login');
+  const registerLink = useAuthHref('/register');
 
   return (
     <div className={['cv-container py-8 sm:py-12', className].filter(Boolean).join(' ')}>
@@ -39,7 +42,7 @@ export function GuestEntry({ onStarted, className }: GuestEntryProps) {
           >
             {starting ? t('entryStarting') : t('entryTry')}
           </Button>
-          <Link href="/login" className={buttonClasses({ variant: 'secondary', size: 'lg' })}>
+          <Link href={loginLink} className={buttonClasses({ variant: 'secondary', size: 'lg' })}>
             {t('entryLogin')}
           </Link>
         </div>
@@ -49,7 +52,7 @@ export function GuestEntry({ onStarted, className }: GuestEntryProps) {
           </p>
         ) : null}
         <p className="m-0 text-ui text-ink-2">
-          <Link href="/register" className="text-accent-text underline underline-offset-2">
+          <Link href={registerLink} className="text-accent-text underline underline-offset-2">
             {t('entryRegister')}
           </Link>
         </p>

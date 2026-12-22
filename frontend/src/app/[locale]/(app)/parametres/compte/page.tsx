@@ -16,6 +16,7 @@ import {
   exportMyData,
 } from '@/lib/account-api';
 import { isGuestUser } from '@/lib/guest';
+import { loginHref } from '@/lib/return-path';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { Alert, Button, Card, Field, Modal, Skeleton, SkeletonGroup, Toast } from '@/components/ui';
@@ -127,7 +128,7 @@ export default function ComptePage() {
 
   useEffect(() => {
     if (!authLoading && !user && !accountDeleted) {
-      router.push('/login');
+      router.push(loginHref());
     }
   }, [user, authLoading, router, accountDeleted]);
 
