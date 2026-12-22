@@ -28,6 +28,12 @@
   border-radius: var(--radius-card);
   min-width: 0;
 }
+/* Sans photo de groupe derrière, le papier suffit : ni cadre ni fond. */
+.species-explorer[data-category-texture='none'] .species-explorer__surface {
+  padding: 0;
+  border: 0;
+  background: none;
+}
 .species-group-filter {
   position: relative;
   display: flex;

@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Link } from '@/i18n/navigation';
 import { PLAYABLE_GROUPS, drawDeck, gameCards, gameLevels, isOver, isPlayable, markSeenCards, readDeck, readSeenCards, saveDeck, type DeckRound, type GameLevel } from '@/lib/dangers/game';
 import { dangersPath, isDangerGroup, type DangerGroup } from '@/lib/dangers/groups';
+import type { Place } from '@/lib/place';
 import { LevelMark } from '../LevelMark';
 import type { DangerTexts } from '../texts';
 import { DangerWords, useDangerWords, useMakeDangerWords } from '../useDangerWords';
@@ -29,6 +30,9 @@ const lastGroup = (): DangerGroup | null => {
   }
 };
 
+/** Milieu du groupe choisi : la carte en prend la teinte. */
+const PLACE_OF_GROUP: Partial<Record<DangerGroup, Place>> = { dog: 'dog', cat: 'cat', rabbit: 'garden', horse: 'garden', bird: 'aviary', reptile: 'desert', fish: 'water' };
+
 function Setup({ saved, onStart, onResume }: { saved: DeckRound | null; onStart: (group: DangerGroup, animal: string | null) => void; onResume: () => void }) {
   const t = useTranslations('dangerGame');
   const dangers = useTranslations('dangers');
@@ -45,7 +49,7 @@ function Setup({ saved, onStart, onResume }: { saved: DeckRound | null; onStart:
   const levels = gameLevels(gameCards(group));
 
   return (
-    <Card as="section" title={t('setupTitle')} titleId="deck-setup">
+    <Card as="section" place={PLACE_OF_GROUP[group]} title={t('setupTitle')} titleId="deck-setup">
       <form
         className="grid gap-5"
         onSubmit={(event) => {

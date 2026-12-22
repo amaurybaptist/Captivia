@@ -12,7 +12,7 @@ import { useDocumentTitle } from '@/lib/use-document-title';
 import { dayInZone, deviceTimeZone, formatDay } from '@/lib/zoned-time';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { GuestEntry } from '@/components/guest/GuestEntry';
-import { Alert, AnimalSilhouette, Badge, Button, Card, EmptyState, Modal, SectionHeader, Skeleton, SkeletonGroup, type BadgeTone } from '@/components/ui';
+import { Alert, Badge, Button, Card, EmptyState, Modal, SectionHeader, Skeleton, SkeletonGroup, type BadgeTone } from '@/components/ui';
 import { SHORT_DAY, formatMoment, useNameList } from './common';
 import { ShareDialog, type ShareDialogState } from './ShareDialog';
 
@@ -137,14 +137,13 @@ export function OwnerShares() {
           <Skeleton shape="block" height={180} />
         </SkeletonGroup>
       ) : data.animals.length === 0 && shares.length === 0 ? (
-        <EmptyState size="page" headingLevel={2} title={t('noAnimal.title')} benefit={t('noAnimal.body')} illustration={<AnimalSilhouette kind="other" size={72} />} />
+        <EmptyState size="page" headingLevel={2} title={t('noAnimal.title')} benefit={t('noAnimal.body')} />
       ) : shares.length === 0 ? (
         <EmptyState
           size="page"
           headingLevel={2}
           title={t('empty.title')}
           benefit={t('empty.body')}
-          illustration={<AnimalSilhouette kind="mammal" size={72} />}
           action={<Button onClick={create}>{t('new')}</Button>}
         />
       ) : (

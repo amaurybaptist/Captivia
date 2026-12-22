@@ -28,12 +28,13 @@ un catalogue, ni un site vitrine. L'accueil de l'app est un tableau de bord « A
 (§ 6.2), les fiches d'espèces viennent en appui (« Bon à savoir »), la landing est une couche
 séparée (§ 6.7).
 
-1. **Un carnet, pas un tableau de bord d'entreprise.** Papier, encre, filets fins. La hiérarchie
-   vient de la typographie et des filets, pas d'ombres floues ni de cartes empilées.
+1. **Un carnet, et l'endroit où vit l'animal.** Fond de papier, encre, et en tête d'écran l'animal
+   (ou le décor de son milieu) sur une teinte douce. La hiérarchie vient de la typographie, de l'image
+   et des teintes, pas d'ombres floues ni de cartes empilées.
 2. **Précis avant d'être joli.** Chiffres, unités, dates, sources : « 28–32 °C », « 0,2 ml »,
-   « GBIF 2435099 ». Les mesures sont en mono à chiffres tabulaires.
-3. **Le vivant en vrai.** Photos réelles sous licence libre, créditées ; sans photo, une silhouette
-   au trait de la classe animale. Jamais de dégradé + initiale, jamais d'image générée.
+   « GBIF 2435099 ». Les mesures sont en chiffres tabulaires.
+3. **Le vivant en vrai.** Photos réelles sous licence libre, créditées ; sans photo, le décor de son
+   milieu, vide : on ne montre jamais un animal qui n'est pas le sien. Jamais de dégradé + initiale, jamais d'image générée.
 4. **Une action principale par zone.** Un seul bouton plein (`primary`) par carte ou en-tête.
 5. **Accessible par construction.** AA partout (vérifié), focus visible au clavier, zones
    tactiles ≥ 44 px, statut jamais porté par la seule couleur, mouvement réduit respecté.
@@ -77,7 +78,7 @@ rattachés à votre compte »). Aucun prix codé en dur : le tarif vient des sto
 | « révolutionnaire », « ultime », « incroyable », « magique », « intelligent » | adjectifs creux | le fait chiffré : « rappel 15 min avant » |
 | « Découvrez… », « Explorez… », « Plongez dans… » en accroche | cliché | le contenu lui-même : « Boa constricteur — 28–32 °C, 60–70 % » |
 | « en quelques clics », « simplement », « facilement » | promesse invérifiable | la durée ou l'étape : « 3 champs à remplir » |
-| sur-titres en capitales (« DÉCOUVRIR ») | bruit visuel | rien, ou un identifiant mono (« Pl. 03 », « 01 ») |
+| sur-titres en capitales (« DÉCOUVRIR ») | bruit visuel | rien, ou un repère au-dessus du titre |
 | émojis, points d'exclamation (« Merci ! ») | registre | — |
 | « soigne », « guérit », conseils médicaux affirmatifs | responsabilité | « à signaler au vétérinaire si… » |
 | « IA », « généré », « assistant » | aucune fonction ne le justifie | — |
@@ -110,7 +111,7 @@ couleurs disponibles (§ 4).
 | `--ink-2` | `text-ink-2` | `#5B655E` | `#A9B0A8` | texte secondaire, placeholders |
 | `--ink-3` | `text-ink-3` | `#80877F` | `#7C857D` | **non textuel** : icônes, silhouettes, puces (≥ 3:1) |
 | `--line` | `border-line` | `#E2DCCF` | `#2B3430` | filet fin |
-| `--line-strong` | `border-line-strong` | `#CDC5B4` | `#3A4540` | filet appuyé, pointillés d'état vide |
+| `--line-strong` | `border-line-strong` | `#CDC5B4` | `#3A4540` | filet appuyé, emplacement de photo à remplir |
 | `--line-field` | `border-line-field` | `#8C8576` | `#6B776F` | bordure de champ, bouton secondaire (≥ 3:1) |
 | `--accent` | `bg-accent` | `#2F5D46` mousse | `#8CC5A2` | bouton principal, pastilles |
 | `--accent-strong` | `bg-accent-strong` | `#234836` | `#A9D6BA` | survol du principal |
@@ -125,6 +126,22 @@ couleurs disponibles (§ 4).
 | `--focus` | `outline-focus` | `#2F5D46` | `#8CC5A2` | anneau de focus |
 | `--scrim` | `bg-scrim` | encre 55 % | noir 70 % | fond de modale |
 | `--iucn-ex` … `--iucn-ne` | (via `IucnBadge`) | couleurs officielles de la Liste rouge | idem | statut UICN uniquement |
+
+**Teintes par milieu** — `data-place` (`src/lib/place.ts`, `placeOf(kind)`) pose `--tint`, `--tint-line`
+(qui remplace `--line`) et une `--ink-2` plus soutenue ; s'écrit `bg-tint` :
+
+| `data-place` | Pour | Clair | Sombre |
+| --- | --- | --- | --- |
+| `dog` | chien | `#F6DFD1` | `#33211B` |
+| `cat` | chat, rongeur, furet | `#E8E2EE` | `#2F2220` |
+| `desert` | lézard, serpent, araignée, scorpion | `#F7E6C8` | `#2F261C` |
+| `water` | poisson, aquarium | `#D9EAE4` | `#15292B` |
+| `garden` | lapin, cheval, tortue, amphibien, insecte ; défaut | `#E4EAD4` | `#20291F` |
+| `aviary` | oiseau | `#DCEAEF` | `#1B2733` |
+
+La teinte dit **de qui** l'on parle, jamais un état. `bg-lamp` / `text-on-lamp` (jaune) : un soin **en
+retard**, rien d'autre. Sur les douze fonds, `ink-2`, `accent-text`, `ok`, `warn`, `danger` et `info`
+restent ≥ 4,6 en clair et ≥ 6,2 en sombre.
 
 **Contrastes vérifiés** (script `palette.cjs` du lot 1, 250 paires, 0 échec ; axe en clair et en
 sombre, § 9) — extraits :
@@ -149,7 +166,7 @@ Toute nouvelle paire texte/fond passe dans le script avant d'être utilisée.
 | --- | --- | --- |
 | Titres `h1-h3`, noms d'espèces, marque | **Fraunces** (variable) | `opsz` automatique, `SOFT 50`, `WONK 0`, 500-600 ; italique pour les noms latins |
 | Interface, texte courant | **IBM Plex Sans** (variable) | 400 texte, 500 libellés et boutons, 600 emphase |
-| Mesures, dates, doses, poids, identifiants, numéros de section | **IBM Plex Mono** 400/500 | `tabular-nums slashed-zero` (automatique sur `.font-mono`, `time`, `code`) |
+| Mesures, dates, doses, poids, identifiants | **IBM Plex Sans**, chiffres tabulaires | `.font-mono`, `time` et `code` posent `tabular-nums` ; plus de police à chasse fixe |
 
 Chargées par `next/font/google` (auto-hébergées au build, compatibles avec l'export mobile et la
 CSP `font-src 'self'`) : `font-display` (alias `font-serif`), `font-sans`, `font-mono`.
@@ -163,9 +180,9 @@ CSP `font-src 'self'`) : `font-display` (alias `font-serif`), `font-sans`, `font
 | `text-body` | 16 | texte courant (minimum pour un paragraphe) |
 | `text-h4` | 20 | titre de carte |
 | `text-h3` | 25 | titre de section secondaire, modale, section légale |
-| `text-h2` | 25 → 31 (fluide) | titre de section |
-| `text-h1` | 31 → 39 (fluide) | titre de page |
-| `text-display` | 39 → 49 (fluide) | landing uniquement |
+| `text-h2` | 26 → 36 (fluide) | titre de section |
+| `text-h1` | 34 → 50 (fluide) | titre de page |
+| `text-display` | 44 → 76 (fluide) | landing uniquement |
 
 Noms latins : `<i lang="la">Boa constrictor</i>` (ou `.latin`) — Fraunces italique ; l'autorité
 (« Linnaeus, 1758 ») reste en romain. Texte en langue étrangère (titres PubMed…) : `lang` posé.
@@ -176,9 +193,10 @@ Noms latins : `<i lang="la">Boa constrictor</i>` (ou `.latin`) — Fraunces ital
   comprises. **Grille** 12 colonnes (`md:col-span-7/5`, `lg:col-span-8/4` contenu/latéral).
 - **Espacements** base 4 : 4 / 8 / 12 / 16 / 24 / 32 / 48 / 72 → Tailwind `1 / 2 / 3 / 4 / 6 / 8 /
   12 / 18`.
-- **Rayons** : `rounded-control` 6 px (boutons, champs, badges, photos) et `rounded-card` 10 px
-  (cartes, modales, planches) ; `rounded-full` réservé aux pastilles et avatars.
-- **Séparation par filets**, pas par ombres. `shadow-overlay` est réservé aux calques flottants
+- **Rayons** : `rounded-control` 8 px (boutons, champs, badges, vignettes) et `rounded-card` 16 px
+  (cartes, modales, en-têtes teintés) ; `rounded-full` réservé aux pastilles, aux avatars et aux cases
+  de soin. `.cv-bleed` : l'en-tête d'un animal touche les bords de l'écran sous 640 px, sans arrondi.
+- **Séparation par teintes et filets**, pas par ombres. `shadow-overlay` est réservé aux calques flottants
   (modale, menu) ; un filet gauche coloré s'écrit `shadow-[inset_3px_0_0_var(--warn)]`.
 - **Mouvement** : 150 ms (`--dur-fast`, défaut des `transition-*`), 200 ms max, courbe `--ease` ;
   tout est coupé sous `prefers-reduced-motion`. Pas de déplacement au survol : les liens et
@@ -239,7 +257,7 @@ la place du libellé.
 ### 5.3 Card — `ui/Card.tsx`
 
 `<Card as="section" title="Traitements" titleId="traitements" actions={…}>` — surface + filet +
-rayon 10, **aucune ombre**. `tone` : `surface` | `sunken` | `outline` ; `padding` : `none` | `sm` |
+rayon 16, **aucune ombre**. `place` : la carte prend la teinte d'un milieu, sans filet. `tone` : `surface` | `sunken` | `outline` ; `padding` : `none` | `sm` |
 `md` | `lg` ; `interactive` pour une carte-lien. Jamais de carte dans une carte.
 
 ### 5.4 Badge, IucnBadge, IucnScale — `ui/Badge.tsx`
@@ -250,15 +268,22 @@ officielle EX → LC (+ DD, NE), couleurs de la Liste rouge, libellés traduits 
 
 ### 5.5 EmptyState — `ui/EmptyState.tsx`
 
-Un constat, **un bénéfice**, **une action**, cadre en pointillés (page de carnet vierge).
-`headingLevel={1}` pour une page introuvable, `illustration` pour une silhouette.
+Un constat, **un bénéfice**, **une action**. `size="page"` : carte teintée ouverte par le décor de
+`place` (à droite dès 1024 px) ; `inline` : fond creusé, `illustration` pour une silhouette.
+`headingLevel={1}` pour une page introuvable.
+
+### 5.5 bis PlaceScene — `ui/PlaceScene.tsx`
+
+`<PlaceScene place="desert" photo={animal.photo} alt=… />` : la photo de l'animal, sinon le décor de son
+milieu, de jour ou de nuit selon le thème (les deux images existent, une seule se télécharge). Le décor
+est toujours décoratif (`alt=""`). `thumb` pour une vignette.
 
 ### 5.6 Skeleton — `ui/Skeleton.tsx`
 
 `<SkeletonGroup label="Chargement du carnet…">` + `<Skeleton>` / `<SkeletonText>` à la forme du
 contenu (`role="status"`, `aria-busy`). Préféré au `Spinner`.
 
-### 5.7 SectionHeader — signature « planche naturaliste »
+### 5.7 SectionHeader
 
 ```tsx
 <SectionHeader title="Boa constricteur" latin="Boa constrictor" authority="Linnaeus, 1758"
@@ -266,15 +291,16 @@ contenu (`role="status"`, `aria-busy`). Préféré au `Spinner`.
   description="Grand serpent constricteur d'Amérique centrale et du Sud."
   actions={<Button>Ajouter un animal de cette espèce</Button>} />
 ```
-Titre Fraunces, binôme latin italique, **double filet à l'encre** (2 px + 1 px), identifiant mono
-en marge (au-dessus du titre en mobile). `level` 1-2 : double filet ; 3 : filet simple. En-tête
-de **toute** page (app, légales, transparence, page publique), jamais dans une carte.
+Titre Fraunces, binôme latin italique, repère (date, identifiant) au-dessus du titre ; aucun filet.
+En-tête de **toute** page (app, légales, transparence, page publique), jamais dans une carte. Quand la
+page parle d'un animal, d'une espèce ou d'un milieu, il se place dans un en-tête teinté : photo ou décor
+d'abord sur téléphone, à droite dès 1024 px (fiche d'animal, fiche d'espèce, guide, communauté).
 
 ### 5.8 CareTimeline — signature « frise à l'encre »
 
 `<ol>` chronologique, trait vertical continu, pastille dont **la forme** porte le statut (pleine
 cochée = fait, anneau + point = à faire, losange = en retard, anneau = prévu, anneau barré =
-sauté) et libellé écrit ; date en mono (« mer. 30 sept. », colonne 7,25 rem en bureau, jamais
+sauté) et libellé écrit ; date en chiffres tabulaires (« mer. 30 sept. », colonne 7,25 rem en bureau, jamais
 coupée), jour répété seulement au changement de jour. `background="paper"` hors carte. C'est la
 mise en page de **ce qui est écrit** : repères de la fiche animal, aperçus de la landing. Un soin à
 faire est une ligne à cocher (`CareRow`, § 5.13), jamais une pastille de frise.
@@ -295,9 +321,10 @@ groupe est inconnu.
   credit={{ author, license, sourceUrl, licenseUrl }} />
 <CommonsPhoto photo="catStraw" ratio="3/2" />   // photothèque : AVIF/WebP, alt traduit, crédit
 ```
-`Figure` : ratio fixe (pas de CLS), `loading="lazy"` (sauf `priority`), coins 6 px, traitement
+`Figure` : ratio fixe (pas de CLS), `loading="lazy"` (sauf `priority`), coins 8 px, traitement
 `none | grain | duotone`, légende + crédit **obligatoire** (le typage refuse une photo sans
-`credit`, sauf `userPhoto` : photo de l'animal prise par son propriétaire), repli en silhouette.
+`credit`, sauf `userPhoto` : photo de l'animal prise par son propriétaire), repli en silhouette sur la
+teinte de son milieu.
 `creditPlacement` : `caption` (défaut) | `overlay` | `external`. Photos de `public/images/` :
 `photoSources(clé)` (`src/content/photos.ts`) ou directement `CommonsPhoto` (`src/components`),
 dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur dans `(app)` et `(auth)` (§ 6.1).
@@ -306,21 +333,21 @@ dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur dan
 
 | Composant | Rôle | Règles |
 | --- | --- | --- |
-| `AnimalCard` | Carte d'animal : photo ou silhouette, nom Fraunces, latin italique, pastilles, 2-3 faits datés en mono | Toute la carte est un lien |
-| `TaskPill` | « 3 soins aujourd'hui » | Le nombre en mono est le message ; `warn` / `ok` / `danger` |
+| `AnimalCard` | Carte teintée d'un animal : photo ou décor de son milieu, nom Fraunces, latin italique, pastilles, 2-3 faits datés | Toute la carte est un lien |
+| `TaskPill` | « 3 soins aujourd'hui » | Le nombre en chiffres tabulaires est le message ; `warn` / `ok` / `danger` |
 | `Alert` | `info` / `warning` / `urgent` | Filet gauche + aplat léger, pictogramme rond / triangle / losange ; `urgent` → `role="alert"` ; une action au plus |
-| `Tip` | « Bon à savoir » tiré de la fiche espèce | Note de marge, source en mono, jamais d'aplat coloré |
-| `Steps` | Ajout du premier animal (espèce, nom et naissance, premiers soins) | `<ol>`, `aria-current="step"`, « Étape 2 sur 3 » en mono |
-| `LockedSlot` | À la place de « Ajouter un animal » à la limite | Pointillés + cadenas au trait ; la valeur avant le prix ; jamais de flou ni de modale imposée |
+| `Tip` | « Bon à savoir » tiré de la fiche espèce | Note de marge, source en chiffres tabulaires, jamais d'aplat coloré |
+| `Steps` | Ajout du premier animal (espèce, nom et naissance, premiers soins) | `<ol>`, `aria-current="step"`, « Étape 2 sur 3 » en chiffres tabulaires |
+| `LockedSlot` | À la place de « Ajouter un animal » à la limite | Fond creusé + cadenas au trait ; la valeur avant le prix ; jamais de flou ni de modale imposée |
 | `PremiumBadge` | Mention Premium | Mono, filet, losange ; ni couronne, ni doré, ni dégradé |
 | `GuestBanner` | « Sauvegardez vos données » (invité) | En tête du contenu, masquable, aplat creusé |
-| `MediaCard` | Base des cartes à média, dont les publications de la communauté à venir | Données de santé jamais affichées dans une publication |
+| `MediaCard` | Base des cartes à média ; `place` pour une carte teintée | Données de santé jamais affichées dans une publication |
 
 ### 5.12 Modal, Toast, erreurs
 
-`Modal` (Radix, focus piégé, `alertdialog` pour les suppressions) : surface, filet, rayon 10, fond
+`Modal` (Radix, focus piégé, `alertdialog` pour les suppressions) : surface, filet, rayon 16, fond
 `--scrim` sans flou, titre Fraunces `text-h3`. Erreurs de rendu (`[locale]/error.tsx` dans
-`MarketingFrame`, `ErrorBoundary`) : page de carnet en pointillés avec filet brique, constat + « Réessayer », jamais
+`MarketingFrame`, `ErrorBoundary`) : fond creusé avec filet brique, constat + « Réessayer », jamais
 le message technique (seul le `digest` est montré). `global-error.tsx` reprend la palette en
 valeurs fixes (il remplace tout le document).
 
@@ -345,7 +372,7 @@ bibliothèque. Une seule série par graphique, en `--accent` ; textes en `--ink`
 ### 5.14 Soins — `src/components/care/`
 
 - **`CareRow`** : la ligne entière est l'étiquette d'une case à cocher de 28 px (hauteur 56 px au
-  moins), heure en mono, titre, puis animal et détail. « En retard », « Passé », « Rappel à 18:10 »
+  moins), heure en chiffres tabulaires, titre, puis animal et détail. « En retard », « Passé », « Rappel à 18:10 »
   sont écrits. Les autres choix (reporter le rappel, passer cette fois, modifier) sont derrière un
   bouton « Autres choix ». Un soin d'un jour à venir n'a pas de case (`checkable={false}`) ; un
   rendez-vous s'annule ou change de date, il ne se reporte pas.
@@ -385,13 +412,13 @@ cadre d'après le segment.
 - **Marketing** (`MarketingHeader` = `AppHeader`, `MarketingFooter` = `SiteFooter`) : en-tête papier
   plein, filet, page active soulignée ; navigation complète dès 1024 px (invité) et 1200 px
   (connecté), menu en feuille modale en dessous. Un invité y voit un pictogramme de profil au trait,
-  jamais d'initiales factices. Pied : marque, liens légaux en colonnes, copyright en mono,
+  jamais d'initiales factices. Pied : marque, liens légaux en colonnes, copyright,
   **aucune mention d'affiliation** (aucun lien affilié affiché). `SiteFooter` n'est ni `async` ni
   `'use client'` (`useTranslations`) pour servir aussi `error.tsx`, composant client.
 - **Compte** (`AccountFrame`) : cadre **sobre**. En-tête : marque, « Retour à l'accueil » (dès
   640 px ; en dessous la marque suffit) et sélecteur de langue ; ni navigation du site ni boutons
   « Connexion / S'inscrire », qui doubleraient le formulaire. Pied : trois liens légaux (mentions,
-  confidentialité, conditions) et le copyright en mono, sur une ligne. Le formulaire et sa planche
+  confidentialité, conditions) et le copyright, sur une ligne. Le formulaire et sa planche
   (`AuthFrame`, § 6.6) occupent la page.
 - **App** (`AppShell`, groupe `(app)`) : cinq destinations, les mêmes partout : **Aujourd'hui, Agenda,
   Espèces, Communauté, Compte**. < 1024 px : barre haute de 56 px sur une ligne + **onglets en bas**, 60 px
@@ -419,16 +446,18 @@ vous parviennent pas encore » si rien n'est joignable → « Oubliés ? » (fai
 sur grand écran, à la suite sur téléphone : note du jour, animaux, `Tip` « Bon à savoir » (un conseil
 sourcé par jour, tiré de la fiche d'une de leurs espèces).
 
+- Le premier soin à faire est mis en avant (`CareRow lead`) sur l'image et la teinte de son animal ; les
+  autres suivent, groupés par animal (`DayCard`, `careGroups`). Coché, le suivant prend sa place et le focus.
 - Une rubrique sans contenu n'est pas affichée. Une journée terminée le dit et donne le prochain soin.
 - Pas de série de jours, de score ni de reproche : un soin non noté est une question, pas une faute.
 - Avec plusieurs animaux, chaque ligne nomme le sien.
 - Premier lancement (aucun animal) : `Steps` dans une carte, et à droite une **photo Commons**
-  créditée + trois raisons numérotées. La troisième étape coche les soins conseillés pour l'espèce.
+  créditée + trois raisons. Les espèces courantes se choisissent en photo. La troisième étape coche les soins conseillés pour l'espèce.
 
 ### 6.3 Fiche animal et carnet
 
-La fiche se lit dans l'ordre où l'on en a besoin, d'abord sur téléphone : en-tête planche compact
-(photo à côté du nom, binôme latin lié à la fiche espèce), **allergies** en alerte, ce qui réclame un
+La fiche se lit dans l'ordre où l'on en a besoin, d'abord sur téléphone : en-tête teinté
+(photo ou décor, nom, binôme latin lié à la fiche espèce), **allergies** en alerte, ce qui réclame un
 geste (rappel, pesée ancienne), synthèse (âge, pesée, rendez-vous, traitement, rappel), frise,
 **sommaire** ancré avec le nombre d'entrées, puis les rubriques en `Card`. Un soin passé porte la
 mention « Noté », pas « Fait » : le carnet consigne, il ne valide pas.
@@ -477,7 +506,7 @@ n'est interrogé qu'à la demande, dans son propre bloc (`GbifResults`).
 `components/species/SpeciesName.tsx`) : le nom dans la langue de l'écran s'il existe, sinon le nom
 français annoncé `lang="fr"` avec le nom latin. Jamais un nom traduit à la main.
 
-Fiche `species/[id]` : planche (photo créditée, n° GBIF au-dessus du nom, binôme, autorité), sections
+Fiche `species/[id]` : en-tête teinté, le même que celui d'un animal (photo créditée, n° GBIF au-dessus du nom, binôme, autorité, repères), sections
 ancrées en cartes (alimentation, habitat, comportement, santé, reproduction, matériel, législation,
 sources), sommaire collant en bureau, une seule action principale (« Ajouter un animal de cette
 espèce »), jamais coupée. Sur le web, le texte de la fiche est dans le HTML (`layout.tsx` →
@@ -498,7 +527,7 @@ animaux courants avant la saisie ; crédits des photos sous la liste).
   « Période et type » repliés, le tout gardé dans l'adresse. Le mois est une grille ARIA à un seul
   arrêt de tabulation : flèches, Origine et Fin, Page précédente et suivante ; le jour choisi se lit
   dessous (à côté sur grand écran). Abonnement calendrier en trois étapes numérotées.
-- **Paramètres** : table des matières numérotée en mono + carte du profil ; chaque sous-page
+- **Paramètres** : table des matières + carte du profil ; chaque sous-page
   s'ouvre sur `SettingsHeader` (retour + `SectionHeader`). Compte en `Card`s ; la suppression s'ouvre
   par un bouton secondaire, le bouton brique plein n'existe que dans l'`alertdialog`. Rappels : une
   seule page, qui commence par « Où arrivent vos rappels » et un essai ; chaque réglage s'enregistre
@@ -515,16 +544,18 @@ animaux courants avant la saisie ; crédits des photos sous la liste).
 ### 6.6 Écrans de compte (`(auth)`, `AuthFrame`)
 
 Cadre `AccountFrame` (§ 6.1), puis, dans la page, `AuthFrame`. Connexion, inscription, mot de passe oublié / nouveau, vérification d'e-mail, `/sauvegarder` :
-formulaire sur le papier à gauche (`Field`, `Button`, `Alert`) ; dès 1024 px, une **planche**
-(`AuthPanel` : papier creusé + grain) ouverte par une **photo Commons créditée** — chat
+formulaire sur le papier à gauche (`Field`, `Button`, `Alert`) ; sur téléphone, le décor du milieu en
+bandeau, assez bas pour laisser le premier champ à l'écran ; dès 1024 px, une **planche**
+(`AuthPanel` : teinte du milieu) ouverte par une **photo Commons créditée** — chat
 (connexion), perruches (inscription), lapin (mot de passe), calopsittes (vérification), gecko
-(`/sauvegarder`, avec ce que l'invité conserve) — puis trois raisons numérotées en mono.
+(`/sauvegarder`, avec ce que l'invité conserve) — puis trois raisons.
 « Essayer sans compte » reste en vue sous la connexion et l'inscription, après un séparateur
 « ou ».
 
 ### 6.7 Landing (`(marketing)/page.tsx`, `src/components/landing/`)
 
-Accroche + aperçu réel de l'écran « Aujourd'hui » → trois foyers (gecko, aquarium, vieux chien) →
+Accroche + la journée de Moka (`DayScene` : matin, midi, soir en boutons radio) → trois foyers sur leur
+décor (gecko, aquarium, vieux chien) →
 pourquoi pas un carnet papier → atelier d'habitat (`HabitatShowcase`) → trois
 aperçus (carnet, agenda, fiche) → « Et aussi », une ligne par fonction → espèces en photos →
 offre (Sans compte / Gratuit / Premium) → confiance → recherche de fiches → FAQ → dernier
@@ -550,11 +581,11 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 ### 6.8 Pages légales, transparence, page publique, 404
 
 - **Légales** (`content/legal`) et **transparence**, **suppression de compte** : `SectionHeader`
-  (date de mise à jour en description), avertissements en `Alert`, sections numérotées en mono
+  (date de mise à jour en description), avertissements en `Alert`, sections numérotées en chiffres tabulaires
   (`01 Éditeur du service`), sommaire en colonne collante dès 1024 px, texte limité à
   `max-w-prose`. Marqueurs « [À COMPLÉTER : …] » surlignés `bg-warn-soft` + filet ocre.
 - **Page publique d'un animal** (`(marketing)/animal-public`, jamais indexée) : `Figure` (photo du
-  propriétaire ou silhouette), binôme latin, faits en filets, vaccins datés en mono, lien discret vers
+  propriétaire ou silhouette), binôme latin, faits en filets, vaccins datés en chiffres tabulaires, lien discret vers
   l'essai sans compte. Cadre marketing : la personne qui reçoit un lien découvre le site.
   Pendant un **avis de recherche**, l'ordre change : photo, « perdu depuis… », signes, message, contact.
   Sur téléphone, le bouton de contact reste sous le pouce tant qu'il est plus bas que l'écran. Lien
@@ -567,7 +598,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   (1 mm imprimé, 1/210 de la largeur à l'écran), encre sur papier blanc sans aplat. Étiquettes de 30 et
   35 mm : en 25 mm, le QR code ne se lit plus dès que la photo est un peu floue. La photo prend la
   place que le texte laisse ; la densité du texte (`data-density`) évite la deuxième page.
-- **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton et trois pages
+- **404** : un perchoir vide (décor de la volière), un bouton et trois pages
   ouvertes à tous, dans `MarketingFrame`. Lisible sans JavaScript, dans la langue de l'adresse.
 - **Accessibilité** (`/accessibilite`) : niveau visé, méthode, limites connues. On n'y écrit pas
   « conforme » : aucun audit externe n'a été fait. La date de relecture change avec le contenu.
@@ -591,7 +622,7 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   filtres et la position sont repris (mémoire vive, une demi-heure après sa lecture). Pagination : bouton « Voir plus » toujours présent, chargement
   automatique en option (case mémorisée), annonce du nombre d'éléments.
 - **Carte de publication** : surface + filet + rayon 10 comme `MediaCard` ; avatar rond (photo ou
-  patte au trait, jamais d'initiales), pseudo, date relative en mono ; photos en `Figure userPhoto`
+  patte au trait, jamais d'initiales), pseudo, date relative en chiffres tabulaires ; photos en `Figure userPhoto`
   (sans crédit, `alt` composé à partir de la légende, de l'animal ou de l'auteur) ; texte en
   `PlainText` (texte brut, aucun lien cliquable) ; question en Fraunces ; animal montré : nom,
   espèce (nom français en français, nom latin dans les autres langues), rien d'autre. Pied :
@@ -623,7 +654,10 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 - **Seulement des photos sous licence libre vérifiée** : Wikimedia Commons CC0, CC BY, CC BY-SA,
   domaine public ; photos GBIF dont l'auteur est renseigné et la licence reconnue libre (NC, ND,
   « tous droits réservés » refusées). **Jamais d'image générée.** Une race ou l'animal de
-  l'utilisateur ne reçoit pas la photo de son espèce : silhouette.
+  l'utilisateur ne reçoit pas la photo de son espèce : le décor de son milieu, ou une silhouette.
+- **Décors** (`public/images/places/`) : rendus 3D composés pour Captivia, sans animal, une vue de jour et
+  une de nuit par milieu. Ils accompagnent, ils n'informent pas : ce ne sont pas des modèles d'habitat
+  (l'atelier l'est, avec ses sources).
 - Licence écrite par `LicenseLabel` : code tel quel (« CC BY-SA 4.0 »), « Domaine public » traduit et
   sans « © ». Dans une liste, crédits regroupés sous la liste (`PhotoCredits`).
 - Chaque fichier de `public/images/` est inscrit dans `public/images/CREDITS.md` et dans
@@ -640,9 +674,11 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
   (hors codes UICN).
 - Dégradés, halos flous, grilles décoratives, verre dépoli.
 - Icône dans un carré pastel arrondi ; vignette dégradé + initiale ; initiales factices.
-- Sur-titres en capitales espacées, y compris en mono.
+- Sur-titres en capitales espacées.
 - Ombres floues sur des cartes ; carte dans une carte ; grands rayons hérités.
-- Pilules partout (`rounded-full` réservé aux pastilles et avatars).
+- Pilules partout (`rounded-full` réservé aux pastilles, aux avatars et aux cases de soin).
+- Cadre en pointillés, sauf un emplacement de photo à remplir ; numéros « 01, 02 » sur ce qui n'a pas d'ordre.
+- Deux teintes de milieu mêlées dans une même carte ; une teinte pour dire un état.
 - Plus d'un bouton `primary` par zone ; bouton « + Ajouter » centré dans une carte vide
   (utiliser `EmptyState`).
 - Animations de survol qui déplacent ; durées > 200 ms.
@@ -886,3 +922,13 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   quand elle reproche, « votre réponse » quand elle répond, « note » quand personne ne la reçoit.
 - **Un contenu masqué ne se classe pas sans suite** : il se rétablit ou reste masqué, avec un motif.
 - **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.
+
+### 10.20 — L'animal et son milieu (décembre 2026)
+
+- **Un mélange, pas une refonte** : le carnet (papier, Fraunces, vert mousse, listes calmes) garde les
+  écrans de travail (agenda, dépenses, dangers, réglages) ; l'image et la teinte du milieu ouvrent ceux qui
+  parlent d'un animal, d'une espèce ou d'un lieu de vie. Une version plus poussée (fond noir, lettres
+  géantes condensées, aplats saturés) a été écartée : elle prenait le pas sur les soins.
+- **Une teinte par milieu, pas par animal** : six suffisent, et deux chats de la maison ont la même.
+- **Le jaune est rare** : réservé au retard, il se voit parce qu'il n'est nulle part ailleurs.
+- **« Qui suis-je ? » garde toujours le même décor** : une teinte liée à l'animal soufflerait la réponse.

@@ -12,7 +12,7 @@ export const CARNET_CSS = `
 .carnet-sheet{--c-paper:#FFFDF8;--c-ink:#1D2B24;--c-ink-2:#5B655E;--c-line:#E2DCCF;--c-line-strong:#CDC5B4;--c-accent:#2F5D46;--c-warn:#8A5A00;
   --c-serif:var(--font-fraunces,'Iowan Old Style','Palatino Linotype',Georgia,serif);
   --c-sans:var(--font-plex-sans,system-ui,-apple-system,'Segoe UI',sans-serif);
-  --c-mono:var(--font-plex-mono,ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace);
+  --c-mono:var(--font-plex-sans,ui-sans-serif,system-ui,sans-serif);
   background:var(--c-paper);color:var(--c-ink);font-family:var(--c-sans);font-size:.9375rem;line-height:1.5;
   border:1px solid var(--c-line-strong);border-radius:10px;padding:1.25rem}
 @media (min-width:640px){.carnet-sheet{padding:2.25rem 2.5rem}}

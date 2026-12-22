@@ -5,6 +5,7 @@ import Image from 'next/image';
 import AnimalSilhouette, { type SilhouetteKind } from './AnimalSilhouette';
 import ExternalLink from './ExternalLink';
 import LicenseLabel, { isCopyrighted } from './LicenseLabel';
+import { placeOf } from '@/lib/place';
 import { cx } from './cx';
 
 /** Crédit obligatoire de toute photo (cf. public/images/CREDITS.md et DESIGN.md § 7). */
@@ -193,7 +194,7 @@ export default function Figure(props: FigureProps) {
             style={objectPosition ? { objectPosition } : undefined}
           />
         ) : (
-          <div className="cv-photo__fallback">
+          <div className="cv-photo__fallback" data-place={placeOf(fallbackKind)}>
             <AnimalSilhouette kind={fallbackKind} size={72} className="max-h-[64%] max-w-[64%]" title={props.alt || undefined} />
           </div>
         )}

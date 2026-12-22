@@ -83,15 +83,12 @@ export default function ParametresPage() {
       <div className="grid gap-8 md:grid-cols-12">
         <nav aria-label={t('settings.sectionsLabel')} className="md:col-span-8">
           <ul className="m-0 list-none border-t border-line p-0">
-            {entries.map((entry, index) => (
+            {entries.map((entry) => (
               <li key={entry.href} className="border-b border-line">
                 <Link
                   href={entry.href}
-                  className="group grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-x-4 py-5 text-ink no-underline sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-5 text-ink no-underline"
                 >
-                  <span aria-hidden="true" className="pt-1 font-mono text-meta text-ink-2">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <span className="grid min-w-0 gap-1">
                     <span className="font-display text-h4 font-semibold decoration-1 underline-offset-4 group-hover:underline">
                       {entry.title}

@@ -4,9 +4,8 @@
   position: relative;
   overflow: hidden;
   scroll-margin-top: 72px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--sunken);
+  border-radius: var(--radius-card);
+  background: var(--tint, var(--sunken));
 }
 .habitat-studio-canvas {
   position: relative;

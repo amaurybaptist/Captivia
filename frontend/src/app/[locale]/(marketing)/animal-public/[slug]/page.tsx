@@ -6,7 +6,7 @@ import { ApiError, api, type PublicAnimalProfile } from '@/lib/api';
 import { Link } from '@/i18n/navigation';
 import { PublicAnimalView } from '@/components/animal-share/PublicAnimalView';
 import { SightingForm } from '@/components/animal-share/SightingForm';
-import { AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, SkeletonText, buttonClasses } from '@/components/ui';
+import { Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, SkeletonText, buttonClasses } from '@/components/ui';
 
 /** Attentes avant de réessayer seul, réseau coupé ou trop lent. */
 const RETRY_DELAYS_MS = [1500, 4000];
@@ -160,7 +160,6 @@ export default function AnimalPublicPage({ params }: { params: Promise<{ locale:
             headingLevel={1}
             title={t('animalPublic.errorTitle')}
             benefit={t('animalPublic.errorBody')}
-            illustration={<AnimalSilhouette kind="other" size={72} />}
             action={
               <Button
                 onClick={() => {

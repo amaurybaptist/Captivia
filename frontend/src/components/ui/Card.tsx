@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import type { Place } from '@/lib/place';
 import { cx } from './cx';
 
 type CardElement = 'div' | 'section' | 'article' | 'li' | 'aside';
@@ -18,6 +19,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   padding?: 'none' | 'sm' | 'md' | 'lg';
   /** `surface` (défaut) ; `sunken` pour un encart secondaire ; `outline` sans fond. */
   tone?: 'surface' | 'sunken' | 'outline';
+  /** Milieu d'un animal : la carte prend sa teinte, sans filet (remplace `tone`). */
+  place?: Place;
   /** Carte cliquable (lien englobant) : la bordure se renforce au survol. */
   interactive?: boolean;
   children?: ReactNode;
@@ -53,6 +56,7 @@ export default function Card({
   actions,
   padding = 'md',
   tone = 'surface',
+  place,
   interactive = false,
   className,
   children,
@@ -63,9 +67,10 @@ export default function Card({
 
   return (
     <Element
+      data-place={place}
       className={cx(
         'min-w-0 rounded-card border text-ink',
-        TONE[tone],
+        place ? 'border-transparent bg-tint' : TONE[tone],
         PADDING[padding],
         interactive && 'transition-colors duration-150 hover:border-line-field focus-within:border-line-field',
         className,

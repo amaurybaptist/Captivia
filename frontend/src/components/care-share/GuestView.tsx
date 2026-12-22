@@ -5,11 +5,12 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { checkSharedCare, leaveSharedNote, sharedPhoto, tokenFromHash, viewSharedCare, type CareShareView, type SharedAnimal, type SharedCare } from '@/lib/care-share';
 import { ApiError, OfflineError, isBackendUnavailable } from '@/lib/api';
+import { placeOf } from '@/lib/place';
 import { speciesPath } from '@/lib/platform';
 import { useDocumentTitle } from '@/lib/use-document-title';
 import { deviceTimeZone, formatDay, formatTime, sameClock, shiftDay } from '@/lib/zoned-time';
 import { speciesLabel } from '@/components/animal-share/format';
-import { Alert, AnimalSilhouette, Button, Card, EmptyState, Field, Figure, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx, silhouetteKindOf } from '@/components/ui';
+import { Alert, Button, Card, EmptyState, Field, Figure, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx, silhouetteKindOf } from '@/components/ui';
 import { CallEntry, LONG_DAY, formatMoment, useNameList } from './common';
 
 /** Dernière version reçue, pour cet onglet seulement : rien ne reste sur l'appareil après la session. */
@@ -175,7 +176,6 @@ export function GuestView() {
       headingLevel={1}
       title={t(`states.${kind}.title`)}
       benefit={t(`states.${kind}.body`)}
-      illustration={<AnimalSilhouette kind="other" size={72} />}
       action={
         kind === 'offline' || kind === 'busy' || kind === 'error' ? (
           <Button
@@ -270,7 +270,7 @@ function SharedCareScreen({ view, stale, notice, careError, onToggle, token, onN
       {animals
         .filter((animal) => cares.some((care) => care.animalId === animal.id))
         .map((animal) => (
-          <div key={animal.id}>
+          <div key={animal.id} data-place={placeOf(silhouetteKindOf(animal.species?.group, undefined, animal.species?.category))} className="rounded-card bg-tint px-4 pt-3 pb-1">
             <h3 className="m-0 font-display text-h4 font-semibold wrap-anywhere text-ink">{animal.name}</h3>
             <ul className="m-0 grid list-none p-0">
               {cares
@@ -481,7 +481,7 @@ function CareLine({
   return (
     <li className="border-t border-line first:border-t-0">
       {box ? (
-        <label className={cx('flex min-h-14 items-start gap-3 rounded-control', !held && !disabled && 'cursor-pointer hover:bg-sunken')}>
+        <label className={cx('flex min-h-14 items-start gap-3 rounded-control', !held && !disabled && 'cursor-pointer')}>
           <span className="relative mt-3 inline-flex size-8 shrink-0">
             <input
               type="checkbox"
@@ -489,7 +489,7 @@ function CareLine({
               disabled={held || disabled}
               onChange={(event) => onToggle(care, event.target.checked)}
               aria-label={`${care.title}, ${animal}, ${formatTime(care.date, locale, timeZone)}`}
-              className="peer size-8 appearance-none rounded-control border-2 border-line-field bg-surface transition-colors checked:border-accent checked:bg-accent disabled:opacity-60"
+              className="peer size-8 appearance-none rounded-full border-2 border-line-field bg-surface transition-colors checked:border-accent checked:bg-accent disabled:opacity-60"
             />
             <svg viewBox="0 0 28 28" aria-hidden="true" className="pointer-events-none absolute inset-0 text-on-accent opacity-0 peer-checked:opacity-100">
               <path d="m7.5 14.5 4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -556,7 +556,7 @@ function AnimalLine({ animal, token }: { animal: SharedAnimal; token: string }) 
   const kind = silhouetteKindOf(animal.species?.group, undefined, animal.species?.category);
 
   return (
-    <li className="flex items-center gap-3 rounded-card border border-line bg-surface p-3">
+    <li data-place={placeOf(kind)} className="flex items-center gap-3 rounded-card bg-tint p-3">
       {photo ? (
         <Figure src={photo} alt={t('photoAlt', { name: animal.name })} userPhoto ratio="1/1" fallbackKind={kind} sizes="64px" className="size-16 shrink-0" />
       ) : (

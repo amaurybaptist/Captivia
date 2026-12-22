@@ -56,7 +56,7 @@ function ResultsSkeleton({ label }: { label: string }) {
     <SkeletonGroup label={label}>
       <ul className={LIST_CLASS}>
         {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 rounded-card border border-line bg-surface p-3 sm:grid-cols-1 sm:gap-3">
+          <li key={i} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 overflow-hidden rounded-card bg-sunken p-3 sm:grid-cols-1 sm:gap-3">
             <Skeleton shape="block" className="size-22 sm:aspect-[3/2] sm:h-auto sm:w-full" />
             <div className="grid content-start gap-2 sm:px-1 sm:pb-1">
               <Skeleton width={`${70 - (i % 3) * 12}%`} height={20} />
@@ -190,7 +190,7 @@ function SpeciesExplorer({ initialQuery, initialGroupId }: { initialQuery: strin
   return (
     <div className="species-explorer" data-category-texture={groupId ?? 'none'}>
       <CategoryBackdrop selectedId={groupId} />
-      <div className="cv-container grid gap-6 py-6 sm:py-8">
+      <div className="cv-container grid gap-8 py-6 sm:py-8">
         <SectionHeader level={1} title={t('speciesSearch.title')} description={t('speciesSearch.intro')} className="species-explorer__surface" />
 
         <form role="search" onSubmit={onSubmit} className="species-explorer__surface grid gap-2">
@@ -220,7 +220,7 @@ function SpeciesExplorer({ initialQuery, initialGroupId }: { initialQuery: strin
           <>
             <CommonAnimals headingId={`${resultsId}-common`} />
             <section aria-labelledby={`${resultsId}-groups`} className="grid min-w-0 gap-2">
-              <h2 id={`${resultsId}-groups`} className="m-0 rounded-control bg-surface px-4 py-3 text-h4">
+              <h2 id={`${resultsId}-groups`} className="m-0 text-h3">
                 {t('speciesSearch.browseTitle')}
               </h2>
               <CategoryCards selectedId={null} onSelect={chooseCategory} />

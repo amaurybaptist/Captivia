@@ -25,17 +25,14 @@ export function Welcome(props: Pick<AddAnimalFlowProps, 'token' | 'isGuest' | 'p
         <h2 id="perks-title" className="m-0 font-display text-h3 text-ink">
           {t('perksTitle')}
         </h2>
-        <ol className="m-0 grid list-none gap-4 p-0">
+        <ul className="m-0 grid list-none gap-4 p-0">
           {[1, 2, 3].map((n) => (
-            <li key={n} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-line pt-4">
-              <span className="font-mono text-meta text-ink-2">{String(n).padStart(2, '0')}</span>
-              <div className="grid gap-1">
-                <p className="m-0 font-medium text-ink">{t(`perk${n}Title`)}</p>
-                <p className="m-0 text-ui text-ink-2">{t(`perk${n}`)}</p>
-              </div>
+            <li key={n} className="grid gap-1 border-t border-line pt-4">
+              <p className="m-0 font-semibold text-ink">{t(`perk${n}Title`)}</p>
+              <p className="m-0 text-ui text-ink-2">{t(`perk${n}`)}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

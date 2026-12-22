@@ -33,7 +33,6 @@ import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import HabitatReadingsCard from '@/components/habitat/readings/HabitatReadingsCard';
 import {
   Alert,
-  AnimalSilhouette,
   Button,
   Card,
   CareTimeline,
@@ -207,7 +206,6 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           headingLevel={1}
           title={t(missing ? 'animals.notFound' : 'animals.errorLoadingAnimal')}
           benefit={t(missing ? 'animals.sheet.errorBenefit' : 'animals.sheet.retryBenefit')}
-          illustration={<AnimalSilhouette kind="other" size={72} />}
           action={
             <div className="flex flex-wrap justify-center gap-3">
               {missing ? null : <Button onClick={() => void reloadAnimal()}>{t('common.retry')}</Button>}

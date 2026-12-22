@@ -4,7 +4,7 @@ import { use, useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Flag, UserX } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
-import { AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, Toast, buttonClasses } from '@/components/ui';
+import { Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
 import { FeedBackLink } from '@/components/community/CommunityNav';
 import { forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
@@ -66,7 +66,6 @@ function MemberView({ handle }: { handle: string }) {
       <EmptyState
         size="page"
         headingLevel={1}
-        illustration={<AnimalSilhouette kind="other" size={72} />}
         title={t('member.notFoundTitle')}
         benefit={t('member.notFoundBody')}
         action={

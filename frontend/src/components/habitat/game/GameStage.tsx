@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useLocale, useTranslations } from 'next-intl';
 import { Minus, Plus } from 'lucide-react';
 import { Button, ErrorBoundary, buttonClasses } from '@/components/ui';
+import { placeOfHabitat } from '@/lib/place';
 import { anchorOf, sceneOf, topicOfItem, type GameScene } from '@/lib/habitat/game/state';
 import type { HabitatState, Topic } from '@/lib/habitat/game/types';
 import { SceneLoading } from '../studio/SceneLoading';
@@ -136,7 +137,7 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
 
   return (
     <div className="habitat-studio-stage">
-      <figure className="habitat-studio-frame habitat-game-frame m-0" data-layout={species.layout}>
+      <figure className="habitat-studio-frame habitat-game-frame m-0" data-layout={species.layout} data-place={placeOfHabitat(species)}>
         {sceneOn ? (
           <ErrorBoundary fallback={<Fallen onFailure={onFailure}><div className="habitat-game-plan">{drawing}</div></Fallen>}>
             <StudioScene

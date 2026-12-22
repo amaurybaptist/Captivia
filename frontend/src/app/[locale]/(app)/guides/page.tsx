@@ -10,7 +10,8 @@ import { HabitatPlan, parseHabitatDimensions } from '@/components/guides/Habitat
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { LivingZones } from '@/components/guides/LivingZones';
 import { WorkshopGuide, workshopCategory } from '@/components/guides/WorkshopGuide';
-import { Alert, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses } from '@/components/ui';
+import { placeOf } from '@/lib/place';
+import { Alert, AnimalSilhouette, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses, type SilhouetteKind } from '@/components/ui';
 import { GUIDE_SOURCES } from '@/content/habitat-guides';
 import { isWildSpecies } from '@/content/wild-species';
 import { photoSources } from '@/content/photos';
@@ -143,14 +144,16 @@ function GuideView() {
   }
 
   const categoryLinks = (ids: readonly GuideCategory[], withSpecies = false) => (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {ids.map((entry) => (
         <Link
           key={entry}
           href={`/guides?category=${entry}${withSpecies ? `&species=${id}` : ''}`}
           aria-current={category === entry ? 'page' : undefined}
-          className={buttonClasses({ variant: 'secondary', wrap: true, className: 'text-center aria-[current]:border-accent aria-[current]:bg-accent-soft aria-[current]:text-accent-text' })}
+          data-place={placeOf(GUIDE_KIND[entry])}
+          className="grid min-h-28 content-between gap-3 rounded-card bg-tint p-4 text-body leading-snug font-semibold text-ink no-underline hover:underline aria-[current]:outline-2 aria-[current]:outline-accent"
         >
+          <AnimalSilhouette kind={GUIDE_KIND[entry]} size={44} className="text-ink-2" />
           {t(`guides.categories.${entry}.title`)}
         </Link>
       ))}
@@ -289,12 +292,19 @@ function GuideView() {
           {chosen && category && !wild ? (
             <>
               <section ref={groupGuide} tabIndex={-1} aria-labelledby="guide-category-title" className="guide-group">
-                <SectionHeader
-                  level={2}
-                  id="guide-category-title"
-                  title={t(`guides.categories.${category}.title`)}
-                  description={atHome ? undefined : t(current ? 'guides.speciesScope' : 'guides.categoryScope')}
-                />
+                <header data-place={placeOf(GUIDE_KIND[category])} className="cv-bleed grid overflow-hidden rounded-card bg-tint lg:grid-cols-2">
+                  <div className="grid content-center px-4 pt-3 pb-6 sm:px-6 lg:px-8 lg:py-10">
+                    <SectionHeader
+                      level={2}
+                      id="guide-category-title"
+                      title={t(`guides.categories.${category}.title`)}
+                      description={atHome ? undefined : t(current ? 'guides.speciesScope' : 'guides.categoryScope')}
+                    />
+                  </div>
+                  {chosen.photo ? (
+                    <Figure {...photoSources(chosen.photo)} ratio="16/9" alt="" className="order-first lg:order-none [&_.cv-photo]:rounded-none [&_figcaption]:px-4 lg:[&_figcaption]:pb-2 sm:[&_figcaption]:px-6" />
+                  ) : null}
+                </header>
                 <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
                   <div className="grid content-start gap-4">
                     <h3 className="m-0 text-h3">{t('guides.installation')}</h3>
@@ -303,7 +313,6 @@ function GuideView() {
                     </ol>
                   </div>
                   <div className="grid content-start gap-8">
-                    {chosen.photo ? <Figure {...photoSources(chosen.photo)} ratio="16/9" alt={t(`guides.categories.${category}.title`)} /> : null}
                     {workshop ? null : (
                       <section aria-labelledby="guide-checklist" className="grid gap-3">
                         <h3 id="guide-checklist" className="m-0 text-h3">{t('guides.checklist')}</h3>
@@ -353,6 +362,11 @@ function GuideView() {
 const DANGER_GROUP: Partial<Record<GuideCategory, 'dog' | 'cat' | 'rodent' | 'rabbit' | 'bird' | 'reptile' | 'amphibian' | 'fish' | 'invertebrate'>> = {
   dogs: 'dog', cats: 'cat', rodents: 'rodent', rabbits: 'rabbit', birds: 'bird', reptiles: 'reptile', amphibians: 'amphibian',
   freshwater: 'fish', marine: 'fish', insects: 'invertebrate', arachnids: 'invertebrate',
+};
+
+const GUIDE_KIND: Record<GuideCategory, SilhouetteKind> = {
+  dogs: 'dog', cats: 'cat', rodents: 'rodent', rabbits: 'rabbit', mammals: 'horse', birds: 'bird', reptiles: 'reptile',
+  amphibians: 'amphibian', freshwater: 'fish', marine: 'fish', insects: 'invertebrate', arachnids: 'spider',
 };
 
 export default function GuidesPage() {

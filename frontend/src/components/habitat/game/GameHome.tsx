@@ -5,8 +5,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button, Card, cx } from '@/components/ui';
 import { indexOf, scenariosOf, tallyOf } from '@/lib/habitat/game/round';
 import { dailyScenario } from '@/lib/habitat/game/scenario';
-import { sceneOf } from '@/lib/habitat/game/state';
+import { sceneOf, speciesOf } from '@/lib/habitat/game/state';
 import { readRound } from '@/lib/habitat/game/storage';
+import { placeOfHabitat } from '@/lib/place';
 import { SCOPES, type Scope } from '@/lib/habitat/game/types';
 import { StudioPlan } from '../studio/StudioPlan';
 import { formatDimensions } from '../studio/format';
@@ -32,7 +33,7 @@ function DailyCard({ owner, today, onDaily }: Pick<GameHomeProps, 'owner' | 'tod
   const tally = saved?.answers.length ? tallyOf([scenario], saved.answers) : null;
   const measures = { width: text.centimetres(dimensions.width), depth: text.centimetres(dimensions.depth) };
   return (
-    <Card as="section" title={t('daily.title')} titleId="habitat-game-daily">
+    <Card as="section" place={placeOfHabitat(speciesOf(scenario.speciesId))} title={t('daily.title')} titleId="habitat-game-daily">
       <div className="grid gap-5">
         <div className="mx-auto w-full max-w-md">
           <StudioPlan legible dimensions={dimensions} items={items} markers={[]} measures={measures} title={studio('plan.title', { species: name, size: formatDimensions(locale, dimensions) })} />

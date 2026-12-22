@@ -9,7 +9,7 @@ import { GuestEntry } from '@/components/guest/GuestEntry';
 import MetricPanel from '@/components/habitat/readings/MetricPanel';
 import ReadingForm from '@/components/habitat/readings/ReadingForm';
 import { useFieldLabel } from '@/components/habitat/readings/shared';
-import { Alert, AnimalSilhouette, Button, Card, EmptyState, Field, Modal, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx, silhouetteKindOf } from '@/components/ui';
+import { Alert, Button, Card, EmptyState, Field, Modal, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx, silhouetteKindOf } from '@/components/ui';
 import { ApiError, api, type Animal } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
 import { MAX_READINGS, createReading, deleteReading, loadReadings, readingInputOf, updateReading, type Reading, type ReadingField, type ReadingInput } from '@/lib/habitat/readings/api';
@@ -17,6 +17,7 @@ import { HABITAT_KINDS, assess, fieldsFor, habitatProfile, holdsWater, isOutside
 import { identityOf, type IdentifiableSpecies } from '@/lib/habitat/readings/identity';
 import { kindOf, storeKind, storedKind } from '@/lib/habitat/readings/kind';
 import { PERIODS, inPeriod, latestOf, periodStart, seriesOf, sortReadings, type Period } from '@/lib/habitat/readings/series';
+import { placeOf } from '@/lib/place';
 import { draftFor, type Draft } from '@/lib/new-id';
 import { animalDetailPath } from '@/lib/platform';
 import { daysFrom } from '@/lib/today';
@@ -134,7 +135,6 @@ export default function ReadingsView({ id }: { id: string }) {
           headingLevel={1}
           title={status === 'notFound' ? t('animals.notFound') : r('loadErrorTitle')}
           benefit={status === 'notFound' ? t('animals.sheet.errorBenefit') : t('apiErrors.unavailable')}
-          illustration={<AnimalSilhouette kind="other" size={72} />}
           action={
             status === 'error' ? (
               <Button
@@ -186,9 +186,9 @@ export default function ReadingsView({ id }: { id: string }) {
         <EmptyState
           size="page"
           headingLevel={1}
+          place={placeOf(silhouetteKindOf(species?.group, species?.class))}
           title={r('notConcernedTitle')}
           benefit={r('notConcernedText')}
-          illustration={<AnimalSilhouette kind={silhouetteKindOf(animalClass)} size={72} />}
           action={
             <Link href={animalDetailPath(animal.id)} className={buttonClasses({ variant: 'secondary' })}>
               {r('backToSheet', { name: animal.name })}

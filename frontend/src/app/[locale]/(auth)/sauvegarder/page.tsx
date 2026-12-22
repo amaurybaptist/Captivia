@@ -18,7 +18,7 @@ function KeptPanel({ animalName }: { animalName?: string }) {
   const t = useTranslations('guest');
   const items = [t('keptRecord'), t('keptReminders'), t('keptSettings')];
   return (
-    <AuthPanel>
+    <AuthPanel photo="leopardGecko">
       <CommonsPhoto photo="leopardGecko" />
       <p className="m-0 mt-auto font-display text-h3 text-ink">
         {animalName ? t('keptTitleNamed', { name: animalName }) : t('keptTitle')}
@@ -68,6 +68,7 @@ export default function SaveGuestDataPage() {
     <AuthFrame
       title={done ? t('upgradeDoneTitle') : t('upgradeTitle')}
       lead={done ? undefined : animalName ? t('upgradeIntroNamed', { name: animalName }) : t('upgradeIntro')}
+      photo="leopardGecko"
       aside={<KeptPanel animalName={animalName} />}
     >
       {done ? (

@@ -17,7 +17,7 @@ import {
   type MyReport,
 } from '@/lib/community';
 import { communityDecisionPath, communityPostPath } from '@/lib/platform';
-import { AnimalSilhouette, Alert, Badge, Button, Card, EmptyState, Field, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, type BadgeTone } from '@/components/ui';
+import { Alert, Badge, Button, Card, EmptyState, Field, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, type BadgeTone } from '@/components/ui';
 import { CommunityNotice, useCommunity } from './CommunityGate';
 import { CharCount, PlainText } from './primitives';
 import { LoadMore, useCursorList } from './useCursorList';
@@ -91,7 +91,7 @@ export function DecisionList() {
   }
   if (list.error) return <CommunityNotice errorKey={list.error} severity="urgent" onRetry={list.retry} />;
   if (list.items.length === 0) {
-    return <EmptyState headingLevel={2} illustration={<AnimalSilhouette kind="bird" size={56} />} title={t('decisions.emptyTitle')} benefit={t('decisions.emptyBody')} />;
+    return <EmptyState headingLevel={2} title={t('decisions.emptyTitle')} benefit={t('decisions.emptyBody')} />;
   }
   return (
     <>

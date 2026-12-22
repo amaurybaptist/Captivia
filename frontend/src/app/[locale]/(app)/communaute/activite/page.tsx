@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CheckCircle2, Heart, MessageCircle, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
+import { Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
 import CommunityNav from '@/components/community/CommunityNav';
 import { setUnreadActivity, useCommunityStatus } from '@/components/community/communityStatus';
@@ -139,7 +139,6 @@ function ActivityView() {
       <EmptyState
         size="page"
         headingLevel={2}
-        illustration={<AnimalSilhouette kind="bird" size={72} />}
         title={t('activity.emptyTitle')}
         benefit={t('activity.emptyBody')}
         action={

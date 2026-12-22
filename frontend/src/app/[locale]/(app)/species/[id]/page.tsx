@@ -1,5 +1,6 @@
 'use client';
 
+import { placeOf } from '@/lib/place';
 import { dangerGroupOf } from '@/lib/dangers/groups';
 import { use, useEffect, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -20,7 +21,6 @@ import {
   SkeletonGroup,
   SkeletonText,
   buttonClasses,
-  cx,
   silhouetteKindOf,
   type IucnCategory,
 } from '@/components/ui';
@@ -79,9 +79,6 @@ async function loadSheet(id: string, locale: string): Promise<SpeciesSheet> {
   ]);
   return { species, health, legislation, equipment, reproduction };
 }
-
-/** Colonnes du bandeau de repères au-delà de 640 px, selon le nombre de cellules. */
-const SM_COLS: Record<number, string> = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' };
 
 const isNotFound = (err: unknown) =>
   (err instanceof ApiError && (err.status === 404 || err.status === 400)) || (err instanceof Error && /not found/i.test(err.message));
@@ -230,70 +227,59 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
         </ol>
       </nav>
 
-      {/* En-tête « planche naturaliste » : photo (ou silhouette), nom, binôme, n° GBIF, repères. */}
-      <header className="grid gap-6 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-start lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <SpeciesPhotoFigure
-          state={photo}
-          alt={t('species.photoAlt', { name })}
-          fallbackKind={silhouette}
-          ratio="4/3"
-          priority
-          sizes="(min-width: 1024px) 20rem, (min-width: 768px) 17rem, 100vw"
-        />
+      {/* Même en-tête que la fiche d'un animal : la photo, puis le nom sur la teinte de son milieu. */}
+      <header data-place={placeOf(silhouette)} className="cv-bleed overflow-hidden rounded-card bg-tint lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="lg:order-2">
+          <SpeciesPhotoFigure
+            state={photo}
+            alt={t('species.photoAlt', { name })}
+            fallbackKind={silhouette}
+            ratio="4/3"
+            priority
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="[&_.cv-photo]:rounded-none [&_figcaption]:px-4 sm:[&_figcaption]:px-6"
+          />
+        </div>
 
-        <div className="grid min-w-0 gap-5">
-          {/* À côté de la photo, la marge de l'en-tête ne laissait plus la place du nom ni du bouton. */}
-          {species.gbifKey ? (
-            <p className="m-0 -mb-3 font-mono text-meta leading-none text-ink-2">
-              <span className="sr-only">{t('species.gbifLabel')} : </span>
-              GBIF {species.gbifKey}
-            </p>
-          ) : null}
+        <div className="grid min-w-0 content-center gap-5 px-4 pt-4 pb-6 sm:px-6 lg:px-8 lg:py-8">
           <SectionHeader
             title={<SpeciesName display={display} />}
             latin={display.isLatin ? undefined : latin}
             authority={display.isLatin ? undefined : authority}
+            marginNote={species.gbifKey ? `GBIF ${species.gbifKey}` : undefined}
+            marginLabel={species.gbifKey ? t('species.gbifLabel') : undefined}
             description={species.profile?.description ? <span lang={contentLang}>{species.profile.description}</span> : undefined}
-            actions={
-              wild ? undefined : (
-              <div className="flex flex-wrap gap-2">
-                {studioId ? (
-                  <Link href={`/habitat?espece=${studioId}`} className={buttonClasses({ variant: 'secondary', wrap: true })}>
-                    {t('common.designHabitat')}
-                  </Link>
-                ) : (
-                  <Link href={guidePath(id)} className={buttonClasses({ variant: 'secondary', wrap: true })}>
-                    {t('guides.open')}
-                  </Link>
-                )}
-                <Link href={addHref} className={buttonClasses({ wrap: true })} data-testid="add-species-animal">
-                  <Plus size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
-                  {t('species.addAnimal')}
-                </Link>
-                <DangersLink group={dangerGroupOf(species)} variant="quiet" />
-              </div>
-              )
-            }
           />
           {species.profile?.description ? <ContentNotes contentLocale="fr" /> : null}
+          {wild ? null : (
+            <div className="flex flex-wrap gap-2">
+              <Link href={addHref} className={buttonClasses({ wrap: true })} data-testid="add-species-animal">
+                <Plus size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+                {t('species.addAnimal')}
+              </Link>
+              {studioId ? (
+                <Link href={`/habitat?espece=${studioId}`} className={buttonClasses({ variant: 'secondary', wrap: true, className: 'bg-transparent' })}>
+                  {t('common.designHabitat')}
+                </Link>
+              ) : (
+                <Link href={guidePath(id)} className={buttonClasses({ variant: 'secondary', wrap: true, className: 'bg-transparent' })}>
+                  {t('guides.open')}
+                </Link>
+              )}
+              <DangersLink group={dangerGroupOf(species)} variant="quiet" />
+            </div>
+          )}
 
           {cells.length > 0 ? (
-            <section aria-labelledby="species-facts-title" className="overflow-hidden rounded-card border border-line">
+            <section aria-labelledby="species-facts-title">
               <h2 id="species-facts-title" className="sr-only">
                 {t('species.facts.title')}
               </h2>
-              {/* Filets d'une cellule à l'autre : la grille est posée sur le filet (gap-px). */}
-              <dl className={cx('m-0 grid grid-cols-2 gap-px bg-line', SM_COLS[cells.length])}>
-                {cells.map((cell, i) => (
-                  <div
-                    key={cell.key}
-                    className={cx(
-                      'grid content-start gap-1 bg-surface px-4 py-3',
-                      cells.length % 2 === 1 && i === cells.length - 1 && 'col-span-2 sm:col-span-1',
-                    )}
-                  >
-                    <dt className="text-meta text-ink-2">{cell.label}</dt>
-                    <dd className="m-0 text-body font-medium break-words text-ink">{cell.value}</dd>
+              <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-3">
+                {cells.map((cell) => (
+                  <div key={cell.key} className="grid content-start gap-0.5 border-t border-line pt-2.5">
+                    <dt className="text-ui text-ink-2">{cell.label}</dt>
+                    <dd className="m-0 text-body font-semibold break-words text-ink">{cell.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -301,7 +287,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
           ) : null}
 
           {classification.length > 1 ? (
-            <p className="m-0 font-mono text-meta break-words text-ink-2">
+            <p className="m-0 text-meta break-words text-ink-2">
               <span className="sr-only">{t('species.classification')} : </span>
               <span lang="la">{classification.join(' › ')}</span>
             </p>

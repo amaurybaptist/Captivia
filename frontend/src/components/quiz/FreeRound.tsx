@@ -172,7 +172,7 @@ function PlayedRound({ owner, initial, locale, starting, startFailed, onStart, o
       }
     >
       {phase === 'paused' ? (
-        <div className="grid justify-items-start gap-3 rounded-card border border-dashed border-line-strong px-5 py-8">
+        <div className="grid justify-items-start gap-3 rounded-card bg-sunken px-5 py-8">
           <h2 id="quiz-question" tabIndex={-1} className="m-0 font-display text-h3 font-semibold text-ink outline-none">
             {t(started ? 'paused' : 'ready')}
           </h2>

@@ -8,7 +8,6 @@ import { Link } from '@/i18n/navigation';
 import {
   Button,
   Alert,
-  AnimalSilhouette,
   Badge,
   Card,
   EmptyState,
@@ -162,7 +161,6 @@ export default function MagasinPage() {
         <EmptyState
           size="page"
           headingLevel={2}
-          illustration={<AnimalSilhouette kind="other" size={72} />}
           title={t('store.emptyTitle')}
           benefit={t('store.emptyBenefit')}
           action={

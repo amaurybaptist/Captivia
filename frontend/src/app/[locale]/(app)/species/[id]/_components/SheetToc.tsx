@@ -48,7 +48,7 @@ export function SheetToc({ entries, label }: { entries: TocEntry[]; label: strin
     <nav aria-label={label} className="grid gap-2">
       <p className="m-0 text-meta text-ink-2">{label}</p>
       <ol className="m-0 grid list-none border-l border-line p-0">
-        {entries.map((entry, i) => {
+        {entries.map((entry) => {
           const current = entry.id === active;
           return (
             <li key={entry.id} className="m-0">
@@ -60,9 +60,6 @@ export function SheetToc({ entries, label }: { entries: TocEntry[]; label: strin
                   current ? 'border-ink font-medium text-ink' : 'border-transparent text-ink-2 hover:border-line-field hover:text-ink',
                 )}
               >
-                <span aria-hidden="true" className="font-mono text-meta text-ink-2">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 {entry.label}
               </a>
             </li>

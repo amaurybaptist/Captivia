@@ -7,6 +7,8 @@ import { api } from '@/lib/api';
 import { speciesPath } from '@/lib/platform';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesPhoto, type SpeciesSummary } from '@/lib/species';
 import { COMMON_SPECIES } from '@/content/common-species';
+import { curatedSpeciesPhoto } from '@/content/species-photos';
+import { placeOf } from '@/lib/place';
 import { AnimalSilhouette, Button, Field, cx, silhouetteKindOf } from '@/components/ui';
 import { LegalReminder } from '@/components/species/LegalReminder';
 import { PhotoCredits } from '@/components/species/PhotoCredits';
@@ -35,7 +37,7 @@ export const SPECIES_ERROR_CODES: Record<string, string> = {
 const TYPING_DELAY_MS = 300;
 const MIN_QUERY_LENGTH = 2;
 /** Animaux proposés avant toute saisie : un appui suffit pour les plus courants. */
-const QUICK_CHOICES = COMMON_SPECIES.slice(0, 8);
+const QUICK_CHOICES = COMMON_SPECIES.slice(0, 8).map((species) => ({ ...species, photo: curatedSpeciesPhoto(species.latin, species.commonNameFr) }));
 
 type Source = 'catalog' | 'gbif';
 interface Search {
@@ -326,19 +328,36 @@ export default function SpeciesPicker({
           <p id={`${listId}-quick`} className="m-0 text-ui text-ink-2">
             {t('animals.speciesQuick')}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 min-[26rem]:grid-cols-3 lg:grid-cols-4">
             {QUICK_CHOICES.map((species) => (
               <button
                 key={species.id}
                 type="button"
-                onClick={() => select({ ...species, euInvasive: species.euInvasive === true })}
-                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-control border border-line-field bg-surface px-3 py-1.5 text-left text-ui text-ink transition-colors hover:bg-sunken"
+                onClick={() => select({ id: species.id, commonNameFr: species.commonNameFr, latin: species.latin, names: species.names, euInvasive: species.euInvasive === true })}
+                data-place={placeOf(silhouetteKindOf(species.group))}
+                className="grid grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-control bg-tint text-left text-ui font-semibold text-ink hover:underline"
               >
-                <AnimalSilhouette kind={silhouetteKindOf(species.group)} size={22} className="shrink-0 text-ink-3" />
-                <SpeciesName display={speciesDisplayName(locale, species.commonNameFr, species.latin, species.names)} />
+                <span className="grid aspect-[4/3] place-items-center overflow-hidden text-ink-2">
+                  {species.photo ? (
+                    <picture className="block size-full">
+                      {species.photo.sources?.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} sizes="11rem" />)}
+                      <img src={species.photo.src} srcSet={species.photo.srcSet} sizes="11rem" alt="" decoding="async" className="size-full object-cover" />
+                    </picture>
+                  ) : (
+                    <AnimalSilhouette kind={silhouetteKindOf(species.group)} size={48} />
+                  )}
+                </span>
+                <span className="min-w-0 px-2.5 py-2 leading-snug hyphens-auto break-words">
+                  <SpeciesName display={speciesDisplayName(locale, species.commonNameFr, species.latin, species.names)} />
+                </span>
               </button>
             ))}
           </div>
+          <PhotoCredits
+            entries={QUICK_CHOICES.flatMap(({ id, commonNameFr, latin, names, photo }) =>
+              photo ? [{ id, name: <SpeciesName display={speciesDisplayName(locale, commonNameFr, latin, names)} />, photo }] : [],
+            )}
+          />
         </div>
       ) : null}
 

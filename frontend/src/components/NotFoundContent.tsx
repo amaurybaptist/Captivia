@@ -1,7 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { AnimalSilhouette } from '@/components/ui/AnimalSilhouette';
 import { buttonClasses } from '@/components/ui/Button';
+import PlaceScene from '@/components/ui/PlaceScene';
 
 /** Trois sorties utiles à qui s'est trompé d'adresse : elles s'ouvrent sans compte. */
 const ELSEWHERE = [
@@ -11,8 +11,7 @@ const ELSEWHERE = [
 ] as const;
 
 /**
- * Contenu de la 404 : une page de carnet restée blanche (cadre en pointillés, silhouette au trait,
- * code en mono). Partagé par `global-not-found.tsx` (adresse inconnue) et `[locale]/not-found.tsx`
+ * Contenu de la 404 : un perchoir vide. Partagé par `global-not-found.tsx` (adresse inconnue) et `[locale]/not-found.tsx`
  * (`notFound()` appelé par une page). Sans `'use client'` : se rend côté serveur.
  */
 export function NotFoundContent() {
@@ -23,12 +22,11 @@ export function NotFoundContent() {
     <div className="cv-container py-12 sm:py-20">
       <section
         aria-labelledby="not-found-title"
-        className="mx-auto grid max-w-3xl items-center gap-x-10 gap-y-6 rounded-card border border-dashed border-line-strong px-6 py-10 sm:grid-cols-[auto_minmax(0,1fr)] sm:px-12 sm:py-14"
+        data-place="aviary"
+        className="mx-auto max-w-3xl overflow-hidden rounded-card bg-tint"
       >
-        <div aria-hidden="true" className="grid justify-items-start gap-3 text-ink-3 sm:justify-items-center">
-          <AnimalSilhouette kind="bird" size={96} />
-          <span className="font-mono text-meta text-ink-2">fig. 404</span>
-        </div>
+        <PlaceScene place="aviary" sizes="(min-width: 768px) 48rem, 100vw" className="aspect-[2/1] sm:aspect-[5/2]" />
+        <div className="grid gap-6 px-5 pt-6 pb-6 sm:px-10 sm:pt-8 sm:pb-8">
         <div className="grid gap-3">
           <h1 id="not-found-title" className="m-0 text-h1 text-ink">
             {t('notFoundTitle')}
@@ -40,7 +38,7 @@ export function NotFoundContent() {
             </Link>
           </p>
         </div>
-        <nav aria-labelledby="not-found-elsewhere" className="border-t border-line pt-4 sm:col-span-2">
+        <nav aria-labelledby="not-found-elsewhere" className="border-t border-line pt-4">
           <h2 id="not-found-elsewhere" className="m-0 font-sans text-ui font-medium text-ink-2">
             {t('notFoundElsewhere')}
           </h2>
@@ -54,6 +52,7 @@ export function NotFoundContent() {
             ))}
           </ul>
         </nav>
+        </div>
       </section>
     </div>
   );

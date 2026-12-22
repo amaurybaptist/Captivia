@@ -55,7 +55,7 @@ export function ErrorNotice({ error, reset, homeHref }: ErrorNoticeProps) {
       <section
         role="alert"
         aria-labelledby="error-title"
-        className="mx-auto grid max-w-3xl gap-3 rounded-card border border-dashed border-line-strong px-6 py-10 shadow-[inset_3px_0_0_var(--danger)] sm:px-12 sm:py-14"
+        className="mx-auto grid max-w-3xl gap-3 rounded-card bg-sunken px-6 py-10 shadow-[inset_3px_0_0_var(--danger)] sm:px-12 sm:py-14"
       >
         <h1 id="error-title" className="m-0 text-h1 text-ink">
           {unavailable ? t('offline.pageTitle') : t('errors.errorTitle')}

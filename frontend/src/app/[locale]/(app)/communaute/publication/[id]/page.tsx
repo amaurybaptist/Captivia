@@ -3,7 +3,7 @@
 import { use, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
-import { Alert, AnimalSilhouette, Button, Card, EmptyState, Skeleton, SkeletonGroup, SkeletonText, Toast, buttonClasses } from '@/components/ui';
+import { Alert, Button, Card, EmptyState, Skeleton, SkeletonGroup, SkeletonText, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
 import { FeedBackLink } from '@/components/community/CommunityNav';
 import { feedPath, forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
@@ -160,7 +160,6 @@ function PostView({ id }: { id: string }) {
       <EmptyState
         size="page"
         headingLevel={1}
-        illustration={<AnimalSilhouette kind="other" size={72} />}
         title={t('post.notFoundTitle')}
         benefit={t('post.notFoundBody')}
         action={

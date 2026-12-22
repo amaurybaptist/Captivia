@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { PenLine, Search, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { AnimalSilhouette, Button, EmptyState, Field, SectionHeader, SkeletonGroup, Toast, buttonClasses, cx } from '@/components/ui';
+import { Button, EmptyState, Field, SectionHeader, SkeletonGroup, Toast, buttonClasses, cx } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
 import CommunityAside from '@/components/community/CommunityAside';
 import CommunityNav from '@/components/community/CommunityNav';
@@ -255,7 +255,6 @@ function Feed() {
               <EmptyState
                 size="page"
                 headingLevel={2}
-                illustration={<AnimalSilhouette kind="bird" size={72} />}
                 title={t('feed.emptyTitle')}
                 benefit={t('feed.emptyBody')}
                 action={

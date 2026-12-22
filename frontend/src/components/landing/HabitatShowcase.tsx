@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { buttonClasses } from '@/components/ui/Button';
 import { formatDimensions, formatNeed } from '@/components/habitat/studio/format';
 import { grossLitres, isAquatic } from '@/lib/habitat/studio/sizing';
+import { placeOfHabitat } from '@/lib/place';
 import { HABITAT_SPECIES, getHabitatSpecies, habitatSpeciesName } from '@/lib/habitat/studio/species';
 import type { HabitatSpecies } from '@/lib/habitat/studio/types';
 import captures from './habitat-captures.json';
@@ -50,10 +51,7 @@ export async function HabitatShowcase({ locale }: { locale: string }) {
     <div className="grid gap-8">
       <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <p className="m-0 flex items-center gap-3 font-mono text-meta text-ink-2">
-            <span aria-hidden="true">01</span>
-            <span>{t('tour.habitat.label')}</span>
-          </p>
+          <p className="m-0 text-ui text-ink-2">{t('tour.habitat.label')}</p>
           <h3 className="mt-3 mb-0 text-h3 text-ink">{t('tour.habitat.title')}</h3>
           <p className="mt-3 mb-0 max-w-[40rem] text-body text-ink-2">{t('tour.habitat.body', { count: HABITAT_SPECIES.length })}</p>
         </div>
@@ -70,7 +68,7 @@ export async function HabitatShowcase({ locale }: { locale: string }) {
           const species = getHabitatSpecies(id)!;
           const name = habitatSpeciesName(species, locale);
           return (
-            <li key={id} className="grid content-start rounded-card border border-line-strong bg-paper">
+            <li key={id} data-place={placeOfHabitat(species)} className="grid content-start rounded-card bg-tint">
               <picture className="block px-4 pt-6 sm:px-6">
                 <source type="image/avif" srcSet={srcSet(id, 'avif')} sizes="(min-width: 1200px) 530px, (min-width: 768px) 44vw, 88vw" />
                 {/* Variantes produites à l'avance : l'optimiseur de next/image est désactivé (export mobile). */}
@@ -88,7 +86,7 @@ export async function HabitatShowcase({ locale }: { locale: string }) {
               </picture>
               <div className="grid gap-4 px-4 pt-4 pb-5 sm:px-6">
                 <h4 className="m-0 font-display text-h4 font-semibold">
-                  <Link href={`/habitat?espece=${id}`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-accent-text no-underline hover:text-ink">
+                  <Link href={`/habitat?espece=${id}`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-ink no-underline">
                     <span className="underline decoration-1 underline-offset-4">{name}</span>
                     <span aria-hidden="true">→</span>
                   </Link>

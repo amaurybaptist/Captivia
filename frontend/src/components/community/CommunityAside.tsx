@@ -16,16 +16,13 @@ export function RulesDigest({ headingLevel = 2, className }: { headingLevel?: 2 
   return (
     <Card tone="sunken" padding="md" className={cx('grid gap-3', className)}>
       <Heading className="m-0 font-display text-h4 font-semibold text-ink">{t('aside.rulesTitle')}</Heading>
-      <ol className="m-0 grid list-none gap-3 p-0">
-        {(['one', 'two', 'three'] as const).map((key, index) => (
-          <li key={key} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 text-ui text-ink-2">
-            <span aria-hidden="true" className="font-mono text-meta text-ink">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span>{t(`aside.rule.${key}`)}</span>
+      <ul className="m-0 grid list-none gap-3 p-0">
+        {(['one', 'two', 'three'] as const).map((key) => (
+          <li key={key} className="border-t border-line pt-3 text-ui text-ink-2">
+            {t(`aside.rule.${key}`)}
           </li>
         ))}
-      </ol>
+      </ul>
       <Link href="/communaute/regles" className="inline-flex min-h-11 items-center justify-self-start text-ui font-medium text-accent-text underline underline-offset-2">
         {t('aside.rulesLink')}
       </Link>

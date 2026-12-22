@@ -27,6 +27,8 @@ import {
   type Action,
   type TrustKey,
 } from './content';
+import PlaceScene from '@/components/ui/PlaceScene';
+import type { Place } from '@/lib/place';
 import { DayScene } from './DayScene';
 import { HabitatShowcase } from './HabitatShowcase';
 import { SpeciesSearch } from './SpeciesSearch';
@@ -136,14 +138,18 @@ export async function Hero({ locale }: Props) {
 
 /* -------------------------------------------------------------------------------------------- */
 
+const PROFILE_PLACE: Record<string, Place> = { gecko: 'desert', aquarium: 'water', dog: 'dog' };
+
 export async function Profiles({ locale }: Props) {
   const { title, items } = await profilesContent(locale);
   return (
     <Section labelledBy="landing-profiles" tone="surface">
       <SectionHeader level={2} id="landing-profiles" title={title} />
-      <ul className="m-0 mt-8 grid list-none gap-10 p-0 md:grid-cols-3 md:gap-8">
+      <ul className="m-0 mt-8 grid list-none gap-5 p-0 md:grid-cols-3">
         {items.map((item) => (
-          <li key={item.key} className="grid content-start gap-3">
+          <li key={item.key} data-place={PROFILE_PLACE[item.key]} className="flex flex-col overflow-hidden rounded-card bg-tint">
+            <PlaceScene place={PROFILE_PLACE[item.key]} sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[8/5]" />
+            <div className="grid flex-1 content-start gap-3 px-5 pt-5 pb-6">
             <h3 className="m-0 text-h3 text-ink">{item.title}</h3>
             <ul className="m-0 grid list-none gap-0 p-0">
               {item.points.map((point) => (
@@ -153,6 +159,7 @@ export async function Profiles({ locale }: Props) {
               ))}
             </ul>
             <ArrowLink {...item.action} />
+            </div>
           </li>
         ))}
       </ul>
@@ -183,14 +190,12 @@ export async function Paper({ locale }: Props) {
 /* -------------------------------------------------------------------------------------------- */
 
 function TourRow({
-  index,
   label,
   title,
   body,
   preview,
   reverse = false,
 }: {
-  index: number;
   label: string;
   title: string;
   body: string;
@@ -200,10 +205,7 @@ function TourRow({
   return (
     <li className="grid items-center gap-x-12 gap-y-6 lg:grid-cols-12">
       <div className={cx('lg:col-span-5', reverse && 'lg:order-2 lg:col-start-8')}>
-        <p className="m-0 flex items-center gap-3 font-mono text-meta text-ink-2">
-          <span aria-hidden="true">{String(index).padStart(2, '0')}</span>
-          <span>{label}</span>
-        </p>
+        <p className="m-0 text-ui text-ink-2">{label}</p>
         <h3 className="mt-3 mb-0 text-h3 text-ink">{title}</h3>
         <p className="mt-3 mb-0 max-w-[32rem] text-body text-ink-2">{body}</p>
       </div>
@@ -216,7 +218,7 @@ export async function TourMore({ locale }: Props) {
   const { title, items } = await moreContent(locale);
   return (
     <div className="mt-12 sm:mt-18">
-      <h3 id="landing-more" className="m-0 border-t-2 border-ink pt-4 text-h3 text-ink">
+      <h3 id="landing-more" className="m-0 border-t border-line-strong pt-4 text-h3 text-ink">
         {title}
       </h3>
       <ul aria-labelledby="landing-more" className="m-0 mt-2 grid list-none gap-x-12 p-0 lg:grid-cols-2">
@@ -251,9 +253,9 @@ export async function Tour({ locale }: Props) {
         <li>
           <HabitatShowcase locale={locale} />
         </li>
-        <TourRow index={2} {...tour.record} preview={<HealthRecordPreview locale={locale} />} />
-        <TourRow index={3} reverse {...tour.reminders} preview={<RemindersPreview locale={locale} />} />
-        <TourRow index={4} {...tour.species} preview={<SpeciesPreview locale={locale} />} />
+        <TourRow {...tour.record} preview={<HealthRecordPreview locale={locale} />} />
+        <TourRow reverse {...tour.reminders} preview={<RemindersPreview locale={locale} />} />
+        <TourRow {...tour.species} preview={<SpeciesPreview locale={locale} />} />
       </ol>
       <TourMore locale={locale} />
     </Section>
@@ -455,7 +457,7 @@ export async function Faq({ locale }: Props) {
         <h2 id="landing-faq" className="m-0 text-h2 text-ink lg:col-span-4">
           {title}
         </h2>
-        <div className="border-t-2 border-ink lg:col-span-8">
+        <div className="border-t border-line-strong lg:col-span-8">
           {items.map(({ key, question, answer }) => (
             <details key={key} className="group border-b border-line">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-h4 text-ink [&::-webkit-details-marker]:hidden">
@@ -479,12 +481,15 @@ export async function FinalCta({ locale }: Props) {
   const { title, body, primary, secondary } = await finalContent(locale);
   return (
     <Section labelledBy="landing-final" tone="sunken">
-      <div className="max-w-xl">
+      <div data-place="cat" className="overflow-hidden rounded-card bg-tint lg:grid lg:grid-cols-2">
+        <PlaceScene place="cat" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[8/5] lg:order-2 lg:aspect-auto" />
+        <div className="px-5 py-7 sm:px-8 lg:px-10 lg:py-16">
         <h2 id="landing-final" className="m-0 text-h1 text-ink">
           {title}
         </h2>
         <p className="mt-4 mb-0 text-body text-ink-2">{body}</p>
         <Actions primary={primary} secondary={secondary} />
+        </div>
       </div>
     </Section>
   );

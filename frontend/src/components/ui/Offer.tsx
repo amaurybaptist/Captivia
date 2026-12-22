@@ -17,14 +17,13 @@ export interface LockedSlotProps {
 
 /**
  * Emplacement verrouillé, à la place de la carte « Ajouter un animal » quand la limite est
- * atteinte (invité et compte gratuit : 1 animal). Cadre en pointillés comme une case de carnet
- * encore libre, cadenas au trait, la valeur avant le prix. Jamais de flou ni de modale imposée.
+ * atteinte (invité et compte gratuit : 1 animal). Fond creusé, cadenas au trait, la valeur avant le prix. Jamais de flou ni de modale imposée.
  */
 export function LockedSlot({ title, value, action, badge, className }: LockedSlotProps) {
   return (
     <div
       className={cx(
-        'flex min-h-full flex-col justify-between gap-4 rounded-card border border-dashed border-line-strong p-5',
+        'flex min-h-full flex-col justify-between gap-4 rounded-card bg-sunken p-5',
         className,
       )}
     >

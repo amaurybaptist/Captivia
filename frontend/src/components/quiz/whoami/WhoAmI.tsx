@@ -168,7 +168,8 @@ function Game({ owner }: { owner: string }) {
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-2">
           {todays ? (
-            <Card as="section" title={t('daily.title')} titleId="who-daily">
+            // Toujours le même décor : il ne doit rien souffler de la réponse.
+            <Card as="section" place="garden" title={t('daily.title')} titleId="who-daily">
               <div className="grid gap-4">
                 <div className="grid gap-1">
                   <p className="m-0 font-mono text-ui text-ink">{t('number', { number: todays.number })}</p>

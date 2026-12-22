@@ -23,7 +23,6 @@ import {
   Skeleton,
   SkeletonGroup,
   Toast,
-  AnimalSilhouette,
   buttonClasses,
   silhouetteKindOf,
 } from '@/components/ui';
@@ -204,7 +203,6 @@ export default function AnimalsListPage() {
           headingLevel={2}
           title={t('animals.list.loadError')}
           benefit={t('animals.sheet.retryBenefit')}
-          illustration={<AnimalSilhouette kind="other" size={72} />}
           action={
             <Button
               onClick={() => {
@@ -222,7 +220,6 @@ export default function AnimalsListPage() {
           headingLevel={2}
           title={t('animals.noAnimals')}
           benefit={t('animals.list.emptyBenefit')}
-          illustration={<AnimalSilhouette kind="reptile" size={72} />}
           action={<Button onClick={() => setAddOpen(true)}>{t('animals.addAnimal')}</Button>}
         />
       ) : animals.length > MAX_CARDS ? (

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Badge, IucnBadge } from '@/components/ui';
+import { placeOf } from '@/lib/place';
 import { speciesPath } from '@/lib/platform';
 import { groupLabelKey, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 import { PhotoCreditLinks } from './PhotoCredits';
@@ -49,22 +50,23 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
     <li
       ref={ref}
       data-testid="species-card"
-      className="relative grid grid-cols-[5.5rem_minmax(0,1fr)] content-start gap-4 rounded-card border border-line bg-surface p-3 text-ink transition-colors focus-within:border-line-field hover:border-line-field sm:grid-cols-1 sm:gap-3 sm:p-3"
+      data-place={placeOf(species.silhouette)}
+      className="relative grid grid-cols-[7rem_minmax(0,1fr)] overflow-hidden rounded-card bg-tint text-ink sm:grid-cols-1 sm:content-start"
     >
       <SpeciesPhotoFigure
         state={photo}
         alt={t('speciesSearch.photoAlt', { name: display.name })}
         fallbackKind={species.silhouette}
         ratio="fill"
-        sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 6rem"
+        sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 7rem"
         creditPlacement="external"
-        className="size-22 sm:aspect-[3/2] sm:h-auto sm:w-full"
+        className="h-full min-h-28 [&_.cv-photo]:rounded-none sm:aspect-[3/2] sm:h-auto sm:min-h-0 sm:w-full"
       />
-      <div className="grid min-w-0 content-start gap-1 sm:px-1 sm:pb-1">
+      <div className="grid min-w-0 content-start gap-1 px-4 py-3">
         <h3 className="m-0 text-h4 leading-snug">
           <Link
             href={speciesPath(species.id)}
-            className="text-ink no-underline after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
+            className="text-ink no-underline hover:underline after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
           >
             <SpeciesName display={display} />
           </Link>

@@ -16,6 +16,7 @@ import { isNative, useIsNative } from '@/lib/platform';
 import { fileSlug, saveOrShareFile } from '@/lib/save-file';
 import { webPageUrl } from '@/lib/site-url';
 import { storedChecks, workshopChecksKey, writeChecks } from '@/lib/guide-checks';
+import { placeOfHabitat } from '@/lib/place';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
 import { HABITAT_CSS, habitatBodyHtml } from '@/lib/habitat/studio/printable';
@@ -363,7 +364,7 @@ export default function HabitatStudio() {
 
       <div className="habitat-studio-bench">
         <div className="habitat-studio-stage">
-          <figure ref={stage} className="habitat-studio-frame m-0" data-layout={species.layout}>
+          <figure ref={stage} className="habitat-studio-frame m-0" data-layout={species.layout} data-place={placeOfHabitat(species)}>
             {sceneOn ? (
               <ErrorBoundary fallback={<div className="p-6">{plan}</div>}>
                 <StudioScene

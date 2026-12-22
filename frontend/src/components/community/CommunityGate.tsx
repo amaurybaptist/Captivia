@@ -69,10 +69,15 @@ function Introduction({ title, lead, actions, actFirst = false }: { title: strin
     { key: 'private', Icon: Lock },
   ] as const;
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-      <div className="grid content-start gap-6 lg:col-span-7">
-        <SectionHeader title={title} description={lead} />
-        {actFirst ? <div className="flex flex-wrap items-center gap-3 pb-2">{actions}</div> : null}
+    <div className="grid gap-8">
+      <header data-place="aviary" className="cv-bleed grid overflow-hidden rounded-card bg-tint lg:grid-cols-2">
+        <div className="grid content-center gap-5 px-4 pt-3 pb-6 sm:px-6 lg:px-8 lg:py-10">
+          <SectionHeader title={title} description={lead} />
+          {actFirst ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+        </div>
+        <CommonsPhoto photo="cockatiels" ratio="3/2" sizes="(min-width: 1024px) 45vw, 100vw" className="order-first lg:order-none [&_.cv-photo]:rounded-none [&_figcaption]:px-4 [&_figcaption]:pb-2 sm:[&_figcaption]:px-6" />
+      </header>
+      <div className="grid max-w-3xl content-start gap-6">
         <ul className="m-0 grid list-none gap-0 divide-y divide-line p-0">
           {points.map(({ key, Icon }) => (
             <li key={key} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 py-4 first:pt-0">
@@ -92,7 +97,6 @@ function Introduction({ title, lead, actions, actFirst = false }: { title: strin
           </Link>
         </p>
       </div>
-      <CommonsPhoto photo="cockatiels" ratio="4/3" className="content-start lg:col-span-5" />
     </div>
   );
 }

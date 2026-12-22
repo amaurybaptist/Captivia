@@ -81,7 +81,7 @@ export async function HealthRecordPreview({ locale }: Props) {
         <AnimalCard
           name={SAMPLE_DOG}
           latin="Canis lupus familiaris"
-          kind="mammal"
+          kind="dog"
           headingLevel={4}
           photo={{ ...dog, alt: '', sizes: '(min-width: 1024px) 220px, 90vw', creditPlacement: 'external' }}
           status={<Badge tone="warn" dot>{t('sample.vaccineDueSoon')}</Badge>}

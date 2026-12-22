@@ -232,11 +232,9 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
 export default function QuizHome({ locale, onRanked, rankedLevel, ...free }: QuizHomeProps) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-2">
+      <FreeSetup {...free} />
       {/* Au pouce, les autres jeux viennent avant le classement, qui est long. */}
-      <div className="grid content-start gap-8">
-        <FreeSetup {...free} />
-        <OtherGames />
-      </div>
+      <OtherGames className="lg:order-last lg:col-span-2" />
       <RankedSetup locale={locale} rankedLevel={rankedLevel} onRanked={onRanked} />
     </div>
   );

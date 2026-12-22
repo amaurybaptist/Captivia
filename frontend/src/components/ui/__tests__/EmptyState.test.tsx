@@ -16,7 +16,7 @@ describe('ui/EmptyState', () => {
     expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 
-  it('illustration décorative, niveau de titre et format page', () => {
+  it('format page : décor de l’animal, décoratif, à la place de la silhouette', () => {
     const { container } = render(
       <EmptyState
         title="Aucun animal"
@@ -24,11 +24,19 @@ describe('ui/EmptyState', () => {
         illustration={<AnimalSilhouette kind="reptile" />}
         headingLevel={2}
         size="page"
+        place="desert"
       />,
     );
-    expect(screen.getByRole('heading', { level: 2, name: 'Aucun animal' }).className).toContain('text-h3');
-    const illustration = container.querySelector('svg')!.parentElement!;
-    expect(illustration).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('heading', { level: 2, name: 'Aucun animal' }).className).toContain('text-h2');
+    expect(container.querySelector('[data-place="desert"] .cv-scene')).toBeInTheDocument();
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('format en ligne : la silhouette reste décorative', () => {
+    const { container } = render(<EmptyState title="Aucune pesée" benefit="Une pesée par mois suffit." illustration={<AnimalSilhouette kind="reptile" />} />);
+    expect(container.querySelector('svg')!.parentElement!).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.cv-scene')).not.toBeInTheDocument();
   });
 });

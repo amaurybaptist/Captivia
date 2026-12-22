@@ -301,6 +301,8 @@
     font-optical-sizing: auto;
     letter-spacing: -0.018em;
     text-wrap: balance;
+    /* « Einrichtungsratgeber » ne tient pas sur 320 px : le mot se coupe, avec son trait d'union. */
+    overflow-wrap: break-word;
   }
 
   /* Chiffres alignés partout où l'on lit des mesures. */
@@ -1276,7 +1278,8 @@
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
-    color: var(--ink-3);
+    background: var(--tint);
+    color: var(--ink-2);
   }
   /* Crédit en cartouche (Figure creditPlacement="overlay") : papier presque opaque, au-dessus du grain. */
   .cv-photo__credit {

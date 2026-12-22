@@ -28,6 +28,13 @@ const PLACE_OF_KIND: Record<SilhouetteKind, Place> = {
 
 export const placeOf = (kind: SilhouetteKind): Place => PLACE_OF_KIND[kind];
 
+/** Milieu d'un habitat de l'atelier : l'eau, le sec des espèces de sol, la verdure de celles qui grimpent. */
+export function placeOfHabitat({ group, layout }: { group: string; layout: string }): Place {
+  if (layout === 'freshwater' || layout === 'marine' || layout === 'paludarium') return 'water';
+  if (group === 'mammal') return 'cat';
+  return layout === 'burrowing' || (group === 'reptile' && layout === 'terrestrial') ? 'desert' : 'garden';
+}
+
 /** Décor du jour et de la nuit (`public/images/places`, voir CREDITS.md) : le soir, chien et chat sont au salon. */
 export const PLACE_IMAGES: Record<Place, { day: string; night: string }> = {
   dog: { day: 'dog-day', night: 'home-night' },

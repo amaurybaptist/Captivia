@@ -1,6 +1,8 @@
 import type { ElementType, ReactNode } from 'react';
 import Figure, { type FigureRatio, type FigureSource, type PhotoCredit } from './Figure';
 import MediaCard from './MediaCard';
+import PlaceScene from './PlaceScene';
+import { placeOf } from '@/lib/place';
 import type { SilhouetteKind } from './AnimalSilhouette';
 
 export interface AnimalFact {
@@ -27,7 +29,7 @@ export interface AnimalCardProps {
         creditPlacement?: 'caption' | 'overlay' | 'external';
       }
     | { src: string; alt: string; userPhoto: true };
-  /** Silhouette de repli (classe animale). */
+  /** Classe animale : décide du décor et de la teinte. */
   kind?: SilhouetteKind;
   /** Pastilles d'état (`TaskPill`, `Badge`, `PremiumBadge`). */
   status?: ReactNode;
@@ -48,7 +50,7 @@ export interface AnimalCardProps {
 }
 
 /**
- * Carte d'animal du tableau de bord « aujourd'hui » : photo (ou silhouette), nom en Fraunces,
+ * Carte d'animal du tableau de bord « aujourd'hui » : photo (ou décor de son milieu), nom en Fraunces,
  * espèce en latin, pastilles d'état, faits chiffrés en mono. L'animal est le centre de l'app.
  *
  * @example
@@ -74,6 +76,7 @@ export default function AnimalCard({
   children,
   className,
 }: AnimalCardProps) {
+  const place = placeOf(kind);
   const media = photo ? (
     'userPhoto' in photo ? (
       <Figure src={photo.src} alt={photo.alt} userPhoto ratio={ratio} fallbackKind={kind} sizes={sizes} />
@@ -91,7 +94,7 @@ export default function AnimalCard({
       />
     )
   ) : (
-    <Figure ratio={ratio} fallbackKind={kind} />
+    <PlaceScene place={place} className={ratio === '16/9' ? 'aspect-video' : 'aspect-[4/3]'} sizes={sizes} />
   );
 
   return (
@@ -109,6 +112,7 @@ export default function AnimalCard({
       href={href}
       linkAs={linkAs}
       footer={actions}
+      place={place}
       className={className}
     >
       {status ? <div className="flex flex-wrap gap-1.5">{status}</div> : null}

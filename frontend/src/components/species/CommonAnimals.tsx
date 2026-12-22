@@ -6,10 +6,13 @@ import { Link } from '@/i18n/navigation';
 import { AnimalSilhouette, Button, silhouetteKindOf } from '@/components/ui';
 import { COMMON_SPECIES, COMMON_SPECIES_FIRST } from '@/content/common-species';
 import { curatedSpeciesPhoto } from '@/content/species-photos';
+import { placeOf } from '@/lib/place';
 import { speciesPath } from '@/lib/platform';
 import { speciesDisplayName } from '@/lib/species';
 import { PhotoCredits } from './PhotoCredits';
 import { SpeciesName } from './SpeciesName';
+
+const TILE = '(min-width: 1024px) 18rem, (min-width: 768px) 30vw, 46vw';
 
 /**
  * Accès direct aux animaux courants : noms, photos du site et liens connus d'avance, donc présents
@@ -26,28 +29,29 @@ export function CommonAnimals({ headingId }: { headingId: string }) {
   }));
   const hidden = items.length - COMMON_SPECIES_FIRST;
   return (
-    <section aria-labelledby={headingId} className="species-explorer__surface grid gap-3">
-      <h2 id={headingId} className="m-0 text-h4">
+    <section aria-labelledby={headingId} className="species-explorer__surface grid gap-4">
+      <h2 id={headingId} className="m-0 text-h3">
         {t('commonTitle')}
       </h2>
-      <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 min-[22rem]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 lg:grid-cols-4">
         {items.map((species, index) => (
           <li key={species.id} className={!all && index >= COMMON_SPECIES_FIRST ? 'hidden' : undefined}>
             <Link
               href={speciesPath(species.id)}
-              className="grid min-h-16 grid-cols-[3rem_minmax(0,1fr)] items-center gap-3 rounded-control border border-line bg-surface p-2 text-ink no-underline transition-colors hover:border-line-field hover:bg-sunken"
+              data-place={placeOf(silhouetteKindOf(species.group))}
+              className="grid h-full grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-card bg-tint text-ink no-underline hover:underline"
             >
-              <span className="grid size-12 place-items-center overflow-hidden rounded-control bg-sunken text-ink-3">
+              <span className="grid aspect-[4/3] place-items-center overflow-hidden text-ink-2">
                 {species.photo ? (
                   <picture className="block size-full">
-                    {species.photo.sources?.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} sizes="3rem" />)}
-                    <img src={species.photo.src} srcSet={species.photo.srcSet} sizes="3rem" alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                    {species.photo.sources?.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={TILE} />)}
+                    <img src={species.photo.src} srcSet={species.photo.srcSet} sizes={TILE} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
                   </picture>
                 ) : (
-                  <AnimalSilhouette kind={silhouetteKindOf(species.group)} size={32} />
+                  <AnimalSilhouette kind={silhouetteKindOf(species.group)} size={64} />
                 )}
               </span>
-              <span className="min-w-0 text-ui leading-snug font-medium hyphens-auto break-words">
+              <span className="min-w-0 px-3 py-2.5 text-body leading-snug font-semibold hyphens-auto break-words">
                 <SpeciesName display={species.display} />
               </span>
             </Link>
