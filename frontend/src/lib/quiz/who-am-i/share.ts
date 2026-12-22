@@ -11,7 +11,7 @@ export function resultLine(result: Result, copy: WhoAmICopy): string {
     : result.clues === 1
       ? copy.share.foundOne
       : copy.share.found;
-  return fill(template, { clues: result.clues, total: TOTAL_CLUES });
+  return fill(template, { clues: result.clues, total: result.total ?? TOTAL_CLUES });
 }
 
 /**
@@ -24,6 +24,6 @@ export function shareText(
   { number, url }: { number?: number; url?: string } = {},
 ): string {
   const title = number === undefined ? copy.share.freeTitle : fill(copy.share.title, { number });
-  const dots = '●'.repeat(result.clues) + '○'.repeat(TOTAL_CLUES - result.clues);
+  const dots = '●'.repeat(result.clues) + '○'.repeat((result.total ?? TOTAL_CLUES) - result.clues);
   return [title, resultLine(result, copy), dots, url].filter(Boolean).join('\n');
 }
