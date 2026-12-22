@@ -191,8 +191,9 @@ seulement si `isNative()` :
 - `appUrlOpen` et `App.getLaunchUrl()` (lien ouvert à froid, traité une seule fois) →
   `mapWebUrlToAppRoute` → `router.push` (§ 8.5) ;
 - rappels locaux puis push natif : synchronisation après la connexion (invité compris), à chaque
-  retour au premier plan (`appStateChange`) et après la création d'un soin (`captivia:care-scheduled`),
-  annulation à la déconnexion, notification touchée (locale ou distante) → fiche de l'animal (§ 7) ;
+  retour au premier plan (`appStateChange`) et après tout changement d'un soin ou d'un réglage
+  (`src/lib/care-events.ts`), annulation à la déconnexion, notification touchée (locale ou distante)
+  → le soin dans l'agenda (§ 7) ;
 - explication préalable (`NotificationPrimer`) avant la demande de permission système (§ 7.1) ;
 - **bouton retour Android** (`backButton`) : ferme d'abord une fenêtre modale ouverte (Échap), sinon
   `history.back()` si la WebView a un historique, sinon `App.exitApp()`.
@@ -221,28 +222,32 @@ lien vers un paiement web dans l'app (règle 3.1.1). Xcode : ajouter la capacit�
 
 ## 7. Notifications locales
 
-`@capacitor/local-notifications` (W6-06) : rappels de routines, médicaments, vaccins et RDV programmés
-sur l'appareil, fonctionnent hors ligne. Icône Android `ic_stat_captivia` (silhouette blanche sur fond transparent, versionnée dans
+`@capacitor/local-notifications` (W6-06) : rappels de routines, médicaments, vaccins, RDV et
+rappels personnels programmés sur l'appareil, fonctionnent hors ligne. Icône Android `ic_stat_captivia` (silhouette blanche sur fond transparent, versionnée dans
 `mobile/android-template/res/drawable-*/` : à copier après `cap add android`, § 11.2), couleur `#0aa678` (`capacitor.config.ts`). Android 13+ :
 demander `POST_NOTIFICATIONS` ; Android 14+ : `SCHEDULE_EXACT_ALARM` seulement si nécessaire. Le push
 distant (FCM/APNs, W6-07) complète ces rappels : § 7.3.
 
 ### 7.1 Fonctionnement (`src/lib/local-reminders.ts`)
 
-- **Source** : `GET /users/me/agenda` sur les **30 prochains jours** (routines, médicaments, rappels de
-  vaccin, RDV vétérinaires ; disponible pour les invités). Seuls les soins « à faire » à venir sont
-  programmés ; une échéance « journée entière » sonne à **9 h** locale ce jour-là.
-- **Identifiants stables** : FNV-1a de l'identifiant d'agenda (`<type>:<source>:<instant>`), entier
-  31 bits ; un même soin garde le même numéro d'une synchronisation à l'autre (il est remplacé, jamais
-  dupliqué). Collision (rarissime) : identifiant libre suivant, dans l'ordre chronologique.
-- **Limite iOS** : 64 notifications locales en attente par app → les **64 plus proches**.
+- **Source** : la liste `reminders` de `GET /users/me/agenda?reminders=1` sur les **30 prochains
+  jours** (invités compris). Le serveur y donne l'instant exact et le texte de chaque rappel : reports,
+  heures calmes, rendez-vous à l'avance et vaccins à J-30 compris. L'app la programme telle quelle et
+  ne calcule aucune heure.
+- **Identifiants stables** : FNV-1a de l'identifiant du rappel, entier 31 bits ; un même rappel garde
+  le même numéro d'une synchronisation à l'autre (il est remplacé, jamais dupliqué). Collision
+  (rarissime) : identifiant libre suivant, dans l'ordre chronologique. Les numéros 1 et 2 sont
+  réservés (invitation à rouvrir l'app, essai).
+- **Limite du système** (`PENDING_LIMIT`) : 64 notifications en attente sur iOS ; 450 sur Android, sous
+  les 500 alarmes permises par app. Au-delà, les plus proches sont programmées et la dernière place
+  invite à rouvrir l'app, une minute après le dernier rappel : la suite se programme à ce moment-là.
 - **Annulation** : à chaque synchronisation, les rappels Captivia en attente (marqués
   `extra.kind = 'captivia-agenda'` ou mémorisés) qui ne font plus partie du plan sont annulés ; les
   autres notifications ne sont pas touchées.
 - **Hors ligne** : la dernière liste connue (Preferences, propre au compte) est reprogrammée ; les
-  soins passés en sont retirés. Une session refusée (401/403) ne reprogramme rien.
-- **Déclencheurs** (`NativeBridge`) : connexion ou essai invité, retour au premier plan, bouton des
-  paramètres. Déconnexion : tout est annulé et la liste oubliée.
+  rappels passés en sont retirés. Une session refusée (401/403) ne reprogramme rien.
+- **Déclencheurs** (`NativeBridge`) : connexion ou essai invité, retour au premier plan, soin créé,
+  coché, reporté, modifié ou supprimé, réglage changé, bouton des paramètres. Déconnexion : tout est annulé et la liste oubliée.
 - **Permission** (une seule autorisation système pour les rappels locaux et le push natif) : jamais
   au lancement à froid. Une **explication préalable** (`NotificationPrimer` : « Être prévenu à
   l'heure des soins ? », boutons « Activer les rappels » / « Plus tard ») est proposée **une seule
@@ -255,7 +260,10 @@ distant (FCM/APNs, W6-07) complète ces rappels : § 7.3.
 - **Couper les rappels** (paramètres de notifications → « Sur cet appareil », carte native qui
   remplace le Web Push dans l'app) : tous les rappels programmés sont annulés et plus rien n'est
   programmé jusqu'à réactivation.
-- **Clic** sur un rappel : `localNotificationActionPerformed` → fiche de l'animal (`animalDetailPath`).
+- **Essai** : le bouton « Envoyer un essai » des paramètres fait sonner ce téléphone, même sans push
+  natif (`sendTestReminder`).
+- **Clic** sur un rappel : `localNotificationActionPerformed` → le soin dans l'agenda, au jour voulu
+  (`localReminderRoute`, `src/lib/care-link.ts`).
 - **Android** : canal `captivia-reminders-v2` (importance haute, nom traduit, **visibilité privée** :
   sur l'écran verrouillé, « contenu masqué » — le titre d'un rappel peut contenir le nom d'un
   médicament, sa dose ou le nom du vétérinaire), `allowWhileIdle`. La visibilité d'un canal existant
@@ -308,7 +316,7 @@ appareil. Canaux, heures calmes et repli par e-mail : [AGENDA-ET-RAPPELS.md](AGE
 **Anti-doublon avec les rappels locaux (§ 7.1)** : un rappel n'est retenu côté serveur que si l'app
 programme **réellement ce rappel-là, à cet instant-là** (revue de sécurité W6-07, constat 1). Après
 chaque synchronisation réussie depuis le réseau, l'app envoie `localRemindersUntil` (fin de
-l'horizon de 30 jours, ou instant du 64ᵉ rappel si la limite iOS est atteinte) et
+l'horizon de 30 jours, ou instant du dernier rappel programmé si la limite du système est atteinte) et
 `localRemindersAsOf` (`generatedAt` de l'agenda programmé, horloge serveur). Le serveur ne pousse
 **pas** à cet appareil un rappel qui remplit toutes ces conditions (`localReminderFor`,
 `coveredLocally`) :
@@ -327,7 +335,7 @@ réglages.
 **Cycle de vie du jeton** (`src/lib/native-push.ts`) :
 
 - enregistré (`POST /users/me/device-tokens`) seulement si la permission est accordée, après chaque
-  synchronisation des rappels (lancement avec session, retour au premier plan, soin créé, bouton des
+  synchronisation des rappels (lancement avec session, retour au premier plan, soin changé, bouton des
   paramètres) : `lastSeenAt` reste à jour ;
 - rafraîchi : nouvel événement `registration` → renvoyé avec `previousToken` (l'ancien est supprimé) ;
 - retiré : déconnexion (`/auth/logout` avec `deviceToken` + `DELETE`), « Couper les rappels sur ce
@@ -343,8 +351,8 @@ réglages.
 - un jeton enregistré par un autre compte (téléphone prêté, déconnexion hors ligne) lui est retiré ;
   le compte qui le reprend reste plafonné à 10 installations (les moins récemment vues partent).
 
-**Notification touchée** : `pushNotificationActionPerformed` → `data.animalId` → fiche de l'animal
-(`animalDetailPath`), sinon l'agenda. Au premier plan, la notification est affichée aussi
+**Notification touchée** : `pushNotificationActionPerformed` → le soin dans l'agenda
+(`pushNotificationRoute`), sinon la fiche de l'animal. Au premier plan, la notification est affichée aussi
 (`presentationOptions` de `capacitor.config.ts`).
 
 **Contrat API** (JWT, invités compris, 30 requêtes / min / IP) :

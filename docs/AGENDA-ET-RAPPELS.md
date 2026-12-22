@@ -107,7 +107,33 @@ envoyait sans que personne l'ait choisie, n'est pas appliquée.
 rendez-vous et de vaccins, avec une alerte sur ces deux derniers (`alarms=0` pour les retirer). Le
 jeton est personnel, révocable et stocké haché.
 
-## 5. Configuration du serveur
+## 5. Écrans
+
+| Écran | Adresse | Rôle |
+|---|---|---|
+| Aujourd'hui | `/mes-animaux` | Soins du jour à cocher, oubliés, repères de santé, sept jours à venir, note du jour |
+| Agenda | `/agenda` | Vue Liste, ou Mois avec `?vue=mois&jour=AAAA-MM-JJ` ; filtres `animal`, `type`, `periode` dans l'adresse |
+| Rappels | `/parametres/notifications` | Où ils arrivent, essai, canal, heures calmes, délai de report, fuseau, rappels personnels |
+| Grade | `/parametres/grade` | Points, barème, prochain grade |
+
+Les anciennes adresses `/agenda/calendrier`, `/parametres/notifications/avance` et
+`/parametres/grade/rapports` redirigent, dans le navigateur comme dans l'app (`lib/deep-links.ts`).
+
+- Le code partagé par les écrans est dans `frontend/src/components/care/` : `useAgenda` (lecture,
+  relecture au retour sur l'onglet), `useCareActions` (cocher, passer, reporter, annuler), `CareRow`,
+  `CareFormDialog` (ajout et modification), `CareFeedback` (confirmations avec « Annuler »).
+- « En retard » vient de `late`, « aujourd'hui » de `today` : l'écran ne recalcule ni l'un ni l'autre.
+- Un geste s'affiche tout de suite, puis s'enregistre. Un échec remet l'ancien état et le dit.
+- « Reporter » ne concerne que le rappel : le soin reste à faire, à son heure. Un rendez-vous ne se
+  reporte pas ainsi : on en change la date.
+- Une notification ouvre `/agenda?…&action=done|snooze` (`lib/care-link.ts`, repris dans
+  `public/sw.js`) : le geste est fait à l'ouverture, avec la même annulation.
+- Si aucun rappel ne peut arriver, un bandeau le dit sur Aujourd'hui et sur l'Agenda, avec le geste
+  qui convient à l'appareil (`useReachability.ts`). « Masquer » vaut un mois.
+- Si l'heure de l'appareil diffère de celle du compte, `TimeZonePrompt` propose de la suivre. Rien ne
+  change sans réponse.
+
+## 6. Configuration du serveur
 
 | Variable | Rôle |
 |---|---|
@@ -121,7 +147,7 @@ donne l'heure du dernier passage : plus de 35 minutes sans passage est une panne
 
 Sur un iPhone ou un iPad, le Web Push demande iOS 16.4 et l'ajout du site à l'écran d'accueil.
 
-## 6. Tests
+## 7. Tests
 
 `DATABASE_URL` choisit la base ; jamais celle de production.
 
@@ -132,3 +158,6 @@ npm --prefix backend test -- --runInBand test/agenda.e2e-spec.ts test/care-statu
 
 `grade.service.spec.ts` compare sur 400 jours, changements d'heure compris, l'agenda, les rappels
 programmés par l'app, ceux du serveur et le flux iCalendar : toute divergence fait échouer la suite.
+
+Côté écran : `npx jest src/components/care src/app/__tests__ src/lib/__tests__` dans `frontend/`, puis
+le parcours complet avec `npx playwright test e2e/smoke/animals.spec.ts e2e/smoke/tools.spec.ts`.

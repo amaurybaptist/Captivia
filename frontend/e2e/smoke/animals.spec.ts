@@ -1,17 +1,5 @@
-import { expect, fixture, signIn, test, type MockAgendaItem, type MockAnimal } from '../support/test';
-
-/** Jour local `YYYY-MM-DD` décalé de `offset` jours, et instant ISO à `hour` heures ce jour-là. */
-const day = (offset: number) => {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-const at = (offset: number, hour: number) => {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  d.setHours(hour, 0, 0, 0);
-  return d.toISOString();
-};
+import { mockCare, mockDay } from '../support/mock-api';
+import { expect, fixture, signIn, test, type MockAnimal } from '../support/test';
 
 /** Ajout d'un animal par le parcours en étapes : espèce, puis nom et naissance. */
 async function addKaa(page: import('@playwright/test').Page) {
@@ -40,58 +28,73 @@ test.describe('Mes animaux', () => {
     await expect(page.getByText('Étape 1 sur 3')).toBeVisible();
   });
 
-  test('aujourd’hui : soins du jour, alertes, frise, carte, conseil et offre', async ({ page, api }) => {
+  test('aujourd’hui : soins à cocher d’un geste, oubliés, suite et repères de santé', async ({ page, api }) => {
     api.animals = [{ ...fixture<MockAnimal>('animal'), speciesName: 'Boa constrictor' }];
-    api.collections = {
-      measurements: [{ id: 'w1', weightKg: 2.34, heightCm: null, measuredAt: at(-41, 10), notes: null }],
-      vaccinations: [
-        { id: 'v1', name: 'Vermifuge', date: at(-200, 10), nextDueDate: `${day(-3)}T00:00:00.000Z`, batchNumber: null, vetName: null, notes: null },
-      ],
-    };
-    const base = { animalId: 'animal-e2e-1', animalName: 'Kaa', detail: null, sourceId: 's' };
+    api.overview = [
+      {
+        id: 'animal-e2e-1',
+        name: 'Kaa',
+        measurements: [{ id: 'w1', weightKg: 2.34, measuredAt: `${mockDay(-41)}T10:00:00.000Z` }],
+        medications: [],
+        vaccinations: [{ id: 'v1', name: 'Rage', date: `${mockDay(-368)}T00:00:00.000Z`, nextDueDate: `${mockDay(-3)}T00:00:00.000Z` }],
+        nextAppointment: null,
+      },
+    ];
     api.agenda = [
-      { ...base, id: 'a1', date: at(-1, 19), day: day(-1), allDay: false, type: 'routine', title: 'Brumisation', status: 'pending' },
-      { ...base, id: 'a2', date: at(0, 23), day: day(0), allDay: false, type: 'routine', title: 'Nourrissage', status: 'pending' },
-      { ...base, id: 'a3', date: at(3, 14), day: day(3), allDay: false, type: 'vet_appointment', title: 'Dr Martin', status: 'pending' },
-    ] satisfies MockAgendaItem[];
+      mockCare(0, '00:01', { title: 'Brumisation', late: true }),
+      mockCare(0, '23:59', { title: 'Nourrissage' }),
+      mockCare(3, '14:00', { title: 'Dr Martin', type: 'vet_appointment' }),
+    ];
+    api.missed = [mockCare(-1, '19:00', { title: 'Nettoyage du bac', late: true })];
     await page.goto('/mes-animaux');
 
     await expect(page.getByRole('heading', { level: 1, name: "Aujourd'hui" })).toBeVisible();
-    // Agenda des 8 prochains jours, via l'API agenda existante.
-    await expect.poll(() => api.callsTo('GET', '/users/me/agenda').length).toBeGreaterThan(0);
-    const [agendaCall] = api.callsTo('GET', '/users/me/agenda');
-    expect(agendaCall.query.get('from')).toBe(day(0));
-    expect(agendaCall.query.get('to')).toBe(day(7));
+    const day = page.getByRole('region', { name: 'Les soins du jour' });
+    const feeding = day.getByRole('checkbox', { name: /Nourrissage/ });
+    // Visible sans défiler, sur téléphone comme sur ordinateur ; case assez grande pour le pouce.
+    await expect(feeding).toBeInViewport();
+    await expect(day.getByRole('listitem').filter({ hasText: 'Brumisation' })).toContainText('En retard');
+    const target = await day.locator('label').filter({ hasText: 'Nourrissage' }).boundingBox();
+    expect(Math.min(target!.width, target!.height)).toBeGreaterThanOrEqual(44);
 
-    // Pastilles chiffrées : le nombre est le message.
-    const pill = (label: string) => page.locator('span[data-tone]').filter({ hasText: label }).first();
-    await expect(pill("soin aujourd'hui")).toHaveText(/^1\s*soin aujourd'hui$/);
-    await expect(pill('en retard')).toHaveText(/^1\s*en retard$/);
-    await expect(pill('rendez-vous cette semaine')).toHaveText(/^1\s*rendez-vous cette semaine$/);
+    await feeding.check();
+    await expect(day.getByLabel('1 sur 2 notés')).toBeVisible();
+    await expect.poll(() => api.callsTo('PUT', '/users/me/agenda/occurrences').length).toBe(1);
+    expect(api.callsTo('PUT', '/users/me/agenda/occurrences')[0].body).toMatchObject({ type: 'routine', sourceId: 'Nourrissage', status: 'done' });
 
-    // Alertes graduées : rappel dépassé (urgent, role=alert) avant la pesée ancienne.
-    const urgent = page.getByRole('alert').filter({ hasText: 'Rappel de vaccin dépassé : Vermifuge' });
-    await expect(urgent).toBeVisible();
-    await expect(urgent.getByRole('link', { name: 'Voir la fiche de Kaa' })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
-    await expect(page.getByText('Dernière pesée de Kaa il y a 41 jours')).toBeVisible();
+    // Annulation immédiate, depuis la confirmation.
+    await page.getByRole('region', { name: 'Confirmations' }).getByRole('button', { name: 'Annuler' }).click();
+    await expect(feeding).not.toBeChecked();
 
-    // Frise des 7 prochains jours : un élément par soin, statut écrit.
-    const timeline = page.getByRole('list', { name: "Soins d'aujourd'hui et des 7 prochains jours" });
-    await expect(timeline.getByRole('listitem')).toHaveCount(3);
-    await expect(timeline.getByRole('listitem').first()).toContainText('En retard');
-    await expect(page.getByRole('link', { name: "Tout l'agenda" })).toHaveAttribute('href', /\/agenda$/);
+    // Journée terminée : elle se voit.
+    await feeding.check();
+    await day.getByRole('checkbox', { name: /Brumisation/ }).check();
+    await expect(day.getByText('Tout est fait pour aujourd’hui.')).toBeVisible();
 
-    // Carte de l'animal : lien étiré vers la fiche, dernière pesée en grammes.
-    const card = page.locator('article').filter({ has: page.getByRole('link', { name: 'Kaa' }) });
-    await expect(card).toContainText('Boa constrictor');
-    await expect(card).toContainText(/2\s340\sg/);
-    await expect(card.getByRole('link', { name: 'Kaa' })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
+    // Oubliés : à part, faits ou passés.
+    const missed = page.getByRole('region', { name: 'Oubliés ?' });
+    await expect(missed).toContainText('Nettoyage du bac');
+    await missed.getByRole('button', { name: 'Passé : Nettoyage du bac' }).click();
+    await expect(missed).toBeHidden();
 
-    // Conseil tiré de la fiche espèce, et offre : 2e animal verrouillé vers Premium.
-    await expect(page.locator('aside').filter({ hasText: 'Bon à savoir' })).toContainText('Hygiène du terrarium');
-    await expect(page.getByText('Ajouter un deuxième animal')).toBeVisible();
+    // Ce qui arrive et ce qu'il faut surveiller, avec le geste à côté.
+    await expect(page.getByRole('region', { name: 'Ce qui arrive' })).toContainText('Dr Martin');
+    const watch = page.getByRole('region', { name: 'À surveiller' });
+    await expect(watch).toContainText('Rappel du vaccin Rage de Kaa');
+    await expect(watch.getByRole('button', { name: 'Noter une pesée' })).toBeVisible();
+
+    // Carte de l'animal, et 2e animal verrouillé vers Premium sur un compte gratuit.
+    await expect(page.getByRole('link', { name: 'Kaa', exact: true })).toHaveAttribute('href', /\/mes-animaux\/animal-e2e-1$/);
     await expect(page.getByRole('link', { name: 'Découvrir Premium' })).toHaveAttribute('href', /\/parametres\/abonnement$/);
     await expect(page.getByRole('button', { name: 'Ajouter un animal' })).toHaveCount(0);
+  });
+
+  test('aujourd’hui : prévient quand aucun rappel ne peut arriver', async ({ page, api }) => {
+    api.animals = [fixture<MockAnimal>('animal')];
+    api.unreachable = true;
+    await page.goto('/mes-animaux');
+    await expect(page.getByText('Vos rappels ne vous parviennent pas encore')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Renvoyer le lien' })).toBeVisible();
   });
 
   test('liste : animal existant, limite gratuite et lien vers le détail', async ({ page, api }) => {
@@ -117,13 +120,19 @@ test.describe('Mes animaux', () => {
     await expect(page).toHaveURL(/\/mes-animaux\/animal-e2e-1$/);
   });
 
-  test('ajout d’un animal : étapes, envoi à l’API puis affichage sur le tableau de bord', async ({ page, api }) => {
+  test('ajout d’un animal : étapes, premier soin conseillé, puis la journée', async ({ page, api }) => {
+    api.collections['routine-templates'] = [{ id: 't1', type: 'nourrissage', name: 'Repas', frequency: 'weekly', schedule: { time: '18:00', days: [1, 4] } }];
     await page.goto('/mes-animaux');
     await expect(page.getByRole('heading', { level: 2, name: 'Son carnet, prêt en trois étapes' })).toBeVisible();
 
     await addKaa(page);
 
-    await expect(page.getByText('Kaa a été ajouté')).toBeVisible();
+    // Troisième étape : les soins conseillés pour l'espèce, cochés d'avance.
+    await expect(page.getByRole('checkbox', { name: /Repas/ })).toBeChecked();
+    await page.getByRole('button', { name: /^Ajouter/ }).click();
+    await expect.poll(() => api.callsTo('POST', '/users/me/animals/animal-e2e-1/routines').length).toBe(1);
+    expect(api.callsTo('POST', '/users/me/animals/animal-e2e-1/routines')[0].body).toMatchObject({ type: 'nourrissage', frequency: 'weekly', active: true });
+
     await expect(page.getByRole('link', { name: /Kaa/ }).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Son carnet, prêt en trois étapes' })).toBeHidden();
 

@@ -21,8 +21,8 @@ test.describe('Routines', () => {
     await page.getByRole('button', { name: 'Ajouter une routine' }).click();
     const dialog = page.getByRole('dialog', { name: 'Ajouter une routine' });
     await expect(dialog).toBeVisible();
-    await dialog.locator('#routine-name').fill('Promenade de Kaa');
-    await dialog.locator('#routine-type').selectOption('promenade');
+    await dialog.getByLabel('Type').selectOption('promenade');
+    await dialog.getByLabel('Nom de la routine (facultatif)').fill('Promenade de Kaa');
     await dialog.getByRole('button', { name: 'Enregistrer' }).click();
 
     await expect
@@ -33,7 +33,21 @@ test.describe('Routines', () => {
     await expect(dialog).toBeHidden();
 
     await page.goto('/agenda');
-    const timeline = page.getByRole('list', { name: 'Soins à venir par jour' });
-    await expect(timeline).toContainText('Promenade de Kaa');
+    await expect(page.getByRole('main')).toContainText('Promenade de Kaa');
+  });
+
+  test('ajouter un soin depuis l’agenda, sans ouvrir la fiche', async ({ page, api }) => {
+    api.animals = [fixture<MockAnimal>('animal')];
+    await signIn(page);
+    await page.goto('/agenda');
+
+    await page.getByRole('button', { name: 'Ajouter un soin' }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'Ajouter un soin' });
+    await dialog.getByLabel('Nom de la routine (facultatif)').fill('Bain tiède');
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect.poll(() => api.callsTo('POST', '/users/me/animals/animal-e2e-1/routines').length).toBe(1);
+    await expect(page.getByRole('main')).toContainText('Bain tiède');
   });
 });

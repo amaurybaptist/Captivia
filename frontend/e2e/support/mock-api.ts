@@ -61,13 +61,47 @@ export interface MockAgendaItem {
   date: string;
   day: string;
   allDay: boolean;
-  type: 'routine' | 'medication' | 'vaccination' | 'vet_appointment';
-  animalId: string;
-  animalName: string;
+  type: 'routine' | 'medication' | 'vaccination' | 'vet_appointment' | 'reminder';
+  kind?: string | null;
+  animalId: string | null;
+  animalName: string | null;
   title: string;
   detail: string | null;
   status: 'pending' | 'done' | 'skipped' | 'cancelled';
+  late?: boolean;
   sourceId: string;
+}
+
+/** Repères de santé d'un animal (GET /users/me/agenda/overview). */
+export interface MockOverviewAnimal {
+  id: string;
+  name: string;
+  measurements: { id: string; weightKg: number | null; measuredAt: string }[];
+  medications: Record<string, unknown>[];
+  vaccinations: { id: string; name: string; date: string; nextDueDate: string | null }[];
+  nextAppointment: Record<string, unknown> | null;
+}
+
+/** Fuseau du compte simulé : celui du navigateur des tests, pour que la page ne propose pas d'en changer. */
+const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/** Jour `YYYY-MM-DD` du compte, décalé de `offset` jours. */
+export function mockDay(offset = 0): string {
+  const now = new Date();
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12);
+  return new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(day);
+}
+
+/** Soin de l'agenda à `time` heures, `offset` jours après aujourd'hui ; identifiant comme ceux de l'API. */
+export function mockCare(offset: number, time: string, over: Partial<MockAgendaItem> & { title: string }): MockAgendaItem {
+  const day = mockDay(offset);
+  const date = new Date(`${day}T${time}:00`).toISOString();
+  const type = over.type ?? 'routine';
+  const sourceId = over.sourceId ?? over.title;
+  return {
+    id: `${type}:${sourceId}:${date}`, date, day, allDay: false, type, animalId: 'animal-e2e-1', animalName: 'Kaa',
+    detail: null, status: 'pending', sourceId, ...over,
+  };
 }
 
 /** Publication de la communauté telle que la renvoie l'API (src/lib/community.ts, `CommunityPost`). */
@@ -156,6 +190,14 @@ export interface MockApi {
   animals: MockAnimal[];
   /** Soins renvoyés par l'agenda (vide par défaut ; modifiable avant la navigation). */
   agenda: MockAgendaItem[];
+  /** Soins des jours passés restés à faire. */
+  missed: MockAgendaItem[];
+  /** Repères de santé ; sans entrée, un animal a une pesée du jour et rien d'autre. */
+  overview: MockOverviewAnimal[];
+  /** Préférences de rappel du compte. */
+  preferences: Record<string, unknown>;
+  /** Rien n'arrive nulle part : les écrans des soins le signalent. */
+  unreachable: boolean;
   /** Sous-collections d'un animal (`measurements`, `vaccinations`…), vides par défaut. */
   collections: Record<string, unknown[]>;
   /** Toutes les requêtes reçues, dans l'ordre. */
@@ -192,6 +234,13 @@ export async function installMockApi(page: Page): Promise<MockApi> {
   const api: MockApi = {
     animals: [],
     agenda: [],
+    missed: [],
+    overview: [],
+    preferences: {
+      types: {}, typeSchedules: {}, snooze: 10, deliveryChannel: 'push', emailFallback: true, quietHours: null, medicationsAnytime: true,
+      timeZone: TIME_ZONE,
+    },
+    unreachable: false,
     collections: {},
     calls: [],
     unmocked: [],
@@ -513,28 +562,47 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         active: data.active ?? true,
       };
       api.collections.routines = [...(api.collections.routines ?? []), routine];
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(8, 0, 0, 0);
-      const day = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
-      api.agenda.push({
-        id: `agenda-${routine.id}`,
-        date: tomorrow.toISOString(),
-        day,
-        allDay: false,
-        type: 'routine',
-        animalId: animal.id,
-        animalName: animal.name,
-        title: String(data.name || 'Promenade'),
-        detail: null,
-        status: 'pending',
-        sourceId: routine.id,
-      });
+      const { time } = (data.schedule ?? {}) as { time?: string };
+      api.agenda.push(
+        mockCare(1, time ?? '08:00', {
+          kind: String(data.type), animalId: animal.id, animalName: animal.name, title: String(data.name || 'Soin'), sourceId: routine.id,
+        }),
+      );
       return json(route, 201, routine);
     }
-    // Agenda agrégé (tableau de bord « Aujourd'hui », page Agenda).
+    // Agenda des soins (« Aujourd'hui » et Agenda) : bornes et animal filtrés comme par l'API.
     if (method === 'GET' && pathname === '/users/me/agenda') {
-      return json(route, 200, { from: url.searchParams.get('from'), to: url.searchParams.get('to'), items: api.agenda, truncated: false });
+      const today = mockDay();
+      const [from, to, animalId] = ['from', 'to', 'animalId'].map((name) => url.searchParams.get(name));
+      const items = api.agenda.filter((item) => (!from || item.day >= from) && (!to || item.day <= to) && (!animalId || item.animalId === animalId));
+      return json(route, 200, {
+        from: from ?? today, to: to ?? today, today, timeZone: TIME_ZONE, generatedAt: new Date().toISOString(), truncated: false,
+        items, missed: api.missed, reminders: [],
+      });
+    }
+    if (method === 'GET' && pathname === '/users/me/agenda/overview') {
+      const now = new Date().toISOString();
+      const animals = api.animals.map(
+        (animal) =>
+          api.overview.find((entry) => entry.id === animal.id) ?? {
+            id: animal.id, name: animal.name, measurements: [{ id: `m-${animal.id}`, weightKg: 1, measuredAt: now }], medications: [], vaccinations: [], nextAppointment: null,
+          },
+      );
+      return json(route, 200, { generatedAt: now, today: mockDay(), timeZone: TIME_ZONE, animals });
+    }
+    // Soin coché, passé, reporté ou remis à faire : l'état est gardé, une relecture le montre.
+    if (method === 'PUT' && /^\/users\/me\/agenda\/occurrences(\/batch)?$/.test(pathname)) {
+      type Sent = { type: string; sourceId: string; scheduledAt: string; status: MockAgendaItem['status']; snoozeMinutes?: number };
+      const batch = pathname.endsWith('/batch');
+      const sent = batch ? (body as { occurrences: Sent[] }).occurrences : [body as Sent];
+      const results = sent.map(({ type, sourceId, scheduledAt, status, snoozeMinutes }) => {
+        const id = `${type}:${sourceId}:${scheduledAt}`;
+        for (const item of [...api.agenda, ...api.missed]) if (item.id === id) item.status = status;
+        if (status !== 'pending') api.missed = api.missed.filter((item) => item.id !== id);
+        const snoozedUntil = snoozeMinutes ? new Date(Date.now() + snoozeMinutes * 60_000).toISOString() : null;
+        return { id, type, sourceId, scheduledAt, status, eventId: `event-${sourceId}`, snoozedUntil, pointsAwarded: 0 };
+      });
+      return json(route, 200, batch ? { occurrences: results } : { occurrence: results[0] });
     }
     // Carnet imprimable : l'export reprend l'animal et ses sous-collections simulées.
     const carnetMatch = /^\/users\/me\/animals\/([^/]+)\/carnet\/export$/.exec(pathname);
@@ -560,14 +628,23 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     // --- Outils (agenda, paramètres, abonnement, magasin) : états par défaut d'un compte gratuit ---
     if (method === 'GET' && pathname === '/users/me/agenda/calendar-token') return json(route, 200, { active: false });
     if (method === 'GET' && pathname === '/users/me/subscription') return json(route, 200, { premium: false, isPremium: false });
-    if (method === 'GET' && pathname === '/users/me/notification-preferences') {
-      return json(route, 200, { types: {}, typeSchedules: {}, schedule: { start: '08:00', end: '22:00' }, snooze: 15, deliveryChannel: 'push' });
+    if (pathname === '/users/me/notification-preferences') {
+      if (method === 'PATCH') api.preferences = { ...api.preferences, ...(body as object) };
+      return json(route, 200, api.preferences);
+    }
+    if (method === 'GET' && pathname === '/users/me/notification-capabilities') {
+      return json(route, 200, {
+        push: false, nativePush: false, email: true, publicKey: null,
+        reachability: {
+          reachable: !api.unreachable, channel: 'push', effectiveChannel: api.unreachable ? 'push' : 'email', browsers: 0, phones: 0,
+          email: api.unreachable ? 'unverified' : 'verified', emailFallback: true,
+        },
+      });
     }
     if (method === 'GET' && pathname === '/notifications/vapid-public-key') return json(route, 200, { publicKey: '' });
     if (method === 'GET' && pathname === '/users/me/grade') {
       return json(route, 200, { points: 0, grade: 'bronze', nextGrade: 'silver', pointsInCurrent: 0, pointsNeededForNext: 500, progressPercent: 0 });
     }
-    if (method === 'GET' && pathname === '/users/me/notification-events') return json(route, 200, []);
     // Aucune boutique partenaire référencée (seed de production vide).
     if (method === 'GET' && pathname === '/affiliate-stores') return json(route, 200, []);
 

@@ -31,7 +31,8 @@ test.describe('Mode invité', () => {
     // Même stockage de session qu'une connexion (access + refresh token).
     expect(await page.evaluate(() => localStorage.getItem('token'))).toBe(GUEST_TOKEN);
     expect(await page.evaluate(() => localStorage.getItem('refreshToken'))).toBe('e2e-guest-refresh');
-    await expect(page.getByRole('region', { name: 'Sauvegardez vos données' })).toBeVisible();
+    // Rien à sauvegarder avant le premier animal.
+    await expect(page.getByRole('region', { name: 'Sauvegardez vos données' })).toHaveCount(0);
 
     // Premier animal : le parcours en étapes, directement sur la page (espèce, puis nom).
     await expect(page.getByText('Étape 1 sur 3')).toBeVisible();
@@ -41,7 +42,9 @@ test.describe('Mode invité', () => {
     await page.locator('#animal-name').fill('Kaa');
     await page.getByRole('button', { name: 'Enregistrer' }).click();
 
-    await expect(page.getByText('Kaa a été ajouté')).toBeVisible();
+    // Aucun soin conseillé pour cette espèce dans l'API simulée : l'étape le dit et mène à la journée.
+    await page.getByRole('button', { name: 'Voir ma journée' }).click();
+    await expect(page.getByRole('region', { name: 'Sauvegardez vos données' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Kaa/ }).first()).toBeVisible();
     const [create] = api.callsTo('POST', '/users/me/animals');
     expect(create.headers['authorization']).toBe(`Bearer ${GUEST_TOKEN}`);

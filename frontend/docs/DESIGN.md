@@ -273,8 +273,9 @@ de **toute** page (app, légales, transparence, page publique), jamais dans une 
 `<ol>` chronologique, trait vertical continu, pastille dont **la forme** porte le statut (pleine
 cochée = fait, anneau + point = à faire, losange = en retard, anneau = prévu, anneau barré =
 sauté) et libellé écrit ; date en mono (« mer. 30 sept. », colonne 7,25 rem en bureau, jamais
-coupée), jour répété seulement au changement de jour. `background="paper"` hors carte. Utilisée
-par le tableau de bord, l'agenda, la fiche animal, le carnet et la landing.
+coupée), jour répété seulement au changement de jour. `background="paper"` hors carte. C'est la
+mise en page de **ce qui est écrit** : repères de la fiche animal, aperçus de la landing. Un soin à
+faire est une ligne à cocher (`CareRow`, § 5.13), jamais une pastille de frise.
 
 ### 5.9 AnimalSilhouette — `ui/AnimalSilhouette.tsx`
 
@@ -317,6 +318,19 @@ dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur par
 `MarketingFrame`, `ErrorBoundary`) : page de carnet en pointillés avec filet brique, constat + « Réessayer », jamais
 le message technique (seul le `digest` est montré). `global-error.tsx` reprend la palette en
 valeurs fixes (il remplace tout le document).
+
+### 5.13 Soins — `src/components/care/`
+
+- **`CareRow`** : la ligne entière est l'étiquette d'une case à cocher de 28 px (hauteur 56 px au
+  moins), heure en mono, titre, puis animal et détail. « En retard », « Passé », « Rappel à 18:10 »
+  sont écrits. Les autres choix (reporter le rappel, passer cette fois, modifier) sont derrière un
+  bouton « Autres choix ». Un soin d'un jour à venir n'a pas de case (`checkable={false}`) ; un
+  rendez-vous s'annule ou change de date, il ne se reporte pas.
+- **`CareFeedback`** : confirmation en bas d'écran avec « Annuler », toujours présente dans la page
+  (`aria-live`), au-dessus de la barre d'onglets.
+- **`DaySpan`** : un jour, ou plusieurs jours identiques sur une ligne (« vendredi 25 au samedi 26 :
+  1 soin habituel chaque jour ») à déplier. Visites et vaccins restent écrits en clair.
+- **`CareFormDialog`** : une seule fenêtre pour ajouter ou modifier un soin, de quatre sortes.
 
 ## 6. Mises en page de référence
 
@@ -361,14 +375,18 @@ cadre d'après le segment.
 
 ### 6.2 Tableau de bord « Aujourd'hui » (`/mes-animaux`)
 
-`GuestBanner` (invité) → `SectionHeader` « Aujourd'hui » (date en marge) → `TaskPill`s → alertes
-graduées (`lib/today.ts` : vaccin dépassé → `urgent`, sous 30 j → `warning`, traitement en cours
-→ `info`, pesée > 90 j → `warning`) → grille 7/5 : frise des 7 prochains jours | `AnimalCard`,
-`LockedSlot`, `Tip`. Le `Tip` « Bon à savoir » lit la prévention de la fiche santé
-(`editorial.diseases[].prevention`) ou, à défaut, les plages de l'habitat (`tempMin/tempMax`,
-`humidityMin/humidityMax`, mises en forme par `formatRange`), un conseil par jour à tour de rôle.
-Premier lancement (aucun animal) : `Steps` dans une carte, et à droite une **photo Commons**
-créditée + trois raisons numérotées.
+`SectionHeader` « Aujourd'hui » (date en marge) → **les soins du jour**, visibles sans défiler sur un
+téléphone → « Sauvegardez vos données » (invité, dès le premier animal) → bandeau « Vos rappels ne
+vous parviennent pas encore » si rien n'est joignable → « Oubliés ? » (fait ou passé, tout passer) →
+« À surveiller » (`lib/day.ts` : vaccin, pesée ; le geste est à côté) → sept jours à venir. À droite
+sur grand écran, à la suite sur téléphone : note du jour, animaux, `Tip` « Bon à savoir » (un conseil
+sourcé par jour, tiré de la fiche d'une de leurs espèces).
+
+- Une rubrique sans contenu n'est pas affichée. Une journée terminée le dit et donne le prochain soin.
+- Pas de série de jours, de score ni de reproche : un soin non noté est une question, pas une faute.
+- Avec plusieurs animaux, chaque ligne nomme le sien.
+- Premier lancement (aucun animal) : `Steps` dans une carte, et à droite une **photo Commons**
+  créditée + trois raisons numérotées. La troisième étape coche les soins conseillés pour l'espèce.
 
 ### 6.3 Fiche animal et carnet
 
@@ -394,14 +412,17 @@ depuis la section Sources. Matériel : liste sans lien marchand.
 
 ### 6.5 Outils et compte
 
-- **Agenda** : une seule `CareTimeline`, période en contrôle segmenté (`aria-pressed`), filtres
-  en `Field`, abonnement calendrier en trois étapes numérotées dans la colonne de droite.
+- **Agenda** : segment Liste / Mois (`aria-pressed`) en tête, filtre par animal toujours visible,
+  « Période et type » repliés, le tout gardé dans l'adresse. Le mois est une grille ARIA à un seul
+  arrêt de tabulation : flèches, Origine et Fin, Page précédente et suivante ; le jour choisi se lit
+  dessous (à côté sur grand écran). Abonnement calendrier en trois étapes numérotées.
 - **Paramètres** : table des matières numérotée en mono + carte du profil ; chaque sous-page
   s'ouvre sur `SettingsHeader` (retour + `SectionHeader`). Compte en `Card`s, suppression dans un
-  encart brique confirmé en `alertdialog`. Rappels : résumé mono par rappel, interrupteur
-  `role="switch"`, canal en boutons radio natifs.
+  encart brique confirmé en `alertdialog`. Rappels : une seule page, qui commence par « Où arrivent
+  vos rappels » et un essai ; chaque réglage s'enregistre seul, un refus rétablit l'ancienne valeur.
 - **Abonnement** : deux `PlanCard`s, comparatif en vrai `<table>`, trois questions ; aucun prix.
-- **Grade** : sceau au trait (`GradeSeal`), barre fine `accent`, cinq segments.
+- **Grade** : sceau au trait (`GradeSeal`), barre fine `accent`, cinq segments, barème des points ;
+  une seule page.
 - **Magasin** : sans boutique, un `EmptyState` renvoie aux fiches ; la mention d'affiliation
   n'apparaît qu'à côté de liens réels.
 
@@ -667,3 +688,9 @@ Sur le site web, les six cartes d’espèces défilent horizontalement dans un c
 ### 10.15 — Croquis et accès aux boutiques depuis Guides (GUI-02, 2026-10-04)
 
 Les plans d’aménagement s’enregistrent à la demande dans le stockage local du navigateur, séparément par catégorie et espèce. Un export JSON télécharge les mesures et emplacements choisis. Les trois dimensions ne sont préremplies que lorsque la fiche espèce sourcée fournit trois axes numériques et une unité explicite ; les températures, l’humidité et les autres conseils restent visibles dans les données sourcées de la fiche. Le croquis ne valide pas un habitat. Le bouton du magasin mène au filtre de catégorie existant ; les boutiques et leurs produits restent issus du catalogue partenaire, sans suggestions commerciales inventées.
+
+### 10.17 — Soins du quotidien (décembre 2026)
+
+« Aujourd'hui » s'ouvre sur les soins à cocher. Les pastilles chiffrées et les alertes passaient avant :
+elles obligeaient à défiler pour voir un repas, et la frise ne se cochait pas. L'agenda et le calendrier, les deux pages de réglages des rappels et les deux pages
+de grade montraient les mêmes données avec des règles différentes : chaque sujet n'a plus qu'une page.
