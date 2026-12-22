@@ -54,18 +54,26 @@ export default function MeasurementsSection({ animal, token, records, now, notif
   const removal = useRemoval({ remove: (id) => api.deleteMeasurement(animal.id, id, token ?? ''), reload, notify });
   /** Poids inattendu déjà signalé : enregistré au second envoi. */
   const [confirmedKg, setConfirmedKg] = useState<number | null>(null);
-  useCreateRequest(createRequest, () => form.create());
+  /** Unité dans laquelle le nombre a été tapé : la fiche peut en suggérer une autre entre-temps (espèce lue après coup). */
+  const [typedUnit, setTypedUnit] = useState<WeightUnit | null>(null);
+  const formUnit = typedUnit ?? unit;
+  const openCreate = () => {
+    setTypedUnit(null);
+    setConfirmedKg(null);
+    form.create();
+  };
+  useCreateRequest(createRequest, openCreate);
   const { values, set } = form;
 
   const sorted = sortByDateDesc(records.items, (m) => m.measuredAt);
-  const weight = (kg: number) => formatWeight(kg, locale, false, unit);
+  const weight = (kg: number, shown = unit) => formatWeight(kg, locale, false, shown);
 
   const handleSave = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!token) return;
     // Virgule ou point décimal acceptés (« 4,25 ») ; valeurs strictement positives.
     const typed = parseDecimal(values.weight);
-    const kg = typed === null ? null : toKilograms(typed, unit);
+    const kg = typed === null ? null : toKilograms(typed, formUnit);
     const height = parseDecimal(values.height);
     const date = checkDate(values.date, { required: true, past: true, today });
     const valid = form.validate({
@@ -84,9 +92,9 @@ export default function MeasurementsSection({ animal, token, records, now, notif
     if (kg !== null && kg !== confirmedKg) {
       const previous = sorted.find((m) => m.id !== id && m.weightKg != null)?.weightKg;
       const question = isSuspiciousChange(previous, kg)
-        ? t('animals.measurements.confirmWeight', { previous: weight(previous as number), next: weight(kg) })
+        ? t('animals.measurements.confirmWeight', { previous: weight(previous as number, formUnit), next: weight(kg, formUnit) })
         : previous == null && isUnlikelyFirstWeight(kg, kind)
-          ? t('animals.measurements.confirmFirstWeight', { next: weight(kg), name: animal.name })
+          ? t('animals.measurements.confirmFirstWeight', { next: weight(kg, formUnit), name: animal.name })
           : null;
       if (question) {
         setConfirmedKg(kg);
@@ -111,6 +119,11 @@ export default function MeasurementsSection({ animal, token, records, now, notif
     date: dayKey(m.measuredAt) ?? '',
     notes: m.notes ?? '',
   });
+  const openEdit = (m: AnimalMeasurement) => {
+    setTypedUnit(unit);
+    setConfirmedKg(null);
+    form.edit(m.id, valuesOf(m));
+  };
   const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
 
   return (
@@ -137,7 +150,7 @@ export default function MeasurementsSection({ animal, token, records, now, notif
                   <RecordMenu
                     subject={`${figures.join(' · ')}, ${formatDate(m.measuredAt)}`}
                     actions={[
-                      { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(m.id, valuesOf(m)) },
+                      { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => openEdit(m) },
                       { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(m.id, `${figures.join(' · ')} (${formatDate(m.measuredAt)})`) },
                     ]}
                   />
@@ -147,7 +160,7 @@ export default function MeasurementsSection({ animal, token, records, now, notif
           );
         }}
         addLabel={t('animals.measurements.add')}
-        onAdd={() => form.create()}
+        onAdd={openCreate}
         emptyText={t('animals.sheet.measurementsBenefit')}
         lockedText={t('animals.measurements.premiumRequired')}
         readOnly={readOnly}
@@ -173,6 +186,7 @@ export default function MeasurementsSection({ animal, token, records, now, notif
               value={values.weight}
               onChange={(e) => {
                 set({ weight: e.target.value });
+                setTypedUnit(e.target.value.trim() ? formUnit : null);
                 setConfirmedKg(null);
               }}
               autoComplete="off"
@@ -188,15 +202,16 @@ export default function MeasurementsSection({ animal, token, records, now, notif
                   className={cx(
                     'flex w-12 cursor-pointer items-center justify-center rounded-[4px] font-mono text-ui font-medium transition-colors',
                     'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-focus',
-                    unit === option ? 'bg-accent text-on-accent' : 'text-ink hover:bg-sunken',
+                    formUnit === option ? 'bg-accent text-on-accent' : 'text-ink hover:bg-sunken',
                   )}
                 >
                   <input
                     type="radio"
                     name="measurement-unit"
                     value={option}
-                    checked={unit === option}
+                    checked={formUnit === option}
                     onChange={() => {
+                      setTypedUnit(option);
                       onUnitChange(option);
                       setConfirmedKg(null);
                       form.setError('');

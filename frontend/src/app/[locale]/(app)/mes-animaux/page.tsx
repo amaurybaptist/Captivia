@@ -229,7 +229,7 @@ function TodayPageContent() {
 
   return (
     <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+      {onlyArchived ? null : <GuestSaveBanner animalName={animals[0]?.name} />}
       {header}
 
       {onlyArchived ? (

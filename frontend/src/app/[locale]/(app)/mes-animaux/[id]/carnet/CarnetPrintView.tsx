@@ -9,7 +9,7 @@ import { collectContacts, currentBoosters, currentMedications, sortByDateDesc, t
 import { buildCarnetHtml, canShareCarnetOnWeb, carnetFileName, isShareCancelled, shareCarnetFile, shareCarnetOnWeb } from '@/lib/carnet-share';
 import { addMonths, dayKey, formatDay, localDayKey } from '@/lib/dates';
 import { breedingCounted, breedingEventKey } from '@/lib/breeding';
-import { frequencyText, nextIntakeText } from '@/lib/medications';
+import { frequencyText, nextIntakeText, treatmentState } from '@/lib/medications';
 import { commonName, latinName, type SpeciesSheet } from '@/lib/today';
 import { animalDetailPath, isNative } from '@/lib/platform';
 import { formatWeight, weightUnitOf } from '@/lib/weight';
@@ -164,13 +164,16 @@ export default function CarnetPrintView({ id }: { id: string }) {
     const medications = s.medications ?? [];
     const vaccinations = s.vaccinations ?? [];
     const appointments = s.vetAppointments ?? [];
-    const running = new Set(currentMedications(medications).map((m) => m.id));
+    // Animal archivé : plus rien n'est « en cours » ; tous les traitements forment l'historique.
+    const archived = !!carnet.animal.archivedAt;
+    const running = new Set((archived ? medications : currentMedications(medications)).map((m) => m.id));
     const since = addMonths(localDayKey(new Date()), -PAST_TREATMENT_MONTHS);
     return {
       healthRecords: sortByDateDesc(s.healthRecords ?? [], (r) => r.date),
       measurements: sortByDateDesc(s.measurements ?? [], (m) => m.measuredAt),
       vaccinations: sortByDateDesc(vaccinations, (v) => v.date),
       boosters: new Set(currentBoosters(vaccinations).map((v) => v.id)),
+      archived,
       treatments: medications.filter((m) => running.has(m.id)),
       pastTreatments: sortByDateDesc(
         medications.filter((m) => !running.has(m.id) && (dayKey(m.endDate) ?? dayKey(m.startDate) ?? '') >= since),
@@ -199,7 +202,17 @@ export default function CarnetPrintView({ id }: { id: string }) {
       header: t('animals.medications.frequency'),
       cell: (m) => [frequencyText(m, t), m.times?.join(', '), carnet?.animal.archivedAt ? null : nextIntakeText(m, localDayKey(new Date()), t, (day) => fmtDate(day) ?? day)].filter(Boolean).join(' · '),
     },
-    { header: t('animals.medications.startDate'), cell: (m) => mono(fmtDate(m.startDate)) },
+    {
+      header: t('animals.medications.startDate'),
+      cell: (m) =>
+        !carnet?.animal.archivedAt && treatmentState(m, localDayKey(new Date())) === 'upcoming' ? (
+          <>
+            {mono(fmtDate(m.startDate))} · {t('animals.medications.states.upcoming')}
+          </>
+        ) : (
+          mono(fmtDate(m.startDate))
+        ),
+    },
     { header: t('animals.medications.endDate'), cell: (m) => mono(fmtDate(m.endDate)) },
     { header: t('animals.medications.notes'), cell: (m) => notes(m.notes) },
   ];
@@ -212,7 +225,9 @@ export default function CarnetPrintView({ id }: { id: string }) {
       ? t('animals.vetAppointments.statusDone')
       : value === 'cancelled'
         ? t('animals.vetAppointments.statusCancelled')
-        : new Date(date).getTime() < Date.now()
+        : carnet?.animal.archivedAt
+          ? null
+          : new Date(date).getTime() < Date.now()
           ? t('animals.vetAppointments.statusToConfirm')
           : t('animals.vetAppointments.statusScheduled');
 
@@ -256,7 +271,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
     const speciesName = common ?? latin;
     const scientific = common && latin && latin !== common ? latin : undefined;
     const edited = fmtDateTime(carnet.exportedAt ?? new Date().toISOString()) ?? '';
-    const kind = silhouetteKindOf(species?.class);
+    const kind = silhouetteKindOf(species?.class || species?.profile?.category);
     const lastKg = view.measurements.find((m) => m.weightKg != null)?.weightKg;
     const unit = weightUnitOf(animal.id, lastKg, kind);
     const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
@@ -353,10 +368,28 @@ export default function CarnetPrintView({ id }: { id: string }) {
                   <dd>{animal.groupName}</dd>
                 </div>
               ) : null}
+              {animal.father ? (
+                <div>
+                  <dt>{t('animals.family.father')}</dt>
+                  <dd>{animal.father.name}</dd>
+                </div>
+              ) : null}
+              {animal.mother ? (
+                <div>
+                  <dt>{t('animals.family.mother')}</dt>
+                  <dd>{animal.mother.name}</dd>
+                </div>
+              ) : null}
               {animal.distinctiveMarks ? (
                 <div className="carnet-wide">
                   <dt>{t('animals.identity.distinctiveMarks')}</dt>
                   <dd>{animal.distinctiveMarks}</dd>
+                </div>
+              ) : null}
+              {animal.notes ? (
+                <div className="carnet-wide">
+                  <dt>{t('animals.notes')}</dt>
+                  <dd>{notes(animal.notes)}</dd>
                 </div>
               ) : null}
             </dl>
@@ -372,7 +405,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
                   { header: t('animals.vaccinations.name'), cell: (v) => v.name },
                   { header: t('animals.vaccinations.date'), cell: (v) => mono(fmtDate(v.date)) },
                   // Une injection refaite remplace l'ancienne échéance : seule la dernière est annoncée.
-                  { header: t('animals.vaccinations.nextDue'), cell: (v) => (view.boosters.has(v.id) ? mono(fmtDate(v.nextDueDate)) : null) },
+                  { header: t('animals.vaccinations.nextDue'), cell: (v) => (view.boosters.has(v.id) && !view.archived ? mono(fmtDate(v.nextDueDate)) : null) },
                   { header: t('animals.vaccinations.batchNumber'), cell: (v) => mono(v.batchNumber) },
                   { header: t('animals.vaccinations.vetName'), cell: (v) => v.vetName },
                   { header: t('animals.vaccinations.notes'), cell: (v) => notes(v.notes) },
@@ -381,8 +414,8 @@ export default function CarnetPrintView({ id }: { id: string }) {
             )}
           </Section>
 
-          <Section title={t('carnetPrint.currentTreatments')} number={next()}>
-            {view.treatments.length === 0 ? <p className="carnet-empty">{t('carnetPrint.noTreatments')}</p> : <Table rows={view.treatments} columns={treatmentColumns} />}
+          <Section title={t(view.archived ? 'animals.medications.title' : 'carnetPrint.currentTreatments')} number={next()}>
+            {view.treatments.length === 0 ? <p className="carnet-empty">{view.archived ? EMPTY : t('carnetPrint.noTreatments')}</p> : <Table rows={view.treatments} columns={treatmentColumns} />}
             {view.pastTreatments.length > 0 ? (
               <>
                 <h3 className="carnet-h3">{t('carnetPrint.pastTreatments')}</h3>

@@ -91,7 +91,7 @@ type Dialog = { kind: 'edit'; start: EditStart } | { kind: 'archive' } | { kind:
 /** Au-delà, le nom se compose plus petit sur téléphone : les allergies restent visibles sans défiler. */
 const LONG_NAME = 28;
 
-/** Horloge de la fiche : figée entre deux rendus (statuts cohérents), recalée au retour sur la page un autre jour. */
+/** Horloge de la fiche : figée entre deux rendus (statuts cohérents), recalée quand le jour change. */
 function useToday(): Date {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -100,7 +100,12 @@ function useToday(): Date {
       setNow((previous) => (localDayKey(previous) === localDayKey(new Date()) ? previous : new Date()));
     };
     document.addEventListener('visibilitychange', refresh);
-    return () => document.removeEventListener('visibilitychange', refresh);
+    // Fiche laissée ouverte à l'écran passé minuit : « aujourd'hui » suit.
+    const timer = setInterval(refresh, 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', refresh);
+      clearInterval(timer);
+    };
   }, []);
   return now;
 }
@@ -224,7 +229,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const species = info.species;
   const latin = latinName(species);
   const common = commonName(species, locale);
-  const kind = silhouetteKindOf(species?.class);
+  const kind = silhouetteKindOf(species?.class || species?.profile?.category);
   const archived = !!animal.archivedAt;
   const reason = animal.archiveReason ?? 'other';
   const unit = chosenUnit?.animalId === animal.id ? chosenUnit.unit : weightUnitOf(animal.id, lastWeighing(measurements.items)?.weightKg, kind);
@@ -243,6 +248,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         { animal, vaccinations: knownItems(vaccinations), medications: null, measurements: knownItems(measurements) },
         now,
       ).filter((alert) => alert.level !== 'info');
+  // Archivé, le temps du carnet s'arrête ce jour-là : une fin prévue plus tard n'a pas eu lieu.
   const timeline = sheetTimeline(
     {
       vetAppointments: appointments.items,
@@ -252,11 +258,11 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
       medications: medications.items,
       breeding: breeding.items,
     },
-    now,
+    animal.archivedAt ? new Date(animal.archivedAt) : now,
     (kg) => formatWeight(kg, locale, false, unit),
     (type) => t(breedingEventKey(type, kind)),
   ).filter((entry) => !archived || entry.status === 'done');
-  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, breeding];
+  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, ...(premium ? [breeding] : [])];
   const timelineLoading = timeline.length === 0 && timelineSources.some((records) => records.status === 'loading');
 
   const alertText = (alert: AnimalAlert) => {
@@ -325,6 +331,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
         ]
       : []),
     ...(habitatId && !archived ? [{ key: 'habitat', label: t('common.designHabitat'), icon: House, href: `/habitat?animal=${encodeURIComponent(animal.id)}` }] : []),
+    ...(archived ? [{ key: 'archive-reason', label: t('animals.archive.changeReason'), icon: Archive, onSelect: () => setDialog({ kind: 'archive' }) }] : []),
     archived
       ? { key: 'reactivate', label: t('animals.archive.reactivate'), icon: ArchiveRestore, onSelect: () => void reactivate() }
       : { key: 'archive', label: t('animals.archive.action'), icon: Archive, onSelect: () => setDialog({ kind: 'archive' }) },
@@ -413,6 +420,8 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           }
         />
       </header>
+
+      {sheet.status === 'error' ? <SectionError message={t('animals.sectionErrors.refreshFailed')} onRetry={reloadAnimal} /> : null}
 
       {archived ? (
         <Card as="section" aria-labelledby="archived-title" tone="sunken" padding="md">

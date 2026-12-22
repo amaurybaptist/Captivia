@@ -110,6 +110,54 @@ describe('traitements (CARNET-07, CARNET-12)', () => {
   });
 });
 
+describe('traitements, relecture adverse', () => {
+  it('arrêt par erreur : la reprise retrouve la fin prévue', async () => {
+    const planned = medication({ endDate: '2026-07-11T00:00:00.000Z' });
+    const ui = (item: Medication) => (
+      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+        <MedicationsSection {...shared} records={ready([item])} />
+      </NextIntlClientProvider>
+    );
+    const { rerender } = render(ui(planned));
+    press('Actions pour « Metacam »');
+    await act(async () => fireEvent.click(screen.getByRole('menuitem', { name: 'Arrêter' })));
+    expect(calls.updateMedication).toHaveBeenLastCalledWith('a1', 'm1', { active: false, endDate: '2026-06-15' }, 'tok');
+    rerender(ui({ ...planned, active: false, endDate: '2026-06-15T00:00:00.000Z' }));
+    press('Actions pour « Metacam »');
+    await act(async () => fireEvent.click(screen.getByRole('menuitem', { name: 'Reprendre' })));
+    expect(calls.updateMedication).toHaveBeenLastCalledWith('a1', 'm1', { active: true, endDate: '2026-07-11' }, 'tok');
+  });
+
+  it('« toutes les X heures » : l’heure envoyée est celle qui s’affiche', async () => {
+    show(<MedicationsSection {...shared} records={ready([medication({ times: ['20:00', '08:00'] })])} />);
+    choose('Metacam', 'Modifier');
+    type(/Fréquence/, 'every_x_hours');
+    type(/Nombre d.heures|heures/i, '12');
+    expect(screen.getByLabelText('Prise 1')).toHaveValue('20:00');
+    await save();
+    expect(calls.updateMedication).toHaveBeenCalledWith('a1', 'm1', expect.objectContaining({ times: ['20:00'], intervalHours: 12 }), 'tok');
+  });
+
+  it('animal archivé : rien n’est « en cours », « à venir » ni « à confirmer »', () => {
+    show(
+      <>
+        <MedicationsSection {...shared} readOnly records={ready([medication()])} />
+        <VaccinationsSection {...shared} readOnly records={ready([{ id: 'v1', name: 'Rage', date: '2026-02-25T00:00:00.000Z', nextDueDate: '2027-02-25T00:00:00.000Z' } as Vaccination])} />
+        <VetAppointmentsSection
+          {...shared}
+          readOnly
+          records={ready([
+            { id: 'r1', vetName: 'Dr Avant', date: '2026-06-01T10:00:00.000Z', status: 'scheduled', reminderDays: [] },
+            { id: 'r2', vetName: 'Dr Après', date: '2026-07-01T10:00:00.000Z', status: 'scheduled', reminderDays: [] },
+          ] as unknown as VetAppointment[])}
+        />
+      </>,
+    );
+    for (const name of ['Metacam', 'Rage', 'Dr Avant', 'Dr Après']) expect(screen.getByText(name)).toBeInTheDocument();
+    for (const gone of [/En cours/, /À venir/, /À confirmer/, /Prochain rappel/, /Depuis/]) expect(screen.queryByText(gone)).not.toBeInTheDocument();
+  });
+});
+
 describe('erreurs et suppressions (CARNET-05, CARNET-08)', () => {
   it('une rubrique illisible le dit et se relit ; elle ne passe pas pour vide', async () => {
     show(<MedicationsSection {...shared} records={ready<Medication>([], 'error')} />);
@@ -269,6 +317,30 @@ describe('pesées (CARNET-15, CARNET-26)', () => {
     await save();
     expect(screen.getByRole('alert')).toHaveTextContent('est-ce la bonne unité');
     expect(calls.createMeasurement).toBeUndefined();
+  });
+
+  it('l’espèce arrive pendant la saisie : l’unité lue au moment de taper reste celle du poids', async () => {
+    const ui = (kind: 'other' | 'mammal', unit: 'g' | 'kg') => (
+      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+        <MeasurementsSection {...shared} records={ready<AnimalMeasurement>([])} kind={kind} unit={unit} onUnitChange={jest.fn()} createRequest={1} />
+      </NextIntlClientProvider>
+    );
+    const { rerender } = render(ui('other', 'g'));
+    type('Poids', '90');
+    rerender(ui('mammal', 'kg'));
+    expect(screen.getByRole('radio', { name: 'g' })).toBeChecked();
+    await save();
+    expect(calls.createMeasurement).toHaveBeenCalledWith('a1', expect.objectContaining({ weightKg: 0.09 }), 'tok');
+  });
+
+  it('classe inconnue : la première pesée se relit avec son unité avant d’être enregistrée', async () => {
+    show(<MeasurementsSection {...shared} records={ready<AnimalMeasurement>([])} kind="other" unit="g" onUnitChange={jest.fn()} createRequest={1} />);
+    type('Poids', '12');
+    await save();
+    expect(calls.createMeasurement).toBeUndefined();
+    expect(screen.getByRole('alert')).toHaveTextContent(/12\sg/);
+    await save();
+    expect(calls.createMeasurement).toHaveBeenCalledWith('a1', expect.objectContaining({ weightKg: 0.012 }), 'tok');
   });
 
   it('date future refusée', async () => {

@@ -165,7 +165,7 @@ export default function AnimalsListPage() {
 
   return (
     <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
-      <GuestSaveBanner animalName={animals[0]?.name} />
+      {onlyArchived ? null : <GuestSaveBanner animalName={animals[0]?.name} />}
       <SectionHeader
         title={t('animals.myAnimals')}
         marginNote={loading || onlyArchived || (failed && everyAnimal.length === 0) ? undefined : t('animals.list.count', { count: animals.length })}
@@ -245,7 +245,7 @@ export default function AnimalsListPage() {
                     detail={[sex, age ? formatAge(age, locale) : null].filter(Boolean).join(' · ') || undefined}
                     group={animal.groupName ?? undefined}
                     photo={animal.photos?.[0]}
-                    kind={silhouetteKindOf(sheet?.class ?? sheet?.profile?.category)}
+                    kind={silhouetteKindOf(sheet?.class || sheet?.profile?.category)}
                     href={animalDetailPath(animal.id)}
                   />
                 </li>
@@ -267,7 +267,7 @@ export default function AnimalsListPage() {
                   <AnimalCard
                     name={animal.name}
                     latin={latinName(sheet, animal.speciesName) ?? undefined}
-                    kind={silhouetteKindOf(sheet?.class ?? sheet?.profile?.category)}
+                    kind={silhouetteKindOf(sheet?.class || sheet?.profile?.category)}
                     photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}

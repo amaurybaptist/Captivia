@@ -129,13 +129,15 @@ export default function VetAppointmentsSection({ animal, token, records, now, no
 
   // À venir d'abord (le plus proche en tête), puis l'historique (le plus récent en tête).
   const time = (a: VetAppointment) => new Date(a.date).getTime();
-  const isAhead = (a: VetAppointment) => a.status === 'scheduled' && time(a) >= nowMs;
+  const isAhead = (a: VetAppointment) => !readOnly && a.status === 'scheduled' && time(a) >= nowMs;
   const sorted = [...records.items].sort((a, b) => {
     if (isAhead(a) !== isAhead(b)) return isAhead(a) ? -1 : 1;
     return isAhead(a) ? time(a) - time(b) : time(b) - time(a);
   });
 
   const statusBadge = (a: VetAppointment) => {
+    // Animal archivé : une visite restée « prévue » n'attend plus rien.
+    if (readOnly && a.status === 'scheduled') return null;
     // Rendez-vous prévu mais date passée : ni « à venir » ni « fait » tant qu'il n'est pas confirmé.
     if (a.status === 'scheduled' && time(a) < nowMs) {
       return (

@@ -189,7 +189,44 @@ describe('fiche animal', () => {
     );
   });
 
+  it('sans Premium, un carnet vide accueille au lieu de charger sans fin', async () => {
+    mockSession.user.isPremium = false;
+    try {
+      show();
+      expect(await screen.findByText('animals.sheet.timelineEmpty')).toBeInTheDocument();
+      expect(apiMock.getBreedingRecords).toBeUndefined();
+    } finally {
+      mockSession.user.isPremium = true;
+    }
+  });
+
+  it('relecture en échec après une écriture : la fiche dit qu’elle peut dater', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    show();
+    await screen.findByRole('heading', { level: 1, name: 'Rango' });
+    apiMock.archiveAnimal = jest.fn(() => Promise.resolve({}));
+    apiMock.getAnimal = jest.fn(() => Promise.reject(new ApiError(500, 'down')));
+    fireEvent.click(screen.getAllByRole('button', { name: 'animals.sheet.moreActions' })[0]);
+    fireEvent.click(screen.getByRole('menuitem', { name: 'animals.archive.action' }));
+    fireEvent.click(await screen.findByRole('radio', { name: 'animals.archive.reasons.other' }));
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'animals.archive.confirm' })));
+    expect(await screen.findByText('animals.sectionErrors.refreshFailed')).toBeInTheDocument();
+    (console.error as jest.Mock).mockRestore();
+  });
+
   describe('animal archivé', () => {
+    it('le motif se corrige sans réactiver', async () => {
+      show({ archivedAt: '2026-05-01T10:00:00.000Z', archiveReason: 'rehomed' });
+      apiMock.archiveAnimal = jest.fn(() => Promise.resolve({}));
+      await screen.findByText('animals.archive.banner.rehomed.title');
+      fireEvent.click(screen.getAllByRole('button', { name: 'animals.sheet.moreActions' })[0]);
+      fireEvent.click(screen.getByRole('menuitem', { name: 'animals.archive.changeReason' }));
+      expect(await screen.findByRole('radio', { name: 'animals.archive.reasons.rehomed' })).toBeChecked();
+      fireEvent.click(screen.getByRole('radio', { name: 'animals.archive.reasons.deceased' }));
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'common.save' })));
+      expect(apiMock.archiveAnimal).toHaveBeenCalledWith('a1', 'deceased', 'tok');
+    });
+
     const archived = { archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'deceased', birthDate: '2015-01-01T00:00:00.000Z' };
 
     it('carnet lisible, sans ajout ni conseil ; la formulation est celle d’un décès', async () => {
@@ -313,6 +350,16 @@ describe('fiche animal', () => {
       await act(async () => fireEvent.click(within(dialog).getByRole('button', { name: 'common.save' })));
       expect(within(dialog).getByRole('alert')).toHaveTextContent('animals.family.errors.descendant');
       (console.error as jest.Mock).mockRestore();
+    });
+
+    it('modifier : la liste des parents en échec se dit et se relit', async () => {
+      await show();
+      apiMock.getAllAnimals = jest.fn(() => Promise.reject(new ApiError(500, 'down')));
+      await open('animals.editAnimal');
+      expect(await screen.findByText('animals.family.loadFailed')).toBeInTheDocument();
+      apiMock.getAllAnimals = jest.fn(() => Promise.resolve([]));
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'common.retry' })));
+      await waitFor(() => expect(screen.queryByText('animals.family.loadFailed')).not.toBeInTheDocument());
     });
 
     it('modifier : une naissance dans le futur est refusée au champ', async () => {

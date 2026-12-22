@@ -39,8 +39,8 @@ export function buildCarnetHtml({
   ].join('\n');
 }
 
-/** Nom de fichier sûr : `carnet-<nom>-<YYYY-MM-DD>.html`. */
-export function carnetFileName(animalName: string, day: string): string {
+/** Nom de fichier sûr : `carnet-<nom>-<YYYY-MM-DD>.html` (ou `.json` pour les données). */
+export function carnetFileName(animalName: string, day: string, extension: 'html' | 'json' = 'html'): string {
   const slug =
     animalName
       .normalize('NFD')
@@ -48,7 +48,7 @@ export function carnetFileName(animalName: string, day: string): string {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '') || 'animal';
-  return `carnet-${slug}-${day}.html`;
+  return `carnet-${slug}-${day}.${extension}`;
 }
 
 /** true si l'utilisateur a simplement fermé la feuille de partage (pas une erreur). */
@@ -70,24 +70,18 @@ export async function shareCarnetOnWeb({ fileName, html, title }: { fileName: st
 }
 
 /** Écrit le fichier dans le cache de l'app puis ouvre la feuille de partage native. */
-export async function shareCarnetFile({
-  fileName,
-  html,
-  title,
-}: {
-  fileName: string;
-  html: string;
-  title: string;
-}): Promise<void> {
+export async function shareFile({ fileName, content, title }: { fileName: string; content: string; title: string }): Promise<void> {
   const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([
     import('@capacitor/filesystem'),
     import('@capacitor/share'),
   ]);
   const { uri } = await Filesystem.writeFile({
     path: fileName,
-    data: html,
+    data: content,
     directory: Directory.Cache,
     encoding: Encoding.UTF8,
   });
   await Share.share({ title, dialogTitle: title, files: [uri] });
 }
+
+export const shareCarnetFile = ({ fileName, html, title }: { fileName: string; html: string; title: string }) => shareFile({ fileName, content: html, title });

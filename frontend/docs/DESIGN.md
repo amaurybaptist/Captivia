@@ -389,6 +389,7 @@ mention « Noté », pas « Fait » : le carnet consigne, il ne valide pas.
 - **Archivé** : lecture seule, bandeau selon la raison (« En mémoire de Moka » pour un décès, photo en
   gris), ni rappel, ni conseil, ni QR, rubriques vides retirées. Dans la liste, un groupe « Carnets
   archivés » sans vignette. La date affichée est celle de l'archivage, et le dit.
+- **Liste** : une carte illustrée par animal jusqu'à six, une ligne par animal au-delà.
 - **Reproduction** : événements selon la classe (`lib/breeding.ts`), ponte en tête hors mammifères.
 - **Poids** : unité de l'animal (`lib/weight.ts`). `WeightChart` : axe des dates à l'échelle réelle,
   graduations rondes, valeur écrite sur la dernière pesée, lecture au doigt, à la souris et aux

@@ -170,13 +170,13 @@ export function lastWeighing(measurements: AnimalMeasurement[]): (AnimalMeasurem
   return best;
 }
 
-/** Variation entre les deux dernières pesées, en kg (null s'il en manque une). */
+/** Variation entre les deux dernières pesées, en kg au dixième de gramme (null s'il en manque une). */
 export function weightTrend(measurements: AnimalMeasurement[]): number | null {
   const weighed = measurements
     .filter((m) => typeof m.weightKg === 'number' && !Number.isNaN(time(m.measuredAt)))
     .sort((a, b) => time(b.measuredAt) - time(a.measuredAt));
   if (weighed.length < 2) return null;
-  return Math.round(((weighed[0].weightKg as number) - (weighed[1].weightKg as number)) * 1000) / 1000;
+  return Math.round(((weighed[0].weightKg as number) - (weighed[1].weightKg as number)) * 10_000) / 10_000;
 }
 
 export type AgeUnit = 'year' | 'month' | 'week' | 'day';

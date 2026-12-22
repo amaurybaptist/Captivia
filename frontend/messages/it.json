@@ -169,7 +169,8 @@
         "sameAnimal": "Lo stesso animale non può essere insieme padre e madre.",
         "sexConflict": "Questo animale risulta padre o madre di un piccolo e questo sesso lo contraddice. Rimuovi prima il legame dalla scheda del piccolo."
       },
-      "relatedSpecies": "Specie e razze affini"
+      "relatedSpecies": "Specie e razze affini",
+      "loadFailed": "Non è stato possibile caricare l'elenco dei tuoi animali."
     },
     "female": "Femmina",
     "healthRecordAdd": "Aggiungi una voce",
@@ -273,7 +274,8 @@
       "from": "A partire dal {date}",
       "nextIntake": "Prossima dose: {date}",
       "intakeToday": "Da dare oggi, per l’ultima volta",
-      "intakeTodayThen": "Da dare oggi, poi il {date}"
+      "intakeTodayThen": "Da dare oggi, poi il {date}",
+      "resumedNoEnd": "{name}: trattamento ripreso, senza data di fine."
     },
     "myAnimals": "I miei animali",
     "namePlaceholder": "es. Rango",
@@ -382,7 +384,7 @@
       "unavailable": "Il servizio è momentaneamente non disponibile. Riprova tra qualche istante.",
       "refreshFailed": "Aggiornamento non riuscito: ciò che vedi potrebbe non essere recente.",
       "deleteFailed": "Eliminazione non riuscita. La voce è ancora presente.",
-      "archived": "Questo libretto è archiviato: si può leggere, ma non più modificare. Riattiva l'animale per completarlo."
+      "archived": "Questo libretto è archiviato: si può leggere, ma non più modificare."
     },
     "list": {
       "count": "{count, plural, =0 {Nessun animale} one {# animale} other {# animali}}",
@@ -550,7 +552,8 @@
       "reactivated": "La scheda di {name} è di nuovo attiva.",
       "reactivateFailed": "Riattivazione non riuscita. Riprova.",
       "limit": "Il tuo piano segue un animale alla volta. Per riattivare la scheda di {name}, archivia prima l’altra.",
-      "listTitle": "Libretti archiviati"
+      "listTitle": "Libretti archiviati",
+      "changeReason": "Modifica il motivo"
     },
     "remove": {
       "title": "Eliminare {name}?",
@@ -645,8 +648,8 @@
     "name": "Nome",
     "birthDate": "Data di nascita",
     "notSpecified": "Non indicato",
-    "currentTreatments": "Terapie in corso",
-    "noTreatments": "Nessuna terapia in corso.",
+    "currentTreatments": "Trattamenti in corso",
+    "noTreatments": "Nessun trattamento in corso.",
     "healthHistory": "Storia clinica",
     "type": "Tipo",
     "status": "Stato",
@@ -656,7 +659,7 @@
     "share": "Condividi il libretto",
     "shareHint": "«Condividi» invia un file che qualsiasi browser può aprire e stampare.",
     "shareError": "Condivisione del libretto non riuscita. Riprova.",
-    "pastTreatments": "Terapie degli ultimi dodici mesi",
+    "pastTreatments": "Trattamenti degli ultimi dodici mesi",
     "latestOnly": "Le {shown} pesate più recenti, su {total}."
   },
   "common": {

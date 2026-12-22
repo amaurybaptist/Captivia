@@ -135,7 +135,7 @@ export default function VaccinationsSection({ animal, token, records, now, notif
                     {t('animals.vaccinations.batchNumber')} <Mono>{v.batchNumber}</Mono>
                   </>
                 ) : null}
-                {v.nextDueDate && boosters.has(v.id) ? (
+                {v.nextDueDate && boosters.has(v.id) && !readOnly ? (
                   <>
                     <br />
                     {t('animals.vaccinations.nextDue')} : <Mono>{formatDate(v.nextDueDate)}</Mono>

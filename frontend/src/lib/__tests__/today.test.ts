@@ -135,6 +135,9 @@ describe('mesures, âge, espèce', () => {
     expect(lastWeighing(measurements)?.id).toBe('3');
     expect(weightTrend(measurements)).toBeCloseTo(0.06);
     expect(weightTrend(measurements.slice(0, 2))).toBeNull();
+    // Un insecte ou une rainette se pèse au dixième de gramme : +0,7 g ne devient pas +1 g.
+    const tiny = [2.4, 3.1].map((grams, i) => ({ id: `t${i}`, weightKg: grams / 1000, measuredAt: `2026-0${i + 1}-01T00:00:00.000Z` }));
+    expect(weightTrend(tiny as unknown as typeof measurements)).toBeCloseTo(0.0007, 6);
   });
 
   // Un chat de 4,2 kg ne se lit pas « 4 200 g » : la bascule est à 1 kg (détail dans weight.test.ts).

@@ -169,7 +169,8 @@
         "sameAnimal": "Dasselbe Tier kann nicht zugleich Vater und Mutter sein.",
         "sexConflict": "Dieses Tier ist als Vater oder Mutter eines Jungtiers eingetragen, was diesem Geschlecht widerspricht. Entfernen Sie zuerst die Verknüpfung im Profil des Jungtiers."
       },
-      "relatedSpecies": "Verwandte Arten und Rassen"
+      "relatedSpecies": "Verwandte Arten und Rassen",
+      "loadFailed": "Die Liste Ihrer Tiere konnte nicht geladen werden."
     },
     "female": "Weiblich",
     "healthRecordAdd": "Eintrag hinzufügen",
@@ -273,7 +274,8 @@
       "from": "Ab dem {date}",
       "nextIntake": "Nächste Gabe: {date}",
       "intakeToday": "Heute fällig, zum letzten Mal",
-      "intakeTodayThen": "Heute fällig, danach am {date}"
+      "intakeTodayThen": "Heute fällig, danach am {date}",
+      "resumedNoEnd": "{name}: Behandlung fortgesetzt, ohne Enddatum."
     },
     "myAnimals": "Meine Tiere",
     "namePlaceholder": "z.B. Rango",
@@ -376,13 +378,13 @@
     "speciesRequired": "Bitte wähle eine Art aus",
     "sectionErrors": {
       "loadFailed": "Diese Daten konnten nicht geladen werden.",
-      "saveFailed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
-      "invalid": "Einige Angaben sind ungültig. Bitte überprüfe das Formular.",
-      "notFound": "Dieser Eintrag existiert nicht mehr. Bitte lade die Seite neu.",
-      "unavailable": "Der Dienst ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal.",
+      "saveFailed": "Speichern fehlgeschlagen. Versuchen Sie es erneut.",
+      "invalid": "Einige Angaben sind ungültig. Prüfen Sie das Formular.",
+      "notFound": "Dieser Eintrag existiert nicht mehr. Laden Sie die Seite neu.",
+      "unavailable": "Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es gleich noch einmal.",
       "refreshFailed": "Aktualisierung fehlgeschlagen: Die Anzeige ist möglicherweise nicht auf dem neuesten Stand.",
       "deleteFailed": "Löschen fehlgeschlagen. Der Eintrag ist noch da.",
-      "archived": "Diese Akte ist archiviert: Sie lässt sich lesen, aber nicht mehr ändern. Reaktivieren Sie das Tier, um sie zu ergänzen."
+      "archived": "Diese Akte ist archiviert: Sie lässt sich lesen, aber nicht mehr ändern."
     },
     "list": {
       "count": "{count, plural, =0 {Keine Tiere} one {# Tier} other {# Tiere}}",
@@ -550,7 +552,8 @@
       "reactivated": "Das Profil von {name} ist wieder aktiv.",
       "reactivateFailed": "Reaktivierung fehlgeschlagen. Versuchen Sie es erneut.",
       "limit": "Ihr Tarif umfasst jeweils ein Tier. Um das Profil von {name} zu reaktivieren, archivieren Sie zuerst das andere.",
-      "listTitle": "Archivierte Akten"
+      "listTitle": "Archivierte Akten",
+      "changeReason": "Grund ändern"
     },
     "remove": {
       "title": "{name} löschen?",

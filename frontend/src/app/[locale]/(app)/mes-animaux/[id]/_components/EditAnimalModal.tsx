@@ -10,7 +10,7 @@ import { checkPhotoUrl, compressImageToDataUrl, isImageTooLargeError, isUnsuppor
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { Button, Field, cx } from '@/components/ui';
 import SpeciesPicker, { SPECIES_ERROR_CODES, type PickedSpecies } from '../../_components/SpeciesPicker';
-import { FieldRow, FormDialog } from './parts';
+import { FieldRow, FormDialog, SectionError } from './parts';
 import { IDENTIFICATION_TYPES, animalEditValues, buildAnimalUpdate, parentCandidates, type AnimalEditValues } from './animalEdit';
 import { DATE_ERROR_KEYS, checkDate } from './formValues';
 
@@ -96,6 +96,9 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
   const [submitting, setSubmitting] = useState(false);
   /** Animaux du compte (parents possibles) ; `null` tant que la liste n'est pas chargée. */
   const [candidates, setCandidates] = useState<Animal[] | null>(null);
+  const [parentsFailed, setParentsFailed] = useState(false);
+  const [parentsAttempt, setParentsAttempt] = useState(0);
+  const [photoBusy, setPhotoBusy] = useState(false);
   const today = localDayKey(new Date());
 
   const set = (patch: Partial<AnimalEditValues>) => {
@@ -110,12 +113,16 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
     let cancelled = false;
     api
       .getAllAnimals(token)
-      .then((list) => !cancelled && setCandidates(list))
-      .catch(() => !cancelled && setCandidates([]));
+      .then((list) => {
+        if (cancelled) return;
+        setCandidates(list);
+        setParentsFailed(false);
+      })
+      .catch(() => !cancelled && setParentsFailed(true));
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, parentsAttempt]);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const speciesRef = useRef<HTMLInputElement>(null);
@@ -139,10 +146,13 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
   const initialFocus = { essentials: nameRef, health: allergiesRef, family: fatherRef }[start];
 
   const handlePhotoFile = async (file: Blob) => {
+    setPhotoBusy(true);
     try {
       set({ photoUrl: await compressImageToDataUrl(file) });
     } catch (err) {
       setError(t(isImageTooLargeError(err) ? 'animals.photoTooLarge' : isUnsupportedImageError(err) ? 'animals.photoUnsupported' : 'animals.photoUpdateError'));
+    } finally {
+      setPhotoBusy(false);
     }
   };
   // Web : sélecteur de fichier ; app native : appareil photo ou galerie (W6-05).
@@ -214,7 +224,7 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
       title={t('animals.edit.title', { name: animal.name })}
       onClose={onClose}
       onSubmit={handleSave}
-      submitting={submitting}
+      submitting={submitting || photoBusy}
       error={error}
       initialFocusRef={initialFocus}
       ownErrors
@@ -337,6 +347,7 @@ export default function EditAnimalModal({ animal, species, hasOffspring = false,
 
       {/* Père et mère : animaux du compte. */}
       <Group title={t('animals.family.title')}>
+        {parentsFailed ? <SectionError message={t('animals.family.loadFailed')} onRetry={() => setParentsAttempt((n) => n + 1)} /> : null}
         <FieldRow>
           <Field label={t('animals.edit.father')} id="edit-animal-father">
             <select ref={fatherRef} value={values.fatherId} onChange={(e) => set({ fatherId: e.target.value })} disabled={!loaded} aria-busy={!loaded}>

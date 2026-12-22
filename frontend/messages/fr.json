@@ -169,7 +169,8 @@
         "sameAnimal": "Le même animal ne peut pas être à la fois le père et la mère.",
         "sexConflict": "Cet animal est noté père ou mère d'un petit, et ce sexe le contredit. Retirez d'abord ce lien sur la fiche du petit."
       },
-      "relatedSpecies": "Espèces et races proches"
+      "relatedSpecies": "Espèces et races proches",
+      "loadFailed": "La liste de vos animaux n'a pas pu être chargée."
     },
     "female": "Femelle",
     "healthRecordAdd": "Ajouter une entrée",
@@ -273,7 +274,8 @@
       "from": "À partir du {date}",
       "nextIntake": "Prochaine dose : {date}",
       "intakeToday": "À donner aujourd'hui, pour la dernière fois",
-      "intakeTodayThen": "À donner aujourd'hui, puis le {date}"
+      "intakeTodayThen": "À donner aujourd'hui, puis le {date}",
+      "resumedNoEnd": "{name} : traitement repris, sans date de fin."
     },
     "myAnimals": "Mes animaux",
     "namePlaceholder": "ex. Rango",
@@ -382,7 +384,7 @@
       "unavailable": "Le service est momentanément indisponible. Réessayez dans quelques instants.",
       "refreshFailed": "L'actualisation a échoué : ce qui s'affiche peut dater.",
       "deleteFailed": "La suppression a échoué. L'entrée est toujours là.",
-      "archived": "Ce carnet est archivé : il se lit, mais ne se modifie plus. Réactivez l'animal pour le compléter."
+      "archived": "Ce carnet est archivé : il se lit, mais ne se modifie plus."
     },
     "list": {
       "count": "{count, plural, =0 {Aucun animal} one {# animal} other {# animaux}}",
@@ -550,7 +552,8 @@
       "reactivated": "La fiche de {name} est de nouveau active.",
       "reactivateFailed": "La réactivation a échoué. Réessayez.",
       "limit": "Votre formule suit un animal à la fois. Pour réactiver la fiche de {name}, archivez d'abord l'autre.",
-      "listTitle": "Carnets archivés"
+      "listTitle": "Carnets archivés",
+      "changeReason": "Modifier le motif"
     },
     "remove": {
       "title": "Supprimer {name} ?",

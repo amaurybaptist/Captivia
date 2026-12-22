@@ -169,7 +169,8 @@
         "sameAnimal": "O mesmo animal não pode ser ao mesmo tempo pai e mãe.",
         "sexConflict": "Este animal está registado como pai ou mãe de uma cria, e este sexo contradi-lo. Remova primeiro essa ligação na ficha da cria."
       },
-      "relatedSpecies": "Espécies e raças próximas"
+      "relatedSpecies": "Espécies e raças próximas",
+      "loadFailed": "Não foi possível carregar a lista dos seus animais."
     },
     "female": "Fêmea",
     "healthRecordAdd": "Adicionar uma entrada",
@@ -273,7 +274,8 @@
       "from": "A partir de {date}",
       "nextIntake": "Próxima dose: {date}",
       "intakeToday": "A dar hoje, pela última vez",
-      "intakeTodayThen": "A dar hoje e depois a {date}"
+      "intakeTodayThen": "A dar hoje e depois a {date}",
+      "resumedNoEnd": "{name}: tratamento retomado, sem data de fim."
     },
     "myAnimals": "Os meus animais",
     "namePlaceholder": "ex. Rango",
@@ -382,7 +384,7 @@
       "unavailable": "O serviço está temporariamente indisponível. Tente novamente dentro de instantes.",
       "refreshFailed": "Não foi possível atualizar: o que vê pode não estar em dia.",
       "deleteFailed": "Não foi possível eliminar. A entrada continua aí.",
-      "archived": "Este boletim está arquivado: pode ser lido, mas já não se altera. Reative o animal para o completar."
+      "archived": "Este boletim está arquivado: pode ser lido, mas já não se altera."
     },
     "list": {
       "count": "{count, plural, =0 {Nenhum animal} one {# animal} other {# animais}}",
@@ -550,7 +552,8 @@
       "reactivated": "A ficha de {name} está novamente ativa.",
       "reactivateFailed": "Não foi possível reativar. Tente novamente.",
       "limit": "O seu plano acompanha um animal de cada vez. Para reativar a ficha de {name}, arquive primeiro a outra.",
-      "listTitle": "Boletins arquivados"
+      "listTitle": "Boletins arquivados",
+      "changeReason": "Alterar o motivo"
     },
     "remove": {
       "title": "Eliminar {name}?",

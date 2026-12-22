@@ -37,7 +37,7 @@ export default function IdentitySection({ animal, onEdit }: { animal: Animal; on
       className="scroll-mt-20"
       actions={
         <Button variant="quiet" size="sm" onClick={onEdit} iconStart={<Pencil size={16} strokeWidth={1.75} />}>
-          {t(complete ? 'common.edit' : 'animals.identity.complete')}
+          {t(complete || animal.archivedAt ? 'common.edit' : 'animals.identity.complete')}
         </Button>
       }
     >
@@ -51,7 +51,7 @@ export default function IdentitySection({ animal, onEdit }: { animal: Animal; on
           ))}
         </dl>
       ) : (
-        <p className="m-0 text-ui text-ink-2">{t('animals.identity.empty')}</p>
+        <p className="m-0 text-ui text-ink-2">{t(animal.archivedAt ? 'carnetPrint.notSpecified' : 'animals.identity.empty')}</p>
       )}
     </Card>
   );

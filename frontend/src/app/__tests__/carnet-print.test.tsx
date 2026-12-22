@@ -175,6 +175,28 @@ describe('carnet imprimable', () => {
     expect(within(contacts).getByText(/Clinique des Lilas/)).toBeInTheDocument();
   });
 
+  it('notes et parents imprimés ; un traitement pas encore commencé le dit', async () => {
+    getCarnetExport.mockResolvedValue({
+      ...carnet,
+      animal: { ...carnet.animal, notes: 'Mord quand on touche ses pattes', father: { id: 'p', name: 'Rex' }, mother: { id: 'm', name: 'Luna' } },
+      sections: { ...carnet.sections, medications: [{ ...carnet.sections.medications[0], startDate: '2098-01-01T00:00:00.000Z' }] },
+    });
+    render(<CarnetPrintPage />);
+    expect(await screen.findByText('Mord quand on touche ses pattes')).toBeInTheDocument();
+    expect(screen.getByText('Rex')).toBeInTheDocument();
+    expect(screen.getByText('Luna')).toBeInTheDocument();
+    expect(screen.getByText(/animals.medications.states.upcoming/)).toBeInTheDocument();
+  });
+
+  it('animal archivé : ni traitement en cours, ni rendez-vous à venir, ni prochain rappel', async () => {
+    getCarnetExport.mockResolvedValue({ ...carnet, animal: { ...carnet.animal, archivedAt: '2026-10-01T00:00:00.000Z', archiveReason: 'deceased' } });
+    render(<CarnetPrintPage />);
+    expect(await screen.findByText('Antibiotique ancien')).toBeInTheDocument();
+    for (const gone of ['carnetPrint.currentTreatments', 'carnetPrint.pastTreatments', 'animals.vaccinations.nextDue', 'animals.vetAppointments.statusScheduled', 'animals.vetAppointments.statusToConfirm']) {
+      expect(screen.queryAllByText(gone)).toHaveLength(0);
+    }
+  });
+
   it('CARNET-09 : colonne entièrement vide absente ; sur téléphone chaque valeur garde son intitulé', async () => {
     render(<CarnetPrintPage />);
     const health = (await screen.findByRole('heading', { name: 'carnetPrint.healthHistory' })).closest('section')!;

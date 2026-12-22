@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { Pencil, Play, Plus, Square, Trash2, X } from 'lucide-react';
 import { api, type Animal, type Medication, type MedicationFrequency, type MedicationKind } from '@/lib/api';
@@ -100,7 +101,8 @@ export default function MedicationsSection({ animal, token, records, now, notify
     const end = checkDate(values.endDate, { today });
     const hours = parseIntervalHours(values.interval);
     const count = counted ? parseCount(values.interval, 1, MAX_INTERVAL[counted]) : null;
-    const times = [...new Set(values.times.filter(Boolean))].sort();
+    // Une seule heure à l'écran, la première de la liste : c'est elle qui part, pas la plus matinale.
+    const times = everyHours ? values.times.slice(0, 1).filter(Boolean) : [...new Set(values.times.filter(Boolean))].sort();
     const valid = form.validate({
       name: values.name.trim() ? undefined : t('animals.medications.nameRequired'),
       dose: values.dose.trim() ? undefined : t('animals.medications.doseRequired'),
@@ -125,7 +127,7 @@ export default function MedicationsSection({ animal, token, records, now, notify
       // L'intervalle d'une autre fréquence est effacé : il fausserait le rythme des rappels.
       intervalHours: everyHours ? hours : editing ? null : undefined,
       intervalCount: counted ? count : editing ? null : undefined,
-      times: everyHours ? times.slice(0, 1) : times,
+      times,
       startDate: values.startDate,
       endDate: optionalText(values.endDate, editing),
       notes: optionalText(values.notes, editing),
@@ -133,7 +135,11 @@ export default function MedicationsSection({ animal, token, records, now, notify
     await form.save(() => (id ? api.updateMedication(animal.id, id, payload, token) : api.createMedication(animal.id, payload, token)));
   };
 
+  /** Fins prévues, remplacées par le jour d'arrêt : un arrêt par erreur se reprend tel quel. */
+  const plannedEnds = useRef(new Map<string, string>());
   const stop = (m: Medication) => {
+    const planned = dayKey(m.endDate);
+    if (planned && planned > today) plannedEnds.current.set(m.id, planned);
     // Jour d'arrêt gardé au carnet ; un traitement pas encore commencé n'a pas de fin à noter.
     const started = (dayKey(m.startDate) ?? today) <= today;
     return action.run(
@@ -144,10 +150,12 @@ export default function MedicationsSection({ animal, token, records, now, notify
   };
   const resume = (m: Medication) => {
     const end = dayKey(m.endDate);
+    const past = !!end && end <= today;
+    const planned = plannedEnds.current.get(m.id) ?? null;
     return action.run(
       m.id,
-      () => api.updateMedication(animal.id, m.id, end && end <= today ? { active: true, endDate: null } : { active: true }, token ?? ''),
-      t('animals.medications.resumed', { name: m.name }),
+      () => api.updateMedication(animal.id, m.id, past ? { active: true, endDate: planned } : { active: true }, token ?? ''),
+      t(past && !planned ? 'animals.medications.resumedNoEnd' : 'animals.medications.resumed', { name: m.name }),
     );
   };
 
@@ -168,9 +176,12 @@ export default function MedicationsSection({ animal, token, records, now, notify
         eyebrow={m.kind && m.kind !== 'treatment' ? t(`animals.medications.kinds.${m.kind}`) : undefined}
         title={m.name}
         badges={
-          <Badge tone={STATE_TONE[state]} dot={state === 'current'}>
-            {t(`animals.medications.states.${state}`)}
-          </Badge>
+          // Animal archivé : plus rien n'est en cours ni à venir.
+          readOnly && !closed ? null : (
+            <Badge tone={STATE_TONE[state]} dot={state === 'current'}>
+              {t(`animals.medications.states.${state}`)}
+            </Badge>
+          )
         }
         meta={
           <>
@@ -190,6 +201,8 @@ export default function MedicationsSection({ animal, token, records, now, notify
                 {' → '}
                 <Mono>{formatDate(m.endDate)}</Mono>
               </>
+            ) : readOnly ? (
+              <Mono>{formatDate(m.startDate)}</Mono>
             ) : (
               t(state === 'upcoming' ? 'animals.medications.from' : 'animals.medications.since', { date: formatDate(m.startDate) })
             )}

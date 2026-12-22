@@ -89,5 +89,6 @@ const FIRST_WEIGHT_KG: Record<SilhouetteKind, number> = {
   other: 100,
 };
 export function isUnlikelyFirstWeight(kg: number, kind: SilhouetteKind): boolean {
-  return kg > FIRST_WEIGHT_KG[kind];
+  // Classe inconnue (espèce pas encore lue, ou source en panne) : l'unité proposée ne vaut rien, on relit le poids.
+  return kind === 'other' || kg > FIRST_WEIGHT_KG[kind];
 }

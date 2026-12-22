@@ -22,7 +22,9 @@ export default function ArchiveDialog({
   onArchived: () => Promise<void> | void;
 }) {
   const t = useTranslations();
-  const [reason, setReason] = useState<ArchiveReason | null>(null);
+  /** Déjà archivé : la fenêtre ne sert qu'à corriger le motif. */
+  const correcting = !!animal.archivedAt;
+  const [reason, setReason] = useState<ArchiveReason | null>(correcting ? (animal.archiveReason ?? null) : null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -39,7 +41,7 @@ export default function ArchiveDialog({
       await api.archiveAnimal(animal.id, reason, token);
     } catch (err) {
       console.error('Error archiving animal:', err);
-      setError(t(sectionErrorKey(err, 'animals.archive.failed')));
+      setError(t(sectionErrorKey(err, correcting ? 'animals.sectionErrors.saveFailed' : 'animals.archive.failed')));
       return;
     } finally {
       setSubmitting(false);
@@ -51,13 +53,13 @@ export default function ArchiveDialog({
   return (
     <FormDialog
       open
-      title={t('animals.archive.title', { name: animal.name })}
-      description={t('animals.archive.text')}
+      title={correcting ? t('animals.archive.changeReason') : t('animals.archive.title', { name: animal.name })}
+      description={correcting ? undefined : t('animals.archive.text')}
       onClose={onClose}
       onSubmit={handleSubmit}
       submitting={submitting}
       error={error}
-      submitLabel={t('animals.archive.confirm')}
+      submitLabel={correcting ? undefined : t('animals.archive.confirm')}
       ownErrors
     >
       <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0">

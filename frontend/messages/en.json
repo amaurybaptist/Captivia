@@ -169,7 +169,8 @@
         "sameAnimal": "The same animal can't be both the father and the mother.",
         "sexConflict": "This animal is recorded as the father or mother of its young, and this sex contradicts it. Remove that link first on the young animal's profile."
       },
-      "relatedSpecies": "Related species and breeds"
+      "relatedSpecies": "Related species and breeds",
+      "loadFailed": "The list of your animals couldn't be loaded."
     },
     "female": "Female",
     "healthRecordAdd": "Add entry",
@@ -273,7 +274,8 @@
       "from": "From {date}",
       "nextIntake": "Next dose: {date}",
       "intakeToday": "Due today, for the last time",
-      "intakeTodayThen": "Due today, then on {date}"
+      "intakeTodayThen": "Due today, then on {date}",
+      "resumedNoEnd": "{name}: treatment resumed, with no end date."
     },
     "myAnimals": "My Animals",
     "namePlaceholder": "e.g. Rango",
@@ -382,7 +384,7 @@
       "unavailable": "The service is temporarily unavailable. Please try again in a moment.",
       "refreshFailed": "Refresh failed: what you see may be out of date.",
       "deleteFailed": "Deletion failed. The entry is still there.",
-      "archived": "This record is archived: you can read it but no longer change it. Reactivate the animal to add to it."
+      "archived": "This record is archived: you can read it but no longer change it."
     },
     "list": {
       "count": "{count, plural, =0 {No animals} one {# animal} other {# animals}}",
@@ -550,7 +552,8 @@
       "reactivated": "{name}'s profile is active again.",
       "reactivateFailed": "Reactivation failed. Please try again.",
       "limit": "Your plan covers one animal at a time. To reactivate {name}'s profile, archive the other one first.",
-      "listTitle": "Archived records"
+      "listTitle": "Archived records",
+      "changeReason": "Change the reason"
     },
     "remove": {
       "title": "Delete {name}?",
