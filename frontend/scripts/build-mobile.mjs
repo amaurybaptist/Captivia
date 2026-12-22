@@ -43,15 +43,14 @@ const EXCLUDED = [
   'src/app/.well-known', // fichiers d'association Universal Links / App Links : servis par le site, pas par l'app
   'src/app/[locale]/[...rest]', // catch-all 404 en force-dynamic
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
+  'src/app/[locale]/(marketing)/page.tsx', // page d'accueil commerciale → l'overlay renvoie vers « Aujourd'hui »
   // Routes de métadonnées web (SEO / PWA) : sans objet dans l'app, et refusées par l'export
   // tant qu'elles ne déclarent pas `dynamic = 'force-static'`.
   'src/app/manifest.ts',
   'src/app/robots.ts',
   'src/app/sitemap.ts',
   'src/app/[locale]/IntlProvider.tsx', // textes recopiés dans chaque page → un fichier par langue (overlay)
-  // Page de présentation du site, remplacée par l'overlay qui ouvre l'accueil de l'app, et son
-  // image Open Graph (next/og, lecture de fichier au build).
-  'src/app/[locale]/(marketing)/page.tsx',
+  // Image Open Graph de la landing (next/og, lecture de fichier au build) : sans objet dans l'app.
   'src/app/[locale]/(marketing)/opengraph-image.tsx',
 ];
 
