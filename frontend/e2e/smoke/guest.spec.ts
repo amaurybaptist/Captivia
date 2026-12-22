@@ -17,6 +17,13 @@ import {
  * compte convertit la session sans perte de données.
  */
 test.describe('Mode invité', () => {
+  // La page servie est « en attente » : l'accueil la remplace sans erreur d'hydratation (vérifié en
+  // fin de test par les garde-fous de `test`).
+  test('sans session : /agenda propose l’essai, sans exception', async ({ page }) => {
+    await page.goto('/agenda');
+    await expect(page.getByRole('button', { name: 'Essayer sans compte' })).toBeVisible();
+  });
+
   test('essai sans compte → ajout d’un animal → 2e animal verrouillé', async ({ page, api }) => {
     await page.goto('/mes-animaux');
 

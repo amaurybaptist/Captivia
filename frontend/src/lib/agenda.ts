@@ -70,6 +70,8 @@ export interface AgendaQuery {
   animalId?: string;
   /** Ajoute les rappels personnels et les soins oubliés. */
   full?: boolean;
+  /** Langue des noms recommandés ; défaut : celle du compte. */
+  locale?: string;
   /** Ajoute la liste à programmer sur le téléphone. */
   reminders?: boolean;
 }
@@ -167,6 +169,7 @@ export function fetchAgenda(token: string, query: AgendaQuery = {}): Promise<Age
   if (query.animalId) params.set('animalId', query.animalId);
   if (query.full) params.set('view', 'full');
   if (query.reminders) params.set('reminders', '1');
+  if (query.locale) params.set('locale', query.locale);
   const qs = params.toString();
   return agendaFetch<AgendaResponse>(`/users/me/agenda${qs ? `?${qs}` : ''}`, token);
 }

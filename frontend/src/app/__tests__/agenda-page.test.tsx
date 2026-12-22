@@ -55,7 +55,7 @@ describe('vue Liste', () => {
   it('laisse le premier jour au serveur, écrit les visites et replie les soins habituels', async () => {
     start(items);
     expect(await screen.findByRole('checkbox', { name: /Nourrissage/ })).toBeInTheDocument();
-    expect(agendaCalls()[0]).toEqual({ to: '2026-12-28', view: 'full' });
+    expect(agendaCalls()[0]).toEqual({ to: '2026-12-28', view: 'full', locale: 'fr' });
     expect(screen.getByText('Clinique')).toBeInTheDocument();
     // Demain, jeudi avec sa visite, puis vendredi et samedi d'un seul tenant : le repas se déplie.
     expect(screen.getAllByText(/^1 soin habituel/)).toHaveLength(3);
@@ -109,10 +109,17 @@ describe('vue Mois', () => {
   it('se retrouve par son adresse et lit la grille entière', async () => {
     start([careItem(), visit], { url: '/agenda?vue=mois&jour=2026-12-29' });
     await grid();
-    expect(agendaCalls()[0]).toEqual({ from: '2026-11-30', to: '2027-01-10', view: 'full' });
-    await waitFor(() => expect(cell(/^mardi 29 décembre, 1 soin, dont 1 rendez-vous vétérinaire$/)).toHaveAttribute('tabindex', '0'));
+    expect(agendaCalls()[0]).toEqual({ from: '2026-11-30', to: '2027-01-10', view: 'full', locale: 'fr' });
+    await waitFor(() => expect(cell(/^mardi 29 décembre, 1 soin, dont 1 rendez-vous ou vaccin$/)).toHaveAttribute('tabindex', '0'));
     expect(cell(/^mardi 22 décembre, aujourd’hui, 1 soin$/)).toHaveAttribute('tabindex', '-1');
     expect(within(screen.getByRole('region', { name: 'mardi 29 décembre' })).getByText('Clinique')).toBeInTheDocument();
+  });
+
+  it('un rappel de vaccin n’est pas annoncé comme un rendez-vous déjà pris', async () => {
+    start([careItem({ sourceId: 'x1', type: 'vaccination', allDay: true, day: '2026-12-27', date: '2026-12-27T00:00:00.000Z', title: 'Rage' })], { url: '/agenda?vue=mois' });
+    await grid();
+    await waitFor(() => expect(cell(/^dimanche 27 décembre, 1 soin, dont 1 rendez-vous ou vaccin$/)).toBeInTheDocument());
+    expect(screen.queryByText('Rendez-vous vétérinaire', { selector: 'p span' })).not.toBeInTheDocument();
   });
 
   it('se parcourt au clavier : un seul arrêt de tabulation, le focus suit, même au mois suivant', async () => {

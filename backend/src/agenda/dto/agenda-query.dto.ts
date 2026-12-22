@@ -6,6 +6,7 @@ import {
   Matches,
   MaxLength,
 } from 'class-validator';
+import { ROUTINE_LOCALES } from '../../routines/dto/routine.dto';
 
 const DAY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -30,6 +31,11 @@ export class AgendaQueryDto {
   @IsOptional()
   @IsIn(['full'], { message: 'view must be full' })
   view?: 'full';
+
+  /** Langue des noms recommandés (défaut : celle du compte). */
+  @IsOptional()
+  @IsIn(ROUTINE_LOCALES)
+  locale?: string;
 
   /** `1` : liste des rappels à programmer sur l'appareil. */
   @IsOptional()

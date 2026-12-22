@@ -82,6 +82,7 @@ export class AgendaController {
         animalId: query.animalId,
         full: query.view === 'full',
         reminders: query.reminders === '1',
+        locale: query.locale,
       },
     );
   }

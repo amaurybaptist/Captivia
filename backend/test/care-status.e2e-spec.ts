@@ -440,6 +440,13 @@ describe('Statut des soins E2E', () => {
       date: instant(today, '23:45'),
       title: 'Nourrissage quotidien',
     });
+    // L'écran est dans une autre langue que le compte : les noms recommandés suivent l'écran.
+    const german = await agenda(`from=${today}&to=${today}&locale=de`);
+    expect(german.items[0].title).toBe('Tägliche Fütterung');
+    await request(url)
+      .get('/users/me/agenda?locale=xx')
+      .set(auth())
+      .expect(400);
   });
 
   it('lire l’agenda n’écrit rien', async () => {

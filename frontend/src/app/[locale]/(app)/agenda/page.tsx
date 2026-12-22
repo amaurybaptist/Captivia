@@ -173,8 +173,6 @@ function AgendaContent() {
     });
   }, [target, agenda, status, view, day, update, clearTarget, announce, mark, snooze, openVaccine, session, tCare]);
 
-  // Sans session : « Essayer sans compte » ou connexion (plus de redirection vers /login).
-  if (!authLoading && !user) return <GuestEntry />;
   if (authLoading || !user || !token) return <AgendaSkeleton label={t('loading')} />;
 
   const filtered = animalId !== '' || type !== '';
@@ -333,7 +331,10 @@ function AgendaContent() {
 // useSearchParams() exige une frontière Suspense (Next.js 16).
 export default function AgendaPage() {
   const t = useTranslations('agenda');
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+  // Sans session : « Essayer sans compte » ou connexion. Décidé hors de la frontière : dedans, la
+  // page servie (en attente) ne correspondrait plus à ce que le navigateur affiche.
+  if (!isLoading && !user) return <GuestEntry />;
   return (
     <Suspense fallback={<AgendaSkeleton label={t('loading')} />}>
       {/* Un autre compte repart d'un écran neuf : rien du précédent ne reste affiché. */}

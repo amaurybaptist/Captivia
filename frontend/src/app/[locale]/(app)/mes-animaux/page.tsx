@@ -133,9 +133,6 @@ function TodayPageContent() {
     };
   }, [agenda, overview, today]);
 
-  // Sans session : « Essayer sans compte » ou connexion (jamais de redirection forcée).
-  if (!authLoading && !user) return <GuestEntry />;
-
   const header = (
     <SectionHeader
       title={t('today.title')}
@@ -144,7 +141,7 @@ function TodayPageContent() {
     />
   );
 
-  if (authLoading || data.status === 'loading') {
+  if (authLoading || !user || data.status === 'loading') {
     return (
       <div className="cv-container grid gap-6 py-6 sm:py-8">
         <TodaySkeleton label={t('today.loading')} />
@@ -261,7 +258,10 @@ function TodayPageContent() {
 
 // useSearchParams() exige une frontière Suspense (Next.js 16).
 export default function TodayPage() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+  // Sans session : « Essayer sans compte » ou connexion. Décidé hors de la frontière : dedans, la
+  // page servie (en attente) ne correspondrait plus à ce que le navigateur affiche.
+  if (!isLoading && !user) return <GuestEntry />;
   return (
     <Suspense fallback={null}>
       {/* Un autre compte repart d'un écran neuf : rien du précédent ne reste affiché. */}

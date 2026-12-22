@@ -210,6 +210,8 @@ export interface AgendaOptions {
   full?: boolean;
   /** Liste des rappels à programmer sur l'appareil. */
   reminders?: boolean;
+  /** Langue de l'écran ; défaut : celle du compte. */
+  locale?: string;
 }
 
 function isPast(
@@ -297,7 +299,7 @@ export class AgendaService {
       withFutureAppointments: options.reminders,
     });
     const ctx: AgendaContext = {
-      locale: user.locale,
+      locale: options.locale ?? user.locale,
       timeZone,
       resolve: makeLocalTimeResolver(timeZone),
       now,

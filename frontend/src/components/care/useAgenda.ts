@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
 import { fetchAgenda, patchAgenda, type AgendaItem, type AgendaQuery, type AgendaResponse } from '@/lib/agenda';
 import { TIME_ZONE_CHANGED_EVENT } from '@/lib/care-events';
 
@@ -23,6 +24,7 @@ export interface AgendaState {
  * change. Un soin coché pendant une lecture gagne : la réponse, partie avant, est redemandée.
  */
 export function useAgenda(token: string | null, query: AgendaQuery | null): AgendaState {
+  const locale = useLocale();
   const [agenda, setAgenda] = useState<AgendaResponse | null>(null);
   const [status, setStatus] = useState<AgendaState['status']>('loading');
   const [refreshing, setRefreshing] = useState(false);
@@ -31,7 +33,7 @@ export function useAgenda(token: string | null, query: AgendaQuery | null): Agen
   const loadedAt = useRef(0);
   /** Période de l'agenda affiché. */
   const shownKey = useRef<string | null>(null);
-  const key = query ? JSON.stringify(query) : null;
+  const key = query ? JSON.stringify({ ...query, locale }) : null;
 
   const load = useCallback(async (): Promise<AgendaResponse | null> => {
     if (!token || !key) return null;
