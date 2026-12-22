@@ -26,6 +26,11 @@ interface RecordSectionProps<T extends { id: string }> {
   lockedText?: string;
   /** Carnet archivé : lecture seule, et rien à montrer d'une rubrique vide. */
   readOnly?: boolean;
+  /**
+   * Abonnement terminé : ce qui a été écrit reste lisible et supprimable, l'ajout est fermé. La
+   * phrase le dit au-dessus de la liste ; vide, la rubrique n'est plus que son message `lockedText`.
+   */
+  frozenText?: string;
   /** Au-dessus de la liste (courbe de poids). */
   lead?: ReactNode;
 }
@@ -45,6 +50,7 @@ export default function RecordSection<T extends { id: string }>({
   emptyText,
   lockedText,
   readOnly = false,
+  frozenText,
   lead,
 }: RecordSectionProps<T>) {
   const t = useTranslations();
@@ -53,9 +59,11 @@ export default function RecordSection<T extends { id: string }>({
   const failed = status === 'error' || status === 'missing';
   const total = sorted.length;
   const remaining = total - shown;
-  const editable = !readOnly && status !== 'locked';
+  const editable = !readOnly && !frozenText && status !== 'locked';
+  const locked = status === 'locked' || (!!frozenText && total === 0);
 
-  if (readOnly && status === 'ready' && total === 0) return null;
+  // Une rubrique fermée et vide se tait sur un carnet archivé, même avant la réponse de l'API.
+  if (readOnly && total === 0 && (status === 'ready' || frozenText)) return null;
 
   return (
     <Card
@@ -86,7 +94,7 @@ export default function RecordSection<T extends { id: string }>({
       }
       className="scroll-mt-20"
     >
-      {status === 'locked' && lockedText ? (
+      {locked && lockedText ? (
         <LockedNote message={lockedText} />
       ) : status === 'loading' ? (
         <SectionLoading />
@@ -99,6 +107,7 @@ export default function RecordSection<T extends { id: string }>({
             failed || status === 'locked' ? null : <p className="m-0 text-ui text-ink-2">{emptyText}</p>
           ) : (
             <>
+              {frozenText && !readOnly ? <LockedNote message={frozenText} /> : null}
               {lead}
               <RecordList label={title}>{sorted.slice(0, shown).map(renderItem)}</RecordList>
               {remaining > 0 ? (

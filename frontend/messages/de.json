@@ -207,7 +207,8 @@
         "offspring": "{count, plural, one {# Jungtier} other {# Jungtiere}}"
       },
       "countRequired": "Geben Sie eine Anzahl an, auch 0.",
-      "countInvalid": "Geben Sie eine ganze Zahl von 0 bis {max} an."
+      "countInvalid": "Geben Sie eine ganze Zahl von 0 bis {max} an.",
+      "kept": "Ihre Einträge können Sie weiterhin lesen, exportieren und löschen. Zum Hinzufügen oder Ändern brauchen Sie Premium."
     },
     "carnet": {
       "export": "Daten herunterladen (JSON-Datei)",
@@ -1786,8 +1787,20 @@
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Vom Captivia-Team aktiviert",
     "billingIssue": "Zahlungsproblem: Aktualisieren Sie Ihre Zahlungsmethode im Store.",
-    "expired": "Ihr Abonnement ist abgelaufen.",
-    "manage": "Abonnement verwalten"
+    "expired": "Ihr Abonnement ist beendet.",
+    "manage": "Abonnement verwalten",
+    "expiredOn": "Ihr Abonnement endete am {date}.",
+    "graceUntil": "Premium bleibt bis {date} aktiv, während der Store es erneut versucht.",
+    "after": {
+      "keptTitle": "Was bleibt",
+      "kept1": "Alle Ihre Tiere, ihre Gesundheitsakten und Erinnerungen: Sie können die Pflege weiter eintragen.",
+      "kept2": "Ihre Habitat-Projekte und Ihre Zuchtdokumentation, zum Lesen, Exportieren oder Löschen.",
+      "stopTitle": "Was endet",
+      "stop1": "Das Hinzufügen eines Tieres, solange Sie bereits eines betreuen.",
+      "stop2": "Die dauerhafte Seite Ihrer Tiere und ihr QR-Code.",
+      "stop3": "Das Ändern von Habitat-Projekten und Zuchtdokumentation.",
+      "back": "Wenn Sie erneut abonnieren, geht alles dort weiter, wo Sie aufgehört haben."
+    }
   },
   "legal": {
     "englishFallback": "Bis zur Übersetzung ist die englische Fassung maßgeblich.",
@@ -2283,7 +2296,7 @@
     "faq1Q": "Wo schließe ich das Abo ab?",
     "faq1A": "In der mobilen Captivia-App, mit Ihrem Store-Konto. Die Website zeigt Ihr Abo an, verkauft aber nichts.",
     "faq2Q": "Wie kündige ich?",
-    "faq2A": "Jederzeit in der Abo-Verwaltung Ihres Stores. Premium bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.",
+    "faq2A": "Jederzeit in der Abo-Verwaltung Ihres Stores. Premium bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv. Danach bleiben alle Ihre Tiere und ihre Gesundheitsakten erhalten, und Sie können die Pflege weiter eintragen.",
     "faq3Q": "Und ohne Konto?",
     "faq3A": "Das Ausprobieren ohne Konto umfasst ein Tier. Für Premium erstellen Sie zuerst ein Konto: Ihr Tier und sein Heft bleiben erhalten.",
     "storeLinksLabel": "App herunterladen",
@@ -3916,7 +3929,8 @@
       "removed": "„{name}“ ist gelöscht.",
       "premiumOnly": "Zum Speichern von Projekten brauchen Sie ein aktives Premium-Abo.",
       "missing": "Dieses Projekt gibt es nicht mehr. Die Liste wurde gerade aktualisiert.",
-      "conflict": "Dieses Projekt wurde auf einem anderen Gerät geändert. Öffnen Sie es erneut aus der Liste oder speichern Sie eine Kopie."
+      "conflict": "Dieses Projekt wurde auf einem anderen Gerät geändert. Öffnen Sie es erneut aus der Liste oder speichern Sie eine Kopie.",
+      "kept": "Ihre Projekte können Sie weiterhin öffnen und löschen. Zum Speichern oder Umstellen der Einrichtung brauchen Sie Premium."
     },
     "premium": {
       "label": "Ändern und speichern",

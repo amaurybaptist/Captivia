@@ -207,7 +207,8 @@
         "offspring": "{count, plural, one {# young} other {# young}}"
       },
       "countRequired": "Enter a number, 0 included.",
-      "countInvalid": "Enter a whole number from 0 to {max}."
+      "countInvalid": "Enter a whole number from 0 to {max}.",
+      "kept": "You can still read, export and delete your entries. Adding or editing one requires Premium."
     },
     "carnet": {
       "export": "Download the data (JSON file)",
@@ -1793,8 +1794,20 @@
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Activated by the Captivia team",
     "billingIssue": "Payment issue: please update your payment method in the store.",
-    "expired": "Your subscription has expired.",
-    "manage": "Manage my subscription"
+    "expired": "Your subscription has ended.",
+    "manage": "Manage my subscription",
+    "expiredOn": "Your subscription ended on {date}.",
+    "graceUntil": "Premium stays open until {date} while the store tries again.",
+    "after": {
+      "keptTitle": "What stays",
+      "kept1": "All your animals, their health records and their reminders: you can keep logging care.",
+      "kept2": "Your habitat projects and breeding records, to read, export or delete.",
+      "stopTitle": "What stops",
+      "stop1": "Adding an animal while you already track one.",
+      "stop2": "Your animals’ permanent pages and their QR codes.",
+      "stop3": "Editing habitat projects and breeding records.",
+      "back": "If you subscribe again, everything picks up where you left it."
+    }
   },
   "transparency": {
     "affiliateIndependence": "Equipment and food recommendations depend on the needs of the species, not on commission rates.",
@@ -2283,7 +2296,7 @@
     "faq1Q": "Where do I subscribe?",
     "faq1A": "In the Captivia mobile app, with your store account. The website shows your subscription but sells nothing.",
     "faq2Q": "How do I stop?",
-    "faq2A": "Any time, from your store’s subscription settings. Premium stays active until the end of the period already paid.",
+    "faq2A": "Any time, from your store’s subscription settings. Premium stays active until the end of the period already paid. After that, all your animals and their health records stay, and you can still log care.",
     "faq3Q": "What about without an account?",
     "faq3A": "Trying without an account covers one pet. For Premium, create an account first: your pet and its record are kept.",
     "storeLinksLabel": "Get the app",
@@ -3916,7 +3929,8 @@
       "removed": "“{name}” has been deleted.",
       "premiumOnly": "Saving projects requires an active Premium subscription.",
       "missing": "This project no longer exists. The list has been updated.",
-      "conflict": "This project was changed on another device. Reopen it from the list, or save a copy."
+      "conflict": "This project was changed on another device. Reopen it from the list, or save a copy.",
+      "kept": "You can still open and delete your projects. Saving one or moving the decor requires Premium."
     },
     "premium": {
       "label": "Edit and save",

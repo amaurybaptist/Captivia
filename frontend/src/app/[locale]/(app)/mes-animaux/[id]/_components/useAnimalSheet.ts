@@ -85,13 +85,12 @@ const loadBreeding = (animalId: string, token: string) => api.getBreedingRecords
 
 /**
  * Toutes les données de la fiche, demandées en parallèle : l'animal et chacune de ses rubriques dès
- * que l'identifiant est connu, l'espèce dès que l'animal est lu. La reproduction est réservée à
- * l'abonnement : sans lui, l'API n'est pas appelée (elle répondrait 403).
+ * que l'identifiant est connu, l'espèce dès que l'animal est lu.
  */
 export function useAnimalSheet(
   animalId: string | null,
   locale: string | null,
-  { userId, token, premium }: { userId: string | null; token: string | null; premium: boolean },
+  { userId, token }: { userId: string | null; token: string | null },
 ) {
   const record = useRecords(loadAnimal, animalId, userId, token);
   const animal = record.items[0] ?? null;
@@ -107,7 +106,7 @@ export function useAnimalSheet(
     measurements: useRecords(loadMeasurements, animalId, userId, token),
     vaccinations: useRecords(loadVaccinations, animalId, userId, token),
     offspring: useRecords(loadOffspring, animalId, userId, token),
-    breeding: useRecords(premium ? loadBreeding : null, animalId, userId, token),
+    breeding: useRecords(loadBreeding, animalId, userId, token),
   };
 }
 

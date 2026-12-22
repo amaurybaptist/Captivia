@@ -53,6 +53,28 @@ describe('page Abonnement', () => {
     expect(await screen.findByText('Annuel')).toBeInTheDocument();
   });
 
+  it('abonnement terminé : ce qui reste, ce qui s’arrête, ce qui revient', async () => {
+    mockUser = { ...mockUser, isPremium: false };
+    getSubscription.mockResolvedValue({ premium: false, isPremium: false, source: 'APPLE', status: 'EXPIRED', currentPeriodEnd: '2026-05-04T10:00:00.000Z' });
+    renderFr(<AbonnementPage />);
+    expect(await screen.findByText('Votre abonnement a pris fin le 4 mai 2026.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ce qui reste' }).parentElement).toHaveTextContent('Tous vos animaux');
+    expect(screen.getByRole('heading', { name: 'Ce qui s’arrête' }).parentElement).toHaveTextContent('QR code');
+  });
+
+  it.each([
+    ['IN_GRACE_PERIOD', true],
+    ['BILLING_ISSUE', false],
+  ])('paiement refusé (%s) : où le régler, et jusqu’à quand Premium reste ouvert', async (status, premium) => {
+    mockUser = { ...mockUser, isPremium: premium };
+    getSubscription.mockResolvedValue({ premium, isPremium: premium, source: 'APPLE', status, currentPeriodEnd: '2026-05-04T10:00:00.000Z', manageUrl: 'https://apps.apple.com/account/subscriptions' });
+    renderFr(<AbonnementPage />);
+    expect(await screen.findByText(/Problème de paiement/)).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Gérer mon abonnement/ })[0]).toHaveAttribute('href', 'https://apps.apple.com/account/subscriptions');
+    expect(!!screen.queryByText(/Premium reste ouvert jusqu’au 4 mai 2026/)).toBe(premium);
+    expect(screen.queryByText(/a pris fin/)).not.toBeInTheDocument();
+  });
+
   it('application pas encore publiée : une phrase, jamais un marqueur interne', async () => {
     mockUser = { ...mockUser, isPremium: false };
     getSubscription.mockResolvedValue({ premium: false, isPremium: false, source: null });

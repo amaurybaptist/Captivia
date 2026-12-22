@@ -207,7 +207,8 @@
         "offspring": "{count, plural, one {# petit} other {# petits}}"
       },
       "countRequired": "Indiquez un nombre, 0 compris.",
-      "countInvalid": "Indiquez un nombre entier de 0 à {max}."
+      "countInvalid": "Indiquez un nombre entier de 0 à {max}.",
+      "kept": "Vos entrées se lisent, s’exportent et se suppriment toujours. Pour en ajouter ou en modifier, il faut Premium."
     },
     "carnet": {
       "export": "Télécharger les données (fichier JSON)",
@@ -1793,8 +1794,20 @@
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Activation par l’équipe Captivia",
     "billingIssue": "Problème de paiement : mettez à jour votre moyen de paiement dans le store.",
-    "expired": "Votre abonnement a expiré.",
-    "manage": "Gérer mon abonnement"
+    "expired": "Votre abonnement a pris fin.",
+    "manage": "Gérer mon abonnement",
+    "expiredOn": "Votre abonnement a pris fin le {date}.",
+    "graceUntil": "Premium reste ouvert jusqu’au {date}, le temps que le store réessaie.",
+    "after": {
+      "keptTitle": "Ce qui reste",
+      "kept1": "Tous vos animaux, leurs carnets et leurs rappels : vous pouvez continuer à y noter les soins.",
+      "kept2": "Vos projets d’habitat et votre suivi de reproduction, à lire, exporter ou supprimer.",
+      "stopTitle": "Ce qui s’arrête",
+      "stop1": "L’ajout d’un animal, tant que vous en suivez déjà un.",
+      "stop2": "La page permanente de vos animaux et son QR code.",
+      "stop3": "La modification des projets d’habitat et du suivi de reproduction.",
+      "back": "Si vous vous réabonnez, tout reprend où vous l’avez laissé."
+    }
   },
   "transparency": {
     "affiliateIndependence": "Les recommandations de matériel et d'alimentation dépendent des besoins de l'espèce, pas du montant des commissions.",
@@ -2283,7 +2296,7 @@
     "faq1Q": "Où s’abonner ?",
     "faq1A": "Dans l’application mobile Captivia, avec le compte de votre store. Le site affiche votre abonnement, mais ne vend rien.",
     "faq2Q": "Comment arrêter ?",
-    "faq2A": "À tout moment, depuis la gestion des abonnements de votre store. Premium reste actif jusqu’à la fin de la période déjà payée.",
+    "faq2A": "À tout moment, depuis la gestion des abonnements de votre store. Premium reste actif jusqu’à la fin de la période déjà payée. Ensuite, tous vos animaux et leurs carnets restent, et vous pouvez toujours y noter les soins.",
     "faq3Q": "Et sans compte ?",
     "faq3A": "L’essai sans compte couvre un animal. Pour Premium, créez d’abord un compte : votre animal et son carnet sont conservés.",
     "storeLinksLabel": "Télécharger l’application",
@@ -3916,7 +3929,8 @@
       "removed": "« {name} » est supprimé.",
       "premiumOnly": "L’enregistrement des projets demande un abonnement Premium actif.",
       "missing": "Ce projet n’existe plus. La liste vient d’être mise à jour.",
-      "conflict": "Ce projet a changé sur un autre appareil. Rouvrez-le depuis la liste, ou enregistrez une copie."
+      "conflict": "Ce projet a changé sur un autre appareil. Rouvrez-le depuis la liste, ou enregistrez une copie.",
+      "kept": "Vos projets s’ouvrent et se suppriment toujours. Pour en enregistrer un ou déplacer le décor, il faut Premium."
     },
     "premium": {
       "label": "Modifier et enregistrer",

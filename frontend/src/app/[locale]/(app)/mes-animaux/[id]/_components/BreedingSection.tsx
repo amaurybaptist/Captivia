@@ -41,11 +41,13 @@ interface Props {
   now: Date;
   notify: Notify;
   kind: AnimalClass;
+  /** Sans Premium : lire et supprimer, pas ajouter ni modifier. */
+  premium: boolean;
   readOnly?: boolean;
   createRequest?: number;
 }
 
-export default function BreedingSection({ animal, token, records, now, notify, kind, readOnly = false, createRequest = 0 }: Props) {
+export default function BreedingSection({ animal, token, records, now, notify, kind, premium, readOnly = false, createRequest = 0 }: Props) {
   const t = useTranslations();
   const { formatDate } = useFormatters();
   const today = localDayKey(now);
@@ -119,8 +121,8 @@ export default function BreedingSection({ animal, token, records, now, notify, k
                   <RecordMenu
                     subject={`${eventLabel(r.eventType)}, ${formatDate(r.date)}`}
                     actions={[
-                      { key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(r.id, valuesOf(r)) },
-                      { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger', onSelect: () => removal.ask(r.id, `${eventLabel(r.eventType)} (${formatDate(r.date)})`) },
+                      ...(premium ? [{ key: 'edit', label: t('common.edit'), icon: Pencil, onSelect: () => form.edit(r.id, valuesOf(r)) }] : []),
+                      { key: 'delete', label: t('common.delete'), icon: Trash2, tone: 'danger' as const, onSelect: () => removal.ask(r.id, `${eventLabel(r.eventType)} (${formatDate(r.date)})`) },
                     ]}
                   />
                 )
@@ -132,6 +134,7 @@ export default function BreedingSection({ animal, token, records, now, notify, k
         onAdd={() => form.create()}
         emptyText={t(kind === 'mammal' ? 'animals.sheet.breedingBenefit' : 'animals.sheet.breedingBenefitEggs')}
         lockedText={t('animals.breeding.premiumRequired')}
+        frozenText={premium ? undefined : t('animals.breeding.kept')}
         readOnly={readOnly}
       />
 

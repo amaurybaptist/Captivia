@@ -95,6 +95,20 @@ function PlanCard({ name, audience, price, priceNote, points, current, currentLa
   );
 }
 
+/** Fin d'abonnement : ce qui reste, ou ce qui s'arrête. */
+function AfterList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="grid content-start gap-2">
+      <h3 className="m-0 text-ui font-medium text-ink">{title}</h3>
+      <ul className="m-0 grid gap-1.5 pl-4 text-ui text-ink-2">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Fiches de l'app sur les stores où elle est publiée (web). */
 function StoreLinks({ label }: { label: string }) {
   return (
@@ -169,6 +183,8 @@ export default function AbonnementPage() {
   const periodEnd = status?.currentPeriodEnd
     ? new Date(status.currentPeriodEnd).toLocaleDateString(locale, { dateStyle: 'long' })
     : null;
+  /** Abonnement terminé, y compris une échéance passée dont le store n'a pas encore averti. */
+  const ended = !premium && !!status?.source && !!status.status && status.status !== 'BILLING_ISSUE' && status.status !== 'IN_GRACE_PERIOD';
   const currentLabel = t('plans.yourPlan');
   const stores = publishedStoreLinks();
   const onSale = native || stores.length > 0;
@@ -257,11 +273,32 @@ export default function AbonnementPage() {
               </div>
             ) : null}
           </dl>
-          {status.status === 'BILLING_ISSUE' ? (
-            <Alert severity="warning" className="mt-5" title={t('subscription.billingIssue')} />
+          {status.status === 'BILLING_ISSUE' || status.status === 'IN_GRACE_PERIOD' ? (
+            <Alert
+              severity="warning"
+              className="mt-5"
+              title={t('subscription.billingIssue')}
+              action={
+                status.manageUrl ? (
+                  <ExternalLink href={status.manageUrl} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                    {t('subscription.manage')}
+                    <span className="sr-only"> {t('plans.newTab')}</span>
+                  </ExternalLink>
+                ) : undefined
+              }
+            >
+              {premium && periodEnd ? <p className="m-0">{t('subscription.graceUntil', { date: periodEnd })}</p> : null}
+            </Alert>
           ) : null}
-          {status.status === 'EXPIRED' || status.status === 'REFUNDED' ? (
-            <Alert severity="info" className="mt-5" title={t('subscription.expired')} />
+          {ended ? (
+            <div className="mt-6 grid gap-5 border-t border-line pt-5">
+              <p className="m-0 font-medium text-ink">{periodEnd ? t('subscription.expiredOn', { date: periodEnd }) : t('subscription.expired')}</p>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <AfterList title={t('subscription.after.keptTitle')} items={[t('subscription.after.kept1'), t('subscription.after.kept2')]} />
+                <AfterList title={t('subscription.after.stopTitle')} items={[t('subscription.after.stop1'), t('subscription.after.stop2'), t('subscription.after.stop3')]} />
+              </div>
+              <p className="m-0 text-ui text-ink-2">{t('subscription.after.back')}</p>
+            </div>
           ) : null}
         </Card>
       ) : null}

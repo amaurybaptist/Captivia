@@ -72,7 +72,7 @@ import FamilySection from './_components/FamilySection';
 import IdentitySection from './_components/IdentitySection';
 import SectionSkeleton from './_components/SectionSkeleton';
 import SheetSummary from './_components/SheetSummary';
-import { ConfirmDelete, LockedNote, SectionError } from './_components/parts';
+import { ConfirmDelete, SectionError } from './_components/parts';
 import { sectionErrorKey } from './_components/sectionErrors';
 import { useAnimalSheet } from './_components/useAnimalSheet';
 import type { Notify } from './_components/useRecordForm';
@@ -109,7 +109,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const [route, setRoute] = useState<{ locale: string; id: string } | null>(null);
   const now = useToday();
   const premium = !!user?.isPremium;
-  const sheet = useAnimalSheet(route?.id ?? null, route?.locale ?? null, { userId: user?.id ?? null, token, premium });
+  const sheet = useAnimalSheet(route?.id ?? null, route?.locale ?? null, { userId: user?.id ?? null, token });
 
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
   const notify = useCallback<Notify>((message, type = 'info') => setToast({ message, type }), []);
@@ -257,7 +257,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     (kg) => formatWeight(kg, locale, false, unit),
     (type) => t(breedingEventKey(type, kind)),
   ).filter((entry) => !archived || entry.status === 'done');
-  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, ...(premium ? [breeding] : [])];
+  const timelineSources = [appointments, vaccinations, measurements, healthRecords, medications, breeding];
   const timelineLoading = timeline.length === 0 && timelineSources.some((records) => records.status === 'loading');
 
   const alertText = (alert: AnimalAlert) => {
@@ -349,7 +349,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     ...(has(vaccinations) ? [{ id: 'vaccins', label: t('animals.vaccinations.title'), count: vaccinations.items.length }] : []),
     ...(has(appointments) ? [{ id: 'rendez-vous', label: t('animals.sheet.visitsTitle'), count: appointments.items.length }] : []),
     ...(has(healthRecords) ? [{ id: 'sante', label: t('animals.sheet.healthTitle'), count: healthRecords.items.length }] : []),
-    ...(has(breeding) && premium ? [{ id: 'reproduction', label: t('animals.breeding.title'), count: breeding.items.length }] : []),
+    ...((premium && has(breeding)) || breeding.items.length > 0 ? [{ id: 'reproduction', label: t('animals.breeding.title'), count: breeding.items.length }] : []),
     { id: 'identite', label: t('animals.identity.title') },
     ...(family ? [{ id: 'famille', label: t('animals.family.title'), count: offspring.items.length }] : []),
     ...(archived || guest ? [] : [{ id: 'partage', label: t('premiumLock.qrCode') }]),
@@ -547,13 +547,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           <VaccinationsSection {...shared} records={vaccinations} createRequest={requests.vaccine} renewName={renewName} />
           <VetAppointmentsSection {...shared} records={appointments} createRequest={requests.appointment} />
           <HealthRecordsSection {...shared} records={healthRecords} createRequest={requests.note} />
-          {premium ? (
-            <BreedingSection {...shared} records={breeding} kind={kind} createRequest={requests.breeding} />
-          ) : archived ? null : (
-            <Card as="section" id="reproduction" title={t('animals.breeding.title')} titleId="reproduction-title" className="scroll-mt-20">
-              <LockedNote message={t('animals.breeding.premiumRequired')} />
-            </Card>
-          )}
+          <BreedingSection {...shared} records={breeding} kind={kind} premium={premium} createRequest={requests.breeding} />
         </div>
 
         <div className="grid min-w-0 content-start gap-5 sm:gap-6 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-2">

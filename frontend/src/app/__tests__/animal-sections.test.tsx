@@ -421,7 +421,7 @@ describe('reproduction (CARNET-06, CARNET-20)', () => {
   const options = () => within(screen.getByLabelText(/Type d'événement/)).getAllByRole('option').map((option) => option.textContent);
 
   it('un reptile pond : ponte, incubation et éclosion, avec leur nombre d’œufs', async () => {
-    show(<BreedingSection {...shared} kind="reptile" records={ready<BreedingRecord>([])} createRequest={1} />);
+    show(<BreedingSection {...shared} premium kind="reptile" records={ready<BreedingRecord>([])} createRequest={1} />);
     expect(options()).toEqual(['Accouplement', 'Ponte', 'Mise en incubation', 'Éclosion', 'Gestation', 'Naissance']);
     type(/Type d'événement/, 'laying');
     type(/Nombre d'œufs/, '12');
@@ -430,18 +430,34 @@ describe('reproduction (CARNET-06, CARNET-20)', () => {
   });
 
   it('un mammifère garde saillie, gestation et naissance', () => {
-    show(<BreedingSection {...shared} kind="mammal" records={ready<BreedingRecord>([])} createRequest={1} />);
+    show(<BreedingSection {...shared} premium kind="mammal" records={ready<BreedingRecord>([])} createRequest={1} />);
     expect(options()).toEqual(['Chaleurs', 'Saillie', 'Gestation', 'Naissance', 'Sevrage']);
   });
 
   it('refus 403 : la rubrique dit qu’elle demande Premium, sans message d’erreur', () => {
-    show(<BreedingSection {...shared} kind="reptile" records={ready<BreedingRecord>([], 'locked')} />);
+    show(<BreedingSection {...shared} premium kind="reptile" records={ready<BreedingRecord>([], 'locked')} />);
     expect(screen.getByText("Suivi de la reproduction disponible avec l'abonnement Premium")).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Ajouter un événement' })).not.toBeInTheDocument();
   });
 
+  it('abonnement terminé : les entrées se lisent et se suppriment, sans ajout ni modification', () => {
+    const entry = { id: 'b1', eventType: 'birth', date: '2024-05-04T00:00:00.000Z', offspringCount: 4, partnerName: null, notes: null } as unknown as BreedingRecord;
+    show(<BreedingSection {...shared} premium={false} kind="mammal" records={ready([entry])} />);
+    expect(screen.getByText(/se lisent, s’exportent et se suppriment toujours/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ajouter un événement' })).not.toBeInTheDocument();
+    press(/Naissance/);
+    expect(screen.getByRole('menuitem', { name: 'Supprimer' })).toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: 'Modifier' })).not.toBeInTheDocument();
+  });
+
+  it('sans Premium et sans entrée : seulement ce que la rubrique demande', () => {
+    show(<BreedingSection {...shared} premium={false} kind="mammal" records={ready<BreedingRecord>([])} />);
+    expect(screen.getByText("Suivi de la reproduction disponible avec l'abonnement Premium")).toBeInTheDocument();
+    expect(screen.queryByText(/se suppriment toujours/)).not.toBeInTheDocument();
+  });
+
   it('une éclosion exige un nombre, zéro compris', async () => {
-    show(<BreedingSection {...shared} kind="bird" records={ready<BreedingRecord>([])} createRequest={1} />);
+    show(<BreedingSection {...shared} premium kind="bird" records={ready<BreedingRecord>([])} createRequest={1} />);
     type(/Type d'événement/, 'hatching');
     await save();
     expect(screen.getByText('Indiquez un nombre, 0 compris.')).toBeInTheDocument();

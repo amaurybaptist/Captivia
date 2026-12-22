@@ -12,12 +12,14 @@ export interface StudioProjectsProps {
   snapshot: HabitatSnapshot;
   suggestedName: string;
   onOpen: (snapshot: HabitatSnapshot) => void;
+  /** Abonnement terminé : ouvrir et supprimer, pas enregistrer. Sans projet, rien ne s'affiche. */
+  readOnly?: boolean;
 }
 
 const ERRORS = { statuses: { 403: 'habitatStudio.projects.premiumOnly', 404: 'habitatStudio.projects.missing', 409: 'habitatStudio.projects.conflict' } };
 
-/** Projets enregistrés dans le compte (Premium) : enregistrer, rouvrir, supprimer. */
-export function StudioProjects({ token, snapshot, suggestedName, onOpen }: StudioProjectsProps) {
+/** Projets enregistrés dans le compte : enregistrer (Premium), rouvrir, supprimer. */
+export function StudioProjects({ token, snapshot, suggestedName, onOpen, readOnly = false }: StudioProjectsProps) {
   const t = useTranslations();
   const format = useFormatter();
   const [projects, setProjects] = useState<HabitatProject[] | null>(null);
@@ -63,44 +65,49 @@ export function StudioProjects({ token, snapshot, suggestedName, onOpen }: Studi
 
   const open = projects?.find((p) => p.id === current) ?? null;
   const title = name.trim() || open?.name || suggestedName;
+  if (readOnly && !projects?.length && !notice) return null;
   return (
     <section aria-labelledby="habitat-projects" className="noprint grid gap-4">
       <h2 id="habitat-projects" className="m-0 text-h3">
         {t('habitatStudio.projects.title')}
       </h2>
-      <div className="flex flex-wrap items-end gap-3">
-        <Field label={t('habitatStudio.projects.name')} className="min-w-0 flex-1 basis-60">
-          <input type="text" maxLength={80} value={name} onChange={(event) => setName(event.target.value)} />
-        </Field>
-        {open ? (
+      {readOnly ? (
+        <p className="m-0 text-ui text-ink-2">{t('habitatStudio.projects.kept')}</p>
+      ) : (
+        <div className="flex flex-wrap items-end gap-3">
+          <Field label={t('habitatStudio.projects.name')} className="min-w-0 flex-1 basis-60">
+            <input type="text" maxLength={80} value={name} onChange={(event) => setName(event.target.value)} />
+          </Field>
+          {open ? (
+            <Button
+              loading={busy}
+              onClick={() =>
+                void run(async () => {
+                  await habitatProjects.update(token, open, title.slice(0, 80), snapshot);
+                  return t('habitatStudio.projects.saved', { name: title });
+                })
+              }
+            >
+              {t('common.save')}
+            </Button>
+          ) : null}
           <Button
-            loading={busy}
+            variant={open ? 'secondary' : 'primary'}
+            loading={busy && !open}
+            disabled={busy}
             onClick={() =>
               void run(async () => {
-                await habitatProjects.update(token, open, title.slice(0, 80), snapshot);
+                const created = await habitatProjects.create(token, title.slice(0, 80), snapshot);
+                setCurrent(created?.id ?? null);
+                setName('');
                 return t('habitatStudio.projects.saved', { name: title });
               })
             }
           >
-            {t('common.save')}
+            {open ? t('habitatStudio.projects.saveCopy') : t('habitatStudio.projects.saveNew')}
           </Button>
-        ) : null}
-        <Button
-          variant={open ? 'secondary' : 'primary'}
-          loading={busy && !open}
-          disabled={busy}
-          onClick={() =>
-            void run(async () => {
-              const created = await habitatProjects.create(token, title.slice(0, 80), snapshot);
-              setCurrent(created?.id ?? null);
-              setName('');
-              return t('habitatStudio.projects.saved', { name: title });
-            })
-          }
-        >
-          {open ? t('habitatStudio.projects.saveCopy') : t('habitatStudio.projects.saveNew')}
-        </Button>
-      </div>
+        </div>
+      )}
       <p role="status" className="m-0 min-h-5 text-ui text-ink-2">
         {notice}
       </p>

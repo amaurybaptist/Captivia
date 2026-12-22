@@ -199,12 +199,13 @@ describe('fiche animal', () => {
     );
   });
 
-  it('sans Premium, un carnet vide accueille au lieu de charger sans fin', async () => {
+  it('sans Premium, un carnet vide accueille au lieu de charger sans fin, et le sommaire tait la reproduction', async () => {
     mockSession.user.isPremium = false;
     try {
       show();
       expect(await screen.findByText('animals.sheet.timelineEmpty')).toBeInTheDocument();
-      expect(apiMock.getBreedingRecords).toBeUndefined();
+      const nav = screen.getByRole('navigation', { name: 'animals.sheet.sectionsNav' });
+      expect(nav.querySelector('a[href="#reproduction"]')).toBeNull();
     } finally {
       mockSession.user.isPremium = true;
     }

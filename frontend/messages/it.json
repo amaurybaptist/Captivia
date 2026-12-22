@@ -207,7 +207,8 @@
         "offspring": "{count, plural, one {# piccolo} other {# piccoli}}"
       },
       "countRequired": "Indica un numero, anche 0.",
-      "countInvalid": "Indica un numero intero da 0 a {max}."
+      "countInvalid": "Indica un numero intero da 0 a {max}.",
+      "kept": "Puoi ancora leggere, esportare ed eliminare le tue voci. Per aggiungerne o modificarne una serve Premium."
     },
     "carnet": {
       "export": "Scarica i dati (file JSON)",
@@ -1786,8 +1787,20 @@
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Attivato dal team Captivia",
     "billingIssue": "Problema di pagamento: aggiorna il metodo di pagamento nello store.",
-    "expired": "Il tuo abbonamento è scaduto.",
-    "manage": "Gestisci il mio abbonamento"
+    "expired": "Il tuo abbonamento è terminato.",
+    "manage": "Gestisci il mio abbonamento",
+    "expiredOn": "Il tuo abbonamento è terminato il {date}.",
+    "graceUntil": "Premium resta attivo fino al {date}, mentre lo store riprova.",
+    "after": {
+      "keptTitle": "Cosa resta",
+      "kept1": "Tutti i tuoi animali, i loro libretti e i loro promemoria: puoi continuare ad annotare le cure.",
+      "kept2": "I tuoi progetti di habitat e il registro della riproduzione, da leggere, esportare o eliminare.",
+      "stopTitle": "Cosa si ferma",
+      "stop1": "L’aggiunta di un animale, finché ne segui già uno.",
+      "stop2": "La pagina permanente dei tuoi animali e il suo codice QR.",
+      "stop3": "La modifica dei progetti di habitat e del registro della riproduzione.",
+      "back": "Se ti abboni di nuovo, tutto riprende da dove l’avevi lasciato."
+    }
   },
   "legal": {
     "englishFallback": "In attesa della traduzione, fa fede la versione inglese.",
@@ -2283,7 +2296,7 @@
     "faq1Q": "Dove ci si abbona?",
     "faq1A": "Nell’app mobile Captivia, con il tuo account dello store. Il sito mostra il tuo abbonamento, ma non vende nulla.",
     "faq2Q": "Come si disdice?",
-    "faq2A": "In qualsiasi momento, dalla gestione degli abbonamenti del tuo store. Premium resta attivo fino alla fine del periodo già pagato.",
+    "faq2A": "In qualsiasi momento, dalla gestione degli abbonamenti del tuo store. Premium resta attivo fino alla fine del periodo già pagato. Dopo, tutti i tuoi animali e i loro libretti restano, e puoi continuare ad annotare le cure.",
     "faq3Q": "E senza account?",
     "faq3A": "La prova senza account copre un animale. Per Premium, crea prima un account: il tuo animale e il suo libretto vengono conservati.",
     "storeLinksLabel": "Scarica l’app",
@@ -3916,7 +3929,8 @@
       "removed": "«{name}» è stato eliminato.",
       "premiumOnly": "Per salvare i progetti serve un abbonamento Premium attivo.",
       "missing": "Questo progetto non esiste più. L’elenco è stato aggiornato.",
-      "conflict": "Questo progetto è stato modificato su un altro dispositivo. Riaprilo dall’elenco o salva una copia."
+      "conflict": "Questo progetto è stato modificato su un altro dispositivo. Riaprilo dall’elenco o salva una copia.",
+      "kept": "Puoi ancora aprire ed eliminare i tuoi progetti. Per salvarne uno o spostare l’arredo serve Premium."
     },
     "premium": {
       "label": "Modifica e salva",

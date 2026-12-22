@@ -25,6 +25,16 @@
 
 Passage invité → compte **sans perte de données** (l'animal et son carnet sont rattachés au nouveau compte).
 
+### Fin de Premium
+Ce qui a été écrit appartient à la personne. Quand l'abonnement s'arrête :
+
+- **tous les animaux restent**, avec leur carnet complet et leurs rappels, y compris ceux au-delà du premier ; seul l'ajout d'un animal est bloqué ;
+- les **projets d'habitat** et le **suivi de reproduction** se lisent, s'exportent et se suppriment ; en créer ou en modifier demande Premium ;
+- la **page permanente** et son QR code ne répondent plus (l'avis de recherche reste gratuit) ;
+- un e-mail et la page Abonnement disent ce qui reste, ce qui s'arrête et ce qui revient avec un nouvel abonnement.
+
+Un paiement refusé n'est pas une fin d'abonnement : Premium reste ouvert pendant le délai de grâce du store et jusqu'au bout de la période payée (`docs/PAYMENTS.md`).
+
 ### Avis de recherche d'un animal perdu
 Gratuit pour tout compte, et un avis ne reste jamais en ligne à l'insu de la personne :
 

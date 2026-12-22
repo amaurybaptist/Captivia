@@ -107,6 +107,30 @@ describe('HabitatStudio', () => {
     expect(screen.getByRole('combobox', { name: 'Pour quel animal ?' })).toHaveDisplayValue('Pépite');
   });
 
+  it('abonnement terminé : les projets s’ouvrent et se suppriment, sans enregistrement', async () => {
+    mockedAuth.mockReturnValue({ user: { id: 'u1', isPremium: false }, token: 'jeton' });
+    (api.getMyAnimals as jest.Mock).mockResolvedValue([]);
+    const snapshot = { version: 3, speciesId: 'leopard', dimensions: { width: 90, depth: 45, height: 45 }, variant: 1, animalId: '', notes: '', checked: [], items: null };
+    const list = [{ id: 'p1', name: 'Terrarium de Rango', revision: 1, updatedAt: '2026-05-04T10:00:00.000Z', snapshot }];
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, status: 200, json: async () => list, text: async () => JSON.stringify(list), headers: new Headers() }) as unknown as typeof fetch;
+    await open();
+    expect(await screen.findByText('Terrarium de Rango')).toBeInTheDocument();
+    expect(screen.getByText(/s’ouvrent et se suppriment toujours/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Supprimer Terrarium de Rango' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Enregistrer ce projet' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }));
+    await waitFor(() => expect(species().value).toBe('leopard'));
+  }, 20_000);
+
+  it('compte gratuit sans projet : aucune liste vide', async () => {
+    mockedAuth.mockReturnValue({ user: { id: 'u1', isPremium: false }, token: 'jeton' });
+    (api.getMyAnimals as jest.Mock).mockResolvedValue([]);
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, status: 200, json: async () => [], text: async () => '[]', headers: new Headers() }) as unknown as typeof fetch;
+    await open();
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    expect(screen.queryByRole('heading', { name: 'Mes projets' })).not.toBeInTheDocument();
+  }, 20_000);
+
   it('Premium : ajouter un décor, puis annuler', async () => {
     mockSearch = 'espece=betta';
     mockedAuth.mockReturnValue({ user: { id: 'u1', isPremium: true }, token: 'jeton' });

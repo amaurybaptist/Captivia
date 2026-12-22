@@ -207,7 +207,8 @@
         "offspring": "{count, plural, one {# cría} other {# crías}}"
       },
       "countRequired": "Indica un número, 0 incluido.",
-      "countInvalid": "Indica un número entero de 0 a {max}."
+      "countInvalid": "Indica un número entero de 0 a {max}.",
+      "kept": "Puedes seguir leyendo, exportando y eliminando tus entradas. Para añadir o modificar una hace falta Premium."
     },
     "carnet": {
       "export": "Descargar los datos (archivo JSON)",
@@ -1786,8 +1787,20 @@
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Activada por el equipo de Captivia",
     "billingIssue": "Problema de pago: actualiza tu método de pago en la tienda.",
-    "expired": "Tu suscripción ha caducado.",
-    "manage": "Gestionar mi suscripción"
+    "expired": "Tu suscripción ha terminado.",
+    "manage": "Gestionar mi suscripción",
+    "expiredOn": "Tu suscripción terminó el {date}.",
+    "graceUntil": "Premium sigue abierto hasta el {date}, mientras la tienda lo vuelve a intentar.",
+    "after": {
+      "keptTitle": "Lo que se conserva",
+      "kept1": "Todos tus animales, sus cartillas y sus recordatorios: puedes seguir anotando los cuidados.",
+      "kept2": "Tus proyectos de hábitat y tu seguimiento de la reproducción, para leer, exportar o eliminar.",
+      "stopTitle": "Lo que se detiene",
+      "stop1": "Añadir un animal mientras ya sigues a otro.",
+      "stop2": "La página permanente de tus animales y su código QR.",
+      "stop3": "Modificar los proyectos de hábitat y el seguimiento de la reproducción.",
+      "back": "Si vuelves a suscribirte, todo sigue donde lo dejaste."
+    }
   },
   "legal": {
     "englishFallback": "La versión en inglés es la que da fe mientras se realiza la traducción.",
@@ -2283,7 +2296,7 @@
     "faq1Q": "¿Dónde suscribirse?",
     "faq1A": "En la aplicación móvil Captivia, con tu cuenta de la tienda de aplicaciones. La web muestra tu suscripción, pero no vende nada.",
     "faq2Q": "¿Cómo cancelarla?",
-    "faq2A": "En cualquier momento, desde la gestión de suscripciones de tu tienda. Premium sigue activo hasta el final del periodo ya pagado.",
+    "faq2A": "En cualquier momento, desde la gestión de suscripciones de tu tienda. Premium sigue activo hasta el final del periodo ya pagado. Después, todos tus animales y sus cartillas se conservan, y puedes seguir anotando los cuidados.",
     "faq3Q": "¿Y sin cuenta?",
     "faq3A": "La prueba sin cuenta cubre un animal. Para Premium, crea antes una cuenta: tu animal y su cartilla se conservan.",
     "storeLinksLabel": "Descargar la aplicación",
@@ -3916,7 +3929,8 @@
       "removed": "«{name}» se ha eliminado.",
       "premiumOnly": "Para guardar proyectos hace falta una suscripción Premium activa.",
       "missing": "Este proyecto ya no existe. La lista se ha actualizado.",
-      "conflict": "Este proyecto ha cambiado en otro dispositivo. Vuelve a abrirlo desde la lista o guarda una copia."
+      "conflict": "Este proyecto ha cambiado en otro dispositivo. Vuelve a abrirlo desde la lista o guarda una copia.",
+      "kept": "Puedes seguir abriendo y eliminando tus proyectos. Para guardar uno o mover la decoración hace falta Premium."
     },
     "premium": {
       "label": "Editar y guardar",

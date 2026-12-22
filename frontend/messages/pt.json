@@ -207,7 +207,8 @@
         "offspring": "{count, plural, one {# cria} other {# crias}}"
       },
       "countRequired": "Indique um número, mesmo 0.",
-      "countInvalid": "Indique um número inteiro de 0 a {max}."
+      "countInvalid": "Indique um número inteiro de 0 a {max}.",
+      "kept": "Pode continuar a ler, exportar e eliminar os seus registos. Para adicionar ou alterar um registo é necessário o Premium."
     },
     "carnet": {
       "export": "Transferir os dados (ficheiro JSON)",
@@ -1786,8 +1787,20 @@
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Ativada pela equipa Captivia",
     "billingIssue": "Problema de pagamento: atualize o seu método de pagamento na loja.",
-    "expired": "A sua subscrição expirou.",
-    "manage": "Gerir a minha subscrição"
+    "expired": "A sua subscrição terminou.",
+    "manage": "Gerir a minha subscrição",
+    "expiredOn": "A sua subscrição terminou em {date}.",
+    "graceUntil": "O Premium mantém-se ativo até {date}, enquanto a loja tenta novamente.",
+    "after": {
+      "keptTitle": "O que se mantém",
+      "kept1": "Todos os seus animais, os respetivos boletins e lembretes: pode continuar a registar os cuidados.",
+      "kept2": "Os seus projetos de habitat e o registo de reprodução, para ler, exportar ou eliminar.",
+      "stopTitle": "O que termina",
+      "stop1": "Adicionar um animal enquanto já acompanha outro.",
+      "stop2": "A página permanente dos seus animais e o respetivo código QR.",
+      "stop3": "Alterar os projetos de habitat e o registo de reprodução.",
+      "back": "Se voltar a subscrever, tudo continua onde ficou."
+    }
   },
   "legal": {
     "englishFallback": "A versão em inglês prevalece enquanto aguardamos a tradução.",
@@ -2283,7 +2296,7 @@
     "faq1Q": "Onde subscrever?",
     "faq1A": "Na aplicação móvel Captivia, com a conta da sua loja de aplicações. O site mostra a sua subscrição, mas não vende nada.",
     "faq2Q": "Como cancelar?",
-    "faq2A": "A qualquer momento, na gestão de subscrições da sua loja. O Premium fica ativo até ao fim do período já pago.",
+    "faq2A": "A qualquer momento, na gestão de subscrições da sua loja. O Premium fica ativo até ao fim do período já pago. Depois disso, todos os seus animais e os respetivos boletins mantêm-se, e pode continuar a registar os cuidados.",
     "faq3Q": "E sem conta?",
     "faq3A": "A experiência sem conta abrange um animal. Para o Premium, crie primeiro uma conta: o seu animal e o boletim são mantidos.",
     "storeLinksLabel": "Transferir a aplicação",
@@ -3916,7 +3929,8 @@
       "removed": "«{name}» foi eliminado.",
       "premiumOnly": "Para guardar projetos, é preciso ter uma subscrição Premium ativa.",
       "missing": "Este projeto já não existe. A lista acabou de ser atualizada.",
-      "conflict": "Este projeto foi alterado noutro dispositivo. Volte a abri-lo a partir da lista ou guarde uma cópia."
+      "conflict": "Este projeto foi alterado noutro dispositivo. Volte a abri-lo a partir da lista ou guarde uma cópia.",
+      "kept": "Pode continuar a abrir e eliminar os seus projetos. Para guardar um projeto ou mover a decoração é necessário o Premium."
     },
     "premium": {
       "label": "Editar e guardar",

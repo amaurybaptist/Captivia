@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Copy, ImageDown, Minus, Pause, Play, Plus, Printer, Share2, Shuffle, X } from 'lucide-react';
 import { Alert, Button, ErrorBoundary, ExternalLink, SectionHeader, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
+import { isGuestUser } from '@/lib/guest';
 import { Link } from '@/i18n/navigation';
 import { api, type Animal } from '@/lib/api';
 import { buildCarnetHtml } from '@/lib/carnet-share';
@@ -639,15 +640,12 @@ export default function HabitatStudio() {
 
       <section aria-label={t('premium.label')} className="noprint grid gap-6 border-t border-line pt-8">
         {premium && token ? (
-          <>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button variant="secondary" aria-pressed={editing} onClick={() => setEditing((value) => !value)}>
-                {editing ? t('editor.stop') : t('editor.start')}
-              </Button>
-              <p className="m-0 text-ui text-ink-2">{t('editor.lead')}</p>
-            </div>
-            <StudioProjects token={token} snapshot={snapshot} suggestedName={`${name} ${dimensions.width} × ${dimensions.depth}`} onOpen={(next) => { setSnapshot(next); setPast([]); setFuture([]); setActive(null); }} />
-          </>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="secondary" aria-pressed={editing} onClick={() => setEditing((value) => !value)}>
+              {editing ? t('editor.stop') : t('editor.start')}
+            </Button>
+            <p className="m-0 text-ui text-ink-2">{t('editor.lead')}</p>
+          </div>
         ) : (
           <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-body text-ink-2">
             <span className="max-w-[60ch]">{t('premium.text')}</span>
@@ -656,6 +654,20 @@ export default function HabitatStudio() {
             </Link>
           </p>
         )}
+        {token && !isGuestUser(user) ? (
+          <StudioProjects
+            token={token}
+            readOnly={!premium}
+            snapshot={snapshot}
+            suggestedName={`${name} ${dimensions.width} × ${dimensions.depth}`}
+            onOpen={(next) => {
+              setSnapshot(next);
+              setPast([]);
+              setFuture([]);
+              setActive(null);
+            }}
+          />
+        ) : null}
       </section>
     </div>
   );
