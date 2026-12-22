@@ -22,6 +22,8 @@ const SHEET_TIMEOUT_MS = 3000;
 const SECTION_TIMEOUT_MS = 1500;
 /** Les fiches changent rarement : cache de données de 24 h. Next n'y garde que les réponses 200. */
 const REVALIDATE_SECONDS = 86400;
+/** Plus grand identifiant que l'API sait lire (entier PostgreSQL). */
+const MAX_SPECIES_ID = 2_147_483_647;
 
 type Lookup<T> = { status: 'ok'; data: T | null } | { status: 'missing' | 'failed' };
 
@@ -46,7 +48,7 @@ const localeQuery = (locale: string) => (locale === 'fr' ? '' : `?locale=${local
 
 /** `cache` : un seul appel par requête pour les métadonnées, le JSON-LD et la page. */
 const readSpecies = cache((id: string, locale: string): Promise<Lookup<SpeciesData>> =>
-  /^[1-9]\d{0,14}$/.test(id) ? readApi<SpeciesData>(`/species/${id}${localeQuery(locale)}`, SHEET_TIMEOUT_MS) : Promise.resolve({ status: 'missing' }),
+  /^[1-9]\d*$/.test(id) && Number(id) <= MAX_SPECIES_ID ? readApi<SpeciesData>(`/species/${id}${localeQuery(locale)}`, SHEET_TIMEOUT_MS) : Promise.resolve({ status: 'missing' }),
 );
 
 async function readSheet(id: string, locale: string, species: SpeciesData): Promise<{ sheet: SpeciesSheet; complete: boolean }> {

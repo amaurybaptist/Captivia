@@ -295,8 +295,38 @@ export function isGbifKey(id: number | null | undefined): boolean {
 export const KNOWN_RANKS = ['KINGDOM', 'PHYLUM', 'CLASS', 'ORDER', 'FAMILY', 'GENUS', 'SPECIES', 'SUBSPECIES', 'VARIETY', 'BREED'] as const;
 export type SpeciesRank = (typeof KNOWN_RANKS)[number];
 
-export function speciesRankOf(rank: string | null | undefined, id: number): SpeciesRank | null {
-  if (!isGbifKey(id)) return 'BREED';
+/** Espèces domestiques dont les entrées propres à Captivia sont des races. */
+const DOMESTIC_WITH_BREEDS = new Set([
+  'canis lupus familiaris',
+  'canis familiaris',
+  'felis catus',
+  'oryctolagus cuniculus',
+  'cavia porcellus',
+  'equus ferus caballus',
+  'equus asinus',
+  'bos taurus',
+  'ovis aries',
+  'capra aegagrus hircus',
+  'sus scrofa domesticus',
+  'gallus gallus domesticus',
+  'columba livia domestica',
+  'anas platyrhynchos domesticus',
+  'anser anser domesticus',
+  'meleagris gallopavo',
+  'carassius auratus',
+]);
+
+/**
+ * Rang affiché. Une entrée propre à Captivia n'est une race que chez une espèce domestique : la
+ * tortue de Floride (`Trachemys scripta`) reste une espèce, déduite de son nom latin.
+ */
+export function speciesRankOf(rank: string | null | undefined, id: number, latin?: string | null): SpeciesRank | null {
+  if (!isGbifKey(id)) {
+    const name = latin?.trim().toLowerCase() ?? '';
+    if (DOMESTIC_WITH_BREEDS.has(name)) return 'BREED';
+    if (!/^[a-z-]+( [a-z-]+){1,2}$/.test(name)) return null;
+    return name.split(' ').length === 2 ? 'SPECIES' : 'SUBSPECIES';
+  }
   const value = rank?.trim().toUpperCase();
   return (KNOWN_RANKS as readonly string[]).includes(value ?? '') ? (value as SpeciesRank) : null;
 }

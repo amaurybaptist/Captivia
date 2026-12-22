@@ -284,10 +284,10 @@
     "notFound": "Animal introuvable",
     "errorLoadingAnimal": "Erreur lors du chargement des données de l'animal",
     "defaultCareTips": {
-      "environment": "Maintenez un environnement adapté (température, humidité)",
-      "feeding": "Suivez un programme d'alimentation régulier",
-      "equipment": "Vérifiez les équipements (UVB, chauffage) régulièrement",
-      "illness": "Surveillez les signes de maladie"
+      "environment": "Gardez son lieu de vie propre et adapté à ses besoins",
+      "feeding": "Suivez un rythme de repas régulier",
+      "equipment": "Vérifiez son matériel de temps en temps",
+      "illness": "Notez tout changement d'appétit ou de comportement, et parlez-en à votre vétérinaire"
     },
     "medicationUnitPlaceholder": "ml / mg / gouttes…",
     "speciesRequired": "Choisissez une espèce pour continuer",
@@ -1778,7 +1778,7 @@
   },
   "speciesSearch": {
     "title": "Espèces",
-    "intro": "Alimentation, habitat, santé, réglementation : ce que chaque espèce demande au quotidien, sources à l'appui.",
+    "intro": "Alimentation, habitat, santé, réglementation : ce que chaque espèce demande au quotidien, sources à l'appui.",
     "label": "Rechercher une espèce",
     "placeholder": "Ex. gecko léopard",
     "submit": "Rechercher",

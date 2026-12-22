@@ -26,6 +26,7 @@ import { SpeciesName } from '@/components/species/SpeciesName';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
 import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
 import { useInitialSheet } from './_components/InitialSheet';
+import { ContentNotes } from './_components/parts';
 import { ReviewedNote } from './_components/ReviewedNote';
 import { SheetProblem } from './_components/SheetProblem';
 import {
@@ -70,7 +71,7 @@ async function loadSheet(id: string, locale: string): Promise<SpeciesSheet> {
 const SM_COLS: Record<number, string> = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' };
 
 const isNotFound = (err: unknown) =>
-  (err instanceof ApiError && err.status === 404) || (err instanceof Error && /not found/i.test(err.message));
+  (err instanceof ApiError && (err.status === 404 || err.status === 400)) || (err instanceof Error && /not found/i.test(err.message));
 
 function SheetSkeleton({ label }: { label: string }) {
   return (
@@ -96,7 +97,7 @@ function SheetSkeleton({ label }: { label: string }) {
 
 /**
  * Fiche espèce (consultable sans compte, sous la coquille de l'app) : en-tête « planche
- * naturaliste » (photo créditée ou silhouette, nom, binôme latin, n° GBIF, statut UICN), puis
+ * naturaliste » (photo créditée ou silhouette, n° GBIF, nom, binôme latin, statut UICN), puis
  * les repères pratiques en sections ancrées, sommaire collant en bureau.
  */
 export default function SpeciesDetailPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
@@ -152,7 +153,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const group = speciesGroupOf({ class: species.class, category: species.profile?.category });
   const silhouette = silhouetteKindOf(species.group, species.class, species.profile?.category);
   const groupLabel = group ? t(groupLabelKey(group, silhouette)) : null;
-  const rank = speciesRankOf(species.rank, speciesId);
+  const rank = speciesRankOf(species.rank, speciesId, latin);
   const iucn = iucnCategoryOf(species.iucnStatus);
   const iucnLabels = Object.fromEntries(IUCN_CATEGORIES.map((c) => [c, t(`species.iucn.${c}`)])) as Record<IucnCategory, string>;
   const distribution = Array.isArray(species.distribution) ? species.distribution.join(', ') : species.distribution?.trim() || null;
@@ -226,12 +227,17 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
         />
 
         <div className="grid min-w-0 gap-5">
+          {/* À côté de la photo, la marge de l'en-tête ne laissait plus la place du nom ni du bouton. */}
+          {species.gbifKey ? (
+            <p className="m-0 -mb-3 font-mono text-meta leading-none text-ink-2">
+              <span className="sr-only">{t('species.gbifLabel')} : </span>
+              GBIF {species.gbifKey}
+            </p>
+          ) : null}
           <SectionHeader
             title={<SpeciesName display={display} />}
             latin={display.isLatin ? undefined : latin}
             authority={display.isLatin ? undefined : authority}
-            marginNote={species.gbifKey ? `GBIF ${species.gbifKey}` : undefined}
-            marginLabel={t('species.gbifLabel')}
             description={species.profile?.description ? <span lang={contentLang}>{species.profile.description}</span> : undefined}
             actions={
               <div className="flex flex-wrap gap-2">
@@ -251,6 +257,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
               </div>
             }
           />
+          {species.profile?.description ? <ContentNotes contentLocale="fr" /> : null}
 
           {cells.length > 0 ? (
             <section aria-labelledby="species-facts-title" className="overflow-hidden rounded-card border border-line">

@@ -10,7 +10,8 @@ import { errorKey } from '@/lib/api-errors';
 import { isGuestUser } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
-import { ageOf, formatAge, latinName, type SpeciesSheet } from '@/lib/today';
+import { ageOf, formatAge, latinName, sheetDisplayName, type SpeciesSheet } from '@/lib/today';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import {
   AnimalCard,
   Badge,
@@ -182,6 +183,7 @@ export default function AnimalsListPage() {
           <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {animals.map((animal) => {
               const sheet = species[animal.speciesId];
+              const display = sheetDisplayName(sheet, locale);
               const age = ageOf(animal.birthDate, now);
               const uploading = photoUploading && photoAnimalId === animal.id;
               return (
@@ -206,6 +208,7 @@ export default function AnimalsListPage() {
                       ) : undefined
                     }
                     facts={[
+                      ...(display && !display.isLatin ? [{ label: t('animals.species'), value: <span className="font-sans"><SpeciesName display={display} /></span> }] : []),
                       { label: t('animals.sex'), value: <span className="font-sans">{sexLabel(animal.sex)}</span> },
                       ...(age ? [{ label: t('today.factAge'), value: formatAge(age, locale) }] : []),
                     ]}

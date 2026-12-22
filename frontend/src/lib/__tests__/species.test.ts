@@ -131,12 +131,18 @@ describe('résultats et noms', () => {
     expect(authorityOf('Boa constrictor', 'Boa constrictor')).toBeUndefined();
     expect(speciesRankOf('SPECIES', 2435099)).toBe('SPECIES');
     expect(speciesRankOf('unranked', 2435099)).toBeNull();
-    expect(speciesRankOf('SPECIES', 2_000_000_010)).toBe('BREED');
+    expect(speciesRankOf('SPECIES', 2_000_000_010, 'Canis lupus familiaris')).toBe('BREED');
     expect(iucnCategoryOf('Least Concern')).toBe('LC');
     expect(iucnCategoryOf('NT')).toBe('NT');
     expect(iucnCategoryOf(undefined)).toBeNull();
     expect(speciesGroupOf({ category: 'mammifère' })?.id).toBe('mammals');
     expect(speciesGroupOf({ class: 'Squamata' })?.id).toBe('reptiles');
     expect(speciesGroupOf({ class: 'Gastropoda' })).toBeNull();
+  });
+
+  it('ne présente pas comme une race une espèce sauvage sans clé GBIF', () => {
+    expect(speciesRankOf('SPECIES', 2_000_000_223, 'Trachemys scripta')).toBe('SPECIES');
+    expect(speciesRankOf(undefined, 2_000_000_224, 'Canis familiaris dingo')).toBe('SUBSPECIES');
+    expect(speciesRankOf(undefined, 2_000_000_225, 'Bos taurus × Bison bison')).toBeNull();
   });
 });

@@ -41,6 +41,7 @@ import type {
 } from './types';
 
 const LINK = 'text-accent-text underline decoration-1 underline-offset-2';
+const LEGAL_ROW = 'grid gap-x-6 gap-y-0.5 sm:grid-cols-[10rem_minmax(0,1fr)]';
 
 /** Mention « à confirmer » : contenu pas encore relu. */
 function ToConfirm() {
@@ -425,21 +426,21 @@ export function LegislationBody({ legislation, latin }: { legislation: Legislati
       ) : null}
       <div className="grid gap-3">
         <p className="m-0 max-w-prose text-body text-ink">{t(domestic ? 'species.legalCheck.domestic' : 'species.legalCheck.intro')}</p>
-        <dl className="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+        <dl className="m-0 grid gap-3 empty:hidden">
           {latin && !domestic ? (
-            <>
+            <div className={LEGAL_ROW}>
               <dt className="text-ui text-ink-2">{t('species.legalCheck.international')}</dt>
               <dd className="m-0 text-ui">
                 <ExternalLink href={speciesPlusUrl(latin)} className={LINK}>
                   {t('species.legalCheck.speciesPlus', { name: latin })}
                 </ExternalLink>
               </dd>
-            </>
+            </div>
           ) : null}
           {domestic
             ? null
             : legalSourcesFor(locale).map((source) => (
-                <div key={source.country} className="contents">
+                <div key={source.country} className={LEGAL_ROW}>
                   <dt className="text-ui text-ink-2">{countryName(source.country, locale)}</dt>
                   <dd className="m-0 text-ui">
                     <ExternalLink href={source.url} lang={source.lang === locale ? undefined : source.lang} className={LINK}>

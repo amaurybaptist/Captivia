@@ -61,8 +61,8 @@ export function useContentLang(contentLocale: string | null | undefined): string
 export function ContentNotes({ contentLocale, inheritedFrom }: { contentLocale?: string | null; inheritedFrom?: InheritedFrom | null }) {
   const t = useTranslations();
   const locale = useLocale();
-  const lang = useContentLang(contentLocale);
-  if (!lang && !inheritedFrom) return null;
+  const inFrench = useContentLang(contentLocale) === 'fr';
+  if (!inFrench && !inheritedFrom) return null;
   return (
     <div className="grid gap-1 text-ui text-ink-2">
       {inheritedFrom ? (
@@ -73,7 +73,7 @@ export function ContentNotes({ contentLocale, inheritedFrom }: { contentLocale?:
           </Link>
         </p>
       ) : null}
-      {lang ? <p className="m-0">{t('species.contentInFrench')}</p> : null}
+      {inFrench ? <p className="m-0">{t('species.contentInFrench')}</p> : null}
     </div>
   );
 }

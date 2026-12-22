@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { ChevronDown } from 'lucide-react';
 import { ExternalLink, LicenseLabel } from '@/components/ui';
 import type { SpeciesPhoto } from '@/lib/species';
 
@@ -31,7 +32,10 @@ export function PhotoCredits({ entries, className }: { entries: Array<{ id: numb
   if (entries.length === 0) return null;
   return (
     <details className={className}>
-      <summary className="flex min-h-11 w-fit cursor-pointer items-center text-meta text-ink-2">{t('speciesSearch.photoCredits')}</summary>
+      <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-meta text-ink-2 [&::-webkit-details-marker]:hidden">
+        <span>{t('speciesSearch.photoCredits')}</span>
+        <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className="transition-transform motion-reduce:transition-none [details[open]_&]:rotate-180" />
+      </summary>
       <ul className="m-0 grid list-none gap-2 p-0 pb-3 text-meta text-ink-2 sm:grid-cols-2">
         {entries.map(({ id, name, photo }) => (
           <li key={id} className="break-words">
