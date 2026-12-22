@@ -13,13 +13,17 @@ export interface FeatureStatus {
 }
 
 function mailProblem(set: (name: string) => boolean): string | null {
-  const names = ['MAIL_USER', 'MAIL_PASS', 'MAIL_FROM'];
-  if (!set('MAIL_HOST')) return names.some(set) ? 'MAIL_HOST manque' : null;
-  if (set('MAIL_USER') && !set('MAIL_PASS')) return 'MAIL_PASS manque';
-  if (set('MAIL_PASS') && !set('MAIL_USER')) return 'MAIL_USER manque';
-  return set('MAIL_FROM')
-    ? null
-    : 'MAIL_FROM manque, les rappels par e-mail ne partent pas';
+  if (!['MAIL_HOST', 'MAIL_USER', 'MAIL_PASS', 'MAIL_FROM'].some(set)) {
+    return null;
+  }
+  const missing: string[] = [];
+  if (!set('MAIL_HOST')) missing.push('MAIL_HOST manque');
+  if (set('MAIL_USER') && !set('MAIL_PASS')) missing.push('MAIL_PASS manque');
+  if (set('MAIL_PASS') && !set('MAIL_USER')) missing.push('MAIL_USER manque');
+  if (!set('MAIL_FROM')) {
+    missing.push('MAIL_FROM manque, les rappels par e-mail ne partent pas');
+  }
+  return missing.join(', ') || null;
 }
 
 /**

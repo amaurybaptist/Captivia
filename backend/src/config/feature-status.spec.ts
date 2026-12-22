@@ -112,7 +112,7 @@ describe('describeSettingsProblems', () => {
     ],
     [
       { MAIL_HOST: 'smtp.exemple.test', MAIL_USER: 'compte' },
-      'MAIL_PASS manque',
+      'MAIL_PASS manque, MAIL_FROM manque',
     ],
     [{ MAIL_USER: 'compte', MAIL_PASS: 'secret' }, 'MAIL_HOST manque'],
   ])('dit quoi corriger, sans citer une valeur (cas %#)', (env, expected) => {
