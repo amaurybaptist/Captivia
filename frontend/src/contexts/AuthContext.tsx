@@ -166,7 +166,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!cancelled) setNativeHydration((n) => n + 1);
       };
       void tokenStorage
-        .hydrate([TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY, PUSH_TOKEN_KEY], () => setNativeHydration((n) => n + 1))
+        .hydrate([TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY, PUSH_TOKEN_KEY], () => {
+          // Session retrouvée en retard : l'écran attend sa restauration au lieu de proposer un essai.
+          setIsLoading(true);
+          setNativeHydration((n) => n + 1);
+        })
         .finally(reread);
       return () => {
         cancelled = true;

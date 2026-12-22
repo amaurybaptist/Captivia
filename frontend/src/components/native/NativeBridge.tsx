@@ -84,8 +84,21 @@ async function mayOfferPermission(): Promise<boolean> {
   return areLocalRemindersEnabled();
 }
 
-/** L'URL de lancement (Universal Link à froid) n'est traitée qu'une fois par exécution de l'app. */
-let launchUrlHandled = false;
+const LAUNCH_URL_KEY = 'captivia.launchUrlHandled';
+
+/**
+ * Vrai la première fois par exécution de l'app. Le système rend la même URL de lancement jusqu'à la
+ * fermeture : gardé dans sessionStorage, qui survit à un rechargement de la page, pas à l'app.
+ */
+function takeLaunchUrl(): boolean {
+  try {
+    if (sessionStorage.getItem(LAUNCH_URL_KEY)) return false;
+    sessionStorage.setItem(LAUNCH_URL_KEY, '1');
+  } catch {
+    // Stockage indisponible : l'URL est traitée.
+  }
+  return true;
+}
 
 /**
  * Pont avec le système, monté une seule fois (layout racine), actif seulement dans l'app native :
@@ -135,7 +148,9 @@ export function NativeBridgeEffects() {
       if (disposed) void handle.remove();
       else handles.push(handle);
     };
+    const opened = new Set<string>();
     const openUrl = (url: string) => {
+      opened.add(url);
       const current = state.current;
       if (!current) return;
       const route = mapWebUrlToAppRoute(url, { locale: current.locale });
@@ -166,10 +181,10 @@ export function NativeBridgeEffects() {
           if (animalId && current) current.push(appRoute(current.locale, animalDetailPath(animalId)));
         }),
       );
-      if (!launchUrlHandled) {
-        launchUrlHandled = true;
+      if (takeLaunchUrl()) {
         const launch = await App.getLaunchUrl();
-        if (launch?.url && !disposed) openUrl(launch.url);
+        // À froid, `appUrlOpen` a souvent déjà apporté ce même lien.
+        if (launch?.url && !disposed && !opened.has(launch.url)) openUrl(launch.url);
       }
       // Émis une fois au démarrage si Android avait fermé l'app pendant une prise de vue. Retenu par
       // Capacitor jusqu'à cette écoute, placée après l'URL de lancement : Android la rejoue alors, et

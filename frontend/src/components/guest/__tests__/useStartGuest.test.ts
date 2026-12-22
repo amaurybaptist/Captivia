@@ -10,8 +10,10 @@ jest.mock('@/lib/platform', () => {
   return { ...actual, tokenStorage: { ...actual.tokenStorage, settled: () => mockSettled() } };
 });
 
-import { TOKEN_KEY } from '@/lib/session';
+import { REFRESH_TOKEN_KEY, TOKEN_KEY, USER_KEY } from '@/lib/session';
 import { useStartGuest } from '../useStartGuest';
+
+const keep = () => [TOKEN_KEY, REFRESH_TOKEN_KEY, USER_KEY].forEach((key) => localStorage.setItem(key, 'ancien'));
 
 beforeEach(() => {
   localStorage.clear();
@@ -19,11 +21,18 @@ beforeEach(() => {
 });
 
 it('la session d’invité de l’appareil, lue en retard, est reprise au lieu d’être remplacée', async () => {
-  mockSettled.mockImplementationOnce(async () => localStorage.setItem(TOKEN_KEY, 'ancien'));
+  mockSettled.mockImplementationOnce(async () => keep());
   const { result } = renderHook(() => useStartGuest());
   await act(async () => expect(await result.current.start()).toBe(true));
   expect(mockStart).not.toHaveBeenCalled();
   expect(mockLogin).not.toHaveBeenCalled();
+});
+
+it('session déjà relue, en cours de renouvellement : elle n’est pas remplacée', async () => {
+  keep();
+  const { result } = renderHook(() => useStartGuest());
+  await act(async () => expect(await result.current.start()).toBe(true));
+  expect(mockStart).not.toHaveBeenCalled();
 });
 
 it('appareil sans session : un compte d’invité est créé', async () => {

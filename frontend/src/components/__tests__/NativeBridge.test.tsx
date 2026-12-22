@@ -406,3 +406,32 @@ it('écoute la photo rendue par Android après l’URL de lancement, que le syst
   const names = mockApp.addListener.mock.calls.map(([name]) => name);
   expect(names.at(-1)).toBe('appRestoredResult');
 });
+
+describe('lien de lancement', () => {
+  const url = 'https://captivia.net/de/jeu';
+  beforeEach(() => {
+    sessionStorage.clear();
+    mockApp.getLaunchUrl.mockResolvedValue({ url });
+  });
+
+  it('n’est pas rejoué après un rechargement de la page', async () => {
+    const first = render(<NativeBridgeEffects />);
+    await flush();
+    expect(mockPush).toHaveBeenCalledTimes(1);
+    first.unmount();
+    render(<NativeBridgeEffects />);
+    await flush();
+    expect(mockPush).toHaveBeenCalledTimes(1);
+  });
+
+  it('déjà apporté par appUrlOpen : ouvert une seule fois', async () => {
+    mockApp.addListener.mockImplementation((name: string, fn: Listener) => {
+      if (name === 'appUrlOpen') (fn as (p: unknown) => void)({ url });
+      return addListener(name, fn);
+    });
+    render(<NativeBridgeEffects />);
+    await flush();
+    expect(mockPush).toHaveBeenCalledTimes(1);
+    mockApp.addListener.mockImplementation(addListener);
+  });
+});
