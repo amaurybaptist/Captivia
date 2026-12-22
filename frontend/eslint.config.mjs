@@ -5,6 +5,26 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // Un lien ou une redirection sans langue boucle avec le proxy et ne mène nulle part dans l'app.
+    files: ["src/app/[[]locale[]]/**", "src/components/**"],
+    ignores: ["**/__tests__/**", "src/components/native/NativeBridge.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            { name: "next/link", message: "Utilisez Link de @/i18n/navigation." },
+            {
+              name: "next/navigation",
+              importNames: ["useRouter", "usePathname", "redirect", "permanentRedirect"],
+              message: "Utilisez @/i18n/navigation.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

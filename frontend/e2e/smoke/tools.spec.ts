@@ -96,6 +96,21 @@ test.describe('Outils du compte', () => {
     await expect.poll(() => api.callsTo('PATCH', '/users/me/notification-preferences').at(-1)?.body).toEqual({ deliveryChannel: 'email' });
   });
 
+  test('hors du français : aucune page des soins ne redemande sans fin', async ({ page, api }) => {
+    api.animals = twoAnimals;
+    api.agenda = cares();
+    let requests = 0;
+    page.on('request', () => (requests += 1));
+    for (const path of ['/en/mes-animaux', '/en/agenda', '/de/agenda/calendrier', '/en/parametres/notifications/avance', '/en/parametres/grade/rapports']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      requests = 0;
+      await page.waitForTimeout(1000);
+      expect(requests, path).toBeLessThan(5);
+    }
+  });
+
   test('grade : les rapports ont rejoint la page', async ({ page }) => {
     await page.goto('/parametres/grade/rapports');
     await expect(page).toHaveURL(/\/parametres\/grade$/);
