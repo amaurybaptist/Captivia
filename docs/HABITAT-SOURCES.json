@@ -1531,7 +1531,7 @@
    "warnings": [
     {
      "code": "two_males_fight",
-     "fr": "Deux mâles réunis dans un même aquarium se battent jusqu'à la blessure grave, voire la mort.",
+     "fr": "Deux mâles réunis dans un même aquarium se battent jusqu’à la blessure grave et, le plus souvent, la mort.",
      "evidence": {
       "quote": "Males are highly aggressive and two should not be mixed or they will fight until one is severely injured, or more likely, killed.",
       "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-siamese-fighting-fish-bettas/"
@@ -1547,7 +1547,7 @@
     },
     {
      "code": "room_temperature_too_cold",
-     "fr": "La température d'une pièce est en général trop froide pour lui, et ses variations sont une source de stress.",
+     "fr": "La température d’une pièce est en général trop froide pour lui, et ses variations peuvent le stresser.",
      "evidence": {
       "quote": "Normal room temperature is not suitable as is generally too cold, and can also fluctuate, which can be stressful to the fish.",
       "url": "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-siamese-fighting-fish/"
@@ -2923,7 +2923,7 @@
    "warnings": [
     {
      "code": "soft_acidic_water",
-     "fr": "En eau douce et acide, le platy dépérit : son eau est au moins moyennement dure.",
+     "fr": "Le platy dépérit en eau douce et acide : il lui faut une eau au moins moyennement dure.",
      "evidence": {
       "quote": "must be maintained in moderately hard or harder water; it will not thrive in soft, acidic water",
       "url": "https://www.seriouslyfish.com/species/xiphophorus-maculatus/"
@@ -3149,7 +3149,7 @@
     },
     {
      "code": "male_harasses_female",
-     "fr": "Même en couple, le mâle peut malmener la femelle ; cachettes et zones ombragées lui servent de refuge.",
+     "fr": "Même en couple, le mâle peut malmener la femelle ; cachettes et zones ombragées offrent un refuge à celle-ci.",
      "evidence": {
       "quote": "Even then problems can arise as males can be very hard on females on occasion.",
       "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
@@ -3355,7 +3355,7 @@
     },
     {
      "code": "sudden_changes",
-     "fr": "Une hausse soudaine de température ou un changement brusque de l’eau est souvent fatal, surtout en petit volume.",
+     "fr": "Une hausse soudaine de température ou une variation brusque de la qualité de l’eau est souvent fatale, surtout en petit volume.",
      "evidence": {
       "quote": "One often fatal factor is sudden temperature increases, or changes in water quality, and smaller bodies of water are far more prone to sudden changes.",
       "url": "https://www.practicalfishkeeping.co.uk/features/frequently-asked-questions-on-neocaridina-shrimps/"
@@ -3981,7 +3981,7 @@
     },
     {
      "code": "no_dry_basking_area",
-     "fr": "Réputée aquatique, elle est en fait semi-aquatique : sans zone sèche où se chauffer, sa santé se dégrade.",
+     "fr": "Réputée aquatique, elle est en fait semi-aquatique : sans zone sèche où se chauffer, elle peut avoir des problèmes de santé.",
      "evidence": {
       "quote": "freshwater turtles are actually semi-aquatic and will need access to land in order to bask (see the Aquarium requirements section below). Failure to provide this can cause health issues.",
       "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
@@ -4250,7 +4250,7 @@
     },
     {
      "code": "tail_loss",
-     "fr": "Le gecko peut lâcher sa queue sous la pression ; elle repousse, mais ses réserves de graisse sont à reconstituer.",
+     "fr": "Le gecko peut lâcher sa queue sous la pression ; elle peut repousser, mais il doit refaire ses réserves de graisse.",
      "evidence": {
       "quote": "Never apply any pressure to the tail as the gecko can drop it; it can grow back but it’s dangerous for the gecko’s health, as they will have to rebuild their fat stores.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
@@ -5049,7 +5049,7 @@
    "warnings": [
     {
      "code": "respiratory_infection",
-     "fr": "Trop d’humidité associée à une mauvaise ventilation favorise les infections respiratoires ; un sifflement en est un signe.",
+     "fr": "Trop d’humidité associée à une mauvaise ventilation cause souvent des infections respiratoires ; un sifflement quand il respire en est un signe.",
      "evidence": {
       "quote": "Royals are also prone to respiratory infections. These are usually caused by too high humidity and poor ventilation. A whistling sound when the snake breathes is one of the symptoms",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
@@ -5307,7 +5307,7 @@
     },
     {
      "code": "oversized_prey_regurgitation",
-     "fr": "Une proie trop grosse peut être régurgitée, ce qui met la santé du serpent en danger.",
+     "fr": "Une proie trop grosse peut être régurgitée, ce qui stresse beaucoup le serpent et peut mettre sa santé en danger.",
      "evidence": {
       "quote": "If it is too large, your snake may regurgitate , which is extremely stressful for the snake and can be dangerous to their health.",
       "url": "https://reptifiles.com/hognose-snake/care-guide/hognose-snake-food"
@@ -5561,7 +5561,7 @@
     },
     {
      "code": "waterlogged_substrate",
-     "fr": "Un substrat détrempé favorise les bactéries responsables d’infections de la peau ou des voies respiratoires.",
+     "fr": "Un substrat détrempé favorise des bactéries qui peuvent causer des infections de la peau ou des voies respiratoires.",
      "evidence": {
       "quote": "Make sure that the substrate does not get waterlogged as this can create a breeding ground for bacteria, which can cause skin or respiratory infections.",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/crestedgecko"
@@ -5789,7 +5789,7 @@
     },
     {
      "code": "humidity_extremes",
-     "fr": "Une humidité constamment trop haute ou trop basse provoque des problèmes de santé.",
+     "fr": "Une humidité constamment trop haute ou trop basse peut provoquer des problèmes de santé.",
      "evidence": {
       "quote": "Humidity levels that are consistently too high or low can cause health problems for your gecko.",
       "url": "https://reptifiles.com/giant-day-gecko"
@@ -6004,7 +6004,7 @@
     },
     {
      "code": "egg_binding",
-     "fr": "Chez la femelle, la suralimentation favorise une rétention d’œufs qui peut être mortelle.",
+     "fr": "Chez la femelle, trop de nourriture peut mener à une rétention d’œufs, parfois mortelle.",
      "evidence": {
       "quote": "The voracious appetite coupled with our desire to feed anything that is hungry produces egg binding which can be deadly.",
       "url": "https://www.chameleonacademy.com/veiled-chameleon-care/"
@@ -6243,7 +6243,7 @@
     },
     {
      "code": "skin_alkaloids",
-     "fr": "Toute dendrobate est considérée comme porteuse d’alcaloïdes cutanés toxiques tant que le contraire n’est pas démontré.",
+     "fr": "Considérez que toute dendrobate porte des alcaloïdes toxiques sur la peau tant que le contraire n’est pas démontré.",
      "evidence": {
       "quote": "all specimens should be considered to be wearing noxious alkaloids on their skin until demonstrated otherwise",
       "url": "https://lafeber.com/vet/basic-information-poison-dart-frogs/"
@@ -6440,7 +6440,7 @@
    "warnings": [
     {
      "code": "untreated_tap_water",
-     "fr": "L’eau du robinet non traitée peut contenir du chlore, du fluor et du cuivre, nocifs pour les amphibiens.",
+     "fr": "L’eau du robinet non traitée contient souvent du chlore, des fluorures et du cuivre, nocifs pour les amphibiens.",
      "evidence": {
       "quote": "However untreated tap water should never be used as it can prove harmful to amphibians due to the chemicals it often contains including chlorine, fluoride and copper.",
       "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-nutrition-and-water"
@@ -6448,7 +6448,7 @@
     },
     {
      "code": "reverse_osmosis_water",
-     "fr": "Une eau osmosée, trop pure, peut entraîner la mort de l’amphibien.",
+     "fr": "Une eau osmosée peut être trop pure et entraîner la mort de l’amphibien.",
      "evidence": {
       "quote": "it is essential that it does not filter the water through reverse osmosis as this water can be too pure and can cause the death of the amphibian",
       "url": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-nutrition-and-water"
@@ -6641,7 +6641,7 @@
     },
     {
      "code": "sunlit_window_overheats",
-     "fr": "Près d’une fenêtre, le soleil surchauffe rapidement le terrarium et tue l’animal.",
+     "fr": "Près d’une fenêtre, le soleil peut vite surchauffer le terrarium et tuer l’animal.",
      "evidence": {
       "quote": "The sun’s rays can rapidly turn your tank into an oven, killing the spider in the process.",
       "url": "https://www.thebts.co.uk/basic-guide-to-keeping/"
@@ -6783,7 +6783,7 @@
    "warnings": [
     {
      "code": "failed_moult",
-     "fr": "Un manque d’espace ou un air trop sec empêche une mue complète : l’insecte reste prisonnier de son ancienne peau.",
+     "fr": "Un manque d’espace ou un air trop sec peut empêcher une mue complète : l’insecte reste prisonnier de son ancienne peau.",
      "evidence": {
       "quote": "This may be because there isn’t enough room in the enclosure for them to do so, or that their environment is too dry",
       "url": "https://www.minibeastwildlife.com.au/wp-content/uploads/2022/01/Care-Guide-Extatosoma-tiaratum.pdf"
@@ -6791,7 +6791,7 @@
     },
     {
      "code": "stagnant_humid_air",
-     "fr": "Un milieu trop humide sans circulation d’air est une cause de mort fréquente.",
+     "fr": "Un milieu trop humide, où l’air circule peu, est une cause de mort fréquente.",
      "evidence": {
       "quote": "a too humid environment without much air flow is a common cause of death for these animals",
       "url": "https://www.keepinginsects.com/stick-insect/species/giant-prickly-stick-insect/"
@@ -6967,7 +6967,7 @@
     },
     {
      "code": "moult_height",
-     "fr": "La mante mue suspendue : la distance entre le haut du support et le sol atteint au moins quatre fois la longueur de l’insecte.",
+     "fr": "La mante mue suspendue : prévoyez, entre le haut de la branche et le sol, au moins quatre fois la longueur de l’insecte.",
      "evidence": {
       "quote": "it is very important that the distance from the top of the branch to the floor must be at least four times the length of the insect",
       "url": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html"
@@ -6975,7 +6975,7 @@
     },
     {
      "code": "uneaten_prey_bites",
-     "fr": "Des proies non mangées, surtout grillons et criquets, rongent les pattes ou les ailes de la mante.",
+     "fr": "Des proies non mangées, surtout grillons, criquets et blattes, peuvent ronger les pattes ou les ailes de la mante : retirez-les.",
      "evidence": {
       "quote": "make sure that any insects that are not eaten (especially grasshoppers, crickets and cockroaches) do not chew the legs or wings of your mantid",
       "url": "https://www.amentsoc.org/insects/caresheets/praying-mantids.html"
@@ -7133,7 +7133,7 @@
    "warnings": [
     {
      "code": "fluffy_bedding",
-     "fr": "Les litières cotonneuses vendues pour hamsters s’enroulent autour des pattes et bouchent l’intestin si elles sont avalées.",
+     "fr": "Les litières cotonneuses vendues pour hamsters peuvent s’enrouler autour des pattes et, si elles sont avalées, provoquer une occlusion intestinale mortelle.",
      "evidence": {
       "quote": "these are often marketed as safe for hamsters but can get wrapped around their legs and cause life-threatening gut blockages if eaten",
       "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
@@ -7149,7 +7149,7 @@
     },
     {
      "code": "wheel_too_small",
-     "fr": "Une roue trop petite courbe le dos du hamster et cause des douleurs durables.",
+     "fr": "Une roue trop petite oblige le hamster à courir le dos courbé, ce qui peut causer des douleurs durables.",
      "evidence": {
       "quote": "A lot of hamster wheels are too small, forcing the hamster to run with a curve in their back which can cause long-term pain.",
       "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"

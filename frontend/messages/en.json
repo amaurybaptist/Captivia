@@ -490,7 +490,7 @@
     "unexpectedError": "Unexpected error",
     "sessionExpired": "Session expired. Please sign in again.",
     "agenda": "Care agenda",
-    "designHabitat": "Plan its habitat",
+    "designHabitat": "Plan the habitat",
     "careAgenda": "Calendar",
     "animalGame": "Game"
   },
@@ -1348,7 +1348,7 @@
     "billingIssue": "Payment issue: please update your payment method in the store.",
     "expired": "Your subscription has expired.",
     "manage": "Manage my subscription",
-    "benefitHabitat": "2D and 3D habitat designer: custom layouts, saved projects and exports"
+    "benefitHabitat": "Habitat studio: move the decor and keep several projects"
   },
   "transparency": {
     "affiliateIndependence": "Equipment and food recommendations depend on the needs of the species, not on commission rates.",
@@ -2746,13 +2746,13 @@
   },
   "habitatStudio": {
     "title": "Habitat studio",
-    "lead": "Choose a species and the size of its enclosure: the scene is drawn to scale, with the settings to aim for and the list of what you need.",
+    "lead": "Choose a species and an enclosure size. The scene is drawn to scale, with the conditions to aim for and a list of what you need.",
     "settings": "Enclosure settings",
     "source": "Source: {host}",
     "animal": {
       "label": "Which animal is it for?",
       "none": "None in particular",
-      "unknownSpecies": "This animal’s species is not in the studio yet. Choose a similar one from the list, or read its care sheet."
+      "unknownSpecies": "This animal’s species is not in the studio yet. Choose a similar species from the list, or read this animal’s species guide."
     },
     "species": {
       "label": "Species"
@@ -2760,10 +2760,10 @@
     "layouts": {
       "freshwater": "Freshwater aquarium",
       "marine": "Marine aquarium",
-      "terrestrial": "Ground-level terrarium",
-      "arboreal": "Tall terrarium",
-      "paludarium": "Water and dry land",
-      "burrowing": "Deep ground for digging"
+      "terrestrial": "Terrestrial terrarium",
+      "arboreal": "Arboreal terrarium",
+      "paludarium": "Land and water",
+      "burrowing": "Deep substrate for digging"
     },
     "dimensions": {
       "legend": "Inside dimensions",
@@ -2778,17 +2778,17 @@
       "minimum": "At the published minimum",
       "met": "Meets the published minimum",
       "comfortable": "Meets the recommended size",
-      "unknown": "No reference",
+      "unknown": "No reference size",
       "tooSmallDetail": "{count, plural, one {An adult needs} other {A group of # needs}} at least {size}.",
       "minimumDetail": "The recommended size is {size}.",
-      "comfortableDetail": "This enclosure meets the size the sources recommend.",
-      "metDetail": "The sources publish a minimum size but no recommended one. More space is still a good choice.",
-      "unknownDetail": "No published size could be verified for this species."
+      "comfortableDetail": "This enclosure meets the size our sources recommend.",
+      "metDetail": "Our sources give a minimum size but no recommended one. More space is still a good choice.",
+      "unknownDetail": "We could not verify any published size for this species."
     },
     "scene": {
       "loading": "Loading the scene",
-      "toolbar": "Scene display",
-      "plan": "Measured plan",
+      "toolbar": "View options",
+      "plan": "Scale plan",
       "views": {
         "three-quarter": "Overview",
         "front": "Front",
@@ -2796,30 +2796,30 @@
       },
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
-      "markers": "Labels",
-      "pause": "Pause the water",
-      "play": "Play the water",
-      "shuffle": "Another layout",
-      "hint": "Drag to turn around the enclosure. Tap a number to see what the item is for.",
-      "unavailable": "The 3D view does not work on this device. The measured plan shows the same layout.",
+      "markers": "Markers",
+      "pause": "Pause water",
+      "play": "Animate water",
+      "shuffle": "Shuffle layout",
+      "hint": "Drag to rotate the view. Tap a number to see what that item is for.",
+      "unavailable": "The 3D view does not work on this device. The scale plan shows the same layout.",
       "closeDetail": "Close details"
     },
     "plan": {
-      "title": "Plan from above, {species}, {size}"
+      "title": "Top-down plan, {species}, {size}"
     },
     "figures": {
       "title": "{species}, {size}",
       "population": "{min, plural, one {One animal only in this enclosure.} other {{species}: {range} animals in this enclosure.}}",
       "gross": "Enclosure volume",
-      "net": "Actual water",
-      "weight": "Weight in use",
+      "net": "Actual water volume",
+      "weight": "Weight when set up",
       "floor": "Floor area",
       "substrate": "Substrate",
       "heater": "Heating",
-      "filter": "Filter flow",
+      "filter": "Filter flow rate",
       "waterChange": "Water change",
       "uvb": "UVB tube length",
-      "note": "These amounts come from the size you entered and from published rules. Always check the instructions of the equipment you choose and the load your furniture can bear."
+      "note": "These figures are based on the size you entered and on published guidelines. Always check the instructions for the equipment you choose and the load your furniture can carry."
     },
     "units": {
       "weeks": "weeks",
@@ -2833,16 +2833,16 @@
       "progress": "{done} of {total} ticked",
       "optional": "Optional",
       "choices": "Choose from: {list}.",
-      "showInScene": "Show label {number}"
+      "showInScene": "Show marker {number}"
     },
     "groups": {
       "enclosure": "The enclosure",
-      "heat": "Heat",
-      "light": "Light",
+      "heat": "Heating",
+      "light": "Lighting",
       "water": "Water",
-      "ground": "Ground",
-      "decor": "Furnishings",
-      "monitoring": "Measurements",
+      "ground": "Floor",
+      "decor": "Decor",
+      "monitoring": "Monitoring",
       "before": "Before it arrives"
     },
     "substrates": {
@@ -2850,214 +2850,214 @@
       "fine_gravel": "fine gravel",
       "aquatic_soil": "planted-tank soil",
       "bare": "bare bottom",
-      "topsoil_sand": "soil and sand mix",
+      "topsoil_sand": "topsoil and sand mix",
       "coco": "coconut fibre",
       "cypress": "cypress mulch",
       "aspen": "aspen shavings",
       "leaf_litter": "leaf litter",
       "bioactive": "bioactive substrate",
       "paper_bedding": "paper bedding",
-      "excavator_clay": "digging clay"
+      "excavator_clay": "burrowing clay"
     },
     "conditions": {
-      "title": "Settings to aim for",
+      "title": "Conditions to aim for",
       "waterTemp": "Water temperature",
       "ph": "pH",
       "hardness": "Water hardness",
-      "salinity": "Seawater specific gravity",
+      "salinity": "Salinity (specific gravity)",
       "basking": "Basking spot",
       "warm": "Warm side",
       "cool": "Cool side",
       "night": "Night",
-      "humidity": "Air humidity",
+      "humidity": "Humidity",
       "light": "Lighting",
       "sources": "Sources:"
     },
     "warnings": {
-      "title": "Before you start",
+      "title": "What to know before you start",
       "betta": {
-        "two_males_fight": "Deux mâles réunis dans un même aquarium se battent jusqu'à la blessure grave, voire la mort.",
-        "needs_surface_air": "Il a besoin de respirer l'air en surface, même dans une eau bien oxygénée ; un espace libre sous le couvercle le lui permet.",
-        "room_temperature_too_cold": "La température d'une pièce est en général trop froide pour lui, et ses variations sont une source de stress.",
-        "bowl_too_small": "Un bocal ou un très petit bac n'offre pas l'espace nécessaire à ses besoins physiques et mentaux."
+        "two_males_fight": "Two males in the same aquarium will fight until one is seriously injured or even killed.",
+        "needs_surface_air": "It needs to breathe air at the surface, even in well-oxygenated water. A gap between the water and the lid makes that possible.",
+        "room_temperature_too_cold": "Room temperature is generally too cold for it, and the fluctuations can be stressful.",
+        "bowl_too_small": "A bowl or a very small tank does not provide enough space for its physical and mental needs."
       },
       "neon": {
-        "neon_tetra_disease": "La « maladie du néon », due à un parasite microscopique, est pratiquement incurable à un stade avancé.",
-        "fragile_farmed_stock": "Des années d'élevage commercial ont fragilisé l'espèce : malformations et mauvaise santé sont répandues chez les poissons vendus.",
-        "temperature_swings": "Un écart de plus d'environ 1 °C en 24 heures peut le stresser et entraîner des problèmes de santé.",
-        "small_group_stress": "En groupe trop réduit, ce poisson de banc est davantage exposé au stress."
+        "neon_tetra_disease": "Neon tetra disease, caused by a microscopic parasite, is virtually untreatable once it reaches an advanced stage.",
+        "fragile_farmed_stock": "Years of commercial breeding have weakened the species: deformities and poor health are widespread among the fish on sale.",
+        "temperature_swings": "A change of more than about 1 °C within 24 hours can stress it and lead to health problems.",
+        "small_group_stress": "This is a shoaling fish: in too small a group, it is more prone to stress."
       },
       "guppy": {
-        "unplanned_fry": "Une femelle peut encore donner naissance à des petits pendant six mois ou plus, même en l'absence de tout mâle.",
-        "male_harassment": "Les mâles harcèlent les femelles ; quand elles sont plus nombreuses, cette pression se répartit.",
-        "soft_water_unsuitable": "C'est un poisson d'eau dure : une eau douce ou acide ne lui convient pas sur le long terme.",
-        "fragile_farmed_stock": "Beaucoup de guppys du commerce sont affaiblis par la consanguinité et sujets aux maladies et à une mort prématurée."
+        "unplanned_fry": "A female can still give birth for six months or more, even with no males present.",
+        "male_harassment": "Males harass females. When there are more females than males, that attention is spread out.",
+        "soft_water_unsuitable": "This is a hard-water fish: soft or acidic water does not suit it in the long term.",
+        "fragile_farmed_stock": "Many commercially bred guppies are weakened by inbreeding and prone to disease and early death."
       },
       "corydoras": {
-        "barbel_damage": "En fouillant un gravier, il peut abîmer ses barbillons, parfois jusqu'à l'infection et leur perte.",
-        "too_few_stress": "Seul ou en groupe trop réduit, il devient souvent stressé.",
-        "leftovers_not_enough": "Les restes des autres poissons ne suffisent pas à le nourrir, et il ne remplace pas l'entretien de l'aquarium.",
-        "sharp_spines": "Les épines rigides de ses nageoires pectorales peuvent percer la peau lors d'une manipulation, et la piqûre peut être très douloureuse."
+        "barbel_damage": "Digging through gravel can damage its barbels, sometimes leading to infection and the loss of the barbels.",
+        "too_few_stress": "Kept alone or in too small a group, it often becomes stressed.",
+        "leftovers_not_enough": "Leftovers from other fish are not enough to feed it, and it is no substitute for cleaning the aquarium.",
+        "sharp_spines": "The stiff spines of its pectoral fins can pierce skin during handling, and the sting can be very painful."
       },
       "goldfish": {
-        "bowl_too_small": "Le bocal traditionnel est trop petit pour un poisson rouge.",
-        "grows_large": "En aquarium, il peut atteindre 25 cm, et des tailles de plus de 40 cm ont été rapportées.",
-        "heavy_waste": "Très salissant, il peut faire monter les taux d'ammoniac et de nitrites dans l'eau.",
-        "not_tropical": "C'est un poisson d'eau fraîche, inadapté à un aquarium tropical."
+        "bowl_too_small": "A traditional fish bowl is too small for a goldfish.",
+        "grows_large": "It can reach 25 cm in an aquarium, and sizes of over 40 cm have been reported.",
+        "heavy_waste": "It is a very messy fish and can raise ammonia and nitrite levels in the water.",
+        "not_tropical": "This is a cool-water fish, not suited to a tropical aquarium."
       },
       "zebrafish": {
-        "needs_swimming_length": "Très actif, il a besoin d'un aquarium d'au moins 90 cm de long, même pour un petit groupe.",
-        "jumps_out": "Il est capable de sauter hors de l'aquarium si celui-ci n'est pas couvert.",
-        "small_group_nervous": "Ce poisson de banc est moins craintif lorsqu'il vit en groupe suffisamment nombreux.",
-        "neon_tetra_disease": "La « maladie du néon » touche aussi cette espèce et devient quasiment incurable à un stade avancé."
+        "needs_swimming_length": "It is very active and needs an aquarium at least 90 cm long, even for a small group.",
+        "jumps_out": "It can jump out of an aquarium that has no cover.",
+        "small_group_nervous": "This shoaling fish is less nervous when kept in a large enough group.",
+        "neon_tetra_disease": "Neon tetra disease also affects this species and becomes virtually untreatable at an advanced stage."
       },
       "angelfish": {
-        "tall_tank_needed": "À l’âge adulte, sa hauteur atteint 20 cm ou plus : une cuve basse ne lui convient pas.",
-        "stress_if_single": "Un scalaire maintenu seul peut être en état de stress.",
-        "eats_small_fish": "Adulte, il peut manger de petits poissons comme les tétras.",
-        "cichlid_aggression": "Malgré sa réputation paisible, c’est un cichlidé : des agressions surviennent de temps à autre."
+        "tall_tank_needed": "An adult grows to 20 cm tall or more, so a shallow tank does not suit it.",
+        "stress_if_single": "An angelfish kept alone may become stressed.",
+        "eats_small_fish": "As an adult, it may eat small fish such as tetras.",
+        "cichlid_aggression": "Despite its peaceful reputation, it is still a cichlid: expect some aggression from time to time."
       },
       "platy": {
-        "soft_acidic_water": "En eau douce et acide, le platy dépérit : son eau est au moins moyennement dure.",
-        "male_harassment": "Les mâles poursuivent les femelles sans relâche quand elles ne sont pas plus nombreuses qu’eux.",
-        "uncontrolled_breeding": "Mâles et femelles réunis se reproduisent très probablement : 20 à 80 alevins par gestation.",
-        "fragile_commercial_strains": "Beaucoup de platys d’élevage intensif sont fragiles, sujets aux maladies et aux morts prématurées."
+        "soft_acidic_water": "A platy will not thrive in soft, acidic water. It needs water that is at least moderately hard.",
+        "male_harassment": "Males pursue females relentlessly when the females do not outnumber them.",
+        "uncontrolled_breeding": "Males and females kept together will very likely breed: 20 to 80 fry per brood.",
+        "fragile_commercial_strains": "Many intensively bred platies are not very hardy and are prone to disease and early death."
       },
       "dwarfgourami": {
-        "iridovirus_dgiv": "Un virus incurable (DGIV) circule chez les gouramis nains d’élevage et peut passer aux autres poissons de la même eau.",
-        "two_males_fight": "Deux mâles ne cohabitent pas, sauf dans un très grand bac.",
-        "needs_surface_air": "Il respire aussi l’air de la surface : sans espace entre l’eau et le couvercle, il n’y a plus accès.",
-        "male_harasses_female": "Même en couple, le mâle peut malmener la femelle ; cachettes et zones ombragées lui servent de refuge."
+        "iridovirus_dgiv": "An incurable virus (DGIV) circulates among farmed dwarf gouramis and can spread to other fish sharing the same water.",
+        "two_males_fight": "Two males cannot be kept together, except in a very large tank.",
+        "needs_surface_air": "It also breathes air at the surface, which it cannot reach without a gap between the water and the lid.",
+        "male_harasses_female": "Even in a pair, the male can be rough on the female. Hiding places and shaded areas give her somewhere to retreat."
       },
       "shrimp": {
-        "copper_toxicity": "Le cuivre tue les crevettes même à faible dose, y compris les traces présentes dans certains médicaments.",
-        "treated_new_plants": "Des plantes neuves peuvent porter des résidus d’anti-escargots au cuivre, mortels pour les crevettes.",
-        "immature_tank": "Une trace d’ammoniac suffit à les tuer : un bac récemment mis en eau est dangereux pour elles.",
-        "sudden_changes": "Une hausse soudaine de température ou un changement brusque de l’eau est souvent fatal, surtout en petit volume."
+        "copper_toxicity": "Copper kills shrimp even at low doses, including the traces found in some medications.",
+        "treated_new_plants": "New plants can carry residues of copper-based snail treatments, which are fatal to shrimp.",
+        "immature_tank": "A trace of ammonia is enough to kill them, so a newly set up tank is dangerous for them.",
+        "sudden_changes": "A sudden rise in temperature or an abrupt change in water quality is often fatal, especially in small volumes."
       },
       "axolotl": {
-        "heat_stress": "Au-dessus de 24 °C, un axolotl a une forte probabilité de tomber malade.",
-        "gravel_impaction": "Il lui arrive d’avaler le gravier du fond ; l’occlusion intestinale peut être mortelle.",
-        "strong_current": "Un courant marqué pendant quelques mois lui fait perdre l’appétit et provoque des maladies de stress.",
-        "medication_sensitivity": "Sans écailles, il est sensible aux traitements d’aquarium dosés pour les poissons."
+        "heat_stress": "Above 24 °C, an axolotl is very likely to become ill.",
+        "gravel_impaction": "It sometimes swallows gravel from the bottom, and the resulting gut blockage can be fatal.",
+        "strong_current": "After a few months in a noticeable current, it goes off its food and develops stress-related diseases.",
+        "medication_sensitivity": "It has no scales, which makes it sensitive to aquarium treatments dosed for fish."
       },
       "clownfish": {
-        "anemone_not_required": "Une anémone n’est pas nécessaire pour maintenir ce poisson en aquarium.",
-        "group_bullying": "En groupe, certains individus se font harceler ; la femelle domine et malmène souvent le mâle.",
-        "stocking_too_fast": "Un bac peuplé trop vite accumule ammoniac et nitrites, qui peuvent rendre malades ou tuer les poissons.",
-        "salinity_drift": "L’eau perdue par évaporation se remplace par de l’eau osmosée, et la salinité se contrôle régulièrement."
+        "anemone_not_required": "This fish can be kept in an aquarium without an anemone.",
+        "group_bullying": "In a group, some individuals get bullied. The female is dominant and often bullies the male.",
+        "stocking_too_fast": "A tank stocked too quickly builds up ammonia and nitrite, which can make fish ill or kill them.",
+        "salinity_drift": "Replace water lost to evaporation with reverse osmosis water, and check salinity regularly."
       },
       "muskturtle": {
-        "drowning_exhaustion": "Mauvaise nageuse, elle peut s’épuiser et se noyer sans appuis en surface et sous l’eau.",
-        "underwater_entrapment": "Une grotte de pierres ou un enchevêtrement de bois peut la coincer sous l’eau et la noyer.",
-        "no_dry_basking_area": "Réputée aquatique, elle est en fait semi-aquatique : sans zone sèche où se chauffer, sa santé se dégrade.",
-        "uvb_even_if_rarely_basking": "Même si elle sort peu de l’eau, les UVB lui sont nécessaires pour assimiler le calcium."
+        "drowning_exhaustion": "It is a poor swimmer and can become exhausted and drown without resting places at the surface and underwater.",
+        "underwater_entrapment": "A rock cave or a tangle of wood can trap it underwater and drown it.",
+        "no_dry_basking_area": "It is known as an aquatic turtle but is in fact semi-aquatic: without a dry basking area, its health can suffer.",
+        "uvb_even_if_rarely_basking": "Even if it rarely leaves the water, it needs UVB to absorb calcium."
       },
       "leopard": {
-        "calcium_sand_impaction": "Le sable calcique et les copeaux de hêtre peuvent provoquer une occlusion intestinale, parfois mortelle.",
-        "retained_shed_toe_loss": "Une mue incomplète sur les pattes peut couper la circulation et faire perdre des doigts.",
-        "tail_loss": "Le gecko peut lâcher sa queue sous la pression ; elle repousse, mais ses réserves de graisse sont à reconstituer.",
-        "metabolic_bone_disease": "La maladie osseuse métabolique, fréquente chez les reptiles captifs, vient le plus souvent d’un manque d’UVB."
+        "calcium_sand_impaction": "Calcium sand and beech chips can cause a gut blockage, which is sometimes fatal.",
+        "retained_shed_toe_loss": "Retained shed on the feet can cut off circulation and lead to the loss of toes.",
+        "tail_loss": "Pressure on the tail can make the gecko drop it. The tail can grow back, but the fat stores have to be rebuilt.",
+        "metabolic_bone_disease": "Metabolic bone disease, common in captive reptiles, is most often due to a lack of UVB."
       },
       "bearded": {
-        "uvb_blocked_by_glass": "Les UVB ne traversent pas le verre : la lumière d’une fenêtre ne remplace pas une lampe UVB dans le terrarium.",
-        "calcium_sand_impaction": "Le sable calcique peut obstruer le tube digestif, surtout si les températures sont trop basses pour bien digérer.",
-        "cohabitation_injuries": "Entre congénères, les morsures peuvent coûter des doigts ou la queue, et les plus petits sont parfois tués.",
-        "egg_binding": "Sans bac où creuser pour pondre, une femelle risque une rétention d’œufs, qui est grave."
+        "uvb_blocked_by_glass": "UVB does not pass through glass: light from a window is no substitute for a UVB lamp inside the terrarium.",
+        "calcium_sand_impaction": "Calcium sand can block the digestive tract, especially if temperatures are too low for good digestion.",
+        "cohabitation_injuries": "When bearded dragons share an enclosure, bites can cost them toes or a tail, and smaller ones are sometimes killed.",
+        "egg_binding": "Without a digging box to lay in, a female risks egg binding, which is serious."
       },
       "corn": {
-        "escape_artist": "Petit, mince et curieux, ce serpent s’échappe facilement d’un terrarium mal fermé.",
-        "unguarded_heat_lamp_burns": "Une lampe chauffante sans grille de protection peut brûler le serpent.",
-        "enclosure_shorter_than_snake": "La taille minimale dépend de la longueur du serpent, qui doit pouvoir s’étendre entièrement dans son terrarium.",
-        "cedar_pine_shavings": "Les copeaux de pin et de cèdre peuvent abîmer les voies respiratoires."
+        "escape_artist": "Small, slender and curious, this snake escapes easily from a terrarium that is not properly closed.",
+        "unguarded_heat_lamp_burns": "A heat lamp without a guard can burn the snake.",
+        "enclosure_shorter_than_snake": "The minimum size depends on the length of the snake, which must be able to stretch out fully in its terrarium.",
+        "cedar_pine_shavings": "Pine and cedar shavings can damage the airways."
       },
       "python": {
-        "respiratory_infection": "Trop d’humidité associée à une mauvaise ventilation favorise les infections respiratoires ; un sifflement en est un signe.",
-        "bare_open_space_stress": "Un grand espace nu et ouvert stresse ce python, qui a besoin de se sentir caché.",
-        "food_refusal": "Le refus de s’alimenter est fréquent chez cette espèce et peut signaler une installation qui la stresse.",
-        "enclosure_shorter_than_snake": "Un terrarium plus court que le python l’empêche de s’étendre entièrement : la longueur minimale augmente avec la taille du serpent."
+        "respiratory_infection": "Excess humidity combined with poor ventilation can cause respiratory infections. A whistling sound when the snake breathes is one of the signs.",
+        "bare_open_space_stress": "A large, bare, open space stresses this python, which needs to feel hidden.",
+        "food_refusal": "Refusing food is common in this species and can be a sign that the setup is causing stress.",
+        "enclosure_shorter_than_snake": "A terrarium shorter than the python stops it from stretching out fully: the minimum length increases with the size of the snake."
       },
       "hognose": {
-        "loose_rocks_crushing": "Une pierre simplement posée sur le substrat peut écraser le serpent qui creuse dessous.",
-        "heat_rock_burns": "Les pierres chauffantes ont causé la mort de nombreux reptiles par brûlures graves.",
-        "oversized_prey_regurgitation": "Une proie trop grosse peut être régurgitée, ce qui met la santé du serpent en danger.",
-        "mild_venom": "Son venin est jugé peu dangereux pour l’humain, mais certaines morsures provoquent un gonflement marqué et des cloques."
+        "loose_rocks_crushing": "A rock simply resting on the substrate can crush the snake as it burrows underneath.",
+        "heat_rock_burns": "Heat rocks have killed many reptiles by causing severe burns.",
+        "oversized_prey_regurgitation": "Prey that is too large may be regurgitated, which puts the snake’s health at risk.",
+        "mild_venom": "Its venom is considered low risk for humans, but some bites cause significant swelling and blistering."
       },
       "crested": {
-        "overheating": "Au-delà de 29 °C de façon prolongée, ce gecko risque le stress et le coup de chaleur.",
-        "tail_never_regrows": "La queue peut se détacher et, contrairement à celle d’autres geckos, elle ne repousse pas.",
-        "waterlogged_substrate": "Un substrat détrempé favorise les bactéries responsables d’infections de la peau ou des voies respiratoires.",
-        "male_aggression": "Deux mâles réunis se battent et peuvent se blesser ou se tuer."
+        "overheating": "Prolonged temperatures above 29 °C put this gecko at risk of stress and heat stroke.",
+        "tail_never_regrows": "The tail can drop off and, unlike in other geckos, it does not grow back.",
+        "waterlogged_substrate": "Waterlogged substrate encourages the bacteria that cause skin or respiratory infections.",
+        "male_aggression": "Two males kept together will fight and can injure or kill each other."
       },
       "daygecko": {
-        "uvb_vital": "Sans éclairage UVB, ce gecko diurne ne survit pas durablement.",
-        "territorial_males": "Deux mâles adultes dans le même terrarium se disputent le territoire.",
-        "delicate_skin": "La peau, extrêmement délicate, supporte mal d’être saisie à la main.",
-        "humidity_extremes": "Une humidité constamment trop haute ou trop basse provoque des problèmes de santé."
+        "uvb_vital": "Without UVB lighting, this day-active gecko does not survive in the long term.",
+        "territorial_males": "Two adult males in the same terrarium will compete for territory.",
+        "delicate_skin": "Its skin is extremely delicate and does not stand up well to being handled.",
+        "humidity_extremes": "Humidity that is constantly too high or too low can cause health problems."
       },
       "chameleon": {
-        "basking_lamp_burns": "Le caméléon perçoit mal qu’il se brûle, et son casque est plus proche de la lampe que son corps.",
-        "dehydration": "Les caméléons boivent surtout des gouttes sur les feuilles et se déshydratent souvent quand elles manquent.",
-        "egg_binding": "Chez la femelle, la suralimentation favorise une rétention d’œufs qui peut être mortelle.",
-        "day_night_humidity": "L’humidité qui lui convient varie : 40 à 50 % le jour, 80 à 100 % la nuit ; constamment trop haute ou trop basse, elle peut le rendre malade."
+        "basking_lamp_burns": "A chameleon has a poor sense of when it is being burned, and its casque is closer to the lamp than its body.",
+        "dehydration": "Chameleons mainly drink droplets off leaves and often become dehydrated when there are none.",
+        "egg_binding": "In females, overfeeding increases the risk of egg binding, which can be fatal.",
+        "day_night_humidity": "The humidity it needs varies: 40–50% by day, 80–100% at night. If it is constantly too high or too low, the animal can become ill."
       },
       "dartfrog": {
-        "radiant_heat_dries_out": "Une source de chaleur rayonnante dessèche le terrarium, alors que l’espèce demande une humidité de 80 à 100 %.",
-        "territorial_aggression": "L’espèce est territoriale : la source la décrit mieux en couple ou seule qu’en groupe.",
-        "skin_absorbs_toxins": "La peau absorbe les toxiques dissous : chlore, ammoniac, nitrites, pesticides et métaux lourds de l’eau passent dans l’organisme.",
-        "skin_alkaloids": "Toute dendrobate est considérée comme porteuse d’alcaloïdes cutanés toxiques tant que le contraire n’est pas démontré."
+        "radiant_heat_dries_out": "A radiant heat source dries out the terrarium, while this species needs 80–100% humidity.",
+        "territorial_aggression": "This species is territorial. The source says it is better kept in a pair or alone than in a group.",
+        "skin_absorbs_toxins": "The skin absorbs dissolved toxins: chlorine, ammonia, nitrite, pesticides and heavy metals in the water pass into the body.",
+        "skin_alkaloids": "Any dart frog should be assumed to carry toxic alkaloids on its skin until shown otherwise."
       },
       "treefrog": {
-        "untreated_tap_water": "L’eau du robinet non traitée peut contenir du chlore, du fluor et du cuivre, nocifs pour les amphibiens.",
-        "reverse_osmosis_water": "Une eau osmosée, trop pure, peut entraîner la mort de l’amphibien.",
-        "heat_lamp_burns": "Une lampe chauffante installée à l’intérieur, au contact des grenouilles, peut provoquer des brûlures.",
-        "obesity": "Cette rainette vorace tend à devenir obèse en captivité."
+        "untreated_tap_water": "Untreated tap water can contain chlorine, fluoride and copper, which are harmful to amphibians.",
+        "reverse_osmosis_water": "Reverse osmosis water can be too pure and can cause the death of the amphibian.",
+        "heat_lamp_burns": "A heat lamp fitted inside, where the frogs can touch it, can cause burns.",
+        "obesity": "This greedy tree frog tends to become obese in captivity."
       },
       "tarantula": {
-        "fall_is_often_fatal": "Une chute entraîne souvent la mort : l’animal est extrêmement fragile.",
-        "live_prey_during_moult": "Des grillons laissés dans le terrarium pendant la mue peuvent blesser ou tuer la mygale.",
-        "moult_on_back": "Couchée sur le dos, la mygale est en train de muer : elle n’est pas morte, et la moindre perturbation la met en danger.",
-        "sunlit_window_overheats": "Près d’une fenêtre, le soleil surchauffe rapidement le terrarium et tue l’animal."
+        "fall_is_often_fatal": "A fall is often fatal: the animal is extremely fragile.",
+        "live_prey_during_moult": "Crickets left in the terrarium during a moult can injure or kill the tarantula.",
+        "moult_on_back": "A tarantula lying on its back is moulting: it is not dead, and the slightest disturbance puts it in danger.",
+        "sunlit_window_overheats": "Near a window, the sun can quickly overheat the terrarium and kill the animal."
       },
       "stickinsect": {
-        "failed_moult": "Un manque d’espace ou un air trop sec empêche une mue complète : l’insecte reste prisonnier de son ancienne peau.",
-        "stagnant_humid_air": "Un milieu trop humide sans circulation d’air est une cause de mort fréquente.",
-        "nymphs_drown_in_vase": "Les jeunes peuvent tomber et se noyer dans le récipient d’eau qui garde les feuilles fraîches.",
-        "overcrowding_leg_loss": "En surpopulation, les phasmes se mordent ou s’arrachent les pattes entre eux."
+        "failed_moult": "A lack of space or overly dry air can prevent a complete moult, leaving the insect trapped in its old skin.",
+        "stagnant_humid_air": "An enclosure that is too humid, with little air flow, is a common cause of death.",
+        "nymphs_drown_in_vase": "Young stick insects can fall into the water container that keeps the leaves fresh and drown.",
+        "overcrowding_leg_loss": "When overcrowded, stick insects bite or pull off each other’s legs."
       },
       "mantis": {
-        "excess_humidity_kills": "Un air trop humide est l’une des premières causes de mort chez cette espèce.",
-        "moult_height": "La mante mue suspendue : la distance entre le haut du support et le sol atteint au moins quatre fois la longueur de l’insecte.",
-        "uneaten_prey_bites": "Des proies non mangées, surtout grillons et criquets, rongent les pattes ou les ailes de la mante.",
-        "large_droplets_drown_young": "De grosses gouttes d’eau peuvent piéger et noyer les jeunes mantes."
+        "excess_humidity_kills": "Air that is too humid is one of the leading causes of death in this species.",
+        "moult_height": "The mantis hangs down to moult: the distance from the top of its support to the floor must be at least four times the length of the insect.",
+        "uneaten_prey_bites": "Uneaten prey, especially crickets and grasshoppers, can chew the mantis’s legs or wings.",
+        "large_droplets_drown_young": "Large water droplets can trap and drown young mantises."
       },
       "hamster": {
-        "fluffy_bedding": "Les litières cotonneuses vendues pour hamsters s’enroulent autour des pattes et bouchent l’intestin si elles sont avalées.",
-        "cold_torpor": "Dans une pièce trop froide, le hamster peut tomber dans une torpeur dangereuse, proche de l’hibernation.",
-        "wheel_too_small": "Une roue trop petite courbe le dos du hamster et cause des douleurs durables.",
-        "fights_can_kill": "Deux hamsters dorés mis ensemble se battent, jusqu’à la blessure, parfois la mort."
+        "fluffy_bedding": "Fluffy bedding sold for hamsters can wrap around their legs and cause a life-threatening gut blockage if swallowed.",
+        "cold_torpor": "In a room that is too cold, a hamster can slip into a dangerous torpor, similar to hibernation.",
+        "wheel_too_small": "A wheel that is too small bends the hamster’s back and can cause long-term pain.",
+        "fights_can_kill": "Two Syrian hamsters put together will fight, leading to injury and sometimes death."
       }
     },
     "suited": {
-      "title": "What else can live in this enclosure?",
-      "lead": "One species at a time: these animals need an enclosure of this size or smaller.",
+      "title": "What other species would this enclosure suit?",
+      "lead": "One species at a time: each of these needs an enclosure this size or smaller.",
       "none": "No other species in the studio fits these dimensions.",
       "minimum": "minimum size",
-      "together": "Before mixing species, compare their temperature, water and temperament: space alone is not enough."
+      "together": "Before mixing species, compare their temperature range, water needs and temperament. Space alone is not enough."
     },
     "share": {
       "print": "Print",
-      "copy": "Copy the list",
-      "image": "Save the image",
+      "copy": "Copy list",
+      "image": "Save image",
       "heading": "{species}, {size} enclosure",
-      "copied": "The list and the link to this enclosure are copied.",
-      "copyFailed": "Copying did not work. Print the list or copy the page address.",
-      "imageFailed": "The image could not be saved. Try again once the scene is showing."
+      "copied": "The list and a link to this enclosure have been copied.",
+      "copyFailed": "The list could not be copied. Print it, or copy the page address.",
+      "imageFailed": "The image could not be saved. Try again once the scene has loaded."
     },
     "editor": {
-      "start": "Edit the layout",
+      "start": "Edit layout",
       "stop": "Done",
-      "lead": "Move, add or remove items; technical equipment follows the size of the enclosure.",
+      "lead": "Move, add or remove items. The equipment adjusts to the size of the enclosure.",
       "hint": "Tap an item in the scene, then drag it or use the buttons.",
       "undo": "Undo",
       "redo": "Redo",
@@ -3073,61 +3073,61 @@
       "remove": "Remove",
       "add": "Add",
       "locked": "This equipment stays in place: its position depends on the size of the enclosure.",
-      "overlap": "{first} and {second} overlap. Move them apart to leave a way through.",
-      "full": "The enclosure already holds the maximum number of items."
+      "overlap": "{first} and {second} overlap. Move them apart to leave room to get through.",
+      "full": "The enclosure already has the maximum number of items."
     },
     "projects": {
       "title": "My projects",
       "name": "Project name",
-      "saveNew": "Save this project",
+      "saveNew": "Save project",
       "saveCopy": "Save a copy",
-      "saved": "“{name}” is saved to your account.",
+      "saved": "“{name}” has been saved to your account.",
       "open": "Open",
       "empty": "No saved projects yet.",
       "removeNamed": "Delete {name}",
       "removeTitle": "Delete “{name}”?",
-      "removed": "“{name}” is deleted.",
+      "removed": "“{name}” has been deleted.",
       "premiumOnly": "Saving projects requires an active Premium subscription.",
       "missing": "This project no longer exists. The list has been updated.",
-      "conflict": "This project changed on another device. Open it again from the list, or save a copy."
+      "conflict": "This project was changed on another device. Reopen it from the list, or save a copy."
     },
     "premium": {
       "label": "Edit and save",
-      "text": "The 3D view, settings and list are open to everyone. With Premium, you can move the furnishings and keep several projects in your account.",
-      "link": "See the Premium subscription"
+      "text": "The 3D view, settings and list are open to everyone. With Premium, you can rearrange the decor and keep several projects in your account.",
+      "link": "View Premium subscription"
     },
     "items": {
       "tank": {
         "name": "Aquarium",
-        "why": "Its volume is calculated from your dimensions, up to the rim."
+        "why": "The volume is worked out from your dimensions, filled to the rim."
       },
       "terrarium": {
         "name": "Terrarium",
-        "why": "Its volume is calculated from your dimensions."
+        "why": "The volume is worked out from your dimensions."
       },
       "stand": {
         "name": "Stand",
-        "why": "Flat, level and built for this weight once everything is in place."
+        "why": "Flat, level and built to carry this weight once everything is in place."
       },
       "filter": {
         "name": "Filter",
-        "why": "It traps waste and houses the bacteria that keep the water liveable."
+        "why": "It traps waste and houses the bacteria that keep the water fit to live in."
       },
       "water_change_kit": {
         "name": "Bucket and siphon",
-        "why": "To replace this much water every week while removing waste from the bottom."
+        "why": "To replace this much water every week while siphoning waste off the bottom."
       },
       "water_conditioner": {
         "name": "Water conditioner",
-        "why": "It neutralises the chlorine in tap water before each top-up."
+        "why": "It neutralises the chlorine in tap water before the water goes into the tank."
       },
       "sea_salt": {
         "name": "Marine salt",
-        "why": "It is dissolved in reverse osmosis water before going into the tank."
+        "why": "Dissolve it in reverse osmosis water before adding it to the tank."
       },
       "circulation_pump": {
         "name": "Circulation pump",
-        "why": "It creates the current a marine aquarium needs."
+        "why": "It creates the flow a marine aquarium needs."
       },
       "skimmer": {
         "name": "Protein skimmer",
@@ -3135,11 +3135,11 @@
       },
       "live_rock": {
         "name": "Live rock",
-        "why": "It provides shelter and contributes to filtration."
+        "why": "It provides shelter and helps with filtration."
       },
       "heater": {
         "name": "Aquarium heater",
-        "why": "The wattage depends on the volume of water. Choose a model with a thermostat."
+        "why": "The wattage depends on the water volume. Choose a model with a thermostat."
       },
       "heat_lamp": {
         "name": "Heat lamp",
@@ -3147,23 +3147,23 @@
       },
       "room_heater": {
         "name": "Extra heater",
-        "why": "Only if the water drops below the target range in your room. Choose one with a thermostat."
+        "why": "Only needed if the water drops below the target range in your room. Choose a model with a thermostat."
       },
       "room_heat": {
         "name": "Extra heating",
-        "why": "Only useful if the room drops below this range. Always with a thermostat."
+        "why": "Only useful if the room drops below this range. Always use it with a thermostat."
       },
       "thermostat": {
         "name": "Thermostat",
-        "why": "It cuts the heat at the set temperature and prevents burns."
+        "why": "It switches the heat off at the set temperature and prevents burns."
       },
       "uvb": {
         "name": "UVB lighting",
-        "why": "It lets the animal absorb calcium. Replace the tube as instructed, even if it still lights up."
+        "why": "It allows the animal to absorb calcium. Replace the tube when the instructions say so, even if it still lights up."
       },
       "led": {
         "name": "LED light",
-        "why": "It lights the plants and marks day and night."
+        "why": "It lights the plants and provides a day and night cycle."
       },
       "timer": {
         "name": "Timer",
@@ -3171,51 +3171,51 @@
       },
       "substrate": {
         "name": "Substrate",
-        "why": "This volume covers the whole floor at the chosen depth."
+        "why": "This amount covers the whole floor to the chosen depth."
       },
       "thermometer": {
         "name": "Thermometer",
-        "why": "It checks the temperature where the animal lives, not only on the device."
+        "why": "It checks the temperature where the animal lives, not just next to the equipment."
       },
       "hygrometer": {
         "name": "Hygrometer",
-        "why": "It measures air humidity, to be kept within this range."
+        "why": "It measures humidity, which should stay within this range."
       },
       "water_test": {
-        "name": "Water tests",
-        "why": "Ammonia, nitrite, nitrate and pH: they reveal a problem before you can see it."
+        "name": "Water test kit",
+        "why": "Ammonia, nitrite, nitrate and pH: testing picks up a problem before you can see it."
       },
       "refractometer": {
         "name": "Refractometer",
-        "why": "It measures salinity, to be checked at every top-up."
+        "why": "It measures salinity. Check it at every top-up."
       },
       "cycling": {
         "name": "Cycling the tank",
-        "why": "Run the tank without animals while the bacteria settle in. The tests tell you when it is ready."
+        "why": "Run the tank without animals until the bacteria are established. The tests will tell you when it is ready."
       },
       "dry_run": {
         "name": "Trial run",
-        "why": "Record the temperatures for several days, day and night, before the animal arrives."
+        "why": "Take temperature readings for several days, day and night, before the animal arrives."
       },
       "vet_contact": {
         "name": "A vet who knows the species",
-        "why": "Not all vets treat these animals: find yours before you need one."
+        "why": "Not every vet treats these animals. Find yours before you need one."
       },
       "hide_warm": {
         "name": "Warm-side hide",
-        "why": "The animal can warm up under cover, without choosing between heat and safety."
+        "why": "The animal can warm up under cover, without having to choose between heat and safety."
       },
       "hide_cool": {
         "name": "Cool-side hide",
-        "why": "The same shelter at the other end, to cool down without staying in the open."
+        "why": "The same kind of hide at the other end, to cool down without being out in the open."
       },
       "hide_humid": {
         "name": "Humid hide",
-        "why": "Filled with damp moss, it helps the skin come off when shedding."
+        "why": "Lined with damp moss, it helps old skin come away during a shed."
       },
       "basking_platform": {
         "name": "Basking area",
-        "why": "A stable surface under the lamp, wide enough for the whole body."
+        "why": "A stable surface under the lamp, large enough for the whole body."
       },
       "climbing_branches": {
         "name": "Branches",
@@ -3223,7 +3223,7 @@
       },
       "vertical_cover": {
         "name": "Dense planting",
-        "why": "It breaks lines of sight and gives somewhere to take cover."
+        "why": "It breaks up lines of sight and offers somewhere to take cover."
       },
       "live_plants": {
         "name": "Live plants",
@@ -3243,7 +3243,7 @@
       },
       "caves": {
         "name": "Caves",
-        "why": "Stable shelters without sharp edges, wide enough to get back out of."
+        "why": "Stable shelters with no sharp edges, wide enough for the animal to get back out."
       },
       "driftwood": {
         "name": "Driftwood",
@@ -3251,15 +3251,15 @@
       },
       "smooth_rocks": {
         "name": "Smooth stones",
-        "why": "Set directly on the bottom so that they cannot topple."
+        "why": "Set directly on the enclosure floor so they cannot topple."
       },
       "water_dish": {
         "name": "Water dish",
-        "why": "Clean water always available, changed every day."
+        "why": "Clean water, always available and changed every day."
       },
       "large_water_area": {
         "name": "Large water area",
-        "why": "The largest part of the habitat, with places to rest near the surface."
+        "why": "It takes up most of the habitat, with places to rest near the surface."
       },
       "land_area": {
         "name": "Dry land area",
@@ -3267,31 +3267,31 @@
       },
       "misting": {
         "name": "Misting",
-        "why": "By hand or on a timer, it keeps humidity up and leaves droplets to drink."
+        "why": "By hand or on a timer, it keeps the humidity up and leaves droplets to drink."
       },
       "drainage_layer": {
         "name": "Drainage layer",
-        "why": "Clay balls under the substrate collect excess water."
+        "why": "Clay pebbles under the substrate collect excess water."
       },
       "ventilation": {
         "name": "Ventilation",
-        "why": "Two mesh openings at different heights renew the air."
+        "why": "Two mesh vents at different heights keep fresh air coming in."
       },
       "secure_lid": {
-        "name": "Lid that closes securely",
-        "why": "It prevents jumps and escapes while letting air through."
+        "name": "Secure lid",
+        "why": "It stops animals jumping out or escaping while still letting air through."
       },
       "wheel": {
         "name": "Wheel",
-        "why": "Solid and large enough for the back to stay straight while running."
+        "why": "With a solid running surface, and large enough for the back to stay straight while running."
       },
       "nest_box": {
         "name": "Nest box",
-        "why": "A dark shelter to fill with soft material without long fibres."
+        "why": "A dark shelter. Fill it with soft material that has no long fibres."
       },
       "cork_bark": {
         "name": "Cork bark",
-        "why": "A vertical surface to climb and hide on."
+        "why": "A vertical surface to climb on and hide behind."
       },
       "anchor_points": {
         "name": "Anchor points",
@@ -3299,21 +3299,21 @@
       },
       "egg_site": {
         "name": "Egg-laying site",
-        "why": "A prepared place to lay eggs, useful even without a male."
+        "why": "A spot prepared for laying eggs, useful even without a male."
       },
       "intake_guard": {
         "name": "Intake guard",
-        "why": "A sponge over the filter intake keeps the smallest ones from being drawn in."
+        "why": "A sponge over the filter intake keeps the smallest animals from being sucked in."
       },
       "feeding_ledge": {
         "name": "Raised feeding ledge",
-        "why": "The animal eats where it lives, away from the ground."
+        "why": "The animal eats where it lives, well above the ground."
       }
     }
   },
   "learnNav": {
     "label": "Species section",
-    "sheets": "Care sheets",
+    "sheets": "Species guides",
     "habitat": "Habitat studio",
     "guides": "Guides",
     "quiz": "Quiz"

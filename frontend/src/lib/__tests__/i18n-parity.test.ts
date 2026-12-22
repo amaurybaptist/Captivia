@@ -42,6 +42,10 @@ const inFrNamespace = (key: string) => frNamespaces.has(key.split('.')[0]);
 const ALLOWED_EVERYWHERE = new Set([
   'Captivia',
   'UVB',
+  'pH',
+  'Quiz',
+  // Titre composé de variables : « Gecko léopard, 90 × 45 × 45 cm »
+  '{species}, {size}',
   '+100 pts',
   // Formule gratuite ; aucun prix d'abonnement codé en dur (tarif des stores, via RevenueCat).
   '0 €',
@@ -64,7 +68,7 @@ const ALLOWED_EVERYWHERE = new Set([
 
 const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
   en: new Set([
-    'Reptiles',
+    'Reptiles', 'Branches', 'Guides',
     'Active', 'Bronze', 'Classification', 'Contact', 'Date', 'Description', 'Distribution',
     'Dose', 'Email', 'Grade', 'Habitat', 'Identification', 'Notes', 'Notifications',
     'Photos', 'Points', 'Restrictions', 'Routines', 'Type', 'Vaccinations',

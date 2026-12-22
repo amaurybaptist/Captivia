@@ -1348,7 +1348,7 @@
     "billingIssue": "Problème de paiement : mettez à jour votre moyen de paiement dans le store.",
     "expired": "Votre abonnement a expiré.",
     "manage": "Gérer mon abonnement",
-    "benefitHabitat": "Concepteur d’habitat 2D et 3D : aménagements personnalisés, projets sauvegardés et exports"
+    "benefitHabitat": "Atelier d’habitat : déplacer le décor et garder plusieurs projets"
   },
   "transparency": {
     "affiliateIndependence": "Les recommandations de matériel et d'alimentation dépendent des besoins de l'espèce, pas du montant des commissions.",
@@ -2876,9 +2876,9 @@
     "warnings": {
       "title": "À savoir avant de se lancer",
       "betta": {
-        "two_males_fight": "Deux mâles réunis dans un même aquarium se battent jusqu’à la blessure grave, voire la mort.",
+        "two_males_fight": "Deux mâles réunis dans un même aquarium se battent jusqu’à la blessure grave et, le plus souvent, la mort.",
         "needs_surface_air": "Il a besoin de respirer l’air en surface, même dans une eau bien oxygénée ; un espace libre sous le couvercle le lui permet.",
-        "room_temperature_too_cold": "La température d’une pièce est en général trop froide pour lui, et ses variations sont une source de stress.",
+        "room_temperature_too_cold": "La température d’une pièce est en général trop froide pour lui, et ses variations peuvent le stresser.",
         "bowl_too_small": "Un bocal ou un très petit bac n’offre pas l’espace nécessaire à ses besoins physiques et mentaux."
       },
       "neon": {
@@ -2918,7 +2918,7 @@
         "cichlid_aggression": "Malgré sa réputation paisible, c’est un cichlidé : des agressions surviennent de temps à autre."
       },
       "platy": {
-        "soft_acidic_water": "En eau douce et acide, le platy dépérit : son eau est au moins moyennement dure.",
+        "soft_acidic_water": "Le platy dépérit en eau douce et acide : il lui faut une eau au moins moyennement dure.",
         "male_harassment": "Les mâles poursuivent les femelles sans relâche quand elles ne sont pas plus nombreuses qu’eux.",
         "uncontrolled_breeding": "Mâles et femelles réunis se reproduisent très probablement : 20 à 80 alevins par gestation.",
         "fragile_commercial_strains": "Beaucoup de platys d’élevage intensif sont fragiles, sujets aux maladies et aux morts prématurées."
@@ -2927,13 +2927,13 @@
         "iridovirus_dgiv": "Un virus incurable (DGIV) circule chez les gouramis nains d’élevage et peut passer aux autres poissons de la même eau.",
         "two_males_fight": "Deux mâles ne cohabitent pas, sauf dans un très grand bac.",
         "needs_surface_air": "Il respire aussi l’air de la surface : sans espace entre l’eau et le couvercle, il n’y a plus accès.",
-        "male_harasses_female": "Même en couple, le mâle peut malmener la femelle ; cachettes et zones ombragées lui servent de refuge."
+        "male_harasses_female": "Même en couple, le mâle peut malmener la femelle ; cachettes et zones ombragées offrent un refuge à celle-ci."
       },
       "shrimp": {
         "copper_toxicity": "Le cuivre tue les crevettes même à faible dose, y compris les traces présentes dans certains médicaments.",
         "treated_new_plants": "Des plantes neuves peuvent porter des résidus d’anti-escargots au cuivre, mortels pour les crevettes.",
         "immature_tank": "Une trace d’ammoniac suffit à les tuer : un bac récemment mis en eau est dangereux pour elles.",
-        "sudden_changes": "Une hausse soudaine de température ou un changement brusque de l’eau est souvent fatal, surtout en petit volume."
+        "sudden_changes": "Une hausse soudaine de température ou une variation brusque de la qualité de l’eau est souvent fatale, surtout en petit volume."
       },
       "axolotl": {
         "heat_stress": "Au-dessus de 24 °C, un axolotl a une forte probabilité de tomber malade.",
@@ -2950,13 +2950,13 @@
       "muskturtle": {
         "drowning_exhaustion": "Mauvaise nageuse, elle peut s’épuiser et se noyer sans appuis en surface et sous l’eau.",
         "underwater_entrapment": "Une grotte de pierres ou un enchevêtrement de bois peut la coincer sous l’eau et la noyer.",
-        "no_dry_basking_area": "Réputée aquatique, elle est en fait semi-aquatique : sans zone sèche où se chauffer, sa santé se dégrade.",
+        "no_dry_basking_area": "Réputée aquatique, elle est en fait semi-aquatique : sans zone sèche où se chauffer, elle peut avoir des problèmes de santé.",
         "uvb_even_if_rarely_basking": "Même si elle sort peu de l’eau, les UVB lui sont nécessaires pour assimiler le calcium."
       },
       "leopard": {
         "calcium_sand_impaction": "Le sable calcique et les copeaux de hêtre peuvent provoquer une occlusion intestinale, parfois mortelle.",
         "retained_shed_toe_loss": "Une mue incomplète sur les pattes peut couper la circulation et faire perdre des doigts.",
-        "tail_loss": "Le gecko peut lâcher sa queue sous la pression ; elle repousse, mais ses réserves de graisse sont à reconstituer.",
+        "tail_loss": "Le gecko peut lâcher sa queue sous la pression ; elle peut repousser, mais il doit refaire ses réserves de graisse.",
         "metabolic_bone_disease": "La maladie osseuse métabolique, fréquente chez les reptiles captifs, vient le plus souvent d’un manque d’UVB."
       },
       "bearded": {
@@ -2972,7 +2972,7 @@
         "cedar_pine_shavings": "Les copeaux de pin et de cèdre peuvent abîmer les voies respiratoires."
       },
       "python": {
-        "respiratory_infection": "Trop d’humidité associée à une mauvaise ventilation favorise les infections respiratoires ; un sifflement en est un signe.",
+        "respiratory_infection": "Trop d’humidité associée à une mauvaise ventilation cause souvent des infections respiratoires ; un sifflement quand il respire en est un signe.",
         "bare_open_space_stress": "Un grand espace nu et ouvert stresse ce python, qui a besoin de se sentir caché.",
         "food_refusal": "Le refus de s’alimenter est fréquent chez cette espèce et peut signaler une installation qui la stresse.",
         "enclosure_shorter_than_snake": "Un terrarium plus court que le python l’empêche de s’étendre entièrement : la longueur minimale augmente avec la taille du serpent."
@@ -2980,36 +2980,36 @@
       "hognose": {
         "loose_rocks_crushing": "Une pierre simplement posée sur le substrat peut écraser le serpent qui creuse dessous.",
         "heat_rock_burns": "Les pierres chauffantes ont causé la mort de nombreux reptiles par brûlures graves.",
-        "oversized_prey_regurgitation": "Une proie trop grosse peut être régurgitée, ce qui met la santé du serpent en danger.",
+        "oversized_prey_regurgitation": "Une proie trop grosse peut être régurgitée, ce qui stresse beaucoup le serpent et peut mettre sa santé en danger.",
         "mild_venom": "Son venin est jugé peu dangereux pour l’humain, mais certaines morsures provoquent un gonflement marqué et des cloques."
       },
       "crested": {
         "overheating": "Au-delà de 29 °C de façon prolongée, ce gecko risque le stress et le coup de chaleur.",
         "tail_never_regrows": "La queue peut se détacher et, contrairement à celle d’autres geckos, elle ne repousse pas.",
-        "waterlogged_substrate": "Un substrat détrempé favorise les bactéries responsables d’infections de la peau ou des voies respiratoires.",
+        "waterlogged_substrate": "Un substrat détrempé favorise des bactéries qui peuvent causer des infections de la peau ou des voies respiratoires.",
         "male_aggression": "Deux mâles réunis se battent et peuvent se blesser ou se tuer."
       },
       "daygecko": {
         "uvb_vital": "Sans éclairage UVB, ce gecko diurne ne survit pas durablement.",
         "territorial_males": "Deux mâles adultes dans le même terrarium se disputent le territoire.",
         "delicate_skin": "La peau, extrêmement délicate, supporte mal d’être saisie à la main.",
-        "humidity_extremes": "Une humidité constamment trop haute ou trop basse provoque des problèmes de santé."
+        "humidity_extremes": "Une humidité constamment trop haute ou trop basse peut provoquer des problèmes de santé."
       },
       "chameleon": {
         "basking_lamp_burns": "Le caméléon perçoit mal qu’il se brûle, et son casque est plus proche de la lampe que son corps.",
         "dehydration": "Les caméléons boivent surtout des gouttes sur les feuilles et se déshydratent souvent quand elles manquent.",
-        "egg_binding": "Chez la femelle, la suralimentation favorise une rétention d’œufs qui peut être mortelle.",
+        "egg_binding": "Chez la femelle, trop de nourriture peut mener à une rétention d’œufs, parfois mortelle.",
         "day_night_humidity": "L’humidité qui lui convient varie : 40 à 50 % le jour, 80 à 100 % la nuit ; constamment trop haute ou trop basse, elle peut le rendre malade."
       },
       "dartfrog": {
         "radiant_heat_dries_out": "Une source de chaleur rayonnante dessèche le terrarium, alors que l’espèce demande une humidité de 80 à 100 %.",
         "territorial_aggression": "L’espèce est territoriale : la source la décrit mieux en couple ou seule qu’en groupe.",
         "skin_absorbs_toxins": "La peau absorbe les toxiques dissous : chlore, ammoniac, nitrites, pesticides et métaux lourds de l’eau passent dans l’organisme.",
-        "skin_alkaloids": "Toute dendrobate est considérée comme porteuse d’alcaloïdes cutanés toxiques tant que le contraire n’est pas démontré."
+        "skin_alkaloids": "Considérez que toute dendrobate porte des alcaloïdes toxiques sur la peau tant que le contraire n’est pas démontré."
       },
       "treefrog": {
-        "untreated_tap_water": "L’eau du robinet non traitée peut contenir du chlore, du fluor et du cuivre, nocifs pour les amphibiens.",
-        "reverse_osmosis_water": "Une eau osmosée, trop pure, peut entraîner la mort de l’amphibien.",
+        "untreated_tap_water": "L’eau du robinet non traitée contient souvent du chlore, des fluorures et du cuivre, nocifs pour les amphibiens.",
+        "reverse_osmosis_water": "Une eau osmosée peut être trop pure et entraîner la mort de l’amphibien.",
         "heat_lamp_burns": "Une lampe chauffante installée à l’intérieur, au contact des grenouilles, peut provoquer des brûlures.",
         "obesity": "Cette rainette vorace tend à devenir obèse en captivité."
       },
@@ -3017,24 +3017,24 @@
         "fall_is_often_fatal": "Une chute entraîne souvent la mort : l’animal est extrêmement fragile.",
         "live_prey_during_moult": "Des grillons laissés dans le terrarium pendant la mue peuvent blesser ou tuer la mygale.",
         "moult_on_back": "Couchée sur le dos, la mygale est en train de muer : elle n’est pas morte, et la moindre perturbation la met en danger.",
-        "sunlit_window_overheats": "Près d’une fenêtre, le soleil surchauffe rapidement le terrarium et tue l’animal."
+        "sunlit_window_overheats": "Près d’une fenêtre, le soleil peut vite surchauffer le terrarium et tuer l’animal."
       },
       "stickinsect": {
-        "failed_moult": "Un manque d’espace ou un air trop sec empêche une mue complète : l’insecte reste prisonnier de son ancienne peau.",
-        "stagnant_humid_air": "Un milieu trop humide sans circulation d’air est une cause de mort fréquente.",
+        "failed_moult": "Un manque d’espace ou un air trop sec peut empêcher une mue complète : l’insecte reste prisonnier de son ancienne peau.",
+        "stagnant_humid_air": "Un milieu trop humide, où l’air circule peu, est une cause de mort fréquente.",
         "nymphs_drown_in_vase": "Les jeunes peuvent tomber et se noyer dans le récipient d’eau qui garde les feuilles fraîches.",
         "overcrowding_leg_loss": "En surpopulation, les phasmes se mordent ou s’arrachent les pattes entre eux."
       },
       "mantis": {
         "excess_humidity_kills": "Un air trop humide est l’une des premières causes de mort chez cette espèce.",
-        "moult_height": "La mante mue suspendue : la distance entre le haut du support et le sol atteint au moins quatre fois la longueur de l’insecte.",
-        "uneaten_prey_bites": "Des proies non mangées, surtout grillons et criquets, rongent les pattes ou les ailes de la mante.",
+        "moult_height": "La mante mue suspendue : prévoyez, entre le haut de la branche et le sol, au moins quatre fois la longueur de l’insecte.",
+        "uneaten_prey_bites": "Des proies non mangées, surtout grillons, criquets et blattes, peuvent ronger les pattes ou les ailes de la mante : retirez-les.",
         "large_droplets_drown_young": "De grosses gouttes d’eau peuvent piéger et noyer les jeunes mantes."
       },
       "hamster": {
-        "fluffy_bedding": "Les litières cotonneuses vendues pour hamsters s’enroulent autour des pattes et bouchent l’intestin si elles sont avalées.",
+        "fluffy_bedding": "Les litières cotonneuses vendues pour hamsters peuvent s’enrouler autour des pattes et, si elles sont avalées, provoquer une occlusion intestinale mortelle.",
         "cold_torpor": "Dans une pièce trop froide, le hamster peut tomber dans une torpeur dangereuse, proche de l’hibernation.",
-        "wheel_too_small": "Une roue trop petite courbe le dos du hamster et cause des douleurs durables.",
+        "wheel_too_small": "Une roue trop petite oblige le hamster à courir le dos courbé, ce qui peut causer des douleurs durables.",
         "fights_can_kill": "Deux hamsters dorés mis ensemble se battent, jusqu’à la blessure, parfois la mort."
       }
     },
