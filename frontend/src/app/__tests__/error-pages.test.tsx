@@ -46,7 +46,7 @@ describe('pages d\'erreur', () => {
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.queryByText(/secret stack detail/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'retry' }));
+    fireEvent.click(screen.getByRole('button', { name: 'errors.retry' }));
     expect(reset).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(captureException).toHaveBeenCalledWith(error));
   });

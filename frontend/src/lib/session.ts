@@ -35,7 +35,7 @@ export function writeStorage(key: string, value: string) {
   try {
     tokenStorage.setItem(key, value);
   } catch {
-    // Stockage indisponible : la session reste valable en mémoire pour l'onglet courant.
+    // Stockage indisponible ou plein : la session reste valable en mémoire pour l'onglet courant.
   }
 }
 
@@ -56,21 +56,35 @@ export type RefreshResult =
   /** `revoked` : la session est définitivement perdue (pas de refresh token, 400/401). */
   | { ok: false; revoked: boolean };
 
-/**
- * Lit la claim `exp` (secondes) d'un JWT sans vérifier la signature (le backend reste l'autorité).
- * Un jeton illisible ou sans `exp` n'est PAS considéré comme expiré.
- */
-export function isJwtExpired(token: string, now: number = Date.now()): boolean {
+/** Claims d'un JWT, sans vérifier la signature (le backend reste l'autorité). `{}` s'il est illisible. */
+function jwtClaims(token: string): { exp?: unknown; sub?: unknown } {
   try {
     const payload = token.split('.')[1];
-    if (!payload) return false;
+    if (!payload) return {};
     const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
     const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-    const claims = JSON.parse(atob(padded)) as { exp?: unknown };
-    return typeof claims.exp === 'number' && claims.exp * 1000 <= now;
+    return (JSON.parse(atob(padded)) as { exp?: unknown; sub?: unknown } | null) ?? {};
   } catch {
-    return false;
+    return {};
   }
+}
+
+/** Un jeton illisible ou sans `exp` (secondes) n'est PAS considéré comme expiré. */
+export function isJwtExpired(token: string, now: number = Date.now()): boolean {
+  const { exp } = jwtClaims(token);
+  return typeof exp === 'number' && exp * 1000 <= now;
+}
+
+/** Identifiant du compte porté par le jeton ; `null` s'il est illisible. */
+export function jwtSubject(token: string): string | null {
+  const { sub } = jwtClaims(token);
+  return typeof sub === 'string' && sub ? sub : null;
+}
+
+/** Deux jetons lisibles de comptes différents. Un jeton illisible ne prouve rien : `false`. */
+export function isOtherAccount(token: string, reference: string): boolean {
+  const [a, b] = [jwtSubject(token), jwtSubject(reference)];
+  return a !== null && b !== null && a !== b;
 }
 
 function emitRefreshed(accessToken: string) {
@@ -85,6 +99,8 @@ async function doRefresh(failedAccessToken?: string, force = false): Promise<Ref
   // Un autre onglet (ou une requête plus rapide) a déjà renouvelé la session : on la réutilise,
   // sauf si ce jeton est lui-même expiré (sinon le rejeu échouerait et déconnecterait à tort).
   const current = readStorage(TOKEN_KEY);
+  // Un autre compte s'est connecté entre-temps : la requête de l'ancien ne se rejoue pas à son nom.
+  if (failedAccessToken && current && isOtherAccount(current, failedAccessToken)) return { ok: false, revoked: false };
   if (
     !force &&
     failedAccessToken &&
@@ -112,8 +128,11 @@ async function doRefresh(failedAccessToken?: string, force = false): Promise<Ref
   }
   if (!response.ok) {
     const revoked = response.status === 400 || response.status === 401;
-    if (revoked && readStorage(REFRESH_TOKEN_KEY) === refreshToken) {
-      removeStorage(REFRESH_TOKEN_KEY);
+    if (revoked) {
+      const stored = readStorage(REFRESH_TOKEN_KEY);
+      // Session remplacée pendant la requête : ce refus ne concerne que l'ancienne.
+      if (stored && stored !== refreshToken) return { ok: false, revoked: false };
+      if (stored) removeStorage(REFRESH_TOKEN_KEY);
     }
     return { ok: false, revoked };
   }

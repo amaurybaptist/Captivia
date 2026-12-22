@@ -63,7 +63,9 @@ import type {
 } from './_components/types';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { isGuestUser } from '@/lib/guest';
-import { isGbifKey, sameName } from '@/lib/species';
+import { sameName } from '@/lib/species';
+import { errorKey } from '@/lib/api-errors';
+import { useDocumentTitle } from '@/lib/use-document-title';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 
 // W4-07 — chaque section (et sa/ses modale(s)) est un chunk séparé, chargé à la demande.
@@ -123,6 +125,7 @@ export default function AnimalDetailPage({
   const [routines, setRoutines] = useState<Routine[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  useDocumentTitle(animal?.name ?? error);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [speciesHealth, setSpeciesHealth] = useState<SpeciesHealthData | null>(null);
@@ -412,7 +415,7 @@ export default function AnimalDetailPage({
       if (cancelled()) return;
       if (isSessionExpired(error)) return;
       console.error('Error fetching animal:', error);
-      setError(t('animals.errorLoadingAnimal'));
+      setError(t(errorKey(error, { statuses: { 404: 'animals.notFound' }, fallback: 'animals.errorLoadingAnimal' })));
     } finally {
       if (!cancelled()) setLoading(false);
     }
@@ -613,7 +616,7 @@ export default function AnimalDetailPage({
       <nav aria-label={t('animals.sheet.breadcrumb')} className="text-ui text-ink-2">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
           <li>
-            <Link href="/mes-animaux" className="text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
+            <Link href="/mes-animaux" className="cv-hit text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
               {t('animals.myAnimals')}
             </Link>
           </li>
@@ -649,9 +652,7 @@ export default function AnimalDetailPage({
           <SectionHeader
             title={animal.name}
             latin={latin ? <Link href={speciesPath(animal.speciesId)} className="text-ink-2 no-underline hover:underline">{latin}</Link> : undefined}
-            // Race : identifiant interne (hors GBIF), aucun « GBIF n° » ; nom courant non répété.
-            marginNote={isGbifKey(animal.speciesId) ? `GBIF ${animal.speciesId}` : undefined}
-            marginLabel={t('animals.sheet.gbifLabel')}
+            // Nom courant non répété quand c'est déjà le nom latin.
             description={[sameName(common, latin) ? undefined : common, getSexName(animal.sex)].filter(Boolean).join(' · ')}
             actions={
               <div className="hidden flex-wrap gap-2 lg:flex">

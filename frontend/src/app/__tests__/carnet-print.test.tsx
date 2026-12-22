@@ -144,6 +144,8 @@ describe('carnet imprimable', () => {
     expect(within(rows[1]).getByText('1,45')).toBeInTheDocument();
     expect(within(rows[2]).getByText('1,2')).toBeInTheDocument();
 
+    // Tableau plus large qu'un téléphone : sa zone défilante s'atteint au clavier.
+    expect(screen.getByRole('region', { name: 'animals.vaccinations.title' })).toHaveAttribute('tabindex', '0');
     // RDV
     const appointments = screen.getByRole('heading', { name: 'animals.vetAppointments.title' }).closest('section')!;
     expect(within(appointments).getByText('Contrôle annuel')).toBeInTheDocument();

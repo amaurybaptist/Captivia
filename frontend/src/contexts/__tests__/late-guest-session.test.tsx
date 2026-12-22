@@ -25,7 +25,8 @@ import { AuthProvider, useAuth } from '../AuthContext';
 
 const expired = `x.${btoa(JSON.stringify({ exp: 1000 }))}.y`;
 
-it('session d’invité relue en retard et renouvellement lent : l’essai sans compte ne la remplace pas', async () => {
+it('session d’invité relue en retard et renouvellement lent : l’essai sans compte ne la remplace pas, ses copies restent', async () => {
+  localStorage.setItem('captivia.offlineHeld', '1');
   mockNative.set('token', expired);
   mockNative.set('refreshToken', 'ancien');
   mockNative.set('user', JSON.stringify({ id: 'ancien', isGuest: true }));
@@ -42,6 +43,8 @@ it('session d’invité relue en retard et renouvellement lent : l’essai sans 
     await new Promise((resolve) => setTimeout(resolve, 100));
   });
   expect(result.current.auth.isLoading).toBe(true);
+  // Témoin des copies hors ligne : effacé par `forgetLeftovers` quand l'appareil n'a vraiment plus de session.
+  expect(localStorage.getItem('captivia.offlineHeld')).toBe('1');
   await act(async () => expect(await result.current.guest.start()).toBe(true));
 
   expect(called.some((url) => url.includes('/auth/guest'))).toBe(false);

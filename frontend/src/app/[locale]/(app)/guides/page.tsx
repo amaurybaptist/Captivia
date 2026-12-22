@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, type Animal } from '@/lib/api';
+import { SHOP_ENABLED } from '@/lib/config';
 import { GUIDE_CATEGORIES, guideCategoryForSpecies, guidePath, isGuideCategory } from '@/lib/guides';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 import { speciesPath } from '@/lib/platform';
@@ -95,7 +96,7 @@ function GuideView() {
     <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6">
       <SectionHeader title={t('guides.title')} description={t('guides.intro')} />
       <Card as="section" title={t('guides.chooseSpecies')} titleId="guide-species-picker">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid items-start gap-4 sm:grid-cols-2">
           {token ? <Field label={t('guides.myAnimals')} hint={animalError ? t('guides.animalsError') : undefined}>
             <select value={personalAnimals.some((animal) => animal.id === params.get('animal')) ? params.get('animal')! : ''}
               onChange={(event) => {
@@ -129,7 +130,7 @@ function GuideView() {
       </Card>
 
       <section aria-labelledby="guide-categories">
-        <h2 id="guide-categories" className="font-display text-h3">{t('guides.categoriesTitle')}</h2>
+        <h2 id="guide-categories" className="mb-3 font-display text-h3">{t('guides.categoriesTitle')}</h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {GUIDE_CATEGORIES.map((item) => <Link key={item.id}
             href={`/guides?category=${item.id}${isFish && ['freshwater', 'marine'].includes(item.id) ? `&species=${id}` : ''}`}
@@ -152,9 +153,11 @@ function GuideView() {
         {current.species.behavior?.sources?.some((source) => source.url?.startsWith('https://')) ? <BehaviorSection behavior={current.species.behavior} /> : null}
         {current.species.feeding?.sources?.some((source) => source.url?.startsWith('https://')) ? <FeedingSection feeding={current.species.feeding} /> : null}
         {current.equipment ? <EquipmentSection equipment={current.equipment} /> : <p className="text-ink-2">{t('guides.noEquipment')}</p>}
-        <Link href={`/magasin${current.species.profile?.category ? `?category=${encodeURIComponent(current.species.profile.category)}` : ''}#store-category-filter`} className={buttonClasses({ variant: 'primary' })}>{t('guides.shopForAnimal')}</Link>
-        <p className="mt-2 text-meta text-ink-2">{t('guides.planShopHint')}</p>
-        <Link href={speciesPath(current.id)} className={buttonClasses({ variant: 'secondary' })}>{t('guides.fullSpecies')}</Link>
+        {SHOP_ENABLED ? <>
+          <Link href={`/magasin${current.species.profile?.category ? `?category=${encodeURIComponent(current.species.profile.category)}` : ''}#store-category-filter`} className={buttonClasses({ variant: 'primary' })}>{t('guides.shopForAnimal')}</Link>
+          <p className="mt-2 text-meta text-ink-2">{t('guides.planShopHint')}</p>
+        </> : null}
+        <Link href={speciesPath(current.id)} className={buttonClasses({ variant: SHOP_ENABLED ? 'secondary' : 'primary' })}>{t('guides.fullSpecies')}</Link>
       </Card> : null}
 
       {chosen && category ? <div className="grid gap-6" key={`${category}:${id ?? 'general'}`}>

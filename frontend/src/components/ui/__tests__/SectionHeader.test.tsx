@@ -44,6 +44,13 @@ describe('ui/SectionHeader', () => {
     expect(container.querySelector('[data-rule]')).toHaveAttribute('data-rule', 'single');
   });
 
+  it('actions : le groupe se replie dans la largeur disponible au lieu de sortir de l’écran', () => {
+    render(<SectionHeader title="Aujourd’hui" actions={<button type="button">Ajouter un animal</button>} />);
+    const group = screen.getByRole('button', { name: 'Ajouter un animal' }).parentElement!;
+    expect(group).toHaveClass('min-w-0', 'max-w-full', 'flex-wrap');
+    expect(group).not.toHaveClass('shrink-0');
+  });
+
   it('sans identifiant : pas de colonne de marge', () => {
     const { container } = render(<SectionHeader level={2} title="Mes animaux" />);
     expect(container.querySelector('header')!.className).toContain('grid-cols-1');

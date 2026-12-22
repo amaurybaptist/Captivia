@@ -6,6 +6,7 @@
 import { authFetch } from './api';
 import { API_URL } from './config';
 import { localDayKey } from './dates';
+import { SAVED_COPY_HEADER } from './offline/reads';
 
 export { localDayKey };
 
@@ -40,6 +41,8 @@ export interface AgendaResponse {
   truncated: boolean;
   /** Instant serveur (ISO 8601) pris avant la lecture des soins (W6-07, couverture locale). */
   generatedAt?: string;
+  /** Copie gardée sur l'appareil, l'API n'ayant pas répondu (docs/OFFLINE.md). */
+  savedCopy?: boolean;
 }
 
 export class AgendaApiError extends Error {
@@ -67,7 +70,8 @@ async function agendaFetch<T>(path: string, token: string, init: RequestInit = {
     throw new AgendaApiError('network', 0);
   }
   if (!res.ok) throw new AgendaApiError(`HTTP ${res.status}`, res.status);
-  return (await res.json()) as T;
+  const data = (await res.json()) as T;
+  return res.headers?.get(SAVED_COPY_HEADER) ? { ...data, savedCopy: true } : data;
 }
 
 export function fetchAgenda(token: string, from: string, to: string): Promise<AgendaResponse> {

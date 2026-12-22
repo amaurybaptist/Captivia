@@ -90,6 +90,7 @@ une fois les dépendances de `backend/` et `frontend/` installées (`npm run ins
 | [`docs/PRODUCT.md`](docs/PRODUCT.md) | Vision produit, offre, ton (fait foi) |
 | [`docs/MESSAGING.md`](docs/MESSAGING.md) | Textes publiés : landing, stores, boutons |
 | [`frontend/docs/DESIGN.md`](frontend/docs/DESIGN.md) | Système visuel, composants, garde-fous |
+| [`frontend/docs/OFFLINE.md`](frontend/docs/OFFLINE.md) | Lecture sans réseau, service worker, app installable |
 | [`docs/PLAN-PRODUCTION.md`](docs/PLAN-PRODUCTION.md) | État d'avancement (source unique), décisions D-xx, actions du propriétaire |
 | [`docs/DEPLOY.md`](docs/DEPLOY.md) | Mise en ligne Netlify + Render + Neon, variables d'environnement, CSP |
 | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) | Exploitation : supervision, incidents, sauvegardes, secrets, purges, modération |

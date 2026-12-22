@@ -13,12 +13,13 @@ const ROOT = path.resolve(__dirname, '../../..');
 const PAGES = path.join(ROOT, 'src/app/[locale]');
 const OVERLAYS = path.join(ROOT, 'mobile/app/[locale]');
 
-/** Pages du site que l'app n'ouvre pas : accueil du site et pages légales. */
+/** Pages du site que l'app n'ouvre pas : accueil du site, pages légales, repli hors ligne du navigateur. */
 const BROWSER_ONLY = [
   '/',
   '/[...rest]',
   '/cgu',
   '/confidentialite',
+  '/hors-ligne',
   '/mentions-legales',
   '/sources-et-licences',
   '/suppression-compte',

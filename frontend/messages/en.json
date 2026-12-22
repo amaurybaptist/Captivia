@@ -23,7 +23,7 @@
     "publicIntro": "You can request deletion of your Captivia account and all associated data at any time. Here is how.",
     "inAppTitle": "Option 1: from the app (immediate)",
     "inAppStep1": "Sign in to your Captivia account.",
-    "inAppStep2": "Open Settings, then Account.",
+    "inAppStep2": "Open Account, then Profile and security.",
     "inAppStep3": "In the \"My data\" section, click \"Delete my account\".",
     "inAppStep4": "Enter your password and confirm. Your account is deleted immediately.",
     "emailTitle": "Option 2: by email",
@@ -37,9 +37,9 @@
     "backupTitle": "Backups",
     "backupBody": "Technical backups that still contain your data are purged within 30 days at most after deletion.",
     "exportInfoTitle": "Get your data before you go",
-    "exportInfoBody": "Before deleting your account, you can download a complete export of your data (JSON format) free of charge from Settings, Account, \"My data\".",
+    "exportInfoBody": "Before deleting your account, you can download a complete export of your data (JSON format) free of charge from Account, Profile and security, \"My data\".",
     "backHome": "Back to home",
-    "pageTitle": "Your account",
+    "pageTitle": "Profile and security",
     "pageLead": "Your details, your security and your data, under your control.",
     "profileTitle": "Profile",
     "languageHint": "The app and your e-mails switch to this language.",
@@ -309,7 +309,6 @@
       "back": "Back to my animals",
       "errorBenefit": "The profile may have been deleted, or the connection was interrupted.",
       "breadcrumb": "Breadcrumb",
-      "gbifLabel": "GBIF species identifier",
       "summaryTitle": "At a glance",
       "unknownValue": "Not specified",
       "bornOn": "Born: {date}",
@@ -481,7 +480,6 @@
     "register": "Sign up",
     "save": "Save",
     "search": "Search",
-    "settings": "Settings",
     "shop": "Shop",
     "species": "Species",
     "reset": "Reset",
@@ -491,8 +489,7 @@
     "sessionExpired": "Session expired. Please sign in again.",
     "agenda": "Care agenda",
     "designHabitat": "Plan the habitat",
-    "careAgenda": "Calendar",
-    "animalGame": "Game"
+    "careAgenda": "Calendar"
   },
   "disclaimers": {
     "affiliate": "Affiliate link",
@@ -524,13 +521,14 @@
   "nav": {
     "species": "Species",
     "agenda": "Schedule",
-    "transparency": "Transparency",
     "account": "Account",
     "guest": "Guest",
     "createAccount": "Create an account",
     "community": "Community",
     "soon": "Soon",
-    "habitat": "Habitat studio"
+    "habitat": "Habitat studio",
+    "today": "Today",
+    "pricing": "Pricing"
   },
   "grade": {
     "bronze": "Bronze",
@@ -975,6 +973,7 @@
     "noRecipient": "No active recipient. Enable notifications on a device.",
     "testFailed": "The test notification could not be sent.",
     "timeZone": "Time zone",
+    "timeZoneHint": "Your reminders arrive on this time zone’s clock.",
     "deliveryWindow": "Allowed delivery hours",
     "windowStart": "Delivery starts",
     "windowEnd": "Delivery ends",
@@ -1049,10 +1048,10 @@
     "notificationsDescription": "What Captivia reminds you of, at what time, and how it lets you know.",
     "subscription": "Premium subscription",
     "subscriptionDescription": "Free for one animal. Premium to follow several.",
-    "title": "Settings",
+    "title": "Account",
     "lead": "Your profile, your reminders and your plan, set once and for all.",
-    "breadcrumbLabel": "Back to settings",
-    "sectionsLabel": "Settings sections",
+    "breadcrumbLabel": "Back to Account",
+    "sectionsLabel": "Account sections",
     "profileLabel": "Your profile",
     "accountTitle": "Profile and security",
     "notificationsTitle": "Reminders and notifications",
@@ -1361,8 +1360,8 @@
     "backHome": "Back to home",
     "contactBody": "A question about our business model, affiliation or your data? Write to us:",
     "contactTitle": "Contact",
-    "dataDeletion": "You can delete your account and all related data at any time from <link>Settings, Account section</link>.",
-    "dataExport": "You can export all your data free of charge from <link>Settings, Account section</link>.",
+    "dataDeletion": "You can delete your account and all related data at any time from <link>Account, Profile and security</link>.",
+    "dataExport": "You can export all your data free of charge from <link>Account, Profile and security</link>.",
     "dataMore": "Read the privacy policy",
     "dataNoSale": "We do not sell or rent your personal data and we do not use it for advertising.",
     "dataNoTrackers": "No advertising cookies and no third-party audience measurement: only strictly necessary trackers (login, language) are used.",
@@ -1380,7 +1379,8 @@
     "openDataBody": "Profiles rely on GBIF, Wikipedia, Wikidata, Species+ (CITES), PubMed, Open Pet Food Facts, iNaturalist and Encyclopedia of Life. These sources receive no personal data from us.",
     "openDataMore": "See sources and licences",
     "openDataTitle": "Open data",
-    "title": "Transparency and affiliation"
+    "title": "Transparency and affiliation",
+    "affiliateNone": "No affiliate links are shown today, and no partner shops are listed."
   },
   "seo": {
     "accountDeletionDescription": "How to delete your Captivia account and personal data, in the app or by email.",
@@ -1393,7 +1393,7 @@
     "loginTitle": "Log in",
     "registerTitle": "Sign up",
     "resetPasswordTitle": "Reset password",
-    "settingsTitle": "Settings",
+    "settingsTitle": "Account",
     "speciesDescription": "{name}: a complete practical guide to habitat, feeding, behaviour, health and legislation.",
     "speciesFallbackDescription": "A practical species guide: habitat, feeding, behaviour, health and legislation.",
     "speciesTitle": "Species guide",
@@ -1407,7 +1407,10 @@
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
     "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
     "readingsTitle": "Habitat readings",
-    "expensesTitle": "Expenses"
+    "expensesTitle": "Expenses",
+    "offlineTitle": "Offline",
+    "guidesTitle": "Habitat guides",
+    "guidesDescription": "Set up a home that suits your animal: space, equipment, setup and care, with sources for further reading."
   },
   "agenda": {
     "title": "Care agenda",
@@ -1765,7 +1768,8 @@
     "photoBy": "Photo",
     "more": "{count, plural, one {Show the last guide} other {Show # more guides}}",
     "moreFailed": "The next results couldn't be loaded. Try again.",
-    "textureCredit": "Photographic texture, repeated by reflection:"
+    "textureCredit": "Photographic texture, repeated by reflection:",
+    "photoCredits": "Photo credits"
   },
   "photoPicker": {
     "header": "Your animal’s photo",
@@ -2531,7 +2535,10 @@
     "invalid": "Some details aren't valid. Please check the form.",
     "notFound": "We couldn't find this item. It may have been deleted.",
     "tooManyRequests": "Too many attempts in a row. Wait a minute before trying again.",
-    "generic": "Something went wrong. Please try again in a moment."
+    "generic": "Something went wrong. Please try again in a moment.",
+    "offlineWrite": "You are offline: nothing was saved. Try again once you are back online.",
+    "offlineSent": "The connection dropped while sending. Check whether it was saved before trying again.",
+    "offlineRead": "You are offline, and this has not been opened on this device yet."
   },
   "guides": {
     "title": "Habitat guides",
@@ -3321,7 +3328,8 @@
     "sheets": "Species guides",
     "habitat": "Habitat studio",
     "guides": "Guides",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "dangers": "Hazards"
   },
   "habitatReadings": {
     "title": "Habitat readings",
@@ -3528,5 +3536,28 @@
   },
   "files": {
     "ready": "File shared."
+  },
+  "offline": {
+    "saved": "Offline, data from {date}.",
+    "notice": "Offline. Anything you have already opened can still be read.",
+    "unreachable": "Captivia is not responding, data from {date}.",
+    "back": "Back online. Data shown: {date}.",
+    "agendaUntil": "Calendar known up to {date}.",
+    "refresh": "Refresh",
+    "pageTitle": "Page not available offline",
+    "pageText": "Captivia keeps the pages you have already opened on this device. This one will load as soon as you are back online.",
+    "pageLinks": "Readable without a connection"
+  },
+  "pwa": {
+    "name": "Captivia, pet health record",
+    "description": "Vaccinations, treatments, weigh-ins and vet visits for your animals, with timely reminders and care sheets for each species.",
+    "shotToday": "Your animals’ day",
+    "shotAgenda": "The care schedule",
+    "shotRecord": "An animal’s record",
+    "installTitle": "Install the Captivia app",
+    "installText": "The app opens on your animals’ day, and their records stay readable without a connection.",
+    "installAction": "Install",
+    "installSteps": "Tap Share, then “Add to Home Screen”.",
+    "installDismiss": "Don’t suggest again"
   }
 }

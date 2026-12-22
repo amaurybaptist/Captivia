@@ -102,7 +102,7 @@ async function postToken(token: string, current: PushSession): Promise<boolean> 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${current.authToken}` },
       body: JSON.stringify(body),
-    });
+    }, { quiet: true });
     if (!res.ok) return false;
     rememberToken(token);
     return true;
@@ -230,7 +230,7 @@ export async function unregisterNativePush(authToken: string | null): Promise<vo
           body: JSON.stringify({ token }),
         },
         // Pendant une déconnexion : ni rafraîchissement ni événement de déconnexion en cascade.
-        { logoutOn401: false },
+        { logoutOn401: false, quiet: true },
       );
     } catch {
       // hors ligne : l'invalidation ci-dessous fera répondre UNREGISTERED à FCM, et le serveur

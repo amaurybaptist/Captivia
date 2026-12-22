@@ -3,14 +3,14 @@
  * (`pushManager.subscribe` avec la clé VAPID du backend) et désinscription.
  *
  * Web uniquement : sur l'app native (Capacitor), le push passe par les services natifs
- * (W6) et aucun service worker n'est enregistré. Rien ici ne s'exécute au chargement :
- * le service worker n'est enregistré qu'à la première activation par l'utilisateur
- * (la permission est demandée sur un clic, jamais automatiquement).
+ * (W6) et aucun service worker n'est enregistré. La permission est demandée sur un clic,
+ * jamais automatiquement.
  */
 import { authFetch } from '@/lib/api';
 import { API_URL } from '@/lib/config';
+import { SERVICE_WORKER_URL, registerServiceWorker } from '@/lib/service-worker';
 
-export const SERVICE_WORKER_URL = '/sw.js';
+export { SERVICE_WORKER_URL };
 
 /** Avec ou sans abonnement actif dans CE navigateur, et pourquoi pas le cas échéant. */
 export type PushStatus =
@@ -102,7 +102,7 @@ async function sendToBackend(
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(body),
-    });
+    }, { quiet: method === 'DELETE' });
     return res.ok;
   } catch {
     return false;
@@ -167,7 +167,7 @@ export async function subscribeToPush(
     if (permission === 'denied') return { status: 'denied' };
     if (permission !== 'granted') return { status: 'dismissed' };
 
-    await navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope: '/' });
+    await registerServiceWorker();
     const registration = await navigator.serviceWorker.ready;
 
     let subscription = await registration.pushManager.getSubscription();
@@ -204,10 +204,14 @@ export async function unsubscribeFromPush(token: string): Promise<boolean> {
   try {
     const subscription = await getCurrentSubscription();
     if (!subscription) return true;
-    // Un échec serveur n'empêche pas la désinscription locale : l'abonnement orphelin est
-    // purgé par le backend à la première réponse 404/410.
-    await sendToBackend(token, 'DELETE', { endpoint: subscription.endpoint });
-    return await subscription.unsubscribe();
+    // Le navigateur se désabonne sans attendre le serveur : une déconnexion hors ligne ou un onglet
+    // fermé ne doit pas laisser arriver les rappels du compte. Un abonnement orphelin côté serveur
+    // y est purgé à la première réponse 404/410.
+    const [, done] = await Promise.all([
+      sendToBackend(token, 'DELETE', { endpoint: subscription.endpoint }),
+      subscription.unsubscribe(),
+    ]);
+    return done;
   } catch {
     return false;
   }

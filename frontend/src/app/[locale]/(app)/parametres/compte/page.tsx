@@ -21,6 +21,12 @@ import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { Alert, Button, Card, Field, Modal, Skeleton, SkeletonGroup, Toast } from '@/components/ui';
 import { SettingsHeader } from '../_components/SettingsHeader';
 
+/**
+ * Où mène la page quand la session s'arrête : l'accueil après une suppression de compte. Hors du
+ * composant, car la fin de session le remonte à zéro (ConnectionBoundary).
+ */
+let signedOutPath: '/' | '/login' = '/login';
+
 interface DeleteAccountModalProps {
   onClose: () => void;
   onConfirm: (password: string) => Promise<void>;
@@ -120,16 +126,14 @@ export default function ComptePage() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  // Évite la redirection vers /login quand la déconnexion suit une suppression de compte.
-  const [accountDeleted, setAccountDeleted] = useState(false);
   // Session invité : ni mot de passe, ni déconnexion (elle ferait perdre l'accès aux données).
   const guest = isGuestUser(user);
 
   useEffect(() => {
-    if (!authLoading && !user && !accountDeleted) {
-      router.push('/login');
-    }
-  }, [user, authLoading, router, accountDeleted]);
+    if (authLoading) return;
+    if (user) signedOutPath = '/login';
+    else router.replace(signedOutPath);
+  }, [user, authLoading, router]);
 
   useEffect(() => {
     if (user?.locale) {
@@ -226,7 +230,7 @@ export default function ComptePage() {
     setDeleteLoading(true);
     try {
       await deleteMyAccount(token, guest ? undefined : password);
-      setAccountDeleted(true);
+      signedOutPath = '/';
       logout();
       router.replace('/');
     } catch (err) {

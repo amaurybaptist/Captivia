@@ -449,7 +449,7 @@ describe('buildFcmMessage', () => {
         notification: {
           channel_id: ANDROID_CHANNEL_ID,
           icon: 'ic_stat_captivia',
-          color: '#0aa678',
+          color: '#2F5D46',
           sound: 'default',
           tag: 'ev-1',
         },

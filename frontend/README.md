@@ -3,6 +3,7 @@
 Application web et mobile de Captivia (carnet de santé, rappels et fiches espèces pour les
 particuliers qui ont un ou plusieurs animaux). Règles du dépôt et commandes de vérification :
 [`../AGENTS.md`](../AGENTS.md). Système visuel : [`docs/DESIGN.md`](docs/DESIGN.md).
+Hors ligne et app installable : [`docs/OFFLINE.md`](docs/OFFLINE.md).
 
 ## Stack
 

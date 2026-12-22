@@ -90,7 +90,7 @@ export class NotificationsService {
     const payload = {
       title: 'Test Captivia',
       body: 'Vos notifications Captivia sont opérationnelles.',
-      icon: '/icon.png',
+      icon: '/icons/icon-192.png',
     };
     let sent = 0;
     let failed = 0;

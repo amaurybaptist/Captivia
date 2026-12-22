@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { bootstrapScript } from './mobile-bootstrap.mjs';
+import { APP_HOME, bootstrapScript } from './mobile-bootstrap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'out');
@@ -44,9 +44,8 @@ const EXCLUDED = [
   'src/app/[locale]/[...rest]', // catch-all 404 en force-dynamic
   'src/app/[locale]/(app)/species/[id]/layout.tsx', // métadonnées SEO via l'API → remplacé par l'overlay
   'src/app/[locale]/(marketing)/page.tsx', // page d'accueil commerciale → l'overlay renvoie vers « Aujourd'hui »
-  // Routes de métadonnées web (SEO / PWA) : sans objet dans l'app, et refusées par l'export
+  // Routes de métadonnées web (SEO) : sans objet dans l'app, et refusées par l'export
   // tant qu'elles ne déclarent pas `dynamic = 'force-static'`.
-  'src/app/manifest.ts',
   'src/app/robots.ts',
   'src/app/sitemap.ts',
   'src/app/[locale]/IntlProvider.tsx', // textes recopiés dans chaque page → un fichier par langue (overlay)
@@ -217,7 +216,7 @@ export function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Captivia</title>
-<style>html{min-height:100%;background:#f6f3ec}html[data-theme=dark]{background:#121714}</style>
+<style>html,body{margin:0;min-height:100%;background:#f6f3ec}html[data-theme=dark],html[data-theme=dark] body{background:#121714}</style>
 <!-- Amorce de l'app (scripts/build-mobile.mjs) : / → /<locale>/mes-animaux/, routes dynamiques → routes à query. -->
 <script>${script}</script>
 </head>
@@ -283,6 +282,7 @@ async function postProcess() {
     .map((f) => `/${path.relative(localeRoot, path.dirname(f)).split(path.sep).join('/')}/`.replace(/^\/\/$/, '/'))
     .filter((r) => !r.includes(PLACEHOLDER_SEGMENT))
     .sort();
+  if (!routes.includes(APP_HOME)) throw new Error(`Écran d'arrivée absent de l'export : ${APP_HOME}`);
   fs.writeFileSync(path.join(OUT, 'index.html'), bootstrapHtml({ locales, defaultLocale, routes, cspFor }));
   log(`${htmlFiles.length} page(s) HTML traitées, ${routes.length} route(s) par locale, amorce out/index.html écrite`);
   reportWeight();

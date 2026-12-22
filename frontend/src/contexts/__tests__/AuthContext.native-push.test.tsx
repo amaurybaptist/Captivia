@@ -13,6 +13,7 @@ jest.mock('@/lib/platform', () => ({
     setItem: (k: string, v: string) => localStorage.setItem(k, v),
     removeItem: (k: string) => localStorage.removeItem(k),
     hydrate: async () => undefined,
+    settled: async () => undefined,
   },
 }));
 const mockUnregister = jest.fn(async (_authToken: string | null) => {

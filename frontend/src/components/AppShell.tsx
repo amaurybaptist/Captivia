@@ -2,10 +2,11 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { Box, BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { BrandMark } from '@/components/ui/BrandMark';
+import { APP_HOME_PATH } from '@/lib/config';
 import { GUEST_UPGRADE_PATH } from '@/lib/guest';
 import { useCommunityAvailability } from '@/components/community/useCommunityAvailability';
 import { ThemeToggle } from '@/components/ThemePreference';
@@ -22,31 +23,29 @@ export interface AppDestination {
   /**
    * Volet ouvert seulement si l'API le confirme (`community` : drapeau de build + sonde de
    * `/community/rules`, src/lib/community.ts) ; « bientôt » tant que la réponse n'est pas venue.
+   * Sans session, rien n'est sondé : le lien mène à la page, qui dit elle-même si le volet est ouvert.
    */
   feature?: 'community';
 }
 
 /**
- * Destinations de l'app : 5 au maximum (barre d'onglets mobile). L'animal est le centre :
- * « Mes animaux » ouvre le tableau de bord du jour. L'abonnement et les notifications vivent
- * sous « Compte » (/parametres/*), la recherche sous « Espèces ». « Communauté » ne devient un lien
- * que si l'API répond (route `/community/*` présente) : sinon « Bientôt », sans lien mort.
+ * Destinations de l'app, identiques dans la barre d'onglets et le rail : 5 au maximum.
+ * « Aujourd'hui » est la page d'arrivée ; l'abonnement et les notifications vivent sous « Compte »,
+ * et tout ce qui se consulte sans animal (fiches, atelier, guides, quiz) sous « Espèces », dont le
+ * sommaire est `LearnNav`.
  */
 export const APP_DESTINATIONS: AppDestination[] = [
-  { href: '/mes-animaux', labelKey: 'common.myAnimals', icon: PawPrint, match: ['/mes-animaux'] },
+  { href: APP_HOME_PATH, labelKey: 'nav.today', icon: PawPrint, match: ['/mes-animaux'] },
   { href: '/agenda', labelKey: 'nav.agenda', icon: CalendarDays, match: ['/agenda'] },
-  // Rubrique « Espèces » : fiches (/species/<id>), atelier d'habitat, guides et jeu (sommaire `LearnNav`).
-  { href: '/especes', labelKey: 'nav.species', icon: BookOpen, match: ['/especes', '/species', '/habitat', '/guides', '/jeu'] },
+  {
+    href: '/especes',
+    labelKey: 'nav.species',
+    icon: BookOpen,
+    match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'],
+  },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
-  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres'] },
+  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'] },
 ];
-
-/** Entrée supplémentaire du rail (bureau), où la place ne manque pas. En mobile, l'atelier s'ouvre depuis « Espèces ». */
-export const STUDIO_DESTINATION: AppDestination = { href: '/habitat', labelKey: 'nav.habitat', icon: Box, match: ['/habitat'] };
-
-/** Dans le rail, l'atelier a sa propre entrée : « Espèces » n'est pas marquée active en même temps. */
-const railItem = (item: AppDestination): AppDestination =>
-  item.href === '/especes' ? { ...item, match: item.match.filter((prefix) => prefix !== STUDIO_DESTINATION.href) } : item;
 
 const isActive = (path: string, prefixes: string[]) =>
   prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
@@ -71,7 +70,8 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
   const pathname = usePathname() ?? '/';
   const { user, isLoading, logout } = useAuth();
   const items = destinations.slice(0, 5);
-  const communityOpen = useCommunityAvailability() === 'available';
+  const community = useCommunityAvailability(Boolean(user));
+  const communityOpen = community === 'available' || (!isLoading && !user && community === 'unknown');
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   // Session invité (sans e-mail) : même emplacement que sans session, mais l'invitation mène à la
@@ -134,32 +134,35 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
 
       {/* Rail (bureau) */}
       <div className="app-shell__rail noprint">
-        <Link href="/" className="site-brand app-shell__brand">
+        <Link href={APP_HOME_PATH} className="site-brand app-shell__brand">
           <BrandMark className="site-brand__mark" />
           <span className="site-brand__name">{t('common.appName')}</span>
         </Link>
-        <nav aria-label={t('home.mainNavigation')}>
+        <nav aria-label={t('home.mainNavigation')} className="app-shell__rail-nav">
           <ul className="app-shell__rail-list">
-            {[...items.slice(0, 3), STUDIO_DESTINATION, ...items.slice(3)].map((item) => (
-              <li key={item.href}>{renderItem(railItem(item), 'app-shell__rail-link', 18)}</li>
+            {items.map((item) => (
+              <li key={item.href}>{renderItem(item, 'app-shell__rail-link', 18)}</li>
             ))}
           </ul>
         </nav>
-        <div className="app-shell__rail-foot"><ThemeToggle />{account}</div>
+        <div className="app-shell__rail-foot">
+          <ThemeToggle />
+          {account}
+        </div>
       </div>
 
       {/* Barre haute (mobile) */}
       <header className="app-shell__topbar noprint">
-        <Link href="/" className="site-brand">
+        <Link href={APP_HOME_PATH} className="site-brand mr-auto">
           <BrandMark className="site-brand__mark" />
           <span className="site-brand__name">{t('common.appName')}</span>
         </Link>
-        <ThemeToggle />
         {!isLoading && (!user || guestSession) ? (
           <Link href={createAccountHref} className="app-shell__guest-cta">
             {t('nav.createAccount')}
           </Link>
         ) : null}
+        <ThemeToggle />
       </header>
 
       <main id="main-content" tabIndex={-1} className="app-shell__content">

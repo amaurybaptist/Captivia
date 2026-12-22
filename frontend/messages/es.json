@@ -23,8 +23,8 @@
     "publicIntro": "Puedes solicitar en cualquier momento la eliminación de tu cuenta de Captivia y de todos los datos asociados. Así se hace.",
     "inAppTitle": "Opción 1: desde la aplicación (inmediato)",
     "inAppStep1": "Inicia sesión en tu cuenta de Captivia.",
-    "inAppStep2": "Abre Ajustes y luego Cuenta.",
-    "inAppStep3": "En la sección «Mis datos», haga clic en «Eliminar mi cuenta».",
+    "inAppStep2": "Abre Cuenta y luego Perfil y seguridad.",
+    "inAppStep3": "En la sección «Mis datos», haz clic en «Eliminar mi cuenta».",
     "inAppStep4": "Introduce tu contraseña y confirma. Tu cuenta se elimina de inmediato.",
     "emailTitle": "Opción 2: por correo electrónico",
     "emailBody": "Si ya no puedes iniciar sesión, escríbenos a {email} desde la dirección asociada a tu cuenta, con el asunto «{subject}». Verificamos tu identidad y eliminamos tu cuenta en un plazo máximo de 30 días.",
@@ -37,9 +37,9 @@
     "backupTitle": "Copias de seguridad",
     "backupBody": "Las copias de seguridad técnicas que aún contienen tus datos se purgan en un plazo máximo de 30 días tras la eliminación.",
     "exportInfoTitle": "Recupera tus datos antes de irte",
-    "exportInfoBody": "Antes de eliminar tu cuenta, puedes descargar gratis una exportación completa de tus datos (formato JSON) desde Ajustes, Cuenta, «Mis datos».",
+    "exportInfoBody": "Antes de eliminar tu cuenta, puedes descargar gratis una exportación completa de tus datos (formato JSON) desde Cuenta, Perfil y seguridad, «Mis datos».",
     "backHome": "Volver al inicio",
-    "pageTitle": "Tu cuenta",
+    "pageTitle": "Perfil y seguridad",
     "pageLead": "Tus datos, tu seguridad y tu información, bajo tu control.",
     "profileTitle": "Perfil",
     "languageHint": "La aplicación y tus correos pasan a este idioma.",
@@ -309,7 +309,6 @@
       "back": "Volver a mis animales",
       "errorBenefit": "Puede que la ficha se haya eliminado o que la conexión se haya interrumpido.",
       "breadcrumb": "Ruta de navegación",
-      "gbifLabel": "Identificador GBIF de la especie",
       "summaryTitle": "En resumen",
       "unknownValue": "Sin indicar",
       "bornOn": "Nacimiento: {date}",
@@ -322,7 +321,7 @@
       "speciesTitle": "Referencias de la especie",
       "timelineTitle": "Últimos cuidados, próximas fechas",
       "timelineLabel": "Línea de tiempo de los cuidados de {name}",
-      "timelineEmpty": "La línea de tiempo se llena con los pesajes, vacunas y citas que añada más abajo.",
+      "timelineEmpty": "La línea de tiempo se llena con los pesajes, vacunas y citas que añadas más abajo.",
       "kinds": {
         "visit": "Cita veterinaria",
         "vaccine": "Vacuna",
@@ -359,8 +358,8 @@
     "photoUrlInsecure": "Esta dirección de imagen no es segura. Usa una dirección que empiece por https:// o elige un archivo.",
     "photoUrlInvalid": "Esta dirección de imagen no es válida. Pega la dirección completa (https://…) o elige un archivo.",
     "photoUpdateError": "No se ha podido guardar la foto. Vuelve a intentarlo.",
-    "speciesUnavailable": "No se puede añadir esta especie. Elija otra de la lista.",
-    "speciesLookupUnavailable": "No podemos comprobar esta especie ahora mismo. Vuelva a intentarlo en unos minutos."
+    "speciesUnavailable": "No se puede añadir esta especie. Elige otra de la lista.",
+    "speciesLookupUnavailable": "No podemos comprobar esta especie ahora mismo. Vuelve a intentarlo en unos minutos."
   },
   "attribution": {
     "wikipediaPrefix": "Fuente:",
@@ -481,7 +480,6 @@
     "register": "Registrarse",
     "save": "Guardar",
     "search": "Buscar",
-    "settings": "Ajustes",
     "shop": "Tienda",
     "species": "Especies",
     "reset": "Restablecer",
@@ -491,8 +489,7 @@
     "sessionExpired": "Sesión caducada. Vuelve a iniciar sesión.",
     "agenda": "Agenda de cuidados",
     "designHabitat": "Preparar su hábitat",
-    "careAgenda": "Agenda de cuidados",
-    "animalGame": "Juego"
+    "careAgenda": "Agenda de cuidados"
   },
   "disclaimers": {
     "affiliate": "Enlace de afiliado",
@@ -524,13 +521,14 @@
   "nav": {
     "species": "Especies",
     "agenda": "Calendario",
-    "transparency": "Transparencia",
     "account": "Cuenta",
     "guest": "Invitado",
     "createAccount": "Crear una cuenta",
     "community": "Comunidad",
     "soon": "Pronto",
-    "habitat": "Taller de hábitat"
+    "habitat": "Taller de hábitat",
+    "today": "Hoy",
+    "pricing": "Precios"
   },
   "grade": {
     "bronze": "Bronce",
@@ -968,6 +966,7 @@
     "noRecipient": "No hay destinatarios activos. Activa las notificaciones en un dispositivo.",
     "testFailed": "No se pudo enviar la notificación de prueba.",
     "timeZone": "Zona horaria",
+    "timeZoneHint": "Tus recordatorios llegan según la hora de esta zona.",
     "deliveryWindow": "Horario permitido para los envíos",
     "windowStart": "Inicio de los envíos",
     "windowEnd": "Fin de los envíos",
@@ -1042,10 +1041,10 @@
     "notificationsDescription": "Qué te recuerda Captivia, a qué hora y cómo te avisa.",
     "subscription": "Suscripción Premium",
     "subscriptionDescription": "Gratis para un animal. Premium para seguir a varios.",
-    "title": "Ajustes",
+    "title": "Cuenta",
     "lead": "Tu perfil, tus recordatorios y tu plan, configurados de una vez.",
-    "breadcrumbLabel": "Volver a la configuración",
-    "sectionsLabel": "Secciones de la configuración",
+    "breadcrumbLabel": "Volver a la cuenta",
+    "sectionsLabel": "Secciones de la cuenta",
     "profileLabel": "Tu perfil",
     "accountTitle": "Perfil y seguridad",
     "notificationsTitle": "Recordatorios y notificaciones",
@@ -1361,8 +1360,8 @@
     "backHome": "Volver al inicio",
     "contactBody": "¿Alguna pregunta sobre nuestro modelo económico, la afiliación o tus datos? Escríbenos:",
     "contactTitle": "Contacto",
-    "dataDeletion": "Puedes eliminar tu cuenta y todos los datos asociados en cualquier momento desde <link>Ajustes, sección Cuenta</link>.",
-    "dataExport": "Puedes exportar gratis todos tus datos desde <link>Ajustes, sección Cuenta</link>.",
+    "dataDeletion": "Puedes eliminar tu cuenta y todos los datos asociados en cualquier momento desde <link>Cuenta, sección Perfil y seguridad</link>.",
+    "dataExport": "Puedes exportar gratis todos tus datos desde <link>Cuenta, sección Perfil y seguridad</link>.",
     "dataMore": "Leer la política de privacidad",
     "dataNoSale": "No vendemos ni alquilamos tus datos personales y no los utilizamos con fines publicitarios.",
     "dataNoTrackers": "Sin cookies publicitarias ni herramientas de medición de audiencia de terceros: solo se usan rastreadores estrictamente necesarios (sesión, idioma).",
@@ -1380,7 +1379,8 @@
     "openDataBody": "Las fichas se basan en GBIF, Wikipedia, Wikidata, Species+ (CITES), PubMed, Open Pet Food Facts, iNaturalist y Encyclopedia of Life. Estas fuentes no reciben ningún dato personal de nuestra parte.",
     "openDataMore": "Ver fuentes y licencias",
     "openDataTitle": "Datos abiertos",
-    "title": "Transparencia y afiliación"
+    "title": "Transparencia y afiliación",
+    "affiliateNone": "Hoy no se muestra ningún enlace de afiliado ni hay tiendas asociadas publicadas."
   },
   "seo": {
     "accountDeletionDescription": "Cómo eliminar tu cuenta de Captivia y tus datos personales, desde la aplicación o por correo electrónico.",
@@ -1393,7 +1393,7 @@
     "loginTitle": "Iniciar sesión",
     "registerTitle": "Crear una cuenta",
     "resetPasswordTitle": "Restablecer la contraseña",
-    "settingsTitle": "Ajustes",
+    "settingsTitle": "Cuenta",
     "speciesDescription": "{name}: ficha práctica completa sobre hábitat, alimentación, comportamiento, salud y legislación.",
     "speciesFallbackDescription": "Ficha práctica de una especie: hábitat, alimentación, comportamiento, salud y legislación.",
     "speciesTitle": "Ficha de especie",
@@ -1407,7 +1407,10 @@
     "habitatTitle": "Taller de hábitat: acuario y terrario en 3D",
     "habitatDescription": "Acuario o terrario a escala en 3D, parámetros según el tamaño del recinto y lista de material, con fuentes. No hace falta cuenta.",
     "readingsTitle": "Parámetros del hábitat",
-    "expensesTitle": "Gastos"
+    "expensesTitle": "Gastos",
+    "offlineTitle": "Sin conexión",
+    "guidesTitle": "Guías de hábitat",
+    "guidesDescription": "Prepara un entorno adecuado para tu animal: espacio, material, instalación y mantenimiento, con fuentes para ampliar la información."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -1765,7 +1768,8 @@
     "photoBy": "Foto",
     "more": "{count, plural, one {Ver la última ficha} other {Ver # fichas más}}",
     "moreFailed": "No se han podido cargar más resultados. Inténtalo de nuevo.",
-    "textureCredit": "Textura fotográfica, repetida por reflexión:"
+    "textureCredit": "Textura fotográfica, repetida por reflexión:",
+    "photoCredits": "Créditos de las fotos"
   },
   "photoPicker": {
     "header": "Foto de tu animal",
@@ -2531,7 +2535,10 @@
     "invalid": "Algunos datos no son válidos. Revisa el formulario.",
     "notFound": "No encontramos este elemento. Puede que se haya eliminado.",
     "tooManyRequests": "Demasiados intentos seguidos. Espera un minuto antes de volver a intentarlo.",
-    "generic": "Algo ha fallado. Vuelve a intentarlo en un momento."
+    "generic": "Algo ha fallado. Vuelve a intentarlo en un momento.",
+    "offlineWrite": "Sin conexión: no se ha guardado nada. Repítelo cuando vuelva la red.",
+    "offlineSent": "La conexión se cortó durante el envío. Comprueba si se ha guardado antes de repetirlo.",
+    "offlineRead": "Sin conexión: esta información aún no se ha abierto en este dispositivo."
   },
   "guides": {
     "title": "Guías de hábitat",
@@ -3321,7 +3328,8 @@
     "sheets": "Fichas de especies",
     "habitat": "Taller de hábitat",
     "guides": "Guías",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "dangers": "Peligros"
   },
   "habitatReadings": {
     "title": "Parámetros del hábitat",
@@ -3528,5 +3536,28 @@
   },
   "files": {
     "ready": "Archivo compartido."
+  },
+  "offline": {
+    "saved": "Sin conexión, datos del {date}.",
+    "notice": "Sin conexión. Lo que ya has abierto se puede seguir leyendo.",
+    "unreachable": "Captivia no responde, datos del {date}.",
+    "back": "De nuevo en línea. Datos mostrados: {date}.",
+    "agendaUntil": "Agenda conocida hasta el {date}.",
+    "refresh": "Actualizar",
+    "pageTitle": "Página no disponible sin conexión",
+    "pageText": "Captivia guarda en este dispositivo las páginas que ya has abierto. Esta se mostrará en cuanto vuelva la red.",
+    "pageLinks": "Para leer sin conexión"
+  },
+  "pwa": {
+    "name": "Captivia, cartilla de salud animal",
+    "description": "Vacunas, tratamientos, pesajes y citas de tus animales, con avisos a tiempo y fichas por especie.",
+    "shotToday": "El día de tus animales",
+    "shotAgenda": "La agenda de cuidados",
+    "shotRecord": "La ficha de un animal",
+    "installTitle": "Instalar la app Captivia",
+    "installText": "La app se abre en el día de tus animales y su cartilla se puede leer sin conexión.",
+    "installAction": "Instalar",
+    "installSteps": "Toca Compartir y luego «Añadir a pantalla de inicio».",
+    "installDismiss": "No volver a proponer"
   }
 }

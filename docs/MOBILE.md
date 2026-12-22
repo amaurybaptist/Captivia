@@ -89,7 +89,7 @@ joints par le code natif : rien à ajouter à la CSP non plus.
 1. Écarte temporairement les fichiers web incompatibles avec `output: 'export'` :
    `src/proxy.ts` (middleware next-intl), `src/app/api/**`, `src/app/.well-known/**` (fichiers
    d'association, servis par le site), `src/app/[locale]/[...rest]` (404 en
-   `force-dynamic`), le layout SEO de `species/[id]` (fetch API), `manifest.ts`, `robots.ts`, `sitemap.ts`.
+   `force-dynamic`), le layout SEO de `species/[id]` (fetch API), `robots.ts`, `sitemap.ts`.
 2. Copie les overlays de `mobile/app/**` dans `src/app/**`.
 3. Lance `next build` avec `MOBILE_BUILD=1` : `output: 'export'`, `trailingSlash: true`,
    `images.unoptimized`, sans `headers()`/rewrites, `NEXT_PUBLIC_MOBILE_BUILD=1` inliné.
@@ -117,11 +117,11 @@ Sans serveur, pas de middleware next-intl. Dans le bundle mobile, `i18n/routing.
 Capacitor sert `index.html` **racine** pour toute URL sans extension (démarrage, rechargement,
 navigation « dure »). L'amorce :
 
-- `/` → locale mémorisée (`localStorage['captivia.locale']`), sinon langue du téléphone, sinon `fr` ;
+- `/` et toute route inconnue → « Aujourd'hui » (`/<locale>/mes-animaux/`, `APP_HOME`) : l'app n'a pas de page d'accueil commerciale
+  (`(marketing)/page.tsx` exclue de l'export, remplacée par un renvoi pour les liens internes vers `/`) ;
+- langue : locale mémorisée (`localStorage['captivia.locale']`), sinon langue du téléphone, sinon `fr` ;
 - `/<chemin>` sans locale → préfixé par cette locale ;
 - routes dynamiques web → routes à query (ci-dessous), en conservant la query et le hash ;
-- `/` et route inconnue → accueil de l'app (`/<locale>/mes-animaux/`) : la page de présentation du site
-  n'est pas embarquée ;
 - recharge `/<locale>/<page>/index.html`, puis le script injecté rétablit l'URL canonique
   (`history.replaceState` vers `/<locale>/<page>/`) **avant** l'hydratation du routeur Next.
 
@@ -163,6 +163,9 @@ rechargement du shell local). Pour une navigation instantanée, utiliser les hel
   pour les lecteurs synchrones (`api.ts`). `AuthContext` attend `tokenStorage.hydrate()` au démarrage
   natif. Évolution prévue (W6-04) : Keychain / Keystore chiffré.
 - `useIsNative()` : `isNative()` lu après l'hydratation (le HTML exporté est celui du web).
+- **Hors ligne** : les pages sont embarquées, sans service worker ; les données déjà lues viennent du même
+  cache IndexedDB que sur le site, branché dans `src/lib/api.ts` (voir
+  [`frontend/docs/OFFLINE.md`](../frontend/docs/OFFLINE.md)).
 
 Tout ce qui suit est **sans effet sur le web** : garde-fous `isNative()` / `IS_MOBILE_BUILD`, plugins
 importés dynamiquement (`import('@capacitor/…')`), donc absents du bundle web.
@@ -626,6 +629,8 @@ la barre finale de l'export statique (`trailingSlash`).
   rappel (pas de doublon local + distant), toucher → fiche, jeton retiré à la déconnexion.
 - Liens universels : lien de réinitialisation et QR public ouverts depuis Mail / Gmail / l'appareil
   photo, à froid et app ouverte ; lien d'un autre domaine ignoré.
+- Hors ligne : mode avion, app relancée à froid : « Aujourd'hui », agenda et fiche d'un animal ouverts plus tôt,
+  mention datée ; un enregistrement est refusé et la saisie reste ; après déconnexion, plus rien à relire.
 - Bouton retour Android : modale fermée, puis historique, puis app en arrière-plan.
 - Partage : carnet, export du compte, plan d'habitat ; feuille refermée sans message d'erreur.
 - Bord à bord (Android 14, 15 et 16, gestes et trois boutons) : rien sous les barres, champ de saisie visible au-dessus du
@@ -692,9 +697,9 @@ changement du logo, puis relire le diff avant de le commiter : l'outil ajoute au
 (`<inset>`) qui rétrécit le motif, à retirer, et des images `drawable*/splash.png` inutiles, ignorées par git.
 
 **Logo maître (D-15)** : quand le designer livre le logo définitif, remplacer le motif dans
-`scripts/make-mobile-assets.mjs` (constantes `LEAF_*`) **ou** déposer ses PNG dans `mobile/assets/` sans relancer
-le script ; régénérer ensuite les icônes web (`src/app/icon.png`, `apple-icon.png`, `public/icons/*`,
-`public/badge.png`, voir `public/brand/README.md`).
+`scripts/brand-mark.mjs` (constantes `LEAF_*`) **ou** déposer ses PNG dans `mobile/assets/` sans relancer
+le script ; régénérer ensuite les icônes et les manifestes du site avec `npm run assets:web`
+(voir `public/brand/README.md`).
 
 ### 11.2 Icône de notification Android
 

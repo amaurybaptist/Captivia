@@ -9,6 +9,7 @@ import { isGuestUser } from '@/lib/guest';
 import { languageNames } from '@/components/LanguageSelector';
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
+import { InstallCard } from '@/components/install/InstallApp';
 import { ThemePreference } from '@/components/ThemePreference';
 import { Badge, Button, Card, PremiumBadge, SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 
@@ -54,10 +55,6 @@ export default function ParametresPage() {
   const initials = user.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-5" strokeWidth={1.5} />;
 
   const entries: SettingsEntry[] = [
-    { href: '/parametres/notifications/avance', title: t('notifications.timeZone'), description: t('notifications.snoozeHint') },
-    { href: '/parametres/grade/rapports', title: t('grade.remindersToday'), description: t('notifications.snoozeHint') },
-    { href: '/guide', title: t('common.habitatGuide'), description: t('common.designHabitat') },
-    { href: '/jeu', title: t('common.animalGame'), description: t('common.animalGame') },
     { href: '/parametres/compte', title: t('settings.accountTitle'), description: t('settings.accountDescription') },
     {
       href: '/parametres/notifications',
@@ -72,6 +69,9 @@ export default function ParametresPage() {
     },
     { href: '/depenses', title: t('settings.expensesTitle'), description: t('settings.expensesDescription') },
     { href: '/parametres/grade', title: t('settings.gradeTitle'), description: t('settings.gradeDescription') },
+    // Écrans hérités, à réunir avec « Notifications » : seuls accès en attendant.
+    { href: '/parametres/notifications/avance', title: t('notifications.timeZone'), description: t('notifications.timeZoneHint') },
+    { href: '/parametres/grade/rapports', title: t('grade.remindersToday'), description: t('grade.remindersIntro') },
   ];
 
   return (
@@ -80,6 +80,7 @@ export default function ParametresPage() {
       <GuestSaveBanner dismissible={false} />
       <SectionHeader title={t('settings.title')} description={t('settings.lead')} />
       <Card><ThemePreference /></Card>
+      <InstallCard />
 
       <div className="grid gap-8 md:grid-cols-12">
         <nav aria-label={t('settings.sectionsLabel')} className="md:col-span-8">

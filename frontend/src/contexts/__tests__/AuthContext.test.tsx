@@ -1,6 +1,11 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { AuthProvider, useAuth } from '../AuthContext';
+import { hardReload } from '@/lib/hard-navigate';
+import { forgetOfflineData } from '@/lib/offline/reads';
 import { unsubscribeFromPush } from '@/lib/web-push';
+
+jest.mock('@/lib/hard-navigate', () => ({ ...jest.requireActual('@/lib/hard-navigate'), hardReload: jest.fn() }));
+jest.mock('@/lib/offline/reads', () => ({ ...jest.requireActual('@/lib/offline/reads'), forgetOfflineData: jest.fn(async () => undefined), forgetLeftovers: jest.fn(async () => undefined) }));
 
 jest.mock('@/lib/web-push', () => ({
   unsubscribeFromPush: jest.fn(() => Promise.resolve(true)),
@@ -333,7 +338,7 @@ describe('AuthContext', () => {
       try {
         const { result } = renderHook(() => useAuth(), { wrapper });
         expect(result.current.isLoading).toBe(true);
-        await act(async () => void jest.advanceTimersByTime(2_600));
+        await act(async () => void jest.advanceTimersByTime(3_100));
         expect(result.current.isLoading).toBe(false);
         expect(result.current.user).toEqual(user);
         // La session s'avère révoquée : l'écran suit.
@@ -540,5 +545,105 @@ describe('AuthContext — revue frontend', () => {
     });
     expect(fresh).toBeNull();
     expect(result.current.user).toEqual(user);
+  });
+
+  describe('données gardées sur l’appareil', () => {
+    const tokenOf = (sub: string) => `x.${Buffer.from(JSON.stringify({ sub, exp: 4102444800 })).toString('base64url')}.y`;
+    const forgetMock = forgetOfflineData as jest.Mock;
+    beforeEach(() => {
+      forgetMock.mockClear();
+      (hardReload as jest.Mock).mockClear();
+    });
+    const signedIn = () => {
+      const { result } = renderHook(() => useAuth(), { wrapper });
+      act(() => result.current.login(tokenOf('u1'), user, 'refresh-1'));
+      localStorage.setItem('captivia.brouillon', 'plan de u1');
+      forgetMock.mockClear();
+      return result;
+    };
+
+    it('fin de session par l’API : tout part', () => {
+      const result = signedIn();
+      act(() => void window.dispatchEvent(new Event('auth:logout')));
+      expect(result.current.user).toBeNull();
+      expect(forgetMock).toHaveBeenCalledWith();
+      expect(localStorage).toHaveLength(0);
+    });
+
+    it('connexion d’un autre compte par-dessus : tout part ; du même compte : tout reste', () => {
+      const result = signedIn();
+      act(() => result.current.login(tokenOf('u1'), user, 'refresh-2'));
+      expect(localStorage.getItem('captivia.brouillon')).toBe('plan de u1');
+      expect(forgetMock).not.toHaveBeenCalledWith();
+      act(() => result.current.login(tokenOf('u2'), { ...user, id: 'u2' }, 'refresh-3'));
+      expect(localStorage.getItem('captivia.brouillon')).toBeNull();
+      expect(forgetMock).toHaveBeenCalledWith();
+    });
+
+    const fullStorage = () =>
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('QuotaExceededError');
+      });
+
+    it('stockage plein : l’ancien compte ne rouvre pas après une connexion ; le même compte n’est pas déconnecté', () => {
+      const result = signedIn();
+      let full = fullStorage();
+      act(() => result.current.login(tokenOf('u1'), { ...user, isPremium: true }, 'refresh-2'));
+      full.mockRestore();
+      expect(localStorage.getItem('user')).toBe(JSON.stringify(user));
+      full = fullStorage();
+      act(() => result.current.login(tokenOf('u2'), { ...user, id: 'u2' }, 'refresh-3'));
+      full.mockRestore();
+      expect(localStorage.getItem('user')).toBeNull();
+      expect(localStorage.getItem('refreshToken')).toBeNull();
+    });
+
+    describe('lancement avec un jeton expiré et une API lente', () => {
+      const expired = `x.${Buffer.from(JSON.stringify({ sub: 'u1', exp: 1 })).toString('base64url')}.y`;
+      let answer: (value: unknown) => void;
+      beforeEach(() => {
+        jest.useFakeTimers();
+        localStorage.setItem('token', expired);
+        localStorage.setItem('refreshToken', 'refresh-1');
+        localStorage.setItem('user', JSON.stringify(user));
+        fetchMock().mockReturnValue(new Promise((resolve) => (answer = resolve)));
+      });
+      afterEach(() => jest.useRealTimers());
+
+      it('l’app s’ouvre après 3 s, puis reçoit le jeton renouvelé', async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        expect(result.current.isLoading).toBe(true);
+        await act(async () => jest.advanceTimersByTime(3_000));
+        expect(result.current).toMatchObject({ isLoading: false, user });
+        fetchMock().mockResolvedValue(json(200, user));
+        await act(async () => answer(json(200, { accessToken: tokenOf('u1'), refreshToken: 'refresh-2' })));
+        await act(async () => jest.advanceTimersByTimeAsync(0));
+        expect(result.current.token).toBe(tokenOf('u1'));
+      });
+
+      it('session refusée ensuite : tout se ferme', async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        await act(async () => jest.advanceTimersByTime(3_000));
+        await act(async () => answer(json(401, {})));
+        await act(async () => jest.advanceTimersByTimeAsync(0));
+        expect(result.current).toMatchObject({ user: null, token: null });
+        expect(localStorage.getItem('user')).toBeNull();
+      });
+    });
+
+    it('autre compte connecté dans un autre onglet : cet onglet recharge', () => {
+      const result = signedIn();
+      act(() => void window.dispatchEvent(new StorageEvent('storage', { key: 'token', newValue: tokenOf('u2') })));
+      expect(hardReload).toHaveBeenCalledTimes(1);
+      expect(result.current.token).toBe(tokenOf('u1'));
+    });
+
+    it('page rendue par « Précédent » après une déconnexion : plus de session', () => {
+      const result = signedIn();
+      localStorage.clear();
+      act(() => void window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })));
+      expect(result.current.user).toBeNull();
+      expect(result.current.token).toBeNull();
+    });
   });
 });

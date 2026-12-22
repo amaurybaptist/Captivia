@@ -245,8 +245,19 @@ export function NativeBridgeEffects() {
       sawSignedOut.current = true;
       forgetNativePushSession();
       dropRecoveredPhoto();
-      if (previous) void clearLocalReminders();
-      return;
+      if (previous) {
+        void clearLocalReminders();
+        return;
+      }
+      // Même sans session vue pendant cette exécution : elle a pu être révoquée app fermée. Une session
+      // lue en retard garde ses rappels : sans réseau, ils ne pourraient pas être reprogrammés.
+      let superseded = false;
+      void tokenStorage.settled().then(() => {
+        if (!superseded && !readStorage(TOKEN_KEY)) return clearLocalReminders();
+      });
+      return () => {
+        superseded = true;
+      };
     }
     if (userId === previous || !state.current) return;
     const afterSignIn = sawSignedOut.current;

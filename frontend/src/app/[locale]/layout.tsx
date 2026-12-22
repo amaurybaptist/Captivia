@@ -64,6 +64,9 @@ export async function generateMetadata({
     metadataBase: new URL(getSiteUrl()),
     title: { default: t('defaultTitle'), template: `%s · ${SITE_NAME}` },
     applicationName: SITE_NAME,
+    // Installation depuis le navigateur ; l'app native n'a pas de manifeste.
+    ...(process.env.NEXT_PUBLIC_MOBILE_BUILD === '1' ? {} : { manifest: `/manifest-${locale}.webmanifest` }),
+    appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'default' },
     openGraph: { ...base.openGraph, title: t('defaultTitle') },
     twitter: { ...base.twitter, title: t('defaultTitle') },
   };
@@ -73,8 +76,11 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  // `theme-init.js` adapte la barre du navigateur au thème choisi.
-  themeColor: '#f6f3ec',
+  // Papier clair et sombre ; `theme-init.js` les aligne ensuite sur le thème choisi dans l'app.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f3ec' },
+    { media: '(prefers-color-scheme: dark)', color: '#121714' },
+  ],
   viewportFit: 'cover',
 };
 
@@ -99,6 +105,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen flex flex-col w-full bg-paper text-ink font-sans antialiased">
         {/* Next injecte ce script dans le head ; le layout garde le head implicite pour l'hydratation Netlify. */}
         <Script src="/theme-init.js" strategy="beforeInteractive" />
+        <Script src="/app-launch.js" strategy="beforeInteractive" />
         <IntlProvider locale={locale}>
           <AuthProvider>
             {/* Aucun cadre ici : chaque groupe de routes apporte le sien — (app) AppShell, (marketing)

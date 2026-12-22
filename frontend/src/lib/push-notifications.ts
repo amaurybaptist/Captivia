@@ -1,4 +1,5 @@
 import { API_URL } from './config';
+import { registerServiceWorker } from './service-worker';
 export interface NotificationCapabilities { push: boolean; email: boolean; publicKey: string | null }
 const apiBase = () => API_URL;
 const headers = (token: string) => ({ Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' });
@@ -31,7 +32,7 @@ export async function enablePush(token: string, publicKey: string) {
   // Appel direct depuis le clic : Safari exige le geste utilisateur pour la permission.
   const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('Les notifications sont bloquées dans les réglages du navigateur.');
-  await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+  await registerServiceWorker();
   const registration = await navigator.serviceWorker.ready;
   let subscription = await registration.pushManager.getSubscription();
   const raw = atob(publicKey.replace(/-/g, '+').replace(/_/g, '/'));

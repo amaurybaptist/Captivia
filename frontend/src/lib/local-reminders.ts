@@ -253,8 +253,15 @@ export async function cancelAllLocalReminders(): Promise<void> {
 /** Déconnexion : annule les rappels et oublie la liste du compte. */
 export async function clearLocalReminders(): Promise<void> {
   if (!isNative()) return;
-  await cancelAllLocalReminders();
-  await prefSet(PREF_CACHE, null);
+  forgotten += 1;
+  const forget = async () => {
+    await cancelAllLocalReminders();
+    await prefSet(PREF_CACHE, null);
+  };
+  // Tout de suite, puis après la synchronisation en route, qui était peut-être en train de programmer ;
+  // celle du compte suivant attend la fin de l'effacement.
+  syncChain = Promise.all([forget(), syncChain]).then(forget, forget);
+  await syncChain;
 }
 
 /** Coupe (false) ou rétablit (true) les rappels sur cet appareil. Couper annule tout. */
@@ -319,6 +326,8 @@ export function localCoverageEnd(planned: readonly PlannedReminder[], truncated:
 }
 
 let syncChain: Promise<unknown> = Promise.resolve();
+/** Augmente à chaque déconnexion : une synchronisation commencée avant s'arrête sans rien écrire. */
+let forgotten = 0;
 
 /**
  * (Re)programme les rappels du compte. Sans effet hors de l'app native. Les appels sont
@@ -345,14 +354,22 @@ async function doSync({ token, userId, texts, prompt = false, now = new Date() }
   let source: SyncResult['source'] = null;
   let agendaComplete = false;
   let generatedAt: string | null = null;
+  const session = forgotten;
   try {
     const { from, to } = reminderAgendaRange(now);
     const agenda = await fetchAgenda(token, from, to);
-    items = agenda.items;
-    source = 'network';
-    agendaComplete = agenda.truncated !== true;
-    generatedAt = typeof agenda.generatedAt === 'string' && agenda.generatedAt ? agenda.generatedAt : null;
-    await prefSet(PREF_CACHE, JSON.stringify({ userId, savedAt: now.toISOString(), items } satisfies ReminderCache));
+    if (session !== forgotten) return { outcome: 'unavailable', count: 0, source: null };
+    if (agenda.savedCopy) {
+      // L'API n'a pas répondu : ces soins se reprogramment, sans rien annoncer au serveur.
+      items = (await readCache(userId)) ?? agenda.items;
+      source = 'cache';
+    } else {
+      items = agenda.items;
+      source = 'network';
+      agendaComplete = agenda.truncated !== true;
+      generatedAt = typeof agenda.generatedAt === 'string' && agenda.generatedAt ? agenda.generatedAt : null;
+      await prefSet(PREF_CACHE, JSON.stringify({ userId, savedAt: now.toISOString(), items } satisfies ReminderCache));
+    }
   } catch (err) {
     // 401/403 : session perdue ou refusée, on ne reprogramme pas une liste peut-être périmée.
     const status = err instanceof AgendaApiError ? err.status : 0;
@@ -361,7 +378,7 @@ async function doSync({ token, userId, texts, prompt = false, now = new Date() }
       source = items ? 'cache' : null;
     }
   }
-  if (!items) return { outcome: 'unavailable', count: 0, source: null };
+  if (!items || session !== forgotten) return { outcome: 'unavailable', count: 0, source: null };
 
   // Un de plus que la limite : sait si des soins ont été écartés (couverture locale incomplète).
   const candidates = planReminders(items, { now, limit: MAX_PENDING_REMINDERS + 1 });

@@ -23,7 +23,7 @@
     "publicIntro": "Sie können jederzeit die Löschung Ihres Captivia-Kontos und aller zugehörigen Daten verlangen. So geht es.",
     "inAppTitle": "Option 1: in der App (sofort)",
     "inAppStep1": "Melden Sie sich bei Ihrem Captivia-Konto an.",
-    "inAppStep2": "Öffnen Sie Einstellungen und dann Konto.",
+    "inAppStep2": "Öffnen Sie „Konto“ und dann „Profil und Sicherheit“.",
     "inAppStep3": "Klicken Sie im Bereich „Meine Daten“ auf „Mein Konto löschen“.",
     "inAppStep4": "Geben Sie Ihr Passwort ein und bestätigen Sie. Ihr Konto wird sofort gelöscht.",
     "emailTitle": "Option 2: per E-Mail",
@@ -37,9 +37,9 @@
     "backupTitle": "Backups",
     "backupBody": "Technische Backups, die Ihre Daten noch enthalten, werden spätestens 30 Tage nach der Löschung bereinigt.",
     "exportInfoTitle": "Ihre Daten vor dem Abschied sichern",
-    "exportInfoBody": "Bevor Sie Ihr Konto löschen, können Sie unter Einstellungen, Konto, „Meine Daten“ kostenlos einen vollständigen Export Ihrer Daten (JSON-Format) herunterladen.",
+    "exportInfoBody": "Bevor Sie Ihr Konto löschen, können Sie unter Konto, Profil und Sicherheit, „Meine Daten“ kostenlos einen vollständigen Export Ihrer Daten (JSON-Format) herunterladen.",
     "backHome": "Zurück zur Startseite",
-    "pageTitle": "Ihr Konto",
+    "pageTitle": "Profil und Sicherheit",
     "pageLead": "Ihre Angaben, Ihre Sicherheit und Ihre Daten, unter Ihrer Kontrolle.",
     "profileTitle": "Profil",
     "languageHint": "Die App und Ihre E-Mails wechseln in diese Sprache.",
@@ -66,7 +66,7 @@
     "regenerateConfirm": "Der alte Link und bereits gedruckte QR-Codes funktionieren sofort nicht mehr. Fortfahren?",
     "premiumRequired": "Das öffentliche Teilen ist Premium-Konten vorbehalten.",
     "updateError": "Der öffentliche Link konnte nicht aktualisiert werden.",
-    "disabledHint": "Aktiviere den öffentlichen Link, um einen QR-Code zu erhalten.",
+    "disabledHint": "Aktivieren Sie den öffentlichen Link, um einen QR-Code zu erhalten.",
     "pageNotFound": "Diese Seite ist nicht verfügbar oder der Link wurde deaktiviert.",
     "bornIn": "{sex, select, male {Geboren {year}} female {Geboren {year}} other {Geboren {year}}}",
     "vaccinations": "Impfungen",
@@ -216,9 +216,9 @@
     "notes": "Notizen",
     "notesHelp": "Freie Notizen: Charakter, Besonderheiten, Erinnerungen…",
     "notesPlaceholder": "Notizen zu Ihrem Tier…",
-    "photoTooLarge": "Das Foto ist größer als 30 MB. Bitte wähle ein kleineres Bild.",
-    "photoUnsupported": "Dieses Fotoformat kann hier nicht gelesen werden. Bitte wähle ein JPEG-, PNG- oder WebP-Foto (auf dem iPhone: Einstellungen › Kamera › Formate › „Maximale Kompatibilität“).",
-    "photoSizeHint": "JPEG, PNG oder WebP. Das Foto wird vor dem Senden automatisch auf deinem Gerät verkleinert.",
+    "photoTooLarge": "Das Foto ist größer als 30 MB. Bitte wählen Sie ein kleineres Bild.",
+    "photoUnsupported": "Dieses Fotoformat kann hier nicht gelesen werden. Bitte wählen Sie ein JPEG-, PNG- oder WebP-Foto (auf dem iPhone: Einstellungen › Kamera › Formate › „Maximale Kompatibilität“).",
+    "photoSizeHint": "JPEG, PNG oder WebP. Das Foto wird vor dem Senden automatisch auf Ihrem Gerät verkleinert.",
     "photos": "Fotos",
     "premiumMessage": "Kostenlos begleiten Sie 1 Tier. Mit Premium begleiten Sie mehrere Tiere, jedes mit seinem eigenen Heft.",
     "premiumRequired": "Premium erforderlich",
@@ -290,13 +290,13 @@
       "illness": "Achte auf Anzeichen von Krankheit"
     },
     "medicationUnitPlaceholder": "ml / mg / Tropfen…",
-    "speciesRequired": "Bitte wähle eine Art aus",
+    "speciesRequired": "Bitte wählen Sie eine Art aus",
     "sectionErrors": {
-      "loadFailed": "Diese Daten konnten nicht geladen werden. Bitte versuche es später erneut.",
-      "saveFailed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+      "loadFailed": "Diese Daten konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.",
       "invalid": "Einige Angaben sind ungültig. Bitte überprüfe das Formular.",
       "notFound": "Dieser Eintrag existiert nicht mehr. Bitte lade die Seite neu.",
-      "unavailable": "Der Dienst ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal."
+      "unavailable": "Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es gleich noch einmal."
     },
     "list": {
       "count": "{count, plural, =0 {Keine Tiere} one {# Tier} other {# Tiere}}",
@@ -309,7 +309,6 @@
       "back": "Zurück zu meinen Tieren",
       "errorBenefit": "Das Profil wurde möglicherweise gelöscht, oder die Verbindung wurde unterbrochen.",
       "breadcrumb": "Brotkrumennavigation",
-      "gbifLabel": "GBIF-Kennung der Art",
       "summaryTitle": "Auf einen Blick",
       "unknownValue": "Keine Angabe",
       "bornOn": "Geburt: {date}",
@@ -377,7 +376,7 @@
     "emailRequired": "E-Mail erforderlich",
     "forgotPassword": "Passwort vergessen?",
     "forgotPasswordDescription": "Geben Sie Ihre E-Mail-Adresse ein: Wir senden Ihnen einen Link, um ein neues Passwort festzulegen.",
-    "forgotPasswordError": "Ein Fehler ist aufgetreten. Bitte versuche es später erneut.",
+    "forgotPasswordError": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.",
     "forgotPasswordSubmit": "Link senden",
     "forgotPasswordSuccess": "Falls ein Konto mit dieser E-Mail-Adresse existiert, wurde ein Link gesendet.",
     "forgotPasswordTitle": "Passwort vergessen",
@@ -446,7 +445,7 @@
     "noContacts": "Keine Kontakte gespeichert.",
     "share": "Gesundheitsakte teilen",
     "shareHint": "Das Gesundheitsheft wird als HTML-Datei gesendet, die jeder Browser öffnen und drucken kann: ideal für Ihre Tierarztpraxis.",
-    "shareError": "Die Gesundheitsakte konnte nicht geteilt werden. Versuchen Sie es noch einmal."
+    "shareError": "Die Gesundheitsakte konnte nicht geteilt werden. Bitte versuchen Sie es erneut."
   },
   "common": {
     "account": "Konto",
@@ -481,7 +480,6 @@
     "register": "Registrieren",
     "save": "Speichern",
     "search": "Suchen",
-    "settings": "Einstellungen",
     "shop": "Shop",
     "species": "Arten",
     "reset": "Zurücksetzen",
@@ -491,8 +489,7 @@
     "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, um fortzufahren.",
     "agenda": "Pflegekalender",
     "designHabitat": "Lebensraum planen",
-    "careAgenda": "Kalender",
-    "animalGame": "Spiel"
+    "careAgenda": "Kalender"
   },
   "disclaimers": {
     "affiliate": "Affiliate-Link",
@@ -524,13 +521,14 @@
   "nav": {
     "species": "Arten",
     "agenda": "Kalender",
-    "transparency": "Transparenz",
     "account": "Konto",
     "guest": "Gast",
     "createAccount": "Konto erstellen",
     "community": "Gemeinschaft",
     "soon": "Bald",
-    "habitat": "Habitatplaner"
+    "habitat": "Habitatplaner",
+    "today": "Heute",
+    "pricing": "Preise"
   },
   "grade": {
     "bronze": "Bronze",
@@ -879,7 +877,7 @@
     "pushBlocked": "Benachrichtigungen sind für diese Website blockiert. Erlaube sie in den Browsereinstellungen und lade die Seite neu.",
     "pushUnsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen.",
     "pushUnavailable": "Push-Benachrichtigungen sind derzeit nicht verfügbar.",
-    "pushError": "Das Benachrichtigungs-Abonnement konnte nicht geändert werden. Bitte versuche es erneut.",
+    "pushError": "Das Benachrichtigungs-Abonnement konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
     "enabled": "Aktiviert",
     "feeding": "Fütterung",
     "health": "Gesundheit",
@@ -889,7 +887,7 @@
     "myTypes": "Meine Anpassung",
     "myTypesHint": "Starten Sie mit einer Idee unten oder legen Sie eine eigene an: Captivia meldet sich zur gewählten Uhrzeit.",
     "nettoyage": "Reinigung",
-    "noNotificationsSaved": "Keine Benachrichtigungen gespeichert. Nutze den Tab „Konfigurieren“, um welche hinzuzufügen.",
+    "noNotificationsSaved": "Keine Benachrichtigungen gespeichert. Nutzen Sie den Tab „Konfigurieren“, um welche hinzuzufügen.",
     "nourrissage": "Fütterung",
     "preferences": "Einstellungen",
     "recurrence": "Wiederholung",
@@ -965,9 +963,10 @@
     "sendTest": "Test senden",
     "testSent": "Benachrichtigung gesendet.",
     "testPartial": "Einige Benachrichtigungen konnten nicht gesendet werden.",
-    "noRecipient": "Kein aktiver Empfänger. Aktiviere Benachrichtigungen auf einem Gerät.",
+    "noRecipient": "Kein aktiver Empfänger. Aktivieren Sie Benachrichtigungen auf einem Gerät.",
     "testFailed": "Die Testbenachrichtigung konnte nicht gesendet werden.",
     "timeZone": "Zeitzone",
+    "timeZoneHint": "Ihre Erinnerungen richten sich nach dieser Zeitzone.",
     "deliveryWindow": "Erlaubte Versandzeiten",
     "windowStart": "Versandbeginn",
     "windowEnd": "Versandende",
@@ -990,7 +989,7 @@
     "changePasswordError": "Das Passwort konnte nicht geändert werden. Prüfen Sie Ihr aktuelles Passwort.",
     "currentPassword": "Aktuelles Passwort",
     "currentPasswordRequired": "Geben Sie Ihr aktuelles Passwort ein.",
-    "mustBeLoggedIn": "Du musst angemeldet sein, um das Passwort zu ändern.",
+    "mustBeLoggedIn": "Sie müssen angemeldet sein, um das Passwort zu ändern.",
     "newPassword": "Neues Passwort",
     "passwordNotDisplayed": "Ihr Passwort wird aus Sicherheitsgründen nicht angezeigt. Sie können es unten ändern oder die Funktion"
   },
@@ -1042,10 +1041,10 @@
     "notificationsDescription": "Woran Captivia Sie erinnert, zu welcher Uhrzeit und wie Sie benachrichtigt werden.",
     "subscription": "Premium-Abo",
     "subscriptionDescription": "Kostenlos für ein Tier. Premium für mehrere.",
-    "title": "Einstellungen",
+    "title": "Konto",
     "lead": "Ihr Profil, Ihre Erinnerungen und Ihr Tarif, einmal eingestellt.",
-    "breadcrumbLabel": "Zurück zu den Einstellungen",
-    "sectionsLabel": "Bereiche der Einstellungen",
+    "breadcrumbLabel": "Zurück zum Konto",
+    "sectionsLabel": "Bereiche des Kontos",
     "profileLabel": "Ihr Profil",
     "accountTitle": "Profil und Sicherheit",
     "notificationsTitle": "Erinnerungen und Benachrichtigungen",
@@ -1332,8 +1331,8 @@
     "title": "Premium-Abo",
     "yearly": "Jährlich",
     "inAppOnly": "Abonnement in der Captivia-App verfügbar",
-    "inAppOnlyHint": "Lade die App im App Store oder bei Google Play herunter, um ein Abonnement abzuschließen. Auf der Website wird keine Zahlung angeboten.",
-    "statusTitle": "Dein Abonnement",
+    "inAppOnlyHint": "Laden Sie die App im App Store oder bei Google Play herunter, um ein Abonnement abzuschließen. Auf der Website wird keine Zahlung angeboten.",
+    "statusTitle": "Ihr Abonnement",
     "sourceLabel": "Abgeschlossen über",
     "sourceAPPLE": "App Store",
     "sourceGOOGLE": "Google Play",
@@ -1341,7 +1340,7 @@
     "renewsOn": "Automatische Verlängerung am {date}",
     "endsOn": "Premium-Zugang bis {date}",
     "billingIssue": "Zahlungsproblem: Aktualisieren Sie Ihre Zahlungsmethode im Store.",
-    "expired": "Dein Abonnement ist abgelaufen.",
+    "expired": "Ihr Abonnement ist abgelaufen.",
     "manage": "Abonnement verwalten",
     "benefitHabitat": "Habitatplaner: Einrichtung verschieben und mehrere Projekte speichern"
   },
@@ -1361,13 +1360,13 @@
     "backHome": "Zurück zur Startseite",
     "contactBody": "Eine Frage zu unserem Geschäftsmodell, den Affiliate-Links oder Ihren Daten? Schreiben Sie uns:",
     "contactTitle": "Kontakt",
-    "dataDeletion": "Sie können Ihr Konto und alle zugehörigen Daten jederzeit unter <link>Einstellungen, Bereich Konto</link> löschen.",
-    "dataExport": "Sie können alle Ihre Daten kostenlos unter <link>Einstellungen, Bereich Konto</link> exportieren.",
+    "dataDeletion": "Sie können Ihr Konto und alle zugehörigen Daten jederzeit unter <link>Konto, Bereich Profil und Sicherheit</link> löschen.",
+    "dataExport": "Sie können alle Ihre Daten kostenlos unter <link>Konto, Bereich Profil und Sicherheit</link> exportieren.",
     "dataMore": "Datenschutzerklärung lesen",
     "dataNoSale": "Wir verkaufen oder vermieten Ihre personenbezogenen Daten nicht und nutzen sie nicht für Werbung.",
     "dataNoTrackers": "Keine Werbe-Cookies und keine Reichweitenmessung durch Dritte: Es werden nur unbedingt erforderliche Speicherungen (Anmeldung, Sprache) verwendet.",
     "dataPrivate": "Die Profile Ihrer Tiere sind standardmäßig privat. Das öffentliche Teilen eines Tieres ist freiwillig: Sie aktivieren es selbst und können es jederzeit deaktivieren.",
-    "dataTitle": "Deine Daten",
+    "dataTitle": "Ihre Daten",
     "intro": "Wie Captivia finanziert wird, wie mögliche Partnerlinks gekennzeichnet würden und was wir mit Ihren Daten tun – und was nicht.",
     "metaDescription": "Wie Captivia finanziert wird, wie seine Affiliate-Links funktionieren und was mit Ihren Daten geschieht.",
     "missionBody": "Captivia hilft Tierhalterinnen und Tierhaltern, auch von Exoten, ihre Tiere mithilfe von Informationen aus offenen Quellen besser zu verstehen und zu versorgen. Diese Informationen ersetzen keinen tierärztlichen Rat.",
@@ -1380,7 +1379,8 @@
     "openDataBody": "Die Profile stützen sich auf GBIF, Wikipedia, Wikidata, Species+ (CITES), PubMed, Open Pet Food Facts, iNaturalist und Encyclopedia of Life. Diese Quellen erhalten von uns keine personenbezogenen Daten.",
     "openDataMore": "Quellen und Lizenzen ansehen",
     "openDataTitle": "Offene Daten",
-    "title": "Transparenz und Affiliate-Links"
+    "title": "Transparenz und Affiliate-Links",
+    "affiliateNone": "Derzeit werden keine Affiliate-Links angezeigt und keine Partnershops geführt."
   },
   "seo": {
     "accountDeletionDescription": "So löschen Sie Ihr Captivia-Konto und Ihre personenbezogenen Daten, in der App oder per E-Mail.",
@@ -1393,7 +1393,7 @@
     "loginTitle": "Anmelden",
     "registerTitle": "Registrieren",
     "resetPasswordTitle": "Passwort zurücksetzen",
-    "settingsTitle": "Einstellungen",
+    "settingsTitle": "Konto",
     "speciesDescription": "{name}: praktisches Artenporträt zu Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
     "speciesFallbackDescription": "Praktisches Artenporträt: Lebensraum, Ernährung, Verhalten, Gesundheit und Rechtslage.",
     "speciesTitle": "Artenporträt",
@@ -1407,7 +1407,10 @@
     "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
     "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
     "readingsTitle": "Habitatwerte",
-    "expensesTitle": "Ausgaben"
+    "expensesTitle": "Ausgaben",
+    "offlineTitle": "Offline",
+    "guidesTitle": "Einrichtungsratgeber",
+    "guidesDescription": "Richten Sie einen passenden Lebensraum für Ihr Tier ein: Platz, Ausstattung, Einrichtung und Pflege, mit Quellen zum Weiterlesen."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -1505,8 +1508,8 @@
     "logoutAllDescription": "Meldet Captivia auf allen Ihren Geräten (Telefone, Browser) ab, auch auf diesem. Nützlich, wenn Sie ein Gerät verlieren.",
     "logoutAllButton": "Von allen Geräten abmelden",
     "logoutAllLoading": "Abmeldung…",
-    "logoutAllError": "Die Abmeldung von allen Geräten ist fehlgeschlagen. Bitte versuche es erneut.",
-    "accessRevokedNotice": "Auch der Abo-Link des Pflegekalenders und die Push-Benachrichtigungen werden deaktiviert: Erzeuge den Link im Pflegekalender neu und aktiviere die Benachrichtigungen wieder."
+    "logoutAllError": "Die Abmeldung von allen Geräten ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "accessRevokedNotice": "Auch der Abo-Link des Pflegekalenders und die Push-Benachrichtigungen werden deaktiviert: Erzeugen Sie den Link im Pflegekalender neu und aktivieren Sie die Benachrichtigungen wieder."
   },
   "emailVerification": {
     "bannerText": "Bestätigen Sie Ihre E-Mail-Adresse: Wir haben Ihnen einen Bestätigungslink gesendet.",
@@ -1514,7 +1517,7 @@
     "bannerSending": "Wird gesendet…",
     "bannerSent": "E-Mail gesendet. Sehen Sie auch in Ihrem Spam-Ordner nach.",
     "bannerTooSoon": "Gerade wurde eine E-Mail gesendet. Versuchen Sie es in einer Minute erneut.",
-    "bannerError": "Senden fehlgeschlagen. Bitte versuche es später erneut.",
+    "bannerError": "Senden fehlgeschlagen. Bitte versuchen Sie es später erneut.",
     "bannerDismiss": "Ausblenden",
     "pageTitle": "Bestätigung Ihrer E-Mail-Adresse",
     "verifying": "Wird überprüft…",
@@ -1529,7 +1532,7 @@
   },
   "guest": {
     "entryTitle": "Beginnen Sie das Gesundheitsheft Ihres Tieres",
-    "entryText": "Ohne E-Mail und Passwort: 1 Tier, sein vollständiges Gesundheitsheft, Erinnerungen und Pflegekalender. Erstelle jederzeit ein Konto, nichts geht verloren.",
+    "entryText": "Ohne E-Mail und Passwort: 1 Tier, sein vollständiges Gesundheitsheft, Erinnerungen und Pflegekalender. Erstellen Sie jederzeit ein Konto, nichts geht verloren.",
     "entryTry": "Ohne Konto ausprobieren",
     "entryStarting": "Heft wird geöffnet…",
     "entryLogin": "Ich habe bereits ein Konto",
@@ -1537,8 +1540,8 @@
     "startError": "Die Testversion kann gerade nicht geöffnet werden. Versuchen Sie es gleich noch einmal.",
     "startTooMany": "Zu viele Testversionen aus diesem Netzwerk. Versuchen Sie es in einer Stunde erneut oder melden Sie sich an.",
     "bannerTitle": "Sichern Sie Ihre Daten",
-    "bannerTextNamed": "{name} und sein Heft sind nur auf diesem Gerät verfügbar. Erstelle ein Konto: Nichts geht verloren.",
-    "bannerText": "Dein Heft ist nur auf diesem Gerät verfügbar. Erstelle ein Konto: Nichts geht verloren.",
+    "bannerTextNamed": "{name} und sein Heft sind nur auf diesem Gerät verfügbar. Erstellen Sie ein Konto: Nichts geht verloren.",
+    "bannerText": "Ihr Heft ist nur auf diesem Gerät verfügbar. Erstellen Sie ein Konto: Nichts geht verloren.",
     "bannerAction": "Konto erstellen",
     "bannerDismiss": "Ausblenden",
     "lockedTitle": "Ein zweites Tier hinzufügen",
@@ -1555,13 +1558,13 @@
     "upgradeSuccess": "Konto erstellt. Ein Bestätigungslink wurde an {email} gesendet.",
     "upgradeEmailTaken": "Für diese Adresse gibt es bereits ein Konto. Wählen Sie eine andere: Konten werden nicht zusammengeführt.",
     "upgradeError": "Das Konto konnte nicht erstellt werden. Versuchen Sie es gleich noch einmal.",
-    "upgradeAlreadyAccount": "Dein Konto ist erstellt: {email}.",
+    "upgradeAlreadyAccount": "Ihr Konto ist erstellt: {email}.",
     "upgradeNoSession": "Auf diesem Gerät gibt es keine Sitzung ohne Konto.",
     "upgradeBack": "Zurück zu meinen Tieren",
     "requiresAccount": "Mit einem Konto verfügbar",
-    "publicLinkNote": "Die öffentliche Seite des Tieres (QR-Code) erfordert ein Konto. Erstelle es: Nichts geht verloren.",
+    "publicLinkNote": "Die öffentliche Seite des Tieres (QR-Code) erfordert ein Konto. Erstellen Sie es: Nichts geht verloren.",
     "calendarNote": "Das Abonnieren Ihres Pflegekalenders (Google, Apple, Outlook) erfordert ein Konto. Erstellen Sie es: Nichts geht verloren.",
-    "subscriptionNote": "Premium wird mit einem Konto abgeschlossen. Erstelle zuerst eines: Dein Tier und sein Heft bleiben erhalten.",
+    "subscriptionNote": "Premium wird mit einem Konto abgeschlossen. Erstellen Sie zuerst eines: Ihr Tier und sein Heft bleiben erhalten.",
     "passwordNote": "Sie nutzen Captivia ohne Konto: Es gibt kein Passwort. Erstellen Sie ein Konto, um eines festzulegen.",
     "emailChannelNote": "Erinnerungen per E-Mail: mit einem Konto verfügbar. Bis dahin benachrichtigt Sie Captivia per Mitteilung.",
     "accountNoEmail": "Keine E-Mail-Adresse: Sie nutzen Captivia ohne Konto.",
@@ -1765,7 +1768,8 @@
     "photoBy": "Foto",
     "more": "{count, plural, one {Letzten Steckbrief anzeigen} other {# weitere Steckbriefe anzeigen}}",
     "moreFailed": "Weitere Ergebnisse konnten nicht geladen werden. Bitte erneut versuchen.",
-    "textureCredit": "Fotografische Textur, durch Spiegelung wiederholt:"
+    "textureCredit": "Fotografische Textur, durch Spiegelung wiederholt:",
+    "photoCredits": "Bildnachweise"
   },
   "photoPicker": {
     "header": "Foto Ihres Tieres",
@@ -2531,7 +2535,10 @@
     "invalid": "Einige Angaben sind ungültig. Bitte prüfen Sie das Formular.",
     "notFound": "Dieser Eintrag wurde nicht gefunden. Möglicherweise wurde er gelöscht.",
     "tooManyRequests": "Zu viele Versuche hintereinander. Warten Sie eine Minute, bevor Sie es erneut versuchen.",
-    "generic": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal."
+    "generic": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+    "offlineWrite": "Keine Verbindung: Es wurde nichts gespeichert. Wiederholen Sie den Vorgang, sobald das Netz zurück ist.",
+    "offlineSent": "Die Verbindung brach beim Senden ab. Prüfen Sie, ob es gespeichert wurde, bevor Sie es wiederholen.",
+    "offlineRead": "Keine Verbindung: Diese Angaben wurden auf diesem Gerät noch nicht geöffnet."
   },
   "guides": {
     "title": "Einrichtungsratgeber",
@@ -3321,7 +3328,8 @@
     "sheets": "Steckbriefe",
     "habitat": "Habitatplaner",
     "guides": "Ratgeber",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "dangers": "Gefahren"
   },
   "habitatReadings": {
     "title": "Habitatwerte",
@@ -3528,5 +3536,28 @@
   },
   "files": {
     "ready": "Datei weitergegeben."
+  },
+  "offline": {
+    "saved": "Offline, Stand vom {date}.",
+    "notice": "Offline. Was Sie bereits geöffnet haben, bleibt lesbar.",
+    "unreachable": "Captivia antwortet nicht, Stand vom {date}.",
+    "back": "Wieder online. Angezeigter Stand: {date}.",
+    "agendaUntil": "Kalender bekannt bis {date}.",
+    "refresh": "Aktualisieren",
+    "pageTitle": "Seite offline nicht verfügbar",
+    "pageText": "Captivia bewahrt auf diesem Gerät die Seiten auf, die Sie bereits geöffnet haben. Diese hier erscheint, sobald das Netz zurück ist.",
+    "pageLinks": "Ohne Netz lesbar"
+  },
+  "pwa": {
+    "name": "Captivia, Gesundheitsheft für Tiere",
+    "description": "Impfungen, Behandlungen, Gewicht und Termine Ihrer Tiere, mit rechtzeitigen Erinnerungen und Steckbriefen je Art.",
+    "shotToday": "Der Tag Ihrer Tiere",
+    "shotAgenda": "Der Pflegekalender",
+    "shotRecord": "Die Akte eines Tieres",
+    "installTitle": "Captivia als App installieren",
+    "installText": "Die App öffnet sich mit dem Tag Ihrer Tiere, und ihr Heft bleibt auch ohne Netz lesbar.",
+    "installAction": "Installieren",
+    "installSteps": "Tippen Sie auf „Teilen“, dann auf „Zum Home-Bildschirm“.",
+    "installDismiss": "Nicht mehr vorschlagen"
   }
 }

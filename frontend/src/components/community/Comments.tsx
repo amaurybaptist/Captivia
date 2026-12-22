@@ -143,7 +143,7 @@ export function CommentItem({
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <CommunityAvatar url={comment.author.avatarUrl} size={28} />
         {handle ? (
-          <Link href={communityProfilePath(handle)} className="text-ui font-semibold text-ink no-underline hover:text-accent-text hover:underline">
+          <Link href={communityProfilePath(handle)} className="cv-hit text-ui font-semibold text-ink no-underline hover:text-accent-text hover:underline">
             @{handle}
           </Link>
         ) : (

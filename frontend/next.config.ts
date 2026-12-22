@@ -78,13 +78,17 @@ const webConfig: NextConfig = {
         headers: SECURITY_HEADERS,
       },
       {
-        // Service worker Web Push (W3-03) : toujours revalidé pour qu'une mise à jour soit
+        // Service worker (notifications, pages hors ligne) : toujours revalidé pour qu'une mise à jour soit
         // détectée sans attendre l'expiration d'un cache.
         source: '/sw.js',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
           { key: 'Service-Worker-Allowed', value: '/' },
         ],
+      },
+      {
+        source: '/manifest-:locale.webmanifest',
+        headers: [{ key: 'Content-Type', value: 'application/manifest+json; charset=utf-8' }],
       },
     ];
   },

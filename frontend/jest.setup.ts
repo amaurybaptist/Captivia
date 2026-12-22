@@ -40,7 +40,7 @@ global.fetch = jest.fn();
 // jsdom does not provide matchMedia. Model the light system preference by default and retain
 // listeners so components can subscribe/unsubscribe as they do in a browser.
 const mediaQueryLists = new Map<string, MediaQueryList>();
-window.matchMedia = jest.fn((media: string) => {
+globalThis.matchMedia = jest.fn((media: string) => {
   const existing = mediaQueryLists.get(media);
   if (existing) return existing;
 
@@ -69,26 +69,4 @@ window.matchMedia = jest.fn((media: string) => {
   } as unknown as MediaQueryList;
   mediaQueryLists.set(media, list);
   return list;
-});
-
-// Setup localStorage mock
-const localStorageMock = (() => {
-  let store: Record<string, string> = {};
-
-  return {
-    getItem: (key: string) => store[key] || null,
-    setItem: (key: string, value: string) => {
-      store[key] = value.toString();
-    },
-    removeItem: (key: string) => {
-      delete store[key];
-    },
-    clear: () => {
-      store = {};
-    },
-  };
-})();
-
-Object.defineProperty(window, 'localStorage', {
-  value: localStorageMock,
 });

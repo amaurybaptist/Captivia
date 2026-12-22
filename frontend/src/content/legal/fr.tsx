@@ -368,11 +368,11 @@ export function buildFrContent(locale: string): LegalContent {
               <UL>
                 <li>
                   <strong>Export gratuit</strong> de vos données dans un format lisible par machine (JSON) :{' '}
-                  {L(LEGAL_ROUTES.accountSettings, 'Paramètres > Compte')}.
+                  {L(LEGAL_ROUTES.accountSettings, 'Compte > Profil et sécurité')}.
                 </li>
                 <li>
                   <strong>Suppression de votre compte</strong> et de toutes les données associées :{' '}
-                  {L(LEGAL_ROUTES.accountSettings, 'Paramètres > Compte')} (voir aussi{' '}
+                  {L(LEGAL_ROUTES.accountSettings, 'Compte > Profil et sécurité')} (voir aussi{' '}
                   {L(LEGAL_ROUTES.accountDeletion, 'Supprimer mon compte')}).
                 </li>
                 <li>
@@ -463,7 +463,7 @@ export function buildFrContent(locale: string): LegalContent {
               </P>
               <P>
                 Vous pouvez supprimer votre compte à tout moment et gratuitement depuis{' '}
-                {L(LEGAL_ROUTES.accountSettings, 'Paramètres > Compte')}.
+                {L(LEGAL_ROUTES.accountSettings, 'Compte > Profil et sécurité')}.
               </P>
             </>
           ),

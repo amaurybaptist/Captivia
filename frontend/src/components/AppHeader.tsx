@@ -8,13 +8,16 @@ import { useAuth } from '@/contexts/AuthContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ThemeToggle } from '@/components/ThemePreference';
+import { useCommunityAvailability } from '@/components/community/useCommunityAvailability';
+import { APP_HOME_PATH, SHOP_ENABLED } from '@/lib/config';
 import { GUEST_UPGRADE_PATH } from '@/lib/guest';
+import { IS_MOBILE_BUILD } from '@/lib/platform';
 
 type NavItem = {
   href: string;
   label: string;
-  /** Rubrique active : la page courante appartient à cette entrée. */
-  isActive: (path: string) => boolean;
+  /** Préfixes de chemin qui rendent l'entrée active. */
+  match: string[];
 };
 
 const startsWithSegment = (path: string, segment: string) =>
@@ -82,33 +85,28 @@ export function AppHeader() {
     };
   }, [menuOpen]);
 
-  const items: NavItem[] = [
-    {
-      href: '/especes',
-      label: t('nav.species'),
-      isActive: (p) => startsWithSegment(p, '/especes') || startsWithSegment(p, '/species'),
-    },
-    { href: '/jeu', label: t('common.animalGame'), isActive: (p) => startsWithSegment(p, '/jeu') },
-    { href: '/habitat', label: t('nav.habitat'), isActive: (p) => startsWithSegment(p, '/habitat') },
-    { href: '/magasin', label: t('common.shop'), isActive: (p) => startsWithSegment(p, '/magasin') },
-    ...(user
-      ? [
-          {
-            href: '/mes-animaux',
-            label: t('common.myAnimals'),
-            isActive: (p: string) => startsWithSegment(p, '/mes-animaux'),
-          },
-          { href: '/agenda', label: t('nav.agenda'), isActive: (p: string) => startsWithSegment(p, '/agenda') },
-        ]
-      : []),
-    {
-      href: '/transparency',
-      label: t('nav.transparency'),
-      isActive: (p) => startsWithSegment(p, '/transparency'),
-    },
-  ];
+  const communityOpen = useCommunityAvailability(Boolean(user)) === 'available';
+  // Connecté : les destinations de l'app, sous les mêmes noms. Visiteur : ce qui se consulte sans
+  // compte. Les pages légales et la transparence sont au pied de page.
+  const items: NavItem[] = user
+    ? [
+        { href: APP_HOME_PATH, label: t('nav.today'), match: ['/mes-animaux'] },
+        { href: '/agenda', label: t('nav.agenda'), match: ['/agenda'] },
+        { href: '/especes', label: t('nav.species'), match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'] },
+        ...(communityOpen ? [{ href: '/communaute', label: t('nav.community'), match: ['/communaute'] }] : []),
+      ]
+    : [
+        { href: '/especes', label: t('nav.species'), match: ['/especes', '/species'] },
+        { href: '/habitat', label: t('nav.habitat'), match: ['/habitat'] },
+        { href: '/guides', label: t('learnNav.guides'), match: ['/guides'] },
+        { href: '/jeu', label: t('learnNav.quiz'), match: ['/jeu'] },
+        ...(SHOP_ENABLED ? [{ href: '/magasin', label: t('common.shop'), match: ['/magasin'] }] : []),
+        // L'app native n'a pas de page d'accueil commerciale : l'offre s'y ouvre depuis le compte.
+        ...(IS_MOBILE_BUILD ? [] : [{ href: '/#landing-offer', label: t('nav.pricing'), match: [] }]),
+      ];
+  const isActive = (item: NavItem) => item.match.some((segment) => startsWithSegment(pathname, segment));
 
-  const settingsActive = startsWithSegment(pathname, '/parametres');
+  const settingsActive = startsWithSegment(pathname, '/parametres') || startsWithSegment(pathname, '/depenses');
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   const authState = user ? 'user' : 'guest';
@@ -131,7 +129,7 @@ export function AppHeader() {
           <nav className="site-nav" aria-label={t('home.mainNavigation')}>
             <ul className="site-nav__list">
               {items.map((item) => {
-                const active = item.isActive(pathname);
+                const active = isActive(item);
                 return (
                   <li key={item.href}>
                     <Link href={item.href} className="site-nav__link" aria-current={active ? 'page' : undefined}>
@@ -158,7 +156,7 @@ export function AppHeader() {
                     <span className="site-account__initials" aria-hidden="true">
                       {initials}
                     </span>
-                    <span className="site-account__label">{t('common.settings')}</span>
+                    <span className="site-account__label">{t('nav.account')}</span>
                   </Link>
                   {guestSession ? (
                     <Link href={GUEST_UPGRADE_PATH} className="site-header__cta site-header__nav-only">
@@ -206,7 +204,7 @@ export function AppHeader() {
             <nav className="cv-container" aria-label={t('home.mobileNavigation')}>
               <ul className="site-menu__list">
                 {items.map((item) => {
-                  const active = item.isActive(pathname);
+                  const active = isActive(item);
                   return (
                     <li key={item.href}>
                       <Link
@@ -228,7 +226,7 @@ export function AppHeader() {
                       aria-current={settingsActive ? 'page' : undefined}
                       onClick={closeMenu}
                     >
-                      {t('common.settings')}
+                      {t('nav.account')}
                     </Link>
                   </li>
                 )}

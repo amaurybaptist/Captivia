@@ -3,6 +3,7 @@ import { act, render } from '@testing-library/react';
 const mockNative = new Map<string, string>();
 let mockGate: Promise<void> = Promise.resolve();
 const mockPush = jest.fn();
+const mockClearReminders = jest.fn(async () => undefined);
 const mockListener = async () => ({ remove: async () => undefined });
 jest.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock('@capacitor/core', () => ({
@@ -34,7 +35,7 @@ jest.mock('@capacitor/local-notifications', () => ({ LocalNotifications: { addLi
 jest.mock('@capacitor/push-notifications', () => ({ PushNotifications: { addListener: () => mockListener() } }));
 jest.mock('@/lib/local-reminders', () => ({
   syncLocalReminders: async () => ({ outcome: 'error' }),
-  clearLocalReminders: async () => undefined,
+  clearLocalReminders: () => mockClearReminders(),
 }));
 jest.mock('@/lib/purchases', () => ({ syncPurchasesUser: async () => undefined }));
 jest.mock('@/lib/native-appearance', () => ({ followAppearance: () => () => undefined }));
@@ -70,6 +71,7 @@ async function restart() {
 beforeEach(() => {
   mockNative.clear();
   mockPush.mockClear();
+  mockClearReminders.mockClear();
   localStorage.clear();
 });
 
@@ -87,3 +89,17 @@ it('aucune session sur l’appareil : la photo n’est attribuée à personne et
   expect(mockPush).not.toHaveBeenCalled();
   expect(mockNative.has('captivia.photo.pending')).toBe(false);
 }, 10_000);
+
+it('session lue après le délai de garde : les rappels programmés restent ; sans session, ils partent', async () => {
+  mockNative.set('token', `x.${btoa(JSON.stringify({ exp: 9_999_999_999 }))}.y`);
+  mockNative.set('refreshToken', 'r');
+  mockNative.set('user', JSON.stringify({ id: 'u' }));
+  await restart();
+  expect(mockClearReminders).not.toHaveBeenCalled();
+
+  mockNative.clear();
+  localStorage.clear();
+  mockPush.mockClear();
+  await restart();
+  expect(mockClearReminders).toHaveBeenCalledTimes(1);
+}, 15_000);

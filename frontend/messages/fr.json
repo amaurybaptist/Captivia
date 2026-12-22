@@ -23,7 +23,7 @@
     "publicIntro": "Vous pouvez demander la suppression de votre compte Captivia et de toutes les données associées à tout moment. Voici comment faire.",
     "inAppTitle": "Option 1 : depuis l'application (immédiat)",
     "inAppStep1": "Connectez-vous à votre compte Captivia.",
-    "inAppStep2": "Ouvrez Paramètres, puis Compte.",
+    "inAppStep2": "Ouvrez Compte, puis Profil et sécurité.",
     "inAppStep3": "Dans la section « Mes données », cliquez sur « Supprimer mon compte ».",
     "inAppStep4": "Saisissez votre mot de passe et confirmez. Votre compte est supprimé immédiatement.",
     "emailTitle": "Option 2 : par e-mail",
@@ -37,9 +37,9 @@
     "backupTitle": "Sauvegardes",
     "backupBody": "Les sauvegardes techniques qui contiennent encore vos données sont purgées dans un délai maximal de 30 jours après la suppression.",
     "exportInfoTitle": "Récupérer vos données avant de partir",
-    "exportInfoBody": "Avant de supprimer votre compte, vous pouvez télécharger gratuitement l'export complet de vos données (format JSON) depuis Paramètres, Compte, « Mes données ».",
+    "exportInfoBody": "Avant de supprimer votre compte, vous pouvez télécharger gratuitement l'export complet de vos données (format JSON) depuis Compte, Profil et sécurité, « Mes données ».",
     "backHome": "Retour à l'accueil",
-    "pageTitle": "Votre compte",
+    "pageTitle": "Profil et sécurité",
     "pageLead": "Vos informations, votre sécurité et vos données, sous votre contrôle.",
     "profileTitle": "Profil",
     "languageHint": "L’application et vos e-mails passent dans cette langue.",
@@ -243,7 +243,7 @@
     "unknown": "Inconnu",
     "vaccinations": {
       "add": "Ajouter un vaccin",
-      "batchNumber": "N° de lot",
+      "batchNumber": "Numéro de lot",
       "date": "Date",
       "delete": "Supprimer",
       "deleteConfirm": "Supprimer cette vaccination ?",
@@ -260,7 +260,7 @@
       "nextDueBeforeDate": "Le rappel ne peut pas être antérieur à la date du vaccin."
     },
     "vetAppointments": {
-      "add": "Ajouter un RDV",
+      "add": "Ajouter un rendez-vous",
       "cancel": "Annuler",
       "date": "Date et heure",
       "delete": "Supprimer",
@@ -269,13 +269,13 @@
       "noData": "Aucun rendez-vous vétérinaire.",
       "notes": "Notes",
       "reason": "Motif",
-      "reminderJ1": "Rappel J-1",
-      "reminderJ7": "Rappel J-7",
+      "reminderJ1": "Rappel la veille",
+      "reminderJ7": "Rappel une semaine avant",
       "reminders": "Rappels",
       "statusCancelled": "Annulé",
       "statusDone": "Fait",
       "statusScheduled": "À venir",
-      "title": "RDV vétérinaires",
+      "title": "Rendez-vous vétérinaires",
       "vetName": "Vétérinaire",
       "statusToConfirm": "À confirmer"
     },
@@ -309,7 +309,6 @@
       "back": "Retour à mes animaux",
       "errorBenefit": "La fiche a peut-être été supprimée, ou la connexion a été interrompue.",
       "breadcrumb": "Fil d'Ariane",
-      "gbifLabel": "Identifiant GBIF de l'espèce",
       "summaryTitle": "En bref",
       "unknownValue": "Non renseigné",
       "bornOn": "Naissance : {date}",
@@ -481,7 +480,6 @@
     "register": "S'inscrire",
     "save": "Enregistrer",
     "search": "Rechercher",
-    "settings": "Paramètres",
     "shop": "Magasin",
     "species": "Espèces",
     "reset": "Réinitialiser",
@@ -491,8 +489,7 @@
     "sessionExpired": "Votre session a expiré. Reconnectez-vous pour continuer.",
     "agenda": "Agenda des soins",
     "designHabitat": "Préparer son habitat",
-    "careAgenda": "Agenda",
-    "animalGame": "Jeu"
+    "careAgenda": "Agenda"
   },
   "disclaimers": {
     "affiliate": "Lien affilié",
@@ -524,13 +521,14 @@
   "nav": {
     "species": "Espèces",
     "agenda": "Agenda",
-    "transparency": "Transparence",
     "account": "Compte",
     "guest": "Invité",
     "createAccount": "Créer un compte",
     "community": "Communauté",
     "soon": "Bientôt",
-    "habitat": "Atelier d’habitat"
+    "habitat": "Atelier d’habitat",
+    "today": "Aujourd’hui",
+    "pricing": "Tarifs"
   },
   "grade": {
     "bronze": "Bronze",
@@ -975,6 +973,7 @@
     "noRecipient": "Aucun destinataire actif. Activez les notifications sur un appareil.",
     "testFailed": "La notification de test n’a pas pu être envoyée.",
     "timeZone": "Fuseau horaire",
+    "timeZoneHint": "Vos rappels arrivent à l’heure de ce fuseau.",
     "deliveryWindow": "Heures autorisées pour les envois",
     "windowStart": "Début des envois",
     "windowEnd": "Fin des envois",
@@ -1049,10 +1048,10 @@
     "notificationsDescription": "Ce que Captivia vous rappelle, à quelle heure, et comment il vous prévient.",
     "subscription": "Abonnement Premium",
     "subscriptionDescription": "Gratuit pour un animal. Premium pour en suivre plusieurs.",
-    "title": "Paramètres",
+    "title": "Compte",
     "lead": "Votre profil, vos rappels et votre formule, réglés une fois pour toutes.",
-    "breadcrumbLabel": "Retour aux paramètres",
-    "sectionsLabel": "Rubriques des paramètres",
+    "breadcrumbLabel": "Retour au compte",
+    "sectionsLabel": "Rubriques du compte",
     "profileLabel": "Votre profil",
     "accountTitle": "Profil et sécurité",
     "notificationsTitle": "Rappels et notifications",
@@ -1361,8 +1360,8 @@
     "backHome": "Retour à l'accueil",
     "contactBody": "Une question sur notre modèle économique, l'affiliation ou vos données ? Écrivez-nous :",
     "contactTitle": "Contact",
-    "dataDeletion": "Vous pouvez supprimer votre compte et toutes les données associées à tout moment depuis <link>Paramètres, rubrique Compte</link>.",
-    "dataExport": "Vous pouvez exporter gratuitement toutes vos données depuis <link>Paramètres, rubrique Compte</link>.",
+    "dataDeletion": "Vous pouvez supprimer votre compte et toutes les données associées à tout moment depuis <link>Compte, rubrique Profil et sécurité</link>.",
+    "dataExport": "Vous pouvez exporter gratuitement toutes vos données depuis <link>Compte, rubrique Profil et sécurité</link>.",
     "dataMore": "Lire la politique de confidentialité",
     "dataNoSale": "Nous ne vendons ni ne louons vos données personnelles et ne les utilisons pas à des fins publicitaires.",
     "dataNoTrackers": "Aucun cookie publicitaire ni outil de mesure d'audience tiers : seuls des traceurs strictement nécessaires (connexion, langue) sont utilisés.",
@@ -1380,7 +1379,8 @@
     "openDataBody": "Les fiches s'appuient sur GBIF, Wikipédia, Wikidata, Species+ (CITES), PubMed, Open Pet Food Facts, iNaturalist et Encyclopedia of Life. Ces sources ne reçoivent aucune donnée personnelle de notre part.",
     "openDataMore": "Voir les sources et licences",
     "openDataTitle": "Des données ouvertes",
-    "title": "Transparence et affiliation"
+    "title": "Transparence et affiliation",
+    "affiliateNone": "Aucun lien d’affiliation n’est affiché aujourd’hui, et aucune boutique partenaire n’est référencée."
   },
   "seo": {
     "accountDeletionDescription": "Comment supprimer votre compte Captivia et vos données personnelles, dans l'application ou par e-mail.",
@@ -1393,7 +1393,7 @@
     "loginTitle": "Connexion",
     "registerTitle": "Inscription",
     "resetPasswordTitle": "Réinitialisation du mot de passe",
-    "settingsTitle": "Paramètres",
+    "settingsTitle": "Compte",
     "speciesDescription": "{name} : fiche pratique complète sur l'habitat, l'alimentation, le comportement, la santé et la législation.",
     "speciesFallbackDescription": "Fiche pratique d'une espèce : habitat, alimentation, comportement, santé et législation.",
     "speciesTitle": "Fiche espèce",
@@ -1407,7 +1407,10 @@
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
     "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
     "readingsTitle": "Paramètres de vie",
-    "expensesTitle": "Dépenses"
+    "expensesTitle": "Dépenses",
+    "offlineTitle": "Hors ligne",
+    "guidesTitle": "Guides d’aménagement",
+    "guidesDescription": "Préparez un lieu de vie adapté à votre animal : espace, matériel, installation et entretien, avec des sources pour aller plus loin."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -1765,7 +1768,8 @@
     "photoBy": "Photo",
     "more": "{count, plural, one {Voir la dernière fiche} other {Voir # fiches de plus}}",
     "moreFailed": "La suite n'a pas pu être chargée. Réessayez.",
-    "textureCredit": "Texture photographique, répétée par réflexion :"
+    "textureCredit": "Texture photographique, répétée par réflexion :",
+    "photoCredits": "Crédits des photos"
   },
   "photoPicker": {
     "header": "Photo de votre animal",
@@ -2531,7 +2535,10 @@
     "invalid": "Certaines informations ne sont pas valides. Vérifiez le formulaire.",
     "notFound": "Cet élément est introuvable. Il a peut-être été supprimé.",
     "tooManyRequests": "Trop de tentatives d'affilée. Patientez une minute avant de réessayer.",
-    "generic": "Une erreur est survenue. Réessayez dans un instant."
+    "generic": "Une erreur est survenue. Réessayez dans un instant.",
+    "offlineWrite": "Hors ligne : rien n’a été enregistré. Recommencez une fois le réseau revenu.",
+    "offlineSent": "Connexion coupée pendant l’envoi. Vérifiez si c’est enregistré avant de recommencer.",
+    "offlineRead": "Hors ligne : ces informations n’ont pas encore été ouvertes sur cet appareil."
   },
   "guides": {
     "title": "Guides d’aménagement",
@@ -3321,7 +3328,8 @@
     "sheets": "Fiches espèces",
     "habitat": "Atelier d’habitat",
     "guides": "Guides",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "dangers": "Dangers"
   },
   "habitatReadings": {
     "title": "Paramètres de vie",
@@ -3528,5 +3536,28 @@
   },
   "files": {
     "ready": "Fichier transmis."
+  },
+  "offline": {
+    "saved": "Hors ligne, données du {date}.",
+    "notice": "Hors ligne. Ce que vous avez déjà ouvert reste lisible.",
+    "unreachable": "Captivia ne répond pas, données du {date}.",
+    "back": "De nouveau en ligne. Données affichées : {date}.",
+    "agendaUntil": "Agenda connu jusqu’au {date}.",
+    "refresh": "Actualiser",
+    "pageTitle": "Page non disponible hors ligne",
+    "pageText": "Captivia garde sur cet appareil les pages que vous y avez déjà ouvertes. Celle-ci s’affichera dès que le réseau revient.",
+    "pageLinks": "À lire sans réseau"
+  },
+  "pwa": {
+    "name": "Captivia, carnet de santé animal",
+    "description": "Vaccins, traitements, pesées et rendez-vous de vos animaux, avec les rappels au bon moment et des fiches par espèce.",
+    "shotToday": "La journée de vos animaux",
+    "shotAgenda": "L’agenda des soins",
+    "shotRecord": "La fiche d’un animal",
+    "installTitle": "Installer l’app Captivia",
+    "installText": "L’app s’ouvre sur la journée de vos animaux, et leur carnet reste lisible sans réseau.",
+    "installAction": "Installer",
+    "installSteps": "Touchez Partager, puis « Sur l’écran d’accueil ».",
+    "installDismiss": "Ne plus proposer"
   }
 }
