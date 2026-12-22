@@ -449,7 +449,7 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
   `aria-pressed`), recherche et espèce (`Field`), reflétés dans l'URL ; sur téléphone, recherche et
   espèce se replient derrière « Rechercher » pour laisser la première publication à l'écran ; colonne
   latérale (profil, règles en bref, pages personnelles). Au retour d'une publication, la liste, les
-  filtres et la position sont repris (mémoire vive, dix minutes). Pagination : bouton « Voir plus » toujours présent, chargement
+  filtres et la position sont repris (mémoire vive, une demi-heure après sa lecture). Pagination : bouton « Voir plus » toujours présent, chargement
   automatique en option (case mémorisée), annonce du nombre d'éléments.
 - **Carte de publication** : surface + filet + rayon 10 comme `MediaCard` ; avatar rond (photo ou
   patte au trait, jamais d'initiales), pseudo, date relative en mono ; photos en `Figure userPhoto`
