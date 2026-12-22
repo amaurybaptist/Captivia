@@ -519,6 +519,27 @@ export class AgendaService {
             }),
           ]);
     const latest = latestVaccinations(vaccinations);
+    const resolve = makeLocalTimeResolver(timeZone);
+    const settled = new Set(
+      (latest.length === 0
+        ? []
+        : await this.prisma.notificationEvent.findMany({
+            where: {
+              userId,
+              vaccinationId: { in: latest.map((v) => v.id) },
+              status: { in: ['done', 'skipped'] },
+            },
+            select: { vaccinationId: true, scheduledAt: true },
+          })
+      ).map((e) => `${e.vaccinationId}|${e.scheduledAt.getTime()}`),
+    );
+    const reminderSettled = (v: { id: string; nextDueDate: Date | null }) => {
+      const due = vaccineDueDay(v);
+      return (
+        due !== null &&
+        settled.has(`${v.id}|${vaccineEventAt(due, resolve).getTime()}`)
+      );
+    };
 
     return {
       generatedAt: now.toISOString(),
@@ -555,6 +576,7 @@ export class AgendaService {
             name: v.name,
             date: v.date.toISOString(),
             nextDueDate: v.nextDueDate?.toISOString() ?? null,
+            reminderSettled: reminderSettled(v),
           })),
           nextAppointment: next
             ? {

@@ -432,6 +432,40 @@ describe('Statut des soins E2E', () => {
     expect(animals[0].measurements.map((m) => m.weightKg)).toEqual([4.2, 4.1]);
   });
 
+  it('vue d’ensemble : un rappel de vaccin éteint n’est plus signalé comme à faire', async () => {
+    const due = addDays(today, -2);
+    const { id } = await prisma.vaccination.create({
+      data: {
+        animalId,
+        name: 'Typhus',
+        date: new Date(`${addDays(today, -367)}T00:00:00.000Z`),
+        nextDueDate: new Date(`${due}T00:00:00.000Z`),
+      },
+    });
+    const read = async () => {
+      const res = await request(url)
+        .get('/users/me/agenda/overview')
+        .set(auth())
+        .expect(200);
+      return bodyOf<{
+        animals: { vaccinations: { id: string; reminderSettled: boolean }[] }[];
+      }>(res).animals[0].vaccinations.find((v) => v.id === id);
+    };
+    expect((await read())?.reminderSettled).toBe(false);
+    const { items } = await agenda(`from=${due}&to=${due}`);
+    await request(url)
+      .put('/users/me/agenda/occurrences')
+      .set(auth())
+      .send({
+        type: 'vaccination',
+        sourceId: id,
+        scheduledAt: items.find((i) => i.sourceId === id)?.date,
+        status: 'done',
+      })
+      .expect(200);
+    expect((await read())?.reminderSettled).toBe(true);
+  });
+
   it('changement de fuseau dans les réglages : agenda et rappels suivent aussitôt', async () => {
     await request(url)
       .patch('/users/me/notification-preferences')

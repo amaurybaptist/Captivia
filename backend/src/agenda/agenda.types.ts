@@ -103,6 +103,8 @@ export interface OverviewAnimal {
     name: string;
     date: string;
     nextDueDate: string | null;
+    /** Rappel de cette échéance déjà coché ou ignoré par la personne : ne plus la relancer. */
+    reminderSettled: boolean;
   }[];
   /** Prochain rendez-vous prévu, sans limite de date. */
   nextAppointment: {
