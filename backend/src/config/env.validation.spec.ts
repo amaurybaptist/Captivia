@@ -112,6 +112,11 @@ describe('envValidationSchema', () => {
         COMMUNITY_COMMENTS_PER_MINUTE: 5,
         MEDIA_MAX_BYTES: 8 * 1024 * 1024,
       });
+      // Le bucket des images masquées ne peut pas être le bucket public.
+      const hidden = (bucket: string) =>
+        validate({ ...ok.value, MEDIA_PRIVATE_BUCKET: bucket }).error?.message;
+      expect(hidden('captivia-media-masquees')).toBeUndefined();
+      expect(hidden('captivia-media')).toContain('MEDIA_PRIVATE_BUCKET');
     });
 
     it('communauté : bornes des réglages anti-abus', () => {

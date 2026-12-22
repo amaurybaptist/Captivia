@@ -284,10 +284,14 @@ function readPayload(event) {
   }
 }
 
-// Adresse ouverte au toucher : le soin dans l'agenda, avec l'action choisie. Préfixe de langue si la
+// Adresse ouverte au toucher : la publication de la communauté, sinon le soin dans l'agenda, avec
+// l'action choisie. Préfixe de langue si la
 // charge utile en donne une. Miroir de src/lib/care-link.ts.
 function careUrl(data, action) {
   const prefix = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(data.locale || '') ? '/' + data.locale : '';
+  if (typeof data.communityPostId === 'string' && data.communityPostId) {
+    return prefix + '/communaute/publication/' + encodeURIComponent(data.communityPostId);
+  }
   const params = new URLSearchParams();
   if (data.eventId) params.set('soin', data.eventId);
   if (data.careType && data.sourceId && data.occurrenceAt) {

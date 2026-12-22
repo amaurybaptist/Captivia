@@ -1,21 +1,28 @@
 'use client';
 
-import { use, useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { use, useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, AnimalSilhouette, Button, Card, EmptyState, Skeleton, SkeletonGroup, SkeletonText, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
+import { FeedBackLink } from '@/components/community/CommunityNav';
+import { feedPath, forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
 import PostCard from '@/components/community/PostCard';
 import { CommentForm, CommentItem, type CommentActions } from '@/components/community/Comments';
+import EditPostModal from '@/components/community/EditPostModal';
+import { setUnreadActivity, useCommunityStatus } from '@/components/community/communityStatus';
 import ReportModal, { type ReportTarget } from '@/components/community/ReportModal';
-import { BackLink, ConfirmModal } from '@/components/community/primitives';
+import { ConfirmModal } from '@/components/community/primitives';
 import {
   communityApi,
   communityErrorKey,
+  lookupErrorKey,
   type CommunityComment,
   type CommunityErrorKey,
   type PostDetail,
 } from '@/lib/community';
+import { communityDecisionPath } from '@/lib/platform';
+import { shareWebPage } from '@/lib/share-page';
 
 type Confirm = { kind: 'post' } | { kind: 'comment'; comment: CommunityComment } | { kind: 'block'; handle: string };
 
@@ -24,6 +31,14 @@ function mapComments(items: CommunityComment[], fn: (c: CommunityComment) => Com
     .map((c) => fn(c))
     .filter((c): c is CommunityComment => c !== null)
     .map((c) => ({ ...c, replies: c.replies ? mapComments(c.replies, fn) : c.replies }));
+}
+
+const REPLY_ANCHOR = /^#reponse-([\w-]{1,64})$/;
+/** Une réponse visée par un lien peut être loin dans la conversation : au plus cinq pages lues pour l'atteindre. */
+const ANCHOR_PAGES = 5;
+
+function anchoredReply(): string | null {
+  return typeof window === 'undefined' ? null : (REPLY_ANCHOR.exec(window.location.hash)?.[1] ?? null);
 }
 
 function DetailSkeleton() {
@@ -39,8 +54,10 @@ function DetailSkeleton() {
 
 function PostView({ id }: { id: string }) {
   const t = useTranslations('community');
+  const locale = useLocale();
   const router = useRouter();
-  const { token, isGuest, me } = useCommunity();
+  const { token, userId, isGuest, me } = useCommunity();
+  const { unread } = useCommunityStatus();
   const [post, setPost] = useState<PostDetail | null>(null);
   const [state, setState] = useState<{ id: string; error: CommunityErrorKey | null } | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -51,6 +68,7 @@ function PostView({ id }: { id: string }) {
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
   const [confirmError, setConfirmError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
   const [helpfulBusy, setHelpfulBusy] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
@@ -73,12 +91,30 @@ function PostView({ id }: { id: string }) {
         setState({ id, error: null });
       })
       .catch((err: unknown) => {
-        if (!cancelled) setState({ id, error: communityErrorKey(err) });
+        if (!cancelled) setState({ id, error: lookupErrorKey(err) });
       });
     return () => {
       cancelled = true;
     };
   }, [token, id, attempt]);
+
+  // Ouvrir la publication vaut lecture de l'activité qui la concerne.
+  const loaded = state?.id === id && state.error === null;
+  const hasUnread = unread > 0;
+  useEffect(() => {
+    if (!loaded || isGuest || !hasUnread) return;
+    communityApi
+      .markActivityRead(token, { postId: id })
+      .then(({ count }) => setUnreadActivity(token, count))
+      .catch(() => undefined);
+  }, [loaded, isGuest, hasUnread, token, id]);
+
+  // Le fil où l'on revient montre la publication telle qu'on vient de la lire, de l'aimer ou de la corriger.
+  useEffect(() => {
+    if (!post) return;
+    const { body, media, editedAt, likedByMe, likeCount, commentCount, helpfulCommentId } = post;
+    patchFeedPost(post.id, { body, media, editedAt, likedByMe, likeCount, commentCount, helpfulCommentId });
+  }, [post]);
 
   const helpfulId = post?.helpfulCommentId ?? null;
 
@@ -95,6 +131,28 @@ function PostView({ id }: { id: string }) {
       setLoadingMore(false);
     }
   }, [nextCursor, loadingMore, token, id, t]);
+
+  // Lien vers une réponse (`#reponse-<id>`) : elle n'est au document qu'une fois sa page chargée.
+  const anchor = useRef<{ reply: string; pagesLeft: number } | null>(null);
+  useEffect(() => {
+    const reply = anchoredReply();
+    anchor.current = reply ? { reply, pagesLeft: ANCHOR_PAGES } : null;
+  }, [id]);
+  useEffect(() => {
+    const wanted = anchor.current;
+    if (!loaded || !wanted || loadingMore) return;
+    const element = document.getElementById(`reponse-${wanted.reply}`);
+    if (element) {
+      anchor.current = null;
+      element.scrollIntoView({ block: 'center' });
+      element.focus({ preventScroll: true });
+    } else if (nextCursor && wanted.pagesLeft > 0) {
+      wanted.pagesLeft -= 1;
+      void loadMoreComments();
+    } else {
+      anchor.current = null;
+    }
+  }, [loaded, comments, nextCursor, loadingMore, loadMoreComments]);
 
   if (!state || state.id !== id) return <DetailSkeleton />;
   if (state.error === 'notFound') {
@@ -118,14 +176,28 @@ function PostView({ id }: { id: string }) {
   }
 
   const isQuestion = post.type === 'QUESTION';
-  const canWrite = !isGuest && me.canPublish && post.status === 'VISIBLE';
+  const visible = post.status === 'VISIBLE';
+  const canWrite = !isGuest && me.canPublish && visible;
+  const canEdit = post.isMine && canWrite;
+
+  const share = async () => {
+    const outcome = await shareWebPage({ locale, path: `/communaute/publication/${encodeURIComponent(post.id)}`, title: t('post.shareTitle') });
+    if (outcome === 'copied') setToast({ type: 'success', message: t('post.linkCopied') });
+    if (outcome === 'failed') setToast({ type: 'error', message: t('post.shareFailed') });
+  };
 
   const actions: CommentActions = {
     canReply: canWrite,
+    canEdit: canWrite,
     canMarkHelpful: post.isMine && isQuestion && !isGuest,
     helpfulBusy,
     onReport: (comment) => setReport({ kind: 'comment', id: comment.id }),
     onDelete: (comment) => setConfirm({ kind: 'comment', comment }),
+    onEdited: (edited) => {
+      // La réponse de l'API ne redonne pas les réponses déjà affichées sous elle.
+      setComments((prev) => mapComments(prev, (c) => (c.id === edited.id ? { ...c, body: edited.body, editedAt: edited.editedAt } : c)));
+      setToast({ type: 'success', message: t('comments.edited') });
+    },
     onReplyCreated: (parentId, reply) => {
       setComments((prev) => prev.map((c) => (c.id === parentId ? { ...c, replies: [...(c.replies ?? []), reply] } : c)));
       setPost((p) => (p ? { ...p, commentCount: p.commentCount + 1 } : p));
@@ -151,7 +223,8 @@ function PostView({ id }: { id: string }) {
     try {
       if (confirm.kind === 'post') {
         await communityApi.deletePost(token, post.id);
-        router.replace('/communaute');
+        patchFeedPost(post.id, null);
+        router.replace(feedPath(userId));
         return;
       }
       if (confirm.kind === 'comment') {
@@ -162,6 +235,7 @@ function PostView({ id }: { id: string }) {
         setToast({ type: 'success', message: t('comments.deleted') });
       } else {
         await communityApi.block(token, confirm.handle);
+        forgetFeed();
         router.replace('/communaute');
         return;
       }
@@ -184,11 +258,31 @@ function PostView({ id }: { id: string }) {
 
   return (
     <>
-      {post.status !== 'VISIBLE' ? (
-        <Alert severity="warning" title={t('post.hiddenTitle')} action={<Link href="/communaute/decisions" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>{t('actions.seeDecision')}</Link>}>
+      {visible ? null : post.operatorView ? (
+        <Alert
+          severity="info"
+          title={t('post.operatorTitle')}
+          action={
+            <Link href="/communaute/moderation?onglet=masques" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              {t('post.operatorAction')}
+            </Link>
+          }
+        >
+          {t('post.operatorBody')}
+        </Alert>
+      ) : (
+        <Alert
+          severity="warning"
+          title={t('post.hiddenTitle')}
+          action={
+            <Link href={post.decisionId ? communityDecisionPath(post.decisionId) : '/communaute/decisions'} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              {t('actions.seeDecision')}
+            </Link>
+          }
+        >
           {t('post.hiddenBody')}
         </Alert>
-      ) : null}
+      )}
 
       <PostCard
         post={post}
@@ -197,65 +291,74 @@ function PostView({ id }: { id: string }) {
         headingLevel={1}
         readOnly={isGuest}
         onReport={(p) => setReport({ kind: 'post', id: p.id })}
+        onShare={visible ? () => void share() : undefined}
+        onEdit={canEdit ? () => setEditing(true) : undefined}
+        onDelete={post.isMine ? () => setConfirm({ kind: 'post' }) : undefined}
+        onBlock={!post.isMine && post.author.handle ? () => setConfirm({ kind: 'block', handle: post.author.handle as string }) : undefined}
+        onLike={(state) => setPost((p) => (p ? { ...p, ...state } : p))}
         onError={(key) => setToast({ type: 'error', message: t(`errors.${key}.title`) })}
       />
 
-      <div className="-mt-2 flex flex-wrap gap-2">
-        {post.isMine ? (
-          <Button variant="quiet" size="sm" onClick={() => setConfirm({ kind: 'post' })}>
-            {t('post.delete')}
-          </Button>
-        ) : post.author.handle ? (
-          <Button variant="quiet" size="sm" onClick={() => setConfirm({ kind: 'block', handle: post.author.handle as string })}>
-            {t('blocks.blockHandle', { handle: post.author.handle })}
-          </Button>
-        ) : null}
-      </div>
-
-      <Card
-        as="section"
-        title={isQuestion ? t('comments.answersTitle', { count: post.commentCount }) : t('comments.title', { count: post.commentCount })}
-        titleId="reponses"
-        headingLevel={2}
-      >
-        {isQuestion && post.isMine && !helpfulId && comments.length > 0 ? (
-          <p className="m-0 mb-2 text-ui text-ink-2">{t('comments.helpfulHint')}</p>
-        ) : null}
-        {comments.length === 0 ? (
-          <p className="m-0 py-2 text-body text-ink-2">{isQuestion ? t('comments.emptyQuestion') : t('comments.empty')}</p>
-        ) : (
-          <ul className="m-0 list-none divide-y divide-line p-0">
-            {comments.map((comment) => (
-              <CommentItem key={comment.id} comment={comment} token={token} actions={actions} />
-            ))}
-          </ul>
-        )}
-        {nextCursor ? (
-          <div className="pt-2">
-            <Button variant="secondary" size="sm" onClick={loadMoreComments} loading={loadingMore}>
-              {t('comments.more')}
-            </Button>
-          </div>
-        ) : null}
-
-        <div className="mt-4 border-t border-line pt-4">
-          {canWrite ? (
-            <CommentForm
-              token={token}
-              postId={post.id}
-              label={isQuestion ? t('comments.answerLabel') : t('comments.label')}
-              submitLabel={t('comments.send')}
-              onCreated={(comment) => {
-                setComments((prev) => [...prev, comment]);
-                setPost((p) => (p ? { ...p, commentCount: p.commentCount + 1 } : p));
-              }}
-            />
-          ) : post.status === 'VISIBLE' ? (
-            <EligibilityNotice />
+      {visible || comments.length > 0 ? (
+        <Card
+          as="section"
+          title={isQuestion ? t('comments.answersTitle', { count: post.commentCount }) : t('comments.title', { count: post.commentCount })}
+          titleId="reponses"
+          headingLevel={2}
+        >
+          {isQuestion && post.isMine && !helpfulId && comments.length > 0 ? (
+            <p className="m-0 mb-4 text-ui text-ink-2">{t('comments.helpfulHint')}</p>
           ) : null}
-        </div>
-      </Card>
+          {comments.length === 0 ? (
+            <p className="m-0 text-body text-ink-2">{isQuestion ? t('comments.emptyQuestion') : t('comments.empty')}</p>
+          ) : (
+            <ul className="m-0 list-none divide-y divide-line p-0">
+              {comments.map((comment) => (
+                <CommentItem key={comment.id} comment={comment} token={token} actions={actions} />
+              ))}
+            </ul>
+          )}
+          {nextCursor ? (
+            <div className="pt-2">
+              <Button variant="secondary" size="sm" onClick={loadMoreComments} loading={loadingMore}>
+                {t('comments.more')}
+              </Button>
+            </div>
+          ) : null}
 
+          {visible ? (
+            <div className="mt-4 border-t border-line pt-4">
+              {canWrite ? (
+                <CommentForm
+                  token={token}
+                  postId={post.id}
+                  label={isQuestion ? t('comments.answerLabel') : t('comments.label')}
+                  submitLabel={t('comments.send')}
+                  onSaved={(comment) => {
+                    setComments((prev) => [...prev, comment]);
+                    setPost((p) => (p ? { ...p, commentCount: p.commentCount + 1 } : p));
+                  }}
+                />
+              ) : (
+                <EligibilityNotice />
+              )}
+            </div>
+          ) : null}
+        </Card>
+      ) : null}
+
+      <EditPostModal
+        key={`${post.id}-${editing}`}
+        post={post}
+        open={editing}
+        token={token}
+        onClose={() => setEditing(false)}
+        onSaved={(saved) => {
+          setPost((p) => (p ? { ...p, ...saved } : p));
+          setEditing(false);
+          setToast({ type: 'success', message: t('post.edited') });
+        }}
+      />
       <ReportModal target={report} token={token} onClose={() => setReport(null)} />
       {confirmCopy ? (
         <ConfirmModal
@@ -278,14 +381,14 @@ function PostView({ id }: { id: string }) {
   );
 }
 
-/** Détail d'une publication : photos, texte, réponses (un niveau), réponse utile, signalement. */
+/** Détail d'une publication : photos, texte, partage, réponses (un niveau), réponse utile, signalement. */
 export default function CommunityPostPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { id } = use(params);
   const t = useTranslations('community');
   return (
     <CommunityGate>
       <CommunityPage narrow>
-        <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
+        <FeedBackLink>{t('post.backToFeed')}</FeedBackLink>
         <PostView id={id} />
       </CommunityPage>
     </CommunityGate>

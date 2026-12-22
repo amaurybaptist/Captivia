@@ -10,6 +10,7 @@ import { api, type PublicAnimalProfile } from '@/lib/api';
 import { buildCarnetHtml } from '@/lib/carnet-share';
 import { saveOrShareFile } from '@/lib/save-file';
 import { animalDetailPath, animalPosterPath, useIsNative } from '@/lib/platform';
+import { loginHref } from '@/lib/return-path';
 import { Alert, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import { LabelSheet, PosterSheet } from './PosterSheets';
 import { POSTER_CSS } from './poster-styles';
@@ -44,7 +45,7 @@ export default function PosterView({ id }: { id: string }) {
   const isPremium = user?.isPremium === true;
 
   useEffect(() => {
-    if (!isLoading && !token) router.push('/login');
+    if (!isLoading && !token) router.push(loginHref());
   }, [isLoading, token, router]);
 
   useEffect(() => {

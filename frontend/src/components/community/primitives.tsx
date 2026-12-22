@@ -80,10 +80,23 @@ export function PostTime({ iso, className }: { iso: string; className?: string }
   );
 }
 
+/** « modifié » : le texte a changé depuis la publication (date complète en infobulle). */
+export function EditedMark({ at }: { at?: string | null }) {
+  const locale = useLocale();
+  const t = useTranslations('community');
+  if (!at) return null;
+  return (
+    <span className="font-mono text-meta text-ink-2" title={formatLongDate(at, locale)}>
+      {' · '}
+      {t('card.edited')}
+    </span>
+  );
+}
+
 /** Retour vers une page parente, en tête de page (texte + flèche). */
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="inline-flex min-h-11 items-center gap-2 self-start text-ui font-medium text-accent-text no-underline hover:underline">
+    <Link href={href} className="-mb-4 inline-flex min-h-11 items-center gap-2 justify-self-start text-ui font-medium text-accent-text no-underline hover:underline">
       <ArrowLeft size={16} aria-hidden="true" />
       {children}
     </Link>
@@ -130,6 +143,12 @@ export function ConfirmModal({
       </div>
     </Modal>
   );
+}
+
+/** Envoi refusé : le premier champ en erreur prend le focus, donc revient à l'écran (formulaires longs, téléphone). */
+export function focusFirstInvalid(form: HTMLFormElement): void {
+  // L'erreur n'est au document qu'après le rendu.
+  requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid]')?.focus());
 }
 
 /** Compteur de caractères d'un champ (mono, annoncé seulement près de la limite). */

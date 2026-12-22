@@ -128,6 +128,10 @@ describe('sw.js', () => {
     expect(await open(CARE, 'delete')).toBe(careLink(CARE));
   });
 
+  it('toucher : ouvre la publication d’une réponse de la communauté', async () => {
+    expect(await open({ communityPostId: 'p 1', locale: 'de' })).toBe('/de/communaute/publication/p%201');
+  });
+
   it('click : réutilise un onglet ouvert (focus + navigate) au lieu d’en ouvrir un nouveau', async () => {
     const sw = loadServiceWorker();
     const client = {

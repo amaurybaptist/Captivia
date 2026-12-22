@@ -150,6 +150,9 @@ services:
         sync: false
       - key: MEDIA_BUCKET
         sync: false
+      # Facultatif : bucket sans accès public pour les images des contenus masqués.
+      - key: MEDIA_PRIVATE_BUCKET
+        sync: false
       - key: MEDIA_PUBLIC_BASE_URL
         sync: false
       - key: S3_ENDPOINT

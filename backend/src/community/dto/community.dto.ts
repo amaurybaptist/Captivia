@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, PickType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -36,6 +36,8 @@ import {
   PHOTO_POST_MAX_MEDIA,
   POST_BODY_MAX_LENGTH,
   REPORT_DETAILS_MAX_LENGTH,
+  SEARCH_MAX_LENGTH,
+  SEARCH_MIN_LENGTH,
   SUSPENSION_MAX_DAYS,
 } from '../community.constants';
 
@@ -99,6 +101,26 @@ export class UpdateProfileDto {
   @IsString()
   @MaxLength(32)
   acceptRulesVersion?: string;
+
+  @ApiPropertyOptional({ description: 'Activité : réponses reçues' })
+  @IsOptional()
+  @IsBoolean()
+  notifyReplies?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Activité : « j’aime » et réponses marquées utiles',
+  })
+  @IsOptional()
+  @IsBoolean()
+  notifyReactions?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'Notification push pour une nouvelle réponse (désactivée par défaut)',
+  })
+  @IsOptional()
+  @IsBoolean()
+  notifyPush?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -131,6 +153,18 @@ export class FeedQueryDto {
   @IsOptional()
   @IsEnum(CommunityPostType)
   type?: CommunityPostType;
+
+  @ApiPropertyOptional({
+    minLength: SEARCH_MIN_LENGTH,
+    maxLength: SEARCH_MAX_LENGTH,
+    description:
+      'Mots cherchés dans le texte, le pseudo de l’auteur et le nom de l’espèce',
+  })
+  @IsOptional()
+  @IsString()
+  @MinLength(SEARCH_MIN_LENGTH)
+  @MaxLength(SEARCH_MAX_LENGTH)
+  q?: string;
 }
 
 export class CursorQueryDto {
@@ -207,6 +241,12 @@ export class CreatePostDto {
   speciesCategory?: CommunitySpeciesCategory;
 }
 
+/** Texte et descriptions d'images ; les images, le type et l'animal ne changent pas. */
+export class UpdatePostDto extends PickType(CreatePostDto, [
+  'body',
+  'mediaAlts',
+] as const) {}
+
 export class CreateCommentDto {
   @ApiProperty({ maxLength: COMMENT_BODY_MAX_LENGTH })
   @IsString()
@@ -220,6 +260,34 @@ export class CreateCommentDto {
   @IsOptional()
   @IsUUID()
   parentId?: string;
+}
+
+export class UpdateCommentDto extends PickType(CreateCommentDto, [
+  'body',
+] as const) {}
+
+// ---------------------------------------------------------------------------
+// Activité
+// ---------------------------------------------------------------------------
+
+export class MarkReadDto {
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Lignes lues ; absent : toutes',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(FEED_MAX_LIMIT)
+  @IsUUID('all', { each: true })
+  ids?: string[];
+
+  @ApiPropertyOptional({
+    description:
+      'Publication ouverte : ses lignes sont lues, sauf les décisions',
+  })
+  @IsOptional()
+  @IsUUID()
+  postId?: string;
 }
 
 // ---------------------------------------------------------------------------

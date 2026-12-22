@@ -12,6 +12,7 @@ import { breedingCounted, breedingEventKey } from '@/lib/breeding';
 import { frequencyText, nextIntakeText, treatmentState } from '@/lib/medications';
 import { commonName, latinName, type SpeciesSheet } from '@/lib/today';
 import { animalDetailPath, isNative } from '@/lib/platform';
+import { loginHref } from '@/lib/return-path';
 import { isShareCancelled, saveOrShareFile } from '@/lib/save-file';
 import { formatWeight, weightUnitOf } from '@/lib/weight';
 import { Button, Skeleton, SkeletonGroup, buttonClasses, silhouetteKindOf } from '@/components/ui';
@@ -120,7 +121,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
   useEffect(() => {
     if (authLoading) return;
     if (!user || !token) {
-      router.push('/login');
+      router.push(loginHref());
       return;
     }
     if (!id) return;

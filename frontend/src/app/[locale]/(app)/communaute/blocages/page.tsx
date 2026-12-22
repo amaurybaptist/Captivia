@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
+import { forgetFeed } from '@/components/community/communityMemory';
 import { BackLink, CommunityAvatar } from '@/components/community/primitives';
 import { communityApi, communityErrorKey, formatLongDate, type BlockedMember, type CommunityErrorKey } from '@/lib/community';
 
@@ -39,6 +40,7 @@ function BlocksView() {
     setRowError(null);
     try {
       await communityApi.unblock(token, handle);
+      forgetFeed();
       setItems((prev) => (prev ? prev.filter((m) => m.handle !== handle) : prev));
       setStatus(t('blocks.unblocked', { handle }));
     } catch (err) {

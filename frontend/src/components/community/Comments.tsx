@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Flag, Pencil, Trash2, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Badge, Button, cx } from '@/components/ui';
 import {
@@ -13,32 +13,35 @@ import {
   type CommunityErrorKey,
 } from '@/lib/community';
 import { communityProfilePath } from '@/lib/platform';
-import { CharCount, CommunityAvatar, PlainText, PostTime } from './primitives';
+import { CharCount, CommunityAvatar, EditedMark, PlainText, PostTime } from './primitives';
 
-/** Formulaire de réponse (commentaire racine ou réponse à un commentaire). */
+/** Formulaire de réponse : commentaire racine, réponse à un commentaire, ou correction (`editing`). */
 export function CommentForm({
   token,
   postId,
   parentId,
+  editing,
   label,
   submitLabel,
   autoFocus = false,
-  onCreated,
+  onSaved,
   onCancel,
 }: {
   token: string;
   postId: string;
   parentId?: string;
+  /** Réponse à corriger : le formulaire part de son texte. */
+  editing?: CommunityComment;
   label: string;
   submitLabel: string;
   autoFocus?: boolean;
-  onCreated: (comment: CommunityComment) => void;
+  onSaved: (comment: CommunityComment) => void;
   onCancel?: () => void;
 }) {
   const t = useTranslations('community');
   const tc = useTranslations('common');
   const id = useId();
-  const [body, setBody] = useState('');
+  const [body, setBody] = useState(editing?.body ?? '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
   const tooLong = body.length > COMMUNITY_LIMITS.commentBody;
@@ -51,12 +54,18 @@ export function CommentForm({
       return;
     }
     if (tooLong) return;
+    if (editing && text === editing.body) {
+      onCancel?.();
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
-      const created = await communityApi.comment(token, postId, { body: text, ...(parentId ? { parentId } : {}) });
-      setBody('');
-      onCreated({ ...created, replies: created.replies ?? [] });
+      const saved = editing
+        ? await communityApi.editComment(token, editing.id, text)
+        : await communityApi.comment(token, postId, { body: text, ...(parentId ? { parentId } : {}) });
+      if (!editing) setBody('');
+      onSaved({ ...saved, replies: saved.replies ?? [] });
     } catch (err) {
       setError(communityErrorKey(err));
     } finally {
@@ -71,7 +80,7 @@ export function CommentForm({
       </label>
       <textarea
         id={`${id}-body`}
-        rows={parentId ? 2 : 3}
+        rows={parentId || editing ? 2 : 3}
         value={body}
         autoFocus={autoFocus}
         onChange={(e) => {
@@ -105,13 +114,32 @@ export function CommentForm({
 
 export interface CommentActions {
   canReply: boolean;
+  /** Le compte peut écrire : il peut aussi corriger ses réponses. */
+  canEdit: boolean;
   /** Auteur de la question : peut marquer la réponse utile. */
   canMarkHelpful: boolean;
   onReport: (comment: CommunityComment) => void;
   onDelete: (comment: CommunityComment) => void;
+  onEdited: (comment: CommunityComment) => void;
   onToggleHelpful: (comment: CommunityComment) => void;
   onReplyCreated: (parentId: string, reply: CommunityComment) => void;
   helpfulBusy: string | null;
+}
+
+/** Action discrète d'une réponse : icône seule, pour que tout tienne sur une ligne au téléphone. */
+function IconAction({ icon: Icon, label, onClick, expanded }: { icon: LucideIcon; label: string; onClick: () => void; expanded?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-expanded={expanded}
+      title={label}
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-control text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+    >
+      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+    </button>
+  );
 }
 
 /** Une réponse : auteur, date, texte brut, marque « réponse utile », actions discrètes. */
@@ -127,17 +155,26 @@ export function CommentItem({
   isReply?: boolean;
 }) {
   const t = useTranslations('community');
+  const tc = useTranslations('common');
   const [replying, setReplying] = useState(false);
+  const [editing, setEditing] = useState(false);
   const handle = comment.author.handle;
   const hidden = comment.status !== 'VISIBLE';
+  const item = useRef<HTMLLIElement>(null);
+  // Le formulaire qui se ferme emporte le focus : il revient à la réponse, pas en haut du document.
+  const close = (form: (open: boolean) => void) => {
+    item.current?.focus({ preventScroll: true });
+    form(false);
+  };
 
   return (
     <li
+      ref={item}
       id={`reponse-${comment.id}`}
+      tabIndex={-1}
       className={cx(
-        'grid gap-2 py-4',
-        comment.isHelpful && 'rounded-control bg-ok-soft px-3 shadow-[inset_3px_0_0_var(--ok)]',
-        isReply && 'pl-4',
+        'grid scroll-mt-24 gap-1 pb-1',
+        comment.isHelpful ? 'rounded-control bg-ok-soft px-3 pt-3 shadow-[inset_3px_0_0_var(--ok)]' : isReply ? 'pt-4 pl-4' : 'pt-4 first:pt-0',
       )}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -149,7 +186,10 @@ export function CommentItem({
         ) : (
           <span className="text-ui font-semibold text-ink-2">{t('card.formerMember')}</span>
         )}
-        <PostTime iso={comment.createdAt} />
+        <span>
+          <PostTime iso={comment.createdAt} />
+          <EditedMark at={comment.editedAt} />
+        </span>
         {comment.isHelpful ? (
           <Badge tone="ok">
             <CheckCircle2 size={14} aria-hidden="true" className="mr-1 inline align-[-2px]" />
@@ -162,28 +202,46 @@ export function CommentItem({
           </Badge>
         ) : null}
       </div>
-      <PlainText text={comment.body} className="text-body text-ink" />
-      <div className="-ml-2 flex flex-wrap items-center gap-1">
-        {actions.canReply && !isReply ? (
-          <Button variant="quiet" size="sm" onClick={() => setReplying((v) => !v)} aria-expanded={replying}>
-            {t('comments.reply')}
-          </Button>
-        ) : null}
-        {actions.canMarkHelpful && !comment.isMine && !hidden ? (
-          <Button variant="quiet" size="sm" onClick={() => actions.onToggleHelpful(comment)} loading={actions.helpfulBusy === comment.id} aria-pressed={comment.isHelpful}>
-            {comment.isHelpful ? t('comments.unmarkHelpful') : t('comments.markHelpful')}
-          </Button>
-        ) : null}
-        {comment.isMine ? (
-          <Button variant="quiet" size="sm" onClick={() => actions.onDelete(comment)}>
-            {t('comments.delete')}
-          </Button>
-        ) : (
-          <Button variant="quiet" size="sm" onClick={() => actions.onReport(comment)}>
-            {t('comments.report')}
-          </Button>
-        )}
-      </div>
+      {editing ? (
+        <CommentForm
+          token={token}
+          postId={comment.postId}
+          editing={comment}
+          label={t('comments.editLabel')}
+          submitLabel={tc('save')}
+          autoFocus
+          onCancel={() => close(setEditing)}
+          onSaved={(saved) => {
+            close(setEditing);
+            actions.onEdited(saved);
+          }}
+        />
+      ) : (
+        <>
+          <PlainText text={comment.body} className="text-body text-ink" />
+          <div className="-ml-3 flex items-center gap-x-1">
+            {actions.canReply && !isReply ? (
+              <Button variant="quiet" size="sm" onClick={() => setReplying((v) => !v)} aria-expanded={replying}>
+                {t('comments.reply')}
+              </Button>
+            ) : null}
+            {actions.canMarkHelpful && !comment.isMine && !hidden ? (
+              <Button variant="quiet" size="sm" wrap onClick={() => actions.onToggleHelpful(comment)} loading={actions.helpfulBusy === comment.id} aria-pressed={comment.isHelpful}>
+                {comment.isHelpful ? t('comments.unmarkHelpful') : t('comments.markHelpful')}
+              </Button>
+            ) : null}
+            <span className="flex-1" />
+            {comment.isMine ? (
+              <>
+                {actions.canEdit && !hidden ? <IconAction icon={Pencil} label={t('comments.edit')} onClick={() => setEditing(true)} /> : null}
+                <IconAction icon={Trash2} label={t('comments.delete')} onClick={() => actions.onDelete(comment)} />
+              </>
+            ) : (
+              <IconAction icon={Flag} label={t('comments.report')} onClick={() => actions.onReport(comment)} />
+            )}
+          </div>
+        </>
+      )}
       {replying ? (
         <div className="border-l border-line pl-4">
           <CommentForm
@@ -193,9 +251,9 @@ export function CommentItem({
             label={t('comments.replyTo', { handle: handle ?? '' })}
             submitLabel={t('comments.sendReply')}
             autoFocus
-            onCancel={() => setReplying(false)}
-            onCreated={(reply) => {
-              setReplying(false);
+            onCancel={() => close(setReplying)}
+            onSaved={(reply) => {
+              close(setReplying);
               actions.onReplyCreated(comment.id, reply);
             }}
           />

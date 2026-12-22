@@ -23,7 +23,7 @@ import { authFetch } from './api';
 import { careLink } from './care-link';
 import { API_URL } from './config';
 import type { SyncResult } from './local-reminders';
-import { getPlatform, isNative, tokenStorage } from './platform';
+import { communityPostPath, getPlatform, isNative, tokenStorage } from './platform';
 
 /** Marque des notifications distantes Captivia (`data.kind`, posée par l'API). */
 export const NATIVE_PUSH_KIND = 'captivia-push';
@@ -269,12 +269,16 @@ export async function syncNativePush(result: SyncResult, current: Omit<PushSessi
 }
 
 /**
- * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) : le soin
- * dans l'agenda, ou l'agenda. null pour une notification étrangère.
+ * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) : la
+ * publication de la communauté, le soin dans l'agenda, ou l'agenda. null pour une notification
+ * étrangère.
  */
 export function pushNotificationRoute(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  return (data as { kind?: unknown }).kind === NATIVE_PUSH_KIND ? careLink(data) : null;
+  const { kind, communityPostId } = data as { kind?: unknown; communityPostId?: unknown };
+  if (kind !== NATIVE_PUSH_KIND) return null;
+  if (typeof communityPostId === 'string' && communityPostId) return communityPostPath(communityPostId);
+  return careLink(data);
 }
 
 /** Tests uniquement : remet l'état du module à zéro. */

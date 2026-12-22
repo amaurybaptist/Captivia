@@ -69,16 +69,63 @@ describe('checkHandle', () => {
     '0perat0r',
     'lnfo',
     'm0d3rat10n_team',
+    // Titre de vétérinaire, invérifiable.
+    'dr_veto',
+    'docteur_veto',
+    'veto_officiel',
+    'clinique_veterinaire',
+    'cliniqueveterinaire',
+    'Veterinario_Roma',
+    'V3t_33',
+    'tierarzt.berlin',
   ])('refuse le mot réservé %s', (h) => {
     expect(checkHandle(h)).toEqual({ ok: false, reason: 'reserved' });
   });
 
-  it.each(['gecko_lover', 'Bob42', 'lola_reptiles', 'Milo.2020', 'leo_77'])(
-    'n’assimile pas à un mot réservé un pseudo ordinaire : %s',
-    (h) => {
-      expect(checkHandle(h)).toMatchObject({ ok: true });
-    },
-  );
+  it.each([
+    'connard',
+    'C0nnard_du_33',
+    'hitler88',
+    'nique_ta_mere',
+    'NiqueTout',
+    'salope_33',
+    'nazi.power',
+    'encule',
+    '3ncul3',
+    'pedophile',
+    'hijo.de.puta',
+    'hurensohn1',
+    'fuck_you',
+    'vaffanculo',
+    'zoophile',
+  ])('refuse une insulte ou un appel à la haine : %s', (h) => {
+    expect(checkHandle(h)).toEqual({ ok: false, reason: 'offensive' });
+  });
+
+  it.each([
+    'gecko_lover',
+    'Bob42',
+    'lola_reptiles',
+    'Milo.2020',
+    'leo_77',
+    // Mots ordinaires qui contiennent une racine courte.
+    'computer_cat',
+    'monique',
+    'clinique_du_pneu',
+    'corvette',
+    'shitzu_lover',
+    'raton_laveur',
+    'gato_negro',
+    'vida_con_gatos',
+    'pet_therapist',
+    'BenAzir',
+    'cockatiel_club',
+    'tentacule',
+    'la_salopette',
+    'vetements',
+  ])('n’assimile pas à un mot réservé un pseudo ordinaire : %s', (h) => {
+    expect(checkHandle(h)).toMatchObject({ ok: true });
+  });
 
   it('dérive la clé d’unicité en minuscules', () => {
     expect(handleKey('@GeckoLover')).toBe('geckolover');

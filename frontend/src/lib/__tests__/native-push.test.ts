@@ -31,6 +31,7 @@ jest.mock('../platform', () => ({
   isNative: () => mockIsNative(),
   getPlatform: () => mockPlatform(),
   animalDetailPath: (id: string) => `/mes-animaux/detail?id=${encodeURIComponent(id)}`,
+  communityPostPath: (id: string) => `/communaute/publication?id=${encodeURIComponent(id)}`,
   tokenStorage: {
     getItem: (k: string) => localStorage.getItem(k),
     setItem: (k: string, v: string) => localStorage.setItem(k, v),
@@ -305,5 +306,11 @@ describe('pushNotificationRoute', () => {
     expect(pushNotificationRoute({ kind: 'autre', eventId: 'ev1' })).toBeNull();
     expect(pushNotificationRoute(null)).toBeNull();
     expect(pushNotificationRoute('x')).toBeNull();
+  });
+
+  it('réponse dans la communauté : la publication, jamais une adresse fournie par la charge utile', () => {
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: 'p1' })).toBe('/communaute/publication?id=p1');
+    expect(pushNotificationRoute({ kind: NATIVE_PUSH_KIND, communityPostId: '../x' })).toBe('/communaute/publication?id=..%2Fx');
+    expect(pushNotificationRoute({ kind: 'autre', communityPostId: 'p1' })).toBeNull();
   });
 });

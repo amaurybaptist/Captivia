@@ -42,6 +42,7 @@ const STATIC_ROUTES = new Set([
   '/forgot-password',
   '/sauvegarder',
   '/communaute',
+  '/communaute/activite',
   '/communaute/nouvelle',
   '/communaute/profil',
   '/communaute/blocages',
@@ -60,6 +61,9 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/jeu/habitat': ['partie'],
   '/dangers': ['q', 'groupe'],
   '/guides': ['category', 'species', 'animal'],
+  '/communaute': ['type', 'espece', 'q'],
+  '/communaute/nouvelle': ['type'],
+  '/communaute/moderation': ['onglet'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
   '/confirmer-adresse': ['token'],
@@ -232,7 +236,7 @@ export function mapWebUrlToAppRoute(url: string, options: DeepLinkOptions = {}):
 }
 
 /** Fiches de l'app ouvertes par `?id=` : sans équivalent de même adresse sur le web. */
-const RECORD_PAGES = new Set(['/mes-animaux/detail', '/mes-animaux/carnet', '/species', '/animal-public', '/communaute/publication', '/communaute/u', '/communaute/decisions']);
+const RECORD_PAGES = new Set(['/mes-animaux/detail', '/mes-animaux/carnet', '/mes-animaux/releves', '/mes-animaux/affiche', '/species', '/animal-public', '/communaute/publication', '/communaute/u', '/communaute/decisions']);
 
 /** Pages de session : y revenir après la connexion n'aurait pas de sens. */
 const AUTH_PAGES = new Set(['/login', '/register', '/forgot-password', '/sauvegarder', '/reset-password', '/verifier-email', '/confirmer-adresse']);

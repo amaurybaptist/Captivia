@@ -137,6 +137,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `COMMUNITY_HIDE_THRESHOLD`, `COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS`, `COMMUNITY_POSTS_PER_HOUR`, `COMMUNITY_COMMENTS_PER_MINUTE`, `COMMUNITY_UPLOADS_PER_HOUR` | Render (`sync: false`) | défauts 3, 7, 5, 5, 30 | Non |
 | `MEDIA_DRIVER` | Render (`sync: false`) | `s3` | Oui si `COMMUNITY_ENABLED=true` (refusé au démarrage sinon : disque éphémère) |
 | `MEDIA_BUCKET`, `MEDIA_PUBLIC_BASE_URL` | Render (`sync: false`) | bucket R2 et son domaine public (`https://media.<domaine>` ou `https://pub-….r2.dev`) | Oui si `MEDIA_DRIVER=s3` |
+| `MEDIA_PRIVATE_BUCKET` | Render (`sync: false`) | second bucket R2, sans accès public (différent de `MEDIA_BUCKET`) | Recommandé avec `MEDIA_DRIVER=s3` : images des contenus masqués |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | Render (`sync: false`) | R2 : `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`, `auto`, jeton API R2 (lecture/écriture limité au bucket), `false` | Clés : oui si `MEDIA_DRIVER=s3` |
 | `MEDIA_MAX_BYTES` | Render (`sync: false`) | défaut 8 Mo (plafond 20 Mo) | Non |
 | `NEXT_PUBLIC_API_URL` | Netlify | URL de l'API Render | Oui |
@@ -188,12 +189,13 @@ Une requête traverse Cloudflare, puis le répartiteur de Render, puis l'API. Av
 Le volet communauté reste **désactivé** (`COMMUNITY_ENABLED=false`) tant que la modération n'est pas prête (`docs/RUNBOOK.md`, « Modération de la communauté »). Pour l'ouvrir :
 
 1. **Cloudflare → R2** : créer le bucket `captivia-media` (juridiction **UE** si proposée). Offre gratuite : 10 Go de stockage, sortie gratuite.
-2. **Accès public en lecture** : *Settings → Public access* : brancher un domaine personnalisé (`media.<domaine>`, recommandé) ou activer l'URL `r2.dev` (limitée en débit, pour essai). Cette URL devient `MEDIA_PUBLIC_BASE_URL`. Les clés sont aléatoires (`<uuid>.webp`), les objets servis avec `Cache-Control: public, max-age=31536000, immutable`.
+2. **Accès public en lecture** : *Settings → Public access* : brancher un domaine personnalisé (`media.<domaine>`, recommandé) ou activer l'URL `r2.dev` (limitée en débit, pour essai). Cette URL devient `MEDIA_PUBLIC_BASE_URL`. Les clés sont aléatoires (`<uuid>.webp`), les objets servis avec `Cache-Control: public, max-age=86400` (24 h au plus après une suppression).
 3. **Jeton API** : *R2 → Manage API tokens → Create* : permission *Object Read & Write*, restreinte au bucket. Reporter l'Access Key ID et le Secret dans Render (`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`), l'endpoint S3 du compte dans `S3_ENDPOINT`, `S3_REGION=auto`.
 4. Render : `MEDIA_DRIVER=s3`, `MEDIA_BUCKET=captivia-media`, `COMMUNITY_CONTACT_EMAIL`, puis `COMMUNITY_ENABLED=true`. L'API refuse de démarrer si une variable du pilote manque.
-5. Contrôle : publier une photo depuis un compte de test vérifié, ouvrir l'URL de l'image (format WebP, aucune métadonnée), la supprimer et vérifier qu'elle disparaît du bucket.
+5. **Images des contenus masqués** (recommandé) : créer un second bucket `captivia-media-masquees` **sans accès public**, l'ajouter au jeton, puis `MEDIA_PRIVATE_BUCKET=captivia-media-masquees` sur Render. Masquer une publication y déplace ses images, la rétablir les remet dans le bucket public ; l'auteur et les opérateurs les lisent entre-temps par l'API. Sans cette variable, l'adresse directe d'une image masquée continue de répondre jusqu'à la suppression du contenu.
+6. Contrôle : publier une photo depuis un compte de test vérifié, ouvrir l'URL de l'image (format WebP, aucune métadonnée), la supprimer et vérifier qu'elle disparaît du bucket.
 
-Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région réelle ; MinIO : `S3_FORCE_PATH_STYLE=true`). Le pilote `local` (`MEDIA_LOCAL_DIR`, défaut `var/media`, images servies par `GET /community/media/:key`) est réservé au développement et aux tests. Le site affiche les images d'un autre domaine : penser à l'autoriser dans la CSP (`img-src`) côté frontend lors de la phase 2.
+Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région réelle ; MinIO : `S3_FORCE_PATH_STYLE=true`). Le pilote `local` (`MEDIA_LOCAL_DIR`, défaut `var/media`, images servies par `GET /community/media/:key`) est réservé au développement et aux tests. Le site n'affiche que les images de `NEXT_PUBLIC_MEDIA_BASE_URL` (CSP `img-src`, voir plus bas).
 
 ## 6. Premier déploiement et seed
 

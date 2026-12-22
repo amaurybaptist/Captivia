@@ -415,8 +415,9 @@ réglages.
 - un jeton enregistré par un autre compte (téléphone prêté, déconnexion hors ligne) lui est retiré ;
   le compte qui le reprend reste plafonné à 10 installations (les moins récemment vues partent).
 
-**Notification touchée** : `pushNotificationActionPerformed` → le soin dans l'agenda
-(`pushNotificationRoute`), sinon la fiche de l'animal. Au premier plan, la notification est affichée aussi
+**Notification touchée** : `pushNotificationActionPerformed` → `data.communityPostId` → publication
+de la communauté (`communityPostPath`), sinon le soin dans l'agenda (`pushNotificationRoute`). Au premier
+plan, la notification est affichée aussi
 (`presentationOptions` de `capacitor.config.ts`).
 
 **Contrat API** (JWT, invités compris, 30 requêtes / min / IP) :

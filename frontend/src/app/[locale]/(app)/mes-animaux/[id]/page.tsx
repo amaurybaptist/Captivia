@@ -59,6 +59,7 @@ import { guidePath } from '@/lib/guides';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
+import { loginHref } from '@/lib/return-path';
 import { sameName } from '@/lib/species';
 import { animalAlerts, commonName, formatRelativeDays, lastWeighing, latinName, sheetTimeline, speciesTip, type AnimalAlert } from '@/lib/today';
 import { useDocumentTitle } from '@/lib/use-document-title';
@@ -135,7 +136,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   }, [params]);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/login');
+    if (!authLoading && !user) router.push(loginHref());
   }, [user, authLoading, router]);
 
   const { animal, reloadAnimal } = sheet;

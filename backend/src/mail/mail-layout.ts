@@ -13,6 +13,8 @@ export interface MailContent {
   paragraphs: string[];
   /** Couples « intitulé : valeur » (motif d'une décision, date…). */
   fields?: [label: string, value: string][];
+  /** Paragraphes entre ces couples et le bouton. */
+  closing?: string[];
   /** Un seul bouton par message ; l'adresse complète suit, pour qui ne peut pas cliquer. */
   action?: { label: string; url: string };
   /** Précisions après le bouton : durée de validité, que faire si l'on n'est pas à l'origine… */
@@ -80,6 +82,7 @@ const DARK_CSS = `
 export function renderMail(content: MailContent): RenderedMail {
   const { lang, title, paragraphs, action, footer } = content;
   const fields = content.fields ?? [];
+  const closing = content.closing ?? [];
   const notes = content.notes ?? [];
 
   const text = [
@@ -89,6 +92,7 @@ export function renderMail(content: MailContent): RenderedMail {
     ...(fields.length
       ? ['', ...fields.map(([k, v]) => labelled(lang, k, v))]
       : []),
+    ...(closing.length ? ['', closing.join('\n\n')] : []),
     ...(action ? ['', labelled(lang, action.label, action.url)] : []),
     ...(notes.length ? ['', notes.join('\n')] : []),
     '',
@@ -144,6 +148,7 @@ export function renderMail(content: MailContent): RenderedMail {
     `<h1 class="c-ink" style="margin:0 0 16px;font-family:${SERIF};font-size:24px;font-weight:600;line-height:1.25;color:#1D2B24">${prose(title)}</h1>` +
     paragraphs.map((value) => p(value, 'c-ink', body)).join('') +
     fieldsHtml +
+    closing.map((value) => p(value, 'c-ink', body)).join('') +
     actionHtml +
     notes.map((value) => p(value, 'c-muted', small)).join('') +
     `</td></tr>` +

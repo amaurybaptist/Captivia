@@ -225,6 +225,16 @@ const variables = Joi.object({
     then: Joi.string().trim().min(3).required(),
     otherwise: Joi.string().allow('').optional(),
   }),
+  /**
+   * Bucket sans domaine public où attendent les images d'un contenu masqué (facultatif). Absent :
+   * l'URL directe d'une image masquée continue de répondre jusqu'à la suppression du contenu.
+   */
+  MEDIA_PRIVATE_BUCKET: Joi.string()
+    .trim()
+    .min(3)
+    .invalid(Joi.ref('MEDIA_BUCKET'))
+    .allow('')
+    .optional(),
   /** Point d'accès S3 (R2 : https://<ACCOUNT_ID>.r2.cloudflarestorage.com ; vide pour AWS). */
   S3_ENDPOINT: Joi.string()
     .uri({ scheme: ['https', 'http'] })

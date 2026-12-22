@@ -41,9 +41,9 @@ export const MEDIA_PUBLIC_CACHE_SECONDS = 86_400;
  * - `POST /community/media` : téléversement multipart (champ `file`), réservé aux auteurs
  *   (403 avant toute lecture du corps sinon) ; renvoie `{ id, url, width, height }` à passer
  *   ensuite dans `mediaIds` d'une publication ou `avatarMediaId` du profil.
- * - `GET /community/media/:key` : lecture d'une image (pilote `local` seulement ; avec le pilote
- *   `s3`, les URL pointent directement vers le bucket public). L'image d'une publication masquée
- *   répond 404, sauf à son auteur ou à un opérateur authentifiés (en-tête Authorization).
+ * - `GET /community/media/:key` : lecture d'une image. L'image d'une publication masquée répond
+ *   404, sauf à son auteur ou à un opérateur authentifiés (en-tête Authorization). Avec le pilote
+ *   `s3`, seules ces images masquées passent par ici : les autres URL pointent vers le bucket public.
  */
 @ApiTags('community')
 @Controller('community/media')
@@ -65,7 +65,7 @@ export class CommunityMediaController {
   })
   @ApiOperation({
     summary:
-      'Upload an image (JPEG/PNG/WebP, checked by signature; resized to 1600 px, WebP, metadata stripped)',
+      'Upload an image (JPEG/PNG/WebP, checked by signature; resized to fit 1080 x 1920 px, WebP, metadata stripped)',
   })
   // Mémoire bornée : multer s'arrête au-delà de MEDIA_MAX_BYTES (413 MEDIA_TOO_LARGE).
   @UseInterceptors(CommunityUploadInterceptor)
@@ -86,15 +86,16 @@ export class CommunityMediaController {
   // Une page du fil charge jusqu'à 80 images : pas de limitation globale par IP sur cette route.
   @SkipThrottle()
   @UseGuards(OptionalJwtAuthGuard)
-  @ApiOperation({ summary: 'Public image (local storage driver only)' })
+  @ApiOperation({
+    summary:
+      'Image: public with the local driver; with S3, only images of hidden posts (author or operator)',
+  })
   async serve(
     @Param('key') key: string,
     @Request() req: { user?: MediaViewer },
     @Res() res: Response,
   ): Promise<void> {
-    if (this.media.driver !== 'local' || !isValidMediaKey(key)) {
-      throw new NotFoundException();
-    }
+    if (!isValidMediaKey(key)) throw new NotFoundException();
     const found = await this.media.readFor(key, req.user);
     if (!found) throw new NotFoundException();
     const { data, isPublic } = found;

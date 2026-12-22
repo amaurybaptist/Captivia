@@ -2,25 +2,27 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronRight } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
-import { Alert, Button, Card, Field, SectionHeader, Toast, buttonClasses } from '@/components/ui';
+import { Alert, Button, Card, Field, SectionHeader, Toast } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
-import { RulesDigest, useIsOperator } from '@/components/community/CommunityAside';
-import { BackLink, CommunityAvatar, ConfirmModal } from '@/components/community/primitives';
+import { PersonalLinks, RulesDigest } from '@/components/community/CommunityAside';
+import CommunityNav from '@/components/community/CommunityNav';
+import { CommunityAvatar, ConfirmModal, focusFirstInvalid } from '@/components/community/primitives';
 import {
   communityApi,
   communityErrorKey,
   formatLongDate,
+  formatRulesVersion,
   isValidHandleFormat,
   normalizeHandleInput,
   type CommunityErrorKey,
+  type MyProfile,
 } from '@/lib/community';
 import { isImageTooLargeError, isUnsupportedImageError, prepareCommunityImage, type PreparedImage } from '@/lib/image';
 import { communityProfilePath } from '@/lib/platform';
 
-const HANDLE_ERRORS: CommunityErrorKey[] = ['handleInvalid', 'handleReserved', 'handleTaken'];
+const HANDLE_ERRORS: CommunityErrorKey[] = ['handleInvalid', 'handleReserved', 'handleTaken', 'handleOffensive'];
 
 /** Erreur d'image traduite (format, HEIC, dimensions, poids). */
 function useImageErrorMessage() {
@@ -36,6 +38,7 @@ function useImageErrorMessage() {
 /** Activation explicite du profil public : pseudo, avatar facultatif, règles acceptées (version). */
 function ActivationForm() {
   const t = useTranslations('community');
+  const locale = useLocale();
   const { token, me, reloadMe } = useCommunity();
   const id = useId();
   const imageError = useImageErrorMessage();
@@ -66,15 +69,19 @@ function ActivationForm() {
     onError: setAvatarError,
   });
 
-  const submit = async (event: FormEvent) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const value = normalizeHandleInput(handle);
     const next: typeof errors = {};
     if (!isValidHandleFormat(value)) next.handle = t('errors.handleInvalid.body');
     if (!accepted) next.rules = t('profile.rulesRequired');
     if (me.ageConfirmationRequired && !ageConfirmed) next.age = t('profile.ageRequired');
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    if (Object.keys(next).length > 0) {
+      focusFirstInvalid(form);
+      return;
+    }
     setBusy(true);
     setSubmitError(null);
     try {
@@ -96,10 +103,10 @@ function ActivationForm() {
       await reloadMe();
     } catch (err) {
       const key = communityErrorKey(err);
-      if (HANDLE_ERRORS.includes(key)) setErrors({ handle: t(`errors.${key}.body`) });
-      else {
-        setSubmitError(key);
-      }
+      if (HANDLE_ERRORS.includes(key)) {
+        setErrors({ handle: t(`errors.${key}.body`) });
+        focusFirstInvalid(form);
+      } else setSubmitError(key);
     } finally {
       setBusy(false);
     }
@@ -157,13 +164,13 @@ function ActivationForm() {
                 type="checkbox"
                 checked={accepted}
                 onChange={(e) => setAccepted(e.target.checked)}
-                className="mt-1"
+                className="mt-1 shrink-0"
                 aria-invalid={errors.rules ? true : undefined}
                 aria-describedby={errors.rules ? `${id}-rules-error` : undefined}
               />
               <span>
                 {t('profile.acceptRules')}{' '}
-                <span className="font-mono text-meta text-ink-2">{t('profile.rulesVersion', { version: me.currentRulesVersion })}</span>
+                <span className="block font-mono text-meta text-ink-2">{t('profile.rulesVersion', { version: formatRulesVersion(me.currentRulesVersion, locale) })}</span>
               </span>
             </label>
             <Link href="/communaute/regles" className="ml-7 justify-self-start text-ui text-accent-text underline underline-offset-2">
@@ -184,7 +191,7 @@ function ActivationForm() {
                   type="checkbox"
                   checked={ageConfirmed}
                   onChange={(e) => setAgeConfirmed(e.target.checked)}
-                  className="mt-1"
+                  className="mt-1 shrink-0"
                   aria-invalid={errors.age ? true : undefined}
                   aria-describedby={errors.age ? `${id}-age-error` : undefined}
                 />
@@ -212,7 +219,7 @@ function ActivationForm() {
         <RulesDigest />
         <Card tone="outline" padding="md" className="grid gap-2">
           <h2 className="m-0 font-display text-h4 font-semibold text-ink">{t('profile.visibleTitle')}</h2>
-          <ul className="m-0 grid gap-1 pl-5 text-ui text-ink-2">
+          <ul className="m-0 grid list-disc gap-1 pl-5 text-ui text-ink-2">
             <li>{t('profile.visibleHandle')}</li>
             <li>{t('profile.visibleAvatar')}</li>
             <li>{t('profile.visiblePosts')}</li>
@@ -224,6 +231,70 @@ function ActivationForm() {
   );
 }
 
+const PREFS = ['notifyReplies', 'notifyReactions', 'notifyPush'] as const;
+type Pref = (typeof PREFS)[number];
+
+/** Ce qui arrive dans l'activité, et ce qui sonne sur le téléphone. Chaque case s'enregistre seule. */
+function ActivityPrefs({ profile }: { profile: MyProfile }) {
+  const t = useTranslations('community');
+  const { token } = useCommunity();
+  const id = useId();
+  const [values, setValues] = useState<Record<Pref, boolean>>({
+    notifyReplies: profile.notifyReplies,
+    notifyReactions: profile.notifyReactions,
+    notifyPush: profile.notifyPush,
+  });
+  const [status, setStatus] = useState<{ failed: boolean; message: string } | null>(null);
+
+  const toggle = async (pref: Pref, value: boolean) => {
+    setValues((prev) => ({ ...prev, [pref]: value }));
+    setStatus(null);
+    try {
+      await communityApi.updateProfile(token, { [pref]: value });
+      setStatus({ failed: false, message: t('profile.prefs.saved') });
+    } catch (err) {
+      setValues((prev) => ({ ...prev, [pref]: !value }));
+      setStatus({ failed: true, message: t(`errors.${communityErrorKey(err)}.title`) });
+    }
+  };
+
+  return (
+    <Card as="section" title={t('profile.prefs.title')} titleId="notifications" className="scroll-mt-24">
+      <div className="grid gap-2">
+        {PREFS.map((pref) => (
+          <label key={pref} htmlFor={`${id}-${pref}`} className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-body text-ink">
+            <input
+              id={`${id}-${pref}`}
+              type="checkbox"
+              className="mt-1 shrink-0"
+              // Le push ne porte que sur les réponses : sans elles, il n'a rien à annoncer.
+              disabled={pref === 'notifyPush' && !values.notifyReplies}
+              checked={values[pref] && (pref !== 'notifyPush' || values.notifyReplies)}
+              aria-describedby={`${id}-${pref}-hint`}
+              onChange={(e) => void toggle(pref, e.target.checked)}
+            />
+            <span className="grid gap-0.5">
+              <span>{t(`profile.prefs.${pref}.label`)}</span>
+              <span id={`${id}-${pref}-hint`} className="text-meta text-ink-2">
+                {t(`profile.prefs.${pref}.hint`)}
+              </span>
+            </span>
+          </label>
+        ))}
+        <p role={status?.failed ? 'alert' : 'status'} className={status?.failed ? 'm-0 text-meta font-medium text-danger' : 'm-0 min-h-4 text-meta text-ink-2'}>
+          {status?.message}
+        </p>
+        <p className="m-0 border-t border-line pt-3 text-ui text-ink-2">
+          {t('profile.prefs.decisionsNote')}{' '}
+          <Link href="/parametres/notifications" className="text-accent-text underline underline-offset-2">
+            {t('profile.prefs.devicesLink')}
+          </Link>
+        </p>
+      </div>
+    </Card>
+  );
+}
+
 /** Profil actif : pseudo, avatar, règles en vigueur, liens personnels, départ de la communauté. */
 function ProfileSettings() {
   const t = useTranslations('community');
@@ -231,7 +302,6 @@ function ProfileSettings() {
   const router = useRouter();
   const { token, me, reloadMe } = useCommunity();
   const profile = me.profile!;
-  const operator = useIsOperator(token);
   const imageError = useImageErrorMessage();
   const [handle, setHandle] = useState(profile.handle);
   const [handleError, setHandleError] = useState<string | null>(null);
@@ -244,6 +314,9 @@ function ProfileSettings() {
   const [avatarError, setAvatarError] = useState<string | null>(null);
   const rulesOutdated = profile.rulesVersion !== me.currentRulesVersion;
   const suspended = profile.suspendedUntil;
+  const noticeId = useId();
+  /** Pourquoi le pseudo et la photo ne se modifient pas : le bandeau de suspension. */
+  const blockedBy = suspended ? noticeId : undefined;
 
   const run = async (kind: 'handle' | 'avatar' | 'rules', action: () => Promise<unknown>, done: string) => {
     setSaving(kind);
@@ -316,7 +389,6 @@ function ProfileSettings() {
     { href: '/communaute/blocages', label: t('aside.blocks') },
     { href: '/communaute/decisions', label: t('aside.decisions') },
     { href: '/communaute/regles', label: t('aside.rulesLink') },
-    ...(operator ? [{ href: '/communaute/moderation', label: t('aside.moderation') }] : []),
   ];
 
   return (
@@ -324,7 +396,7 @@ function ProfileSettings() {
       {rulesOutdated ? (
         <Alert
           severity="warning"
-          title={t('profile.rulesUpdatedTitle', { version: me.currentRulesVersion })}
+          title={t('profile.rulesUpdatedTitle', { version: formatRulesVersion(me.currentRulesVersion, locale) })}
           action={
             <Button size="sm" loading={saving === 'rules'} onClick={() => run('rules', () => communityApi.updateProfile(token, { acceptRulesVersion: me.currentRulesVersion }), t('profile.rulesAccepted'))}>
               {t('profile.acceptNewRules')}
@@ -337,7 +409,11 @@ function ProfileSettings() {
           </Link>
         </Alert>
       ) : null}
-      {suspended ? <CommunityNotice errorKey="suspended" suspendedUntil={formatLongDate(suspended, locale)} /> : null}
+      {suspended ? (
+        <div id={noticeId}>
+          <CommunityNotice errorKey="suspended" suspendedUntil={formatLongDate(suspended, locale)} />
+        </div>
+      ) : null}
       {error ? <CommunityNotice errorKey={error} severity="urgent" token={token} /> : null}
 
       <div className="grid gap-6 lg:grid-cols-12">
@@ -347,7 +423,7 @@ function ProfileSettings() {
               <div className="flex flex-wrap items-center gap-4">
                 <CommunityAvatar url={profile.avatarUrl} size={72} />
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="secondary" size="sm" onClick={() => void picker.open()} loading={saving === 'avatar'} disabled={Boolean(suspended)}>
+                  <Button variant="secondary" size="sm" onClick={() => void picker.open()} loading={saving === 'avatar'} disabled={Boolean(suspended)} aria-describedby={blockedBy}>
                     {profile.avatarUrl ? t('profile.avatarChange') : t('profile.avatarChoose')}
                   </Button>
                   {profile.avatarUrl ? (
@@ -355,6 +431,7 @@ function ProfileSettings() {
                       variant="quiet"
                       size="sm"
                       disabled={Boolean(suspended) || saving !== null}
+                      aria-describedby={blockedBy}
                       onClick={() => run('avatar', () => communityApi.updateProfile(token, { avatarMediaId: null }), t('profile.avatarRemoved'))}
                     >
                       {t('profile.avatarRemove')}
@@ -368,7 +445,7 @@ function ProfileSettings() {
                   {avatarError}
                 </p>
               ) : null}
-              <form onSubmit={saveHandle} className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" noValidate>
+              <form onSubmit={saveHandle} className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start" noValidate>
                 <Field label={t('profile.handleLabel')} hint={t('profile.handleHint')} error={handleError ?? undefined}>
                   <input
                     type="text"
@@ -382,41 +459,35 @@ function ProfileSettings() {
                     disabled={Boolean(suspended)}
                   />
                 </Field>
-                <Button type="submit" variant="secondary" loading={saving === 'handle'} disabled={Boolean(suspended)} className="sm:mb-[1.6rem]">
-                  {t('profile.saveHandle')}
-                </Button>
+                {/* Aligné sur le champ, pas sur son libellé ni sur son aide. */}
+                <div className="grid text-ui sm:pt-[calc(1lh+0.375rem)]">
+                  <Button type="submit" variant="secondary" loading={saving === 'handle'} disabled={Boolean(suspended)} aria-describedby={blockedBy}>
+                    {t('profile.saveHandle')}
+                  </Button>
+                </div>
               </form>
               <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 border-t border-line pt-4 text-ui">
                 <dt className="text-ink-2">{t('profile.memberSince')}</dt>
                 <dd className="m-0 font-mono text-ink">{formatLongDate(profile.createdAt, locale)}</dd>
                 <dt className="text-ink-2">{t('profile.rulesAcceptedOn')}</dt>
                 <dd className="m-0 font-mono text-ink">
-                  {formatLongDate(profile.rulesAcceptedAt, locale)} · {profile.rulesVersion}
+                  {formatLongDate(profile.rulesAcceptedAt, locale)}
+                  <span className="block text-meta text-ink-2">{t('profile.rulesVersion', { version: formatRulesVersion(profile.rulesVersion, locale) })}</span>
                 </dd>
               </dl>
             </div>
           </Card>
 
-          <Card as="section" tone="outline" title={t('profile.leaveTitle')} titleId="quitter" className="shadow-[inset_3px_0_0_var(--danger)]">
-            <p className="m-0 mb-4 text-body text-ink-2">{t('profile.leaveBody')}</p>
-            <Button variant="danger" onClick={() => setLeaving(true)}>
-              {t('profile.leave')}
-            </Button>
-          </Card>
+          <ActivityPrefs profile={profile} />
         </div>
 
-        <nav aria-label={t('aside.linksLabel')} className="lg:col-span-5">
-          <ul className="m-0 grid list-none divide-y divide-line rounded-card border border-line bg-surface p-0">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="flex min-h-12 items-center justify-between gap-3 px-4 py-2 text-ui text-ink no-underline transition-colors hover:bg-sunken hover:text-accent-text">
-                  {link.label}
-                  <ChevronRight size={16} aria-hidden="true" className="text-ink-3" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <PersonalLinks links={links} className="lg:col-span-5" />
+        <Card as="section" tone="outline" title={t('profile.leaveTitle')} titleId="quitter" className="shadow-[inset_3px_0_0_var(--danger)] lg:col-span-7">
+          <p className="m-0 mb-4 text-body text-ink-2">{t('profile.leaveBody')}</p>
+          <Button variant="danger" onClick={() => setLeaving(true)}>
+            {t('profile.leave')}
+          </Button>
+        </Card>
       </div>
 
       <ConfirmModal
@@ -446,7 +517,7 @@ function ProfileView() {
       {me.profile ? <ProfileSettings /> : <ActivationForm />}
       <p className="m-0 text-meta text-ink-2">
         {t('profile.dataNote')}{' '}
-        <Link href="/confidentialite" className={buttonClasses({ variant: 'quiet', size: 'sm', className: 'px-1 align-baseline' })}>
+        <Link href="/confidentialite" className="text-accent-text underline underline-offset-2">
           {t('profile.privacyLink')}
         </Link>
       </p>
@@ -460,8 +531,8 @@ export default function MyCommunityProfilePage() {
   return (
     <CommunityGate>
       <CommunityPage>
-        <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
         <SectionHeader title={t('profile.title')} description={t('profile.lead')} />
+        <CommunityNav current="profile" />
         <ProfileView />
       </CommunityPage>
     </CommunityGate>

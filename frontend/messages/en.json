@@ -1685,7 +1685,16 @@
     "publicAnimalTitle": "An animal’s page",
     "publicAnimalDescription": "A page shared by the owner, with what you need to recognise the animal and get in touch.",
     "posterTitle": "Poster to print",
-    "confirmEmailTitle": "Confirm your new email address"
+    "confirmEmailTitle": "Confirm your new email address",
+    "communityActivityTitle": "Community activity",
+    "communityProfileTitle": "My community profile",
+    "communityComposeTitle": "New post",
+    "communityPostTitle": "Community post",
+    "communityMemberTitle": "Member profile",
+    "communityBlocksTitle": "Blocked people",
+    "communityDecisionsTitle": "Decisions and reports",
+    "communityRulesTitle": "Community rules",
+    "communityModerationTitle": "Community moderation"
   },
   "agenda": {
     "title": "Care agenda",
@@ -2214,20 +2223,45 @@
   },
   "community": {
     "loading": "Loading the community…",
+    "nav": {
+      "label": "Community pages",
+      "feed": "Feed",
+      "activity": "Activity",
+      "profile": "Profile",
+      "moderation": "Moderation",
+      "unread": "{count, plural, one {# unread update} other {# unread updates}}",
+      "pending": "{count, plural, one {# case to review} other {# cases to review}}"
+    },
     "time": {
       "justNow": "just now"
     },
     "soon": {
       "title": "The community opens soon",
-      "body": "Photos of your pets, questions for fellow enthusiasts, answers that actually help: everything is ready, we just need to open the doors. Your pets' health record stays private.",
+      "body": "A place to show your pets and talk about them with people who get it. We're opening the doors soon.",
       "action": "Back to my pets"
+    },
+    "intro": {
+      "show": {
+        "title": "Your pets in photos",
+        "body": "An unlikely nap, a first day at home: up to four photos, and the story behind them if you like."
+      },
+      "ask": {
+        "title": "Your questions, their experience",
+        "body": "A slow shed, a puppy crying at night: ask people who have been there. The answer that helps you goes to the top."
+      },
+      "private": {
+        "title": "Their health record stays yours",
+        "body": "Health, weight, reminders: none of it leaves. You choose what you show, one post at a time."
+      },
+      "rulesNote": "A few rules keep it a pleasant place."
     },
     "join": {
       "title": "Fellow pet people are waiting",
-      "body": "Show your pets, ask your questions and answer other people's. A free account is all you need to join the community.",
+      "body": "Show your pets, ask your questions, answer other people's. A free account is all you need.",
+      "linkedTitle": "An account to open this page",
+      "linkedBody": "Community pages are read with a free account. Once you're logged in, you land straight on this one.",
       "register": "Create a free account",
-      "login": "I already have an account",
-      "privacy": "Your pets' health record is never published: you choose what you share, one post at a time."
+      "login": "I already have an account"
     },
     "actions": {
       "createAccount": "Create my account",
@@ -2354,6 +2388,30 @@
       "generic": {
         "title": "Something went wrong",
         "body": "Try again in a moment. If it keeps happening, contact us."
+      },
+      "handleOffensive": {
+        "title": "Username refused",
+        "body": "This username may hurt or mislead other members. Choose another one."
+      },
+      "editLocked": {
+        "title": "Can't be edited for now",
+        "body": "This content has been reported or hidden: its text stays as it is until the team decides. You can still delete it."
+      },
+      "contentHidden": {
+        "title": "This content is hidden",
+        "body": "Restore it, or keep it hidden with a reason."
+      },
+      "ownCase": {
+        "title": "This case is about you",
+        "body": "Someone else on the team has to make this decision."
+      },
+      "sameOperator": {
+        "title": "You made the first decision",
+        "body": "Someone else on the team reviews the appeal."
+      },
+      "statementRequired": {
+        "title": "Explanation missing",
+        "body": "A few words are needed to explain the decision."
       }
     },
     "type": {
@@ -2432,7 +2490,11 @@
     "photo": {
       "position": "Photo {n} of {total}",
       "byAuthor": "Photo posted by @{handle}",
-      "fallback": "A member's photo"
+      "fallback": "A member's photo",
+      "open": "View full size: {alt}",
+      "zoom": "Zoom in on the photo",
+      "previous": "Previous photo",
+      "next": "Next photo"
     },
     "card": {
       "open": "open the post",
@@ -2442,7 +2504,10 @@
       "repliesLabel": "{count, plural, one {# reply} other {# replies}}",
       "answered": "Helpful answer found",
       "report": "Report this post",
-      "reportShort": "Report"
+      "reportShort": "Report",
+      "edited": "edited",
+      "share": "Share this post",
+      "shareShort": "Share"
     },
     "feed": {
       "title": "Community",
@@ -2460,18 +2525,50 @@
       "emptyAction": "Post a photo",
       "emptyFilteredTitle": "Nothing here yet",
       "emptyFilteredBody": "No post matches these filters. Widen your search or be the first to post.",
-      "resetFilters": "See the whole feed"
+      "resetFilters": "See the whole feed",
+      "more": "Search",
+      "searchLabel": "Search the feed",
+      "searchHint": "A word, a username, a species.",
+      "searchTooShort": "Type at least {min} letters.",
+      "search": "Start the search",
+      "searchResults": "Results for “{q}”",
+      "clearSearch": "Clear the search",
+      "emptySearchTitle": "Nothing for “{q}”",
+      "emptySearchBody": "Try a shorter word, or ask the members."
+    },
+    "activity": {
+      "title": "Activity",
+      "lead": "Replies, likes and news about your posts.",
+      "loading": "Loading your activity…",
+      "listLabel": "Recent activity",
+      "emptyTitle": "It's quiet here",
+      "emptyBody": "As soon as a member replies to you or likes one of your photos, you'll see it here.",
+      "emptyAction": "See the feed",
+      "allRead": "You're all caught up.",
+      "markAll": "Mark all as read",
+      "markFailed": "Nothing could be marked as read. Try again in a moment.",
+      "retention": "Activity is kept for 90 days.",
+      "settings": "Choose what I receive",
+      "unreadMark": "Unread:",
+      "someone": "A former member",
+      "comment": "{count, plural, one {{name} replied to your post} other {# new replies to your post (latest: {name})}}",
+      "answer": "{count, plural, one {{name} answered your question} other {# new answers to your question (latest: {name})}}",
+      "reply": "{count, plural, one {{name} replied to you} other {# new replies to you (latest: {name})}}",
+      "like": "{others, plural, =0 {{name} likes your post} one {{name} and one other person like your post} other {{name} and # other people like your post}}",
+      "helpful": "{name} marked your reply as helpful",
+      "decisionHint": "Read the reason and how to challenge it",
+      "answerHint": "Read the team's answer",
+      "appeal": {
+        "UPHELD": "Your appeal was reviewed: decision upheld",
+        "REVERSED": "Your appeal was accepted: decision reversed"
+      }
     },
     "aside": {
       "label": "My community space",
       "linksLabel": "Community pages",
-      "myProfile": "My community profile",
       "seePublicProfile": "See my public profile",
       "blocks": "Blocked people",
       "decisions": "Decisions and reports",
-      "moderation": "Moderation queue",
-      "joinTitle": "Pick a username and you're in",
-      "joinBody": "A username and agreeing to the rules is all it takes to post. Your e-mail is never shown.",
       "rulesTitle": "The rules in short",
       "rule": {
         "one": "Kindness first: answer the question, not the person.",
@@ -2489,11 +2586,22 @@
       "hiddenBody": "Only you and the moderation team can see it. The decision explains why and how to challenge it.",
       "delete": "Delete the post",
       "deleteTitle": "Delete this post?",
-      "deleteBody": "Its photos, replies and likes go with it. This can't be undone."
+      "deleteBody": "Its photos, replies and likes go with it. This can't be undone.",
+      "edit": "Edit",
+      "editTitle": "Edit the post",
+      "editQuestionTitle": "Edit the question",
+      "editBody": "The photos stay the same. “Edited” appears next to the date.",
+      "edited": "Post updated",
+      "shareTitle": "A post from the Captivia community",
+      "linkCopied": "Link copied. It opens for signed-in members.",
+      "shareFailed": "The link couldn't be copied. Copy the page address instead.",
+      "operatorTitle": "Moderation team view",
+      "operatorBody": "This post is hidden: only its author and the team can see it.",
+      "operatorAction": "Back to moderation"
     },
     "comments": {
-      "title": "{count, plural, one {# reply} other {# replies}}",
-      "answersTitle": "{count, plural, one {# answer to the question} other {# answers to the question}}",
+      "title": "{count, plural, =0 {Replies} one {# reply} other {# replies}}",
+      "answersTitle": "{count, plural, =0 {Answers to the question} one {# answer to the question} other {# answers to the question}}",
       "empty": "No replies yet. A kind word always goes down well.",
       "emptyQuestion": "Nobody has answered yet. If you know, share what you've been through.",
       "label": "Your reply",
@@ -2512,7 +2620,10 @@
       "delete": "Delete",
       "deleteTitle": "Delete this reply?",
       "deleteBody": "Replies made to it are deleted too. This can't be undone.",
-      "deleted": "Reply deleted"
+      "deleted": "Reply deleted",
+      "edit": "Edit",
+      "editLabel": "Edit your reply",
+      "edited": "Reply updated"
     },
     "report": {
       "titlePost": "Report this post",
@@ -2524,7 +2635,11 @@
       "submit": "Send the report",
       "sent": "Report sent, we're on it.",
       "already": "You've already reported this content: it's being reviewed.",
-      "next": "After several reports, the content is hidden until the team decides. You can also block its author from their profile."
+      "next": "After several reports, the content is hidden until the team decides. You can also block its author from their profile.",
+      "titleUser": "Report @{handle}",
+      "introUser": "A username, a profile photo or behaviour that isn't right? A person on the team reviews your report. This member doesn't know who reported them.",
+      "alreadyUser": "You've already reported this member: the team is reviewing their profile.",
+      "nextUser": "If just one post is the problem, report that post: you'll get an answer sooner. You can also block this member."
     },
     "compose": {
       "title": "New post",
@@ -2545,7 +2660,7 @@
       "addPhoto": "Add a photo",
       "removePhoto": "Remove photo {n}",
       "previewAlt": "Preview of photo {n}",
-      "photoHint": "JPEG, PNG or WebP. Photos are resized to 1,600 px and their location data removed before upload.",
+      "photoHint": "JPEG, PNG or WebP. Your photos are made lighter and their location data removed before upload.",
       "converted": "Converted from HEIC",
       "preparing": "Preparing the photo…",
       "photosRequired": "Add at least one photo, or choose “A question”.",
@@ -2600,7 +2715,7 @@
       "avatarRemoved": "Avatar removed",
       "avatarLater": "Profile created. The avatar could not be uploaded: add it from your profile.",
       "acceptRules": "I have read and accept the community rules",
-      "rulesVersion": "rules version {version}",
+      "rulesVersion": "version: {version}",
       "readRules": "Read the rules",
       "rulesRequired": "Accept the rules to create your profile.",
       "confirmAge": "I am 15 or older",
@@ -2627,21 +2742,39 @@
       "leaveConfirmTitle": "Leave the community?",
       "leaveConfirmBody": "Everything you've posted disappears, photos included. This can't be undone.",
       "dataNote": "Community data is described in our privacy policy.",
-      "privacyLink": "Privacy"
+      "privacyLink": "Privacy",
+      "prefs": {
+        "title": "Your activity",
+        "notifyReplies": {
+          "label": "Replies",
+          "hint": "To your posts, your questions and your replies."
+        },
+        "notifyReactions": {
+          "label": "Likes and helpful answers",
+          "hint": "Only on the Activity page: never on your phone."
+        },
+        "notifyPush": {
+          "label": "Also notify me on my devices",
+          "hint": "For replies, at the times you chose for your reminders."
+        },
+        "saved": "Saved",
+        "decisionsNote": "Decisions from the team always reach you, here and by e-mail.",
+        "devicesLink": "Set up my devices and times"
+      }
     },
     "member": {
       "loading": "Loading the profile…",
       "notFoundTitle": "Profile not found",
       "notFoundBody": "This username doesn't exist, has changed, or this member is no longer visible to you.",
       "posts": "{count, plural, one {# post} other {# posts}}",
-      "postsLabel": "Number of posts",
       "since": "Member since {date}",
       "edit": "Edit my profile",
       "listLabel": "Posts by @{handle}",
       "emptyTitle": "No posts yet",
       "emptyBody": "This member hasn't posted anything yet.",
       "emptyMineTitle": "Your first post is waiting",
-      "emptyMineBody": "A photo, a question: members will discover your pets here."
+      "emptyMineBody": "A photo, a question: members will discover your pets here.",
+      "report": "Report"
     },
     "blocks": {
       "title": "Blocked people",
@@ -2690,7 +2823,7 @@
       "appealTitle": "Your appeal",
       "appealPendingBody": "Your appeal is in the hands of a person on the team. You'll get their answer by e-mail.",
       "appealFormTitle": "Challenge this decision",
-      "appealIntro": "Appeals are free and reviewed by someone who didn't take the original decision. Explain what the team may have misunderstood.",
+      "appealIntro": "Appeals are free. A person on the team reads yours and answers you, never an automated system. Explain what may have been misunderstood.",
       "appealLabel": "Your explanation",
       "appealTooShort": "Write at least {min} characters.",
       "appealSubmit": "Send my appeal",
@@ -2711,13 +2844,21 @@
         "DELETE_COMMENT": "Reply deleted",
         "SUSPEND_USER": "Posting suspended",
         "UNSUSPEND_USER": "Suspension lifted",
-        "OTHER": "Moderation decision"
+        "OTHER": "Moderation decision",
+        "HIDE_USER": "Username replaced",
+        "DELETE_USER": "Profile photo removed",
+        "RESTORE_USER": "Username restored"
       },
       "appealStatus": {
         "PENDING": "Appeal under review",
         "UPHELD": "Decision upheld",
         "REVERSED": "Decision reversed"
-      }
+      },
+      "automaticStatement": "Several members reported this content. It is hidden until a person on the team reviews it. This isn't a final decision.",
+      "appealDeleted": "Deleted content can't be brought back. If your appeal succeeds, you can post it again.",
+      "reversedDeleted": "The decision is reversed. The content couldn't be restored: you can post it again.",
+      "chooseHandle": "Choose another username",
+      "chooseAvatar": "Choose another profile photo"
     },
     "reports": {
       "title": "My reports",
@@ -2730,8 +2871,14 @@
         "DISMISSED": "Reviewed, no action"
       },
       "decidedOn": "Decision of {date}",
-      "removed": "Content removed",
-      "kept": "Content kept"
+      "removed": "Content removed.",
+      "kept": "Content kept.",
+      "memberActioned": "The team took action on this profile.",
+      "memberKept": "The profile was reviewed, no action was taken.",
+      "goneByAuthor": "Deleted by its author before we decided.",
+      "goneMember": "This member left the community before we decided.",
+      "reasonKept": "Reason: {reason}.",
+      "sentOn": "Reported on {date}"
     },
     "rules": {
       "title": "Community rules",
@@ -2769,27 +2916,30 @@
       },
       "processTitle": "When a rule is broken",
       "process": {
-        "report": "Any member can report content. After several reports, it is hidden until a person on the team reviews it.",
+        "report": "Any member can report a post, a reply or a profile. After several reports, content is hidden until a person on the team reviews it.",
         "decision": "Every decision (hiding, deletion, suspension) is explained to you by e-mail and in the app, with its reason.",
         "appeal": "You can challenge it for free for 6 months: a person reviews your case and answers you."
-      }
+      },
+      "backToCommunity": "The community"
     },
     "moderation": {
       "title": "Moderation",
-      "lead": "Reports, hidden content, appeals and log. Every decision needs a reason and an explanation, sent to the author.",
+      "lead": "Reported content and members, appeals, hidden content and log. Every decision has its reason and explanation, sent to the person concerned.",
       "loading": "Loading the queue…",
       "forbiddenTitle": "For the moderation team only",
       "forbiddenBody": "This page is open to operators whose e-mail address is verified.",
       "tabsLabel": "Moderation queues",
       "tabs": {
-        "queue": "Reports",
+        "queue": "Content",
         "hidden": "Hidden",
         "appeals": "Appeals",
-        "log": "Log"
+        "log": "Log",
+        "members": "Members"
       },
       "target": {
         "POST": "Post",
-        "COMMENT": "Reply"
+        "COMMENT": "Reply",
+        "USER": "Member"
       },
       "status": {
         "VISIBLE": "Visible",
@@ -2823,9 +2973,13 @@
         "statement": "Statement of reasons",
         "statementHint": "Sent to the author: what exactly is wrong.",
         "statementTooShort": "Write at least {min} characters.",
+        "answer": "Your answer",
+        "answerHint": "Sent to the member: what you checked, and what follows from it.",
         "days": "Suspension length (days)",
         "daysHint": "From 1 to {max} days.",
-        "daysRange": "Enter a number of days between 1 and {max}."
+        "daysRange": "Enter a number of days between 1 and {max}.",
+        "note": "Note for the team",
+        "noteHint": "Kept in the log, never sent to the member."
       },
       "actions": {
         "hide": {
@@ -2834,10 +2988,16 @@
           "body": "Only its author can still see it. Reports are closed and the author receives your explanation.",
           "confirm": "Hide"
         },
+        "keepHidden": {
+          "short": "Keep hidden",
+          "title": "Keep this content hidden",
+          "body": "Automatic hiding becomes a decision by the team. Reports are closed and the author receives your explanation.",
+          "confirm": "Keep hidden"
+        },
         "delete": {
           "short": "Delete",
           "title": "Delete permanently",
-          "body": "The content and its images are erased. An appeal can't bring it back: keep this for clearly illegal or serious content.",
+          "body": "The content and its images are gone for good, even if the author wins an appeal. When in doubt, hide it: that can be undone.",
           "confirm": "Delete"
         },
         "restore": {
@@ -2856,7 +3016,8 @@
           "short": "Suspend the author",
           "title": "Suspend @{handle}",
           "body": "The member can still read and like, but can no longer post, reply, or change username or avatar.",
-          "confirm": "Suspend"
+          "confirm": "Suspend",
+          "shortMember": "Suspend this member"
         },
         "unsuspend": {
           "short": "Lift the suspension",
@@ -2873,19 +3034,54 @@
         "reverse": {
           "short": "Reverse the decision",
           "title": "Reverse the decision",
-          "body": "The hidden content is restored or the suspension lifted. The member receives your answer.",
-          "confirm": "Reverse the decision"
+          "body": "The hidden content is restored, the username given back or the suspension lifted. The member receives your answer.",
+          "confirm": "Reverse the decision",
+          "bodyDeleted": "The deleted content won't come back: tell the member they can post it again. They receive your answer."
+        },
+        "removeAvatar": {
+          "short": "Remove profile photo",
+          "title": "Remove @{handle}'s photo",
+          "body": "The photo is erased and replaced with a paw. The member receives your explanation and can choose another one.",
+          "confirm": "Remove the photo"
+        },
+        "resetHandle": {
+          "short": "Replace username",
+          "title": "Replace the username @{handle}",
+          "body": "A neutral username takes its place everywhere. The member receives your explanation and can choose another one.",
+          "confirm": "Replace the username"
+        },
+        "dismissMember": {
+          "short": "Dismiss",
+          "title": "Dismiss the reports about @{handle}",
+          "body": "The profile doesn't change. This member isn't notified; the people who reported see that their report was reviewed.",
+          "confirm": "Dismiss"
         }
       },
       "done": {
         "hide": "Content hidden, author notified",
+        "keepHidden": "Content kept hidden, author notified",
         "delete": "Content deleted, author notified",
         "restore": "Content restored",
         "dismiss": "Reports dismissed",
         "suspend": "Member suspended, notified by e-mail",
         "unsuspend": "Suspension lifted",
         "uphold": "Decision upheld, member notified",
-        "reverse": "Decision reversed, member notified"
+        "reverse": "Decision reversed, member notified",
+        "removeAvatar": "Photo removed, member notified",
+        "resetHandle": "Username replaced, member notified",
+        "dismissMember": "Reports dismissed"
+      },
+      "editedOn": "edited on {date}",
+      "ownContent": "This is your content: someone else on the team will decide.",
+      "ownProfile": "This is your profile: someone else on the team will decide.",
+      "membersEmptyTitle": "No reported members",
+      "membersEmptyBody": "Reported profiles will appear here, oldest report first.",
+      "suspendedUntil": "Suspended until {date}",
+      "pastDecisions": "Latest decisions about this member",
+      "appealDeleted": "The content was deleted: reversing the decision won't bring it back. The member will be able to post it again.",
+      "blockedBy": {
+        "OWN_CASE": "This appeal is yours: someone else on the team will review it.",
+        "SAME_OPERATOR": "You made the decision being challenged: someone else on the team will review this appeal."
       }
     }
   },

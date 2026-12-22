@@ -1,18 +1,23 @@
 import { Injectable } from '@nestjs/common';
 import { CommunityPostType, Prisma } from '@prisma/client';
+import { isOperator } from '../common/operators';
 import { PrismaService } from '../prisma/prisma.service';
 import { CommunityAccessService } from './community-access.service';
+import { CommunityActivityService } from './community-activity.service';
+import { closeOrphanReports } from './community-reports';
 import { commentsPerMinute, postsPerHour } from './community.config';
 import {
   COMMENTS_PAGE_SIZE,
   CommunityErrorCode,
+  EDITS_PER_HOUR,
   PHOTO_POST_MAX_MEDIA,
   PHOTO_POST_MIN_MEDIA,
   QUESTION_POST_MAX_MEDIA,
   REPLIES_PER_COMMENT,
+  SEARCH_MAX_TERMS,
   toCommunityCategory,
 } from './community.constants';
-import { badRequest, forbidden, notFound } from './community.errors';
+import { badRequest, conflict, forbidden, notFound } from './community.errors';
 import {
   CommentRow,
   CommentView,
@@ -23,17 +28,23 @@ import {
 } from './community.presenter';
 import { afterCursor, decodeCursor, paginate } from './cursor';
 import { handleKey } from './handle';
-import { CommunityMediaService } from './media/community-media.service';
+import {
+  CommunityMediaService,
+  MediaViewer,
+} from './media/community-media.service';
 import {
   cleanAlt,
   cleanText,
   containsLink,
+  hasVisibleText,
   isNewAccount,
 } from './text-filters';
 import {
   CreateCommentDto,
   CreatePostDto,
   FeedQueryDto,
+  UpdateCommentDto,
+  UpdatePostDto,
 } from './dto/community.dto';
 
 const MINUTE_MS = 60 * 1000;
@@ -59,6 +70,7 @@ export class CommunityPostsService {
     private readonly prisma: PrismaService,
     private readonly access: CommunityAccessService,
     private readonly media: CommunityMediaService,
+    private readonly activity: CommunityActivityService,
   ) {
     this.presenter = new CommunityPresenter(media);
   }
@@ -74,7 +86,27 @@ export class CommunityPostsService {
     };
   }
 
-  /** Fil récent (option : catégorie d'espèce, type), curseur (createdAt, id) décroissant. */
+  /**
+   * Réponses qu'un lecteur peut voir : visibles, d'un membre actif sans blocage, et dont la réponse
+   * parente l'est aussi. Base du compteur affiché sous une publication.
+   */
+  private readableComments(
+    viewerId: string,
+  ): Prisma.CommunityCommentWhereInput {
+    const visible = {
+      status: 'VISIBLE' as const,
+      author: this.access.visibleAuthor(viewerId),
+    };
+    return { ...visible, OR: [{ parentId: null }, { parent: visible }] };
+  }
+
+  private selectFor(viewerId: string) {
+    return postSelect(viewerId, this.readableComments(viewerId));
+  }
+
+  /**
+   * Fil récent (option : catégorie d'espèce, type, recherche), curseur (createdAt, id) décroissant.
+   */
   async feed(viewerId: string, q: FeedQueryDto): Promise<Page<PostView>> {
     await this.access.loadActor(viewerId);
     const where: Prisma.CommunityPostWhereInput = {
@@ -82,6 +114,7 @@ export class CommunityPostsService {
         this.visiblePosts(viewerId),
         q.category ? { speciesCategory: q.category } : {},
         q.type ? { type: q.type } : {},
+        ...searchTerms(q.q),
         afterCursor(decodeCursor(q.cursor)),
       ],
     };
@@ -114,7 +147,7 @@ export class CommunityPostsService {
       where,
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: limit + 1,
-      select: postSelect(viewerId),
+      select: this.selectFor(viewerId),
     });
     const page = paginate(rows, limit);
     return {
@@ -152,42 +185,97 @@ export class CommunityPostsService {
         id: postId,
         OR: [{ authorId: viewerId }, this.visiblePosts(viewerId)],
       },
-      select: postSelect(viewerId),
+      select: this.selectFor(viewerId),
     });
     if (!row) throw notFound();
     return row;
   }
 
+  /**
+   * Publication pour un lecteur, ou, si elle lui est cachée, pour un opérateur (adresse vérifiée) :
+   * il doit lire un contenu masqué, dans son contexte, avant de décider.
+   */
+  private async postFor(viewer: MediaViewer, postId: string) {
+    try {
+      return {
+        row: await this.readablePost(viewer.id, postId),
+        operatorView: false,
+      };
+    } catch (error) {
+      if (!isOperator(viewer) || viewer.emailVerified !== true) throw error;
+      const row = await this.prisma.communityPost.findUnique({
+        where: { id: postId },
+        select: this.selectFor(viewer.id),
+      });
+      if (!row) throw error;
+      return { row, operatorView: true };
+    }
+  }
+
   async getPost(
-    viewerId: string,
+    viewer: MediaViewer,
     postId: string,
-  ): Promise<PostView & { comments: Page<CommentView> }> {
-    await this.access.loadActor(viewerId);
-    const row = await this.readablePost(viewerId, postId);
+  ): Promise<
+    PostView & {
+      operatorView: boolean;
+      decisionId: string | null;
+      comments: Page<CommentView>;
+    }
+  > {
+    await this.access.loadActor(viewer.id);
+    const { row, operatorView } = await this.postFor(viewer, postId);
     const comments = await this.commentPage(
-      viewerId,
+      viewer.id,
       postId,
       row.helpfulCommentId,
       undefined,
       COMMENTS_PAGE_SIZE,
+      operatorView,
     );
-    return { ...this.presenter.post(row, viewerId), comments };
+    return {
+      ...this.presenter.post(row, viewer.id),
+      operatorView,
+      decisionId:
+        row.authorId === viewer.id && row.status !== 'VISIBLE'
+          ? await this.hidingDecision(viewer.id, postId)
+          : null,
+      comments,
+    };
+  }
+
+  /** Décision qui masque la publication : son auteur y lit les motifs et peut la contester. */
+  private async hidingDecision(
+    authorId: string,
+    postId: string,
+  ): Promise<string | null> {
+    const decision = await this.prisma.communityModerationAction.findFirst({
+      where: {
+        subjectId: authorId,
+        targetType: 'POST',
+        targetId: postId,
+        action: { in: ['HIDE', 'AUTO_HIDE'] },
+      },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true },
+    });
+    return decision?.id ?? null;
   }
 
   async listComments(
-    viewerId: string,
+    viewer: MediaViewer,
     postId: string,
     cursor: string | undefined,
     limit: number,
   ): Promise<Page<CommentView>> {
-    await this.access.loadActor(viewerId);
-    const row = await this.readablePost(viewerId, postId);
+    await this.access.loadActor(viewer.id);
+    const { row, operatorView } = await this.postFor(viewer, postId);
     return this.commentPage(
-      viewerId,
+      viewer.id,
       postId,
       row.helpfulCommentId,
       cursor,
       limit,
+      operatorView,
     );
   }
 
@@ -207,12 +295,14 @@ export class CommunityPostsService {
     helpfulCommentId: string | null,
     cursor: string | undefined,
     limit: number,
+    operatorView: boolean,
   ): Promise<Page<CommentView>> {
+    const readable = operatorView ? {} : this.visibleComments(viewerId);
     const rows = await this.prisma.communityComment.findMany({
       where: {
         AND: [
           { postId, parentId: null },
-          this.visibleComments(viewerId),
+          readable,
           afterCursor(decodeCursor(cursor), 'asc'),
         ],
       },
@@ -221,7 +311,7 @@ export class CommunityPostsService {
       select: {
         ...commentSelect,
         replies: {
-          where: this.visibleComments(viewerId),
+          where: readable,
           orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
           take: REPLIES_PER_COMMENT,
           select: commentSelect,
@@ -246,7 +336,7 @@ export class CommunityPostsService {
 
   /** Refuse les liens aux comptes de moins de LINKS_MIN_ACCOUNT_AGE_DAYS jours. */
   private assertLinksAllowed(body: string, accountCreatedAt: Date): void {
-    if (body && isNewAccount(accountCreatedAt) && containsLink(body)) {
+    if (isNewAccount(accountCreatedAt) && containsLink(body)) {
       throw badRequest(
         CommunityErrorCode.LINKS_NOT_ALLOWED,
         'Links are not allowed during the first 7 days of an account.',
@@ -254,14 +344,33 @@ export class CommunityPostsService {
     }
   }
 
-  async createPost(userId: string, dto: CreatePostDto): Promise<PostView> {
-    const actor = await this.access.requirePublisher(userId);
-
-    const body = cleanText(dto.body);
-    if (dto.type === CommunityPostType.QUESTION && !body) {
+  /** Légende ou question nettoyée : un texte qui n'affiche rien vaut une absence de texte. */
+  private postBody(
+    type: CommunityPostType,
+    raw: string | undefined,
+    accountCreatedAt: Date,
+  ): string {
+    const text = cleanText(raw);
+    const body = hasVisibleText(text) ? text : '';
+    if (type === CommunityPostType.QUESTION && !body) {
       throw badRequest('COMMUNITY_BODY_REQUIRED', 'A question needs a text.');
     }
-    this.assertLinksAllowed(body, actor.createdAt);
+    this.assertLinksAllowed(body, accountCreatedAt);
+    return body;
+  }
+
+  private commentBody(raw: string, accountCreatedAt: Date): string {
+    const body = cleanText(raw);
+    if (!hasVisibleText(body)) {
+      throw badRequest('COMMUNITY_BODY_REQUIRED', 'A comment needs a text.');
+    }
+    this.assertLinksAllowed(body, accountCreatedAt);
+    return body;
+  }
+
+  async createPost(userId: string, dto: CreatePostDto): Promise<PostView> {
+    const actor = await this.access.requirePublisher(userId);
+    const body = this.postBody(dto.type, dto.body, actor.createdAt);
 
     const mediaIds = dto.mediaIds ?? [];
     const rawAlts = dto.mediaAlts ?? [];
@@ -313,15 +422,9 @@ export class CommunityPostsService {
       speciesCategory ??= toCommunityCategory(animal.speciesProfile.category);
     }
 
-    // Limite par compte : comptage et insertion sous verrou consultatif du compte (des requêtes
-    // parallèles ne la dépassent pas).
     const post = await this.access.withRateLimit(
       userId,
       'posts',
-      (tx, since) =>
-        tx.communityPost.count({
-          where: { authorId: userId, createdAt: { gt: since } },
-        }),
       postsPerHour(),
       HOUR_MS,
       async (tx) => {
@@ -364,7 +467,74 @@ export class CommunityPostsService {
     });
     if (!post) throw notFound();
     await this.prisma.communityPost.delete({ where: { id: postId } });
+    await closeOrphanReports(this.prisma);
     await this.media.purgeKeys(post.media.map((m) => m.key));
+  }
+
+  /**
+   * Modification par l'auteur : texte et descriptions d'images, jamais les images ni l'animal.
+   * Impossible tant que la publication est masquée ou signalée (l'opérateur juge ce qui a été
+   * signalé). Une modification rouvre l'examen : un avis de modération valait pour l'ancien texte.
+   */
+  async updatePost(
+    userId: string,
+    postId: string,
+    dto: UpdatePostDto,
+  ): Promise<PostView> {
+    const actor = await this.access.requirePublisher(userId);
+    const post = await this.prisma.communityPost.findFirst({
+      where: { id: postId, authorId: userId },
+      select: {
+        type: true,
+        body: true,
+        media: {
+          orderBy: { position: 'asc' },
+          select: { id: true, alt: true },
+        },
+      },
+    });
+    if (!post) throw notFound();
+    const body =
+      dto.body === undefined
+        ? post.body
+        : this.postBody(post.type, dto.body, actor.createdAt);
+    if ((dto.mediaAlts?.length ?? 0) > post.media.length) {
+      throw badRequest(
+        CommunityErrorCode.INVALID_MEDIA,
+        'More alternative texts than images.',
+      );
+    }
+    const alts = post.media.map((m, i) => {
+      if (dto.mediaAlts?.[i] === undefined) return m.alt;
+      const alt = cleanAlt(dto.mediaAlts[i]);
+      this.assertLinksAllowed(alt ?? '', actor.createdAt);
+      return alt;
+    });
+    const changed =
+      body !== post.body || alts.some((alt, i) => alt !== post.media[i].alt);
+    if (changed) {
+      await this.access.withRateLimit(
+        userId,
+        'edits',
+        EDITS_PER_HOUR,
+        HOUR_MS,
+        async (tx) => {
+          const res = await tx.communityPost.updateMany({
+            where: { id: postId, authorId: userId, ...EDITABLE },
+            data: { body, editedAt: new Date(), reviewedAt: null },
+          });
+          if (res.count !== 1) throw editLocked();
+          for (const [i, media] of post.media.entries()) {
+            if (alts[i] === media.alt) continue;
+            await tx.communityMedia.update({
+              where: { id: media.id },
+              data: { alt: alts[i] },
+            });
+          }
+        },
+      );
+    }
+    return this.presenter.post(await this.readablePost(userId, postId), userId);
   }
 
   /** « J'aime » idempotent : un second appel ne change rien. */
@@ -373,11 +543,14 @@ export class CommunityPostsService {
     postId: string,
   ): Promise<{ liked: true; likeCount: number }> {
     await this.access.requireMember(userId);
-    await this.readableVisiblePost(userId, postId);
-    await this.prisma.communityReaction.createMany({
+    const post = await this.readableVisiblePost(userId, postId);
+    const created = await this.prisma.communityReaction.createMany({
       data: [{ postId, userId }],
       skipDuplicates: true,
     });
+    if (created.count > 0) {
+      await this.activity.liked(postId, post.authorId, userId);
+    }
     return {
       liked: true,
       likeCount: await this.prisma.communityReaction.count({
@@ -391,9 +564,10 @@ export class CommunityPostsService {
     postId: string,
   ): Promise<{ liked: false; likeCount: number }> {
     await this.access.loadActor(userId);
-    await this.prisma.communityReaction.deleteMany({
+    const removed = await this.prisma.communityReaction.deleteMany({
       where: { postId, userId },
     });
+    if (removed.count > 0) await this.activity.unliked(postId, userId);
     return {
       liked: false,
       likeCount: await this.prisma.communityReaction.count({
@@ -425,22 +599,19 @@ export class CommunityPostsService {
     dto: CreateCommentDto,
   ): Promise<CommentView> {
     const actor = await this.access.requirePublisher(userId);
-    await this.readableVisiblePost(userId, postId);
-    const body = cleanText(dto.body);
-    if (!body) {
-      throw badRequest('COMMUNITY_BODY_REQUIRED', 'A comment needs a text.');
-    }
-    this.assertLinksAllowed(body, actor.createdAt);
+    const post = await this.readableVisiblePost(userId, postId);
+    const body = this.commentBody(dto.body, actor.createdAt);
 
+    let parent: { id: string; authorId: string } | null = null;
     if (dto.parentId) {
-      const parent = await this.prisma.communityComment.findFirst({
+      parent = await this.prisma.communityComment.findFirst({
         where: {
           AND: [
             { id: dto.parentId, postId, parentId: null, status: 'VISIBLE' },
             this.visibleComments(userId),
           ],
         },
-        select: { id: true },
+        select: { id: true, authorId: true },
       });
       if (!parent) {
         throw badRequest(
@@ -452,10 +623,6 @@ export class CommunityPostsService {
     const comment = await this.access.withRateLimit(
       userId,
       'comments',
-      (tx, since) =>
-        tx.communityComment.count({
-          where: { authorId: userId, createdAt: { gt: since } },
-        }),
       commentsPerMinute(),
       MINUTE_MS,
       (tx) =>
@@ -469,14 +636,65 @@ export class CommunityPostsService {
           select: commentSelect,
         }),
     );
+    await this.activity.commented({
+      id: comment.id,
+      authorId: userId,
+      postId,
+      postAuthorId: post.authorId,
+      parent,
+    });
     return this.presenter.comment(comment, userId, null);
   }
 
+  /** Modification d'une réponse par son auteur : mêmes règles que pour une publication. */
+  async updateComment(
+    userId: string,
+    commentId: string,
+    dto: UpdateCommentDto,
+  ): Promise<CommentView> {
+    const actor = await this.access.requirePublisher(userId);
+    const comment = await this.prisma.communityComment.findFirst({
+      where: { id: commentId, authorId: userId },
+      select: { body: true, post: { select: { helpfulCommentId: true } } },
+    });
+    if (!comment) throw notFound();
+    const body = this.commentBody(dto.body, actor.createdAt);
+    if (body !== comment.body) {
+      await this.access.withRateLimit(
+        userId,
+        'edits',
+        EDITS_PER_HOUR,
+        HOUR_MS,
+        async (tx) => {
+          const res = await tx.communityComment.updateMany({
+            where: { id: commentId, authorId: userId, ...EDITABLE },
+            data: { body, editedAt: new Date(), reviewedAt: null },
+          });
+          if (res.count !== 1) throw editLocked();
+        },
+      );
+    }
+    const row = await this.prisma.communityComment.findUniqueOrThrow({
+      where: { id: commentId },
+      select: commentSelect,
+    });
+    return this.presenter.comment(row, userId, comment.post.helpfulCommentId);
+  }
+
   async deleteComment(userId: string, commentId: string): Promise<void> {
-    const res = await this.prisma.communityComment.deleteMany({
+    const comment = await this.prisma.communityComment.findFirst({
+      where: { id: commentId, authorId: userId },
+      select: { id: true, replies: { select: { id: true } } },
+    });
+    if (!comment) throw notFound();
+    await this.activity.detachComments([
+      comment.id,
+      ...comment.replies.map((r) => r.id),
+    ]);
+    await this.prisma.communityComment.deleteMany({
       where: { id: commentId, authorId: userId },
     });
-    if (res.count === 0) throw notFound();
+    await closeOrphanReports(this.prisma);
   }
 
   /** « Réponse utile » : réservée à l'auteur d'une question, un commentaire à la fois. */
@@ -491,6 +709,7 @@ export class CommunityPostsService {
       select: {
         id: true,
         status: true,
+        authorId: true,
         post: {
           select: {
             id: true,
@@ -523,6 +742,68 @@ export class CommunityPostsService {
       where: { id: post.id },
       data: { helpfulCommentId },
     });
+    if (helpful && post.helpfulCommentId !== comment.id) {
+      await this.activity.markedHelpful({
+        commentId: comment.id,
+        commentAuthorId: comment.authorId,
+        postId: post.id,
+        actorId: userId,
+      });
+    }
     return { postId: post.id, helpfulCommentId };
   }
+}
+
+/** Contenu modifiable : visible, et sans signalement en attente. */
+const EDITABLE = {
+  status: 'VISIBLE' as const,
+  reports: { none: { status: 'OPEN' as const } },
+};
+
+/** Le motif exact (masqué ou signalé) n'est pas dit : l'auteur n'a pas à savoir qu'on l'a signalé. */
+function editLocked() {
+  return conflict(
+    CommunityErrorCode.EDIT_LOCKED,
+    'This content is being reviewed and cannot be changed for now.',
+  );
+}
+
+/** Prisma transmet `%`, `_` et `\` tels quels à ILIKE : sans échappement, « __ » trouverait tout. */
+function literal(term: string): string {
+  return term.replace(/[\\%_]/g, '\\$&');
+}
+
+/**
+ * Recherche simple : chaque mot doit figurer dans le texte, le pseudo de l'auteur ou le nom de
+ * l'espèce montrée.
+ */
+function searchTerms(q: string | undefined): Prisma.CommunityPostWhereInput[] {
+  // Nettoyé comme le texte enregistré : même forme Unicode, aucun caractère de contrôle.
+  return cleanText(q)
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, SEARCH_MAX_TERMS)
+    .map((term) => {
+      const contains = {
+        contains: literal(term.replace(/^@/, '') || term),
+        mode: 'insensitive' as const,
+      };
+      return {
+        OR: [
+          { body: contains },
+          { author: { communityProfile: { handle: contains } } },
+          {
+            animal: {
+              speciesProfile: {
+                OR: [
+                  { commonNameFr: contains },
+                  { scientificName: contains },
+                  { names: { some: { name: contains } } },
+                ],
+              },
+            },
+          },
+        ],
+      };
+    });
 }

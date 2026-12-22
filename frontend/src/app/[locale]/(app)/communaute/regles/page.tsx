@@ -1,10 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Card, SectionHeader } from '@/components/ui';
 import { CommunityPage } from '@/components/community/CommunityGate';
-import { BackLink } from '@/components/community/primitives';
-import { COMMUNITY_RULES_TEXT_VERSION } from '@/lib/community';
+import { BackLink, useCommunityAvailability } from '@/components/community/primitives';
+import { COMMUNITY_RULES_TEXT_VERSION, formatRulesVersion } from '@/lib/community';
 
 const RULES = ['kind', 'animals', 'health', 'trade', 'privacy', 'spam', 'honest'] as const;
 const PROCESS = ['report', 'decision', 'appeal'] as const;
@@ -15,12 +15,15 @@ const PROCESS = ['report', 'decision', 'appeal'] as const;
  */
 export default function CommunityRulesPage() {
   const t = useTranslations('community');
+  const locale = useLocale();
+  // Volet fermé : les règles se lisent déjà, mais il n'y a pas encore de fil où revenir.
+  const closed = useCommunityAvailability() !== 'available';
   return (
     <CommunityPage narrow>
-      <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
+      <BackLink href="/communaute">{t(closed ? 'rules.backToCommunity' : 'post.backToFeed')}</BackLink>
       <SectionHeader
         title={t('rules.title')}
-        marginNote={COMMUNITY_RULES_TEXT_VERSION}
+        marginNote={formatRulesVersion(COMMUNITY_RULES_TEXT_VERSION, locale)}
         marginLabel={t('rules.versionLabel')}
         description={t('rules.lead')}
       />
@@ -38,9 +41,14 @@ export default function CommunityRulesPage() {
         ))}
       </ol>
       <Card as="section" tone="sunken" title={t('rules.processTitle')} titleId="moderation">
-        <ol className="m-0 grid gap-3 pl-5 text-body text-ink-2">
-          {PROCESS.map((key) => (
-            <li key={key}>{t(`rules.process.${key}`)}</li>
+        <ol className="m-0 grid list-none gap-3 p-0 text-body text-ink-2">
+          {PROCESS.map((key, index) => (
+            <li key={key} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3">
+              <span aria-hidden="true" className="pt-1 font-mono text-meta">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="max-w-prose">{t(`rules.process.${key}`)}</span>
+            </li>
           ))}
         </ol>
       </Card>

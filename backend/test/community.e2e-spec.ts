@@ -1232,15 +1232,15 @@ describe('Communauté (E2E)', () => {
 
       const mails = mailsTo(alice.email, /modération/);
       expect(mails).toHaveLength(1);
-      expect(mails[0].text).toContain('masqué(e) automatiquement');
-      expect(mails[0].text).toContain('Motif : Spam ou publicité');
+      expect(mails[0].text).toContain('a été masquée automatiquement');
+      expect(mails[0].text).toContain('Motif\u00a0: Spam ou publicité');
       expect(mails[0].text).toContain('moyen automatisé');
       expect(mails[0].text).toContain(
         'Point de contact : moderation@captivia.example',
       );
-      // Lien vers la page frontend de la décision (français : pas de préfixe de locale).
+      // Lien vers la page frontend de la décision (dans la langue du compte).
       expect(mails[0].text).toMatch(
-        /http:\/\/[^/\s]+\/communaute\/decisions\/[0-9a-f-]{36}/,
+        /http:\/\/[^/\s]+\/fr\/communaute\/decisions\/[0-9a-f-]{36}/,
       );
 
       const decisions = await http()
@@ -1395,9 +1395,9 @@ describe('Communauté (E2E)', () => {
         .expect(404);
       let mails = mailsTo(alice.email, /modération/);
       expect(mails).toHaveLength(1);
-      expect(mails[0].text).toContain('Motif : Discours haineux');
+      expect(mails[0].text).toContain('Motif\u00a0: Discours haineux');
       expect(mails[0].text).toContain(
-        'Explication : Propos haineux dans la légende.',
+        'Explication\u00a0: Propos haineux dans la légende.',
       );
       expect(mails[0].text).toContain('contester cette décision');
 
@@ -1434,9 +1434,7 @@ describe('Communauté (E2E)', () => {
         }),
       ).toBe(0);
       mails = mailsTo(bob.email, /modération/);
-      expect(mails.at(-1)!.text).toContain(
-        'Votre commentaire a été supprimé(e)',
-      );
+      expect(mails.at(-1)!.text).toContain('Votre réponse a été supprimée');
 
       // Publication : suppression avec ses fichiers.
       const file = path.join(mediaDir, keyOf(post.media[0].url));
@@ -1517,7 +1515,7 @@ describe('Communauté (E2E)', () => {
         .expect(403);
       expect(bodyOf<ErrorBody>(res).code).toBe('COMMUNITY_SUSPENDED');
       expect(mailsTo(bob.email, /modération/)[0].text).toContain(
-        'suspendue pour votre compte',
+        'Vous ne pouvez plus publier ni répondre',
       );
       const me = await http()
         .get('/community/profile')

@@ -43,28 +43,40 @@ type AuthedRequest = { user: { id: string } };
 export class CommunityModerationController {
   constructor(private readonly moderation: CommunityModerationService) {}
 
+  @Get('counts')
+  @ApiOperation({ summary: 'Items waiting in each queue' })
+  counts() {
+    return this.moderation.counts();
+  }
+
   @Get('queue')
   @ApiOperation({ summary: 'Contents with open reports, oldest report first' })
-  queue(@Query() q: ModerationQueueQueryDto) {
-    return this.moderation.queue(q.limit, q.offset);
+  queue(@Request() req: AuthedRequest, @Query() q: ModerationQueueQueryDto) {
+    return this.moderation.queue(req.user.id, q.limit, q.offset);
+  }
+
+  @Get('members')
+  @ApiOperation({ summary: 'Members with open reports, oldest report first' })
+  members(@Request() req: AuthedRequest, @Query() q: ModerationQueueQueryDto) {
+    return this.moderation.members(req.user.id, q.limit, q.offset);
   }
 
   @Get('hidden')
   @ApiOperation({ summary: 'Hidden contents (automatic or by an operator)' })
-  hidden(@Query() q: ModerationQueueQueryDto) {
-    return this.moderation.hidden(q.limit);
+  hidden(@Request() req: AuthedRequest, @Query() q: ModerationQueueQueryDto) {
+    return this.moderation.hidden(req.user.id, q.limit, q.offset);
   }
 
   @Get('log')
   @ApiOperation({ summary: 'Moderation decisions log' })
-  log(@Query() q: CursorQueryDto) {
-    return this.moderation.log(q.cursor, q.limit);
+  log(@Request() req: AuthedRequest, @Query() q: CursorQueryDto) {
+    return this.moderation.log(req.user.id, q.cursor, q.limit);
   }
 
   @Get('appeals')
   @ApiOperation({ summary: 'Pending appeals' })
-  appeals(@Query() q: ModerationQueueQueryDto) {
-    return this.moderation.pendingAppeals(q.limit);
+  appeals(@Request() req: AuthedRequest, @Query() q: ModerationQueueQueryDto) {
+    return this.moderation.pendingAppeals(req.user.id, q.limit, q.offset);
   }
 
   @Post('appeals/:id/resolve')
@@ -78,6 +90,56 @@ export class CommunityModerationController {
     @Body() dto: ResolveAppealDto,
   ) {
     return this.moderation.resolveAppeal(req.user.id, id, dto);
+  }
+
+  @Post('decisions/:id/unsuspend')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Lift the suspension of a decision (even after the member left)',
+  })
+  unsuspendByDecision(
+    @Request() req: AuthedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ModerationNoteDto,
+  ) {
+    return this.moderation.unsuspendByDecision(req.user.id, id, dto);
+  }
+
+  // Membres. Déclarées avant `:kind/:id/…` : « users » n'est pas un type de contenu.
+
+  @Post('users/:handle/avatar/remove')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: "Remove a member's avatar (file erased, notified)" })
+  removeAvatar(
+    @Request() req: AuthedRequest,
+    @Param('handle') handle: string,
+    @Body() dto: ModerationDecisionDto,
+  ) {
+    return this.moderation.removeAvatar(req.user.id, handle, dto);
+  }
+
+  @Post('users/:handle/handle/reset')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Replace a handle with a temporary one (notified, appealable)',
+  })
+  resetHandle(
+    @Request() req: AuthedRequest,
+    @Param('handle') handle: string,
+    @Body() dto: ModerationDecisionDto,
+  ) {
+    return this.moderation.resetHandle(req.user.id, handle, dto);
+  }
+
+  @Post('users/:handle/dismiss')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Dismiss the open reports about a member' })
+  dismissMember(
+    @Request() req: AuthedRequest,
+    @Param('handle') handle: string,
+    @Body() dto: ModerationNoteDto,
+  ) {
+    return this.moderation.dismissMember(req.user.id, handle, dto);
   }
 
   // Publications et commentaires : mêmes actions.

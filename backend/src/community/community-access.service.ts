@@ -1,4 +1,5 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { GuestAccountException } from '../common/guest';
@@ -26,6 +27,9 @@ export interface CommunityActor {
     rulesVersion: string;
   } | null;
 }
+
+/** Limites par compte (publications, réponses, images, modifications). */
+export type RateScope = 'posts' | 'comments' | 'uploads' | 'edits';
 
 export type IneligibilityReason =
   | 'GUEST_ACCOUNT'
@@ -139,15 +143,16 @@ export class CommunityAccessService {
 
   /**
    * Limite par compte appliquée de façon atomique : dans une transaction, verrou consultatif
-   * propre au compte et à la limite (`pg_advisory_xact_lock`), comptage sur la fenêtre glissante,
-   * puis `work` (l'insertion qui sera comptée par les requêtes suivantes). Des requêtes
-   * parallèles d'un même compte sont ainsi sérialisées : la limite est respectée strictement,
-   * sur plusieurs instances, sans Redis.
+   * propre au compte et à la limite (`pg_advisory_xact_lock`), comptage des essais sur la fenêtre
+   * glissante, inscription de l'essai, puis `work`. Des requêtes parallèles d'un même compte sont
+   * ainsi sérialisées : la limite est respectée strictement, sur plusieurs instances, sans Redis.
+   *
+   * Les essais sont inscrits dans `CommunityUploadAttempt` (identifiant préfixé par la limite) et
+   * non comptés sur les contenus : supprimer une publication ne rend pas de quota.
    */
   async withRateLimit<T>(
     userId: string,
-    scope: 'posts' | 'comments' | 'uploads',
-    count: (tx: Prisma.TransactionClient, since: Date) => Promise<number>,
+    scope: RateScope,
     limit: number,
     windowMs: number,
     work: (tx: Prisma.TransactionClient) => Promise<T>,
@@ -157,9 +162,17 @@ export class CommunityAccessService {
         await tx.$executeRaw(
           Prisma.sql`SELECT pg_advisory_xact_lock(hashtextextended(${`community-rate:${scope}:${userId}`}, 0))`,
         );
-        const since = new Date(Date.now() - windowMs);
-        if ((await count(tx, since)) >= limit)
-          throw rateLimited(scope, limit, windowMs);
+        const used = await tx.communityUploadAttempt.count({
+          where: {
+            userId,
+            createdAt: { gt: new Date(Date.now() - windowMs) },
+            id: { startsWith: `${scope}:` },
+          },
+        });
+        if (used >= limit) throw rateLimited(scope, limit, windowMs);
+        await tx.communityUploadAttempt.create({
+          data: { id: `${scope}:${randomUUID()}`, userId },
+        });
         return work(tx);
       },
       { maxWait: 15_000, timeout: 20_000 },
