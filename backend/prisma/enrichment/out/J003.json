@@ -1,0 +1,725 @@
+[
+ {
+  "speciesId": 2441461,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Verdure et foin de fléole",
+     "frequency": "tous les jours, 80 à 90 % de la ration",
+     "notes": "Pissenlit, scarole, chicorée ou feuilles de navet. Variez les plantes d’un jour à l’autre."
+    },
+    {
+     "name": "Herbes, plantes sauvages et fleurs",
+     "frequency": "dès qu’elle peut brouter dehors",
+     "notes": "Uniquement sur un terrain sans désherbant ni pesticide. Certaines plantes sont toxiques pour les tortues : vérifiez celles de votre jardin."
+    },
+    {
+     "name": "Fruits",
+     "frequency": "rarement, en friandise",
+     "notes": "Trop de fruits la font grossir et dérangent sa digestion."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Viande, insectes, pain, pâtes, céréales, yaourt, oignon et ail"
+    },
+    {
+     "name": "Laitue iceberg",
+     "reason": "Peu nourrissante, elle peut déranger la digestion."
+    },
+    {
+     "name": "Croquettes pour chien ou chat",
+     "reason": "Elles ne sont pas conçues pour une tortue herbivore."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Son alimentation doit être riche en fibres et en calcium ; un complément de calcium se mélange aux végétaux. Servez le repas sur une tuile ou dans un plat, pour qu’elle n’avale pas de terre. Laissez toujours de l’eau à disposition.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/",
+     "title": "Mediterranean Tortoises — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/arid-tortoise-care-sheet",
+     "title": "Arid Tortoise Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-greek-or-spur-thighed-tortoise/",
+     "title": "Greek or Spur-Thighed Tortoise — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/owning-a-tortoise",
+     "title": "Owning a Tortoise — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "tempMin": 20,
+   "tempMax": 28,
+   "humidityMin": 30,
+   "humidityMax": 50,
+   "minSpaceSize": "Au moins 1 m² à l’intérieur par tranche de 10 cm de carapace, soit 2 m² pour une tortue de 20 cm. Offrez-lui le plus grand enclos possible, dehors dès que le climat le permet.",
+   "lightNeeds": "Le soleil direct est l’idéal. À l’intérieur, une lampe UVB 10 à 12 heures par jour et un point chaud de 30 à 33 °C. La nuit, pas moins de 18 °C.",
+   "activityEnrichment": "Plusieurs cachettes, un sol meuble assez profond pour creuser, de l’herbe à brouter et quelques pierres plates. Les parois doivent être opaques et enterrées : elle creuse et grimpe bien.",
+   "hygieneNotes": "Retirez chaque jour les crottes et les restes. Nettoyez à fond l’enclos intérieur une fois par semaine, celui du jardin une fois par mois. Un bain tiède et peu profond de 10 à 20 minutes, environ une fois par semaine chez l’adulte et chaque jour chez le nouveau-né, toujours sous surveillance : elle peut se noyer.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/",
+     "title": "Mediterranean Tortoises — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/pet-health-columns/the-tortoise-and-its-care/",
+     "title": "The Tortoise and Its Care — University of Illinois College of Veterinary Medicine"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/arid-tortoise-care-sheet",
+     "title": "Arid Tortoise Care Sheet — PetMD"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Active, elle aime creuser pour se cacher et régler sa température. Certaines lignées hibernent, d’autres non : tout dépend de leur région d’origine. L’hibernation est réservée à l’adulte en bonne santé, après un examen vétérinaire, pendant 3 mois au plus et toujours à l’abri du gel. Une tortue malade, affaiblie ou trop maigre ne doit pas hiberner.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Un adulte surveille toujours l’enfant qui la tient : une chute peut la blesser gravement. Elle peut porter des salmonelles, lavez-vous les mains avant et après chaque contact.",
+   "compatibilityWithOtherAnimals": "Ne logez pas deux mâles ensemble, ils se battent. Un mâle peut aussi harceler une femelle. Pas d’autre espèce de reptile dans son enclos, et protégez-la des chiens, des renards et des rats.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/arid-tortoise-care-sheet",
+     "title": "Arid Tortoise Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-greek-or-spur-thighed-tortoise/",
+     "title": "Greek or Spur-Thighed Tortoise — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/",
+     "title": "Mediterranean Tortoises — LafeberVet"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Herpèsvirose des tortues",
+     "symptoms": "Lésions dans la bouche, perte d’appétit, régurgitations, écoulement de la bouche et des yeux.",
+     "prevention": "Isolez toute nouvelle tortue au moins 3 à 6 mois avant de la présenter aux autres. Ne mélangez pas les espèces.",
+     "whenToConsult": "Dès que ses yeux coulent ou restent fermés, ou qu’elle refuse de manger."
+    },
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Peu d’appétit, faiblesse, démarche anormale, mâchoire ou pattes gonflées ou déformées, fractures.",
+     "prevention": "Une alimentation riche en calcium et une exposition quotidienne aux UV, par le soleil ou une lampe.",
+     "whenToConsult": "Sans attendre, au moindre soupçon : aucun remède maison ne la corrige une fois installée."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Nez qui coule, respiration bouche ouverte ou difficile.",
+     "prevention": "Un enclos bien aéré, sans excès d’humidité, et des températures adaptées.",
+     "whenToConsult": "Dès que ses yeux coulent, qu’elle est abattue ou qu’elle refuse de manger."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-greek-or-spur-thighed-tortoise/",
+     "title": "Greek or Spur-Thighed Tortoise — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/",
+     "title": "Mediterranean Tortoises — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/arid-tortoise-care-sheet",
+     "title": "Arid Tortoise Care Sheet — PetMD"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/conditions/musculoskeletal/metabolic-bone-disease-mbd-reptiles",
+     "title": "Metabolic Bone Disease in Reptiles — PetMD"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104105288,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Herbe à brouter",
+     "frequency": "chaque jour, à volonté",
+     "notes": "La base de son alimentation. La pelouse convient si elle ne reçoit ni engrais ni pesticide. Certaines plantes sont toxiques : tenez-la loin des haies et des arbustes que vous ne connaissez pas."
+    },
+    {
+     "name": "Foin de prairie séché",
+     "frequency": "régulièrement",
+     "notes": "En hiver, l’herbe fraîche manque : prévoyez d’avance de quoi la remplacer."
+    },
+    {
+     "name": "Figuier de Barbarie, chardons et plantes grasses",
+     "notes": "Elle en mange dans la nature. Les plantes grasses lui apportent aussi de l’eau."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Viande",
+     "reason": "Elle provoque une croissance excessive, des os mal formés, des calculs et des troubles du foie."
+    },
+    {
+     "name": "Pois, haricots et graines germées",
+     "reason": "Trop riches en protéines ; pois et haricots sont aussi pauvres en calcium par rapport au phosphore."
+    },
+    {
+     "name": "Excès de fruits, de laitue ou de tomate",
+     "reason": "Ces aliments trop riches en eau favorisent coliques et troubles digestifs."
+    },
+    {
+     "name": "Épinards, blettes et rhubarbe",
+     "reason": "Leur acide oxalique se lie au calcium et empêche la tortue de l’absorber."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Il lui faut des aliments grossiers, riches en fibres et en calcium, et pauvres en protéines. Ses besoins en calcium sont très élevés, surtout pendant la croissance et chez la femelle qui porte des œufs. Laissez-lui toujours accès à de l’eau, dans un plat peu profond.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.tortoisetrust.org/articles/leopards.htm",
+     "title": "Care and Maintenance of the Leopard Tortoise — Tortoise Trust"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.marylandzoo.org/animal/leopard-tortoise/",
+     "title": "Leopard Tortoise — The Maryland Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/owning-a-tortoise",
+     "title": "Owning a Tortoise — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/leopard-tortoise-care/",
+     "title": "Leopard Tortoise Care — Reptiles Magazine"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/pet-health-columns/the-tortoise-and-its-care/",
+     "title": "The Tortoise and Its Care — University of Illinois College of Veterinary Medicine"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "tempMin": 25,
+   "tempMax": 30,
+   "humidityMin": 30,
+   "humidityMax": 50,
+   "minSpaceSize": "Au moins 1 m² à l’intérieur par tranche de 10 cm de carapace, soit 4 m² pour une tortue de 40 cm. Par temps chaud, un enclos extérieur d’au moins 3,7 m sur 3,7 m pour un adulte seul. À l’étroit, elle perd du muscle.",
+   "lightNeeds": "Le soleil direct, ou une lampe UVB à l’intérieur. Prévoyez une place pour se chauffer, environ 5 °C au-dessus du reste de l’enclos, soit jusqu’à 35 °C. La nuit, la température peut baisser de 5 °C, sans passer sous 20 °C.",
+   "activityEnrichment": "Une grande zone d’herbe à brouter et un abri où se retirer aux heures chaudes. Tout doit être solidement fixé : elle est très forte.",
+   "hygieneNotes": "Gardez son abri sec et chaud : elle supporte mal l’humidité et le froid. Changez entièrement la litière dès qu’elle est souillée par les crottes ou les restes.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.tortoisetrust.org/articles/leopards.htm",
+     "title": "Care and Maintenance of the Leopard Tortoise — Tortoise Trust"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/pet-health-columns/the-tortoise-and-its-care/",
+     "title": "The Tortoise and Its Care — University of Illinois College of Veterinary Medicine"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/owning-a-tortoise",
+     "title": "Owning a Tortoise — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.marylandzoo.org/animal/leopard-tortoise/",
+     "title": "Leopard Tortoise — The Maryland Zoo"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/leopard-tortoise-care/",
+     "title": "Leopard Tortoise Care — Reptiles Magazine"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Elle est surtout active tôt le matin et juste avant le coucher du soleil, et passe l’essentiel de ce temps à brouter. Inquiétée, elle rentre dans sa carapace ; si on la soulève, elle peut se vider de son eau et de ses excréments. Elle n’hiberne pas : il lui faut de la chaleur toute l’année, car le froid, surtout humide, peut la tuer.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Lavez-vous les mains après l’avoir touchée ou nourrie, ou après avoir nettoyé son enclos : les tortues peuvent transmettre des salmonelles.",
+   "compatibilityWithOtherAnimals": "À la saison des amours, mâles et femelles se bousculent et se donnent des coups de carapace. Ne la mélangez jamais à d’autres espèces de tortues : elle est très sensible à l’herpès, qu’une tortue en apparence saine peut lui transmettre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.marylandzoo.org/animal/leopard-tortoise/",
+     "title": "Leopard Tortoise — The Maryland Zoo"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/",
+     "title": "Mediterranean Tortoises — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/owning-a-tortoise",
+     "title": "Owning a Tortoise — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/leopard-tortoise-care/",
+     "title": "Leopard Tortoise Care — Reptiles Magazine"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.tortoisetrust.org/articles/leopards.htm",
+     "title": "Care and Maintenance of the Leopard Tortoise — Tortoise Trust"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Pneumonie",
+     "symptoms": "Respiration bouche ouverte, souvent cou tendu vers le haut.",
+     "prevention": "Des températures adaptées et le moins de stress possible.",
+     "whenToConsult": "Rapidement : une prise en charge vétérinaire sans délai est indispensable."
+    },
+    {
+     "name": "Infection de la bouche (stomatite)",
+     "symptoms": "Excès de salive et toux rauque.",
+     "prevention": "Évitez tout contact avec d’autres espèces de tortues. L’herpès, l’une des causes possibles, peut venir d’une tortue sans aucun signe : même une longue quarantaine ne met pas à l’abri.",
+     "whenToConsult": "Dès les premiers signes, en urgence : cette infection est difficile à traiter chez elle."
+    },
+    {
+     "name": "Hexamitose (parasite des voies urinaires)",
+     "symptoms": "Abattement, perte de poids, urine épaisse à forte odeur, refus de manger, soif parfois excessive.",
+     "prevention": "Isolez toute nouvelle tortue au moins 6 mois et maintenez de bonnes températures.",
+     "whenToConsult": "Dès le premier signe : sans prise en charge rapide, les reins peuvent cesser de fonctionner."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.tortoisetrust.org/articles/leopards.htm",
+     "title": "Care and Maintenance of the Leopard Tortoise — Tortoise Trust"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104105673,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Vers de terre, grillons et vers de vase",
+     "frequency": "en alternance, au moment du repas",
+     "notes": "Les proies vivantes la stimulent, même quand elle est timide."
+    },
+    {
+     "name": "Crevettes, moules et un peu de poisson",
+     "frequency": "en alternance, le poisson en petite quantité",
+     "notes": "Coupés en morceaux. Chez les tortues aquatiques, trop de poisson peut entraîner un manque de vitamine B1."
+    },
+    {
+     "name": "Granulés pour tortues aquatiques",
+     "frequency": "en complément",
+     "notes": "Ils apportent vitamines et calcium. L’habitude peut prendre un peu de temps."
+    },
+    {
+     "name": "Lentilles d’eau et élodée",
+     "frequency": "à disposition dans l’aquarium",
+     "notes": "Elle en grignote de temps en temps."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Escargots",
+     "reason": "Certains transmettent des maladies."
+    },
+    {
+     "name": "Poissons de mer, comme la petite friture, et poissons gras",
+     "reason": "Les premiers sont trop salés et potentiellement toxiques s’ils reviennent souvent. Les seconds déséquilibrent l’alimentation."
+    },
+    {
+     "name": "Écrevisses",
+     "reason": "Elles peuvent transmettre une bactérie qui creuse et ulcère la carapace."
+    }
+   ],
+   "mealFrequency": "variable",
+   "specificNeeds": "Un repas par jour chez la jeune, tous les 2 ou 3 jours chez l’adulte. Retirez les restes au bout d’une dizaine de minutes : ils polluent l’eau. Le calcium est essentiel, surtout chez les jeunes ; un complément avec vitamines A et D3 s’ajoute à la nourriture.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+     "title": "Sternotherus odoratus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/",
+     "title": "Common Musk Turtle Care Sheet — Reptiles Magazine"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.tortoisetrust.org/articles/musk.html",
+     "title": "Musk Turtles — Tortoise Trust"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/",
+     "title": "Common Musk Turtle Care and Information — Reptiles Magazine"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/",
+     "title": "How to look after terrapins / freshwater turtles — OATA"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/turtles---aquatic---feeding",
+     "title": "Feeding Aquatic Turtles — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 25,
+   "minSpaceSize": "Un aquarium d’au moins 1 m de long pour une tortue, aussi long et large que possible.",
+   "lightNeeds": "Une lampe chauffante avec UVB au-dessus d’une zone sèche, à 28 à 32 °C, allumée 12 heures par jour. Même si elle sort peu de l’eau, cette lampe reste indispensable.",
+   "activityEnrichment": "Racines, branches et plantes à différentes hauteurs, pour se reposer et respirer. Elle nage mal : sans appuis, elle peut s’épuiser et se noyer. Gardez une eau peu profonde, surtout pour une très jeune tortue. Évitez les grottes de pierres et les enchevêtrements où elle resterait coincée.",
+   "hygieneNotes": "Un filtre est indispensable, avec un courant faible. Changez la moitié de l’eau chaque semaine et toute l’eau une fois par mois, avec une eau traitée contre le chlore. Testez-la chaque semaine.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/",
+     "title": "How to look after terrapins / freshwater turtles — OATA"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/",
+     "title": "Common Musk Turtle Care Sheet — Reptiles Magazine"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/",
+     "title": "Common Musk Turtle Care and Information — Reptiles Magazine"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.tortoisetrust.org/articles/musk.html",
+     "title": "Musk Turtles — Tortoise Trust"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Très aquatique, elle marche au fond de l’eau à la recherche de nourriture. Elle est surtout active à l’aube et au crépuscule. Effrayée, elle libère un liquide malodorant, ce qui s’atténue souvent avec l’habitude. C’est un engagement de longue durée : elle peut vivre 30 ans ou plus.",
+   "sociability": "solitaire",
+   "difficultyLevel": "intermédiaire",
+   "compatibilityWithChildren": "Une tortue à observer plutôt qu’à manipuler : effrayée, elle peut mordre, et son long cou atteint les doigts. Lavez-vous les mains après chaque contact : les salmonelles sont dangereuses pour les jeunes enfants.",
+   "compatibilityWithOtherAnimals": "Mieux vaut la garder seule. Ne réunissez pas deux mâles ; un mâle peut harceler une femelle. Pas de poissons avec elle : elle mange ceux qui tiennent dans sa bouche.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/",
+     "title": "Common Musk Turtle Care and Information — Reptiles Magazine"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+     "title": "Sternotherus odoratus — Animal Diversity Web"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/",
+     "title": "Common Musk Turtle Care Sheet — Reptiles Magazine"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/",
+     "title": "How to look after terrapins / freshwater turtles — OATA"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/turtles---aquatic---owning",
+     "title": "Owning an Aquatic Turtle — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/aquatic-turtle-care-sheet",
+     "title": "Aquatic Turtle Care Sheet — PetMD"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Chez les tortues aquatiques : carapace déformée, pattes déformées, croissance lente.",
+     "prevention": "Une alimentation équilibrée, assez de calcium et une lampe UVB de qualité.",
+     "whenToConsult": "Sans attendre, au moindre soupçon."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Bulles au nez ou à la bouche, perte d’appétit, abattement, respiration sifflante ou bouche ouverte, nage penchée sur le côté.",
+     "prevention": "Une eau filtrée et chauffée, et une alimentation qui couvre ses besoins en vitamine A.",
+     "whenToConsult": "Dès que possible, chez un vétérinaire qui connaît les reptiles."
+    },
+    {
+     "name": "Infection de la carapace",
+     "symptoms": "Creux ou ulcères sur la carapace, petites taches rouges, plaques qui se détachent, perte d’appétit.",
+     "prevention": "Une eau et un aquarium toujours propres.",
+     "whenToConsult": "Dès que la carapace change d’aspect : l’infection peut gagner l’os."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/turtles---aquatic---diseases",
+     "title": "Diseases of Aquatic Turtles — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-sheet/",
+     "title": "Common Musk Turtle Care Sheet — Reptiles Magazine"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/conditions/musculoskeletal/metabolic-bone-disease-mbd-reptiles",
+     "title": "Metabolic Bone Disease in Reptiles — PetMD"
+    },
+    {
+     "type": "guide",
+     "url": "https://reptilesmagazine.com/common-musk-turtle-care-and-information/",
+     "title": "Common Musk Turtle Care and Information — Reptiles Magazine"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/aquatic-turtle-care-sheet",
+     "title": "Aquatic Turtle Care Sheet — PetMD"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2441533,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Herbe et foin de graminées",
+     "frequency": "chaque jour, environ 90 % de la ration",
+     "notes": "Herbe sans pesticide ni désherbant, à l’écart des plantes toxiques. Côté foin : fléole, dactyle, avoine ou foin de prairie."
+    },
+    {
+     "name": "Verdure et légumes",
+     "frequency": "environ 10 à 15 % de la ration",
+     "notes": "Pissenlit, chou kale, scarole, courge d’hiver ou carotte râpée."
+    },
+    {
+     "name": "Fleurs comestibles",
+     "notes": "Hibiscus, capucine, géranium ou pétales de rose, sans pesticide."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Foin de luzerne comme aliment principal",
+     "reason": "Riche en oxalates, il peut provoquer des calculs dans la vessie et abîmer les reins."
+    },
+    {
+     "name": "Excès de rhubarbe, de persil, d’épinards ou de feuilles de betterave",
+     "reason": "Ces végétaux sont riches en oxalates."
+    },
+    {
+     "name": "Excès de fruits",
+     "reason": "Trop sucrés et trop riches en eau pour elle. À réserver aux friandises."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Elle broute plusieurs heures par jour. Son alimentation doit être fibreuse et enrichie en calcium, sans excès de protéines. Gardez à portée une eau peu profonde, renouvelée chaque jour : elle ne nage pas et peut se noyer.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Geochelone_sulcata/",
+     "title": "Geochelone sulcata — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.medvet.com/sulcata-tortoise-background-care-recommendations/",
+     "title": "Sulcata Tortoise Care — MedVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/owning-a-tortoise",
+     "title": "Owning a Tortoise — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Très forte et active, elle marche, broute et creuse beaucoup. Elle se réfugie des heures dans son terrier quand il fait trop chaud ou trop froid. Elle est surtout active à l’aube et au crépuscule. Elle n’hiberne pas : la laisser au froid et ralentir l’hiver met sa santé en danger. Sa taille rend son entretien difficile, surtout sous un climat frais.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Restez présent quand des enfants l’approchent : ils font partie des dangers dont il faut la protéger. Adulte, elle atteint couramment 36 à 50 kg, et peut dépasser 100 kg. Lavez-vous les mains après chaque contact : les tortues peuvent transmettre des salmonelles.",
+   "compatibilityWithOtherAnimals": "Entre elles, les sulcatas sont très agressives dès la naissance : elles se percutent et tentent de se retourner. Les mâles se blessent parfois jusqu’au sang. Ne la mélangez pas à d’autres espèces et tenez les chiens à distance.",
+   "sources": [
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Geochelone_sulcata/",
+     "title": "Geochelone sulcata — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.medvet.com/sulcata-tortoise-background-care-recommendations/",
+     "title": "Sulcata Tortoise Care — MedVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-mediterranean-tortoises/",
+     "title": "Mediterranean Tortoises — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/owning-a-tortoise",
+     "title": "Owning a Tortoise — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles",
+     "title": "Management and Husbandry of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vetmed.illinois.edu/pet-health-columns/the-tortoise-and-its-care/",
+     "title": "The Tortoise and Its Care — University of Illinois College of Veterinary Medicine"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Manque de calcium et maladie osseuse",
+     "symptoms": "Carapace qui ramollit, fragilité des os.",
+     "prevention": "Une alimentation adaptée et la lumière du soleil, ou une lampe UVB.",
+     "whenToConsult": "Si elle est très abattue, ne mange plus ou semble malade, chez un vétérinaire qui connaît les reptiles."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Écoulement des yeux ou du nez, respiration bruyante.",
+     "prevention": "Une bonne alimentation et un abri sec et chauffé : elle ne doit jamais avoir froid et être mouillée à la fois.",
+     "whenToConsult": "Rapidement, dès que ses yeux ou son nez coulent."
+    },
+    {
+     "name": "Excès de protéines : carapace bosselée et calculs",
+     "symptoms": "Écailles qui poussent en pyramide. Des dépôts dans la vessie peuvent aussi bloquer les urines.",
+     "prevention": "Une alimentation adaptée, à base d’herbe et de foin de graminées.",
+     "whenToConsult": "Vite, si elle est abattue ou ne mange plus : un blocage des urines peut être mortel."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.medvet.com/sulcata-tortoise-background-care-recommendations/",
+     "title": "Sulcata Tortoise Care — MedVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/conditions/musculoskeletal/metabolic-bone-disease-mbd-reptiles",
+     "title": "Metabolic Bone Disease in Reptiles — PetMD"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 551789,
+  "behavior": {
+   "generalBehavior": "Active le jour, curieuse et bonne nageuse, elle passe des heures à se chauffer hors de l’eau. Au moindre danger, elle glisse dans l’eau. En captivité, elle reconnaît la personne qui s’en occupe et vient à sa rencontre.",
+   "sociability": "semi-grégaire",
+   "difficultyLevel": "intermédiaire",
+   "compatibilityWithChildren": "Elle s’observe plus qu’elle ne se caresse, et peut mordre. Elle porte souvent des salmonelles sans être malade : elles peuvent être graves pour un jeune enfant. Lavez-vous bien les mains après chaque contact.",
+   "compatibilityWithOtherAnimals": "Elle vit bien seule. À plusieurs, prévoyez beaucoup d’espace, des tailles proches et une place au chaud pour chacune : à l’étroit, elles peuvent devenir agressives. Ne réunissez pas deux mâles. Pas de poissons avec elle, elle les chasse.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin",
+     "title": "How To Care For a Terrapin — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/turtles---aquatic---owning",
+     "title": "Owning an Aquatic Turtle — VCA Animal Hospitals"
+    },
+    {
+     "type": "scientific",
+     "url": "https://animaldiversity.org/accounts/Trachemys_scripta/",
+     "title": "Trachemys scripta — Animal Diversity Web"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.petmd.com/reptile/aquatic-turtle-care-sheet",
+     "title": "Aquatic Turtle Care Sheet — PetMD"
+    }
+   ]
+  }
+ }
+]
