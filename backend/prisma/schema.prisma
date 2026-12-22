@@ -67,6 +67,7 @@ model User {
   passwordResetTokens     PasswordResetToken[]
   refreshTokens           RefreshToken[]
   emailVerificationTokens EmailVerificationToken[]
+  emailChangeTokens       EmailChangeToken[]
   subscriptions           Subscription[]
   paymentEvents           PaymentEvent[]
 
@@ -83,6 +84,10 @@ model User {
   communityModerationTaken   CommunityModerationAction[] @relation("CommunityModerationOperator")
   communityHandleHolds       CommunityHandleHold[]
   communityUploadAttempts    CommunityUploadAttempt[]
+  communityNotifications       CommunityNotification[] @relation("CommunityNotificationRecipient")
+  communityNotificationsCaused CommunityNotification[] @relation("CommunityNotificationActor")
+  communityUserReportsMade     CommunityUserReport[]   @relation("CommunityUserReporter")
+  communityUserReportsReceived CommunityUserReport[]   @relation("CommunityUserReported")
 
   /// Purge des invités inactifs (GuestPurgeService).
   @@index([isGuest, lastActiveAt])
@@ -242,6 +247,10 @@ model Animal {
   identificationType   String? // microchip | tattoo | ring | other — CHECK SQL "Animal_identificationType_check"
   sterilized           Boolean? // null = non renseigné
   distinctiveMarks     String? // signes particuliers (max 500, CHECK SQL)
+  allergies            String? // allergies et intolérances (max 500, CHECK SQL)
+  // Animal qui n'est plus suivi : hors agenda, rappels, accueil et page publique ; le carnet reste lisible.
+  archivedAt           DateTime? @db.Timestamptz(3)
+  archiveReason        String? // deceased | rehomed | other — CHECK SQL "Animal_archiveReason_check"
   // Avis de recherche : affiché sur la page publique seulement quand `lostSince` est posé par le propriétaire.
   lostSince            DateTime? @db.Timestamptz(3)
   lostPlace            String? // lieu de la disparition (max 200, CHECK SQL)
@@ -328,8 +337,11 @@ model Medication {
   name          String
   dose          String
   unit          String?
-  frequency     String // daily | every_x_hours | weekly
+  frequency     String // daily | every_x_hours | weekly | every_x_days | every_x_months
   intervalHours Int?      // requis si frequency = every_x_hours
+  intervalCount Int?      // nombre de jours ou de mois : requis si frequency = every_x_days | every_x_months
+  times         String[]  @default([]) // heures de prise "HH:mm" (vide : 08:00) ; `every_x_hours` part de la première
+  kind          String    @default("treatment") // treatment | dewormer | antiparasitic | supplement — CHECK SQL
   startDate     DateTime  @db.Timestamptz(3)
   endDate       DateTime? @db.Timestamptz(3)
   notes         String?
@@ -356,6 +368,7 @@ model VetAppointment {
   notes        String?
   status       String    @default("scheduled") // scheduled | done | cancelled
   reminderDays Int[]     @default([7, 1]) // jours avant le RDV pour les rappels (J-N)
+  reminderHours Int?     @default(2) // rappel le jour même, N heures avant (1 à 24) ; NULL = aucun
   createdAt    DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -429,7 +442,7 @@ model SpeciesRoutineTemplate {
 model BreedingRecord {
   id             String   @id @default(uuid())
   animalId       String
-  eventType      String   // heat | mating | pregnancy | birth | weaning
+  eventType      String   // heat | mating | pregnancy | birth | weaning | laying | incubation | hatching
   date           DateTime @db.Timestamptz(3) // date de l'événement
   partnerName    String?  // nom / identifiant du partenaire
   offspringCount Int?     // nombre de petits (requis si eventType = birth)
@@ -557,9 +570,11 @@ model NotificationEvent {
   @@index([medicationId])
   @@index([appointmentId])
   @@index([vaccinationId])
+  @@index([animalId])
   @@index([userId, status, scheduledAt])
   @@unique([userId, sourceKey, scheduledAt])
   occurrenceKey  String?  @unique
+  /// Index partiel SQL "NotificationEvent_snoozedUntil_partial_idx" (Prisma ne sait pas le décrire).
   snoozedUntil   DateTime? @db.Timestamptz(3)
   deliveryVersion Int     @default(0)
   deliveries   NotificationDelivery[]
@@ -583,6 +598,9 @@ model SpeciesProfile {
   domesticationType   String    // Type de domestication (domestique, semi-domestique, NAC)
   description         String?   // Description courte (max 500 chars)
   sourceUrl           String?   // URL de la source de la description (Wikipedia FR ou guide spécialisé)
+  /// Texte de recherche : noms, alias, nom latin et groupe, sans accent, tiret ni apostrophe, en minuscules.
+  /// Rempli par chaque import (seed, races, enrichissement) ; '' = pas encore calculé.
+  searchText          String    @default("")
   createdAt           DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -599,12 +617,14 @@ model SpeciesProfile {
   legislations     SpeciesLegislation[]
   reproductions    SpeciesReproduction[]
   routineTemplates SpeciesRoutineTemplate[]
+  names            SpeciesName[]
 
   @@index([category])
   @@index([domesticationType])
   /// W1-09 — recherche « contient » insensible à la casse (ILIKE '%x%') : index trigram (extension pg_trgm).
   @@index([commonNameFr(ops: raw("gin_trgm_ops"))], type: Gin, map: "SpeciesProfile_commonNameFr_trgm_idx")
   @@index([scientificName(ops: raw("gin_trgm_ops"))], type: Gin, map: "SpeciesProfile_scientificName_trgm_idx")
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin, map: "SpeciesProfile_searchText_trgm_idx")
 }
 
 model SpeciesFeeding {
@@ -855,6 +875,10 @@ model CommunityProfile {
   ageConfirmedAt  DateTime  @db.Timestamptz(3)
   /// Copie d'affichage de User.communitySuspendedUntil (source de vérité : le compte).
   suspendedUntil  DateTime? @db.Timestamptz(3)
+  /// Préférences d'activité (distinctes des rappels de soins) : réponses, réactions, envoi en push.
+  notifyReplies   Boolean   @default(true)
+  notifyReactions Boolean   @default(true)
+  notifyPush      Boolean   @default(false)
   createdAt       DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -906,6 +930,8 @@ model CommunityPost {
   reviewedAt       DateTime?                 @db.Timestamptz(3)
   /// Question : commentaire marqué « réponse utile » par l'auteur.
   helpfulCommentId String?                   @unique
+  /// Dernière modification par l'auteur (affichée « modifié »).
+  editedAt         DateTime?                 @db.Timestamptz(3)
   createdAt        DateTime                  @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime                  @updatedAt @db.Timestamptz(3)
 
@@ -916,6 +942,7 @@ model CommunityPost {
   comments       CommunityComment[]
   reactions      CommunityReaction[]
   reports        CommunityReport[]
+  notifications  CommunityNotification[]
 
   @@index([status, createdAt, id])
   @@index([speciesCategory, status, createdAt])
@@ -934,6 +961,7 @@ model CommunityComment {
   status     CommunityContentStatus @default(VISIBLE)
   hiddenAt   DateTime?              @db.Timestamptz(3)
   reviewedAt DateTime?              @db.Timestamptz(3)
+  editedAt   DateTime?              @db.Timestamptz(3)
   createdAt  DateTime               @default(now()) @db.Timestamptz(3)
   updatedAt  DateTime               @updatedAt @db.Timestamptz(3)
 
@@ -943,6 +971,7 @@ model CommunityComment {
   replies    CommunityComment[] @relation("CommunityReplies")
   helpfulFor CommunityPost?     @relation("CommunityHelpful")
   reports    CommunityReport[]
+  notifications CommunityNotification[]
 
   @@index([postId, createdAt])
   @@index([authorId, createdAt])
@@ -968,6 +997,9 @@ model CommunityReport {
   reporterId String
   postId     String?
   commentId  String?
+  /// Copie de la cible (type et identifiant) : le suivi du signalement survit à la suppression du contenu.
+  targetType CommunityModerationTarget?
+  targetId   String?
   reason     CommunityReason
   /// Précisions facultatives (≤ 500 caractères).
   details    String?
@@ -980,8 +1012,8 @@ model CommunityReport {
   createdAt  DateTime              @default(now()) @db.Timestamptz(3)
 
   reporter User                       @relation(fields: [reporterId], references: [id], onDelete: Cascade)
-  post     CommunityPost?             @relation(fields: [postId], references: [id], onDelete: Cascade)
-  comment  CommunityComment?          @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  post     CommunityPost?             @relation(fields: [postId], references: [id], onDelete: SetNull)
+  comment  CommunityComment?          @relation(fields: [commentId], references: [id], onDelete: SetNull)
   decision CommunityModerationAction? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
 
   @@unique([reporterId, postId])
@@ -1041,8 +1073,10 @@ model CommunityModerationAction {
   subject  User? @relation("CommunityModerationSubject", fields: [subjectId], references: [id], onDelete: SetNull)
   operator User? @relation("CommunityModerationOperator", fields: [operatorId], references: [id], onDelete: SetNull)
   reports  CommunityReport[]
+  userReports CommunityUserReport[]
 
   @@index([subjectId, createdAt])
+  @@index([operatorId])
   @@index([targetType, targetId])
   @@index([appealStatus, appealedAt])
   @@index([createdAt])
@@ -1250,4 +1284,87 @@ model CareShareEntry {
   @@unique([shareId, sourceKey, scheduledAt])
   @@index([shareId, createdAt])
   @@index([animalId])
+}
+
+/// Changement d'adresse e-mail en attente : la nouvelle adresse ne remplace l'ancienne qu'après confirmation.
+model EmailChangeToken {
+  id        String   @id @default(uuid())
+  userId    String
+  /// Nouvelle adresse, normalisée (minuscules, sans espaces) comme User.email.
+  newEmail  String
+  /// sha256(jeton) en hexadécimal, JAMAIS le jeton en clair.
+  tokenHash String   @unique
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Nom courant d'une espèce ou d'une race dans une langue, avec sa source. Jamais de nom traduit sans source.
+model SpeciesName {
+  speciesId Int
+  locale    String // en | es | de | it | pt — le français reste dans SpeciesProfile.commonNameFr
+  name      String // max 120
+  sourceUrl String
+
+  species SpeciesProfile @relation(fields: [speciesId], references: [speciesId], onDelete: Cascade)
+
+  @@id([speciesId, locale])
+  @@index([locale, name])
+}
+
+/// Activité de la communauté adressée à un membre (réponse, réaction, réponse utile). Regroupée par publication.
+model CommunityNotification {
+  id        String    @id @default(uuid())
+  userId    String
+  kind      String // comment | reply | like | helpful | moderation — CHECK SQL
+  /// Dernière personne à l'origine de l'activité ; NULL si son compte est supprimé.
+  actorId   String?
+  postId    String?
+  commentId String?
+  /// Nombre d'actions regroupées depuis la dernière lecture.
+  count     Int       @default(1)
+  /// Clé de regroupement : « like:<postId> », « comment:<postId> », « reply:<commentId> »…
+  groupKey  String
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+
+  user    User              @relation("CommunityNotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor   User?             @relation("CommunityNotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  post    CommunityPost?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment CommunityComment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupKey])
+  @@index([userId, readAt, updatedAt])
+  @@index([actorId])
+  @@index([postId])
+  @@index([commentId])
+  @@index([updatedAt])
+}
+
+/// Signalement d'un membre (pseudo, avatar, comportement), distinct du signalement d'un contenu.
+model CommunityUserReport {
+  id            String                @id @default(uuid())
+  reporterId    String
+  profileUserId String
+  reason        CommunityReason
+  details       String? // max 500
+  status        CommunityReportStatus @default(OPEN)
+  resolvedAt    DateTime?             @db.Timestamptz(3)
+  decisionId    String?
+  notifiedAt    DateTime?             @db.Timestamptz(3)
+  createdAt     DateTime              @default(now()) @db.Timestamptz(3)
+
+  reporter User                       @relation("CommunityUserReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  profile  User                       @relation("CommunityUserReported", fields: [profileUserId], references: [id], onDelete: Cascade)
+  decision CommunityModerationAction? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+
+  @@unique([reporterId, profileUserId])
+  @@index([status, createdAt])
+  @@index([profileUserId, status])
+  @@index([decisionId])
 }
