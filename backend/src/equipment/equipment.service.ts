@@ -211,13 +211,4 @@ export class EquipmentService {
       throw error;
     }
   }
-
-  async getCategories(): Promise<string[]> {
-    const categories = await this.prisma.recommendedEquipment.findMany({
-      select: { category: true },
-      distinct: ['category'],
-    });
-
-    return categories.map((c) => c.category);
-  }
 }

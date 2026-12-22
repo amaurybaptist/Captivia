@@ -8,6 +8,7 @@ import {
   BadRequestException,
   UseGuards,
 } from '@nestjs/common';
+import { PublicCache } from '../common/http/public-cache.interceptor';
 import { CatalogRateLimitGuard } from '../common/guards/rate-limit.guard';
 import {
   ApiTags,
@@ -92,6 +93,7 @@ export class SpeciesController {
   }
 
   @Get(':id')
+  @PublicCache()
   @ApiOperation({ summary: 'Get species details by ID' })
   @ApiParam({ name: 'id', description: 'Species ID' })
   @ApiResponse({ status: 200, description: 'Species details' })
@@ -113,46 +115,8 @@ export class SpeciesController {
     }
   }
 
-  @Get(':id/vernacular')
-  @ApiOperation({ summary: 'Get vernacular names for a species' })
-  @ApiParam({ name: 'id', description: 'Species ID' })
-  @ApiResponse({ status: 200, description: 'Vernacular names' })
-  @ApiResponse({ status: 404, description: 'Species not found' })
-  async getVernacularNames(@Param() getSpeciesDto: GetSpeciesDto) {
-    try {
-      const response = await this.speciesService.getVernacularNames(
-        getSpeciesDto.id,
-      );
-      return response.results || [];
-    } catch (error) {
-      // Check if error is a 404 (not found) - either from axios or NotFoundException
-      if (isUpstreamNotFound(error) || error instanceof NotFoundException) {
-        throw new NotFoundException('Species not found');
-      }
-      throw toUpstreamHttpException(error, 'Failed to fetch vernacular names');
-    }
-  }
-
-  @Get(':id/iucn')
-  @ApiOperation({ summary: 'Get IUCN status for a species' })
-  @ApiParam({ name: 'id', description: 'Species ID' })
-  @ApiResponse({ status: 200, description: 'IUCN status' })
-  @ApiResponse({ status: 404, description: 'Species not found' })
-  async getIucn(@Param() getSpeciesDto: GetSpeciesDto) {
-    try {
-      return await this.speciesService.getIucn(getSpeciesDto.id);
-    } catch (error) {
-      // Check if error is a 404 (not found) - either from axios or NotFoundException
-      if (isUpstreamNotFound(error) || error instanceof NotFoundException) {
-        throw new NotFoundException(
-          'IUCN status not available for this species',
-        );
-      }
-      throw toUpstreamHttpException(error, 'Failed to fetch IUCN status');
-    }
-  }
-
   @Get(':id/reproduction')
+  @PublicCache()
   @ApiOperation({ summary: 'Get reproduction factsheet for a species' })
   @ApiParam({ name: 'id', description: 'Species ID' })
   @ApiResponse({ status: 200, description: 'Reproduction factsheet' })
@@ -175,27 +139,8 @@ export class SpeciesController {
     }
   }
 
-  @Get(':id/distributions')
-  @ApiOperation({ summary: 'Get distribution data for a species' })
-  @ApiParam({ name: 'id', description: 'Species ID' })
-  @ApiResponse({ status: 200, description: 'Distribution data' })
-  @ApiResponse({ status: 404, description: 'Species not found' })
-  async getDistributions(@Param() getSpeciesDto: GetSpeciesDto) {
-    try {
-      const response = await this.speciesService.getDistributions(
-        getSpeciesDto.id,
-      );
-      return response;
-    } catch (error) {
-      // Check if error is a 404 (not found) - either from axios or NotFoundException
-      if (isUpstreamNotFound(error) || error instanceof NotFoundException) {
-        throw new NotFoundException('Species not found');
-      }
-      throw toUpstreamHttpException(error, 'Failed to fetch distribution data');
-    }
-  }
-
   @Get(':id/media')
+  @PublicCache()
   @ApiOperation({ summary: 'Get media for a species' })
   @ApiParam({ name: 'id', description: 'Species ID' })
   @ApiResponse({ status: 200, description: 'Media data' })
@@ -210,40 +155,6 @@ export class SpeciesController {
         throw new NotFoundException('Species not found');
       }
       throw toUpstreamHttpException(error, 'Failed to fetch media data');
-    }
-  }
-
-  @Get(':id/metrics')
-  @ApiOperation({ summary: 'Get metrics for a species' })
-  @ApiParam({ name: 'id', description: 'Species ID' })
-  @ApiResponse({ status: 200, description: 'Metrics data' })
-  @ApiResponse({ status: 404, description: 'Species not found' })
-  async getMetrics(@Param() getSpeciesDto: GetSpeciesDto) {
-    try {
-      return await this.speciesService.getMetrics(getSpeciesDto.id);
-    } catch (error) {
-      // Check if error is a 404 (not found) - either from axios or NotFoundException
-      if (isUpstreamNotFound(error) || error instanceof NotFoundException) {
-        throw new NotFoundException('Species not found');
-      }
-      throw toUpstreamHttpException(error, 'Failed to fetch metrics');
-    }
-  }
-
-  @Get(':id/occurrences/count')
-  @ApiOperation({ summary: 'Get occurrence count by country' })
-  @ApiParam({ name: 'id', description: 'Species ID' })
-  @ApiResponse({ status: 200, description: 'Occurrence count' })
-  @ApiResponse({ status: 404, description: 'Species not found' })
-  async countOccurrences(@Param() getSpeciesDto: GetSpeciesDto) {
-    try {
-      return await this.speciesService.countOccurrences(getSpeciesDto.id);
-    } catch (error) {
-      // Check if error is a 404 (not found) - either from axios or NotFoundException
-      if (isUpstreamNotFound(error) || error instanceof NotFoundException) {
-        throw new NotFoundException('Species not found');
-      }
-      throw toUpstreamHttpException(error, 'Failed to fetch occurrence count');
     }
   }
 }

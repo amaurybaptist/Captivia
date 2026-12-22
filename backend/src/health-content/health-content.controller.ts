@@ -1,5 +1,3 @@
-import { Throttle } from '@nestjs/throttler';
-import { EXTERNAL_API_THROTTLE } from '../config/throttle.config';
 import {
   Controller,
   Get,
@@ -19,10 +17,11 @@ import {
   ApiBearerAuth,
 } from '@nestjs/swagger';
 import { HealthContentService } from './health-content.service';
-import { HealthQueryDto, PubMedSearchDto } from './dto/health-query.dto';
+import { HealthQueryDto } from './dto/health-query.dto';
 import { CreateHealthContentDto } from './dto/health-content.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { OperatorGuard } from '../common/guards/operator.guard';
+import { PublicCache } from '../common/http/public-cache.interceptor';
 
 @ApiTags('health')
 @Controller('species/:speciesId/health')
@@ -30,6 +29,7 @@ export class HealthContentController {
   constructor(private readonly healthContentService: HealthContentService) {}
 
   @Get()
+  @PublicCache()
   @ApiOperation({
     summary: 'Get health information for a species',
     description:
@@ -86,29 +86,5 @@ export class HealthContentController {
       body.diseases,
       body.sources ?? [],
     );
-  }
-}
-
-@ApiTags('pubmed')
-@Controller('pubmed')
-@Throttle(EXTERNAL_API_THROTTLE)
-export class PubMedController {
-  constructor(private readonly healthContentService: HealthContentService) {}
-
-  @Get('search')
-  @ApiOperation({
-    summary: 'Search PubMed articles',
-    description: 'Search for veterinary and animal health articles in PubMed',
-  })
-  @ApiQuery({ name: 'q', description: 'Search query' })
-  @ApiQuery({
-    name: 'limit',
-    required: false,
-    description: 'Maximum results (default: 10)',
-  })
-  @ApiResponse({ status: 200, description: 'PubMed search results' })
-  @ApiResponse({ status: 503, description: 'PubMed temporarily unavailable' })
-  async searchPubMed(@Query() query: PubMedSearchDto): Promise<unknown[]> {
-    return this.healthContentService.searchPubMed(query.q, query.limit || 10);
   }
 }

@@ -38,17 +38,6 @@ describe('API Client', () => {
 
       expectFetchUrl('/species/123');
     });
-
-    it('getVernacularNames should call correct endpoint', async () => {
-      fetchMock().mockResolvedValue({
-        ok: true,
-        json: async () => [],
-      });
-
-      await api.getVernacularNames('123');
-
-      expectFetchUrl('/species/123/vernacular');
-    });
   });
 
   describe('Health endpoints', () => {
@@ -266,19 +255,6 @@ describe('API Client', () => {
       });
 
       await expect(api.getSpecies('999999')).rejects.toThrow();
-    });
-  });
-
-  describe('Food endpoints', () => {
-    it('searchFood should call correct endpoint', async () => {
-      fetchMock().mockResolvedValue({
-        ok: true,
-        json: async () => ({ products: [] }),
-      });
-
-      await api.searchFood('dog food', 'wet');
-
-      expectFetchUrl('/food/search?q=dog');
     });
   });
 

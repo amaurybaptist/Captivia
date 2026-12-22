@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 
 /** Sous-ensemble utile du résultat de `axe.run`. */
@@ -12,23 +11,8 @@ export interface AxeViolation {
 
 let cachedSource: string | undefined;
 
-/**
- * Source d'axe-core : paquet installé (`require.resolve('axe-core')`, présent via
- * eslint-config-next), sinon copie locale `e2e/support/axe.min.js`.
- */
 function axeSource(): string {
-  if (cachedSource) return cachedSource;
-  let file: string | undefined;
-  try {
-    file = require.resolve('axe-core/axe.min.js');
-  } catch {
-    const local = path.join(__dirname, 'axe.min.js');
-    if (existsSync(local)) file = local;
-  }
-  if (!file) {
-    throw new Error("axe-core introuvable : installez-le (npm i -D axe-core) ou placez axe.min.js dans e2e/support/.");
-  }
-  cachedSource = readFileSync(file, 'utf8');
+  cachedSource ??= readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   return cachedSource;
 }
 

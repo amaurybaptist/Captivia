@@ -4,6 +4,9 @@ Vague 6 du plan (`docs/PLAN-PRODUCTION.md`), décision **D-11** : le web reste u
 embarquent l'**export statique** du frontend Next.js dans Capacitor 7. L'app ne charge **jamais** de
 contenu distant (`server.url` interdit : rejet Apple 4.2). Elle parle à l'API publique comme le site web.
 
+Capacitor est la seule voie. Le gabarit Expo vierge de `apps/mobile` (paquet `net.captivia.app`), jamais
+utilisé, a été supprimé : l'identifiant de l'app est `app.captivia`, et il ne change plus une fois publié.
+
 | Élément | Emplacement |
 | --- | --- |
 | Configuration Capacitor | `frontend/capacitor.config.ts` (appId `app.captivia`, webDir `out`) |
@@ -257,7 +260,7 @@ connaissent pas, elle réserve elle-même la place et consomme les marges. Ne **
 Ajouter les origines de la WebView à `CORS_ORIGIN` (Render), séparées par des virgules :
 
 ```
-CORS_ORIGIN=https://captivia.net,https://captivia-app.netlify.app,capacitor://localhost,https://localhost
+CORS_ORIGIN=https://captivia.net,https://www.captivia.net,https://captivia-app.netlify.app,capacitor://localhost,https://localhost
 ```
 
 - iOS : `capacitor://localhost` (`server.iosScheme`) ;
@@ -535,7 +538,7 @@ curl -s  http://127.0.0.1:3000/.well-known/assetlinks.json
 
 1. developer.apple.com → *Identifiers* → `app.captivia` : cocher **Associated Domains**.
 2. Xcode → cible App → *Signing & Capabilities* → **+ Capability → Associated Domains** :
-   `applinks:captivia.net` et `applinks:captivia-app.netlify.app` (un domaine par ligne). Le fichier
+   `applinks:captivia.net`. Le fichier
    `App.entitlements` est versionné avec le projet iOS.
 3. Apple récupère le fichier via son CDN à l'installation :
    `https://app-site-association.cdn-apple.com/a/v1/captivia.net`. En développement,
@@ -544,12 +547,12 @@ curl -s  http://127.0.0.1:3000/.well-known/assetlinks.json
 
 ### 8.3 Android : intent-filter `autoVerify`
 
-Versionné dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` : domaines
-`captivia.net` et `captivia-app.netlify.app`, un `<data>` par chemin de `APP_LINK_PATHS` (`path` ou
+Versionné dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` : domaine
+`captivia.net`, un `<data>` par chemin de `APP_LINK_PATHS` (`path` ou
 `pathPrefix`), puis les mêmes en `pathPattern="/..…"` pour le préfixe de langue. La liste attendue est
 produite par `androidPathData()` ; après un ajout, le test affiche les lignes à recopier.
 
-`www.captivia.net` n'y figure pas : cet hôte redirige vers `captivia.net`, or Android refuse une
+`www.captivia.net` et `captivia-app.netlify.app` n'y figurent pas : ils redirigent vers `captivia.net`, or Android refuse une
 redirection sur `assetlinks.json` (et, avant Android 12, un seul hôte en échec annule tous les autres).
 
 Vérification sur appareil : `adb shell pm verify-app-links --re-verify app.captivia` puis
@@ -591,7 +594,8 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | autre domaine, schéma non http(s), identifiants dans l'URL | `null` : lien ignoré |
 
 Sans préfixe, la locale courante de l'app est utilisée. Domaines acceptés : hôte de
-`NEXT_PUBLIC_SITE_URL`, `captivia.net`, `captivia-app.netlify.app`, et leurs variantes `www.`. Les routes produites ont
+`NEXT_PUBLIC_SITE_URL` (`captivia.net`), l'ancienne adresse `captivia-app.netlify.app` (liens déjà envoyés,
+QR codes imprimés), et leurs variantes `www.`. Les routes produites ont
 la barre finale de l'export statique (`trailingSlash`).
 
 ## 9. Checklist stores
@@ -640,8 +644,8 @@ la barre finale de l'export statique (`trailingSlash`).
 
 ## 10. CI (W6-12)
 
-`.github/workflows/mobile.yml` : **`workflow_dispatch` uniquement** (quota GitHub Actions limité : ne pas ajouter
-`push` / `pull_request` / `schedule` avant son déblocage).
+`.github/workflows/mobile.yml` : **`workflow_dispatch` uniquement** (une construction native est longue et ne sert
+qu'à préparer une version).
 
 | Job | Rôle | Condition |
 | --- | --- | --- |

@@ -407,24 +407,4 @@ describe('EquipmentService', () => {
       });
     });
   });
-
-  describe('getCategories', () => {
-    it('should return distinct categories', async () => {
-      mockPrismaService.recommendedEquipment.findMany.mockResolvedValue([
-        { category: 'terrarium' },
-        { category: 'heating' },
-        { category: 'lighting' },
-      ]);
-
-      const result = await service.getCategories();
-
-      expect(result).toEqual(['terrarium', 'heating', 'lighting']);
-      expect(
-        mockPrismaService.recommendedEquipment.findMany,
-      ).toHaveBeenCalledWith({
-        select: { category: true },
-        distinct: ['category'],
-      });
-    });
-  });
 });

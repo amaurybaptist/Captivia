@@ -19,20 +19,15 @@ import { computeBackoffDelay, parseRetryAfterMs } from './retry';
 /** Fournisseurs tiers appelés par le backend : un disjoncteur chacun. */
 export type ExternalProvider =
   | 'gbif'
-  | 'wikipedia'
-  | 'wikidata'
-  | 'wikidata-sparql'
   | 'openpetfoodfacts'
   | 'pubmed'
-  | 'speciesplus'
-  | 'inaturalist'
-  | 'eol';
+  | 'speciesplus';
 
 /** Garde-fous communs à tous les appels sortants. */
 export const EXTERNAL_TIMEOUT_MS = 5000;
 export const EXTERNAL_MAX_REDIRECTS = 3;
 export const EXTERNAL_MAX_CONTENT_LENGTH = 5 * 1024 * 1024;
-export const EXTERNAL_USER_AGENT = 'Captivia/1.0 (+https://captivia.com)';
+export const EXTERNAL_USER_AGENT = 'Captivia/1.0 (+https://captivia.net)';
 /** En-têtes jamais retransmis lors d'une redirection (secrets de fournisseur). */
 const SENSITIVE_HEADERS = [
   'x-authentication-token',
@@ -156,8 +151,8 @@ export function assertSafeRedirect(options: RedirectOptions): void {
 }
 
 /**
- * Client HTTP SORTANT UNIQUE et partagé par toutes les intégrations (GBIF, Wikipedia,
- * Wikidata, Open Pet Food Facts, PubMed, Species+, iNaturalist, EOL) :
+ * Client HTTP SORTANT UNIQUE et partagé par toutes les intégrations (GBIF,
+ * Open Pet Food Facts, PubMed, Species+) :
  * - timeout 5 s par tentative, 3 redirections max (https, hôtes publics), réponse ≤ 5 Mo,
  *   User-Agent explicite ;
  * - retry avec backoff + jitter, borné par un budget total (GBIF) ;

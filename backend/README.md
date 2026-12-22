@@ -28,11 +28,10 @@ npm run start:dev         # http://localhost:3001, sonde : /health
 | `agenda/` | agenda des soins et flux ICS |
 | `subscription/`, `entitlement/` | webhook RevenueCat, droit Premium (`docs/PAYMENTS.md`) |
 | `community/` | profils, publications, modération DSA (`COMMUNITY_ENABLED`) |
-| `species/`, `external/`, `gateway/`, `health-content/`, `legislation/`, `food/`, `equipment/`, `species-routines/` | catalogue et API externes (GBIF, Wikipédia, Wikidata, PubMed, Species+) |
+| `species/`, `external/`, `health-content/`, `legislation/`, `food/`, `equipment/`, `species-routines/` | catalogue et API externes (GBIF, Open Pet Food Facts, PubMed, Species+) |
 | `maintenance/` | purges quotidiennes (rétention RGPD, `docs/RUNBOOK.md` § 6.5) |
-| `config/` | validation des variables d'environnement (Joi) ; l'API refuse de démarrer en production sans les obligatoires |
+| `config/` | validation des variables d'environnement (Joi) ; en production, l'API refuse de démarrer sans les obligatoires, ou sur une base à laquelle il manque une migration |
 | `common/`, `health/`, `mail/`, `cache/`, `prisma/` | gardes, rôles, sondes `/health`, e-mails, cache, client Prisma |
-| `monitoring/`, `analytics/` | chargés seulement si `REDIS_ENABLED=true` (désactivé en production) |
 
 Base de données : `prisma/schema.prisma`, migrations dans `prisma/migrations/`. Enrichissement
 éditorial des fiches : `prisma/enrichment/` (contrat : `prisma/enrichment/CONTRACT.md`).

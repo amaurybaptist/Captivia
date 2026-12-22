@@ -1,7 +1,6 @@
 name: CI
 
-# Économie de minutes Actions (dépôt privé, quota gratuit) : les changements purement
-# documentaires ne relancent pas la CI.
+# Un changement purement documentaire ne relance pas la CI.
 on:
   push:
     branches: [main]
@@ -14,7 +13,8 @@ on:
   # Déclenchement manuel : relance toute la CI à la demande.
   workflow_dispatch:
 
-# Principe du moindre privilège : aucun job n'a besoin d'écrire dans le dépôt.
+# Principe du moindre privilège : aucun job n'a besoin d'écrire dans le dépôt, et une PR n'exécute
+# aucun job qui lise un secret de production (`migrate-production` : push sur main uniquement).
 permissions:
   contents: read
 
@@ -25,9 +25,10 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # Économie de minutes : détecte ce qui a changé. Les jobs backend ne tournent que si backend/
-  # (ou ce workflow, ou render.yaml) a changé ; les jobs frontend, que si frontend/ (ou ce
-  # workflow, ou netlify.toml) a changé. Rien ne tourne tant qu'une PR est en brouillon.
+  # Détecte ce qui a changé : chaque job ne tourne que si sa partie (ou un fichier que ses tests
+  # lisent) a changé. Rien ne tourne tant qu'une PR est en brouillon.
+  # Sur main, le backend est toujours revérifié : `migrate-production` y applique aussi les
+  # migrations d'un push précédent resté rouge, même si celui-ci ne touche que le site.
   changes:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
@@ -37,23 +38,46 @@ jobs:
       pull-requests: read
     # Déclenchement manuel : tout est relancé, sans filtre.
     outputs:
-      backend: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.backend == 'true' }}
+      backend: ${{ github.event_name != 'pull_request' || steps.filter.outputs.backend == 'true' }}
       frontend: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.frontend == 'true' }}
+      scripts: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.scripts == 'true' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: filter
         if: github.event_name != 'workflow_dispatch'
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@v4
         with:
           filters: |
             backend:
               - 'backend/**'
               - '.github/workflows/ci.yml'
               - 'render.yaml'
+              - 'docker-compose.yml'
+              - '.env.example'
             frontend:
               - 'frontend/**'
               - '.github/workflows/ci.yml'
               - 'netlify.toml'
+            scripts:
+              - 'scripts/**'
+              - '.github/workflows/**'
+
+  # Scripts de sauvegarde, de restauration et de supervision (scripts/, scripts/ci/).
+  scripts:
+    needs: changes
+    if: needs.changes.outputs.scripts == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: ShellCheck
+        run: shellcheck -x scripts/*.sh scripts/lib/*.sh scripts/ci/*.sh
+      - name: Tests
+        run: node --test scripts/ci/*.test.mjs
 
   test-backend:
     needs: changes
@@ -62,7 +86,8 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: postgres:15-alpine
+        # Même version majeure que la production (Neon).
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: user
           POSTGRES_PASSWORD: password
@@ -80,8 +105,8 @@ jobs:
       NOTIFICATIONS_SCHEDULER_ENABLED: 'false'
       REDIS_ENABLED: 'false'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -106,9 +131,9 @@ jobs:
         working-directory: backend
         run: |
           listed="$(npx jest --listTests)"
-          for spec in auth-session-race auth-refresh-tokens push-ssrf agenda account email-verification; do
-            if ! grep -q "test/${spec}.e2e-spec.ts$" <<<"$listed"; then
-              echo "::error::test/${spec}.e2e-spec.ts n'est pas exécuté par npm test"
+          for spec in test/*e2e-spec.ts; do
+            if ! grep -q "/${spec}$" <<<"$listed"; then
+              echo "::error::${spec} n'est pas exécuté par npm test"
               exit 1
             fi
           done
@@ -123,8 +148,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -156,10 +181,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
       - name: Build image backend (target runtime)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: backend
           file: backend/Dockerfile
@@ -168,7 +193,7 @@ jobs:
           cache-from: type=gha,scope=backend
           cache-to: type=gha,scope=backend,mode=max
       - name: Build image frontend
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: frontend
           file: frontend/Dockerfile
@@ -185,8 +210,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -223,8 +248,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -243,17 +268,21 @@ jobs:
   # Render est configuré en `autoDeployTrigger: checksPass` : il attend que tous les
   # checks GitHub du commit soient verts, dont celui-ci, puis déploie. Les migrations
   # doivent donc rester « expand/contract » (compatibles avec la version N-1 de l'API).
-  # Prérequis : secret NEON_DATABASE_URL_DIRECT (URL Neon DIRECTE, sans « -pooler »).
-  # Sans ce secret, le job est ignoré proprement (avertissement, pas d'échec).
+  #
+  # Tourne à CHAQUE push sur main, même sans changement du backend : la commande ne fait rien
+  # quand la base est à jour, et rattrape un passage précédent resté en échec. Ne tourne que si
+  # rien n'a échoué, sinon la base serait migrée sans que la nouvelle API soit déployée, et que si
+  # les migrations ont été jouées et testées sur CE commit (`test-backend` réussi, pas ignoré).
+  # Secret absent, migration en échec ou incomplète : job ROUGE, donc pas de déploiement.
+  #
+  # Production inaccessible depuis une PR : la condition ci-dessous, et le secret rangé dans
+  # l'environnement « production », limité à la branche main (docs/DEPLOY.md § 3.2).
   migrate-production:
-    # Migrer seulement si le backend a changé et que rien de ce qui conditionne le déploiement
-    # Render n'a échoué (un job ignoré faute de changement compte comme réussi), sinon la base
-    # serait migrée sans que la nouvelle API soit déployée.
     if: >-
       always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-      && needs.changes.outputs.backend == 'true'
       && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
-    needs: [changes, test-backend, build-frontend, docker-build, quality]
+      && needs.test-backend.result == 'success' && needs.lint-backend.result == 'success'
+    needs: [changes, scripts, test-backend, lint-backend, build-frontend, quality, e2e, docker-build]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: production
@@ -262,48 +291,28 @@ jobs:
     concurrency:
       group: migrate-production
       cancel-in-progress: false
-    env:
-      DATABASE_URL: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
     steps:
-      - name: Garde — secret NEON_DATABASE_URL_DIRECT
-        id: guard
-        run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "::warning::Secret NEON_DATABASE_URL_DIRECT absent : migrations de production ignorées (voir docs/DEPLOY.md)."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # Normalisation tolérante d'un copier-coller depuis la console Neon (sans jamais
-          # afficher la valeur) : espaces/retours à la ligne, préfixe « psql », guillemets.
-          url="$(printf '%s' "$DATABASE_URL" | tr -d '\r\n' | sed -E "s/^[[:space:]]+|[[:space:]]+$//g; s/^psql[[:space:]]+//; s/^['\"]+|['\"]+$//g")"
-          echo "::add-mask::$url"
-          case "$url" in
-            postgresql://*|postgres://*) ;;
-            *)
-              echo "::error title=NEON_DATABASE_URL_DIRECT invalide::La valeur du secret doit commencer par postgresql:// (longueur ${#url} caractères, contient 'postgresql://' : $(case "$url" in *postgresql://*) echo oui;; *) echo non;; esac)). Dans Neon → Connect, copiez la chaîne de connexion seule (pas la commande psql), sans guillemets."
-              exit 1;;
-          esac
-          case "$url" in
-            *-pooler.*) echo "::warning title=URL poolée::NEON_DATABASE_URL_DIRECT pointe vers l'hôte « -pooler » : utilisez l'URL DIRECTE (Connection pooling désactivé) pour les migrations.";;
-          esac
-          echo "NEON_URL=$url" >> "$GITHUB_ENV"
-          echo "skip=false" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        if: steps.guard.outputs.skip != 'true'
-      - uses: actions/setup-node@v4
-        if: steps.guard.outputs.skip != 'true'
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Install
-        if: steps.guard.outputs.skip != 'true'
         working-directory: backend
         run: npm ci
+      # Après l'installation : les scripts des dépendances ne voient pas l'adresse de la base.
+      - name: Secret NEON_DATABASE_URL_DIRECT
+        env:
+          NEON_SECRET: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+        run: bash scripts/ci/neon-url.sh "Aucune migration n'est appliquée et Render ne déploie pas cette version"
       - name: Prisma migrate deploy
-        if: steps.guard.outputs.skip != 'true'
         working-directory: backend
         run: DATABASE_URL="$NEON_URL" npx prisma migrate deploy
+      # `migrate status` sort en erreur si une migration manque ou a échoué.
+      - name: Contrôle — base à jour
+        working-directory: backend
+        run: DATABASE_URL="$NEON_URL" npx prisma migrate status
 
   # Smoke Playwright (bloquant, sur pull_request et push) : frontend de production + API SIMULÉE
   # (page.route + frontend/e2e/fixtures). Aucun backend ni base de données.
@@ -314,8 +323,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -340,7 +349,7 @@ jobs:
         run: npx playwright test --project=smoke --project=smoke-mobile
       - name: Rapport Playwright
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: |

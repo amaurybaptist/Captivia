@@ -25,6 +25,7 @@ import {
 } from './dto/equipment.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { OperatorGuard } from '../common/guards/operator.guard';
+import { PublicCache } from '../common/http/public-cache.interceptor';
 
 @ApiTags('equipment')
 @Controller('equipment')
@@ -32,6 +33,7 @@ export class EquipmentController {
   constructor(private readonly equipmentService: EquipmentService) {}
 
   @Get()
+  @PublicCache()
   @ApiOperation({
     summary: 'Get recommended equipment',
     description: 'Get the recommended equipment list (editorial taxonomy)',
@@ -61,16 +63,6 @@ export class EquipmentController {
       query.size,
       query,
     );
-  }
-
-  @Get('categories')
-  @ApiOperation({
-    summary: 'Get equipment categories',
-    description: 'Get list of available equipment categories',
-  })
-  @ApiResponse({ status: 200, description: 'Categories list' })
-  async getCategories() {
-    return this.equipmentService.getCategories();
   }
 
   @Post()

@@ -57,12 +57,7 @@ const frontendUrlInProduction = Joi.string()
     'captivia.https': '"FRONTEND_URL" doit être une URL https en production',
   });
 
-/**
- * Schéma de validation des variables d'environnement (ConfigModule.forRoot).
- * - hors production : comportement historique (JWT_SECRET ≥ 16, CORS/FRONTEND_URL optionnels) ;
- * - en production : secrets forts et configuration réseau explicite obligatoires.
- */
-export const envValidationSchema = Joi.object({
+const variables = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'production', 'test')
     .default('development'),
@@ -124,10 +119,31 @@ export const envValidationSchema = Joi.object({
    */
   QUIZ_ALIAS_SECRET: Joi.string().trim().min(16).allow('').optional(),
   GOOGLE_PLAY_PACKAGE_NAME: Joi.string().allow('').optional(),
+  /** Rappels : l'un ou l'autre à "false" suspend l'envoi planifié. */
+  REMINDERS_ENABLED: Joi.string().valid('true', 'false').allow('').optional(),
+  NOTIFICATIONS_SCHEDULER_ENABLED: Joi.string()
+    .valid('true', 'false')
+    .allow('')
+    .optional(),
+  /**
+   * E-mails et notifications du navigateur : facultatifs. Un réglage incomplet les éteint et se lit
+   * dans le journal du démarrage et `GET /health/diagnostics` (feature-status.ts) ; il n'empêche
+   * pas l'API de démarrer, sinon le nouveau site tournerait face à l'ancienne API.
+   */
+  MAIL_HOST: Joi.string().trim().allow('').optional(),
+  MAIL_PORT: Joi.number().port().allow('').optional(),
+  MAIL_SECURE: Joi.string().valid('true', 'false').allow('').optional(),
+  MAIL_REQUIRE_TLS: Joi.string().valid('true', 'false').allow('').optional(),
+  MAIL_USER: Joi.string().allow('').optional(),
+  MAIL_PASS: Joi.string().allow('').optional(),
+  MAIL_FROM: Joi.string().trim().allow('').optional(),
+  VAPID_PUBLIC_KEY: Joi.string().trim().allow('').optional(),
+  VAPID_PRIVATE_KEY: Joi.string().trim().allow('').optional(),
+  VAPID_SUBJECT: Joi.string().trim().allow('').optional(),
   /**
    * Intégrations externes (W3-05) — TOUTES optionnelles :
-   * - Species+ (CITES/UE) exige un jeton : absent, /speciesplus/* répond 503
-   *   INTEGRATION_DISABLED et la fiche législation indique `speciesPlus.status = "disabled"` ;
+   * - Species+ (CITES/UE) exige un jeton : absent, la fiche législation indique
+   *   `speciesPlus.status = "disabled"` ;
    * - PubMed (NCBI) est public : la clé et l'e-mail relèvent seulement le quota (3 → 10 req/s) ;
    * - Amazon : aucune intégration (route /amazon/* retirée, décision D-09), donc aucune variable.
    */
@@ -217,3 +233,27 @@ export const envValidationSchema = Joi.object({
   }),
   S3_FORCE_PATH_STYLE: Joi.string().valid('true', 'false').default('false'),
 });
+
+const REQUIRED_IN_PRODUCTION = [
+  'NODE_ENV',
+  'DATABASE_URL',
+  'JWT_SECRET',
+  'CORS_ORIGIN',
+  'FRONTEND_URL',
+];
+
+const describedVariables = Object.keys(
+  (variables.describe() as { keys: Record<string, unknown> }).keys,
+);
+
+/**
+ * Schéma de validation des variables d'environnement (ConfigModule.forRoot).
+ * - hors production : comportement historique (JWT_SECRET ≥ 16, CORS/FRONTEND_URL optionnels) ;
+ * - en production : secrets forts et configuration réseau explicite obligatoires.
+ * Un réglage facultatif laissé vide vaut un réglage absent : c'est ce que montre le Dashboard de
+ * Render pour une variable `sync: false` jamais remplie, et l'API doit démarrer quand même.
+ */
+export const envValidationSchema = variables.fork(
+  describedVariables.filter((name) => !REQUIRED_IN_PRODUCTION.includes(name)),
+  (schema) => schema.empty(Joi.string().trim().valid('')),
+);

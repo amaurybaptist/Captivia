@@ -84,11 +84,11 @@ const enc = encodeURIComponent;
 export interface DeepLinkOptions {
   /** Locale courante de l'app : utilisée quand l'URL n'en porte pas (site : français sans préfixe). */
   locale?: string;
-  /** Hôtes acceptés (défaut : voir `defaultAllowedHosts`, avec leurs variantes `www.`). */
+  /** Hôtes acceptés (défaut : hôte de `NEXT_PUBLIC_SITE_URL`, domaine officiel, ancienne adresse, et leurs variantes `www.`). */
   allowedHosts?: readonly string[];
 }
 
-/** Hôtes associés à l'app : site public (`NEXT_PUBLIC_SITE_URL`), domaine de production et adresse Netlify, avec ou sans `www.`. */
+/** Hôtes associés à l'app : site public (`NEXT_PUBLIC_SITE_URL`), domaine officiel et ancienne adresse, avec ou sans `www.`. */
 export function defaultAllowedHosts(): string[] {
   const hosts = new Set<string>();
   for (const origin of [getSiteUrl(), DEFAULT_SITE_URL, LEGACY_SITE_URL]) {

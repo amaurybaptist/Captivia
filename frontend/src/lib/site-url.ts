@@ -4,7 +4,7 @@
  */
 export const DEFAULT_SITE_URL = 'https://captivia.net';
 
-/** Adresse Netlify du même site : des liens partagés et des QR codes imprimés la portent encore. */
+/** Ancienne adresse : redirigée (netlify.toml), mais encore dans des e-mails et des QR codes imprimés. */
 export const LEGACY_SITE_URL = 'https://captivia-app.netlify.app';
 
 /** Origine (sans slash final) : `NEXT_PUBLIC_SITE_URL` si c'est une URL http(s) valide, sinon le défaut. */

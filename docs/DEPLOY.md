@@ -7,14 +7,14 @@ Ce guide décrit la mise en ligne gratuite de Captivia avec **build automatique 
 ```
 Navigateur / App ──HTTPS──► Netlify (Next.js 16, CDN, previews de PR)
         │
-        └────HTTPS──► Render Free « captivia-api » (Docker NestJS, Francfort)
+        └────HTTPS──► Render Free « Captiviacaptivia-api » (Docker NestJS, Francfort)
                               │  URL « pooled » + TLS
                               ▼
                        Neon Free « captivia » (PostgreSQL, Francfort)
 
-GitHub ─ push sur main ─► CI (tests, build, migrate-production)
-                              ├─ checks verts ─► Render : build Docker + déploiement automatiques
-                              └──────────────► Netlify : build + publication automatiques
+GitHub ─ push sur main ─► CI (tests, builds, smoke) ─► migrate-production (Neon)
+        │                     └─ checks verts ─► Render : build Docker + déploiement automatiques
+        └────────────────────────────────────► Netlify : build + publication automatiques
 ```
 
 | Brique | Rôle | Déclencheur de déploiement |
@@ -23,12 +23,17 @@ GitHub ─ push sur main ─► CI (tests, build, migrate-production)
 | Render | API `backend/` (Blueprint `render.yaml`) | Push sur `main`, une fois **tous les checks GitHub verts** (`autoDeployTrigger: checksPass`) |
 | Neon | PostgreSQL | Migrations par le job `migrate-production` de `.github/workflows/ci.yml` |
 
-Ordre garanti sur `main` : la CI exécute `test-backend` et `build-frontend`, puis `migrate-production` applique `prisma migrate deploy` sur Neon. Comme `migrate-production` est un check du commit, Render ne déploie la nouvelle API **qu'après** la migration.
+Ordre garanti sur `main` : la CI exécute ses jobs, puis `migrate-production` applique `prisma migrate deploy` sur Neon et contrôle que la base est à jour. Ce job tourne à **chaque** push sur `main` qui lance la CI, même sans changement du backend, et seulement si aucun autre job n'a échoué et si les tests du backend ont réussi sur ce même commit (ils tournent toujours sur `main`). Comme c'est un check du commit, Render ne déploie la nouvelle API **qu'après** la migration.
+
+`migrate-production` est **rouge**, et Render ne déploie donc pas, si le secret `NEON_DATABASE_URL_DIRECT` manque, si ce n'est pas une URL PostgreSQL, ou si une migration ne s'applique pas. En dernier recours, l'API compare au démarrage ses migrations à celles de la base : en production, elle refuse de démarrer sur une base en retard, et Render garde la version précédente en service.
+
+Adresse publique du site : **`https://captivia.net`**. `https://www.captivia.net` et l'ancienne `https://captivia-app.netlify.app` y renvoient en 301, chemin compris (`netlify.toml`). Détails : [`NETLIFY.md`](NETLIFY.md).
 
 ## 2. Prérequis
 
 - Le dépôt GitHub de Captivia (droits administrateur : secrets, protection de branche, installation d'applications).
 - Trois comptes gratuits : [Neon](https://neon.tech), [Render](https://render.com), [Netlify](https://netlify.com), tous connectés avec « Continue with GitHub ».
+- Le domaine `captivia.net`, relié au site Netlify.
 - Optionnel : Brevo (e-mails), Sentry (erreurs UE). Voir la matrice §5.
 
 ## 3. Mise en place pas à pas
@@ -40,48 +45,60 @@ Ordre garanti sur `main` : la CI exécute `test-backend` et `build-frontend`, pu
    - **Direct** (même hôte sans `-pooler`) → pour les migrations.
 3. Ne jamais les committer. Elles vont uniquement dans le Dashboard Render et dans les secrets GitHub.
 
-### 3.2 GitHub (secrets, variables, environnement)
-Dépôt → *Settings → Secrets and variables → Actions* :
+### 3.2 GitHub (environnement, secrets, variables)
+1. *Settings → Environments → New environment* : **`production`**. *Deployment branches and tags → Selected branches* : **`main`** seulement. C'est cette règle qui empêche une branche ou une PR de lire les secrets de production, même si elle modifie un workflow. Pas de « Required reviewers » : la sauvegarde quotidienne et chaque migration attendraient une approbation.
+2. Dans cet environnement, *Add environment secret*. Un secret de même nom créé au niveau du dépôt (*Secrets and variables → Actions*) est à **supprimer** ensuite : il resterait lisible depuis une PR.
 
-| Type | Nom | Valeur | Usage |
-|---|---|---|---|
-| Secret | `NEON_DATABASE_URL_DIRECT` | URL Neon **directe** | Jobs `migrate-production`, « Seed production » et « Database Backup » |
-| Secret | `BACKUP_AGE_RECIPIENT` | clé **publique** age (`age1…`) | Chiffrement des sauvegardes (workflow « Database Backup », voir `docs/RUNBOOK.md` §3) |
-| Variable | `API_URL` | ex. `https://captiviacaptivia-api.onrender.com` | `keep-warm.yml` (manuel) |
+| Secret | Valeur | Sans lui |
+|---|---|---|
+| `NEON_DATABASE_URL_DIRECT` | URL Neon **directe**. Collée par erreur avec `-pooler`, elle est convertie, et le journal le dit | `migrate-production` et « Seed production » échouent ; Render ne déploie plus ; aucune sauvegarde |
+| `BACKUP_AGE_RECIPIENT` | clé **publique** age (`age1…`), voir `docs/RUNBOOK.md` §3 | Aucune sauvegarde : ticket « Sauvegarde de la base absente » |
+| `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | bucket Cloudflare R2 **privé**, réservé aux sauvegardes, avec suppression après 30 jours (*Object lifecycle rules*) et un jeton limité à ce bucket | Facultatifs, tous les quatre ou aucun : à défaut, la sauvegarde chiffrée devient un artefact GitHub gardé 30 jours. Le dépôt étant public, tout compte GitHub peut télécharger cet artefact ; seule la clé privée age permet de le lire |
 
-Puis *Settings → Environments → New environment* : **`production`** (les jobs de migration et de seed y sont rattachés). Option : ajouter des « Required reviewers » ; dans ce cas la migration attend une approbation manuelle, et Render attend donc aussi (le check reste « en attente »).
+3. *Secrets and variables → Actions → Variables* (facultatif) : `SITE_URL` et `API_URL`, lues par le workflow « Uptime ». Par défaut : `https://captivia.net` et `https://captiviacaptivia-api.onrender.com`.
+4. *Settings → Advanced Security* : activer **Dependabot alerts** et **Dependabot security updates**. Les correctifs arrivent groupés, une PR par partie du dépôt (`.github/dependabot.yml`).
 
-Si `NEON_DATABASE_URL_DIRECT` est absent, `migrate-production` et « Seed production » ne plantent pas : ils s'arrêtent avec un avertissement (`::warning::`) et ne font rien. Ne pas oublier ensuite d'ajouter le secret, sinon aucune migration ne sera appliquée automatiquement.
+Workflows qui touchent la production, tous limités à `main` :
+
+| Workflow | Quand | Ce qu'il fait |
+|---|---|---|
+| `ci.yml`, job `migrate-production` | push sur `main` | applique les migrations |
+| `seed-production.yml` | à la main | migrations puis catalogue |
+| `backup.yml` | chaque jour, 03:17 UTC | sauvegarde, restauration de contrôle dans une base jetable, chiffrement, envoi |
+| `uptime.yml` | chaque heure | contrôle le site et l'API en lecture anonyme |
+
+Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au premier constat et fermé quand tout est rentré dans l'ordre, et non par un job rouge : un passage planifié se rattache au dernier commit de `main`, et un échec y bloquerait les déploiements Render. GitHub suspend les workflows planifiés d'un dépôt public après 60 jours sans activité : les réactiver dans *Actions*.
 
 ### 3.3 Render (API)
-1. Dashboard → *New → Blueprint* → choisir le dépôt. Render lit `render.yaml` et propose le service `captivia-api` (Docker, plan Free, Francfort, `/health`).
+1. Dashboard → *New → Blueprint* → choisir le dépôt. Render lit `render.yaml` et décrit le service `Captiviacaptivia-api` (Docker, plan Free, Francfort, `/health`). Render reconnaît un service à son nom : changer `name` dans le fichier en créerait un second. `render.yaml` est le seul Blueprint du dépôt ; une valeur qui y est écrite remplace celle du Dashboard à la synchronisation.
 2. Renseigner les variables marquées `sync: false` :
    - `DATABASE_URL` = URL Neon **pooled** + paramètres PgBouncer, par exemple :
      ```
      postgresql://USER:PASS@ep-xxxx-pooler.eu-central-1.aws.neon.tech/captivia?sslmode=require&pgbouncer=true&connect_timeout=15
      ```
      Le mode pooled est indispensable sur Render : Prisma ouvre plusieurs connexions et Neon limite les connexions directes. `pgbouncer=true` désactive les requêtes préparées incompatibles avec le mode transaction de PgBouncer.
-   - Facultatifs : `SENTRY_DSN`, `MAIL_HOST` (+ autres `MAIL_*`).
-3. Vérifier `CORS_ORIGIN`, `FRONTEND_URL` et `PUBLIC_WEB_URL` dans `render.yaml` : ils valent `https://captivia-app.netlify.app`. Si le nom du site Netlify est différent, corriger le fichier et committer.
+   - `JWT_SECRET` = `openssl rand -base64 48` (32 caractères au moins). Le changer déconnecte tout le monde.
+   - Facultatifs : `SENTRY_DSN`, `MAIL_HOST` (+ autres `MAIL_*`), les clés `VAPID_*`.
+3. Vérifier `CORS_ORIGIN`, `FRONTEND_URL` et `PUBLIC_WEB_URL` : ils valent `https://captivia.net` dans `render.yaml` (`CORS_ORIGIN` garde aussi l'ancienne adresse et les origines de l'app mobile).
 4. Le déploiement est piloté par `autoDeployTrigger: checksPass` : aucun Deploy Hook n'est nécessaire. Dans *Settings* du service, vérifier que le déclencheur est bien « After CI checks pass ».
-5. Noter l'URL du service (`https://captiviacaptivia-api.onrender.com`) et la saisir dans la variable GitHub `API_URL` (§3.2).
+5. Noter l'URL du service (`https://captiviacaptivia-api.onrender.com`). Si elle change, la reporter dans la variable GitHub `API_URL` (§3.2) et dans `NEXT_PUBLIC_API_URL` (§3.4).
 
 ### 3.4 Netlify (frontend)
-1. *Add new project → Import an existing project → GitHub* → choisir le dépôt. Le `netlify.toml` est détecté (base `frontend`, commande `npm run build`, Node 22). Nom du site : `captivia` s'il est libre (supprimer l'ancien site homonyme sur l'ancien compte pour libérer le nom).
+1. *Add new project → Import an existing project → GitHub* → choisir le dépôt. Le `netlify.toml` est détecté (base `frontend`, commande `npm run build`, Node 22). Nom du site : `captivia-app`. *Domain management* : `captivia.net` en domaine principal.
 2. *Site configuration → Environment variables* : créer `NEXT_PUBLIC_API_URL` = URL de l'API Render, avec une valeur pour les contextes **Production** et **Deploy Previews**. Cette variable est lue **au build** : après modification, relancer un déploiement.
 3. Activer les **Deploy Previews** (par défaut pour les PR). L'origine d'une preview (`https://deploy-preview-N--captivia-app.netlify.app`) n'est pas dans `CORS_ORIGIN` : les appels API des previews échoueront tant que l'API de staging (DEP-05) n'autorise pas ce motif, ou que l'origine n'est pas ajoutée à la main.
 4. Les workflows GitHub ne déploient plus le front : `NETLIFY_AUTH_TOKEN` et `NETLIFY_SITE_ID` ne sont plus nécessaires.
 5. **Apps mobiles (W6-09)** : créer aussi `APPLE_TEAM_ID` et `ANDROID_SHA256_CERT_FINGERPRINTS` (contexte **Production** ; `IOS_BUNDLE_ID` et `ANDROID_PACKAGE_NAME` seulement si l'identifiant diffère de `app.captivia`). Ces variables sont lues **au build** pour générer `/.well-known/apple-app-site-association` et `/.well-known/assetlinks.json` ; une valeur absente ou mal formée donne une 404 (jamais de fichier invalide). Après modification, relancer un déploiement, puis vérifier :
 
    ```bash
-   curl -sI https://captivia-app.netlify.app/.well-known/apple-app-site-association   # 200, content-type: application/json, sans redirection
-   curl -s  https://captivia-app.netlify.app/.well-known/assetlinks.json
+   curl -sI https://captivia.net/.well-known/apple-app-site-association   # 200, content-type: application/json, sans redirection
+   curl -s  https://captivia.net/.well-known/assetlinks.json
    ```
 
-   Le domaine des liens est celui de `NEXT_PUBLIC_SITE_URL` : en cas de domaine définitif, le reporter aussi dans *Associated Domains* (iOS) et l'`intent-filter` (Android), voir `docs/MOBILE.md` § 8.
+   Le domaine des liens est celui de `NEXT_PUBLIC_SITE_URL` (`captivia.net`, fixé dans `netlify.toml`) ; le même figure dans *Associated Domains* (iOS) et l'`intent-filter` (Android), voir `docs/MOBILE.md` § 8.
 
 ### 3.5 Protection de `main`
-*Settings → Branches → Add rule* sur `main` : PR obligatoire, checks requis (`test-backend`, `build-frontend`, `docker-build`, `quality`), branche à jour. Ne pas exiger `migrate-production` (il ne tourne que sur `push`). Un job ignoré (PR en brouillon, ou partie non modifiée : job `changes` de `ci.yml`) compte comme réussi pour GitHub ; la CI tourne au passage de la PR à « prête ».
+*Settings → Branches → Add rule* sur `main` : PR obligatoire, checks requis (`test-backend`, `lint-backend`, `build-frontend`, `quality`, `e2e`, `scripts`, `audit (.)`, `audit (backend)`, `audit (frontend)`), branche à jour. Ne pas exiger `migrate-production` ni `docker-build` (ils ne tournent pas sur une PR). Un job ignoré (PR en brouillon, ou partie non modifiée : job `changes` de `ci.yml`) compte comme réussi pour GitHub ; la CI tourne au passage de la PR à « prête ».
 
 ## 4. Migrations : URL pooled ou directe ?
 
@@ -95,23 +112,24 @@ Si `NEON_DATABASE_URL_DIRECT` est absent, `migrate-production` et « Seed produc
 | Variable | Où | Valeur en production | Obligatoire |
 |---|---|---|---|
 | `DATABASE_URL` | Render | Neon **pooled** + `pgbouncer=true&connect_timeout=15` | Oui |
-| `JWT_SECRET` | Render | généré par Render (≥ 32 caractères) | Oui |
-| `QUIZ_ALIAS_SECRET` | Render | chaîne aléatoire (≥ 16 caractères) ; fixe les noms de joueur du quiz, sinon tirés de `JWT_SECRET` (`docs/JEU-ANIMAUX.md`) | Non |
+| `JWT_SECRET` | Render (`sync: false`) | `openssl rand -base64 48` (≥ 32 caractères) | Oui |
 | `NODE_ENV` | Render | `production` | Oui |
-| `CORS_ORIGIN` | Render | URL Netlify + `capacitor://localhost,https://localhost` (app mobile, déjà dans `render.yaml`) | Oui (*) |
-| `FRONTEND_URL` | Render | URL publique du site | Oui (*) |
-| `PUBLIC_WEB_URL` | Render | URL publique du site (liens e-mails, pages publiques) | Oui (*) |
+| `CORS_ORIGIN` | Render | `https://captivia.net`, `https://www.captivia.net`, l'ancienne adresse et `capacitor://localhost,https://localhost` (app mobile), déjà dans `render.yaml` | Oui (*) |
+| `FRONTEND_URL` | Render | `https://captivia.net` | Oui (*) |
+| `PUBLIC_WEB_URL` | Render | `https://captivia.net` (liens des e-mails, pages publiques) | Oui (*) |
 | `TRUST_PROXY` | Render | `true` | Oui |
 | `HOST` | Render | `0.0.0.0` | Oui |
 | `CACHE_TYPE`, `REDIS_ENABLED`, `LOG_LEVEL` | Render | `memory`, `false`, `info` | Défauts du Blueprint |
-| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM` | Render | Brevo | Oui dès W3-01 |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM`, `MAIL_SECURE`, `MAIL_REQUIRE_TLS` | Render | Brevo | Oui dès W3-01. Sans `MAIL_FROM`, les rappels par e-mail ne partent pas |
 | `SENTRY_DSN` | Render | projet Sentry UE | Recommandé |
 | `OPERATOR_EMAILS` | Render | remplacé par `User.role` (W0-01) | — |
-| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Render (`sync: false` ; clé publique servie par `GET /notifications/vapid-public-key`, rien côté Netlify) | `npm run vapid:generate` (backend/) | Dès W3-03 |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Render (`sync: false` ; clé publique servie par `GET /notifications/vapid-public-key`, rien côté Netlify) | `npm run vapid:generate` (backend/) | Dès W3-03 : les trois ou aucune. `VAPID_SUBJECT` commence par `mailto:` ou `https://` |
 | `FCM_SERVICE_ACCOUNT_JSON` | Render (`sync: false`, secret) | clé JSON du compte de service Firebase **encodée en base64** (`base64 -w0 captivia-firebase-adminsdk-xxxx.json` ; Firebase → Paramètres du projet → Comptes de service → Générer une nouvelle clé privée). Push natif de l'app (W6-07) : Android via FCM, iOS via le relais APNs de FCM | Non : sans elle, push natif désactivé (journal info au démarrage), rappels locaux et Web Push inchangés. Dès la publication des apps |
 | `FCM_PROJECT_ID` | Render (`sync: false`) | identifiant du projet Firebase (ex. `captivia-app`) | Non : `project_id` du JSON par défaut |
 | `IAP_ENABLED`, `REVENUECAT_WEBHOOK_SECRET`, `REVENUECAT_ENTITLEMENT_ID`, `GOOGLE_PLAY_PACKAGE_NAME` | Render (`sync: false`) | RevenueCat (achats in-app, pas de Stripe — voir `docs/PAYMENTS.md`) | Dès la publication sur les stores |
-| `SPECIESPLUS_API_TOKEN` | Render (`sync: false`) | jeton Species+ (api.speciesplus.net) | Non : sans jeton, `/speciesplus/*` → 503 `INTEGRATION_DISABLED` et `speciesPlus.status = "disabled"` sur la fiche législation |
+| `SPECIESPLUS_API_TOKEN` | Render (`sync: false`) | jeton Species+ (api.speciesplus.net) | Non : sans jeton, `speciesPlus.status = "disabled"` sur la fiche législation |
+| `QUIZ_ALIAS_SECRET` | Render (`sync: false`) | `openssl rand -hex 24` : clé des noms de joueur du classement (≥ 16 caractères) | Non : `JWT_SECRET` par défaut, et le changer renomme alors tous les joueurs |
+| `GUEST_PURGE_ENABLED`, `GUEST_RETENTION_DAYS`, `MAINTENANCE_ENABLED`, `REMINDERS_ENABLED` | Render (`sync: false`) | vides (purges et rappels actifs, invités gardés 90 jours) | Non : `false` suspend la tâche (`docs/RUNBOOK.md`) |
 | `NCBI_API_KEY`, `NCBI_EMAIL` | Render (`sync: false`) | clé NCBI et e-mail de contact | Non : PubMed est public (3 req/s), la clé porte le quota à 10 req/s |
 | `COMMUNITY_ENABLED` | Render (`sync: false`) | `false` tant que la communauté n'est pas ouverte | Non (défaut `false` : routes `/community/*` en 404) |
 | `COMMUNITY_CONTACT_EMAIL` | Render (`sync: false`) | adresse du point de contact DSA (modération) | Recommandé dès `COMMUNITY_ENABLED=true` |
@@ -121,6 +139,7 @@ Si `NEON_DATABASE_URL_DIRECT` est absent, `migrate-production` et « Seed produc
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | Render (`sync: false`) | R2 : `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`, `auto`, jeton API R2 (lecture/écriture limité au bucket), `false` | Clés : oui si `MEDIA_DRIVER=s3` |
 | `MEDIA_MAX_BYTES` | Render (`sync: false`) | défaut 8 Mo (plafond 20 Mo) | Non |
 | `NEXT_PUBLIC_API_URL` | Netlify | URL de l'API Render | Oui |
+| `NEXT_PUBLIC_SITE_URL` | `netlify.toml` | `https://captivia.net` | Oui |
 | `NEXT_PUBLIC_REVENUECAT_IOS_KEY`, `NEXT_PUBLIC_REVENUECAT_ANDROID_KEY` | Build mobile (GitHub Variables `REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY` → `mobile.yml`) ; inutiles sur Netlify | clés **publiques** RevenueCat (`appl_…`, `goog_…`) | Pour l'achat in-app : sans clé, l'app affiche « Abonnement indisponible » sur la plateforme concernée (voir `docs/PAYMENTS.md`) |
 | `NEXT_PUBLIC_REVENUECAT_ENTITLEMENT_ID` | Build mobile | `premium` (défaut) : identique à `REVENUECAT_ENTITLEMENT_ID` | Non |
 | `NEXT_PUBLIC_NATIVE_PUSH` | Build mobile (GitHub Variable `NATIVE_PUSH` → `mobile.yml`) ; inutile sur Netlify | `1` quand les projets natifs ont la configuration Firebase (secret `GOOGLE_SERVICES_JSON_BASE64`, `GoogleService-Info.plist`) | Non : sans elle, l'app n'enregistre aucun jeton push (rappels locaux seulement) ; ne **jamais** la poser sans Firebase (plantage Android, `docs/MOBILE.md` § 7.3) |
@@ -133,19 +152,23 @@ Si `NEON_DATABASE_URL_DIRECT` est absent, `migrate-production` et « Seed produc
 | `IOS_BUNDLE_ID` | Netlify | `app.captivia` (défaut, = `appId` de `capacitor.config.ts`) | Non |
 | `ANDROID_PACKAGE_NAME` | Netlify | `app.captivia` (défaut) | Non |
 | `ANDROID_SHA256_CERT_FINGERPRINTS` | Netlify | empreintes SHA-256 de la clé **Play App Signing** et de la clé d'**upload**, séparées par des virgules (`AA:BB:…`, voir `docs/MOBILE.md` § 8.4) | Pour les App Links Android (W6-09) : sans elle, `/.well-known/assetlinks.json` → 404 |
-| `NEON_DATABASE_URL_DIRECT` | GitHub Secrets | Neon **directe** | Oui |
-| `BACKUP_AGE_RECIPIENT` | GitHub Secrets | clé publique age (`age1…`) | Pour « Database Backup » (sans lui, aucune sauvegarde) |
-| `API_URL` | GitHub Variables | URL de l'API Render | Pour `keep-warm.yml` (diagnostic manuel) |
+| `NEON_DATABASE_URL_DIRECT` | GitHub, environnement `production` | Neon **directe** | Oui (sinon aucun déploiement de l'API) |
+| `BACKUP_AGE_RECIPIENT` | GitHub, environnement `production` | clé publique age (`age1…`) | Oui (sinon aucune sauvegarde) |
+| `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY` | GitHub, environnement `production` | bucket R2 privé des sauvegardes (§ 3.2) | Recommandé |
+| `API_URL`, `SITE_URL` | GitHub Variables | URL de l'API et du site | Non (défauts dans `scripts/ci/check-production.mjs`) |
 
 ### API externes : résilience et intégrations (W1-04, W3-05)
 
 - **Client HTTP unique** (`backend/src/external/http/`) : timeout 5 s, 3 redirections max (https, hôtes publics), réponse ≤ 5 Mo, User-Agent `Captivia/1.0`. GBIF : 3 tentatives max (erreur réseau, 5xx ou 429) avec backoff + jitter, budget total 7,5 s.
-- **Disjoncteur par fournisseur** (GBIF, Wikipedia, Wikidata, Open Pet Food Facts, PubMed, Species+, iNaturalist, EOL) : 5 échecs consécutifs ouvrent le circuit 30 s ; les appels échouent alors sans toucher le réseau et l'API se replie sur les `SpeciesProfile` locaux ou le cache périmé (conservé 7 jours). Une recherche ne renvoie jamais 500 ; un échec n'est jamais mis en cache. L'état des disjoncteurs de GBIF / Wikipedia / Wikidata est visible dans `GET /gateway/health` (`status: "degraded"` si un fournisseur est en panne).
-- **Species+** : intégration réelle, active uniquement si `SPECIESPLUS_API_TOKEN` est défini.
+- **Disjoncteur par fournisseur** (GBIF, Open Pet Food Facts, PubMed, Species+) : 5 échecs consécutifs ouvrent le circuit 30 s ; les appels échouent alors sans toucher le réseau et l'API se replie sur les `SpeciesProfile` locaux ou le cache périmé (conservé 7 jours). Une recherche ne renvoie jamais 500 ; un échec n'est jamais mis en cache. `GET /health/diagnostics` (opérateurs) donne l'état de chaque disjoncteur.
+- **Species+** : intégration réelle, active uniquement si `SPECIESPLUS_API_TOKEN` est défini. Elle alimente la fiche législation.
+- **Aucune route publique ne relaie ces API** : seules restent ouvertes les routes que le site ou l'app appellent. Les autres répondent 404 (`backend/test/closed-routes.e2e-spec.ts`).
 - **PubMed** : intégration réelle, sans clé obligatoire (références affichées sur la fiche santé d'une espèce).
 - **Amazon** : aucune intégration (décision D-09 : la PA-API 5 est remplacée par la Creators API, qui exige un compte Associates actif). La route `/amazon/*` est retirée (404) ; les liens d'affiliation viennent de la table `AffiliateStore`. À rouvrir quand le compte Associates est validé.
 
-(*) D'autres tâches du plan (vague 0 et 1, durcissement de la configuration) rendent `CORS_ORIGIN` et `FRONTEND_URL` **obligatoires en production** : l'API pourra refuser de démarrer si elles sont absentes. Elles sont déjà fournies par `render.yaml` ; ne pas les supprimer du Blueprint ni du Dashboard.
+(*) Obligatoires en production : l'API refuse de démarrer sans elles. Elles sont fournies par `render.yaml` ; ne pas les supprimer du Blueprint ni du Dashboard.
+
+**Réglage facultatif incomplet** (e-mails, notifications du navigateur) : l'API démarre, la fonction reste éteinte. Le journal du démarrage dit quoi corriger, sans citer de valeur (« Réglages à corriger : notifications du navigateur : VAPID_PRIVATE_KEY manque »), et `GET /health/diagnostics`, réservé aux opérateurs, donne la même liste.
 
 ### Communauté : stockage des médias (Cloudflare R2)
 
@@ -161,20 +184,31 @@ Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région ré
 
 ## 6. Premier déploiement et seed
 
-1. Fusionner la branche sur `main` (ou pousser). Observer *Actions → CI* : `test-backend`, `build-frontend`, `docker-build`, `quality`, puis `migrate-production`.
+1. Créer d'abord les secrets du § 3.2, puis fusionner la PR sur `main`. Observer *Actions → CI* : les jobs de test et de build, puis `migrate-production`.
 2. Une fois `migrate-production` vert, Render lance le build Docker (3 à 6 min) puis démarre l'API. Vérifier `https://<api>/health` (réponse 200). Le premier démarrage après une veille prend 30 à 60 s.
-3. Netlify construit le site en parallèle. Ouvrir `https://captivia-app.netlify.app/fr`.
+3. Netlify construit le site en parallèle, sans attendre l'API (§ 6.1). Ouvrir `https://captivia.net`, puis `https://captivia-app.netlify.app/agenda` : la page s'affiche à la nouvelle adresse.
 4. **Seed du catalogue** (une seule fois, idempotent) : *Actions → « Seed production » → Run workflow*. Il applique `prisma migrate deploy` puis `prisma db seed` (espèces, races, magasins affiliés).
 5. Contrôles : recherche d'espèce, inscription d'un compte de test, ajout d'un animal. Vérifier dans les logs Render l'absence d'erreur CORS ou de connexion à la base.
-6. Créer un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API_URL>/health` : il garde l'API Render éveillée et alerte par e-mail en cas de panne. Ne PAS planifier `keep-warm.yml` : le dépôt étant privé, un cron toutes les 10 min (~4 300 min/mois) épuiserait le quota gratuit de 2 000 min de GitHub Actions et bloquerait la CI.
+6. Créer un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API_URL>/health` : il garde l'API Render éveillée et alerte par e-mail en cas de panne. `/health` n'interroge pas la base ; mais une API toujours éveillée fait tourner en continu le planificateur de rappels, dont chaque lecture sort la base de veille. Deux jours plus tard, lire *Neon → Usage* : si les heures de calcul, rapportées au mois, dépassent l'offre (§ 8), supprimer ce monitor. Le workflow « Uptime » le complète (adresse publique, base, notifications, version déployée), sans le remplacer.
+7. Lancer *Actions → « Database Backup » → Run workflow*, puis *« Uptime » → Run workflow* : aucun ticket ne doit rester ouvert.
+
+### 6.1 Livraison où le site a besoin de la nouvelle API
+
+Netlify publie le site quelques minutes après la fusion ; l'API, elle, attend la CI, la migration puis la construction de Render, soit une demi-heure environ. Entre les deux, le nouveau site parle à l'ancienne API. Sans importance pour un correctif ; pour une livraison qui ajoute des écrans et leurs routes, retenir le site :
+
+1. Avant la fusion, Netlify → *Deploys* → *Lock to stop auto publishing* : la version en ligne ne bouge plus, les suivantes sont construites sans être publiées.
+2. Fusionner. Attendre que `curl -s https://captiviacaptivia-api.onrender.com/health` renvoie dans `version` le commit fusionné.
+3. Netlify → *Deploys* → le déploiement de ce commit → *Publish deploy*, puis *Unlock to start auto publishing*.
+
+Les migrations restent compatibles avec la version précédente de l'API (§ 7) : l'ancien site et l'ancienne API continuent de fonctionner pendant l'attente.
 
 ## 7. Retour arrière (rollback)
 
 Toujours commencer par **identifier si la base a changé** : un rollback de code ne défait pas les migrations.
 
-**API (Render)** : service `captivia-api` → *Events / Deploys* → choisir le dernier déploiement sain → **Rollback**. Cela redémarre l'ancienne image sans rebuild et **désactive l'auto-déploiement** du service (comportement actuel de Render, à vérifier dans l'interface) : après correction sur `main`, réactiver l'auto-déploiement (*Settings → Auto-Deploy*) ou utiliser *Manual Deploy → Deploy latest commit*.
+**API (Render)** : service `Captiviacaptivia-api` → *Events / Deploys* → choisir le dernier déploiement sain → **Rollback**. Cela redémarre l'ancienne image sans rebuild et **désactive l'auto-déploiement** du service (comportement actuel de Render, à vérifier dans l'interface) : après correction sur `main`, réactiver l'auto-déploiement (*Settings → Auto-Deploy*) ou utiliser *Manual Deploy → Deploy latest commit*.
 
-**Site (Netlify)** : *Deploys* → choisir le déploiement précédent → **Publish deploy**. Cela verrouille la production sur ce déploiement (les nouveaux pushs ne sont plus publiés) ; cliquer sur **Unlock publishing** / « Auto publishing » une fois le correctif prêt.
+**Site (Netlify)** : *Deploys* → choisir le déploiement précédent → **Publish deploy**. Cela verrouille la production sur ce déploiement (les nouveaux pushs ne sont plus publiés) ; cliquer sur **Unlock to start auto publishing** une fois le correctif prêt.
 
 **Base de données** : les migrations Prisma ne se « dé-jouent » pas en production. Règle **expand / contract** : chaque migration doit rester compatible avec la version N-1 de l'API.
 - *Expand* (déploiement N) : ajouter colonnes/tables nullables ou avec valeur par défaut, nouveaux index ; ne rien supprimer ni renommer ; l'API N écrit dans l'ancien et le nouveau schéma si nécessaire.
@@ -191,7 +225,7 @@ Un déploiement dont le check `migrate-production` échoue n'est **pas** déploy
 | **Render Free** | Mise en veille après 15 min sans trafic (réveil 30–60 s) ; 750 h d'instance par mois (un ping UptimeRobot toutes les 5 min la garde éveillée ≈ 744 h) ; 512 Mo de RAM, 0,1 CPU ; pas de commande *pre-deploy* (d'où les migrations côté GitHub Actions) ; système de fichiers éphémère ; builds plus lents. |
 | **Neon Free** | Stockage et heures de calcul plafonnés par projet ; calcul suspendu après quelques minutes d'inactivité (réveil ≈ 1 s) ; historique de restauration (PITR) très court ; nombre de connexions limité (d'où le pooler). |
 | **Netlify** | Quotas mensuels de builds, de bande passante et de fonctions (modèle à crédits) ; les previews de PR consomment des builds. |
-| **GitHub Actions** | 2 000 min/mois en dépôt privé : la CI complète en consomme ~10-15 par push ; aucun cron planifié (le ping est confié à UptimeRobot). |
+| **GitHub Actions** | Minutes gratuites tant que le dépôt est public. S'il redevient privé : 2 000 min/mois, dont ~750 pour « Uptime » (une exécution par heure, arrondie à la minute) et ~100 pour les sauvegardes. |
 
 Les chiffres exacts évoluent : les vérifier sur les pages de tarifs de chaque fournisseur.
 
@@ -224,7 +258,7 @@ frame-ancestors 'none'; upgrade-insecure-requests
 - `upgrade-insecure-requests` est omis en développement et face à une API en `http` (smoke E2E local).
 - `'unsafe-eval'` n'est présent qu'en `next dev` (React s'en sert pour les piles d'erreur) ; jamais en production.
 
-**Autres en-têtes** : `Strict-Transport-Security: max-age=63072000; includeSubDomains` (production ; **sans** `preload`, inscription difficilement réversible à décider une fois le domaine définitif en place), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` (doublon de `frame-ancestors`), `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()` (le site n'utilise pas la caméra : l'import de photo passe par un sélecteur de fichier ; dans l'app native, la caméra passe par le plugin Capacitor).
+**Autres en-têtes** : `Strict-Transport-Security: max-age=63072000; includeSubDomains` (production ; **sans** `preload`, inscription difficilement réversible), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` (doublon de `frame-ancestors`), `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()` (le site n'utilise pas la caméra : l'import de photo passe par un sélecteur de fichier ; dans l'app native, la caméra passe par le plugin Capacitor).
 
 **Pourquoi `'unsafe-inline'` reste dans `script-src` du site (compromis nonce / hachages)** — mesure sur le build Next 16.3 : chaque page HTML contient plusieurs scripts inline (4 sur l'accueil `/fr`), dont les charges RSC propres à la page (`self.__next_f.push([1,"…"])`, jusqu'à ~100 Ko) ; le contenu varie selon la page et la locale.
 - *Nonce* (`proxy.ts`) : Next ne pose le nonce qu'au rendu serveur, ce qui impose le rendu **dynamique** de toutes les pages (149 pages aujourd'hui pré-rendues). Plus de cache CDN Netlify, une exécution de fonction par vue, réveils plus lents : trop coûteux sur l'offre gratuite, pour un site sans contenu tiers ni script externe.
@@ -234,5 +268,7 @@ frame-ancestors 'none'; upgrade-insecure-requests
 **App mobile** : l'export statique est entièrement connu après le build, donc `build-mobile.mjs` calcule les hachages SHA-256 des scripts inline de **chaque** page et les place dans sa `<meta>` : `script-src` sans `'unsafe-inline'` ni `'unsafe-eval'`. Mêmes directives que le site, plus les origines de la WebView (`capacitor://localhost`, `https://localhost`), sans `frame-ancestors` (ignorée en `<meta>`). Le pont natif de Capacitor est injecté hors CSP (script de démarrage de document, ou inséré avant la balise `<meta>`).
 
 **Vérifier en production** : `curl -sI https://<site>/ | grep -iE 'content-security|strict-transport|permissions-policy'`. Les tests E2E smoke échouent sur toute violation CSP (console ou événement `securitypolicyviolation`, voir `frontend/e2e/support/test.ts`).
+
+**Caches du navigateur** : `frontend/src/lib/http-headers.ts`, repris dans `netlify.toml` (un test compare les deux). Fichiers à empreinte (`/_next/static`, `/quiz/images`) : un an, sans relecture. `/images`, `/textures`, `/badges` : 7 jours ; `/brand`, `/icons` : un jour. Ensuite, le navigateur affiche sa copie et la renouvelle en arrière-plan. Remplacer une image sous le même nom met donc jusqu'à 7 jours à se voir : pour un effet immédiat, changer le nom. `/sw.js` est relu à chaque visite. Aperçus de PR : `X-Robots-Tag: noindex`.
 
 **API (NestJS)** : `helmet()` pose ses propres en-têtes (CSP par défaut `default-src 'self'`…, HSTS un an) sur des réponses JSON ; ils n'interviennent pas dans le chargement du site et ne sont pas modifiés.

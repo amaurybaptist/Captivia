@@ -104,6 +104,15 @@ export function mockCare(offset: number, time: string, over: Partial<MockAgendaI
   };
 }
 
+/** Projet d'habitat enregistré (GET /users/me/habitats), cf. src/lib/habitat/studio/projects.ts. */
+export interface MockHabitatProject {
+  id: string;
+  name: string;
+  revision: number;
+  updatedAt: string;
+  snapshot: unknown;
+}
+
 /** Publication de la communauté telle que la renvoie l'API (src/lib/community.ts, `CommunityPost`). */
 export interface MockCommunityPost {
   id: string;
@@ -228,6 +237,13 @@ function expensesSummary(expenses: MockExpense[], query: URLSearchParams) {
 }
 
 export interface MockApi {
+  /** Profil du compte connecté (fixture `user` ; modifiable avant la navigation). */
+  user: Record<string, unknown>;
+  /** Calendrier des soins ; un soin ajouté y apparaît, comme après un vrai enregistrement. */
+  /** Projets d'habitat du compte (Premium). */
+  habitats: MockHabitatProject[];
+  /** Classement du quiz ; null = service indisponible (503). */
+  quizLeaderboard: { entries: { rank: number; code: string; score: number; total: number }[]; totalPlayers: number } | null;
   /** Animaux de l'utilisateur (modifiable avant la navigation). */
   animals: MockAnimal[];
   /** Soins renvoyés par l'agenda (vide par défaut ; modifiable avant la navigation). */
@@ -276,7 +292,11 @@ const EMPTY_ANIMAL_COLLECTIONS =
   /^\/users\/me\/animals\/[^/]+\/(routines|routine-templates|offspring|medications|vet-appointments|health-records|measurements|vaccinations|breeding|history)$/;
 
 export async function installMockApi(page: Page): Promise<MockApi> {
+  const user = fixture<Record<string, unknown>>('user');
   const api: MockApi = {
+    user,
+    habitats: [],
+    quizLeaderboard: { entries: [{ rank: 1, code: '00FA3B12CD', score: 17, total: 20 }], totalPlayers: 1 },
     animals: [],
     agenda: [],
     missed: [],
@@ -317,7 +337,6 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     },
     callsTo: (method, pathname) => api.calls.filter((c) => c.method === method && c.path === pathname),
   };
-  const user = fixture<Record<string, unknown>>('user');
 
   // Hébergeur des photos d'espèces (URL des médias GBIF simulés) : servi localement, hors réseau.
   await page.route(`${PHOTO_ORIGIN}/**`, (route) =>
@@ -388,6 +407,11 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         photo: null,
         vaccinations: [{ name: 'Vermifuge', date: '2026-07-07T00:00:00.000Z' }],
       });
+    }
+
+    // --- Quiz : classement public (les parties libres se jouent sans l'API) ---
+    if (method === 'GET' && pathname === '/quiz/leaderboard') {
+      return api.quizLeaderboard ? json(route, 200, api.quizLeaderboard) : json(route, 503, { statusCode: 503, message: 'Service unavailable' });
     }
 
     // --- Authentification ---
@@ -677,6 +701,34 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       });
       return json(route, 200, batch ? { occurrences: results } : { occurrence: results[0] });
     }
+    // Entrée du carnet de santé : ajoutée à la collection, comme l'API.
+    const healthRecordsMatch = pathname.match(/^\/users\/me\/animals\/([^/]+)\/health-records$/);
+    if (method === 'POST' && healthRecordsMatch) {
+      const records = api.collections['health-records'] ?? [];
+      const record = { ...(body as Record<string, unknown>), id: `sante-e2e-${records.length + 1}`, animalId: healthRecordsMatch[1] };
+      api.collections['health-records'] = [...records, record];
+      return json(route, 201, record);
+    }
+    // Projets d'habitat : réservés à Premium, avec la révision attendue par l'API.
+    if (pathname === '/users/me/habitats' || pathname.startsWith('/users/me/habitats/')) {
+      if (sessionUser().isPremium !== true) return json(route, 403, { statusCode: 403, code: 'PREMIUM_REQUIRED', message: 'Premium required' });
+      const id = pathname.split('/')[4];
+      const data = (body ?? {}) as { name?: string; snapshot?: unknown };
+      const updatedAt = new Date().toISOString();
+      if (!id && method === 'GET') return json(route, 200, api.habitats);
+      if (!id && method === 'POST') {
+        const created = { id: `habitat-e2e-${api.habitats.length + 1}`, name: data.name ?? '', revision: 1, updatedAt, snapshot: data.snapshot };
+        api.habitats.push(created);
+        return json(route, 201, created);
+      }
+      const project = api.habitats.find((entry) => entry.id === id);
+      if (!project) return json(route, 404, { statusCode: 404, message: 'Projet introuvable' });
+      if (method === 'PATCH') return json(route, 200, Object.assign(project, { ...data, revision: project.revision + 1, updatedAt }));
+      if (method === 'DELETE') {
+        api.habitats = api.habitats.filter((entry) => entry.id !== id);
+        return route.fulfill({ status: 204, headers: CORS_HEADERS });
+      }
+    }
     // Carnet imprimable : l'export reprend l'animal et ses sous-collections simulées.
     const carnetMatch = /^\/users\/me\/animals\/([^/]+)\/carnet\/export$/.exec(pathname);
     if (method === 'GET' && carnetMatch) {
@@ -743,11 +795,6 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     // Aucune boutique partenaire référencée (seed de production vide).
     if (method === 'GET' && pathname === '/affiliate-stores') return json(route, 200, []);
 
-    // --- Quiz : classement public ---
-    if (method === 'GET' && pathname === '/quiz/leaderboard') {
-      return json(route, 200, { entries: [{ rank: 1, code: '00FA3B12CD', score: 17, total: 20 }], totalPlayers: 1 });
-    }
-
     // --- Compte (RGPD) ---
     if (method === 'GET' && pathname === '/users/me/export') {
       return json(route, 200, fixture('account-export'), {
@@ -778,9 +825,10 @@ function fakeJwt(): string {
  * Ouvre une session : pose `token` + `user` dans localStorage avant le premier script de la page
  * (comme après une connexion). Une seule fois par contexte : une déconnexion ou une suppression
  * de compte ne doit pas être « annulée » par une navigation ultérieure.
+ * `profile` : champs du compte à changer (à reporter dans `api.user` si l'API doit les renvoyer).
  */
-export async function signIn(page: Page): Promise<void> {
-  const session = { token: fakeJwt(), user: JSON.stringify(fixture('user')) };
+export async function signIn(page: Page, profile: Record<string, unknown> = {}): Promise<void> {
+  const session = { token: fakeJwt(), user: JSON.stringify({ ...fixture<Record<string, unknown>>('user'), ...profile }) };
   await page.addInitScript((s) => {
     try {
       if (localStorage.getItem('__e2e_signed_in')) return;

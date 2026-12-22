@@ -182,6 +182,26 @@ test.describe('Mes animaux', () => {
     await expect(page.getByLabel('Poids', { exact: true })).toBeFocused();
   });
 
+  test('détail : ajout d’une entrée au carnet de santé', async ({ page, api }) => {
+    api.animals = [fixture<MockAnimal>('animal')];
+    await page.goto('/mes-animaux/animal-e2e-1');
+    await page.getByRole('region', { name: 'Carnet de santé' }).getByRole('button', { name: 'Ajouter une entrée' }).first().click();
+
+    const dialog = page.getByRole('dialog', { name: 'Ajouter une entrée' });
+    await dialog.getByRole('radio', { name: 'Opération / Intervention chirurgicale' }).check();
+    await dialog.getByLabel("Titre de l'entrée").fill('Retrait d’un abcès');
+    await dialog.getByLabel('Date', { exact: false }).first().fill('2026-03-05');
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Carnet de santé' })).toContainText('Retrait d’un abcès');
+    expect(api.callsTo('POST', '/users/me/animals/animal-e2e-1/health-records').at(0)?.body).toMatchObject({
+      type: 'surgery',
+      title: 'Retrait d’un abcès',
+      date: '2026-03-05',
+    });
+  });
+
   test('détail d’un animal inexistant : message « introuvable »', async ({ page }) => {
     await page.goto('/mes-animaux/inconnu');
 

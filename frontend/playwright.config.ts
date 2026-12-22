@@ -3,7 +3,7 @@ import path from 'node:path';
 import { chromium, defineConfig, devices } from '@playwright/test';
 
 /**
- * Trois familles de tests (voir e2e/README ci-dessous) :
+ * Deux familles de tests, sans backend ni base de données :
  *
  *  - SMOKE (`e2e/smoke`, projets `smoke` + `smoke-mobile`) : le frontend de production
  *    (build standalone, e2e/support/serve.js) face à une API SIMULÉE (page.route + e2e/fixtures). Aucun backend ni base
@@ -17,16 +17,11 @@ import { chromium, defineConfig, devices } from '@playwright/test';
  *    (e2e/support/android-bridge.ts). Hors CI (le build mobile y est manuel).
  *      NEXT_PUBLIC_API_URL=http://127.0.0.1:4010 npm run build:mobile
  *      E2E_NATIVE=1 npx playwright test --project=native
- *
- *  - INTÉGRATION (`e2e/integration`, projets `chromium` + `Mobile Chrome`) : suppose un vrai
- *    backend + base seedée sur :3001. Hors CI. E2E_INTEGRATION=1 démarre `next dev` sur :3000 ;
- *    PLAYWRIGHT_SKIP_WEBSERVER=1 suppose un frontend déjà lancé.
  */
 
 const SMOKE_PORT = Number(process.env.E2E_SMOKE_PORT ?? 3100);
 const SMOKE_URL = `http://localhost:${SMOKE_PORT}`;
 const NATIVE_URL = 'http://localhost:3110';
-const INTEGRATION_URL = process.env.BASE_URL ?? 'http://localhost:3000';
 
 /**
  * Chromium de secours : si la révision attendue par cette version de Playwright n'est pas
@@ -49,6 +44,8 @@ function fallbackChromium(): string | undefined {
     .flatMap((dir) => [
       path.join(root, dir, 'chrome-linux', 'headless_shell'),
       path.join(root, dir, 'chrome-linux', 'chrome'),
+      path.join(root, dir, 'chrome-headless-shell-linux64', 'chrome-headless-shell'),
+      path.join(root, dir, 'chrome-linux64', 'chrome'),
     ]);
   return candidates.find((file) => existsSync(file));
 }
@@ -63,8 +60,6 @@ const smokeLaunchOptions = {
 };
 // Service worker bloqué : il servirait des pages sans passer par `page.route`. offline.spec.ts l'autorise.
 const smokeUse = { baseURL: SMOKE_URL, locale: 'fr-FR', serviceWorkers: 'block' as const, launchOptions: smokeLaunchOptions };
-const integrationUse = { baseURL: INTEGRATION_URL, launchOptions };
-const integrationMatch = ['integration/**/*.spec.ts', 'manual-modals-flow.spec.ts'];
 
 export default defineConfig({
   testDir: './e2e',
@@ -100,16 +95,6 @@ export default defineConfig({
           },
         ]
       : []),
-    {
-      name: 'chromium',
-      testMatch: integrationMatch,
-      use: { ...devices['Desktop Chrome'], ...integrationUse },
-    },
-    {
-      name: 'Mobile Chrome',
-      testMatch: integrationMatch,
-      use: { ...devices['Pixel 5'], ...integrationUse },
-    },
   ],
 
   /* Frontend de production pour le smoke (le build est une étape préalable, cf. en-tête). */
@@ -127,15 +112,5 @@ export default defineConfig({
           stdout: 'pipe',
           stderr: 'pipe',
         },
-        ...(process.env.E2E_INTEGRATION
-          ? [
-              {
-                command: 'npm run dev',
-                url: 'http://localhost:3000',
-                reuseExistingServer: !process.env.CI,
-                timeout: 120_000,
-              },
-            ]
-          : []),
       ],
 });

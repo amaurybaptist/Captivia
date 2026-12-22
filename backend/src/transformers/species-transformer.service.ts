@@ -2,8 +2,6 @@ import { Injectable, Logger } from '@nestjs/common';
 import {
   TransformedSpecies,
   TransformedSearchResult,
-  TransformedVernacularResult,
-  TransformedOccurrenceCountResult,
   Distribution,
   Media,
   Metrics,
@@ -13,7 +11,6 @@ import type {
   GbifMedia,
   GbifMetrics,
   GbifSpecies,
-  GbifVernacularName,
 } from '../external/gbif.types';
 
 @Injectable()
@@ -59,21 +56,6 @@ export class SpeciesTransformerService {
     };
   }
 
-  transformVernacularNames(
-    gbifResults: GbifVernacularName[],
-  ): TransformedVernacularResult {
-    const items = gbifResults ?? [];
-    this.logger.debug(`Transforming ${items.length} vernacular names`);
-
-    return {
-      results: items
-        .filter((vn) => vn.language === 'french')
-        .map((vn) => vn.name),
-      source: 'gbif',
-      cachedAt: new Date(),
-    };
-  }
-
   transformMedia(gbifResults: GbifMedia[]): Media[] {
     const items = gbifResults ?? [];
     this.logger.debug(`Transforming ${items.length} media items`);
@@ -109,26 +91,6 @@ export class SpeciesTransformerService {
       usage: gbifMetrics?.usage || 0,
       issues: gbifMetrics?.issues || 0,
       extensions: gbifMetrics?.extensions || [],
-    };
-  }
-
-  transformOccurrenceCount(
-    gbifResult:
-      | { count?: string | number; limit?: unknown; offset?: unknown }
-      | null
-      | undefined,
-  ): TransformedOccurrenceCountResult {
-    this.logger.debug('Transforming occurrence count');
-    const count = parseInt(String(gbifResult?.count ?? ''), 10);
-    const limit = Number(gbifResult?.limit) || 0;
-    const offset = Number(gbifResult?.offset) || 0;
-
-    return {
-      count: Number.isNaN(count) ? 0 : count,
-      limit: Number.isNaN(limit) ? 0 : limit,
-      offset: Number.isNaN(offset) ? 0 : offset,
-      source: 'gbif',
-      cachedAt: new Date(),
     };
   }
 

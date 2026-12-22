@@ -5,7 +5,6 @@ import {
   Min,
   Max,
   IsString,
-  IsArray,
   IsEnum,
   Matches,
   MaxLength,
@@ -87,11 +86,6 @@ export class SearchSpeciesDto {
   @IsString()
   @MaxLength(100)
   country?: string;
-
-  @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  sources?: ('gbif' | 'wikipedia' | 'wikidata')[];
 }
 
 export class GetSpeciesDto {
@@ -103,47 +97,4 @@ export class GetSpeciesDto {
     message: 'id must be a positive numeric string',
   })
   id: string;
-}
-
-export class GetSpeciesWithSourcesDto {
-  @IsNotEmpty()
-  @IsString()
-  id: string;
-
-  @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  sources?: ('gbif' | 'wikipedia' | 'wikidata')[];
-}
-
-export class ConservationStatusDto {
-  @IsNotEmpty()
-  @IsString()
-  qid: string;
-
-  @IsOptional()
-  @IsEnum(['iucn', 'cites', 'berne', 'cms'])
-  statusType?: string;
-}
-
-export class GetVernacularNamesDto {
-  @IsNotEmpty()
-  @IsString()
-  id: string;
-
-  @IsOptional()
-  @IsString()
-  language?: string;
-}
-
-export class GetWikipediaDto {
-  @IsNotEmpty()
-  @IsString()
-  title: string;
-}
-
-export class GetWikidataDto {
-  @IsNotEmpty()
-  @IsString()
-  qid: string;
 }

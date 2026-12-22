@@ -5,7 +5,7 @@ import {
   DeliveredEvent,
   NotificationDeliveryService,
 } from './notification-delivery.service';
-import { readVapidConfig, VapidConfig } from './vapid.config';
+import { readVapidConfig, VapidConfig, vapidProblem } from './vapid.config';
 import { isAllowedPushEndpoint } from './push-endpoint';
 
 export type PushUrgency = 'very-low' | 'low' | 'normal' | 'high';
@@ -250,6 +250,11 @@ export class WebPushSender implements PushSender {
       this.logger.warn(
         'VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY absentes : notifications push désactivées (no-op).',
       );
+      return null;
+    }
+    const problem = vapidProblem();
+    if (problem) {
+      this.logger.error(`Notifications push désactivées : ${problem}.`);
       return null;
     }
     try {

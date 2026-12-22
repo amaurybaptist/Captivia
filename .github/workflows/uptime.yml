@@ -1,0 +1,88 @@
+name: Uptime
+
+# Contrôle de la production depuis l'extérieur, toutes les heures (GET anonymes) : API, base,
+# accueil, adresse canonique, plan du site, ancienne adresse, notifications, version déployée.
+# Ce qui est vérifié : scripts/ci/check-production.mjs.
+#
+# Résultat : deux tickets GitHub, ouverts au premier constat (GitHub prévient par e-mail), tenus à
+# jour, puis fermés seuls. Le job, lui, reste toujours vert, même si GitHub refuse un appel : un
+# passage planifié se rattache au dernier commit de main, et Render ne déploie pas un commit dont
+# une vérification a échoué. D'où `continue-on-error` sur chaque étape.
+#
+# La base n'est contrôlée que toutes les 6 heures : la sortir de veille coûte des heures du quota
+# Neon. Une API endormie s'y connecte aussi en démarrant ; un contrôle par heure, pas davantage.
+#
+# En complément, garder un moniteur extérieur (UptimeRobot, docs/DEPLOY.md § 6) : GitHub coupe les
+# workflows planifiés d'un dépôt public après 60 jours sans activité.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0-4,6-10,12-16,18-22 * * *'
+    - cron: '23 5,11,17,23 * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # Contrôle complet : base comprise.
+      CHECK_DATABASE: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5,11,17,23 * * *' }}
+    steps:
+      # Historique complet, sans le contenu des fichiers : sert à comparer la version déployée.
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v7
+        continue-on-error: true
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Contrôler la production
+        id: check
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          API_URL: ${{ vars.API_URL }}
+          OUTPUT_DIR: ${{ runner.temp }}
+        run: |
+          # Deux heures : le temps de la CI, de la migration et du déploiement. `--first-parent` :
+          # c'est la date de la fusion qui compte, pas celle des commits de la branche fusionnée.
+          EXPECTED_COMMIT="$(git log -1 --first-parent --format=%H --before='2 hours ago' -- backend)"
+          export EXPECTED_COMMIT
+          node scripts/ci/check-production.mjs
+      # Sans contrôle abouti, l'absence de constat ne prouve rien : les tickets restent tels quels.
+      - name: Tickets
+        if: steps.check.outcome == 'success'
+        continue-on-error: true
+        run: |
+          down="Production : panne en cours"
+          todo="Production : points à régler"
+          if [ -f "$RUNNER_TEMP/pannes.md" ]; then
+            bash scripts/ci/alert-issue.sh open "$down" "$RUNNER_TEMP/pannes.md"
+            # Une partie des contrôles n'a pas pu avoir lieu : l'autre ticket reste tel quel.
+            exit 0
+          fi
+          if [ -f "$RUNNER_TEMP/reglages.md" ]; then
+            bash scripts/ci/alert-issue.sh open "$todo" "$RUNNER_TEMP/reglages.md"
+          else
+            bash scripts/ci/alert-issue.sh close "$todo" "Tout est en place ([journal]($RUN_URL))."
+          fi
+          # Seul un contrôle complet peut conclure qu'une panne de la base est finie.
+          if [ "$CHECK_DATABASE" = true ]; then
+            bash scripts/ci/alert-issue.sh close "$down" "La production répond de nouveau ([journal]($RUN_URL))."
+          fi

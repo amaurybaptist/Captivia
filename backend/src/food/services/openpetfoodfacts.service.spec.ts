@@ -1,4 +1,4 @@
-import { HttpException, Logger } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { AxiosError } from 'axios';
 import { OpenPetFoodFactsService } from './openpetfoodfacts.service';
 import { ExternalUnavailableError } from '../../external/http/external-errors';
@@ -38,74 +38,6 @@ describe('OpenPetFoodFactsService (résilience)', () => {
     jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
   });
   afterEach(() => jest.restoreAllMocks());
-
-  describe('getProduct', () => {
-    it.each([
-      'abc',
-      '123',
-      '../admin',
-      '12345678/../../x',
-      '1234567890123456',
-      '',
-    ])('refuse le barcode %p sans appeler le réseau', async (barcode) => {
-      const { service, http } = buildService();
-      await expect(service.getProduct(barcode)).resolves.toBeNull();
-      expect(http.get).not.toHaveBeenCalled();
-    });
-
-    it('interroge OPFF via le client partagé pour un barcode valide', async () => {
-      const { service, http } = buildService();
-      http.get.mockResolvedValue({
-        data: { status: 1, product: { code: '3017620422003' } },
-      });
-
-      await expect(service.getProduct('3017620422003')).resolves.toEqual({
-        code: '3017620422003',
-      });
-      expect(http.get).toHaveBeenCalledWith(
-        'openpetfoodfacts',
-        expect.stringContaining('/product/3017620422003'),
-        expect.anything(),
-      );
-    });
-
-    it('404 du fournisseur → null (produit inconnu), rien en cache', async () => {
-      const { service, http, cache } = buildService();
-      http.get.mockRejectedValue(httpError(404));
-
-      await expect(service.getProduct('3017620422003')).resolves.toBeNull();
-      expect(cache.set).not.toHaveBeenCalled();
-    });
-
-    it('panne sans cache → 503 explicite (et non un faux « introuvable »), rien en cache', async () => {
-      const { service, http, cache } = buildService();
-      http.get.mockRejectedValue(httpError(503));
-
-      const error = (await service
-        .getProduct('3017620422003')
-        .catch((e: unknown) => e)) as HttpException;
-      expect(error).toBeInstanceOf(HttpException);
-      expect(error.getStatus()).toBe(503);
-      expect(cache.set).not.toHaveBeenCalled();
-    });
-
-    it('panne avec cache périmé → sert la dernière fiche connue', async () => {
-      const { service, http } = buildService({
-        stale: JSON.stringify({
-          code: '3017620422003',
-          product_name: 'Ancien',
-        }),
-      });
-      http.get.mockRejectedValue(
-        new ExternalUnavailableError('openpetfoodfacts'),
-      );
-
-      await expect(service.getProduct('3017620422003')).resolves.toEqual({
-        code: '3017620422003',
-        product_name: 'Ancien',
-      });
-    });
-  });
 
   describe('searchProducts', () => {
     it('met en cache une réponse valide, y compris « aucun produit »', async () => {
@@ -165,25 +97,6 @@ describe('OpenPetFoodFactsService (résilience)', () => {
 
       expect(result.degraded).toBe(true);
       expect(http.get).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  describe('getCategories', () => {
-    it('panne : liste vide sans la mettre en cache', async () => {
-      const { service, http, cache } = buildService();
-      http.get.mockRejectedValue(httpError(502));
-
-      await expect(service.getCategories()).resolves.toEqual([]);
-      expect(cache.set).not.toHaveBeenCalled();
-    });
-
-    it('panne avec cache périmé : dernière liste connue', async () => {
-      const { service, http } = buildService({
-        stale: JSON.stringify(['Dog food']),
-      });
-      http.get.mockRejectedValue(httpError(502));
-
-      await expect(service.getCategories()).resolves.toEqual(['Dog food']);
     });
   });
 

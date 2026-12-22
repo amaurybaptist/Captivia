@@ -1,8 +1,7 @@
 import { HabitatsModule } from './habitats/habitats.module';
 import { QuizModule } from './quiz/quiz.module';
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { RedisModule } from '@nestjs-modules/ioredis';
+import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { envValidationSchema } from './config/env.validation';
@@ -15,8 +14,6 @@ import { CommonModule } from './common/common.module';
 import { CacheModule } from './cache/cache.module';
 import { TransformerModule } from './transformers/transformer.module';
 import { FilterModule } from './filters/filter.module';
-import { MonitoringModule } from './monitoring/monitoring.module';
-import { AnalyticsModule } from './analytics/analytics.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { HealthContentModule } from './health-content/health-content.module';
@@ -44,8 +41,6 @@ import { MaintenanceModule } from './maintenance/maintenance.module';
 import { CommunityModule } from './community/community.module';
 import { ExternalHttpModule } from './external/http/external-http.module';
 
-const redisEnabled = process.env.REDIS_ENABLED === 'true';
-
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -57,22 +52,6 @@ const redisEnabled = process.env.REDIS_ENABLED === 'true';
     LoggerModule.forRoot(buildLoggerParams()),
     // Rate limiting global par IP (120 req/min) ; durci par @Throttle sur les routes à API externes.
     ThrottlerModule.forRoot({ throttlers: [GLOBAL_THROTTLE] }),
-    ...(redisEnabled
-      ? [
-          RedisModule.forRootAsync({
-            useFactory: (config: ConfigService) => {
-              const host = config.get<string>('REDIS_HOST', 'localhost');
-              const port = config.get<string>('REDIS_PORT', '6379');
-              return {
-                type: 'single',
-                url: `redis://${host}:${port}`,
-                options: { lazyConnect: true },
-              };
-            },
-            inject: [ConfigService],
-          }),
-        ]
-      : []),
     // Client HTTP sortant partagé (timeout, retry, disjoncteurs) — global.
     ExternalHttpModule,
     PrismaModule,
@@ -109,7 +88,6 @@ const redisEnabled = process.env.REDIS_ENABLED === 'true';
     SpeciesModule,
     HealthModule,
     CommonModule,
-    ...(redisEnabled ? [MonitoringModule, AnalyticsModule] : []),
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

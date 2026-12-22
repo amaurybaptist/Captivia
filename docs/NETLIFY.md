@@ -1,24 +1,49 @@
-# Publication Netlify
+# Site sur Netlify
 
-Le dépôt contient plusieurs projets. Le site Next.js se trouve dans `frontend`, tandis que le `package.json` racine sert à lancer les projets en développement.
+Le site Next.js est dans `frontend/` ; tout le réglage versionné est dans [`../netlify.toml`](../netlify.toml),
+qui l'emporte sur l'interface de Netlify. Mise en place pas à pas : [`DEPLOY.md`](DEPLOY.md) § 3.4.
 
-La configuration versionnée dans `netlify.toml` définit :
+## Build
 
-- Base directory : `frontend`.
-- Build command : `npm run build`.
-- Publish directory : `.next`, relatif à la base, donc `frontend/.next` dans le dépôt.
-- Node.js : version 22.
+- Base `frontend`, commande `npm run build`, publication `.next` (donc `frontend/.next`), Node 22.
+- `@netlify/plugin-nextjs` est déclaré et installé dans le frontend : sans lui, le build réussit mais toutes
+  les pages répondent 404. Le garder à jour avec Next.js.
+- Netlify construit à chaque push sur `main` (production) et pour chaque PR (aperçu). Il n'applique
+  aucune migration et ne déploie pas l'API.
+- `NEXT_PUBLIC_API_URL` se règle dans l'interface, par contexte. `NEXT_PUBLIC_SITE_URL` est fixée dans
+  `netlify.toml`. Les deux sont lues au build.
 
-Les valeurs du fichier remplacent les réglages correspondants dans l’interface Netlify. Netlify installe ainsi les dépendances du frontend et détecte Next.js dans son véritable dossier. L’adaptateur officiel `@netlify/plugin-nextjs` est déclaré explicitement et installé dans le frontend. Sur ce site, l’activation automatique ne générait aucune fonction ni règle de routage : une compilation réussie aboutissait donc à des erreurs 404. Le plugin prépare les fonctions, le routage SSR, les assets et les en-têtes nécessaires à Next.js. Sa version est verrouillée dans le lockfile du frontend ; la mettre à jour régulièrement.
+## Adresse publique
 
-Le site doit rester connecté au dépôt `amaurybaptist/Captivia`, branche de production `main`, avec les builds automatiques activés. Une fusion doit alors déclencher un nouveau déploiement. Si le dernier build correspond encore à un ancien commit, lancer « Retry deploy » sur le dernier commit depuis l’onglet Deploys.
+`https://captivia.net` est la seule adresse publiée : adresse canonique, hreflang, plan du site,
+`robots.txt`, aperçus de liens et e-mails.
 
-Conserver les variables Netlify existantes. `NEXT_PUBLIC_API_URL` doit désigner l’URL HTTPS du backend de production. `NEXT_PUBLIC_SENTRY_DSN` est facultatif. Cette configuration publie le frontend ; elle ne déploie pas le backend NestJS et n’applique pas ses migrations de production.
+| Adresse demandée | Réponse |
+|---|---|
+| `https://captivia.net/…` | la page |
+| `https://www.captivia.net/…` | 301 vers `https://captivia.net/…` (réglage de domaine Netlify) |
+| `https://captivia-app.netlify.app/…` | 301 vers la même page de `https://captivia.net` (`[[redirects]]`, `force = true`) |
+| `https://deploy-preview-N--captivia-app.netlify.app/…` | la page de l'aperçu, avec `X-Robots-Tag: noindex` |
 
-## Validation
+**À savoir** : un navigateur garde la session d'un site par adresse. Une personne connectée sur
+l'ancienne adresse se reconnecte sur la nouvelle ; un invité sans e-mail, lui, n'a pas de quoi se
+reconnecter, et son animal reste rattaché à l'ancienne adresse. Pour lui rendre l'accès, retirer le
+temps nécessaire le bloc `[[redirects]]` de `netlify.toml`.
 
-- `npm run build` à la racine délègue au script du frontend.
-- `cd frontend && npm run build` correspond à la commande réellement exécutée par Netlify.
-- Résolution vérifiée avec l’outil officiel `@netlify/config` 25.2.7 : contextes production, deploy-preview et branch-deploy, y compris avec les anciens réglages UI (`npm run build`, `.next` à la racine). Le dossier de travail résolu est `frontend` et la publication est `frontend/.next`.
+## Caches du navigateur
 
-Références : [configuration Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/) et [Next.js sur Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/).
+Les durées sont dans `frontend/src/lib/http-headers.ts` et répétées dans `netlify.toml`, car Netlify sert
+les fichiers de `public/` sans passer par Next.js ; un test compare les deux. Règles et durées :
+[`DEPLOY.md`](DEPLOY.md) § 10.
+
+## Contrôler
+
+```bash
+curl -sI https://captivia-app.netlify.app/agenda | grep -i '^location'   # https://captivia.net/agenda
+curl -s  https://captivia.net/robots.txt                                 # Sitemap: https://captivia.net/sitemap.xml
+curl -sI https://captivia.net/icons/icon-192.png | grep -i '^cache-control'
+node scripts/ci/check-production.mjs                                     # tout à la fois, avec l'API
+```
+
+Si la production correspond à un ancien commit : *Deploys → Retry deploy* sur le dernier commit, et
+vérifier que la publication n'est pas verrouillée (*Unlock to start auto publishing*).

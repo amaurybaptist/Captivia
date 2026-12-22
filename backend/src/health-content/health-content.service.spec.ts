@@ -217,30 +217,4 @@ describe('HealthContentService', () => {
       ).rejects.toMatchObject({ status: 404 });
     });
   });
-
-  describe('searchPubMed', () => {
-    it('should search PubMed with default maxResults', async () => {
-      const mockArticles = [{ pmid: '123', title: 'Test article' }];
-      mockPubmedService.searchArticles.mockResolvedValue(mockArticles);
-
-      const result = await service.searchPubMed('reptile disease');
-
-      expect(result).toEqual(mockArticles);
-      expect(mockPubmedService.searchArticles).toHaveBeenCalledWith(
-        'reptile disease',
-        10,
-      );
-    });
-
-    it('should respect custom maxResults', async () => {
-      mockPubmedService.searchArticles.mockResolvedValue([]);
-
-      await service.searchPubMed('test query', 20);
-
-      expect(mockPubmedService.searchArticles).toHaveBeenCalledWith(
-        'test query',
-        20,
-      );
-    });
-  });
 });

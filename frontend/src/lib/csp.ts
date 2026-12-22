@@ -150,7 +150,7 @@ export function buildCsp(options: CspOptions = {}): string {
 }
 
 /** Fonctions sensibles refusées au site (la caméra de l'app native passe par Capacitor). */
-export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()';
+export const PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
 
 /** HSTS : deux ans, sous-domaines inclus, sans `preload` (inscription irréversible à décider à part). */
 export const HSTS = 'max-age=63072000; includeSubDomains';

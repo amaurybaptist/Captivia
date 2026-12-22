@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'node:path';
 import { apiOrigin, securityHeaders } from './src/lib/csp';
+import { NOINDEX_HEADER, STATIC_CACHE, isPreviewDeploy } from './src/lib/http-headers';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -78,10 +79,13 @@ const webConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: '/textures/habitat/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      ...Object.entries(STATIC_CACHE).map(([folder, value]) => ({
+        source: folder.replace('*', ':path*'),
+        headers: [{ key: 'Cache-Control', value }],
+      })),
       {
         source: '/(.*)',
-        headers: SECURITY_HEADERS,
+        headers: isPreviewDeploy(process.env.CONTEXT) ? [...SECURITY_HEADERS, NOINDEX_HEADER] : SECURITY_HEADERS,
       },
       {
         // Service worker (notifications, pages hors ligne) : toujours revalidé pour qu'une mise à jour soit

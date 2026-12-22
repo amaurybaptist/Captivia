@@ -62,6 +62,7 @@ export {
   fixture,
   type MockAnimal,
   type MockAgendaItem,
+  type MockApi,
   communityPost,
   COMMUNITY_HANDLE,
   COMMUNITY_MEDIA_PREFIX,

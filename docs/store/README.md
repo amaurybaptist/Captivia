@@ -43,6 +43,7 @@ espèce vient de l'API et reste en français : elle n'est produite qu'en `fr`.
   rend exploitable la page `/suppression-compte` ; il alimente aussi les URL d'assistance.
 - **URL d'assistance** : les fiches pointent sur `/mentions-legales` (coordonnées de l'éditeur). Une page d'assistance dédiée
   (FAQ + contact) serait préférable ; non créée ici (périmètre : pas de modification du frontend).
+- **Domaine** : `captivia.net` dans les fiches et déclarations (l'ancienne adresse Netlify y renvoie).
 - **Logo définitif** (D-15) : icônes et splash sont provisoires ; le **graphique de présentation Play** (1 024 × 500) n'est
   pas produit.
 - **Prix** : à saisir dans les consoles (aucun prix dans les textes) ; produits, essai, paywall conforme et sandbox : W6-08, W6-13.

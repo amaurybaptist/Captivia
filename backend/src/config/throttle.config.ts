@@ -5,8 +5,6 @@
  *   entreprise, CGNAT mobile) ; les routes sensibles gardent leurs propres limites strictes
  *   (connexion, inscription, mots de passe : AuthRateLimitGuard 10 / min ; invités 5 / h ;
  *   jetons de push 30 / min) ;
- * - EXTERNAL_API_THROTTLE : plus strict (@Throttle) sur les contrôleurs qui déclenchent
- *   des appels vers des API tierces (amplification / quotas fournisseurs) ;
  * - SPECIES_PAGE_THROTTLE : routes appelées à chaque ouverture d'une fiche (onglet
  *   Alimentation : `/food/species/:name`, réponses en cache) : 120 / min.
  *
@@ -19,15 +17,9 @@ const TEST_LIMIT = 1_000_000;
 const WINDOW_MS = 60_000;
 
 export const GLOBAL_THROTTLE_LIMIT = IS_TEST ? TEST_LIMIT : 300;
-export const EXTERNAL_API_THROTTLE_LIMIT = IS_TEST ? TEST_LIMIT : 20;
 export const SPECIES_PAGE_THROTTLE_LIMIT = IS_TEST ? TEST_LIMIT : 120;
 
 export const GLOBAL_THROTTLE = { ttl: WINDOW_MS, limit: GLOBAL_THROTTLE_LIMIT };
-
-/** À utiliser avec `@Throttle(EXTERNAL_API_THROTTLE)` sur un contrôleur ou une route. */
-export const EXTERNAL_API_THROTTLE = {
-  default: { ttl: WINDOW_MS, limit: EXTERNAL_API_THROTTLE_LIMIT },
-};
 
 /** À utiliser avec `@Throttle(SPECIES_PAGE_THROTTLE)` sur une route lue à chaque fiche. */
 export const SPECIES_PAGE_THROTTLE = {

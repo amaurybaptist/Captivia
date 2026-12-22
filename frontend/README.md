@@ -33,7 +33,7 @@ frontend/
 ├── i18n/                  # routing.ts (locales, préfixe), request.ts (chargement des messages)
 ├── messages/              # textes de l'interface, un fichier par langue
 ├── mobile/                # overlays de routes de l'app (mobile/app/**), sources d'icônes, gabarits natifs
-├── e2e/                   # smoke/ (CI), integration/ (hors CI, backend réel), fixtures/, support/
+├── e2e/                   # smoke/ (CI, API simulée), fixtures/, support/
 ├── public/                # images (crédits : public/images/CREDITS.md), icônes, sw.js
 └── scripts/               # build-mobile.mjs, génération d'icônes, captures et textes des stores
 ```
@@ -43,7 +43,7 @@ frontend/
 | Variable | Obligatoire | Exemple |
 |---|---|---|
 | `NEXT_PUBLIC_API_URL` | oui | `http://localhost:3001` (local), URL de l'API Render en production |
-| `NEXT_PUBLIC_SITE_URL` | en production | `https://captivia-app.netlify.app` (fixé dans `netlify.toml`) |
+| `NEXT_PUBLIC_SITE_URL` | en production | `https://captivia.net` (fixé dans `netlify.toml`) |
 | `NEXT_PUBLIC_SENTRY_DSN` | non | projet Sentry UE |
 | `NEXT_PUBLIC_COMMUNITY_ENABLED` | non | `false` (coupé, aucune requête), `true` (lien depuis la landing) ; absent : détection par l'API |
 | `NEXT_PUBLIC_MEDIA_BASE_URL` | dès l'ouverture de la communauté | domaine public du bucket R2, ajouté à la CSP `img-src` |
@@ -66,7 +66,7 @@ npm run start          # sert le build de production
 npm run lint           # ESLint
 npm test               # Jest (dont la parité des six fichiers de messages)
 npm run build:mobile   # export statique pour Capacitor (out/), voir docs/MOBILE.md
-npm run test:modals    # parcours Playwright des modales (frontend + backend réels déjà lancés)
+npm run test:smoke     # Playwright sur API simulée (après un build pointant vers cette API)
 ```
 
 Smoke Playwright et garde-fou de style : commandes exactes dans [`../AGENTS.md`](../AGENTS.md).

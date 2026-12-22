@@ -22,7 +22,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = 'Captivia/1.0 (https://captivia.com; pipeline races v3)'
+UA = 'Captivia/1.0 (https://captivia.net; pipeline races v3)'
 SPARQL = 'https://query.wikidata.org/sparql'
 
 CLASSES = [

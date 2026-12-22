@@ -52,10 +52,8 @@ describe('SpeciesPlusService', () => {
       const { service, http, cache } = buildService();
       const calls = [
         () => service.searchByScientificName('Boa constrictor'),
-        () => service.getTaxonDetails(1),
         () => service.getCitesLegislation(1),
         () => service.getEULegislation(1),
-        () => service.getDistributions(1),
       ];
       for (const call of calls) {
         const error = (await call().catch((e: unknown) => e)) as HttpException;
@@ -134,15 +132,6 @@ describe('SpeciesPlusService', () => {
       expect(cache.set).not.toHaveBeenCalled();
     });
 
-    it('404 du fournisseur (taxon inconnu) : valeur « vide » légitime, pas de cache', async () => {
-      const { service, http, cache } = buildService();
-      http.get.mockRejectedValue(httpError(404));
-
-      await expect(service.getTaxonDetails(999)).resolves.toBeNull();
-      await expect(service.getDistributions(999)).resolves.toEqual([]);
-      expect(cache.set).not.toHaveBeenCalled();
-    });
-
     it('ne logge jamais le header X-Authentication-Token (message + statut seulement)', async () => {
       const axiosError = Object.assign(
         new Error('Request failed with status code 401'),
@@ -158,7 +147,7 @@ describe('SpeciesPlusService', () => {
       const errorSpy = jest.spyOn(Logger.prototype, 'error');
 
       await service.searchByScientificName('x').catch(() => undefined);
-      await service.getTaxonDetails(1).catch(() => undefined);
+      await service.getCitesLegislation(1).catch(() => undefined);
 
       expect(errorSpy).toHaveBeenCalledTimes(2);
       for (const call of errorSpy.mock.calls) {

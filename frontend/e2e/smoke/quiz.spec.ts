@@ -38,3 +38,14 @@ test('un joueur sans compte voit le classement et ce qu’il faut pour y entrer'
   await expect(ranked.getByRole('link', { name: 'Créer un compte' })).toHaveAttribute('href', /\/register$/);
   await expect(ranked.getByRole('button', { name: /partie classée/ })).toHaveCount(0);
 });
+
+test('classement en panne : dit pourquoi, puis se recharge', async ({ page, api }) => {
+  const board = api.quizLeaderboard;
+  api.quizLeaderboard = null;
+  await page.goto('/jeu');
+  const ranked = page.getByRole('region', { name: 'Partie classée' });
+  await ranked.getByRole('button', { name: 'Réessayer' }).waitFor();
+  api.quizLeaderboard = board;
+  await ranked.getByRole('button', { name: 'Réessayer' }).click();
+  await expect(ranked.getByRole('cell', { name: '17/20' })).toBeVisible();
+});

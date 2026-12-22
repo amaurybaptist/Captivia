@@ -124,7 +124,7 @@ describe('AndroidManifest', () => {
 
   it('déclare le domaine de production et l’adresse Netlify', () => {
     const hosts = [...filter.matchAll(/android:host="([^"]+)"/g)].map((m) => m[1]);
-    expect(hosts).toEqual(['captivia.net', 'captivia-app.netlify.app']);
+    expect(hosts).toEqual(['captivia.net']);
   });
 });
 

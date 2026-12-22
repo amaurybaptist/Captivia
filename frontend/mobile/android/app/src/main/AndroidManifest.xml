@@ -31,7 +31,6 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
                 <data android:host="captivia.net" />
-                <data android:host="captivia-app.netlify.app" />
                 <data android:path="/mes-animaux" />
                 <data android:pathPrefix="/mes-animaux/" />
                 <data android:pathPrefix="/animal-public/" />

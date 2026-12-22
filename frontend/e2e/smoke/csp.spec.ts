@@ -11,6 +11,8 @@ test('la CSP refuse le JavaScript dynamique et le WebAssembly', async ({ page })
   expect(scripts).not.toContain("'unsafe-eval'");
 
   const blocked = await page.evaluate(async () => {
+    // Chromium lève l'interdiction pendant l'évaluation lancée par Playwright : on en sort d'abord.
+    await new Promise((resolve) => setTimeout(resolve, 0));
     let dynamic = false;
     try {
       new Function('return 42')();
