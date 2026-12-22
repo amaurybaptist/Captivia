@@ -91,40 +91,53 @@ describe('ShareQrSection', () => {
     expect(getLost).not.toHaveBeenCalled();
   });
 
-  it('avis : l’adresse du compte n’est jamais remplie d’office, l’aperçu précède la publication', async () => {
+  const openForm = async () => {
     renderSection();
     fireEvent.click(await screen.findByRole('button', { name: 'Signaler sa disparition' }));
     const dialog = await screen.findByRole('dialog');
-    const inDialog = within(dialog);
-    expect(inDialog.getByLabelText(/Perdue depuis le/)).toHaveValue(localDayKey(new Date()));
-    expect(inDialog.getByLabelText('Signes particuliers')).toHaveValue('Oreille fendue');
+    return { dialog, form: within(dialog) };
+  };
 
-    fireEvent.click(inDialog.getByLabelText('Par e-mail'));
-    const email = inDialog.getByLabelText(/Adresse affichée sur l’avis/);
+  it('avis : l’adresse du compte n’est jamais remplie d’office, seulement sur un geste', async () => {
+    const { dialog, form } = await openForm();
+    expect(form.getByLabelText(/Perdue depuis le/)).toHaveValue(localDayKey(new Date()));
+    expect(form.getByLabelText('Signes particuliers')).toHaveValue('Oreille fendue');
+
+    fireEvent.click(form.getByLabelText('Par e-mail'));
+    const email = form.getByLabelText(/Adresse affichée sur l’avis/);
     expect(email).toHaveValue('');
     expect(dialog.innerHTML).not.toContain('compte@example.test');
-    fireEvent.click(inDialog.getByRole('button', { name: 'Voir l’aperçu' }));
-    expect(inDialog.getByText('Indiquez un moyen de vous joindre.')).toBeInTheDocument();
-    fireEvent.click(inDialog.getByRole('button', { name: 'Utiliser l’adresse de mon compte' }));
+    fireEvent.click(form.getByText('Voir l’aperçu'));
+    expect(form.getByText('Indiquez un moyen de vous joindre.')).toBeInTheDocument();
+    fireEvent.click(form.getByText('Utiliser l’adresse de mon compte'));
     expect(email).toHaveValue('compte@example.test');
+  });
 
-    fireEvent.click(inDialog.getByLabelText('Par téléphone'));
-    fireEvent.change(inDialog.getByLabelText(/Numéro affiché/), { target: { value: 'abc' } });
-    fireEvent.click(inDialog.getByRole('button', { name: 'Voir l’aperçu' }));
-    expect(inDialog.getByText(/Vérifiez ce numéro/)).toBeInTheDocument();
-    fireEvent.change(inDialog.getByLabelText(/Numéro affiché/), { target: { value: '06 12 34 56 78' } });
-    fireEvent.change(inDialog.getByLabelText('Dernier lieu connu'), { target: { value: 'Montreuil' } });
-    fireEvent.click(inDialog.getByRole('button', { name: 'Voir l’aperçu' }));
+  it('avis : un numéro illisible ne passe pas à l’aperçu', async () => {
+    const { form } = await openForm();
+    fireEvent.click(form.getByLabelText('Par téléphone'));
+    fireEvent.change(form.getByLabelText(/Numéro affiché/), { target: { value: 'abc' } });
+    fireEvent.click(form.getByText('Voir l’aperçu'));
+    expect(form.getByText(/Vérifiez ce numéro/)).toBeInTheDocument();
+    expect(form.queryByText('Ce que les gens verront')).not.toBeInTheDocument();
+  });
+
+  it('avis : l’aperçu, inerte, précède la publication', async () => {
+    const { dialog, form } = await openForm();
+    fireEvent.click(form.getByLabelText('Par téléphone'));
+    fireEvent.change(form.getByLabelText(/Numéro affiché/), { target: { value: '06 12 34 56 78' } });
+    fireEvent.change(form.getByLabelText('Dernier lieu connu'), { target: { value: 'Montreuil' } });
+    fireEvent.click(form.getByText('Voir l’aperçu'));
 
     expect(publish).not.toHaveBeenCalled();
-    expect(inDialog.getByText('Ce que les gens verront')).toBeInTheDocument();
-    expect(inDialog.getByText('Appeler le 06 12 34 56 78')).toBeInTheDocument();
-    expect(inDialog.getByText('Montreuil')).toBeInTheDocument();
+    expect(form.getByText('Ce que les gens verront')).toBeInTheDocument();
+    expect(form.getByText('Appeler le 06 12 34 56 78')).toBeInTheDocument();
+    expect(form.getByText('Montreuil')).toBeInTheDocument();
     // Aperçu inerte : aucun appel ne part de la modale.
     expect(dialog.querySelector('a[href^="tel:"]')).toBeNull();
     expect(dialog.innerHTML).not.toContain('compte@example.test');
 
-    fireEvent.click(inDialog.getByRole('button', { name: 'Publier l’avis' }));
+    fireEvent.click(form.getByText('Publier l’avis'));
     expect(await screen.findByText('L’avis est en ligne. Partagez-le autour de vous.')).toBeInTheDocument();
     expect(publish).toHaveBeenCalledWith(
       'a1',
