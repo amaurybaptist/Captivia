@@ -331,7 +331,7 @@ apporte le sien (les groupes ne changent pas les URL) :
 | `(marketing)` | `MarketingFrame` (`components/frames`) | landing, pages légales, transparence, suppression de compte, **page publique d'un animal** |
 | `(auth)` | `AccountFrame` (`components/frames`) | connexion, inscription, mot de passe oublié / nouveau, vérification d'e-mail, `/sauvegarder` |
 | `(app)` | `AppShell` | mes animaux, agenda, espèces, fiche espèce, paramètres, abonnement, magasin, communauté |
-| (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx`, `not-found.tsx` (et `[...rest]`, qui déclenche la 404) |
+| (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx`, `not-found.tsx` (`notFound()` appelé par une page), `src/app/global-not-found.tsx` (toute adresse inconnue, rendue côté serveur) |
 
 `error.tsx` et `not-found.tsx` de `[locale]` remplacent le layout du groupe où l'erreur survient et
 sont rendus directement dans le layout `[locale]` : ils importent donc eux-mêmes `MarketingFrame`
@@ -417,12 +417,23 @@ formulaire sur le papier à gauche (`Field`, `Button`, `Alert`) ; dès 1024 px, 
 
 ### 6.7 Landing (`(marketing)/page.tsx`, `src/components/landing/`)
 
-Accroche + aperçu réel de l'écran « Aujourd'hui » → quatre aperçus (carnet, agenda, fiche,
-communauté « Bientôt ») → espèces en photos → trois étapes → offre (Sans compte / Gratuit /
-Premium) → confiance → recherche de fiches → FAQ → dernier appel. Aperçus composés avec les vrais
-composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (illustration
-`aria-hidden`, légende et crédits). Sections sous la ligne de flottaison montées à l'approche
-(`DeferredMount`) et en `content-visibility: auto`. Textes : `docs/MESSAGING.md`.
+Accroche + aperçu réel de l'écran « Aujourd'hui » → atelier d'habitat (`HabitatShowcase`) → trois
+aperçus (carnet, agenda, fiche) → « Et aussi », une ligne par fonction → espèces en photos → trois
+étapes → offre (Sans compte / Gratuit / Premium) → confiance → recherche de fiches → FAQ → dernier
+appel. Aperçus composés avec les vrais composants et les données d'exemple de `landing/sample.ts` dans
+`PreviewFrame` (illustration `aria-hidden`, légende et crédits). Sections sous la ligne de
+flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: auto`. Textes :
+`docs/MESSAGING.md`.
+
+- **Jours relatifs** (`CareTimeline` `dayLabel`, `Intl.RelativeTimeFormat`) : la page est produite au
+  build, une date écrite y vieillirait.
+- **Atelier** : vues prises une fois dans la vraie scène, sur fond transparent
+  (`node scripts/capture-habitat.mjs <adresse du site>`), jamais Three.js ici. À refaire quand la scène
+  ou la taille proposée change : un test compare les dimensions aux données. Les chiffres affichés sont
+  lus dans `content/habitat/species.json`.
+- **Offre** : `src/lib/offer.ts`, commun à la page Abonnement.
+- **Liens vers l'atelier, le quiz et le pied de page** : `prefetch={false}`, sinon leur code se
+  télécharge au défilement.
 
 ### 6.8 Pages légales, transparence, page publique, 404
 
@@ -433,8 +444,13 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
 - **Page publique d'un animal** (`(marketing)/animal-public`, jamais indexée) : `Figure` (photo du
   propriétaire ou silhouette), binôme latin, faits en filets, vaccins datés en mono, lien discret vers
   l'essai sans compte. Cadre marketing : la personne qui reçoit un lien découvre le site.
-- **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton, dans
-  `MarketingFrame`.
+- **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton et trois pages
+  ouvertes à tous, dans `MarketingFrame`. Lisible sans JavaScript, dans la langue de l'adresse.
+- **Accessibilité** (`/accessibilite`) : niveau visé, méthode, limites connues. On n'y écrit pas
+  « conforme » : aucun audit externe n'a été fait. La date de relecture change avec le contenu.
+- **Images de partage** (`src/lib/share-image.tsx`, 1200×630, JPEG) : papier, texte en Fraunces à
+  gauche, photo créditée à droite. Une par langue (`/fr/og.jpg`), une par espèce photographiée
+  (`/og/especes/<espèce>.jpg`), toutes composées au build.
 
 ### 6.9 Communauté (`(app)/communaute`, `src/components/community/`)
 
@@ -627,8 +643,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
   l'injecte lui-même dans l'en-tête. Un `<head>` explicite contenant ce script provoquait une
   erreur d'hydratation uniquement sur le déploiement de production, malgré un aperçu valide.
 
-**Reste à faire** (hors design) : dater les aperçus de la landing (`SAMPLE_TODAY`, fixe) si l'on
-veut qu'ils suivent le jour courant. La locale `pt` est du
+La locale `pt` est du
 **portugais européen (pt-PT, AO90)** : « palavra-passe », « eliminar », « guardar », « subscrição »,
 « ficheiro », « telemóvel », « ecrã », « boletim de saúde » ; adresse en « o seu », impératif à la
 3e personne, enclise (« Inscreva-se »), jamais de gérondif (« a fazer », pas « fazendo »).
