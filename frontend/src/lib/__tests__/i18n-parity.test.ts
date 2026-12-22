@@ -60,6 +60,8 @@ const ALLOWED_EVERYWHERE = new Set([
   'Aquaterrarium',
   'Thermostat',
   'via GBIF',
+  // Quiz : symbole international de la seconde
+  '{seconds} s',
 ]);
 
 const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
@@ -77,13 +79,15 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
     '{count, plural, one {+# point} other {+# points}}',
     // Fiches espèces (régime, matériel, crédit photo)
     'Carnivore', 'Herbivore', 'Insectivore', 'Omnivore', 'Cage', 'Filtration', 'Photo', 'Budget',
+    // Quiz
+    'Score', 'Question {position}', 'Licences',
   ]),
-  es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible']),
+  es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible', 'Castor']),
   de: new Set(['Bronze', 'Diamant', 'Profil', 'Rang']),
-  it: new Set(['Dose', 'Email', 'Facile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
+  it: new Set(['Dose', 'Email', 'Facile', 'Difficile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
   pt: new Set([
     'Bronze', 'Dose', 'Email', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
-    'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe',
+    'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe', 'Castor',
   ]),
 };
 

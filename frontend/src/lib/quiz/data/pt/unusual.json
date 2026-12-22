@@ -1,0 +1,482 @@
+{
+ "unusual-easy-01": {
+  "prompt": "Quantos corações tem o polvo-comum?",
+  "options": [
+   "Três",
+   "Um",
+   "Dois",
+   "Oito"
+  ],
+  "explanation": "Dois empurram o sangue para as guelras e o terceiro para o resto do corpo. O sangue é azul porque contém cobre."
+ },
+ "unusual-easy-02": {
+  "prompt": "Quantas patas tem uma aranha?",
+  "options": [
+   "Oito",
+   "Seis",
+   "Dez",
+   "Doze"
+  ],
+  "explanation": "Seis são as dos insetos. A aranha-de-cruz, comum nos jardins, tem uma cruz clara no dorso."
+ },
+ "unusual-easy-03": {
+  "prompt": "O que pode fazer uma estrela-do-mar que perde um braço?",
+  "options": [
+   "Fazê-lo crescer de novo",
+   "Colá-lo outra vez no sítio",
+   "Nadar mais depressa",
+   "Mudar de espécie"
+  ],
+  "explanation": "Demora vários meses, por vezes mais de um ano. Não tem cérebro nem sangue: no corpo circula água do mar."
+ },
+ "unusual-easy-04": {
+  "prompt": "O que tem de surpreendente o axolote?",
+  "options": [
+   "Mantém o aspeto de larva",
+   "Vive na areia quente",
+   "Canta debaixo de água",
+   "Põe ovos nas árvores"
+  ],
+  "explanation": "Reproduz-se sem nunca perder as guelras em forma de pena. Em liberdade só sobrevive nos canais de Xochimilco, na Cidade do México."
+ },
+ "unusual-easy-05": {
+  "prompt": "Como respira a minhoca?",
+  "options": [
+   "Pela pele",
+   "Com pulmões",
+   "Com guelras",
+   "Pela cauda"
+  ],
+  "explanation": "A pele tem de estar húmida. As suas galerias arejam a terra e ajudam a água da chuva a entrar."
+ },
+ "unusual-easy-06": {
+  "prompt": "De que avisam as manchas amarelas da salamandra-de-pintas-amarelas?",
+  "options": [
+   "Do seu veneno",
+   "Da sua idade",
+   "Da sua velocidade",
+   "Da chuva que aí vem"
+  ],
+  "explanation": "Glândulas atrás dos olhos e no dorso produzem uma toxina. Lave as mãos se lhe tiver tocado."
+ },
+ "unusual-easy-07": {
+  "prompt": "Porque muda de concha o caranguejo-eremita?",
+  "options": [
+   "Porque cresce",
+   "Porque se aborrece",
+   "Para limpar a antiga",
+   "Porque muda a estação"
+  ],
+  "explanation": "Protege o abdómen mole numa concha vazia de caracol marinho. Deixe as conchas na praia: servem de casa."
+ },
+ "unusual-easy-08": {
+  "prompt": "O que não tem uma alforreca?",
+  "options": [
+   "Cérebro",
+   "Tentáculos",
+   "Boca",
+   "Ovos"
+  ],
+  "explanation": "Basta-lhe uma rede de nervos para se guiar. O corpo é feito de cerca de 95 % de água."
+ },
+ "unusual-easy-09": {
+  "prompt": "O que lança o choco para fugir?",
+  "options": [
+   "Tinta",
+   "Areia",
+   "Escamas",
+   "Uma descarga"
+  ],
+  "explanation": "A nuvem escura confunde o atacante enquanto ele foge para trás. Também muda de cor num instante."
+ },
+ "unusual-easy-10": {
+  "prompt": "O que são os bichos-de-conta?",
+  "options": [
+   "Crustáceos",
+   "Insetos sem asas",
+   "Vermes",
+   "Aranhas"
+  ],
+  "explanation": "São parentes dos camarões que vivem em terra. Respiram melhor na humidade e reciclam folhas e madeira morta."
+ },
+ "unusual-easy-11": {
+  "prompt": "Como se segura o mexilhão às rochas apesar das ondas?",
+  "options": [
+   "Com fios muito resistentes",
+   "Com ventosas",
+   "Com os dentes",
+   "Com uma espécie de âncora de osso"
+  ],
+  "explanation": "Fabrica esses fios, o bisso, com o pé. Inspiraram colas que aderem debaixo de água."
+ },
+ "unusual-easy-12": {
+  "prompt": "Para que usa ainda a medicina a sanguessuga?",
+  "options": [
+   "Para ajudar os enxertos",
+   "Para substituir uma vacina",
+   "Para medir a tensão",
+   "Para coser feridas"
+  ],
+  "explanation": "Depois de uma cirurgia, aspira o sangue acumulado, e a saliva impede a formação de coágulos."
+ },
+ "unusual-easy-13": {
+  "prompt": "Como cresce o caranguejo-verde?",
+  "options": [
+   "Mudando de carapaça",
+   "Acrescentando uma pata",
+   "Enchendo-se de ar",
+   "Engolindo areia"
+  ],
+  "explanation": "A nova carapaça fica mole durante uns dias; então ele esconde-se debaixo das algas."
+ },
+ "unusual-easy-14": {
+  "prompt": "O que come sobretudo o ouriço-do-mar-púrpura do Mediterrâneo?",
+  "options": [
+   "Algas",
+   "Peixes",
+   "Caranguejos",
+   "Plástico"
+  ],
+  "explanation": "A boca fica por baixo, com cinco dentes que crescem sempre. Entre os espinhos, pezinhos com ventosa fazem-no avançar."
+ },
+ "unusual-easy-15": {
+  "prompt": "Como se chama a cria da rã-verde?",
+  "options": [
+   "Girino",
+   "Alevim",
+   "Ninfa",
+   "Pinto"
+  ],
+  "explanation": "Respira por guelras e come sobretudo algas. Crescem-lhe as patas, a cauda é reabsorvida e sai da água."
+ },
+ "unusual-easy-16": {
+  "prompt": "O que é o coral?",
+  "options": [
+   "Uma colónia de animais",
+   "Uma rocha que cresce",
+   "Uma planta marinha com raízes",
+   "Uma alga endurecida"
+  ],
+  "explanation": "Cada pólipo mede poucos milímetros e constrói um esqueleto calcário. Dentro dele vivem algas que o alimentam."
+ },
+ "unusual-medium-01": {
+  "prompt": "O que pode perder um tardígrado sem morrer?",
+  "options": [
+   "Quase toda a sua água",
+   "A cabeça",
+   "As oito patas de uma vez",
+   "A metade de trás"
+  ],
+  "explanation": "Encolhido em «barrilinho», espera anos se for preciso. Quando se molha, volta a andar."
+ },
+ "unusual-medium-02": {
+  "prompt": "O que faz muitas vezes a fêmea da aranha-vespa após o acasalamento?",
+  "options": [
+   "Come o macho",
+   "Muda de cor",
+   "Deixa a teia",
+   "Escava uma toca"
+  ],
+  "explanation": "O macho é muito mais pequeno e tenta fugir. Às riscas como uma vespa, é inofensiva para nós."
+ },
+ "unusual-medium-03": {
+  "prompt": "O que é a caravela-portuguesa, muitas vezes tomada por uma alforreca?",
+  "options": [
+   "Uma colónia de indivíduos",
+   "Uma alga flutuante",
+   "Um peixe achatado",
+   "Uma lula-gigante"
+  ],
+  "explanation": "Cada um tem a sua função: flutuar, pescar, digerir ou reproduzir-se. Não lhe toque, nem encalhada na praia: ainda pica."
+ },
+ "unusual-medium-04": {
+  "prompt": "Para que serve o sangue azul do límulo?",
+  "options": [
+   "Para testar vacinas",
+   "Para fabricar tintas de tecidos",
+   "Para alimentar peixes",
+   "Para encher baterias"
+  ],
+  "explanation": "Coagula em contacto com certas bactérias e revela uma contaminação. Um reagente sintético começa a substituí-lo."
+ },
+ "unusual-medium-05": {
+  "prompt": "Como sobe ou desce na água o náutilo?",
+  "options": [
+   "Regulando a água das câmaras",
+   "Batendo umas grandes asas",
+   "Engolindo pedras",
+   "Agarrando-se aos peixes de passagem"
+  ],
+  "explanation": "A concha está dividida em câmaras. Quando retira líquido, entra gás e o animal fica mais leve."
+ },
+ "unusual-medium-06": {
+  "prompt": "De que é feito o esqueleto do «cesto-de-vénus», uma esponja?",
+  "options": [
+   "De vidro",
+   "De osso",
+   "De corno",
+   "De areia colada"
+  ],
+  "explanation": "As fibras de sílica conduzem a luz. Muitas vezes vive lá dentro, fechado, um casal de camarões."
+ },
+ "unusual-medium-07": {
+  "prompt": "Onde se desenvolvem os ovos do sapo-pipa?",
+  "options": [
+   "Na pele das costas da mãe",
+   "Na boca do pai",
+   "Num ninho de espuma sobre a água",
+   "No fundo de uma toca"
+  ],
+  "explanation": "Cada ovo afunda-se num alvéolo. Meses depois saem sapinhos já formados."
+ },
+ "unusual-medium-08": {
+  "prompt": "O que leva o macho do sapo-parteiro enrolado nas patas?",
+  "options": [
+   "Um cordão de ovos",
+   "Algas pegajosas",
+   "Conchas marinhas",
+   "Um cinto de veneno"
+  ],
+  "explanation": "Mantém-nos húmidos várias semanas e mergulha-os num charco quando os girinos estão prontos."
+ },
+ "unusual-medium-09": {
+  "prompt": "Porque não se deve apanhar um cone-geógrafo vivo?",
+  "options": [
+   "O veneno pode matar",
+   "Aperta como um torno",
+   "Liberta um cheiro tóxico",
+   "A concha rebenta"
+  ],
+  "explanation": "Arpoa peixes com um dente oco. Não existe antídoto: não se toca num cone vivo."
+ },
+ "unusual-medium-10": {
+  "prompt": "Com que parte conchas o camarão-louva-a-deus-pavão?",
+  "options": [
+   "Com patas em forma de clava",
+   "Com um bico muito afiado",
+   "Com pedras",
+   "Com a cauda"
+  ],
+  "explanation": "O golpe é tão rápido que se formam na água bolhas que implodem. Aponta ao ponto mais fraco."
+ },
+ "unusual-medium-11": {
+  "prompt": "O que come a salamandra-gigante-do-japão, que pode ultrapassar 1 m?",
+  "options": [
+   "Peixes, caranguejos e rãs",
+   "Apenas plantas do rio",
+   "Aves em pleno voo",
+   "Lodo"
+  ],
+  "explanation": "Quase cega, sente os movimentos da água e suga a presa. Respira pela pele em ribeiros frescos."
+ },
+ "unusual-medium-12": {
+  "prompt": "O que pode fazer a alforreca Turritopsis dohrnii com fome ou ferida?",
+  "options": [
+   "Voltar a ser um pólipo",
+   "Transformar-se num peixe",
+   "Alimentar-se de rocha",
+   "Viver fora da água"
+  ],
+  "explanation": "Regressa à fase jovem e pode recomeçar o ciclo. Chamam-lhe «imortal», mas muitas vezes acaba comida."
+ },
+ "unusual-medium-13": {
+  "prompt": "O que pode fazer a aranha-caranguejo Misumena vatia numa flor?",
+  "options": [
+   "Passar de branca a amarela",
+   "Produzir néctar",
+   "Imitar o zumbido de uma abelha",
+   "Fechar as pétalas"
+  ],
+  "explanation": "A mudança demora vários dias e esconde-a dos insetos. Caça à espreita, sem teia."
+ },
+ "unusual-medium-14": {
+  "prompt": "Para que serve a enorme pinça da boca-cava macho, um caranguejo-violinista?",
+  "options": [
+   "Para acenar às fêmeas",
+   "Para cortar ramos de árvores",
+   "Para recolher água",
+   "Para esmagar peixes"
+  ],
+  "explanation": "Agita-a diante da toca e também a usa contra rivais. Come com a pinça pequena."
+ },
+ "unusual-medium-15": {
+  "prompt": "Como desce das árvores a rã-voadora-de-wallace?",
+  "options": [
+   "Planando com as patas palmadas",
+   "Saltando com um fio de seda como uma aranha",
+   "Deslizando pelo tronco",
+   "Agarrada a uma ave"
+  ],
+  "explanation": "A pele entre os dedos compridos serve de paraquedas. Pode percorrer cerca de quinze metros."
+ },
+ "unusual-medium-16": {
+  "prompt": "O que faz o macho do tritão-alpino para cortejar uma fêmea?",
+  "options": [
+   "Agita a cauda debaixo de água",
+   "Canta toda a noite na margem",
+   "Oferece-lhe uma lesma",
+   "Enche um saco vermelho"
+  ],
+  "explanation": "A barriga laranja viva e a pequena crista só estão no auge na época de reprodução, passada nos charcos."
+ },
+ "unusual-hard-01": {
+  "prompt": "O que guarda a lesma-do-mar Elysia chlorotica das algas que come?",
+  "options": [
+   "Os cloroplastos",
+   "As raízes",
+   "Os esporos",
+   "O sal"
+  ],
+  "explanation": "Estas pequenas fábricas de açúcar pintam-lhe o corpo de verde e continuam ativas durante meses nas células."
+ },
+ "unusual-hard-02": {
+  "prompt": "Onde guardava as crias a rã Rheobatrachus silus, hoje extinta?",
+  "options": [
+   "No estômago",
+   "Debaixo da língua",
+   "Em cima da cabeça",
+   "Numa folha enrolada"
+  ],
+  "explanation": "A mãe engolia os ovos e deixava de digerir. Depois de 1981 a espécie não voltou a ser vista na natureza."
+ },
+ "unusual-hard-03": {
+  "prompt": "Com que imobiliza as presas o verme-aveludado?",
+  "options": [
+   "Com dois jatos de cola",
+   "Com um veneno que paralisa",
+   "Com uma teia tecida de noite",
+   "Com um grito agudo"
+  ],
+  "explanation": "A cola sai de duas papilas junto à boca e endurece ao secar. Depois começa a comer."
+ },
+ "unusual-hard-04": {
+  "prompt": "O que segura nas pinças o caranguejo-pugilista Lybia tessellata?",
+  "options": [
+   "Pequenas anémonas",
+   "Ouriços",
+   "Conchas vazias de caracol",
+   "Esponjas"
+  ],
+  "explanation": "As picadas das anémonas defendem-no. Se perder uma, parte a outra em duas."
+ },
+ "unusual-hard-05": {
+  "prompt": "O que faz a lesma Aeolidia papillosa às células urticantes das anémonas?",
+  "options": [
+   "Guarda-as para se defender",
+   "Cospe-as para a água sem as usar",
+   "Transforma-as em ovos",
+   "Dá-as a outras lesmas"
+  ],
+  "explanation": "Armazena-as na ponta das papilas do dorso. Depois poucos animais se atrevem a comê-la."
+ },
+ "unusual-hard-06": {
+  "prompt": "Como atrai as traças machos a aranha-das-boleadeiras?",
+  "options": [
+   "Com um cheiro de fêmea",
+   "Com uma luz azulada que pisca",
+   "Com um ruído de asas",
+   "Com gotas de néctar"
+  ],
+  "explanation": "Faz girar um fio com uma bola pegajosa na ponta e apanha a traça que se aproxima."
+ },
+ "unusual-hard-07": {
+  "prompt": "O que produz o camarão-pistola ao fechar a pinça?",
+  "options": [
+   "Uma bolha que rebenta e atordoa",
+   "Uma descarga elétrica",
+   "Uma nuvem de tinta que cega a presa",
+   "Uma rede de seda pegajosa"
+  ],
+  "explanation": "Ao colapsar, a bolha faz um estalo fortíssimo e um clarão. A presa atordoada é puxada para a toca."
+ },
+ "unusual-hard-08": {
+  "prompt": "O que tem de especial o verme Lineus longissimus?",
+  "options": [
+   "Pode ultrapassar 30 m",
+   "Brilha no escuro do fundo do mar",
+   "Vive no gelo",
+   "Tem duas cabeças"
+  ],
+  "explanation": "Por vezes encontra-se num novelo debaixo das pedras das costas do Atlântico Norte. O muco contém uma toxina forte."
+ },
+ "unusual-hard-09": {
+  "prompt": "Onde estão as pinças venenosas do ouriço-flor?",
+  "options": [
+   "Entre os espinhos",
+   "Na boca",
+   "Na ponta dos espinhos",
+   "Debaixo da carapaça"
+  ],
+  "explanation": "Estas pequenas pinças, abertas como flores, injetam um veneno perigoso para as pessoas. Nunca se deve tocar-lhe."
+ },
+ "unusual-hard-10": {
+  "prompt": "Com que alimenta as crias a mãe da cobra-cega Boulengerula taitana?",
+  "options": [
+   "Com a própria pele",
+   "Com minhocas",
+   "Com leite",
+   "Com ovos frescos"
+  ],
+  "explanation": "A pele engrossa e enche-se de gordura, e as crias arrancam-na com dentes especiais. Depois a mãe regenera-a."
+ },
+ "unusual-hard-11": {
+  "prompt": "Como avança a groselha-do-mar?",
+  "options": [
+   "Batendo filas de cílios",
+   "Pulsando como uma alforreca",
+   "Rebolando pelo fundo do mar",
+   "Batendo as asas"
+  ],
+  "explanation": "Tem oito filas de pentes de cílios, que decompõem a luz num arco-íris. Não tem células urticantes."
+ },
+ "unusual-hard-12": {
+  "prompt": "O que fazem as sedas brancas do verme-de-fogo quando se lhe toca?",
+  "options": [
+   "Cravam-se e queimam",
+   "Ficam fosforescentes no escuro da noite",
+   "Enrolam-se como molas",
+   "Caem no fundo"
+  ],
+  "explanation": "Ocas e frágeis, partem-se dentro da pele. Este verme come corais e anémonas."
+ },
+ "unusual-hard-13": {
+  "prompt": "O que lança o pepino-do-mar Holothuria forskali quando é ameaçado?",
+  "options": [
+   "Filamentos pegajosos",
+   "Tinta preta",
+   "Espinhos venenosos muito finos",
+   "Bolhas de ar"
+  ],
+  "explanation": "Estes filamentos brancos, os túbulos de Cuvier, prendem o atacante. Depois o animal volta a produzi-los."
+ },
+ "unusual-hard-14": {
+  "prompt": "Onde vivem os minúsculos ácaros Demodex folliculorum nas pessoas?",
+  "options": [
+   "Na raiz das pestanas e dos pelos",
+   "Debaixo das unhas dos pés",
+   "No estômago",
+   "No ouvido interno"
+  ],
+  "explanation": "Quase todos os adultos os têm sem saber. Medem cerca de 0,3 mm e saem à noite."
+ },
+ "unusual-hard-15": {
+  "prompt": "O que são os lírios-do-mar como Metacrinus rotundus?",
+  "options": [
+   "Animais parentes das estrelas-do-mar",
+   "Flores sem folhas",
+   "Algas castanhas",
+   "Fungos marinhos que crescem na rocha do fundo"
+  ],
+  "explanation": "Estes crinoides existem há mais de 450 milhões de anos. Estendem os braços para apanhar alimento."
+ },
+ "unusual-hard-16": {
+  "prompt": "Onde guarda os ovos a rã-marsupial Gastrotheca marsupiata?",
+  "options": [
+   "Numa bolsa das costas",
+   "Na boca",
+   "Debaixo de uma pedra quente junto ao ribeiro",
+   "Atrás da orelha do macho"
+  ],
+  "explanation": "O macho empurra-os com as patas. Semanas depois a fêmea abre a bolsa na água e liberta os girinos."
+ }
+}

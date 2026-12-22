@@ -1,0 +1,482 @@
+{
+ "unusual-easy-01": {
+  "prompt": "Combien de cœurs la pieuvre commune a-t-elle ?",
+  "options": [
+   "Trois",
+   "Un",
+   "Deux",
+   "Huit"
+  ],
+  "explanation": "Deux poussent le sang vers les branchies, le troisième vers le reste du corps. Son sang est bleu, car il contient du cuivre."
+ },
+ "unusual-easy-02": {
+  "prompt": "Combien de pattes une araignée a-t-elle ?",
+  "options": [
+   "Huit",
+   "Six",
+   "Dix",
+   "Douze"
+  ],
+  "explanation": "Six, c’est pour les insectes. L’épeire diadème, commune au jardin, porte une croix claire sur le dos."
+ },
+ "unusual-easy-03": {
+  "prompt": "Que peut faire une étoile de mer qui perd un bras ?",
+  "options": [
+   "Le faire repousser",
+   "Le recoller",
+   "Nager plus vite",
+   "Changer d’espèce"
+  ],
+  "explanation": "Il lui faut plusieurs mois, parfois plus d’un an. Elle n’a ni cerveau ni sang : de l’eau de mer circule dans son corps."
+ },
+ "unusual-easy-04": {
+  "prompt": "Qu’est-ce qui rend l’axolotl étonnant ?",
+  "options": [
+   "Il garde son aspect de larve",
+   "Il vit dans le sable chaud",
+   "Il chante sous l’eau",
+   "Il pond dans les arbres"
+  ],
+  "explanation": "Il se reproduit sans jamais perdre ses branchies en plumeau. Il ne survit plus que dans les canaux de Xochimilco, à Mexico."
+ },
+ "unusual-easy-05": {
+  "prompt": "Comment le lombric respire-t-il ?",
+  "options": [
+   "Par la peau",
+   "Par des poumons",
+   "Par des branchies",
+   "Par la queue"
+  ],
+  "explanation": "Sa peau doit rester humide. Ses galeries aèrent la terre et aident l’eau de pluie à pénétrer."
+ },
+ "unusual-easy-06": {
+  "prompt": "De quoi avertissent les taches jaunes de la salamandre tachetée ?",
+  "options": [
+   "De son poison",
+   "De son âge",
+   "De sa vitesse",
+   "De la pluie à venir"
+  ],
+  "explanation": "Des glandes derrière ses yeux et sur son dos produisent une toxine. Lavez-vous les mains si vous l’avez touchée."
+ },
+ "unusual-easy-07": {
+  "prompt": "Pourquoi le bernard-l’ermite change-t-il de coquille ?",
+  "options": [
+   "Il grandit",
+   "Il s’ennuie",
+   "Il nettoie l’ancienne",
+   "Il change de saison"
+  ],
+  "explanation": "Il protège son abdomen mou dans une coquille d’escargot marin vide. Laissez les coquilles sur la plage : elles servent de logement."
+ },
+ "unusual-easy-08": {
+  "prompt": "Que n’a pas une méduse ?",
+  "options": [
+   "Un cerveau",
+   "Des tentacules",
+   "Une bouche",
+   "Des œufs"
+  ],
+  "explanation": "Un réseau de nerfs suffit à la guider. Son corps contient environ 95 % d’eau."
+ },
+ "unusual-easy-09": {
+  "prompt": "Que projette la seiche pour s’enfuir ?",
+  "options": [
+   "De l’encre",
+   "Du sable",
+   "Des écailles",
+   "Une décharge"
+  ],
+  "explanation": "Le nuage sombre brouille la vue de l’attaquant pendant qu’elle file à reculons. Elle peut aussi changer de couleur en un instant."
+ },
+ "unusual-easy-10": {
+  "prompt": "Que sont les cloportes ?",
+  "options": [
+   "Des crustacés",
+   "Des insectes",
+   "Des vers",
+   "Des araignées"
+  ],
+  "explanation": "Ce sont des cousins des crevettes, installés à terre. Ils respirent mieux dans l’humidité et recyclent feuilles et bois mort."
+ },
+ "unusual-easy-11": {
+  "prompt": "Comment la moule tient-elle aux rochers malgré les vagues ?",
+  "options": [
+   "Par des fils très solides",
+   "Par des ventouses",
+   "Par ses dents",
+   "Par une sorte d’ancre en os"
+  ],
+  "explanation": "Elle fabrique ces fils, le byssus, avec son pied. Les chercheurs s’en inspirent pour des colles qui prennent sous l’eau."
+ },
+ "unusual-easy-12": {
+  "prompt": "Quel usage la médecine fait-elle encore de la sangsue ?",
+  "options": [
+   "Aider des greffes à prendre",
+   "Remplacer certains vaccins",
+   "Mesurer la tension",
+   "Coudre une plaie"
+  ],
+  "explanation": "Après une chirurgie, elle aspire le sang qui stagne, et sa salive empêche la formation de caillots."
+ },
+ "unusual-easy-13": {
+  "prompt": "Comment le crabe vert grandit-il ?",
+  "options": [
+   "En changeant de carapace",
+   "En ajoutant une patte",
+   "En gonflant d’air",
+   "En avalant du sable"
+  ],
+  "explanation": "La carapace neuve est molle pendant quelques jours : il se cache alors sous les algues."
+ },
+ "unusual-easy-14": {
+  "prompt": "Que mange surtout l’oursin violet de Méditerranée ?",
+  "options": [
+   "Des algues",
+   "Des poissons",
+   "Des crabes",
+   "Du plastique"
+  ],
+  "explanation": "Sa bouche est dessous, avec cinq dents qui poussent sans arrêt. Entre ses piquants, de petits pieds à ventouse le font avancer."
+ },
+ "unusual-easy-15": {
+  "prompt": "Quel est le jeune de la grenouille rieuse ?",
+  "options": [
+   "Un têtard",
+   "Un alevin",
+   "Une nymphe",
+   "Un poussin"
+  ],
+  "explanation": "Il respire par des branchies et mange surtout des algues. Ses pattes poussent, sa queue se résorbe, et il quitte l’eau."
+ },
+ "unusual-easy-16": {
+  "prompt": "Qu’est-ce que le corail ?",
+  "options": [
+   "Une colonie d’animaux",
+   "Une roche qui pousse",
+   "Une plante marine",
+   "Une algue durcie"
+  ],
+  "explanation": "Chaque polype mesure quelques millimètres et bâtit un squelette calcaire. Des algues vivent en lui et le nourrissent."
+ },
+ "unusual-medium-01": {
+  "prompt": "Que peut perdre un tardigrade sans mourir ?",
+  "options": [
+   "Presque toute son eau",
+   "Sa tête",
+   "Ses huit pattes à la fois",
+   "Sa moitié arrière"
+  ],
+  "explanation": "Recroquevillé en « tonnelet », il attend des années s’il le faut. Remouillé, il se remet à marcher."
+ },
+ "unusual-medium-02": {
+  "prompt": "Que fait souvent la femelle de l’argiope frelon après l’accouplement ?",
+  "options": [
+   "Elle mange le mâle",
+   "Elle change de couleur",
+   "Elle quitte sa toile",
+   "Elle creuse un terrier"
+  ],
+  "explanation": "Le mâle est bien plus petit et tente de fuir. Rayée comme une guêpe, elle est sans danger pour nous."
+ },
+ "unusual-medium-03": {
+  "prompt": "Qu’est-ce que la physalie, souvent prise pour une méduse ?",
+  "options": [
+   "Une colonie d’individus",
+   "Une algue qui flotte au large",
+   "Un poisson plat",
+   "Un calmar géant"
+  ],
+  "explanation": "Chacun a son rôle : flotter, pêcher, digérer ou se reproduire. N’y touchez pas, même échouée : elle pique encore."
+ },
+ "unusual-medium-04": {
+  "prompt": "À quoi sert le sang bleu de la limule ?",
+  "options": [
+   "À tester les vaccins",
+   "À fabriquer des teintures",
+   "À nourrir des poissons",
+   "À remplir des batteries"
+  ],
+  "explanation": "Il coagule au contact de certaines bactéries et révèle une contamination. Un réactif de synthèse commence à le remplacer."
+ },
+ "unusual-medium-05": {
+  "prompt": "Comment le nautile monte-t-il ou descend-il dans l’eau ?",
+  "options": [
+   "En ajustant l’eau de ses loges",
+   "En battant de grandes ailes",
+   "En avalant des pierres",
+   "En s’accrochant aux poissons"
+  ],
+  "explanation": "Sa coquille est divisée en chambres. Quand il en retire du liquide, du gaz le remplace et il s’allège."
+ },
+ "unusual-medium-06": {
+  "prompt": "De quoi le squelette de la « corbeille de Vénus », une éponge, est-il fait ?",
+  "options": [
+   "De verre",
+   "D’os",
+   "De corne",
+   "De sable collé"
+  ],
+  "explanation": "Ses fibres de silice guident la lumière. Un couple de crevettes vit souvent enfermé à l’intérieur."
+ },
+ "unusual-medium-07": {
+  "prompt": "Où les œufs du crapaud de Suriname se développent-ils ?",
+  "options": [
+   "Dans la peau du dos maternel",
+   "Dans la bouche du père",
+   "Dans un nid d’écume sur l’eau",
+   "Au fond d’un terrier"
+  ],
+  "explanation": "Chaque œuf s’enfonce dans une alvéole. Des mois plus tard, de petits crapauds en sortent déjà formés."
+ },
+ "unusual-medium-08": {
+  "prompt": "Que porte l’alyte accoucheur mâle autour de ses pattes ?",
+  "options": [
+   "Un chapelet d’œufs",
+   "Des algues gluantes",
+   "Des coquillages",
+   "Une ceinture de venin"
+  ],
+  "explanation": "Il les garde humides pendant plusieurs semaines, puis va les tremper dans une mare quand les têtards sont prêts."
+ },
+ "unusual-medium-09": {
+  "prompt": "Pourquoi ne faut-il pas ramasser un cône géographe vivant ?",
+  "options": [
+   "Son venin peut être mortel",
+   "Il serre comme un étau",
+   "Il dégage une odeur toxique",
+   "Sa coquille explose"
+  ],
+  "explanation": "Il harponne des poissons avec une dent creuse. Aucun antivenin n’existe : on ne touche pas un cône vivant."
+ },
+ "unusual-medium-10": {
+  "prompt": "Avec quoi la crevette-mante paon casse-t-elle les coquillages ?",
+  "options": [
+   "Des pattes en massue",
+   "Un bec tranchant",
+   "Des pierres",
+   "Sa queue"
+  ],
+  "explanation": "Le coup part si vite que des bulles se forment et implosent dans l’eau. Elle vise l’endroit le plus fragile."
+ },
+ "unusual-medium-11": {
+  "prompt": "Que mange la salamandre géante du Japon, qui peut dépasser 1 m ?",
+  "options": [
+   "Poissons, crabes et grenouilles",
+   "Uniquement des plantes de rivière",
+   "Des oiseaux en vol",
+   "De la vase"
+  ],
+  "explanation": "Presque aveugle, elle sent les mouvements de l’eau et aspire sa proie. Elle respire par la peau dans des torrents frais."
+ },
+ "unusual-medium-12": {
+  "prompt": "Que peut faire la méduse Turritopsis dohrnii quand elle est affamée ou blessée ?",
+  "options": [
+   "Redevenir un polype",
+   "Se changer en poisson",
+   "Se nourrir de roche",
+   "Vivre hors de l’eau"
+  ],
+  "explanation": "Elle revient à son stade jeune et peut recommencer son cycle. On la dit « immortelle », mais elle se fait souvent manger."
+ },
+ "unusual-medium-13": {
+  "prompt": "Que peut faire l’araignée-crabe Misumena vatia sur une fleur ?",
+  "options": [
+   "Passer du blanc au jaune",
+   "Sécréter du nectar",
+   "Imiter le chant d’une abeille",
+   "Fermer les pétales"
+  ],
+  "explanation": "Le changement prend plusieurs jours et la cache aux insectes. Elle chasse sans toile, à l’affût."
+ },
+ "unusual-medium-14": {
+  "prompt": "À quoi sert l’énorme pince du crabe violoniste mâle ?",
+  "options": [
+   "À faire signe aux femelles",
+   "À couper des branches de palétuvier",
+   "À ramasser l’eau",
+   "À écraser des poissons"
+  ],
+  "explanation": "Il l’agite devant son terrier et s’en sert aussi contre ses rivaux. Il mange avec sa petite pince."
+ },
+ "unusual-medium-15": {
+  "prompt": "Comment la grenouille volante de Wallace descend-elle des arbres ?",
+  "options": [
+   "En planant, pattes palmées ouvertes",
+   "En sautant avec un fil de soie",
+   "En glissant sur le tronc",
+   "En s’accrochant à un oiseau"
+  ],
+  "explanation": "Entre ses longs doigts, la peau fait parachute. Elle peut franchir une quinzaine de mètres."
+ },
+ "unusual-medium-16": {
+  "prompt": "Que fait le mâle du triton alpestre pour séduire une femelle ?",
+  "options": [
+   "Il agite la queue sous l’eau",
+   "Il chante toute la nuit sur la rive",
+   "Il lui offre une limace",
+   "Il gonfle un sac rouge"
+  ],
+  "explanation": "Son ventre orange vif et sa petite crête ne durent que le temps de la reproduction, dans les mares."
+ },
+ "unusual-hard-01": {
+  "prompt": "Que garde la limace de mer Elysia chlorotica des algues qu’elle mange ?",
+  "options": [
+   "Leurs chloroplastes",
+   "Leurs racines",
+   "Leurs spores",
+   "Leur sel et leur iode"
+  ],
+  "explanation": "Ces petites usines à sucre colorent son corps en vert et restent actives des mois dans ses cellules."
+ },
+ "unusual-hard-02": {
+  "prompt": "Où la grenouille Rheobatrachus silus, aujourd’hui éteinte, gardait-elle ses petits ?",
+  "options": [
+   "Dans son estomac",
+   "Sous sa langue",
+   "Sur sa tête",
+   "Dans une feuille roulée"
+  ],
+  "explanation": "La mère avalait ses œufs et cessait de digérer. L’espèce n’a plus été vue dans la nature après 1981."
+ },
+ "unusual-hard-03": {
+  "prompt": "Avec quoi le péripate immobilise-t-il ses proies ?",
+  "options": [
+   "Deux jets de glu",
+   "Un venin paralysant",
+   "Une toile de soie",
+   "Un cri aigu"
+  ],
+  "explanation": "La glu sort de deux papilles près de la bouche et durcit en séchant. Il attend ensuite pour manger."
+ },
+ "unusual-hard-04": {
+  "prompt": "Que tient le crabe boxeur Lybia tessellata dans ses pinces ?",
+  "options": [
+   "De petites anémones",
+   "Des oursins",
+   "Des coquilles vides",
+   "Des éponges"
+  ],
+  "explanation": "Les piqûres des anémones le défendent. S’il en perd une, il partage l’autre en deux."
+ },
+ "unusual-hard-05": {
+  "prompt": "Que fait la limace Aeolidia papillosa des cellules urticantes des anémones ?",
+  "options": [
+   "Elle les garde pour sa défense",
+   "Elle les recrache dans l’eau",
+   "Elle les transforme en œufs",
+   "Elle les donne à d’autres limaces"
+  ],
+  "explanation": "Elle les stocke au bout des papilles de son dos. Peu d’animaux mangent ensuite cette limace."
+ },
+ "unusual-hard-06": {
+  "prompt": "Comment l’araignée bolas attire-t-elle les papillons de nuit mâles ?",
+  "options": [
+   "Avec une odeur de femelle",
+   "Avec une lumière bleutée",
+   "Avec un bruit d’ailes",
+   "Avec des gouttes de nectar"
+  ],
+  "explanation": "Elle fait tournoyer un fil terminé par une boule collante et attrape le papillon qui s’approche."
+ },
+ "unusual-hard-07": {
+  "prompt": "Que produit la crevette-pistolet en refermant sa pince ?",
+  "options": [
+   "Une bulle qui claque et assomme",
+   "Une décharge électrique",
+   "Un nuage d’encre qui aveugle la proie",
+   "Un filet de soie collante"
+  ],
+  "explanation": "En éclatant, la bulle émet un bruit très fort et un éclair de lumière. La proie, étourdie, est ensuite tirée dans le terrier."
+ },
+ "unusual-hard-08": {
+  "prompt": "Quelle particularité a le ver Lineus longissimus ?",
+  "options": [
+   "Il peut dépasser 30 m de long",
+   "Il brille dans le noir des abysses",
+   "Il vit dans la glace",
+   "Il a deux têtes"
+  ],
+  "explanation": "On le trouve parfois en paquet sous les pierres des côtes de l’Atlantique Nord. Son mucus contient une toxine puissante."
+ },
+ "unusual-hard-09": {
+  "prompt": "Où se trouvent les pinces venimeuses de l’oursin fleur ?",
+  "options": [
+   "Entre ses piquants",
+   "Sur sa bouche",
+   "Au bout de ses piquants",
+   "Sous sa coquille"
+  ],
+  "explanation": "Ces petites pinces, épanouies comme des fleurs, injectent un venin dangereux pour l’homme. On ne le touche jamais."
+ },
+ "unusual-hard-10": {
+  "prompt": "Comment la mère de la cécilie Boulengerula taitana nourrit-elle ses petits ?",
+  "options": [
+   "Avec sa peau",
+   "Avec des vers de terre",
+   "Avec du lait",
+   "Avec des œufs frais"
+  ],
+  "explanation": "Elle épaissit sa peau, riche en graisse, et les jeunes l’arrachent avec des dents spéciales. La mère la reconstitue ensuite."
+ },
+ "unusual-hard-11": {
+  "prompt": "Comment la groseille de mer avance-t-elle ?",
+  "options": [
+   "En battant des rangées de cils",
+   "En pulsant comme une méduse",
+   "En se laissant rouler au fond",
+   "En battant des ailes"
+  ],
+  "explanation": "Elle a huit rangées de peignes de cils, qui diffractent la lumière en arc-en-ciel. Elle n’a pas de cellules urticantes."
+ },
+ "unusual-hard-12": {
+  "prompt": "Que font les soies blanches du ver de feu quand on le touche ?",
+  "options": [
+   "Elles se plantent et brûlent",
+   "Elles deviennent phosphorescentes",
+   "Elles s’enroulent en ressort",
+   "Elles tombent au fond"
+  ],
+  "explanation": "Creuses et fragiles, elles se brisent dans la peau. Ce ver mange des coraux et des anémones."
+ },
+ "unusual-hard-13": {
+  "prompt": "Que projette le concombre de mer Holothuria forskali quand il est menacé ?",
+  "options": [
+   "Des filaments collants",
+   "De l’encre noire",
+   "Des épines empoisonnées",
+   "Des bulles d’air chaud"
+  ],
+  "explanation": "Ces filaments blancs, les tubes de Cuvier, engluent l’attaquant. L’animal les fait repousser ensuite."
+ },
+ "unusual-hard-14": {
+  "prompt": "Où vivent les minuscules acariens Demodex folliculorum chez l’humain ?",
+  "options": [
+   "Au pied des cils et des poils",
+   "Sous les ongles des orteils",
+   "Dans l’estomac",
+   "Dans l’oreille interne"
+  ],
+  "explanation": "Presque tous les adultes en hébergent sans le savoir. Ils mesurent environ 0,3 mm et sortent la nuit."
+ },
+ "unusual-hard-15": {
+  "prompt": "Que sont les lis de mer comme Metacrinus rotundus ?",
+  "options": [
+   "Des animaux cousins des étoiles de mer",
+   "Des fleurs sans feuilles, au fond des mers",
+   "Des algues brunes",
+   "Des champignons marins"
+  ],
+  "explanation": "Ces crinoïdes existent depuis plus de 450 millions d’années. Ils tendent leurs bras pour capter la nourriture."
+ },
+ "unusual-hard-16": {
+  "prompt": "Où la grenouille marsupiale Gastrotheca marsupiata garde-t-elle ses œufs ?",
+  "options": [
+   "Dans une poche de son dos",
+   "Dans sa bouche",
+   "Sous une pierre chaude",
+   "Dans l’oreille du mâle"
+  ],
+  "explanation": "Le mâle les y pousse avec ses pattes. Des semaines plus tard, la femelle ouvre la poche dans l’eau et libère les têtards."
+ }
+}

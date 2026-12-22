@@ -1,0 +1,482 @@
+{
+ "birds-easy-01": {
+  "prompt": "What is the largest living bird?",
+  "options": [
+   "The ostrich",
+   "The emu",
+   "The cassowary",
+   "The emperor penguin"
+  ],
+  "explanation": "A male ostrich can stand over 2.5 m tall and weigh more than 120 kg. It cannot fly, but it runs at around 70 km/h."
+ },
+ "birds-easy-02": {
+  "prompt": "Where does a flamingo’s pink colour come from?",
+  "options": [
+   "From its food",
+   "From salt water",
+   "From sunlight",
+   "From the mud it nests in"
+  ],
+  "explanation": "The small crustaceans and algae it filters contain carotenoids, pigments that end up in its feathers. Chicks hatch grey."
+ },
+ "birds-easy-03": {
+  "prompt": "Where does the common cuckoo lay its eggs?",
+  "options": [
+   "In another bird’s nest",
+   "In a hole dug in the ground",
+   "On a raft of reeds",
+   "In a tower of dried mud"
+  ],
+  "explanation": "The female leaves one egg per nest, often with reed warblers or pipits. The host parents then raise the young cuckoo."
+ },
+ "birds-easy-04": {
+  "prompt": "Where do emperor penguins live?",
+  "options": [
+   "In Antarctica",
+   "In the Arctic",
+   "In Alaska",
+   "In Greenland"
+  ],
+  "explanation": "They breed on the sea ice around Antarctica. No penguin lives in the wild in the Arctic."
+ },
+ "birds-easy-05": {
+  "prompt": "Which record does the peregrine falcon hold?",
+  "options": [
+   "The fastest dive",
+   "The longest non-stop flight",
+   "The widest wingspan",
+   "The heaviest nest"
+  ],
+  "explanation": "When diving at another bird it exceeds 300 km/h. No faster animal is known."
+ },
+ "birds-easy-06": {
+  "prompt": "Which country has the kiwi as its emblem?",
+  "options": [
+   "New Zealand",
+   "Australia",
+   "South Africa",
+   "Madagascar"
+  ],
+  "explanation": "All kiwi species live only in New Zealand. These nocturnal birds have tiny wings and cannot fly."
+ },
+ "birds-easy-07": {
+  "prompt": "What does the barn swallow build its nest from?",
+  "options": [
+   "Mud and grass",
+   "Thorny twigs",
+   "Hardened saliva",
+   "Pebbles"
+  ],
+  "explanation": "It carries hundreds of mud pellets in its beak, mixes them with grass and sticks them to a beam or a wall."
+ },
+ "birds-easy-08": {
+  "prompt": "What does the peacock do with its long train?",
+  "options": [
+   "It fans it out to court females",
+   "It uses it to swim",
+   "It hides its eggs in it",
+   "It sweeps its nest with it"
+  ],
+  "explanation": "He raises it into a fan and makes it shimmer in front of peahens. He sheds it when he moults, after the breeding season."
+ },
+ "birds-easy-09": {
+  "prompt": "On which island did the dodo live?",
+  "options": [
+   "Mauritius",
+   "Madagascar",
+   "Zanzibar",
+   "Saint Helena"
+  ],
+  "explanation": "This flightless bird died out in the 17th century, less than a hundred years after sailors arrived with their rats and pigs."
+ },
+ "birds-easy-10": {
+  "prompt": "Why does the great spotted woodpecker drum in spring?",
+  "options": [
+   "To claim its territory",
+   "To wear down its beak",
+   "To scare off squirrels",
+   "To soften the bark"
+  ],
+  "explanation": "It strikes a dry branch ten to twenty times a second. The signal keeps rivals away and attracts a mate."
+ },
+ "birds-easy-11": {
+  "prompt": "Why does the barn owl fly almost silently?",
+  "options": [
+   "Its feathers have soft edges",
+   "It never flaps its wings",
+   "Its wings are coated in oil",
+   "It flies with its legs stretched out"
+  ],
+  "explanation": "The fringed edges of its feathers muffle the rush of air. It hears its prey better, and the prey does not hear it coming."
+ },
+ "birds-easy-12": {
+  "prompt": "What does the common kingfisher mainly eat?",
+  "options": [
+   "Small fish",
+   "Reed seeds",
+   "Bees",
+   "Frogs"
+  ],
+  "explanation": "It watches from a perch, dives head first, then knocks its catch against a branch before swallowing it."
+ },
+ "birds-easy-13": {
+  "prompt": "Which continent does the budgerigar come from?",
+  "options": [
+   "Oceania",
+   "South America",
+   "Africa",
+   "Asia"
+  ],
+  "explanation": "It lives in large nomadic flocks in the dry interior of Australia, following the rain and the seeds it brings."
+ },
+ "birds-easy-14": {
+  "prompt": "How does the white stork greet its partner at the nest?",
+  "options": [
+   "By clattering its bill",
+   "By whistling",
+   "By hooting",
+   "By stamping its feet"
+  ],
+  "explanation": "Adults are almost voiceless. They throw their heads back and clap the two halves of the bill together at high speed."
+ },
+ "birds-easy-15": {
+  "prompt": "What colour is the male mallard’s head?",
+  "options": [
+   "Green",
+   "Blue",
+   "Red",
+   "Black and white"
+  ],
+  "explanation": "The glossy green feathers are only there for part of the year. In summer the male moults and looks like the brown female."
+ },
+ "birds-easy-16": {
+  "prompt": "What does the Eurasian jay hide in autumn?",
+  "options": [
+   "Acorns",
+   "Feathers",
+   "Snails",
+   "Shiny coins"
+  ],
+  "explanation": "It buries hundreds of them for winter. The ones it never finds again sprout, so jays plant oak trees."
+ },
+ "birds-medium-01": {
+  "prompt": "How many toes does an ostrich have on each foot?",
+  "options": [
+   "Two",
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "explanation": "It is the only bird with two toes per foot. The larger one carries a thick nail that grips the ground when it runs."
+ },
+ "birds-medium-02": {
+  "prompt": "Which sense helps the turkey vulture find a carcass under trees?",
+  "options": [
+   "Smell",
+   "Hearing",
+   "Taste",
+   "Touch"
+  ],
+  "explanation": "Few birds have such a keen nose. It picks up the gases given off by a carcass from far away, even beneath a forest canopy."
+ },
+ "birds-medium-03": {
+  "prompt": "Besides eating and drinking, what does the common swift do on the wing?",
+  "options": [
+   "It sleeps",
+   "It lays its eggs",
+   "It sheds all its feathers",
+   "It feeds its chick"
+  ],
+  "explanation": "Outside the nesting season, some swifts stay airborne for close to ten months. They nap in short spells, high in the sky."
+ },
+ "birds-medium-04": {
+  "prompt": "Which journey does the Arctic tern make every year?",
+  "options": [
+   "From the Arctic to the Antarctic",
+   "From Europe to the Sahara",
+   "From Siberia to India",
+   "From Canada to Mexico"
+  ],
+  "explanation": "It often covers more than 70,000 km a year, there and back. It lives through two summers and sees more daylight than any other animal."
+ },
+ "birds-medium-05": {
+  "prompt": "What colour are emu eggs?",
+  "options": [
+   "Dark green",
+   "Pure white",
+   "Pale yellow",
+   "Pink"
+  ],
+  "explanation": "They look like large avocados and darken with time. The male incubates them alone for about eight weeks, hardly eating."
+ },
+ "birds-medium-06": {
+  "prompt": "What does the female rhinoceros hornbill do while nesting?",
+  "options": [
+   "She seals herself in a tree",
+   "She nests on the beach",
+   "She moves nest every night",
+   "She carries the egg under her wing"
+  ],
+  "explanation": "The entrance to the hole is walled up with mud and fruit. A slit remains, through which the male feeds the female and chicks."
+ },
+ "birds-medium-07": {
+  "prompt": "How are the Australian brushturkey’s eggs kept warm?",
+  "options": [
+   "Buried in a heap of leaves",
+   "Held under both parents at once",
+   "Laid on a sunny stone",
+   "Stuck beneath a branch"
+  ],
+  "explanation": "The leaves heat up as they rot, like compost. The male adds or removes some to keep them at about 34 °C."
+ },
+ "birds-medium-08": {
+  "prompt": "What is the superb lyrebird known for?",
+  "options": [
+   "Imitating the sounds it hears",
+   "Living without ever drinking",
+   "Changing colour at will",
+   "Hunting at night in packs"
+  ],
+  "explanation": "The male weaves the calls of many other birds into his song. Some captive birds have picked up human noises."
+ },
+ "birds-medium-09": {
+  "prompt": "How does the rock ptarmigan hide in winter?",
+  "options": [
+   "Its plumage turns white",
+   "It goes to live underground",
+   "It covers itself in moss",
+   "It stains itself with mud"
+  ],
+  "explanation": "It moults several times a year: grey-brown among the rocks in summer, white on snow. Its feathered feet act like snowshoes."
+ },
+ "birds-medium-10": {
+  "prompt": "How does the song thrush open a snail?",
+  "options": [
+   "By hitting it against a stone",
+   "By leaving it to dry in the sun",
+   "By dropping it into water",
+   "By piercing the shell with its foot"
+  ],
+  "explanation": "It often returns to the same stone, known as its anvil, which ends up surrounded by broken shells."
+ },
+ "birds-medium-11": {
+  "prompt": "How far can a snowy owl turn its head?",
+  "options": [
+   "About 270 degrees",
+   "About 90 degrees",
+   "About 180 degrees",
+   "A full circle, 360 degrees"
+  ],
+  "explanation": "Its eyes can barely move in their sockets. Fourteen neck vertebrae, twice as many as ours, make up for it."
+ },
+ "birds-medium-12": {
+  "prompt": "How does the secretarybird kill a snake?",
+  "options": [
+   "By kicking it",
+   "By drowning it",
+   "By smothering it with its wings",
+   "By spitting at it"
+  ],
+  "explanation": "This walking bird of prey strikes with a force several times its own weight. Its long scaly legs protect it from bites."
+ },
+ "birds-medium-13": {
+  "prompt": "What is the red crossbill’s crossed beak for?",
+  "options": [
+   "Opening cones",
+   "Drinking from cracks",
+   "Cutting up leaves",
+   "Combing its feathers"
+  ],
+  "explanation": "It slides the crossed tips under a scale, prises it open and lifts out the seed with its tongue."
+ },
+ "birds-medium-14": {
+  "prompt": "Where do great crested grebe chicks ride in their first days?",
+  "options": [
+   "On a parent’s back",
+   "In a belly pouch",
+   "Under a lily pad",
+   "In their father’s beak"
+  ],
+  "explanation": "They climb into a parent’s feathers as soon as they hatch, warm and out of reach of pike."
+ },
+ "birds-medium-15": {
+  "prompt": "How do young hoopoes defend their nest?",
+  "options": [
+   "With a foul smell",
+   "With electric shocks",
+   "By playing dead for hours",
+   "By building a door"
+  ],
+  "explanation": "They produce a stinking secretion, squirt their droppings and hiss like a snake."
+ },
+ "birds-medium-16": {
+  "prompt": "What does the osprey live on almost exclusively?",
+  "options": [
+   "Fish",
+   "Rabbits",
+   "Shellfish",
+   "Ducks"
+  ],
+  "explanation": "It plunges feet first. A reversible toe and rough pads help it hold on to a slippery catch."
+ },
+ "birds-hard-01": {
+  "prompt": "Which mountain range does the bar-headed goose cross on migration?",
+  "options": [
+   "The Himalayas",
+   "The Andes",
+   "The Urals",
+   "The Rockies"
+  ],
+  "explanation": "Its haemoglobin binds oxygen well, even when there is little of it. Tagged geese have been tracked above 7,000 m."
+ },
+ "birds-hard-02": {
+  "prompt": "How far can a bar-tailed godwit fly without landing?",
+  "options": [
+   "More than 11,000 km",
+   "About 1,000 km",
+   "About 3,000 km",
+   "About 6,000 km"
+  ],
+  "explanation": "Some travel from Alaska to New Zealand or Australia in eight to eleven days, without eating or drinking."
+ },
+ "birds-hard-03": {
+  "prompt": "Which metal does the red pigment in the violet turaco’s feathers contain?",
+  "options": [
+   "Copper",
+   "Iron",
+   "Zinc",
+   "Silver"
+  ],
+  "explanation": "Turacin is found only in turacos. It contains about 7% copper, taken from the fruit and buds they eat."
+ },
+ "birds-hard-04": {
+  "prompt": "Where does the hoatzin ferment the leaves it eats?",
+  "options": [
+   "In its crop",
+   "In its lungs",
+   "In its liver",
+   "In its gizzard"
+  ],
+  "explanation": "Bacteria break the leaves down there, much as in a cow’s rumen. This gives the bird a strong smell of manure."
+ },
+ "birds-hard-05": {
+  "prompt": "Besides reaching fruit, what does the toco toucan’s big bill do?",
+  "options": [
+   "Sheds body heat",
+   "Stores water",
+   "Helps it swim",
+   "Detects smells"
+  ],
+  "explanation": "By opening or closing the blood vessels in its bill, the toucan controls its temperature. It tucks it into its feathers to sleep."
+ },
+ "birds-hard-06": {
+  "prompt": "Which toe arrangement is found only in trogons?",
+  "options": [
+   "First and second toes at the back",
+   "All four toes facing forwards",
+   "Three in front and one behind",
+   "Two fused toes on each foot"
+  ],
+  "explanation": "This is called the heterodactyl foot. Woodpeckers and parrots also have two toes at the back, but the first and the fourth."
+ },
+ "birds-hard-07": {
+  "prompt": "Where are a kiwi’s nostrils?",
+  "options": [
+   "At the tip of its bill",
+   "At the base of its bill",
+   "Between its eyes",
+   "Under its wings"
+  ],
+  "explanation": "It pushes its bill into the ground and smells worms it cannot see. Other birds have their nostrils at the base of the bill."
+ },
+ "birds-hard-08": {
+  "prompt": "In which bird’s nest does the great spotted cuckoo often lay in Europe?",
+  "options": [
+   "The magpie",
+   "The blackbird",
+   "The woodpigeon",
+   "The white stork"
+  ],
+  "explanation": "Magpies that throw the egg out sometimes have their nest wrecked by the cuckoos. Many end up raising the intruder."
+ },
+ "birds-hard-09": {
+  "prompt": "Where does the harpy eagle hunt?",
+  "options": [
+   "Beneath the forest canopy",
+   "Above glaciers",
+   "Out at sea",
+   "In sandy deserts"
+  ],
+  "explanation": "Its short wings and long tail let it weave between trees, where it catches mostly sloths and monkeys."
+ },
+ "birds-hard-10": {
+  "prompt": "What shape is the common guillemot’s egg?",
+  "options": [
+   "A pear",
+   "A marble",
+   "A cylinder",
+   "A hen’s egg"
+  ],
+  "explanation": "It is laid on bare rock ledges, with no nest. The pointed shape probably helps it stay put on a slope."
+ },
+ "birds-hard-11": {
+  "prompt": "How many birds can a sociable weaver nest hold?",
+  "options": [
+   "More than two hundred",
+   "A single pair",
+   "About ten",
+   "About thirty"
+  ],
+  "explanation": "This shared straw roof with its many chambers is maintained by the whole colony. Some nests have been in use for decades."
+ },
+ "birds-hard-12": {
+  "prompt": "What does the male palm cockatoo keep time with in his display?",
+  "options": [
+   "A stick he has shaped",
+   "Two seashells",
+   "A flat stone",
+   "A hollow nut"
+  ],
+  "explanation": "He drums it against a trunk, and each bird has its own rhythm. Few animals make a tool just to produce sound."
+ },
+ "birds-hard-13": {
+  "prompt": "Where does the orange-bellied parrot breed in the wild?",
+  "options": [
+   "In Tasmania",
+   "In New Guinea",
+   "In Fiji",
+   "In New Caledonia"
+  ],
+  "explanation": "It winters on the south-east coast of Australia. It is one of the few parrots that migrate, and one of the most threatened."
+ },
+ "birds-hard-14": {
+  "prompt": "Why is the helmeted hornbill poached?",
+  "options": [
+   "Its casque can be carved",
+   "Its eggs are a delicacy",
+   "Its feet are made of horn",
+   "Its song is sought after"
+  ],
+  "explanation": "Unlike in other hornbills, this casque is solid. It is carved into ornaments, and numbers have collapsed as a result."
+ },
+ "birds-hard-15": {
+  "prompt": "Where have some central European blackcaps wintered since the 1960s?",
+  "options": [
+   "In Britain",
+   "In Iceland",
+   "In Kenya",
+   "In Finland"
+  ],
+  "explanation": "Mild winters and garden feeders have favoured a new migration route, which is passed on genetically."
+ },
+ "birds-hard-16": {
+  "prompt": "How does the common snipe make its bleating sound in flight?",
+  "options": [
+   "With its tail feathers",
+   "By blowing through its bill",
+   "By rubbing its legs together",
+   "With a throat sac"
+  ],
+  "explanation": "The male dives with tail spread, and the air makes the two outer tail feathers vibrate. The sound carries far at dusk."
+ }
+}

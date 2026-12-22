@@ -1,0 +1,482 @@
+{
+ "birds-easy-01": {
+  "prompt": "Qual è l’uccello vivente più grande?",
+  "options": [
+   "Lo struzzo",
+   "L’emù",
+   "Il casuario",
+   "Il pinguino imperatore"
+  ],
+  "explanation": "Un maschio di struzzo può superare i 2,50 m e i 120 kg. Non vola, ma corre a circa 70 km/h."
+ },
+ "birds-easy-02": {
+  "prompt": "Da dove viene il rosa del fenicottero?",
+  "options": [
+   "Dal cibo",
+   "Dall’acqua salata",
+   "Dalla luce del sole",
+   "Dal fango del nido"
+  ],
+  "explanation": "I piccoli crostacei e le alghe che filtra contengono carotenoidi, pigmenti che si depositano nelle penne. Il pulcino nasce grigio."
+ },
+ "birds-easy-03": {
+  "prompt": "Dove depone le uova il cuculo?",
+  "options": [
+   "Nel nido di un altro uccello",
+   "In una buca scavata nel suolo",
+   "Su una zattera di canne",
+   "In una torre di fango secco"
+  ],
+  "explanation": "La femmina lascia un uovo per nido, per esempio di cannaiole o pispole. I genitori adottivi allevano poi il giovane cuculo."
+ },
+ "birds-easy-04": {
+  "prompt": "Dove vivono i pinguini imperatore?",
+  "options": [
+   "In Antartide",
+   "Nell’Artico",
+   "In Alaska",
+   "In Groenlandia"
+  ],
+  "explanation": "Si riproducono sul ghiaccio marino attorno all’Antartide. Nell’Artico non vive nessun pinguino selvatico."
+ },
+ "birds-easy-05": {
+  "prompt": "Quale primato detiene il falco pellegrino?",
+  "options": [
+   "La picchiata più veloce",
+   "Il volo più lungo senza scalo",
+   "L’apertura alare maggiore",
+   "Il nido più pesante"
+  ],
+  "explanation": "Quando si lancia in picchiata su un altro uccello supera i 300 km/h. Non si conosce un animale più veloce."
+ },
+ "birds-easy-06": {
+  "prompt": "Di quale paese è simbolo il kiwi?",
+  "options": [
+   "Della Nuova Zelanda",
+   "Dell’Australia",
+   "Del Sudafrica",
+   "Del Madagascar"
+  ],
+  "explanation": "Tutte le specie di kiwi vivono solo in Nuova Zelanda. Sono uccelli notturni con ali minuscole e non volano."
+ },
+ "birds-easy-07": {
+  "prompt": "Con che cosa costruisce il nido la rondine comune?",
+  "options": [
+   "Con fango ed erba",
+   "Con rami spinosi",
+   "Con saliva indurita",
+   "Con ciottoli"
+  ],
+  "explanation": "Porta nel becco centinaia di palline di fango, le mescola con fili d’erba e le incolla a una trave o a un muro."
+ },
+ "birds-easy-08": {
+  "prompt": "Che cosa fa il pavone con il suo lungo strascico?",
+  "options": [
+   "Lo apre per corteggiare",
+   "Lo usa per nuotare",
+   "Vi nasconde le uova",
+   "Lo usa per spazzare il nido"
+  ],
+  "explanation": "Lo alza a ventaglio e lo fa vibrare davanti alle femmine. Lo perde con la muta, dopo la stagione degli amori."
+ },
+ "birds-easy-09": {
+  "prompt": "Su quale isola viveva il dodo?",
+  "options": [
+   "Mauritius",
+   "Madagascar",
+   "Zanzibar",
+   "Sant’Elena"
+  ],
+  "explanation": "Questo uccello incapace di volare scomparve nel Seicento, meno di cento anni dopo l’arrivo dei marinai con i loro ratti e maiali."
+ },
+ "birds-easy-10": {
+  "prompt": "Perché il picchio rosso maggiore tambureggia in primavera?",
+  "options": [
+   "Per segnare il territorio",
+   "Per consumare il becco",
+   "Per spaventare gli scoiattoli",
+   "Per ammorbidire la corteccia"
+  ],
+  "explanation": "Colpisce un ramo secco da dieci a venti volte al secondo. Il segnale allontana i rivali e attira una compagna."
+ },
+ "birds-easy-11": {
+  "prompt": "Perché il barbagianni vola quasi senza rumore?",
+  "options": [
+   "Le sue penne hanno bordi morbidi",
+   "Non batte mai le ali",
+   "Le sue ali sono unte d’olio",
+   "Vola con le zampe distese"
+  ],
+  "explanation": "Il bordo sfrangiato delle penne smorza il rumore dell’aria. Così sente meglio la preda, che non lo sente arrivare."
+ },
+ "birds-easy-12": {
+  "prompt": "Che cosa mangia soprattutto il martin pescatore?",
+  "options": [
+   "Piccoli pesci",
+   "Semi di canna",
+   "Api",
+   "Rane"
+  ],
+  "explanation": "Osserva l’acqua da un posatoio, si tuffa di testa e sbatte la preda contro un ramo prima di inghiottirla."
+ },
+ "birds-easy-13": {
+  "prompt": "Di quale continente è originario il pappagallino ondulato?",
+  "options": [
+   "Dell’Oceania",
+   "Del Sud America",
+   "Dell’Africa",
+   "Dell’Asia"
+  ],
+  "explanation": "Vive in grandi stormi nomadi nell’interno arido dell’Australia, dove segue le piogge e i semi."
+ },
+ "birds-easy-14": {
+  "prompt": "Come saluta il compagno la cicogna bianca al nido?",
+  "options": [
+   "Battendo il becco",
+   "Fischiando",
+   "Bubolando",
+   "Pestando le zampe"
+  ],
+  "explanation": "Da adulta è quasi priva di voce. Piega la testa all’indietro e batte velocemente le due parti del becco."
+ },
+ "birds-easy-15": {
+  "prompt": "Di che colore è la testa del germano reale maschio?",
+  "options": [
+   "Verde",
+   "Blu",
+   "Rossa",
+   "Bianca e nera"
+  ],
+  "explanation": "Le penne verdi e lucide si vedono solo per una parte dell’anno. In estate il maschio muta e somiglia alla femmina, bruna."
+ },
+ "birds-easy-16": {
+  "prompt": "Che cosa nasconde la ghiandaia in autunno?",
+  "options": [
+   "Ghiande",
+   "Piume",
+   "Chiocciole",
+   "Monete lucide"
+  ],
+  "explanation": "Ne sotterra centinaia per l’inverno. Quelle che non ritrova germogliano: così la ghiandaia pianta le querce."
+ },
+ "birds-medium-01": {
+  "prompt": "Quante dita ha lo struzzo a ogni piede?",
+  "options": [
+   "Due",
+   "Tre",
+   "Quattro",
+   "Cinque"
+  ],
+  "explanation": "È l’unico uccello con due dita per piede. Il più grande porta un’unghia spessa che fa presa sul terreno durante la corsa."
+ },
+ "birds-medium-02": {
+  "prompt": "Quale senso aiuta l’avvoltoio collorosso a trovare una carcassa sotto gli alberi?",
+  "options": [
+   "L’olfatto",
+   "L’udito",
+   "Il gusto",
+   "Il tatto"
+  ],
+  "explanation": "Pochi uccelli hanno un olfatto così fine. Percepisce da lontano i gas di una carcassa, anche se la nasconde il bosco."
+ },
+ "birds-medium-03": {
+  "prompt": "Oltre a mangiare e bere, che cosa fa il rondone comune in volo?",
+  "options": [
+   "Dorme",
+   "Depone le uova",
+   "Cambia tutte le penne",
+   "Nutre il suo piccolo"
+  ],
+  "explanation": "Fuori dal periodo di nidificazione alcuni rondoni restano in aria quasi dieci mesi. Dormono a brevi intervalli, ad alta quota."
+ },
+ "birds-medium-04": {
+  "prompt": "Quale viaggio compie ogni anno la sterna codalunga?",
+  "options": [
+   "Dall’Artico all’Antartide",
+   "Dall’Europa al deserto del Sahara",
+   "Dalla Siberia all’India",
+   "Dal Canada al Messico"
+  ],
+  "explanation": "Percorre spesso più di 70 000 km l’anno, tra andata e ritorno. Vive due estati e vede più luce di qualsiasi altro animale."
+ },
+ "birds-medium-05": {
+  "prompt": "Di che colore sono le uova di emù?",
+  "options": [
+   "Verde scuro",
+   "Bianco puro",
+   "Giallo pallido",
+   "Rosa"
+  ],
+  "explanation": "Sembrano grossi avocado e scuriscono con il tempo. Le cova il maschio da solo, per circa otto settimane, quasi senza mangiare."
+ },
+ "birds-medium-06": {
+  "prompt": "Che cosa fa la femmina del bucero rinoceronte durante la cova?",
+  "options": [
+   "Si chiude in un tronco",
+   "Cova sulla spiaggia",
+   "Cambia nido ogni notte",
+   "Porta l’uovo sotto l’ala"
+  ],
+  "explanation": "L’ingresso della cavità viene murato con fango e frutta. Resta una fessura da cui il maschio nutre la femmina e i piccoli."
+ },
+ "birds-medium-07": {
+  "prompt": "Come restano calde le uova del tacchino di boscaglia australiano?",
+  "options": [
+   "In un mucchio di foglie",
+   "Sotto entrambi i genitori",
+   "Su una pietra al sole",
+   "Incollate sotto un ramo"
+  ],
+  "explanation": "Le foglie si scaldano marcendo, come un compost. Il maschio ne aggiunge o ne toglie per restare intorno ai 34 °C."
+ },
+ "birds-medium-08": {
+  "prompt": "Per che cosa è nota l’uccello lira superba?",
+  "options": [
+   "Imita i suoni che sente",
+   "Vive senza mai bere",
+   "Cambia colore a piacere",
+   "Caccia di notte in gruppo"
+  ],
+  "explanation": "Il maschio inserisce nel canto i versi di molti altri uccelli. In cattività alcuni hanno ripreso rumori umani."
+ },
+ "birds-medium-09": {
+  "prompt": "Come si nasconde la pernice bianca in inverno?",
+  "options": [
+   "Il piumaggio diventa bianco",
+   "Va a vivere sottoterra",
+   "Si copre di muschio",
+   "Si tinge con il fango"
+  ],
+  "explanation": "Muta più volte l’anno: grigio-bruna tra le pietre in estate, bianca sulla neve. Le zampe piumate le fanno da racchette."
+ },
+ "birds-medium-10": {
+  "prompt": "Come apre una chiocciola il tordo bottaccio?",
+  "options": [
+   "Sbattendola su una pietra",
+   "Lasciandola seccare al sole",
+   "Gettandola nell’acqua",
+   "Forando il guscio con la zampa"
+  ],
+  "explanation": "Torna spesso alla stessa pietra, la sua «incudine», che resta circondata da gusci rotti."
+ },
+ "birds-medium-11": {
+  "prompt": "Di quanto può girare la testa una civetta delle nevi?",
+  "options": [
+   "Circa 270 gradi",
+   "Circa 90 gradi",
+   "Circa 180 gradi",
+   "Un giro intero, 360 gradi"
+  ],
+  "explanation": "I suoi occhi quasi non si muovono nelle orbite. Rimediano quattordici vertebre nel collo, il doppio delle nostre."
+ },
+ "birds-medium-12": {
+  "prompt": "Come uccide un serpente il serpentario?",
+  "options": [
+   "A calci",
+   "Annegandolo",
+   "Soffocandolo con le ali",
+   "Sputandogli addosso"
+  ],
+  "explanation": "Questo rapace camminatore colpisce con una forza pari a più volte il suo peso. Le lunghe zampe squamose lo proteggono dai morsi."
+ },
+ "birds-medium-13": {
+  "prompt": "A che cosa serve il becco incrociato del crociere?",
+  "options": [
+   "Ad aprire le pigne",
+   "A bere nelle fessure",
+   "A tagliare le foglie",
+   "A pettinarsi le penne"
+  ],
+  "explanation": "Infila le punte incrociate sotto una squama, la solleva e prende il seme con la lingua."
+ },
+ "birds-medium-14": {
+  "prompt": "Dove viaggiano i pulcini dello svasso maggiore nei primi giorni?",
+  "options": [
+   "Sul dorso di un genitore",
+   "In una tasca sul ventre",
+   "Sotto una foglia di ninfea",
+   "Nel becco del padre"
+  ],
+  "explanation": "Appena nati si arrampicano tra le penne di un genitore, al caldo e lontano dai lucci."
+ },
+ "birds-medium-15": {
+  "prompt": "Come difendono il nido i giovani di upupa?",
+  "options": [
+   "Con un odore ripugnante",
+   "Con scariche elettriche",
+   "Fingendosi morti a lungo",
+   "Costruendo una porta"
+  ],
+  "explanation": "Producono una secrezione maleodorante, schizzano gli escrementi e sibilano come un serpente."
+ },
+ "birds-medium-16": {
+  "prompt": "Di che cosa si nutre quasi solo il falco pescatore?",
+  "options": [
+   "Di pesci",
+   "Di conigli",
+   "Di molluschi",
+   "Di anatre"
+  ],
+  "explanation": "Si tuffa con le zampe in avanti. Un dito reversibile e cuscinetti ruvidi lo aiutano a trattenere la preda scivolosa."
+ },
+ "birds-hard-01": {
+  "prompt": "Quale catena montuosa attraversa l’oca indiana in migrazione?",
+  "options": [
+   "L’Himalaya",
+   "Le Ande",
+   "Gli Urali",
+   "Le Montagne Rocciose"
+  ],
+  "explanation": "La sua emoglobina cattura bene l’ossigeno anche quando è scarso. Oche con trasmettitore sono state seguite oltre i 7000 m."
+ },
+ "birds-hard-02": {
+  "prompt": "Che distanza può coprire in volo una pittima minore senza posarsi?",
+  "options": [
+   "Oltre 11 000 km",
+   "Circa 1000 km",
+   "Circa 3000 km",
+   "Circa 6000 km"
+  ],
+  "explanation": "Alcune collegano l’Alaska alla Nuova Zelanda o all’Australia in otto-undici giorni, senza mangiare né bere."
+ },
+ "birds-hard-03": {
+  "prompt": "Quale metallo contiene il pigmento rosso delle penne del turaco violaceo?",
+  "options": [
+   "Rame",
+   "Ferro",
+   "Zinco",
+   "Argento"
+  ],
+  "explanation": "La turacina esiste solo nei turachi. Contiene circa il 7 % di rame, ricavato da frutti e gemme."
+ },
+ "birds-hard-04": {
+  "prompt": "Dove fa fermentare le foglie l’hoazin?",
+  "options": [
+   "Nel gozzo",
+   "Nei polmoni",
+   "Nel fegato",
+   "Nel ventriglio"
+  ],
+  "explanation": "Lì i batteri scompongono le foglie, un po’ come nel rumine di una mucca. Per questo ha un forte odore di letame."
+ },
+ "birds-hard-05": {
+  "prompt": "Oltre a raccogliere frutti, a che cosa serve il grande becco del tucano toco?",
+  "options": [
+   "A disperdere calore",
+   "A conservare acqua",
+   "A nuotare meglio",
+   "A percepire odori"
+  ],
+  "explanation": "Aprendo o chiudendo i vasi sanguigni del becco, il tucano regola la temperatura. Per dormire lo infila tra le penne."
+ },
+ "birds-hard-06": {
+  "prompt": "Quale disposizione delle dita esiste solo nei trogoni?",
+  "options": [
+   "Il 1° e il 2° all’indietro",
+   "Tutte e quattro in avanti",
+   "Tre davanti e uno dietro",
+   "Due dita saldate per zampa"
+  ],
+  "explanation": "È il piede eterodattilo. Anche picchi e pappagalli hanno due dita dietro, ma sono il primo e il quarto."
+ },
+ "birds-hard-07": {
+  "prompt": "Dove si trovano le narici del kiwi?",
+  "options": [
+   "Sulla punta del becco",
+   "Alla base del becco",
+   "Tra gli occhi",
+   "Sotto le ali"
+  ],
+  "explanation": "Infila il becco nel terreno e fiuta i vermi che non vede. Gli altri uccelli hanno le narici alla base del becco."
+ },
+ "birds-hard-08": {
+  "prompt": "Nel nido di quale uccello depone spesso il cuculo dal ciuffo in Europa?",
+  "options": [
+   "La gazza",
+   "Il merlo",
+   "Il colombaccio",
+   "La cicogna bianca"
+  ],
+  "explanation": "Le gazze che buttano fuori l’uovo si ritrovano a volte il nido devastato dai cuculi. Molte finiscono per allevare l’intruso."
+ },
+ "birds-hard-09": {
+  "prompt": "Dove caccia l’arpia?",
+  "options": [
+   "Sotto la volta della foresta",
+   "Sopra i ghiacciai",
+   "In mare aperto",
+   "Nei deserti di sabbia"
+  ],
+  "explanation": "Le ali corte e la coda lunga le permettono di zigzagare tra gli alberi. Lì cattura soprattutto bradipi e scimmie."
+ },
+ "birds-hard-10": {
+  "prompt": "Che forma ha l’uovo dell’uria comune?",
+  "options": [
+   "Di pera",
+   "Di biglia",
+   "Di cilindro",
+   "Di uovo di gallina"
+  ],
+  "explanation": "È deposto sulla cengia rocciosa, senza nido. La forma appuntita aiuterebbe a tenerlo fermo in pendenza."
+ },
+ "birds-hard-11": {
+  "prompt": "Quanti uccelli può ospitare un nido di tessitore sociale?",
+  "options": [
+   "Più di duecento",
+   "Una sola coppia",
+   "Una decina",
+   "Una trentina"
+  ],
+  "explanation": "Tutta la colonia cura questo tetto di paglia comune pieno di camere. Alcuni nidi sono in uso da decenni."
+ },
+ "birds-hard-12": {
+  "prompt": "Con che cosa tiene il ritmo il cacatua delle palme maschio nella parata?",
+  "options": [
+   "Un bastone che ha tagliato",
+   "Due conchiglie",
+   "Una pietra piatta",
+   "Una noce vuota"
+  ],
+  "explanation": "Lo batte contro un tronco, e ogni uccello ha il suo ritmo. Pochi animali fabbricano uno strumento per fare suoni."
+ },
+ "birds-hard-13": {
+  "prompt": "Dove si riproduce in natura il parrocchetto ventrearancio?",
+  "options": [
+   "In Tasmania",
+   "In Nuova Guinea",
+   "Alle Figi",
+   "In Nuova Caledonia"
+  ],
+  "explanation": "Sverna sulla costa sudorientale dell’Australia. È uno dei pochi pappagalli migratori e tra i più minacciati."
+ },
+ "birds-hard-14": {
+  "prompt": "Perché il bucero dall’elmo è vittima dei bracconieri?",
+  "options": [
+   "Il suo casco si può scolpire",
+   "Le sue uova sono una prelibatezza",
+   "Le sue zampe sono di corno",
+   "Il suo canto è ricercato"
+  ],
+  "explanation": "A differenza degli altri buceri, il suo casco è pieno. Se ne ricavano oggetti scolpiti, e le popolazioni sono crollate."
+ },
+ "birds-hard-15": {
+  "prompt": "Dove svernano dagli anni Sessanta alcune capinere dell’Europa centrale?",
+  "options": [
+   "In Gran Bretagna",
+   "In Islanda",
+   "In Kenya",
+   "In Finlandia"
+  ],
+  "explanation": "Inverni miti e mangiatoie nei giardini hanno favorito una nuova rotta migratoria, trasmessa geneticamente."
+ },
+ "birds-hard-16": {
+  "prompt": "Come produce il beccaccino il suo belato in volo?",
+  "options": [
+   "Con le penne della coda",
+   "Soffiando nel becco",
+   "Sfregando le zampe",
+   "Con una sacca sulla gola"
+  ],
+  "explanation": "Il maschio si lancia in picchiata a coda aperta e l’aria fa vibrare le due timoniere esterne. Al tramonto si sente da lontano."
+ }
+}

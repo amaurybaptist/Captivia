@@ -1,0 +1,482 @@
+{
+ "birds-easy-01": {
+  "prompt": "Welcher ist der größte lebende Vogel?",
+  "options": [
+   "Der Strauß",
+   "Der Emu",
+   "Der Kasuar",
+   "Der Kaiserpinguin"
+  ],
+  "explanation": "Ein Straußenhahn kann über 2,50 m hoch und mehr als 120 kg schwer werden. Er fliegt nicht, läuft aber rund 70 km/h schnell."
+ },
+ "birds-easy-02": {
+  "prompt": "Woher kommt die rosa Farbe des Flamingos?",
+  "options": [
+   "Aus der Nahrung",
+   "Aus dem Salzwasser",
+   "Vom Sonnenlicht",
+   "Vom Schlamm des Nestes"
+  ],
+  "explanation": "Die Krebstierchen und Algen, die er filtert, enthalten Carotinoide. Diese Farbstoffe lagern sich in den Federn ab. Küken schlüpfen grau."
+ },
+ "birds-easy-03": {
+  "prompt": "Wohin legt der Kuckuck seine Eier?",
+  "options": [
+   "In fremde Vogelnester",
+   "In ein Erdloch",
+   "Auf ein Schilffloß",
+   "In einen Turm aus Lehm"
+  ],
+  "explanation": "Das Weibchen legt je ein Ei in ein Nest, etwa von Rohrsängern oder Piepern. Die Wirtseltern ziehen den jungen Kuckuck auf."
+ },
+ "birds-easy-04": {
+  "prompt": "Wo leben Kaiserpinguine?",
+  "options": [
+   "In der Antarktis",
+   "In der Arktis",
+   "In Alaska",
+   "Auf Grönland"
+  ],
+  "explanation": "Sie brüten auf dem Meereis rund um die Antarktis. In der Arktis lebt kein Pinguin in freier Wildbahn."
+ },
+ "birds-easy-05": {
+  "prompt": "Welchen Rekord hält der Wanderfalke?",
+  "options": [
+   "Den schnellsten Sturzflug",
+   "Den längsten Nonstop-Flug",
+   "Die größte Spannweite",
+   "Das schwerste Nest"
+  ],
+  "explanation": "Im Sturzflug auf einen anderen Vogel erreicht er über 300 km/h. Ein schnelleres Tier ist nicht bekannt."
+ },
+ "birds-easy-06": {
+  "prompt": "Welches Land hat den Kiwi als Wahrzeichen?",
+  "options": [
+   "Neuseeland",
+   "Australien",
+   "Südafrika",
+   "Madagaskar"
+  ],
+  "explanation": "Alle Kiwi-Arten leben nur in Neuseeland. Die nachtaktiven Vögel haben winzige Flügel und können nicht fliegen."
+ },
+ "birds-easy-07": {
+  "prompt": "Woraus baut die Rauchschwalbe ihr Nest?",
+  "options": [
+   "Aus Lehm und Halmen",
+   "Aus Dornenzweigen",
+   "Aus hartem Speichel",
+   "Aus Kieselsteinen"
+  ],
+  "explanation": "Sie trägt Hunderte Lehmklümpchen im Schnabel herbei, mischt sie mit Halmen und klebt sie an einen Balken oder eine Wand."
+ },
+ "birds-easy-08": {
+  "prompt": "Was macht der Pfau mit seiner langen Schleppe?",
+  "options": [
+   "Er wirbt um Weibchen",
+   "Er schwimmt damit",
+   "Er versteckt darin Eier",
+   "Er fegt damit sein Nest"
+  ],
+  "explanation": "Er stellt sie zum Rad auf und lässt sie vor den Hennen zittern. Nach der Balzzeit verliert er sie in der Mauser."
+ },
+ "birds-easy-09": {
+  "prompt": "Auf welcher Insel lebte der Dodo?",
+  "options": [
+   "Mauritius",
+   "Madagaskar",
+   "Sansibar",
+   "St. Helena"
+  ],
+  "explanation": "Der flugunfähige Vogel starb im 17. Jahrhundert aus, keine hundert Jahre nach der Ankunft der Seeleute mit ihren Ratten und Schweinen."
+ },
+ "birds-easy-10": {
+  "prompt": "Warum trommelt der Buntspecht im Frühling?",
+  "options": [
+   "Er markiert sein Revier",
+   "Er kürzt seinen Schnabel",
+   "Er vertreibt Eichhörnchen",
+   "Er weicht die Rinde auf"
+  ],
+  "explanation": "Er schlägt zehn- bis zwanzigmal pro Sekunde auf einen trockenen Ast. Das hält Rivalen fern und lockt eine Partnerin an."
+ },
+ "birds-easy-11": {
+  "prompt": "Warum fliegt die Schleiereule fast lautlos?",
+  "options": [
+   "Ihre Federn haben weiche Säume",
+   "Sie schlägt nie mit den Flügeln",
+   "Ihre Flügel sind eingeölt",
+   "Sie fliegt mit gestreckten Beinen"
+  ],
+  "explanation": "Die Fransen an ihren Federn dämpfen das Rauschen der Luft. So hört sie ihre Beute besser, und die Beute hört sie nicht kommen."
+ },
+ "birds-easy-12": {
+  "prompt": "Was frisst der Eisvogel vor allem?",
+  "options": [
+   "Kleine Fische",
+   "Schilfsamen",
+   "Bienen",
+   "Frösche"
+  ],
+  "explanation": "Er lauert auf einem Ansitz, taucht kopfüber ein und schlägt die Beute vor dem Schlucken gegen einen Ast."
+ },
+ "birds-easy-13": {
+  "prompt": "Von welchem Kontinent stammt der Wellensittich?",
+  "options": [
+   "Aus Ozeanien",
+   "Aus Südamerika",
+   "Aus Afrika",
+   "Aus Asien"
+  ],
+  "explanation": "Er lebt in großen, umherziehenden Schwärmen im trockenen Inneren Australiens und folgt dort Regen und Samen."
+ },
+ "birds-easy-14": {
+  "prompt": "Wie begrüßt der Weißstorch seinen Partner am Nest?",
+  "options": [
+   "Mit Schnabelklappern",
+   "Mit Pfeifen",
+   "Mit Heulen",
+   "Mit Fußstampfen"
+  ],
+  "explanation": "Erwachsene Störche haben kaum eine Stimme. Sie werfen den Kopf zurück und schlagen die Schnabelhälften schnell aufeinander."
+ },
+ "birds-easy-15": {
+  "prompt": "Welche Farbe hat der Kopf des Stockerpels?",
+  "options": [
+   "Grün",
+   "Blau",
+   "Rot",
+   "Schwarz-weiß"
+  ],
+  "explanation": "Die schillernd grünen Federn trägt er nur einen Teil des Jahres. Im Sommer mausert er und ähnelt dem braunen Weibchen."
+ },
+ "birds-easy-16": {
+  "prompt": "Was versteckt der Eichelhäher im Herbst?",
+  "options": [
+   "Eicheln",
+   "Federn",
+   "Schnecken",
+   "Glänzende Münzen"
+  ],
+  "explanation": "Er vergräbt Hunderte davon für den Winter. Was er nicht wiederfindet, keimt: So pflanzt der Häher Eichen."
+ },
+ "birds-medium-01": {
+  "prompt": "Wie viele Zehen hat ein Strauß an jedem Fuß?",
+  "options": [
+   "Zwei",
+   "Drei",
+   "Vier",
+   "Fünf"
+  ],
+  "explanation": "Er ist der einzige Vogel mit zwei Zehen je Fuß. Die größere trägt einen dicken Nagel, der beim Laufen Halt gibt."
+ },
+ "birds-medium-02": {
+  "prompt": "Mit welchem Sinn findet der Truthahngeier Aas unter Bäumen?",
+  "options": [
+   "Geruch",
+   "Gehör",
+   "Geschmack",
+   "Tastsinn"
+  ],
+  "explanation": "Kaum ein Vogel riecht so gut. Er nimmt die Gase eines Kadavers von Weitem wahr, selbst unter dem Blätterdach."
+ },
+ "birds-medium-03": {
+  "prompt": "Was tut der Mauersegler im Flug außer fressen und trinken?",
+  "options": [
+   "Er schläft",
+   "Er legt Eier",
+   "Er mausert auf einmal",
+   "Er füttert sein Junges"
+  ],
+  "explanation": "Außerhalb der Brutzeit bleiben manche Mauersegler fast zehn Monate in der Luft. Sie schlafen in kurzen Phasen in großer Höhe."
+ },
+ "birds-medium-04": {
+  "prompt": "Welche Reise macht die Küstenseeschwalbe jedes Jahr?",
+  "options": [
+   "Arktis bis Antarktis",
+   "Europa bis in die Sahara",
+   "Sibirien bis nach Indien",
+   "Kanada bis nach Mexiko"
+  ],
+  "explanation": "Hin und zurück legt sie oft mehr als 70 000 km im Jahr zurück. Sie erlebt zwei Sommer und mehr Tageslicht als jedes andere Tier."
+ },
+ "birds-medium-05": {
+  "prompt": "Welche Farbe haben Emu-Eier?",
+  "options": [
+   "Dunkelgrün",
+   "Reinweiß",
+   "Blassgelb",
+   "Rosa"
+  ],
+  "explanation": "Sie sehen aus wie große Avocados und werden mit der Zeit dunkler. Der Hahn brütet sie allein aus, rund acht Wochen lang und fast ohne zu fressen."
+ },
+ "birds-medium-06": {
+  "prompt": "Was macht das Weibchen des Rhinozeroshornvogels beim Brüten?",
+  "options": [
+   "Es mauert sich ein",
+   "Es brütet am Strand",
+   "Es wechselt jede Nacht das Nest",
+   "Es trägt das Ei unter dem Flügel"
+  ],
+  "explanation": "Der Eingang der Baumhöhle wird mit Schlamm und Früchten verschlossen. Durch einen Spalt füttert das Männchen Weibchen und Küken."
+ },
+ "birds-medium-07": {
+  "prompt": "Wie bleiben die Eier des Buschhuhns warm?",
+  "options": [
+   "In einem Laubhaufen",
+   "Unter beiden Eltern zugleich",
+   "Auf einem sonnigen Stein",
+   "Unter einem Ast klebend"
+  ],
+  "explanation": "Das Laub erwärmt sich beim Verrotten wie Kompost. Der Hahn legt nach oder trägt ab, damit es bei etwa 34 °C bleibt."
+ },
+ "birds-medium-08": {
+  "prompt": "Wofür ist der Graurücken-Leierschwanz bekannt?",
+  "options": [
+   "Er ahmt Geräusche nach",
+   "Er trinkt niemals Wasser",
+   "Er wechselt die Farbe",
+   "Er jagt nachts in Gruppen"
+  ],
+  "explanation": "Das Männchen baut die Rufe vieler anderer Vögel in seinen Gesang ein. In Gefangenschaft übernahmen manche auch menschliche Geräusche."
+ },
+ "birds-medium-09": {
+  "prompt": "Wie tarnt sich das Alpenschneehuhn im Winter?",
+  "options": [
+   "Sein Gefieder wird weiß",
+   "Es lebt unter der Erde",
+   "Es bedeckt sich mit Moos",
+   "Es färbt sich mit Schlamm"
+  ],
+  "explanation": "Es mausert mehrmals im Jahr: graubraun zwischen Steinen im Sommer, weiß im Schnee. Die befiederten Füße wirken wie Schneeschuhe."
+ },
+ "birds-medium-10": {
+  "prompt": "Wie öffnet die Singdrossel eine Schnecke?",
+  "options": [
+   "Sie schlägt sie auf einen Stein",
+   "Sie lässt sie in der Sonne trocknen",
+   "Sie wirft sie ins Wasser",
+   "Sie durchbohrt das Haus mit dem Fuß"
+  ],
+  "explanation": "Oft nutzt sie immer denselben Stein, ihre „Drosselschmiede“. Rundherum liegen dann zerbrochene Schneckenhäuser."
+ },
+ "birds-medium-11": {
+  "prompt": "Wie weit kann eine Schneeeule den Kopf drehen?",
+  "options": [
+   "Etwa 270 Grad",
+   "Etwa 90 Grad",
+   "Etwa 180 Grad",
+   "Einmal rundum, 360 Grad"
+  ],
+  "explanation": "Ihre Augen sind in den Höhlen kaum beweglich. Vierzehn Halswirbel, doppelt so viele wie bei uns, gleichen das aus."
+ },
+ "birds-medium-12": {
+  "prompt": "Wie tötet der Sekretär eine Schlange?",
+  "options": [
+   "Mit Fußtritten",
+   "Er ertränkt sie",
+   "Er erstickt sie mit den Flügeln",
+   "Er bespuckt sie"
+  ],
+  "explanation": "Der Laufgreifvogel tritt mit einem Mehrfachen seines Körpergewichts zu. Lange, beschuppte Beine schützen ihn vor Bissen."
+ },
+ "birds-medium-13": {
+  "prompt": "Wozu dient der gekreuzte Schnabel des Fichtenkreuzschnabels?",
+  "options": [
+   "Zum Öffnen von Zapfen",
+   "Zum Trinken aus Ritzen",
+   "Zum Schneiden von Blättern",
+   "Zum Kämmen des Gefieders"
+  ],
+  "explanation": "Er schiebt die gekreuzten Spitzen unter eine Schuppe, spreizt sie ab und holt den Samen mit der Zunge heraus."
+ },
+ "birds-medium-14": {
+  "prompt": "Wo reisen die Küken des Haubentauchers in den ersten Tagen?",
+  "options": [
+   "Auf dem Rücken der Eltern",
+   "In einer Bauchtasche",
+   "Unter einem Seerosenblatt",
+   "Im Schnabel des Vaters"
+  ],
+  "explanation": "Gleich nach dem Schlüpfen klettern sie ins Gefieder eines Elternteils: warm und sicher vor Hechten."
+ },
+ "birds-medium-15": {
+  "prompt": "Wie verteidigen junge Wiedehopfe ihr Nest?",
+  "options": [
+   "Mit üblem Gestank",
+   "Mit Stromschlägen",
+   "Sie stellen sich tot",
+   "Sie bauen eine Tür"
+  ],
+  "explanation": "Sie geben ein stinkendes Sekret ab, verspritzen Kot und zischen wie eine Schlange."
+ },
+ "birds-medium-16": {
+  "prompt": "Wovon lebt der Fischadler fast ausschließlich?",
+  "options": [
+   "Von Fischen",
+   "Von Kaninchen",
+   "Von Muscheln",
+   "Von Enten"
+  ],
+  "explanation": "Er stößt mit den Füßen voran ins Wasser. Eine Wendezehe und raue Ballen helfen ihm, die glatte Beute zu halten."
+ },
+ "birds-hard-01": {
+  "prompt": "Welches Gebirge überquert die Streifengans auf dem Zug?",
+  "options": [
+   "Den Himalaja",
+   "Die Anden",
+   "Den Ural",
+   "Die Rocky Mountains"
+  ],
+  "explanation": "Ihr Hämoglobin bindet Sauerstoff auch dann gut, wenn er knapp ist. Besenderte Gänse wurden in über 7 000 m Höhe geortet."
+ },
+ "birds-hard-02": {
+  "prompt": "Wie weit kann eine Pfuhlschnepfe ohne Zwischenlandung fliegen?",
+  "options": [
+   "Über 11 000 km",
+   "Etwa 1 000 km",
+   "Etwa 3 000 km",
+   "Etwa 6 000 km"
+  ],
+  "explanation": "Manche fliegen in acht bis elf Tagen von Alaska nach Neuseeland oder Australien, ohne zu fressen oder zu trinken."
+ },
+ "birds-hard-03": {
+  "prompt": "Welches Metall enthält der rote Farbstoff in den Federn des Schildturakos?",
+  "options": [
+   "Kupfer",
+   "Eisen",
+   "Zink",
+   "Silber"
+  ],
+  "explanation": "Turacin kommt nur bei Turakos vor. Es enthält rund 7 % Kupfer, das aus Früchten und Knospen stammt."
+ },
+ "birds-hard-04": {
+  "prompt": "Wo lässt der Hoatzin die gefressenen Blätter gären?",
+  "options": [
+   "Im Kropf",
+   "In der Lunge",
+   "In der Leber",
+   "Im Muskelmagen"
+  ],
+  "explanation": "Dort zersetzen Bakterien die Blätter, ähnlich wie im Pansen einer Kuh. Daher riecht der Vogel stark nach Mist."
+ },
+ "birds-hard-05": {
+  "prompt": "Wozu dient der große Schnabel des Riesentukans außer zum Fressen?",
+  "options": [
+   "Er gibt Wärme ab",
+   "Er speichert Wasser",
+   "Er hilft beim Schwimmen",
+   "Er erkennt Gerüche"
+  ],
+  "explanation": "Indem er die Blutgefäße im Schnabel öffnet oder schließt, steuert der Tukan seine Temperatur. Zum Schlafen steckt er ihn ins Gefieder."
+ },
+ "birds-hard-06": {
+  "prompt": "Welche Zehenstellung gibt es nur bei Trogonen?",
+  "options": [
+   "1. und 2. Zehe nach hinten",
+   "Alle vier Zehen nach vorn",
+   "Drei vorn und eine hinten",
+   "Zwei verwachsene Zehen"
+  ],
+  "explanation": "Man nennt das heterodaktyl. Auch Spechte und Papageien haben zwei Zehen hinten, aber die erste und die vierte."
+ },
+ "birds-hard-07": {
+  "prompt": "Wo sitzen die Nasenlöcher des Kiwis?",
+  "options": [
+   "An der Schnabelspitze",
+   "An der Schnabelwurzel",
+   "Zwischen den Augen",
+   "Unter den Flügeln"
+  ],
+  "explanation": "Er steckt den Schnabel in den Boden und riecht Würmer, die er nicht sieht. Andere Vögel haben die Nasenlöcher an der Schnabelwurzel."
+ },
+ "birds-hard-08": {
+  "prompt": "In wessen Nest legt der Häherkuckuck in Europa oft?",
+  "options": [
+   "Elster",
+   "Amsel",
+   "Ringeltaube",
+   "Weißstorch"
+  ],
+  "explanation": "Werfen Elstern das Ei hinaus, verwüsten die Kuckucke manchmal das Nest. Viele ziehen den Eindringling daher auf."
+ },
+ "birds-hard-09": {
+  "prompt": "Wo jagt die Harpyie?",
+  "options": [
+   "Unter dem Kronendach",
+   "Über Gletschern",
+   "Auf hoher See",
+   "In Sandwüsten"
+  ],
+  "explanation": "Kurze Flügel und ein langer Schwanz lassen sie zwischen Bäumen manövrieren. Dort fängt sie vor allem Faultiere und Affen."
+ },
+ "birds-hard-10": {
+  "prompt": "Welche Form hat das Ei der Trottellumme?",
+  "options": [
+   "Birnenförmig",
+   "Kugelrund",
+   "Zylindrisch",
+   "Wie ein Hühnerei"
+  ],
+  "explanation": "Es liegt ohne Nest auf dem nackten Felssims. Die spitze Form hilft vermutlich, dass es auf der Schräge liegen bleibt."
+ },
+ "birds-hard-11": {
+  "prompt": "Wie viele Vögel fasst ein Nest des Siedelwebers?",
+  "options": [
+   "Über zweihundert",
+   "Nur ein Paar",
+   "Etwa zehn",
+   "Etwa dreißig"
+  ],
+  "explanation": "Das gemeinsame Strohdach mit vielen Kammern wird von der ganzen Kolonie gepflegt. Manche Nester sind seit Jahrzehnten in Gebrauch."
+ },
+ "birds-hard-12": {
+  "prompt": "Womit gibt der männliche Palmkakadu bei der Balz den Takt?",
+  "options": [
+   "Mit einem selbst gekürzten Stock",
+   "Mit zwei Muschelschalen",
+   "Mit einem flachen Stein",
+   "Mit einer hohlen Nuss"
+  ],
+  "explanation": "Er trommelt damit an einen Stamm, und jeder Vogel hat seinen eigenen Rhythmus. Kaum ein Tier stellt ein Werkzeug für Klänge her."
+ },
+ "birds-hard-13": {
+  "prompt": "Wo brütet der Goldbauchsittich in freier Wildbahn?",
+  "options": [
+   "In Tasmanien",
+   "In Neuguinea",
+   "Auf Fidschi",
+   "In Neukaledonien"
+  ],
+  "explanation": "Er überwintert an der Südostküste Australiens. Er ist einer der wenigen ziehenden Papageien und stark bedroht."
+ },
+ "birds-hard-14": {
+  "prompt": "Warum wird der Schildschnabel gewildert?",
+  "options": [
+   "Sein Helm lässt sich schnitzen",
+   "Seine Eier gelten als Delikatesse",
+   "Seine Füße sind aus Horn",
+   "Sein Gesang ist begehrt"
+  ],
+  "explanation": "Anders als bei anderen Hornvögeln ist der Helm massiv. Daraus werden Schmuckstücke geschnitzt; die Bestände sind eingebrochen."
+ },
+ "birds-hard-15": {
+  "prompt": "Wo überwintern seit den 1960er-Jahren manche Mönchsgrasmücken aus Mitteleuropa?",
+  "options": [
+   "In Großbritannien",
+   "In Island",
+   "In Kenia",
+   "In Finnland"
+  ],
+  "explanation": "Milde Winter und Futterstellen in Gärten haben dort eine neue Zugroute begünstigt, die vererbt wird."
+ },
+ "birds-hard-16": {
+  "prompt": "Wie erzeugt die Bekassine im Flug ihr „Meckern“?",
+  "options": [
+   "Mit den Schwanzfedern",
+   "Sie bläst durch den Schnabel",
+   "Sie reibt die Beine aneinander",
+   "Mit einem Kehlsack"
+  ],
+  "explanation": "Das Männchen stürzt mit gespreiztem Schwanz herab, die Luft lässt die äußeren Steuerfedern vibrieren. Man hört es weit in der Dämmerung."
+ }
+}

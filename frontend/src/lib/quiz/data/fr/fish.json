@@ -1,0 +1,482 @@
+{
+ "fish-easy-01": {
+  "prompt": "Où le poisson-clown se met-il à l’abri ?",
+  "options": [
+   "Dans une anémone",
+   "Dans le sable",
+   "Sous une tortue",
+   "Dans une éponge"
+  ],
+  "explanation": "Le mucus qui recouvre son corps le protège des tentacules urticants. En échange, il chasse des poissons qui mangent l’anémone."
+ },
+ "fish-easy-02": {
+  "prompt": "Quel est le plus grand poisson du monde ?",
+  "options": [
+   "Le requin-baleine",
+   "Le grand requin blanc",
+   "L’espadon",
+   "La raie manta"
+  ],
+  "explanation": "Il peut dépasser 12 m et se nourrit de plancton et de petits poissons, en filtrant l’eau."
+ },
+ "fish-easy-03": {
+  "prompt": "Qui porte les œufs chez les hippocampes ?",
+  "options": [
+   "Le mâle",
+   "La femelle",
+   "Les deux parents",
+   "Personne, ils flottent"
+  ],
+  "explanation": "La femelle les dépose dans sa poche ventrale. Quelques semaines plus tard, il met au monde des hippocampes miniatures."
+ },
+ "fish-easy-04": {
+  "prompt": "Que fait un poisson porc-épic menacé ?",
+  "options": [
+   "Il se gonfle d’eau",
+   "Il fait le mort",
+   "Il s’enterre",
+   "Il change d’océan"
+  ],
+  "explanation": "Il avale de l’eau jusqu’à devenir une boule, piquants dressés. L’effrayer pour une photo l’épuise : on le laisse tranquille."
+ },
+ "fish-easy-05": {
+  "prompt": "Où le saumon atlantique revient-il pour pondre ?",
+  "options": [
+   "Dans sa rivière natale",
+   "En pleine mer, au large",
+   "Dans un lac salé",
+   "Sur une plage"
+  ],
+  "explanation": "Il reconnaît l’odeur de l’eau de son enfance et remonte le courant, en sautant les chutes qu’il peut franchir."
+ },
+ "fish-easy-06": {
+  "prompt": "Pourquoi un bocal ne convient-il pas à un poisson rouge ?",
+  "options": [
+   "Il manque d’eau et d’oxygène",
+   "Il y voit trop bien",
+   "L’eau y est beaucoup trop calme",
+   "Le verre l’endort"
+  ],
+  "explanation": "Il peut dépasser 20 cm et vivre plus de quinze ans. Il lui faut un grand volume d’eau filtrée, ou un bassin."
+ },
+ "fish-easy-07": {
+  "prompt": "De quoi le squelette du grand requin blanc est-il fait ?",
+  "options": [
+   "De cartilage",
+   "D’os creux",
+   "De corail",
+   "D’ivoire"
+  ],
+  "explanation": "Tous les requins et les raies ont un squelette cartilagineux, plus léger que l’os. Leurs dents se remplacent toute la vie."
+ },
+ "fish-easy-08": {
+  "prompt": "Où se trouvent les yeux d’une plie adulte ?",
+  "options": [
+   "Du même côté du corps",
+   "Un de chaque côté",
+   "Sous le ventre",
+   "Au bout de la queue"
+  ],
+  "explanation": "Le jeune poisson est symétrique. Un œil migre ensuite, et le poisson passe sa vie couché sur le fond."
+ },
+ "fish-easy-09": {
+  "prompt": "Pourquoi l’exocet, ou poisson volant, sort-il de l’eau ?",
+  "options": [
+   "Pour fuir un prédateur",
+   "Pour respirer de l’air",
+   "Pour attraper des oiseaux",
+   "Pour se sécher"
+  ],
+  "explanation": "Il jaillit à grande vitesse et plane sur ses larges nageoires, parfois sur plus de cent mètres."
+ },
+ "fish-easy-10": {
+  "prompt": "Pourquoi ne faut-il pas toucher une rascasse volante ?",
+  "options": [
+   "Ses épines sont venimeuses",
+   "Elle mord très fort",
+   "Elle donne des décharges",
+   "Sa peau est brûlante"
+  ],
+  "explanation": "Une piqûre est très douloureuse. Originaire de l’Indo-Pacifique, elle est devenue envahissante aux Caraïbes."
+ },
+ "fish-easy-11": {
+  "prompt": "Que peut produire l’anguille électrique ?",
+  "options": [
+   "Plusieurs centaines de volts",
+   "Une lumière verte aveuglante",
+   "De la vapeur",
+   "Un son aigu et mortel"
+  ],
+  "explanation": "Ses décharges assomment une proie. De faibles impulsions lui servent aussi à se repérer dans l’eau trouble."
+ },
+ "fish-easy-12": {
+  "prompt": "Pourquoi ne met-on pas deux combattants mâles ensemble ?",
+  "options": [
+   "Ils se battent",
+   "Ils se ressemblent trop",
+   "Ils cessent de manger",
+   "Ils changent de sexe"
+  ],
+  "explanation": "Les mâles défendent leur territoire, parfois jusqu’à la mort. Chacun a besoin d’un bac chauffé et planté."
+ },
+ "fish-easy-13": {
+  "prompt": "Où les anguilles d’Europe vont-elles se reproduire ?",
+  "options": [
+   "Dans la mer des Sargasses",
+   "Dans le lac Léman, en Suisse",
+   "En mer du Nord",
+   "Dans la mer Noire"
+  ],
+  "explanation": "Elles traversent l’Atlantique, soit plus de 5 000 km. Leurs larves reviennent ensuite portées par les courants."
+ },
+ "fish-easy-14": {
+  "prompt": "À quoi ressemble le poisson-lune ?",
+  "options": [
+   "À un disque sans queue",
+   "À un long ruban",
+   "À une étoile de mer",
+   "À une feuille d’algue"
+  ],
+  "explanation": "C’est l’un des poissons osseux les plus lourds : plus d’une tonne. Il se réchauffe couché à la surface après avoir plongé."
+ },
+ "fish-easy-15": {
+  "prompt": "Pourquoi le chirurgien bleu porte-t-il ce nom ?",
+  "options": [
+   "Une lame borde sa queue",
+   "Il soigne les coraux",
+   "Il opère les autres poissons",
+   "Ses yeux sont très précis"
+  ],
+  "explanation": "De chaque côté, un scalpel tranchant se déploie à la base de la queue. Adulte, il mesure environ 30 cm : un petit bac ne lui suffit pas."
+ },
+ "fish-easy-16": {
+  "prompt": "Que sait faire le périophtalme hors de l’eau ?",
+  "options": [
+   "Marcher sur la vase",
+   "Chanter en chœur",
+   "Voler",
+   "Tisser un nid d’herbes"
+  ],
+  "explanation": "Il avance sur ses nageoires et respire tant que sa peau et ses branchies restent humides."
+ },
+ "fish-medium-01": {
+  "prompt": "Quand a-t-on découvert un cœlacanthe vivant, que l’on croyait disparu ?",
+  "options": [
+   "En 1938",
+   "En 1738",
+   "En 1838",
+   "En 2008"
+  ],
+  "explanation": "Marjorie Courtenay-Latimer l’a remarqué dans la pêche d’un bateau sud-africain. On ne le connaissait que par des fossiles."
+ },
+ "fish-medium-02": {
+  "prompt": "Que devient le mâle dominant des poissons-clowns quand la femelle meurt ?",
+  "options": [
+   "Une femelle",
+   "Un solitaire",
+   "Un parasite",
+   "Un nettoyeur"
+  ],
+  "explanation": "Tous naissent mâles. Dans chaque anémone, le plus grand poisson est la femelle ; à sa mort, son partenaire change de sexe."
+ },
+ "fish-medium-03": {
+  "prompt": "De quelle couleur le saumon rouge devient-il pour se reproduire ?",
+  "options": [
+   "Rouge, avec une tête verte",
+   "Entièrement argenté",
+   "Bleu à taches jaunes",
+   "Noir, avec une queue blanche"
+  ],
+  "explanation": "Les pigments de sa chair passent dans sa peau pendant la remontée. Il meurt peu après la ponte."
+ },
+ "fish-medium-04": {
+  "prompt": "Comment la femelle de la baudroie abyssale attire-t-elle ses proies ?",
+  "options": [
+   "Avec un leurre lumineux",
+   "Avec un parfum de crevette",
+   "En tapant sur les roches",
+   "En imitant un cri"
+  ],
+  "explanation": "Des bactéries lumineuses vivent au bout de son « antenne ». Le mâle, minuscule, n’en a pas."
+ },
+ "fish-medium-05": {
+  "prompt": "Que deviennent les morceaux de corail que broie un poisson-perroquet ?",
+  "options": [
+   "Du sable",
+   "Des perles",
+   "De l’encre",
+   "Des œufs"
+  ],
+  "explanation": "Il racle les algues avec son bec soudé, réduit la roche en poudre et la rejette. Une part du sable des plages tropicales vient de là."
+ },
+ "fish-medium-06": {
+  "prompt": "Pourquoi le poisson-pilote accompagne-t-il les requins ?",
+  "options": [
+   "Pour les restes et la protection",
+   "Pour leur montrer la route à suivre",
+   "Pour manger leurs petits",
+   "Pour se réchauffer"
+  ],
+  "explanation": "Il profite aussi de leurs parasites. Les requins le mangent rarement."
+ },
+ "fish-medium-07": {
+  "prompt": "Quel avantage la tête du grand requin-marteau lui donne-t-elle ?",
+  "options": [
+   "Un champ de vision très large",
+   "Une nage sur le dos",
+   "Un abri pour ses petits quand il nage",
+   "Une bouche plus grande"
+  ],
+  "explanation": "Ses yeux écartés voient presque tout autour. Le dessous de sa tête, criblé de capteurs, repère les raies cachées dans le sable."
+ },
+ "fish-medium-08": {
+  "prompt": "Comment le dipneuste d’Afrique survit-il à la saison sèche ?",
+  "options": [
+   "Enfoui dans un cocon de mucus",
+   "En migrant par les airs",
+   "En buvant la rosée",
+   "En se cachant dans un arbre"
+  ],
+  "explanation": "Il s’enterre dans la vase, durcit une enveloppe autour de lui et respire l’air. Il peut attendre la pluie pendant des mois."
+ },
+ "fish-medium-09": {
+  "prompt": "Que permettent les yeux du poisson à quatre yeux ?",
+  "options": [
+   "Voir dans l’air et dans l’eau",
+   "Voir à travers la vase",
+   "Changer de couleur à volonté",
+   "Dormir un œil ouvert"
+  ],
+  "explanation": "Chaque œil est divisé en deux par la ligne d’eau. Le poisson guette à la fois les insectes au-dessus et les dangers au-dessous."
+ },
+ "fish-medium-10": {
+  "prompt": "Dans quelle position le poisson-rasoir nage-t-il ?",
+  "options": [
+   "La tête en bas",
+   "Sur le dos",
+   "La queue en bas",
+   "En cercle"
+  ],
+  "explanation": "En petits groupes serrés, il se glisse entre les épines des oursins, dont il a presque la silhouette."
+ },
+ "fish-medium-11": {
+  "prompt": "Quel fleuve abrite le poisson-chat géant, qui peut dépasser 2,50 m ?",
+  "options": [
+   "Le Mékong",
+   "Le Nil",
+   "Le Danube",
+   "L’Amazone"
+  ],
+  "explanation": "Il n’a plus de dents à l’âge adulte et broute des algues. Les barrages et la pêche l’ont mis en danger critique."
+ },
+ "fish-medium-12": {
+  "prompt": "D’où vient le bleu vif du poisson-mandarin ?",
+  "options": [
+   "De cellules pigmentaires bleues",
+   "De la nourriture bleue",
+   "De la lumière reflétée par la lune",
+   "D’un parasite de la peau"
+  ],
+  "explanation": "Chez presque tous les animaux, le bleu vient de la structure de la peau ou des plumes. Ici, c’est un vrai pigment, ce qui est rare."
+ },
+ "fish-medium-13": {
+  "prompt": "Pourquoi le gourami bleu monte-t-il souvent à la surface ?",
+  "options": [
+   "Pour respirer de l’air",
+   "Pour voir les oiseaux",
+   "Pour sécher ses nageoires",
+   "Pour chauffer ses œufs au soleil"
+  ],
+  "explanation": "Un organe replié au-dessus des branchies, le labyrinthe, capte l’oxygène. L’air au-dessus du bac doit rester tiède."
+ },
+ "fish-medium-14": {
+  "prompt": "Que fait le requin-nourrice pendant la journée ?",
+  "options": [
+   "Il se repose sur le fond",
+   "Il chasse au large",
+   "Il saute hors de l’eau",
+   "Il remonte les rivières"
+  ],
+  "explanation": "Il pompe l’eau à travers ses branchies sans nager. Tous les requins n’ont donc pas besoin d’avancer pour respirer."
+ },
+ "fish-medium-15": {
+  "prompt": "Que sait réparer le poisson-zèbre, ce qui intéresse la recherche ?",
+  "options": [
+   "Son cœur",
+   "Ses souvenirs",
+   "Ses dents de lait",
+   "Ses paupières"
+  ],
+  "explanation": "Après une blessure, le muscle du cœur repousse en quelques semaines. Le nôtre cicatrise sans se reconstruire."
+ },
+ "fish-medium-16": {
+  "prompt": "Quel âge le requin du Groenland peut-il dépasser ?",
+  "options": [
+   "250 ans",
+   "25 ans",
+   "60 ans",
+   "100 ans"
+  ],
+  "explanation": "L’étude du cristallin de ses yeux lui donne une vie d’au moins 272 ans. Il grandit d’environ un centimètre par an."
+ },
+ "fish-hard-01": {
+  "prompt": "Que manque-t-il au sang du poisson des glaces antarctique ?",
+  "options": [
+   "L’hémoglobine",
+   "Le sel dissous",
+   "Les globules blancs",
+   "Le sucre"
+  ],
+  "explanation": "Son sang est presque transparent. L’eau glacée, riche en oxygène, et un gros cœur compensent."
+ },
+ "fish-hard-02": {
+  "prompt": "Où la femelle du tilapia du Nil abrite-t-elle ses œufs ?",
+  "options": [
+   "Dans sa bouche",
+   "Dans une moule",
+   "Sous une pierre",
+   "Dans un nid flottant"
+  ],
+  "explanation": "Les alevins continuent à s’y réfugier quelques jours après l’éclosion au moindre danger."
+ },
+ "fish-hard-03": {
+  "prompt": "Comment le poisson-éléphant se repère-t-il dans l’eau trouble ?",
+  "options": [
+   "Avec un champ électrique",
+   "En suivant la lune",
+   "En écoutant les oiseaux",
+   "Avec un courant d’air chaud"
+  ],
+  "explanation": "Il émet de faibles impulsions et sent leur déformation. Le « nez » qui prolonge son menton est couvert de capteurs."
+ },
+ "fish-hard-04": {
+  "prompt": "À quoi servent les lumières sur le ventre du poisson-hache ?",
+  "options": [
+   "À effacer sa silhouette",
+   "À éclairer le fond",
+   "À chauffer ses œufs",
+   "À lire des signaux chimiques"
+  ],
+  "explanation": "Elles s’accordent à la lueur venue de la surface. Vu d’en dessous, il disparaît presque."
+ },
+ "fish-hard-05": {
+  "prompt": "Avec quoi le poisson-crapaud huître produit-il son appel ?",
+  "options": [
+   "Sa vessie natatoire",
+   "Ses dents de la mâchoire",
+   "Ses nageoires",
+   "Ses branchies"
+  ],
+  "explanation": "Des muscles la font vibrer près de deux cents fois par seconde, un record chez les vertébrés. Le mâle appelle ainsi les femelles."
+ },
+ "fish-hard-06": {
+  "prompt": "Où le requin-bouledogue peut-il vivre, contrairement à la plupart des requins ?",
+  "options": [
+   "En eau douce",
+   "Dans les glaces du pôle",
+   "Dans des grottes sèches",
+   "À 8 000 m de fond"
+  ],
+  "explanation": "Ses reins et ses glandes ajustent le sel de son corps. On l’a trouvé dans l’Amazone, à des milliers de kilomètres de la mer."
+ },
+ "fish-hard-07": {
+  "prompt": "Que portent les requins-scies que les poissons-scies n’ont pas ?",
+  "options": [
+   "Deux longs barbillons",
+   "De grandes ailes bleues",
+   "Une queue double",
+   "Des poumons"
+  ],
+  "explanation": "Ils pendent au milieu du rostre et goûtent le fond. Autre différence : les fentes branchiales du requin-scie sont sur les côtés."
+ },
+ "fish-hard-08": {
+  "prompt": "Que doit faire le chauliode de Sloane pour avaler sa proie malgré ses longues dents ?",
+  "options": [
+   "Rejeter la tête en arrière",
+   "Retirer ses dents",
+   "Casser sa proie en deux",
+   "Remonter à la surface"
+  ],
+  "explanation": "Ses vertèbres avant forment une charnière. Gueule fermée, ses dents du bas remontent plus haut que ses yeux."
+ },
+ "fish-hard-09": {
+  "prompt": "À quoi sert surtout le long rostre plat de la spatule du Mississippi ?",
+  "options": [
+   "À détecter le plancton",
+   "À ramer",
+   "À retourner les pierres",
+   "À se battre"
+  ],
+  "explanation": "Des dizaines de milliers de capteurs y perçoivent les champs électriques infimes des petits crustacés."
+ },
+ "fish-hard-10": {
+  "prompt": "Comment distingue-t-on un maskinongé d’un grand brochet ?",
+  "options": [
+   "Des marques sombres sur fond clair",
+   "Une queue ronde",
+   "Trois nageoires dorsales au lieu d’une",
+   "Une bouche sous le ventre"
+  ],
+  "explanation": "Le grand brochet porte l’inverse : des taches claires sur un corps sombre. Tous deux chassent à l’affût."
+ },
+ "fish-hard-11": {
+  "prompt": "Que peut faire le requin-épaulette à marée basse ?",
+  "options": [
+   "Marcher sur le récif",
+   "Respirer par la peau",
+   "Voler d’une flaque à l’autre",
+   "Se changer en pierre"
+  ],
+  "explanation": "Il avance sur ses nageoires d’une flaque à l’autre et supporte plusieurs heures avec très peu d’oxygène."
+ },
+ "fish-hard-12": {
+  "prompt": "À quoi sert la longue queue du requin-renard ?",
+  "options": [
+   "À assommer des poissons",
+   "À effrayer les bateaux",
+   "À creuser le sable",
+   "À porter ses petits"
+  ],
+  "explanation": "Il la fouette par-dessus sa tête pour étourdir plusieurs sardines d’un coup. Elle égale presque la longueur de son corps."
+ },
+ "fish-hard-13": {
+  "prompt": "Avec qui le gobie Cryptocentrus cinctus partage-t-il son terrier ?",
+  "options": [
+   "Une crevette presque aveugle",
+   "Un crabe violoniste du rivage",
+   "Une petite tortue",
+   "Un ver luisant marin"
+  ],
+  "explanation": "La crevette creuse et entretient l’abri ; le gobie monte la garde et l’alerte d’un mouvement de queue."
+ },
+ "fish-hard-14": {
+  "prompt": "Que mange surtout le nason à éperons bleus, avec sa corne au front ?",
+  "options": [
+   "Des algues brunes",
+   "Des crevettes",
+   "Des œufs d’oiseaux",
+   "D’autres poissons"
+  ],
+  "explanation": "Il garde ainsi les récifs dégagés. La corne grandit avec l’âge et ne sert pas à se battre."
+ },
+ "fish-hard-15": {
+  "prompt": "Comment le poisson-chat marcheur peut-il quitter une mare qui s’assèche ?",
+  "options": [
+   "Il rampe et respire l’air",
+   "Il saute de branche en branche",
+   "Il s’accroche à un oiseau",
+   "Il attend la pluie en ballon"
+  ],
+  "explanation": "Il s’appuie sur ses nageoires et ondule. Un organe au-dessus des branchies prélève l’oxygène de l’air."
+ },
+ "fish-hard-16": {
+  "prompt": "De quels animaux la chimère d’Amérique est-elle parente ?",
+  "options": [
+   "Des requins et des raies",
+   "Des lapins",
+   "Des anguilles",
+   "Des thons et des bars"
+  ],
+  "explanation": "Son squelette est en cartilage. Ses dents, en plaques qui poussent sans cesse, broient crabes et coquillages."
+ }
+}
