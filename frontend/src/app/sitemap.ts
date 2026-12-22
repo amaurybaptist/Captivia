@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '../../i18n/routing';
-import { API_URL, SHOP_ENABLED } from '@/lib/config';
+import { fetchIndexableSpecies } from '@/lib/api';
+import { SHOP_ENABLED } from '@/lib/config';
 import { getSiteUrl, languageAlternates, localizedPath } from '@/lib/seo';
 import { shippedPublicPaths } from '@/lib/shipped-features';
 
@@ -46,7 +47,7 @@ export const revalidate = 3600;
 /** Fiches à indexer ; sans réponse de l'API, le plan du site garde les autres pages. */
 async function speciesEntries(): Promise<MetadataRoute.Sitemap> {
   try {
-    const res = await fetch(`${API_URL}/species/ids`, { next: { revalidate }, signal: AbortSignal.timeout(20_000) });
+    const res = await fetchIndexableSpecies({ next: { revalidate }, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) return [];
     const sheets = (await res.json()) as Array<{ id: number; updatedAt?: string }>;
     return sheets.flatMap(({ id, updatedAt }) => entriesFor(`/species/${id}`, updatedAt));

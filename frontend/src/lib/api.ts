@@ -1551,5 +1551,8 @@ export async function isApiAwake(): Promise<boolean> {
   return (await health()).ok;
 }
 
+/** Fiches à indexer : lues par le serveur pour le plan du site, sans session. */
+export const fetchIndexableSpecies = (init: RequestInit) => fetch(`${API_URL}/species/ids`, init);
+
 /** Attend le réveil de l'API (lib/wake.ts). */
 export const waitForApi = (noticeAfterMs?: number) => waitUntilAwake(health, noticeAfterMs);

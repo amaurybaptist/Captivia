@@ -24,12 +24,12 @@ describe('adresse publique unique du site', () => {
     else process.env.NEXT_PUBLIC_SITE_URL = previous;
   });
 
-  it('robots.txt et le sitemap annoncent captivia.net', () => {
+  it('robots.txt et le sitemap annoncent captivia.net', async () => {
     const rules = robots();
     expect(rules.sitemap).toBe(`${SITE}/sitemap.xml`);
     expect(rules.host).toBe(SITE);
 
-    const entries = sitemap();
+    const entries = await sitemap();
     expect(entries.length).toBeGreaterThan(routing.locales.length);
     for (const entry of entries) {
       expect(new URL(entry.url).origin).toBe(SITE);
