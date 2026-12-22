@@ -485,14 +485,20 @@
    },
    "air": {
     "basking": {
+     "min": null,
+     "max": 32,
+     "sources": [
+      "https://reptilesmagazine.com/common-musk-turtle-care-sheet/"
+     ]
+    },
+    "cool": null,
+    "warm": {
      "min": 28,
      "max": 32,
      "sources": [
       "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-terrapins-freshwater-turtles/"
      ]
     },
-    "cool": null,
-    "warm": null,
     "night": null,
     "humidity": null
    }
