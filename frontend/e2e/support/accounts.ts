@@ -61,7 +61,7 @@ export async function installAccounts(page: Page): Promise<AccountsApi> {
 
   await page.route(`${API_ORIGIN}/**`, async (route) => {
     const request = route.request();
-    const { pathname } = new URL(request.url());
+    const { pathname, searchParams } = new URL(request.url());
     if (request.method() === 'OPTIONS') return route.fallback();
     if (pathname === '/auth/login') {
       const { email } = request.postDataJSON() as { email: string };
@@ -93,7 +93,7 @@ export async function installAccounts(page: Page): Promise<AccountsApi> {
     if (pathname === '/users/me/agenda') {
       const day = new Date().toLocaleDateString('sv-SE');
       const item = { id: `a-${account.id}`, date: new Date().toISOString(), day, allDay: true, type: 'routine', animalId: account.animalId, animalName: account.animal, title: account.care, detail: null, status: 'pending', sourceId: 's' };
-      return json(route, 200, { from: day, to: day, items: [item], truncated: false });
+      return json(route, 200, { from: searchParams.get('from') ?? day, to: searchParams.get('to') ?? day, items: [item], truncated: false });
     }
     return route.fallback();
   });
