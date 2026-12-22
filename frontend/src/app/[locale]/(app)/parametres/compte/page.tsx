@@ -37,19 +37,24 @@ function LegalLinks({ guest }: { guest: boolean }) {
   );
 }
 
+/**
+ * Départ voulu (suppression, déconnexion partout) : la page a déjà choisi où aller. Hors du composant,
+ * car la fin de session remonte la page à neuf (`ConnectionBoundary`).
+ */
+const departure = { chosen: false };
+
 export default function ComptePage() {
   const t = useTranslations();
   const router = useRouter();
   const { user, isLoading, logout } = useAuth();
   const [toast, setToast] = useState<string | null>(null);
   const animalName = useGuestAnimalName();
-  // Départ voulu (suppression, déconnexion partout) : la page a déjà choisi où aller.
-  const [leaving, setLeaving] = useState(false);
   const guest = isGuestUser(user);
 
   useEffect(() => {
-    if (!isLoading && !user && !leaving) router.push(loginHref());
-  }, [user, isLoading, router, leaving]);
+    if (user) departure.chosen = false;
+    else if (!isLoading && !departure.chosen) router.push(loginHref());
+  }, [user, isLoading, router]);
 
   const closeToast = useCallback(() => setToast(null), []);
 
@@ -86,7 +91,7 @@ export default function ComptePage() {
               <PasswordCard />
               <DevicesCard
                 onLoggedOutEverywhere={() => {
-                  setLeaving(true);
+                  departure.chosen = true;
                   router.replace('/login');
                 }}
               />
@@ -96,7 +101,7 @@ export default function ComptePage() {
           <DataCard
             onExported={(outcome) => setToast(t(outcome === 'shared' ? 'files.ready' : 'account.exportSuccess'))}
             onDeleted={() => {
-              setLeaving(true);
+              departure.chosen = true;
               setFlash({ key: guest ? 'account.deletedNoticeGuest' : 'account.deletedNotice' });
               logout();
               router.replace('/');

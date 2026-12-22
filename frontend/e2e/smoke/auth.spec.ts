@@ -127,7 +127,7 @@ test.describe('Page demandée', () => {
     await page.getByLabel('Mot de passe', { exact: true }).fill(VALID_PASSWORD);
     await page.getByRole('button', { name: 'Se connecter' }).click();
     await expect(page).toHaveURL(/\/parametres\/compte$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Compte' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Profil et sécurité' })).toBeVisible();
   });
 });
 

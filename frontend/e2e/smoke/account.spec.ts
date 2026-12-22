@@ -105,7 +105,7 @@ test.describe('Compte : adresse, appareils, langue', () => {
     await page.goto('/parametres/compte');
     await page.getByRole('region', { name: 'Profil' }).getByLabel('Langue').selectOption('de');
     await page.waitForURL(/\/de\/parametres\/compte$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Ihr Konto' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Profil und Sicherheit' })).toBeVisible();
     expect(api.callsTo('PATCH', '/users/me')[0].body).toEqual({ locale: 'de' });
   });
 });

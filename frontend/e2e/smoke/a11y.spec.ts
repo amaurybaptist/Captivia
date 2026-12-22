@@ -24,6 +24,8 @@ const PUBLIC_PAGES = [
   '/jeu/habitat?partie=jour',
   '/jeu/dangers',
   '/jeu/qui-suis-je',
+  '/jeu/dangers',
+  '/jeu/qui-suis-je',
   '/jeu/qui-suis-je?partie=jour',
   '/mentions-legales',
   '/confidentialite',

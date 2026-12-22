@@ -121,7 +121,6 @@ test('invité devenu compte : même personne, son carnet reste lisible', async (
   await page.goto('/sauvegarder');
   await page.getByRole('textbox', { name: 'E-mail' }).fill('capucine@captivia.test');
   await page.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill(VALID_PASSWORD);
-  await page.getByRole('textbox', { name: 'Confirmer le mot de passe' }).fill(VALID_PASSWORD);
   for (const box of await page.getByRole('checkbox').all()) await box.check();
   await page.getByRole('button', { name: /Créer mon compte|Sauvegarder/ }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('user') ?? '')).toContain('capucine@captivia.test');
@@ -232,7 +231,7 @@ test('requête lente finie après la déconnexion', async ({ page, isMobile }) =
 test('requête lente finie après l’arrivée d’un autre compte, dans le même document', async ({ page, isMobile }) => {
   const slow = await logoutDuringSlowRead(page, isMobile);
   await page.evaluate(() => Object.assign(window, { sameDocument: true }));
-  await page.getByRole('link', { name: "J'ai déjà un compte" }).locator('visible=true').first().click();
+  await page.getByRole('link', { name: 'J’ai déjà un compte' }).locator('visible=true').first().click();
   await submitLogin(page, BRUNO);
   expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
   slow.release();
