@@ -194,11 +194,21 @@ export function ProfileCard({ user }: { user: User }) {
         <div className="grid min-w-0 content-start gap-1">
           <dt className="text-ink-2">{t('common.email')}</dt>
           <dd className="m-0 grid justify-items-start gap-2 text-body text-ink">
-            <span className="break-all">{user.email ?? t('guest.accountNoEmail')}</span>
+            <span className="max-w-full wrap-anywhere">{user.email ?? t('guest.accountNoEmail')}</span>
             {!guest && user.emailVerified !== undefined ? (
               <Badge tone={user.emailVerified ? 'ok' : 'warn'} dot>
                 {t(user.emailVerified ? 'account.emailVerified' : 'account.emailUnverified')}
               </Badge>
+            ) : null}
+            {!guest && user.emailVerified === false ? (
+              <Button variant="secondary" size="sm" onClick={resend} loading={resendState === 'sending'} disabled={resendState === 'sent'}>
+                {t('emailVerification.bannerResend')}
+              </Button>
+            ) : null}
+            {resendMessage ? (
+              <p role="status" className="m-0 text-ui text-ink-2">
+                {t(`emailVerification.${resendMessage}`)}
+              </p>
             ) : null}
           </dd>
         </div>
@@ -209,19 +219,6 @@ export function ProfileCard({ user }: { user: User }) {
           </div>
         ) : null}
       </dl>
-
-      {!guest && user.emailVerified === false ? (
-        <div className="mt-3 grid justify-items-start gap-1 text-ui">
-          <Button variant="secondary" size="sm" onClick={resend} loading={resendState === 'sending'} disabled={resendState === 'sent'}>
-            {t('emailVerification.bannerResend')}
-          </Button>
-          {resendMessage ? (
-            <p role="status" className="m-0 text-ink-2">
-              {t(`emailVerification.${resendMessage}`)}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
 
       {pending ? (
         <Alert severity="info" className="mt-5" title={t('emailChange.sentTitle', { email: pending })}>

@@ -30,7 +30,7 @@ function VerifyEmailContent() {
   const token = useLinkToken();
   const { user, reloadUser } = useAuth();
   const { state: resendState, resend } = useResendVerification();
-  const [status, setStatus] = useState<Status>(token ? 'verifying' : 'missing');
+  const [result, setStatus] = useState<Status>(token ? 'verifying' : 'missing');
   const [attempt, setAttempt] = useState(0);
   const started = useRef(-1);
 
@@ -40,8 +40,8 @@ function VerifyEmailContent() {
     started.current = attempt;
     api
       .verifyEmail(token)
-      .then((result) => {
-        setStatus(result?.alreadyVerified ? 'already' : 'success');
+      .then((answer) => {
+        setStatus(answer?.alreadyVerified ? 'already' : 'success');
         // Le lien peut concerner un AUTRE compte que celui ouvert ici : on relit le profil au lieu de
         // forcer `emailVerified`.
         void reloadUser();
@@ -51,6 +51,8 @@ function VerifyEmailContent() {
       });
   }, [token, attempt, reloadUser]);
 
+  // Page rechargée après coup : le jeton n'est plus dans l'adresse, mais le résultat est acquis.
+  const status = result === 'missing' && user?.emailVerified ? 'already' : result;
   const failed = status === 'invalid' || status === 'missing';
   const canResend = failed && user && !isGuestUser(user) && user.emailVerified === false;
   const resendMessage = RESEND_MESSAGES[resendState];

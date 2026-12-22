@@ -70,7 +70,7 @@ describe.each([
     type(/^Mot de passe/, 'court');
     fireEvent.click(screen.getByRole('button', { name: submit }));
     await waitFor(() => expect(screen.getByLabelText(/^Mot de passe/)).toHaveFocus());
-    expect(screen.getByText('Au moins 10 caractères.')).toBeInTheDocument();
+    expect(screen.getByText('Trop court : 10 caractères au minimum.')).toBeInTheDocument();
   });
 
   it('adresse déjà prise : propose de se connecter, adresse reprise', async () => {

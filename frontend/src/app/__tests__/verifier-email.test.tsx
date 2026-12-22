@@ -41,6 +41,7 @@ beforeEach(() => {
   setUser.mockReset();
   sessionUser = { id: 'u1', email: 'moi@ex.fr', locale: 'fr', isPremium: false, emailVerified: false };
   mockQuery = 'token=VERIF-TOKEN';
+  sessionStorage.clear();
   window.history.replaceState(null, '', '/verifier-email?token=VERIF-TOKEN');
 });
 
@@ -60,6 +61,14 @@ describe('verifier-email page', () => {
     verifyEmail.mockResolvedValue({ message: 'ok', emailVerified: true, alreadyVerified: true });
     render(<VerifyEmailPage />);
     expect(await screen.findByRole('heading', { name: 'headingAlready' })).toBeInTheDocument();
+  });
+
+  it('page rechargée après la confirmation : toujours confirmée', () => {
+    mockQuery = '';
+    sessionUser = { ...sessionUser, emailVerified: true };
+    render(<VerifyEmailPage />);
+    expect(screen.getByRole('heading', { name: 'headingAlready' })).toBeInTheDocument();
+    expect(verifyEmail).not.toHaveBeenCalled();
   });
 
   it('lien expiré, connecté : un nouveau lien se demande sur place', async () => {
@@ -112,6 +121,16 @@ describe('confirmer-adresse page', () => {
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'goToAccount' })).toHaveAttribute('href', '/parametres/compte');
     expect(reloadUser).not.toHaveBeenCalled();
+  });
+
+  it('page rechargée après le changement : ne dit pas que rien n’a changé', async () => {
+    const view = render(<ConfirmEmailPage />);
+    await screen.findByRole('heading', { name: 'doneHeading' });
+    view.unmount();
+    mockQuery = '';
+    render(<ConfirmEmailPage />);
+    expect(await screen.findByRole('heading', { name: 'doneHeading' })).toBeInTheDocument();
+    expect(confirmEmailChange).toHaveBeenCalledTimes(1);
   });
 
   it('API muette : réessayer avec le même lien', async () => {

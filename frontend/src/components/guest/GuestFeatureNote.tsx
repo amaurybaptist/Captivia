@@ -8,16 +8,14 @@ import { GUEST_UPGRADE_PATH } from '@/lib/guest';
 export interface GuestFeatureNoteProps {
   /** Ce que la fonction demande et pourquoi (« L'abonnement calendrier demande un compte… »). */
   children: React.ReactNode;
-  /** Masque le lien « Créer un compte » (déjà présent ailleurs dans la zone). */
-  hideAction?: boolean;
   className?: string;
 }
 
 /**
- * À la place d'une action réservée aux comptes (lien public, flux ICS, abonnement, mot de passe) :
+ * À la place d'une action réservée aux comptes (lien public, flux ICS, abonnement) :
  * l'action est retirée et la raison expliquée, avec le chemin vers la création de compte.
  */
-export function GuestFeatureNote({ children, hideAction, className }: GuestFeatureNoteProps) {
+export function GuestFeatureNote({ children, className }: GuestFeatureNoteProps) {
   const t = useTranslations('guest');
   return (
     <Alert
@@ -25,11 +23,9 @@ export function GuestFeatureNote({ children, hideAction, className }: GuestFeatu
       className={className}
       title={t('requiresAccount')}
       action={
-        hideAction ? undefined : (
-          <Link href={GUEST_UPGRADE_PATH} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-            {t('bannerAction')}
-          </Link>
-        )
+        <Link href={GUEST_UPGRADE_PATH} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+          {t('bannerAction')}
+        </Link>
       }
     >
       {children}

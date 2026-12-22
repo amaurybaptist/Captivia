@@ -93,6 +93,13 @@ describe('bandeau du compte', () => {
     expect(resendVerification).toHaveBeenCalledWith('tok');
   });
 
+  it('page Compte : l’état de l’adresse y est déjà, pas de bande en double', () => {
+    mockUser = { ...ACCOUNT, emailVerified: false };
+    mockPath = '/parametres/compte';
+    const { container } = renderFr(<EmailVerificationBanner />);
+    expect(container.textContent).toBe('');
+  });
+
   it('affiche une fois le message laissé avant un changement de page', () => {
     setFlash({ key: 'guest.claimed', values: { name: 'Rex' } });
     const view = renderFr(<EmailVerificationBanner />);
@@ -100,6 +107,16 @@ describe('bandeau du compte', () => {
     mockPath = '/parametres';
     view.rerender(<EmailVerificationBanner />);
     expect(screen.queryByText(/carnet rattaché/)).not.toBeInTheDocument();
+  });
+
+  it('arrivée au milieu d’une page longue : le message, en haut, est ramené à l’écran', () => {
+    const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    Object.defineProperty(window, 'scrollY', { value: 671, configurable: true });
+    setFlash({ key: 'account.deletedNotice' });
+    renderFr(<EmailVerificationBanner />);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+    scrollTo.mockRestore();
   });
 
   it('autre compte ouvert dans un autre onglet : retour à ses animaux', () => {

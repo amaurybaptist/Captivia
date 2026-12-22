@@ -7,7 +7,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { setFlash } from '@/lib/flash';
 import { isGuestUser } from '@/lib/guest';
 import { loginHref } from '@/lib/return-path';
-import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
 import { useGuestAnimalName } from '@/components/guest/useGuestAnimalName';
 import { Button, Card, Skeleton, SkeletonGroup, Toast } from '@/components/ui';
@@ -81,9 +80,7 @@ export default function ComptePage() {
           <ProfileCard user={user} />
 
           {/* Un invité n'a ni mot de passe, ni plusieurs appareils : tout déconnecter perdrait ses données. */}
-          {guest ? (
-            <GuestFeatureNote hideAction>{t('guest.passwordNote')}</GuestFeatureNote>
-          ) : (
+          {guest ? null : (
             <>
               <ParkedGuestsCard onClaimed={(name) => setToast(t('guest.claimed', { name }))} />
               <PasswordCard onChanged={() => setToast(t('common.passwordChanged'))} />

@@ -13,6 +13,9 @@ const TERMS_LATER_KEY = 'captivia.termsLaterAt';
 /** « Plus tard » : l'information revient au bout d'une semaine. */
 const TERMS_LATER_MS = 7 * 24 * 60 * 60 * 1000;
 
+/** Pages qui montrent déjà l'état de l'adresse et le bouton de renvoi. */
+const HANDLES_VERIFICATION = ['/verifier-email', '/confirmer-adresse', '/parametres/compte'];
+
 function termsPostponed(now = Date.now()): boolean {
   try {
     const at = Number(localStorage.getItem(TERMS_LATER_KEY));
@@ -30,6 +33,8 @@ function useFlash() {
   const page = `${locale}${pathname}`;
   useEffect(() => {
     const next = takeFlash(pathname);
+    // Quitter une page longue peut laisser le défilement en bas : le message est en haut.
+    if (next && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- stockage de l'onglet, lu à chaque page
     setShown((current) => (next ? { flash: next, page } : current?.page === page ? current : null));
   }, [page, pathname]);
@@ -123,6 +128,6 @@ export function EmailVerificationBanner() {
   }
 
   if (user.emailVerified !== false || dismissed) return null;
-  if (pathname?.startsWith('/verifier-email') || pathname?.startsWith('/confirmer-adresse')) return null;
+  if (HANDLES_VERIFICATION.some((page) => pathname?.startsWith(page))) return null;
   return <VerificationNotice onDismiss={() => setDismissed(true)} />;
 }

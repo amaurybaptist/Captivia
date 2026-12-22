@@ -25,6 +25,17 @@ function outcome(err: unknown): Status {
   return err.code === 'EMAIL_TAKEN' ? 'taken' : 'invalid';
 }
 
+const DONE_KEY = 'captivia.emailChanged';
+
+/** Résultat gardé pour l'onglet : rechargée, la page n'a plus de jeton et dirait que rien n'a changé. */
+function storedResult(): string | null {
+  try {
+    return sessionStorage.getItem(DONE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 /** Lien reçu à la nouvelle adresse : le changement n'a lieu qu'ici, sans session nécessaire. */
 function ConfirmEmailContent() {
   const t = useTranslations('emailChange');
@@ -37,6 +48,15 @@ function ConfirmEmailContent() {
   const started = useRef(-1);
 
   useEffect(() => {
+    const known = token ? null : storedResult();
+    if (!known) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- stockage de l'onglet, absent au rendu serveur */
+    setEmail(known);
+    setStatus('already');
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [token]);
+
+  useEffect(() => {
     if (!token || started.current === attempt) return;
     started.current = attempt;
     api
@@ -44,6 +64,11 @@ function ConfirmEmailContent() {
       .then((result) => {
         setEmail(result.email);
         setStatus(result.alreadyConfirmed ? 'already' : 'done');
+        try {
+          sessionStorage.setItem(DONE_KEY, result.email);
+        } catch {
+          // Stockage indisponible : seul un rechargement perdrait la confirmation.
+        }
         void reloadUser();
       })
       .catch((err: unknown) => setStatus(outcome(err)));
