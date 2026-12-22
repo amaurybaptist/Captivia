@@ -11,7 +11,7 @@
 # demandée, la cible est affichée sans identifiants). À tester d'abord sur une branche Neon
 # jetable.
 #
-# Stratégie : pg_restore --clean --if-exists --no-owner --single-transaction --exit-on-error.
+# Stratégie : pg_restore --clean --if-exists --no-owner --no-privileges --single-transaction --exit-on-error.
 #   - --single-transaction + --exit-on-error : tout ou rien. À la première erreur, la
 #     transaction est annulée et la base reste dans son état d'origine ;
 #   - le paramètre ?schema=… (Prisma) est retiré de l'URL, les autres paramètres sont conservés
@@ -66,8 +66,8 @@ fi
 unset URL_PASSWORD
 CLEAN_URL="$(strip_url_password "$CLEAN_URL")"
 
-echo "🐘 Restauration via pg_restore (--clean --if-exists --no-owner --single-transaction --exit-on-error)…"
-pg_restore --clean --if-exists --no-owner --single-transaction --exit-on-error \
+echo "🐘 Restauration via pg_restore (--clean --if-exists --no-owner --no-privileges --single-transaction --exit-on-error)…"
+pg_restore --clean --if-exists --no-owner --no-privileges --single-transaction --exit-on-error \
   --dbname="$CLEAN_URL" "$DUMP"
 
 echo "✅ Restauration terminée."

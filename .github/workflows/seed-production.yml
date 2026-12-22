@@ -1,0 +1,47 @@
+name: Seed production
+
+# Charge le catalogue (espèces, races, magasins…) dans la base de production, après avoir
+# appliqué les migrations. À la main uniquement, depuis main. Idempotent (upsert) : peut être
+# relancé. Ne déploie rien : Render et Netlify suivent les pushs sur main (docs/DEPLOY.md).
+#
+# Lancement : Actions → « Seed production » → Run workflow.
+# Secret requis : NEON_DATABASE_URL_DIRECT (URL Neon DIRECTE, sans « -pooler »). Absent : échec.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Le même groupe que la migration de ci.yml : jamais deux écritures de schéma à la fois.
+  group: migrate-production
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    # Le code d'une autre branche n'écrit pas en production.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - name: Secret NEON_DATABASE_URL_DIRECT
+        env:
+          NEON_SECRET: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+        run: bash scripts/ci/neon-url.sh "Le catalogue n'est pas chargé"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install
+        working-directory: backend
+        run: npm ci
+      - name: Prisma migrate deploy
+        working-directory: backend
+        run: DATABASE_URL="$NEON_URL" npx prisma migrate deploy
+      - name: Seed production (idempotent)
+        working-directory: backend
+        run: DATABASE_URL="$NEON_URL" npx prisma db seed

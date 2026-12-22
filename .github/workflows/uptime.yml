@@ -1,0 +1,79 @@
+name: Uptime
+
+# Contrôle de la production depuis l'extérieur, toutes les heures (GET anonymes) : API, base,
+# accueil, adresse canonique, plan du site, ancienne adresse, notifications, version déployée.
+# Ce qui est vérifié : scripts/ci/check-production.mjs.
+#
+# Résultat : deux tickets GitHub, ouverts au premier constat (GitHub prévient par e-mail), tenus à
+# jour, puis fermés seuls. Le job, lui, reste toujours vert : un passage planifié se rattache au
+# dernier commit de main, et Render ne déploie pas un commit dont une vérification a échoué.
+#
+# La base n'est interrogée que toutes les 6 heures : chaque appel la sort de veille, et ces heures
+# sont décomptées du quota Neon.
+#
+# En complément, garder un moniteur extérieur (UptimeRobot, docs/DEPLOY.md § 6) : GitHub coupe les
+# workflows planifiés d'un dépôt public après 60 jours sans activité.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0-4,6-10,12-16,18-22 * * *'
+    - cron: '23 5,11,17,23 * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # Contrôle complet : base comprise.
+      CHECK_DATABASE: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5,11,17,23 * * *' }}
+    steps:
+      # Historique complet, sans le contenu des fichiers : sert à comparer la version déployée.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Contrôler la production
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          API_URL: ${{ vars.API_URL }}
+          OUTPUT_DIR: ${{ runner.temp }}
+        run: |
+          # Deux heures : le temps de la CI, de la migration et du déploiement.
+          EXPECTED_COMMIT="$(git log -1 --format=%H --before='2 hours ago' -- backend)"
+          export EXPECTED_COMMIT
+          node scripts/ci/check-production.mjs
+      - name: Tickets
+        run: |
+          down="Production : panne en cours"
+          todo="Production : points à régler"
+          if [ -f "$RUNNER_TEMP/pannes.md" ]; then
+            bash scripts/ci/alert-issue.sh open "$down" "$RUNNER_TEMP/pannes.md"
+            # Une partie des contrôles n'a pas pu avoir lieu : l'autre ticket reste tel quel.
+            exit 0
+          fi
+          if [ -f "$RUNNER_TEMP/reglages.md" ]; then
+            bash scripts/ci/alert-issue.sh open "$todo" "$RUNNER_TEMP/reglages.md"
+          else
+            bash scripts/ci/alert-issue.sh close "$todo" "Tout est en place ([journal]($RUN_URL))."
+          fi
+          # Seul un contrôle complet peut conclure qu'une panne de la base est finie.
+          if [ "$CHECK_DATABASE" = true ]; then
+            bash scripts/ci/alert-issue.sh close "$down" "La production répond de nouveau ([journal]($RUN_URL))."
+          fi
