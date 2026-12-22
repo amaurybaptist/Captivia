@@ -9,6 +9,7 @@ import {
   SpeciesReproduction,
 } from '@prisma/client';
 import { foldWords } from './fold-words';
+import { currentSpeciesId } from './retired-species';
 import {
   COMMON_SPECIES,
   speciesGroup,
@@ -232,7 +233,10 @@ export class SpeciesProfileService {
       select: { speciesId: true, updatedAt: true },
       orderBy: { speciesId: 'asc' },
     });
-    return rows.map((r) => ({ id: r.speciesId, updatedAt: r.updatedAt }));
+    // Une fiche en double renvoie vers la fiche gardée : seule celle-ci est annoncée.
+    return rows
+      .filter((r) => currentSpeciesId(r.speciesId) === r.speciesId)
+      .map((r) => ({ id: r.speciesId, updatedAt: r.updatedAt }));
   }
 
   /** Noms sourcés dans les autres langues (`{ en: 'Dog', de: 'Haushund' }`), par fiche. */
