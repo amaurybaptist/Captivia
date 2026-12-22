@@ -20,7 +20,7 @@ export const profile: MyProfile = {
 
 export const me: CommunityMe = { profile, currentRulesVersion: '2026-10', canPublish: true, reasons: [], ageConfirmationRequired: false };
 
-export const session: CommunitySession = { token: 't', isGuest: false, reloadMe: async () => undefined, me };
+export const session: CommunitySession = { token: 't', userId: 'u1', isGuest: false, reloadMe: async () => undefined, me };
 
 export function media(id: string, overrides: Partial<CommunityMedia> = {}): CommunityMedia {
   return { id, url: `http://localhost:3001/community/media/${id}.webp`, width: 1080, height: 1440, alt: null, ...overrides };

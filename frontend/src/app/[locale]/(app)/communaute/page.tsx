@@ -38,7 +38,7 @@ function FeedSkeleton() {
 
 function Feed() {
   const t = useTranslations('community');
-  const { token, isGuest, me } = useCommunity();
+  const { token, userId, isGuest, me } = useCommunity();
   const searchParams = useSearchParams();
   const panelId = useId();
   const noticeId = useId();
@@ -62,21 +62,21 @@ function Feed() {
 
   const query = feedQuery(filters);
   // Retour d'une publication : même liste, même endroit, sans tout relire.
-  const [left] = useState(() => recallFeed(token, query));
+  const [left] = useState(() => recallFeed(userId, query));
   const fetchPage = useCallback((cursor: string | null) => communityApi.feed(token, { type, category, q }, cursor), [token, type, category, q]);
   const list = useCursorList<CommunityPost>(query, fetchPage, left);
 
   // Retenu à chaque changement, et pas seulement en partant : la page suivante se dessine avant que
   // celle-ci ne s'efface, et son « Retour au fil » doit déjà connaître les filtres.
   const scrollY = useRef(left?.scrollY ?? 0);
-  const shown = useRef({ query, items: list.items, cursor: list.cursor });
+  const shown = useRef({ query, items: list.items, cursor: list.cursor, at: list.readAt });
   const remember = useCallback(() => {
-    if (shown.current.items.length > 0) rememberFeed({ token, ...shown.current, scrollY: scrollY.current });
-  }, [token]);
+    if (shown.current.items.length > 0) rememberFeed({ userId, ...shown.current, scrollY: scrollY.current });
+  }, [userId]);
   useEffect(() => {
-    shown.current = { query, items: list.items, cursor: list.cursor };
+    shown.current = { query, items: list.items, cursor: list.cursor, at: list.readAt };
     remember();
-  }, [query, list.items, list.cursor, remember]);
+  }, [query, list.items, list.cursor, list.readAt, remember]);
   // Effet de mise en page : le défilement cesse d'être suivi avant que la page suivante ne remonte en haut.
   useLayoutEffect(() => {
     // Après la remise en haut de page que fait toute navigation.

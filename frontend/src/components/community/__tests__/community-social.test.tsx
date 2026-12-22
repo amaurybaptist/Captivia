@@ -291,6 +291,17 @@ describe('modifier une réponse', () => {
     await waitFor(() => expect(given.onEdited).toHaveBeenCalledWith(expect.objectContaining({ body: 'Quelle belle bouille.' })));
     expect(communityApi.editComment).toHaveBeenCalledWith('t', 'com-1', 'Quelle belle bouille.');
     expect(screen.queryByLabelText('Modifier votre réponse')).not.toBeInTheDocument();
+    expect(document.getElementById('reponse-com-1')).toHaveFocus();
+  });
+
+  it('formulaire fermé sans rien envoyer : le clavier reste sur la réponse', () => {
+    show(<CommentItem comment={comment()} token="t" actions={actions()} />);
+    for (const name of ['Modifier', 'Répondre']) {
+      fireEvent.click(screen.getByRole('button', { name }));
+      expect(screen.getByRole('textbox')).toHaveFocus();
+      fireEvent.click(screen.getByRole('button', { name: 'Annuler' }));
+      expect(document.getElementById('reponse-com-1')).toHaveFocus();
+    }
   });
 
   it('ni la réponse d’un autre, ni une réponse masquée, ni sans droit de publier', () => {

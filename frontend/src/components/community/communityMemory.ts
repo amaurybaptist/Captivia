@@ -6,52 +6,56 @@ import type { CommunityMe, CommunityPost } from '@/lib/community';
  * pour y revenir au même endroit après avoir lu une publication.
  */
 
-let account: { token: string; me: CommunityMe } | null = null;
+let account: { userId: string; me: CommunityMe } | null = null;
 
-export function rememberMe(token: string, me: CommunityMe): void {
-  account = { token, me };
+export function rememberMe(userId: string, me: CommunityMe): void {
+  account = { userId, me };
 }
 
-/** Compte déjà lu avec cette session ; celui d'une autre session n'est jamais rendu. */
-export function knownMe(token: string | null): CommunityMe | null {
-  return token !== null && account?.token === token ? account.me : null;
+/**
+ * Compte déjà lu ; celui d'une autre personne n'est jamais rendu. Rangé par compte et non par jeton :
+ * le jeton tourne pendant la visite, la page ouverte (photos choisies, réponse en cours) doit rester.
+ */
+export function knownMe(userId: string | null): CommunityMe | null {
+  return userId !== null && account?.userId === userId ? account.me : null;
 }
 
-/** Au-delà, le fil se relit depuis le début : mieux vaut des nouvelles qu'une vieille position. */
-export const FEED_MEMORY_MS = 10 * 60_000;
+/** Âge de la lecture au-delà duquel le fil se relit : mieux vaut des nouvelles qu'une vieille position. */
+export const FEED_MEMORY_MS = 30 * 60_000;
 
 export interface FeedSnapshot {
-  token: string;
+  userId: string;
   /** Filtres du fil, tels qu'ils sont dans l'adresse (`?type=questions`). */
   query: string;
   items: CommunityPost[];
   cursor: string | null;
   scrollY: number;
+  /** Lecture de la première page ; revenir au fil ne le rajeunit pas. */
   at: number;
 }
 
 let feed: FeedSnapshot | null = null;
 
-export function rememberFeed(snapshot: Omit<FeedSnapshot, 'at'>): void {
-  feed = { ...snapshot, at: Date.now() };
+export function rememberFeed(snapshot: FeedSnapshot): void {
+  feed = snapshot;
 }
 
 export function forgetFeed(): void {
   feed = null;
 }
 
-function currentFeed(token: string): FeedSnapshot | null {
-  return feed && feed.token === token && Date.now() - feed.at < FEED_MEMORY_MS ? feed : null;
+function currentFeed(userId: string): FeedSnapshot | null {
+  return feed && feed.userId === userId && Date.now() - feed.at < FEED_MEMORY_MS ? feed : null;
 }
 
-export function recallFeed(token: string, query: string): FeedSnapshot | null {
-  const known = currentFeed(token);
+export function recallFeed(userId: string, query: string): FeedSnapshot | null {
+  const known = currentFeed(userId);
   return known?.query === query ? known : null;
 }
 
 /** Adresse du fil quitté, filtres compris. */
-export function feedPath(token: string): string {
-  return `/communaute${currentFeed(token)?.query ?? ''}`;
+export function feedPath(userId: string): string {
+  return `/communaute${currentFeed(userId)?.query ?? ''}`;
 }
 
 /** Report d'un changement fait ailleurs (« j'aime », texte modifié, réponse) ; `null` : publication supprimée. */

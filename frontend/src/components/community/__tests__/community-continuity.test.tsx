@@ -9,7 +9,7 @@ import { ApiError, api } from '@/lib/api';
 import { communityApi, type CommunityPost, type PostDetail } from '@/lib/community';
 import { prepareCommunityImage } from '@/lib/image';
 import { Social, comment, media, post, session } from '../__fixtures__/social';
-import { feedPath, recallFeed, rememberFeed, resetCommunityMemoryForTests } from '../communityMemory';
+import { FEED_MEMORY_MS, feedPath, recallFeed, rememberFeed, resetCommunityMemoryForTests } from '../communityMemory';
 import { FeedBackLink } from '../CommunityNav';
 import { resetCommunityStatusForTests } from '../communityStatus';
 import { LoadMore } from '../useCursorList';
@@ -109,24 +109,54 @@ describe('retour au fil', () => {
       </Social>,
     );
     expect(screen.getByRole('link', { name: 'Retour au fil' })).toHaveAttribute('href', '/communaute?type=questions');
-    expect(recallFeed('t', '?type=questions')?.scrollY).toBe(640);
+    expect(recallFeed('u1', '?type=questions')?.scrollY).toBe(640);
   });
 
-  it('un autre compte, d’autres filtres ou dix minutes plus tard : rien n’est repris', () => {
-    rememberFeed({ token: 't', query: '?type=questions', items: two, cursor: null, scrollY: 0 });
-    expect(recallFeed('t', '?type=questions')?.items).toHaveLength(2);
-    expect(recallFeed('t', '')).toBeNull();
+  it('un autre compte, d’autres filtres ou une demi-heure plus tard : rien n’est repris', () => {
+    rememberFeed({ userId: 'u1', at: Date.now(), query: '?type=questions', items: two, cursor: null, scrollY: 0 });
+    expect(recallFeed('u1', '?type=questions')?.items).toHaveLength(2);
+    expect(recallFeed('u1', '')).toBeNull();
     expect(recallFeed('autre', '?type=questions')).toBeNull();
-    expect(feedPath('t')).toBe('/communaute?type=questions');
+    expect(feedPath('u1')).toBe('/communaute?type=questions');
     expect(feedPath('autre')).toBe('/communaute');
     const now = Date.now();
-    jest.spyOn(Date, 'now').mockReturnValue(now + 11 * 60_000);
-    expect(recallFeed('t', '?type=questions')).toBeNull();
-    expect(feedPath('t')).toBe('/communaute');
+    jest.spyOn(Date, 'now').mockReturnValue(now + FEED_MEMORY_MS);
+    expect(recallFeed('u1', '?type=questions')).toBeNull();
+    expect(feedPath('u1')).toBe('/communaute');
+  });
+
+  it('revenir au fil ne le rajeunit pas : il se relit une demi-heure après sa lecture', async () => {
+    const feed = jest.spyOn(communityApi, 'feed').mockResolvedValue({ items: two, nextCursor: null });
+    const start = Date.now();
+    const clock = jest.spyOn(Date, 'now');
+    for (const minutes of [0, 12, 24]) {
+      clock.mockReturnValue(start + minutes * 60_000);
+      const visit = show(<CommunityFeedPage />);
+      await screen.findByText('Le lapin du soir');
+      visit.unmount();
+    }
+    expect(feed).toHaveBeenCalledTimes(1);
+    clock.mockReturnValue(start + 36 * 60_000);
+    show(<CommunityFeedPage />);
+    await screen.findByText('Le lapin du soir');
+    expect(feed).toHaveBeenCalledTimes(2);
+  });
+
+  it('l’échec de la suite reste avec ses filtres', async () => {
+    const feed = jest.spyOn(communityApi, 'feed').mockResolvedValueOnce({ items: two, nextCursor: 'c1' });
+    show(<CommunityFeedPage />);
+    await screen.findByText('Le lapin du soir');
+    feed.mockRejectedValueOnce(new ApiError(500, 'boom'));
+    fireEvent.click(screen.getByRole('button', { name: 'Voir plus' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Un problème est survenu');
+    feed.mockResolvedValueOnce({ items: [post({ id: 'q', body: 'Que mange-t-il ?', type: 'QUESTION' })], nextCursor: 'c2' });
+    fireEvent.click(screen.getByRole('button', { name: 'Questions' }));
+    await screen.findByText('Que mange-t-il ?');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('aimer sur la page de la publication se voit dans le fil retrouvé, dont le lien garde les filtres', async () => {
-    rememberFeed({ token: 't', query: '?type=questions', items: two, cursor: null, scrollY: 0 });
+    rememberFeed({ userId: 'u1', at: Date.now(), query: '?type=questions', items: two, cursor: null, scrollY: 0 });
     jest.spyOn(communityApi, 'post').mockResolvedValue(detail({ ...two[0] }));
     jest.spyOn(communityApi, 'like').mockResolvedValue({ likeCount: 5 } as never);
     await openPost('a');
@@ -134,20 +164,20 @@ describe('retour au fil', () => {
     const like = await screen.findByRole('button', { name: "J'aime (0)" });
     like.focus();
     fireEvent.click(like);
-    await waitFor(() => expect(recallFeed('t', '?type=questions')?.items[0]).toMatchObject({ likedByMe: true, likeCount: 5 }));
+    await waitFor(() => expect(recallFeed('u1', '?type=questions')?.items[0]).toMatchObject({ likedByMe: true, likeCount: 5 }));
     // Le bouton n'est pas remplacé : le clavier reste dessus.
     expect(screen.getByRole('button', { name: "J'aime (5)" })).toHaveFocus();
   });
 
-  it('publication supprimée : elle quitte le fil retrouvé', async () => {
-    rememberFeed({ token: 't', query: '', items: [post({ id: 'a' }), two[1]], cursor: null, scrollY: 0 });
+  it('publication supprimée : elle quitte le fil retrouvé, filtres compris', async () => {
+    rememberFeed({ userId: 'u1', at: Date.now(), query: '?type=questions', items: [post({ id: 'a' }), two[1]], cursor: null, scrollY: 0 });
     jest.spyOn(communityApi, 'post').mockResolvedValue(detail({ id: 'a', isMine: true }));
     jest.spyOn(communityApi, 'deletePost').mockResolvedValue(undefined as never);
     await openPost('a');
     fireEvent.click(await screen.findByRole('button', { name: 'Supprimer la publication' }));
     fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Supprimer la publication' }));
-    await waitFor(() => expect(replace).toHaveBeenCalledWith('/communaute'));
-    expect(recallFeed('t', '')?.items.map((p) => p.id)).toEqual(['b']);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/communaute?type=questions'));
+    expect(recallFeed('u1', '?type=questions')?.items.map((p) => p.id)).toEqual(['b']);
   });
 
   it('l’adresse change sans quitter la page : les filtres la suivent', async () => {

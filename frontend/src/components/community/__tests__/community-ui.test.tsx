@@ -150,6 +150,7 @@ describe('états et refus : un texte propre par code', () => {
   it('suspension portée par le compte (sans profil) : texte dédié, puis date lue dans le profil (suspendedUntil)', () => {
     const session = (me: Partial<CommunityMe>): CommunitySession => ({
       token: 't',
+      userId: 'u1',
       isGuest: false,
       reloadMe: async () => undefined,
       me: { profile: null, currentRulesVersion: '2026-10', canPublish: false, reasons: ['COMMUNITY_SUSPENDED'], ageConfirmationRequired: false, ...me },

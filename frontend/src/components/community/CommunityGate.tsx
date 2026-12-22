@@ -25,6 +25,7 @@ import { useCommunityAvailability } from './primitives';
 
 export interface CommunitySession {
   token: string;
+  userId: string;
   /** Session invité (« Essayer sans compte ») : lecture seule. */
   isGuest: boolean;
   /** Profil et éligibilité (`GET /community/profile`). */
@@ -119,22 +120,26 @@ const LINKED_PAGES = /^\/communaute\/(publication|u|decisions)(\/|$)/;
 function JoinInvite() {
   const t = useTranslations('community');
   const linked = LINKED_PAGES.test(usePathname());
-  const registerHref = useAuthHref('/register');
-  const loginHref = useAuthHref('/login');
+  const register = (
+    <Link key="register" href={useAuthHref('/register')} className={buttonClasses({ variant: linked ? 'secondary' : 'primary' })}>
+      {t('join.register')}
+    </Link>
+  );
+  const login = (
+    <Link key="login" href={useAuthHref('/login')} className={buttonClasses({ variant: linked ? 'primary' : 'secondary' })}>
+      {t('join.login')}
+    </Link>
+  );
   return (
     <Introduction
       title={t(linked ? 'join.linkedTitle' : 'join.title')}
       lead={t(linked ? 'join.linkedBody' : 'join.body')}
-      // Venu pour une page précise : la connexion d'abord, la présentation ensuite.
+      // Venu pour une page précise, souvent depuis un e-mail à un membre : la connexion d'abord.
       actFirst={linked}
       actions={
         <>
-          <Link href={registerHref} className={buttonClasses()}>
-            {t('join.register')}
-          </Link>
-          <Link href={loginHref} className={buttonClasses({ variant: 'secondary' })}>
-            {t('join.login')}
-          </Link>
+          {linked ? login : register}
+          {linked ? register : login}
         </>
       }
     />
@@ -268,17 +273,18 @@ export function CommunityNotice({
 export default function CommunityGate({ children }: { children: ReactNode }) {
   const availability = useCommunityAvailability();
   const { user, token, isLoading } = useAuth();
-  const [loaded, setLoaded] = useState<{ token: string; me: CommunityMe } | null>(null);
+  const userId = user?.id ?? null;
+  const [loaded, setLoaded] = useState<{ userId: string; me: CommunityMe } | null>(null);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   const load = useCallback(async () => {
-    if (!token) return;
+    if (!token || !userId) return;
     try {
       const data = await communityApi.me(token);
       markCommunityAvailable();
-      rememberMe(token, data);
-      setLoaded({ token, me: data });
+      rememberMe(userId, data);
+      setLoaded({ userId, me: data });
       setError(null);
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
@@ -287,18 +293,18 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
       }
       setError(communityErrorKey(err));
     }
-  }, [token]);
+  }, [token, userId]);
 
   useEffect(() => {
-    if (availability === 'unavailable' || !token) return;
+    if (availability === 'unavailable' || !token || !userId) return;
     let cancelled = false;
     communityApi
       .me(token)
       .then((data) => {
         if (cancelled) return;
         markCommunityAvailable();
-        rememberMe(token, data);
-        setLoaded({ token, me: data });
+        rememberMe(userId, data);
+        setLoaded({ userId, me: data });
         setError(null);
       })
       .catch((err: unknown) => {
@@ -312,15 +318,15 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [token, availability, attempt]);
+  }, [token, userId, availability, attempt]);
 
   // Les pages apportent leur propre conteneur ; les états rendus à leur place ont besoin du même.
   const instead = (content: ReactNode) => <CommunityPage>{content}</CommunityPage>;
   if (availability === 'unavailable') return instead(<CommunitySoon />);
   if (isLoading) return instead(<GateSkeleton />);
-  if (!token || !user) return instead(<JoinInvite />);
+  if (!token || !user || !userId) return instead(<JoinInvite />);
   // Compte déjà lu pendant la visite : la page s'affiche tout de suite, il est relu derrière.
-  const me = loaded?.token === token ? loaded.me : knownMe(token);
+  const me = loaded?.userId === userId ? loaded.me : knownMe(userId);
   if (error && !(me && error === 'network')) {
     return instead(
       <CommunityNotice
@@ -336,7 +342,7 @@ export default function CommunityGate({ children }: { children: ReactNode }) {
   if (!me) return instead(<GateSkeleton />);
 
   return (
-    <CommunityContext.Provider value={{ token, isGuest: user.isGuest === true, me, reloadMe: load }}>
+    <CommunityContext.Provider value={{ token, userId, isGuest: user.isGuest === true, me, reloadMe: load }}>
       {children}
     </CommunityContext.Provider>
   );

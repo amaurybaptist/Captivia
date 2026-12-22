@@ -29,8 +29,8 @@ export function CountPill({ count, label, active = true }: { count: number; labe
 
 /** Retour au fil quitté, avec ses filtres. */
 export function FeedBackLink({ children }: { children: ReactNode }) {
-  const { token } = useCommunity();
-  const [href] = useState(() => feedPath(token));
+  const { userId } = useCommunity();
+  const [href] = useState(() => feedPath(userId));
   return <BackLink href={href}>{children}</BackLink>;
 }
 

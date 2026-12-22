@@ -12,6 +12,8 @@ interface ListState<T> {
   error: CommunityErrorKey | null;
   /** Erreur brute de la première page (statut 404 d'un profil…). */
   raw: unknown;
+  /** Lecture de la première page. */
+  at: number;
 }
 
 /**
@@ -23,14 +25,15 @@ interface ListState<T> {
 export function useCursorList<T extends { id: string }>(
   key: string | null,
   fetchPage: (cursor: string | null) => Promise<Page<T>>,
-  restored?: { items: T[]; cursor: string | null } | null,
+  restored?: { items: T[]; cursor: string | null; at: number } | null,
 ) {
   const [state, setState] = useState<ListState<T> | null>(() =>
-    key !== null && restored ? { key, items: restored.items, cursor: restored.cursor, error: null, raw: null } : null,
+    key !== null && restored ? { key, items: restored.items, cursor: restored.cursor, error: null, raw: null, at: restored.at } : null,
   );
   const restoredKey = useRef(state?.key ?? null);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [moreError, setMoreError] = useState<CommunityErrorKey | null>(null);
+  // Suite en cours et son échec, liés à leurs filtres : la liste suivante n'en hérite pas.
+  const [loadingKey, setLoadingKey] = useState<string | null>(null);
+  const [failed, setFailed] = useState<{ key: string; error: CommunityErrorKey } | null>(null);
   const fetchRef = useRef(fetchPage);
   useEffect(() => {
     fetchRef.current = fetchPage;
@@ -45,10 +48,10 @@ export function useCursorList<T extends { id: string }>(
     fetchRef
       .current(null)
       .then((page) => {
-        if (!cancelled) setState({ key, items: page.items, cursor: page.nextCursor, error: null, raw: null });
+        if (!cancelled) setState({ key, items: page.items, cursor: page.nextCursor, error: null, raw: null, at: Date.now() });
       })
       .catch((err: unknown) => {
-        if (!cancelled) setState({ key, items: [], cursor: null, error: communityErrorKey(err), raw: err });
+        if (!cancelled) setState({ key, items: [], cursor: null, error: communityErrorKey(err), raw: err, at: Date.now() });
       });
     return () => {
       cancelled = true;
@@ -56,11 +59,12 @@ export function useCursorList<T extends { id: string }>(
   }, [key, attempt]);
 
   const current = state && state.key === key ? state : null;
+  const loadingMore = loadingKey !== null && loadingKey === key;
 
   const loadMore = useCallback(async () => {
     if (!current?.cursor || loadingMore) return;
-    setLoadingMore(true);
-    setMoreError(null);
+    setLoadingKey(current.key);
+    setFailed(null);
     try {
       const page = await fetchRef.current(current.cursor);
       setState((prev) =>
@@ -74,9 +78,9 @@ export function useCursorList<T extends { id: string }>(
           : prev,
       );
     } catch (err) {
-      setMoreError(communityErrorKey(err));
+      setFailed({ key: current.key, error: communityErrorKey(err) });
     } finally {
-      setLoadingMore(false);
+      setLoadingKey((prev) => (prev === current.key ? null : prev));
     }
   }, [current, loadingMore]);
 
@@ -92,7 +96,9 @@ export function useCursorList<T extends { id: string }>(
     error: current?.error ?? null,
     rawError: current?.raw ?? null,
     loadingMore,
-    moreError,
+    moreError: failed !== null && failed.key === key ? failed.error : null,
+    /** Quand la première page a été lue. */
+    readAt: current?.at ?? 0,
     loadMore,
     retry: () => {
       setState(null);

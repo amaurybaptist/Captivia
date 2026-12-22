@@ -6,7 +6,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { Alert, AnimalSilhouette, Button, Card, EmptyState, Skeleton, SkeletonGroup, SkeletonText, Toast, buttonClasses } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, EligibilityNotice, useCommunity } from '@/components/community/CommunityGate';
 import { FeedBackLink } from '@/components/community/CommunityNav';
-import { forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
+import { feedPath, forgetFeed, patchFeedPost } from '@/components/community/communityMemory';
 import PostCard from '@/components/community/PostCard';
 import { CommentForm, CommentItem, type CommentActions } from '@/components/community/Comments';
 import EditPostModal from '@/components/community/EditPostModal';
@@ -56,7 +56,7 @@ function PostView({ id }: { id: string }) {
   const t = useTranslations('community');
   const locale = useLocale();
   const router = useRouter();
-  const { token, isGuest, me } = useCommunity();
+  const { token, userId, isGuest, me } = useCommunity();
   const { unread } = useCommunityStatus();
   const [post, setPost] = useState<PostDetail | null>(null);
   const [state, setState] = useState<{ id: string; error: CommunityErrorKey | null } | null>(null);
@@ -224,7 +224,7 @@ function PostView({ id }: { id: string }) {
       if (confirm.kind === 'post') {
         await communityApi.deletePost(token, post.id);
         patchFeedPost(post.id, null);
-        router.replace('/communaute');
+        router.replace(feedPath(userId));
         return;
       }
       if (confirm.kind === 'comment') {

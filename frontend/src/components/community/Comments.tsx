@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { CheckCircle2, Flag, Pencil, Trash2, type LucideIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -160,9 +160,16 @@ export function CommentItem({
   const [editing, setEditing] = useState(false);
   const handle = comment.author.handle;
   const hidden = comment.status !== 'VISIBLE';
+  const item = useRef<HTMLLIElement>(null);
+  // Le formulaire qui se ferme emporte le focus : il revient à la réponse, pas en haut du document.
+  const close = (form: (open: boolean) => void) => {
+    item.current?.focus({ preventScroll: true });
+    form(false);
+  };
 
   return (
     <li
+      ref={item}
       id={`reponse-${comment.id}`}
       tabIndex={-1}
       className={cx(
@@ -203,9 +210,9 @@ export function CommentItem({
           label={t('comments.editLabel')}
           submitLabel={tc('save')}
           autoFocus
-          onCancel={() => setEditing(false)}
+          onCancel={() => close(setEditing)}
           onSaved={(saved) => {
-            setEditing(false);
+            close(setEditing);
             actions.onEdited(saved);
           }}
         />
@@ -244,9 +251,9 @@ export function CommentItem({
             label={t('comments.replyTo', { handle: handle ?? '' })}
             submitLabel={t('comments.sendReply')}
             autoFocus
-            onCancel={() => setReplying(false)}
+            onCancel={() => close(setReplying)}
             onSaved={(reply) => {
-              setReplying(false);
+              close(setReplying);
               actions.onReplyCreated(comment.id, reply);
             }}
           />

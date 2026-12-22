@@ -1,5 +1,5 @@
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import fr from '../../../../messages/fr.json';
 import { ApiError, BACKEND_UNAVAILABLE_MESSAGE } from '@/lib/api';
@@ -67,6 +67,26 @@ it('autre session : jamais le compte de la précédente ; session expirée : la 
   expect(await screen.findByText('Votre session a expiré')).toBeInTheDocument();
 });
 
+it('jeton renouvelé pendant la visite : la page ouverte garde sa saisie', async () => {
+  jest.spyOn(communityApi, 'me').mockResolvedValueOnce(me).mockReturnValue(new Promise(() => undefined));
+  function Writing() {
+    const [text, setText] = useState('');
+    return <input aria-label={`Réponse ${useCommunity().token}`} value={text} onChange={(e) => setText(e.target.value)} />;
+  }
+  const view = () => (
+    <NextIntlClientProvider locale="fr" messages={fr as never} timeZone="Europe/Paris">
+      <CommunityGate>
+        <Writing />
+      </CommunityGate>
+    </NextIntlClientProvider>
+  );
+  const { rerender } = render(view());
+  fireEvent.change(await screen.findByLabelText('Réponse t'), { target: { value: 'Il mue depuis trois jours' } });
+  auth = { ...auth, token: 't2' };
+  rerender(view());
+  expect(screen.getByLabelText('Réponse t2')).toHaveValue('Il mue depuis trois jours');
+});
+
 it('visiteur : un lien reçu dit pourquoi il faut un compte, le volet se présente ailleurs', async () => {
   auth = { user: null, token: null, isLoading: false };
   const { unmount } = show();
@@ -75,5 +95,8 @@ it('visiteur : un lien reçu dit pourquoi il faut un compte, le volet se présen
   path = '/communaute/publication/3f2a';
   show();
   expect(await screen.findByRole('heading', { name: 'Un compte pour ouvrir cette page' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: "J'ai déjà un compte" })).toBeInTheDocument();
+  // Souvent un membre, venu d'un e-mail : la connexion d'abord.
+  const [first, second] = screen.getAllByRole('link');
+  expect(first).toHaveAccessibleName("J'ai déjà un compte");
+  expect(second).toHaveAccessibleName('Créer un compte gratuit');
 });
