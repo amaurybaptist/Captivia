@@ -194,7 +194,7 @@ export default function Figure(props: FigureProps) {
           />
         ) : (
           <div className="cv-photo__fallback">
-            <AnimalSilhouette kind={fallbackKind} size={72} title={props.alt || undefined} />
+            <AnimalSilhouette kind={fallbackKind} size={72} className="max-h-[64%] max-w-[64%]" title={props.alt || undefined} />
           </div>
         )}
         {overlayCredit ? (

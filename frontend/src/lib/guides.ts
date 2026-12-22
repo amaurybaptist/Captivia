@@ -33,7 +33,6 @@ export function guideCategoryForSpecies(species: {
   if (/^felis (catus|silvestris catus)(?:\s|$)/.test(name)) return 'cats';
   if (/^oryctolagus cuniculus(?:\s|$)/.test(name)) return 'rabbits';
   if (/^(cavia|cricetulus|mesocricetus|phodopus|mus musculus|rattus|chinchilla|octodon|meriones)\b/.test(name)) return 'rodents';
-  const category = (species.class || species.profile?.category || '').toLowerCase();
   const groups: Record<string, GuideCategory> = {
     mammalia: 'mammals', mammifère: 'mammals', mammals: 'mammals',
     aves: 'birds', oiseau: 'birds', birds: 'birds',
@@ -42,5 +41,6 @@ export function guideCategoryForSpecies(species: {
     insecta: 'insects', insecte: 'insects', insects: 'insects',
     arachnida: 'arachnids', arachnide: 'arachnids', arachnids: 'arachnids',
   };
-  return groups[category] ?? null;
+  // La fiche d'abord : GBIF range les lézards et les serpents dans la classe « Squamata ».
+  return groups[species.profile?.category?.toLowerCase() ?? ''] ?? groups[species.class?.toLowerCase() ?? ''] ?? null;
 }

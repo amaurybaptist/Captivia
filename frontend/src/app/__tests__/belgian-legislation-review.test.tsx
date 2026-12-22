@@ -26,6 +26,15 @@ it('ne présente pas un statut non relu comme une autorisation sur la fiche esp�
   expectOnlyOfficialLinks();
 });
 
+it('espèce de la liste de l’Union hors catalogue : l’avis de la fiche suffit, sans donnée légale', () => {
+  const notice = { version: '2025-08-07', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02016R1141-20250807' };
+  const { unmount } = render(<LegislationSection legislation={{ editorial: [], euInvasive: null }} latin="Nyctereutes procyonoides" euInvasive={notice} />);
+  expect(screen.getByRole('link', { name: 'species.euInvasive.link' })).toHaveAttribute('href', notice.url);
+  unmount();
+  render(<SpeciesLegislationTab speciesLegislation={null} latin="Nyctereutes procyonoides" euInvasive={notice} />);
+  expect(screen.getByText('species.euInvasive.body')).toBeInTheDocument();
+});
+
 it('applique la même règle dans la fiche de mon animal', () => {
   render(<SpeciesLegislationTab speciesLegislation={unreviewedBelgianStatus} latin="Boa constrictor" />);
   expectOnlyOfficialLinks();

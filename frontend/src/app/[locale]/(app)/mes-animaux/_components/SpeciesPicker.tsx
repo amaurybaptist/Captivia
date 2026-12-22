@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type Ref } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { api } from '@/lib/api';
@@ -213,9 +213,6 @@ export default function SpeciesPicker({
       if (picked) select(picked);
     }
   };
-  const onBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-  };
 
   const noResult = search.status === 'done' && (results.length === 0 || search.close);
   let status = '';
@@ -224,7 +221,7 @@ export default function SpeciesPicker({
 
   return (
     <div className="grid gap-3">
-      <div className="relative" onBlur={onBlur}>
+      <div className="relative">
         <Field label={label} hint={chosen ? undefined : t('onboarding.speciesHint')} error={error} required id={id}>
           <input
             ref={inputRef}
@@ -248,11 +245,11 @@ export default function SpeciesPicker({
         </span>
         {listed ? (
           <div
-            // Le champ garde le focus : la liste ne se ferme pas avant le choix.
+            // Dans le flux de la page : posée par-dessus, une fenêtre courte la coupait. Le champ garde le focus.
             onMouseDown={(event) => {
               if (!(event.target as HTMLElement).closest('a, summary')) event.preventDefault();
             }}
-            className="absolute z-20 mt-1 max-h-80 w-full overflow-y-auto rounded-control border border-line-strong bg-surface p-1 shadow-overlay"
+            className="mt-1 max-h-80 w-full overflow-y-auto rounded-control border border-line-strong bg-surface p-1"
           >
             {search.close ? <p className="m-0 px-2 py-2 text-ui text-ink-2">{t('animals.speciesClose', { query: typed })}</p> : null}
             <ul id={listId} role="listbox" aria-label={t('onboarding.resultsLabel')} className="m-0 list-none p-0">

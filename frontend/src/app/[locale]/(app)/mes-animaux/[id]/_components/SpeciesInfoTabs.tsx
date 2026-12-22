@@ -46,7 +46,7 @@ export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegisla
     ...(speciesEquipment && usefulEquipment(speciesEquipment.recommendations).length > 0
       ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} /> }]
       : []),
-    { id: 'legislation', label: t('species.legal'), content: <SpeciesLegislationTab speciesLegislation={speciesLegislation} latin={latin} /> },
+    { id: 'legislation', label: t('species.legal'), content: <SpeciesLegislationTab speciesLegislation={speciesLegislation} latin={latin} euInvasive={species?.euInvasive} /> },
   ];
 
   return (

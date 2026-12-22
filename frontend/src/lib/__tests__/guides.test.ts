@@ -29,6 +29,11 @@ describe('guideCategoryForSpecies', () => {
     expect(guideCategoryForSpecies({ class: speciesClass, scientificName: 'Unknown species' })).toBe(category);
   });
 
+  it('suit la catégorie de la fiche quand GBIF range l’espèce dans une classe moins connue', () => {
+    expect(guideCategoryForSpecies({ class: 'Squamata', scientificName: 'Eublepharis macularius', profile: { category: 'reptile' } })).toBe('reptiles');
+    expect(guideCategoryForSpecies({ class: 'Mammalia', scientificName: 'Meriones unguiculatus', profile: { category: 'mammifère' } })).toBe('rodents');
+  });
+
   it('does not guess freshwater or marine from a fish class', () => {
     expect(guideCategoryForSpecies({ class: 'Actinopterygii', scientificName: 'Danio rerio' })).toBeNull();
   });

@@ -1,12 +1,20 @@
 'use client';
 
 import { LegislationBody } from '../../../species/[id]/_components/sections';
-import type { SpeciesLegislationData } from './types';
+import type { Species, SpeciesLegislationData } from './types';
 
-export default function SpeciesLegislationTab({ speciesLegislation, latin }: { speciesLegislation: SpeciesLegislationData | null; latin?: string }) {
+export default function SpeciesLegislationTab({
+  speciesLegislation,
+  latin,
+  euInvasive,
+}: {
+  speciesLegislation: SpeciesLegislationData | null;
+  latin?: string;
+  euInvasive?: Species['euInvasive'];
+}) {
   return (
     <div className="grid gap-5">
-      <LegislationBody legislation={speciesLegislation} latin={latin} />
+      <LegislationBody legislation={speciesLegislation} latin={latin} euInvasive={euInvasive} />
     </div>
   );
 }

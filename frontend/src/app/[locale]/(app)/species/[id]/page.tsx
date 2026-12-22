@@ -307,7 +307,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
           {showHealth ? <HealthSection health={health} /> : null}
           {showReproduction && reproduction ? <ReproductionSection reproduction={reproduction} /> : null}
           {showEquipment ? <EquipmentSection equipment={equipment} /> : null}
-          <LegislationSection legislation={legislation} latin={latin} />
+          <LegislationSection legislation={legislation} latin={latin} euInvasive={species.euInvasive} />
           {showSources ? <SourcesSection species={species} sectionSources={sectionSources} photo={readyPhoto} /> : null}
         </div>
 

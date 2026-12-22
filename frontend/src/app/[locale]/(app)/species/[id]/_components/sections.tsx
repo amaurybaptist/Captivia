@@ -27,6 +27,7 @@ import {
   valueLabel,
 } from './parts';
 import type {
+  EuInvasiveNotice,
   EquipmentData,
   FoodEntry,
   HealthData,
@@ -386,16 +387,24 @@ export function EuInvasiveAlert({ notice }: { notice: { version: string; url: st
  * Réglementation : ce qui est vérifié (liste de l'Union, statut relu), puis où demander le reste.
  * Un statut non relu n'est jamais affiché ni sous-entendu : l'API ne le renvoie plus.
  */
-export function LegislationBody({ legislation, latin }: { legislation: LegislationData | null; latin?: string }) {
+interface LegislationProps {
+  legislation: LegislationData | null;
+  latin?: string;
+  /** Avis de la fiche : une espèce hors catalogue n'a pas de données légales, mais peut être sur la liste. */
+  euInvasive?: EuInvasiveNotice | null;
+}
+
+export function LegislationBody({ legislation, latin, euInvasive }: LegislationProps) {
   const t = useTranslations();
   const locale = useLocale();
   const reviewed = (legislation?.editorial ?? []).filter(
     (item) => item.country !== 'BE' && !item.needsReview && !item.details?.needsReview && item.status && item.status in STATUS_TONE,
   );
   const domestic = isDomesticTaxon(latin);
+  const invasive = legislation?.euInvasive ?? euInvasive;
   return (
     <>
-      {legislation?.euInvasive ? <EuInvasiveAlert notice={legislation.euInvasive} /> : null}
+      {invasive ? <EuInvasiveAlert notice={invasive} /> : null}
       {reviewed.length > 0 ? (
         <ul className="m-0 grid list-none divide-y divide-line p-0">
           {reviewed.map((item) => {
@@ -456,11 +465,11 @@ export function LegislationBody({ legislation, latin }: { legislation: Legislati
   );
 }
 
-export function LegislationSection({ legislation, latin }: { legislation: LegislationData | null; latin?: string }) {
+export function LegislationSection(props: LegislationProps) {
   const t = useTranslations();
   return (
     <SheetSection id="legislation" title={t('species.sections.legislation')}>
-      <LegislationBody legislation={legislation} latin={latin} />
+      <LegislationBody {...props} />
     </SheetSection>
   );
 }
