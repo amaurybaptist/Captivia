@@ -7,6 +7,7 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { isGuestUser } from '@/lib/guest';
 import { animalDetailPath } from '@/lib/platform';
+import { useDocumentTitle } from '@/lib/use-document-title';
 import { displayDay } from '@/lib/agenda';
 import {
   ageOf,
@@ -69,12 +70,13 @@ function TodaySkeleton({ label }: { label: string }) {
 }
 
 /**
- * « Aujourd'hui » — page d'entrée de l'app (onglet « Mes animaux ») : la journée de chaque animal.
+ * « Aujourd'hui » — page d'entrée de l'app (onglet du même nom) : la journée de chaque animal.
  * Soins du jour et de la semaine (API agenda), alertes graduées (vaccins, traitements, pesées),
  * dernière pesée, conseil tiré de la fiche espèce. Sans animal : le parcours du premier animal.
  */
 function TodayPageContent() {
   const t = useTranslations();
+  useDocumentTitle(t('today.title'));
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();

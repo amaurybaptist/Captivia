@@ -177,7 +177,7 @@ test.describe('Mes animaux', () => {
   test('détail d’un animal inexistant : message « introuvable »', async ({ page }) => {
     await page.goto('/mes-animaux/inconnu');
 
-    await expect(page.getByText("Erreur lors du chargement des données de l'animal")).toBeVisible();
+    await expect(page.getByText('Animal introuvable')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Retour à mes animaux' })).toBeVisible();
   });
 });

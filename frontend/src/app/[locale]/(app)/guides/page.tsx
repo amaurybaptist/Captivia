@@ -96,7 +96,7 @@ function GuideView() {
     <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6">
       <SectionHeader title={t('guides.title')} description={t('guides.intro')} />
       <Card as="section" title={t('guides.chooseSpecies')} titleId="guide-species-picker">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid items-start gap-4 sm:grid-cols-2">
           {token ? <Field label={t('guides.myAnimals')} hint={animalError ? t('guides.animalsError') : undefined}>
             <select value={personalAnimals.some((animal) => animal.id === params.get('animal')) ? params.get('animal')! : ''}
               onChange={(event) => {
@@ -130,7 +130,7 @@ function GuideView() {
       </Card>
 
       <section aria-labelledby="guide-categories">
-        <h2 id="guide-categories" className="font-display text-h3">{t('guides.categoriesTitle')}</h2>
+        <h2 id="guide-categories" className="mb-3 font-display text-h3">{t('guides.categoriesTitle')}</h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {GUIDE_CATEGORIES.map((item) => <Link key={item.id}
             href={`/guides?category=${item.id}${isFish && ['freshwater', 'marine'].includes(item.id) ? `&species=${id}` : ''}`}

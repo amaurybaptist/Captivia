@@ -69,6 +69,7 @@ test.describe('Coquille de l’app', () => {
     await expect(nav.getByRole('link', { name: 'Aujourd’hui' })).toHaveAttribute('aria-current', 'page');
     for (const name of ['Agenda', 'Espèces', 'Compte']) await expect(nav.getByRole('link', { name })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Magasin' })).toHaveCount(0);
+    await expect(page).toHaveTitle("Aujourd'hui · Captivia");
   });
 
   test('la déconnexion reste dans le rail avec une adresse longue', async ({ page, isMobile }) => {

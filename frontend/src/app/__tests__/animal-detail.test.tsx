@@ -77,6 +77,16 @@ describe('fiche animal', () => {
     (console.error as jest.Mock).mockRestore();
   });
 
+  it('un animal supprimé est annoncé introuvable, pas en erreur de chargement', async () => {
+    apiMock.getAnimal = jest.fn(() => Promise.reject(new ApiError(404, 'Not Found')));
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(<AnimalDetailPage params={params('a1')} />);
+
+    expect(await screen.findByText('animals.notFound')).toBeInTheDocument();
+    (console.error as jest.Mock).mockRestore();
+  });
+
   it('constat 6 : un 403 sur la fiche affiche une erreur au lieu de déconnecter', async () => {
     apiMock.getAnimal = jest.fn(() => Promise.reject(new ApiError(403, 'Forbidden')));
     jest.spyOn(console, 'error').mockImplementation(() => {});

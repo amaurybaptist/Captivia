@@ -119,11 +119,11 @@ export default function AnimalDetailPage({
     id: string;
   } | null>(null);
   const [animal, setAnimal] = useState<Animal | null>(null);
-  useDocumentTitle(animal?.name);
   const [species, setSpecies] = useState<Species | null>(null);
   const [routines, setRoutines] = useState<Routine[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  useDocumentTitle(animal?.name ?? error);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [speciesHealth, setSpeciesHealth] = useState<SpeciesHealthData | null>(null);
@@ -413,7 +413,7 @@ export default function AnimalDetailPage({
       if (cancelled()) return;
       if (isSessionExpired(error)) return;
       console.error('Error fetching animal:', error);
-      setError(t(errorKey(error, { fallback: 'animals.errorLoadingAnimal' })));
+      setError(t(errorKey(error, { statuses: { 404: 'animals.notFound' }, fallback: 'animals.errorLoadingAnimal' })));
     } finally {
       if (!cancelled()) setLoading(false);
     }
