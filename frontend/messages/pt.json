@@ -480,7 +480,6 @@
     "register": "Registar",
     "save": "Guardar",
     "search": "Pesquisar",
-    "settings": "Definições",
     "shop": "Loja",
     "species": "Espécies",
     "reset": "Redefinir",
@@ -490,8 +489,7 @@
     "sessionExpired": "Sessão expirada. Inicie sessão novamente.",
     "agenda": "Agenda de cuidados",
     "designHabitat": "Preparar o habitat",
-    "careAgenda": "Agenda de cuidados",
-    "animalGame": "Jogo"
+    "careAgenda": "Agenda de cuidados"
   },
   "disclaimers": {
     "affiliate": "Link de afiliado",
@@ -2534,6 +2532,7 @@
     "tooManyRequests": "Demasiadas tentativas seguidas. Aguarde um minuto antes de tentar novamente.",
     "generic": "Ocorreu um erro. Tente novamente dentro de instantes.",
     "offlineWrite": "Sem ligação: nada foi guardado. Repita quando a rede voltar.",
+    "offlineSent": "A ligação caiu durante o envio. Verifique se ficou guardado antes de repetir.",
     "offlineRead": "Sem ligação: estas informações ainda não foram abertas neste dispositivo."
   },
   "guides": {
@@ -3329,6 +3328,7 @@
     "notice": "Sem ligação. O que já abriu continua legível.",
     "unreachable": "O Captivia não responde, dados de {date}.",
     "back": "De novo em linha. Dados apresentados: {date}.",
+    "agendaUntil": "Agenda conhecida até {date}.",
     "refresh": "Atualizar",
     "pageTitle": "Página não disponível sem ligação",
     "pageText": "O Captivia guarda neste dispositivo as páginas que já abriu. Esta será apresentada assim que a rede voltar.",

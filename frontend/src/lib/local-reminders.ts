@@ -354,11 +354,17 @@ async function doSync({ token, userId, texts, prompt = false, now = new Date() }
     const { from, to } = reminderAgendaRange(now);
     const agenda = await fetchAgenda(token, from, to);
     if (session !== forgotten) return { outcome: 'unavailable', count: 0, source: null };
-    items = agenda.items;
-    source = 'network';
-    agendaComplete = agenda.truncated !== true;
-    generatedAt = typeof agenda.generatedAt === 'string' && agenda.generatedAt ? agenda.generatedAt : null;
-    await prefSet(PREF_CACHE, JSON.stringify({ userId, savedAt: now.toISOString(), items } satisfies ReminderCache));
+    if (agenda.savedCopy) {
+      // L'API n'a pas répondu : ces soins se reprogramment, sans rien annoncer au serveur.
+      items = (await readCache(userId)) ?? agenda.items;
+      source = 'cache';
+    } else {
+      items = agenda.items;
+      source = 'network';
+      agendaComplete = agenda.truncated !== true;
+      generatedAt = typeof agenda.generatedAt === 'string' && agenda.generatedAt ? agenda.generatedAt : null;
+      await prefSet(PREF_CACHE, JSON.stringify({ userId, savedAt: now.toISOString(), items } satisfies ReminderCache));
+    }
   } catch (err) {
     // 401/403 : session perdue ou refusée, on ne reprogramme pas une liste peut-être périmée.
     const status = err instanceof AgendaApiError ? err.status : 0;

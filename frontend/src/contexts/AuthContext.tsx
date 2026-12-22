@@ -94,6 +94,9 @@ function revokeRefreshToken(refreshToken: string | null, deviceToken: string | n
   }
 }
 
+/** Attente du renouvellement de session au lancement avant d'ouvrir l'app sur les données gardées. */
+const SLOW_LAUNCH_MS = 3_000;
+
 function parseStoredUser(raw: string): User | null {
   try {
     const parsed: unknown = JSON.parse(raw);
@@ -186,6 +189,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           // W1-01 : access token expiré mais refresh token présent → rotation avant de restaurer.
           let cancelled = false;
+          // API lente ou en veille : l'app s'ouvre sur ce que l'appareil a gardé, le renouvellement finit derrière.
+          const slow = setTimeout(() => {
+            if (cancelled || readStorage(TOKEN_KEY) !== storedToken) return;
+            setToken(storedToken);
+            setUser(storedUser);
+            setIsLoading(false);
+          }, SLOW_LAUNCH_MS);
           void refreshAccessToken(storedToken)
             .then((refreshed) => {
               if (cancelled) return;
@@ -197,7 +207,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 setUser(storedUser);
                 void refreshProfile(refreshed.accessToken, false);
               } else if (refreshed.revoked) {
-                clearStoredSession();
+                clearSession();
               } else {
                 // Backend injoignable : on garde la session, les appels réessaieront.
                 setToken(storedToken);
@@ -205,9 +215,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               }
             })
             .finally(() => {
+              clearTimeout(slow);
               if (!cancelled) setIsLoading(false);
             });
           return () => {
+            clearTimeout(slow);
             cancelled = true;
           };
         }
@@ -228,7 +240,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     setIsLoading(false);
-  }, [refreshProfile, nativeHydrated]);
+  }, [refreshProfile, nativeHydrated, clearSession]);
 
   useEffect(() => {
     // Émis par lib/api.ts sur une réponse 401 authentifiée (jamais sur 403).
@@ -306,6 +318,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Connexion par-dessus une session ouverte (invité qui retrouve son compte, autre compte).
     const previous = readStorage(TOKEN_KEY);
     if (previous && isOtherAccount(newToken, previous)) {
+      // D'abord : si le stockage est plein, l'ancienne session ne doit pas rouvrir au lancement suivant.
+      for (const key of [REFRESH_TOKEN_KEY, USER_KEY]) removeStorage(key);
       forgetPersonalEntries();
       // Avant de changer de jeton : pages lues par l'autre compte comprises.
       void forgetOfflineData();

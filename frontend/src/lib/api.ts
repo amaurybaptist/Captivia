@@ -22,13 +22,16 @@ function isNetworkError(err: unknown): boolean {
  * déjà un service injoignable traite aussi ce cas ; `errorKey` choisit le texte plus précis.
  */
 export class OfflineError extends Error {
-  /** Écriture refusée (rien n'a été envoyé ni mis en attente), sinon lecture jamais conservée. */
+  /** Écriture (rien n'est mis en attente), sinon lecture jamais conservée. */
   readonly write: boolean;
+  /** Écriture partie juste avant la coupure : personne ne sait si le serveur l'a reçue. */
+  readonly sent: boolean;
 
-  constructor(write: boolean) {
+  constructor(write: boolean, sent = false) {
     super(BACKEND_UNAVAILABLE_MESSAGE);
     this.name = 'OfflineError';
     this.write = write;
+    this.sent = sent;
   }
 }
 
@@ -158,14 +161,19 @@ function isWrite(init?: RequestInit): boolean {
 async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: number, quiet = false): Promise<Response> {
   // Réponse d'un compte : hors du cache HTTP du navigateur, que la déconnexion ne peut pas vider.
   const cache: RequestInit = !init?.cache && !isWrite(init) && hasAuthorization(init) ? { cache: 'no-store' } : {};
+  const write = isWrite(init);
+  // Refusée avant l'envoi : c'est ce qui permet d'affirmer que rien n'a été enregistré.
+  if (write && isOffline()) {
+    if (!quiet) noteWriteRefused();
+    throw new OfflineError(true);
+  }
   try {
     return await fetch(url, { ...init, ...cache, signal: init?.signal ?? timeoutSignal(timeoutMs) });
   } catch (err) {
     if (isNetworkError(err) || isTimeoutError(err)) {
       if (isOffline()) {
-        const write = isWrite(init);
-        if (write && !quiet) noteWriteRefused();
-        throw new OfflineError(write);
+        if (write && !quiet) noteWriteRefused(true);
+        throw new OfflineError(write, write);
       }
       throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
     }
@@ -237,7 +245,12 @@ async function safeFetch(url: string, init?: RequestInit, options: RequestOption
       const response = await sessionFetch(url, init, options);
       if (GATEWAY_STATUSES.includes(response.status)) return (await read.recall()) ?? response;
       noteLive();
-      if (response.status === 200 && typeof response.clone === 'function') void read.remember(response.clone());
+      if (response.status === 200 && typeof response.clone === 'function') {
+        // Corps lu en entier avant de rendre la main : coupé en route, il ne vaut pas une réponse.
+        const body = await response.clone().text().catch(() => null);
+        if (body === null) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
+        void read.remember(body);
+      }
       return response;
     } catch (err) {
       const held = isBackendUnavailable(err) ? await read.recall() : null;
@@ -267,10 +280,12 @@ export function authFetch(url: string, init?: RequestInit, options?: RequestOpti
   return safeFetch(url, init, options);
 }
 
-async function readJson(response: Response): Promise<unknown> {
+async function readJson(response: Response, write: boolean): Promise<unknown> {
   try {
     return await response.json();
-  } catch {
+  } catch (err) {
+    // Lecture coupée en route : une erreur, pas une réponse vide (« aucun animal »).
+    if (!write && (isNetworkError(err) || isTimeoutError(err))) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
     return {};
   }
 }
@@ -290,7 +305,7 @@ function errorMessage(data: unknown, response: Response): string {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- conserve les signatures exportées (réponses non typées)
 export async function request<T = any>(url: string, init?: RequestInit, options?: RequestOptions): Promise<T> {
   const response = await safeFetch(url, init, options);
-  const data = await readJson(response);
+  const data = await readJson(response, isWrite(init));
   if (!response.ok) {
     const code = (data as { code?: unknown } | null)?.code;
     throw new ApiError(response.status, errorMessage(data, response), typeof code === 'string' ? code : undefined);
@@ -1146,7 +1161,7 @@ export const api = {
       { timeoutMs: 60_000 }
     );
     if (!response.ok) {
-      const data = await readJson(response);
+      const data = await readJson(response, false);
       throw new ApiError(response.status, errorMessage(data, response));
     }
     const blob = await response.blob();

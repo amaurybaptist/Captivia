@@ -480,7 +480,6 @@
     "register": "Sign up",
     "save": "Save",
     "search": "Search",
-    "settings": "Settings",
     "shop": "Shop",
     "species": "Species",
     "reset": "Reset",
@@ -490,8 +489,7 @@
     "sessionExpired": "Session expired. Please sign in again.",
     "agenda": "Care agenda",
     "designHabitat": "Plan its habitat",
-    "careAgenda": "Calendar",
-    "animalGame": "Game"
+    "careAgenda": "Calendar"
   },
   "disclaimers": {
     "affiliate": "Affiliate link",
@@ -2534,6 +2532,7 @@
     "tooManyRequests": "Too many attempts in a row. Wait a minute before trying again.",
     "generic": "Something went wrong. Please try again in a moment.",
     "offlineWrite": "You are offline: nothing was saved. Try again once you are back online.",
+    "offlineSent": "The connection dropped while sending. Check whether it was saved before trying again.",
     "offlineRead": "You are offline, and this has not been opened on this device yet."
   },
   "guides": {
@@ -3329,6 +3328,7 @@
     "notice": "Offline. Anything you have already opened can still be read.",
     "unreachable": "Captivia is not responding, data from {date}.",
     "back": "Back online. Data shown: {date}.",
+    "agendaUntil": "Calendar known up to {date}.",
     "refresh": "Refresh",
     "pageTitle": "Page not available offline",
     "pageText": "Captivia keeps the pages you have already opened on this device. This one will load as soon as you are back online.",

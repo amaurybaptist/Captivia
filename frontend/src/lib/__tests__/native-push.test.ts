@@ -176,7 +176,7 @@ describe('unregisterNativePush', () => {
     await unregisterNativePush('jwt');
     const [del] = calls('DELETE');
     expect(bodyOf(del)).toEqual({ token: 'fcm-1' });
-    expect(del[2]).toEqual({ logoutOn401: false });
+    expect(del[2]).toEqual({ logoutOn401: false, quiet: true });
     expect(plugin.unregister).toHaveBeenCalledTimes(1);
     expect(currentNativePushToken()).toBeNull();
     // Plus de session : un rafraîchissement spontané n'est plus transmis.

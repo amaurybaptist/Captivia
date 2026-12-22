@@ -12,7 +12,7 @@ import { noteServedFromStore } from './status';
 import { MAX_AGE_MS, MAX_BODY_LENGTH, SHARED_OWNER, indexedDbStore, type ReadStore, type StoredRead } from './store';
 
 export interface OfflineRead {
-  remember(response: Response): Promise<void>;
+  remember(body: string): Promise<void>;
   /** Réponse conservée, ou `null`. `minSavedAt` : ignore une copie antérieure à cet instant. */
   recall(minSavedAt?: number): Promise<Response | null>;
 }
@@ -64,9 +64,19 @@ export function closestAgenda(entries: StoredRead[], search: string): StoredRead
   }
 }
 
-function toResponse(entry: StoredRead): Response {
-  noteServedFromStore(entry.savedAt);
-  return new Response(entry.body, { status: 200, headers: { 'Content-Type': 'application/json' } });
+/** Réponse trop lourde à garder : ses photos (data URL) partent, le carnet reste lisible. */
+function withoutPhotos(body: string): string {
+  const inline = (value: unknown) => typeof value === 'string' && value.startsWith('data:');
+  return JSON.stringify(JSON.parse(body, (_, value: unknown) => (Array.isArray(value) ? value.filter((item) => !inline(item) && item !== null) : inline(value) ? null : value)));
+}
+
+/** Marque une réponse venue de l'appareil : elle ne prouve rien sur l'état actuel du serveur. */
+export const SAVED_COPY_HEADER = 'X-Captivia-Saved-At';
+
+function toResponse(entry: StoredRead, search: string): Response {
+  const [held, wanted] = [entry.search, search].map((query) => new URLSearchParams(query).get('to'));
+  noteServedFromStore(entry.savedAt, held && wanted && held < wanted ? held : null);
+  return new Response(entry.body, { status: 200, headers: { 'Content-Type': 'application/json', [SAVED_COPY_HEADER]: String(entry.savedAt) } });
 }
 
 /** Lecture conservable correspondant à la requête, ou `null` (écriture, route hors liste, pas de stockage). */
@@ -81,15 +91,15 @@ export function offlineRead(url: string, method: string | undefined, bearer: str
   const allowed = () => owner === SHARED_OWNER || currentAccount() === owner;
 
   return {
-    async remember(response) {
+    async remember(received) {
       try {
-        const body = await response.text();
+        const body = received.length > MAX_BODY_LENGTH ? withoutPhotos(received) : received;
         if (body.length === 0 || body.length > MAX_BODY_LENGTH) return;
         JSON.parse(body);
         if (owner !== SHARED_OWNER && allowed() && readStorage(HELD_KEY) === null) writeStorage(HELD_KEY, '1');
         await store.put({ key, owner, pathname, search, body, savedAt: Date.now() }, allowed);
       } catch {
-        // Corps illisible ou non JSON : rien à conserver.
+        // Corps non JSON : rien à conserver.
       }
     },
     async recall(minSavedAt = 0) {
@@ -99,7 +109,7 @@ export function offlineRead(url: string, method: string | undefined, bearer: str
       if (!entry && pathname === '/users/me/agenda') {
         entry = closestAgenda((await store.siblings(owner, pathname)).filter((held) => usable(held, minSavedAt)), search);
       }
-      return entry && allowed() ? toResponse(entry) : null;
+      return entry && allowed() ? toResponse(entry, search) : null;
     },
   };
 }

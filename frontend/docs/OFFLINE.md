@@ -11,6 +11,8 @@ donnée à cette liste.
 | Sans réseau, donnée jamais ouverte | « Hors ligne : ces informations n'ont pas encore été ouvertes sur cet appareil. » |
 | Sans réseau, page jamais ouverte (site) | `/hors-ligne` : liens vers Aujourd'hui, Agenda, Espèces ; la page demandée s'ouvre au retour du réseau |
 | Enregistrement sans réseau | Refusé : « Hors ligne : rien n'a été enregistré. Recommencez une fois le réseau revenu. » Le formulaire garde sa saisie |
+| Réseau perdu pendant un enregistrement | « Connexion coupée pendant l'envoi. Vérifiez si c'est enregistré avant de recommencer. » : le serveur l'a peut-être reçu |
+| Agenda gardé plus court que la période affichée | La mention ajoute « Agenda connu jusqu'au 30 décembre. » |
 | Réseau présent, API arrêtée ou lente (plus de 5 s) | La copie, avec « Captivia ne répond pas, données du … » et « Actualiser » |
 | Retour du réseau | La page se met à jour seule, sauf saisie en cours, fenêtre ouverte ou page défilée : bouton « Actualiser » |
 
@@ -41,7 +43,10 @@ voix haute les écritures et demande au service worker de garder la page ouverte
 
 1. **Réseau d'abord.** Une copie ne remplace jamais une réponse, même 4xx. Elle sert si la requête échoue,
    si un relais répond 502, 503 ou 504, ou après 5 s d'attente. Dans ce dernier cas, une copie plus ancienne
-   que la dernière écriture réussie est écartée.
+   que la dernière écriture réussie est écartée. Un corps coupé en route compte comme un échec. Une copie
+   porte l'en-tête `X-Captivia-Saved-At` (`savedCopy` pour l'agenda) : elle ne prouve rien au serveur, les
+   rappels locaux n'en tirent aucune couverture. Au lancement, un renouvellement de session de plus de 3 s
+   se termine derrière l'app ouverte.
 2. **Liste blanche.** Une route absente de `policy.ts` n'est pas écrite. Les adresses qui contiennent
    `token`, `link`, `share` ou `secret` sont toujours exclues.
 3. **Un compte ne lit que ses données.** La clé porte l'identifiant du compte, lu dans le jeton de la
@@ -54,7 +59,7 @@ voix haute les écritures et demande au service worker de garder la page ouverte
    réglages de l'appareil qui restent (thème, invitation à installer…) : **toute autre clé `captivia.*` part**.
    Un effacement interrompu est repris au lancement suivant (`forgetLeftovers`). La page affichée est
    remontée, les autres onglets suivent. L'invité qui crée son compte garde tout : c'est le même compte.
-5. **Durée et volume.** 30 jours, 160 réponses, 5 Mo par réponse, 40 pages. Au-delà, les plus anciennes
+5. **Durée et volume.** 30 jours, 160 réponses, 5 Mo par réponse (au-delà, gardée sans ses photos), 40 pages. Au-delà, les plus anciennes
    partent.
 6. **CSP.** Une page est conservée avec ses en-têtes, CSP comprise, et avec les fichiers qu'elle cite
    (`BOOT_FILES`, chargés avant tout, compris) : une page et ses scripts viennent toujours de la même

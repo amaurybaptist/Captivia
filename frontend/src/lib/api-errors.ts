@@ -19,7 +19,7 @@ export interface ErrorKeyMap {
 
 /** Clé i18n du message à afficher pour `err` ; jamais `err.message`. */
 export function errorKey(err: unknown, map: ErrorKeyMap = {}): string {
-  if (err instanceof OfflineError) return err.write ? 'apiErrors.offlineWrite' : 'apiErrors.offlineRead';
+  if (err instanceof OfflineError) return err.write ? (err.sent ? 'apiErrors.offlineSent' : 'apiErrors.offlineWrite') : 'apiErrors.offlineRead';
   if (isBackendUnavailable(err)) return map.unavailable ?? 'apiErrors.unavailable';
   if (err instanceof ApiError) {
     const byCode = err.code ? map.codes?.[err.code] : undefined;

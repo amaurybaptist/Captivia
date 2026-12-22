@@ -129,3 +129,29 @@ it('la session qui arrive et l’invité devenu compte gardent la page', () => {
   view.rerender(tree());
   expect(mounts).toBe(1);
 });
+
+it('réseau perdu après l’envoi : demander de vérifier, sans redire l’alerte au retour dans l’app', () => {
+  const view = render(tree());
+  act(() => noteWriteRefused(true));
+  expect(screen.getByRole('alert')).toHaveTextContent('Vérifiez si c’est enregistré avant de recommencer.');
+  view.unmount();
+  render(tree());
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
+it('agenda gardé trop court : le dernier jour connu est dit', () => {
+  render(tree());
+  act(() => noteServedFromStore(SAVED_AT, '2026-12-30'));
+  expect(notice()).toHaveTextContent('données du 21 décembre à 18:05. Agenda connu jusqu’au 30 décembre.');
+});
+
+it('sans session, l’adresse d’une fiche n’est pas gardée ; se déconnecter annule l’attente', () => {
+  jest.useFakeTimers();
+  pathname = '/mes-animaux/12';
+  const view = render(tree());
+  account = null;
+  view.rerender(tree());
+  act(() => jest.advanceTimersByTime(5000));
+  expect(keepPages).not.toHaveBeenCalled();
+  jest.useRealTimers();
+});

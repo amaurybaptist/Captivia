@@ -492,6 +492,15 @@ describe('syncLocalReminders', () => {
     expect((await sync()).outcome).toBe('unavailable');
   });
 
+  it('copie de l’appareil (API muette) : rappels reprogrammés, aucune couverture annoncée', async () => {
+    mockFetchAgenda.mockResolvedValueOnce({ items: hourly(2), generatedAt: '2026-01-01T00:00:00.000Z', truncated: false });
+    expect((await sync()).coveredUntil).toBeTruthy();
+    mockFetchAgenda.mockResolvedValueOnce({ items: hourly(1), generatedAt: '2026-01-01T00:00:00.000Z', truncated: false, savedCopy: true });
+    const result = await sync();
+    expect(result).toMatchObject({ outcome: 'scheduled', source: 'cache', count: 2 });
+    expect(result).not.toHaveProperty('coveredUntil');
+  });
+
   it('déconnexion pendant une synchronisation : rien n’est programmé ni retenu', async () => {
     let release: (v: unknown) => void = () => undefined;
     mockFetchAgenda.mockImplementationOnce(() => new Promise((r) => (release = r)));

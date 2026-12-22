@@ -25,7 +25,7 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
   const t = useTranslations();
   const locale = useLocale();
   const pathname = usePathname();
-  const { offline, unreachable, savedAt, refusedWrites } = useSyncExternalStore(subscribeOfflineStatus, getOfflineStatus, getServerOfflineStatus);
+  const { offline, unreachable, savedAt, refusedWrites, lastWriteSent, heldUntil } = useSyncExternalStore(subscribeOfflineStatus, getOfflineStatus, getServerOfflineStatus);
   const { user } = useAuth();
   const [generation, setGeneration] = useState(0);
   // Fin de session ou autre compte : la page repart de zéro, sans rien garder de ce qu'elle affichait.
@@ -36,7 +36,7 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
     setShownAccount(account);
     if (shownAccount !== null) setGeneration((value) => value + 1);
   }
-  const [dismissedWrites, setDismissedWrites] = useState(0);
+  const [dismissedWrites, setDismissedWrites] = useState(refusedWrites);
   const content = useRef<HTMLDivElement>(null);
   /** Une saisie en cours sur la page : ne jamais la perdre en actualisant. */
   const edited = useRef(false);
@@ -46,9 +46,15 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
     resetSavedAt();
     edited.current = false;
     refreshed.current = false;
+  }, [pathname]);
+
+  // L'adresse d'une fiche cite l'animal : sans session, elle ne se garde pas.
+  const keepable = account !== null || !/^\/mes-animaux\/./.test(pathname);
+  useEffect(() => {
+    if (!keepable) return;
     const timer = setTimeout(() => void keepPagesOffline(window.location.pathname), KEEP_PAGE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, account, keepable]);
 
   useEffect(() => {
     const node = content.current;
@@ -99,6 +105,11 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
   if (offline) message = date ? t('offline.saved', { date }) : t('offline.notice');
   else if (date) message = unreachable ? t('offline.unreachable', { date }) : t('offline.back', { date });
 
+  if (date && heldUntil) {
+    const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${heldUntil}T00:00:00Z`));
+    message += ` ${t('offline.agendaUntil', { date: day })}`;
+  }
+
   return (
     <>
       {/* Région annoncée toujours présente : son changement est lu, pas seulement son apparition. */}
@@ -121,7 +132,7 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
         <Fragment key={generation}>{children}</Fragment>
       </div>
       {refusedWrites > dismissedWrites ? (
-        <Toast key={refusedWrites} type="error" duration={TOAST_MS} message={t('apiErrors.offlineWrite')} onClose={() => setDismissedWrites(refusedWrites)} />
+        <Toast key={refusedWrites} type="error" duration={TOAST_MS} message={t(lastWriteSent ? 'apiErrors.offlineSent' : 'apiErrors.offlineWrite')} onClose={() => setDismissedWrites(refusedWrites)} />
       ) : null}
     </>
   );

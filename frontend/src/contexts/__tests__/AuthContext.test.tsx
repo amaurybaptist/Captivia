@@ -557,6 +557,57 @@ describe('AuthContext — revue frontend', () => {
       expect(forgetMock).toHaveBeenCalledWith();
     });
 
+    const fullStorage = () =>
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('QuotaExceededError');
+      });
+
+    it('stockage plein : l’ancien compte ne rouvre pas après une connexion ; le même compte n’est pas déconnecté', () => {
+      const result = signedIn();
+      let full = fullStorage();
+      act(() => result.current.login(tokenOf('u1'), { ...user, isPremium: true }, 'refresh-2'));
+      full.mockRestore();
+      expect(localStorage.getItem('user')).toBe(JSON.stringify(user));
+      full = fullStorage();
+      act(() => result.current.login(tokenOf('u2'), { ...user, id: 'u2' }, 'refresh-3'));
+      full.mockRestore();
+      expect(localStorage.getItem('user')).toBeNull();
+      expect(localStorage.getItem('refreshToken')).toBeNull();
+    });
+
+    describe('lancement avec un jeton expiré et une API lente', () => {
+      const expired = `x.${Buffer.from(JSON.stringify({ sub: 'u1', exp: 1 })).toString('base64url')}.y`;
+      let answer: (value: unknown) => void;
+      beforeEach(() => {
+        jest.useFakeTimers();
+        localStorage.setItem('token', expired);
+        localStorage.setItem('refreshToken', 'refresh-1');
+        localStorage.setItem('user', JSON.stringify(user));
+        fetchMock().mockReturnValue(new Promise((resolve) => (answer = resolve)));
+      });
+      afterEach(() => jest.useRealTimers());
+
+      it('l’app s’ouvre après 3 s, puis reçoit le jeton renouvelé', async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        expect(result.current.isLoading).toBe(true);
+        await act(async () => jest.advanceTimersByTime(3_000));
+        expect(result.current).toMatchObject({ isLoading: false, user });
+        fetchMock().mockResolvedValue(json(200, user));
+        await act(async () => answer(json(200, { accessToken: tokenOf('u1'), refreshToken: 'refresh-2' })));
+        await act(async () => jest.advanceTimersByTimeAsync(0));
+        expect(result.current.token).toBe(tokenOf('u1'));
+      });
+
+      it('session refusée ensuite : tout se ferme', async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper });
+        await act(async () => jest.advanceTimersByTime(3_000));
+        await act(async () => answer(json(401, {})));
+        await act(async () => jest.advanceTimersByTimeAsync(0));
+        expect(result.current).toMatchObject({ user: null, token: null });
+        expect(localStorage.getItem('user')).toBeNull();
+      });
+    });
+
     it('autre compte connecté dans un autre onglet : cet onglet recharge', () => {
       const result = signedIn();
       act(() => void window.dispatchEvent(new StorageEvent('storage', { key: 'token', newValue: tokenOf('u2') })));

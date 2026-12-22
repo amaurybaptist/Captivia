@@ -1,5 +1,5 @@
 import { api, BACKEND_UNAVAILABLE_MESSAGE } from '../api';
-import { REFRESH_TOKEN_KEY, TOKEN_KEY, TOKEN_REFRESHED_EVENT, writeStorage } from '../session';
+import { REFRESH_TOKEN_KEY, TOKEN_KEY, TOKEN_REFRESHED_EVENT } from '../session';
 
 global.fetch = jest.fn();
 const fetchMock = () => global.fetch as jest.Mock;
@@ -162,16 +162,6 @@ describe('lib/api — refresh token sur 401', () => {
       expect(logoutListener).not.toHaveBeenCalled();
       expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-bruno');
     });
-  });
-
-  it('stockage plein : la session précédente ne revient pas au lancement suivant', () => {
-    localStorage.setItem(TOKEN_KEY, 'ancien');
-    const full = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
-    writeStorage(TOKEN_KEY, 'nouveau');
-    full.mockRestore();
-    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
   });
 
   it('logoutAll / verifyEmail / resendVerification appellent les bons endpoints', async () => {

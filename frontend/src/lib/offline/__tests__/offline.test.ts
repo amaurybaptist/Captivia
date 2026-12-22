@@ -1,10 +1,12 @@
 /** Lecture hors ligne (docs/OFFLINE.md) : ce qui se conserve, pour qui, et quand la copie sert. */
-import { api, authFetch, OfflineError, SLOW_READ_MS } from '../../api';
+import { api, authFetch, BACKEND_UNAVAILABLE_MESSAGE, OfflineError, SLOW_READ_MS } from '../../api';
+import { errorKey } from '../../api-errors';
+import { fetchAgenda } from '../../agenda';
 import { API_URL } from '../../config';
 import { readTarget } from '../policy';
 import { closestAgenda, forgetLeftovers, forgetOfflineData, setReadStoreForTests } from '../reads';
 import { getOfflineStatus, resetOfflineStatusForTests } from '../status';
-import { SHARED_OWNER, type ReadStore, type StoredRead } from '../store';
+import { MAX_BODY_LENGTH, SHARED_OWNER, type ReadStore, type StoredRead } from '../store';
 
 const tokenOf = (sub: string) => `x.${Buffer.from(JSON.stringify({ sub, exp: 4102444800 })).toString('base64url')}.y`;
 const ANNA = tokenOf('anna');
@@ -15,8 +17,9 @@ const ANIMALS = `${API_URL}/users/me/animals`;
 class FakeResponse {
   readonly ok: boolean;
   readonly status: number;
-  readonly headers = { get: () => null };
-  constructor(private readonly body: string, init: { status?: number } = {}) {
+  readonly headers: { get: (name: string) => string | null };
+  constructor(private readonly body: string, init: { status?: number; headers?: Record<string, string> } = {}) {
+    this.headers = { get: (name) => init.headers?.[name] ?? null };
     this.status = init.status ?? 200;
     this.ok = this.status >= 200 && this.status < 300;
   }
@@ -145,7 +148,7 @@ describe('sans réseau', () => {
     expect(getOfflineStatus().refusedWrites).toBe(1);
     network(true);
     await settle();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
@@ -265,4 +268,63 @@ it('api.* passe aussi par la copie : l’app native lit le même stockage', asyn
   network(false);
   fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
   expect(await api.getMyAnimals(ANNA)).toEqual([{ id: 'a' }]);
+});
+
+describe('réponse incomplète et écritures', () => {
+  class CutResponse extends FakeResponse {
+    clone() {
+      return new CutResponse('');
+    }
+    async text(): Promise<string> {
+      throw new TypeError('Failed to fetch');
+    }
+    json(): Promise<never> {
+      return Promise.reject(new TypeError('Failed to fetch'));
+    }
+  }
+
+  it('corps coupé en route : la copie, sinon une erreur, jamais une liste vide', async () => {
+    fetchMock.mockResolvedValue(new CutResponse(''));
+    await expect(api.getMyAnimals(ANNA)).rejects.toThrow(BACKEND_UNAVAILABLE_MESSAGE);
+    fetchMock.mockResolvedValueOnce(new FakeResponse('["Mochi"]'));
+    await read(ANIMALS, ANNA);
+    await settle();
+    expect(await read(ANIMALS, ANNA)).toEqual(['Mochi']);
+  });
+
+  const write = () => authFetch(`${API_URL}/users/me/animals`, { method: 'POST', body: '{}', headers: { Authorization: `Bearer ${ANNA}` } });
+
+  it('sans réseau, une écriture n’est pas envoyée', async () => {
+    network(false);
+    await expect(write()).rejects.toMatchObject({ name: 'OfflineError', write: true, sent: false });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(getOfflineStatus()).toMatchObject({ refusedWrites: 1, lastWriteSent: false });
+  });
+
+  it('réseau perdu après l’envoi : on ne prétend pas que rien n’est enregistré', async () => {
+    fetchMock.mockImplementationOnce(async () => {
+      network(false);
+      throw new TypeError('Failed to fetch');
+    });
+    const error = await write().catch((err: unknown) => err);
+    expect(errorKey(error)).toBe('apiErrors.offlineSent');
+    expect(getOfflineStatus()).toMatchObject({ refusedWrites: 1, lastWriteSent: true });
+  });
+
+  it('agenda conservé plus court que la période demandée : son dernier jour est connu', async () => {
+    fetchMock.mockResolvedValueOnce(new FakeResponse('{"items":[]}'));
+    await fetchAgenda(ANNA, '2026-12-01', '2026-12-30');
+    await settle();
+    fetchMock.mockResolvedValue(new FakeResponse('{}', { status: 503 }));
+    expect(await fetchAgenda(ANNA, '2026-12-08', '2027-01-06')).toMatchObject({ savedCopy: true });
+    expect(getOfflineStatus().heldUntil).toBe('2026-12-30');
+  });
+
+  it('liste trop lourde : gardée sans ses photos', async () => {
+    const heavy = JSON.stringify([{ name: 'Mochi', photo: 'data:image/webp;base64,AAAA', photos: [`data:image/webp;base64,${'A'.repeat(MAX_BODY_LENGTH)}`] }]);
+    fetchMock.mockResolvedValueOnce(new FakeResponse(heavy));
+    await read(ANIMALS, ANNA);
+    await settle();
+    expect(JSON.parse([...entries.values()][0].body)).toEqual([{ name: 'Mochi', photo: null, photos: [] }]);
+  });
 });

@@ -24,7 +24,7 @@
     "inAppTitle": "Opción 1: desde la aplicación (inmediato)",
     "inAppStep1": "Inicia sesión en tu cuenta de Captivia.",
     "inAppStep2": "Abre Cuenta y luego Perfil y seguridad.",
-    "inAppStep3": "En la sección «Mis datos», haga clic en «Eliminar mi cuenta».",
+    "inAppStep3": "En la sección «Mis datos», haz clic en «Eliminar mi cuenta».",
     "inAppStep4": "Introduce tu contraseña y confirma. Tu cuenta se elimina de inmediato.",
     "emailTitle": "Opción 2: por correo electrónico",
     "emailBody": "Si ya no puedes iniciar sesión, escríbenos a {email} desde la dirección asociada a tu cuenta, con el asunto «{subject}». Verificamos tu identidad y eliminamos tu cuenta en un plazo máximo de 30 días.",
@@ -321,7 +321,7 @@
       "speciesTitle": "Referencias de la especie",
       "timelineTitle": "Últimos cuidados, próximas fechas",
       "timelineLabel": "Línea de tiempo de los cuidados de {name}",
-      "timelineEmpty": "La línea de tiempo se llena con los pesajes, vacunas y citas que añada más abajo.",
+      "timelineEmpty": "La línea de tiempo se llena con los pesajes, vacunas y citas que añadas más abajo.",
       "kinds": {
         "visit": "Cita veterinaria",
         "vaccine": "Vacuna",
@@ -358,8 +358,8 @@
     "photoUrlInsecure": "Esta dirección de imagen no es segura. Usa una dirección que empiece por https:// o elige un archivo.",
     "photoUrlInvalid": "Esta dirección de imagen no es válida. Pega la dirección completa (https://…) o elige un archivo.",
     "photoUpdateError": "No se ha podido guardar la foto. Vuelve a intentarlo.",
-    "speciesUnavailable": "No se puede añadir esta especie. Elija otra de la lista.",
-    "speciesLookupUnavailable": "No podemos comprobar esta especie ahora mismo. Vuelva a intentarlo en unos minutos."
+    "speciesUnavailable": "No se puede añadir esta especie. Elige otra de la lista.",
+    "speciesLookupUnavailable": "No podemos comprobar esta especie ahora mismo. Vuelve a intentarlo en unos minutos."
   },
   "attribution": {
     "wikipediaPrefix": "Fuente:",
@@ -426,7 +426,7 @@
     "print": "Imprimir / Guardar como PDF",
     "loading": "Preparando la cartilla de salud…",
     "loadError": "No se pudo cargar la cartilla de salud.",
-    "printHint": "En el cuadro de impresión, elija «Guardar como PDF» para obtener un archivo que entregar a su veterinario.",
+    "printHint": "En el cuadro de impresión, elige «Guardar como PDF» para obtener un archivo que entregar a tu veterinario.",
     "editedOn": "Emitido el {date}",
     "disclaimer": "Documento informativo; no sustituye el consejo de un veterinario.",
     "identity": "Identidad del animal",
@@ -480,7 +480,6 @@
     "register": "Registrarse",
     "save": "Guardar",
     "search": "Buscar",
-    "settings": "Ajustes",
     "shop": "Tienda",
     "species": "Especies",
     "reset": "Restablecer",
@@ -490,8 +489,7 @@
     "sessionExpired": "Sesión caducada. Vuelve a iniciar sesión.",
     "agenda": "Agenda de cuidados",
     "designHabitat": "Preparar su hábitat",
-    "careAgenda": "Agenda de cuidados",
-    "animalGame": "Juego"
+    "careAgenda": "Agenda de cuidados"
   },
   "disclaimers": {
     "affiliate": "Enlace de afiliado",
@@ -2534,6 +2532,7 @@
     "tooManyRequests": "Demasiados intentos seguidos. Espera un minuto antes de volver a intentarlo.",
     "generic": "Algo ha fallado. Vuelve a intentarlo en un momento.",
     "offlineWrite": "Sin conexión: no se ha guardado nada. Repítelo cuando vuelva la red.",
+    "offlineSent": "La conexión se cortó durante el envío. Comprueba si se ha guardado antes de repetirlo.",
     "offlineRead": "Sin conexión: esta información aún no se ha abierto en este dispositivo."
   },
   "guides": {
@@ -3329,6 +3328,7 @@
     "notice": "Sin conexión. Lo que ya has abierto se puede seguir leyendo.",
     "unreachable": "Captivia no responde, datos del {date}.",
     "back": "De nuevo en línea. Datos mostrados: {date}.",
+    "agendaUntil": "Agenda conocida hasta el {date}.",
     "refresh": "Actualizar",
     "pageTitle": "Página no disponible sin conexión",
     "pageText": "Captivia guarda en este dispositivo las páginas que ya has abierto. Esta se mostrará en cuanto vuelva la red.",

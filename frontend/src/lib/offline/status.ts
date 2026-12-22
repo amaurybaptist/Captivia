@@ -9,9 +9,13 @@ export interface OfflineStatus {
   savedAt: number | null;
   /** Nombre d'écritures refusées faute de réseau : chaque nouvelle valeur affiche le message. */
   refusedWrites: number;
+  /** La dernière était partie avant la coupure : son sort est inconnu. */
+  lastWriteSent: boolean;
+  /** Dernier jour (YYYY-MM-DD) connu de l'agenda conservé, s'il s'arrête avant la période affichée. */
+  heldUntil: string | null;
 }
 
-const INITIAL: OfflineStatus = { offline: false, unreachable: false, savedAt: null, refusedWrites: 0 };
+const INITIAL: OfflineStatus = { offline: false, unreachable: false, savedAt: null, refusedWrites: 0, lastWriteSent: false, heldUntil: null };
 
 let status = INITIAL;
 const listeners = new Set<() => void>();
@@ -54,15 +58,15 @@ export const getServerOfflineStatus = (): OfflineStatus => INITIAL;
 export const noteLive = () => update({ unreachable: false, offline: isOffline() });
 
 /** Une donnée conservée vient d'être servie à la place d'une réponse. */
-export function noteServedFromStore(savedAt: number) {
+export function noteServedFromStore(savedAt: number, heldUntil: string | null = null) {
   const offline = isOffline();
-  update({ offline, unreachable: !offline, savedAt: status.savedAt === null ? savedAt : Math.min(status.savedAt, savedAt) });
+  update({ offline, unreachable: !offline, savedAt: status.savedAt === null ? savedAt : Math.min(status.savedAt, savedAt), heldUntil: heldUntil ?? status.heldUntil });
 }
 
-export const noteWriteRefused = () => update({ offline: isOffline(), refusedWrites: status.refusedWrites + 1 });
+export const noteWriteRefused = (sent = false) => update({ offline: isOffline(), refusedWrites: status.refusedWrites + 1, lastWriteSent: sent });
 
 /** Changement de page ou actualisation : l'âge affiché ne concerne que la page ouverte. */
-export const resetSavedAt = () => update({ savedAt: null });
+export const resetSavedAt = () => update({ savedAt: null, heldUntil: null });
 
 /** Tests uniquement. */
 export function resetOfflineStatusForTests() {

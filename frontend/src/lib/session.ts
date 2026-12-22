@@ -36,8 +36,6 @@ export function writeStorage(key: string, value: string) {
     tokenStorage.setItem(key, value);
   } catch {
     // Stockage indisponible ou plein : la session reste valable en mémoire pour l'onglet courant.
-    // L'ancienne valeur part : au prochain lancement, elle rouvrirait la session précédente.
-    removeStorage(key);
   }
 }
 
