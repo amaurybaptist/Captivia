@@ -1,4 +1,4 @@
-import { indexOf, newRound, parseRound, reduceRound, scenariosOf, tallyOf, type GameRound } from '../round';
+import { drawFreeRound, indexOf, newRound, parseRound, reduceRound, scenariosOf, tallyOf, type GameRound } from '../round';
 import { readRound, saveRound } from '../storage';
 import type { Topic } from '../types';
 
@@ -53,6 +53,23 @@ describe('déroulé d’une partie', () => {
     round = reduceRound(round, { type: 'next', total: 1 });
     expect(round.phase).toBe('finished');
     expect(tallyOf([scenario], round.answers)).toMatchObject({ found: 1, total: scenario.faults.length });
+  });
+});
+
+describe('partie suivante', () => {
+  it('reprend rarement une espèce de la partie qui vient de se jouer', () => {
+    const species = (round: GameRound) => scenariosOf(round).map((scenario) => scenario.speciesId);
+    for (const scope of ['all', 'water', 'land'] as const) {
+      let round = drawFreeRound(scope, null);
+      let again = 0;
+      for (let i = 0; i < 40; i += 1) {
+        const next = drawFreeRound(scope, round);
+        again += species(next).filter((id) => species(round).includes(id)).length;
+        expect(parseRound(next)).toEqual(next);
+        round = next;
+      }
+      expect(again / 40).toBeLessThan(0.5);
+    }
   });
 });
 

@@ -23,6 +23,21 @@ export const newRound = (kind: RoundKind, seed: string, scope: Scope = 'all'): G
 
 export const scenariosOf = ({ kind, seed, scope }: Pick<GameRound, 'kind' | 'seed' | 'scope'>): Scenario[] => (kind === 'daily' ? [dailyScenario(seed)] : buildRound(seed, scope));
 
+const DRAWS = 24;
+
+/** Nouvelle partie libre : parmi quelques tirages, celui qui reprend le moins d'espèces de la partie d'avant. */
+export function drawFreeRound(scope: Scope, previous: GameRound | null, draw: () => number = Math.random): GameRound {
+  const before = new Set(previous ? scenariosOf(previous).map((scenario) => scenario.speciesId) : []);
+  let best: { round: GameRound; again: number } | null = null;
+  for (let i = 0; i < DRAWS; i += 1) {
+    const round = newRound('free', Math.floor(draw() * 2 ** 48).toString(36), scope);
+    const again = before.size ? scenariosOf(round).filter((scenario) => before.has(scenario.speciesId)).length : 0;
+    if (!best || again < best.again) best = { round, again };
+    if (again === 0) break;
+  }
+  return best!.round;
+}
+
 /** Rang de l'habitat affiché. */
 export const indexOf = (round: GameRound) => (round.phase === 'search' ? round.answers.length : Math.max(0, round.answers.length - 1));
 

@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from '@/i18n/navigation';
-import { newRound, type GameRound, type RoundKind } from '@/lib/habitat/game/round';
+import { drawFreeRound, newRound, type GameRound, type RoundKind } from '@/lib/habitat/game/round';
 import { GAME_PATH, PLAY_HREF } from '@/lib/habitat/game/path';
 import { dayOf } from '@/lib/habitat/game/scenario';
 import { readRound, saveRound } from '@/lib/habitat/game/storage';
@@ -42,7 +42,7 @@ function Game({ owner }: { owner: string }) {
     },
     [opened, owner, router],
   );
-  const startFree = useCallback((scope: Scope) => open('free', newRound('free', Math.random().toString(36).slice(2, 12) || 'partie', scope)), [open]);
+  const startFree = useCallback((scope: Scope) => open('free', drawFreeRound(scope, readRound('free', owner, today))), [open, owner, today]);
 
   return (
     <div className="cv-container grid grid-cols-[minmax(0,1fr)] gap-6 py-6 sm:py-8">
