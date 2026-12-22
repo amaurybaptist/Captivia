@@ -1343,6 +1343,13 @@
       "domestic": "Pour un animal domestique, les règles portent surtout sur l'identification, la vaccination et parfois la race. Votre vétérinaire ou votre mairie vous dira ce qui s'applique chez vous.",
       "international": "CITES et Union",
       "speciesPlus": "{name} dans Species+"
+    },
+    "wild": {
+      "title": "Un animal sauvage",
+      "body": "Il vit dans la nature et n’est pas un animal de compagnie. Cette fiche vous aide à le connaître, pas à en accueillir un.",
+      "caretaker": "Vous en prenez soin dans un parc ou un centre de sauvegarde ? Son suivi se tient depuis <link>Mes animaux</link>.",
+      "foods": "Ce qu’il mange dans la nature",
+      "habitat": "Milieu de vie"
     }
   },
   "store": {

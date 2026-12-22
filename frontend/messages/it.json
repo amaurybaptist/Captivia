@@ -1336,6 +1336,13 @@
       "domestic": "Per un animale domestico le regole riguardano soprattutto identificazione, vaccinazione e talvolta la razza. Il tuo veterinario o il tuo comune ti diranno che cosa vale dove abiti.",
       "international": "CITES e Unione",
       "speciesPlus": "{name} su Species+"
+    },
+    "wild": {
+      "title": "Un animale selvatico",
+      "body": "Vive in natura e non è un animale da compagnia. Questa scheda ti aiuta a conoscerlo, non a tenerne uno in casa.",
+      "caretaker": "Te ne occupi in un parco o in un centro di recupero? Puoi seguirlo da <link>I miei animali</link>.",
+      "foods": "Cosa mangia in natura",
+      "habitat": "Dove vive"
     }
   },
   "store": {

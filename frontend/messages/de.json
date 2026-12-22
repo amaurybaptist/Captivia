@@ -1336,6 +1336,13 @@
       "domestic": "Bei Haustieren betreffen die Regeln vor allem Kennzeichnung, Impfungen und manchmal die Rasse. Was bei Ihnen gilt, sagt Ihnen Ihre Tierarztpraxis oder Ihre Gemeinde.",
       "international": "CITES und EU",
       "speciesPlus": "{name} in Species+"
+    },
+    "wild": {
+      "title": "Ein Wildtier",
+      "body": "Es lebt in freier Natur und ist kein Haustier. Diese Seite hilft Ihnen, es kennenzulernen, nicht, eines zu halten.",
+      "caretaker": "Sie betreuen eines in einem Tierpark oder einer Auffangstation? Seine Akte führen Sie unter <link>Meine Tiere</link>.",
+      "foods": "Was es in freier Natur frisst",
+      "habitat": "Lebensraum"
     }
   },
   "store": {

@@ -1336,6 +1336,13 @@
       "domestic": "En un animal doméstico, las normas se refieren sobre todo a la identificación, la vacunación y a veces la raza. Tu veterinario o tu ayuntamiento te dirán qué se aplica donde vives.",
       "international": "CITES y Unión",
       "speciesPlus": "{name} en Species+"
+    },
+    "wild": {
+      "title": "Un animal salvaje",
+      "body": "Vive en la naturaleza y no es un animal de compañía. Esta ficha te ayuda a conocerlo, no a tener uno en casa.",
+      "caretaker": "¿Cuidas de uno en un parque o un centro de recuperación? Puedes llevar su seguimiento desde <link>Mis animales</link>.",
+      "foods": "Qué come en la naturaleza",
+      "habitat": "Dónde vive"
     }
   },
   "store": {

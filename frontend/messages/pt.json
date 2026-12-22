@@ -1336,6 +1336,13 @@
       "domestic": "Num animal doméstico, as regras dizem sobretudo respeito à identificação, à vacinação e, por vezes, à raça. O seu veterinário ou a sua câmara municipal dir-lhe-ão o que se aplica onde vive.",
       "international": "CITES e União",
       "speciesPlus": "{name} no Species+"
+    },
+    "wild": {
+      "title": "Um animal selvagem",
+      "body": "Vive na natureza e não é um animal de companhia. Esta ficha ajuda a conhecê-lo, não a ter um em casa.",
+      "caretaker": "Cuida de um num parque ou num centro de recuperação? Pode acompanhá-lo em <link>Os meus animais</link>.",
+      "foods": "O que come na natureza",
+      "habitat": "Onde vive"
     }
   },
   "store": {

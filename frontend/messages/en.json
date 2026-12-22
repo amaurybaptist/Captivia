@@ -1343,6 +1343,13 @@
       "domestic": "For a domestic animal, the rules are mostly about identification, vaccination and sometimes the breed. Your vet or local council can tell you what applies where you live.",
       "international": "CITES and EU",
       "speciesPlus": "{name} on Species+"
+    },
+    "wild": {
+      "title": "A wild animal",
+      "body": "It lives in the wild and is not a pet. This page helps you get to know it, not keep one at home.",
+      "caretaker": "Do you look after one in a park or rescue centre? You can keep its records in <link>My animals</link>.",
+      "foods": "What it eats in the wild",
+      "habitat": "Where it lives"
     }
   },
   "store": {

@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { ApiError, api } from '@/lib/api';
 import { guidePath } from '@/lib/guides';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { isWildSpecies } from '@/content/wild-species';
 import { authorityOf, groupLabelKey, iucnCategoryOf, speciesDisplayName, speciesGroupOf, speciesRankOf } from '@/lib/species';
 import {
   Alert,
@@ -46,6 +47,16 @@ import {
   hasSources,
 } from './_components/sections';
 import { SheetAnchors, SheetToc, type TocEntry } from './_components/SheetToc';
+import {
+  WildBehaviorSection,
+  WildFeedingSection,
+  WildHabitatSection,
+  WildNotice,
+  hasWildBehavior,
+  hasWildFeeding,
+  hasWildHabitat,
+  wildReproduction,
+} from './_components/wild';
 import type { EquipmentData, HealthData, LegislationData, ReproductionData, SourceRef, SpeciesData, SpeciesSheet } from './_components/types';
 
 type LoadState =
@@ -141,10 +152,12 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
     return <SheetProblem onRetry={state.status === 'error' ? () => setAttempt((n) => n + 1) : undefined} />;
   }
 
-  const { species, health, legislation, equipment, reproduction } = state.sheet;
+  const { species, health, legislation, equipment } = state.sheet;
   const speciesId = Number(species.profile?.speciesId ?? species.key ?? id);
   const latin = species.profile?.scientificName || species.canonicalName || species.scientificName;
   const studioId = habitatSpeciesId(latin);
+  const wild = isWildSpecies(latin);
+  const reproduction = wild ? wildReproduction(state.sheet.reproduction) : state.sheet.reproduction;
   const authority = authorityOf(species.scientificName, latin);
   const display = speciesDisplayName(locale, species.profile?.commonNameFr, latin, species.names);
   const name = display.name;
@@ -162,26 +175,26 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
 
   // Une race sans repères propres reprend ceux de son espèce : dit section par section.
   const inherited = (section: string) => (species.inheritedFrom?.sections?.includes(section) ? species.inheritedFrom : null);
-  const showFeeding = hasFeeding(species.feeding);
-  const showHabitat = hasHabitat(species.habitat, distribution);
-  const showBehavior = hasBehavior(species.behavior);
+  const showFeeding = wild ? hasWildFeeding(species.feeding) : hasFeeding(species.feeding);
+  const showHabitat = wild ? hasWildHabitat(species.habitat, distribution) : hasHabitat(species.habitat, distribution);
+  const showBehavior = wild ? hasWildBehavior(species.behavior) : hasBehavior(species.behavior);
   const showReproduction = hasReproduction(reproduction);
-  const showEquipment = hasEquipment(equipment);
-  const showHealth = hasHealth(health);
-  const isShort = !showFeeding && !hasHabitat(species.habitat, null) && !showBehavior && !health?.editorial?.diseases?.length;
+  const showEquipment = !wild && hasEquipment(equipment);
+  const showHealth = !wild && hasHealth(health);
+  const isShort = !wild && !showFeeding && !hasHabitat(species.habitat, null) && !showBehavior && !health?.editorial?.diseases?.length;
 
   const sectionSources: Array<SourceRef | string> = [
     ...(species.feeding?.sources ?? []),
     ...(species.habitat?.sources ?? []),
     ...(species.behavior?.sources ?? []),
-    ...(health?.editorial?.sources ?? []),
+    ...(showHealth ? (health?.editorial?.sources ?? []) : []),
     ...(reproduction?.sources ?? []),
   ];
   const showSources = hasSources(species, sectionSources, readyPhoto);
 
   const toc: TocEntry[] = [
     showFeeding && { id: 'alimentation', label: t('species.sections.feeding') },
-    showHabitat && { id: 'habitat', label: t('species.sections.habitat') },
+    showHabitat && { id: 'habitat', label: t(wild ? 'species.wild.habitat' : 'species.sections.habitat') },
     showBehavior && { id: 'comportement', label: t('species.sections.behavior') },
     showHealth && { id: 'sante', label: t('species.sections.health') },
     showReproduction && { id: 'reproduction', label: t('species.sections.reproduction') },
@@ -234,6 +247,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
             marginLabel={t('species.gbifLabel')}
             description={species.profile?.description ? <span lang={contentLang}>{species.profile.description}</span> : undefined}
             actions={
+              wild ? undefined : (
               <div className="flex flex-wrap gap-2">
                 {studioId ? (
                   <Link href={`/habitat?espece=${studioId}`} className={buttonClasses({ variant: 'secondary', wrap: true })}>
@@ -249,6 +263,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
                   {t('species.addAnimal')}
                 </Link>
               </div>
+              )
             }
           />
 
@@ -289,14 +304,18 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_13rem] xl:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="grid min-w-0 content-start gap-6">
+          {wild ? <WildNotice /> : null}
           {isShort ? (
             <Alert severity="info" title={t(species.outsideCatalog ? 'species.sparse.outsideTitle' : 'species.sparse.title')}>
               <p className="m-0 max-w-prose">{t('species.sparse.body')}</p>
             </Alert>
           ) : null}
-          {showFeeding && species.feeding ? <FeedingSection feeding={species.feeding} inheritedFrom={inherited('feeding')} /> : null}
-          {showHabitat ? <HabitatSection habitat={species.habitat ?? null} distribution={distribution} inheritedFrom={inherited('habitat')} /> : null}
-          {showBehavior && species.behavior ? <BehaviorSection behavior={species.behavior} inheritedFrom={inherited('behavior')} /> : null}
+          {wild && showFeeding && species.feeding ? <WildFeedingSection feeding={species.feeding} /> : null}
+          {wild && showHabitat ? <WildHabitatSection habitat={species.habitat ?? null} distribution={distribution} /> : null}
+          {wild && showBehavior && species.behavior ? <WildBehaviorSection behavior={species.behavior} /> : null}
+          {!wild && showFeeding && species.feeding ? <FeedingSection feeding={species.feeding} inheritedFrom={inherited('feeding')} /> : null}
+          {!wild && showHabitat ? <HabitatSection habitat={species.habitat ?? null} distribution={distribution} inheritedFrom={inherited('habitat')} /> : null}
+          {!wild && showBehavior && species.behavior ? <BehaviorSection behavior={species.behavior} inheritedFrom={inherited('behavior')} /> : null}
           {showHealth ? <HealthSection health={health} /> : null}
           {showReproduction && reproduction ? <ReproductionSection reproduction={reproduction} /> : null}
           {showEquipment ? <EquipmentSection equipment={equipment} /> : null}
