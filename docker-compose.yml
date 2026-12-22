@@ -76,6 +76,7 @@ services:
       FRONTEND_URL: "${FRONTEND_URL:-http://localhost:3000}"
       PUBLIC_WEB_URL: "${PUBLIC_WEB_URL:-}"
       TRUST_PROXY: "${TRUST_PROXY:-false}"
+      CLIENT_IP_HEADER: "${CLIENT_IP_HEADER:-}"
       CACHE_TYPE: "${CACHE_TYPE:-memory}"
       REDIS_ENABLED: "${REDIS_ENABLED:-false}"
       LOG_LEVEL: "${LOG_LEVEL:-info}"

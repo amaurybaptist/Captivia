@@ -13,6 +13,7 @@ import {
 } from 'rate-limiter-flexible';
 import Redis from 'ioredis';
 import { Request, Response } from 'express';
+import { clientRateLimitKey } from '../http/client-ip';
 
 /** Same consume result shape for Redis and Memory limiters */
 interface RateLimitResult {
@@ -96,7 +97,7 @@ abstract class BaseRateLimitGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<Request>();
     const response = context.switchToHttp().getResponse<Response>();
 
-    const ip = this.getClientIp(request);
+    const ip = clientRateLimitKey(request);
 
     try {
       // Consume rate limit tokens
@@ -138,24 +139,6 @@ abstract class BaseRateLimitGuard implements CanActivate {
       );
     }
   }
-
-  /**
-   * Get client IP from request.
-   *
-   * Utilise request.ip, qui respecte le réglage Express 'trust proxy' défini dans main.ts :
-   *  - sans proxy : adresse socket directe (remoteAddress) ;
-   *  - derrière un proxy de confiance (TRUST_PROXY=true) : Express extrait la vraie IP client
-   *    depuis X-Forwarded-For (entrée la plus à droite, ajoutée par le proxy — non spoofable).
-   * On ne lit JAMAIS directement le header X-Forwarded-For fourni par le client :
-   * un attaquant pourrait le forger pour contourner la limite.
-   */
-  private getClientIp(request: Request): string {
-    const ip =
-      request.ip ||
-      request.socket?.remoteAddress ||
-      request.connection?.remoteAddress;
-    return ip || 'unknown';
-  }
 }
 
 /**
@@ -192,12 +175,15 @@ export class AuthRateLimitGuard extends BaseRateLimitGuard {
   }
 }
 
-/** Créations de comptes invités autorisées par IP et par heure (POST /auth/guest). */
-export const GUEST_CREATION_LIMIT = 5;
+/**
+ * Créations de comptes invités autorisées par IP et par heure (POST /auth/guest). Une adresse de
+ * réseau mobile (CGNAT) ou d'un lieu public est partagée par de vrais visiteurs : 5 en bloquait.
+ */
+export const GUEST_CREATION_LIMIT = 30;
 export const GUEST_CREATION_WINDOW_SECONDS = 60 * 60;
 
 /**
- * Création de comptes invités (POST /auth/guest) : 5 par heure et par IP. Route anonyme qui
+ * Création de comptes invités (POST /auth/guest) : 30 par heure et par IP. Route anonyme qui
  * écrit en base : la limite empêche la création massive de comptes. Pas de captcha côté client
  * aujourd'hui ; une session invité existante est réutilisée par l'app (aucune création à
  * chaque lancement), et les invités inactifs sont purgés (GUEST_RETENTION_DAYS).

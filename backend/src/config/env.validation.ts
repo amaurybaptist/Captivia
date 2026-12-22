@@ -1,4 +1,5 @@
 import * as Joi from 'joi';
+import { CLIENT_IP_HEADERS } from '../common/http/client-ip';
 
 /**
  * Valeurs d'exemple publiées dans le dépôt (.env.example, docker-compose, README…).
@@ -79,6 +80,15 @@ export const envValidationSchema = Joi.object({
       Joi.string().valid('true', 'false'),
       Joi.number().integer().min(0).max(10),
     )
+    .optional(),
+  /**
+   * En-tête portant l'IP du visiteur (common/http/client-ip.ts). À définir UNIQUEMENT quand l'API
+   * n'est joignable qu'à travers Cloudflare (Render) ; absent partout ailleurs (local, Docker).
+   */
+  CLIENT_IP_HEADER: Joi.string()
+    .lowercase()
+    .valid(...CLIENT_IP_HEADERS)
+    .allow('')
     .optional(),
   CORS_ORIGIN: Joi.when('NODE_ENV', {
     is: isProduction,

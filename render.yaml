@@ -45,6 +45,10 @@ services:
         value: https://captivia-app.netlify.app
       - key: TRUST_PROXY
         value: "true"
+      # Render est derrière Cloudflare : IP réelle du visiteur pour les limites de débit
+      # (backend/src/common/http/client-ip.ts). À retirer si l'API change d'hébergeur.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
       - key: CACHE_TYPE
         value: memory
       - key: REDIS_ENABLED

@@ -1,9 +1,10 @@
 /**
- * Limites de débit (@nestjs/throttler), par IP et par fenêtre de 60 s.
+ * Limites de débit (@nestjs/throttler), par IP de visiteur (`common/http/client-ip.ts`) et par
+ * fenêtre de 60 s.
  * - GLOBAL_THROTTLE : filet global (APP_GUARD) pour toutes les routes. 300 / min : une fiche
  *   animal déclenche ~17 requêtes, et une IP est souvent partagée (NAT d'un foyer, d'une
  *   entreprise, CGNAT mobile) ; les routes sensibles gardent leurs propres limites strictes
- *   (connexion, inscription, mots de passe : AuthRateLimitGuard 10 / min ; invités 5 / h ;
+ *   (connexion, inscription, mots de passe : AuthRateLimitGuard 10 / min ; invités 30 / h ;
  *   jetons de push 30 / min) ;
  * - EXTERNAL_API_THROTTLE : plus strict (@Throttle) sur les contrôleurs qui déclenchent
  *   des appels vers des API tierces (amplification / quotas fournisseurs) ;

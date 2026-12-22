@@ -20,3 +20,6 @@ services:
         value: https://captivia.net
       - key: PUBLIC_WEB_URL
         value: https://captivia.net
+      # IP réelle du visiteur derrière Cloudflare (docs/DEPLOY.md § 5.1).
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
