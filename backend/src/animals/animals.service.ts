@@ -13,6 +13,7 @@ import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
+import { forgetLostCheck } from './lost-notice.policy';
 
 /**
  * D-16 : le carnet de santé est complet pour tous ; la seule limite de l'offre gratuite est le
@@ -392,8 +393,9 @@ export class AnimalsService {
   async remove(id: string, userId: string) {
     await ensureAnimalOwnership(this.prisma, id, userId);
 
-    return this.prisma.animal.delete({
-      where: { id },
+    return this.prisma.$transaction(async (tx) => {
+      await forgetLostCheck(tx, id);
+      return tx.animal.delete({ where: { id } });
     });
   }
 

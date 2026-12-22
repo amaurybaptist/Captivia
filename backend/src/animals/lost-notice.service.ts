@@ -157,7 +157,14 @@ export class LostNoticeService {
       });
     }
     this.ensurePublishable(animal, animal.lostContact);
-    await renewLostCheck(this.prisma, animalId, userId);
+    await this.prisma.$transaction(async (tx) => {
+      // Retiré ou archivé entre-temps : rien à prolonger.
+      const { count } = await tx.animal.updateMany({
+        where: { id: animalId, lostSince: { not: null }, archivedAt: null },
+        data: { lostSince: animal.lostSince },
+      });
+      if (count === 1) await renewLostCheck(tx, animalId, userId);
+    });
     return this.get(animalId, userId);
   }
 
@@ -261,15 +268,16 @@ export class LostNoticeService {
   }
 
   private toState(animal: AnimalState): LostNoticeState {
-    const active = isNoticeOnline(animal);
+    const kept = animal.archivedAt === null;
+    const active = kept && isNoticeOnline(animal);
     const end = active ? offlineAt(animal) : null;
     const permanent = animal.publicEnabled && effectivePremium(animal.user);
     return {
       active,
-      lapsed: animal.lostSince !== null && !active,
-      askStillLost: isCheckDue(animal),
+      lapsed: kept && animal.lostSince !== null && !active,
+      askStillLost: active && isCheckDue(animal),
       onlineUntil: end ? dayOf(end) : null,
-      online: animal.archivedAt === null && (active || permanent),
+      online: kept && (active || permanent),
       slug: animal.publicSlug,
       url: animal.publicSlug
         ? this.animals.buildPublicUrl(animal.publicSlug)

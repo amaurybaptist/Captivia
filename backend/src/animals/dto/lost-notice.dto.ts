@@ -9,9 +9,9 @@ import {
 import { Transform } from 'class-transformer';
 import { normalizeContact, parsePublicContact } from '../lost-contact';
 
-/** Caractères de contrôle et d'inversion du sens de lecture : jamais utiles, parfois hostiles. */
+/** Caractères de contrôle, moitiés d'émoji et inversion du sens de lecture : jamais utiles. */
 const CONTROL_CHARS =
-  /[\p{Cc}\p{Zl}\p{Zp}\u{202A}-\u{202E}\u{2066}-\u{2069}]/gu;
+  /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\u{202A}-\u{202E}\u{2066}-\u{2069}]/gu;
 
 /** Texte libre : retours à la ligne gardés (deux au plus), vide = `null`. */
 function FreeText() {

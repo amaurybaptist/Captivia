@@ -29,7 +29,7 @@ Passage invité → compte **sans perte de données** (l'animal et son carnet so
 Gratuit pour tout compte, et un avis ne reste jamais en ligne à l'insu de la personne :
 
 - **Pendant 30 jours** après la publication, ou après la dernière confirmation, l'avis est public.
-- **À 30 jours**, Captivia demande « Toujours perdu ? » : dans la fiche de l'animal, et par un seul e-mail (si l'envoi d'e-mails est configuré). « Oui » relance 30 jours ; modifier l'avis aussi.
+- **À 30 jours**, Captivia demande « Toujours perdu ? » : dans la fiche de l'animal, et par un seul e-mail (si l'envoi d'e-mails est configuré et l'adresse du compte vérifiée). « Oui » relance 30 jours ; modifier l'avis aussi.
 - **À 90 jours sans réponse**, l'avis n'est plus public : son lien répond comme un lien inconnu (ou, avec Premium, montre la page permanente sans l'avis). Il reste en brouillon dans la fiche et revient en ligne d'un geste, avec le même lien.
 - **« Retrouvé »** efface aussitôt la date, le lieu, le message et les coordonnées.
 

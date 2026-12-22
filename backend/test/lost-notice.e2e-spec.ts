@@ -403,6 +403,26 @@ describe('Avis de recherche (animal perdu)', () => {
     sendMail.mockResolvedValue({ sent: false, simulated: false, attempts: 3 });
     const res = await sighting(slug, { message: 'Je l’ai vu' }).expect(503);
     expect(bodyOf<{ code: string }>(res).code).toBe('SIGHTING_NOT_SENT');
+
+    // Une panne ne consomme pas la limite de l'animal : au retour, les messages passent.
+    for (let i = 0; i < SIGHTING_LIMIT_PER_ANIMAL; i++) {
+      await sighting(slug, { message: 'Je l’ai vu' }).expect(503);
+    }
+    sendMail.mockResolvedValue({ sent: true, simulated: false, attempts: 1 });
+    await sighting(slug, { message: 'Je l’ai vu' }).expect(202);
+  });
+
+  it('émoji coupé en deux : le reste du texte est publié', async () => {
+    const o = await owner('emoji');
+    const res = await publish(o, {
+      since: today(),
+      place: 'Gare\ud83d',
+      message: 'Craintive \udc08',
+    }).expect(200);
+    expect(bodyOf<LostNoticeState>(res)).toMatchObject({
+      place: 'Gare',
+      message: 'Craintive',
+    });
   });
 
   const check = (o: Owner) =>
@@ -517,6 +537,27 @@ describe('Avis de recherche (animal perdu)', () => {
       data: { archivedAt: new Date() },
     });
     await confirm(o).expect(409);
+    expect(await state(o)).toMatchObject({
+      active: false,
+      lapsed: false,
+      askStillLost: false,
+      online: false,
+    });
+  });
+
+  it('confirmer et « retrouvé » en même temps : jamais d’échéance sans avis', async () => {
+    const o = await owner('croise');
+    for (let i = 0; i < 5; i++) {
+      await publish(o, { since: today() }).expect(200);
+      await Promise.all([
+        confirm(o).then((res) => expect([200, 409]).toContain(res.status)),
+        request(httpServer(app))
+          .delete(`/users/me/animals/${o.animalId}/lost-notice`)
+          .set(auth(o.token))
+          .expect(200),
+      ]);
+      expect(await check(o)).toBeNull();
+    }
   });
 
   it('l’échéance reste hors des rappels de soins et disparaît avec l’avis', async () => {
@@ -581,6 +622,7 @@ describe('Avis de recherche (animal perdu)', () => {
       .delete(`/users/me/animals/${removed.animalId}`)
       .set(auth(removed.token))
       .expect(200);
+    expect(await check(removed)).toBeNull();
     const account = await lost('compte');
     await request(httpServer(app))
       .delete('/users/me')

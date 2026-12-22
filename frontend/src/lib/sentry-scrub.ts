@@ -9,11 +9,13 @@
 export const FILTERED = '[Filtered]';
 
 const TOKEN_PARAM = /([?&#;]|^)(token=)[^&#\s"']*/gi;
+/** Lien d'une page publique d'animal (site et app) : il vaut accès, les noms de route sont gardés. */
+const PUBLIC_SLUG = /((?:public\/animal|animal-public)(?:\/|\/?\?slug=))(?![[:])[^/?#&\s"'<>]+/gi;
 const MAX_DEPTH = 8;
 
-/** Remplace la valeur de tout paramètre `token` dans une chaîne contenant une URL ou une query. */
+/** Masque tout paramètre `token` et tout lien public d'animal dans une chaîne contenant une URL ou une query. */
 export function scrubTokenInString(value: string): string {
-  return value.replace(TOKEN_PARAM, `$1$2${FILTERED}`);
+  return value.replace(TOKEN_PARAM, `$1$2${FILTERED}`).replace(PUBLIC_SLUG, `$1${FILTERED}`);
 }
 
 function scrubValue(value: unknown, depth: number): unknown {

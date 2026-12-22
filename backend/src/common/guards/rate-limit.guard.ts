@@ -47,6 +47,11 @@ class RedisRateLimiter {
   async consume(ip: string, points = 1): Promise<RateLimitResult> {
     return this.limiter.consume(ip, points);
   }
+
+  /** Rend un point pris pour une action qui n'a pas abouti. */
+  async reward(ip: string): Promise<RateLimitResult> {
+    return this.limiter.reward(ip, 1);
+  }
 }
 
 /**
@@ -66,6 +71,11 @@ class MemoryRateLimiter {
   async consume(ip: string, points = 1): Promise<RateLimitResult> {
     return this.limiter.consume(ip, points);
   }
+
+  /** Rend un point pris pour une action qui n'a pas abouti. */
+  async reward(ip: string): Promise<RateLimitResult> {
+    return this.limiter.reward(ip, 1);
+  }
 }
 
 /** Limiteur à clé libre (IP, animal…) : Redis si REDIS_ENABLED=true, sinon en mémoire. */
@@ -73,7 +83,7 @@ export function createRateLimiter(
   name: string,
   points: number,
   duration: number,
-): { consume(key: string): Promise<RateLimitResult> } {
+): Pick<MemoryRateLimiter, 'consume' | 'reward'> {
   const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
   return process.env.REDIS_ENABLED === 'true'
     ? new RedisRateLimiter(keyPrefix, points, duration)
@@ -240,11 +250,33 @@ export function visitorKey(ip: string): string {
 export const SIGHTING_LIMIT_PER_VISITOR = 5;
 export const SIGHTING_WINDOW_SECONDS = 60 * 60;
 
+/** Et par jour : une seule personne ne doit pas pouvoir épuiser la limite d'un animal. */
+export const SIGHTING_DAILY_LIMIT_PER_VISITOR = 10;
+
+class SightingDailyRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('sighting-day', SIGHTING_DAILY_LIMIT_PER_VISITOR, 24 * 60 * 60);
+  }
+
+  protected override getClientIp(request: Request): string {
+    return visitorKey(super.getClientIp(request));
+  }
+}
+
 /** Route anonyme qui envoie un e-mail au propriétaire d'un animal perdu : volontairement étroite. */
 @Injectable()
 export class SightingRateLimitGuard extends BaseRateLimitGuard {
+  private readonly daily = new SightingDailyRateLimitGuard();
+
   constructor() {
     super('sighting', SIGHTING_LIMIT_PER_VISITOR, SIGHTING_WINDOW_SECONDS);
+  }
+
+  override async canActivate(context: ExecutionContext): Promise<boolean> {
+    return (
+      (await super.canActivate(context)) &&
+      (await this.daily.canActivate(context))
+    );
   }
 
   /** Un abonné IPv6 reçoit un réseau /64 entier : il compte pour un seul visiteur. */

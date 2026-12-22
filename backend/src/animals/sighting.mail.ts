@@ -1,3 +1,4 @@
+import { isEmail } from 'class-validator';
 import { escapeHtml, RenderedMail } from '../mail/mail.templates';
 
 export interface SightingMailData {
@@ -111,20 +112,34 @@ export function resolveLostMailLocale(locale?: string | null): SightingLocale {
 export const oneLine = (value: string, max: number) =>
   value.replace(/\s+/g, ' ').trim().slice(0, max);
 
-/** Adresse web, avec ou sans protocole ; une adresse e-mail (réponse possible) n'en est pas une. */
-const LINK =
-  /(?:\b[a-z][a-z0-9+.-]*:\/\/|\bwww\.)\S+|(?<![@\p{L}\p{N}._-])(?:[\p{L}\p{N}-]+\.)+[a-z]{2,}(?![\p{L}\p{N}@-])(?:[/?#:]\S*)?/giu;
+/** Point qu'une messagerie peut lire comme celui d'une adresse, y compris ses variantes asiatiques. */
+const DOT = /[.\u3002\uFF0E\uFF61]/;
+const WRAPPING = /^[\s(<["'«]+|[\s)>\]"'».,;:!?]+$/g;
 
 /**
  * Rend les adresses web non cliquables : les messageries transforment en lien tout ce qui y ressemble,
  * et un inconnu écrit ici. Le texte reste lisible (un lien de carte peut servir), des espaces le coupent.
+ * Seule une adresse e-mail entière passe telle quelle : on doit pouvoir répondre.
  */
 export function defuseLinks(value: string): { text: string; found: boolean } {
   let found = false;
-  const text = value.replace(LINK, (link) => {
+  const text = value.replace(/\S+/g, (word) => {
+    if (isEmail(word.replace(WRAPPING, ''))) return word;
+    // « 06.12.34 » et « 12.5 » restent entiers ; « 1.2.3.4/x » est une adresse.
+    const path = DOT.test(word) && /[/\\]/.test(word);
+    const cut = word
+      .replace(/:(?=[/\\])/g, ': ')
+      .replace(
+        path
+          ? /([.\u3002\uFF0E\uFF61])(?=\S)/g
+          : /([.\u3002\uFF0E\uFF61])(?=\p{L})/gu,
+        '$1 ',
+      );
     // « hier.Merci » n'est qu'une espace oubliée : séparé, mais pas annoncé comme un lien.
-    if (/^www\.|\//i.test(link)) found = true;
-    return link.replace(/:\/\//g, ': //').replace(/\.(?=\S)/g, '. ');
+    if (cut !== word && (path || /^www\.|:[/\\]|@|xn--/i.test(word))) {
+      found = true;
+    }
+    return cut;
   });
   return { text, found };
 }

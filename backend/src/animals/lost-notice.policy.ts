@@ -105,6 +105,11 @@ export async function eraseLostNotice(db: Db, animalId: string): Promise<void> {
     },
     select: { id: true },
   });
+  await forgetLostCheck(db, animalId);
+}
+
+/** Retire l'échéance seule, pour un animal qui va être supprimé. */
+export async function forgetLostCheck(db: Db, animalId: string): Promise<void> {
   await db.notificationEvent.deleteMany({
     where: { occurrenceKey: checkKey(animalId) },
   });

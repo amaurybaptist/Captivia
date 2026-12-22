@@ -48,6 +48,25 @@ describe('renderSighting', () => {
     expect(renderSighting('fr', data).text).not.toContain('contient un lien');
   });
 
+  it.each([
+    'a_b.evil.test/x',
+    '_evil.test/login',
+    'moi@evil.test/x',
+    'evil.test@x',
+    'exemple.рф/x',
+    'xn--e1afmkfd.xn--p1ai',
+    'evil.test-/x',
+    '1.2.3.4/x',
+    'http:/evil.test',
+    'https:\\\\evil.test\\x',
+    'evil。test/x',
+    '(https://evil.test)',
+  ])('coupe et annonce aussi %s', (link) => {
+    const { text, found } = defuseLinks(`vu ici ${link} hier`);
+    expect(found).toBe(true);
+    expect(text).not.toMatch(/[.。](?=[\p{L}\d])|:[/\\]/u);
+  });
+
   it('garde intacts une adresse e-mail, un numéro, une heure et une phrase', () => {
     for (const text of [
       'jean.dupont@mail.example.test',

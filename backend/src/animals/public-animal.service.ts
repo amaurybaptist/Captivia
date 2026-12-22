@@ -272,6 +272,11 @@ export class PublicAnimalService {
       }),
     });
     if (!result.sent) {
+      // Rien n'est arrivé au propriétaire : le message ne compte pas dans sa limite.
+      await Promise.all([
+        this.perAnimal.reward(animal.id),
+        this.perAnimalDaily.reward(animal.id),
+      ]).catch(() => undefined);
       throw new ServiceUnavailableException({
         statusCode: HttpStatus.SERVICE_UNAVAILABLE,
         code: SIGHTING_NOT_SENT_CODE,

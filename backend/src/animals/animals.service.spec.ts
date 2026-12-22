@@ -397,12 +397,19 @@ describe('AnimalsService', () => {
   describe('remove', () => {
     it('should delete animal successfully', async () => {
       mockPrismaService.animal.findUnique.mockResolvedValue(mockAnimal);
-      mockPrismaService.animal.delete.mockResolvedValue(mockAnimal);
+      const tx = {
+        animal: { delete: jest.fn().mockResolvedValue(mockAnimal) },
+        notificationEvent: { deleteMany: jest.fn() },
+      };
+      mockPrismaService.$transaction.mockImplementationOnce((callback) =>
+        callback(tx as unknown as typeof mockTx),
+      );
 
       const result = await service.remove(mockAnimalId, mockUserId);
 
       expect(result).toEqual(mockAnimal);
-      expect(mockPrismaService.animal.delete).toHaveBeenCalledWith({
+      expect(tx.notificationEvent.deleteMany).toHaveBeenCalledTimes(1);
+      expect(tx.animal.delete).toHaveBeenCalledWith({
         where: { id: mockAnimalId },
       });
     });

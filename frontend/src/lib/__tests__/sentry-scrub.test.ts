@@ -12,6 +12,13 @@ describe('sentry-scrub', () => {
     expect(scrubTokenInString('https://x.test/a?notatoken=1')).toBe('https://x.test/a?notatoken=1');
   });
 
+  it('masque le lien public d’un animal, sur le site comme dans l’app', () => {
+    expect(scrubTokenInString('https://x.test/de/animal-public/AbC_1-2')).toBe(`https://x.test/de/animal-public/${FILTERED}`);
+    expect(scrubTokenInString('/fr/animal-public/?slug=AbC&x=1')).toBe(`/fr/animal-public/?slug=${FILTERED}&x=1`);
+    expect(scrubTokenInString('https://api.test/public/animal/AbC/sightings')).toBe(`https://api.test/public/animal/${FILTERED}/sightings`);
+    expect(scrubTokenInString('/[locale]/animal-public/[slug]')).toBe('/[locale]/animal-public/[slug]');
+  });
+
   it("masque le token dans request, transaction, breadcrumbs et spans d'un événement", () => {
     const url = 'https://app.captivia.com/reset-password?token=SECRET';
     const event = {
