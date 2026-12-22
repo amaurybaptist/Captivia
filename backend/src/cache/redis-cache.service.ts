@@ -97,20 +97,6 @@ export class RedisCacheService {
     }
   }
 
-  async getCacheStats(): Promise<{ size: number; ttl: number }> {
-    try {
-      const info = await this.client.info('keyspace');
-      const match = info.match(/db\d+:keys=(\d+)/);
-      const size = match ? parseInt(match[1], 10) : 0;
-      const ttl = parseInt(process.env.CACHE_TTL || '3600', 10);
-
-      return { size, ttl };
-    } catch (error) {
-      this.logger.error('Error getting cache stats:', error);
-      return { size: 0, ttl: 3600 };
-    }
-  }
-
   async disconnect(): Promise<void> {
     try {
       await this.client.quit();

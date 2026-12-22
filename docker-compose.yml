@@ -5,11 +5,15 @@
 #   copy .env.example .env     # Windows PowerShell/cmd
 #   docker compose up --build -d
 #
-# Services : postgres + redis -> migrate (job Prisma) -> backend -> frontend
+# Services : postgres -> migrate (job Prisma) -> backend -> frontend
+# Redis est facultatif : docker compose --profile redis up -d, avec REDIS_ENABLED=true dans .env.
+#
+# Passage de PostgreSQL 15 à 17 : un volume créé avec la version 15 ne démarre pas en 17.
+# Exporter avant, réimporter après : README.md, « Base locale existante ».
 
 services:
   postgres:
-    image: postgres:15-alpine
+    image: postgres:17-alpine
     environment:
       POSTGRES_USER: "${POSTGRES_USER:-user}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requis (voir .env.example)}"
@@ -29,6 +33,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    profiles: ["redis"]
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - captivia_redisdata:/data
@@ -64,8 +69,6 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
-      redis:
-        condition: service_healthy
     environment:
       NODE_ENV: production
       PORT: 3001
@@ -76,45 +79,67 @@ services:
       FRONTEND_URL: "${FRONTEND_URL:-http://localhost:3000}"
       PUBLIC_WEB_URL: "${PUBLIC_WEB_URL:-}"
       TRUST_PROXY: "${TRUST_PROXY:-false}"
+      # IP du visiteur derrière Cloudflare seulement ; vide en local.
+      CLIENT_IP_HEADER: "${CLIENT_IP_HEADER:-}"
       CACHE_TYPE: "${CACHE_TYPE:-memory}"
-      REDIS_ENABLED: "${REDIS_ENABLED:-false}"
-      LOG_LEVEL: "${LOG_LEVEL:-info}"
-      SENTRY_DSN: "${SENTRY_DSN:-}"
-      WIKIPEDIA_API_BASE_URL: "${WIKIPEDIA_API_BASE_URL:-https://en.wikipedia.org/api/rest_v1}"
-      WIKIPEDIA_RATE_LIMIT: "${WIKIPEDIA_RATE_LIMIT:-100}"
-      WIKIPEDIA_RATE_WINDOW: "${WIKIPEDIA_RATE_WINDOW:-60000}"
-      WIKIDATA_API_BASE_URL: "${WIKIDATA_API_BASE_URL:-https://query.wikidata.org/sparql}"
-      WIKIDATA_RATE_LIMIT: "${WIKIDATA_RATE_LIMIT:-100}"
-      WIKIDATA_RATE_WINDOW: "${WIKIDATA_RATE_WINDOW:-60000}"
+      CACHE_TTL: "${CACHE_TTL:-3600}"
       CACHE_TTL_SPECIES: "${CACHE_TTL_SPECIES:-86400}"
       CACHE_TTL_MEDIA: "${CACHE_TTL_MEDIA:-3600}"
-      CACHE_TTL_DISTRIBUTIONS: "${CACHE_TTL_DISTRIBUTIONS:-86400}"
-      CACHE_TTL_VERNACULAR: "${CACHE_TTL_VERNACULAR:-43200}"
-      CACHE_TTL_METRICS: "${CACHE_TTL_METRICS:-604800}"
       CACHE_TTL_SEARCH: "${CACHE_TTL_SEARCH:-3600}"
-      CACHE_TTL: "${CACHE_TTL:-3600}"
+      REDIS_ENABLED: "${REDIS_ENABLED:-false}"
       REDIS_HOST: "${REDIS_HOST:-redis}"
       REDIS_PORT: "${REDIS_PORT:-6379}"
       REDIS_PASSWORD: "${REDIS_PASSWORD:-}"
       REDIS_DB: "${REDIS_DB:-0}"
       MEMCACHED_HOST: "${MEMCACHED_HOST:-memcached}"
       MEMCACHED_PORT: "${MEMCACHED_PORT:-11211}"
-      API_RATE_LIMIT_ENABLED: "${API_RATE_LIMIT_ENABLED:-true}"
-      API_RATE_LIMIT_TTL: "${API_RATE_LIMIT_TTL:-3600}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+      SENTRY_DSN: "${SENTRY_DSN:-}"
+      SENTRY_TRACES_SAMPLE_RATE: "${SENTRY_TRACES_SAMPLE_RATE:-0.1}"
+      GIT_SHA: "${GIT_SHA:-}"
       SPECIESPLUS_API_TOKEN: "${SPECIESPLUS_API_TOKEN:-}"
       NCBI_API_KEY: "${NCBI_API_KEY:-}"
       NCBI_EMAIL: "${NCBI_EMAIL:-}"
       VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}"
       VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
-      VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:contact@captivia.com}"
+      VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:contact@captivia.net}"
       FCM_SERVICE_ACCOUNT_JSON: "${FCM_SERVICE_ACCOUNT_JSON:-}"
       FCM_PROJECT_ID: "${FCM_PROJECT_ID:-}"
       MAIL_HOST: "${MAIL_HOST:-}"
       MAIL_PORT: "${MAIL_PORT:-587}"
       MAIL_SECURE: "${MAIL_SECURE:-false}"
+      MAIL_REQUIRE_TLS: "${MAIL_REQUIRE_TLS:-true}"
       MAIL_USER: "${MAIL_USER:-}"
       MAIL_PASS: "${MAIL_PASS:-}"
       MAIL_FROM: "${MAIL_FROM:-}"
+      REMINDERS_ENABLED: "${REMINDERS_ENABLED:-true}"
+      NOTIFICATIONS_SCHEDULER_ENABLED: "${NOTIFICATIONS_SCHEDULER_ENABLED:-true}"
+      MAINTENANCE_ENABLED: "${MAINTENANCE_ENABLED:-true}"
+      GUEST_PURGE_ENABLED: "${GUEST_PURGE_ENABLED:-true}"
+      GUEST_RETENTION_DAYS: "${GUEST_RETENTION_DAYS:-90}"
+      QUIZ_ALIAS_SECRET: "${QUIZ_ALIAS_SECRET:-}"
+      # Communauté : en production, elle exige MEDIA_DRIVER=s3 (docs/DEPLOY.md § 6.8).
+      COMMUNITY_ENABLED: "${COMMUNITY_ENABLED:-false}"
+      COMMUNITY_CONTACT_EMAIL: "${COMMUNITY_CONTACT_EMAIL:-}"
+      COMMUNITY_HIDE_THRESHOLD: "${COMMUNITY_HIDE_THRESHOLD:-3}"
+      COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS: "${COMMUNITY_REPORT_MIN_ACCOUNT_AGE_DAYS:-7}"
+      COMMUNITY_POSTS_PER_HOUR: "${COMMUNITY_POSTS_PER_HOUR:-5}"
+      COMMUNITY_COMMENTS_PER_MINUTE: "${COMMUNITY_COMMENTS_PER_MINUTE:-5}"
+      COMMUNITY_UPLOADS_PER_HOUR: "${COMMUNITY_UPLOADS_PER_HOUR:-30}"
+      MEDIA_DRIVER: "${MEDIA_DRIVER:-local}"
+      MEDIA_LOCAL_DIR: "${MEDIA_LOCAL_DIR:-}"
+      MEDIA_MAX_BYTES: "${MEDIA_MAX_BYTES:-8388608}"
+      MEDIA_PUBLIC_BASE_URL: "${MEDIA_PUBLIC_BASE_URL:-}"
+      MEDIA_BUCKET: "${MEDIA_BUCKET:-}"
+      S3_ENDPOINT: "${S3_ENDPOINT:-}"
+      S3_REGION: "${S3_REGION:-auto}"
+      S3_ACCESS_KEY_ID: "${S3_ACCESS_KEY_ID:-}"
+      S3_SECRET_ACCESS_KEY: "${S3_SECRET_ACCESS_KEY:-}"
+      S3_FORCE_PATH_STYLE: "${S3_FORCE_PATH_STYLE:-false}"
+      IAP_ENABLED: "${IAP_ENABLED:-false}"
+      REVENUECAT_WEBHOOK_SECRET: "${REVENUECAT_WEBHOOK_SECRET:-}"
+      REVENUECAT_ENTITLEMENT_ID: "${REVENUECAT_ENTITLEMENT_ID:-premium}"
+      GOOGLE_PLAY_PACKAGE_NAME: "${GOOGLE_PLAY_PACKAGE_NAME:-}"
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/health >/dev/null || exit 1"]
       interval: 5s
@@ -130,15 +155,17 @@ services:
         # Cette URL est embarquée dans le bundle navigateur : elle doit être
         # accessible depuis le navigateur, donc localhost et non `backend`.
         NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://localhost:3001}"
+        # Adresse du site dans les liens partagés, le sitemap et robots.txt.
+        NEXT_PUBLIC_SITE_URL: "${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}"
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
     depends_on:
       backend:
         condition: service_healthy
     environment:
+      # HOSTNAME reste celui de l'image : 0.0.0.0 fait boucler les URL sans préfixe de langue.
       NODE_ENV: production
       PORT: 3000
-      HOSTNAME: 0.0.0.0
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1"]
       interval: 5s

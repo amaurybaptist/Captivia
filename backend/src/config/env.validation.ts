@@ -21,6 +21,9 @@ export function isExampleJwtSecret(value: string): boolean {
 }
 
 const isProduction = Joi.valid('production');
+const filled = Joi.string().trim().min(1).required();
+const VAPID_PAIR_MESSAGE =
+  '"VAPID_PUBLIC_KEY" et "VAPID_PRIVATE_KEY" vont ensemble : npm run vapid:generate';
 
 const jwtSecretInProduction = Joi.string()
   .min(32)
@@ -119,10 +122,57 @@ export const envValidationSchema = Joi.object({
    */
   MAINTENANCE_ENABLED: Joi.string().valid('true', 'false').default('true'),
   GOOGLE_PLAY_PACKAGE_NAME: Joi.string().allow('').optional(),
+  /** Rappels : l'un ou l'autre à "false" suspend l'envoi planifié. */
+  REMINDERS_ENABLED: Joi.string().valid('true', 'false').allow('').optional(),
+  NOTIFICATIONS_SCHEDULER_ENABLED: Joi.string()
+    .valid('true', 'false')
+    .allow('')
+    .optional(),
+  /** E-mails : sans MAIL_HOST, rien n'est envoyé (relevé au démarrage et dans /health/diagnostics). */
+  MAIL_HOST: Joi.string().trim().allow('').optional(),
+  MAIL_PORT: Joi.number().port().allow('').optional(),
+  MAIL_SECURE: Joi.string().valid('true', 'false').allow('').optional(),
+  MAIL_REQUIRE_TLS: Joi.string().valid('true', 'false').allow('').optional(),
+  MAIL_USER: Joi.string().allow('').optional(),
+  MAIL_PASS: Joi.when('MAIL_USER', {
+    is: filled,
+    then: Joi.string().min(1).required().messages({
+      'any.required': '"MAIL_PASS" est requis quand MAIL_USER est défini',
+      'string.empty': '"MAIL_PASS" est requis quand MAIL_USER est défini',
+    }),
+    otherwise: Joi.string().allow('').optional(),
+  }),
+  MAIL_FROM: Joi.string().trim().allow('').optional(),
+  /** Notifications du navigateur : la paire complète, ou aucune des deux clés. */
+  VAPID_PUBLIC_KEY: Joi.when('VAPID_PRIVATE_KEY', {
+    is: filled,
+    then: Joi.string().trim().min(1).required().messages({
+      'any.required': VAPID_PAIR_MESSAGE,
+      'string.empty': VAPID_PAIR_MESSAGE,
+    }),
+    otherwise: Joi.string().trim().valid('').optional().messages({
+      'any.only': VAPID_PAIR_MESSAGE,
+    }),
+  }),
+  VAPID_PRIVATE_KEY: Joi.string().trim().allow('').optional(),
+  VAPID_SUBJECT: Joi.string()
+    .trim()
+    .pattern(/^(mailto:|https:\/\/)/)
+    .allow('')
+    .optional()
+    .messages({
+      'string.pattern.base':
+        '"VAPID_SUBJECT" doit commencer par mailto: ou https://',
+    }),
+  /**
+   * Sel des pseudonymes du quiz classé ; à défaut, dérivé de JWT_SECRET. Le définir évite que
+   * changer JWT_SECRET change aussi tous les pseudonymes.
+   */
+  QUIZ_ALIAS_SECRET: Joi.string().trim().min(16).allow('').optional(),
   /**
    * Intégrations externes (W3-05) — TOUTES optionnelles :
-   * - Species+ (CITES/UE) exige un jeton : absent, /speciesplus/* répond 503
-   *   INTEGRATION_DISABLED et la fiche législation indique `speciesPlus.status = "disabled"` ;
+   * - Species+ (CITES/UE) exige un jeton : absent, la fiche législation indique
+   *   `speciesPlus.status = "disabled"` ;
    * - PubMed (NCBI) est public : la clé et l'e-mail relèvent seulement le quota (3 → 10 req/s) ;
    * - Amazon : aucune intégration (route /amazon/* retirée, décision D-09), donc aucune variable.
    */

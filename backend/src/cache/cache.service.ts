@@ -147,28 +147,4 @@ export class CacheService {
   getCacheSize(): number {
     return this.cache.size;
   }
-
-  getCacheStats(): {
-    size: number;
-    maxEntries: number;
-    ttl: number;
-    defaultTtl: number;
-    ttlConfig: Record<string, number>;
-  } {
-    return {
-      size: this.cache.size,
-      maxEntries: CACHE_MAX_ENTRIES,
-      ttl: this.defaultTtl / 1000,
-      defaultTtl: this.defaultTtl / 1000,
-      ttlConfig: {
-        species: getCacheTTL('species:12345'),
-        media: getCacheTTL('media:12345'),
-        distributions: getCacheTTL('distributions:12345'),
-        vernacular: getCacheTTL('vernacular:12345'),
-        metrics: getCacheTTL('metrics:12345'),
-        search: getCacheTTL('search:test'),
-        occurrences: getCacheTTL('occurrences:12345'),
-      },
-    };
-  }
 }

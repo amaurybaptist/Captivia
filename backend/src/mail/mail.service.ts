@@ -44,7 +44,7 @@ export class MailService {
 
   constructor() {
     const host = process.env.MAIL_HOST?.trim();
-    this.from = process.env.MAIL_FROM || 'Captivia <noreply@captivia.com>';
+    this.from = process.env.MAIL_FROM || 'Captivia <noreply@captivia.net>';
     this.simulated = !host;
     if (host) {
       this.transporter = nodemailer.createTransport({

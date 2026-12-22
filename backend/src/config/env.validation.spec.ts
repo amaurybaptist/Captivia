@@ -257,6 +257,62 @@ describe('envValidationSchema', () => {
     });
   });
 
+  describe('e-mails et notifications', () => {
+    it('tout est facultatif : absent ou vide', () => {
+      const empty = Object.fromEntries(
+        [
+          'MAIL_HOST',
+          'MAIL_PORT',
+          'MAIL_SECURE',
+          'MAIL_REQUIRE_TLS',
+          'MAIL_USER',
+          'MAIL_PASS',
+          'MAIL_FROM',
+          'VAPID_PUBLIC_KEY',
+          'VAPID_PRIVATE_KEY',
+          'VAPID_SUBJECT',
+          'REMINDERS_ENABLED',
+          'NOTIFICATIONS_SCHEDULER_ENABLED',
+          'QUIZ_ALIAS_SECRET',
+        ].map((name) => [name, '']),
+      );
+      expect(validate({ ...baseProd, ...empty }).error).toBeUndefined();
+    });
+
+    it('accepte une configuration complète', () => {
+      const { error } = validate({
+        ...baseProd,
+        MAIL_HOST: 'smtp.example.test',
+        MAIL_PORT: '587',
+        MAIL_USER: 'compte',
+        MAIL_PASS: 'mot-de-passe',
+        MAIL_FROM: 'Captivia <noreply@example.test>',
+        VAPID_PUBLIC_KEY: 'publique',
+        VAPID_PRIVATE_KEY: 'privee',
+        VAPID_SUBJECT: 'mailto:contact@example.test',
+      });
+      expect(error).toBeUndefined();
+    });
+
+    it.each([
+      [{ VAPID_PUBLIC_KEY: 'publique' }, 'VAPID_PRIVATE_KEY'],
+      [{ VAPID_PRIVATE_KEY: 'privee' }, 'VAPID_PUBLIC_KEY'],
+      [
+        { VAPID_PUBLIC_KEY: '', VAPID_PRIVATE_KEY: 'privee' },
+        'VAPID_PUBLIC_KEY',
+      ],
+      [{ VAPID_SUBJECT: 'contact@example.test' }, 'mailto:'],
+      [{ MAIL_USER: 'compte' }, 'MAIL_PASS'],
+      [{ MAIL_PORT: 'smtp' }, 'MAIL_PORT'],
+      [{ REMINDERS_ENABLED: 'non' }, 'REMINDERS_ENABLED'],
+      [{ QUIZ_ALIAS_SECRET: 'court' }, 'QUIZ_ALIAS_SECRET'],
+    ])('refuse %j', (env, expected) => {
+      expect(validate({ ...baseProd, ...env }).error?.message).toContain(
+        expected,
+      );
+    });
+  });
+
   describe('isExampleJwtSecret', () => {
     it("détecte les valeurs d'exemple et laisse passer un vrai secret", () => {
       expect(isExampleJwtSecret('dev-only-anything')).toBe(true);

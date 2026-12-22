@@ -1,5 +1,5 @@
 /** Sujet VAPID par défaut (mailto: ou https:) si `VAPID_SUBJECT` est absent. */
-export const DEFAULT_VAPID_SUBJECT = 'mailto:contact@captivia.com';
+export const DEFAULT_VAPID_SUBJECT = 'mailto:contact@captivia.net';
 
 export interface VapidConfig {
   publicKey: string;

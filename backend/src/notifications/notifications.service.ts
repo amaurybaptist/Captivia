@@ -32,7 +32,7 @@ export class NotificationsService {
   private vapidDetails() {
     const publicKey = process.env.VAPID_PUBLIC_KEY || '';
     const privateKey = process.env.VAPID_PRIVATE_KEY || '';
-    const subject = process.env.VAPID_SUBJECT || 'mailto:contact@captivia.com';
+    const subject = process.env.VAPID_SUBJECT || 'mailto:contact@captivia.net';
     try {
       const pair = createECDH('prime256v1');
       pair.setPrivateKey(Buffer.from(privateKey, 'base64url'));
