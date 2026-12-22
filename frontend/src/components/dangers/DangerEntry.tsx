@@ -42,7 +42,7 @@ function ShareEntry({ item, selection }: { item: DangerItem; selection: readonly
   const t = useTranslations('dangers.details');
   const locale = useLocale();
   const [notice, setNotice] = useState('');
-  const url = webPageUrl(locale, dangersPath(selection, item.id));
+  const url = webPageUrl(locale, dangersPath(selection, undefined, item.id));
   const share = async () => {
     const title = item.names[dangerLocale(locale)];
     if (navigator.share) {

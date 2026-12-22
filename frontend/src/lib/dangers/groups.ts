@@ -9,10 +9,13 @@ export function isDangerGroup(value: string | null | undefined): value is Danger
   return value === 'other' || (DANGER_GROUPS as readonly string[]).includes(value ?? '');
 }
 
-/** `/dangers`, avec les groupes choisis et, s'il y a lieu, une fiche précise (identifiant stable, commun aux six langues). */
-export function dangersPath(groups?: DangerGroup | readonly DangerGroup[] | null, query?: string): string {
+/**
+ * `/dangers`, avec les groupes choisis et, s'il y a lieu, les mots cherchés (`q`) ou une fiche précise (`fiche`,
+ * identifiant commun aux six langues). Séparés : « bamboo » cherché montre aussi le bambou toxique, la fiche `bamboo` non.
+ */
+export function dangersPath(groups?: DangerGroup | readonly DangerGroup[] | null, query?: string, entry?: string): string {
   const chosen = typeof groups === 'string' ? [groups] : (groups ?? []);
-  const params = [query ? `q=${encodeURIComponent(query)}` : '', chosen.length > 0 ? `groupe=${chosen.join(',')}` : ''].filter(Boolean);
+  const params = [entry ? `fiche=${entry}` : '', query ? `q=${encodeURIComponent(query)}` : '', chosen.length > 0 ? `groupe=${chosen.join(',')}` : ''].filter(Boolean);
   return params.length > 0 ? `/dangers?${params.join('&')}` : '/dangers';
 }
 

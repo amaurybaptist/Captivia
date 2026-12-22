@@ -3522,13 +3522,13 @@
     "details": {
       "signs": {
         "named": "Mögliche Anzeichen {among}",
-        "elsewhere": "Anzeichen {among} beschrieben. {mine} beschreibt die Quelle keine",
+        "elsewhere": "Anzeichen {among} beschrieben. In der Quelle fehlen Angaben {mine}",
         "unspecified": "Mögliche Anzeichen. Die Quelle nennt die Tierart nicht"
       },
       "noSigns": "Die Quelle beschreibt keine Anzeichen. Warten Sie mit dem Anruf nicht, bis Sie welche sehen.",
       "delay": {
         "named": "Zeit bis zu den Anzeichen {among}",
-        "elsewhere": "Zeit bis zu den Anzeichen {among}, nicht {mine}",
+        "elsewhere": "Zeit bis zu den Anzeichen {among}. In der Quelle fehlen Angaben {mine}",
         "unspecified": "Zeit bis zu den Anzeichen. Die Quelle nennt die Tierart nicht"
       },
       "others": "Für andere Tiere",

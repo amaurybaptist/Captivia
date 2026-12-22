@@ -3522,13 +3522,13 @@
     "details": {
       "signs": {
         "named": "Signes possibles {among}",
-        "elsewhere": "Signes décrits {among}. La source n’en décrit pas {mine}",
+        "elsewhere": "Signes décrits {among}. Données manquantes dans la source {mine}",
         "unspecified": "Signes possibles. La source ne précise pas chez quel animal"
       },
       "noSigns": "La source ne décrit pas de signes. N’attendez pas d’en voir pour appeler.",
       "delay": {
         "named": "Délai {among}",
-        "elsewhere": "Délai décrit {among}, pas {mine}",
+        "elsewhere": "Délai décrit {among}. Données manquantes dans la source {mine}",
         "unspecified": "Délai. La source ne précise pas pour quel animal"
       },
       "others": "Pour les autres animaux",

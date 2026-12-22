@@ -3522,13 +3522,13 @@
     "details": {
       "signs": {
         "named": "Sintomi possibili {among}",
-        "elsewhere": "Sintomi descritti {among}. La fonte non ne descrive {mine}",
+        "elsewhere": "Sintomi descritti {among}. Dati mancanti nella fonte {mine}",
         "unspecified": "Sintomi possibili. La fonte non precisa in quale animale"
       },
       "noSigns": "La fonte non descrive sintomi. Non aspettare di vederli per chiamare.",
       "delay": {
         "named": "Tempo {among}",
-        "elsewhere": "Tempo descritto {among}, non {mine}",
+        "elsewhere": "Tempo descritto {among}. Dati mancanti nella fonte {mine}",
         "unspecified": "Tempo. La fonte non precisa per quale animale"
       },
       "others": "Per altri animali",

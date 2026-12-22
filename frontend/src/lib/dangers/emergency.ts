@@ -10,7 +10,7 @@ const PLACE_KEY = 'captivia.emergency-country-place';
 const CHANGED = 'captivia:emergency-country';
 
 const ZONES: Record<string, string[]> = {
-  FR: ['Europe/Paris', 'America/Guadeloupe', 'America/Martinique', 'America/Cayenne', 'America/Miquelon', 'America/St_Barthelemy', 'America/Marigot', 'Indian/Reunion', 'Indian/Mayotte', 'Pacific/Noumea', 'Pacific/Tahiti'],
+  FR: ['Europe/Paris', 'America/Guadeloupe', 'America/Martinique', 'America/Cayenne', 'America/Miquelon', 'America/St_Barthelemy', 'America/Marigot', 'Indian/Reunion', 'Indian/Mayotte', 'Pacific/Noumea', 'Pacific/Tahiti', 'Pacific/Marquesas', 'Pacific/Gambier'],
   BE: ['Europe/Brussels'],
   LU: ['Europe/Luxembourg'],
   CH: ['Europe/Zurich', 'Europe/Busingen'],
@@ -25,12 +25,14 @@ const ZONES: Record<string, string[]> = {
   US: [
     'America/New_York', 'America/Detroit', 'America/Chicago', 'America/Menominee', 'America/Denver', 'America/Boise', 'America/Phoenix', 'America/Los_Angeles',
     'America/Anchorage', 'America/Juneau', 'America/Sitka', 'America/Metlakatla', 'America/Yakutat', 'America/Nome', 'America/Adak', 'Pacific/Honolulu', 'America/Puerto_Rico',
+    // Anciens noms, que certains navigateurs donnent encore.
+    'America/Indianapolis', 'America/Louisville', 'America/Fort_Wayne',
   ],
   CA: [
     'America/Toronto', 'America/Montreal', 'America/Vancouver', 'America/Edmonton', 'America/Winnipeg', 'America/Halifax', 'America/Regina', 'America/Swift_Current',
     'America/St_Johns', 'America/Moncton', 'America/Glace_Bay', 'America/Goose_Bay', 'America/Blanc-Sablon', 'America/Whitehorse', 'America/Dawson', 'America/Dawson_Creek',
     'America/Fort_Nelson', 'America/Creston', 'America/Yellowknife', 'America/Inuvik', 'America/Cambridge_Bay', 'America/Rankin_Inlet', 'America/Resolute', 'America/Iqaluit',
-    'America/Nipigon', 'America/Thunder_Bay', 'America/Atikokan', 'America/Rainy_River', 'America/Pangnirtung',
+    'America/Nipigon', 'America/Thunder_Bay', 'America/Atikokan', 'America/Coral_Harbour', 'America/Rainy_River', 'America/Pangnirtung',
   ],
 };
 const US_PREFIXES = /^America\/(Indiana|Kentucky|North_Dakota)\//;

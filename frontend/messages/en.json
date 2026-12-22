@@ -3522,13 +3522,13 @@
     "details": {
       "signs": {
         "named": "Possible signs {among}",
-        "elsewhere": "Signs described {among}. The source describes none {mine}",
+        "elsewhere": "Signs described {among}. Missing from the source {mine}",
         "unspecified": "Possible signs. The source does not say in which animal"
       },
       "noSigns": "The source does not describe any signs. Do not wait to see some before you call.",
       "delay": {
         "named": "Delay {among}",
-        "elsewhere": "Delay described {among}, not {mine}",
+        "elsewhere": "Delay described {among}. Missing from the source {mine}",
         "unspecified": "Delay. The source does not say for which animal"
       },
       "others": "For other animals",

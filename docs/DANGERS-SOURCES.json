@@ -1352,33 +1352,39 @@
      "os cuit",
      "os de poulet",
      "os à moelle",
-     "carcasse"
+     "carcasse",
+     "os de dinde"
     ],
     "en": [
      "cooked bone",
      "chicken bone",
      "marrow bone",
-     "carcass"
+     "carcass",
+     "turkey bone"
     ],
     "es": [
      "hueso cocido",
      "hueso de pollo",
-     "carcasa"
+     "carcasa",
+     "hueso de pavo"
     ],
     "de": [
      "Hühnerknochen",
      "Geflügelknochen",
-     "Markknochen"
+     "Markknochen",
+     "Putenknochen"
     ],
     "it": [
      "osso cotto",
      "osso di pollo",
-     "carcassa"
+     "carcassa",
+     "osso di tacchino"
     ],
     "pt": [
      "osso cozido",
      "osso de frango",
-     "carcaça"
+     "carcaça",
+     "osso de peru"
     ]
    },
    "species": [
@@ -5103,13 +5109,15 @@
      "chlorine bleach",
      "household cleaner",
      "bathroom cleaner",
-     "detergent"
+     "detergent",
+     "Clorox"
     ],
     "es": [
      "lejía",
      "limpiador",
      "detergente",
-     "lavandina"
+     "lavandina",
+     "Clorox"
     ],
     "de": [
      "Chlorreiniger",
@@ -5218,7 +5226,8 @@
      "soude caustique",
      "pastille lave-vaisselle",
      "détartrant",
-     "acide"
+     "acide",
+     "Destop"
     ],
     "en": [
      "caustic soda",
@@ -8420,28 +8429,23 @@
    },
    "aliases": {
     "fr": [
-     "beurre d’arachide",
-     "cacahuète"
+     "beurre d’arachide"
     ],
     "en": [
-     "peanut butter",
-     "peanut"
+     "peanut butter"
     ],
     "es": [
      "crema de cacahuete",
-     "maní"
+     "mantequilla de maní"
     ],
     "de": [
-     "Erdnussmus",
-     "Erdnuss"
+     "Erdnussmus"
     ],
     "it": [
-     "burro d’arachidi",
-     "arachide"
+     "burro d’arachidi"
     ],
     "pt": [
-     "pasta de amendoim",
-     "amendoim"
+     "pasta de amendoim"
     ]
    },
    "species": [
@@ -10667,7 +10671,8 @@
     ],
     "de": [
      "Japanischer Palmfarn",
-     "Sagopalmfarn"
+     "Sagopalmfarn",
+     "Sagopalme"
     ],
     "it": [
      "palma del sagù"

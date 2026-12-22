@@ -19,7 +19,7 @@ test.describe('Est-ce dangereux pour lui ?', () => {
   });
 
   test('un lien vers une fiche s’ouvre dans la langue du lecteur', async ({ page }) => {
-    await page.goto('/en/dangers?q=chocolate&groupe=dog');
+    await page.goto('/en/dangers?fiche=chocolate&groupe=dog');
     await expect(page.getByRole('article')).toContainText('Dangerous for dogs');
   });
 });

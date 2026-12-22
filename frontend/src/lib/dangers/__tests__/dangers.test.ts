@@ -267,6 +267,69 @@ describe('recherche', () => {
     expect(top(query)).toBe(id);
   });
 
+  it.each([
+    // La phrase que l'on écrit dans l'urgence, avec des noms de deux ou trois lettres.
+    ['fr', 'mon chat a mangé du lys', 'cat', 'lily'],
+    ['fr', 'pollen de lys', 'cat', 'lily'],
+    ['fr', 'mon chien a mangé un os', 'dog', 'bones'],
+    ['fr', 'mon chat a mangé du thé', 'cat', 'caffeine'],
+    ['fr', 'les ifs', 'horse', 'yew'],
+    ['es', 'mi perro comió ajo', 'dog', 'onion-garlic'],
+    ['it', 'il mio cane ha mangiato uva', 'dog', 'grape-raisin'],
+    ['en', 'my horse ate yew', 'horse', 'yew'],
+    ['en', 'my dog ate a grape', 'dog', 'grape-raisin'],
+    ['de', 'mein Hund hat Knoblauch gefressen', 'dog', 'onion-garlic'],
+    ['de', 'mein Hund hat Knochen gefressen', 'dog', 'bones'],
+    ['en', 'Clorox', 'cat', 'bleach-disinfectants'],
+    ['fr', 'chewing-gum sans sucre', 'dog', 'xylitol'],
+  ] as const)('en %s, « %s » (%s) répond par la bonne fiche', (locale, query, group, id) => {
+    expect(searchDangers(buildIndex(DANGER_ITEMS, locale), query, [group]).answer?.item.id).toBe(id);
+  });
+
+  it.each([
+    // Ce qu'une fiche exclut ne la désigne pas : « fromage (sans ail ni oignon) ».
+    ['fr', 'fromage à l’ail', 'onion-garlic'],
+    ['en', 'garlic cheese', 'onion-garlic'],
+    ['de', 'Käse mit Knoblauch', 'onion-garlic'],
+    ['en', 'peanut butter with xylitol', 'xylitol'],
+    ['it', 'ossa di pollo', 'bones'],
+    ['de', 'Popcorn mit Salz', 'salt'],
+    // Un mot composé ou mal écrit, dont une moitié est rassurante.
+    ['de', 'Sagopalme', 'sago-palm'],
+    ['de', 'Alpnveilchen', 'cyclamen'],
+    ['de', 'Kidnybohnen', 'raw-dried-beans'],
+    ['fr', 'poireaa', 'onion-garlic'],
+    ['it', 'rose', 'desert-rose'],
+    ['en', 'grape seed', 'grape-raisin'],
+    ['fr', 'poulet', 'bones'],
+  ] as const)('en %s, « %s » montre d’abord le danger', (locale, query, id) => {
+    const { answer, matches } = searchDangers(buildIndex(DANGER_ITEMS, locale), query, ['dog']);
+    expect(matches[0].item.id).toBe(id);
+    expect(answer === null || answer.item.id === id).toBe(true);
+  });
+
+  it('ne présente jamais comme une réponse une liste où tout rassure', () => {
+    for (const [locale, query] of [['fr', 'orchidée'], ['fr', 'violette'], ['fr', 'cacahuète'], ['en', 'pepper'], ['en', 'marigold'], ['de', 'Feuerbohnen'], ['it', 'alloro']] as const) {
+      const { answer, approximate } = searchDangers(buildIndex(DANGER_ITEMS, locale), query, ['dog']);
+      expect([query, answer, approximate]).toEqual([query, null, true]);
+    }
+  });
+
+  it.each([
+    ['fr', 'mon chien a mangé du '],
+    ['en', 'my cat chewed '],
+    ['es', 'mi perro comió '],
+    ['de', 'meine Katze hat geleckt '],
+    ['it', 'il mio cane ha mangiato '],
+    ['pt', 'o meu cão comeu '],
+  ] as const)('en %s, chaque nom et synonyme dangereux se retrouve au bout de « %s »', (locale, phrase) => {
+    const index = buildIndex(DANGER_ITEMS, locale);
+    const lost = DANGER_ITEMS.filter((item) => gravest(item) === 'dangerous').flatMap((item) =>
+      [item.names[locale].replace(/ ?\(.*?\)/g, ''), ...item.aliases[locale]].filter((name) => !searchDangers(index, phrase + name).matches.some((match) => match.item.id === item.id)),
+    );
+    expect(lost).toEqual([]);
+  });
+
   it('une marque mène au produit le plus grave qu’elle vend, pas seulement au moins grave', () => {
     const frontline = searchDangers(buildIndex(DANGER_ITEMS, 'fr'), 'frontline', ['cat']);
     expect(frontline.answer).toBeNull();
@@ -314,6 +377,7 @@ describe('groupe d’un animal', () => {
     expect(dangersPath()).toBe('/dangers');
     expect(dangersPath('cat')).toBe('/dangers?groupe=cat');
     expect(dangersPath('cat', 'chocolate')).toBe('/dangers?q=chocolate&groupe=cat');
+    expect(dangersPath('cat', undefined, 'chocolate')).toBe('/dangers?fiche=chocolate&groupe=cat');
     expect(dangersPath(['dog', 'cat'])).toBe('/dangers?groupe=dog,cat');
     expect(dangersPath(null, 'thé vert')).toBe('/dangers?q=th%C3%A9%20vert');
     expect(parseGroups('dog,dragon,cat,dog')).toEqual(['dog', 'cat']);
@@ -334,6 +398,9 @@ describe('numéro d’urgence', () => {
     expect(guessCountry('fr', ['fr-FR'], 'Europe/Brussels')).toBe('BE');
     expect(guessCountry('fr', ['en-US'], 'Europe/Paris')).toBe('FR');
     expect(guessCountry('en', ['en-GB'], 'America/Indiana/Knox')).toBe('US');
+    expect(guessCountry('en', ['en-GB'], 'America/Indianapolis')).toBe('US');
+    expect(guessCountry('en', ['en-GB'], 'America/Coral_Harbour')).toBe('CA');
+    expect(guessCountry('fr', ['en-US'], 'Pacific/Marquesas')).toBe('FR');
     expect(guessCountry('fr', ['fr-FR'], 'Asia/Tokyo')).toBe('OTHER');
     expect(guessCountry('fr', ['fr-CH', 'fr'], 'UTC')).toBe('CH');
     expect(guessCountry('de', ['de'], undefined)).toBe('DE');
