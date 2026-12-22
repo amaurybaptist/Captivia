@@ -11,7 +11,7 @@ const addListener = (name: string, fn: Listener) => {
 };
 const mockApp = {
   addListener: jest.fn(addListener),
-  exitApp: jest.fn(async () => undefined),
+  minimizeApp: jest.fn(async () => undefined),
   getLaunchUrl: jest.fn(async () => ({ url: 'https://captivia-app.netlify.app/en/animal-public/kaa-1' })),
 };
 jest.mock('@capacitor/app', () => ({ App: mockApp }));
@@ -21,6 +21,8 @@ jest.mock('@capacitor/local-notifications', () => ({
 jest.mock('@capacitor/push-notifications', () => ({
   PushNotifications: { addListener: (name: string, fn: Listener) => addListener(name, fn) },
 }));
+
+jest.mock('@/lib/native-appearance', () => ({ followAppearance: () => () => undefined }));
 
 const mockIsNative = jest.fn(() => true);
 jest.mock('@/lib/platform', () => ({
@@ -102,27 +104,27 @@ describe('handleBackButton', () => {
     const onKey = jest.fn();
     document.addEventListener('keydown', onKey);
     const back = jest.fn();
-    const exitApp = jest.fn();
-    expect(handleBackButton(true, { exitApp, history: { back } as unknown as History })).toBe('dismiss');
+    const leaveApp = jest.fn();
+    expect(handleBackButton(true, { leaveApp, history: { back } as unknown as History })).toBe('dismiss');
     expect(onKey).toHaveBeenCalledWith(expect.objectContaining({ key: 'Escape' }));
     expect(back).not.toHaveBeenCalled();
-    expect(exitApp).not.toHaveBeenCalled();
+    expect(leaveApp).not.toHaveBeenCalled();
     document.removeEventListener('keydown', onKey);
   });
 
   it("revient dans l'historique quand c'est possible", () => {
     const back = jest.fn();
-    const exitApp = jest.fn();
-    expect(handleBackButton(true, { exitApp, history: { back } as unknown as History })).toBe('back');
+    const leaveApp = jest.fn();
+    expect(handleBackButton(true, { leaveApp, history: { back } as unknown as History })).toBe('back');
     expect(back).toHaveBeenCalled();
-    expect(exitApp).not.toHaveBeenCalled();
+    expect(leaveApp).not.toHaveBeenCalled();
   });
 
   it("sinon quitte l'app", () => {
     const back = jest.fn();
-    const exitApp = jest.fn();
-    expect(handleBackButton(false, { exitApp, history: { back } as unknown as History })).toBe('exit');
-    expect(exitApp).toHaveBeenCalled();
+    const leaveApp = jest.fn();
+    expect(handleBackButton(false, { leaveApp, history: { back } as unknown as History })).toBe('leave');
+    expect(leaveApp).toHaveBeenCalled();
     expect(back).not.toHaveBeenCalled();
   });
 });
@@ -221,7 +223,7 @@ describe('NativeBridge', () => {
     fire('backButton', { canGoBack: true });
     expect(back).toHaveBeenCalled();
     fire('backButton', { canGoBack: false });
-    expect(mockApp.exitApp).toHaveBeenCalled();
+    expect(mockApp.minimizeApp).toHaveBeenCalled();
     back.mockRestore();
   });
 

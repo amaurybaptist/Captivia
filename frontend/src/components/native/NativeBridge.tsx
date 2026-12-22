@@ -6,6 +6,7 @@ import { useLocale } from 'next-intl';
 import type { PluginListenerHandle } from '@capacitor/core';
 import { useAuth } from '@/contexts/AuthContext';
 import { CARE_SCHEDULED_EVENT } from '@/lib/care-events';
+import { followAppearance } from '@/lib/native-appearance';
 import { appRoute, mapWebUrlToAppRoute } from '@/lib/deep-links';
 import {
   areLocalRemindersEnabled,
@@ -27,12 +28,13 @@ import { useReminderTexts } from './useReminderTexts';
 
 /**
  * Bouton retour Android : ferme d'abord une fenêtre modale ouverte (Échap, comme au clavier), sinon
- * revient dans l'historique, sinon quitte l'app (comportement attendu par Android).
+ * revient dans l'historique, sinon rend la main à l'écran d'accueil. L'app reste ouverte en arrière-plan,
+ * comme le fait Android depuis sa version 12 : la rouvrir ne perd ni la page ni la saisie.
  */
 export function handleBackButton(
   canGoBack: boolean,
-  { exitApp, doc = document, history = window.history }: { exitApp: () => void; doc?: Document; history?: History },
-): 'dismiss' | 'back' | 'exit' {
+  { leaveApp, doc = document, history = window.history }: { leaveApp: () => void; doc?: Document; history?: History },
+): 'dismiss' | 'back' | 'leave' {
   if (doc.querySelector('[role="dialog"], [role="alertdialog"]')) {
     const target = doc.activeElement ?? doc.body;
     target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
@@ -42,8 +44,8 @@ export function handleBackButton(
     history.back();
     return 'back';
   }
-  exitApp();
-  return 'exit';
+  leaveApp();
+  return 'leave';
 }
 
 interface BridgeState {
@@ -93,7 +95,8 @@ let launchUrlHandled = false;
  *   au premier soin créé ou juste après une connexion s'il y a des soins à rappeler (une fois) ;
  * - achats intégrés (W6-08) : compte connecté → RevenueCat `configure` / `logIn` (appUserID = id du
  *   compte) ; invité ou déconnexion → `logOut` ;
- * - bouton retour Android.
+ * - bouton retour Android ;
+ * - barres du système accordées au thème de l'app (`native-appearance.ts`).
  */
 export function NativeBridgeEffects() {
   const router = useRouter();
@@ -113,6 +116,9 @@ export function NativeBridgeEffects() {
   const offerPermission = useRef(async () => {
     if (await mayOfferPermission()) setPrimerOpen(true);
   });
+
+  // Barres du système et fond de la fenêtre : suivent le thème choisi dans l'app.
+  useEffect(() => followAppearance(), []);
 
   // Écouteurs natifs : enregistrés une fois, lisent l'état courant via la ref.
   useEffect(() => {
@@ -144,7 +150,7 @@ export function NativeBridgeEffects() {
       );
       keep(
         await App.addListener('backButton', ({ canGoBack }) => {
-          handleBackButton(canGoBack, { exitApp: () => void App.exitApp() });
+          handleBackButton(canGoBack, { leaveApp: () => void App.minimizeApp() });
         }),
       );
       keep(

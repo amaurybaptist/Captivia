@@ -5,7 +5,7 @@
 #
 # Jobs :
 #   export           npm ci, tests, `npm run build:mobile`, artefact `out/`.
-#   android          projet natif (versionné, sinon créé à la volée si `create_missing`), `cap sync`,
+#   android          projet natif versionné (frontend/mobile/android), `cap sync`,
 #                    `assembleDebug` : artefact APK de debug (non signé pour le store, installable en test).
 #   android-release  `bundleRelease` + signature : DÉSACTIVÉ tant que `android_bundle` est faux ou que les
 #                    secrets de keystore sont absents ; il se termine alors en succès sans rien construire.
@@ -26,14 +26,18 @@ on:
         description: "NEXT_PUBLIC_API_URL inliné dans l'app"
         required: true
         default: https://captiviacaptivia-api.onrender.com
-      create_missing:
-        description: "Créer le projet natif (cap add) quand mobile/android ou mobile/ios n'est pas versionné : build jetable"
-        type: boolean
-        default: true
+      site_url:
+        description: "NEXT_PUBLIC_SITE_URL : adresse du site (liens partagés, liens entrants, pages légales)"
+        required: true
+        default: https://captivia.net
       android_bundle:
         description: 'Construire aussi l''AAB signé (bundleRelease) : exige les 4 secrets ANDROID_KEY*'
         type: boolean
         default: false
+      version_name:
+        description: "versionName affiché sur le Play Store (AAB)"
+        required: true
+        default: '1.0.0'
       ios:
         description: 'Synchroniser aussi le projet iOS (runner macOS, cap sync seulement)'
         type: boolean
@@ -55,9 +59,17 @@ jobs:
         working-directory: frontend
     env:
       NEXT_PUBLIC_API_URL: ${{ inputs.api_url }}
+      NEXT_PUBLIC_SITE_URL: ${{ inputs.site_url }}
+      # Suivi des erreurs et hôte des photos envoyées : facultatifs, mêmes valeurs que sur Netlify (ils
+      # entrent dans la CSP de l'app). Le DSN Sentry est public par nature.
+      NEXT_PUBLIC_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+      NEXT_PUBLIC_MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+      # `false` tant que la communauté est fermée (docs/DEPLOY.md).
+      NEXT_PUBLIC_COMMUNITY_ENABLED: ${{ vars.COMMUNITY_ENABLED }}
       # Clés publiques RevenueCat (achat intégré, docs/PAYMENTS.md) ; absentes → achat désactivé dans l'app.
       NEXT_PUBLIC_REVENUECAT_IOS_KEY: ${{ vars.REVENUECAT_IOS_KEY }}
       NEXT_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ vars.REVENUECAT_ANDROID_KEY }}
+      NEXT_PUBLIC_REVENUECAT_ENTITLEMENT_ID: ${{ vars.REVENUECAT_ENTITLEMENT_ID }}
       # Push natif (W6-07, docs/MOBILE.md § 7.3) : `1` seulement quand les fichiers Firebase sont
       # fournis aux projets natifs (secret GOOGLE_SERVICES_JSON_BASE64 côté Android).
       NEXT_PUBLIC_NATIVE_PUSH: ${{ vars.NATIVE_PUSH }}
@@ -107,45 +119,15 @@ jobs:
           name: mobile-web-bundle
           path: frontend/out
 
-      - name: Projet Android versionné ?
-        id: native
-        run: |
-          if [ -d mobile/android ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "Projet natif versionné : cap add ignoré."
-          elif [ "${{ inputs.create_missing }}" = "true" ]; then
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::mobile/android absent et create_missing désactivé : étapes natives ignorées."
-          fi
-
-      - name: cap add android (projet absent, build jetable)
-        if: steps.native.outputs.exists == 'false' && steps.native.outputs.ready == 'true'
-        run: npx cap add android
-
-      - name: Gabarit natif Captivia (icône de notification, SDK 36, icônes et splash)
-        if: steps.native.outputs.exists == 'false' && steps.native.outputs.ready == 'true'
-        run: |
-          cp -R mobile/android-template/res/. mobile/android/app/src/main/res/
-          sed -i -E 's/compileSdkVersion *= *[0-9]+/compileSdkVersion = 36/; s/targetSdkVersion *= *[0-9]+/targetSdkVersion = 36/' mobile/android/variables.gradle
-          npm run assets:mobile -- --android
-
       - name: SDK Android 36
-        if: steps.native.outputs.ready == 'true'
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
       - name: cap sync android
-        if: steps.native.outputs.ready == 'true'
         run: npx cap sync android
 
       # Push natif (W6-07) : google-services.json n'est jamais versionné. Sans le secret, l'APK se
       # construit quand même (push inactif, rappels locaux intacts).
       - name: Firebase (google-services.json, facultatif)
-        if: steps.native.outputs.ready == 'true'
         env:
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
           NATIVE_PUSH: ${{ vars.NATIVE_PUSH }}
@@ -162,15 +144,12 @@ jobs:
           fi
 
       - uses: gradle/actions/setup-gradle@v4
-        if: steps.native.outputs.ready == 'true'
 
       - name: assembleDebug
-        if: steps.native.outputs.ready == 'true'
         working-directory: frontend/mobile/android
         run: ./gradlew assembleDebug --no-daemon
 
       - name: APK de debug (artefact)
-        if: steps.native.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: captivia-android-debug-apk
@@ -226,24 +205,16 @@ jobs:
           name: mobile-web-bundle
           path: frontend/out
 
-      - name: Projet Android requis (versionné)
-        id: native
+      - name: SDK Android 36
         if: steps.gate.outputs.ready == 'true'
-        run: |
-          if [ -d mobile/android ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::error::mobile/android n'est pas versionné : un AAB de publication doit venir du projet natif du dépôt (versionCode, applicationId, intent-filters). Lancez npx cap add android localement et commitez-le."
-            exit 1
-          fi
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
       - name: cap sync android
-        if: steps.native.outputs.ready == 'true'
+        if: steps.gate.outputs.ready == 'true'
         run: npx cap sync android
 
       - name: Firebase (google-services.json, push natif W6-07)
-        if: steps.native.outputs.ready == 'true'
+        if: steps.gate.outputs.ready == 'true'
         env:
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
           NATIVE_PUSH: ${{ vars.NATIVE_PUSH }}
@@ -258,29 +229,28 @@ jobs:
           fi
 
       - uses: gradle/actions/setup-gradle@v4
-        if: steps.native.outputs.ready == 'true'
+        if: steps.gate.outputs.ready == 'true'
 
-      - name: bundleRelease
-        if: steps.native.outputs.ready == 'true'
+      # Numéro du run : strictement croissant, comme l'exige Google Play. Le keystore ne quitte pas le
+      # dossier temporaire du runner ; Gradle signe avec les variables lues par app/build.gradle.
+      - name: bundleRelease signé (clé d'upload)
+        if: steps.gate.outputs.ready == 'true'
         working-directory: frontend/mobile/android
-        run: ./gradlew bundleRelease --no-daemon
-
-      - name: Signature de l'AAB (clé d'upload)
-        if: steps.native.outputs.ready == 'true'
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: ${{ inputs.version_name }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ env.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ env.KEY_PASSWORD }}
         run: |
-          echo "::add-mask::$KEYSTORE_PASSWORD"
-          echo "::add-mask::$KEY_PASSWORD"
-          KS="$RUNNER_TEMP/upload-keystore.jks"
-          echo "$KEYSTORE_B64" | base64 -d > "$KS"
-          AAB="$(ls mobile/android/app/build/outputs/bundle/release/*.aab | head -n 1)"
-          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
-            -keystore "$KS" -storepass:env KEYSTORE_PASSWORD -keypass:env KEY_PASSWORD \
-            "$AAB" "$KEY_ALIAS"
-          jarsigner -verify "$AAB"
-          rm -f "$KS"
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/upload-keystore.jks"
+          trap 'rm -f "$ANDROID_KEYSTORE_FILE"' EXIT
+          echo "$KEYSTORE_B64" | base64 -d > "$ANDROID_KEYSTORE_FILE"
+          ./gradlew bundleRelease --no-daemon
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab
 
       - name: AAB signé (artefact)
-        if: steps.native.outputs.ready == 'true'
+        if: steps.gate.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: captivia-android-release-aab
@@ -314,19 +284,14 @@ jobs:
         run: |
           if [ -d mobile/ios ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ inputs.create_missing }}" = "true" ]; then
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::mobile/ios absent et create_missing désactivé : étapes natives ignorées."
+            echo "::notice::mobile/ios n'est pas versionné : projet créé pour ce build seulement."
           fi
 
       - name: cap add ios (projet absent, build jetable)
-        if: steps.native.outputs.exists == 'false' && steps.native.outputs.ready == 'true'
+        if: steps.native.outputs.exists == 'false'
         run: npx cap add ios
 
       - name: cap sync ios
-        if: steps.native.outputs.ready == 'true'
         run: npx cap sync ios

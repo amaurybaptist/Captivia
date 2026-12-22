@@ -48,8 +48,13 @@ export function pluginHeaders(): PluginHeader[] {
   const base = pluginMethods(
     readFileSync(path.join(ROOT, '@capacitor/android/capacitor/src/main/java/com/getcapacitor/Plugin.java'), 'utf8'),
   );
-  return Object.entries(PLUGINS).map(([name, pkg]) => {
-    const own = nativeSources(path.join(ROOT, pkg, 'android', 'src', 'main')).flatMap(pluginMethods);
+  const sources = [
+    ...Object.entries(PLUGINS).map(([name, pkg]) => [name, path.join(ROOT, pkg, 'android', 'src', 'main')]),
+    // Plugin du projet lui-même (thème des barres du système).
+    ['Appearance', path.join(ROOT, '..', 'mobile', 'android', 'app', 'src', 'main', 'java')],
+  ];
+  return sources.map(([name, dir]) => {
+    const own = nativeSources(dir).flatMap(pluginMethods);
     const names = new Set(own.map((method) => method.name));
     return { name, methods: [...own, ...base.filter((method) => !names.has(method.name))] };
   });

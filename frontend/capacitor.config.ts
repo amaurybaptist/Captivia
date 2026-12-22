@@ -12,9 +12,12 @@ const config: CapacitorConfig = {
   appId: 'app.captivia',
   appName: 'Captivia',
   webDir: 'out',
-  // Projets natifs rangés sous mobile/ (créés par `npx cap add android|ios`, voir docs/MOBILE.md).
-  android: { path: 'mobile/android' },
-  ios: { path: 'mobile/ios' },
+  // Projets natifs rangés sous mobile/ (Android versionné ; iOS à créer sur un Mac, voir docs/MOBILE.md).
+  // Fond avant le premier affichage : papier du thème clair. Android l'ajuste au dernier thème choisi
+  // (MainActivity.java). Pas de `adjustMarginsForEdgeToEdge` : les feuilles de style réservent déjà
+  // les barres du système avec env(safe-area-inset-*), la marge serait comptée deux fois.
+  android: { path: 'mobile/android', backgroundColor: '#f6f3ec' },
+  ios: { path: 'mobile/ios', backgroundColor: '#f6f3ec' },
   server: {
     // Valeurs par défaut de Capacitor 7, explicitées car elles fixent les origines CORS ci-dessus.
     androidScheme: 'https',
@@ -22,6 +25,8 @@ const config: CapacitorConfig = {
     hostname: 'localhost',
   },
   plugins: {
+    // Contenu sous la barre d'état ; couleur de ses icônes : src/lib/native-appearance.ts.
+    StatusBar: { overlaysWebView: true },
     LocalNotifications: {
       smallIcon: 'ic_stat_captivia',
       iconColor: '#0aa678',
