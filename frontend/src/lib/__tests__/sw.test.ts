@@ -132,6 +132,10 @@ describe('sw.js', () => {
     expect(await open({ communityPostId: 'p 1', locale: 'de' })).toBe('/de/communaute/publication/p%201');
   });
 
+  it('toucher : un mot laissé par la personne qui garde ouvre la page des gardes', async () => {
+    expect(await open({ careShareId: 's1', locale: 'de' })).toBe('/de/mes-animaux/garde');
+  });
+
   it('click : réutilise un onglet ouvert (focus + navigate) au lieu d’en ouvrir un nouveau', async () => {
     const sw = loadServiceWorker();
     const client = {

@@ -1926,7 +1926,10 @@
     "dangerGameTitle": "Dangereux ou pas ? Le jeu des aliments et plantes",
     "dangerGameDescription": "Classez aliments, plantes et produits de la maison pour votre chien, chat ou lapin. Chaque réponse cite sa source.",
     "whoAmITitle": "Qui suis-je ? L’énigme animale du jour",
-    "whoAmIDescription": "Devinez l’animal en sept indices au plus. Une énigme par jour, la même pour tous, et des parties libres."
+    "whoAmIDescription": "Devinez l’animal en sept indices au plus. Une énigme par jour, la même pour tous, et des parties libres.",
+    "gardeTitle": "Garde d’animaux",
+    "gardeDescription": "Les soins du jour et les consignes pour la personne qui garde les animaux.",
+    "careShareTitle": "Faire garder mes animaux"
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -5207,7 +5210,8 @@
       "snooze": "Reporter de {minutes} min",
       "cancelAppointment": "Annuler le rendez-vous",
       "skip": "Passer cette fois",
-      "restore": "Remettre à faire"
+      "restore": "Remettre à faire",
+      "bySitter": "Fait par la personne qui garde · {time}"
     },
     "missed": {
       "title": "Oubliés ?",
@@ -5613,5 +5617,239 @@
     "close": "Masquer la question pour aujourd’hui",
     "right": "C’est bien ça.",
     "answer": "La bonne réponse : {answer}"
+  },
+  "careShare": {
+    "title": "Faire garder",
+    "lead": "Vous partez ? Envoyez un lien à la personne qui garde vos animaux : soins du jour, consignes et numéros. Elle n’a pas besoin de compte.",
+    "entry": "Faire garder",
+    "entryHint": "Un lien pour la personne qui s’occupe de vos animaux en votre absence.",
+    "new": "Préparer une garde",
+    "empty": {
+      "title": "Aucune garde pour l’instant",
+      "body": "Votre proche voit les soins du jour et vos consignes, coche ce qui est fait et vous laisse un mot. Le reste du carnet reste chez vous."
+    },
+    "noAnimal": {
+      "title": "Ajoutez d’abord un animal",
+      "body": "Une garde se prépare pour au moins un animal."
+    },
+    "groups": {
+      "active": "En cours",
+      "upcoming": "À venir",
+      "past": "Passées"
+    },
+    "pastHint": "Effacées 90 jours après leur dernier jour.",
+    "phase": {
+      "active": "En cours",
+      "upcoming": "À venir",
+      "ended": "Terminée",
+      "revoked": "Arrêtée"
+    },
+    "period": "Du {start} au {end}",
+    "opened": "Dernière ouverture",
+    "notOpened": "Pas encore ouvert",
+    "checks": "Soins cochés",
+    "readOnlyShare": "Lecture seule",
+    "notes": "{count, plural, one {# mot reçu} other {# mots reçus}}",
+    "allNotes": "Tous les mots ({count})",
+    "fewerNotes": "Moins de mots",
+    "edit": "Modifier ou prolonger",
+    "extend": "Prolonger",
+    "renew": "Nouveau lien",
+    "stop": "Arrêter",
+    "delete": "Effacer",
+    "done": {
+      "revoked": "Garde arrêtée.",
+      "deleted": "Garde effacée."
+    },
+    "confirm": {
+      "revoke": {
+        "title": "Arrêter « {label} » ?",
+        "body": "Le lien cesse de répondre tout de suite. Les mots reçus restent ici.",
+        "action": "Arrêter la garde"
+      },
+      "delete": {
+        "title": "Effacer « {label} » ?",
+        "body": "Les mots reçus disparaissent. Les soins cochés restent faits dans le carnet.",
+        "action": "Effacer"
+      },
+      "renew": {
+        "title": "Nouveau lien pour « {label} » ?",
+        "body": "L’ancien lien cesse de répondre tout de suite. Envoyez le nouveau à la personne qui garde.",
+        "action": "Créer un nouveau lien"
+      }
+    },
+    "form": {
+      "title": "Préparer une garde",
+      "editTitle": "Modifier la garde",
+      "animals": "Animaux confiés",
+      "startsOn": "Premier jour",
+      "endsOn": "Dernier jour",
+      "instructions": "Consignes (facultatif)",
+      "instructionsHint": "Repas, habitudes, où trouver le matériel.",
+      "contactName": "Votre prénom",
+      "contactNameHint": "Affiché à la personne qui garde.",
+      "contactPhone": "Votre numéro",
+      "contactPhoneHint": "Pour vous appeler d’un geste.",
+      "canCheck": "La personne peut cocher les soins",
+      "canCheckHint": "Ce qu’elle coche est noté dans le carnet.",
+      "vetAdd": "Ajouter le vétérinaire",
+      "vetFilled": "Vétérinaire : {name}",
+      "vetName": "Nom du vétérinaire",
+      "vetPhone": "Numéro du vétérinaire",
+      "label": "Nom de la garde",
+      "labelHint": "La personne qui garde le voit aussi.",
+      "defaultLabel": "Garde de {names}",
+      "defaultLabelShort": "Garde des animaux",
+      "preview": "Voir l’aperçu",
+      "save": "Enregistrer"
+    },
+    "preview": {
+      "title": "Ce que verra la personne",
+      "cares": "Soins du {day}",
+      "loading": "Lecture des soins…",
+      "unavailable": "Les soins de ce jour s’afficheront sur la page.",
+      "none": "Aucun soin prévu ce jour-là.",
+      "rights": "Elle coche les soins et vous laisse des mots. Santé, poids, dépenses, documents et compte ne sont pas montrés.",
+      "rightsReadOnly": "Elle lit les soins et vous laisse des mots. Santé, poids, dépenses, documents et compte ne sont pas montrés.",
+      "create": "Créer le lien",
+      "back": "Modifier"
+    },
+    "link": {
+      "title": "Le lien à envoyer",
+      "body": "Envoyez-le maintenant : il ne s’affiche qu’une fois. Toute personne qui l’a peut ouvrir la page.",
+      "share": "Partager",
+      "copy": "Copier le lien",
+      "shareText": "Voici les soins et les consignes pour mes animaux.",
+      "qrLabel": "QR code du lien de garde",
+      "qrHint": "Sur place, la personne peut aussi le scanner.",
+      "done": "Terminé"
+    },
+    "today": {
+      "one": "En cours : {label}",
+      "many": "{count} gardes en cours",
+      "note": "Dernier mot : « {note} »",
+      "open": "Voir la garde"
+    },
+    "errors": {
+      "load": "Vos gardes ne se chargent pas.",
+      "save": "La garde n’a pas été enregistrée. Réessayez.",
+      "label": "Donnez un nom à cette garde.",
+      "animals": "Choisissez au moins un animal.",
+      "dates": "Indiquez le premier et le dernier jour.",
+      "order": "Le dernier jour vient avant le premier.",
+      "long": "Une garde dure 60 jours au plus.",
+      "past": "Choisissez des jours à partir d’aujourd’hui.",
+      "far": "Une garde se prépare un an à l’avance au plus.",
+      "period": "Vérifiez les dates : 60 jours au plus, à partir d’aujourd’hui, un an à l’avance au plus.",
+      "limit": "Vous avez déjà 20 gardes ouvertes. Arrêtez-en une pour en préparer une autre.",
+      "revoked": "Cette garde a été arrêtée. Préparez-en une nouvelle.",
+      "guest": "Créez un compte pour envoyer un lien de garde : il reste gratuit et votre carnet est conservé."
+    }
+  },
+  "careGuest": {
+    "title": "Garde d’animaux",
+    "loading": "Chargement de la garde…",
+    "footer": "Captivia, le carnet de santé des animaux.",
+    "labelLabel": "Nom de la garde",
+    "retry": "Réessayer",
+    "heading": "Vous gardez {names}",
+    "headingEmpty": "Plus aucun animal à garder",
+    "period": "Jusqu’au {end}.",
+    "periodFor": "Pour {name}, jusqu’au {end}.",
+    "periodUpcoming": "Du {start} au {end}.",
+    "periodUpcomingFor": "Pour {name}, du {start} au {end}.",
+    "timeZone": "Les heures affichées sont celles de {city}, pas celles de votre téléphone.",
+    "call": "Appeler {name}",
+    "callOwner": "Appeler le propriétaire",
+    "callVet": "Appeler le vétérinaire",
+    "vet": "Vétérinaire",
+    "allergies": "Allergies",
+    "instructions": "Consignes",
+    "showAll": "Tout lire",
+    "showLess": "Réduire",
+    "notStarted": "La garde commence {day}. Les soins se cocheront à partir de ce jour.",
+    "readOnly": "Vous pouvez lire les soins. Les cocher revient à la personne qui vous confie les animaux.",
+    "yesterday": "Resté à faire hier",
+    "today": "Aujourd’hui",
+    "tomorrow": "Demain",
+    "nothingToday": "Aucun soin prévu aujourd’hui.",
+    "left": "{count, plural, one {# soin à faire} other {# soins à faire}}",
+    "allDone": "Tout est fait pour aujourd’hui.",
+    "state": {
+      "done": "Fait",
+      "doneAlready": "Déjà noté comme fait",
+      "skipped": "Pas à faire cette fois",
+      "visit": "Rendez-vous vétérinaire",
+      "late": "À faire"
+    },
+    "announce": {
+      "done": "{title} : coché.",
+      "undone": "{title} : décoché."
+    },
+    "animals": "{count, plural, one {L’animal} other {Les animaux}}",
+    "photoAlt": "Photo de {name}",
+    "speciesLink": "Fiche de l’espèce",
+    "speciesLinkFor": "Fiche de l’espèce de {name}",
+    "note": {
+      "title": "Laisser un mot",
+      "titleFor": "Laisser un mot à {name}",
+      "label": "Votre mot",
+      "hint": "Une nouvelle, une question, un doute.",
+      "about": "À propos de",
+      "everyone": "Tous les animaux",
+      "send": "Envoyer le mot",
+      "sent": "Mot envoyé.",
+      "empty": "Écrivez quelques mots.",
+      "history": "Mots envoyés"
+    },
+    "doubt": {
+      "title": "Un doute, une urgence ?",
+      "body": "Aliment ou plante avalés : voyez si c’est dangereux et qui appeler.",
+      "action": "Dangers et numéros d’urgence"
+    },
+    "sharedWith": "Vos coches et vos mots sont transmis à {name}.",
+    "sharedWithOwner": "Vos coches et vos mots sont transmis à la personne qui vous confie les animaux.",
+    "stale": {
+      "offline": "Pas de connexion : voici la dernière version reçue.",
+      "failed": "La page n’a pas pu être mise à jour.",
+      "since": "Reçue le {time}."
+    },
+    "states": {
+      "missing": {
+        "title": "Il manque la fin du lien",
+        "body": "Ouvrez de nouveau le lien reçu, en entier."
+      },
+      "unknown": {
+        "title": "Ce lien ne répond plus",
+        "body": "Il a été arrêté ou remplacé, ou il est incomplet. Demandez un nouveau lien à la personne qui vous confie ses animaux."
+      },
+      "ended": {
+        "title": "La garde est terminée",
+        "body": "Merci d’avoir pris soin d’eux. Pour prolonger, la personne qui vous les a confiés peut changer la date : le même lien reprendra."
+      },
+      "offline": {
+        "title": "Pas de connexion",
+        "body": "La page s’affichera dès que le réseau revient."
+      },
+      "busy": {
+        "title": "Trop de demandes à la suite",
+        "body": "Attendez une minute, puis réessayez."
+      },
+      "error": {
+        "title": "La page ne se charge pas",
+        "body": "Réessayez dans un instant."
+      }
+    },
+    "errors": {
+      "check": "La case n’a pas été enregistrée. Réessayez.",
+      "checkOffline": "Pas de connexion : la case n’a pas été enregistrée.",
+      "busy": "Trop de demandes à la suite. Attendez une minute.",
+      "changed": "Ce soin a changé. La liste est à jour.",
+      "notStarted": "La garde n’a pas encore commencé.",
+      "readOnly": "La page est passée en lecture seule.",
+      "note": "Le mot n’est pas parti. Réessayez.",
+      "noteOffline": "Pas de connexion : le mot n’est pas parti.",
+      "notesLimit": "Vous avez envoyé beaucoup de mots aujourd’hui. Appelez, ou réessayez demain."
+    }
   }
 }

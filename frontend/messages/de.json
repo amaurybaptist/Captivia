@@ -1926,7 +1926,10 @@
     "dangerGameTitle": "Gefährlich oder nicht? Spiel zu Lebensmitteln und Pflanzen",
     "dangerGameDescription": "Ordnen Sie Lebensmittel, Pflanzen und Haushaltsprodukte für Hund, Katze oder Kaninchen ein. Jede Antwort nennt ihre Quelle.",
     "whoAmITitle": "Wer bin ich? Das Tierrätsel des Tages",
-    "whoAmIDescription": "Erraten Sie das Tier mit höchstens sieben Hinweisen. Täglich ein Rätsel für alle und freies Spiel."
+    "whoAmIDescription": "Erraten Sie das Tier mit höchstens sieben Hinweisen. Täglich ein Rätsel für alle und freies Spiel.",
+    "gardeTitle": "Tierbetreuung",
+    "gardeDescription": "Die heutige Pflege und die Hinweise für die Person, die die Tiere betreut.",
+    "careShareTitle": "Tiere betreuen lassen"
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -5207,7 +5210,8 @@
       "snooze": "Um {minutes} Min. verschieben",
       "cancelAppointment": "Termin absagen",
       "skip": "Dieses Mal überspringen",
-      "restore": "Wieder auf „Offen“ setzen"
+      "restore": "Wieder auf „Offen“ setzen",
+      "bySitter": "Von der Betreuung erledigt · {time}"
     },
     "missed": {
       "title": "Vergessen?",
@@ -5613,5 +5617,239 @@
     "close": "Frage für heute ausblenden",
     "right": "Genau so ist es.",
     "answer": "Richtig ist: {answer}"
+  },
+  "careShare": {
+    "title": "Betreuung",
+    "lead": "Sie verreisen? Schicken Sie der Person, die Ihre Tiere betreut, einen Link: heutige Pflege, Hinweise und Telefonnummern. Sie braucht kein Konto.",
+    "entry": "Betreuen lassen",
+    "entryHint": "Ein Link für die Person, die sich in Ihrer Abwesenheit um Ihre Tiere kümmert.",
+    "new": "Betreuung vorbereiten",
+    "empty": {
+      "title": "Noch keine Betreuung",
+      "body": "Die Betreuung sieht die heutige Pflege und Ihre Hinweise, hakt Erledigtes ab und hinterlässt Ihnen eine Nachricht. Der Rest der Akte bleibt bei Ihnen."
+    },
+    "noAnimal": {
+      "title": "Fügen Sie zuerst ein Tier hinzu",
+      "body": "Eine Betreuung braucht mindestens ein Tier."
+    },
+    "groups": {
+      "active": "Laufend",
+      "upcoming": "Geplant",
+      "past": "Vergangen"
+    },
+    "pastHint": "Werden 90 Tage nach dem letzten Tag gelöscht.",
+    "phase": {
+      "active": "Läuft",
+      "upcoming": "Geplant",
+      "ended": "Beendet",
+      "revoked": "Gestoppt"
+    },
+    "period": "{start} bis {end}",
+    "opened": "Zuletzt geöffnet",
+    "notOpened": "Noch nicht geöffnet",
+    "checks": "Abgehakte Pflege",
+    "readOnlyShare": "Nur lesen",
+    "notes": "{count, plural, one {# Nachricht erhalten} other {# Nachrichten erhalten}}",
+    "allNotes": "Alle Nachrichten ({count})",
+    "fewerNotes": "Weniger Nachrichten",
+    "edit": "Ändern oder verlängern",
+    "extend": "Verlängern",
+    "renew": "Neuer Link",
+    "stop": "Stoppen",
+    "delete": "Löschen",
+    "done": {
+      "revoked": "Betreuung gestoppt.",
+      "deleted": "Betreuung gelöscht."
+    },
+    "confirm": {
+      "revoke": {
+        "title": "„{label}“ stoppen?",
+        "body": "Der Link funktioniert sofort nicht mehr. Erhaltene Nachrichten bleiben hier.",
+        "action": "Betreuung stoppen"
+      },
+      "delete": {
+        "title": "„{label}“ löschen?",
+        "body": "Erhaltene Nachrichten werden entfernt. Abgehakte Pflege bleibt in der Akte erledigt.",
+        "action": "Löschen"
+      },
+      "renew": {
+        "title": "Neuer Link für „{label}“?",
+        "body": "Der alte Link funktioniert sofort nicht mehr. Schicken Sie der Betreuung den neuen.",
+        "action": "Neuen Link erstellen"
+      }
+    },
+    "form": {
+      "title": "Betreuung vorbereiten",
+      "editTitle": "Betreuung ändern",
+      "animals": "Anvertraute Tiere",
+      "startsOn": "Erster Tag",
+      "endsOn": "Letzter Tag",
+      "instructions": "Hinweise (optional)",
+      "instructionsHint": "Futter, Gewohnheiten, wo alles liegt.",
+      "contactName": "Ihr Vorname",
+      "contactNameHint": "Sieht die Betreuung.",
+      "contactPhone": "Ihre Nummer",
+      "contactPhoneHint": "Damit man Sie direkt anrufen kann.",
+      "canCheck": "Die Betreuung darf Pflege abhaken",
+      "canCheckHint": "Abgehaktes wird in der Akte vermerkt.",
+      "vetAdd": "Tierarzt hinzufügen",
+      "vetFilled": "Tierarzt: {name}",
+      "vetName": "Name der Tierarztpraxis",
+      "vetPhone": "Nummer der Tierarztpraxis",
+      "label": "Name der Betreuung",
+      "labelHint": "Den sieht auch die Betreuung.",
+      "defaultLabel": "Betreuung von {names}",
+      "defaultLabelShort": "Betreuung der Tiere",
+      "preview": "Vorschau ansehen",
+      "save": "Speichern"
+    },
+    "preview": {
+      "title": "Das sieht die Betreuung",
+      "cares": "Pflege am {day}",
+      "loading": "Pflege wird geladen…",
+      "unavailable": "Die Pflege dieses Tages erscheint auf der Seite.",
+      "none": "An diesem Tag ist keine Pflege geplant.",
+      "rights": "Sie hakt Pflege ab und hinterlässt Nachrichten. Gesundheit, Gewicht, Ausgaben, Dokumente und Ihr Konto sind nicht sichtbar.",
+      "rightsReadOnly": "Sie liest die Pflege und hinterlässt Nachrichten. Gesundheit, Gewicht, Ausgaben, Dokumente und Ihr Konto sind nicht sichtbar.",
+      "create": "Link erstellen",
+      "back": "Ändern"
+    },
+    "link": {
+      "title": "Der Link zum Verschicken",
+      "body": "Schicken Sie ihn jetzt: Er wird nur einmal angezeigt. Wer ihn hat, kann die Seite öffnen.",
+      "share": "Teilen",
+      "copy": "Link kopieren",
+      "shareText": "Hier sind die Pflege und die Hinweise für meine Tiere.",
+      "qrLabel": "QR-Code des Betreuungslinks",
+      "qrHint": "Vor Ort kann man ihn auch scannen.",
+      "done": "Fertig"
+    },
+    "today": {
+      "one": "Läuft gerade: {label}",
+      "many": "{count} Betreuungen laufen",
+      "note": "Letzte Nachricht: „{note}“",
+      "open": "Zur Betreuung"
+    },
+    "errors": {
+      "load": "Ihre Betreuungen werden nicht geladen.",
+      "save": "Die Betreuung wurde nicht gespeichert. Versuchen Sie es erneut.",
+      "label": "Geben Sie der Betreuung einen Namen.",
+      "animals": "Wählen Sie mindestens ein Tier.",
+      "dates": "Geben Sie den ersten und letzten Tag an.",
+      "order": "Der letzte Tag liegt vor dem ersten.",
+      "long": "Eine Betreuung dauert höchstens 60 Tage.",
+      "past": "Wählen Sie Tage ab heute.",
+      "far": "Eine Betreuung lässt sich höchstens ein Jahr im Voraus planen.",
+      "period": "Prüfen Sie die Daten: höchstens 60 Tage, ab heute, höchstens ein Jahr im Voraus.",
+      "limit": "Sie haben bereits 20 offene Betreuungen. Stoppen Sie eine, um eine weitere vorzubereiten.",
+      "revoked": "Diese Betreuung wurde gestoppt. Bereiten Sie eine neue vor.",
+      "guest": "Erstellen Sie ein Konto, um einen Betreuungslink zu verschicken: kostenlos, und Ihre Akte bleibt erhalten."
+    }
+  },
+  "careGuest": {
+    "title": "Tierbetreuung",
+    "loading": "Betreuung wird geladen…",
+    "footer": "Captivia, die Gesundheitsakte für Tiere.",
+    "labelLabel": "Name der Betreuung",
+    "retry": "Erneut versuchen",
+    "heading": "Sie betreuen {names}",
+    "headingEmpty": "Keine Tiere mehr zu betreuen",
+    "period": "Bis {end}.",
+    "periodFor": "Für {name}, bis {end}.",
+    "periodUpcoming": "Von {start} bis {end}.",
+    "periodUpcomingFor": "Für {name}, von {start} bis {end}.",
+    "timeZone": "Die Uhrzeiten gelten für {city}, nicht für Ihr Telefon.",
+    "call": "{name} anrufen",
+    "callOwner": "Halter anrufen",
+    "callVet": "Tierarzt anrufen",
+    "vet": "Tierarzt",
+    "allergies": "Allergien",
+    "instructions": "Hinweise",
+    "showAll": "Alles lesen",
+    "showLess": "Weniger anzeigen",
+    "notStarted": "Die Betreuung beginnt am {day}. Ab diesem Tag lässt sich Pflege abhaken.",
+    "readOnly": "Sie können die Pflege lesen. Abhaken kann sie die Person, die Ihnen die Tiere anvertraut.",
+    "yesterday": "Von gestern offen",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "nothingToday": "Heute ist keine Pflege geplant.",
+    "left": "{count, plural, one {# Aufgabe offen} other {# Aufgaben offen}}",
+    "allDone": "Für heute ist alles erledigt.",
+    "state": {
+      "done": "Erledigt",
+      "doneAlready": "Schon als erledigt vermerkt",
+      "skipped": "Diesmal nicht nötig",
+      "visit": "Tierarzttermin",
+      "late": "Noch offen"
+    },
+    "announce": {
+      "done": "{title}: abgehakt.",
+      "undone": "{title}: Haken entfernt."
+    },
+    "animals": "{count, plural, one {Das Tier} other {Die Tiere}}",
+    "photoAlt": "Foto von {name}",
+    "speciesLink": "Steckbrief der Art",
+    "speciesLinkFor": "Steckbrief der Art von {name}",
+    "note": {
+      "title": "Nachricht hinterlassen",
+      "titleFor": "Nachricht an {name}",
+      "label": "Ihre Nachricht",
+      "hint": "Etwas Neues, eine Frage, ein Zweifel.",
+      "about": "Zu",
+      "everyone": "Alle Tiere",
+      "send": "Nachricht senden",
+      "sent": "Nachricht gesendet.",
+      "empty": "Schreiben Sie ein paar Worte.",
+      "history": "Gesendete Nachrichten"
+    },
+    "doubt": {
+      "title": "Unsicher oder ein Notfall?",
+      "body": "Futter oder Pflanze verschluckt: Prüfen Sie, ob es gefährlich ist und wen man anruft.",
+      "action": "Gefahren und Notrufnummern"
+    },
+    "sharedWith": "Ihre Haken und Nachrichten gehen an {name}.",
+    "sharedWithOwner": "Ihre Haken und Nachrichten gehen an die Person, die Ihnen die Tiere anvertraut.",
+    "stale": {
+      "offline": "Keine Verbindung: Dies ist der zuletzt empfangene Stand.",
+      "failed": "Die Seite konnte nicht aktualisiert werden.",
+      "since": "Empfangen am {time}."
+    },
+    "states": {
+      "missing": {
+        "title": "Das Ende des Links fehlt",
+        "body": "Öffnen Sie den erhaltenen Link noch einmal vollständig."
+      },
+      "unknown": {
+        "title": "Dieser Link funktioniert nicht mehr",
+        "body": "Er wurde gestoppt oder ersetzt, oder er ist unvollständig. Bitten Sie die Person, die Ihnen die Tiere anvertraut, um einen neuen Link."
+      },
+      "ended": {
+        "title": "Die Betreuung ist beendet",
+        "body": "Danke, dass Sie sich gekümmert haben. Zum Verlängern kann das Datum geändert werden: Derselbe Link funktioniert dann wieder."
+      },
+      "offline": {
+        "title": "Keine Verbindung",
+        "body": "Die Seite erscheint, sobald das Netz zurück ist."
+      },
+      "busy": {
+        "title": "Zu viele Anfragen nacheinander",
+        "body": "Warten Sie eine Minute und versuchen Sie es erneut."
+      },
+      "error": {
+        "title": "Die Seite wird nicht geladen",
+        "body": "Versuchen Sie es gleich noch einmal."
+      }
+    },
+    "errors": {
+      "check": "Der Haken wurde nicht gespeichert. Versuchen Sie es erneut.",
+      "checkOffline": "Keine Verbindung: Der Haken wurde nicht gespeichert.",
+      "busy": "Zu viele Anfragen nacheinander. Warten Sie eine Minute.",
+      "changed": "Diese Aufgabe hat sich geändert. Die Liste ist aktuell.",
+      "notStarted": "Die Betreuung hat noch nicht begonnen.",
+      "readOnly": "Die Seite ist jetzt nur noch lesbar.",
+      "note": "Die Nachricht wurde nicht gesendet. Versuchen Sie es erneut.",
+      "noteOffline": "Keine Verbindung: Die Nachricht wurde nicht gesendet.",
+      "notesLimit": "Sie haben heute viele Nachrichten gesendet. Rufen Sie an oder versuchen Sie es morgen."
+    }
   }
 }

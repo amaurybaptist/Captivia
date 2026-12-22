@@ -16,7 +16,7 @@ const CACHE_VERSION = 'v1';
 const PAGE_CACHE = 'captivia-pages-' + CACHE_VERSION;
 const ASSET_CACHE = 'captivia-assets-' + CACHE_VERSION;
 
-const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|jeu\/(habitat|dangers|qui-suis-je)|dangers|guides|depenses|parametres|hors-ligne)(\/|$)/;
+const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|jeu\/(habitat|dangers|qui-suis-je)|dangers|guides|depenses|parametres|hors-ligne|garde)(\/|$)/;
 const KEPT_FILES = /^\/(theme-init\.js|app-launch\.js|icons\/[^/]+\.png|manifest-[a-z]{2}\.webmanifest)$/;
 // Scripts qui bloquent l'affichage : gardés avec chaque page, comme les fichiers qu'elle cite.
 const BOOT_FILES = ['/theme-init.js', '/app-launch.js'];
@@ -284,14 +284,15 @@ function readPayload(event) {
   }
 }
 
-// Adresse ouverte au toucher : la publication de la communauté, sinon le soin dans l'agenda, avec
-// l'action choisie. Préfixe de langue si la
+// Adresse ouverte au toucher : la publication de la communauté, les gardes (mot de la personne qui
+// garde), sinon le soin dans l'agenda, avec l'action choisie. Préfixe de langue si la
 // charge utile en donne une. Miroir de src/lib/care-link.ts.
 function careUrl(data, action) {
   const prefix = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(data.locale || '') ? '/' + data.locale : '';
   if (typeof data.communityPostId === 'string' && data.communityPostId) {
     return prefix + '/communaute/publication/' + encodeURIComponent(data.communityPostId);
   }
+  if (typeof data.careShareId === 'string' && data.careShareId) return prefix + '/mes-animaux/garde';
   const params = new URLSearchParams();
   if (data.eventId) params.set('soin', data.eventId);
   if (data.careType && data.sourceId && data.occurrenceAt) {

@@ -270,14 +270,15 @@ export async function syncNativePush(result: SyncResult, current: Omit<PushSessi
 
 /**
  * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) : la
- * publication de la communauté, le soin dans l'agenda, ou l'agenda. null pour une notification
+ * publication de la communauté, les gardes, le soin dans l'agenda, ou l'agenda. null pour une notification
  * étrangère.
  */
 export function pushNotificationRoute(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const { kind, communityPostId } = data as { kind?: unknown; communityPostId?: unknown };
+  const { kind, communityPostId, careShareId } = data as { kind?: unknown; communityPostId?: unknown; careShareId?: unknown };
   if (kind !== NATIVE_PUSH_KIND) return null;
   if (typeof communityPostId === 'string' && communityPostId) return communityPostPath(communityPostId);
+  if (typeof careShareId === 'string' && careShareId) return '/mes-animaux/garde';
   return careLink(data);
 }
 

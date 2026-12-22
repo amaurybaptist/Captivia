@@ -54,6 +54,7 @@ const GROUPS: [string, { entries: string[]; except?: string[]; names: string[] }
   ['animal public', { entries: [PUBLIC], names: [...FRAME, ...scopes.MARKETING_MESSAGES, ...scopes.ANIMAL_PUBLIC_MESSAGES] }],
   ['suppression de compte', { entries: [DELETION], names: [...FRAME, ...scopes.MARKETING_MESSAGES, ...scopes.ACCOUNT_DELETION_MESSAGES] }],
   ['compte', { entries: ['(auth)'], names: [...FRAME, ...scopes.AUTH_MESSAGES] }],
+  ['garde', { entries: ['(garde)'], names: [...FRAME, ...scopes.GARDE_MESSAGES] }],
   ['application', { entries: ['(app)'], names: [...FRAME, ...scopes.appMessageNames(FR)] }],
 ];
 
@@ -67,8 +68,8 @@ describe('textes envoyés au navigateur', () => {
   });
 
   it('toutes les listes nomment des textes existants', () => {
-    const { FRAME_MESSAGES, MARKETING_MESSAGES, ANIMAL_PUBLIC_MESSAGES, ACCOUNT_DELETION_MESSAGES, AUTH_MESSAGES } = scopes;
-    for (const name of [FRAME_MESSAGES, MARKETING_MESSAGES, ANIMAL_PUBLIC_MESSAGES, ACCOUNT_DELETION_MESSAGES, AUTH_MESSAGES].flat()) {
+    const { FRAME_MESSAGES, MARKETING_MESSAGES, ANIMAL_PUBLIC_MESSAGES, ACCOUNT_DELETION_MESSAGES, AUTH_MESSAGES, GARDE_MESSAGES } = scopes;
+    for (const name of [FRAME_MESSAGES, MARKETING_MESSAGES, ANIMAL_PUBLIC_MESSAGES, ACCOUNT_DELETION_MESSAGES, AUTH_MESSAGES, GARDE_MESSAGES].flat()) {
       expect({ name, found: name.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown>)?.[part], FR) !== undefined }).toEqual({ name, found: true });
     }
   });

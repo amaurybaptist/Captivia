@@ -15,6 +15,7 @@ const PUBLIC_PAGES = [
   '/especes',
   '/habitat',
   '/dangers',
+  '/garde',
   '/dangers?q=lily&groupe=cat',
   '/guides',
   '/guides?category=reptiles',
@@ -41,6 +42,7 @@ const PUBLIC_PAGES = [
 const PRIVATE_PAGES = [
   '/mes-animaux',
   '/mes-animaux/liste',
+  '/mes-animaux/garde',
   '/mes-animaux/animal-e2e-1',
   '/agenda',
   '/agenda?vue=mois',

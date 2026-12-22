@@ -17,7 +17,7 @@ export const FEATURES = {
   /** Annuaire des aliments, plantes et produits dangereux. */
   dangers: { shipped: true, href: '/dangers' },
   /** Lien des soins du jour, pour la personne qui garde l'animal. */
-  sitter: { shipped: false },
+  sitter: { shipped: true, page: '/garde' },
   /** Avis de recherche « animal perdu ». */
   lost: { shipped: true },
   quiz: { shipped: true, href: '/jeu' },

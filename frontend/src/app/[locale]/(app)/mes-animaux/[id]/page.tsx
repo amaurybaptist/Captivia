@@ -8,6 +8,7 @@ import {
   ArchiveRestore,
   BookOpen,
   Heart,
+  HeartHandshake,
   Camera,
   CalendarPlus,
   Ellipsis,
@@ -327,6 +328,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
       : []),
     ...(habitatId && !archived ? [{ key: 'habitat', label: t('common.designHabitat'), icon: House, href: `/habitat?animal=${encodeURIComponent(animal.id)}` }] : []),
     // Une personne inquiète n'a pas à chercher la carte, tout en bas de la fiche.
+    ...(archived ? [] : [{ key: 'sitter', label: t('careShare.entry'), icon: HeartHandshake, href: '/mes-animaux/garde' }]),
     ...(archived || isGuestUser(user) ? [] : [{ key: 'lost', label: t('lostNotice.report'), icon: Megaphone, onSelect: requestLostNotice }]),
     ...(archived ? [{ key: 'archive-reason', label: t('animals.archive.changeReason'), icon: Archive, onSelect: () => setDialog({ kind: 'archive' }) }] : []),
     archived

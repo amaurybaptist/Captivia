@@ -54,6 +54,9 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
               {t('animals.addAnimal')}
             </Button>
           ) : null}
+          <Link href="/mes-animaux/garde" className={buttonClasses({ variant: 'quiet', size: 'sm', className: 'min-h-11' })}>
+            {t('careShare.entry')}
+          </Link>
           {animals.length > 1 ? (
             <Link href="/mes-animaux/liste" className={buttonClasses({ variant: 'quiet', size: 'sm', className: 'min-h-11' })}>
               {t('today.allAnimals', { count: animals.length })}

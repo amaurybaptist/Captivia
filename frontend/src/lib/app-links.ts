@@ -33,6 +33,8 @@ export interface AppLinksEnv {
 export const APP_LINK_PATHS = [
   '/mes-animaux',
   '/mes-animaux/*',
+  // Lien de la personne qui garde : le jeton est dans le fragment, que l'app reçoit tel quel.
+  '/garde',
   '/animal-public/*',
   '/species/*',
   '/especes',

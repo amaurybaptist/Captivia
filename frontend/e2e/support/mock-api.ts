@@ -281,6 +281,9 @@ export interface MockApi {
   unmocked: string[];
   /** Requêtes reçues pour `METHOD /chemin` (le chemin exclut la query string). */
   callsTo: (method: string, pathname: string) => RecordedCall[];
+  /** Liens de garde du compte, et ce que voit la personne qui garde (null : lien inconnu). */
+  careShares: Array<Record<string, unknown>>;
+  sharedView: Record<string, unknown> | null;
   /** Profil de l'invité converti par POST /auth/upgrade (null avant). */
   upgradedUser: Record<string, unknown> | null;
   /** Communauté (désactivée par défaut, comme en production). */
@@ -341,6 +344,8 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     calls: [],
     unmocked: [],
     upgradedUser: null,
+    careShares: [],
+    sharedView: null,
     community: {
       enabled: false,
       me: {
@@ -732,6 +737,24 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         const created = { createdAt: new Date().toISOString(), ...data, animal: animal ? { id: animal.id, name: animal.name } : null };
         api.expenses.unshift(created);
         return json(route, 201, created);
+      }
+    }
+    // Lien de garde : côté compte, puis côté personne qui garde (sans session, jeton dans le corps).
+    if (method === 'GET' && pathname === '/users/me/care-shares') return json(route, 200, api.careShares);
+    if (pathname.startsWith('/public/care-shares/') && method === 'POST') {
+      const view = api.sharedView as { cares: Array<Record<string, unknown>>; notes: Array<Record<string, unknown>> } | null;
+      if (!view) return json(route, 404, { statusCode: 404, code: 'CARE_SHARE_UNKNOWN', message: 'Not found' });
+      const sent = body as { itemId?: string; done?: boolean; note?: string; animalId?: string };
+      if (pathname.endsWith('/view')) return json(route, 200, view);
+      if (pathname.endsWith('/check')) {
+        const care = view.cares.find((item) => item.id === sent.itemId)!;
+        Object.assign(care, { status: sent.done ? 'done' : 'pending', mine: sent.done });
+        return json(route, 200, { id: care.id, status: care.status, late: false, mine: care.mine });
+      }
+      if (pathname.endsWith('/notes')) {
+        const note = { id: `note-${view.notes.length + 1}`, note: sent.note, animalId: sent.animalId ?? null, createdAt: new Date().toISOString() };
+        view.notes.unshift(note);
+        return json(route, 200, note);
       }
     }
     // Agenda des soins (« Aujourd'hui » et Agenda) : bornes et animal filtrés comme par l'API.

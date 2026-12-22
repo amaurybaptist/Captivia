@@ -40,6 +40,23 @@ describe('sentry-scrub', () => {
     expect(out).toContain(FILTERED);
   });
 
+  it('ne laisse jamais partir le jeton d’un lien de garde (fragment de l’adresse)', () => {
+    const secret = 'S'.repeat(43);
+    const url = `https://captivia.net/de/garde#${secret}`;
+    const event = {
+      transaction: `/garde#${secret}`,
+      request: { url, headers: { Referer: url } },
+      breadcrumbs: [
+        { category: 'navigation', data: { from: `/garde#${secret}`, to: `/fr/garde/#${secret}` } },
+        { category: 'navigation', data: { from: `https://localhost/fr/garde/index.html?x=1#${secret}.`, to: `/dangers` } },
+        { category: 'console', message: `ouverture ${url}` },
+      ],
+    };
+    expect(JSON.stringify(scrubSentryEvent(event))).not.toContain(secret);
+    expect(scrubTokenInString(`#${secret}`)).toBe(`#${FILTERED}`);
+    expect(scrubTokenInString('/species/7#elevage')).toBe('/species/7#elevage');
+  });
+
   it('ne plante pas sur null / valeurs non objets', () => {
     expect(scrubSentryEvent(null)).toBeNull();
     expect(scrubSentryEvent({ a: undefined, b: 3 })).toEqual({ a: undefined, b: 3 });

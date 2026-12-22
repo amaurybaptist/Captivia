@@ -36,6 +36,8 @@ export interface AgendaItem {
   sourceId: string;
   eventId?: string | null;
   snoozedUntil?: string | null;
+  /** Coché par la personne qui garde les animaux (lien de garde). */
+  sitter?: { label: string; at: string } | null;
 }
 
 /** Rappel à programmer sur le téléphone (`reminders=1`) : l'instant et le texte sont ceux du serveur. */
