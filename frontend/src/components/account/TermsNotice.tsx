@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, ApiError } from '@/lib/api';
+import { IS_MOBILE_BUILD } from '@/lib/platform';
 import { TERMS_VERSION } from '@/lib/terms';
 import { NewTabPageLink } from '@/components/NewTabPageLink';
 import { NoticeBand, noticeActionClasses } from './NoticeBand';
@@ -45,9 +46,12 @@ export function TermsNotice({ onAccepted, onLater }: { onAccepted: () => void; o
       actions={
         <>
           {state === 'outdatedPage' ? (
-            <button type="button" onClick={() => window.location.reload()} className={noticeActionClasses()}>
-              {t('reload')}
-            </button>
+            // L'app embarque ses textes : la recharger afficherait les mêmes.
+            IS_MOBILE_BUILD ? null : (
+              <button type="button" onClick={() => window.location.reload()} className={noticeActionClasses()}>
+                {t('reload')}
+              </button>
+            )
           ) : (
             <button type="button" onClick={accept} disabled={state === 'saving'} className={noticeActionClasses()}>
               {t('accept')}
@@ -60,7 +64,7 @@ export function TermsNotice({ onAccepted, onLater }: { onAccepted: () => void; o
       }
     >
       {state === 'outdatedPage'
-        ? t('outdatedPage')
+        ? t(IS_MOBILE_BUILD ? 'outdatedApp' : 'outdatedPage')
         : state === 'error'
           ? t('error')
           : t.rich('text', { terms: link('/cgu'), privacy: link('/confidentialite') })}
