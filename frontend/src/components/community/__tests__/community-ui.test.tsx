@@ -12,6 +12,7 @@ jest.mock('@/i18n/navigation', () => ({
     </a>
   ),
   useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
+  usePathname: () => '/communaute',
 }));
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null, token: null, isLoading: false }) }));
 const resendVerification = jest.fn();
@@ -130,9 +131,9 @@ describe('états et refus : un texte propre par code', () => {
     expect(screen.getByText(`errors.${key}.body`)).toBeInTheDocument();
   });
 
-  it('invité → créer un compte sans perte (conversion)', () => {
+  it('invité → créer un compte sans perte (conversion), puis retour à la page quittée', () => {
     render(<CommunityNotice errorKey="guest" />);
-    expect(screen.getByRole('link', { name: 'actions.createAccount' })).toHaveAttribute('href', '/sauvegarder');
+    expect(screen.getByRole('link', { name: 'actions.createAccount' })).toHaveAttribute('href', '/sauvegarder?next=%2Fcommunaute');
   });
 
   it('profil requis / règles → page du profil communauté', () => {

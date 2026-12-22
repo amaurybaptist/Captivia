@@ -1,59 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
-import { Flag, Heart, MessageCircle, PawPrint } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Flag, Heart, MessageCircle, PawPrint, Share2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { Badge, Figure, cx, type FigureRatio } from '@/components/ui';
+import { Badge, cx } from '@/components/ui';
 import {
   communityApi,
   communityErrorKey,
-  isAllowedMediaUrl,
-  photoAlt,
+  animalSpeciesName,
   type CommunityErrorKey,
   type CommunityPost,
 } from '@/lib/community';
 import { communityPostPath, communityProfilePath } from '@/lib/platform';
-import { CommunityAvatar, PlainText, PostTime } from './primitives';
-
-/** Photos d'une publication (1 à 4) : grille à ratio fixe, photos de l'utilisateur sans crédit. */
-export function PhotoGrid({ post, large = false }: { post: CommunityPost; large?: boolean }) {
-  const t = useTranslations('community');
-  const media = post.media.slice(0, 4);
-  if (media.length === 0) return null;
-  const labels = {
-    photoOf: (n: number, total: number) => t('photo.position', { n, total }),
-    byAuthor: (handle: string) => t('photo.byAuthor', { handle }),
-    fallback: t('photo.fallback'),
-  };
-  const ratioFor = (index: number): FigureRatio => {
-    if (media.length === 1) return large ? '4/3' : '3/2';
-    if (media.length === 3 && index === 0) return '16/9';
-    return media.length === 2 ? '3/4' : '4/3';
-  };
-  return (
-    <div className={cx('grid gap-1', media.length > 1 && 'grid-cols-2')}>
-      {media.map((m, index) => {
-        const alt = photoAlt(post, index, media.length, labels);
-        const span = media.length === 1 || (media.length === 3 && index === 0) ? 'col-span-2' : undefined;
-        return isAllowedMediaUrl(m.url) ? (
-          <Figure
-            key={m.id}
-            userPhoto
-            src={m.url}
-            alt={alt}
-            ratio={ratioFor(index)}
-            fallbackKind="other"
-            className={span}
-            sizes={large ? '(min-width: 1024px) 720px, 100vw' : '(min-width: 1024px) 560px, 100vw'}
-          />
-        ) : (
-          <Figure key={m.id} alt={alt} ratio={ratioFor(index)} fallbackKind="other" className={span} />
-        );
-      })}
-    </div>
-  );
-}
+import { PhotoGrid } from './Photos';
+import { CommunityAvatar, EditedMark, PlainText, PostTime } from './primitives';
 
 /** « J'aime » : bascule immédiate (rétablie si l'API refuse), compteur en mono, `aria-pressed`. */
 export function LikeButton({
@@ -124,6 +85,8 @@ export interface PostCardProps {
   /** 1 sur la page de détail (la publication est le sujet de la page). */
   headingLevel?: 1 | 2 | 3;
   onReport?: (post: CommunityPost) => void;
+  /** Détail : partage de l'adresse de la publication. */
+  onShare?: () => void;
   onError?: (key: CommunityErrorKey) => void;
   /** Lecture seule (invité) : pas de « j'aime » cliquable. */
   readOnly?: boolean;
@@ -134,14 +97,16 @@ export interface PostCardProps {
  * rien d'autre), « j'aime », réponses, signalement. Surface + filet + rayon 10, comme `MediaCard` ;
  * en fil, toute la carte ouvre le détail (lien étendu), les actions restent cliquables au-dessus.
  */
-export default function PostCard({ post, token, variant = 'feed', headingLevel = 2, onReport, onError, readOnly = false }: PostCardProps) {
+export default function PostCard({ post, token, variant = 'feed', headingLevel = 2, onReport, onShare, onError, readOnly = false }: PostCardProps) {
   const t = useTranslations('community');
+  const locale = useLocale();
   const feed = variant === 'feed';
   const Heading = `h${headingLevel}` as const;
   const handle = post.author.handle;
   const hidden = post.status !== 'VISIBLE';
   const isQuestion = post.type === 'QUESTION';
   const answered = isQuestion && post.helpfulCommentId !== null;
+  const species = post.animal ? animalSpeciesName(post.animal, locale) : null;
 
   return (
     <article
@@ -171,10 +136,14 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
           {feed ? (
             <Link href={communityPostPath(post.id)} className="text-ink-2 no-underline after:absolute after:inset-0 after:content-[''] hover:text-ink">
               <PostTime iso={post.createdAt} />
+              <EditedMark at={post.editedAt} />
               <span className="sr-only"> · {t('card.open')}</span>
             </Link>
           ) : (
-            <PostTime iso={post.createdAt} />
+            <span>
+              <PostTime iso={post.createdAt} />
+              <EditedMark at={post.editedAt} />
+            </span>
           )}
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
@@ -188,7 +157,7 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
         </div>
       </header>
 
-      {post.media.length > 0 ? <PhotoGrid post={post} large={!feed} /> : null}
+      {post.media.length > 0 ? <PhotoGrid post={post} token={token} zoomable={!feed} /> : null}
 
       <div className="grid gap-3 px-4 pt-3 pb-4">
         {post.body ? (
@@ -198,13 +167,13 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
             className={cx(isQuestion ? 'font-display text-h4 leading-snug text-ink' : 'text-body text-ink')}
           />
         ) : null}
-        {post.animal ? (
+        {post.animal && species ? (
           <p className="m-0 flex items-center gap-2 text-ui text-ink-2">
             <PawPrint size={16} strokeWidth={1.5} aria-hidden="true" className="text-ink-3" />
             <span>
               <span className="font-medium text-ink">{post.animal.name}</span>
               {' · '}
-              {post.animal.species}{' '}
+              {species.isLatin ? null : `${species.name} `}
               <i lang="la" className="latin">
                 {post.animal.scientificName}
               </i>
@@ -249,6 +218,17 @@ export default function PostCard({ post, token, variant = 'feed', headingLevel =
           </Badge>
         ) : null}
         <span className="flex-1" />
+        {onShare ? (
+          <button
+            type="button"
+            onClick={onShare}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 text-ui text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+            aria-label={t('card.share')}
+          >
+            <Share2 size={16} strokeWidth={1.75} aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">{t('card.shareShort')}</span>
+          </button>
+        ) : null}
         {!post.isMine && onReport ? (
           <button
             type="button"

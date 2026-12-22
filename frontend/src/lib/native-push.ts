@@ -22,7 +22,7 @@
 import { authFetch } from './api';
 import { API_URL } from './config';
 import type { SyncResult } from './local-reminders';
-import { animalDetailPath, getPlatform, isNative, tokenStorage } from './platform';
+import { animalDetailPath, communityPostPath, getPlatform, isNative, tokenStorage } from './platform';
 
 /** Marque des notifications distantes Captivia (`data.kind`, posée par l'API). */
 export const NATIVE_PUSH_KIND = 'captivia-push';
@@ -270,12 +270,14 @@ export async function syncNativePush(result: SyncResult, current: Omit<PushSessi
 
 /**
  * Page à ouvrir quand une notification distante Captivia est touchée (chemin sans locale) :
- * fiche de l'animal concerné, sinon l'agenda. null pour une notification étrangère.
+ * publication de la communauté ou fiche de l'animal concerné, sinon l'agenda. null pour une
+ * notification étrangère.
  */
 export function pushNotificationRoute(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const { kind, animalId } = data as { kind?: unknown; animalId?: unknown };
+  const { kind, animalId, communityPostId } = data as { kind?: unknown; animalId?: unknown; communityPostId?: unknown };
   if (kind !== NATIVE_PUSH_KIND) return null;
+  if (typeof communityPostId === 'string' && communityPostId) return communityPostPath(communityPostId);
   return typeof animalId === 'string' && animalId ? animalDetailPath(animalId) : '/agenda';
 }
 

@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Card, SectionHeader } from '@/components/ui';
 import { CommunityPage } from '@/components/community/CommunityGate';
-import { BackLink } from '@/components/community/primitives';
+import { BackLink, useCommunityAvailability } from '@/components/community/primitives';
 import { COMMUNITY_RULES_TEXT_VERSION } from '@/lib/community';
 
 const RULES = ['kind', 'animals', 'health', 'trade', 'privacy', 'spam', 'honest'] as const;
@@ -15,9 +15,11 @@ const PROCESS = ['report', 'decision', 'appeal'] as const;
  */
 export default function CommunityRulesPage() {
   const t = useTranslations('community');
+  // Volet fermé : les règles se lisent déjà, mais il n'y a pas encore de fil où revenir.
+  const closed = useCommunityAvailability() !== 'available';
   return (
     <CommunityPage narrow>
-      <BackLink href="/communaute">{t('post.backToFeed')}</BackLink>
+      <BackLink href="/communaute">{t(closed ? 'rules.backToCommunity' : 'post.backToFeed')}</BackLink>
       <SectionHeader
         title={t('rules.title')}
         marginNote={COMMUNITY_RULES_TEXT_VERSION}

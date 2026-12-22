@@ -93,6 +93,16 @@ describe('sw.js', () => {
     expect(sw.openWindow).toHaveBeenCalledWith('/pt/mes-animaux/an%201');
   });
 
+  it('click : ouvre la publication d’une réponse de la communauté', async () => {
+    const sw = loadServiceWorker();
+    const { event, waits } = clickEvent({ communityPostId: 'p 1', locale: 'de' });
+
+    sw.listeners.notificationclick(event);
+    await Promise.all(waits);
+
+    expect(sw.openWindow).toHaveBeenCalledWith('/de/communaute/publication/p%201');
+  });
+
   it('click : liste des animaux sans animalId, sans préfixe si la locale est absente ou invalide', async () => {
     const sw = loadServiceWorker();
 

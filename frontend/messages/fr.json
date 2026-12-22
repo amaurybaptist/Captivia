@@ -1403,7 +1403,16 @@
     "speciesSearchDescription": "Cherchez une espèce et ouvrez sa fiche : alimentation, habitat, comportement, santé et réglementation, sources à l'appui.",
     "communityTitle": "Communauté",
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
-    "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte."
+    "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
+    "communityActivityTitle": "Activité de la communauté",
+    "communityProfileTitle": "Mon profil communauté",
+    "communityComposeTitle": "Nouvelle publication",
+    "communityPostTitle": "Publication de la communauté",
+    "communityMemberTitle": "Profil d'un membre",
+    "communityBlocksTitle": "Personnes bloquées",
+    "communityDecisionsTitle": "Décisions et signalements",
+    "communityRulesTitle": "Règles de la communauté",
+    "communityModerationTitle": "Modération de la communauté"
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -1573,7 +1582,8 @@
     "keptTitleNamed": "{name} vous suit, avec tout son carnet",
     "keptRecord": "Son carnet de santé : vaccins, traitements, pesées, visites et notes.",
     "keptReminders": "Ses rappels et son agenda des soins, tels que vous les avez réglés.",
-    "keptSettings": "Vos préférences de notification et de langue."
+    "keptSettings": "Vos préférences de notification et de langue.",
+    "upgradeResume": "Reprendre où j'en étais"
   },
   "today": {
     "title": "Aujourd'hui",
@@ -1849,20 +1859,43 @@
   },
   "community": {
     "loading": "Chargement de la communauté…",
+    "nav": {
+      "label": "Pages de la communauté",
+      "feed": "Fil",
+      "activity": "Activité",
+      "profile": "Profil",
+      "moderation": "Modération",
+      "unread": "{count, plural, one {# nouveauté à lire} other {# nouveautés à lire}}",
+      "pending": "{count, plural, one {# dossier à examiner} other {# dossiers à examiner}}"
+    },
     "time": {
       "justNow": "à l'instant"
     },
     "soon": {
       "title": "La communauté ouvre bientôt",
-      "body": "Photos de vos animaux, questions aux autres passionnés, réponses qui aident vraiment : tout est prêt, il nous reste à ouvrir les portes. Le carnet de vos animaux, lui, reste privé.",
+      "body": "Un endroit pour montrer vos animaux et parler d'eux avec des gens qui comprennent. Nous ouvrons bientôt les portes.",
       "action": "Retour à mes animaux"
+    },
+    "intro": {
+      "show": {
+        "title": "Vos animaux en photo",
+        "body": "Une sieste improbable, un premier jour à la maison : jusqu'à quatre photos, et leur histoire si vous voulez."
+      },
+      "ask": {
+        "title": "Vos questions, leur expérience",
+        "body": "Une mue qui traîne, un chiot qui pleure la nuit : demandez à ceux qui l'ont vécu. La réponse qui vous aide se retrouve en tête."
+      },
+      "private": {
+        "title": "Leur carnet reste à vous",
+        "body": "Santé, poids, rappels : rien n'en sort. Vous choisissez ce que vous montrez, publication par publication."
+      },
+      "rulesNote": "Quelques règles gardent l'endroit agréable."
     },
     "join": {
       "title": "Des passionnés vous attendent",
-      "body": "Montrez vos animaux, posez vos questions et répondez à celles des autres. Un compte gratuit suffit pour rejoindre la communauté.",
+      "body": "Montrez vos animaux, posez vos questions, répondez à celles des autres. Un compte gratuit suffit.",
       "register": "Créer un compte gratuit",
-      "login": "J'ai déjà un compte",
-      "privacy": "Le carnet de santé de vos animaux n'est jamais publié : vous choisissez ce que vous partagez, publication par publication."
+      "login": "J'ai déjà un compte"
     },
     "actions": {
       "createAccount": "Créer mon compte",
@@ -1909,7 +1942,7 @@
         "body": "Relisez et acceptez la nouvelle version des règles pour continuer à publier."
       },
       "suspended": {
-        "title": "Publication suspendue",
+        "title": "Droit de publier suspendu",
         "body": "Vous pouvez toujours lire et aimer, mais pas publier ni répondre pour l'instant. La décision et le recours sont consultables.",
         "bodyUntil": "Vous pouvez toujours lire et aimer, mais pas publier ni répondre jusqu'au {date}. La décision et le recours sont consultables.",
         "bodyNoDate": "La publication est suspendue sur votre compte, même après un départ de la communauté. La décision et le recours sont consultables."
@@ -1989,6 +2022,26 @@
       "generic": {
         "title": "Un problème est survenu",
         "body": "Réessayez dans un instant. Si cela continue, contactez-nous."
+      },
+      "handleOffensive": {
+        "title": "Pseudo refusé",
+        "body": "Ce pseudo peut blesser ou tromper les autres membres. Choisissez-en un autre."
+      },
+      "editLocked": {
+        "title": "Modification impossible pour l'instant",
+        "body": "Ce contenu a été signalé ou masqué : il garde son texte jusqu'à la décision de l'équipe. Vous pouvez toujours le supprimer."
+      },
+      "ownCase": {
+        "title": "Ce dossier vous concerne",
+        "body": "Une autre personne de l'équipe doit prendre cette décision."
+      },
+      "sameOperator": {
+        "title": "Vous avez pris la première décision",
+        "body": "Un recours est examiné par une autre personne de l'équipe."
+      },
+      "statementRequired": {
+        "title": "Explication manquante",
+        "body": "Quelques mots sont nécessaires pour motiver la décision."
       }
     },
     "type": {
@@ -2067,7 +2120,10 @@
     "photo": {
       "position": "Photo {n} sur {total}",
       "byAuthor": "Photo publiée par @{handle}",
-      "fallback": "Photo d'un membre"
+      "fallback": "Photo d'un membre",
+      "open": "Voir en entier : {alt}",
+      "previous": "Photo précédente",
+      "next": "Photo suivante"
     },
     "card": {
       "open": "ouvrir la publication",
@@ -2077,7 +2133,10 @@
       "repliesLabel": "{count, plural, one {# réponse} other {# réponses}}",
       "answered": "Réponse utile trouvée",
       "report": "Signaler cette publication",
-      "reportShort": "Signaler"
+      "reportShort": "Signaler",
+      "edited": "modifié",
+      "share": "Partager cette publication",
+      "shareShort": "Partager"
     },
     "feed": {
       "title": "Communauté",
@@ -2095,18 +2154,48 @@
       "emptyAction": "Publier une photo",
       "emptyFilteredTitle": "Rien par ici pour l'instant",
       "emptyFilteredBody": "Aucune publication ne correspond à ces filtres. Élargissez la recherche ou soyez le premier à publier.",
-      "resetFilters": "Voir tout le fil"
+      "resetFilters": "Voir tout le fil",
+      "more": "Rechercher",
+      "searchLabel": "Rechercher dans le fil",
+      "searchHint": "Un mot, un pseudo, une espèce.",
+      "searchTooShort": "Écrivez au moins {min} lettres.",
+      "search": "Lancer la recherche",
+      "searchResults": "Résultats pour « {q} »",
+      "clearSearch": "Effacer la recherche",
+      "emptySearchTitle": "Rien pour « {q} »",
+      "emptySearchBody": "Essayez un mot plus court, ou posez la question aux membres."
+    },
+    "activity": {
+      "title": "Activité",
+      "lead": "Les réponses, les « j'aime » et les nouvelles de vos publications.",
+      "loading": "Chargement de votre activité…",
+      "listLabel": "Activité récente",
+      "emptyTitle": "C'est calme par ici",
+      "emptyBody": "Dès qu'un membre vous répond ou aime une de vos photos, vous le voyez ici.",
+      "emptyAction": "Voir le fil",
+      "allRead": "Tout est lu.",
+      "markAll": "Tout marquer comme lu",
+      "markFailed": "Rien n'a pu être marqué comme lu. Réessayez dans un instant.",
+      "retention": "L'activité est gardée 90 jours.",
+      "settings": "Choisir ce que je reçois",
+      "unreadMark": "Non lu :",
+      "someone": "Un ancien membre",
+      "comment": "{count, plural, one {{name} a répondu à votre publication} other {# nouvelles réponses à votre publication (dernière : {name})}}",
+      "answer": "{count, plural, one {{name} a répondu à votre question} other {# nouvelles réponses à votre question (dernière : {name})}}",
+      "reply": "{count, plural, one {{name} vous a répondu} other {# nouvelles réponses pour vous (dernière : {name})}}",
+      "like": "{others, plural, =0 {{name} aime votre publication} one {{name} et une autre personne aiment votre publication} other {{name} et # autres personnes aiment votre publication}}",
+      "helpful": "{name} a marqué votre réponse comme utile",
+      "appeal": {
+        "UPHELD": "Votre recours a été examiné : décision maintenue",
+        "REVERSED": "Votre recours a été accepté : décision annulée"
+      }
     },
     "aside": {
       "label": "Mon espace communauté",
       "linksLabel": "Pages de la communauté",
-      "myProfile": "Mon profil communauté",
       "seePublicProfile": "Voir mon profil public",
       "blocks": "Personnes bloquées",
       "decisions": "Décisions et signalements",
-      "moderation": "File de modération",
-      "joinTitle": "Votre pseudo, et c'est parti",
-      "joinBody": "Un pseudo et l'accord sur les règles suffisent pour publier. Votre e-mail n'est jamais affiché.",
       "rulesTitle": "Les règles en bref",
       "rule": {
         "one": "Bienveillance d'abord : on répond à la question, pas à la personne.",
@@ -2124,7 +2213,18 @@
       "hiddenBody": "Seuls vous et l'équipe de modération la voyez. La décision explique pourquoi et comment la contester.",
       "delete": "Supprimer la publication",
       "deleteTitle": "Supprimer cette publication ?",
-      "deleteBody": "Les photos, les réponses et les « j'aime » disparaissent avec elle. C'est définitif."
+      "deleteBody": "Les photos, les réponses et les « j'aime » disparaissent avec elle. C'est définitif.",
+      "edit": "Modifier",
+      "editTitle": "Modifier la publication",
+      "editQuestionTitle": "Modifier la question",
+      "editBody": "Les photos restent les mêmes. La mention « modifié » apparaît à côté de la date.",
+      "edited": "Publication modifiée",
+      "shareTitle": "Une publication de la communauté Captivia",
+      "linkCopied": "Lien copié. Il s'ouvre pour les membres connectés.",
+      "shareFailed": "Le lien n'a pas pu être copié. Copiez l'adresse de la page.",
+      "operatorTitle": "Vue de l'équipe de modération",
+      "operatorBody": "Cette publication est masquée : seuls son auteur et l'équipe la voient.",
+      "operatorAction": "Revenir à la modération"
     },
     "comments": {
       "title": "{count, plural, one {# réponse} other {# réponses}}",
@@ -2147,7 +2247,10 @@
       "delete": "Supprimer",
       "deleteTitle": "Supprimer cette réponse ?",
       "deleteBody": "Les réponses qui lui ont été faites disparaissent aussi. C'est définitif.",
-      "deleted": "Réponse supprimée"
+      "deleted": "Réponse supprimée",
+      "edit": "Modifier",
+      "editLabel": "Modifier votre réponse",
+      "edited": "Réponse modifiée"
     },
     "report": {
       "titlePost": "Signaler cette publication",
@@ -2159,7 +2262,11 @@
       "submit": "Envoyer le signalement",
       "sent": "Signalement envoyé, c'est noté.",
       "already": "Vous avez déjà signalé ce contenu : il est en cours d'examen.",
-      "next": "Au-delà de plusieurs signalements, le contenu est masqué en attendant la décision de l'équipe. Vous pouvez aussi bloquer son auteur depuis son profil."
+      "next": "Au-delà de plusieurs signalements, le contenu est masqué en attendant la décision de l'équipe. Vous pouvez aussi bloquer son auteur depuis son profil.",
+      "titleUser": "Signaler @{handle}",
+      "introUser": "Un pseudo, une photo de profil ou un comportement qui pose problème ? Une personne de l'équipe examine votre signalement. Ce membre ne sait pas qui l'a signalé.",
+      "alreadyUser": "Vous avez déjà signalé ce membre : l'équipe examine son profil.",
+      "nextUser": "Si une seule publication pose problème, signalez-la directement : la réponse sera plus rapide. Vous pouvez aussi bloquer ce membre."
     },
     "compose": {
       "title": "Nouvelle publication",
@@ -2180,7 +2287,7 @@
       "addPhoto": "Ajouter une photo",
       "removePhoto": "Retirer la photo {n}",
       "previewAlt": "Aperçu de la photo {n}",
-      "photoHint": "JPEG, PNG ou WebP. Les photos sont réduites à 1 600 px et leurs données de localisation retirées avant l'envoi.",
+      "photoHint": "JPEG, PNG ou WebP. Vos photos sont allégées et leurs données de localisation retirées avant l'envoi.",
       "converted": "Convertie depuis HEIC",
       "preparing": "Préparation de la photo…",
       "photosRequired": "Ajoutez au moins une photo, ou choisissez « Une question ».",
@@ -2262,7 +2369,25 @@
       "leaveConfirmTitle": "Quitter la communauté ?",
       "leaveConfirmBody": "Tout ce que vous avez publié disparaît, photos comprises. C'est définitif.",
       "dataNote": "Les données de la communauté sont décrites dans notre politique de confidentialité.",
-      "privacyLink": "Confidentialité"
+      "privacyLink": "Confidentialité",
+      "prefs": {
+        "title": "Votre activité",
+        "notifyReplies": {
+          "label": "Les réponses",
+          "hint": "À vos publications, à vos questions et à vos réponses."
+        },
+        "notifyReactions": {
+          "label": "Les « j'aime » et les réponses utiles",
+          "hint": "Uniquement dans la page Activité : jamais sur votre téléphone."
+        },
+        "notifyPush": {
+          "label": "Me prévenir aussi sur mes appareils",
+          "hint": "Pour les réponses, aux heures que vous avez choisies pour vos rappels."
+        },
+        "saved": "Enregistré",
+        "decisionsNote": "Les décisions de l'équipe vous parviennent toujours, ici et par e-mail.",
+        "devicesLink": "Régler mes appareils et mes horaires"
+      }
     },
     "member": {
       "loading": "Chargement du profil…",
@@ -2276,7 +2401,8 @@
       "emptyTitle": "Pas encore de publication",
       "emptyBody": "Ce membre n'a rien publié pour l'instant.",
       "emptyMineTitle": "Votre première publication vous attend",
-      "emptyMineBody": "Une photo, une question : les membres découvriront vos animaux ici."
+      "emptyMineBody": "Une photo, une question : les membres découvriront vos animaux ici.",
+      "report": "Signaler"
     },
     "blocks": {
       "title": "Personnes bloquées",
@@ -2325,7 +2451,7 @@
       "appealTitle": "Votre recours",
       "appealPendingBody": "Votre recours est entre les mains d'une personne de l'équipe. Vous recevrez sa réponse par e-mail.",
       "appealFormTitle": "Contester cette décision",
-      "appealIntro": "Le recours est gratuit et examiné par une personne qui n'a pas pris la décision initiale. Expliquez ce que l'équipe a pu mal comprendre.",
+      "appealIntro": "Le recours est gratuit. Une personne de l'équipe le lit et vous répond, jamais un automatisme. Expliquez ce qui a pu être mal compris.",
       "appealLabel": "Votre explication",
       "appealTooShort": "Écrivez au moins {min} caractères.",
       "appealSubmit": "Envoyer mon recours",
@@ -2344,15 +2470,23 @@
         "RESTORE_COMMENT": "Réponse rétablie",
         "DELETE_POST": "Publication supprimée",
         "DELETE_COMMENT": "Réponse supprimée",
-        "SUSPEND_USER": "Publication suspendue",
+        "SUSPEND_USER": "Droit de publier suspendu",
         "UNSUSPEND_USER": "Suspension levée",
-        "OTHER": "Décision de modération"
+        "OTHER": "Décision de modération",
+        "HIDE_USER": "Pseudo remplacé",
+        "DELETE_USER": "Photo de profil retirée",
+        "RESTORE_USER": "Pseudo rétabli"
       },
       "appealStatus": {
         "PENDING": "Recours en cours d'examen",
         "UPHELD": "Décision maintenue",
         "REVERSED": "Décision annulée"
-      }
+      },
+      "automaticStatement": "Plusieurs membres ont signalé ce contenu. Il est masqué le temps qu'une personne de l'équipe l'examine. Ce n'est pas une décision définitive.",
+      "appealDeleted": "Un contenu supprimé ne peut pas revenir. Si le recours vous donne raison, vous pourrez le publier de nouveau.",
+      "reversedDeleted": "La décision est annulée. Le contenu n'a pas pu être rétabli : vous pouvez le publier de nouveau.",
+      "chooseHandle": "Choisir un autre pseudo",
+      "chooseAvatar": "Choisir une autre photo de profil"
     },
     "reports": {
       "title": "Mes signalements",
@@ -2365,8 +2499,14 @@
         "DISMISSED": "Examiné, sans suite"
       },
       "decidedOn": "Décision du {date}",
-      "removed": "Contenu retiré",
-      "kept": "Contenu maintenu"
+      "removed": "Contenu retiré.",
+      "kept": "Contenu maintenu.",
+      "memberActioned": "L'équipe est intervenue sur ce profil.",
+      "memberKept": "Le profil a été examiné, aucune mesure n'a été prise.",
+      "goneByAuthor": "Supprimé par son auteur avant notre décision.",
+      "goneMember": "Ce membre a quitté la communauté avant notre décision.",
+      "reasonKept": "Motif retenu : {reason}.",
+      "sentOn": "Signalé le {date}"
     },
     "rules": {
       "title": "Règles de la communauté",
@@ -2404,27 +2544,30 @@
       },
       "processTitle": "Quand une règle n'est pas respectée",
       "process": {
-        "report": "Chaque membre peut signaler un contenu. Après plusieurs signalements, il est masqué en attendant l'examen d'une personne de l'équipe.",
+        "report": "Chaque membre peut signaler une publication, une réponse ou un profil. Après plusieurs signalements, un contenu est masqué en attendant l'examen d'une personne de l'équipe.",
         "decision": "Chaque décision (masquage, suppression, suspension) vous est expliquée par e-mail et dans l'application, avec son motif.",
         "appeal": "Vous pouvez la contester gratuitement pendant 6 mois : une personne réexamine votre cas et vous répond."
-      }
+      },
+      "backToCommunity": "La communauté"
     },
     "moderation": {
       "title": "Modération",
-      "lead": "Signalements, contenus masqués, recours et journal. Chaque décision exige un motif et une explication, envoyés à l'auteur.",
+      "lead": "Contenus et membres signalés, recours, contenus masqués et journal. Chaque décision a son motif et son explication, envoyés à la personne concernée.",
       "loading": "Chargement de la file…",
       "forbiddenTitle": "Réservé à l'équipe de modération",
       "forbiddenBody": "Cette page est accessible aux opérateurs dont l'adresse e-mail est vérifiée.",
       "tabsLabel": "Files de modération",
       "tabs": {
-        "queue": "Signalements",
+        "queue": "Contenus",
         "hidden": "Masqués",
         "appeals": "Recours",
-        "log": "Journal"
+        "log": "Journal",
+        "members": "Membres"
       },
       "target": {
         "POST": "Publication",
-        "COMMENT": "Réponse"
+        "COMMENT": "Réponse",
+        "USER": "Membre"
       },
       "status": {
         "VISIBLE": "Visible",
@@ -2460,7 +2603,9 @@
         "statementTooShort": "Écrivez au moins {min} caractères.",
         "days": "Durée de la suspension (jours)",
         "daysHint": "De 1 à {max} jours.",
-        "daysRange": "Indiquez un nombre de jours entre 1 et {max}."
+        "daysRange": "Indiquez un nombre de jours entre 1 et {max}.",
+        "note": "Note pour l'équipe",
+        "noteHint": "Gardée au journal, jamais envoyée au membre."
       },
       "actions": {
         "hide": {
@@ -2472,7 +2617,7 @@
         "delete": {
           "short": "Supprimer",
           "title": "Supprimer définitivement",
-          "body": "Le contenu et ses images sont effacés. Un recours ne pourra pas le rétablir : réservez-le aux contenus manifestement illicites ou graves.",
+          "body": "Le contenu et ses images sont effacés pour de bon, même si un recours donne raison à l'auteur. Dans le doute, masquez : cela reste réversible.",
           "confirm": "Supprimer"
         },
         "restore": {
@@ -2491,7 +2636,8 @@
           "short": "Suspendre l'auteur",
           "title": "Suspendre @{handle}",
           "body": "Le membre garde la lecture et les « j'aime », mais ne peut plus publier, répondre, ni changer de pseudo ou d'avatar.",
-          "confirm": "Suspendre"
+          "confirm": "Suspendre",
+          "shortMember": "Suspendre ce membre"
         },
         "unsuspend": {
           "short": "Lever la suspension",
@@ -2508,8 +2654,27 @@
         "reverse": {
           "short": "Annuler la décision",
           "title": "Annuler la décision",
-          "body": "Le contenu masqué est rétabli ou la suspension levée. Le membre reçoit votre réponse.",
-          "confirm": "Annuler la décision"
+          "body": "Le contenu masqué est rétabli, le pseudo rendu ou la suspension levée. Le membre reçoit votre réponse.",
+          "confirm": "Annuler la décision",
+          "bodyDeleted": "Le contenu supprimé ne reviendra pas : dites au membre qu'il peut le publier de nouveau. Il reçoit votre réponse."
+        },
+        "removeAvatar": {
+          "short": "Retirer la photo de profil",
+          "title": "Retirer la photo de @{handle}",
+          "body": "La photo est effacée et remplacée par une patte. Le membre reçoit votre explication et peut en choisir une autre.",
+          "confirm": "Retirer la photo"
+        },
+        "resetHandle": {
+          "short": "Remplacer le pseudo",
+          "title": "Remplacer le pseudo @{handle}",
+          "body": "Un pseudo neutre prend sa place partout. Le membre reçoit votre explication et peut en choisir un autre.",
+          "confirm": "Remplacer le pseudo"
+        },
+        "dismissMember": {
+          "short": "Classer sans suite",
+          "title": "Classer les signalements de @{handle}",
+          "body": "Le profil ne change pas. Ce membre n'est pas prévenu, les signalants voient que leur signalement a été examiné.",
+          "confirm": "Classer sans suite"
         }
       },
       "done": {
@@ -2520,7 +2685,22 @@
         "suspend": "Membre suspendu, prévenu par e-mail",
         "unsuspend": "Suspension levée",
         "uphold": "Décision maintenue, membre prévenu",
-        "reverse": "Décision annulée, membre prévenu"
+        "reverse": "Décision annulée, membre prévenu",
+        "removeAvatar": "Photo retirée, membre prévenu",
+        "resetHandle": "Pseudo remplacé, membre prévenu",
+        "dismissMember": "Signalements classés"
+      },
+      "editedOn": "modifié le {date}",
+      "ownContent": "C'est votre contenu : une autre personne de l'équipe décidera.",
+      "ownProfile": "C'est votre profil : une autre personne de l'équipe décidera.",
+      "membersEmptyTitle": "Aucun membre signalé",
+      "membersEmptyBody": "Les profils signalés apparaîtront ici, du plus ancien signalement au plus récent.",
+      "suspendedUntil": "Suspendu jusqu'au {date}",
+      "pastDecisions": "Dernières décisions sur ce membre",
+      "appealDeleted": "Le contenu a été supprimé : annuler la décision ne le fera pas revenir. Le membre pourra le publier de nouveau.",
+      "blockedBy": {
+        "OWN_CASE": "Ce recours est le vôtre : une autre personne de l'équipe l'examinera.",
+        "SAME_OPERATOR": "Vous avez pris la décision contestée : une autre personne de l'équipe examinera ce recours."
       }
     }
   },

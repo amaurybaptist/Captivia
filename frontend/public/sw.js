@@ -19,9 +19,11 @@ function readPayload(event) {
 }
 
 // URL ouverte au clic : préfixe de locale si fourni dans la charge utile (data.locale,
-// ex. "fr", "pt"), sinon sans préfixe ; fiche de l'animal si animalId est présent.
+// ex. "fr", "pt"), sinon sans préfixe ; publication de la communauté si communityPostId est présent,
+// fiche de l'animal si animalId l'est.
 function targetUrl(data) {
   const prefix = /^[a-z]{2}(-[A-Za-z]{2})?$/.test((data && data.locale) || '') ? '/' + data.locale : '';
+  if (data && data.communityPostId) return prefix + '/communaute/publication/' + encodeURIComponent(data.communityPostId);
   return data && data.animalId
     ? prefix + '/mes-animaux/' + encodeURIComponent(data.animalId)
     : prefix + '/mes-animaux';

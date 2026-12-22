@@ -80,6 +80,19 @@ export function PostTime({ iso, className }: { iso: string; className?: string }
   );
 }
 
+/** « modifié » : le texte a changé depuis la publication (date complète en infobulle). */
+export function EditedMark({ at }: { at?: string | null }) {
+  const locale = useLocale();
+  const t = useTranslations('community');
+  if (!at) return null;
+  return (
+    <span className="text-meta text-ink-2" title={formatLongDate(at, locale)}>
+      {' · '}
+      {t('card.edited')}
+    </span>
+  );
+}
+
 /** Retour vers une page parente, en tête de page (texte + flèche). */
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (

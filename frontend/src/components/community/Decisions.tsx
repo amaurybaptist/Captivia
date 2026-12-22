@@ -30,6 +30,9 @@ const TITLE_KEYS = new Set([
   'RESTORE_COMMENT',
   'DELETE_POST',
   'DELETE_COMMENT',
+  'HIDE_USER',
+  'DELETE_USER',
+  'RESTORE_USER',
   'SUSPEND_USER',
   'UNSUSPEND_USER',
 ]);
@@ -48,6 +51,12 @@ export function useReasonLabel() {
   const t = useTranslations('community');
   return (reason: string | null | undefined) =>
     reason && (COMMUNITY_REASONS as readonly string[]).includes(reason) ? t(`reasons.${reason}.label`) : t('reasons.OTHER.label');
+}
+
+/** Exposé des motifs : celui de l'opérateur, ou le texte traduit d'un masquage automatique (l'API n'en donne qu'un en anglais). */
+export function useStatementText() {
+  const t = useTranslations('community');
+  return (d: Pick<ModerationDecision, 'automated' | 'statement'>) => (d.automated ? t('decisions.automaticStatement') : d.statement);
 }
 
 const APPEAL_TONE: Record<string, BadgeTone> = { PENDING: 'info', UPHELD: 'neutral', REVERSED: 'ok' };
@@ -109,72 +118,85 @@ export function DecisionList() {
 
 const REPORT_TONE: Record<string, BadgeTone> = { OPEN: 'info', ACTIONED: 'ok', DISMISSED: 'neutral' };
 
+/** Suite donnée à un signalement, dans les mots de ce qui a été signalé (contenu ou membre). */
+function useReportOutcome() {
+  const t = useTranslations('community');
+  return (r: MyReport): string | null => {
+    if (r.decision) {
+      if (r.targetType === 'USER') return r.status === 'ACTIONED' ? t('reports.memberActioned') : t('reports.memberKept');
+      return r.decision.contentRemoved ? t('reports.removed') : t('reports.kept');
+    }
+    if (r.status === 'DISMISSED' && r.targetExists === false) return r.targetType === 'USER' ? t('reports.goneMember') : t('reports.goneByAuthor');
+    return null;
+  };
+}
+
 /**
- * Mes signalements et leur suite (`GET /community/me/reports`). Tant que la route n'existe pas
- * (404), la section n'est pas affichée ; toute autre erreur reste discrète.
+ * Mes signalements et leur suite (`GET /community/me/reports`). Une API antérieure répond 404 : la
+ * section n'est pas affichée ; toute autre erreur reste discrète.
  */
 export function MyReports() {
   const t = useTranslations('community');
   const locale = useLocale();
   const { token } = useCommunity();
   const reasonOf = useReasonLabel();
-  const [state, setState] = useState<{ items: MyReport[] } | 'absent' | 'error' | null>(null);
+  const outcomeOf = useReportOutcome();
+  const fetchPage = useCallback((cursor: string | null) => communityApi.myReports(token, cursor), [token]);
+  const list = useCursorList<MyReport>('reports', fetchPage);
 
-  useEffect(() => {
-    let cancelled = false;
-    communityApi
-      .myReports(token)
-      .then((page) => !cancelled && setState({ items: page.items }))
-      .catch((err: unknown) => {
-        if (cancelled) return;
-        setState(err instanceof ApiError && (err.status === 404 || err.status === 405) ? 'absent' : 'error');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [token]);
-
-  if (state === null || state === 'absent') return null;
+  if (list.loading) return null;
+  if (list.rawError instanceof ApiError && (list.rawError.status === 404 || list.rawError.status === 405)) return null;
   return (
     <Card as="section" title={t('reports.title')} titleId="mes-signalements">
-      {state === 'error' ? (
+      {list.error ? (
         <p className="m-0 text-ui text-ink-2">{t('reports.error')}</p>
-      ) : state.items.length === 0 ? (
+      ) : list.items.length === 0 ? (
         <p className="m-0 text-ui text-ink-2">{t('reports.empty')}</p>
       ) : (
-        <ul className="m-0 grid list-none divide-y divide-line p-0">
-          {state.items.map((r) => {
-            const status = r.status && ['OPEN', 'ACTIONED', 'DISMISSED'].includes(r.status) ? r.status : 'OPEN';
-            const postId = r.targetType === 'POST' ? r.targetId : null;
-            const decision = r.decision;
-            return (
-              <li key={r.id} className="grid gap-1 py-3">
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-ui font-medium text-ink">{reasonOf(r.reason)}</span>
-                  <Badge tone={REPORT_TONE[status]} dot>
-                    {t(`reports.status.${status}`)}
-                  </Badge>
-                </span>
-                {decision ? (
-                  <span className="text-ui text-ink-2">
-                    {decision.contentRemoved ? t('reports.removed') : t('reports.kept')}
-                    {decision.reason ? ` · ${reasonOf(decision.reason)}` : null}
-                    {' · '}
-                    <span className="font-mono text-meta">{t('reports.decidedOn', { date: formatLongDate(decision.decidedAt, locale) })}</span>
+        <>
+          <ul className="m-0 grid list-none divide-y divide-line p-0">
+            {list.items.map((r) => {
+              const status = r.status && ['OPEN', 'ACTIONED', 'DISMISSED'].includes(r.status) ? r.status : 'OPEN';
+              const postId = r.targetType === 'POST' ? r.targetId : null;
+              const outcome = outcomeOf(r);
+              return (
+                <li key={r.id} className="grid gap-1 py-3">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="text-ui font-medium text-ink">
+                      {r.targetType === 'USER' && r.targetHandle ? `@${r.targetHandle}` : t(`moderation.target.${r.targetType}`)} · {reasonOf(r.reason)}
+                    </span>
+                    <Badge tone={REPORT_TONE[status]} dot>
+                      {t(`reports.status.${status}`)}
+                    </Badge>
                   </span>
-                ) : null}
-                <span className="flex flex-wrap items-center gap-3">
-                  {r.createdAt ? <span className="font-mono text-meta text-ink-2">{formatLongDate(r.createdAt, locale)}</span> : null}
-                  {postId && status === 'OPEN' ? (
-                    <Link href={communityPostPath(postId)} className="text-meta text-accent-text underline underline-offset-2">
-                      {t('reports.seeContent')}
-                    </Link>
+                  {outcome ? (
+                    <span className="text-ui text-ink-2">
+                      {outcome}
+                      {r.decision?.reason ? ` ${t('reports.reasonKept', { reason: reasonOf(r.decision.reason) })}` : null}
+                      {r.decision ? (
+                        <>
+                          {' '}
+                          <span className="font-mono text-meta">{t('reports.decidedOn', { date: formatLongDate(r.decision.decidedAt, locale) })}</span>
+                        </>
+                      ) : null}
+                    </span>
                   ) : null}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+                  <span className="flex flex-wrap items-center gap-3">
+                    {r.createdAt ? <span className="font-mono text-meta text-ink-2">{t('reports.sentOn', { date: formatLongDate(r.createdAt, locale) })}</span> : null}
+                    {postId && status === 'OPEN' ? (
+                      <Link href={communityPostPath(postId)} className="inline-flex min-h-11 items-center text-meta text-accent-text underline underline-offset-2">
+                        {t('reports.seeContent')}
+                      </Link>
+                    ) : null}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {list.hasMore ? (
+            <LoadMore count={list.items.length} hasMore loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} allowAuto={false} />
+          ) : null}
+        </>
       )}
     </Card>
   );
@@ -187,6 +209,7 @@ export function DecisionDetail({ id }: { id: string }) {
   const { token } = useCommunity();
   const titleOf = useDecisionTitle();
   const reasonOf = useReasonLabel();
+  const statementOf = useStatementText();
   const formId = useId();
   const [state, setState] = useState<{ id: string; data: ModerationDecision | null; error: CommunityErrorKey | null } | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -233,6 +256,8 @@ export function DecisionDetail({ id }: { id: string }) {
   const d = state.data;
   // Nature du contenu visé, même supprimé (API antérieure : on déduit de `targetType`).
   const target = d.target ?? { type: d.targetType, exists: d.targetType === 'USER' || d.targetId !== null };
+  // Une suppression est définitive : le recours peut donner raison, pas faire revenir le contenu.
+  const deletedContent = d.action === 'DELETE' && d.targetType !== 'USER';
   const tooShort = text.trim().length < COMMUNITY_LIMITS.appealMin;
 
   const submit = async (event: FormEvent) => {
@@ -279,18 +304,24 @@ export function DecisionDetail({ id }: { id: string }) {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="grid content-start gap-6 lg:col-span-7">
           <Card as="section" title={t('decisions.statementTitle')} titleId="motifs">
-            <PlainText text={d.statement} className="text-body text-ink" />
+            <PlainText text={statementOf(d)} className="text-body text-ink" />
             {d.targetId && d.targetType === 'POST' ? (
               <Link href={communityPostPath(d.targetId)} className="mt-4 inline-block text-ui text-accent-text underline underline-offset-2">
                 {t('decisions.seeContent')}
+              </Link>
+            ) : null}
+            {d.targetType === 'USER' && (d.action === 'HIDE' || d.action === 'DELETE') ? (
+              <Link href="/communaute/profil" className="mt-4 inline-block text-ui text-accent-text underline underline-offset-2">
+                {t(d.action === 'HIDE' ? 'decisions.chooseHandle' : 'decisions.chooseAvatar')}
               </Link>
             ) : null}
           </Card>
 
           {d.appealStatus !== 'NONE' ? (
             <Card as="section" title={t('decisions.appealTitle')} titleId="recours">
-              <div className="grid gap-3">
+              <div className="grid justify-items-start gap-3">
                 <AppealBadge status={d.appealStatus} />
+                {d.appealStatus === 'REVERSED' && deletedContent ? <p className="m-0 text-body text-ink">{t('decisions.reversedDeleted')}</p> : null}
                 {d.appealStatement ? <PlainText text={d.appealStatement} className="text-body text-ink" /> : <p className="m-0 text-body text-ink-2">{t('decisions.appealPendingBody')}</p>}
                 {d.appealResolvedAt ? <p className="m-0 font-mono text-meta text-ink-2">{formatLongDate(d.appealResolvedAt, locale)}</p> : null}
               </div>
@@ -299,6 +330,7 @@ export function DecisionDetail({ id }: { id: string }) {
             <Card as="section" title={t('decisions.appealFormTitle')} titleId="faire-appel">
               <form onSubmit={submit} className="grid gap-4" noValidate>
                 <p className="m-0 text-body text-ink-2">{t('decisions.appealIntro')}</p>
+                {deletedContent ? <p className="m-0 text-body text-ink-2">{t('decisions.appealDeleted')}</p> : null}
                 <Field
                   id={`${formId}-text`}
                   label={t('decisions.appealLabel')}

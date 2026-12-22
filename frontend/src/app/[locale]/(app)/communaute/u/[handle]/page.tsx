@@ -106,9 +106,14 @@ function MemberView({ handle }: { handle: string }) {
                 {t('member.edit')}
               </Link>
             ) : (
-              <Button variant="quiet" size="sm" onClick={() => setBlocking(true)}>
-                {t('blocks.block')}
-              </Button>
+              <>
+                <Button variant="quiet" size="sm" onClick={() => setReport({ kind: 'user', handle: member.handle })}>
+                  {t('member.report')}
+                </Button>
+                <Button variant="quiet" size="sm" onClick={() => setBlocking(true)}>
+                  {t('blocks.block')}
+                </Button>
+              </>
             )
           }
         />

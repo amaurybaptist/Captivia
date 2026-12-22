@@ -78,6 +78,7 @@ export interface MockCommunityPost {
   speciesCategory: string | null;
   status: string;
   createdAt: string;
+  editedAt?: string | null;
   author: { handle: string | null; avatarUrl: string | null };
   animal: { name: string; species: string; scientificName: string } | null;
   media: { id: string; url: string; width: number; height: number; alt?: string | null }[];
@@ -95,6 +96,7 @@ export interface MockCommunityComment {
   body: string;
   status: string;
   createdAt: string;
+  editedAt?: string | null;
   author: { handle: string | null; avatarUrl: string | null };
   isMine: boolean;
   isHelpful: boolean;
@@ -109,7 +111,17 @@ export interface MockCommunity {
   enabled: boolean;
   /** Profil de la session (`GET /community/profile`). */
   me: {
-    profile: { handle: string; avatarUrl: string | null; rulesVersion: string; rulesAcceptedAt: string; suspendedUntil: string | null; createdAt: string } | null;
+    profile: {
+      handle: string;
+      avatarUrl: string | null;
+      rulesVersion: string;
+      rulesAcceptedAt: string;
+      suspendedUntil: string | null;
+      createdAt: string;
+      notifyReplies: boolean;
+      notifyReactions: boolean;
+      notifyPush: boolean;
+    } | null;
     currentRulesVersion: string;
     canPublish: boolean;
     reasons: string[];
@@ -124,6 +136,8 @@ export interface MockCommunity {
   blocks: { handle: string; avatarUrl: string | null; blockedAt: string }[];
   /** `GET /community/me/reports` ; null = route absente (API antérieure au contrat F3) → 404. */
   reports: Record<string, unknown>[] | null;
+  /** `GET /community/me/notifications` : lignes déjà regroupées, la plus récente d'abord. */
+  activity: ({ id: string; read: boolean; post: { id: string } | null } & Record<string, unknown>)[];
 }
 
 /** Profil communautaire actif par défaut (compte du fixture, e-mail vérifié). */
@@ -206,6 +220,9 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           rulesAcceptedAt: '2026-09-01T10:00:00.000Z',
           suspendedUntil: null,
           createdAt: '2026-09-01T10:00:00.000Z',
+          notifyReplies: true,
+          notifyReactions: true,
+          notifyPush: false,
         },
         currentRulesVersion: COMMUNITY_RULES,
         canPublish: true,
@@ -218,6 +235,7 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       comments: {},
       blocks: [],
       reports: null,
+      activity: [],
     },
     callsTo: (method, pathname) => api.calls.filter((c) => c.method === method && c.path === pathname),
   };
@@ -348,7 +366,17 @@ export async function installMockApi(page: Page): Promise<MockApi> {
           if (handle === 'pris') return json(route, 409, { statusCode: 409, code: 'HANDLE_TAKEN', message: 'taken' });
           c.me = {
             ...c.me,
-            profile: { handle: handle ?? 'membre', avatarUrl: null, rulesVersion: COMMUNITY_RULES, rulesAcceptedAt: now(), suspendedUntil: null, createdAt: now() },
+            profile: {
+              handle: handle ?? 'membre',
+              avatarUrl: null,
+              rulesVersion: COMMUNITY_RULES,
+              rulesAcceptedAt: now(),
+              suspendedUntil: null,
+              createdAt: now(),
+              notifyReplies: true,
+              notifyReactions: true,
+              notifyPush: false,
+            },
             canPublish: true,
             reasons: [],
           };
@@ -365,6 +393,14 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       if (method === 'GET' && pathname === '/community/me/reports') {
         return c.reports ? json(route, 200, { items: c.reports, nextCursor: null, contactEmail: null }) : notFound();
       }
+      // Activité : la lecture rend le nombre restant, comme l'API.
+      if (method === 'GET' && pathname === '/community/me/notifications') return json(route, 200, { items: c.activity, nextCursor: null });
+      if (method === 'GET' && pathname === '/community/me/notifications/unread') return json(route, 200, { count: c.activity.filter((a) => !a.read).length });
+      if (method === 'POST' && pathname === '/community/me/notifications/read') {
+        const { ids, postId } = (body ?? {}) as { ids?: string[]; postId?: string };
+        for (const row of c.activity) if (ids ? ids.includes(row.id) : !postId || row.post?.id === postId) row.read = true;
+        return json(route, 200, { count: c.activity.filter((a) => !a.read).length });
+      }
       if (method === 'GET' && pathname === '/community/blocks') return json(route, 200, { items: c.blocks });
 
       if (pathname === '/community/media' && method === 'POST') {
@@ -378,7 +414,10 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         if (method === 'GET') {
           const type = url.searchParams.get('type');
           const category = url.searchParams.get('category');
-          const items = c.posts.filter((p) => p.status === 'VISIBLE' && (!type || p.type === type) && (!category || p.speciesCategory === category));
+          const q = url.searchParams.get('q')?.toLowerCase();
+          const items = c.posts.filter(
+            (p) => p.status === 'VISIBLE' && (!type || p.type === type) && (!category || p.speciesCategory === category) && (!q || p.body.toLowerCase().includes(q)),
+          );
           const start = Number(url.searchParams.get('cursor') ?? 0) || 0;
           const limit = Number(url.searchParams.get('limit') ?? 20) || 20;
           const page = items.slice(start, start + limit);
@@ -409,6 +448,11 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         if (!c.comments[target.id]) c.comments[target.id] = [];
         const comments = c.comments[target.id];
         if (!sub && method === 'GET') return json(route, 200, { ...target, comments: { items: comments, nextCursor: null } });
+        if (!sub && method === 'PATCH') {
+          const { body: text } = (body ?? {}) as { body?: string };
+          Object.assign(target, { body: text ?? target.body, editedAt: now() });
+          return json(route, 200, target);
+        }
         if (sub === 'comments' && method === 'GET') return json(route, 200, { items: comments, nextCursor: null });
         if (sub === 'comments' && method === 'POST') {
           if (isGuest) return forbiddenGuest();
@@ -441,6 +485,9 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         }
       }
       if (method === 'POST' && /^\/community\/comments\/[^/]+\/report$/.test(pathname)) {
+        return json(route, 200, { reported: true, alreadyReported: false });
+      }
+      if (method === 'POST' && /^\/community\/users\/[^/]+\/report$/.test(pathname)) {
         return json(route, 200, { reported: true, alreadyReported: false });
       }
       const userMatch = /^\/community\/users\/([^/]+)(\/posts)?$/.exec(pathname);

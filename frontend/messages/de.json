@@ -528,7 +528,7 @@
     "account": "Konto",
     "guest": "Gast",
     "createAccount": "Konto erstellen",
-    "community": "Gemeinschaft",
+    "community": "Community",
     "soon": "Bald",
     "habitat": "Habitat-Werkstatt"
   },
@@ -1403,7 +1403,16 @@
     "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihren Steckbrief: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "communityActivityTitle": "Aktivität in der Community",
+    "communityProfileTitle": "Mein Community-Profil",
+    "communityComposeTitle": "Neuer Beitrag",
+    "communityPostTitle": "Beitrag der Community",
+    "communityMemberTitle": "Profil eines Mitglieds",
+    "communityBlocksTitle": "Blockierte Personen",
+    "communityDecisionsTitle": "Entscheidungen und Meldungen",
+    "communityRulesTitle": "Regeln der Community",
+    "communityModerationTitle": "Moderation der Community"
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -1573,7 +1582,8 @@
     "keptTitleNamed": "{name} kommt mit, samt dem ganzen Heft",
     "keptRecord": "Sein Gesundheitsheft: Impfungen, Behandlungen, Wiegungen, Besuche und Notizen.",
     "keptReminders": "Seine Erinnerungen und sein Pflegekalender, so wie Sie sie eingestellt haben.",
-    "keptSettings": "Ihre Einstellungen für Benachrichtigungen und Sprache."
+    "keptSettings": "Ihre Einstellungen für Benachrichtigungen und Sprache.",
+    "upgradeResume": "Dort weitermachen, wo ich war"
   },
   "today": {
     "title": "Heute",
@@ -1849,20 +1859,43 @@
   },
   "community": {
     "loading": "Community wird geladen…",
+    "nav": {
+      "label": "Seiten der Community",
+      "feed": "Feed",
+      "activity": "Aktivität",
+      "profile": "Profil",
+      "moderation": "Moderation",
+      "unread": "{count, plural, one {# ungelesene Neuigkeit} other {# ungelesene Neuigkeiten}}",
+      "pending": "{count, plural, one {# Fall zu prüfen} other {# Fälle zu prüfen}}"
+    },
     "time": {
       "justNow": "gerade eben"
     },
     "soon": {
       "title": "Die Community öffnet bald",
-      "body": "Fotos Ihrer Tiere, Fragen an andere Tierfreunde, Antworten, die wirklich helfen: Alles ist bereit, wir öffnen nur noch die Türen. Das Gesundheitsheft Ihrer Tiere bleibt privat.",
+      "body": "Ein Ort, um Ihre Tiere zu zeigen und mit Menschen über sie zu sprechen, die Sie verstehen. Wir öffnen bald die Türen.",
       "action": "Zurück zu meinen Tieren"
+    },
+    "intro": {
+      "show": {
+        "title": "Ihre Tiere im Bild",
+        "body": "Ein kurioses Nickerchen, der erste Tag zu Hause: bis zu vier Fotos und auf Wunsch ihre Geschichte."
+      },
+      "ask": {
+        "title": "Ihre Fragen, ihre Erfahrung",
+        "body": "Eine Häutung, die sich hinzieht, ein Welpe, der nachts weint: Fragen Sie Menschen, die das kennen. Die Antwort, die Ihnen hilft, steht ganz oben."
+      },
+      "private": {
+        "title": "Das Heft bleibt bei Ihnen",
+        "body": "Gesundheit, Gewicht, Erinnerungen: Nichts davon wird geteilt. Sie entscheiden bei jedem Beitrag, was Sie zeigen."
+      },
+      "rulesNote": "Ein paar Regeln halten den Ort angenehm."
     },
     "join": {
       "title": "Andere Tierfreunde warten auf Sie",
-      "body": "Zeigen Sie Ihre Tiere, stellen Sie Ihre Fragen und beantworten Sie die der anderen. Ein kostenloses Konto genügt, um der Community beizutreten.",
+      "body": "Zeigen Sie Ihre Tiere, stellen Sie Fragen, beantworten Sie die der anderen. Ein kostenloses Konto genügt.",
       "register": "Kostenloses Konto erstellen",
-      "login": "Ich habe schon ein Konto",
-      "privacy": "Das Gesundheitsheft Ihrer Tiere wird nie veröffentlicht: Sie entscheiden bei jedem Beitrag, was Sie teilen."
+      "login": "Ich habe schon ein Konto"
     },
     "actions": {
       "createAccount": "Mein Konto erstellen",
@@ -1989,6 +2022,26 @@
       "generic": {
         "title": "Etwas ist schiefgelaufen",
         "body": "Versuchen Sie es gleich noch einmal. Wenn es so bleibt, schreiben Sie uns."
+      },
+      "handleOffensive": {
+        "title": "Benutzername abgelehnt",
+        "body": "Dieser Benutzername kann andere Mitglieder verletzen oder täuschen. Wählen Sie einen anderen."
+      },
+      "editLocked": {
+        "title": "Derzeit nicht bearbeitbar",
+        "body": "Dieser Inhalt wurde gemeldet oder ausgeblendet: Sein Text bleibt unverändert, bis das Team entscheidet. Löschen können Sie ihn weiterhin."
+      },
+      "ownCase": {
+        "title": "Dieser Fall betrifft Sie",
+        "body": "Eine andere Person aus dem Team muss darüber entscheiden."
+      },
+      "sameOperator": {
+        "title": "Sie haben die erste Entscheidung getroffen",
+        "body": "Den Widerspruch prüft eine andere Person aus dem Team."
+      },
+      "statementRequired": {
+        "title": "Begründung fehlt",
+        "body": "Ein paar Worte sind nötig, um die Entscheidung zu begründen."
       }
     },
     "type": {
@@ -2067,7 +2120,10 @@
     "photo": {
       "position": "Foto {n} von {total}",
       "byAuthor": "Foto von @{handle}",
-      "fallback": "Foto eines Mitglieds"
+      "fallback": "Foto eines Mitglieds",
+      "open": "Ganz ansehen: {alt}",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto"
     },
     "card": {
       "open": "Beitrag öffnen",
@@ -2077,7 +2133,10 @@
       "repliesLabel": "{count, plural, one {# Antwort} other {# Antworten}}",
       "answered": "Hilfreiche Antwort gefunden",
       "report": "Diesen Beitrag melden",
-      "reportShort": "Melden"
+      "reportShort": "Melden",
+      "edited": "bearbeitet",
+      "share": "Diesen Beitrag teilen",
+      "shareShort": "Teilen"
     },
     "feed": {
       "title": "Community",
@@ -2095,18 +2154,48 @@
       "emptyAction": "Ein Foto posten",
       "emptyFilteredTitle": "Hier ist noch nichts",
       "emptyFilteredBody": "Kein Beitrag passt zu diesen Filtern. Erweitern Sie die Suche oder posten Sie als Erste oder Erster.",
-      "resetFilters": "Ganzen Feed anzeigen"
+      "resetFilters": "Ganzen Feed anzeigen",
+      "more": "Suchen",
+      "searchLabel": "Im Feed suchen",
+      "searchHint": "Ein Wort, ein Benutzername, eine Tierart.",
+      "searchTooShort": "Geben Sie mindestens {min} Buchstaben ein.",
+      "search": "Suche starten",
+      "searchResults": "Ergebnisse für „{q}“",
+      "clearSearch": "Suche löschen",
+      "emptySearchTitle": "Nichts für „{q}“",
+      "emptySearchBody": "Versuchen Sie ein kürzeres Wort oder fragen Sie die Mitglieder."
+    },
+    "activity": {
+      "title": "Aktivität",
+      "lead": "Antworten, „Gefällt mir“ und Neues zu Ihren Beiträgen.",
+      "loading": "Ihre Aktivität wird geladen…",
+      "listLabel": "Letzte Aktivität",
+      "emptyTitle": "Hier ist es ruhig",
+      "emptyBody": "Sobald ein Mitglied Ihnen antwortet oder eines Ihrer Fotos mag, sehen Sie es hier.",
+      "emptyAction": "Zum Feed",
+      "allRead": "Alles gelesen.",
+      "markAll": "Alles als gelesen markieren",
+      "markFailed": "Das Markieren hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
+      "retention": "Die Aktivität bleibt 90 Tage gespeichert.",
+      "settings": "Auswählen, was ich erhalte",
+      "unreadMark": "Ungelesen:",
+      "someone": "Ein ehemaliges Mitglied",
+      "comment": "{count, plural, one {{name} hat auf Ihren Beitrag geantwortet} other {# neue Antworten auf Ihren Beitrag (zuletzt: {name})}}",
+      "answer": "{count, plural, one {{name} hat Ihre Frage beantwortet} other {# neue Antworten auf Ihre Frage (zuletzt: {name})}}",
+      "reply": "{count, plural, one {{name} hat Ihnen geantwortet} other {# neue Antworten für Sie (zuletzt: {name})}}",
+      "like": "{others, plural, =0 {{name} gefällt Ihr Beitrag} one {{name} und einer weiteren Person gefällt Ihr Beitrag} other {{name} und # weiteren Personen gefällt Ihr Beitrag}}",
+      "helpful": "{name} hat Ihre Antwort als hilfreich markiert",
+      "appeal": {
+        "UPHELD": "Ihr Widerspruch wurde geprüft: Entscheidung bleibt bestehen",
+        "REVERSED": "Ihrem Widerspruch wurde stattgegeben: Entscheidung aufgehoben"
+      }
     },
     "aside": {
       "label": "Mein Community-Bereich",
       "linksLabel": "Seiten der Community",
-      "myProfile": "Mein Community-Profil",
       "seePublicProfile": "Mein öffentliches Profil ansehen",
       "blocks": "Blockierte Personen",
       "decisions": "Entscheidungen und Meldungen",
-      "moderation": "Moderationswarteschlange",
-      "joinTitle": "Benutzername wählen, und los geht's",
-      "joinBody": "Ein Benutzername und die Zustimmung zu den Regeln genügen zum Posten. Ihre E-Mail-Adresse wird nie angezeigt.",
       "rulesTitle": "Die Regeln in Kürze",
       "rule": {
         "one": "Freundlichkeit zuerst: Man antwortet auf die Frage, nicht auf die Person.",
@@ -2124,7 +2213,18 @@
       "hiddenBody": "Nur Sie und das Moderationsteam sehen ihn. Die Entscheidung erklärt den Grund und wie Sie widersprechen können.",
       "delete": "Beitrag löschen",
       "deleteTitle": "Diesen Beitrag löschen?",
-      "deleteBody": "Fotos, Antworten und „Gefällt mir“ verschwinden mit ihm. Das ist endgültig."
+      "deleteBody": "Fotos, Antworten und „Gefällt mir“ verschwinden mit ihm. Das ist endgültig.",
+      "edit": "Bearbeiten",
+      "editTitle": "Beitrag bearbeiten",
+      "editQuestionTitle": "Frage bearbeiten",
+      "editBody": "Die Fotos bleiben gleich. Neben dem Datum steht dann „bearbeitet“.",
+      "edited": "Beitrag geändert",
+      "shareTitle": "Ein Beitrag aus der Captivia-Community",
+      "linkCopied": "Link kopiert. Angemeldete Mitglieder können ihn öffnen.",
+      "shareFailed": "Der Link konnte nicht kopiert werden. Kopieren Sie die Adresse der Seite.",
+      "operatorTitle": "Ansicht des Moderationsteams",
+      "operatorBody": "Dieser Beitrag ist ausgeblendet: Nur die Person, die ihn verfasst hat, und das Team sehen ihn.",
+      "operatorAction": "Zurück zur Moderation"
     },
     "comments": {
       "title": "{count, plural, one {# Antwort} other {# Antworten}}",
@@ -2147,7 +2247,10 @@
       "delete": "Löschen",
       "deleteTitle": "Diese Antwort löschen?",
       "deleteBody": "Antworten darauf werden ebenfalls gelöscht. Das ist endgültig.",
-      "deleted": "Antwort gelöscht"
+      "deleted": "Antwort gelöscht",
+      "edit": "Bearbeiten",
+      "editLabel": "Ihre Antwort bearbeiten",
+      "edited": "Antwort geändert"
     },
     "report": {
       "titlePost": "Diesen Beitrag melden",
@@ -2159,7 +2262,11 @@
       "submit": "Meldung senden",
       "sent": "Meldung gesendet, wir kümmern uns darum.",
       "already": "Sie haben diesen Inhalt bereits gemeldet: Er wird gerade geprüft.",
-      "next": "Nach mehreren Meldungen wird der Inhalt ausgeblendet, bis das Team entscheidet. Sie können die Person auch über ihr Profil blockieren."
+      "next": "Nach mehreren Meldungen wird der Inhalt ausgeblendet, bis das Team entscheidet. Sie können die Person auch über ihr Profil blockieren.",
+      "titleUser": "@{handle} melden",
+      "introUser": "Ein Benutzername, ein Profilfoto oder ein Verhalten ist problematisch? Eine Person aus dem Team prüft Ihre Meldung. Dieses Mitglied erfährt nicht, wer es gemeldet hat.",
+      "alreadyUser": "Sie haben dieses Mitglied bereits gemeldet: Das Team prüft das Profil.",
+      "nextUser": "Wenn nur ein Beitrag problematisch ist, melden Sie direkt diesen Beitrag: So geht es schneller. Sie können dieses Mitglied auch blockieren."
     },
     "compose": {
       "title": "Neuer Beitrag",
@@ -2180,7 +2287,7 @@
       "addPhoto": "Foto hinzufügen",
       "removePhoto": "Foto {n} entfernen",
       "previewAlt": "Vorschau von Foto {n}",
-      "photoHint": "JPEG, PNG oder WebP. Fotos werden vor dem Hochladen auf 1600 px verkleinert und ihre Standortdaten entfernt.",
+      "photoHint": "JPEG, PNG oder WebP. Ihre Fotos werden vor dem Hochladen verkleinert und ihre Standortdaten entfernt.",
       "converted": "Aus HEIC umgewandelt",
       "preparing": "Foto wird vorbereitet…",
       "photosRequired": "Fügen Sie mindestens ein Foto hinzu oder wählen Sie „Eine Frage“.",
@@ -2262,7 +2369,25 @@
       "leaveConfirmTitle": "Die Community verlassen?",
       "leaveConfirmBody": "Alles, was Sie gepostet haben, verschwindet, Fotos eingeschlossen. Das ist endgültig.",
       "dataNote": "Die Daten der Community sind in unserer Datenschutzerklärung beschrieben.",
-      "privacyLink": "Datenschutz"
+      "privacyLink": "Datenschutz",
+      "prefs": {
+        "title": "Ihre Aktivität",
+        "notifyReplies": {
+          "label": "Antworten",
+          "hint": "Auf Ihre Beiträge, Ihre Fragen und Ihre Antworten."
+        },
+        "notifyReactions": {
+          "label": "„Gefällt mir“ und hilfreiche Antworten",
+          "hint": "Nur auf der Seite „Aktivität“, nie auf Ihrem Telefon."
+        },
+        "notifyPush": {
+          "label": "Auch auf meinen Geräten benachrichtigen",
+          "hint": "Bei Antworten, zu den Zeiten, die Sie für Ihre Erinnerungen gewählt haben."
+        },
+        "saved": "Gespeichert",
+        "decisionsNote": "Entscheidungen des Teams erreichen Sie immer, hier und per E-Mail.",
+        "devicesLink": "Geräte und Zeiten einstellen"
+      }
     },
     "member": {
       "loading": "Profil wird geladen…",
@@ -2276,7 +2401,8 @@
       "emptyTitle": "Noch keine Beiträge",
       "emptyBody": "Dieses Mitglied hat noch nichts gepostet.",
       "emptyMineTitle": "Ihr erster Beitrag wartet",
-      "emptyMineBody": "Ein Foto, eine Frage: Hier lernen die Mitglieder Ihre Tiere kennen."
+      "emptyMineBody": "Ein Foto, eine Frage: Hier lernen die Mitglieder Ihre Tiere kennen.",
+      "report": "Melden"
     },
     "blocks": {
       "title": "Blockierte Personen",
@@ -2325,7 +2451,7 @@
       "appealTitle": "Ihr Widerspruch",
       "appealPendingBody": "Ihr Widerspruch liegt bei einer Person aus dem Team. Sie erhalten die Antwort per E-Mail.",
       "appealFormTitle": "Dieser Entscheidung widersprechen",
-      "appealIntro": "Der Widerspruch ist kostenlos und wird von einer Person geprüft, die die ursprüngliche Entscheidung nicht getroffen hat. Erklären Sie, was das Team missverstanden haben könnte.",
+      "appealIntro": "Der Widerspruch ist kostenlos. Eine Person aus dem Team liest ihn und antwortet Ihnen, nie ein Automatismus. Erklären Sie, was missverstanden worden sein könnte.",
       "appealLabel": "Ihre Erklärung",
       "appealTooShort": "Schreiben Sie mindestens {min} Zeichen.",
       "appealSubmit": "Widerspruch senden",
@@ -2346,13 +2472,21 @@
         "DELETE_COMMENT": "Antwort gelöscht",
         "SUSPEND_USER": "Posten ausgesetzt",
         "UNSUSPEND_USER": "Aussetzung aufgehoben",
-        "OTHER": "Moderationsentscheidung"
+        "OTHER": "Moderationsentscheidung",
+        "HIDE_USER": "Benutzername ersetzt",
+        "DELETE_USER": "Profilfoto entfernt",
+        "RESTORE_USER": "Benutzername wiederhergestellt"
       },
       "appealStatus": {
         "PENDING": "Widerspruch wird geprüft",
         "UPHELD": "Entscheidung bestätigt",
         "REVERSED": "Entscheidung aufgehoben"
-      }
+      },
+      "automaticStatement": "Mehrere Mitglieder haben diesen Inhalt gemeldet. Er ist ausgeblendet, bis eine Person aus dem Team ihn prüft. Das ist keine endgültige Entscheidung.",
+      "appealDeleted": "Gelöschte Inhalte lassen sich nicht wiederherstellen. Hat Ihr Widerspruch Erfolg, können Sie ihn erneut posten.",
+      "reversedDeleted": "Die Entscheidung ist aufgehoben. Der Inhalt ließ sich nicht wiederherstellen: Sie können ihn erneut posten.",
+      "chooseHandle": "Anderen Benutzernamen wählen",
+      "chooseAvatar": "Anderes Profilfoto wählen"
     },
     "reports": {
       "title": "Meine Meldungen",
@@ -2365,8 +2499,14 @@
         "DISMISSED": "Geprüft, ohne Maßnahme"
       },
       "decidedOn": "Entscheidung vom {date}",
-      "removed": "Inhalt entfernt",
-      "kept": "Inhalt bleibt"
+      "removed": "Inhalt entfernt.",
+      "kept": "Inhalt bleibt online.",
+      "memberActioned": "Das Team ist bei diesem Profil eingeschritten.",
+      "memberKept": "Das Profil wurde geprüft, es wurde keine Maßnahme ergriffen.",
+      "goneByAuthor": "Vor unserer Entscheidung von der Person gelöscht.",
+      "goneMember": "Dieses Mitglied hat die Community vor unserer Entscheidung verlassen.",
+      "reasonKept": "Grund: {reason}.",
+      "sentOn": "Gemeldet am {date}"
     },
     "rules": {
       "title": "Regeln der Community",
@@ -2404,27 +2544,30 @@
       },
       "processTitle": "Wenn eine Regel verletzt wird",
       "process": {
-        "report": "Jedes Mitglied kann einen Inhalt melden. Nach mehreren Meldungen wird er ausgeblendet, bis eine Person aus dem Team ihn prüft.",
+        "report": "Jedes Mitglied kann einen Beitrag, eine Antwort oder ein Profil melden. Nach mehreren Meldungen wird ein Inhalt ausgeblendet, bis eine Person aus dem Team ihn prüft.",
         "decision": "Jede Entscheidung (Ausblenden, Löschen, Aussetzen) wird Ihnen per E-Mail und in der App mit ihrer Begründung erklärt.",
         "appeal": "Sie können ihr 6 Monate lang kostenlos widersprechen: Eine Person prüft Ihren Fall erneut und antwortet Ihnen."
-      }
+      },
+      "backToCommunity": "Zur Community"
     },
     "moderation": {
       "title": "Moderation",
-      "lead": "Meldungen, ausgeblendete Inhalte, Widersprüche und Protokoll. Jede Entscheidung braucht einen Grund und eine Begründung, die an die Autorin oder den Autor geht.",
+      "lead": "Gemeldete Inhalte und Mitglieder, Widersprüche, ausgeblendete Inhalte und Protokoll. Jede Entscheidung hat Grund und Begründung, die an die betroffene Person gehen.",
       "loading": "Warteschlange wird geladen…",
       "forbiddenTitle": "Nur für das Moderationsteam",
       "forbiddenBody": "Diese Seite steht Operatoren mit bestätigter E-Mail-Adresse offen.",
       "tabsLabel": "Moderationswarteschlangen",
       "tabs": {
-        "queue": "Meldungen",
+        "queue": "Inhalte",
         "hidden": "Ausgeblendet",
         "appeals": "Widersprüche",
-        "log": "Protokoll"
+        "log": "Protokoll",
+        "members": "Mitglieder"
       },
       "target": {
         "POST": "Beitrag",
-        "COMMENT": "Antwort"
+        "COMMENT": "Antwort",
+        "USER": "Mitglied"
       },
       "status": {
         "VISIBLE": "Sichtbar",
@@ -2460,7 +2603,9 @@
         "statementTooShort": "Schreiben Sie mindestens {min} Zeichen.",
         "days": "Dauer der Aussetzung (Tage)",
         "daysHint": "1 bis {max} Tage.",
-        "daysRange": "Geben Sie eine Anzahl von Tagen zwischen 1 und {max} an."
+        "daysRange": "Geben Sie eine Anzahl von Tagen zwischen 1 und {max} an.",
+        "note": "Notiz für das Team",
+        "noteHint": "Bleibt im Protokoll, geht nie an das Mitglied."
       },
       "actions": {
         "hide": {
@@ -2472,7 +2617,7 @@
         "delete": {
           "short": "Löschen",
           "title": "Endgültig löschen",
-          "body": "Inhalt und Bilder werden gelöscht. Ein Widerspruch kann ihn nicht wiederherstellen: nur für offensichtlich rechtswidrige oder schwerwiegende Inhalte.",
+          "body": "Inhalt und Bilder sind endgültig weg, selbst wenn ein Widerspruch Erfolg hat. Im Zweifel ausblenden: Das lässt sich rückgängig machen.",
           "confirm": "Löschen"
         },
         "restore": {
@@ -2491,7 +2636,8 @@
           "short": "Person aussetzen",
           "title": "@{handle} aussetzen",
           "body": "Das Mitglied kann weiter lesen und Beiträge mögen, aber nicht mehr posten, antworten oder Benutzernamen und Avatar ändern.",
-          "confirm": "Aussetzen"
+          "confirm": "Aussetzen",
+          "shortMember": "Mitglied aussetzen"
         },
         "unsuspend": {
           "short": "Aussetzung aufheben",
@@ -2508,8 +2654,27 @@
         "reverse": {
           "short": "Entscheidung aufheben",
           "title": "Entscheidung aufheben",
-          "body": "Der ausgeblendete Inhalt wird wiederhergestellt oder die Aussetzung aufgehoben. Das Mitglied erhält Ihre Antwort.",
-          "confirm": "Entscheidung aufheben"
+          "body": "Der ausgeblendete Inhalt wird wiederhergestellt, der Benutzername zurückgegeben oder die Aussetzung aufgehoben. Das Mitglied erhält Ihre Antwort.",
+          "confirm": "Entscheidung aufheben",
+          "bodyDeleted": "Der gelöschte Inhalt kommt nicht zurück: Sagen Sie dem Mitglied, dass es ihn erneut posten kann. Es erhält Ihre Antwort."
+        },
+        "removeAvatar": {
+          "short": "Profilfoto entfernen",
+          "title": "Foto von @{handle} entfernen",
+          "body": "Das Foto wird gelöscht und durch eine Pfote ersetzt. Das Mitglied erhält Ihre Begründung und kann ein anderes wählen.",
+          "confirm": "Foto entfernen"
+        },
+        "resetHandle": {
+          "short": "Benutzernamen ersetzen",
+          "title": "Benutzernamen @{handle} ersetzen",
+          "body": "Ein neutraler Name tritt überall an seine Stelle. Das Mitglied erhält Ihre Begründung und kann einen anderen wählen.",
+          "confirm": "Benutzernamen ersetzen"
+        },
+        "dismissMember": {
+          "short": "Ohne Maßnahme schließen",
+          "title": "Meldungen zu @{handle} schließen",
+          "body": "Das Profil bleibt unverändert. Das Mitglied wird nicht benachrichtigt; wer gemeldet hat, sieht, dass die Meldung geprüft wurde.",
+          "confirm": "Ohne Maßnahme schließen"
         }
       },
       "done": {
@@ -2520,7 +2685,22 @@
         "suspend": "Mitglied ausgesetzt, per E-Mail benachrichtigt",
         "unsuspend": "Aussetzung aufgehoben",
         "uphold": "Entscheidung bestätigt, Mitglied benachrichtigt",
-        "reverse": "Entscheidung aufgehoben, Mitglied benachrichtigt"
+        "reverse": "Entscheidung aufgehoben, Mitglied benachrichtigt",
+        "removeAvatar": "Foto entfernt, Mitglied benachrichtigt",
+        "resetHandle": "Benutzername ersetzt, Mitglied benachrichtigt",
+        "dismissMember": "Meldungen geschlossen"
+      },
+      "editedOn": "bearbeitet am {date}",
+      "ownContent": "Das ist Ihr Inhalt: Eine andere Person aus dem Team entscheidet.",
+      "ownProfile": "Das ist Ihr Profil: Eine andere Person aus dem Team entscheidet.",
+      "membersEmptyTitle": "Keine gemeldeten Mitglieder",
+      "membersEmptyBody": "Gemeldete Profile erscheinen hier, die älteste Meldung zuerst.",
+      "suspendedUntil": "Ausgesetzt bis {date}",
+      "pastDecisions": "Letzte Entscheidungen zu diesem Mitglied",
+      "appealDeleted": "Der Inhalt wurde gelöscht: Ihn bringt auch eine aufgehobene Entscheidung nicht zurück. Das Mitglied kann ihn erneut posten.",
+      "blockedBy": {
+        "OWN_CASE": "Das ist Ihr eigener Widerspruch: Eine andere Person aus dem Team prüft ihn.",
+        "SAME_OPERATOR": "Sie haben die angefochtene Entscheidung getroffen: Eine andere Person aus dem Team prüft diesen Widerspruch."
       }
     }
   },

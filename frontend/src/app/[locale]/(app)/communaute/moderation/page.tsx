@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import * as Tabs from '@radix-ui/react-tabs';
 import { Link } from '@/i18n/navigation';
@@ -10,33 +10,55 @@ import {
   COMMUNITY_REASONS,
   communityErrorKey,
   formatLongDate,
-  isAllowedMediaUrl,
   moderationApi,
   type AppealItem,
-  type CommunityErrorKey,
+  type CommunityMedia,
   type CommunityReason,
   type LogItem,
   type ModerationContent,
+  type ModerationCounts,
+  type ModerationPage,
   type QueueItem,
+  type ReportedMember,
 } from '@/lib/community';
-import { communityPostPath } from '@/lib/platform';
+import { communityPostPath, communityProfilePath } from '@/lib/platform';
 import { Badge, Button, Card, EmptyState, Field, Figure, Modal, SectionHeader, Skeleton, SkeletonGroup, Toast, cx } from '@/components/ui';
 import CommunityGate, { CommunityNotice, CommunityPage, useCommunity } from '@/components/community/CommunityGate';
-import { AppealBadge, useDecisionTitle, useReasonLabel } from '@/components/community/Decisions';
-import { BackLink, CharCount, PlainText } from '@/components/community/primitives';
+import CommunityNav, { CountPill } from '@/components/community/CommunityNav';
+import { refreshCommunityStatus } from '@/components/community/communityStatus';
+import { AppealBadge, useDecisionTitle, useReasonLabel, useStatementText } from '@/components/community/Decisions';
+import { CharCount, CommunityAvatar, PlainText } from '@/components/community/primitives';
 import { LoadMore, useCursorList } from '@/components/community/useCursorList';
+import { useMediaSource } from '@/components/community/useMediaSource';
 
-type ActionKind = 'hide' | 'delete' | 'restore' | 'dismiss' | 'suspend' | 'unsuspend' | 'uphold' | 'reverse';
+type ActionKind =
+  | 'hide'
+  | 'delete'
+  | 'restore'
+  | 'dismiss'
+  | 'suspend'
+  | 'unsuspend'
+  | 'removeAvatar'
+  | 'resetHandle'
+  | 'dismissMember'
+  | 'uphold'
+  | 'reverse';
 
 interface PendingAction {
   kind: ActionKind;
-  /** Contenu visé (publication ou commentaire), pseudo (suspension) ou recours. */
+  /** Contenu visé (publication ou réponse), membre, suspension à lever ou recours. */
   content?: ModerationContent;
   handle?: string;
+  decisionId?: string;
   appealId?: string;
+  /** Recours contre une suppression : rien ne sera rétabli. */
+  irreversible?: boolean;
 }
 
-const NEEDS_REASON: ActionKind[] = ['hide', 'delete', 'suspend'];
+const NEEDS_REASON: ActionKind[] = ['hide', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
+const DESTRUCTIVE: ActionKind[] = ['hide', 'delete', 'suspend', 'removeAvatar', 'resetHandle'];
+/** Ces décisions ne préviennent personne : la note reste au journal. */
+const INTERNAL: ActionKind[] = ['dismiss', 'dismissMember'];
 
 /**
  * Décision d'opérateur : motif (liste fermée) quand la décision est défavorable, exposé des motifs
@@ -99,7 +121,16 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
           await moderationApi.suspend(token, action.handle!, { reason: reason as CommunityReason, statement: text, days: dayCount });
           break;
         case 'unsuspend':
-          await moderationApi.unsuspend(token, action.handle!, { statement: text });
+          await moderationApi.liftSuspension(token, action.decisionId!, { statement: text });
+          break;
+        case 'removeAvatar':
+          await moderationApi.removeAvatar(token, action.handle!, { reason: reason as CommunityReason, statement: text });
+          break;
+        case 'resetHandle':
+          await moderationApi.resetHandle(token, action.handle!, { reason: reason as CommunityReason, statement: text });
+          break;
+        case 'dismissMember':
+          await moderationApi.dismissMember(token, action.handle!, { statement: text });
           break;
         case 'uphold':
         case 'reverse':
@@ -116,13 +147,15 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
     }
   };
 
-  const destructive = action?.kind === 'delete' || action?.kind === 'suspend' || action?.kind === 'hide';
+  const destructive = action !== null && DESTRUCTIVE.includes(action.kind);
+  const internal = action !== null && INTERNAL.includes(action.kind);
+  const description = !action ? undefined : t(action.kind === 'reverse' && action.irreversible ? 'moderation.actions.reverse.bodyDeleted' : `moderation.actions.${action.kind}.body`);
   return (
     <Modal
       open={action !== null}
       onClose={close}
       title={action ? t(`moderation.actions.${action.kind}.title`, { handle: action.handle ?? action.content?.authorHandle ?? '' }) : ''}
-      description={action ? t(`moderation.actions.${action.kind}.body`) : undefined}
+      description={description}
       dismissible={!busy}
       size="lg"
     >
@@ -146,10 +179,10 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
         ) : null}
         <Field
           id={`${id}-statement`}
-          label={t('moderation.form.statement')}
+          label={t(internal ? 'moderation.form.note' : 'moderation.form.statement')}
           hint={
             <span className="flex flex-wrap justify-between gap-2">
-              <span>{t('moderation.form.statementHint')}</span>
+              <span>{t(internal ? 'moderation.form.noteHint' : 'moderation.form.statementHint')}</span>
               <CharCount value={statement} max={COMMUNITY_LIMITS.statementMax} />
             </span>
           }
@@ -176,6 +209,13 @@ function ActionModal({ action, token, onClose, onDone }: { action: PendingAction
   );
 }
 
+function ModerationPhoto({ media, hidden, alt }: { media: CommunityMedia; hidden: boolean; alt: string }) {
+  const { token } = useCommunity();
+  const src = useMediaSource(media.url, { hidden, token });
+  if (!src) return <Figure alt={alt} ratio="1/1" fallbackKind="other" />;
+  return <Figure key={src} userPhoto src={src} alt={alt} ratio="1/1" fallbackKind="other" sizes="96px" />;
+}
+
 function ContentBlock({ content }: { content: ModerationContent }) {
   const t = useTranslations('community');
   const locale = useLocale();
@@ -191,24 +231,23 @@ function ContentBlock({ content }: { content: ModerationContent }) {
         ) : null}
         <span className="font-medium text-ink">{content.authorHandle ? `@${content.authorHandle}` : t('card.formerMember')}</span>
         <span className="font-mono">{formatLongDate(content.createdAt, locale)}</span>
+        {content.editedAt ? <span>{t('moderation.editedOn', { date: formatLongDate(content.editedAt, locale) })}</span> : null}
       </div>
       {content.body ? <PlainText text={content.body} className="rounded-control bg-sunken px-3 py-2 text-body text-ink" as="blockquote" /> : null}
       {content.media.length > 0 ? (
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {content.media.map((m, i) => (
             <li key={m.id} className="size-24">
-              {/* Image d'un contenu masqué : 404 sans en-tête d'authentification → silhouette. */}
-              {isAllowedMediaUrl(m.url) ? (
-                <Figure userPhoto src={m.url} alt={t('moderation.imageAlt', { n: i + 1 })} ratio="1/1" fallbackKind="other" sizes="96px" />
-              ) : (
-                <Figure alt={t('moderation.imageAlt', { n: i + 1 })} ratio="1/1" fallbackKind="other" />
-              )}
+              <ModerationPhoto media={m} hidden={content.status !== 'VISIBLE'} alt={t('moderation.imageAlt', { n: i + 1 })} />
             </li>
           ))}
         </ul>
       ) : null}
-      {content.status === 'VISIBLE' && content.postId ? (
-        <Link href={communityPostPath(content.postId)} className="justify-self-start text-meta text-accent-text underline underline-offset-2">
+      {content.postId ? (
+        <Link
+          href={communityPostPath(content.postId, content.targetType === 'COMMENT' ? content.targetId : undefined)}
+          className="inline-flex min-h-11 items-center justify-self-start text-meta text-accent-text underline underline-offset-2"
+        >
           {t('moderation.openPost')}
         </Link>
       ) : null}
@@ -216,9 +255,15 @@ function ContentBlock({ content }: { content: ModerationContent }) {
   );
 }
 
+/** Pourquoi une décision n'est pas proposée : personne ne juge son propre cas ni sa propre décision. */
+function BlockedNote({ children }: { children: ReactNode }) {
+  return <p className="m-0 border-t border-line pt-3 text-ui text-ink-2">{children}</p>;
+}
+
 function ContentActions({ content, onAction, withDismiss = false }: { content: ModerationContent; onAction: (a: PendingAction) => void; withDismiss?: boolean }) {
   const t = useTranslations('community');
   const hidden = content.status !== 'VISIBLE';
+  if (content.isMine) return <BlockedNote>{t('moderation.ownContent')}</BlockedNote>;
   return (
     <div className="flex flex-wrap gap-2 border-t border-line pt-3">
       {hidden ? (
@@ -247,18 +292,41 @@ function ContentActions({ content, onAction, withDismiss = false }: { content: M
   );
 }
 
-function useLoader<T>(load: () => Promise<T>, version: number) {
-  const [state, setState] = useState<{ version: number; data: T | null; error: CommunityErrorKey | null } | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    load()
-      .then((data) => !cancelled && setState({ version, data, error: null }))
-      .catch((err: unknown) => !cancelled && setState({ version, data: null, error: communityErrorKey(err) }));
-    return () => {
-      cancelled = true;
+/** File paginée par décalage, lue par la même liste que le fil ; `version` change après chaque décision. */
+function useQueue<T extends object>(name: string, version: number, load: (token: string, offset: number) => Promise<ModerationPage<T>>, idOf: (item: T) => string) {
+  const { token } = useCommunity();
+  return useCursorList<T & { id: string }>(`${name}-${version}`, async (cursor) => {
+    const page = await load(token, cursor ? Number(cursor) : 0);
+    return {
+      items: page.items.map((item) => ({ ...item, id: idOf(item) })),
+      nextCursor: page.nextOffset === null || page.nextOffset === undefined ? null : String(page.nextOffset),
     };
-  }, [load, version]);
-  return state;
+  });
+}
+
+type Queue<T extends { id: string }> = ReturnType<typeof useCursorList<T>>;
+
+/** États communs des files : chargement, erreur, file vide, puis la liste et sa suite. */
+function QueueList<T extends { id: string }>({ list, emptyTitle, emptyBody, children }: { list: Queue<T>; emptyTitle: string; emptyBody: string; children: (item: T) => ReactNode }) {
+  if (list.loading) return <ListSkeleton />;
+  if (list.error) return <CommunityNotice errorKey={list.error} severity="urgent" onRetry={list.retry} />;
+  if (list.items.length === 0) return <EmptyState headingLevel={2} title={emptyTitle} benefit={emptyBody} />;
+  return (
+    <>
+      <ul className="m-0 grid list-none gap-4 p-0">
+        {list.items.map((item) => (
+          <Card as="li" key={item.id} className="grid gap-4">
+            {children(item)}
+          </Card>
+        ))}
+      </ul>
+      {list.hasMore ? (
+        <div className="mt-4">
+          <LoadMore count={list.items.length} hasMore loading={list.loadingMore} error={list.moreError} onLoadMore={list.loadMore} allowAuto={false} />
+        </div>
+      ) : null}
+    </>
+  );
 }
 
 function ListSkeleton() {
@@ -271,132 +339,209 @@ function ListSkeleton() {
   );
 }
 
-function QueuePanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
+type Reported = Pick<QueueItem, 'openReports' | 'firstReportedAt' | 'reasons' | 'details'>;
+
+/** Ce que les signalants ont dit : nombre, motifs, précisions. */
+function ReportSummary({ item }: { item: Reported }) {
   const t = useTranslations('community');
   const locale = useLocale();
-  const { token } = useCommunity();
   const reasonOf = useReasonLabel();
-  const load = useCallback(() => moderationApi.queue(token), [token]);
-  const state = useLoader(load, version);
-  if (!state) return <ListSkeleton />;
-  if (state.error) return <CommunityNotice errorKey={state.error} severity="urgent" />;
-  const items: QueueItem[] = state.data?.items ?? [];
-  if (items.length === 0) return <EmptyState headingLevel={2} title={t('moderation.queueEmptyTitle')} benefit={t('moderation.queueEmptyBody')} />;
   return (
-    <ul className="m-0 grid list-none gap-4 p-0">
-      {items.map((item) => (
-        <Card as="li" key={`${item.targetType}-${item.targetId}`} className="grid gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="danger" dot>
-              {t('moderation.openReports', { count: item.openReports })}
+    <>
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge tone="danger" dot>
+          {t('moderation.openReports', { count: item.openReports })}
+        </Badge>
+        {item.firstReportedAt ? <span className="font-mono text-meta text-ink-2">{t('moderation.firstReport', { date: formatLongDate(item.firstReportedAt, locale) })}</span> : null}
+      </div>
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={t('moderation.reasonsLabel')}>
+        {Object.entries(item.reasons).map(([reason, count]) => (
+          <li key={reason}>
+            <Badge>
+              {reasonOf(reason)} · <span className="font-mono">{count}</span>
             </Badge>
-            {item.firstReportedAt ? <span className="font-mono text-meta text-ink-2">{t('moderation.firstReport', { date: formatLongDate(item.firstReportedAt, locale) })}</span> : null}
-          </div>
-          <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={t('moderation.reasonsLabel')}>
-            {Object.entries(item.reasons).map(([reason, count]) => (
-              <li key={reason}>
-                <Badge>
-                  {reasonOf(reason)} · <span className="font-mono">{count}</span>
-                </Badge>
-              </li>
-            ))}
-          </ul>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function ReportDetails({ details }: { details: Reported['details'] }) {
+  const t = useTranslations('community');
+  const locale = useLocale();
+  const reasonOf = useReasonLabel();
+  if (details.length === 0) return null;
+  return (
+    <details className="text-ui">
+      <summary className="flex min-h-11 cursor-pointer items-center text-accent-text">{t('moderation.details', { count: details.length })}</summary>
+      <ul className="m-0 mt-2 grid list-none gap-2 p-0">
+        {details.map((d, i) => (
+          <li key={i} className="grid gap-0.5 border-l border-line pl-3">
+            <span className="text-meta text-ink-2">
+              {reasonOf(d.reason)} · <span className="font-mono">{formatLongDate(d.createdAt, locale)}</span>
+            </span>
+            {d.details ? <PlainText text={d.details} className="text-ui text-ink" /> : null}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+const contentId = (item: ModerationContent) => `${item.targetType}-${item.targetId}`;
+
+function QueuePanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
+  const t = useTranslations('community');
+  const list = useQueue('queue', version, moderationApi.queue, contentId);
+  return (
+    <QueueList list={list} emptyTitle={t('moderation.queueEmptyTitle')} emptyBody={t('moderation.queueEmptyBody')}>
+      {(item) => (
+        <>
+          <ReportSummary item={item} />
           <ContentBlock content={item} />
-          {item.details.length > 0 ? (
-            <details className="text-ui">
-              <summary className="cursor-pointer text-accent-text">{t('moderation.details', { count: item.details.length })}</summary>
-              <ul className="m-0 mt-2 grid list-none gap-2 p-0">
-                {item.details.map((d, i) => (
-                  <li key={i} className="grid gap-0.5 border-l border-line pl-3">
-                    <span className="text-meta text-ink-2">
-                      {reasonOf(d.reason)} · <span className="font-mono">{formatLongDate(d.createdAt, locale)}</span>
-                    </span>
-                    {d.details ? <PlainText text={d.details} className="text-ui text-ink" /> : null}
+          <ReportDetails details={item.details} />
+          <ContentActions content={item} onAction={onAction} withDismiss />
+        </>
+      )}
+    </QueueList>
+  );
+}
+
+function MembersPanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
+  const t = useTranslations('community');
+  const locale = useLocale();
+  const titleOf = useDecisionTitle();
+  const list = useQueue('members', version, moderationApi.members, (member: ReportedMember) => member.handle);
+  return (
+    <QueueList list={list} emptyTitle={t('moderation.membersEmptyTitle')} emptyBody={t('moderation.membersEmptyBody')}>
+      {(member) => (
+        <>
+          <ReportSummary item={member} />
+          <div className="flex flex-wrap items-center gap-3">
+            <CommunityAvatar url={member.avatarUrl} size={56} />
+            <div className="grid min-w-0 gap-0.5">
+              <Link href={communityProfilePath(member.handle)} className="inline-flex min-h-11 items-center font-display text-h4 font-semibold text-ink no-underline hover:text-accent-text hover:underline">
+                @{member.handle}
+              </Link>
+              <span className="text-meta text-ink-2">{t('member.since', { date: formatLongDate(member.memberSince, locale) })}</span>
+              {member.suspendedUntil ? (
+                <span className="text-meta text-warn">{t('moderation.suspendedUntil', { date: formatLongDate(member.suspendedUntil, locale) })}</span>
+              ) : null}
+            </div>
+          </div>
+          <ReportDetails details={member.details} />
+          {member.decisions.length > 0 ? (
+            <div className="grid gap-1">
+              <p className="m-0 text-meta text-ink-2">{t('moderation.pastDecisions')}</p>
+              <ul className="m-0 grid list-none gap-1 p-0 text-ui text-ink">
+                {member.decisions.map((d) => (
+                  <li key={d.id}>
+                    {titleOf(d)} · <span className="font-mono text-meta text-ink-2">{formatLongDate(d.createdAt, locale)}</span>
                   </li>
                 ))}
               </ul>
-            </details>
+            </div>
           ) : null}
-          <ContentActions content={item} onAction={onAction} withDismiss />
-        </Card>
-      ))}
-    </ul>
+          {member.isMe ? (
+            <BlockedNote>{t('moderation.ownProfile')}</BlockedNote>
+          ) : (
+            <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+              {member.avatarUrl ? (
+                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'removeAvatar', handle: member.handle })}>
+                  {t('moderation.actions.removeAvatar.short')}
+                </Button>
+              ) : null}
+              <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'resetHandle', handle: member.handle })}>
+                {t('moderation.actions.resetHandle.short')}
+              </Button>
+              <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'dismissMember', handle: member.handle })}>
+                {t('moderation.actions.dismissMember.short')}
+              </Button>
+              <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'suspend', handle: member.handle })}>
+                {t('moderation.actions.suspend.shortMember')}
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+    </QueueList>
   );
 }
 
 function HiddenPanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
   const t = useTranslations('community');
-  const { token } = useCommunity();
-  const load = useCallback(() => moderationApi.hidden(token), [token]);
-  const state = useLoader(load, version);
-  if (!state) return <ListSkeleton />;
-  if (state.error) return <CommunityNotice errorKey={state.error} severity="urgent" />;
-  const items = state.data?.items ?? [];
-  if (items.length === 0) return <EmptyState headingLevel={2} title={t('moderation.hiddenEmptyTitle')} benefit={t('moderation.hiddenEmptyBody')} />;
+  const list = useQueue('hidden', version, moderationApi.hidden, contentId);
   return (
-    <ul className="m-0 grid list-none gap-4 p-0">
-      {items.map((item) => (
-        <Card as="li" key={`${item.targetType}-${item.targetId}`} className="grid gap-4">
+    <QueueList list={list} emptyTitle={t('moderation.hiddenEmptyTitle')} emptyBody={t('moderation.hiddenEmptyBody')}>
+      {(item) => (
+        <>
           <ContentBlock content={item} />
           <ContentActions content={item} onAction={onAction} />
-        </Card>
-      ))}
-    </ul>
+        </>
+      )}
+    </QueueList>
   );
 }
 
 function AppealsPanel({ version, onAction }: { version: number; onAction: (a: PendingAction) => void }) {
   const t = useTranslations('community');
   const locale = useLocale();
-  const { token } = useCommunity();
   const titleOf = useDecisionTitle();
   const reasonOf = useReasonLabel();
-  const load = useCallback(() => moderationApi.appeals(token), [token]);
-  const state = useLoader(load, version);
-  if (!state) return <ListSkeleton />;
-  if (state.error) return <CommunityNotice errorKey={state.error} severity="urgent" />;
-  const items: AppealItem[] = state.data?.items ?? [];
-  if (items.length === 0) return <EmptyState headingLevel={2} title={t('moderation.appealsEmptyTitle')} benefit={t('moderation.appealsEmptyBody')} />;
+  const statementOf = useStatementText();
+  const list = useQueue('appeals', version, moderationApi.appeals, (appeal: AppealItem) => appeal.id);
   return (
-    <ul className="m-0 grid list-none gap-4 p-0">
-      {items.map((item) => (
-        <Card as="li" key={item.id} className="grid gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-medium text-ink">{titleOf(item)}</span>
-            <AppealBadge status={item.appealStatus} />
-            <span className="font-mono text-meta text-ink-2">{formatLongDate(item.createdAt, locale)}</span>
-            {item.subjectHandle ? <span className="text-meta text-ink-2">@{item.subjectHandle}</span> : null}
-          </div>
-          <dl className="m-0 grid gap-3">
-            <div className="grid gap-0.5">
-              <dt className="text-meta text-ink-2">{t('decisions.facts.reason')}</dt>
-              <dd className="m-0 text-ui text-ink">{reasonOf(item.reason)}</dd>
+    <QueueList list={list} emptyTitle={t('moderation.appealsEmptyTitle')} emptyBody={t('moderation.appealsEmptyBody')}>
+      {(item) => {
+        const irreversible = item.action === 'DELETE' && item.targetType !== 'USER';
+        return (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-medium text-ink">{titleOf(item)}</span>
+              <AppealBadge status={item.appealStatus} />
+              <span className="font-mono text-meta text-ink-2">{formatLongDate(item.createdAt, locale)}</span>
+              {item.subjectHandle ? <span className="text-meta text-ink-2">@{item.subjectHandle}</span> : null}
             </div>
-            <div className="grid gap-0.5">
-              <dt className="text-meta text-ink-2">{t('decisions.statementTitle')}</dt>
-              <dd className="m-0">
-                <PlainText text={item.statement} className="text-ui text-ink" />
-              </dd>
-            </div>
-            <div className="grid gap-0.5">
-              <dt className="text-meta text-ink-2">{t('moderation.appealText')}</dt>
-              <dd className="m-0">
-                <PlainText text={item.appealText ?? ''} className="rounded-control bg-sunken px-3 py-2 text-ui text-ink" as="blockquote" />
-              </dd>
-            </div>
-          </dl>
-          {item.content ? <ContentBlock content={item.content} /> : null}
-          <div className="flex flex-wrap gap-2 border-t border-line pt-3">
-            <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'reverse', appealId: item.id, handle: item.subjectHandle ?? '' })}>
-              {t('moderation.actions.reverse.short')}
-            </Button>
-            <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'uphold', appealId: item.id, handle: item.subjectHandle ?? '' })}>
-              {t('moderation.actions.uphold.short')}
-            </Button>
-          </div>
-        </Card>
-      ))}
-    </ul>
+            <dl className="m-0 grid gap-3">
+              <div className="grid gap-0.5">
+                <dt className="text-meta text-ink-2">{t('decisions.facts.reason')}</dt>
+                <dd className="m-0 text-ui text-ink">{reasonOf(item.reason)}</dd>
+              </div>
+              <div className="grid gap-0.5">
+                <dt className="text-meta text-ink-2">{t('decisions.statementTitle')}</dt>
+                <dd className="m-0">
+                  <PlainText text={statementOf(item)} className="text-ui text-ink" />
+                </dd>
+              </div>
+              <div className="grid gap-0.5">
+                <dt className="text-meta text-ink-2">
+                  {t('moderation.appealText')}
+                  {item.appealedAt ? <span className="font-mono"> · {formatLongDate(item.appealedAt, locale)}</span> : null}
+                </dt>
+                <dd className="m-0">
+                  <PlainText text={item.appealText ?? ''} className="rounded-control bg-sunken px-3 py-2 text-ui text-ink" as="blockquote" />
+                </dd>
+              </div>
+            </dl>
+            {item.content ? <ContentBlock content={item.content} /> : null}
+            {irreversible ? <p className="m-0 text-ui text-ink-2">{t('moderation.appealDeleted')}</p> : null}
+            {item.blockedBy ? (
+              <BlockedNote>{t(`moderation.blockedBy.${item.blockedBy}`)}</BlockedNote>
+            ) : (
+              <div className="flex flex-wrap gap-2 border-t border-line pt-3">
+                <Button size="sm" variant="secondary" onClick={() => onAction({ kind: 'reverse', appealId: item.id, handle: item.subjectHandle ?? '', irreversible })}>
+                  {t('moderation.actions.reverse.short')}
+                </Button>
+                <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'uphold', appealId: item.id, handle: item.subjectHandle ?? '' })}>
+                  {t('moderation.actions.uphold.short')}
+                </Button>
+              </div>
+            )}
+          </>
+        );
+      }}
+    </QueueList>
   );
 }
 
@@ -406,10 +551,9 @@ function LogPanel({ version, onAction }: { version: number; onAction: (a: Pendin
   const { token } = useCommunity();
   const titleOf = useDecisionTitle();
   const reasonOf = useReasonLabel();
+  const statementOf = useStatementText();
   const fetchPage = useCallback((cursor: string | null) => moderationApi.log(token, cursor), [token]);
   const list = useCursorList<LogItem>(`log-${version}`, fetchPage);
-  // Instant de référence (suspension encore en cours ?), figé au montage du panneau.
-  const [now] = useState(() => Date.now());
   if (list.loading) return <ListSkeleton />;
   if (list.error) return <CommunityNotice errorKey={list.error} severity="urgent" onRetry={list.retry} />;
   if (list.items.length === 0) return <EmptyState headingLevel={2} title={t('moderation.logEmptyTitle')} benefit={t('moderation.logEmptyBody')} />;
@@ -430,10 +574,10 @@ function LogPanel({ version, onAction }: { version: number; onAction: (a: Pendin
               <span>{item.operatorHandle ? t('moderation.by', { handle: item.operatorHandle }) : item.automated ? t('moderation.byAutomation') : t('moderation.byTeam')}</span>
               {item.notifiedAt ? null : <span className="text-warn">{t('moderation.notNotified')}</span>}
             </span>
-            <PlainText text={item.statement} clamp className="text-ui text-ink" />
-            {item.action === 'SUSPEND' && item.subjectHandle && item.suspendedUntil && new Date(item.suspendedUntil).getTime() > now ? (
+            <PlainText text={statementOf(item)} clamp className="text-ui text-ink" />
+            {item.canLift ? (
               <div>
-                <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'unsuspend', handle: item.subjectHandle! })}>
+                <Button size="sm" variant="quiet" onClick={() => onAction({ kind: 'unsuspend', decisionId: item.id, handle: item.subjectHandle ?? '' })}>
                   {t('moderation.actions.unsuspend.short')}
                 </Button>
               </div>
@@ -446,7 +590,16 @@ function LogPanel({ version, onAction }: { version: number; onAction: (a: Pendin
   );
 }
 
-const TABS = ['queue', 'hidden', 'appeals', 'log'] as const;
+const TABS = ['queue', 'members', 'appeals', 'hidden', 'log'] as const;
+/** Files dont le nombre attend une décision ; les contenus masqués et le journal n'attendent rien. */
+const TAB_COUNTS: Partial<Record<(typeof TABS)[number], keyof ModerationCounts>> = { queue: 'reports', members: 'members', appeals: 'appeals' };
+
+function TabCount({ counts, tab }: { counts: ModerationCounts | null; tab: (typeof TABS)[number] }) {
+  const t = useTranslations('community');
+  const field = TAB_COUNTS[tab];
+  const count = counts && field ? counts[field] : 0;
+  return <CountPill count={count} active={false} label={t('nav.pending', { count })} />;
+}
 
 function ModerationView() {
   const t = useTranslations('community');
@@ -456,18 +609,23 @@ function ModerationView() {
   const [version, setVersion] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [allowed, setAllowed] = useState<boolean | null>(null);
+  const [counts, setCounts] = useState<ModerationCounts | null>(null);
 
-  // Accès : la file répond 403 à un compte qui n'est pas opérateur (ou dont l'e-mail n'est pas vérifié).
+  // Accès : l'API répond 403 à un compte qui n'est pas opérateur (ou dont l'e-mail n'est pas vérifié).
   useEffect(() => {
     let cancelled = false;
     moderationApi
-      .queue(token)
-      .then(() => !cancelled && setAllowed(true))
+      .counts(token)
+      .then((data) => {
+        if (cancelled) return;
+        setCounts(data);
+        setAllowed(true);
+      })
       .catch((err: unknown) => !cancelled && setAllowed(!(err instanceof ApiError && (err.status === 403 || err.status === 401))));
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, version]);
 
   if (allowed === null) return <ListSkeleton />;
   if (!allowed) {
@@ -477,21 +635,23 @@ function ModerationView() {
   return (
     <>
       <Tabs.Root value={tab} onValueChange={(v) => setTab(v as (typeof TABS)[number])} className="grid gap-5">
-        <Tabs.List aria-label={t('moderation.tabsLabel')} className="flex flex-wrap gap-1 border-b border-line">
+        <Tabs.List aria-label={t('moderation.tabsLabel')} className="flex flex-wrap gap-2">
           {TABS.map((value) => (
             <Tabs.Trigger
               key={value}
               value={value}
               className={cx(
-                '-mb-px min-h-11 border-b-2 px-3 text-ui font-medium transition-colors',
-                tab === value ? 'border-accent text-ink' : 'border-transparent text-ink-2 hover:text-ink',
+                'inline-flex min-h-11 items-center gap-1.5 rounded-control border px-3 text-ui font-medium transition-colors',
+                tab === value ? 'border-accent bg-accent-soft text-ink' : 'border-line bg-surface text-ink-2 hover:bg-sunken hover:text-ink',
               )}
             >
               {t(`moderation.tabs.${value}`)}
+              <TabCount counts={counts} tab={value} />
             </Tabs.Trigger>
           ))}
         </Tabs.List>
         <Tabs.Content value="queue">{tab === 'queue' ? <QueuePanel version={version} onAction={setAction} /> : null}</Tabs.Content>
+        <Tabs.Content value="members">{tab === 'members' ? <MembersPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="hidden">{tab === 'hidden' ? <HiddenPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="appeals">{tab === 'appeals' ? <AppealsPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
         <Tabs.Content value="log">{tab === 'log' ? <LogPanel version={version} onAction={setAction} /> : null}</Tabs.Content>
@@ -503,6 +663,7 @@ function ModerationView() {
         onDone={(message) => {
           setAction(null);
           setVersion((v) => v + 1);
+          void refreshCommunityStatus(token);
           setToast(message);
         }}
       />
@@ -511,14 +672,14 @@ function ModerationView() {
   );
 }
 
-/** File de modération (opérateurs) : signalements, contenus masqués, recours, journal. */
+/** File de modération (opérateurs) : contenus et membres signalés, recours, contenus masqués, journal. */
 export default function CommunityModerationPage() {
   const t = useTranslations('community');
   return (
     <CommunityGate>
       <CommunityPage>
-        <BackLink href="/communaute/profil">{t('profile.back')}</BackLink>
         <SectionHeader title={t('moderation.title')} description={t('moderation.lead')} />
+        <CommunityNav current="moderation" />
         <ModerationView />
       </CommunityPage>
     </CommunityGate>

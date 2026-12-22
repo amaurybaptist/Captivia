@@ -140,9 +140,13 @@ export function publicAnimalPath(slug: string): string {
   return IS_MOBILE_BUILD ? `/animal-public?slug=${enc(slug)}` : `/animal-public/${enc(slug)}`;
 }
 
-/** Publication de la communauté : `/communaute/publication/<id>` (web) ou `/communaute/publication?id=<id>` (app). */
-export function communityPostPath(id: string): string {
-  return IS_MOBILE_BUILD ? `/communaute/publication?id=${enc(id)}` : `/communaute/publication/${enc(id)}`;
+/**
+ * Publication de la communauté : `/communaute/publication/<id>` (web) ou `/communaute/publication?id=<id>`
+ * (app) ; avec `commentId`, la page s'ouvre sur cette réponse.
+ */
+export function communityPostPath(id: string, commentId?: string | null): string {
+  const page = IS_MOBILE_BUILD ? `/communaute/publication?id=${enc(id)}` : `/communaute/publication/${enc(id)}`;
+  return commentId ? `${page}#reponse-${enc(commentId)}` : page;
 }
 
 /** Profil public d'un membre : `/communaute/u/<pseudo>` (web) ou `/communaute/u?handle=<pseudo>` (app). */

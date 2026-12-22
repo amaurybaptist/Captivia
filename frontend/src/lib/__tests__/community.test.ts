@@ -80,6 +80,7 @@ describe('codes d’erreur → messages', () => {
     [413, 'MEDIA_TOO_LARGE', 'mediaTooLarge'],
     [400, 'MEDIA_INVALID_IMAGE', 'mediaInvalid'],
     [400, 'COMMUNITY_CANNOT_REPORT_OWN', 'cannotReportOwn'],
+    [409, 'COMMUNITY_EDIT_LOCKED', 'editLocked'],
     [400, 'COMMUNITY_APPEAL_NOT_ALLOWED', 'appealNotAllowed'],
     [503, 'MEDIA_BUSY', 'mediaBusy'],
     [403, 'GUEST_ACCOUNT', 'guest'],

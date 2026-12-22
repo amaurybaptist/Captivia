@@ -282,7 +282,8 @@ export class MarkReadDto {
   ids?: string[];
 
   @ApiPropertyOptional({
-    description: 'Publication ouverte : ses lignes sont lues, sauf les décisions',
+    description:
+      'Publication ouverte : ses lignes sont lues, sauf les décisions',
   })
   @IsOptional()
   @IsUUID()
