@@ -256,7 +256,7 @@ describe('thème « Comprendre son animal »', () => {
     options: ['Juste', 'Faux A', 'Faux B', 'Faux C'],
     explanation: `Explication ${i}`,
     animal: { ...ostrich, taxon: `Canis ${i}`, name: 'Chien', sheetId: null },
-    companion: { didYouKnow: 'Il se lèche la truffe.', href: '/dangers?groupe=dog', group: 'mammal', caption: null, wholeGroup: false },
+    companion: { didYouKnow: 'Il se lèche la truffe.', href: '/dangers?groupe=dog', group: 'mammal', wholeGroup: false },
   }));
 
   it('se choisit en partie libre, explique et mène à la page de l’app, sans photo à vide', async () => {

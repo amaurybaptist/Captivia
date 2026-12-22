@@ -19,7 +19,6 @@ export function companionLink(question: CompanionQuestion, animal?: { speciesId?
 export function toContentQuestion(question: CompanionQuestion): ContentQuestion {
   const { options, answer, image, species, scope } = question;
   const wholeGroup = scope !== null;
-  const caption = image?.caption ?? null;
   return {
     id: question.id,
     theme: 'companions',
@@ -36,7 +35,7 @@ export function toContentQuestion(question: CompanionQuestion): ContentQuestion 
       adwUrl: null,
       image: image ?? null,
     },
-    companion: { didYouKnow: question.didYouKnow, href: companionLink(question), group: question.group, caption, wholeGroup },
+    companion: { didYouKnow: question.didYouKnow, href: companionLink(question), group: question.group, wholeGroup },
   };
 }
 

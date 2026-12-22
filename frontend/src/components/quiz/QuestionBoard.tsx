@@ -190,7 +190,7 @@ export default function QuestionBoard(props: QuestionBoardProps) {
                 )}
               </div>
               {sidePhoto ? (
-                <Figure {...photoOf(question.animal, companion?.caption ?? question.animal.name)} ratio="4/3" fallbackKind={silhouetteOf(question)} caption={companion?.caption ?? undefined} sizes="(min-width: 640px) 14rem, 100vw" />
+                <Figure {...photoOf(question.animal, question.animal.name)} ratio="4/3" fallbackKind={silhouetteOf(question)} sizes="(min-width: 640px) 14rem, 100vw" className="self-start" />
               ) : null}
             </div>
           ) : null}

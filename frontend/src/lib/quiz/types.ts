@@ -64,8 +64,6 @@ export interface CompanionExtra {
   href: string | null;
   /** Groupe zoologique, pour la silhouette sans photo. */
   group: 'mammal' | 'bird' | 'reptile' | 'amphibian' | 'fish' | 'invertebrate';
-  /** Ce que montre la photo. */
-  caption: string | null;
   /** La question vaut pour tout un groupe : aucun nom latin n'y a sa place. */
   wholeGroup: boolean;
 }
