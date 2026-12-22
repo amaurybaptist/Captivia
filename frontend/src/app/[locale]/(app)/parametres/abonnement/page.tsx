@@ -186,7 +186,7 @@ export default function AbonnementPage() {
         <span className="sr-only"> {t('plans.newTab')}</span>
       </ExternalLink>
     ) : null;
-  } else if (guest) {
+  } else if (guest && onSale) {
     // Invité : l'achat exige d'abord un compte (l'API répond 403 GUEST_ACCOUNT).
     premiumFooter = <GuestFeatureNote>{t('guest.subscriptionNote')}</GuestFeatureNote>;
   } else if (native) {
