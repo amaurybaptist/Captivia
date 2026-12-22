@@ -24,9 +24,12 @@ la page consultée. Une valeur sans citation vaut `null` et ne s'affiche pas.
 
 ```sh
 cd frontend
-node scripts/build-habitat-data.mjs           # régénère src/content/habitat/{species,rules,match}.json
+node scripts/build-habitat-data.mjs           # régénère src/content/habitat/{species,rules,match,readings}.json
 node scripts/build-habitat-data.mjs --check   # échoue si le contenu publié n'est plus à jour (lancé par Jest)
 ```
+
+`readings.json` porte les seules plages comparées aux relevés d'un animal (page « Paramètres de vie »,
+`src/lib/habitat/readings/`) : chaque borne y est écrite en toutes lettres par une page citée.
 
 Pour ajouter une espèce ou corriger une valeur : modifier `HABITAT-SOURCES.json` avec sa citation, relancer le
 script, ajouter les textes `habitatStudio.warnings.<espèce>` dans les six langues, puis lancer

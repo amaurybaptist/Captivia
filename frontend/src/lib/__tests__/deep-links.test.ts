@@ -65,6 +65,12 @@ describe('mapWebUrlToAppRoute — fiches et pages dynamiques', () => {
     expect(map('/it/mes-animaux/abc/carnet')).toBe('/it/mes-animaux/carnet/?id=abc');
   });
 
+  it('relevés d’habitat et dépenses', () => {
+    expect(map('/mes-animaux/abc/releves')).toBe('/fr/mes-animaux/releves/?id=abc');
+    expect(map('/de/mes-animaux/releves/?id=abc')).toBe('/de/mes-animaux/releves/?id=abc');
+    expect(map('/it/depenses?animal=abc&autre=1')).toBe('/it/depenses/?animal=abc');
+  });
+
   it("formes déjà converties de l'app", () => {
     expect(map('/fr/mes-animaux/detail?id=abc')).toBe('/fr/mes-animaux/detail/?id=abc');
     expect(map('/mes-animaux/carnet/?id=abc')).toBe('/fr/mes-animaux/carnet/?id=abc');

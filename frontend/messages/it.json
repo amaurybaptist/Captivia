@@ -1403,7 +1403,8 @@
     "speciesSearchDescription": "Cerca una specie e apri la sua scheda: alimentazione, habitat, comportamento, salute e normativa, con le fonti.",
     "communityTitle": "Community",
     "habitatTitle": "Progetta l’habitat: acquario e terrario in 3D",
-    "habitatDescription": "Acquario o terrario in 3D e in scala, con parametri in base alle misure, elenco dell’attrezzatura e fonti. Aperto a tutti, senza account."
+    "habitatDescription": "Acquario o terrario in 3D e in scala, con parametri in base alle misure, elenco dell’attrezzatura e fonti. Aperto a tutti, senza account.",
+    "readingsTitle": "Parametri dell’habitat"
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -3318,5 +3319,112 @@
     "habitat": "Progetta l’habitat",
     "guides": "Guide",
     "quiz": "Quiz"
+  },
+  "habitatReadings": {
+    "title": "Parametri dell’habitat",
+    "leadKnown": "{kind} di {name}: ogni misura è confrontata con l’intervallo pubblicato per la sua specie.",
+    "leadUnknown": "{kind} di {name}: ciò che misuri e come cambia nel tempo.",
+    "kindLabel": "Tipo di habitat",
+    "kindHint": "Determina le misure proposte. La tua scelta resta su questo dispositivo.",
+    "kinds": {
+      "freshwater": "Acquario d’acqua dolce",
+      "marine": "Acquario marino",
+      "terrarium": "Terrario",
+      "aquaterrarium": "Acquaterrario"
+    },
+    "formTitle": "Nuova misurazione",
+    "fields": {
+      "temperatureWater": "Temperatura dell’acqua",
+      "temperatureCool": "Temperatura, lato fresco",
+      "temperatureAir": "Temperatura",
+      "hotspotC": "Punto caldo",
+      "humidity": "Umidità",
+      "ph": "pH",
+      "salinity": "Densità dell’acqua",
+      "ammonia": "Ammoniaca",
+      "nitrite": "Nitriti (NO₂)",
+      "nitrate": "Nitrati (NO₃)",
+      "gh": "Durezza totale (GH)",
+      "kh": "Durezza carbonatica (KH)",
+      "waterChangePercent": "Cambio d’acqua"
+    },
+    "moreFields": "Altre misure",
+    "waterChangeOther": "Cambio d’acqua, altra percentuale",
+    "last": "Ultimo valore:",
+    "expected": "Intervallo: {range}",
+    "status": {
+      "within": "Nell’intervallo",
+      "above": "Sopra",
+      "below": "Sotto"
+    },
+    "hint": {
+      "within": "Nell’intervallo ({range})",
+      "above": "Sopra l’intervallo ({range})",
+      "below": "Sotto l’intervallo ({range})"
+    },
+    "takenAt": "Data e ora della misurazione",
+    "changeDate": "Adesso · modifica",
+    "addNotes": "Aggiungi una nota",
+    "notes": "Nota",
+    "submit": "Salva la misurazione",
+    "saved": "Misurazione salvata.",
+    "errors": {
+      "empty": "Annota almeno una misura.",
+      "unreadable": "Scrivi un numero, per esempio 7,2.",
+      "outOfBounds": "Tra {min} e {max}.",
+      "future": "Scegli una data passata.",
+      "archived": "Questo animale è archiviato: le sue misurazioni non si modificano più."
+    },
+    "emptyTitle": "Ancora nessuna misurazione",
+    "emptyWater": "Annota ciò che indicano il termometro e i test dell’acqua. Dalla seconda misurazione, una curva mostra che cosa cambia.",
+    "emptyAir": "Annota ciò che indicano il termometro e l’igrometro. Dalla seconda misurazione, una curva mostra che cosa cambia.",
+    "outsideTitle": "{count, plural, one {Una misura fuori intervallo} other {# misure fuori intervallo}}",
+    "vet": "Se {name} mangia meno o si comporta diversamente dal solito, chiama il tuo veterinario.",
+    "curvesTitle": "Andamento",
+    "periodLabel": "Periodo mostrato",
+    "periods": {
+      "month": "30 giorni",
+      "halfYear": "6 mesi",
+      "all": "Tutto"
+    },
+    "rangeSpecies": "Intervallo per la sua specie: {range}.",
+    "rangeGeneral": "Riferimento generale per acquari: {range}.",
+    "night": "Di notte (dalle 20 alle 8), fino a {value} resta nell’intervallo.",
+    "dayOnly": "Una misurazione notturna (dalle 20 alle 8) non si confronta: la lampada è spenta.",
+    "tapWater": "Questo riferimento si aggiunge ai nitrati già presenti nell’acqua del rubinetto.",
+    "noRange": "Nessun intervallo pubblicato per questa misura: è mostrata senza valutazione.",
+    "weeklyRule": "Riferimento generale: {range} del volume ogni settimana.",
+    "advice": {
+      "halfDaily": "Finché questo valore non torna a zero, la RSPCA consiglia di cambiare metà dell’acqua ogni giorno e ripetere il test.",
+      "weekly": "I cambi d’acqua parziali aiutano a eliminare questi scarti. Riferimento: {range} del volume ogni settimana."
+    },
+    "source": "{count, plural, one {Fonte:} other {Fonti:}}",
+    "chartLabel": "{metric}: valori nel tempo",
+    "chartSummary": "{count, plural, one {# misurazione} other {# misurazioni}}, da {min} a {max}",
+    "onePoint": "Ancora una misurazione in questo periodo e la curva compare.",
+    "noneInPeriod": "Nessuna misurazione in questo periodo. Scegli «Tutto» per rivedere le più vecchie.",
+    "table": {
+      "open": "Vedi i valori in tabella",
+      "caption": "{metric}: tabella dei valori",
+      "date": "Data",
+      "value": "Valore",
+      "status": "Confronto"
+    },
+    "historyTitle": "Tutte le misurazioni",
+    "editTitle": "Modifica la misurazione",
+    "editOf": "Modifica la misurazione del {date}",
+    "deleteOf": "Elimina la misurazione del {date}",
+    "deleted": "Misurazione eliminata.",
+    "undo": "Ripristina",
+    "truncated": "Sono mostrate le {count} misurazioni più recenti.",
+    "archived": "{name} è archiviato: le sue misurazioni si consultano, senza modifiche.",
+    "loadErrorTitle": "Non è stato possibile caricare le misurazioni",
+    "notConcernedTitle": "Nessuna misurazione per questo animale",
+    "notConcernedText": "I parametri dell’habitat seguono l’acqua di un acquario o l’aria di un terrario.",
+    "backToSheet": "Torna alla scheda di {name}",
+    "cardAdd": "Annota una misurazione",
+    "cardOpen": "Vedi e aggiungi",
+    "cardLast": "Ultima misurazione: {when}.",
+    "cardEmpty": "Temperatura, umidità, pH: conserva le tue misure in un unico posto e confrontale con gli intervalli pubblicati, quando esistono."
   }
 }

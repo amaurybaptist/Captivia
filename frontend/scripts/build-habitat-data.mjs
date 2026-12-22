@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Données de l'atelier d'habitat : docs/HABITAT-SOURCES.json (citations complètes, relues) →
- * src/content/habitat/{species,rules,match}.json (valeurs et liens seulement, chargés par le navigateur).
+ * src/content/habitat/{species,rules,match,readings}.json (valeurs et liens seulement, chargés par le navigateur).
  *
  *   node scripts/build-habitat-data.mjs          écrit les fichiers
  *   node scripts/build-habitat-data.mjs --check  échoue s'ils ne sont pas à jour (test Jest)
@@ -16,6 +16,8 @@ const OUT = {
   rules: path('../src/content/habitat/rules.json'),
   // Correspondance nom scientifique → espèce de l'atelier, seule chargée par les fiches et les animaux.
   match: path('../src/content/habitat/match.json'),
+  // Plages comparées aux relevés d'habitat, chacune avec la page qui écrit ses chiffres.
+  readings: path('../src/content/habitat/readings.json'),
 };
 
 const GROUPS = {
@@ -73,6 +75,101 @@ function species(entry, adult) {
   };
 }
 
+/** Le nombre est écrit dans la citation : « 7 », « 7.0 », mais pas « 17 » ni « 7.5 ». */
+const states = (quote, value) => new RegExp(`(?<![\\d.])${String(value).replace('.', '\\.')}(?:\\.?0+)?(?!\\d|\\.\\d)`).test(quote);
+
+/** Ajoute en °C les valeurs qu'une citation ne donne qu'en °F (« 70–75°F » → « 21–24 »). */
+const celsius = (quote) =>
+  `${quote} ${[...quote.matchAll(/(\d+)(?:\s?[-–]\s?(\d+))?\s?°\s?F/g)].flatMap(([, ...f]) => f.filter(Boolean).map((v) => Math.round(((v - 32) * 5) / 9))).join(' ')}`;
+
+/**
+ * Plage et pages qui la publient : une seule quand une même page écrit les deux bornes, sinon une par
+ * borne. `prefer` départage les citations qui parlent d'autre chose avec les mêmes nombres.
+ */
+function range(section, min, max, { unit, prefer = /./ } = {}) {
+  let [low, high] = [number(min), number(max)];
+  if (low === null && high === null) return null;
+  // Une valeur unique est un plafond (« 29 °C maximum »), pas une plage d'un seul degré.
+  if (low === high) low = null;
+  const quotes = list(section.evidence)
+    .map((e) => ({ url: e.url, text: celsius(e.quote) }))
+    .filter(({ text }) => unit.test(text));
+  const best = (test) => (quotes.find(({ text }) => prefer.test(text) && test(text)) ?? quotes.find(({ text }) => test(text)))?.url;
+  const bounds = [low, high].filter((v) => v !== null);
+  const both = best((text) => bounds.every((v) => states(text, v)));
+  const sources = both ? [both] : bounds.map((v) => best((text) => states(text, v)));
+  if (sources.some((s) => !s)) throw new Error(`plage ${low}–${high} sans citation qui l'écrive`);
+  return { min: low, max: high, sources: [...new Set(sources)] };
+}
+
+const TEMPERATURE = /°|º|\bo C\b|\d ?C\b|\d[-–]\d/;
+
+/** Plafond écrit dans la fiche de l'espèce : « Nitrate: Not to exceed 40 mg per litre », « Ammonia: Zero mg ». */
+function ceiling(section, label) {
+  for (const { quote, url: source } of list(section.evidence)) {
+    const found = new RegExp(`${label}: (?:(Zero)|Not to exceed (\\d+)) mg per litre`).exec(quote);
+    if (found) return { min: null, max: found[1] ? 0 : Number(found[2]), sources: [source] };
+  }
+  return null;
+}
+
+/** Plages d'une espèce, par mesure d'un relevé. */
+function readingNeeds({ id, water, air }) {
+  try {
+    return {
+      ...(water && {
+        water: {
+          temperature: range(water, water.tempMin, water.tempMax, { unit: TEMPERATURE }),
+          ph: range(water, water.phMin, water.phMax, { unit: /pH|range/ }),
+          gh: range(water, water.hardnessMinDgh, water.hardnessMaxDgh, { unit: /hardness|dGH|dH/i }),
+          salinity: range(water, water.salinityMin, water.salinityMax, { unit: /salinity/i }),
+          ammonia: ceiling(water, 'Ammonia'),
+          nitrite: ceiling(water, 'Nitrite'),
+          nitrate: ceiling(water, 'Nitrate'),
+        },
+      }),
+      ...(air && {
+        air: {
+          basking: range(air, air.baskingMin, air.baskingMax, { unit: TEMPERATURE, prefer: air.baskingMin === air.baskingMax ? /maximum/i : /bask|warm hide/i }),
+          cool: range(air, air.coolMin, air.coolMax, { unit: TEMPERATURE, prefer: /cool|general/i }),
+          warm: range(air, air.warmMin, air.warmMax, { unit: TEMPERATURE }),
+          // Seul le plancher de nuit sert : la plage de jour reste bonne la nuit, elle descend plus bas.
+          night: range(air, air.nightMin, null, { unit: TEMPERATURE, prefer: /night/i }),
+          humidity: range(air, air.humidityMin, air.humidityMax, { unit: /humid|misting|mist|percent|%/i }),
+        },
+      }),
+    };
+  } catch (error) {
+    throw new Error(`${id} : ${error.message}`);
+  }
+}
+
+function readings(data) {
+  const rule = (code) => {
+    const { min, max, evidence } = data.rules.find((r) => r.code === code);
+    // Une page par borne écrite : la règle réunit plusieurs publications.
+    const bounds = [number(min), number(max)].filter((v) => v !== null);
+    const sources = bounds.map((v) => list(evidence).find((e) => states(e.quote, v))?.url).filter(Boolean);
+    return { min: number(min) || null, max: number(max), sources: [...new Set(sources)] };
+  };
+  const weekly = data.rules.find((r) => r.code === 'water_change_percent_week');
+  return {
+    species: Object.fromEntries(
+      data.species.filter(({ id }) => GROUPS[id] !== 'mammal').map((entry) => [entry.id, { layout: entry.layout, ...readingNeeds(entry) }]),
+    ),
+    rules: {
+      ammonia: rule('ammonia_max'),
+      nitrite: rule('nitrite_max'),
+      nitrateFreshwater: rule('nitrate_max'),
+      nitrateMarine: rule('nitrate_max_marine_fish_only'),
+      waterChangeFreshwater: rule('water_change_percent_week'),
+      waterChangeMarine: rule('water_change_percent_week_marine'),
+      // Ammoniac ou nitrites détectés en eau douce : consigne de la RSPCA, citée dans la même règle.
+      halfWaterDaily: { min: null, max: null, sources: [list(weekly.evidence).find((e) => /change half of the water every day/.test(e.quote)).url] },
+    },
+  };
+}
+
 function build() {
   const data = JSON.parse(readFileSync(SOURCE, 'utf8'));
   const adults = new Map((data.adultSizes ?? []).map((a) => [a.id, a.adultLengthCm]));
@@ -82,6 +179,7 @@ function build() {
     rules: Object.fromEntries(
       data.rules.map((rule) => [rule.code, { code: rule.code, min: number(rule.min), max: number(rule.max), sources: [...new Set(list(rule.evidence).map((e) => e.url))] }]),
     ),
+    readings: readings(data),
   };
 }
 

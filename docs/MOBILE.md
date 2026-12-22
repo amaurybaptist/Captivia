@@ -572,6 +572,7 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | --- | --- |
 | `/mes-animaux/<id>`, `/en/mes-animaux/<id>` | `/fr/mes-animaux/detail/?id=<id>`, `/en/…` |
 | `/mes-animaux/<id>/carnet` | `/<locale>/mes-animaux/carnet/?id=<id>` |
+| `/mes-animaux/<id>/releves` | `/<locale>/mes-animaux/releves/?id=<id>` |
 | `/species/<id>` | `/<locale>/species/?id=<id>` |
 | `/animal-public/<slug>` (QR) | `/<locale>/animal-public/?slug=<slug>` |
 | `/reset-password?token=…`, `/verifier-email?token=…` | même page, seul `token` conservé |
