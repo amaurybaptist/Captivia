@@ -43,7 +43,7 @@ export function Upcoming({ items, animals, today, lastDay, ...row }: Props) {
       title={t('title')}
       titleId="upcoming-title"
       actions={
-        <Link href="/agenda" className={buttonClasses({ variant: 'quiet', size: 'sm', className: '-mr-3 min-h-11' })}>
+        <Link href="/agenda" className={buttonClasses({ variant: 'quiet', size: 'sm', className: '-mr-3 max-w-none! min-h-11' })}>
           {tToday('fullAgenda')}
         </Link>
       }

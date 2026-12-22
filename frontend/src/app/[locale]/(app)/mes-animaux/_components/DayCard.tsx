@@ -36,7 +36,7 @@ export function DayCard({ status, items, next, today, timeZone, showAnimal, onAd
     : null;
 
   const add = (
-    <Button variant="quiet" size="sm" className="-mr-3 min-h-11" onClick={onAdd}>
+    <Button variant="quiet" size="sm" className="-mr-3 max-w-none! min-h-11" onClick={onAdd}>
       <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
       {t('care.add')}
     </Button>

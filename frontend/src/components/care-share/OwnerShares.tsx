@@ -279,7 +279,7 @@ function ShareCard({
             ))}
           </ul>
           {notes.length > NOTES_FIRST ? (
-            <Button variant="quiet" size="sm" className="-ml-3 min-h-11" aria-expanded={all} onClick={() => setAll((value) => !value)}>
+            <Button variant="quiet" size="sm" className="-ml-3 max-w-none! min-h-11" aria-expanded={all} onClick={() => setAll((value) => !value)}>
               {all ? t('fewerNotes') : t('allNotes', { count: notes.length })}
             </Button>
           ) : null}

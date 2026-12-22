@@ -525,7 +525,7 @@ function Instructions({ text }: { text: string }) {
         {text}
       </p>
       {long ? (
-        <Button variant="quiet" size="sm" className="-ml-3 mt-1 min-h-11" aria-expanded={open} aria-controls="instructions-text" onClick={() => setOpen((value) => !value)}>
+        <Button variant="quiet" size="sm" className="-ml-3 mt-1 max-w-none! min-h-11" aria-expanded={open} aria-controls="instructions-text" onClick={() => setOpen((value) => !value)}>
           {t(open ? 'showLess' : 'showAll')}
         </Button>
       ) : null}

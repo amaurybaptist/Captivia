@@ -57,7 +57,7 @@ export function PersonalRemindersCard({ settings, save }: Props) {
       title={t('notifications.remindersTitle')}
       titleId="personal-title"
       actions={
-        <Button variant="quiet" size="sm" className="-ml-3 min-h-11 sm:-mr-3 sm:ml-0" onClick={() => setEditing({ previous: null, name: '' })}>
+        <Button variant="quiet" size="sm" className="-ml-3 max-w-none! min-h-11 sm:-mr-3 sm:ml-0" onClick={() => setEditing({ previous: null, name: '' })}>
           <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
           {t('notifications.addCustom')}
         </Button>
