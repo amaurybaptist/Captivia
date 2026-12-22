@@ -3,6 +3,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUUID,
   Matches,
   Max,
   MaxLength,
@@ -10,7 +11,7 @@ import {
   registerDecorator,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
-import { PartialType } from '@nestjs/swagger';
+import { OmitType, PartialType } from '@nestjs/swagger';
 import { IsValidDate } from '../../animals/dto/is-valid-date.decorator';
 import { CURRENCY_CODES } from '../currencies';
 
@@ -58,7 +59,36 @@ function IsExpenseDay() {
   };
 }
 
+/** Instant passé, avec fuseau. */
+function IsPastInstant() {
+  return (object: object, propertyName: string) => {
+    registerDecorator({
+      name: 'isPastInstant',
+      target: object.constructor,
+      propertyName,
+      validator: {
+        validate: (value: unknown): boolean =>
+          typeof value === 'string' &&
+          /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(value) &&
+          new Date(value).getTime() >= Date.UTC(EXPENSE_MIN_YEAR, 0, 1) &&
+          new Date(value).getTime() <= Date.now(),
+        defaultMessage: () => `${propertyName} must be a past instant`,
+      },
+    });
+  };
+}
+
 export class CreateExpenseDto {
+  /** Choisi par l'appareil : le même envoi répété ne crée qu'une dépense. */
+  @IsOptional()
+  @IsUUID()
+  id?: string;
+
+  /** Date de saisie d'une dépense supprimée puis rétablie : elle reprend sa place dans la liste. */
+  @IsOptional()
+  @IsPastInstant()
+  createdAt?: string;
+
   /** Montant dans la plus petite unité de la devise (centimes d'euro, yens…). */
   @IsInt()
   @Min(1)
@@ -93,9 +123,10 @@ export class CreateExpenseDto {
 }
 
 /** Champ absent : inchangé ; `null` : animal ou libellé retiré. */
-export class UpdateExpenseDto extends PartialType(CreateExpenseDto, {
-  skipNullProperties: false,
-}) {}
+export class UpdateExpenseDto extends PartialType(
+  OmitType(CreateExpenseDto, ['id', 'createdAt'] as const),
+  { skipNullProperties: false },
+) {}
 
 class ExpenseFiltersDto {
   @IsOptional()

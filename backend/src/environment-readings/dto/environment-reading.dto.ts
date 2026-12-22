@@ -4,6 +4,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUUID,
   Max,
   MaxLength,
   Min,
@@ -11,7 +12,7 @@ import {
   registerDecorator,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
-import { PartialType } from '@nestjs/swagger';
+import { OmitType, PartialType } from '@nestjs/swagger';
 import { IsValidDate } from '../../animals/dto/is-valid-date.decorator';
 
 export const READINGS_DEFAULT_LIMIT = 50;
@@ -76,6 +77,11 @@ function OptionalNumber(min: number, max: number) {
 
 /** Bornes identiques aux CHECK SQL de la table "EnvironmentReading". */
 export class CreateEnvironmentReadingDto {
+  /** Choisi par l'appareil : le même envoi répété ne crée qu'un relevé. */
+  @IsOptional()
+  @IsUUID()
+  id?: string;
+
   /** Absent : maintenant. */
   @ValidateIf((_, value) => value !== undefined)
   @IsDateString()
@@ -130,7 +136,7 @@ export class CreateEnvironmentReadingDto {
 
 /** Champ absent : inchangé ; `null` : effacé (sauf la date, toujours présente). */
 export class UpdateEnvironmentReadingDto extends PartialType(
-  CreateEnvironmentReadingDto,
+  OmitType(CreateEnvironmentReadingDto, ['id'] as const),
   { skipNullProperties: false },
 ) {}
 

@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import type { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as request from 'supertest';
@@ -16,6 +17,7 @@ interface Reading extends IdBody {
   notes: string | null;
 }
 interface Expense extends IdBody {
+  createdAt: string;
   amountCents: number;
   currency: string;
   category: string;
@@ -233,6 +235,37 @@ describe('E2E — relevés d’habitat et dépenses', () => {
       ).toBe(7);
     });
 
+    it('envoi répété avec le même identifiant : un seul relevé, le dernier contenu', async () => {
+      const id = randomUUID();
+      const takenAt = '2026-02-01T08:00:00.000Z';
+      const replies = await Promise.all(
+        [1, 2, 3].map(() =>
+          call('post', base(), owner.token, { id, takenAt, ph: 7, gh: 8 }),
+        ),
+      );
+      expect(replies.map((r) => r.status)).toEqual([201, 201, 201]);
+      // Corrigé puis renvoyé après une réponse perdue : la mesure retirée ne reste pas.
+      const fixed = await call('post', base(), owner.token, { id, ph: 7.2 });
+      expect(fixed.body).toMatchObject({ id, ph: 7.2, gh: null, takenAt });
+      expect(await prisma.environmentReading.count({ where: { id } })).toBe(1);
+
+      const foreign = await prisma.environmentReading.create({
+        data: { animalId: strangerAnimalId, takenAt: new Date(), ph: 7 },
+      });
+      await call('post', base(), owner.token, { id: foreign.id, ph: 1 }).expect(
+        409,
+      );
+      expect(
+        await prisma.environmentReading.findUnique({
+          where: { id: foreign.id },
+        }),
+      ).toMatchObject({ animalId: strangerAnimalId, ph: 7 });
+      await call('post', base(), owner.token, { id: 'x', ph: 7 }).expect(400);
+      await call('patch', `${base()}/${id}`, owner.token, {
+        id: randomUUID(),
+      }).expect(400);
+    });
+
     it('animal archivé : lecture oui, écriture 409', async () => {
       const { id } = bodyOf<IdBody>(
         await call('post', base(), owner.token, { ph: 7 }).expect(201),
@@ -311,6 +344,40 @@ describe('E2E — relevés d’habitat et dépenses', () => {
       });
       await call('delete', `${base}/${created.id}`, owner.token).expect(204);
       await call('get', `${base}/${created.id}`, owner.token).expect(404);
+    });
+
+    it('supprimer puis rétablir : même identifiant, même place, jamais de doublon', async () => {
+      const first = bodyOf<Expense>(
+        await call('post', base, owner.token, expense()).expect(201),
+      );
+      const second = bodyOf<Expense>(
+        await call('post', base, owner.token, expense()).expect(201),
+      );
+      await call('delete', `${base}/${first.id}`, owner.token).expect(204);
+      const { createdAt } = first;
+      const restore = expense({ id: first.id, createdAt });
+      const replies = await Promise.all([
+        call('post', base, owner.token, restore),
+        call('post', base, owner.token, restore),
+      ]);
+      expect(replies.map((r) => r.status)).toEqual([201, 201]);
+      const list = await call('get', base, owner.token).expect(200);
+      expect(bodyOf<{ items: Expense[] }>(list).items.map((e) => e.id)).toEqual(
+        [second.id, first.id],
+      );
+
+      // L'identifiant d'une dépense d'un autre compte : refusé, sans effet.
+      await call('post', base, stranger.token, restore).expect(409);
+      expect(
+        await prisma.expense.findUnique({ where: { id: first.id } }),
+      ).toMatchObject({ userId: owner.id, amountCents: 1000 });
+      const future = new Date(Date.now() + 60_000).toISOString();
+      await call(
+        'post',
+        base,
+        owner.token,
+        expense({ createdAt: future }),
+      ).expect(400);
     });
 
     it("dépense ou animal d'un autre compte → 404, sans effet", async () => {

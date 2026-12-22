@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { createOnce } from '../common/client-id';
 import {
   afterKeyset,
   decodeKeyset,
@@ -131,19 +132,29 @@ export class ExpensesService {
 
   async create(userId: string, dto: CreateExpenseDto) {
     await this.assertOwnAnimal(dto.animalId, userId);
-    const expense = await this.prisma.expense.create({
-      data: {
-        userId,
-        animalId: dto.animalId || null,
-        category: dto.category,
-        amountCents: dto.amountCents,
-        currency: dto.currency,
-        spentAt: new Date(dto.spentAt),
-        label: dto.label ?? null,
-      },
-      select: EXPENSE_SELECT,
-    });
-    return toExpense(expense);
+    const { id, createdAt } = dto;
+    const data = {
+      animalId: dto.animalId || null,
+      category: dto.category,
+      amountCents: dto.amountCents,
+      currency: dto.currency,
+      spentAt: new Date(dto.spentAt),
+      label: dto.label ?? null,
+      ...(createdAt ? { createdAt: new Date(createdAt) } : {}),
+    };
+    return createOnce(
+      id,
+      async () =>
+        toExpense(
+          await this.prisma.expense.create({
+            data: { ...data, id, userId },
+            select: EXPENSE_SELECT,
+          }),
+        ),
+      (known) =>
+        this.prisma.expense.updateMany({ where: { id: known, userId }, data }),
+      (known) => this.findOne(known, userId),
+    );
   }
 
   async update(id: string, userId: string, dto: UpdateExpenseDto) {

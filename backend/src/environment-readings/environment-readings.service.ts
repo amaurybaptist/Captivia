@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { createOnce } from '../common/client-id';
 import {
   afterKeyset,
   decodeKeyset,
@@ -93,15 +94,36 @@ export class EnvironmentReadingsService {
   ) {
     await this.assertWritable(animalId, userId);
     assertHasValue(dto);
-    const { takenAt, ...values } = dto;
-    return this.prisma.environmentReading.create({
-      data: {
-        ...values,
-        animalId,
-        takenAt: takenAt ? new Date(takenAt) : new Date(),
-      },
-      select: READING_SELECT,
-    });
+    const { id, takenAt, notes } = dto;
+    // Toutes les mesures sont écrites : un envoi répété après correction remplace le premier.
+    const values = {
+      ...Object.fromEntries(
+        READING_VALUE_FIELDS.map((field) => [field, dto[field] ?? null]),
+      ),
+      notes: notes ?? null,
+    };
+    return createOnce(
+      id,
+      () =>
+        this.prisma.environmentReading.create({
+          data: {
+            ...values,
+            id,
+            animalId,
+            takenAt: takenAt ? new Date(takenAt) : new Date(),
+          },
+          select: READING_SELECT,
+        }),
+      (known) =>
+        this.prisma.environmentReading.updateMany({
+          where: { id: known, animalId },
+          data: {
+            ...values,
+            ...(takenAt ? { takenAt: new Date(takenAt) } : {}),
+          },
+        }),
+      (known) => this.getReading(animalId, known),
+    );
   }
 
   async update(
