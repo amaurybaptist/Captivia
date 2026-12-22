@@ -1,5 +1,5 @@
 import { TextEncoder } from 'node:util';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 // jsdom ne fournit pas TextEncoder, dont la bibliothèque de QR code a besoin (tous les navigateurs l'ont).
 Object.assign(globalThis, { TextEncoder });
@@ -20,12 +20,16 @@ jest.mock('@/lib/share', () => ({ ...jest.requireActual('@/lib/share'), shareLin
 import { NextIntlClientProvider } from 'next-intl';
 import { api, type Animal, type LostNoticeInput, type LostNoticeState, type PublicLinkState } from '@/lib/api';
 import { localDayKey } from '@/lib/dates';
+import { requestLostNotice } from '@/components/animal-share/useNoticeAnchor';
 import ShareQrSection from '@/app/[locale]/(app)/mes-animaux/[id]/_components/ShareQrSection';
 import fr from '../../../messages/fr.json';
 
 const animal = { id: 'a1', name: 'Moka', speciesId: 1, sex: 'female', birthDate: '2021-06-15T00:00:00.000Z', photos: ['data:image/png;base64,AA'] } as Animal;
 const none: LostNoticeState = {
   active: false,
+  lapsed: false,
+  askStillLost: false,
+  onlineUntil: null,
   online: false,
   slug: null,
   url: null,
@@ -37,14 +41,16 @@ const none: LostNoticeState = {
   sterilized: false,
   identified: true,
   relay: true,
+  relayOffered: true,
   species: { commonName: 'Chat domestique', scientificName: 'Felis catus', category: 'mammifère', names: {} },
 };
 const active: LostNoticeState = {
   ...none,
   active: true,
+  onlineUntil: '2027-03-01',
   online: true,
   slug: 'abc',
-  url: 'https://app.example.test/fr/animal-public/abc',
+  url: 'https://app.example.test/animal-public/abc',
   since: '2026-12-01',
   place: 'Montreuil',
   message: 'Craintive',
@@ -65,6 +71,7 @@ describe('ShareQrSection', () => {
   const getLink = jest.spyOn(api, 'getAnimalPublicLink');
   const publish = jest.spyOn(api, 'publishLostNotice');
   const close = jest.spyOn(api, 'closeLostNotice');
+  const confirm = jest.spyOn(api, 'confirmLostNotice');
   const regenerate = jest.spyOn(api, 'regenerateAnimalPublicLink');
 
   beforeEach(() => {
@@ -73,6 +80,7 @@ describe('ShareQrSection', () => {
     getLink.mockReset().mockResolvedValue(linkOff);
     publish.mockReset().mockResolvedValue(active);
     close.mockReset().mockResolvedValue(none);
+    confirm.mockReset().mockResolvedValue(active);
     regenerate.mockReset().mockResolvedValue({ ...linkOn, slug: 'new' });
     shareLink.mockReset().mockResolvedValue('shared');
   });
@@ -113,6 +121,47 @@ describe('ShareQrSection', () => {
     expect(email).toHaveValue('compte@example.test');
   });
 
+  it('avis : « Hier » se choisit d’un geste', async () => {
+    const { form } = await openForm();
+    const now = new Date();
+    fireEvent.click(form.getByRole('button', { name: 'Hier' }));
+    expect(form.getByLabelText(/Perdue depuis le/)).toHaveValue(
+      localDayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)),
+    );
+  });
+
+  describe('raccourcis vers la carte', () => {
+    const scroll = jest.fn();
+    beforeEach(() => {
+      scroll.mockReset();
+      Element.prototype.scrollIntoView = scroll;
+    });
+    afterEach(() => window.history.replaceState(null, '', '/'));
+
+    it('#avis (lien de l’e-mail) amène la carte à l’écran, formulaire fermé', async () => {
+      window.history.replaceState(null, '', '#avis');
+      renderSection();
+      await waitFor(() => expect(scroll).toHaveBeenCalled());
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('menu de la fiche : ouvre le formulaire', async () => {
+      renderSection();
+      await screen.findByRole('button', { name: 'Signaler sa disparition' });
+      act(() => requestLostNotice());
+      expect(await screen.findByRole('dialog')).toBeInTheDocument();
+      expect(window.location.hash).toBe('#avis');
+    });
+
+    it('avis déjà en ligne : le raccourci montre la carte, sans nouveau formulaire', async () => {
+      getLost.mockResolvedValue(active);
+      window.history.replaceState(null, '', '#signaler');
+      renderSection();
+      await waitFor(() => expect(scroll).toHaveBeenCalled());
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
   it('avis : un numéro illisible ne passe pas à l’aperçu', async () => {
     const { form } = await openForm();
     fireEvent.click(form.getByLabelText('Par téléphone'));
@@ -143,7 +192,6 @@ describe('ShareQrSection', () => {
       'a1',
       't',
       expect.objectContaining<LostNoticeInput>({ since: localDayKey(new Date()), place: 'Montreuil', contact: '06 12 34 56 78', distinctiveMarks: 'Oreille fendue' }),
-      'fr',
     );
   });
 
@@ -153,6 +201,44 @@ describe('ShareQrSection', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Signaler sa disparition' }));
     expect(await screen.findByRole('radio', { name: /transmis par Captivia/ })).toBeDisabled();
     expect(screen.getByText(/une fois l’adresse e-mail de votre compte confirmée/)).toBeInTheDocument();
+  });
+
+  it('serveur sans envoi d’e-mails : le message transmis n’est pas proposé', async () => {
+    getLost.mockResolvedValue({ ...none, relay: false, relayOffered: false });
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Signaler sa disparition' }));
+    await screen.findByRole('radio', { name: 'Par téléphone' });
+    expect(screen.queryByText(/transmis par Captivia|e-mail de votre compte confirmée/)).not.toBeInTheDocument();
+  });
+
+  it('« Toujours perdu ? » : la date de fin est annoncée, un geste garde l’avis en ligne', async () => {
+    getLost.mockResolvedValue({ ...active, askStillLost: true });
+    renderSection();
+    expect(await screen.findByText('Moka est toujours perdue ?')).toBeInTheDocument();
+    expect(screen.getByText(/plus public à partir du 1 mars 2027/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Moka est retrouvée' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Oui, garder l’avis en ligne' }));
+    await waitFor(() => expect(screen.queryByText('Moka est toujours perdue ?')).not.toBeInTheDocument());
+    expect(confirm).toHaveBeenCalledWith('a1', 't');
+  });
+
+  it('avis resté sans réponse : dit qu’il est hors ligne, le remet en ligne en un geste', async () => {
+    getLost.mockResolvedValue({ ...active, active: false, online: false, lapsed: true, onlineUntil: null });
+    renderSection();
+    expect(await screen.findByText(/90 jours sans nouvelle de votre part/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Partager l’avis' })).not.toBeInTheDocument();
+    expect(screen.getByText('Montreuil · 06 12 34 56 78')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Remettre l’avis en ligne' }));
+    expect(await screen.findByText('L’avis est en ligne. Partagez-le autour de vous.')).toBeInTheDocument();
+    expect(publish).not.toHaveBeenCalled();
+  });
+
+  it('confirmation refusée : le dire', async () => {
+    getLost.mockResolvedValue({ ...active, askStillLost: true });
+    confirm.mockRejectedValue(new Error('boom'));
+    renderSection();
+    fireEvent.click(await screen.findByRole('button', { name: 'Oui, garder l’avis en ligne' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Votre réponse n’est pas enregistrée. Réessayez.');
   });
 
   it('« retrouvée » en un geste, puis remise en ligne avec les mêmes informations', async () => {
@@ -169,7 +255,6 @@ describe('ShareQrSection', () => {
       'a1',
       't',
       { since: '2026-12-01', place: 'Montreuil', message: 'Craintive', distinctiveMarks: 'Oreille fendue', contact: '06 12 34 56 78' },
-      'fr',
     );
   });
 
@@ -196,7 +281,7 @@ describe('ShareQrSection', () => {
   it('Premium : QR code, et confirmation dans une modale (jamais window.confirm) avant un nouveau lien', async () => {
     mockUser = { email: 'compte@example.test', isPremium: true, isGuest: false };
     getLink.mockResolvedValue(linkOn);
-    const confirm = jest.spyOn(window, 'confirm');
+    const nativeConfirm = jest.spyOn(window, 'confirm');
     renderSection();
     expect(await screen.findByRole('img', { name: 'QR code de la page publique de Moka' })).toBeInTheDocument();
     expect(screen.getAllByRole('switch')).toHaveLength(2);
@@ -205,7 +290,7 @@ describe('ShareQrSection', () => {
     expect(regenerate).not.toHaveBeenCalled();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Créer un nouveau lien' }));
     await waitFor(() => expect(regenerate).toHaveBeenCalledTimes(1));
-    expect(confirm).not.toHaveBeenCalled();
+    expect(nativeConfirm).not.toHaveBeenCalled();
   });
 
   it('chargement en échec : réessayer, au lieu d’un interrupteur muet', async () => {

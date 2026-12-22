@@ -68,7 +68,7 @@ const TEXT = {
     subject: (name) => `Ancora nessuna notizia di ${name}?`,
     hello: 'Ciao,',
     ask: (name) =>
-      `l'avviso di ricerca di ${name} è ancora online. Se stai ancora cercando, confermalo dalla sua scheda e resterà visibile.`,
+      `l'avviso di smarrimento di ${name} è ancora online. Se stai ancora cercando, confermalo dalla sua scheda e resterà visibile.`,
     offline: (date) =>
       `Senza una tua risposta, l'avviso non sarà più pubblico a partire dal ${date}. Non andrà perso nulla: potrai rimetterlo online così com'è.`,
     found: (name) =>

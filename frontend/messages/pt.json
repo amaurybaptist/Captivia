@@ -3419,7 +3419,17 @@
     "foundHelp": "O local, a mensagem e o contacto desaparecem de imediato da página pública.",
     "foundDone": "Que bom ter-te de volta a casa, {name}. O aviso e os seus contactos já não estão online.",
     "undo": "Voltar a colocar o aviso online",
-    "closeError": "O aviso continua online. Tente de novo."
+    "closeError": "O aviso continua online. Tente de novo.",
+    "offline": "Offline",
+    "lapsed": "O aviso esteve 90 dias sem notícias suas e já não é público. Tudo o que escreveu está guardado aqui.",
+    "onlineUntil": "Online até {date}. Antes disso, perguntamos-lhe se deve continuar.",
+    "askTitle": "{sex, select, male {{name} continua perdido?} female {{name} continua perdida?} other {Ainda sem notícias de {name}?}}",
+    "askBody": "Sem resposta, o aviso deixa de ser público a partir de {date}.",
+    "stillLost": "Sim, manter o aviso online",
+    "confirmError": "A sua resposta não ficou guardada. Tente novamente.",
+    "missing": "Este aviso já foi retirado. Recarregue a página.",
+    "today": "Hoje",
+    "yesterday": "Ontem"
   },
   "poster": {
     "title": "Para imprimir: {name}",

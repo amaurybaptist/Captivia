@@ -84,7 +84,7 @@ const TEXT = {
     caution: (name) =>
       `Captivia non conosce questa persona e non ha conservato il suo messaggio. Incontratevi in un luogo frequentato e non inviare denaro prima di avere ${name} con te.`,
     found: (name) =>
-      `${name} è di nuovo a casa? Togli l'avviso di ricerca dalla sua scheda:`,
+      `${name} è di nuovo a casa? Togli l'avviso di smarrimento dalla sua scheda:`,
   },
   pt: {
     subject: (name) => `Alguém viu ${name}`,

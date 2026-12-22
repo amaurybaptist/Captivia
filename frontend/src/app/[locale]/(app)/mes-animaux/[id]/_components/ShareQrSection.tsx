@@ -33,7 +33,7 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
   useEffect(() => {
     if (!token || guest) return;
     let cancelled = false;
-    Promise.all([api.getLostNotice(animalId, token, locale), api.getAnimalPublicLink(animalId, token, locale)])
+    Promise.all([api.getLostNotice(animalId, token), api.getAnimalPublicLink(animalId, token, locale)])
       .then(([noticeState, linkState]) => {
         if (cancelled) return;
         setNotice(noticeState);
@@ -60,9 +60,9 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
     (next: PublicLinkState) => {
       setLink(next);
       if (!token) return;
-      api.getLostNotice(animalId, token, locale).then(setNotice, () => undefined);
+      api.getLostNotice(animalId, token).then(setNotice, () => undefined);
     },
-    [animalId, token, locale],
+    [animalId, token],
   );
 
   if (guest) {
@@ -111,5 +111,5 @@ export default function ShareQrSection({ animal, token, locale }: Props) {
   const isPremium = user?.isPremium === true;
   const pageCard = <PublicPageCard key="page" animal={animal} token={token} link={link} isPremium={isPremium} onChange={onLinkChange} />;
 
-  return <>{notice.active || !isPremium ? [lostCard, pageCard] : [pageCard, lostCard]}</>;
+  return <>{notice.active || notice.lapsed || !isPremium ? [lostCard, pageCard] : [pageCard, lostCard]}</>;
 }

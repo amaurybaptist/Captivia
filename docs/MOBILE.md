@@ -103,7 +103,7 @@ La navigation côté client (RSC `*.txt` exportés, qui ont une extension) n'est
 | `/mes-animaux/<id>` | `/mes-animaux/detail?id=<id>` |
 | `/species/<id>` | `/species?id=<id>` |
 | `/mes-animaux/<id>/affiche` | `/mes-animaux/affiche?id=<id>` (étiquette de médaille : `&modele=etiquette`) |
-| `/animal-public/<slug>` | `/animal-public?slug=<slug>` |
+| `/animal-public/<slug>` (lien partagé sans langue : celle de l'appareil) | `/animal-public?slug=<slug>` |
 | `/communaute/publication/<id>` | `/communaute/publication?id=<id>` |
 | `/communaute/u/<pseudo>` | `/communaute/u?handle=<pseudo>` |
 | `/communaute/decisions/<id>` | `/communaute/decisions?id=<id>` (la page liste lit le paramètre) |

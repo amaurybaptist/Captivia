@@ -8,6 +8,9 @@ import { PublicAnimalView } from '@/components/animal-share/PublicAnimalView';
 import { SightingForm } from '@/components/animal-share/SightingForm';
 import { AnimalSilhouette, Button, EmptyState, SectionHeader, Skeleton, SkeletonGroup, SkeletonText, buttonClasses } from '@/components/ui';
 
+/** Attentes avant de réessayer seul, réseau coupé ou trop lent. */
+const RETRY_DELAYS_MS = [1500, 4000];
+
 type State = { status: 'loading' | 'unavailable' | 'error' } | { status: 'ready'; profile: PublicAnimalProfile };
 
 /** Lien inconnu, ancien ou désactivé : la même page dans tous les cas, utile à qui tient un animal. */
@@ -59,19 +62,63 @@ export default function AnimalPublicPage({ params }: { params: Promise<{ locale:
   useEffect(() => {
     if (slug === null) return;
     let cancelled = false;
-    api
-      .getPublicAnimal(slug)
-      .then((profile) => {
-        if (!cancelled) setState({ status: 'ready', profile });
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
-        setState({ status: err instanceof ApiError && (err.status === 404 || err.status === 400) ? 'unavailable' : 'error' });
-      });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const load = (tries: number) => {
+      api
+        .getPublicAnimal(slug, { photo: false })
+        .then((profile) => {
+          if (!cancelled) setState({ status: 'ready', profile });
+        })
+        .catch((err: unknown) => {
+          if (cancelled) return;
+          if (err instanceof ApiError && (err.status === 404 || err.status === 400)) return setState({ status: 'unavailable' });
+          // Mauvais réseau : on insiste avant de demander un geste à une personne qui tient un animal.
+          if (tries < RETRY_DELAYS_MS.length) timer = setTimeout(() => load(tries + 1), RETRY_DELAYS_MS[tries]);
+          else setState({ status: 'error' });
+        });
+    };
+    load(0);
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
   }, [slug, attempt]);
+
+  // La photo pèse plus que tout le reste : elle vient après, le bouton d'appel est déjà là.
+  const photoLater = state.status === 'ready' && state.profile.photoLater === true;
+  useEffect(() => {
+    if (slug === null || !photoLater) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const load = (tries: number) => {
+      api
+        .getPublicAnimal(slug)
+        .then((profile) => {
+          if (!cancelled) setState({ status: 'ready', profile });
+        })
+        .catch(() => {
+          if (cancelled) return;
+          if (tries < RETRY_DELAYS_MS.length) timer = setTimeout(() => load(tries + 1), RETRY_DELAYS_MS[tries]);
+          else setState((current) => (current.status === 'ready' ? { status: 'ready', profile: { ...current.profile, photoLater: false } } : current));
+        });
+    };
+    load(0);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [slug, photoLater]);
+
+  // Le réseau revient : la page se recharge seule.
+  useEffect(() => {
+    if (state.status !== 'error') return;
+    const retry = () => {
+      setState({ status: 'loading' });
+      setAttempt((n) => n + 1);
+    };
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [state.status]);
 
   const lost = state.status === 'ready' ? state.profile.lost : undefined;
 

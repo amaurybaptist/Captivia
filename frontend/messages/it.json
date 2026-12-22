@@ -3419,7 +3419,17 @@
     "foundHelp": "Il luogo, il messaggio e il contatto spariscono subito dalla pagina pubblica.",
     "foundDone": "Che bello riaverti a casa, {name}. L’avviso e i tuoi recapiti non sono più online.",
     "undo": "Rimetti l’avviso online",
-    "closeError": "L’avviso è ancora online. Riprova."
+    "closeError": "L’avviso è ancora online. Riprova.",
+    "offline": "Non online",
+    "lapsed": "L’avviso è rimasto 90 giorni senza tue notizie e non è più pubblico. Tutto quello che avevi scritto è conservato qui.",
+    "onlineUntil": "Online fino al {date}. Prima ti chiederemo se deve continuare.",
+    "askTitle": "{sex, select, male {{name} è ancora smarrito?} female {{name} è ancora smarrita?} other {Ancora nessuna notizia di {name}?}}",
+    "askBody": "Senza risposta, l’avviso non sarà più pubblico a partire dal {date}.",
+    "stillLost": "Sì, tieni l’avviso online",
+    "confirmError": "La tua risposta non è stata salvata. Riprova.",
+    "missing": "Questo avviso è già stato tolto. Ricarica la pagina.",
+    "today": "Oggi",
+    "yesterday": "Ieri"
   },
   "poster": {
     "title": "Da stampare per {name}",

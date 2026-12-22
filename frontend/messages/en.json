@@ -3419,7 +3419,17 @@
     "foundHelp": "The place, message and contact disappear from the public page straight away.",
     "foundDone": "Welcome home, {name}. The notice and your contact details are no longer online.",
     "undo": "Put the notice back online",
-    "closeError": "The notice is still online. Please try again."
+    "closeError": "The notice is still online. Please try again.",
+    "offline": "Offline",
+    "lapsed": "We had no news from you for 90 days, so the notice is no longer public. Everything you wrote is kept here.",
+    "onlineUntil": "Online until {date}. We will ask you before then whether to keep it up.",
+    "askTitle": "{sex, select, male {Is {name} still lost?} female {Is {name} still lost?} other {Is {name} still lost?}}",
+    "askBody": "Without an answer, the notice will stop being public on {date}.",
+    "stillLost": "Yes, keep the notice online",
+    "confirmError": "Your answer was not saved. Try again.",
+    "missing": "This notice has already been taken down. Reload the page.",
+    "today": "Today",
+    "yesterday": "Yesterday"
   },
   "poster": {
     "title": "To print for {name}",

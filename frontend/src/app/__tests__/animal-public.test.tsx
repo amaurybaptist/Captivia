@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Suspense } from 'react';
 
 // Les vrais textes : c'est ce que lit la personne qui a trouvé l'animal.
@@ -135,10 +135,52 @@ describe('page publique d’un animal', () => {
     expect(screen.queryByText('Animal not found')).not.toBeInTheDocument();
   });
 
-  it('coupure réseau : ce n’est pas un lien inactif, on peut réessayer', async () => {
-    getPublicAnimal.mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce(profile);
+  it('photo de la fiche : le contact s’affiche sans l’attendre, même si elle n’arrive jamais', async () => {
+    getPublicAnimal.mockImplementation((_slug, options) =>
+      options?.photo === false ? Promise.resolve({ ...profile, photoLater: true, lost }) : new Promise(() => undefined),
+    );
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: 'Réessayer' }));
-    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Moka' })).toBeInTheDocument());
+    expect(await screen.findByRole('link', { name: /Appeler/ })).toBeInTheDocument();
+    expect(getPublicAnimal).toHaveBeenNthCalledWith(1, 'slug-test', { photo: false });
+    expect(getPublicAnimal).toHaveBeenNthCalledWith(2, 'slug-test');
+    expect(screen.queryByRole('img', { name: 'Moka' })).not.toBeInTheDocument();
+  });
+
+  it('photo de la fiche : ajoutée dès qu’elle arrive', async () => {
+    getPublicAnimal.mockImplementation((_slug, options) =>
+      Promise.resolve(options?.photo === false ? { ...profile, photoLater: true, lost } : { ...profile, photo: 'data:image/png;base64,AA', lost }),
+    );
+    renderPage();
+    expect(await screen.findByRole('img', { name: 'Moka' })).toBeInTheDocument();
+    expect(getPublicAnimal).toHaveBeenCalledTimes(2);
+  });
+
+  describe('réseau coupé', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+    const offline = new TypeError('Failed to fetch');
+    const wait = (ms: number) => act(() => jest.advanceTimersByTimeAsync(ms));
+
+    it('la page réessaie seule, sans demander un geste', async () => {
+      getPublicAnimal.mockRejectedValueOnce(offline).mockResolvedValue({ ...profile, lost });
+      renderPage();
+      await wait(0);
+      await wait(1600);
+      expect(screen.getByRole('link', { name: /Appeler/ })).toBeInTheDocument();
+    });
+
+    it('ce n’est pas un lien inactif : on peut réessayer, et le retour du réseau suffit', async () => {
+      getPublicAnimal.mockRejectedValue(offline);
+      renderPage();
+      await wait(0);
+      await wait(1600);
+      await wait(4100);
+      expect(getPublicAnimal).toHaveBeenCalledTimes(3);
+      expect(screen.getByRole('button', { name: 'Réessayer' })).toBeInTheDocument();
+      getPublicAnimal.mockResolvedValue(profile);
+      act(() => void window.dispatchEvent(new Event('online')));
+      await wait(0);
+      expect(screen.getByRole('heading', { level: 1, name: 'Moka' })).toBeInTheDocument();
+    });
   });
 });

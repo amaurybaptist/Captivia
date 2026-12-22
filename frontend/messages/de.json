@@ -3419,7 +3419,17 @@
     "foundHelp": "Ort, Nachricht und Kontakt verschwinden sofort von der öffentlichen Seite.",
     "foundDone": "Willkommen zu Hause, {name}. Die Suchmeldung und Ihre Kontaktdaten sind nicht mehr online.",
     "undo": "Suchmeldung wieder online stellen",
-    "closeError": "Die Suchmeldung ist noch online. Versuchen Sie es erneut."
+    "closeError": "Die Suchmeldung ist noch online. Versuchen Sie es erneut.",
+    "offline": "Offline",
+    "lapsed": "Wir haben 90 Tage nichts von Ihnen gehört, deshalb ist die Suchmeldung nicht mehr öffentlich. Alles, was Sie geschrieben haben, ist hier gespeichert.",
+    "onlineUntil": "Online bis zum {date}. Vorher fragen wir Sie, ob sie weiterlaufen soll.",
+    "askTitle": "{sex, select, male {Wird {name} noch vermisst?} female {Wird {name} noch vermisst?} other {Wird {name} noch vermisst?}}",
+    "askBody": "Ohne Antwort ist die Suchmeldung ab dem {date} nicht mehr öffentlich.",
+    "stillLost": "Ja, Suchmeldung online lassen",
+    "confirmError": "Ihre Antwort wurde nicht gespeichert. Versuchen Sie es noch einmal.",
+    "missing": "Diese Suchmeldung wurde bereits zurückgenommen. Laden Sie die Seite neu.",
+    "today": "Heute",
+    "yesterday": "Gestern"
   },
   "poster": {
     "title": "Zum Drucken für {name}",

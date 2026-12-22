@@ -435,9 +435,13 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
   l'essai sans compte. Cadre marketing : la personne qui reçoit un lien découvre le site.
   Pendant un **avis de recherche**, l'ordre change : photo, « perdu depuis… », signes, message, contact.
   Sur téléphone, le bouton de contact reste sous le pouce tant qu'il est plus bas que l'écran. Lien
-  inactif : page utile (que faire d'un animal trouvé), sans dire si l'animal existe.
+  inactif : page utile (que faire d'un animal trouvé), sans dire si l'animal existe. Le contact s'affiche
+  avant la photo, chargée ensuite : sur un mauvais réseau, on doit pouvoir appeler tout de suite.
+- **Carte « Avis de recherche »** de la fiche : `#avis` y mène, `#signaler` ouvre le formulaire
+  (`requestLostNotice()`, `components/animal-share/useNoticeAnchor.ts`, pour un menu ou un raccourci).
 - **Affiche et étiquette à imprimer** (`mes-animaux/[id]/affiche`) : une page A4, cotes en `--u`
-  (1 mm imprimé, 1/210 de la largeur à l'écran), encre sur papier blanc sans aplat. La photo prend la
+  (1 mm imprimé, 1/210 de la largeur à l'écran), encre sur papier blanc sans aplat. Étiquettes de 30 et
+  35 mm : en 25 mm, le QR code ne se lit plus dès que la photo est un peu floue. La photo prend la
   place que le texte laisse ; la densité du texte (`data-density`) évite la deuxième page.
 - **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton, dans
   `MarketingFrame`.

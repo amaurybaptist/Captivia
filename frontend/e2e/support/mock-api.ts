@@ -560,6 +560,9 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     if (method === 'GET' && /^\/users\/me\/animals\/[^/]+\/lost-notice$/.test(pathname)) {
       return json(route, 200, {
         active: false,
+        lapsed: false,
+        askStillLost: false,
+        onlineUntil: null,
         online: false,
         slug: null,
         url: null,
@@ -571,6 +574,7 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         sterilized: false,
         identified: false,
         relay: true,
+        relayOffered: true,
         species: null,
       });
     }

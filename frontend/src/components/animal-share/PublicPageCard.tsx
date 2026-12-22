@@ -78,6 +78,7 @@ export function PublicPageCard({ animal, token, link, isPremium, onChange }: Pub
     return (
       <Card {...card}>
         <Alert
+          stacked
           severity="info"
           title={t('lockedTitle')}
           action={
@@ -132,6 +133,7 @@ export function PublicPageCard({ animal, token, link, isPremium, onChange }: Pub
         ) : null}
         {emailNotVerified ? (
           <Alert
+            stacked
             severity="warning"
             title={tAll(resendMessage)}
             action={

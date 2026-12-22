@@ -118,6 +118,9 @@ describe('affiche et étiquette à imprimer', () => {
     const premium = renderPoster();
     expect((await screen.findAllByRole('img', { name: /QR code/ })).length).toBeGreaterThan(0);
     expect(premium.container.querySelectorAll('.label-tag')).toHaveLength(9);
+    // Plus petit, le QR code ne se lit plus dès que la photo est un peu floue.
+    expect(premium.container).toHaveTextContent('30 mm');
+    expect(premium.container).not.toHaveTextContent('25 mm');
   });
 
   it('sans session : retour à la connexion, aucune donnée lue', () => {

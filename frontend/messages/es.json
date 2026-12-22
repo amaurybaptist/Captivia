@@ -3419,7 +3419,17 @@
     "foundHelp": "El lugar, el mensaje y el contacto desaparecen al momento de la página pública.",
     "foundDone": "Qué bien que estés en casa, {name}. El aviso y tus datos de contacto ya no están en línea.",
     "undo": "Volver a publicar el aviso",
-    "closeError": "El aviso sigue en línea. Inténtalo de nuevo."
+    "closeError": "El aviso sigue en línea. Inténtalo de nuevo.",
+    "offline": "Fuera de línea",
+    "lapsed": "El aviso ha pasado 90 días sin noticias tuyas y ya no es público. Todo lo que escribiste se conserva aquí.",
+    "onlineUntil": "En línea hasta el {date}. Antes te preguntaremos si debe seguir.",
+    "askTitle": "{sex, select, male {¿{name} sigue perdido?} female {¿{name} sigue perdida?} other {¿Sigues sin noticias de {name}?}}",
+    "askBody": "Si no respondes, el aviso dejará de ser público a partir del {date}.",
+    "stillLost": "Sí, mantener el aviso en línea",
+    "confirmError": "Tu respuesta no se ha guardado. Inténtalo de nuevo.",
+    "missing": "Este aviso ya se ha retirado. Vuelve a cargar la página.",
+    "today": "Hoy",
+    "yesterday": "Ayer"
   },
   "poster": {
     "title": "Para imprimir: {name}",

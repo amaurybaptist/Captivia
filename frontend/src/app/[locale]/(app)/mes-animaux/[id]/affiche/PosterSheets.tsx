@@ -8,8 +8,11 @@ import { formatDay, sexKey, speciesLabel } from '@/components/animal-share/forma
 import type { PublicAnimalProfile, PublicLostNotice } from '@/lib/api';
 
 const STRIPS = 9;
-/** Tailles usuelles d'une médaille (mm) ; en dessous de 25 mm, un module du QR code devient trop fin. */
-const LABEL_SIZES = [25, 35] as const;
+/**
+ * Tailles usuelles d'une médaille (mm). En 25 mm, un carré du QR code fait moins d'un demi-millimètre :
+ * un léger flou suffit à le rendre illisible, cette taille n'est donc pas proposée.
+ */
+const LABEL_SIZES = [30, 35] as const;
 
 function contactLength(value: string): 'short' | 'medium' | 'long' {
   if (value.length <= 16) return 'short';
@@ -111,7 +114,7 @@ export function LabelSheet({ name, url, ref }: { name: string; url: string; ref?
         <section key={size} className="label-group">
           <h2 className="label-size">{millimetres.format(size)}</h2>
           <div className="label-row">
-            {Array.from({ length: size === 25 ? 5 : 4 }, (_, i) => (
+            {Array.from({ length: size === 30 ? 5 : 4 }, (_, i) => (
               <div key={i} className="label-tag" data-size={size} aria-hidden={i > 0 || undefined}>
                 <strong>{name}</strong>
                 <QrCode url={url} label={t('animals.sheet.qrAlt', { name })} className="label-qr" />

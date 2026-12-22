@@ -51,7 +51,7 @@ export default function PosterView({ id }: { id: string }) {
       try {
         const [animal, notice, link] = await Promise.all([
           api.getAnimal(id, token) as Promise<{ name: string }>,
-          api.getLostNotice(id, token, locale),
+          api.getLostNotice(id, token),
           api.getAnimalPublicLink(id, token, locale),
         ]);
         // L'affiche reprend la page publique elle-même : rien de plus que ce que le propriétaire a publié.

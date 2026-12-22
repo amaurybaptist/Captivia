@@ -3419,7 +3419,17 @@
     "foundHelp": "Le lieu, le message et le contact disparaissent aussitôt de la page publique.",
     "foundDone": "Bon retour à la maison, {name}. L’avis et vos coordonnées ne sont plus en ligne.",
     "undo": "Remettre l’avis en ligne",
-    "closeError": "L’avis est toujours en ligne. Réessayez."
+    "closeError": "L’avis est toujours en ligne. Réessayez.",
+    "offline": "Hors ligne",
+    "lapsed": "L’avis est resté 90 jours sans nouvelle de votre part : il n’est plus public. Tout ce que vous aviez écrit est gardé ici.",
+    "onlineUntil": "En ligne jusqu’au {date}. Nous vous demanderons avant s’il faut continuer.",
+    "askTitle": "{sex, select, male {{name} est toujours perdu ?} female {{name} est toujours perdue ?} other {Toujours sans nouvelles de {name} ?}}",
+    "askBody": "Sans réponse, l’avis ne sera plus public à partir du {date}.",
+    "stillLost": "Oui, garder l’avis en ligne",
+    "confirmError": "Votre réponse n’est pas enregistrée. Réessayez.",
+    "missing": "Cet avis a déjà été retiré. Rechargez la page.",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier"
   },
   "poster": {
     "title": "À imprimer pour {name}",

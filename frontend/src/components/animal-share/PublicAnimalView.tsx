@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Mail, MessageSquare, Phone } from 'lucide-react';
 import type { PublicAnimalProfile, PublicLostNotice } from '@/lib/api';
 import { speciesGroupOf } from '@/lib/species';
-import { Badge, Card, Figure, SectionHeader, buttonClasses, cx, type ButtonVariant } from '@/components/ui';
+import { Badge, Card, Figure, SectionHeader, Skeleton, buttonClasses, cx, type ButtonVariant } from '@/components/ui';
 import { formatDay, phoneHref, sexKey, speciesLabel } from './format';
 
 export interface PublicAnimalViewProps {
@@ -127,11 +127,15 @@ export function PublicAnimalView({ profile, preview, children }: PublicAnimalVie
     profile.birthYear ? t('publicLink.bornIn', { year: profile.birthYear, sex }) : null,
   ].filter(Boolean);
 
-  const photo = profile.photo ? (
+  const photo = profile.photoLater ? (
+    // La place est réservée : rien ne bouge sous le doigt quand la photo arrive.
+    <Skeleton shape="block" className="aspect-square w-full" />
+  ) : profile.photo ? (
     <Figure ratio="1/1" sizes="(min-width: 768px) 24rem, 100vw" priority fallbackKind={kind} src={profile.photo} alt={profile.name} userPhoto />
   ) : (
     <Figure ratio="1/1" fallbackKind={kind} />
   );
+  const hasPhoto = Boolean(profile.photo) || profile.photoLater === true;
   const header = (
     <SectionHeader
       level={preview ? 3 : 1}
@@ -148,9 +152,9 @@ export function PublicAnimalView({ profile, preview, children }: PublicAnimalVie
     ].filter((fact) => fact !== null);
 
     return (
-      <article className={cx('grid gap-6', !preview && (profile.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-10' : 'max-w-prose'))}>
+      <article className={cx('grid gap-6', !preview && (hasPhoto ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-10' : 'max-w-prose'))}>
         {/* Sans photo, aucune silhouette : celle du groupe (un lapin pour un chat) ferait chercher un autre animal. */}
-        {profile.photo ? <div className={cx('w-full', preview && 'max-w-56')}>{photo}</div> : null}
+        {hasPhoto ? <div className={cx('w-full', preview && 'max-w-56')}>{photo}</div> : null}
         <div className="flex min-w-0 flex-col gap-3">
           {header}
           <div className="mt-3 grid gap-1 rounded-control bg-danger-soft px-4 py-3 shadow-[inset_3px_0_0_var(--danger)]">

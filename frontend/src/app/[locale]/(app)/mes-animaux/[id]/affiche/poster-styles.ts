@@ -51,10 +51,10 @@ export const POSTER_CSS = `
 .label-sheet{align-items:center;justify-content:flex-start;gap:calc(var(--u)*10);padding-top:calc(var(--u)*16)}
 .label-group{display:grid;gap:calc(var(--u)*3);justify-items:center;width:100%}
 .label-size{font-size:calc(var(--u)*4);color:var(--p-soft)}
-.label-row{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*6)}
-.label-tag{--s:calc(var(--u)*25);width:var(--s);height:calc(var(--s)*1.3);display:flex;flex-direction:column;align-items:center;justify-content:center;border:calc(var(--u)*.25) dashed var(--p-soft);border-radius:calc(var(--u)*2);overflow:hidden;text-align:center}
+.label-row{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*5)}
+.label-tag{--s:calc(var(--u)*30);width:var(--s);height:calc(var(--s)*1.32);display:flex;flex-direction:column;align-items:center;justify-content:center;border:calc(var(--u)*.25) dashed var(--p-soft);border-radius:calc(var(--u)*2);overflow:hidden;text-align:center}
 .label-tag[data-size='35']{--s:calc(var(--u)*35)}
-.label-tag .label-qr{flex:none;width:calc(var(--s)*.86);height:calc(var(--s)*.86)}
+.label-tag .label-qr{flex:none;width:calc(var(--s)*.96);height:calc(var(--s)*.96)}
 .label-tag strong{display:block;font-size:calc(var(--s)*.115);max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:1.1}
 .label-tag span{display:block;font-size:calc(var(--s)*.075);line-height:1.15;max-width:94%}
 
