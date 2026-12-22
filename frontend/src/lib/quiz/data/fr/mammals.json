@@ -63,7 +63,7 @@
   "prompt": "Où se trouve l’angle mort du lapin ?",
   "options": [
    "Juste devant son nez",
-   "Derrière sa tête",
+   "Du côté gauche seulement",
    "Au-dessus de ses oreilles",
    "Sur ses côtés"
   ],
@@ -197,7 +197,7 @@
    "Des hippopotames",
    "Des ours"
   ],
-  "explanation": "Mêmes ancêtres, il y a plus de 50 millions d’années. Il broute des plantes aquatiques jusqu’à huit heures par jour."
+  "explanation": "Leurs ancêtres communs vivaient il y a plus de 50 millions d’années. Il broute des plantes aquatiques jusqu’à huit heures par jour."
  },
  "mammals-medium-05": {
   "prompt": "Qui chante longuement chez la baleine à bosse ?",
@@ -380,7 +380,7 @@
   "explanation": "Le parc d’Ujung Kulon en abrite quelques dizaines. Le dernier du Viêt Nam a été tué vers 2010."
  },
  "mammals-hard-07": {
-  "prompt": "À quoi sert le gros nez de la saïga ?",
+  "prompt": "À quoi sert le gros nez du saïga ?",
   "options": [
    "À filtrer et réchauffer l’air",
    "À stocker de l’eau pour la saison sèche",
@@ -415,7 +415,7 @@
    "Tourner sur le côté",
    "Rentrer dans le corps",
    "Émettre de la lumière",
-   "Flotter seule"
+   "Se replier sous le ventre"
   ],
   "explanation": "Ses vertèbres du cou ne sont pas soudées. Il chasse ainsi entre les arbres de la forêt inondée."
  },

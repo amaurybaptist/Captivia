@@ -47,7 +47,7 @@
    "Un gros ver de terre",
    "Une anguille de rivière"
   ],
-  "explanation": "Il cligne des yeux et peut perdre sa queue, ce qu’un serpent ne fait pas. Au jardin, il mange des limaces."
+  "explanation": "Il cligne des yeux, ce qu’aucun serpent ne peut faire, et abandonne parfois sa queue pour s’échapper. Au jardin, il mange des limaces."
  },
  "reptiles-easy-06": {
   "prompt": "Comment le gecko tokay tient-il sur une vitre ?",
@@ -183,11 +183,11 @@
   "prompt": "Comment le diable cornu australien boit-il ?",
   "options": [
    "L’eau glisse jusqu’à sa bouche",
-   "Il avale du sable humide pour boire",
+   "Il croque des racines juteuses",
    "Il lèche ses propres yeux",
    "Il aspire la rosée par le nez"
   ],
-  "explanation": "Entre ses écailles, de fines rainures attirent la rosée et la pluie. Il lui suffit de déglutir."
+  "explanation": "Entre ses écailles, de fines rainures conduisent jusqu’à sa bouche l’eau de pluie ou celle du sable humide. Il lui suffit de déglutir."
  },
  "reptiles-medium-04": {
   "prompt": "Que projette le lézard cornu du Texas quand un canidé l’attaque ?",
@@ -363,9 +363,9 @@
   "prompt": "Quel organe des crocodiles ressemble à celui des oiseaux ?",
   "options": [
    "Le cœur à quatre cavités",
-   "La langue couverte de plumes",
+   "La langue très extensible",
    "Le bec corné",
-   "Le gésier rempli d’air"
+   "Le jabot, qui stocke les graines"
   ],
   "explanation": "Les autres reptiles ont en général un cœur à trois cavités. Crocodiles et oiseaux partagent un ancêtre proche des dinosaures."
  },
@@ -384,7 +384,7 @@
   "options": [
    "Ses œufs éclosent dans son corps",
    "Son sang contient de l’alcool",
-   "Elle a une fourrure en hiver",
+   "Elle chasse tout l’hiver",
    "Elle passe l’hiver au sud"
   ],
   "explanation": "La femelle se chauffe au soleil avec ses petits en elle, puis met au monde des vipéreaux formés. L’espèce dépasse le cercle polaire."
@@ -470,7 +470,7 @@
   "explanation": "Sans écailles dures, elle est plate, légère et nage vite. Elle respire en partie par la peau quand elle reste sous l’eau."
  },
  "reptiles-hard-16": {
-  "prompt": "Qu’a-t-on observé chez des boas constricteurs femelles élevées en captivité ?",
+  "prompt": "Qu’a-t-on observé chez des boas constricteurs femelles élevés en captivité ?",
   "options": [
    "Des petits nés sans mâle",
    "Un chant pour les petits",

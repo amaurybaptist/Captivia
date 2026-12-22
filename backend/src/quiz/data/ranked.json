@@ -1169,7 +1169,7 @@
      "Au Pérou",
      "Au Venezuela"
     ],
-    "explanation": "Il avait disparu de la nature vers 2000. Des oiseaux nés en captivité ont été relâchés dans la caatinga, la forêt sèche et épineuse du Nordeste."
+    "explanation": "Il avait disparu de la nature vers 2000. Des oiseaux nés en captivité ont été relâchés, puis les survivants recapturés fin 2025 à cause d’un virus."
    },
    "en": {
     "prompt": "In which country was Spix’s macaw reintroduced in 2022?",
@@ -1179,7 +1179,7 @@
      "Peru",
      "Venezuela"
     ],
-    "explanation": "It had vanished from the wild around 2000. Captive-bred birds were released in the caatinga, the dry scrub of the north-east."
+    "explanation": "It had vanished from the wild around 2000. Captive-bred birds were released, but the survivors were recaptured in late 2025 because of a virus."
    },
    "es": {
     "prompt": "¿En qué país se reintrodujo en 2022 el guacamayo de Spix?",
@@ -1189,7 +1189,7 @@
      "En Perú",
      "En Venezuela"
     ],
-    "explanation": "Había desaparecido de la naturaleza hacia el año 2000. Se soltaron aves nacidas en cautividad en la caatinga, el matorral seco del noreste."
+    "explanation": "Había desaparecido de la naturaleza hacia el año 2000. Se soltaron aves nacidas en cautividad, y a finales de 2025 se recapturó a las supervivientes por un virus."
    },
    "de": {
     "prompt": "In welchem Land wurde der Spix-Ara 2022 wieder angesiedelt?",
@@ -1199,7 +1199,7 @@
      "In Peru",
      "In Venezuela"
     ],
-    "explanation": "Um 2000 war er in der Natur verschwunden. Nachgezüchtete Vögel wurden in der Caatinga freigelassen, dem Trockenbusch im Nordosten."
+    "explanation": "Um 2000 war er in der Natur verschwunden. Nachgezüchtete Vögel wurden freigelassen, die überlebenden Ende 2025 wegen eines Virus wieder eingefangen."
    },
    "it": {
     "prompt": "In quale paese è stata reintrodotta nel 2022 l’ara di Spix?",
@@ -1209,7 +1209,7 @@
      "In Perù",
      "In Venezuela"
     ],
-    "explanation": "Era scomparsa in natura intorno al 2000. Uccelli nati in cattività sono stati liberati nella caatinga, la boscaglia arida del Nord-Est."
+    "explanation": "Era scomparsa in natura intorno al 2000. Furono liberati uccelli nati in cattività; a fine 2025 i superstiti sono stati ricatturati a causa di un virus."
    },
    "pt": {
     "prompt": "Em que país foi reintroduzida em 2022 a ararinha-azul?",
@@ -1219,7 +1219,7 @@
      "No Peru",
      "Na Venezuela"
     ],
-    "explanation": "Tinha desaparecido da natureza por volta de 2000. Aves nascidas em cativeiro foram libertadas na caatinga, o mato seco do Nordeste."
+    "explanation": "Tinha desaparecido da natureza por volta de 2000. Foram libertadas aves nascidas em cativeiro; no fim de 2025, as sobreviventes foram recapturadas devido a um vírus."
    }
   }
  },
@@ -2318,14 +2318,14 @@
   "taxon": "Laticauda colubrina",
   "text": {
    "fr": {
-    "prompt": "Où le cobra marin à lèvres jaunes pond-il ?",
+    "prompt": "Où le tricot rayé à lèvres jaunes pond-il ?",
     "options": [
      "À terre",
      "En pleine eau",
      "Dans un corail",
      "Sur une algue"
     ],
-    "explanation": "Ce tricot rayé chasse des anguilles en mer, mais revient à terre pour digérer, muer et pondre."
+    "explanation": "Ce serpent marin chasse des anguilles en mer, mais revient à terre pour digérer, muer et pondre."
    },
    "en": {
     "prompt": "Where does the yellow-lipped sea krait lay its eggs?",
@@ -2391,7 +2391,7 @@
      "Ses pattes en nageoires",
      "Son absence de carapace",
      "Ses dents pointues",
-     "Son pelage"
+     "Son cou replié de côté"
     ],
     "explanation": "Ses membres ressemblent à ceux des tortues marines. Elle respire en sortant de l’eau son museau en forme de groin."
    },
@@ -2401,7 +2401,7 @@
      "Its flipper-like limbs",
      "Its lack of a shell",
      "Its pointed teeth",
-     "Its furry coat"
+     "Its sideways-folding neck"
     ],
     "explanation": "Its limbs look like those of sea turtles. It breathes by poking its pig-like snout out of the water."
    },
@@ -2411,7 +2411,7 @@
      "Sus patas como aletas",
      "Que no tiene caparazón",
      "Sus dientes afilados",
-     "Su pelaje"
+     "Su cuello, que dobla de lado"
     ],
     "explanation": "Sus extremidades se parecen a las de las tortugas marinas. Respira asomando el hocico, parecido al de un cerdo."
    },
@@ -2421,7 +2421,7 @@
      "Ihre Beine sind Flossen",
      "Ihr fehlt der Panzer",
      "Ihre Zähne sind spitz",
-     "Ihr Körper hat Fell"
+     "Ihr Hals klappt zur Seite"
     ],
     "explanation": "Ihre Beine gleichen denen der Meeresschildkröten. Zum Atmen streckt sie die schweineähnliche Nase aus dem Wasser."
    },
@@ -2431,7 +2431,7 @@
      "Le zampe simili a pinne",
      "L’assenza di carapace",
      "I denti appuntiti",
-     "La pelliccia"
+     "Il collo ripiegato di lato"
     ],
     "explanation": "I suoi arti somigliano a quelli delle tartarughe marine. Respira sporgendo dall’acqua il muso simile a un grugno."
    },
@@ -2441,7 +2441,7 @@
      "As patas como barbatanas",
      "A falta de carapaça",
      "Os dentes afiados",
-     "O pelo"
+     "O pescoço dobrado de lado"
     ],
     "explanation": "Os membros parecem os das tartarugas marinhas. Respira pondo de fora da água o focinho em forma de tromba."
    }
@@ -2454,64 +2454,64 @@
   "taxon": "Correlophus ciliatus",
   "text": {
    "fr": {
-    "prompt": "Pourquoi croyait-on le gecko à crête disparu jusqu’en 1994 ?",
+    "prompt": "Où a-t-on retrouvé en 1994 le gecko à crête, que l’on croyait disparu ?",
     "options": [
-     "Personne ne l’avait revu",
-     "Un volcan avait détruit son île",
-     "Il avait changé de nom",
-     "On le prenait pour une grenouille"
+     "En Nouvelle-Calédonie",
+     "Sur l’île de Madagascar",
+     "Dans l’île de Bornéo",
+     "Aux îles Galápagos"
     ],
-    "explanation": "Il a été retrouvé en Nouvelle-Calédonie après une tempête tropicale. Il est devenu depuis un animal de terrarium très répandu."
+    "explanation": "Il a été revu après une tempête tropicale. Il est devenu depuis un animal de terrarium très répandu."
    },
    "en": {
-    "prompt": "Why was the crested gecko thought extinct until 1994?",
+    "prompt": "Where was the crested gecko, thought extinct, found again in 1994?",
     "options": [
-     "Nobody had seen one for decades",
-     "A volcano had destroyed its island",
-     "It had been renamed",
-     "It was taken for a frog"
+     "In New Caledonia",
+     "On Madagascar",
+     "On Borneo",
+     "In the Galápagos"
     ],
-    "explanation": "It was found again in New Caledonia after a tropical storm. It has since become a very common terrarium animal."
+    "explanation": "It turned up after a tropical storm. It has since become a very common terrarium animal."
    },
    "es": {
-    "prompt": "¿Por qué se creía extinguido el geco crestado hasta 1994?",
+    "prompt": "¿Dónde reapareció en 1994 el geco crestado, que se creía extinguido?",
     "options": [
-     "Nadie lo había vuelto a ver",
-     "Un volcán había arrasado su isla",
-     "Le habían cambiado el nombre",
-     "Lo tomaban por una rana"
+     "En Nueva Caledonia",
+     "En la isla de Madagascar",
+     "En la isla de Borneo",
+     "En las Galápagos"
     ],
-    "explanation": "Reapareció en Nueva Caledonia tras una tormenta tropical. Desde entonces se ha hecho muy común en los terrarios."
+    "explanation": "Se volvió a ver tras una tormenta tropical. Desde entonces se ha hecho muy común en los terrarios."
    },
    "de": {
-    "prompt": "Warum galt der Kronengecko bis 1994 als ausgestorben?",
+    "prompt": "Wo fand man 1994 den ausgestorben geglaubten Kronengecko wieder?",
     "options": [
-     "Niemand hatte ihn wiedergesehen",
-     "Ein Vulkan hatte seine Insel zerstört",
-     "Er hatte einen neuen Namen",
-     "Man hielt ihn für einen Frosch"
+     "In Neukaledonien",
+     "Auf Madagaskar",
+     "Auf der Insel Borneo",
+     "Auf den Galapagosinseln"
     ],
-    "explanation": "Nach einem Tropensturm fand man ihn in Neukaledonien wieder. Seither ist er in Terrarien sehr verbreitet."
+    "explanation": "Er tauchte nach einem Tropensturm auf. Seither ist er in Terrarien sehr verbreitet."
    },
    "it": {
-    "prompt": "Perché fino al 1994 il geco crestato era ritenuto estinto?",
+    "prompt": "Dove fu ritrovato nel 1994 il geco crestato, ritenuto estinto?",
     "options": [
-     "Nessuno l’aveva più visto",
-     "Un vulcano aveva distrutto la sua isola",
-     "Aveva cambiato nome",
-     "Lo scambiavano per una rana"
+     "In Nuova Caledonia",
+     "Nell’isola di Madagascar",
+     "Nell’isola del Borneo",
+     "Alle Galápagos"
     ],
-    "explanation": "Fu ritrovato in Nuova Caledonia dopo una tempesta tropicale. Da allora è diventato molto comune nei terrari."
+    "explanation": "Ricomparve dopo una tempesta tropicale. Da allora è diventato molto comune nei terrari."
    },
    "pt": {
-    "prompt": "Porque se julgava extinto o gecko-de-crista até 1994?",
+    "prompt": "Onde foi reencontrado em 1994 o gecko-de-crista, que se julgava extinto?",
     "options": [
-     "Ninguém o voltara a ver",
-     "Um vulcão destruíra a sua ilha",
-     "Tinham-lhe mudado o nome",
-     "Confundiam-no com uma rã"
+     "Na Nova Caledónia",
+     "Na ilha de Madagáscar",
+     "Na ilha de Bornéu",
+     "Nas Galápagos"
     ],
-    "explanation": "Foi reencontrado na Nova Caledónia depois de uma tempestade tropical. Desde então tornou-se muito comum em terrários."
+    "explanation": "Voltou a ser visto depois de uma tempestade tropical. Desde então tornou-se muito comum em terrários."
    }
   }
  },
@@ -5861,7 +5861,7 @@
      "Sous un corail mort",
      "Sur son dos"
     ],
-    "explanation": "Il les garde environ trois semaines, puis les alevins quelques jours de plus. Pendant ce temps, il ne mange pas."
+    "explanation": "Il les garde près de trois semaines, puis les alevins une dizaine de jours de plus. Pendant ce temps, il ne mange pas."
    },
    "en": {
     "prompt": "How does the male Banggai cardinalfish protect his eggs?",
@@ -5871,7 +5871,7 @@
      "Under dead coral",
      "On his back"
     ],
-    "explanation": "He holds them for about three weeks, then the fry for a few days more. All that time he does not eat."
+    "explanation": "He holds them for nearly three weeks, then the fry for about ten days more. All that time he does not eat."
    },
    "es": {
     "prompt": "¿Cómo protege sus huevos el macho del pez cardenal de Banggai?",
@@ -5881,7 +5881,7 @@
      "Bajo un coral muerto",
      "Sobre la espalda"
     ],
-    "explanation": "Los guarda unas tres semanas, y luego a los alevines unos días más. Mientras tanto, no come."
+    "explanation": "Los guarda casi tres semanas, y luego a los alevines unos diez días más. Mientras tanto, no come."
    },
    "de": {
     "prompt": "Wie schützt das Männchen des Banggai-Kardinalbarschs seine Eier?",
@@ -5891,7 +5891,7 @@
      "Unter toten Korallen",
      "Auf dem Rücken"
     ],
-    "explanation": "Es behält sie etwa drei Wochen und danach die Jungfische noch einige Tage. In dieser Zeit frisst es nichts."
+    "explanation": "Es behält sie knapp drei Wochen und danach die Jungfische noch etwa zehn Tage. In dieser Zeit frisst es nichts."
    },
    "it": {
     "prompt": "Come protegge le uova il maschio del pesce cardinale di Banggai?",
@@ -5901,7 +5901,7 @@
      "Sotto un corallo morto",
      "Sul dorso"
     ],
-    "explanation": "Le tiene per circa tre settimane, poi gli avannotti per qualche giorno ancora. In tutto questo tempo non mangia."
+    "explanation": "Le tiene per quasi tre settimane, poi gli avannotti per una decina di giorni ancora. In tutto questo tempo non mangia."
    },
    "pt": {
     "prompt": "Como protege os ovos o macho do peixe-cardeal-de-banggai?",
@@ -5911,7 +5911,7 @@
      "Debaixo de coral morto",
      "No dorso"
     ],
-    "explanation": "Guarda-os cerca de três semanas e depois os alevins mais uns dias. Durante esse tempo não come."
+    "explanation": "Guarda-os quase três semanas e depois os alevins mais uns dez dias. Durante esse tempo não come."
    }
   }
  },
@@ -5936,7 +5936,7 @@
     "options": [
      "Its body stays warm",
      "It lives in fresh water",
-     "It has no backbone",
+     "It has no scales",
      "It swims backwards"
     ],
     "explanation": "A network of blood vessels holds in the heat of its muscles. It crosses the Atlantic and hunts at speed, even in cold water."
@@ -5946,7 +5946,7 @@
     "options": [
      "Mantiene el cuerpo caliente",
      "Vive siempre en agua dulce",
-     "No tiene espinas",
+     "No tiene escamas",
      "Nada hacia atrás"
     ],
     "explanation": "Una red de vasos conserva el calor de sus músculos. Cruza el Atlántico y caza deprisa, incluso en agua fría."
@@ -5956,7 +5956,7 @@
     "options": [
      "Sein Körper bleibt warm",
      "Er lebt nur im Süßwasser",
-     "Er hat keine Wirbelsäule",
+     "Er hat keine Schuppen",
      "Er schwimmt rückwärts"
     ],
     "explanation": "Ein Netz aus Blutgefäßen hält die Wärme der Muskeln zurück. Er durchquert den Atlantik und jagt auch in kaltem Wasser schnell."
@@ -5966,7 +5966,7 @@
     "options": [
      "Il suo corpo resta caldo",
      "Vive solo in acqua dolce",
-     "Non ha la spina dorsale",
+     "Non ha squame",
      "Nuota all’indietro"
     ],
     "explanation": "Una rete di vasi trattiene il calore dei muscoli. Attraversa l’Atlantico e caccia veloce anche in acqua fredda."
@@ -5976,7 +5976,7 @@
     "options": [
      "O corpo mantém-se quente",
      "Vive só em água doce",
-     "Não tem espinha dorsal",
+     "Não tem escamas",
      "Nada para trás"
     ],
     "explanation": "Uma rede de vasos conserva o calor dos músculos. Atravessa o Atlântico e caça depressa, mesmo em água fria."
@@ -6062,7 +6062,7 @@
     "options": [
      "Leur scie se prend dans les filets",
      "Ils mangent du plastique",
-     "Leur chair est bleue",
+     "Les crabes mangent leurs œufs",
      "Ils pondent sur les plages"
     ],
     "explanation": "Leur habitat côtier recule aussi. L’espèce a disparu d’une grande partie des pays où elle vivait."
@@ -6072,7 +6072,7 @@
     "options": [
      "Their saw gets caught in nets",
      "They eat plastic waste at sea",
-     "Their flesh is blue",
+     "Crabs eat their eggs",
      "They nest on beaches"
     ],
     "explanation": "Their coastal habitat is shrinking too. The species has vanished from many of the countries where it once lived."
@@ -6082,7 +6082,7 @@
     "options": [
      "Su sierra se enreda en redes",
      "Comen plástico en alta mar",
-     "Su carne es azul",
+     "Los cangrejos comen sus huevos",
      "Ponen en las playas"
     ],
     "explanation": "Además, su hábitat costero se reduce. La especie ha desaparecido de gran parte de los países donde vivía."
@@ -6092,7 +6092,7 @@
     "options": [
      "Die Säge bleibt in Netzen hängen",
      "Sie fressen Plastikmüll im offenen Meer",
-     "Ihr Fleisch ist blau",
+     "Krebse fressen ihre Eier",
      "Sie laichen am Strand"
     ],
     "explanation": "Auch ihr Lebensraum an den Küsten schrumpft. Aus vielen Ländern ist die Art bereits verschwunden."
@@ -6102,7 +6102,7 @@
     "options": [
      "La sega si impiglia nelle reti",
      "Mangiano plastica in mare aperto",
-     "La loro carne è blu",
+     "I granchi mangiano le loro uova",
      "Depongono in spiaggia"
     ],
     "explanation": "Anche il loro habitat costiero si riduce. La specie è scomparsa da gran parte dei paesi in cui viveva."
@@ -6112,7 +6112,7 @@
     "options": [
      "A serra prende-se nas redes",
      "Comem plástico no alto-mar",
-     "A carne deles é azul",
+     "Os caranguejos comem-lhes os ovos",
      "Desovam nas praias"
     ],
     "explanation": "O habitat costeiro também diminui. A espécie desapareceu de grande parte dos países onde vivia."
@@ -7421,7 +7421,7 @@
     "prompt": "Quelle particularité ont les femelles du renne ?",
     "options": [
      "Elles portent des bois",
-     "Elles pondent des œufs",
+     "Elles dépassent les mâles en taille",
      "Elles vivent sans boire",
      "Elles ont une crinière dorée"
     ],
@@ -7431,7 +7431,7 @@
     "prompt": "What is unusual about female reindeer?",
     "options": [
      "They grow antlers",
-     "They lay eggs",
+     "They are bigger than the males",
      "They live without drinking",
      "They have a golden mane"
     ],
@@ -7441,7 +7441,7 @@
     "prompt": "¿Qué tienen de particular las hembras del reno?",
     "options": [
      "Tienen astas",
-     "Ponen huevos",
+     "Son más grandes que los machos",
      "Viven sin beber",
      "Tienen una melena dorada"
     ],
@@ -7451,7 +7451,7 @@
     "prompt": "Was ist bei weiblichen Rentieren besonders?",
     "options": [
      "Sie tragen ein Geweih",
-     "Sie legen Eier",
+     "Sie sind größer als die Männchen",
      "Sie leben ohne zu trinken",
      "Sie haben eine goldene Mähne"
     ],
@@ -7461,7 +7461,7 @@
     "prompt": "Che cosa hanno di particolare le femmine della renna?",
     "options": [
      "Portano i palchi",
-     "Depongono uova",
+     "Sono più grandi dei maschi",
      "Vivono senza bere",
      "Hanno una criniera dorata"
     ],
@@ -7471,7 +7471,7 @@
     "prompt": "O que têm de especial as fêmeas da rena?",
     "options": [
      "Têm hastes",
-     "Põem ovos",
+     "São maiores do que os machos",
      "Vivem sem beber",
      "Têm uma crina dourada"
     ],
