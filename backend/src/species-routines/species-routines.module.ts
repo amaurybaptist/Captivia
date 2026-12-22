@@ -5,6 +5,5 @@ import { SpeciesRoutinesService } from './species-routines.service';
 @Module({
   controllers: [SpeciesRoutinesController],
   providers: [SpeciesRoutinesService],
-  exports: [SpeciesRoutinesService],
 })
 export class SpeciesRoutinesModule {}

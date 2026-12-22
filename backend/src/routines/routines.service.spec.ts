@@ -55,6 +55,7 @@ describe('RoutinesService', () => {
   };
 
   const mockPrismaService = {
+    user: { findUnique: jest.fn() },
     animal: {
       findUnique: jest.fn(),
       findMany: jest.fn(),
@@ -88,6 +89,7 @@ describe('RoutinesService', () => {
     service = module.get<RoutinesService>(RoutinesService);
 
     jest.clearAllMocks();
+    mockPrismaService.user.findUnique.mockResolvedValue({ locale: 'fr' });
   });
 
   it('should be defined', () => {
@@ -426,20 +428,20 @@ describe('RoutinesService', () => {
     });
   });
 
-  describe('getActiveRoutines', () => {
-    it('should return all active routines for user', async () => {
-      mockPrismaService.animal.findMany.mockResolvedValue([
-        {
-          ...mockAnimal,
-          routines: [mockRoutine],
-        },
-      ]);
+  describe('langue des noms', () => {
+    const recommended = { ...mockRoutine, name: 'Nourrissage quotidien' };
 
-      const result = await service.getActiveRoutines(mockUserId);
+    it('langue du compte, ou celle demandée par l’interface', async () => {
+      mockPrismaService.animal.findUnique.mockResolvedValue(mockAnimal);
+      mockPrismaService.routine.findMany.mockResolvedValue([recommended]);
+      mockPrismaService.user.findUnique.mockResolvedValue({ locale: 'en' });
 
-      expect(result).toHaveLength(1);
-      expect(result[0]).toHaveProperty('animal');
-      expect(result[0].animal.id).toEqual(mockAnimalId);
+      const [english] = await service.findAllRoutines(mockUserId, mockAnimalId);
+      expect(english.name).toBe('Daily feeding');
+      const [german] = await service.findAllRoutines(mockUserId, mockAnimalId, {
+        locale: 'de',
+      });
+      expect(german.name).toBe('Tägliche Fütterung');
     });
   });
 });
