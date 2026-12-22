@@ -45,6 +45,8 @@ export const APP_LINK_PATHS = [
   '/guides',
   '/jeu',
   '/jeu/habitat',
+  '/jeu/dangers',
+  '/jeu/qui-suis-je',
   '/parametres/notifications',
   '/communaute',
   '/communaute/*',

@@ -513,7 +513,7 @@ Route handlers `src/app/.well-known/apple-app-site-association/route.ts` et
   par Apple). `src/proxy.ts` laisse passer `/.well-known/*` sans préfixe de locale.
 - Chemins confiés à l'app (`APP_LINK_PATHS` de `src/lib/app-links.ts`, chacun avec et sans préfixe de
   langue) : `/mes-animaux`, `/mes-animaux/*`, `/animal-public/*`, `/species/*`, `/especes`, `/agenda`,
-  `/agenda/*`, `/depenses`, `/habitat`, `/guide`, `/dangers`, `/guides`, `/jeu`, `/jeu/habitat`, `/parametres/notifications`, `/communaute`,
+  `/agenda/*`, `/depenses`, `/habitat`, `/guide`, `/dangers`, `/guides`, `/jeu`, `/jeu/habitat`, `/jeu/dangers`, `/jeu/qui-suis-je`, `/parametres/notifications`, `/communaute`,
   `/communaute/*`, `/community/decisions/*`, `/reset-password`, `/verifier-email`. L'accueil du site, les
   pages légales, la connexion et l'abonnement réglé sur le site restent dans le navigateur.
 - `src/lib/__tests__/mobile-routes.test.ts` échoue si cette liste, l'`intent-filter` du manifeste Android ou

@@ -341,6 +341,12 @@ export function buildEnContent(locale: string): LegalContent {
                   sign out or, without an account, until you clear the site&apos;s data.
                 </li>
                 <li>
+                  <strong>Local storage for the other games</strong> — keys starting with <code>captivia:habitat-game</code>,{' '}
+                  <code>captivia:danger-game</code>, <code>captivia:who-am-i</code> and <code>captivia:daily-question</code>: round
+                  in progress, cards and riddles already seen, daily question answered or hidden. They are kept for the same
+                  length of time and are not sent to us.
+                </li>
+                <li>
                   <strong>
                     Session cookie <code>NEXT_LOCALE</code>
                   </strong>

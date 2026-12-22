@@ -16,7 +16,7 @@ const CACHE_VERSION = 'v1';
 const PAGE_CACHE = 'captivia-pages-' + CACHE_VERSION;
 const ASSET_CACHE = 'captivia-assets-' + CACHE_VERSION;
 
-const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|jeu\/habitat|dangers|guides|depenses|parametres|hors-ligne)(\/|$)/;
+const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|jeu\/(habitat|dangers|qui-suis-je)|dangers|guides|depenses|parametres|hors-ligne)(\/|$)/;
 const KEPT_FILES = /^\/(theme-init\.js|app-launch\.js|icons\/[^/]+\.png|manifest-[a-z]{2}\.webmanifest)$/;
 // Scripts qui bloquent l'affichage : gardés avec chaque page, comme les fichiers qu'elle cite.
 const BOOT_FILES = ['/theme-init.js', '/app-launch.js'];

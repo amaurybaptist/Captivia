@@ -46,6 +46,8 @@
                 <data android:path="/guides" />
                 <data android:path="/jeu" />
                 <data android:path="/jeu/habitat" />
+                <data android:path="/jeu/dangers" />
+                <data android:path="/jeu/qui-suis-je" />
                 <data android:path="/parametres/notifications" />
                 <data android:path="/communaute" />
                 <data android:pathPrefix="/communaute/" />
@@ -67,6 +69,8 @@
                 <data android:pathPattern="/../guides" />
                 <data android:pathPattern="/../jeu" />
                 <data android:pathPattern="/../jeu/habitat" />
+                <data android:pathPattern="/../jeu/dangers" />
+                <data android:pathPattern="/../jeu/qui-suis-je" />
                 <data android:pathPattern="/../parametres/notifications" />
                 <data android:pathPattern="/../communaute" />
                 <data android:pathPattern="/../communaute/.*" />
