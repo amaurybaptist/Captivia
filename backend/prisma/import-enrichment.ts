@@ -255,10 +255,9 @@ export async function importEnrichment(
         const general = str(b.generalBehavior);
         const soc = str(b.sociability, 20);
         const diff = normDifficulty(str(b.difficultyLevel, 20));
-        // La colonne est obligatoire : une sociabilité non prouvée s'écrit vide, et la fiche ne l'affiche pas.
-        if (general && (!soc || SOCIABILITY.includes(soc)) && (!diff || DIFFICULTY.includes(diff)) && sources.length) {
+        if (general && soc && SOCIABILITY.includes(soc) && (!diff || DIFFICULTY.includes(diff)) && sources.length) {
           await prisma.speciesBehavior.create({
-            data: { speciesId, locale: 'fr', generalBehavior: general, sociability: soc ?? '', difficultyLevel: diff, compatibilityWithChildren: str(b.compatibilityWithChildren), compatibilityWithOtherAnimals: str(b.compatibilityWithOtherAnimals), sources: sources as never },
+            data: { speciesId, locale: 'fr', generalBehavior: general, sociability: soc, difficultyLevel: diff, compatibilityWithChildren: str(b.compatibilityWithChildren), compatibilityWithOtherAnimals: str(b.compatibilityWithOtherAnimals), sources: sources as never },
           });
           bump('behavior');
         } else skip(speciesId, 'behavior invalide ou non sourcé');
