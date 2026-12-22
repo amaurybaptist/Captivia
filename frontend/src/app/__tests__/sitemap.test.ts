@@ -1,20 +1,32 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const load = (shop: boolean) => {
-  let urls: string[] = [];
+const load = async (shop: boolean, api: () => Promise<unknown> = () => Promise.reject(new TypeError('Failed to fetch'))) => {
+  global.fetch = jest.fn(api) as unknown as typeof fetch;
+  let build!: typeof import('../sitemap').default;
   jest.isolateModules(() => {
     jest.doMock('@/lib/config', () => ({ ...jest.requireActual('@/lib/config'), SHOP_ENABLED: shop }));
     // eslint-disable-next-line @typescript-eslint/no-require-imports -- relu avec chaque réglage
-    urls = (require('../sitemap') as typeof import('../sitemap')).default().map((entry) => entry.url);
+    build = (require('../sitemap') as typeof import('../sitemap')).default;
   });
-  return urls;
+  return (await build()).map((entry) => entry.url);
 };
 
-it('le magasin n’est au plan du site que lorsqu’il est ouvert, dans les six langues', () => {
-  expect(load(false).filter((url) => url.endsWith('/magasin'))).toEqual([]);
-  expect(load(true).filter((url) => url.endsWith('/magasin'))).toHaveLength(6);
-  expect(load(false).filter((url) => url.endsWith('/especes'))).toHaveLength(6);
+// Le plan du site est devenu asynchrone : il demande la liste des fiches à l'API.
+it('le magasin n’est au plan du site que lorsqu’il est ouvert, dans les six langues', async () => {
+  expect((await load(false)).filter((url) => url.endsWith('/magasin'))).toEqual([]);
+  expect((await load(true)).filter((url) => url.endsWith('/magasin'))).toHaveLength(6);
+  expect((await load(false)).filter((url) => url.endsWith('/especes'))).toHaveLength(6);
+});
+
+it('les fiches de l’API y sont dans les six langues ; API injoignable, le reste demeure', async () => {
+  // Absent de jsdom.
+  AbortSignal.timeout ??= () => new AbortController().signal;
+  const urls = await load(false, async () => ({ ok: true, json: async () => [{ id: 42, updatedAt: '2026-12-01T00:00:00.000Z' }] }));
+  expect(urls.filter((url) => url.endsWith('/species/42'))).toHaveLength(6);
+  const without = await load(false);
+  expect(without.filter((url) => url.includes('/species/'))).toEqual([]);
+  for (const page of ['/especes', '/guides', '/jeu', '/habitat', '/dangers']) expect(without).toContain(`https://captivia.net${page}`);
 });
 
 it('les barres du téléphone suivent le thème choisi, même après une navigation', async () => {

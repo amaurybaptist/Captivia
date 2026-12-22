@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import { preconnect } from 'react-dom';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '../../../i18n/routing';
 import { buildPageMetadata, defaultShareImage, getSiteUrl, SITE_NAME } from '@/lib/seo';
+import { API_URL } from '@/lib/config';
+import { apiOrigin } from '@/lib/csp';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { NativeMount } from '@/components/native/NativeMount';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import { WakeNotice } from '@/components/WakeNotice';
 import { bodyClasses, fontVariables } from '../fonts';
 import { IntlProvider } from './IntlProvider';
 import '../globals.css';
@@ -70,6 +74,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Connexion à l'API ouverte pendant le téléchargement du code : le premier appel n'attend plus
+  // la résolution du nom ni la poignée de main.
+  const api = apiOrigin(API_URL);
+  if (api) preconnect(api, { crossOrigin: 'anonymous' });
 
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>
@@ -84,6 +92,7 @@ export default async function LocaleLayout({
             <ErrorBoundary>{children}</ErrorBoundary>
             {/* App installée : premier lancement, liens universels, rappels, bouton retour (rien sur le site). */}
             <NativeMount />
+            <WakeNotice />
           </AuthProvider>
         </IntlProvider>
       </body>

@@ -37,8 +37,8 @@ describe('robots et sitemap', () => {
     expect(robots().rules).toEqual({ userAgent: '*', allow: '/', disallow: ['/api/'] });
   });
 
-  it('chaque adresse est unique et mène à une page du dépôt', () => {
-    const urls = sitemap().map((entry) => entry.url);
+  it('chaque adresse est unique et mène à une page du dépôt', async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     const french = urls.map((url) => new URL(url).pathname).filter((pathname) => !/^\/(en|es|de|it|pt)(\/|$)/.test(pathname));
     expect(french).toEqual(expect.arrayContaining(['/', '/habitat', '/jeu', '/accessibilite']));

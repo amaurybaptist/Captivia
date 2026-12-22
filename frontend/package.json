@@ -2,10 +2,14 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "next dev -p 3000",
     "dev:local": "next dev -p 3000",
     "build": "next build",
+    "budget:check": "node scripts/check-page-budgets.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "jest",

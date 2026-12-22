@@ -9,7 +9,7 @@
  * - `POST /auth/claim-guest` rattache l'animal de l'invité à un compte qui existe déjà.
  * - Les actions réservées aux comptes répondent 403 `{ code: 'GUEST_ACCOUNT', action }`.
  */
-import { ApiError, isBackendUnavailable, request } from './api';
+import { ApiError, BACKEND_UNAVAILABLE_MESSAGE, isBackendUnavailable, request, waitForApi } from './api';
 import { API_URL } from './config';
 import { deviceTimeZone } from './device';
 
@@ -82,9 +82,23 @@ function checked(payload: Partial<AuthPayload>): AuthPayload {
   return payload as AuthPayload;
 }
 
-/** Ouvre une session invité. 429 = trop de créations depuis ce réseau. */
-export async function startGuestSession(locale?: string): Promise<AuthPayload> {
-  return checked(await post('/auth/guest', { ...(locale ? { locale } : {}), timezone: deviceTimeZone() }));
+let guestRequest: Promise<AuthPayload> | null = null;
+
+/**
+ * Ouvre une session invité. 429 = trop de créations depuis ce réseau.
+ *
+ * La demande n'est envoyée qu'à une API réveillée (une demande abandonnée pendant son réveil serait
+ * tout de même traitée, et la reprise ouvrirait un second invité) ; deux boutons touchés pendant
+ * l'attente partagent la même session.
+ */
+export function startGuestSession(locale?: string): Promise<AuthPayload> {
+  guestRequest ??= (async () => {
+    if (!(await waitForApi())) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
+    return checked(await post('/auth/guest', { ...(locale ? { locale } : {}), timezone: deviceTimeZone() }));
+  })().finally(() => {
+    guestRequest = null;
+  });
+  return guestRequest;
 }
 
 /** Convertit la session invité en compte. 409 = adresse déjà utilisée (voir `claimGuest`). */

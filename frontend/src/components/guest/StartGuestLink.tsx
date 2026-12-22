@@ -2,8 +2,7 @@
 
 import type { MouseEvent, ReactNode } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useRouter } from '@/i18n/navigation';
-import { IntentLink } from '@/components/IntentLink';
+import { Link, useRouter } from '@/i18n/navigation';
 import { readParkedGuests } from '@/lib/parked-guests';
 import { readSessionEnd } from '@/lib/session-end';
 import { useStartGuest } from './useStartGuest';
@@ -34,9 +33,9 @@ export function StartGuestLink({ className, children }: { className?: string; ch
   };
 
   return (
-    <IntentLink href={APP_ENTRY} className={className} onClick={onClick} aria-busy={starting || undefined}>
+    <Link href={APP_ENTRY} className={className} onClick={onClick} aria-busy={starting || undefined}>
       {children}
-    </IntentLink>
+    </Link>
   );
 }
 

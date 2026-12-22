@@ -9,6 +9,9 @@ import {
 } from '../guest';
 import { REFRESH_TOKEN_KEY, TOKEN_KEY } from '../session';
 
+// L'attente du réveil a ses tests (wake.test.ts) : ici l'API répond.
+jest.mock('../wake', () => ({ ...jest.requireActual('../wake'), waitUntilAwake: async () => true }));
+
 global.fetch = jest.fn();
 const fetchMock = () => global.fetch as jest.Mock;
 

@@ -6,6 +6,7 @@ import { refreshAccessToken } from './session';
 import { notifyCareChanged, notifyCareScheduled } from './care-events';
 import { offlineRead } from './offline/reads';
 import { isOffline, noteLive, noteWriteRefused } from './offline/status';
+import { GATEWAY_STATUSES, waitUntilAwake } from './wake';
 
 const NETWORK_ERROR_MESSAGES = ['Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource'];
 
@@ -271,11 +272,16 @@ async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: n
         if (write && !quiet) noteWriteRefused(true);
         throw new OfflineError(write, write);
       }
-      throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
+      const failure = new Error(BACKEND_UNAVAILABLE_MESSAGE);
+      if (isTimeoutError(err)) timedOut.add(failure);
+      throw failure;
     }
     throw err;
   }
 }
+
+/** Échecs dus au délai dépassé, les seuls qu'une API endormie explique (une connexion refusée reste un échec). */
+const timedOut = new WeakSet<Error>();
 
 /**
  * fetch + timeout + gestion des sessions (W1-01) : sur un 401 d'une requête authentifiée,
@@ -315,8 +321,29 @@ function refreshFailed(revoked: boolean, response: Response): Response {
   return response;
 }
 
-/** Réponses d'un relais quand l'API est arrêtée ou redémarre. */
-const GATEWAY_STATUSES = [502, 503, 504];
+/** Au-delà, une lecture sans réponse fait vérifier si l'API dort. */
+const WAKE_CHECK_MS = 4_000;
+
+/**
+ * Une lecture, reprise une fois quand l'API se réveille (délai dépassé ou relais sans API). Une copie
+ * gardée sur l'appareil (`held`) s'affiche sans attendre ; hors ligne, l'échec reste immédiat. Une
+ * écriture n'est jamais rejouée : la première a pu arriver.
+ */
+async function awake(send: () => Promise<Response>, init: RequestInit | undefined, held?: () => Promise<unknown>): Promise<Response> {
+  if (isWrite(init) || init?.signal) return send();
+  const check = setTimeout(() => void waitForApi(1_000), WAKE_CHECK_MS);
+  const woken = async () => !(await held?.()) && waitForApi(1_000);
+  try {
+    const response = await send();
+    return GATEWAY_STATUSES.includes(response.status) && (await woken()) ? await send() : response;
+  } catch (err) {
+    if (err instanceof Error && timedOut.has(err) && (await woken())) return send();
+    throw err;
+  } finally {
+    clearTimeout(check);
+  }
+}
+
 /** Au-delà, une copie conservée s'affiche sans attendre la fin de la requête (API en veille, réseau faible). */
 export const SLOW_READ_MS = 5_000;
 /** Dernière écriture réussie : une copie plus ancienne ne remplace pas une réponse simplement lente. */
@@ -330,7 +357,7 @@ let lastWriteAt = 0;
 async function safeFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
   const read = offlineRead(url, init?.method, bearerOf(init));
   if (!read) {
-    const response = await sessionFetch(url, init, options);
+    const response = await awake(() => sessionFetch(url, init, options), init);
     if (!GATEWAY_STATUSES.includes(response.status)) noteLive();
     if (response.ok && isWrite(init)) lastWriteAt = Date.now();
     return response;
@@ -340,7 +367,7 @@ async function safeFetch(url: string, init?: RequestInit, options: RequestOption
   let timer: ReturnType<typeof setTimeout> | undefined;
   const live = (async () => {
     try {
-      const response = await sessionFetch(url, init, options);
+      const response = await awake(() => sessionFetch(url, init, options), init, () => read.recall());
       if (GATEWAY_STATUSES.includes(response.status)) return (await read.recall()) ?? response;
       noteLive();
       if (response.status === 200 && typeof response.clone === 'function') {
@@ -1516,7 +1543,13 @@ export const api = {
   },
 };
 
-/** Le serveur répond-il ? Question sans session, qui rejette s'il est injoignable. */
+/** Question sans session et sans effet : l'API est-elle là ? */
+const health = (signal?: AbortSignal) => fetch(`${API_URL}/health`, { cache: 'no-store', signal });
+
+/** Le serveur répond-il ? Rejette s'il est injoignable. */
 export async function isApiAwake(): Promise<boolean> {
-  return (await fetch(`${API_URL}/health`, { cache: 'no-store' })).ok;
+  return (await health()).ok;
 }
+
+/** Attend le réveil de l'API (lib/wake.ts). */
+export const waitForApi = (noticeAfterMs?: number) => waitUntilAwake(health, noticeAfterMs);

@@ -23,8 +23,8 @@ describe('fonctions annoncées', () => {
     expect(shipped === page ? '' : advice).toBe('');
   });
 
-  it('le plan du site déclare chaque page publique livrée, et elle seule', () => {
-    const urls = sitemap().map(({ url }) => new URL(url).pathname);
+  it('le plan du site déclare chaque page publique livrée, et elle seule', async () => {
+    const urls = (await sitemap()).map(({ url }) => new URL(url).pathname);
     for (const [, { shipped, href, private: hidden }] of withPage) {
       if (href) expect(urls.includes(href)).toBe(shipped && !hidden);
     }

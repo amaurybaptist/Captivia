@@ -36,6 +36,7 @@ const eslintConfig = defineConfig([
       "src/contexts/AuthContext.tsx",
       // Rendu côté serveur, sans session.
       "src/app/*/*/species/*/layout.tsx",
+      "src/app/sitemap.ts",
       "src/**/__tests__/**",
     ],
     rules: {
