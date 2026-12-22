@@ -20,7 +20,6 @@ const PUBLIC_PAGES = [
   '/sources-et-licences',
   '/transparency',
   '/accessibilite',
-  '/jeu',
   '/suppression-compte',
   '/page-introuvable-axe',
   '/animal-public/kaa-e2e',

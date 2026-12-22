@@ -1,4 +1,3 @@
-import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from '../support/test';
 
 /**
@@ -11,22 +10,21 @@ test.beforeEach(({}, testInfo) => {
 
 const pick = (html: string, pattern: RegExp) => html.match(pattern)?.[1];
 
-async function sitemapUrls(request: APIRequestContext): Promise<string[]> {
-  const xml = await (await request.get('/sitemap.xml')).text();
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-}
-
-test('chaque adresse du sitemap : 200, canonical égal à elle-même, titre unique, image de partage', async ({ request }) => {
+test('chaque adresse du sitemap : 200, canonical égal à elle-même, titre unique, image de partage', async ({ playwright, request, baseURL }) => {
   test.setTimeout(120_000);
-  const urls = await sitemapUrls(request);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   expect(urls.length).toBeGreaterThan(60);
 
   const titles = new Map<string, string>();
   for (const url of urls) {
     const { pathname } = new URL(url);
-    const response = await request.get(pathname, { maxRedirects: 0 });
+    // Un visiteur neuf par adresse, comme un robot : le cookie de langue posé par /pt redirigerait /especes.
+    const visitor = await playwright.request.newContext({ baseURL });
+    const response = await visitor.get(pathname, { maxRedirects: 0 });
     expect(response.status(), pathname).toBe(200);
     const html = await response.text();
+    await visitor.dispose();
     expect(pick(html, /<link rel="canonical" href="([^"]+)"/)?.replace(/\/$/, ''), pathname).toBe(url.replace(/\/$/, ''));
     expect(pick(html, /<meta property="og:image" content="([^"]+)"/), pathname).toMatch(/\.jpg(\?|$)/);
 
