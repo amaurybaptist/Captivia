@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import {
   Archive,
   ArchiveRestore,
+  ArrowLeft,
   BookOpen,
   Heart,
   HeartHandshake,
@@ -37,14 +38,14 @@ import {
   Card,
   CareTimeline,
   EmptyState,
-  Figure,
-  SectionHeader,
+  PlaceScene,
   Skeleton,
   SkeletonGroup,
   SkeletonText,
   Tip,
   Toast,
   buttonClasses,
+  cx,
   silhouetteKindOf,
 } from '@/components/ui';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
@@ -62,6 +63,7 @@ import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError }
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { loginHref } from '@/lib/return-path';
 import { animalClassOf } from '@/lib/animal-class';
+import { placeOf } from '@/lib/place';
 import { sameName } from '@/lib/species';
 import { animalAlerts, commonName, formatRelativeDays, lastWeighing, latinName, sheetTimeline, speciesTip, type AnimalAlert } from '@/lib/today';
 import { useDocumentTitle } from '@/lib/use-document-title';
@@ -224,7 +226,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const species = info.species;
   const latin = latinName(species);
   const common = commonName(species, locale);
-  const silhouette = silhouetteKindOf(species?.group, species?.class, species?.profile?.category);
+  const place = placeOf(silhouetteKindOf(species?.group, species?.class, species?.profile?.category));
   const kind = animalClassOf(species?.class, species?.profile?.category);
   const archived = !!animal.archivedAt;
   const reason = animal.archiveReason ?? 'other';
@@ -361,66 +363,63 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
 
   return (
     <div className="cv-container grid grid-cols-1 gap-5 py-5 pb-36 sm:gap-6 sm:py-8 sm:pb-36 lg:pb-8">
-      <nav aria-label={t('animals.sheet.breadcrumb')} className="text-ui text-ink-2">
-        <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
-          <li>
-            <Link href={archived ? '/mes-animaux/liste' : '/mes-animaux'} className="cv-hit text-ink-2 underline decoration-1 underline-offset-2 hover:text-ink">
-              {t('animals.myAnimals')}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="min-w-0 truncate text-ink">
-            {animal.name}
-          </li>
-        </ol>
-      </nav>
-
-      {/* En-tête « planche » : la photo tient à côté du nom, l'essentiel suit sans défiler. */}
-      <header className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-6">
-        <div className={archived && reason === 'deceased' ? 'grayscale' : undefined}>
-          {animal.photos?.[0] ? (
-            <Figure src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} userPhoto ratio="1/1" priority sizes="11rem" fallbackKind={silhouette} />
-          ) : (
-            <Figure ratio="1/1" fallbackKind={silhouette} />
-          )}
+      {/* L'animal d'abord : sa photo, ou l'endroit où il vit ; dessous, son nom et l'essentiel. */}
+      <header data-place={place} className="cv-bleed -mt-5 overflow-hidden rounded-card bg-tint sm:mt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className={cx('relative lg:order-2', archived && reason === 'deceased' && 'grayscale')}>
+          <PlaceScene
+            place={place}
+            photo={animal.photos?.[0]}
+            alt={animal.photos?.[0] ? t('today.photoAlt', { name: animal.name }) : ''}
+            className="aspect-[4/3] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto"
+          />
           <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
           {photoBusy ? (
-            <p role="status" className="m-0 mt-1 text-meta text-ink-2">
+            <p role="status" className="absolute bottom-3 left-3 m-0 rounded-control bg-surface px-3 py-1.5 text-ui text-ink">
               {t('animals.photo.saving')}
             </p>
           ) : null}
         </div>
-        <SectionHeader
-          title={animal.name.length > LONG_NAME ? <span className="max-md:text-h4">{animal.name}</span> : animal.name}
-          latin={
-            latin ? (
-              <Link href={speciesPath(animal.speciesId)} className="text-ink-2 no-underline hover:underline">
-                {latin}
-              </Link>
-            ) : undefined
-          }
-          description={[sameName(common, latin) ? undefined : common, sex].filter(Boolean).join(' · ') || undefined}
-          actions={
-            <div className="hidden flex-wrap gap-2 lg:flex">
-              {archived ? null : (
-                <ActionMenu label={t('animals.sheet.addLabel', { name: animal.name })} actions={addActions} variant="primary" size="md">
-                  <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
-                  {t('common.add')}
-                </ActionMenu>
-              )}
-              <Link href={animalCarnetPath(animal.id)} className={buttonClasses({ variant: 'secondary' })}>
-                <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
-                {t('carnetPrint.title')}
-              </Link>
-              <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'secondary' })}>
-                {t('animals.sheet.speciesGuide')}
-              </Link>
-              <ActionMenu label={t('animals.sheet.moreActions', { name: animal.name })} actions={moreActions} variant="secondary" size="md" buttonClassName="min-w-11 px-0">
-                <Ellipsis size={20} strokeWidth={1.75} aria-hidden="true" />
+        <div className="grid content-end gap-6 px-4 pt-3 pb-5 sm:px-6 sm:pb-6 lg:min-h-[30rem] lg:px-8 lg:pt-6 lg:pb-8">
+          <nav aria-label={t('animals.sheet.breadcrumb')} className="text-ui text-ink-2 lg:self-start">
+            <Link href={archived ? '/mes-animaux/liste' : '/mes-animaux'} className="cv-hit inline-flex items-center gap-1.5 text-ink-2 no-underline hover:text-ink hover:underline">
+              <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
+              {t('animals.myAnimals')}
+            </Link>
+          </nav>
+          <div className="min-w-0">
+            <h1 className={cx('m-0 wrap-anywhere text-ink', animal.name.length > LONG_NAME ? 'text-h2' : 'text-display')}>{animal.name}</h1>
+            <p className="m-0 mt-2 text-body text-ink-2">
+              {[sameName(common, latin) ? undefined : common, sex].filter(Boolean).join(', ')}
+              {latin ? (
+                <>
+                  {(common && !sameName(common, latin)) || sex ? ' · ' : null}
+                  <Link href={speciesPath(animal.speciesId)} className="cv-hit text-ink-2 underline decoration-1 underline-offset-4 hover:text-ink">
+                    <span className="sr-only">{t('animals.sheet.speciesGuide')} : </span>
+                    <i lang="la" className="latin">
+                      {latin}
+                    </i>
+                  </Link>
+                </>
+              ) : null}
+            </p>
+          </div>
+          <SheetSummary animal={animal} measurements={measurements} medications={medications} vaccinations={vaccinations} appointments={appointments} unit={unit} now={now} locale={locale} />
+          <div className="hidden flex-wrap gap-2 lg:flex">
+            {archived ? null : (
+              <ActionMenu label={t('animals.sheet.addLabel', { name: animal.name })} actions={addActions} variant="primary" size="md">
+                <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
+                {t('common.add')}
               </ActionMenu>
-            </div>
-          }
-        />
+            )}
+            <Link href={animalCarnetPath(animal.id)} className={buttonClasses({ variant: 'secondary', className: 'bg-transparent' })}>
+              <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
+              {t('carnetPrint.title')}
+            </Link>
+            <ActionMenu label={t('animals.sheet.moreActions', { name: animal.name })} actions={[speciesAction, ...moreActions]} variant="secondary" size="md" buttonClassName="min-w-11 bg-transparent px-0">
+              <Ellipsis size={20} strokeWidth={1.75} aria-hidden="true" />
+            </ActionMenu>
+          </div>
+        </div>
       </header>
 
       {sheet.status === 'error' ? <SectionError message={t('animals.sectionErrors.refreshFailed')} onRetry={reloadAnimal} /> : null}
@@ -484,8 +483,6 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           })}
         </ul>
       ) : null}
-
-      <SheetSummary animal={animal} measurements={measurements} medications={medications} vaccinations={vaccinations} appointments={appointments} unit={unit} now={now} locale={locale} />
 
       <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
         <Card as="section" title={t(archived ? 'animals.sheet.lastEvents' : 'animals.sheet.timelineTitle')} titleId="sheet-timeline-title" className="lg:col-span-7">

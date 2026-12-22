@@ -37,7 +37,7 @@ const TONE = {
 } as const;
 
 /**
- * Carte du carnet : surface, filet fin, rayon 10 px, aucune ombre.
+ * Carte du carnet : surface, filet fin, rayon 16 px, aucune ombre.
  * Remplace les anciennes cartes « fond blanc, grand rayon, ombre portée » des pages historiques.
  *
  * @example
@@ -74,9 +74,9 @@ export default function Card({
       {...props}
     >
       {title || actions ? (
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           {title ? (
-            <Heading id={titleId} className="m-0 font-display text-h4 font-semibold text-ink">
+            <Heading id={titleId} className="m-0 font-display text-[1.375rem] leading-tight font-semibold text-ink">
               {title}
             </Heading>
           ) : null}

@@ -156,7 +156,7 @@ function TodayPageContent() {
   const header = (
     <SectionHeader
       title={t('today.title')}
-      marginNote={formatDay(today, locale, { weekday: 'short', day: '2-digit', month: 'short' })}
+      marginNote={formatDay(today, locale, { weekday: 'long', day: 'numeric', month: 'long' })}
       marginLabel={t('today.dateLabel')}
       actions={
         onlyArchived ? (
@@ -246,7 +246,8 @@ function TodayPageContent() {
               items={view.todayItems}
               next={view.next}
               today={today}
-              showAnimal={several}
+              animals={animals}
+              species={data.species}
               onAdd={() => dialogs.add()}
               onRetry={() => void reloadCares()}
               {...row}

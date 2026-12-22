@@ -3,7 +3,7 @@
  * de saison. Fonctions pures ; les jours sont ceux du compte (voir lib/zoned-time.ts).
  */
 import { isWildSpecies } from '@/content/wild-species';
-import type { AgendaItem, AgendaOverview, OverviewAnimal } from './agenda';
+import { byTime, type AgendaItem, type AgendaOverview, type OverviewAnimal } from './agenda';
 import { formatRange } from './units';
 import { latinName, WEIGHING_OLD_DAYS, WEIGHING_STALE_DAYS, VACCINE_SOON_DAYS, type SpeciesHealthSheet, type SpeciesSheet, type SpeciesTip } from './today';
 import { daysBetween } from './zoned-time';
@@ -22,6 +22,31 @@ export function dayProgress(items: AgendaItem[]): DayProgress {
   const total = items.length;
   const left = items.filter(({ status }) => status === 'pending').length;
   return { total, settled: total - left, left, complete: total > 0 && left === 0 };
+}
+
+export interface CareGroup {
+  animalId: string | null;
+  animalName?: string;
+  items: AgendaItem[];
+}
+
+/**
+ * Soins du jour rangés par animal. `lead` : le soin mis en avant, le premier en retard, sinon le
+ * premier à venir (un soin sans heure passe après). Son animal ouvre la liste ; ceux dont tout est
+ * fait la ferment.
+ */
+export function careGroups(items: AgendaItem[]): { lead: AgendaItem | null; groups: CareGroup[] } {
+  const urgency = (item: AgendaItem) => (item.status !== 'pending' ? 3 : item.snoozedUntil ? 2 : item.late ? 0 : 1);
+  const sorted = [...items].sort((a, b) => urgency(a) - urgency(b) || Number(a.allDay) - Number(b.allDay) || byTime(a, b));
+  const groups = new Map<string | null, CareGroup>();
+  for (const item of sorted) {
+    const animalId = item.animalId ?? null;
+    const group = groups.get(animalId) ?? { animalId, animalName: item.animalName ?? undefined, items: [] };
+    group.items.push(item);
+    groups.set(animalId, group);
+  }
+  const lead = sorted[0]?.status === 'pending' ? sorted[0] : null;
+  return { lead, groups: [...groups.values()] };
 }
 
 /** Statut d'un soin dans une frise. `late` vient du serveur. */

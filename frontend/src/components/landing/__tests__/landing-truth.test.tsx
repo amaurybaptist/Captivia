@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 
 jest.unmock('next-intl');
 jest.mock('next-intl/server', () => ({
@@ -31,8 +31,8 @@ jest.mock('@/lib/community-flag', () => ({
   },
 }));
 
-import { Faq, Offer, Paper, Profiles, TourMore } from '../LandingSections';
-import { RemindersPreview, SpeciesPreview, TodayPreview } from '../AppPreviews';
+import { Faq, Hero, Offer, Paper, Profiles, TourMore } from '../LandingSections';
+import { RemindersPreview, SpeciesPreview } from '../AppPreviews';
 import { NextIntlClientProvider } from 'next-intl';
 import { WEIGHING_OLD_DAYS } from '@/lib/today';
 import { GECKO_LAST_WEIGHING_MONTHS, GECKO_SHEET_SOURCES } from '../sample';
@@ -173,13 +173,13 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
     expect(document.body).not.toHaveTextContent('°C');
   });
 
-  it('tableau de bord d’exemple : un soin déjà fait n’est plus à faire', async () => {
-    const messages = JSON.parse(readFileSync(path.join(process.cwd(), 'messages', 'fr.json'), 'utf8'));
-    render(
-      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
-        {await TodayPreview({ locale: 'fr' })}
-      </NextIntlClientProvider>,
-    );
-    expect(document.body).toHaveTextContent('1 soin aujourd’hui');
+  it('journée de Moka : chaque moment change l’heure et le soin ; les autres vues attendent un geste', async () => {
+    await show(Hero({ locale: 'fr' }));
+    expect(document.querySelectorAll('img[src*="moka-"]')).toHaveLength(1);
+    expect(screen.getByRole('radio', { name: 'Matin' })).toBeChecked();
+    fireEvent.click(screen.getByRole('radio', { name: 'Soir' }));
+    expect(document.querySelectorAll('img[src*="moka-"]')).toHaveLength(3);
+    expect(document.querySelector('p[data-shown="true"]')).toHaveTextContent('19:00Le brossage');
+    expect(screen.getByRole('link', { name: /Basile Morin/ })).toBeInTheDocument();
   });
 });

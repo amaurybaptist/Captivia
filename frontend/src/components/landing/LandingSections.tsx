@@ -5,11 +5,13 @@ import type { OfferCell } from '@/lib/offer';
 import Badge from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
 import { cx } from '@/components/ui/cx';
+import ExternalLink from '@/components/ui/ExternalLink';
 import Figure from '@/components/ui/Figure';
+import LicenseLabel from '@/components/ui/LicenseLabel';
 import { PremiumBadge } from '@/components/ui/Pills';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { photoSources } from '@/content/photos';
-import { HealthRecordPreview, RemindersPreview, SpeciesPreview, TodayPreview } from './AppPreviews';
+import { PHOTOS, photoSources } from '@/content/photos';
+import { HealthRecordPreview, RemindersPreview, SpeciesPreview } from './AppPreviews';
 import {
   faqContent,
   finalContent,
@@ -25,6 +27,7 @@ import {
   type Action,
   type TrustKey,
 } from './content';
+import { DayScene } from './DayScene';
 import { HabitatShowcase } from './HabitatShowcase';
 import { SpeciesSearch } from './SpeciesSearch';
 
@@ -98,38 +101,33 @@ function Section({
 
 export async function Hero({ locale }: Props) {
   const hero = await heroContent(locale);
+  const { author, license, sourceUrl } = PHOTOS.dogRiver.credit;
 
   return (
     <section aria-labelledby="landing-title" className="overflow-hidden">
-      <div className="cv-container grid gap-x-12 gap-y-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-12 lg:items-center lg:pt-16 lg:pb-28">
-        <div className="lg:col-span-5">
+      <div className="cv-container grid gap-x-12 gap-y-7 pt-6 pb-14 sm:gap-y-10 sm:pt-12 lg:grid-cols-12 lg:items-center lg:pt-10 lg:pb-20">
+        <div className="lg:col-span-6">
           <h1 id="landing-title" className="m-0 text-display text-ink">
             <span className="block">{hero.titleLead}</span>
-            <span className="block italic text-accent-text">{hero.titleRest}</span>
+            <span className="block text-accent-text">{hero.titleRest}</span>
           </h1>
-          <p className="mt-6 mb-0 max-w-[34rem] text-body text-ink-2 sm:text-[1.125rem] sm:leading-relaxed">{hero.lead}</p>
+          <p className="mt-4 mb-0 max-w-[34rem] sm:mt-6 text-body text-ink-2 sm:text-[1.125rem] sm:leading-relaxed">{hero.lead}</p>
           <Actions primary={hero.primary} secondary={hero.secondary} />
-          <p className="mt-3 mb-0 text-ui text-ink-2">{hero.reassurance}</p>
-          <p className="mt-8 mb-0 border-t border-line pt-3 font-mono text-meta text-ink-2">{hero.species}</p>
+          <p className="mt-4 mb-0 text-ui text-ink-2">{hero.reassurance}</p>
+          <p className="mt-1 mb-0 hidden text-ui text-ink-2 sm:block">{hero.species}</p>
         </div>
 
-        <div className="relative lg:col-span-7">
-          <Figure
-            {...photoSources(hero.photo.key)}
-            alt={hero.photo.alt}
-            ratio="4/3"
-            treatment="grain"
-            priority
-            creditPlacement="overlay"
-            creditCorner="top"
-            objectPosition="62% 50%"
-            sizes="(min-width: 1200px) 680px, (min-width: 1024px) 56vw, 100vw"
-            className="[&_.cv-photo]:rounded-card"
-          />
-          <TodayPreview
-            locale={locale}
-            className="relative mx-3 -mt-12 sm:mx-auto sm:w-[25rem] lg:absolute lg:-bottom-18 lg:-left-4 lg:mx-0 lg:mt-0 lg:w-[22rem]"
-          />
+        <div className="grid min-w-0 gap-2 lg:col-span-6">
+          <DayScene stops={hero.scene.stops} legend={hero.scene.legend} alt={hero.scene.alt} />
+          <p className="m-0 text-meta text-ink-2">
+            {hero.scene.credit}
+            {' · '}
+            <ExternalLink href={sourceUrl} className="cv-hit underline decoration-1 underline-offset-2">
+              {author}
+            </ExternalLink>
+            {' · '}
+            <LicenseLabel license={license} />
+          </p>
         </div>
       </div>
     </section>

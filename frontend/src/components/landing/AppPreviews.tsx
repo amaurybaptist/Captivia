@@ -6,7 +6,6 @@ import { buttonClasses } from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import CareTimeline, { type CareStatus } from '@/components/ui/CareTimeline';
 import Figure from '@/components/ui/Figure';
-import { TaskPill } from '@/components/ui/Pills';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Tip from '@/components/ui/Tip';
 import { PHOTOS, photoSources } from '@/content/photos';
@@ -23,7 +22,6 @@ import {
   SAMPLE_DOG,
   SAMPLE_GECKO,
   SAMPLE_TIME_ZONE,
-  TODAY_CARE,
   UPCOMING_CARE,
   relative,
   type SampleCare,
@@ -61,41 +59,6 @@ async function loadSample(locale: string) {
       action: c.actionable ? <span className={drawnButton}>{t('sample.markDone')}</span> : undefined,
     }));
   return { t, statusLabels, toItems };
-}
-
-/** Écran « Aujourd'hui » (haut de page) : pastilles du jour, frise des soins. */
-export async function TodayPreview({ locale, className }: Props & { className?: string }) {
-  const { t, statusLabels, toItems } = await loadSample(locale);
-  // Comme le tableau de bord : un soin fait ne compte plus.
-  const due = TODAY_CARE.filter((c) => c.day === 0 && c.status === 'due').length;
-  const overdue = TODAY_CARE.filter((c) => c.status === 'overdue').length;
-  const dueLabel = t('sample.dueToday', { count: due });
-  const overdueLabel = t('sample.overdue', { count: overdue });
-
-  return (
-    <PreviewFrame
-      className={className}
-      note={t('tour.previewNote')}
-      description={`${t('hero.previewCaption')} ${due} ${dueLabel}, ${overdue} ${overdueLabel}.`}
-    >
-      <div className="grid gap-4">
-        <SectionHeader level={3} title={t('sample.today')} />
-        <div className="flex flex-wrap gap-2">
-          <TaskPill count={due} label={dueLabel} />
-          <TaskPill count={overdue} tone="danger" label={overdueLabel} />
-        </div>
-        <CareTimeline
-          label={t('sample.timelineLabel')}
-          statusLabels={statusLabels}
-          allDayLabel={t('sample.allDay')}
-          items={toItems(TODAY_CARE)}
-          locale={locale}
-          timeZone={SAMPLE_TIME_ZONE}
-          background="paper"
-        />
-      </div>
-    </PreviewFrame>
-  );
 }
 
 /** Carnet de santé de Moka : carte de l'animal, vaccins, courbe de poids. */

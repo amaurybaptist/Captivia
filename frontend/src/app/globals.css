@@ -66,6 +66,12 @@
   --category-photo-shadow-selected: 0 14px 32px -9px rgb(18 23 20 / 0.36);
   --category-texture-opacity: 0.38;
 
+  /* Teinte du sol sous un décor (`data-place`), et la lampe : ce qui est en retard, rien d'autre. */
+  --tint: var(--surface);
+  --tint-line: var(--line);
+  --lamp: #ffc857;
+  --on-lamp: #2b1c02;
+
   /* Échelle UICN — couleurs officielles de la Liste rouge (identiques en clair et en sombre) */
   --iucn-ex: #000000;
   --iucn-ew: #542344;
@@ -131,7 +137,31 @@
   --category-photo-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --category-photo-shadow-selected: 0 14px 32px -9px rgb(0 0 0 / 0.65);
   --category-texture-opacity: 0.27;
+
+  --lamp: #f2b950;
 }
+
+/*
+ * Un animal, un endroit : le sol du décor continue sous l'image, en teinte claire. Le reste de la
+ * page garde le papier. Encre secondaire resserrée pour tenir 4,5:1 sur chaque teinte.
+ */
+[data-place] {
+  --ink-2: #4e5851;
+  --line: var(--tint-line);
+}
+[data-place='dog'] { --tint: #f6dfd1; --tint-line: #e4c4b1; }
+[data-place='cat'] { --tint: #e8e2ee; --tint-line: #cfc5da; }
+[data-place='desert'] { --tint: #f7e6c8; --tint-line: #e3cba1; }
+[data-place='water'] { --tint: #d9eae4; --tint-line: #b4d0c7; }
+[data-place='garden'] { --tint: #e4ead4; --tint-line: #c6d0ae; }
+[data-place='aviary'] { --tint: #dceaef; --tint-line: #b8cfd8; }
+:root[data-theme='dark'] [data-place] { --ink-2: #b9beb6; }
+:root[data-theme='dark'] [data-place='dog'] { --tint: #33211b; --tint-line: #513830; }
+:root[data-theme='dark'] [data-place='cat'] { --tint: #2f2220; --tint-line: #4d3a36; }
+:root[data-theme='dark'] [data-place='desert'] { --tint: #2f261c; --tint-line: #4c3f30; }
+:root[data-theme='dark'] [data-place='water'] { --tint: #15292b; --tint-line: #2a4548; }
+:root[data-theme='dark'] [data-place='garden'] { --tint: #20291f; --tint-line: #38453a; }
+:root[data-theme='dark'] [data-place='aviary'] { --tint: #1b2733; --tint-line: #314152; }
 
 /* -------------------------------------------------------------------------- */
 /* 2. Couleurs : jetons seulement                                              */
@@ -176,13 +206,17 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-focus: var(--focus);
+  --color-tint: var(--tint);
+  --color-lamp: var(--lamp);
+  --color-on-lamp: var(--on-lamp);
   --color-scrim: var(--scrim);
 
   /* Polices (variables posées par next/font dans [locale]/layout.tsx) */
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Mesures, dates, doses : la même lettre que le texte, en chiffres alignés (voir `.font-mono`). */
+  --font-mono: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Échelle typographique 1,25 (base 16) : text-meta … text-display */
   --text-meta: 0.8rem; /* 12,8 */
@@ -195,16 +229,16 @@
   --text-h4--line-height: 1.3;
   --text-h3: 1.5625rem; /* 25 */
   --text-h3--line-height: 1.2;
-  --text-h2: clamp(1.5625rem, 1.25rem + 1vw, 1.953rem); /* 25 → 31 */
+  --text-h2: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem); /* 26 → 36 */
   --text-h2--line-height: 1.15;
-  --text-h1: clamp(1.953rem, 1.5rem + 1.5vw, 2.441rem); /* 31 → 39 */
-  --text-h1--line-height: 1.1;
-  --text-display: clamp(2.441rem, 1.8rem + 2.4vw, 3.052rem); /* 39 → 49 */
-  --text-display--line-height: 1.04;
+  --text-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.125rem); /* 34 → 50 */
+  --text-h1--line-height: 1.05;
+  --text-display: clamp(2.75rem, 1.7rem + 4.2vw, 4.75rem); /* 44 → 76 */
+  --text-display--line-height: 1;
 
   /* Rayons : deux valeurs seulement */
-  --radius-control: 6px;
-  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-card: 16px;
 
   /* Durées */
   --default-transition-duration: var(--dur-fast);
@@ -265,7 +299,7 @@
     font-weight: 600;
     font-variation-settings: 'SOFT' 50, 'WONK' 0;
     font-optical-sizing: auto;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.018em;
     text-wrap: balance;
   }
 
@@ -276,7 +310,7 @@
   pre,
   time,
   .font-mono {
-    font-variant-numeric: tabular-nums slashed-zero;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Noms latins : `<i lang="la">` ou `.latin` → Fraunces italique. */
@@ -892,7 +926,6 @@
     height: calc(56px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) max(var(--gutter), env(safe-area-inset-right, 0px)) 0
       max(var(--gutter), env(safe-area-inset-left, 0px));
-    border-bottom: 1px solid var(--line-strong);
     background: var(--paper);
   }
   .app-shell__topbar .site-brand {
@@ -1260,6 +1293,48 @@
   .cv-photo__credit[data-corner='top'] {
     top: 0.5rem;
     bottom: auto;
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Décor d'un animal (PlaceScene) : sa photo ou son endroit, puis le sol     */
+  /* ---------------------------------------------------------------------- */
+
+  .cv-scene {
+    position: relative;
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .cv-scene img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    /* La tête est presque toujours dans le haut d'une photo. */
+    object-position: 50% 25%;
+  }
+  .cv-scene .cv-scene__day,
+  .cv-scene .cv-scene__night {
+    object-position: var(--scene-x, 50%) 70%;
+  }
+  /* Vignette : le repère du décor (la plante, le nichoir), pas son milieu vide. */
+  [data-place='cat'] .cv-scene--thumb .cv-scene__day {
+    --scene-x: 22%;
+  }
+  .cv-scene__night,
+  :root[data-theme='dark'] .cv-scene__day {
+    display: none;
+  }
+  :root[data-theme='dark'] .cv-scene__night {
+    display: block;
+  }
+  /* Sur téléphone, le décor va d'un bord à l'autre de l'écran. */
+  @media (max-width: 639.98px) {
+    .cv-bleed {
+      margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
+      border-radius: 0 !important;
+    }
   }
 
   /* Sections longues sous la ligne de flottaison (landing) : mise en page et peinture différées

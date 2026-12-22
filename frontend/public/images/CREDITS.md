@@ -120,6 +120,16 @@ les formes sont dessinées par le code du dépôt et les sols couverts de textur
 dans `public/textures/habitat/`). Aucune image générée. Pour les refaire :
 `node scripts/capture-habitat.mjs <adresse du site>` depuis `frontend/`.
 
+## Décors des écrans d'animaux
+
+`places/{dog,cat,desert,water,garden,aviary}-day-{800,1560}.webp` et leurs vues de nuit (`home-night` sert au chien
+et au chat) : rendus 3D composés pour Captivia sous Blender, sans photo ni image générée ; aucun crédit dû.
+`src/lib/place.ts` associe chaque animal à son décor, `PlaceScene` l'affiche tant qu'aucune photo n'est choisie.
+
+`places/moka-{morning,day,evening}-{800,1600}.webp` (accueil) : les mêmes décors, et le chien de `dog-river`
+ci-dessus (**Basile Morin, CC BY-SA 4.0**), détouré, recadré et éclairé. Adaptation diffusée sous la même licence ;
+l'auteur et la licence sont écrits sous l'image.
+
 ## Photos HD des catégories — vérifiées le 2026-10-04
 
 Originaux Wikimedia Commons, recadrés en 16:9 puis exportés en 640, 1200 et 1600 pixels, sans agrandissement, en AVIF et WebP sans métadonnées. Les dérivés conservent la licence de leur source.

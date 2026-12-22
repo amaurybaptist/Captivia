@@ -947,8 +947,26 @@
       "ctaSecondary": "Ya tengo una cuenta",
       "reassurance": "Sin cuenta y sin tarjeta. Gratis para un animal.",
       "species": "Perros · gatos · conejos · aves · reptiles · peces",
-      "photoAlt": "Perro de pelo leonado en el agua hasta el cuello, mirando a la cámara con la luz del atardecer",
-      "previewCaption": "La pantalla «Hoy» de Captivia, con animales de ejemplo."
+      "scene": {
+        "legend": "Momento del día",
+        "alt": "Moka, una perra mestiza de pelaje leonado, en casa",
+        "credit": "Foto recortada",
+        "morning": {
+          "label": "Mañana",
+          "title": "La ración de la mañana",
+          "detail": "160 g, anotada con un toque"
+        },
+        "day": {
+          "label": "Mediodía",
+          "title": "Nada que hacer",
+          "detail": "Moka toma el sol"
+        },
+        "evening": {
+          "label": "Noche",
+          "title": "El cepillado",
+          "detail": "Lomo y orejas, y a su cama"
+        }
+      }
     },
     "profiles": {
       "title": "Un gecko, un acuario, un perro mayor: ¿quién vive contigo?",
@@ -5209,7 +5227,9 @@
       "options": "Más opciones para {title}",
       "optionsShort": "Más opciones",
       "markDone": "Hecho",
+      "itIsDone": "Ya está hecho",
       "snooze": "Aplazar {minutes} min",
+      "snoozeShort": "En {minutes} min",
       "cancelAppointment": "Cancelar la cita",
       "skip": "Omitir esta vez",
       "restore": "Volver a pendiente",

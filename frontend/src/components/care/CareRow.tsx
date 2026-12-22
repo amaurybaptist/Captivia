@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { MoreHorizontal } from 'lucide-react';
+import { Check, Clock, MoreHorizontal } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { AgendaItem } from '@/lib/agenda';
 import { animalDetailPath } from '@/lib/platform';
@@ -20,6 +20,8 @@ export interface CareRowProps {
   showAnimal?: boolean;
   /** Sans case : soin d'un jour à venir, que l'on peut quand même noter depuis « Options ». */
   checkable?: boolean;
+  /** Le soin mis en avant : titre en grand, « C’est fait » et « Reporter » à portée du pouce. */
+  lead?: boolean;
   /** Jour hors de portée de l'API (plus de 90 jours) : l'état se lit, il ne change plus. */
   locked?: boolean;
   onEdit?: (item: AgendaItem) => void;
@@ -44,6 +46,7 @@ export function CareRow({
   snoozeMinutes,
   showAnimal = false,
   checkable = true,
+  lead = false,
   locked = false,
   onEdit,
   onVaccine,
@@ -82,13 +85,13 @@ export function CareRow({
   ) : null;
 
   const parts = [
-    <span key="time" className="font-mono">
+    lead && item.late ? null : <span key="time" className="font-mono">
       {item.allDay ? t('today.allDayShort') : formatTime(item.date, locale, timeZone)}
     </span>,
     showAnimal && item.animalName ? <span key="animal">{item.animalName}</span> : null,
     appointment || vaccination ? <span key="type">{t(`agenda.types.${item.type}`)}</span> : null,
     item.detail ? <span key="detail">{item.detail}</span> : null,
-    state ? <span key="state">{state}</span> : null,
+    state && !(lead && item.late && !item.snoozedUntil) ? <span key="state">{state}</span> : null,
   ].filter(Boolean);
 
   const text = (
@@ -101,6 +104,8 @@ export function CareRow({
         )}
       >
         {item.title}
+        {/* Sous le nom de l'animal, l'œil a déjà l'information ; à l'oreille, chaque case la redit. */}
+        {!showAnimal && item.animalName ? <span className="sr-only">, {item.animalName}</span> : null}
       </span>
       <span className="block text-ui text-ink-2">
         {parts.map((part, index) => (
@@ -113,17 +118,56 @@ export function CareRow({
     </span>
   );
 
+  const canSnooze = pending && checkable && !appointment;
+  const titleId = `${panelId}-title`;
+  const doneId = `${panelId}-done`;
+  const meta = parts.map((part, index) => (
+    <span key={index}>
+      {index > 0 ? DOT : null}
+      {part}
+    </span>
+  ));
+
   return (
-    <li data-care={item.id} data-status={item.status} className="scroll-mt-24 border-t border-line first:border-t-0">
-      <div className="flex items-start gap-1">
-        {checkable ? (
+    <li data-care={item.id} data-status={item.status} data-lead={lead || undefined} className={cx('scroll-mt-24 border-t border-line first:border-t-0', lead && 'pb-4')}>
+      {lead ? (
+        <div className="grid justify-items-start gap-1.5">
+          {item.late && !item.snoozedUntil ? (
+            <p className="m-0 mb-1 inline-flex items-center gap-1.5 rounded-control bg-lamp px-2.5 py-1 text-ui font-semibold text-on-lamp">
+              <Clock size={16} strokeWidth={2.25} aria-hidden="true" />
+              {t('care.row.late')}
+              {item.allDay ? null : <span className="tabular-nums">· {formatTime(item.date, locale, timeZone)}</span>}
+            </p>
+          ) : null}
+          <p id={titleId} className="m-0 font-display text-h2 font-semibold tracking-[-0.018em] text-balance wrap-anywhere text-ink">
+            {item.title}
+            {!showAnimal && item.animalName ? <span className="sr-only">, {item.animalName}</span> : null}
+          </p>
+          <p className="m-0 text-body text-ink-2">{meta}</p>
+        </div>
+      ) : null}
+      <div className={cx('flex gap-1', lead ? 'mt-4 items-stretch gap-2' : 'items-start')}>
+        {lead ? (
+          <>
+            <label className={buttonClasses({ size: 'lg', className: 'flex-1 cursor-pointer sm:flex-none sm:px-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus' })}>
+              <input type="checkbox" checked={done} onChange={toggle} aria-labelledby={`${doneId} ${titleId}`} className="sr-only" />
+              <Check size={20} strokeWidth={2.25} aria-hidden="true" />
+              <span id={doneId}>{t('care.row.itIsDone')}</span>
+            </label>
+            {canSnooze ? (
+              <Button size="lg" variant="secondary" className="bg-transparent" onClick={() => void actions.snooze(item, snoozeMinutes)}>
+                {t('care.row.snoozeShort', { minutes: snoozeMinutes })}
+              </Button>
+            ) : null}
+          </>
+        ) : checkable ? (
           <label className="-ml-2 flex min-h-14 min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-control pl-2 transition-colors hover:bg-sunken">
             <span className="relative mt-3 inline-flex size-7 shrink-0">
               <input
                 type="checkbox"
                 checked={done}
                 onChange={toggle}
-                className="peer size-7 appearance-none rounded-control border-2 border-line-field bg-surface transition-colors checked:border-accent checked:bg-accent"
+                className="peer size-7 appearance-none rounded-full border-2 border-line-field bg-surface transition-colors checked:border-accent checked:bg-accent"
               />
               <svg
                 viewBox="0 0 28 28"
@@ -141,7 +185,7 @@ export function CareRow({
         <Button
           ref={opener}
           variant="quiet"
-          className="-mr-3 mt-1 min-w-11 px-0 text-ink-2"
+          className={cx('min-w-11 px-0 text-ink-2', lead ? 'min-h-12' : '-mr-3 mt-1')}
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={t('care.row.options', { title: item.title })}
@@ -151,7 +195,7 @@ export function CareRow({
           <MoreHorizontal size={20} strokeWidth={1.75} aria-hidden="true" />
         </Button>
       </div>
-      <div id={panelId} hidden={!open} className={cx('pb-3', checkable && 'pl-10')}>
+      <div id={panelId} hidden={!open} className={cx(lead ? 'pt-3' : 'pb-3', checkable && !lead && 'pl-10')}>
         {open ? (
           <div className="flex flex-wrap gap-2">
             {locked ? null : pending && !checkable ? (
@@ -164,7 +208,7 @@ export function CareRow({
                 {t('care.row.markDone')}
               </Button>
             ) : null}
-            {pending && checkable && !appointment ? (
+            {canSnooze && !lead ? (
               <Button size="sm" variant="secondary" className="min-h-11" onClick={close(() => void actions.snooze(item, snoozeMinutes))}>
                 {t('care.row.snooze', { minutes: snoozeMinutes })}
               </Button>

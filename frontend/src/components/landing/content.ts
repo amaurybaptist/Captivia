@@ -25,6 +25,12 @@ export interface Action {
 
 const landing = (locale: string) => getTranslations({ locale, namespace: 'landing' });
 
+const HERO_MOMENTS = [
+  { moment: 'morning', hour: 7, minute: 30 },
+  { moment: 'day', hour: 13, minute: 0 },
+  { moment: 'evening', hour: 19, minute: 0 },
+] as const;
+
 export async function heroContent(locale: string) {
   const t = await landing(locale);
   return {
@@ -35,7 +41,18 @@ export async function heroContent(locale: string) {
     secondary: { label: t('hero.ctaSecondary'), href: LOGIN },
     reassurance: t('hero.reassurance'),
     species: t('hero.species'),
-    photo: { key: 'dogRiver' as PhotoKey, alt: t('hero.photoAlt') },
+    scene: {
+      legend: t('hero.scene.legend'),
+      alt: t('hero.scene.alt'),
+      credit: t('hero.scene.credit'),
+      stops: HERO_MOMENTS.map(({ moment, hour, minute }) => ({
+        moment,
+        time: new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: locale === 'en', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 0, 1, hour, minute))),
+        label: t(`hero.scene.${moment}.label`),
+        title: t(`hero.scene.${moment}.title`),
+        detail: t(`hero.scene.${moment}.detail`),
+      })),
+    },
   };
 }
 

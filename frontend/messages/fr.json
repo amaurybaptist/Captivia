@@ -947,8 +947,26 @@
       "ctaSecondary": "J’ai déjà un compte",
       "reassurance": "Sans compte, sans carte bancaire. Gratuit pour un animal.",
       "species": "Chiens · chats · lapins · oiseaux · reptiles · poissons",
-      "photoAlt": "Chien au pelage fauve, dans l’eau jusqu’au cou, qui regarde l’objectif à la lumière du soir",
-      "previewCaption": "L’écran « Aujourd’hui » de Captivia, avec des animaux d’exemple."
+      "scene": {
+        "legend": "Moment de la journée",
+        "alt": "Moka, une chienne croisée au pelage fauve, chez elle",
+        "credit": "Photo détourée",
+        "morning": {
+          "label": "Matin",
+          "title": "La ration du matin",
+          "detail": "160 g, notée en un geste"
+        },
+        "day": {
+          "label": "Midi",
+          "title": "Rien à faire",
+          "detail": "Moka prend le soleil"
+        },
+        "evening": {
+          "label": "Soir",
+          "title": "Le brossage",
+          "detail": "Dos et oreilles, puis au panier"
+        }
+      }
     },
     "profiles": {
       "title": "Un gecko, un aquarium, un vieux chien : et chez vous ?",
@@ -5209,7 +5227,9 @@
       "options": "Autres choix pour {title}",
       "optionsShort": "Autres choix",
       "markDone": "Fait",
+      "itIsDone": "C’est fait",
       "snooze": "Reporter de {minutes} min",
+      "snoozeShort": "Dans {minutes} min",
       "cancelAppointment": "Annuler le rendez-vous",
       "skip": "Passer cette fois",
       "restore": "Remettre à faire",

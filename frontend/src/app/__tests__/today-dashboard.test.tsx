@@ -30,6 +30,8 @@ const repere = (over: Partial<OverviewAnimal> = {}): OverviewAnimal => ({
   id: 'a1', name: 'Kaa', measurements: [{ id: 'm', weightKg: 2, measuredAt: '2026-12-20T09:00:00.000Z' }],
   medications: [], vaccinations: [], nextAppointment: null, ...over,
 });
+/** Le nom de l'animal figure aussi au-dessus des soins du jour : la liste se lit dans son panneau. */
+const animalsPanel = () => screen.findByRole('region', { name: 'Vos animaux' });
 const occurrence = ({ body }: { body: unknown }) => {
   const { type, sourceId, scheduledAt, status } = body as Record<string, string>;
   return { occurrence: { id: `${type}:${sourceId}:${scheduledAt}`, status, eventId: 'ev', snoozedUntil: null, pointsAwarded: 0 } };
@@ -98,10 +100,26 @@ describe('les soins du jour', () => {
     expect(await screen.findByRole('dialog', { name: 'Ajouter un soin' })).toBeInTheDocument();
   });
 
+  it('en grand, le soin en retard ; coché, il laisse sa place au suivant, qui reçoit le focus', async () => {
+    start({
+      animals: [KAA, MOKA],
+      items: [
+        careItem({ id: 'r1:2026-12-22T09:00', routineId: 'r1', title: 'Brossage', animalId: 'a1', animalName: 'Kaa' }),
+        careItem({ id: 'r2:2026-12-22T07:00', routineId: 'r2', title: 'Comprimé', animalId: 'a2', animalName: 'Moka', late: true }),
+      ],
+    });
+    const card = await day();
+    const late = await within(card).findByRole('checkbox', { name: /^C’est fait Comprimé.*Moka$/ });
+    expect(within(card).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Moka', 'Kaa']);
+    late.focus();
+    fireEvent.click(late);
+    await waitFor(() => expect(within(card).getByRole('checkbox', { name: /^C’est fait Brossage.*Kaa$/ })).toHaveFocus());
+  });
+
   it('échec de l’agenda : la journée propose de réessayer, le reste s’affiche', async () => {
     start({ over: { 'GET /users/me/agenda': jsonResponse({}, 500) } });
     expect(await screen.findByText('Les soins du jour n’ont pas pu être chargés.')).toBeInTheDocument();
-    expect(await screen.findByRole('link', { name: 'Kaa' })).toBeInTheDocument();
+    expect(await within(await animalsPanel()).findByRole('link', { name: 'Kaa' })).toBeInTheDocument();
     api.routes['GET /users/me/agenda'] = agendaOf([careItem()]);
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
     expect(await screen.findByRole('checkbox', { name: /Nourrissage/ })).toBeInTheDocument();
@@ -148,7 +166,7 @@ describe('à surveiller', () => {
 describe('les animaux', () => {
   it('compte gratuit, limite atteinte : pas de bouton d’ajout, l’emplacement mène à Premium', async () => {
     start();
-    const name = await screen.findByRole('link', { name: 'Kaa' });
+    const name = await within(await animalsPanel()).findByRole('link', { name: 'Kaa' });
     expect(name).toHaveAttribute('href', '/mes-animaux/a1');
     expect(await screen.findByText('Boa constrictor')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Ajouter un animal' })).not.toBeInTheDocument();
@@ -175,7 +193,7 @@ describe('les animaux', () => {
 
   it('un animal archivé ne compte pas parmi ceux du jour', async () => {
     start({ animals: [KAA, { ...MOKA, archivedAt: '2026-02-03T09:00:00.000Z', archiveReason: 'rehomed' }] });
-    expect(await screen.findByRole('link', { name: 'Kaa' })).toBeInTheDocument();
+    expect(await within(await animalsPanel()).findByRole('link', { name: 'Kaa' })).toBeInTheDocument();
     expect(screen.queryByText('Moka')).not.toBeInTheDocument();
   });
 

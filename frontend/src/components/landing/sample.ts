@@ -28,13 +28,6 @@ export interface SampleCare {
   actionable?: boolean;
 }
 
-/** Écran « Aujourd'hui » : un retard d'hier, puis la journée. */
-export const TODAY_CARE: SampleCare[] = [
-  { id: 't1', day: -1, care: 'terrarium', kind: 'cleaning', status: 'overdue' },
-  { id: 't2', day: 0, time: '08:00', care: 'deworm', kind: 'medication', status: 'done' },
-  { id: 't3', day: 0, time: '19:30', care: 'feed', kind: 'feeding', status: 'due', actionable: true },
-];
-
 /** Agenda : les jours suivants. */
 export const UPCOMING_CARE: SampleCare[] = [
   { id: 'u1', day: 1, care: 'water', kind: 'cleaning', status: 'planned' },

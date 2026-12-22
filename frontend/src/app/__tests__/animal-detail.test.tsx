@@ -84,7 +84,7 @@ describe('fiche animal', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Rango' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'carnetPrint.title' })).toHaveAttribute('href', '/mes-animaux/a1/carnet');
-    expect(screen.getByRole('link', { name: 'animals.sheet.speciesGuide' })).toHaveAttribute('href', '/species/1');
+    expect(await screen.findByRole('link', { name: /^animals\.sheet\.speciesGuide/ })).toHaveAttribute('href', '/species/1');
     await waitFor(() => expect(apiMock.getMedications).toHaveBeenCalled());
     expect(logout).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalledWith('/login');

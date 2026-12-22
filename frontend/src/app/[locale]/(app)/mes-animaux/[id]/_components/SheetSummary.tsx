@@ -111,16 +111,16 @@ export default function SheetSummary({ animal, measurements, medications, vaccin
       ];
 
   return (
-    <section aria-labelledby="summary-title" className="rounded-card border border-line bg-surface">
+    <section aria-labelledby="summary-title">
       <h2 id="summary-title" className="sr-only">
         {t('animals.sheet.summaryTitle')}
       </h2>
-      <dl className="m-0 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-line sm:grid-cols-3 xl:grid-flow-col xl:auto-cols-fr xl:grid-cols-none">
+      <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-4">
         {facts.map((fact) => (
-          <div key={fact.key} className="grid content-start gap-1 bg-surface px-4 py-3 last:odd:col-span-2 sm:last:odd:col-span-1">
-            <dt className="text-meta text-ink-2">{fact.label}</dt>
-            <dd className={cx('m-0 text-body break-words', fact.blank ? 'text-ink-2' : 'font-medium text-ink', fact.blank || fact.key === 'treatment' ? null : 'font-mono')}>{fact.value}</dd>
-            {fact.note ? <dd className="m-0 text-meta text-ink-2">{fact.note}</dd> : null}
+          <div key={fact.key} className="grid content-start gap-0.5 border-t border-line pt-2.5">
+            <dt className="text-ui text-ink-2">{fact.label}</dt>
+            <dd className={cx('m-0 wrap-anywhere', fact.blank ? 'text-body text-ink-2' : 'font-display text-h4 font-semibold text-ink')}>{fact.value}</dd>
+            {fact.note ? <dd className="m-0 text-ui text-ink-2">{fact.note}</dd> : null}
           </div>
         ))}
       </dl>
