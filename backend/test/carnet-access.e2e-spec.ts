@@ -376,6 +376,37 @@ describe('Carnet — accès et limite d’animaux (E2E)', () => {
       await owner.call('post', `/${first}/unarchive`).expect(200);
     });
 
+    it('un type d’identification sans numéro n’est pas gardé ; les détails libres sont nettoyés', async () => {
+      const owner = await account();
+      const id = await owner.animal();
+      const typed = await owner
+        .call('patch', `/${id}`, { identificationType: 'tattoo' })
+        .expect(200);
+      expect(typed.body).toMatchObject({
+        identificationType: null,
+        identificationNumber: null,
+      });
+      await owner
+        .call('patch', `/${id}`, {
+          identificationNumber: 'ABC123',
+          identificationType: 'tattoo',
+        })
+        .expect(200);
+      const changed = await owner
+        .call('patch', `/${id}`, { identificationType: 'microchip' })
+        .expect(200);
+      expect(changed.body).toMatchObject({ identificationType: 'microchip' });
+      const act = await owner
+        .call('post', `/${id}/health-records`, {
+          type: 'surgery',
+          title: 'Contrôle',
+          date: '2026-02-01',
+          details: { note: 'a\u0000b', liste: ['c\u0000'] },
+        })
+        .expect(201);
+      expect(act.body).toMatchObject({ details: { note: 'ab', liste: ['c'] } });
+    });
+
     it('le client ne peut pas s’archiver ou se réactiver par la modification', async () => {
       const owner = await account();
       const id = await owner.animal();

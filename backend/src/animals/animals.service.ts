@@ -13,6 +13,7 @@ import {
   CreateAnimalDto,
   UpdateAnimalDto,
 } from './dto/animal.dto';
+import { queueAccountWrites } from '../common/helpers/account-queue';
 import { rethrowGone } from '../common/helpers/record-gone';
 import { calendarDate } from '../common/dto/field-rules';
 import { ensureAnimalOwnership } from '../common/helpers/ownership.helper';
@@ -139,7 +140,7 @@ export class AnimalsService {
     await this.speciesCatalog.ensureSpecies(createAnimalDto.speciesId);
     return this.prisma
       .$transaction(async (tx) => {
-        await this.lockAccount(tx, userId);
+        await queueAccountWrites(tx, userId);
         await this.assertAnimalSlot(tx, userId);
 
         // Module F — parenté vérifiée avant écriture
@@ -187,19 +188,6 @@ export class AnimalsService {
       .catch(rethrowForeignKeyError);
   }
 
-  /** Verrou de la ligne du compte : met en file les écritures dont la règle porte sur tous ses animaux. */
-  private async lockAccount(
-    tx: Prisma.TransactionClient,
-    userId: string,
-  ): Promise<void> {
-    const locked = await tx.$queryRaw<{ id: string }[]>`
-        SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE
-      `;
-    if (!locked || locked.length === 0) {
-      throw new NotFoundException('User not found');
-    }
-  }
-
   /**
    * Vérifie, sous verrou de la ligne du compte, qu'il reste une place d'animal (création et
    * réactivation). Le verrou sérialise les demandes concurrentes : sans lui, deux requêtes
@@ -209,6 +197,12 @@ export class AnimalsService {
     tx: Prisma.TransactionClient,
     userId: string,
   ): Promise<void> {
+    const locked = await tx.$queryRaw<{ id: string }[]>`
+        SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE
+      `;
+    if (!locked || locked.length === 0) {
+      throw new NotFoundException('User not found');
+    }
     const user = await tx.user.findUnique({
       where: { id: userId },
       include: {
@@ -273,8 +267,8 @@ export class AnimalsService {
   }
 
   /**
-   * Modification d'une fiche dont la règle porte sur plusieurs champs : relue et écrite sous le
-   * verrou du compte, sinon deux modifications partielles se valident chacune sur l'ancien état.
+   * Modification d'une fiche dont la règle porte sur plusieurs champs : relue et écrite dans la
+   * file du compte, sinon deux modifications partielles se valident chacune sur l'ancien état.
    */
   async editRecord<T>(
     id: string,
@@ -282,7 +276,7 @@ export class AnimalsService {
     work: (tx: Prisma.TransactionClient) => Promise<T>,
   ): Promise<T> {
     return this.prisma.$transaction(async (tx) => {
-      await this.lockAccount(tx, userId);
+      await queueAccountWrites(tx, userId);
       await this.assertWritable(id, userId, tx);
       return work(tx);
     });
@@ -293,18 +287,20 @@ export class AnimalsService {
    * lisible. Rejouable : un animal déjà archivé garde sa date, seul le motif change.
    */
   async archive(id: string, userId: string, reason: ArchiveReason) {
-    return this.prisma.$transaction(async (tx) => {
-      await this.lockAccount(tx, userId);
-      const { archivedAt } = await this.assertOwned(id, userId, tx);
-      return tx.animal.update({
-        where: { id },
-        data: {
-          archiveReason: reason,
-          ...(archivedAt ? {} : { archivedAt: new Date() }),
-        },
-        select: { id: true, archivedAt: true, archiveReason: true },
-      });
-    });
+    return this.prisma
+      .$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        const { archivedAt } = await this.assertOwned(id, userId, tx);
+        return tx.animal.update({
+          where: { id },
+          data: {
+            archiveReason: reason,
+            ...(archivedAt ? {} : { archivedAt: new Date() }),
+          },
+          select: { id: true, archivedAt: true, archiveReason: true },
+        });
+      })
+      .catch(gone);
   }
 
   /** Réactive l'animal, s'il reste une place (même règle et même verrou qu'à la création). */
@@ -318,21 +314,23 @@ export class AnimalsService {
     if (!archivedAt) {
       return this.prisma.animal.findUniqueOrThrow({ where: { id }, select });
     }
-    return this.prisma.$transaction(async (tx) => {
-      await this.lockAccount(tx, userId);
-      // Relu sous verrou : un double appui réactive une fois, le second appel répond comme le premier.
-      const current = await tx.animal.findUniqueOrThrow({
-        where: { id },
-        select,
-      });
-      if (!current.archivedAt) return current;
-      await this.assertAnimalSlot(tx, userId);
-      return tx.animal.update({
-        where: { id },
-        data: { archivedAt: null, archiveReason: null },
-        select,
-      });
-    });
+    return this.prisma
+      .$transaction(async (tx) => {
+        await queueAccountWrites(tx, userId);
+        // Relu sous verrou : un double appui réactive une fois, le second appel répond comme le premier.
+        const current = await tx.animal.findUniqueOrThrow({
+          where: { id },
+          select,
+        });
+        if (!current.archivedAt) return current;
+        await this.assertAnimalSlot(tx, userId);
+        return tx.animal.update({
+          where: { id },
+          data: { archivedAt: null, archiveReason: null },
+          select,
+        });
+      })
+      .catch(gone);
   }
 
   async findAll(userId: string, page?: PaginationQueryDto) {
@@ -444,8 +442,17 @@ export class AnimalsService {
         updateData[field] = updateAnimalDto[field];
       }
     }
-    // Le type décrit le numéro : effacé avec lui.
-    if (updateData.identificationNumber === null) {
+    // Le type décrit le numéro : effacé avec lui, et jamais posé seul.
+    const typeAlone =
+      !!updateData.identificationType &&
+      updateData.identificationNumber === undefined &&
+      !(
+        await this.prisma.animal.findUnique({
+          where: { id },
+          select: { identificationNumber: true },
+        })
+      )?.identificationNumber;
+    if (updateData.identificationNumber === null || typeAlone) {
       updateData.identificationType = null;
     }
     if (updateAnimalDto.sterilized !== undefined) {
@@ -482,7 +489,7 @@ export class AnimalsService {
     // de A) se valideraient sinon l'un et l'autre.
     return this.prisma
       .$transaction(async (tx) => {
-        await this.lockAccount(tx, userId);
+        await queueAccountWrites(tx, userId);
         const fresh = await tx.animal.findUniqueOrThrow({
           where: { id },
           select: LINEAGE_SELECT,

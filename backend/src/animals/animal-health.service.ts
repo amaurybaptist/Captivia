@@ -10,6 +10,8 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+const gone = rethrowGone('Health record not found');
+
 @Injectable()
 export class AnimalHealthService {
   constructor(
@@ -65,10 +67,12 @@ export class AnimalHealthService {
     if (dto.date !== undefined) data.date = calendarDate(dto.date);
     if (dto.notes !== undefined) data.notes = dto.notes;
     if (dto.details !== undefined) data.details = dto.details ?? Prisma.DbNull;
-    return this.prisma.animalHealthRecord.update({
-      where: { id: recordId },
-      data,
-    });
+    return this.prisma.animalHealthRecord
+      .update({
+        where: { id: recordId },
+        data,
+      })
+      .catch(gone);
   }
 
   async remove(animalId: string, recordId: string, userId: string) {
@@ -78,6 +82,6 @@ export class AnimalHealthService {
       .delete({
         where: { id: recordId },
       })
-      .catch(rethrowGone('Health record not found'));
+      .catch(gone);
   }
 }

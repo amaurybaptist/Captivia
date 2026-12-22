@@ -8,6 +8,8 @@ import {
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+const gone = rethrowGone('Vet appointment not found');
+
 @Injectable()
 export class VetAppointmentsService {
   constructor(
@@ -71,10 +73,12 @@ export class VetAppointmentsService {
     if (dto.status !== undefined) data.status = dto.status;
     if (dto.reminderDays !== undefined) data.reminderDays = dto.reminderDays;
     if (dto.reminderHours !== undefined) data.reminderHours = dto.reminderHours;
-    return this.prisma.vetAppointment.update({
-      where: { id: appointmentId },
-      data,
-    });
+    return this.prisma.vetAppointment
+      .update({
+        where: { id: appointmentId },
+        data,
+      })
+      .catch(gone);
   }
 
   async remove(animalId: string, appointmentId: string, userId: string) {
@@ -84,6 +88,6 @@ export class VetAppointmentsService {
       .delete({
         where: { id: appointmentId },
       })
-      .catch(rethrowGone('Vet appointment not found'));
+      .catch(gone);
   }
 }

@@ -2,6 +2,7 @@ import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import * as bcryptjs from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service';
 import { CommunityDataService } from '../community/community-data.service';
+import { queueAccountWrites } from '../common/helpers/account-queue';
 
 // bcryptjs 2.x est livré sans types : on type localement la seule fonction utilisée.
 const bcrypt = bcryptjs as unknown as {
@@ -68,8 +69,7 @@ export class AccountService {
 
     const mediaKeys = await this.community.mediaKeysOf(userId);
     await this.prisma.$transaction(async (tx) => {
-      // Le compte d'abord, comme les écritures du carnet : dans l'autre ordre, les deux se bloquent.
-      await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+      await queueAccountWrites(tx, userId);
       await this.community.deleteRows(tx, userId, true);
       const animalFilter = { animal: { userId } };
       await tx.notificationEvent.deleteMany({ where: { userId } });

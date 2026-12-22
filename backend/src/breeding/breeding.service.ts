@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AnimalsService } from '../animals/animals.service';
 import {
@@ -12,6 +13,8 @@ import {
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
+
+const gone = rethrowGone('Breeding record not found');
 
 @Injectable()
 export class BreedingService {
@@ -47,9 +50,14 @@ export class BreedingService {
     });
   }
 
-  async findOne(animalId: string, recordId: string, userId: string) {
-    await this.animalsService.assertOwned(animalId, userId);
-    const record = await this.prisma.breedingRecord.findFirst({
+  async findOne(
+    animalId: string,
+    recordId: string,
+    userId: string,
+    client: Prisma.TransactionClient = this.prisma,
+  ) {
+    await this.animalsService.assertOwned(animalId, userId, client);
+    const record = await client.breedingRecord.findFirst({
       where: { id: recordId, animalId },
     });
     if (!record) {
@@ -79,26 +87,29 @@ export class BreedingService {
     userId: string,
     dto: UpdateBreedingRecordDto,
   ) {
-    await this.animalsService.assertWritable(animalId, userId);
-    const existing = await this.findOne(animalId, recordId, userId);
-    const eventType = dto.eventType ?? existing.eventType;
-    const offspringCount =
-      dto.offspringCount !== undefined
-        ? dto.offspringCount
-        : existing.offspringCount;
-    this.validateBirthOffspringCount(eventType, offspringCount);
+    return this.animalsService.editRecord(animalId, userId, async (tx) => {
+      const existing = await this.findOne(animalId, recordId, userId, tx);
+      const eventType = dto.eventType ?? existing.eventType;
+      const offspringCount =
+        dto.offspringCount !== undefined
+          ? dto.offspringCount
+          : existing.offspringCount;
+      this.validateBirthOffspringCount(eventType, offspringCount);
 
-    const data: Record<string, unknown> = {};
-    if (dto.eventType !== undefined) data.eventType = dto.eventType;
-    if (dto.date !== undefined) data.date = calendarDate(dto.date);
-    if (dto.partnerName !== undefined) data.partnerName = dto.partnerName;
-    if (dto.offspringCount !== undefined)
-      data.offspringCount = dto.offspringCount;
-    if (dto.notes !== undefined) data.notes = dto.notes;
+      const data: Record<string, unknown> = {};
+      if (dto.eventType !== undefined) data.eventType = dto.eventType;
+      if (dto.date !== undefined) data.date = calendarDate(dto.date);
+      if (dto.partnerName !== undefined) data.partnerName = dto.partnerName;
+      if (dto.offspringCount !== undefined)
+        data.offspringCount = dto.offspringCount;
+      if (dto.notes !== undefined) data.notes = dto.notes;
 
-    return this.prisma.breedingRecord.update({
-      where: { id: recordId },
-      data,
+      return tx.breedingRecord
+        .update({
+          where: { id: recordId },
+          data,
+        })
+        .catch(gone);
     });
   }
 
@@ -109,6 +120,6 @@ export class BreedingService {
       .delete({
         where: { id: recordId },
       })
-      .catch(rethrowGone('Breeding record not found'));
+      .catch(gone);
   }
 }

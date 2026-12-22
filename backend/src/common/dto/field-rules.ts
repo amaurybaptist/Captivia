@@ -16,6 +16,19 @@ export function Trim() {
   );
 }
 
+/** Même nettoyage dans un objet libre (JSON), à toute profondeur, clés comprises. */
+export function StorableJson() {
+  const clean = (value: unknown): unknown => {
+    if (typeof value === 'string') return storable(value);
+    if (Array.isArray(value)) return value.map(clean);
+    if (value === null || typeof value !== 'object') return value;
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [storable(key), clean(item)]),
+    );
+  };
+  return Transform(({ value }: { value: unknown }) => clean(value));
+}
+
 /** Comme `Trim`, et un texte vidé vaut « effacé » (`null`) : réservé aux colonnes facultatives. */
 export function TrimToNull() {
   return Transform(({ value }: { value: unknown }) => {

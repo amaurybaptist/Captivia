@@ -79,6 +79,14 @@ describe('AnimalsService', () => {
     ensureSpecies: jest.fn().mockResolvedValue(undefined),
   };
 
+  /** Rang d'appel de chaque verrou posé sur la ligne du compte. */
+  const rowLocks = () =>
+    (mockTx.$queryRaw.mock.calls as [string[]][]).flatMap(([strings], i) =>
+      strings.join('?').includes('FOR UPDATE')
+        ? [mockTx.$queryRaw.mock.invocationCallOrder[i]]
+        : [],
+    );
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -221,16 +229,15 @@ describe('AnimalsService', () => {
 
       await service.create(mockUserId, createDto);
 
-      expect(mockTx.$queryRaw).toHaveBeenCalledTimes(1);
-      const [strings] = mockTx.$queryRaw.mock.calls[0] as [string[]];
-      expect(strings.join('?')).toContain('FOR UPDATE');
-      expect(mockTx.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+      expect(rowLocks()).toHaveLength(1);
+      expect(rowLocks()[0]).toBeLessThan(
         mockTx.user.findUnique.mock.invocationCallOrder[0],
       );
     });
 
     it('should throw NotFoundException if the user row cannot be locked', async () => {
-      mockTx.$queryRaw.mockResolvedValueOnce([]);
+      // File du compte, puis verrou de la ligne : ni l'une ni l'autre ne rend de ligne.
+      mockTx.$queryRaw.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
 
       await expect(service.create(mockUserId, createDto)).rejects.toThrow(
         NotFoundException,
@@ -498,7 +505,7 @@ describe('AnimalsService', () => {
         _count: { animals: 0 },
       });
       await service.unarchive(mockAnimalId, mockUserId);
-      expect(mockTx.$queryRaw).toHaveBeenCalledTimes(1);
+      expect(rowLocks()).toHaveLength(1);
       expect(mockTx.user.findUnique).toHaveBeenCalledWith({
         where: { id: mockUserId },
         include: {

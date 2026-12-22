@@ -9,6 +9,7 @@ import { randomUUID } from 'crypto';
 import * as request from 'supertest';
 import { AccountService } from '../src/account/account.service';
 import { AnimalsService } from '../src/animals/animals.service';
+import { GradeService } from '../src/grade/grade.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { createTestApp } from './utils/create-app';
 
@@ -86,6 +87,47 @@ describe('Carnet, écritures simultanées (E2E)', () => {
     }
   });
 
+  it('supprimer le compte pendant que des soins sont notés faits aboutit toujours', async () => {
+    const accounts = app.get(AccountService);
+    const grades = app.get(GradeService);
+    for (let round = 0; round < 10; round++) {
+      const { userId, animal } = await account();
+      const animalId = await animal();
+      const routine = await prisma.routine.create({
+        data: {
+          animalId,
+          type: 'nourrissage',
+          frequency: 'daily',
+          schedule: {},
+        },
+      });
+      const events = await Promise.all(
+        Array.from({ length: 6 }, (_, i) =>
+          prisma.notificationEvent.create({
+            data: {
+              userId,
+              animalId,
+              routineId: routine.id,
+              type: 'routine',
+              label: `Repas ${i}`,
+              scheduledAt: new Date(Date.now() - i * 60_000),
+            },
+          }),
+        ),
+      );
+      const done = events.map((event) =>
+        grades.setEventStatus(userId, event.id, 'done').then(
+          () => 'ok',
+          (error: { message?: string }) => error.message ?? 'erreur',
+        ),
+      );
+      await accounts.deleteAccount(userId, PASSWORD);
+      for (const result of await Promise.all(done)) {
+        expect(result).not.toMatch(/deadlock/i);
+      }
+    }
+  });
+
   it('deux dates d’un traitement changées en même temps : la fin ne précède jamais le début', async () => {
     const { send, animal } = await account();
     const id = await animal();
@@ -127,6 +169,66 @@ describe('Carnet, écritures simultanées (E2E)', () => {
         send('patch', path, { heightCm: null }).then((r) => r.status),
       ]);
       expect(statuses.sort()).toEqual([200, 400]);
+    }
+  });
+
+  it('une naissance garde son nombre de petits, même modifiée des deux côtés à la fois', async () => {
+    const { send, animal } = await account();
+    const id = await animal();
+    for (let round = 0; round < 8; round++) {
+      const record = await prisma.breedingRecord.create({
+        data: {
+          animalId: id,
+          eventType: 'laying',
+          offspringCount: 3,
+          date: new Date('2026-10-01'),
+        },
+      });
+      const path = `/${id}/breeding/${record.id}`;
+      const statuses = await Promise.all([
+        send('patch', path, { eventType: 'birth' }).then((r) => r.status),
+        send('patch', path, { offspringCount: null }).then((r) => r.status),
+      ]);
+      expect(statuses.sort()).toEqual([200, 400]);
+    }
+  });
+
+  it('modifier une fiche qu’on supprime au même moment : 200 ou 404, jamais une panne', async () => {
+    const { send, animal } = await account();
+    const id = await animal();
+    const day = new Date('2026-10-01');
+    const create = {
+      vaccinations: () =>
+        prisma.vaccination.create({
+          data: { animalId: id, name: 'Rage', date: day },
+        }),
+      measurements: () =>
+        prisma.animalMeasurement.create({
+          data: { animalId: id, weightKg: 1, measuredAt: day },
+        }),
+      breeding: () =>
+        prisma.breedingRecord.create({
+          data: { animalId: id, eventType: 'heat', date: day },
+        }),
+    };
+    for (const [section, add] of Object.entries(create)) {
+      for (let round = 0; round < 8; round++) {
+        const path = `/${id}/${section}/${(await add()).id}`;
+        const [edited, removed] = await Promise.all([
+          send('patch', path, { notes: 'x' }).then((r) => r.status),
+          send('delete', path).then((r) => r.status),
+        ]);
+        expect([200, 404]).toContain(edited);
+        expect(removed).toBe(200);
+      }
+    }
+    for (let round = 0; round < 8; round++) {
+      const gone = await animal();
+      const [archived] = await Promise.all([
+        send('post', `/${gone}/archive`, { reason: 'other' }),
+        send('delete', `/${gone}`),
+      ]);
+      expect([200, 404]).toContain(archived.status);
     }
   });
 

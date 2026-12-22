@@ -9,6 +9,7 @@ import { AnimalsService } from '../animals/animals.service';
 import { CreateMedicationDto, UpdateMedicationDto } from './dto/medication.dto';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate, dayKeyOf } from '../common/dto/field-rules';
+import { rethrowGone } from '../common/helpers/record-gone';
 
 /** « Tous les N mois » : au-delà de cinq ans, c'est une faute de frappe. */
 const MAX_INTERVAL_MONTHS = 60;
@@ -55,7 +56,8 @@ function normalizeMedicationSchedule(input: ScheduleFields): ScheduleFields {
     times: everyHours ? times.slice(0, 1) : times,
   };
 }
-import { rethrowGone } from '../common/helpers/record-gone';
+
+const gone = rethrowGone('Medication not found');
 
 @Injectable()
 export class MedicationsService {
@@ -178,10 +180,12 @@ export class MedicationsService {
       if (dto.endDate !== undefined) data.endDate = endDate;
       if (dto.notes !== undefined) data.notes = dto.notes;
       if (dto.active !== undefined) data.active = dto.active;
-      return tx.medication.update({
-        where: { id: medicationId },
-        data,
-      });
+      return tx.medication
+        .update({
+          where: { id: medicationId },
+          data,
+        })
+        .catch(gone);
     });
   }
 
@@ -192,6 +196,6 @@ export class MedicationsService {
       .delete({
         where: { id: medicationId },
       })
-      .catch(rethrowGone('Medication not found'));
+      .catch(gone);
   }
 }

@@ -12,6 +12,7 @@ import {
   IsNotInFuture,
   OptionalNotNull,
   Trim,
+  StorableJson,
   TrimToNull,
 } from '../../common/dto/field-rules';
 
@@ -50,6 +51,7 @@ export class CreateHealthRecordDto {
   notes?: string | null;
 
   @IsOptional()
+  @StorableJson()
   @IsObject()
   details?: Record<string, unknown> | null;
 }
@@ -80,6 +82,7 @@ export class UpdateHealthRecordDto {
   notes?: string | null;
 
   @IsOptional()
+  @StorableJson()
   @IsObject()
   details?: Record<string, unknown> | null;
 }

@@ -14,6 +14,8 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+const gone = rethrowGone('Measurement not found');
+
 @Injectable()
 export class AnimalMeasurementsService {
   constructor(
@@ -92,10 +94,12 @@ export class AnimalMeasurementsService {
       if (dto.measuredAt !== undefined)
         data.measuredAt = calendarDate(dto.measuredAt);
       if (dto.notes !== undefined) data.notes = dto.notes;
-      return tx.animalMeasurement.update({
-        where: { id: measurementId },
-        data,
-      });
+      return tx.animalMeasurement
+        .update({
+          where: { id: measurementId },
+          data,
+        })
+        .catch(gone);
     });
   }
 
@@ -106,6 +110,6 @@ export class AnimalMeasurementsService {
       .delete({
         where: { id: measurementId },
       })
-      .catch(rethrowGone('Measurement not found'));
+      .catch(gone);
   }
 }

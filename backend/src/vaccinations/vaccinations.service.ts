@@ -14,6 +14,8 @@ import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { calendarDate, dayKeyOf } from '../common/dto/field-rules';
 import { rethrowGone } from '../common/helpers/record-gone';
 
+const gone = rethrowGone('Vaccination not found');
+
 @Injectable()
 export class VaccinationsService {
   constructor(
@@ -101,10 +103,12 @@ export class VaccinationsService {
       if (dto.batchNumber !== undefined) data.batchNumber = dto.batchNumber;
       if (dto.vetName !== undefined) data.vetName = dto.vetName;
       if (dto.notes !== undefined) data.notes = dto.notes;
-      return tx.vaccination.update({
-        where: { id: vaccinationId },
-        data,
-      });
+      return tx.vaccination
+        .update({
+          where: { id: vaccinationId },
+          data,
+        })
+        .catch(gone);
     });
   }
 
@@ -115,6 +119,6 @@ export class VaccinationsService {
       .delete({
         where: { id: vaccinationId },
       })
-      .catch(rethrowGone('Vaccination not found'));
+      .catch(gone);
   }
 }
