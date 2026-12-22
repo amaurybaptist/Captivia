@@ -44,6 +44,7 @@ export interface MaintenanceCounts {
   /** Communauté : tentatives de téléversement de plus de 24 h (limite horaire). */
   communityUploadAttempts: number;
   /** Quiz : parties classées abandonnées ou qui ne comptent plus au classement. */
+  careShares: number;
   quizRuns: number;
 }
 
@@ -78,6 +79,7 @@ const EMPTY_COUNTS: MaintenanceCounts = {
   communityMedia: 0,
   communityHandleHolds: 0,
   communityUploadAttempts: 0,
+  careShares: 0,
   quizRuns: 0,
 };
 
@@ -156,6 +158,7 @@ export class MaintenanceService {
           `traité(s), ${d.communityUserReports} signalement(s) de membre, ${d.communityNotifications} ligne(s) d'activité, ` +
           `${d.communityMedia} image(s) orpheline(s), ${d.communityHandleHolds} réservation(s) de pseudo, ` +
           `${d.communityUploadAttempts} tentative(s) de téléversement, ` +
+          `${d.careShares} lien(s) de garde, ` +
           `${d.quizRuns} partie(s) de quiz supprimé(s) ; ` +
           `${res.retried.decisions + res.retried.reports} notification(s) de modération relancée(s), ` +
           `${res.operatorReminders} rappel(s) aux opérateurs en ${res.durationMs} ms ; ` +
@@ -244,6 +247,11 @@ export class MaintenanceService {
             tx,
             Prisma.sql`"CommunityUploadAttempt"`,
             Prisma.sql`"createdAt" < ${cutoffs.uploadAttemptsBefore}`,
+          ),
+          careShares: await this.deleteInBatches(
+            tx,
+            Prisma.sql`"CareShare"`,
+            Prisma.sql`"endsAt" < ${cutoffs.careSharesBefore}`,
           ),
           quizRuns: await this.deleteInBatches(
             tx,

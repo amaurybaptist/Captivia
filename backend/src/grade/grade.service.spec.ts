@@ -195,6 +195,7 @@ describe('GradeService — même source de vérité que l’Agenda', () => {
   const agendaOf = (f: Fixtures) =>
     new AgendaService({
       user: { findUnique: () => Promise.resolve(AGENDA_USER) },
+      careShareEntry: { findMany: () => Promise.resolve([]) },
       notificationEvent: { findMany: () => Promise.resolve([]) },
       ...sources(f),
     } as unknown as PrismaService);

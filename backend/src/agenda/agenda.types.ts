@@ -39,6 +39,8 @@ export interface AgendaItem {
   eventId: string | null;
   /** Rappel reporté jusqu'à cet instant (ISO 8601). */
   snoozedUntil: string | null;
+  /** Soin coché par la personne qui garde l'animal : nom du lien de garde et instant du geste. */
+  sitter?: { label: string; at: string };
 }
 
 /** Un rappel à donner, tel que le serveur l'enverrait : l'app programme cette liste en local. */

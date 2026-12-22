@@ -59,6 +59,9 @@ export const QUIZ_RUN_RETENTION_DAYS = 30;
  */
 export const EMAIL_LINK_GRACE_HOURS = 24;
 
+/** Liens de garde : effacés avec leurs mots et leurs coches 90 jours après la fin de la garde. */
+export const CARE_SHARE_RETENTION_DAYS = 90;
+
 /** Seuil d'inactivité au-delà duquel un COMPTE est signalé (aucune suppression automatique). */
 export const INACTIVE_ACCOUNT_MONTHS = 36;
 
@@ -79,6 +82,8 @@ export interface MaintenanceCutoffs {
   communityNotificationsBefore: Date;
   /** Jetons de push natif dont le dernier enregistrement est antérieur à cette date. */
   deviceTokensBefore: Date;
+  /** Liens de garde terminés avant cette date. */
+  careSharesBefore: Date;
   /** Parties de quiz non terminées, expirées avant cette date. */
   quizOpenRunsBefore: Date;
   /** Parties de quiz terminées avant cette date, hors meilleur score encore classé. */
@@ -107,6 +112,7 @@ export function maintenanceCutoffs(now: Date): MaintenanceCutoffs {
       t - ACTIVITY_RETENTION_DAYS * DAY_MS,
     ),
     deviceTokensBefore: new Date(t - DEVICE_TOKEN_RETENTION_DAYS * DAY_MS),
+    careSharesBefore: new Date(t - CARE_SHARE_RETENTION_DAYS * DAY_MS),
     quizOpenRunsBefore: new Date(t - QUIZ_OPEN_RUN_RETENTION_DAYS * DAY_MS),
     quizRunsBefore: new Date(t - QUIZ_RUN_RETENTION_DAYS * DAY_MS),
     quizRankingSince: new Date(t - RANKING_WINDOW_DAYS * DAY_MS),

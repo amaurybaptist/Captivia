@@ -257,3 +257,14 @@ export class SightingRateLimitGuard extends BaseRateLimitGuard {
     return true;
   }
 }
+
+/**
+ * Page de la personne qui garde (`/public/care-shares/*`) : 60 requêtes / 60 s par IP. Le jeton de
+ * 256 bits ne se devine pas ; la limite borne le travail demandé sans compte.
+ */
+@Injectable()
+export class CareShareRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('care-share', 60, 60);
+  }
+}

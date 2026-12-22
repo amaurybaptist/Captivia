@@ -378,8 +378,8 @@ export interface CareSourcesQuery {
   fromDay: string;
   toDay: string;
   timeZone: string;
-  /** Un seul animal ; les rappels personnels, sans animal, sont alors exclus. */
-  animalId?: string;
+  /** Un ou plusieurs animaux ; les rappels personnels, sans animal, sont alors exclus. */
+  animalId?: string | readonly string[];
   /** Lire aussi les rendez-vous au-delà de `toDay` : leurs rappels peuvent tomber avant. */
   withFutureAppointments?: boolean;
 }
@@ -387,11 +387,16 @@ export interface CareSourcesQuery {
 const ANIMAL_SELECT = { select: { id: true, name: true } } as const;
 
 /** Animaux dont les soins comptent encore : ceux du compte, hors archives. */
-export const activeAnimalWhere = (userId: string, animalId?: string) =>
+export const activeAnimalWhere = (
+  userId: string,
+  animalId?: string | readonly string[],
+) =>
   ({
     userId,
     archivedAt: null,
-    ...(animalId ? { id: animalId } : {}),
+    ...(animalId
+      ? { id: typeof animalId === 'string' ? animalId : { in: [...animalId] } }
+      : {}),
   }) satisfies Prisma.AnimalWhereInput;
 
 /** Lit les sources de soins d'un compte utiles à la période (une requête par source). */

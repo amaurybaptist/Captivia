@@ -107,6 +107,11 @@ type NewEvent = Prisma.NotificationEventCreateManyInput & {
 
 export type CareStatus = 'done' | 'skipped' | 'pending';
 
+/** Geste fait depuis un lien de garde : `record` s'exécute dans la même transaction. */
+export interface SitterGesture {
+  record(tx: Prisma.TransactionClient): Promise<void>;
+}
+
 export interface OccurrenceStatusChange {
   type: CareType;
   sourceId: string;
@@ -406,11 +411,14 @@ export class GradeService {
    * Statut de soins de l'agenda, désignés par leur source et leur instant. L'événement est créé au
    * besoin : un soin se coche même si aucun rappel n'a encore été généré. Chaque soin doit exister
    * (même calcul que l'agenda) et appartenir au compte, sinon 404 ; tout ou rien.
+   *
+   * `sitter` : geste de la personne qui garde l'animal. Il ne donne pas de points au propriétaire.
    */
   async setOccurrenceStatuses(
     userId: string,
     changes: OccurrenceStatusChange[],
     now: Date = new Date(),
+    sitter?: SitterGesture,
   ): Promise<OccurrenceState[]> {
     const instants = changes.map((change) => {
       const at = new Date(change.scheduledAt);
@@ -474,9 +482,11 @@ export class GradeService {
               reminder && eventOf(userId, reminder, { locale, timeZone }),
               timeZone,
               now,
+              sitter,
             ),
           );
         }
+        await sitter?.record(tx);
         return out;
       },
       { timeout: BATCH_TIMEOUT_MS },
@@ -521,6 +531,7 @@ export class GradeService {
     data: NewEvent | null,
     timeZone: string,
     now: Date,
+    sitter?: SitterGesture,
   ): Promise<OccurrenceState> {
     const event = await this.changedEvent(
       tx,
@@ -530,6 +541,7 @@ export class GradeService {
       data,
       timeZone,
       now,
+      sitter,
     );
     return {
       id: `${change.type}:${change.sourceId}:${at.toISOString()}`,
@@ -552,6 +564,7 @@ export class GradeService {
     data: NewEvent | null,
     timeZone: string,
     now: Date,
+    sitter?: SitterGesture,
   ): Promise<NotificationEvent | null> {
     const { status, snoozeMinutes } = change;
     const where = {
@@ -574,7 +587,14 @@ export class GradeService {
       locked = await this.lockEvent(tx, userId, where);
       if (!locked) throw new NotFoundException('Care occurrence not found');
     }
-    const updated = await this.applyStatus(tx, locked, status, timeZone, now);
+    const updated = await this.applyStatus(
+      tx,
+      locked,
+      status,
+      timeZone,
+      now,
+      sitter !== undefined,
+    );
     if (snoozeMinutes === null) return this.clearSnooze(tx, updated, now);
     return snoozeMinutes === undefined
       ? updated
@@ -646,11 +666,25 @@ export class GradeService {
     status: CareStatus,
     timeZone: string,
     now: Date = new Date(),
+    bySitter = false,
   ): Promise<NotificationEvent> {
     if (ev.status === status) return ev;
 
+    // Le propriétaire reprend la main : le soin n'est plus « fait par la personne qui garde ».
+    if (!bySitter && ev.sourceKey) {
+      await tx.careShareEntry.deleteMany({
+        where: {
+          kind: 'check',
+          sourceKey: ev.sourceKey,
+          scheduledAt: ev.scheduledAt,
+          share: { userId: ev.userId },
+        },
+      });
+    }
     const points =
-      status === 'done' ? await this.pointsFor(tx, ev, timeZone, now) : 0;
+      status === 'done' && !bySitter
+        ? await this.pointsFor(tx, ev, timeZone, now)
+        : 0;
     const updated = await tx.notificationEvent.update({
       where: { id: ev.id },
       data: {

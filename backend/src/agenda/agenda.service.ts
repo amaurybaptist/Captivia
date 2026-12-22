@@ -201,11 +201,15 @@ interface AgendaContext {
   resolve: LocalTimeResolver;
   now: Date;
   events: Map<string, EventState>;
+  /** Soins cochés depuis un lien de garde. */
+  sitters: Map<string, { label: string; at: string }>;
 }
 
 export interface AgendaOptions {
   /** Un seul animal du compte (404 s'il ne l'est pas). */
   animalId?: string;
+  /** Plusieurs animaux du compte (lien de garde) ; les autres sont ignorés. */
+  animalIds?: readonly string[];
   /** Rappels personnels et soins oubliés compris. */
   full?: boolean;
   /** Liste des rappels à programmer sur l'appareil. */
@@ -295,15 +299,20 @@ export class AgendaService {
       fromDay: loaded.fromDay,
       toDay: loaded.toDay,
       timeZone,
-      animalId,
+      animalId: options.animalIds ?? animalId,
       withFutureAppointments: options.reminders,
     });
+    const [events, sitters] = await Promise.all([
+      this.eventStates(userId, loaded.start, loaded.end),
+      this.sitterChecks(userId, loaded.start, loaded.end),
+    ]);
     const ctx: AgendaContext = {
       locale: options.locale ?? user.locale,
       timeZone,
       resolve: makeLocalTimeResolver(timeZone),
       now,
-      events: await this.eventStates(userId, loaded.start, loaded.end),
+      events,
+      sitters,
     };
 
     const { items, truncated } = this.buildItems(sources, range, ctx, {
@@ -372,6 +381,35 @@ export class AgendaService {
     });
     return new Map(
       events.map((e) => [`${e.sourceKey}|${e.scheduledAt.getTime()}`, e]),
+    );
+  }
+
+  /** Soins de la période cochés depuis un lien de garde, par source et instant. */
+  private async sitterChecks(
+    userId: string,
+    start: Date,
+    end: Date,
+  ): Promise<AgendaContext['sitters']> {
+    const entries = await this.prisma.careShareEntry.findMany({
+      where: {
+        kind: 'check',
+        scheduledAt: { gte: start, lte: end },
+        share: { userId },
+      },
+      select: {
+        sourceKey: true,
+        scheduledAt: true,
+        createdAt: true,
+        share: { select: { label: true } },
+      },
+      orderBy: { createdAt: 'asc' },
+      take: 20_000,
+    });
+    return new Map(
+      entries.map((e) => [
+        `${e.sourceKey}|${e.scheduledAt?.getTime()}`,
+        { label: e.share.label, at: e.createdAt.toISOString() },
+      ]),
     );
   }
 
@@ -660,6 +698,7 @@ export class AgendaService {
       resolve: makeLocalTimeResolver(timeZone),
       now,
       events: await this.eventStates(user.id, long.start, long.end),
+      sitters: new Map(),
     };
     const items = [
       ...this.buildItems(sources, long, ctx, {
@@ -903,9 +942,8 @@ export class AgendaService {
     },
   ): AgendaItem | null {
     const { type, source, at, day, allDay = false } = o;
-    const event = ctx.events.get(
-      `${careSourceKey(type, source.id)}|${(o.eventAt ?? at).getTime()}`,
-    );
+    const key = `${careSourceKey(type, source.id)}|${(o.eventAt ?? at).getTime()}`;
+    const event = ctx.events.get(key);
     if (event?.status === 'dismissed' || event?.status === 'obsolete') {
       return null;
     }
@@ -913,6 +951,7 @@ export class AgendaService {
       event?.status === 'done' || event?.status === 'skipped'
         ? event.status
         : 'pending';
+    const sitter = status === 'done' ? ctx.sitters.get(key) : undefined;
     const past = isPast({ at, day, allDay }, ctx);
     // Horaire changé (ou routine réactivée) après cette heure, jamais annoncée : pas un oubli.
     const editedSince =
@@ -939,6 +978,7 @@ export class AgendaService {
         status === 'pending'
           ? (event?.snoozedUntil?.toISOString() ?? null)
           : null,
+      ...(sitter ? { sitter } : {}),
     };
   }
 }

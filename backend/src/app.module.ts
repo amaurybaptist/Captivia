@@ -37,6 +37,7 @@ import { EntitlementModule } from './entitlement/entitlement.module';
 import { SpeciesRoutinesModule } from './species-routines/species-routines.module';
 import { AccountModule } from './account/account.module';
 import { AgendaModule } from './agenda/agenda.module';
+import { CareShareModule } from './care-share/care-share.module';
 import { MaintenanceModule } from './maintenance/maintenance.module';
 import { CommunityModule } from './community/community.module';
 import { RejectNullBytesMiddleware } from './common/http/reject-null-bytes.middleware';
@@ -82,6 +83,7 @@ import { ExternalHttpModule } from './external/http/external-http.module';
     AgendaModule,
     // Communauté : routes en 404 tant que COMMUNITY_ENABLED != true (export/suppression RGPD actifs).
     CommunityModule,
+    CareShareModule,
     MaintenanceModule,
     CacheModule.registerAsync(),
     TransformerModule,

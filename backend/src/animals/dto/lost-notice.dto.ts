@@ -6,35 +6,8 @@ import {
   registerDecorator,
   ValidationOptions,
 } from 'class-validator';
-import { Transform } from 'class-transformer';
-import { normalizeContact, parsePublicContact } from '../lost-contact';
-
-/** Caractères de contrôle, moitiés d'émoji et inversion du sens de lecture : jamais utiles. */
-const CONTROL_CHARS =
-  /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\u{202A}-\u{202E}\u{2066}-\u{2069}]/gu;
-
-/** Texte libre : retours à la ligne gardés (deux au plus), vide = `null`. */
-function FreeText() {
-  return Transform(({ value }: { value: unknown }) => {
-    if (typeof value !== 'string') return value;
-    return (
-      value
-        .replace(/\r\n?/g, '\n')
-        .replace(CONTROL_CHARS, (char) => (char === '\n' ? '\n' : ''))
-        .replace(/\n{3,}/g, '\n\n')
-        .trim() || null
-    );
-  });
-}
-
-/** Texte d'une ligne (lieu, contact) : tout blanc devient une espace, vide = `null`. */
-function SingleLine() {
-  return Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string'
-      ? normalizeContact(value.replace(CONTROL_CHARS, ' '))
-      : value,
-  );
-}
+import { FreeText, SingleLine } from '../../common/dto/text-rules';
+import { parsePublicContact } from '../lost-contact';
 
 const DAY_MS = 86_400_000;
 const OLDEST_DAY = '2000-01-01';

@@ -34,6 +34,7 @@ function serviceWith(f: Fixtures): AgendaService {
     vetAppointment: {
       findMany: () => Promise.resolve(f.appointments ?? []),
     },
+    careShareEntry: { findMany: jest.fn().mockResolvedValue([]) },
     notificationEvent: {
       findMany: ({ where }: { where: { status?: { in: string[] } } }) =>
         Promise.resolve(
