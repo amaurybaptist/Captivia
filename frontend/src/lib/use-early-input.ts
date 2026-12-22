@@ -13,7 +13,7 @@ function useEarly<T extends string | boolean>(id: string, read: (input: HTMLInpu
   const fromServer = useSyncExternalStore(never, () => false, () => true);
   const [early] = useState(() => {
     const input = fromServer && typeof document !== 'undefined' ? document.getElementById(id) : null;
-    return input instanceof HTMLInputElement ? read(input) : null;
+    return input ? read(input as HTMLInputElement) : null;
   });
   useEffect(() => {
     if (early) apply(early);
