@@ -1,13 +1,13 @@
 {
  "reptiles-easy-01": {
-  "prompt": "Was frisst eine Griechische Landschildkröte vor allem?",
+  "prompt": "Warum rammt das Männchen der Griechischen Landschildkröte den Panzer eines Weibchens?",
   "options": [
-   "Wildkräuter",
-   "Fische",
-   "Fleisch",
-   "Fliegende Insekten"
+   "Es wirbt um sie",
+   "Es bettelt um Futter",
+   "Es sucht Schatten",
+   "Es schärft seinen Panzer"
   ],
-  "explanation": "Löwenzahn, Klee, Wegerich: Ihre Nahrung ist eiweißarm und faserreich. Gekaufter Salat und Obst eignen sich nicht für jeden Tag."
+  "explanation": "Es verfolgt, rammt und beißt das Weibchen vor der Paarung. In einem kleinen Gehege kann sie ihm nicht ausweichen."
  },
  "reptiles-easy-02": {
   "prompt": "Womit fängt das Pantherchamäleon Insekten?",
@@ -57,7 +57,7 @@
    "Mit seinen Krallen",
    "Mit Saugnäpfen"
   ],
-  "explanation": "Hunderttausende mikroskopisch feine Härchen bedecken seine Zehen. Sie kommen der Fläche so nahe, dass sie daran haften."
+  "explanation": "Millionen mikroskopisch feine Härchen bedecken seine Zehen. Sie kommen der Fläche so nahe, dass sie daran haften."
  },
  "reptiles-easy-07": {
   "prompt": "Wo legt die Grüne Meeresschildkröte ihre Eier ab?",
@@ -104,7 +104,7 @@
   "options": [
    "Die alte Haut wächst nicht mit",
    "Sie will sich damit abkühlen",
-   "Sie wird zu einer anderen Art",
+   "Sie will leichter werden",
    "Sie lockt so Insekten an"
   ],
   "explanation": "Die Kornnatter reibt die Schnauze an einer rauen Fläche und kriecht aus der alten Haut, die sich wie eine Socke umstülpt."

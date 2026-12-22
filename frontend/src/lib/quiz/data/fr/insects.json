@@ -103,7 +103,7 @@
   "prompt": "Pourquoi le gerris ne coule-t-il pas ?",
   "options": [
    "Ses pattes repoussent l’eau",
-   "Il est rempli d’hélium",
+   "Son corps est plein d’huile",
    "Il nage très vite",
    "Il s’accroche aux plantes"
   ],
@@ -205,7 +205,7 @@
    "Manger",
    "Voler",
    "S’accoupler",
-   "Muer"
+   "Pondre"
   ],
   "explanation": "Sa bouche ne fonctionne plus. Après un an ou plus passé sous l’eau à l’état de larve, il ne vit que quelques heures à quelques jours."
  },
@@ -240,11 +240,11 @@
   "explanation": "Leurs poils microscopiques peuvent brûler la langue et la gueule. En cas de contact, appelez un vétérinaire sans attendre."
  },
  "insects-medium-09": {
-  "prompt": "D’où viennent les vulcains que l’on voit au printemps en Europe du Nord ?",
+  "prompt": "D’où viennent la plupart des vulcains que l’on voit au printemps en Europe du Nord ?",
   "options": [
    "Du sud, en migrant",
    "Des greniers, au réveil",
-   "Des égouts tièdes",
+   "De serres chauffées",
    "De chrysalides gelées"
   ],
   "explanation": "Beaucoup remontent depuis le bassin méditerranéen. À l’automne, une partie de leurs descendants repart vers le sud."
@@ -284,7 +284,7 @@
   "options": [
    "En expulsant de l’air",
    "En frottant ses ailes",
-   "En grinçant des dents",
+   "En frottant ses mandibules",
    "En tapant sur le bois"
   ],
   "explanation": "L’air sort par deux orifices respiratoires de l’abdomen. La plupart des insectes bruyants frottent ou frappent, elle souffle."
@@ -304,7 +304,7 @@
   "options": [
    "De l’amidon et du papier",
    "Du sang la nuit",
-   "Du métal rouillé",
+   "Du bois vert",
    "Des mouches et des moustiques"
   ],
   "explanation": "Colle de reliure, miettes, farine : il aime les endroits humides et sombres. Il ne pique pas."
@@ -313,7 +313,7 @@
   "prompt": "De quoi les taons femelles se nourrissent-elles, en plus du nectar ?",
   "options": [
    "De sang",
-   "De pollen moisi",
+   "De cire",
    "De bois",
    "De plumes"
   ],
@@ -330,12 +330,12 @@
   "explanation": "Des chercheurs l’ont testé dans un planétarium : la bande lumineuse de la Voie lactée suffit à le faire avancer droit."
  },
  "insects-hard-02": {
-  "prompt": "Que vole le sphinx du liseron comme un colibri ?",
+  "prompt": "Comment le sphinx du liseron se nourrit-il, à la façon d’un colibri ?",
   "options": [
-   "Du nectar en vol stationnaire",
-   "Du miel dans les ruches",
-   "Des graines sur l’épi",
-   "Des araignées dans leur toile"
+   "Il boit du nectar en vol",
+   "Il pille le miel des ruches",
+   "Il cueille des graines",
+   "Il attrape des araignées"
   ],
   "explanation": "Sa trompe dépasse la longueur de son corps. Il butine au crépuscule des fleurs en long tube."
  },
@@ -444,7 +444,7 @@
   "options": [
    "Ses nids ne se battent pas entre eux",
    "Elle chasse les autres au venin",
-   "Elle construit des villes de pierre",
+   "Elle stocke deux ans de réserves",
    "Ses reines volent très loin"
   ],
   "explanation": "Une « supercolonie » s’étire sur des milliers de kilomètres de côtes, de l’Italie au Portugal."
@@ -455,7 +455,7 @@
    "Elles ont de l’hémoglobine",
    "Elles boivent du sang",
    "Elles mangent des algues rouges",
-   "Elles sont en colère"
+   "Elles absorbent la rouille de la vase"
   ],
   "explanation": "Comme dans notre sang, ce pigment capte l’oxygène. Il leur permet de vivre dans une vase qui en contient très peu."
  },

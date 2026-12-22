@@ -1232,20 +1232,19 @@
   "changes": "Resized to 800 px at most and converted to WebP"
  },
  "Turdus merula": {
-  "src": "/quiz/images/turdus-merula-7e875b128d.webp",
+  "src": "/quiz/images/turdus-merula-8ea0beaa61.webp",
   "width": 800,
-  "height": 800,
-  "bytes": 30422,
-  "sha256": "7e875b128d58c1ebd1c051eaff6a37cf1e88f3c824e17842e3f7303871120e72",
-  "title": "Common Blackbird (Turdus merula mauritanicus) female.jpg",
-  "creator": "Charles J. Sharp",
-  "licenseName": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "sourcePage": "https://commons.wikimedia.org/wiki/File:Common_Blackbird_(Turdus_merula_mauritanicus)_female.jpg",
-  "description": "Common Blackbird ( Turdus merula mauritanicus ) female, Souss-Massa National Park, Morocco",
-  "sourceType": "commons-exact-name-fallback",
-  "identityEvidence": "Commons title or description contains the exact scientific name",
-  "sourceSha256": "1f25897a55b84a8100797b3c0898739394659361413777ab72d8fa990dbcbe6b",
+  "height": 534,
+  "bytes": 15764,
+  "sha256": "8ea0beaa61a81d28cfaf4f9a75d72fb72b846f9d3946abd5030c1cc6a28d758b",
+  "sourceType": "inaturalist-manual",
+  "sourcePage": "https://www.inaturalist.org/observations/110684075",
+  "title": "Turdus merula, observation 110684075",
+  "creator": "Codrin Bucur",
+  "licenseName": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "description": "iNaturalist, research grade, photo 186757278",
+  "sourceSha256": "47d8c54030dc0ff9c07b3438770142605247b83a43773459747856c4506348e1",
   "changes": "Resized to 800 px at most and converted to WebP"
  },
  "Buceros rhinoceros": {
@@ -4952,22 +4951,6 @@
   "sourceSha256": "c294841c01851ede7e6fe07046d6d8f690bd68bb6d5cd09e3661a971b8b4b0f0",
   "changes": "Resized to 800 px at most and converted to WebP"
  },
- "Bison bison": {
-  "src": "/quiz/images/bison-bison-89d675a916.webp",
-  "width": 800,
-  "height": 500,
-  "bytes": 104924,
-  "sha256": "89d675a916fc8f0fdc6cd8b2b3c00a5e78f8f47fdf9c3326e0798f3742fa72c0",
-  "title": "American bison in Yellowstone National Park.jpg",
-  "creator": "Frank Schulenburg",
-  "licenseName": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "sourcePage": "https://commons.wikimedia.org/wiki/File:American_bison_in_Yellowstone_National_Park.jpg",
-  "description": "American bison ♂ ( Bison bison bison ) in Yellowstone National Park, Wyoming, United States. Only a week after this photo was taken, President Obama signed the National Bison Legacy Act, officially making the American bison the national mammal of the United States. Please also notice the moose photobombing the bison on the left.",
-  "sourceType": "commons-exact-name-fallback",
-  "sourceSha256": "3572b1ec7e64b8f44d0b4bd48805d5344a536431e2653ab52c450b04acd54b69",
-  "changes": "Resized to 800 px at most and converted to WebP"
- },
  "Saiga tatarica": {
   "src": "/quiz/images/saiga-tatarica-2040d930dc.webp",
   "width": 800,
@@ -7596,6 +7579,22 @@
   "description": "iNaturalist, research grade, photo 251742598",
   "sourceType": "inaturalist-manual",
   "sourceSha256": "bc9d2e71a99a358c34c10771b9acf307c94ab838bda37d06bd96ee57a1926878",
+  "changes": "Resized to 800 px at most and converted to WebP"
+ },
+ "Equus caballus": {
+  "src": "/quiz/images/equus-caballus-0974373f96.webp",
+  "width": 800,
+  "height": 534,
+  "bytes": 47172,
+  "sha256": "0974373f96f3eab3a1d897b1b6893881f6d9fbf5c72f65459cd4c482047a7426",
+  "sourceType": "inaturalist-manual",
+  "sourcePage": "https://www.inaturalist.org/observations/171128534",
+  "title": "Equus caballus, observation 171128534",
+  "creator": "Lucas Schrader",
+  "licenseName": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "description": "iNaturalist, research grade, photo 296913202",
+  "sourceSha256": "d839a68996294cb808a91b09e58f3473d416eeb4b386f508ffe614551c420f65",
   "changes": "Resized to 800 px at most and converted to WebP"
  }
 }

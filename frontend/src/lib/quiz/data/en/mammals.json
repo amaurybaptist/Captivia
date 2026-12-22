@@ -44,8 +44,8 @@
   "options": [
    "They cannot make enough taurine",
    "They only like the taste of salt",
-   "They digest plain water poorly",
-   "They have too few teeth to chew plants"
+   "They can only digest raw food",
+   "They keep growing all their lives"
   ],
   "explanation": "This amino acid protects the heart and eyes. It is found in animal tissue and in complete cat food."
  },
@@ -60,20 +60,20 @@
   "explanation": "The entrance to their home stays under water, out of predators’ reach. Beavers are plant-eaters: bark and vegetation."
  },
  "mammals-easy-07": {
-  "prompt": "Why must rabbits gnaw and eat plenty of hay?",
+  "prompt": "Where is a rabbit’s blind spot?",
   "options": [
-   "Their teeth never stop growing",
-   "They dislike vegetables",
-   "They get cold without it",
-   "They are building a nest with it"
+   "Right in front of its nose",
+   "Behind its head",
+   "Just above its ears",
+   "Along both sides of its body"
   ],
-  "explanation": "Hay wears down their teeth and keeps their gut moving. It should always be available."
+  "explanation": "Its eyes sit on the sides and see almost all the way round, except under its muzzle. Bring your hand in from the side rather than straight at its nose."
  },
  "mammals-easy-08": {
   "prompt": "What are the African elephant’s big ears mainly for?",
   "options": [
    "Losing heat",
-   "Gliding over short distances",
+   "Storing fat",
    "Carrying its young",
    "Swimming faster"
   ],
@@ -270,14 +270,14 @@
   "explanation": "It eats about 40 kg of grass a night. By day, water protects its sensitive skin from the sun."
  },
  "mammals-medium-12": {
-  "prompt": "How many American bison were left at the end of the 19th century?",
+  "prompt": "Which colours can a dog tell apart best?",
   "options": [
-   "Fewer than a thousand",
-   "About a hundred thousand",
-   "Nearly a million",
-   "Thirty million"
+   "Blue and yellow",
+   "Red and green",
+   "Red and orange",
+   "None, it only sees grey"
   ],
-  "explanation": "There had been tens of millions before mass hunting. A few protected herds saved the species."
+  "explanation": "Its eyes have two kinds of colour-sensitive cells, ours have three. A red toy gets lost in the grass, while a blue one stands out."
  },
  "mammals-medium-13": {
   "prompt": "How does a bottlenose dolphin announce itself to its companions?",
@@ -300,14 +300,14 @@
   "explanation": "Females are dominant and pass their rank on to their cubs. These hyenas hunt most of their food themselves."
  },
  "mammals-medium-15": {
-  "prompt": "How many golden hamsters should share a cage?",
+  "prompt": "How does the golden hamster live in the wild?",
   "options": [
-   "Only one",
-   "Two females",
-   "A pair",
-   "Four young ones"
+   "Alone, in a burrow",
+   "In a colony, under a tree",
+   "In pairs, among stones",
+   "In groups, in tall grass"
   ],
-  "explanation": "As adults they fight, sometimes to the death. They need a large floor area and deep bedding to dig in."
+  "explanation": "Burrows studied in Syria and Turkey went down 65 cm on average. That is why it needs deep bedding, and no cage mate."
  },
  "mammals-medium-16": {
   "prompt": "What does the Bornean orangutan build almost every evening?",
@@ -340,14 +340,14 @@
   "explanation": "About ten remain. They drown in nets set for a fish called the totoaba."
  },
  "mammals-hard-03": {
-  "prompt": "In which year did science discover the saola?",
+  "prompt": "What is a cat doing when it holds its mouth half open after sniffing a smell?",
   "options": [
-   "1992",
-   "1792",
-   "1892",
-   "2012"
+   "Analysing it with a second organ",
+   "Cooling itself down on a warm day",
+   "Getting ready to bite",
+   "Spitting out a hair"
   ],
-  "explanation": "Its horns were found in hunters’ homes in Vietnam. No biologist has seen one alive in the wild."
+  "explanation": "Small ducts behind its incisors lead to the vomeronasal organ, which picks up chemical messages from other cats. This grimace is called flehmen."
  },
  "mammals-hard-04": {
   "prompt": "What age can a bowhead whale exceed?",
@@ -414,7 +414,7 @@
   "options": [
    "Turn to the side",
    "Pull into the body",
-   "Change shape",
+   "Give off light",
    "Swell up like a balloon"
   ],
   "explanation": "Its neck vertebrae are not fused, so it can hunt between the trees of the flooded forest."
@@ -460,14 +460,14 @@
   "explanation": "Andean peoples domesticated it more than 4,000 years ago. The alpaca descends mainly from the vicuña."
  },
  "mammals-hard-15": {
-  "prompt": "What has musk from the African civet been used for?",
+  "prompt": "How can a horse doze standing up?",
   "options": [
-   "Making perfume",
-   "Tanning leather",
-   "Lighting lamps",
-   "Dyeing wool"
+   "It locks its legs",
+   "It leans on its tail",
+   "It tenses all its muscles",
+   "It props itself against a tree"
   ],
-  "explanation": "Today a synthetic molecule usually replaces it, so that civets need not be kept in cages."
+  "explanation": "Tendons and ligaments hold its legs with almost no effort. Yet it must lie down for REM sleep, so it needs enough room to stretch out."
  },
  "mammals-hard-16": {
   "prompt": "How do musk oxen protect their calves from wolves?",

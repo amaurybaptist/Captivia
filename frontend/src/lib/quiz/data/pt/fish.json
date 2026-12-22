@@ -50,14 +50,14 @@
   "explanation": "Reconhece o cheiro da água da infância e sobe a corrente, saltando as quedas de água que consegue vencer."
  },
  "fish-easy-06": {
-  "prompt": "Porque não serve um aquário redondo para um peixe-dourado?",
+  "prompt": "Porque mete um peixe-dourado areão na boca?",
   "options": [
-   "Falta água e oxigénio",
-   "Vê demasiado bem",
-   "A água é calma demais",
-   "O vidro adormece-o"
+   "Procura comida",
+   "Constrói um ninho",
+   "Desgasta os dentes",
+   "Ganha peso para descer"
   ],
-  "explanation": "Pode ultrapassar 20 cm e viver mais de quinze anos. Precisa de um grande volume de água filtrada, ou de um lago."
+  "explanation": "Uma almofada muscular no céu da boca retém o alimento e o resto é cuspido. Remexer o fundo é um comportamento normal."
  },
  "fish-easy-07": {
   "prompt": "De que é feito o esqueleto do tubarão-branco?",
@@ -110,14 +110,14 @@
   "explanation": "As descargas atordoam a presa. Também usa impulsos fracos para se orientar em água turva."
  },
  "fish-easy-12": {
-  "prompt": "Porque não se juntam dois machos de peixe-combatente?",
+  "prompt": "O que constrói um macho de peixe-combatente à superfície da água?",
   "options": [
-   "Lutam entre si",
-   "São demasiado parecidos",
-   "Deixam de comer",
-   "Mudam de sexo"
+   "Um ninho de bolhas",
+   "Um abrigo de algas",
+   "Uma reserva de sementes",
+   "Uma armadilha para insetos"
   ],
-  "explanation": "Os machos defendem o território, por vezes até à morte. Cada um precisa de um aquário aquecido e com plantas."
+  "explanation": "Coloca nele os ovos, vigia-os e apanha com a boca os que caem. Constrói-o mesmo sem fêmea."
  },
  "fish-easy-13": {
   "prompt": "Onde se vão reproduzir as enguias-europeias?",
@@ -233,7 +233,7 @@
   "prompt": "Como sobrevive à estação seca o peixe-pulmonado-africano?",
   "options": [
    "Enterrado num casulo de muco",
-   "Migrando pelo ar",
+   "Descendo até ao mar",
    "Bebendo o orvalho",
    "Escondido numa árvore oca da floresta"
   ],
@@ -303,8 +303,8 @@
   "prompt": "O que consegue reparar o peixe-zebra, o que interessa à ciência?",
   "options": [
    "O coração",
-   "As memórias",
-   "Os dentes de leite",
+   "Os pulmões",
+   "O estômago",
    "As pálpebras"
   ],
   "explanation": "Depois de uma lesão, o músculo do coração volta a crescer em poucas semanas. O nosso cicatriza sem se reconstruir."
@@ -344,8 +344,8 @@
   "options": [
    "Com um campo elétrico",
    "Seguindo a lua",
-   "Ouvindo as aves",
-   "Com correntes de ar quente"
+   "Com longos barbilhos",
+   "Iluminando o caminho"
   ],
   "explanation": "Emite impulsos fracos e sente como se deformam. O «nariz» que prolonga o queixo está coberto de sensores."
  },
@@ -367,7 +367,7 @@
    "Com as barbatanas",
    "Com as guelras"
   ],
-  "explanation": "Músculos fazem-na vibrar quase duzentas vezes por segundo, um recorde entre os vertebrados. É assim que o macho chama as fêmeas."
+  "explanation": "Músculos fazem-na vibrar quase duzentas vezes por segundo, um dos movimentos musculares mais rápidos entre os vertebrados. É assim que o macho chama as fêmeas."
  },
  "fish-hard-06": {
   "prompt": "Onde pode viver o tubarão-touro, ao contrário da maioria dos tubarões?",
@@ -424,8 +424,8 @@
   "options": [
    "Andar sobre o recife",
    "Respirar pela pele",
-   "Voar de poça em poça",
-   "Ficar duro como pedra"
+   "Enterrar-se na areia seca",
+   "Subir os rios"
   ],
   "explanation": "Avança sobre as barbatanas de poça em poça e aguenta horas com muito pouco oxigénio."
  },
@@ -463,8 +463,8 @@
   "prompt": "Como sai de um charco que seca o peixe-gato-caminhante?",
   "options": [
    "Rasteja e respira ar",
-   "Salta de ramo em ramo",
-   "Agarra-se a uma ave",
+   "Salta de pedra em pedra",
+   "Agarra-se a uma tartaruga",
    "Incha e rola pelo chão"
   ],
   "explanation": "Apoia-se nas barbatanas e ondula. Um órgão por cima das guelras retira oxigénio do ar."
@@ -473,7 +473,7 @@
   "prompt": "De que animais é parente a quimera-malhada?",
   "options": [
    "Dos tubarões e raias",
-   "Dos ratos e coelhos",
+   "Dos esturjões",
    "Das enguias",
    "Dos atuns e dos robalos"
   ],

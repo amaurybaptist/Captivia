@@ -103,7 +103,7 @@
   "prompt": "¿Por qué no se hunde el zapatero de agua?",
   "options": [
    "Sus patas repelen el agua",
-   "Está lleno de helio",
+   "Tiene el cuerpo lleno de aceite",
    "Nada muy deprisa",
    "Se agarra a las plantas"
   ],
@@ -205,7 +205,7 @@
    "Comer",
    "Volar",
    "Aparearse",
-   "Mudar"
+   "Poner huevos"
   ],
   "explanation": "Su boca ya no funciona. Tras un año o más bajo el agua como larva, vive solo de unas horas a unos días."
  },
@@ -240,11 +240,11 @@
   "explanation": "Sus pelos microscópicos pueden quemar la lengua y la boca. Si hay contacto, llama al veterinario sin esperar."
  },
  "insects-medium-09": {
-  "prompt": "¿De dónde vienen las atalantas que se ven en primavera en el norte de Europa?",
+  "prompt": "¿De dónde viene la mayoría de las atalantas que se ven en primavera en el norte de Europa?",
   "options": [
    "Del sur, migrando",
    "De los desvanes, al despertar",
-   "De las alcantarillas",
+   "De invernaderos",
    "De crisálidas congeladas"
   ],
   "explanation": "Muchas suben desde la cuenca mediterránea. En otoño, parte de sus descendientes vuelve al sur."
@@ -284,7 +284,7 @@
   "options": [
    "Expulsando aire",
    "Frotando las alas",
-   "Rechinando los dientes",
+   "Frotando las mandíbulas",
    "Golpeando la madera"
   ],
   "explanation": "El aire sale por dos orificios respiratorios del abdomen. Casi todos los insectos ruidosos frotan o golpean; ella sopla."
@@ -304,7 +304,7 @@
   "options": [
    "Almidón y papel",
    "Sangre por la noche",
-   "Metal oxidado",
+   "Madera verde",
    "Moscas vivas"
   ],
   "explanation": "Cola de encuadernar, migas, harina: le gustan los sitios húmedos y oscuros. No pica."
@@ -313,7 +313,7 @@
   "prompt": "Además de néctar, ¿de qué se alimentan las hembras de tábano?",
   "options": [
    "De sangre",
-   "De polen mohoso",
+   "De cera",
    "De madera",
    "De plumas"
   ],
@@ -444,7 +444,7 @@
   "options": [
    "Sus nidos no luchan entre sí",
    "Expulsa a otras con su veneno",
-   "Construye ciudades de piedra",
+   "Guarda comida para dos años",
    "Sus reinas vuelan muy lejos"
   ],
   "explanation": "Una «supercolonia» se extiende por miles de kilómetros de costa, de Italia a Portugal."

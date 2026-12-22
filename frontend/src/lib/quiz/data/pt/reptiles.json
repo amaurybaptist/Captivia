@@ -1,13 +1,13 @@
 {
  "reptiles-easy-01": {
-  "prompt": "O que come sobretudo uma tartaruga-de-hermann?",
+  "prompt": "Porque bate o macho da tartaruga-de-hermann na carapaça de uma fêmea?",
   "options": [
-   "Plantas silvestres",
-   "Peixes",
-   "Carne",
-   "Insetos voadores"
+   "Está a cortejá-la",
+   "Está a pedir comida",
+   "Está à procura de sombra",
+   "Está a afiar a carapaça"
   ],
-  "explanation": "Dente-de-leão, trevo, tanchagem: a sua dieta é pobre em proteínas e rica em fibras. A alface de compra e a fruta não servem para todos os dias."
+  "explanation": "Persegue-a, bate-lhe e morde-a antes do acasalamento. Num recinto pequeno, ela não tem para onde fugir."
  },
  "reptiles-easy-02": {
   "prompt": "Com que apanha insetos o camaleão-pantera?",
@@ -57,7 +57,7 @@
    "Com as garras",
    "Com ventosas nos dedos"
   ],
-  "explanation": "Centenas de milhares de pelos microscópicos cobrem-lhe os dedos. Aproximam-se tanto da superfície que aderem a ela."
+  "explanation": "Milhões de pelos microscópicos cobrem-lhe os dedos. Aproximam-se tanto da superfície que aderem a ela."
  },
  "reptiles-easy-07": {
   "prompt": "Onde põe os ovos a tartaruga-verde?",
@@ -104,7 +104,7 @@
   "options": [
    "A pele antiga não cresce",
    "Para se refrescar",
-   "Para mudar de espécie",
+   "Para perder peso",
    "Para atrair insetos"
   ],
   "explanation": "A cobra-do-milho esfrega o focinho em algo áspero e sai da pele velha, virada do avesso como uma meia."

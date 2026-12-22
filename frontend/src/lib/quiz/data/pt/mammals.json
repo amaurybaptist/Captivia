@@ -44,8 +44,8 @@
   "options": [
    "Não produz taurina suficiente",
    "Só gosta do sabor do sal",
-   "Digere mal a água",
-   "Tem poucos dentes para mastigar plantas"
+   "Só digere alimentos crus",
+   "Cresce durante toda a vida"
   ],
   "explanation": "Este aminoácido protege o coração e os olhos. Encontra-se nos tecidos animais e nos alimentos completos para gatos."
  },
@@ -60,20 +60,20 @@
   "explanation": "A entrada do abrigo fica debaixo de água, a salvo dos predadores. O castor é herbívoro: come casca e plantas."
  },
  "mammals-easy-07": {
-  "prompt": "Porque deve o coelho roer e comer muito feno?",
+  "prompt": "Onde fica o ângulo morto do coelho?",
   "options": [
-   "Os dentes crescem toda a vida",
-   "Não gosta nada de legumes",
-   "Sem ele tem frio",
-   "Prepara o ninho"
+   "Mesmo à frente do nariz",
+   "Atrás da cabeça",
+   "Por cima das orelhas",
+   "De ambos os lados do corpo"
   ],
-  "explanation": "O feno desgasta os dentes e faz trabalhar o intestino. Deve tê-lo sempre à disposição."
+  "explanation": "Os olhos, colocados de lado, veem quase tudo à volta, exceto debaixo do focinho. Aproxime a mão de lado e não a direito ao nariz."
  },
  "mammals-easy-08": {
   "prompt": "Para que servem sobretudo as grandes orelhas do elefante-africano?",
   "options": [
    "Para libertar calor",
-   "Para planar em curtas distâncias",
+   "Para armazenar gordura",
    "Para transportar as crias",
    "Para nadar melhor"
   ],
@@ -270,14 +270,14 @@
   "explanation": "Come cerca de 40 kg de erva por noite. De dia, a água protege do sol a sua pele sensível."
  },
  "mammals-medium-12": {
-  "prompt": "Quantos bisontes-americanos restavam no fim do século XIX?",
+  "prompt": "Que cores distingue melhor um cão?",
   "options": [
-   "Menos de mil",
-   "Cerca de cem mil",
-   "Quase um milhão",
-   "Trinta milhões"
+   "O azul e o amarelo",
+   "O vermelho e o verde",
+   "O vermelho e o laranja",
+   "Nenhuma, vê tudo cinzento"
   ],
-  "explanation": "Antes da caça em massa havia dezenas de milhões. Algumas manadas protegidas salvaram a espécie."
+  "explanation": "Os olhos dele têm dois tipos de células sensíveis à cor; os nossos, três. Um brinquedo vermelho perde-se na relva, um azul destaca-se."
  },
  "mammals-medium-13": {
   "prompt": "Como se anuncia um golfinho-roaz aos companheiros?",
@@ -300,14 +300,14 @@
   "explanation": "As fêmeas dominam e transmitem o seu estatuto às crias. Estas hienas caçam elas próprias a maioria das presas."
  },
  "mammals-medium-15": {
-  "prompt": "Quantos hamsters-dourados devem viver numa gaiola?",
+  "prompt": "Como vive o hamster-dourado na natureza?",
   "options": [
-   "Um só",
-   "Duas fêmeas",
-   "Um casal",
-   "Quatro jovens"
+   "Sozinho, numa toca",
+   "Em colónia, sob uma árvore",
+   "Em casal, entre as pedras",
+   "Em grupo, no meio da erva"
   ],
-  "explanation": "Em adultos lutam, por vezes até à morte. Precisam de muita área e de um substrato fundo para escavar."
+  "explanation": "As tocas estudadas na Síria e na Turquia desciam, em média, a 65 cm. Por isso precisa de um substrato fundo e de nenhum companheiro de gaiola."
  },
  "mammals-medium-16": {
   "prompt": "O que constrói quase todas as noites o orangotango-de-bornéu?",
@@ -340,14 +340,14 @@
   "explanation": "Resta cerca de uma dezena. Morre afogada nas redes lançadas para um peixe, a totoaba."
  },
  "mammals-hard-03": {
-  "prompt": "Em que ano descobriu a ciência o saola?",
+  "prompt": "O que faz um gato que fica de boca entreaberta depois de cheirar algo?",
   "options": [
-   "1992",
-   "1792",
-   "1892",
-   "2012"
+   "Analisa-o com um segundo órgão",
+   "Baixa a temperatura do seu corpo",
+   "Prepara-se para morder",
+   "Cospe um pelo"
   ],
-  "explanation": "Os seus cornos foram encontrados em casas de caçadores no Vietname. Nenhum biólogo o viu vivo em liberdade."
+  "explanation": "Pequenos canais atrás dos incisivos levam ao órgão vomeronasal, que capta as mensagens químicas de outros gatos. Esta careta chama-se flehmen."
  },
  "mammals-hard-04": {
   "prompt": "Que idade pode ultrapassar uma baleia-da-gronelândia?",
@@ -414,7 +414,7 @@
   "options": [
    "Virar para o lado",
    "Recolher-se no corpo",
-   "Mudar de forma",
+   "Emitir luz",
    "Inchar como um balão"
   ],
   "explanation": "As vértebras do pescoço não estão unidas. Assim caça entre as árvores da floresta inundada."
@@ -460,14 +460,14 @@
   "explanation": "Os povos dos Andes domesticaram-no há mais de 4000 anos. A alpaca descende sobretudo da vicunha."
  },
  "mammals-hard-15": {
-  "prompt": "Para que serviu o almíscar da civeta-africana?",
+  "prompt": "Como pode um cavalo dormitar de pé?",
   "options": [
-   "Para fazer perfumes",
-   "Para curtir o couro",
-   "Para acender candeeiros",
-   "Para tingir lã"
+   "Bloqueia as patas",
+   "Apoia-se na cauda",
+   "Contrai todos os músculos",
+   "Encosta-se a uma árvore"
   ],
-  "explanation": "Hoje é quase sempre substituído por uma molécula sintética, o que evita manter civetas em gaiolas."
+  "explanation": "Tendões e ligamentos seguram-lhe as patas quase sem esforço. Mesmo assim, tem de se deitar para o sono REM: precisa de espaço suficiente para se estender."
  },
  "mammals-hard-16": {
   "prompt": "Como protegem os bois-almiscarados as crias dos lobos?",

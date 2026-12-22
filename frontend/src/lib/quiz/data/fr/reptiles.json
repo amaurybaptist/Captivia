@@ -1,13 +1,13 @@
 {
  "reptiles-easy-01": {
-  "prompt": "Que mange surtout une tortue d’Hermann ?",
+  "prompt": "Pourquoi le mâle de la tortue d’Hermann cogne-t-il la carapace d’une femelle ?",
   "options": [
-   "Des plantes sauvages",
-   "Des poissons",
-   "De la viande",
-   "Des insectes volants"
+   "Il la courtise",
+   "Il réclame à manger",
+   "Il cherche de l’ombre",
+   "Il aiguise sa carapace"
   ],
-  "explanation": "Pissenlit, trèfle, plantain : son régime est pauvre en protéines et riche en fibres. La salade du commerce et les fruits ne lui conviennent pas au quotidien."
+  "explanation": "Il la poursuit, la heurte et la mord avant l’accouplement. Dans un petit enclos, elle n’a nulle part où lui échapper."
  },
  "reptiles-easy-02": {
   "prompt": "Avec quoi le caméléon panthère attrape-t-il un insecte ?",
@@ -57,7 +57,7 @@
    "Grâce à ses griffes",
    "Grâce à des ventouses"
   ],
-  "explanation": "Des centaines de milliers de poils microscopiques couvrent ses doigts. Ils touchent la surface de si près qu’ils y adhèrent."
+  "explanation": "Des millions de poils microscopiques couvrent ses doigts. Ils touchent la surface de si près qu’ils y adhèrent."
  },
  "reptiles-easy-07": {
   "prompt": "Où la tortue verte pond-elle ses œufs ?",
@@ -104,7 +104,7 @@
   "options": [
    "L’ancienne ne grandit pas",
    "Pour se rafraîchir",
-   "Pour changer d’espèce",
+   "Pour perdre du poids",
    "Pour attirer des insectes"
   ],
   "explanation": "Le serpent des blés frotte son museau sur une surface rugueuse et sort de sa vieille peau, retournée comme une chaussette."
@@ -430,7 +430,7 @@
   "explanation": "Dans le vide, elles freinent la chute. Plaquées contre l’écorce, elles effacent son ombre."
  },
  "reptiles-hard-12": {
-  "prompt": "Pourquoi le serpent roi de Californie peut-il manger des crotales ?",
+  "prompt": "Pourquoi le serpent-roi de Californie peut-il manger des crotales ?",
   "options": [
    "Il résiste à leur venin",
    "Il les attaque endormis",
@@ -460,7 +460,7 @@
   "explanation": "Ses plus proches parents vivent en Amérique. Comment ses ancêtres ont franchi l’océan reste débattu."
  },
  "reptiles-hard-15": {
-  "prompt": "Qu’est-ce qui recouvre la carapace de la tortue-molle à épines ?",
+  "prompt": "Qu’est-ce qui recouvre la carapace de la tortue molle à épines ?",
   "options": [
    "Une peau souple",
    "Des plaques d’os visibles",

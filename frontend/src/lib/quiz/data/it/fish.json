@@ -50,14 +50,14 @@
   "explanation": "Riconosce l’odore dell’acqua in cui è nato e risale la corrente, saltando le cascate che riesce a superare."
  },
  "fish-easy-06": {
-  "prompt": "Perché una boccia non va bene per un pesce rosso?",
+  "prompt": "Perché un pesce rosso prende la ghiaia in bocca?",
   "options": [
-   "Mancano acqua e ossigeno",
-   "Ci vede troppo bene",
-   "L’acqua è troppo calma",
-   "Il vetro lo addormenta"
+   "Cerca cibo",
+   "Costruisce un nido",
+   "Consuma i denti",
+   "Si appesantisce per scendere"
   ],
-  "explanation": "Può superare i 20 cm e vivere più di quindici anni. Ha bisogno di molta acqua filtrata o di un laghetto."
+  "explanation": "Un cuscinetto muscolare sul palato trattiene il cibo e il resto viene sputato. Frugare sul fondo è un comportamento normale."
  },
  "fish-easy-07": {
   "prompt": "Di che cosa è fatto lo scheletro del grande squalo bianco?",
@@ -110,14 +110,14 @@
   "explanation": "Le sue scariche stordiscono la preda. Usa anche impulsi deboli per orientarsi nell’acqua torbida."
  },
  "fish-easy-12": {
-  "prompt": "Perché non si tengono insieme due maschi di pesce combattente?",
+  "prompt": "Che cosa costruisce un maschio di pesce combattente sulla superficie dell’acqua?",
   "options": [
-   "Si combattono",
-   "Si somigliano troppo",
-   "Smettono di mangiare",
-   "Cambiano sesso"
+   "Un nido di bolle",
+   "Un riparo di alghe",
+   "Una scorta di semi",
+   "Una trappola per insetti"
   ],
-  "explanation": "I maschi difendono il territorio, a volte fino alla morte. Ognuno ha bisogno di una vasca riscaldata con piante."
+  "explanation": "Vi mette le uova, le sorveglia e recupera con la bocca quelle che cadono. Lo costruisce anche senza femmina."
  },
  "fish-easy-13": {
   "prompt": "Dove vanno a riprodursi le anguille europee?",
@@ -233,7 +233,7 @@
   "prompt": "Come sopravvive alla stagione secca il dipnoo africano?",
   "options": [
    "Sepolto in un bozzolo di muco",
-   "Migrando in volo",
+   "Raggiungendo il mare",
    "Bevendo la rugiada",
    "Nascosto in un albero cavo del bosco"
   ],
@@ -303,8 +303,8 @@
   "prompt": "Che cosa sa riparare il pesce zebra, tanto da interessare la ricerca?",
   "options": [
    "Il cuore",
-   "I ricordi",
-   "I denti da latte",
+   "I polmoni",
+   "Lo stomaco",
    "Le palpebre"
   ],
   "explanation": "Dopo una ferita il muscolo cardiaco ricresce in poche settimane. Il nostro cicatrizza senza ricostruirsi."
@@ -344,8 +344,8 @@
   "options": [
    "Con un campo elettrico",
    "Seguendo la luna",
-   "Ascoltando gli uccelli",
-   "Con correnti di aria calda"
+   "Con lunghi barbigli",
+   "Illuminando davanti a sé"
   ],
   "explanation": "Emette impulsi deboli e ne percepisce le deformazioni. Il «naso» sul mento è coperto di sensori."
  },
@@ -367,7 +367,7 @@
    "Con le pinne",
    "Con le branchie"
   ],
-  "explanation": "I muscoli la fanno vibrare quasi duecento volte al secondo, un primato tra i vertebrati. Così il maschio chiama le femmine."
+  "explanation": "I muscoli la fanno vibrare quasi duecento volte al secondo, uno dei movimenti muscolari più rapidi tra i vertebrati. Così il maschio chiama le femmine."
  },
  "fish-hard-06": {
   "prompt": "Dove può vivere lo squalo leuca, a differenza della maggior parte degli squali?",
@@ -424,8 +424,8 @@
   "options": [
    "Camminare sulla barriera",
    "Respirare con la pelle",
-   "Volare da una pozza all’altra",
-   "Diventare duro come pietra"
+   "Seppellirsi nella sabbia asciutta",
+   "Risalire i fiumi"
   ],
   "explanation": "Avanza sulle pinne da una pozza all’altra e resiste per ore con pochissimo ossigeno."
  },
@@ -463,8 +463,8 @@
   "prompt": "Come lascia uno stagno che si prosciuga il pesce gatto camminatore?",
   "options": [
    "Striscia e respira aria",
-   "Salta di ramo in ramo",
-   "Si aggrappa a un uccello",
+   "Salta di sasso in sasso",
+   "Si aggrappa a una tartaruga",
    "Si gonfia e rotola via"
   ],
   "explanation": "Si appoggia sulle pinne e ondeggia. Un organo sopra le branchie prende ossigeno dall’aria."
@@ -473,7 +473,7 @@
   "prompt": "Di quali animali è parente la chimera maculata?",
   "options": [
    "Di squali e razze",
-   "Di ratti e conigli",
+   "Degli storioni",
    "Delle anguille",
    "Dei tonni e delle spigole"
   ],

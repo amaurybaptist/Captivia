@@ -50,14 +50,14 @@
   "explanation": "Il reconnaît l’odeur de l’eau de son enfance et remonte le courant, en sautant les chutes qu’il peut franchir."
  },
  "fish-easy-06": {
-  "prompt": "Pourquoi un bocal ne convient-il pas à un poisson rouge ?",
+  "prompt": "Pourquoi un poisson rouge prend-il du gravier dans sa bouche ?",
   "options": [
-   "Il manque d’eau et d’oxygène",
-   "Il y voit trop bien",
-   "L’eau y est beaucoup trop calme",
-   "Le verre l’endort"
+   "Il y cherche à manger",
+   "Il construit un nid",
+   "Il use ses dents",
+   "Il se leste pour descendre"
   ],
-  "explanation": "Il peut dépasser 20 cm et vivre plus de quinze ans. Il lui faut un grand volume d’eau filtrée, ou un bassin."
+  "explanation": "Un coussinet de muscle, au palais, retient la nourriture et le reste est recraché. Fouiller le fond est un comportement normal."
  },
  "fish-easy-07": {
   "prompt": "De quoi le squelette du grand requin blanc est-il fait ?",
@@ -110,14 +110,14 @@
   "explanation": "Ses décharges assomment une proie. De faibles impulsions lui servent aussi à se repérer dans l’eau trouble."
  },
  "fish-easy-12": {
-  "prompt": "Pourquoi ne met-on pas deux combattants mâles ensemble ?",
+  "prompt": "Que fabrique un combattant mâle à la surface de l’eau ?",
   "options": [
-   "Ils se battent",
-   "Ils se ressemblent trop",
-   "Ils cessent de manger",
-   "Ils changent de sexe"
+   "Un nid de bulles",
+   "Un abri d’algues",
+   "Une réserve de graines",
+   "Un piège à insectes"
   ],
-  "explanation": "Les mâles défendent leur territoire, parfois jusqu’à la mort. Chacun a besoin d’un bac chauffé et planté."
+  "explanation": "Il y place les œufs, les surveille et remonte avec la bouche ceux qui tombent. Il en construit même sans femelle."
  },
  "fish-easy-13": {
   "prompt": "Où les anguilles d’Europe vont-elles se reproduire ?",
@@ -144,7 +144,7 @@
   "options": [
    "Une lame borde sa queue",
    "Il soigne les coraux",
-   "Il opère les autres poissons",
+   "Il retire les parasites",
    "Ses yeux sont très précis"
   ],
   "explanation": "De chaque côté, un scalpel tranchant se déploie à la base de la queue. Adulte, il mesure environ 30 cm : un petit bac ne lui suffit pas."
@@ -233,9 +233,9 @@
   "prompt": "Comment le dipneuste d’Afrique survit-il à la saison sèche ?",
   "options": [
    "Enfoui dans un cocon de mucus",
-   "En migrant par les airs",
+   "En rejoignant la mer",
    "En buvant la rosée",
-   "En se cachant dans un arbre"
+   "En se cachant dans un arbre creux"
   ],
   "explanation": "Il s’enterre dans la vase, durcit une enveloppe autour de lui et respire l’air. Il peut attendre la pluie pendant des mois."
  },
@@ -303,8 +303,8 @@
   "prompt": "Que sait réparer le poisson-zèbre, ce qui intéresse la recherche ?",
   "options": [
    "Son cœur",
-   "Ses souvenirs",
-   "Ses dents de lait",
+   "Ses poumons",
+   "Son estomac",
    "Ses paupières"
   ],
   "explanation": "Après une blessure, le muscle du cœur repousse en quelques semaines. Le nôtre cicatrise sans se reconstruire."
@@ -344,8 +344,8 @@
   "options": [
    "Avec un champ électrique",
    "En suivant la lune",
-   "En écoutant les oiseaux",
-   "Avec un courant d’air chaud"
+   "Avec de longs barbillons",
+   "En éclairant devant lui"
   ],
   "explanation": "Il émet de faibles impulsions et sent leur déformation. Le « nez » qui prolonge son menton est couvert de capteurs."
  },
@@ -367,7 +367,7 @@
    "Ses nageoires",
    "Ses branchies"
   ],
-  "explanation": "Des muscles la font vibrer près de deux cents fois par seconde, un record chez les vertébrés. Le mâle appelle ainsi les femelles."
+  "explanation": "Des muscles la font vibrer près de deux cents fois par seconde, un des mouvements musculaires les plus rapides chez les vertébrés. Le mâle appelle ainsi les femelles."
  },
  "fish-hard-06": {
   "prompt": "Où le requin-bouledogue peut-il vivre, contrairement à la plupart des requins ?",
@@ -424,8 +424,8 @@
   "options": [
    "Marcher sur le récif",
    "Respirer par la peau",
-   "Voler d’une flaque à l’autre",
-   "Se changer en pierre"
+   "S’enterrer dans le sable sec",
+   "Remonter les rivières"
   ],
   "explanation": "Il avance sur ses nageoires d’une flaque à l’autre et supporte plusieurs heures avec très peu d’oxygène."
  },
@@ -463,9 +463,9 @@
   "prompt": "Comment le poisson-chat marcheur peut-il quitter une mare qui s’assèche ?",
   "options": [
    "Il rampe et respire l’air",
-   "Il saute de branche en branche",
-   "Il s’accroche à un oiseau",
-   "Il attend la pluie en ballon"
+   "Il saute d’une pierre à l’autre",
+   "Il s’accroche à une tortue",
+   "Il se gonfle et roule au sol"
   ],
   "explanation": "Il s’appuie sur ses nageoires et ondule. Un organe au-dessus des branchies prélève l’oxygène de l’air."
  },
@@ -473,7 +473,7 @@
   "prompt": "De quels animaux la chimère d’Amérique est-elle parente ?",
   "options": [
    "Des requins et des raies",
-   "Des lapins",
+   "Des esturgeons",
    "Des anguilles",
    "Des thons et des bars"
   ],

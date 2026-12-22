@@ -44,8 +44,8 @@
   "options": [
    "Non produce abbastanza taurina",
    "Gli piace solo il gusto del sale",
-   "Digerisce male l’acqua",
-   "Ha troppo pochi denti"
+   "Digerisce solo cibi crudi",
+   "Cresce per tutta la vita"
   ],
   "explanation": "Questo amminoacido protegge cuore e occhi. Si trova nei tessuti animali e negli alimenti completi per gatti."
  },
@@ -60,20 +60,20 @@
   "explanation": "L’ingresso della tana resta sott’acqua, al riparo dai predatori. Il castoro è erbivoro: mangia corteccia e piante."
  },
  "mammals-easy-07": {
-  "prompt": "Perché il coniglio deve rosicchiare e mangiare molto fieno?",
+  "prompt": "Dove si trova l’angolo cieco del coniglio?",
   "options": [
-   "I denti crescono per tutta la vita",
-   "Non ama per niente le verdure",
-   "Senza fieno ha freddo",
-   "Prepara il nido"
+   "Proprio davanti al naso",
+   "Dietro la testa",
+   "Sopra le orecchie",
+   "Su entrambi i lati del corpo"
   ],
-  "explanation": "Il fieno consuma i denti e fa lavorare l’intestino. Deve averne sempre a disposizione."
+  "explanation": "I suoi occhi, posti ai lati, vedono quasi tutto intorno, tranne sotto il muso. Avvicina la mano di lato e non dritta verso il naso."
  },
  "mammals-easy-08": {
   "prompt": "A che cosa servono soprattutto le grandi orecchie dell’elefante africano?",
   "options": [
    "A disperdere calore",
-   "A planare per brevi tratti",
+   "A immagazzinare grasso",
    "A trasportare i piccoli",
    "A nuotare meglio"
   ],
@@ -270,14 +270,14 @@
   "explanation": "Mangia circa 40 kg d’erba a notte. Di giorno l’acqua protegge dal sole la sua pelle delicata."
  },
  "mammals-medium-12": {
-  "prompt": "Quanti bisonti americani restavano alla fine dell’Ottocento?",
+  "prompt": "Quali colori distingue meglio un cane?",
   "options": [
-   "Meno di mille",
-   "Circa centomila",
-   "Quasi un milione",
-   "Trenta milioni"
+   "Il blu e il giallo",
+   "Il rosso e il verde",
+   "Il rosso e l’arancione",
+   "Nessuno, vede in grigio"
   ],
-  "explanation": "Prima della caccia di massa erano decine di milioni. Poche mandrie protette hanno salvato la specie."
+  "explanation": "I suoi occhi hanno due tipi di cellule sensibili ai colori, i nostri tre. Un gioco rosso si perde nell’erba, uno blu risalta."
  },
  "mammals-medium-13": {
   "prompt": "Come si annuncia un tursiope ai suoi compagni?",
@@ -300,14 +300,14 @@
   "explanation": "Le femmine dominano e trasmettono il rango ai piccoli. Queste iene cacciano da sole la maggior parte delle prede."
  },
  "mammals-medium-15": {
-  "prompt": "Quanti criceti dorati bisogna tenere in una gabbia?",
+  "prompt": "Come vive il criceto dorato in natura?",
   "options": [
-   "Uno solo",
-   "Due femmine",
-   "Una coppia",
-   "Quattro giovani"
+   "Da solo, in una tana",
+   "In colonia, sotto un albero",
+   "In coppia, tra le pietre",
+   "In gruppo, nell’erba alta"
   ],
-  "explanation": "Da adulti si combattono, a volte fino alla morte. Hanno bisogno di molto spazio e di una lettiera profonda per scavare."
+  "explanation": "Le tane studiate in Siria e in Turchia scendevano in media a 65 cm. Per questo ha bisogno di una lettiera profonda e di nessun compagno di gabbia."
  },
  "mammals-medium-16": {
   "prompt": "Che cosa costruisce quasi ogni sera l’orango del Borneo?",
@@ -340,14 +340,14 @@
   "explanation": "Ne resta una decina. Annega nelle reti tese per un pesce, il totoaba."
  },
  "mammals-hard-03": {
-  "prompt": "In che anno la scienza ha scoperto il saola?",
+  "prompt": "Che cosa fa un gatto che resta a bocca socchiusa dopo aver annusato un odore?",
   "options": [
-   "1992",
-   "1792",
-   "1892",
-   "2012"
+   "Lo analizza con un secondo organo",
+   "Abbassa la temperatura del suo corpo",
+   "Si prepara a mordere",
+   "Sputa un pelo"
   ],
-  "explanation": "Le corna furono trovate in case di cacciatori in Vietnam. Nessun biologo lo ha mai visto vivo in natura."
+  "explanation": "Piccoli condotti dietro gli incisivi portano all’organo vomeronasale, che capta i messaggi chimici di altri gatti. Questa smorfia si chiama flehmen."
  },
  "mammals-hard-04": {
   "prompt": "Quale età può superare una balena della Groenlandia?",
@@ -414,7 +414,7 @@
   "options": [
    "Girare di lato",
    "Rientrare nel corpo",
-   "Cambiare forma",
+   "Emettere luce",
    "Gonfiarsi come un pallone"
   ],
   "explanation": "Le vertebre del collo non sono saldate. Così caccia tra gli alberi della foresta inondata."
@@ -460,14 +460,14 @@
   "explanation": "I popoli delle Ande lo hanno addomesticato più di 4000 anni fa. L’alpaca discende soprattutto dalla vigogna."
  },
  "mammals-hard-15": {
-  "prompt": "A che cosa è servito il muschio dello zibetto africano?",
+  "prompt": "Come fa un cavallo a sonnecchiare in piedi?",
   "options": [
-   "A fare profumi",
-   "A conciare il cuoio",
-   "Ad accendere lampade",
-   "A tingere la lana"
+   "Blocca le zampe",
+   "Si appoggia sulla coda",
+   "Contrae tutti i muscoli",
+   "Si appoggia a un albero"
   ],
-  "explanation": "Oggi lo sostituisce di solito una molecola di sintesi, che evita di tenere zibetti in gabbia."
+  "explanation": "Tendini e legamenti reggono le zampe quasi senza sforzo. Per il sonno REM deve però coricarsi: gli serve abbastanza spazio per sdraiarsi."
  },
  "mammals-hard-16": {
   "prompt": "Come proteggono i piccoli dai lupi i buoi muschiati?",

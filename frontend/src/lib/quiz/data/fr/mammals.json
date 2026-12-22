@@ -44,8 +44,8 @@
   "options": [
    "Il ne fabrique pas assez de taurine",
    "Il n’aime que le goût du sel",
-   "Il digère mal ce qui vient des plantes",
-   "Il a trop peu de dents"
+   "Il ne digère que la viande crue",
+   "Il grandit toute sa vie"
   ],
   "explanation": "Cet acide aminé protège son cœur et ses yeux. On le trouve dans les tissus animaux et dans les aliments complets pour chats."
  },
@@ -60,20 +60,20 @@
   "explanation": "L’entrée de son gîte reste sous l’eau, à l’abri des prédateurs. Le castor est herbivore : il mange de l’écorce et des plantes."
  },
  "mammals-easy-07": {
-  "prompt": "Pourquoi le lapin doit-il ronger et manger beaucoup de foin ?",
+  "prompt": "Où se trouve l’angle mort du lapin ?",
   "options": [
-   "Ses dents poussent toute sa vie",
-   "Il n’aime pas du tout les légumes frais",
-   "Il a froid sans cela",
-   "Il prépare son nid"
+   "Juste devant son nez",
+   "Derrière sa tête",
+   "Au-dessus de ses oreilles",
+   "Sur ses côtés"
   ],
-  "explanation": "Le foin use ses dents et fait travailler son intestin. Il doit en avoir à volonté."
+  "explanation": "Ses yeux, placés sur les côtés, voient presque tout autour de lui, sauf sous son museau. Approchez la main par le côté plutôt que droit sur son nez."
  },
  "mammals-easy-08": {
   "prompt": "À quoi servent surtout les grandes oreilles de l’éléphant d’Afrique ?",
   "options": [
    "À évacuer la chaleur",
-   "À voler sur de courtes distances",
+   "À stocker de la graisse",
    "À porter ses petits",
    "À nager plus vite"
   ],
@@ -270,14 +270,14 @@
   "explanation": "Il avale environ 40 kg d’herbe par nuit. Le jour, l’eau protège sa peau fragile du soleil."
  },
  "mammals-medium-12": {
-  "prompt": "Combien de bisons d’Amérique restait-il à la fin du XIXe siècle ?",
+  "prompt": "Quelles couleurs un chien distingue-t-il le mieux ?",
   "options": [
-   "Moins d’un millier",
-   "Environ cent mille",
-   "Près d’un million",
-   "Trente millions"
+   "Le bleu et le jaune",
+   "Le rouge et le vert",
+   "Le rouge et l’orange",
+   "Aucune, il voit en gris"
   ],
-  "explanation": "On en comptait des dizaines de millions avant la chasse massive. Quelques troupeaux protégés ont sauvé l’espèce."
+  "explanation": "Ses yeux ont deux types de cellules sensibles aux couleurs, contre trois chez nous. Un jouet rouge se perd dans l’herbe, un jouet bleu s’y voit bien."
  },
  "mammals-medium-13": {
   "prompt": "Comment un grand dauphin s’annonce-t-il à ses proches ?",
@@ -300,14 +300,14 @@
   "explanation": "Les femelles dominent et transmettent leur rang à leurs petits. Ces hyènes chassent elles-mêmes la plupart de leurs proies."
  },
  "mammals-medium-15": {
-  "prompt": "Combien de hamsters dorés doit-on loger par cage ?",
+  "prompt": "Comment vit le hamster doré dans la nature ?",
   "options": [
-   "Un seul",
-   "Deux femelles",
-   "Un couple",
-   "Quatre jeunes"
+   "Seul, dans un terrier",
+   "En colonie, sous un arbre",
+   "En couple, entre des pierres",
+   "En bande, dans les herbes"
   ],
-  "explanation": "Adultes, ils se battent, parfois jusqu’à la mort. Il leur faut une grande surface et une litière profonde pour creuser."
+  "explanation": "Les terriers étudiés en Syrie et en Turquie descendaient à 65 cm en moyenne. D’où son besoin d’une litière profonde, sans compagnon de cage."
  },
  "mammals-medium-16": {
   "prompt": "Que construit l’orang-outan de Bornéo presque chaque soir ?",
@@ -340,14 +340,14 @@
   "explanation": "Il en reste une dizaine environ. Il meurt noyé dans les filets posés pour un poisson, le totoaba."
  },
  "mammals-hard-03": {
-  "prompt": "En quelle année la science a-t-elle découvert le saola ?",
+  "prompt": "Que fait un chat qui reste la gueule entrouverte après avoir reniflé une odeur ?",
   "options": [
-   "1992",
-   "1792",
-   "1892",
-   "2012"
+   "Il l’analyse avec un second organe",
+   "Il fait redescendre sa température",
+   "Il s’apprête à mordre",
+   "Il recrache un poil"
   ],
-  "explanation": "Ses cornes ont été trouvées chez des chasseurs, au Viêt Nam. Aucun biologiste ne l’a observé vivant en liberté."
+  "explanation": "De petits conduits, derrière ses incisives, mènent à l’organe voméronasal, qui capte les messages chimiques d’autres chats. Cette grimace s’appelle le flehmen."
  },
  "mammals-hard-04": {
   "prompt": "Quel âge une baleine boréale peut-elle dépasser ?",
@@ -414,7 +414,7 @@
   "options": [
    "Tourner sur le côté",
    "Rentrer dans le corps",
-   "Changer de forme",
+   "Émettre de la lumière",
    "Flotter seule"
   ],
   "explanation": "Ses vertèbres du cou ne sont pas soudées. Il chasse ainsi entre les arbres de la forêt inondée."
@@ -460,14 +460,14 @@
   "explanation": "Les peuples des Andes l’ont domestiqué il y a plus de 4 000 ans. L’alpaga descend surtout de la vigogne."
  },
  "mammals-hard-15": {
-  "prompt": "À quoi a servi le musc de la civette d’Afrique ?",
+  "prompt": "Comment un cheval peut-il somnoler debout ?",
   "options": [
-   "À fabriquer des parfums",
-   "À tanner le cuir",
-   "À allumer des lampes",
-   "À teindre la laine"
+   "Il verrouille ses membres",
+   "Il s’appuie sur sa queue",
+   "Il contracte tous ses muscles",
+   "Il se cale contre un arbre"
   ],
-  "explanation": "Aujourd’hui, une molécule de synthèse le remplace le plus souvent, ce qui évite de tenir des civettes en cage."
+  "explanation": "Tendons et ligaments maintiennent ses jambes presque sans effort. Il doit pourtant se coucher pour le sommeil paradoxal : il lui faut assez de place pour s’allonger."
  },
  "mammals-hard-16": {
   "prompt": "Comment les bœufs musqués protègent-ils leurs petits des loups ?",

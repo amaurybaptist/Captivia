@@ -50,14 +50,14 @@
   "explanation": "It recognises the smell of its home water and swims upstream, leaping the falls it can clear."
  },
  "fish-easy-06": {
-  "prompt": "Why is a bowl unsuitable for a goldfish?",
+  "prompt": "Why does a goldfish take gravel into its mouth?",
   "options": [
-   "It lacks water and oxygen",
-   "It lets the fish see too well",
-   "The water is too calm",
-   "The glass makes it sleepy"
+   "It is looking for food",
+   "It is building a nest",
+   "It is wearing down its teeth",
+   "It is adding weight to sink"
   ],
-  "explanation": "A goldfish can grow past 20 cm and live more than fifteen years. It needs a large volume of filtered water, or a pond."
+  "explanation": "A muscular pad on the roof of its mouth holds back food and the rest is spat out. Searching the bottom is normal behaviour."
  },
  "fish-easy-07": {
   "prompt": "What is a great white shark’s skeleton made of?",
@@ -110,14 +110,14 @@
   "explanation": "Its shocks stun prey. It also uses weak pulses to find its way in murky water."
  },
  "fish-easy-12": {
-  "prompt": "Why should two male Siamese fighting fish not be kept together?",
+  "prompt": "What does a male Siamese fighting fish make at the water surface?",
   "options": [
-   "They fight",
-   "They look too alike",
-   "They stop eating",
-   "They change sex"
+   "A nest of bubbles",
+   "A shelter of algae",
+   "A store of seeds",
+   "An insect trap"
   ],
-  "explanation": "Males defend their territory, sometimes to the death. Each one needs a heated, planted tank of its own."
+  "explanation": "He puts the eggs in it, guards them and picks up any that fall with his mouth. He builds one even without a female."
  },
  "fish-easy-13": {
   "prompt": "Where do European eels go to breed?",
@@ -233,7 +233,7 @@
   "prompt": "How does the African lungfish survive the dry season?",
   "options": [
    "Buried in a mucus cocoon",
-   "By travelling through the air",
+   "By swimming to the sea",
    "By drinking dew",
    "By hiding in a hollow tree"
   ],
@@ -303,8 +303,8 @@
   "prompt": "What can the zebrafish repair, which interests researchers?",
   "options": [
    "Its heart",
-   "Its memories",
-   "Its milk teeth",
+   "Its lungs",
+   "Its stomach",
    "Its eyelids"
   ],
   "explanation": "After an injury the heart muscle grows back within weeks. Ours scars over without rebuilding itself."
@@ -344,8 +344,8 @@
   "options": [
    "With an electric field",
    "By following the moon",
-   "By listening to birds",
-   "By feeling warm air currents"
+   "With long barbels",
+   "By lighting the way ahead"
   ],
   "explanation": "It sends out weak pulses and senses how they are distorted. The “nose” on its chin is covered in sensors."
  },
@@ -367,7 +367,7 @@
    "Its pectoral fins",
    "Its gill covers"
   ],
-  "explanation": "Muscles vibrate it close to two hundred times a second, a record among vertebrates. The male uses it to call females."
+  "explanation": "Muscles vibrate it close to two hundred times a second, among the fastest muscle movements of any vertebrate. The male uses it to call females."
  },
  "fish-hard-06": {
   "prompt": "Where can the bull shark live, unlike most sharks?",
@@ -424,8 +424,8 @@
   "options": [
    "Walk across the reef",
    "Breathe through its skin",
-   "Fly between rock pools",
-   "Turn as hard as stone"
+   "Bury itself in dry sand",
+   "Swim up rivers"
   ],
   "explanation": "It moves on its fins from pool to pool and can cope for hours with very little oxygen."
  },
@@ -463,8 +463,8 @@
   "prompt": "How can the walking catfish leave a drying pond?",
   "options": [
    "It wriggles and breathes air",
-   "It leaps from branch to branch",
-   "It clings to a passing bird",
+   "It hops from stone to stone",
+   "It clings to a turtle",
    "It inflates and rolls away"
   ],
   "explanation": "It props itself on its fins and wriggles along. An organ above the gills takes oxygen from the air."
@@ -473,7 +473,7 @@
   "prompt": "Which animals is the spotted ratfish related to?",
   "options": [
    "Sharks and rays",
-   "Rats and mice",
+   "Sturgeons",
    "Eels and lampreys",
    "Tuna and sea bass"
   ],

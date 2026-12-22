@@ -103,7 +103,7 @@
   "prompt": "Perché il gerride non affonda?",
   "options": [
    "Le sue zampe respingono l’acqua",
-   "È pieno di elio",
+   "Ha il corpo pieno d’olio",
    "Nuota molto veloce",
    "Si aggrappa alle piante galleggianti"
   ],
@@ -205,7 +205,7 @@
    "Mangiare",
    "Volare",
    "Accoppiarsi",
-   "Mutare"
+   "Deporre uova"
   ],
   "explanation": "La sua bocca non funziona più. Dopo un anno o più sott’acqua come larva, vive solo da qualche ora a pochi giorni."
  },
@@ -240,11 +240,11 @@
   "explanation": "I peli microscopici possono ustionare lingua e bocca. In caso di contatto, chiama subito un veterinario."
  },
  "insects-medium-09": {
-  "prompt": "Da dove vengono le vanesse atalanta che si vedono in primavera nel Nord Europa?",
+  "prompt": "Da dove viene la maggior parte delle vanesse atalanta che si vedono in primavera nel Nord Europa?",
   "options": [
    "Da sud, migrando",
    "Dalle soffitte, al risveglio",
-   "Dalle fogne tiepide",
+   "Da serre riscaldate",
    "Da crisalidi congelate"
   ],
   "explanation": "Molte risalgono dal bacino del Mediterraneo. In autunno una parte dei discendenti riparte verso sud."
@@ -284,7 +284,7 @@
   "options": [
    "Espellendo aria",
    "Sfregando le ali",
-   "Digrignando i denti",
+   "Sfregando le mandibole",
    "Battendo sul legno"
   ],
   "explanation": "L’aria esce da due orifizi respiratori dell’addome. Quasi tutti gli insetti rumorosi sfregano o battono, lei soffia."
@@ -304,7 +304,7 @@
   "options": [
    "Amido e carta",
    "Sangue di notte",
-   "Metallo arrugginito",
+   "Legno verde",
    "Mosche vive"
   ],
   "explanation": "Colla dei libri, briciole, farina: ama i luoghi umidi e bui. Non punge."
@@ -313,7 +313,7 @@
   "prompt": "Oltre al nettare, di che cosa si nutrono le femmine di tafano?",
   "options": [
    "Di sangue",
-   "Di polline ammuffito",
+   "Di cera",
    "Di legno",
    "Di piume"
   ],
@@ -444,7 +444,7 @@
   "options": [
    "I suoi nidi non si combattono",
    "Scaccia le altre con il veleno",
-   "Costruisce città di pietra",
+   "Accumula cibo per due anni",
    "Le sue regine volano molto lontano"
   ],
   "explanation": "Una «supercolonia» si estende per migliaia di chilometri di costa, dall’Italia al Portogallo."

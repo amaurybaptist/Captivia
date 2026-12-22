@@ -44,8 +44,8 @@
   "options": [
    "Sie bildet zu wenig Taurin",
    "Sie mag nur salzigen Geschmack",
-   "Sie verdaut Wasser schlecht",
-   "Sie hat zu wenige Zähne"
+   "Sie verdaut nur rohes Futter",
+   "Sie wächst ihr Leben lang"
   ],
   "explanation": "Diese Aminosäure schützt Herz und Augen. Sie steckt in tierischem Gewebe und in Alleinfutter für Katzen."
  },
@@ -60,20 +60,20 @@
   "explanation": "Der Eingang seines Baus liegt so unter Wasser, sicher vor Feinden. Biber sind Pflanzenfresser: Rinde und Kräuter."
  },
  "mammals-easy-07": {
-  "prompt": "Warum muss ein Kaninchen nagen und viel Heu fressen?",
+  "prompt": "Wo liegt der tote Winkel des Kaninchens?",
   "options": [
-   "Die Zähne wachsen ständig",
-   "Es mag kein Gemüse",
-   "Ohne Heu friert es",
-   "Es baut daraus ein Nest"
+   "Direkt vor der Nase",
+   "Hinter dem Kopf",
+   "Oberhalb der Ohren",
+   "An beiden Körperseiten"
   ],
-  "explanation": "Heu nutzt die Zähne ab und hält den Darm in Gang. Es muss immer verfügbar sein."
+  "explanation": "Seine seitlichen Augen sehen fast rundum, nur nicht unter die Schnauze. Nähern Sie die Hand von der Seite und nicht direkt vor der Nase."
  },
  "mammals-easy-08": {
   "prompt": "Wozu dienen die großen Ohren des Afrikanischen Elefanten vor allem?",
   "options": [
    "Zum Abgeben von Wärme",
-   "Zum Gleiten über kurze Strecken",
+   "Zum Speichern von Fett",
    "Zum Tragen der Jungen",
    "Zum Schwimmen"
   ],
@@ -270,14 +270,14 @@
   "explanation": "Es frisst etwa 40 kg Gras pro Nacht. Am Tag schützt das Wasser seine empfindliche Haut vor der Sonne."
  },
  "mammals-medium-12": {
-  "prompt": "Wie viele Amerikanische Bisons gab es Ende des 19. Jahrhunderts noch?",
+  "prompt": "Welche Farben kann ein Hund am besten unterscheiden?",
   "options": [
-   "Weniger als tausend",
-   "Etwa hunderttausend",
-   "Fast eine Million",
-   "Dreißig Millionen"
+   "Blau und Gelb",
+   "Rot und Grün",
+   "Rot und Orange",
+   "Keine, er sieht nur Grau"
   ],
-  "explanation": "Vor der Massenjagd waren es Dutzende Millionen. Wenige geschützte Herden retteten die Art."
+  "explanation": "Seine Augen haben zwei Arten von Farbsinneszellen, unsere drei. Ein rotes Spielzeug verschwindet im Gras, ein blaues fällt auf."
  },
  "mammals-medium-13": {
   "prompt": "Wie meldet sich ein Großer Tümmler bei seinen Gefährten?",
@@ -300,14 +300,14 @@
   "explanation": "Die Weibchen dominieren und geben ihren Rang an die Jungen weiter. Die meiste Beute jagen diese Hyänen selbst."
  },
  "mammals-medium-15": {
-  "prompt": "Wie viele Goldhamster gehören in ein Gehege?",
+  "prompt": "Wie lebt der Goldhamster in der Natur?",
   "options": [
-   "Nur einer",
-   "Zwei Weibchen",
-   "Ein Pärchen",
-   "Vier Jungtiere"
+   "Allein in einem Bau",
+   "In Kolonien unter Bäumen",
+   "Paarweise zwischen Steinen",
+   "In Gruppen im hohen Gras"
   ],
-  "explanation": "Erwachsene Tiere kämpfen, manchmal bis zum Tod. Sie brauchen viel Fläche und tiefe Einstreu zum Graben."
+  "explanation": "Untersuchte Baue in Syrien und der Türkei reichten im Schnitt 65 cm tief. Deshalb braucht er tiefe Einstreu und keinen Mitbewohner."
  },
  "mammals-medium-16": {
   "prompt": "Was baut der Borneo-Orang-Utan fast jeden Abend?",
@@ -340,14 +340,14 @@
   "explanation": "Etwa zehn Tiere sind übrig. Sie ertrinken in Netzen, die für den Fisch Totoaba ausgelegt werden."
  },
  "mammals-hard-03": {
-  "prompt": "In welchem Jahr entdeckte die Wissenschaft das Saola?",
+  "prompt": "Was tut eine Katze, die nach dem Schnuppern das Maul halb offen hält?",
   "options": [
-   "1992",
-   "1792",
-   "1892",
-   "2012"
+   "Sie prüft den Geruch genauer",
+   "Sie kühlt sich an warmen Tagen ab",
+   "Sie will gleich zubeißen",
+   "Sie spuckt ein Haar aus"
   ],
-  "explanation": "Man fand seine Hörner bei Jägern in Vietnam. Kein Biologe hat es je lebend in freier Wildbahn gesehen."
+  "explanation": "Kleine Gänge hinter den Schneidezähnen führen zum Jacobson-Organ, das chemische Botschaften anderer Katzen wahrnimmt. Diese Grimasse heißt Flehmen."
  },
  "mammals-hard-04": {
   "prompt": "Welches Alter kann ein Grönlandwal überschreiten?",
@@ -414,7 +414,7 @@
   "options": [
    "Sich zur Seite drehen",
    "Sich in den Körper einziehen",
-   "Die Form wechseln",
+   "Licht aussenden",
    "Sich aufblähen"
   ],
   "explanation": "Seine Halswirbel sind nicht verwachsen. So jagt er zwischen den Bäumen des überfluteten Waldes."
@@ -460,14 +460,14 @@
   "explanation": "Die Völker der Anden domestizierten es vor mehr als 4 000 Jahren. Das Alpaka stammt vor allem vom Vikunja ab."
  },
  "mammals-hard-15": {
-  "prompt": "Wofür wurde das Sekret der Afrikanischen Zibetkatze verwendet?",
+  "prompt": "Wie kann ein Pferd im Stehen dösen?",
   "options": [
-   "Für Parfüm",
-   "Zum Gerben von Leder",
-   "Als Lampenöl",
-   "Zum Färben von Wolle"
+   "Es stellt seine Beine fest",
+   "Es stützt sich auf den Schweif",
+   "Es spannt alle Muskeln an",
+   "Es lehnt sich an einen Baum"
   ],
-  "explanation": "Heute ersetzt es meist ein künstlicher Stoff, sodass Zibetkatzen nicht in Käfigen leben müssen."
+  "explanation": "Sehnen und Bänder halten die Beine fast ohne Kraft. Für den REM-Schlaf muss es sich trotzdem hinlegen und braucht dafür genug Platz."
  },
  "mammals-hard-16": {
   "prompt": "Wie schützen Moschusochsen ihre Kälber vor Wölfen?",

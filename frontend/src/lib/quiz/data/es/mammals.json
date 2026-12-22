@@ -44,8 +44,8 @@
   "options": [
    "No produce bastante taurina",
    "Solo le gusta el sabor de la sal",
-   "Digiere mal el agua",
-   "Tiene muy pocos dientes"
+   "Solo digiere alimentos crudos",
+   "Crece toda la vida"
   ],
   "explanation": "Este aminoácido protege el corazón y los ojos. Está en los tejidos animales y en los alimentos completos para gatos."
  },
@@ -60,20 +60,20 @@
   "explanation": "La entrada de su refugio queda bajo el agua, a salvo de depredadores. El castor es herbívoro: come corteza y plantas."
  },
  "mammals-easy-07": {
-  "prompt": "¿Por qué debe roer y comer mucho heno el conejo?",
+  "prompt": "¿Dónde tiene el conejo su ángulo muerto?",
   "options": [
-   "Sus dientes crecen toda la vida",
-   "No le gustan nada las verduras",
-   "Sin él pasa frío",
-   "Prepara su nido"
+   "Justo delante de la nariz",
+   "Detrás de la cabeza",
+   "Por encima de las orejas",
+   "A ambos lados del cuerpo"
   ],
-  "explanation": "El heno desgasta los dientes y hace trabajar el intestino. Debe tenerlo siempre a su alcance."
+  "explanation": "Sus ojos, situados a los lados, ven casi todo a su alrededor, salvo bajo el hocico. Acerca la mano por el lado y no directamente a la nariz."
  },
  "mammals-easy-08": {
   "prompt": "¿Para qué sirven sobre todo las grandes orejas del elefante africano?",
   "options": [
    "Para perder calor",
-   "Para planear distancias cortas",
+   "Para almacenar grasa",
    "Para llevar a sus crías",
    "Para nadar mejor"
   ],
@@ -270,14 +270,14 @@
   "explanation": "Come unos 40 kg de hierba por noche. De día, el agua protege su piel delicada del sol."
  },
  "mammals-medium-12": {
-  "prompt": "¿Cuántos bisontes americanos quedaban a finales del siglo XIX?",
+  "prompt": "¿Qué colores distingue mejor un perro?",
   "options": [
-   "Menos de mil",
-   "Unos cien mil",
-   "Casi un millón",
-   "Treinta millones"
+   "El azul y el amarillo",
+   "El rojo y el verde",
+   "El rojo y el naranja",
+   "Ninguno, lo ve todo gris"
   ],
-  "explanation": "Antes de la caza masiva había decenas de millones. Unas pocas manadas protegidas salvaron la especie."
+  "explanation": "Sus ojos tienen dos tipos de células sensibles al color; los nuestros, tres. Un juguete rojo se pierde en la hierba, uno azul destaca."
  },
  "mammals-medium-13": {
   "prompt": "¿Cómo se anuncia un delfín mular a los suyos?",
@@ -300,14 +300,14 @@
   "explanation": "Las hembras dominan y transmiten su rango a las crías. Estas hienas cazan ellas mismas la mayoría de sus presas."
  },
  "mammals-medium-15": {
-  "prompt": "¿Cuántos hámsteres dorados deben vivir en una jaula?",
+  "prompt": "¿Cómo vive el hámster dorado en la naturaleza?",
   "options": [
-   "Uno solo",
-   "Dos hembras",
-   "Una pareja",
-   "Cuatro jóvenes"
+   "Solo, en una madriguera",
+   "En colonia, bajo un árbol",
+   "En pareja, entre las piedras",
+   "En grupo, entre la hierba"
   ],
-  "explanation": "De adultos se pelean, a veces hasta la muerte. Necesitan mucha superficie y un sustrato profundo para excavar."
+  "explanation": "Las madrigueras estudiadas en Siria y Turquía bajaban a 65 cm de media. Por eso necesita un sustrato profundo y ningún compañero de jaula."
  },
  "mammals-medium-16": {
   "prompt": "¿Qué construye casi cada noche el orangután de Borneo?",
@@ -340,14 +340,14 @@
   "explanation": "Queda una decena. Muere ahogada en las redes tendidas para pescar un pez, la totoaba."
  },
  "mammals-hard-03": {
-  "prompt": "¿En qué año descubrió la ciencia el saola?",
+  "prompt": "¿Qué hace un gato que se queda con la boca entreabierta tras olfatear algo?",
   "options": [
-   "1992",
-   "1792",
-   "1892",
-   "2012"
+   "Lo analiza con un segundo órgano",
+   "Baja su temperatura corporal un poco",
+   "Se prepara para morder",
+   "Escupe un pelo"
   ],
-  "explanation": "Se hallaron sus cuernos en casas de cazadores de Vietnam. Ningún biólogo lo ha visto vivo en libertad."
+  "explanation": "Unos conductos situados detrás de los incisivos llevan al órgano vomeronasal, que capta los mensajes químicos de otros gatos. Este gesto se llama flehmen."
  },
  "mammals-hard-04": {
   "prompt": "¿Qué edad puede superar una ballena de Groenlandia?",
@@ -414,7 +414,7 @@
   "options": [
    "Girar a los lados",
    "Meterse en el cuerpo",
-   "Cambiar de forma",
+   "Emitir luz",
    "Hincharse como un globo"
   ],
   "explanation": "Sus vértebras del cuello no están soldadas. Así caza entre los árboles de la selva inundada."
@@ -460,14 +460,14 @@
   "explanation": "Los pueblos de los Andes la domesticaron hace más de 4000 años. La alpaca desciende sobre todo de la vicuña."
  },
  "mammals-hard-15": {
-  "prompt": "¿Para qué ha servido el almizcle de la civeta africana?",
+  "prompt": "¿Cómo puede dormitar de pie un caballo?",
   "options": [
-   "Para hacer perfumes",
-   "Para curtir el cuero",
-   "Para encender lámparas",
-   "Para teñir lana"
+   "Bloquea las patas",
+   "Se apoya en la cola",
+   "Tensa todos los músculos",
+   "Se recuesta contra un árbol"
   ],
-  "explanation": "Hoy suele sustituirlo una molécula sintética, lo que evita tener civetas enjauladas."
+  "explanation": "Tendones y ligamentos sostienen sus patas casi sin esfuerzo. Aun así, debe tumbarse para el sueño REM: necesita espacio suficiente para echarse."
  },
  "mammals-hard-16": {
   "prompt": "¿Cómo protegen los bueyes almizcleros a sus crías de los lobos?",

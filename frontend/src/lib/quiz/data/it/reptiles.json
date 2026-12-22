@@ -1,13 +1,13 @@
 {
  "reptiles-easy-01": {
-  "prompt": "Che cosa mangia soprattutto una testuggine di Hermann?",
+  "prompt": "Perché il maschio della testuggine di Hermann urta il carapace di una femmina?",
   "options": [
-   "Piante selvatiche",
-   "Pesci",
-   "Carne",
-   "Insetti volanti"
+   "La corteggia",
+   "Chiede da mangiare",
+   "Cerca un po’ d’ombra",
+   "Si affila il carapace"
   ],
-  "explanation": "Tarassaco, trifoglio, piantaggine: la sua dieta è povera di proteine e ricca di fibre. Insalata del supermercato e frutta non vanno bene ogni giorno."
+  "explanation": "La insegue, la urta e la morde prima dell’accoppiamento. In un recinto piccolo lei non ha dove sfuggirgli."
  },
  "reptiles-easy-02": {
   "prompt": "Con che cosa cattura gli insetti il camaleonte pantera?",
@@ -57,7 +57,7 @@
    "Con gli artigli",
    "Con delle ventose"
   ],
-  "explanation": "Centinaia di migliaia di peli microscopici coprono le sue dita. Si avvicinano tanto alla superficie da aderirvi."
+  "explanation": "Milioni di peli microscopici coprono le sue dita. Si avvicinano tanto alla superficie da aderirvi."
  },
  "reptiles-easy-07": {
   "prompt": "Dove depone le uova la tartaruga verde?",
@@ -104,7 +104,7 @@
   "options": [
    "Quella vecchia non cresce",
    "Per rinfrescarsi",
-   "Per cambiare specie",
+   "Per perdere peso",
    "Per attirare insetti"
   ],
   "explanation": "Il serpente del grano strofina il muso su qualcosa di ruvido ed esce dalla vecchia pelle, rovesciata come un calzino."

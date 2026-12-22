@@ -50,14 +50,14 @@
   "explanation": "Reconoce el olor del agua de su infancia y remonta la corriente, saltando las cascadas que puede superar."
  },
  "fish-easy-06": {
-  "prompt": "¿Por qué no conviene una pecera redonda a un pez rojo?",
+  "prompt": "¿Por qué se mete grava en la boca un pez rojo?",
   "options": [
-   "Falta agua y oxígeno",
-   "Ve demasiado bien",
-   "El agua está muy quieta",
-   "El cristal lo adormece"
+   "Busca comida",
+   "Construye un nido",
+   "Desgasta los dientes",
+   "Se lastra para bajar"
   ],
-  "explanation": "Puede superar los 20 cm y vivir más de quince años. Necesita un gran volumen de agua filtrada, o un estanque."
+  "explanation": "Una almohadilla muscular del paladar retiene el alimento y el resto se escupe. Rebuscar en el fondo es un comportamiento normal."
  },
  "fish-easy-07": {
   "prompt": "¿De qué está hecho el esqueleto del gran tiburón blanco?",
@@ -110,14 +110,14 @@
   "explanation": "Sus descargas aturden a la presa. También usa impulsos débiles para orientarse en el agua turbia."
  },
  "fish-easy-12": {
-  "prompt": "¿Por qué no se juntan dos machos de pez luchador de Siam?",
+  "prompt": "¿Qué fabrica un macho de pez luchador de Siam en la superficie del agua?",
   "options": [
-   "Se pelean",
-   "Se parecen demasiado",
-   "Dejan de comer",
-   "Cambian de sexo"
+   "Un nido de burbujas",
+   "Un refugio de algas",
+   "Una reserva de semillas",
+   "Una trampa para insectos"
   ],
-  "explanation": "Los machos defienden su territorio, a veces hasta la muerte. Cada uno necesita un acuario con calefacción y plantas."
+  "explanation": "Coloca en él los huevos, los vigila y recoge con la boca los que caen. Lo construye incluso sin hembra."
  },
  "fish-easy-13": {
   "prompt": "¿Adónde van a reproducirse las anguilas europeas?",
@@ -233,7 +233,7 @@
   "prompt": "¿Cómo sobrevive el pez pulmonado africano a la estación seca?",
   "options": [
    "Enterrado en un capullo de moco",
-   "Migrando por el aire",
+   "Bajando hasta el mar",
    "Bebiendo el rocío de la mañana",
    "Escondido en un árbol hueco"
   ],
@@ -303,8 +303,8 @@
   "prompt": "¿Qué sabe reparar el pez cebra, algo que interesa a la ciencia?",
   "options": [
    "Su corazón",
-   "Sus recuerdos",
-   "Sus dientes de leche",
+   "Sus pulmones",
+   "Su estómago",
    "Sus párpados"
   ],
   "explanation": "Tras una herida, el músculo del corazón vuelve a crecer en unas semanas. El nuestro cicatriza sin reconstruirse."
@@ -344,8 +344,8 @@
   "options": [
    "Con un campo eléctrico",
    "Siguiendo la luna",
-   "Escuchando a las aves",
-   "Con corrientes de aire caliente"
+   "Con unos barbillones largos",
+   "Iluminando el camino"
   ],
   "explanation": "Emite impulsos débiles y nota cómo se deforman. La «nariz» que prolonga su mentón está cubierta de sensores."
  },
@@ -367,7 +367,7 @@
    "Con las aletas",
    "Con las branquias"
   ],
-  "explanation": "Unos músculos la hacen vibrar casi doscientas veces por segundo, un récord entre los vertebrados. Así llama el macho a las hembras."
+  "explanation": "Unos músculos la hacen vibrar casi doscientas veces por segundo, uno de los movimientos musculares más rápidos entre los vertebrados. Así llama el macho a las hembras."
  },
  "fish-hard-06": {
   "prompt": "¿Dónde puede vivir el tiburón toro, a diferencia de la mayoría?",
@@ -424,8 +424,8 @@
   "options": [
    "Caminar por el arrecife",
    "Respirar por la piel",
-   "Volar de charca en charca",
-   "Endurecerse como piedra"
+   "Enterrarse en la arena seca",
+   "Remontar los ríos"
   ],
   "explanation": "Avanza sobre las aletas de charca en charca y soporta varias horas con muy poco oxígeno."
  },
@@ -463,8 +463,8 @@
   "prompt": "¿Cómo deja una charca que se seca el pez gato caminante?",
   "options": [
    "Repta y respira aire",
-   "Salta de rama en rama",
-   "Se agarra a un ave de paso",
+   "Salta de piedra en piedra",
+   "Se agarra a una tortuga",
    "Se hincha y rueda por el suelo"
   ],
   "explanation": "Se apoya en las aletas y ondula. Un órgano situado sobre las branquias toma oxígeno del aire."
@@ -473,7 +473,7 @@
   "prompt": "¿De qué animales es pariente la quimera manchada?",
   "options": [
    "De tiburones y rayas",
-   "De ratas y conejos",
+   "De los esturiones",
    "De las anguilas",
    "De los atunes y las lubinas"
   ],

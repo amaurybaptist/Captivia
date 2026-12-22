@@ -213,9 +213,9 @@
     "prompt": "Qu’est-ce qui distingue le kakapo des autres perroquets ?",
     "options": [
      "Il ne vole pas",
-     "Il vit sous l’eau",
-     "Il n’a pas de bec",
-     "Il pond dans la neige"
+     "Il mange des poissons",
+     "Il dort la tête en bas",
+     "Il migre chaque hiver"
     ],
     "explanation": "Ce gros perroquet nocturne de Nouvelle-Zélande marche et grimpe. Il ne survit que sur des îles débarrassées de prédateurs."
    },
@@ -223,9 +223,9 @@
     "prompt": "What sets the kakapo apart from other parrots?",
     "options": [
      "It cannot fly",
-     "It lives under water",
-     "It has no beak",
-     "It nests in snow"
+     "It eats fish",
+     "It sleeps upside down",
+     "It migrates every winter"
     ],
     "explanation": "This heavy nocturnal parrot from New Zealand walks and climbs. It survives only on islands cleared of predators."
    },
@@ -233,9 +233,9 @@
     "prompt": "¿Qué distingue al kakapo de los demás loros?",
     "options": [
      "No vuela",
-     "Vive bajo el agua",
-     "No tiene pico",
-     "Anida en la nieve"
+     "Come peces",
+     "Duerme boca abajo",
+     "Migra cada invierno"
     ],
     "explanation": "Este gran loro nocturno de Nueva Zelanda camina y trepa. Solo sobrevive en islas libres de depredadores."
    },
@@ -243,9 +243,9 @@
     "prompt": "Was unterscheidet den Kakapo von anderen Papageien?",
     "options": [
      "Er kann nicht fliegen",
-     "Er lebt unter Wasser",
-     "Er hat keinen Schnabel",
-     "Er brütet im Schnee"
+     "Er frisst Fische",
+     "Er schläft kopfüber",
+     "Er zieht jeden Winter fort"
     ],
     "explanation": "Der schwere, nachtaktive Papagei aus Neuseeland läuft und klettert. Er überlebt nur auf Inseln ohne Raubtiere."
    },
@@ -253,9 +253,9 @@
     "prompt": "Che cosa distingue il kakapo dagli altri pappagalli?",
     "options": [
      "Non vola",
-     "Vive sott’acqua",
-     "Non ha il becco",
-     "Nidifica nella neve"
+     "Mangia pesci",
+     "Dorme a testa in giù",
+     "Migra ogni inverno"
     ],
     "explanation": "Questo grosso pappagallo notturno della Nuova Zelanda cammina e si arrampica. Sopravvive solo su isole libere da predatori."
    },
@@ -263,9 +263,9 @@
     "prompt": "O que distingue o kakapo dos outros papagaios?",
     "options": [
      "Não voa",
-     "Vive debaixo de água",
-     "Não tem bico",
-     "Faz ninho na neve"
+     "Come peixes",
+     "Dorme de cabeça para baixo",
+     "Migra todos os invernos"
     ],
     "explanation": "Este grande papagaio noturno da Nova Zelândia caminha e trepa. Só sobrevive em ilhas livres de predadores."
    }
@@ -1706,64 +1706,64 @@
   "taxon": "Eublepharis macularius",
   "text": {
    "fr": {
-    "prompt": "Que stocke le gecko léopard dans sa queue ?",
+    "prompt": "Que possède le gecko léopard, contrairement à la plupart des geckos ?",
     "options": [
-     "De la graisse",
-     "De l’eau",
-     "Du venin",
-     "Des œufs"
+     "Des paupières mobiles",
+     "Des doigts adhésifs",
+     "Du venin dans ses crocs",
+     "Une longue crête"
     ],
-    "explanation": "C’est sa réserve pour les périodes sans proies. Une queue qui s’amincit est un signe à montrer au vétérinaire."
+    "explanation": "Il peut cligner et fermer les yeux. Ses doigts n’adhèrent pas aux surfaces lisses : il vit au sol et ne grimpe pas aux vitres."
    },
    "en": {
-    "prompt": "What does the leopard gecko store in its tail?",
+    "prompt": "What does the leopard gecko have, unlike most geckos?",
     "options": [
-     "Fat",
-     "Water",
-     "Venom",
-     "Eggs"
+     "Movable eyelids",
+     "Sticky toe pads",
+     "Fangs with venom",
+     "A long crest"
     ],
-    "explanation": "This is its reserve for times when prey is scarce. A tail that gets thinner is a sign to show the vet."
+    "explanation": "It can blink and close its eyes. Its toes do not stick to smooth surfaces: it lives on the ground and does not climb glass."
    },
    "es": {
-    "prompt": "¿Qué almacena el geco leopardo en la cola?",
+    "prompt": "¿Qué tiene el geco leopardo, a diferencia de la mayoría de los gecos?",
     "options": [
-     "Grasa",
-     "Agua",
-     "Veneno",
-     "Huevos"
+     "Párpados móviles",
+     "Dedos adhesivos",
+     "Colmillos con veneno",
+     "Una larga cresta"
     ],
-    "explanation": "Es su reserva para las épocas sin presas. Si la cola adelgaza, conviene consultar al veterinario."
+    "explanation": "Puede parpadear y cerrar los ojos. Sus dedos no se adhieren a las superficies lisas: vive en el suelo y no trepa por el cristal."
    },
    "de": {
-    "prompt": "Was speichert der Leopardgecko in seinem Schwanz?",
+    "prompt": "Was hat der Leopardgecko im Gegensatz zu den meisten Geckos?",
     "options": [
-     "Fett",
-     "Wasser",
-     "Gift",
-     "Eier"
+     "Bewegliche Lider",
+     "Haftende Zehen",
+     "Zähne mit Gift",
+     "Einen langen Kamm"
     ],
-    "explanation": "Das ist sein Vorrat für Zeiten ohne Beute. Wird der Schwanz dünner, sollte ein Tierarzt nachsehen."
+    "explanation": "Er kann blinzeln und die Augen schließen. Seine Zehen haften nicht an glatten Flächen: Er lebt am Boden und klettert nicht an Scheiben."
    },
    "it": {
-    "prompt": "Che cosa accumula il geco leopardino nella coda?",
+    "prompt": "Che cosa ha il geco leopardino, a differenza della maggior parte dei gechi?",
     "options": [
-     "Grasso",
-     "Acqua",
-     "Veleno",
-     "Uova"
+     "Palpebre mobili",
+     "Dita adesive",
+     "Zanne con veleno",
+     "Una lunga cresta"
     ],
-    "explanation": "È la sua riserva per i periodi senza prede. Una coda che si assottiglia è un segno da mostrare al veterinario."
+    "explanation": "Può battere le palpebre e chiudere gli occhi. Le sue dita non aderiscono alle superfici lisce: vive a terra e non si arrampica sui vetri."
    },
    "pt": {
-    "prompt": "O que armazena o gecko-leopardo na cauda?",
+    "prompt": "O que tem o gecko-leopardo, ao contrário da maioria dos geckos?",
     "options": [
-     "Gordura",
-     "Água",
-     "Veneno",
-     "Ovos"
+     "Pálpebras móveis",
+     "Dedos aderentes",
+     "Presas com veneno",
+     "Uma longa crista"
     ],
-    "explanation": "É a sua reserva para as épocas sem presas. Uma cauda que emagrece é um sinal a mostrar ao veterinário."
+    "explanation": "Consegue pestanejar e fechar os olhos. Os dedos não aderem a superfícies lisas: vive no chão e não trepa pelos vidros."
    }
   }
  },
@@ -1981,9 +1981,9 @@
     "prompt": "Pourquoi un python ne cligne-t-il jamais des yeux ?",
     "options": [
      "Il n’a pas de paupières",
-     "Il dort sans arrêt",
+     "Il craint la lumière",
      "Il vit dans le noir",
-     "Ses yeux sont faux"
+     "Il voit avec la langue"
     ],
     "explanation": "Une écaille transparente protège chaque œil. Elle devient bleutée juste avant la mue, puis part avec la vieille peau."
    },
@@ -1991,9 +1991,9 @@
     "prompt": "Why does a python never blink?",
     "options": [
      "It has no eyelids",
-     "It is always asleep",
+     "It is afraid of light",
      "It lives in the dark",
-     "Its eyes are false"
+     "It sees with its tongue"
     ],
     "explanation": "A clear scale protects each eye. It turns bluish just before shedding and comes off with the old skin."
    },
@@ -2001,9 +2001,9 @@
     "prompt": "¿Por qué nunca parpadea una pitón?",
     "options": [
      "No tiene párpados",
-     "Duerme sin parar",
+     "Le molesta la luz",
      "Vive a oscuras",
-     "Sus ojos son falsos"
+     "Ve con la lengua"
     ],
     "explanation": "Una escama transparente protege cada ojo. Se vuelve azulada antes de la muda y se desprende con la piel vieja."
    },
@@ -2011,9 +2011,9 @@
     "prompt": "Warum blinzelt ein Python nie?",
     "options": [
      "Er hat keine Augenlider",
-     "Er schläft ständig",
+     "Er scheut das Licht",
      "Er lebt im Dunkeln",
-     "Seine Augen sind unecht"
+     "Er sieht mit der Zunge"
     ],
     "explanation": "Eine durchsichtige Schuppe schützt jedes Auge. Vor der Häutung wird sie bläulich und geht mit der alten Haut ab."
    },
@@ -2021,9 +2021,9 @@
     "prompt": "Perché un pitone non sbatte mai gli occhi?",
     "options": [
      "Non ha palpebre",
-     "Dorme sempre",
+     "Teme la luce",
      "Vive al buio",
-     "Ha occhi finti"
+     "Vede con la lingua"
     ],
     "explanation": "Una squama trasparente protegge ogni occhio. Prima della muta diventa bluastra, poi si stacca con la vecchia pelle."
    },
@@ -2031,9 +2031,9 @@
     "prompt": "Porque nunca pisca os olhos uma pitão?",
     "options": [
      "Não tem pálpebras",
-     "Dorme sem parar",
+     "Tem medo da luz",
      "Vive no escuro",
-     "Os olhos são falsos"
+     "Vê com a língua"
     ],
     "explanation": "Uma escama transparente protege cada olho. Fica azulada antes da muda e sai com a pele velha."
    }
@@ -2050,8 +2050,8 @@
     "options": [
      "Pour réchauffer son corps",
      "Pour pondre ses œufs",
-     "Pour perdre du poids",
-     "Pour appeler la pluie"
+     "Pour attirer des insectes",
+     "Pour guetter les poissons"
     ],
     "explanation": "Sa température dépend du milieu. Le soleil l’aide à digérer, sèche sa carapace et lui fournit les UVB utiles à la vitamine D."
    },
@@ -2060,8 +2060,8 @@
     "options": [
      "To warm its body",
      "To lay its eggs",
-     "To lose weight",
-     "To dry its shell for good"
+     "To attract insects",
+     "To watch for fish"
     ],
     "explanation": "Its temperature depends on its surroundings. Sunlight helps it digest, dries its shell and provides the UVB it needs for vitamin D."
    },
@@ -2070,8 +2070,8 @@
     "options": [
      "Para calentar el cuerpo",
      "Para poner los huevos",
-     "Para perder peso",
-     "Para aprender a trepar"
+     "Para atraer insectos",
+     "Para vigilar a los peces"
     ],
     "explanation": "Su temperatura depende del entorno. El sol la ayuda a digerir, le seca el caparazón y le da los UVB necesarios para la vitamina D."
    },
@@ -2080,8 +2080,8 @@
     "options": [
      "Sie wärmt ihren Körper",
      "Sie legt dort ihre Eier",
-     "Sie will abnehmen",
-     "Sie lernt klettern"
+     "Sie lockt Insekten an",
+     "Sie hält Ausschau nach Fischen"
     ],
     "explanation": "Ihre Temperatur hängt von der Umgebung ab. Sonne hilft beim Verdauen, trocknet den Panzer und liefert UVB für das Vitamin D."
    },
@@ -2090,8 +2090,8 @@
     "options": [
      "Per scaldare il corpo",
      "Per deporre le uova",
-     "Per perdere peso",
-     "Per imparare ad arrampicarsi"
+     "Per attirare insetti",
+     "Per spiare i pesci"
     ],
     "explanation": "La sua temperatura dipende dall’ambiente. Il sole la aiuta a digerire, asciuga il guscio e fornisce gli UVB utili per la vitamina D."
    },
@@ -2100,8 +2100,8 @@
     "options": [
      "Para aquecer o corpo",
      "Para pôr os ovos",
-     "Para perder peso",
-     "Para aprender a trepar"
+     "Para atrair insetos",
+     "Para espreitar os peixes"
     ],
     "explanation": "A sua temperatura depende do meio. O sol ajuda-a a digerir, seca-lhe a carapaça e dá-lhe os UVB úteis para a vitamina D."
    }
@@ -2457,7 +2457,7 @@
     "prompt": "Pourquoi croyait-on le gecko à crête disparu jusqu’en 1994 ?",
     "options": [
      "Personne ne l’avait revu",
-     "Son île avait coulé",
+     "Un volcan avait détruit son île",
      "Il avait changé de nom",
      "On le prenait pour une grenouille"
     ],
@@ -2467,7 +2467,7 @@
     "prompt": "Why was the crested gecko thought extinct until 1994?",
     "options": [
      "Nobody had seen it again",
-     "Its island had sunk",
+     "A volcano had destroyed its island",
      "It had been renamed",
      "It was taken for a frog"
     ],
@@ -2477,7 +2477,7 @@
     "prompt": "¿Por qué se creía extinguido el geco crestado hasta 1994?",
     "options": [
      "Nadie lo había vuelto a ver",
-     "Su isla se había hundido",
+     "Un volcán había arrasado su isla",
      "Le habían cambiado el nombre",
      "Lo tomaban por una rana"
     ],
@@ -2487,7 +2487,7 @@
     "prompt": "Warum galt der Kronengecko bis 1994 als ausgestorben?",
     "options": [
      "Niemand hatte ihn gesehen",
-     "Seine Insel war versunken",
+     "Ein Vulkan hatte seine Insel zerstört",
      "Er hatte einen neuen Namen",
      "Man hielt ihn für einen Frosch"
     ],
@@ -2497,7 +2497,7 @@
     "prompt": "Perché fino al 1994 il geco crestato era ritenuto estinto?",
     "options": [
      "Nessuno l’aveva più visto",
-     "La sua isola era affondata",
+     "Un vulcano aveva distrutto la sua isola",
      "Aveva cambiato nome",
      "Lo scambiavano per una rana"
     ],
@@ -2507,7 +2507,7 @@
     "prompt": "Porque se julgava extinto o gecko-de-crista até 1994?",
     "options": [
      "Ninguém o voltara a ver",
-     "A sua ilha afundara-se",
+     "Um vulcão destruíra a sua ilha",
      "Tinham-lhe mudado o nome",
      "Confundiam-no com uma rã"
     ],
@@ -2729,9 +2729,9 @@
     "prompt": "Comment la tortue luth supporte-t-elle les eaux froides ?",
     "options": [
      "Elle garde sa chaleur interne",
-     "Elle dort près des volcans",
+     "Elle hiberne dans la vase",
      "Elle se couvre d’algues",
-     "Elle perd sa carapace en hiver"
+     "Elle respire plus vite"
     ],
     "explanation": "Grande taille, graisse et vaisseaux sanguins croisés dans les nageoires la maintiennent bien plus chaude que l’eau."
    },
@@ -2739,9 +2739,9 @@
     "prompt": "How does the leatherback cope with cold water?",
     "options": [
      "It holds on to its body heat",
-     "It sleeps near undersea volcanoes",
+     "It hibernates in the mud",
      "It covers itself in seaweed",
-     "It sheds its shell in winter"
+     "It breathes faster"
     ],
     "explanation": "Its large size, fat and counter-current blood vessels in the flippers keep it far warmer than the water."
    },
@@ -2749,9 +2749,9 @@
     "prompt": "¿Cómo soporta el agua fría la tortuga laúd?",
     "options": [
      "Conserva su calor interno",
-     "Duerme cerca de volcanes",
+     "Hiberna en el fango",
      "Se cubre de algas",
-     "Pierde el caparazón en invierno"
+     "Respira más deprisa"
     ],
     "explanation": "Su gran tamaño, la grasa y los vasos cruzados de las aletas la mantienen mucho más caliente que el agua."
    },
@@ -2759,9 +2759,9 @@
     "prompt": "Wie hält die Lederschildkröte kaltes Wasser aus?",
     "options": [
      "Sie hält ihre Körperwärme",
-     "Sie schläft an Unterwasservulkanen",
+     "Sie überwintert im Schlamm",
      "Sie bedeckt sich mit Algen",
-     "Sie wirft im Winter den Panzer ab"
+     "Sie atmet schneller"
     ],
     "explanation": "Größe, Fett und Blutgefäße im Gegenstrom in den Flossen halten sie viel wärmer als das Wasser."
    },
@@ -2769,9 +2769,9 @@
     "prompt": "Come sopporta le acque fredde la tartaruga liuto?",
     "options": [
      "Conserva il calore interno",
-     "Dorme vicino ai vulcani",
+     "Va in letargo nel fango",
      "Si copre di alghe",
-     "In inverno perde il carapace"
+     "Respira più in fretta"
     ],
     "explanation": "Grande taglia, grasso e vasi sanguigni incrociati nelle pinne la mantengono molto più calda dell’acqua."
    },
@@ -2779,9 +2779,9 @@
     "prompt": "Como suporta as águas frias a tartaruga-de-couro?",
     "options": [
      "Conserva o calor interno",
-     "Dorme junto a vulcões",
+     "Hiberna no lodo",
      "Cobre-se de algas",
-     "Perde a carapaça no inverno"
+     "Respira mais depressa"
     ],
     "explanation": "O grande tamanho, a gordura e os vasos cruzados nas barbatanas mantêm-na muito mais quente do que a água."
    }
@@ -2865,7 +2865,7 @@
     "prompt": "Que peut faire l’iguane marin quand la nourriture manque longtemps ?",
     "options": [
      "Raccourcir",
-     "Voler vers une autre île",
+     "Nager jusqu’au continent",
      "Vivre sans respirer",
      "Changer de sexe"
     ],
@@ -2875,7 +2875,7 @@
     "prompt": "What can the marine iguana do when food is short for a long time?",
     "options": [
      "Shrink in length",
-     "Fly to another island",
+     "Swim to the mainland",
      "Live without breathing",
      "Change sex"
     ],
@@ -2885,7 +2885,7 @@
     "prompt": "¿Qué puede hacer la iguana marina cuando falta comida mucho tiempo?",
     "options": [
      "Acortarse",
-     "Volar a otra isla",
+     "Nadar hasta el continente",
      "Vivir sin respirar",
      "Cambiar de sexo"
     ],
@@ -2895,7 +2895,7 @@
     "prompt": "Was kann die Meerechse, wenn lange Futter fehlt?",
     "options": [
      "Schrumpfen",
-     "Zu einer Insel fliegen",
+     "Zum Festland schwimmen",
      "Ohne Atmen leben",
      "Das Geschlecht wechseln"
     ],
@@ -2905,7 +2905,7 @@
     "prompt": "Che cosa può fare l’iguana marina quando il cibo manca a lungo?",
     "options": [
      "Accorciarsi",
-     "Volare su un’altra isola",
+     "Nuotare fino al continente",
      "Vivere senza respirare",
      "Cambiare sesso"
     ],
@@ -2915,7 +2915,7 @@
     "prompt": "O que pode fazer a iguana-marinha quando falta comida por muito tempo?",
     "options": [
      "Encolher",
-     "Voar para outra ilha",
+     "Nadar até ao continente",
      "Viver sem respirar",
      "Mudar de sexo"
     ],
@@ -3477,9 +3477,9 @@
     "prompt": "Que font les fourmis coupeuses de feuilles avec leurs feuilles ?",
     "options": [
      "Elles cultivent un champignon",
-     "Elles les mangent en salade",
+     "Elles les mangent aussitôt",
      "Elles bouchent le nid quand il pleut",
-     "Elles habillent la reine"
+     "Elles en font un lit"
     ],
     "explanation": "Mâchées, les feuilles nourrissent un champignon dans des chambres souterraines. C’est lui que la colonie mange."
    },
@@ -3489,7 +3489,7 @@
      "They grow a fungus on them",
      "They eat them straight away",
      "They block the nest when it rains",
-     "They wrap the queen in them"
+     "They make beds with them"
     ],
     "explanation": "Chewed leaves feed a fungus in underground chambers, and the fungus feeds the colony."
    },
@@ -3499,7 +3499,7 @@
      "Cultivan un hongo",
      "Se las comen enteras",
      "Tapan el nido cuando llueve",
-     "Visten a la reina"
+     "Se hacen una cama"
     ],
     "explanation": "Masticadas, las hojas alimentan un hongo en cámaras subterráneas. Ese hongo es lo que come la colonia."
    },
@@ -3509,7 +3509,7 @@
      "Sie züchten einen Pilz",
      "Sie fressen sie sofort auf",
      "Sie verschließen bei Regen das Nest",
-     "Sie wickeln die Königin ein"
+     "Sie polstern ihre Kammern damit"
     ],
     "explanation": "Zerkaut ernähren die Blätter einen Pilz in unterirdischen Kammern. Von ihm lebt die Kolonie."
    },
@@ -3519,7 +3519,7 @@
      "Coltivano un fungo",
      "Le mangiano subito",
      "Chiudono il nido quando piove",
-     "Vestono la regina"
+     "Ne fanno un letto"
     ],
     "explanation": "Masticate, le foglie nutrono un fungo in camere sotterranee. È il fungo che la colonia mangia."
    },
@@ -3529,7 +3529,7 @@
      "Cultivam um fungo",
      "Comem-nas logo ali",
      "Tapam o ninho quando chove",
-     "Vestem a rainha"
+     "Fazem camas com elas"
     ],
     "explanation": "Mastigadas, as folhas alimentam um fungo em câmaras subterrâneas. É ele que a colónia come."
    }
@@ -4159,7 +4159,7 @@
      "Elle repousse à la mue",
      "Elle en meurt aussitôt",
      "Elle ne bouge plus",
-     "Une aile la remplace"
+     "Les autres pattes s’allongent"
     ],
     "explanation": "Comme beaucoup de jeunes insectes, elle régénère la patte au fil des mues, d’abord plus petite."
    },
@@ -4169,7 +4169,7 @@
      "It grows back when it moults",
      "It dies straight away",
      "It stops moving for good",
-     "A wing takes its place"
+     "The other legs grow longer"
     ],
     "explanation": "Like many young insects, it regrows the leg over successive moults, smaller at first."
    },
@@ -4179,7 +4179,7 @@
      "Le vuelve a crecer al mudar",
      "Muere enseguida",
      "Deja de moverse para siempre",
-     "Le sale un ala en su lugar"
+     "Las demás patas se alargan"
     ],
     "explanation": "Como muchos insectos jóvenes, regenera la pata en las mudas siguientes, al principio más pequeña."
    },
@@ -4189,7 +4189,7 @@
      "Es wächst bei der Häutung nach",
      "Sie stirbt auf der Stelle",
      "Sie bewegt sich nie wieder",
-     "Ein Flügel ersetzt es"
+     "Die anderen Beine werden länger"
     ],
     "explanation": "Wie viele junge Insekten bildet sie das Bein bei den nächsten Häutungen neu, zunächst kleiner."
    },
@@ -4199,7 +4199,7 @@
      "Ricresce con la muta",
      "Muore sul colpo",
      "Smette di muoversi per sempre",
-     "La sostituisce un’ala"
+     "Le altre zampe si allungano"
     ],
     "explanation": "Come molti giovani insetti, rigenera la zampa nelle mute successive, all’inizio più piccola."
    },
@@ -4209,7 +4209,7 @@
      "Volta a crescer na muda",
      "Morre de imediato",
      "Deixa de se mexer para sempre",
-     "Nasce-lhe uma asa no lugar"
+     "As outras patas alongam-se"
     ],
     "explanation": "Como muitos insetos jovens, regenera a pata nas mudas seguintes, primeiro mais pequena."
    }
@@ -4770,7 +4770,7 @@
     "options": [
      "Ils forment un cœur",
      "Ils plongent dans la vase",
-     "Ils échangent leurs ailes",
+     "Ils se posent dos à dos",
      "Ils tissent un cocon commun"
     ],
     "explanation": "Le mâle tient la femelle derrière la tête, et elle courbe l’abdomen. Cette « roue » peut durer plusieurs heures."
@@ -4779,7 +4779,7 @@
     "prompt": "What do blue-tailed damselflies form when they mate?",
     "options": [
      "A heart shape",
-     "A ball of mud",
+     "A cross",
      "A straight line on the ground",
      "A shared cocoon"
     ],
@@ -4789,7 +4789,7 @@
     "prompt": "¿Qué forman al aparearse el macho y la hembra del caballito del diablo elegante?",
     "options": [
      "Un corazón",
-     "Una bola de barro",
+     "Una cruz",
      "Una línea en el suelo",
      "Un capullo común"
     ],
@@ -4799,7 +4799,7 @@
     "prompt": "Was bilden Männchen und Weibchen der Großen Pechlibelle bei der Paarung?",
     "options": [
      "Eine Herzform",
-     "Eine Schlammkugel",
+     "Ein Kreuz",
      "Eine Linie am Boden",
      "Einen gemeinsamen Kokon"
     ],
@@ -4809,7 +4809,7 @@
     "prompt": "Che cosa formano maschio e femmina di Ischnura elegans quando si accoppiano?",
     "options": [
      "Un cuore",
-     "Una palla di fango",
+     "Una croce",
      "Una linea a terra",
      "Un bozzolo comune"
     ],
@@ -4819,7 +4819,7 @@
     "prompt": "O que formam macho e fêmea da libelinha Ischnura elegans ao acasalar?",
     "options": [
      "Um coração",
-     "Uma bola de lama",
+     "Uma cruz",
      "Uma linha no chão",
      "Um casulo comum"
     ],
@@ -4838,7 +4838,7 @@
     "options": [
      "Des bactéries utiles",
      "De la résine de pin",
-     "Des graines grillées",
+     "Des œufs de la reine",
      "Une couche de cire"
     ],
     "explanation": "Ces bactéries fabriquent des antibiotiques contre une moisissure qui s’attaque au jardin de la colonie."
@@ -4848,7 +4848,7 @@
     "options": [
      "Helpful bacteria",
      "Pine resin",
-     "Toasted seeds",
+     "The queen’s eggs",
      "A coating of wax"
     ],
     "explanation": "These bacteria make antibiotics against a mould that attacks the colony’s garden."
@@ -4858,7 +4858,7 @@
     "options": [
      "Bacterias útiles",
      "Resina de pino",
-     "Semillas tostadas",
+     "Huevos de la reina",
      "Una capa de cera"
     ],
     "explanation": "Esas bacterias fabrican antibióticos contra un moho que ataca el jardín de la colonia."
@@ -4868,7 +4868,7 @@
     "options": [
      "Nützliche Bakterien",
      "Harz von Kiefern",
-     "Geröstete Samenkörner",
+     "Eier der Königin",
      "Eine Wachsschicht"
     ],
     "explanation": "Diese Bakterien bilden Antibiotika gegen einen Schimmel, der den Garten der Kolonie befällt."
@@ -4878,7 +4878,7 @@
     "options": [
      "Batteri utili",
      "Resina di pino",
-     "Semi tostati",
+     "Uova della regina",
      "Uno strato di cera"
     ],
     "explanation": "Questi batteri producono antibiotici contro una muffa che attacca il giardino della colonia."
@@ -4888,7 +4888,7 @@
     "options": [
      "Bactérias úteis",
      "Resina de pinheiro",
-     "Sementes torradas",
+     "Ovos da rainha",
      "Uma camada de cera"
     ],
     "explanation": "Essas bactérias fabricam antibióticos contra um bolor que ataca o jardim da colónia."
@@ -5179,7 +5179,7 @@
      "À l’affût dans les plantes",
      "En bande de cinquante",
      "En creusant la vase",
-     "En attirant sa proie par un chant"
+     "En agitant un leurre"
     ],
     "explanation": "Immobile parmi les herbes, il bondit d’un coup de queue et avale souvent sa prise la tête la première."
    },
@@ -5189,7 +5189,7 @@
      "Lying in wait among plants",
      "In packs of about fifty fish",
      "By digging through mud",
-     "By luring prey with a song"
+     "By waving a lure"
     ],
     "explanation": "Motionless among the weeds, it lunges with a flick of its tail and often swallows its catch head first."
    },
@@ -5199,7 +5199,7 @@
      "Al acecho entre las plantas",
      "En bandas de cincuenta peces",
      "Cavando en el fango",
-     "Atrayendo a la presa con un canto"
+     "Agitando un señuelo"
     ],
     "explanation": "Inmóvil entre las hierbas, se lanza de un coletazo y suele tragar la presa por la cabeza."
    },
@@ -5209,7 +5209,7 @@
      "Er lauert zwischen Pflanzen",
      "Er jagt in Trupps zu fünfzig",
      "Er wühlt im Schlamm",
-     "Er lockt Beute mit Gesang an"
+     "Er winkt mit einem Köder"
     ],
     "explanation": "Reglos steht er im Kraut, schnellt mit einem Schwanzschlag vor und schluckt die Beute oft mit dem Kopf voran."
    },
@@ -5219,7 +5219,7 @@
      "In agguato tra le piante",
      "In branchi di cinquanta pesci",
      "Scavando nel fango",
-     "Attirando la preda con un canto"
+     "Agitando un’esca"
     ],
     "explanation": "Immobile tra le erbe, scatta con un colpo di coda e spesso inghiotte la preda dalla testa."
    },
@@ -5229,7 +5229,7 @@
      "À espreita entre as plantas",
      "Em bandos de cinquenta peixes",
      "Escavando no lodo",
-     "Atraindo a presa com um canto"
+     "Agitando um isco"
     ],
     "explanation": "Imóvel entre as ervas, lança-se com um golpe de cauda e muitas vezes engole a presa pela cabeça."
    }
@@ -5381,8 +5381,8 @@
     "prompt": "Comment la sole commune se cache-t-elle sur le fond ?",
     "options": [
      "Elle prend la couleur du sable",
-     "Elle se glisse dans une bouteille",
-     "Elle se colle à un crabe",
+     "Elle se colle sous un rocher",
+     "Elle se couvre d’algues",
      "Elle se roule en boule"
     ],
     "explanation": "Elle ajuste ses taches au décor et se recouvre d’une fine couche de sable. Seuls les yeux dépassent."
@@ -5391,8 +5391,8 @@
     "prompt": "How does the common sole hide on the sea bed?",
     "options": [
      "It matches the sand",
-     "It slips into an empty bottle",
-     "It clings to a crab",
+     "It sticks itself under a rock",
+     "It covers itself in seaweed",
      "It rolls into a ball"
     ],
     "explanation": "It adjusts its spots to its surroundings and covers itself with a thin layer of sand. Only its eyes stick out."
@@ -5401,8 +5401,8 @@
     "prompt": "¿Cómo se esconde el lenguado común en el fondo?",
     "options": [
      "Toma el color de la arena",
-     "Se mete en una botella vacía",
-     "Se pega a un cangrejo",
+     "Se pega bajo una roca",
+     "Se cubre de algas",
      "Se hace una bola"
     ],
     "explanation": "Ajusta sus manchas al entorno y se cubre con una fina capa de arena. Solo asoman los ojos."
@@ -5411,8 +5411,8 @@
     "prompt": "Wie versteckt sich die Seezunge am Meeresgrund?",
     "options": [
      "Sie passt sich dem Sand an",
-     "Sie schlüpft in eine leere Flasche",
-     "Sie heftet sich an eine Krabbe",
+     "Sie heftet sich unter einen Felsen",
+     "Sie bedeckt sich mit Algen",
      "Sie rollt sich zusammen"
     ],
     "explanation": "Sie gleicht ihre Flecken der Umgebung an und bedeckt sich mit etwas Sand. Nur die Augen schauen heraus."
@@ -5421,8 +5421,8 @@
     "prompt": "Come si nasconde la sogliola sul fondo?",
     "options": [
      "Prende il colore della sabbia",
-     "Si infila in una bottiglia vuota",
-     "Si attacca a un granchio",
+     "Si attacca sotto una roccia",
+     "Si copre di alghe",
      "Si appallottola"
     ],
     "explanation": "Adatta le macchie all’ambiente e si copre con un sottile strato di sabbia. Sporgono solo gli occhi."
@@ -5431,8 +5431,8 @@
     "prompt": "Como se esconde o linguado no fundo?",
     "options": [
      "Toma a cor da areia",
-     "Mete-se numa garrafa vazia",
-     "Cola-se a um caranguejo",
+     "Cola-se debaixo de uma rocha",
+     "Cobre-se de algas",
      "Enrola-se numa bola"
     ],
     "explanation": "Ajusta as manchas ao ambiente e cobre-se com uma fina camada de areia. Só os olhos ficam de fora."
@@ -5723,7 +5723,7 @@
      "À trouver et frapper des poissons",
      "À couper des algues pour son nid",
      "À creuser des grottes",
-     "À attraper des bateaux"
+     "À casser des coraux"
     ],
     "explanation": "Couvert de capteurs électriques, il détecte la proie puis la fauche d’un coup de côté. C’est une raie, pas un requin."
    },
@@ -5733,7 +5733,7 @@
      "Finding and striking fish",
      "Cutting seaweed for its nest",
      "Digging out caves",
-     "Fending off boats"
+     "Breaking up coral"
     ],
     "explanation": "Covered in electrical sensors, it detects prey, then slashes sideways. The sawfish is a ray, not a shark."
    },
@@ -5743,7 +5743,7 @@
      "Para hallar y golpear peces",
      "Para cortar algas para el nido",
      "Para excavar cuevas",
-     "Para apartar barcos"
+     "Para romper corales"
     ],
     "explanation": "Cubierto de sensores eléctricos, detecta la presa y la golpea de lado. Es una raya, no un tiburón."
    },
@@ -5753,7 +5753,7 @@
      "Zum Orten und Schlagen von Fischen",
      "Zum Abschneiden von Algen für das Nest",
      "Zum Graben von Höhlen",
-     "Zur Abwehr von Booten"
+     "Zum Zerbrechen von Korallen"
     ],
     "explanation": "Mit elektrischen Sensoren besetzt, spürt sie Beute auf und schlägt dann seitlich zu. Er ist ein Rochen, kein Hai."
    },
@@ -5763,7 +5763,7 @@
      "A trovare e colpire i pesci",
      "A tagliare alghe per il nido",
      "A scavare grotte",
-     "A respingere le barche"
+     "A spezzare i coralli"
     ],
     "explanation": "Coperto di sensori elettrici, individua la preda e la colpisce di lato. È una razza, non uno squalo."
    },
@@ -5773,7 +5773,7 @@
      "Para achar e golpear peixes",
      "Para cortar algas para o ninho",
      "Para escavar grutas",
-     "Para afastar barcos"
+     "Para partir corais"
     ],
     "explanation": "Coberto de sensores elétricos, deteta a presa e golpeia-a de lado. É uma raia, não um tubarão."
    }
@@ -5790,8 +5790,8 @@
     "options": [
      "Une carapace osseuse",
      "Une coquille d’emprunt",
-     "Des ailes repliées",
-     "Une fourrure dense"
+     "De longues épines",
+     "Une épaisse couche de graisse"
     ],
     "explanation": "Ses plaques soudées forment une boîte d’où ne dépassent que la bouche, les yeux et les nageoires. Stressé, il libère aussi un mucus toxique."
    },
@@ -5800,8 +5800,8 @@
     "options": [
      "A bony shell",
      "A borrowed seashell",
-     "Folded wings",
-     "A coat of thick fur"
+     "Long spines",
+     "A thick layer of fat"
     ],
     "explanation": "Its fused plates form a box from which only the mouth, eyes and fins stick out. When stressed it also releases toxic mucus."
    },
@@ -5810,8 +5810,8 @@
     "options": [
      "Un caparazón óseo",
      "Una concha prestada",
-     "Unas alas plegadas",
-     "Un pelaje espeso"
+     "Unas espinas largas",
+     "Una gruesa capa de grasa"
     ],
     "explanation": "Sus placas soldadas forman una caja de la que solo asoman la boca, los ojos y las aletas. Estresado, también libera un moco tóxico."
    },
@@ -5820,8 +5820,8 @@
     "options": [
      "Ein Knochenpanzer",
      "Eine geliehene Muschel",
-     "Gefaltete Flügel",
-     "Ein dichtes Fell"
+     "Lange Stacheln",
+     "Eine dicke Fettschicht"
     ],
     "explanation": "Seine verwachsenen Platten bilden einen Kasten, aus dem nur Maul, Augen und Flossen ragen. Bei Stress gibt er auch giftigen Schleim ab."
    },
@@ -5830,8 +5830,8 @@
     "options": [
      "Una corazza ossea",
      "Una conchiglia in prestito",
-     "Ali ripiegate",
-     "Una folta pelliccia"
+     "Lunghe spine",
+     "Uno spesso strato di grasso"
     ],
     "explanation": "Le placche saldate formano una scatola da cui sporgono solo bocca, occhi e pinne. Se stressato rilascia anche un muco tossico."
    },
@@ -5840,8 +5840,8 @@
     "options": [
      "Uma carapaça óssea",
      "Uma concha emprestada",
-     "Asas dobradas",
-     "Um pelo espesso"
+     "Longos espinhos",
+     "Uma camada espessa de gordura"
     ],
     "explanation": "As placas soldadas formam uma caixa de onde só saem a boca, os olhos e as barbatanas. Em stress, também liberta um muco tóxico."
    }
@@ -5857,7 +5857,7 @@
     "prompt": "Comment le mâle du poisson-cardinal de Banggai protège-t-il ses œufs ?",
     "options": [
      "Dans sa bouche",
-     "Dans une bouteille",
+     "Dans un trou de sable",
      "Sous un corail mort",
      "Sur son dos"
     ],
@@ -5867,7 +5867,7 @@
     "prompt": "How does the male Banggai cardinalfish protect his eggs?",
     "options": [
      "In his mouth",
-     "In a bottle",
+     "In a hole in the sand",
      "Under dead coral",
      "On his back"
     ],
@@ -5877,7 +5877,7 @@
     "prompt": "¿Cómo protege sus huevos el macho del pez cardenal de Banggai?",
     "options": [
      "En la boca",
-     "En una botella",
+     "En un hoyo en la arena",
      "Bajo un coral muerto",
      "Sobre la espalda"
     ],
@@ -5887,7 +5887,7 @@
     "prompt": "Wie schützt das Männchen des Banggai-Kardinalbarschs seine Eier?",
     "options": [
      "Im Maul",
-     "In einer Flasche",
+     "In einer Sandgrube",
      "Unter toten Korallen",
      "Auf dem Rücken"
     ],
@@ -5897,7 +5897,7 @@
     "prompt": "Come protegge le uova il maschio del pesce cardinale di Banggai?",
     "options": [
      "In bocca",
-     "In una bottiglia",
+     "In una buca nella sabbia",
      "Sotto un corallo morto",
      "Sul dorso"
     ],
@@ -5907,7 +5907,7 @@
     "prompt": "Como protege os ovos o macho do peixe-cardeal-de-banggai?",
     "options": [
      "Na boca",
-     "Numa garrafa",
+     "Numa cova na areia",
      "Debaixo de coral morto",
      "No dorso"
     ],
@@ -5994,8 +5994,8 @@
     "options": [
      "Il n’a pas d’estomac",
      "Il grandit toute sa vie",
-     "Il nourrit ses petits au lait",
-     "Il court sans cesse"
+     "Il ne mange que des algues",
+     "Il nage sans cesse"
     ],
     "explanation": "La nourriture traverse vite son intestin. Il aspire des dizaines de petits crustacés par jour avec son museau en tube."
    },
@@ -6004,8 +6004,8 @@
     "options": [
      "It has no stomach",
      "It grows all its life",
-     "It feeds its young on milk",
-     "It never stops running"
+     "It eats nothing but algae",
+     "It never stops swimming"
     ],
     "explanation": "Food passes quickly through its gut. It sucks up dozens of tiny crustaceans a day through its tube-like snout."
    },
@@ -6014,8 +6014,8 @@
     "options": [
      "No tiene estómago",
      "Crece toda la vida",
-     "Da leche a sus crías",
-     "Nunca deja de correr"
+     "Solo come algas",
+     "Nunca deja de nadar"
     ],
     "explanation": "El alimento pasa deprisa por su intestino. Aspira decenas de pequeños crustáceos al día con su hocico en forma de tubo."
    },
@@ -6024,8 +6024,8 @@
     "options": [
      "Es hat keinen Magen",
      "Es wächst sein Leben lang",
-     "Es säugt seine Jungen",
-     "Es rennt ohne Pause"
+     "Es frisst nur Algen",
+     "Es schwimmt ohne Pause"
     ],
     "explanation": "Die Nahrung passiert den Darm schnell. Täglich saugt es mit der Röhrenschnauze Dutzende winzige Krebstiere ein."
    },
@@ -6034,8 +6034,8 @@
     "options": [
      "Non ha lo stomaco",
      "Cresce per tutta la vita",
-     "Allatta i suoi piccoli",
-     "Corre senza sosta"
+     "Mangia solo alghe",
+     "Nuota senza sosta"
     ],
     "explanation": "Il cibo attraversa in fretta l’intestino. Aspira decine di piccoli crostacei al giorno con il muso a tubo."
    },
@@ -6044,8 +6044,8 @@
     "options": [
      "Não tem estômago",
      "Cresce toda a vida",
-     "Dá leite às crias",
-     "Corre sem descanso"
+     "Só come algas",
+     "Nada sem descanso"
     ],
     "explanation": "A comida atravessa depressa o intestino. Suga dezenas de pequenos crustáceos por dia com o focinho em tubo."
    }
@@ -6334,7 +6334,7 @@
     "options": [
      "Pour éviter le brouillage d’un voisin",
      "Pour chauffer l’eau autour de lui",
-     "Pour attirer les moustiques",
+     "Pour endormir une proie",
      "Pour éclairer sa grotte"
     ],
     "explanation": "Quand deux poissons émettent presque la même fréquence, ils la décalent et retrouvent une perception nette."
@@ -6344,7 +6344,7 @@
     "options": [
      "To avoid jamming by a neighbour",
      "To warm the water around its body",
-     "To attract mosquitoes",
+     "To put prey to sleep",
      "To light up its cave"
     ],
     "explanation": "When two fish give off almost the same frequency, they shift it and get a clear signal again."
@@ -6354,7 +6354,7 @@
     "options": [
      "Para evitar interferencias",
      "Para calentar el agua",
-     "Para atraer mosquitos",
+     "Para dormir a una presa",
      "Para iluminar su cueva"
     ],
     "explanation": "Cuando dos peces emiten casi la misma frecuencia, la desplazan y vuelven a percibir con claridad."
@@ -6364,7 +6364,7 @@
     "options": [
      "Er vermeidet Störungen",
      "Er wärmt das Wasser um sich",
-     "Er lockt Mücken an",
+     "Er betäubt damit Beute",
      "Er beleuchtet seine Höhle"
     ],
     "explanation": "Senden zwei Fische fast dieselbe Frequenz, verschieben sie diese und nehmen wieder klar wahr."
@@ -6374,7 +6374,7 @@
     "options": [
      "Per evitare interferenze",
      "Per scaldare l’acqua",
-     "Per attirare zanzare",
+     "Per addormentare una preda",
      "Per illuminare la sua tana"
     ],
     "explanation": "Quando due pesci emettono quasi la stessa frequenza, la spostano e tornano a percepire con chiarezza."
@@ -6384,7 +6384,7 @@
     "options": [
      "Para evitar interferências",
      "Para aquecer a água",
-     "Para atrair mosquitos",
+     "Para adormecer uma presa",
      "Para iluminar a sua gruta"
     ],
     "explanation": "Quando dois peixes emitem quase a mesma frequência, desviam-na e voltam a perceber com clareza."
@@ -6403,7 +6403,7 @@
      "Ils montent vers la surface",
      "Ils s’enfouissent",
      "Ils pondent sur les plages",
-     "Ils s’éteignent et meurent"
+     "Ils rejoignent les côtes"
     ],
     "explanation": "Des milliards d’animaux montent se nourrir puis redescendent à l’aube. C’est la plus grande migration quotidienne de la planète."
    },
@@ -6413,7 +6413,7 @@
      "They rise towards the surface",
      "They bury themselves in the sea bed",
      "They spawn on beaches",
-     "They lose their lights"
+     "They head for the coast"
     ],
     "explanation": "Billions of animals swim up to feed, then go back down at dawn. It is the largest daily migration on the planet."
    },
@@ -6423,7 +6423,7 @@
      "Suben hacia la superficie",
      "Se entierran en el fondo marino",
      "Desovan en las playas",
-     "Pierden sus luces"
+     "Van hacia la costa"
     ],
     "explanation": "Miles de millones de animales suben a comer y bajan al amanecer. Es la mayor migración diaria del planeta."
    },
@@ -6433,7 +6433,7 @@
      "Sie steigen nach oben",
      "Sie graben sich ein",
      "Sie laichen am Strand",
-     "Sie verlieren ihr Licht"
+     "Sie ziehen zur Küste"
     ],
     "explanation": "Milliarden Tiere steigen zum Fressen auf und sinken im Morgengrauen wieder ab. Es ist die größte tägliche Wanderung der Erde."
    },
@@ -6443,7 +6443,7 @@
      "Salgono verso la superficie",
      "Si seppelliscono nel fondale",
      "Depongono sulle spiagge",
-     "Perdono le luci"
+     "Vanno verso la costa"
     ],
     "explanation": "Miliardi di animali salgono a nutrirsi e ridiscendono all’alba. È la più grande migrazione quotidiana del pianeta."
    },
@@ -6453,7 +6453,7 @@
      "Sobem em direção à superfície",
      "Enterram-se no fundo do mar",
      "Desovam nas praias",
-     "Perdem as luzes"
+     "Vão para a costa"
     ],
     "explanation": "Milhares de milhões de animais sobem para comer e descem ao amanhecer. É a maior migração diária do planeta."
    }
@@ -6605,7 +6605,7 @@
     "prompt": "Que fait l’écureuil roux de ses noisettes en automne ?",
     "options": [
      "Il les cache un peu partout",
-     "Il les vend aux geais",
+     "Il les donne à ses petits",
      "Il les jette dans l’eau",
      "Il les mange toutes en un jour"
     ],
@@ -6615,7 +6615,7 @@
     "prompt": "What does the red squirrel do with hazelnuts in autumn?",
     "options": [
      "It hides them all over the place",
-     "It trades them with jays",
+     "It feeds them to its young",
      "It throws them into the water",
      "It eats them all in a single day"
     ],
@@ -6625,7 +6625,7 @@
     "prompt": "¿Qué hace la ardilla roja con las avellanas en otoño?",
     "options": [
      "Las esconde en muchos sitios",
-     "Se las cambia a los arrendajos",
+     "Se las da a sus crías",
      "Las tira al agua",
      "Se las come todas en un día"
     ],
@@ -6635,7 +6635,7 @@
     "prompt": "Was macht das Eichhörnchen im Herbst mit Haselnüssen?",
     "options": [
      "Es versteckt sie überall",
-     "Es tauscht sie mit Eichelhähern",
+     "Es füttert damit seine Jungen",
      "Es wirft sie ins Wasser",
      "Es frisst alle an einem Tag"
     ],
@@ -6645,7 +6645,7 @@
     "prompt": "Che cosa fa lo scoiattolo rosso con le nocciole in autunno?",
     "options": [
      "Le nasconde un po’ ovunque",
-     "Le scambia con le ghiandaie",
+     "Le dà ai suoi piccoli",
      "Le getta nell’acqua",
      "Le mangia tutte in un giorno"
     ],
@@ -6655,7 +6655,7 @@
     "prompt": "O que faz o esquilo-vermelho às avelãs no outono?",
     "options": [
      "Esconde-as por todo o lado",
-     "Troca-as com os gaios",
+     "Dá-as às crias",
      "Atira-as para a água",
      "Come-as todas num só dia"
     ],
@@ -7013,7 +7013,7 @@
     "prompt": "Que fait la marmotte des Alpes en hiver ?",
     "options": [
      "Elle hiberne en famille",
-     "Elle descend en ville",
+     "Elle descend dans la vallée",
      "Elle chasse sur la neige",
      "Elle migre vers la mer"
     ],
@@ -7023,7 +7023,7 @@
     "prompt": "What does the Alpine marmot do in winter?",
     "options": [
      "It hibernates as a family",
-     "It moves down into towns",
+     "It moves down to the valley",
      "It hunts on the snow",
      "It migrates to the coast"
     ],
@@ -7033,7 +7033,7 @@
     "prompt": "¿Qué hace la marmota alpina en invierno?",
     "options": [
      "Hiberna en familia",
-     "Baja a las ciudades",
+     "Baja al valle",
      "Caza sobre la nieve",
      "Migra hacia el mar"
     ],
@@ -7043,7 +7043,7 @@
     "prompt": "Was macht das Alpenmurmeltier im Winter?",
     "options": [
      "Es hält Winterschlaf",
-     "Es zieht in die Städte",
+     "Es zieht ins Tal",
      "Es jagt im Schnee",
      "Es wandert ans Meer"
     ],
@@ -7053,7 +7053,7 @@
     "prompt": "Che cosa fa la marmotta delle Alpi in inverno?",
     "options": [
      "Va in letargo in famiglia",
-     "Scende nelle città",
+     "Scende a valle",
      "Caccia sulla neve",
      "Migra verso il mare"
     ],
@@ -7063,7 +7063,7 @@
     "prompt": "O que faz a marmota-dos-alpes no inverno?",
     "options": [
      "Hiberna em família",
-     "Desce às cidades",
+     "Desce para o vale",
      "Caça na neve",
      "Migra para o mar"
     ],
@@ -7151,7 +7151,7 @@
      "Insectes, rongeurs et fruits",
      "Seulement des cactus du désert",
      "Des chèvres",
-     "Du sable salé"
+     "Uniquement des scorpions"
     ],
     "explanation": "Il chasse la nuit dans le Sahara. Ses grandes oreilles repèrent une proie sous le sable et évacuent la chaleur."
    },
@@ -7161,7 +7161,7 @@
      "Insects, rodents and fruit",
      "Nothing but desert cacti",
      "Goats",
-     "Salty sand"
+     "Nothing but scorpions"
     ],
     "explanation": "It hunts at night in the Sahara. Its huge ears pick up prey under the sand and give off heat."
    },
@@ -7171,7 +7171,7 @@
      "Insectos, roedores y frutos",
      "Solo cactus del desierto",
      "Cabras",
-     "Arena salada"
+     "Solo escorpiones"
     ],
     "explanation": "Caza de noche en el Sáhara. Sus grandes orejas localizan presas bajo la arena y pierden calor."
    },
@@ -7181,7 +7181,7 @@
      "Insekten, Nager, Früchte",
      "Ausschließlich Kakteen",
      "Ziegen",
-     "Salzigen Sand"
+     "Nur Skorpione"
     ],
     "explanation": "Er jagt nachts in der Sahara. Seine großen Ohren hören Beute unter dem Sand und geben Wärme ab."
    },
@@ -7191,7 +7191,7 @@
      "Insetti, roditori e frutti",
      "Soltanto cactus del deserto",
      "Capre",
-     "Sabbia salata"
+     "Soltanto scorpioni"
     ],
     "explanation": "Caccia di notte nel Sahara. Le grandi orecchie individuano le prede sotto la sabbia e disperdono calore."
    },
@@ -7201,7 +7201,7 @@
      "Insetos, roedores e frutos",
      "Apenas catos do deserto",
      "Cabras",
-     "Areia salgada"
+     "Apenas escorpiões"
     ],
     "explanation": "Caça de noite no Sara. As orelhas grandes detetam presas debaixo da areia e libertam calor."
    }
@@ -8375,7 +8375,7 @@
      "À une boule de gelée",
      "À une feuille sèche",
      "À une petite étoile",
-     "À un crayon"
+     "À un petit oursin"
     ],
     "explanation": "Elle rentre ses tentacules pour ne pas se dessécher et les ressort sous l’eau pour piquer ses proies."
    },
@@ -8385,7 +8385,7 @@
      "A blob of jelly",
      "A dry leaf",
      "A little star",
-     "A pencil"
+     "A small sea urchin"
     ],
     "explanation": "It pulls in its tentacles so as not to dry out, then opens them under water to sting its prey."
    },
@@ -8395,7 +8395,7 @@
      "A una bola de gelatina",
      "A una hoja seca de árbol",
      "A una pequeña estrella",
-     "A un lápiz"
+     "A un pequeño erizo"
     ],
     "explanation": "Recoge los tentáculos para no secarse y los despliega bajo el agua para picar a sus presas."
    },
@@ -8405,7 +8405,7 @@
      "Nach einem Geleeklumpen",
      "Nach einem trockenen Blatt",
      "Nach einem kleinen Stern",
-     "Nach einem Stift"
+     "Nach einem kleinen Seeigel"
     ],
     "explanation": "Sie zieht die Tentakel ein, um nicht auszutrocknen, und streckt sie unter Wasser wieder aus, um Beute zu nesseln."
    },
@@ -8415,7 +8415,7 @@
      "A una palla di gelatina",
      "A una foglia secca d’albero",
      "A una piccola stella",
-     "A una matita"
+     "A un piccolo riccio di mare"
     ],
     "explanation": "Ritira i tentacoli per non seccarsi e li riapre sott’acqua per pungere le prede."
    },
@@ -8425,7 +8425,7 @@
      "Com uma bola de gelatina",
      "Com uma folha seca de árvore",
      "Com uma pequena estrela",
-     "Com um lápis"
+     "Com um pequeno ouriço"
     ],
     "explanation": "Recolhe os tentáculos para não secar e volta a abri-los debaixo de água para picar as presas."
    }
@@ -8441,9 +8441,9 @@
     "prompt": "Que peut-on voir à travers le ventre d’une grenouille de verre ?",
     "options": [
      "Ses organes",
-     "Ses œufs dans la bouche",
-     "Sa dernière proie en couleur",
-     "Un squelette en verre"
+     "Des dessins colorés",
+     "Une réserve d’eau",
+     "Une seconde peau"
     ],
     "explanation": "Sa peau est presque transparente. Quand elle dort, elle range la plupart de ses globules rouges dans son foie et se voit encore moins."
    },
@@ -8451,9 +8451,9 @@
     "prompt": "What can you see through a glass frog’s belly?",
     "options": [
      "Its organs",
-     "Eggs in its mouth",
-     "Its last meal in full colour",
-     "A skeleton made of glass"
+     "Coloured patterns",
+     "A store of water",
+     "A second skin"
     ],
     "explanation": "Its skin is almost clear. When it sleeps it packs most of its red blood cells into its liver and becomes harder to see."
    },
@@ -8461,9 +8461,9 @@
     "prompt": "¿Qué se ve a través del vientre de una rana de cristal?",
     "options": [
      "Sus órganos",
-     "Los huevos en su boca",
-     "Su última presa en color",
-     "Un esqueleto de vidrio"
+     "Dibujos de colores",
+     "Una reserva de agua",
+     "Una segunda piel"
     ],
     "explanation": "Su piel es casi transparente. Al dormir guarda la mayoría de sus glóbulos rojos en el hígado y se vuelve menos visible."
    },
@@ -8471,9 +8471,9 @@
     "prompt": "Was sieht man durch den Bauch eines Glasfroschs?",
     "options": [
      "Seine Organe",
-     "Eier in seinem Maul",
-     "Seine letzte Beute in Farbe",
-     "Ein Skelett aus Glas"
+     "Bunte Muster",
+     "Einen Wasservorrat",
+     "Eine zweite Haut"
     ],
     "explanation": "Seine Haut ist fast durchsichtig. Im Schlaf lagert er die meisten roten Blutkörperchen in der Leber und wird noch unauffälliger."
    },
@@ -8481,9 +8481,9 @@
     "prompt": "Che cosa si vede attraverso il ventre di una rana di vetro?",
     "options": [
      "I suoi organi",
-     "Le uova nella bocca",
-     "L’ultima preda a colori",
-     "Uno scheletro di vetro"
+     "Disegni colorati",
+     "Una riserva d’acqua",
+     "Una seconda pelle"
     ],
     "explanation": "La pelle è quasi trasparente. Quando dorme raccoglie quasi tutti i globuli rossi nel fegato e diventa meno visibile."
    },
@@ -8491,9 +8491,9 @@
     "prompt": "O que se vê através da barriga de uma rã-de-vidro?",
     "options": [
      "Os órgãos",
-     "Os ovos na boca",
-     "A última presa a cores",
-     "Um esqueleto de vidro"
+     "Desenhos coloridos",
+     "Uma reserva de água",
+     "Uma segunda pele"
     ],
     "explanation": "A pele é quase transparente. Quando dorme, guarda a maioria dos glóbulos vermelhos no fígado e fica menos visível."
    }
@@ -8511,7 +8511,7 @@
      "Sous l’eau",
      "Sur la neige",
      "Dans les ruches",
-     "Dans les nuages"
+     "Sous l’écorce"
     ],
     "explanation": "Elle tisse une cloche de soie et la remplit d’air pris à la surface. C’est la seule araignée à vivre presque toujours immergée."
    },
@@ -8521,7 +8521,7 @@
      "Under water",
      "On snow",
      "In beehives",
-     "In the clouds"
+     "Under bark"
     ],
     "explanation": "It weaves a silk bell and fills it with air from the surface. It is the only spider that lives almost entirely submerged."
    },
@@ -8531,7 +8531,7 @@
      "Bajo el agua",
      "Sobre la nieve",
      "En las colmenas",
-     "En las nubes"
+     "Bajo la corteza"
     ],
     "explanation": "Teje una campana de seda y la llena de aire de la superficie. Es la única araña que vive casi siempre sumergida."
    },
@@ -8541,7 +8541,7 @@
      "Unter Wasser",
      "Auf Schnee",
      "In Bienenstöcken",
-     "In den Wolken"
+     "Unter Baumrinde"
     ],
     "explanation": "Sie webt eine Glocke aus Seide und füllt sie mit Luft von der Oberfläche. Keine andere Spinne lebt fast ständig untergetaucht."
    },
@@ -8551,7 +8551,7 @@
      "Sott’acqua",
      "Sulla neve",
      "Negli alveari",
-     "Tra le nuvole"
+     "Sotto la corteccia"
     ],
     "explanation": "Tesse una campana di seta e la riempie d’aria presa in superficie. È l’unico ragno che vive quasi sempre immerso."
    },
@@ -8561,7 +8561,7 @@
      "Debaixo de água",
      "Sobre a neve",
      "Nas colmeias das abelhas",
-     "Nas nuvens"
+     "Debaixo da casca das árvores"
     ],
     "explanation": "Tece um sino de seda e enche-o de ar da superfície. É a única aranha que vive quase sempre submersa."
    }
@@ -9121,7 +9121,7 @@
     "prompt": "Que fait la crevette nettoyeuse du Pacifique à une murène ?",
     "options": [
      "Elle retire ses parasites",
-     "Elle mange ses dents",
+     "Elle la chasse de sa grotte",
      "Elle lui sert d’appât",
      "Elle garde ses œufs"
     ],
@@ -9131,7 +9131,7 @@
     "prompt": "What does the Pacific cleaner shrimp do to a moray eel?",
     "options": [
      "It removes its parasites",
-     "It eats its teeth",
+     "It drives it out of its cave",
      "It serves as its bait for small fish",
      "It guards its eggs"
     ],
@@ -9141,7 +9141,7 @@
     "prompt": "¿Qué le hace a una morena el camarón limpiador del Pacífico?",
     "options": [
      "Le quita los parásitos",
-     "Le come los dientes",
+     "La echa de su cueva",
      "Le sirve de cebo para peces pequeños",
      "Le cuida los huevos"
     ],
@@ -9151,7 +9151,7 @@
     "prompt": "Was macht die Weißband-Putzergarnele bei einer Muräne?",
     "options": [
      "Sie entfernt Parasiten",
-     "Sie frisst ihr die Zähne ab",
+     "Sie vertreibt sie aus der Höhle",
      "Sie dient ihr als Köder",
      "Sie bewacht ihre Eier"
     ],
@@ -9161,7 +9161,7 @@
     "prompt": "Che cosa fa a una murena il gambero pulitore del Pacifico?",
     "options": [
      "Toglie i suoi parassiti",
-     "Le mangia i denti",
+     "La scaccia dalla tana",
      "Le fa da esca per i piccoli pesci",
      "Sorveglia le sue uova"
     ],
@@ -9171,7 +9171,7 @@
     "prompt": "O que faz a uma moreia o camarão-limpador-do-pacífico?",
     "options": [
      "Tira-lhe os parasitas",
-     "Come-lhe os dentes",
+     "Expulsa-a da gruta",
      "Serve-lhe de isco para peixes pequenos",
      "Guarda-lhe os ovos"
     ],
@@ -9594,7 +9594,7 @@
   "taxon": "Physophora hydrostatica",
   "text": {
    "fr": {
-    "prompt": "À quel groupe la « fusée hula » Physophora hydrostatica appartient-elle ?",
+    "prompt": "À quel groupe appartient la physophore, Physophora hydrostatica ?",
     "options": [
      "Aux siphonophores",
      "Aux poissons abyssaux",
@@ -9614,7 +9614,7 @@
     "explanation": "It is a colony, like the Portuguese man o’ war. A float holds it upright while the lower members catch food."
    },
    "es": {
-    "prompt": "¿A qué grupo pertenece Physophora hydrostatica, la «falda hula»?",
+    "prompt": "¿A qué grupo pertenece Physophora hydrostatica?",
     "options": [
      "A los sifonóforos",
      "A los peces de las profundidades",
@@ -9634,7 +9634,7 @@
     "explanation": "Sie ist eine Kolonie wie die Portugiesische Galeere. Ein Schwimmer hält sie aufrecht, die unteren Glieder fangen Beute."
    },
    "it": {
-    "prompt": "A quale gruppo appartiene Physophora hydrostatica, detta «gonna hula»?",
+    "prompt": "A quale gruppo appartiene Physophora hydrostatica?",
     "options": [
      "Ai sifonofori",
      "Ai pesci delle profondità marine",
@@ -9644,7 +9644,7 @@
     "explanation": "È una colonia, come la caravella portoghese. Un galleggiante la tiene in verticale e i membri inferiori pescano."
    },
    "pt": {
-    "prompt": "A que grupo pertence Physophora hydrostatica, a «saia-hula»?",
+    "prompt": "A que grupo pertence Physophora hydrostatica?",
     "options": [
      "Aos sifonóforos",
      "Aos peixes das profundezas",
@@ -9666,7 +9666,7 @@
     "options": [
      "De petites algues dans la vase",
      "Des poissons échoués",
-     "Des noix de coco vertes",
+     "Des œufs de tortue",
      "Des plumes d’oiseau"
     ],
     "explanation": "Il gratte la vase, trie sa nourriture dans sa bouche, puis dépose des boulettes de sable sur la plage."
@@ -9676,7 +9676,7 @@
     "options": [
      "Tiny algae in the mud",
      "Fish left behind by the tide",
-     "Green coconuts",
+     "Turtle eggs",
      "Bird feathers"
     ],
     "explanation": "It scrapes up mud, sorts the food in its mouth and leaves pellets of sand on the beach."
@@ -9686,7 +9686,7 @@
     "options": [
      "Pequeñas algas del fango",
      "Peces que se quedan varados en la orilla",
-     "Cocos verdes",
+     "Huevos de tortuga",
      "Plumas de ave"
     ],
     "explanation": "Raspa el fango, separa el alimento en la boca y deja bolitas de arena en la playa."
@@ -9696,7 +9696,7 @@
     "options": [
      "Winzige Algen im Schlick",
      "Von der Flut zurückgelassene Fische",
-     "Grüne Kokosnüsse",
+     "Schildkröteneier",
      "Vogelfedern"
     ],
     "explanation": "Sie schabt Schlick ab, sortiert die Nahrung im Mund und hinterlässt Sandkügelchen am Strand."
@@ -9706,7 +9706,7 @@
     "options": [
      "Piccole alghe nel fango",
      "Pesci rimasti a secco",
-     "Noci di cocco verdi",
+     "Uova di tartaruga",
      "Piume di uccelli marini"
     ],
     "explanation": "Raschia il fango, separa il cibo nella bocca e lascia palline di sabbia sulla spiaggia."
@@ -9716,7 +9716,7 @@
     "options": [
      "Pequenas algas do lodo",
      "Peixes deixados pela maré",
-     "Cocos verdes",
+     "Ovos de tartaruga",
      "Penas de aves marinhas"
     ],
     "explanation": "Raspa o lodo, separa o alimento na boca e deixa bolinhas de areia na praia."

@@ -50,14 +50,14 @@
   "explanation": "Er erkennt den Geruch seines Heimatwassers und zieht stromaufwärts, wobei er überwindbare Wasserfälle hinaufspringt."
  },
  "fish-easy-06": {
-  "prompt": "Warum eignet sich ein Goldfischglas nicht für einen Goldfisch?",
+  "prompt": "Warum nimmt ein Goldfisch Kies ins Maul?",
   "options": [
-   "Zu wenig Wasser und Sauerstoff",
-   "Er sieht darin zu gut",
-   "Das Wasser ist zu ruhig",
-   "Das Glas macht ihn schläfrig"
+   "Er sucht Futter",
+   "Er baut ein Nest",
+   "Er schleift seine Zähne ab",
+   "Er beschwert sich zum Absinken"
   ],
-  "explanation": "Er kann über 20 cm lang und mehr als fünfzehn Jahre alt werden. Er braucht viel gefiltertes Wasser oder einen Teich."
+  "explanation": "Ein Muskelpolster am Gaumen hält Futter zurück, der Rest wird ausgespuckt. Im Boden zu wühlen ist normales Verhalten."
  },
  "fish-easy-07": {
   "prompt": "Woraus besteht das Skelett des Weißen Hais?",
@@ -110,14 +110,14 @@
   "explanation": "Seine Stromstöße betäuben Beute. Mit schwachen Impulsen findet er sich in trübem Wasser zurecht."
  },
  "fish-easy-12": {
-  "prompt": "Warum hält man zwei männliche Kampffische nicht zusammen?",
+  "prompt": "Was baut ein männlicher Kampffisch an der Wasseroberfläche?",
   "options": [
-   "Sie bekämpfen sich",
-   "Sie sehen zu ähnlich aus",
-   "Sie fressen nicht mehr",
-   "Sie wechseln das Geschlecht"
+   "Ein Nest aus Blasen",
+   "Ein Versteck aus Algen",
+   "Einen Vorrat aus Samen",
+   "Eine Falle für Insekten"
   ],
-  "explanation": "Die Männchen verteidigen ihr Revier, manchmal bis zum Tod. Jedes braucht ein eigenes beheiztes, bepflanztes Becken."
+  "explanation": "Er legt die Eier hinein, bewacht sie und holt herabfallende mit dem Maul zurück. Er baut es auch ohne Weibchen."
  },
  "fish-easy-13": {
   "prompt": "Wohin wandern Europäische Aale zur Fortpflanzung?",
@@ -233,7 +233,7 @@
   "prompt": "Wie übersteht der Afrikanische Lungenfisch die Trockenzeit?",
   "options": [
    "In einer Hülle aus Schleim",
-   "Er wandert über Land aus",
+   "Er schwimmt ins Meer",
    "Er trinkt nur noch den Tau",
    "In einem hohlen Baum"
   ],
@@ -303,8 +303,8 @@
   "prompt": "Was kann der Zebrabärbling reparieren, was die Forschung interessiert?",
   "options": [
    "Sein Herz",
-   "Seine Erinnerungen",
-   "Seine Milchzähne",
+   "Seine Lunge",
+   "Seinen Magen",
    "Seine Augenlider"
   ],
   "explanation": "Nach einer Verletzung wächst der Herzmuskel binnen Wochen nach. Unserer vernarbt nur."
@@ -344,8 +344,8 @@
   "options": [
    "Mit einem elektrischen Feld",
    "Er folgt dem Mond",
-   "Er lauscht den Vögeln",
-   "Er spürt warme Luftströme über dem Wasser"
+   "Mit langen Barteln",
+   "Er leuchtet vor sich her"
   ],
   "explanation": "Er sendet schwache Impulse aus und spürt, wie sie sich verformen. Der „Rüssel“ am Kinn ist voller Sensoren."
  },
@@ -367,7 +367,7 @@
    "Mit den Brustflossen",
    "Mit den Kiemendeckeln"
   ],
-  "explanation": "Muskeln lassen sie fast zweihundertmal pro Sekunde schwingen, ein Rekord unter Wirbeltieren. So ruft das Männchen Weibchen herbei."
+  "explanation": "Muskeln lassen sie fast zweihundertmal pro Sekunde schwingen, eine der schnellsten Muskelbewegungen bei Wirbeltieren. So ruft das Männchen Weibchen herbei."
  },
  "fish-hard-06": {
   "prompt": "Wo kann der Bullenhai anders als die meisten Haie leben?",
@@ -424,8 +424,8 @@
   "options": [
    "Über das Riff laufen",
    "Durch die Haut atmen",
-   "Von Tümpel zu Tümpel fliegen",
-   "Hart wie Stein werden"
+   "Sich in trockenen Sand graben",
+   "Flüsse hinaufschwimmen"
   ],
   "explanation": "Er läuft auf den Flossen von Tümpel zu Tümpel und kommt stundenlang mit sehr wenig Sauerstoff aus."
  },
@@ -463,8 +463,8 @@
   "prompt": "Wie verlässt der Froschwels einen austrocknenden Tümpel?",
   "options": [
    "Er kriecht und atmet Luft",
-   "Er springt von Ast zu Ast",
-   "Er hängt sich an einen Vogel",
+   "Er springt von Stein zu Stein",
+   "Er hängt sich an eine Schildkröte",
    "Er bläst sich auf und rollt weg"
   ],
   "explanation": "Er stützt sich auf die Flossen und schlängelt sich voran. Ein Organ über den Kiemen nimmt Sauerstoff aus der Luft auf."
@@ -473,7 +473,7 @@
   "prompt": "Mit welchen Tieren ist die Gefleckte Seeratte verwandt?",
   "options": [
    "Mit Haien und Rochen",
-   "Mit Ratten und Mäusen",
+   "Mit den Stören",
    "Mit den Aalen",
    "Mit Thunfisch und Barsch"
   ],
