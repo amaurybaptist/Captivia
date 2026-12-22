@@ -34,9 +34,7 @@ describe('Banque des parties classées', () => {
       const faulty = RANKED_BANK.filter(({ text }) => {
         const { prompt, options, explanation } = text[locale];
         return (
-          ![prompt, explanation, ...options].every((s) =>
-            s?.trim(),
-          ) ||
+          ![prompt, explanation, ...options].every((s) => s?.trim()) ||
           options.length !== 4 ||
           new Set(options.map((o) => o.toLocaleLowerCase(locale))).size !== 4
         );
