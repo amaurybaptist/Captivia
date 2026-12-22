@@ -46,7 +46,7 @@ export function LanguageSelector() {
     <select
       value={locale}
       onChange={(e) => handleChange(e.target.value)}
-      className="cv-language-select"
+      className="cv-language-select max-[359px]:max-w-[5.9rem] max-[359px]:pl-2 max-[359px]:pr-6"
       aria-label={t('language')}
     >
       {locales.map((loc) => (

@@ -16,7 +16,7 @@ const OVERLAYS = path.join(ROOT, 'mobile/app/[locale]');
 /** Pages du site que l'app n'ouvre pas : accueil du site, pages légales, repli hors ligne du navigateur. */
 const BROWSER_ONLY = [
   '/',
-  '/[...rest]',
+  '/accessibilite',
   '/cgu',
   '/confidentialite',
   '/hors-ligne',

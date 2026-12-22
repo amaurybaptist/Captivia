@@ -43,15 +43,28 @@ export function languageAlternates(path: string): Record<string, string> {
   return languages;
 }
 
+/** Image de partage d'une page : adresse relative au site, texte alternatif traduit. */
+export type ShareImage = { url: string; alt: string };
+
+/** Image par défaut (`src/app/[locale]/og.jpg`), dans la langue de la page. */
+export function defaultShareImage(locale: string, alt: string = SITE_NAME): ShareImage {
+  return { url: `/${locale}/og.jpg`, alt };
+}
+
 type PageMetadataInput = {
   locale: string;
-  /** '' pour l'accueil, sinon '/magasin'. */
-  path: string;
+  /**
+   * '' pour l'accueil, sinon '/magasin'. Absent dans le layout racine : une page qui ne déclare pas
+   * son adresse n'annonce ni canonical ni hreflang, plutôt que ceux de l'accueil.
+   */
+  path?: string;
   /** Titre déjà traduit (sans le suffixe « · Captivia », ajouté par le template du layout racine). */
   title?: string;
   description?: string;
   /** Page privée ou sans intérêt pour les moteurs : `noindex, nofollow`. */
   noindex?: boolean;
+  /** Image de partage propre à la page, en 1200×630 ; sinon celle du site. */
+  image?: ShareImage | null;
 };
 
 /**
@@ -64,25 +77,30 @@ export function buildPageMetadata({
   title,
   description,
   noindex,
+  image,
 }: PageMetadataInput): Metadata {
-  const canonical = localizedPath(locale, path);
+  const canonical = path === undefined ? undefined : localizedPath(locale, path);
   const fullTitle = title ? `${title} · ${SITE_NAME}` : undefined;
+  // Toujours présente : Next remplace en bloc l'objet `openGraph` du layout, image comprise.
+  const images = [{ ...(image ?? defaultShareImage(locale)), width: 1200, height: 630, type: 'image/jpeg' }];
 
   return {
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
-    alternates: { canonical, languages: languageAlternates(path) },
+    ...(path === undefined ? {} : { alternates: { canonical, languages: languageAlternates(path) } }),
     openGraph: {
       type: 'website',
       siteName: SITE_NAME,
-      url: canonical,
+      ...(canonical ? { url: canonical } : {}),
       locale: OG_LOCALES[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALES[l]),
+      images,
       ...(fullTitle ? { title: fullTitle } : {}),
       ...(description ? { description } : {}),
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
+      images,
       ...(fullTitle ? { title: fullTitle } : {}),
       ...(description ? { description } : {}),
     },
@@ -109,12 +127,16 @@ export async function seoPageMetadata({
   noindex,
 }: SeoPageInput): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: 'seo' });
+  const [t, tl] = await Promise.all([
+    getTranslations({ locale, namespace: 'seo' }),
+    getTranslations({ locale, namespace: 'landing.meta' }),
+  ]);
   return buildPageMetadata({
     locale,
     path,
     title: t(titleKey),
     description: descriptionKey ? t(descriptionKey) : undefined,
     noindex,
+    image: defaultShareImage(locale, tl('ogAlt')),
   });
 }

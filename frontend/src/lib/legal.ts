@@ -106,5 +106,6 @@ export const LEGAL_ROUTES = {
   quizPhotos: '/sources-et-licences/photos-du-quiz',
   transparency: '/transparency',
   accountDeletion: '/suppression-compte',
+  accessibility: '/accessibilite',
   accountSettings: '/parametres/compte',
 } as const;

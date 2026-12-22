@@ -11,7 +11,7 @@ test.describe('Accueil et langue', () => {
     await expect(page.getByRole('searchbox', { name: 'Rechercher une espèce' })).toBeVisible();
     // Appel à l'action principal : l'entrée de l'app (qui propose l'essai sans compte).
     await expect(page.getByRole('link', { name: 'Commencer gratuitement' }).first()).toHaveAttribute('href', '/mes-animaux');
-    await expect(page.getByRole('link', { name: "J'ai déjà un compte" }).first()).toHaveAttribute('href', '/login');
+    await expect(page.getByRole('link', { name: 'J’ai déjà un compte' }).first()).toHaveAttribute('href', '/login');
   });
 
   test('accueil EN : contenu anglais sous /en', async ({ page }) => {
@@ -77,5 +77,58 @@ test.describe('Accueil et langue', () => {
 
     const queries = api.callsTo('GET', '/species/search').map((c) => c.query.get('q'));
     expect(queries).toContain('boa');
+  });
+
+  test('recherche : les suggestions sont comptées, Échap les ferme sans vider le champ', async ({ page }) => {
+    await page.goto('/');
+    await settled(page);
+
+    const search = page.getByRole('searchbox', { name: 'Rechercher une espèce' });
+    const suggestions = page.getByRole('list', { name: 'Suggestions' });
+    await search.pressSequentially('boa');
+    await expect(suggestions).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: '2 suggestions' })).toHaveCount(1);
+
+    await page.keyboard.press('Escape');
+    await expect(suggestions).toBeHidden();
+    await expect(search).toHaveValue('boa');
+    await expect(search).toBeFocused();
+
+    // Le clic sur une suggestion fonctionne ; quitter la recherche la referme.
+    await search.press('End');
+    await search.pressSequentially(' c');
+    await expect(suggestions).toBeVisible();
+    await page.getByRole('heading', { name: 'Une espèce en tête ?' }).click();
+    await expect(suggestions).toBeHidden();
+  });
+
+  test('l’atelier d’habitat s’ouvre depuis sa vue, sur la même espèce', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: /Gecko léopard/ }).click();
+    await expect(page).toHaveURL(/\/habitat\?espece=leopard$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Atelier d’habitat');
+  });
+
+  for (const [path, width] of [['/', 390], ['/de', 320], ['/pt', 320]] as const) {
+    test(`rien ne dépasse de l’écran : ${path} à ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const outside = await page.evaluate((limit) => {
+        // Sections hors écran comprises, que le navigateur ne met pas en page d'emblée.
+        document.head.insertAdjacentHTML('beforeend', '<style>*{content-visibility:visible!important}</style>');
+        return [...document.querySelectorAll('header *, main *, footer *')]
+          .filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > limit + 1)
+          .map((el) => `${el.tagName} ${el.textContent?.slice(0, 40)}`);
+      }, width);
+      expect(outside).toEqual([]);
+    });
+  }
+
+  test('la page n’embarque que ses propres textes', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    // Repères : un texte de l'atelier et un de la communauté, jamais affichés par l'accueil.
+    expect(html).not.toContain('habitatStudio');
+    expect(html).not.toContain('premiumLock');
+    expect(html.length).toBeLessThan(260_000);
   });
 });

@@ -3,8 +3,9 @@ import { expect, test } from '../support/test';
 const LEGAL_PAGES = [
   { path: '/mentions-legales', footerLink: 'Mentions légales' },
   { path: '/confidentialite', footerLink: 'Confidentialité' },
-  { path: '/cgu', footerLink: "Conditions d'utilisation" },
+  { path: '/cgu', footerLink: 'Conditions d’utilisation' },
   { path: '/sources-et-licences', footerLink: 'Sources et licences' },
+  { path: '/accessibilite', footerLink: 'Accessibilité' },
   { path: '/transparency', footerLink: 'Transparence & affiliation' },
   { path: '/suppression-compte', footerLink: 'Supprimer mon compte' },
 ];
@@ -39,7 +40,7 @@ test.describe('Page 404', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Page introuvable' })).toBeVisible();
     await expect(page.getByRole('banner')).toBeVisible();
 
-    await page.getByRole('link', { name: "Retour à l'accueil" }).click();
+    await page.getByRole('link', { name: 'Retour à l’accueil' }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Vous les aimez.');
   });

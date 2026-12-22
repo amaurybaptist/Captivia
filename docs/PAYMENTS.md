@@ -60,7 +60,7 @@ le moment » et aucun achat n'est possible ; le web n'en a pas besoin.
 | `NEXT_PUBLIC_REVENUECAT_IOS_KEY` | clé publique iOS (`appl_…`, RevenueCat > Project settings > API keys) |
 | `NEXT_PUBLIC_REVENUECAT_ANDROID_KEY` | clé publique Android (`goog_…`) |
 | `NEXT_PUBLIC_REVENUECAT_ENTITLEMENT_ID` | facultatif, défaut `premium` : **identique** à `REVENUECAT_ENTITLEMENT_ID` (backend) |
-| `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify : fiches stores affichées sur la page abonnement du web (`[À COMPLÉTER]` tant qu'elles n'existent pas) |
+| `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify : fiches stores affichées sur la page abonnement du web (absentes : aucune app n'est annoncée) |
 
 ### App Store Connect
 

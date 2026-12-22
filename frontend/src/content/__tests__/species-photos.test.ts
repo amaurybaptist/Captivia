@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { curatedSpeciesPhoto } from '../species-photos';
+import { PHOTOS } from '../photos';
+import { curatedSpeciesPhoto, speciesShareImagePath, speciesShareTaxa } from '../species-photos';
 
 describe('correspondance des photos d’espèces validées', () => {
   it.each([
@@ -261,5 +262,23 @@ describe('correspondance des photos d’espèces validées', () => {
   it('ne donne pas une photo de chat ou de chien à un taxon sans correspondance exacte', () => {
     expect(curatedSpeciesPhoto('Felis catus', 'Bengal')).toBeNull();
     expect(curatedSpeciesPhoto('Canis lupus familiaris', 'Carlin')).toBeNull();
+  });
+});
+
+describe('images de partage des fiches', () => {
+  it('une image par photo, nommée d’après elle', () => {
+    const taxa = speciesShareTaxa();
+    expect(taxa.length).toBeGreaterThan(150);
+    expect(new Set(taxa.map(({ slug }) => slug)).size).toBe(taxa.length);
+    expect(taxa.every(({ slug, photo }) => PHOTOS[photo].base.endsWith(`/${slug}`))).toBe(true);
+    expect(speciesShareImagePath('Eublepharis macularius', 'Gecko léopard')).toBe('/og/especes/leopard-gecko.jpg');
+  });
+
+  it.each([
+    ['Taxon inconnu', undefined, 'sans photo'],
+    ['Carassius auratus', 'Poisson rouge', 'auteur en hébreu, que next/og écrirait à l’envers'],
+    ['Cardinalis cardinalis', 'Cardinal rouge', 'tête de l’oiseau hors de la photo'],
+  ])('%s, %s : image du site (%s)', (latin, name) => {
+    expect(speciesShareImagePath(latin, name)).toBeNull();
   });
 });

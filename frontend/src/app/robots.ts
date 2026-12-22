@@ -2,20 +2,14 @@ import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/seo';
 
 /**
- * Zones privées : `/<locale>/xxx` couvre les locales préfixées (en, es, de, it, pt) et `/xxx` le français
- * (locale par défaut, sans préfixe). Les pages `noindex` de connexion/inscription restent
- * explorables pour que les robots lisent leur balise `noindex`.
+ * Seule l'API est fermée aux robots. Les pages privées ou personnelles (mes animaux, réglages, page
+ * d'un animal partagé…) portent `noindex` : un robot doit pouvoir les ouvrir pour lire cette balise,
+ * sinon une adresse interdite mais liée ailleurs peut rester dans les résultats.
  */
-const PRIVATE_SEGMENTS = ['mes-animaux', 'parametres', 'animal-public'];
-
 export default function robots(): MetadataRoute.Robots {
   const site = getSiteUrl();
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', ...PRIVATE_SEGMENTS.flatMap((s) => [`/*/${s}`, `/${s}`])],
-    },
+    rules: { userAgent: '*', allow: '/', disallow: ['/api/'] },
     sitemap: `${site}/sitemap.xml`,
     host: site,
   };

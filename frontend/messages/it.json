@@ -719,7 +719,8 @@
     "errorDescription": "Si è verificato un problema imprevisto. Puoi riprovare; se il problema persiste, torna alla home.",
     "retry": "Riprova",
     "backHome": "Torna alla home",
-    "reference": "Riferimento: {digest}"
+    "reference": "Riferimento: {digest}",
+    "notFoundElsewhere": "Oppure apri una di queste pagine"
   },
   "footer": {
     "about": "Chi siamo",
@@ -732,7 +733,14 @@
     "navLabel": "Informazioni legali",
     "sources": "Fonti e licenze",
     "tagline": "Tu li ami, noi ricordiamo il resto.",
-    "description": "Il libretto sanitario, i promemoria delle cure e le schede di specie con fonti dei vostri animali, in un unico posto."
+    "description": "Il libretto sanitario, i promemoria delle cure e le schede delle specie con fonti dei tuoi animali, in un unico posto.",
+    "exploreLabel": "Da consultare liberamente",
+    "species": "Schede delle specie",
+    "habitat": "Progetta l’habitat",
+    "dangers": "Pericoli",
+    "guides": "Guide per l’allestimento",
+    "quiz": "Quiz",
+    "accessibility": "Accessibilità"
   },
   "nav": {
     "species": "Specie",
@@ -812,26 +820,69 @@
   "landing": {
     "meta": {
       "title": "Captivia — il libretto sanitario e i promemoria dei tuoi animali",
-      "description": "Vaccini, trattamenti, pesate, visite dal veterinario: annotali una volta e Captivia ti avvisa al momento giusto. Gratis per un animale, senza account per iniziare.",
+      "description": "Libretto sanitario, promemoria, schede con fonti e progettazione dell’habitat in 3D per cani, gatti, rettili e pesci. Gratis per un animale, senza account per iniziare.",
       "ogAlt": "Un golden retriever di profilo, con il titolo: Tu li ami. Captivia ricorda il resto.",
       "ogCredit": "Foto: Dietmar Rabich, CC BY-SA 4.0"
     },
     "hero": {
       "titleLead": "Tu li ami.",
       "titleRest": "Captivia ricorda il resto.",
-      "lead": "Vaccini, sverminazioni, pesate, visite dal veterinario: annotali una volta e Captivia ti avvisa quando è il momento. Per un gatto, un cane, un coniglio… o un geco leopardino.",
+      "lead": "Il libretto sanitario e i promemoria dei tuoi animali. Annoti una volta il vaccino, la terapia o il cambio d’acqua; Captivia ti avvisa quando torna il momento.",
       "ctaPrimary": "Inizia gratis",
       "ctaSecondary": "Ho già un account",
       "reassurance": "Senza account né carta di credito. Gratis per un animale.",
       "species": "Cani · gatti · conigli · uccelli · rettili · pesci",
-      "photoAlt": "Cane dal pelo fulvo immerso nell'acqua fino al collo, che guarda l'obiettivo nella luce della sera",
+      "photoAlt": "Cane dal pelo fulvo immerso nell’acqua fino al collo, che guarda l’obiettivo nella luce della sera",
       "previewCaption": "La schermata «Oggi» di Captivia, con animali di esempio."
+    },
+    "profiles": {
+      "title": "Un geco, un acquario, un cane anziano: e a casa tua?",
+      "gecko": {
+        "title": "Un geco leopardo",
+        "settings": "{basking} sotto la lampada, {cool} nella zona fresca: i valori per il suo terrario, con le fonti.",
+        "reminders": "Un promemoria per i pasti e per la pulizia.",
+        "weight": "Il suo peso su una curva, pesata dopo pesata.",
+        "cta": "Guarda il suo terrario in 3D"
+      },
+      "aquarium": {
+        "title": "Un acquario",
+        "size": "La vasca giusta prima di comprarla: per {count} neon servono almeno {litres} L.",
+        "water": "Un promemoria il giorno del cambio d’acqua.",
+        "settings": "Acqua a {temperature}, sabbia, piante: l’elenco di ciò che serve alla specie.",
+        "cta": "Guarda l’acquario in 3D"
+      },
+      "dog": {
+        "title": "Un cane anziano",
+        "treatment": "Un promemoria per la sua terapia, ogni giorno o ogni poche ore.",
+        "vaccines": "Il prossimo vaccino visibile un mese prima, e una notifica il giorno stesso.",
+        "print": "Vaccini, dosi e pesate su un foglio da stampare prima della visita.",
+        "cta": "Crea il suo libretto"
+      }
+    },
+    "paper": {
+      "title": "E perché non un quaderno di carta?",
+      "silent": {
+        "title": "Non avvisa",
+        "body": "Captivia ti manda una notifica il giorno giusto."
+      },
+      "drawer": {
+        "title": "Resta in un cassetto",
+        "body": "Captivia si apre sul telefono, dal veterinario come in vacanza."
+      },
+      "answers": {
+        "title": "Non risponde",
+        "body": "Qui ogni specie ha la sua scheda: temperatura, alimentazione, salute, fonti citate."
+      },
+      "lost": {
+        "title": "Si perde",
+        "body": "Con un account gratuito tutto è salvato e ti segue su un altro dispositivo."
+      },
+      "note": "E se ami la carta, il libretto si stampa."
     },
     "sample": {
       "today": "Oggi",
       "dueToday": "{count, plural, one {cura oggi} other {cure oggi}}",
       "overdue": "{count, plural, one {in ritardo} other {in ritardo}}",
-      "alertAction": "Prenota una visita",
       "markDone": "Segna come fatto",
       "timelineLabel": "Cure di oggi",
       "weekLabel": "Prossime cure",
@@ -852,81 +903,111 @@
       },
       "care": {
         "dewormTitle": "Sverminazione",
-        "dewormDetail": "Moka · 1 compressa",
+        "dewormDetail": "Moka · compressa",
         "feedTitle": "Pasto",
         "feedDetail": "Pixel · 5 grilli spolverati di calcio",
         "terrariumTitle": "Pulizia del terrario",
-        "terrariumDetail": "Pixel · previsto ieri",
+        "terrariumDetail": "Pixel · acqua, rifugi e fondo",
         "weighTitle": "Pesata",
-        "weighDetail": "Fleur · prima del pasto",
-        "hayTitle": "Fieno fresco e verdure",
-        "hayDetail": "Fleur · 1 mazzo, 3 foglie di indivia",
+        "weighDetail": "Moka · prima del pasto",
         "vetTitle": "Visita dal veterinario",
         "vetDetail": "Moka · Dott.ssa Lambert · controllo e vaccino",
         "moltTitle": "Controllo della muta",
-        "moltDetail": "Pixel · inumidire il rifugio umido"
+        "moltDetail": "Pixel · inumidire il rifugio umido",
+        "waterTitle": "Cambio d’acqua",
+        "waterDetail": "Banco di neon · 20% del volume"
       },
       "lastWeighing": "Ultima pesata",
-      "lastWeighingValue": "4,5 kg · 12 giorni fa",
       "nextVaccine": "Prossimo vaccino",
-      "nextVaccineValue": "tra 6 giorni",
       "vaccinesTitle": "Vaccini",
-      "vaccineFeline": "Panleucopenia e rinotracheite",
       "vaccineRabies": "Rabbia",
       "vaccineDueSoon": "Richiamo tra 6 giorni",
       "vaccineUpToDate": "In regola",
       "weightTitle": "Peso",
-      "weightChart": "Curva del peso di Moka: da 4,1 kg a 4,5 kg in un anno",
-      "appointmentTitle": "Controllo annuale di Fleur da prenotare",
-      "appointmentBody": "Ultima visita 11 mesi fa.",
-      "geckoName": "Geco leopardino",
-      "geckoFacts": {
-        "hotSpot": "Punto caldo",
-        "activity": "Attività",
-        "activityValue": "crepuscolare",
-        "diet": "Alimentazione",
-        "dietValue": "insetti vivi",
-        "lifespan": "Longevità in cattività",
-        "lifespanValue": "15-20 anni"
-      },
+      "weightChart": "Curva del peso di Moka: da {from} a {to} in un anno",
       "geckoStatus": "Stato IUCN",
       "geckoLc": "Minor preoccupazione",
       "geckoTipLabel": "Buono a sapersi",
-      "geckoTip": "Una coda che si assottiglia è spesso il primo segno di un calo di peso: da segnalare al veterinario.",
-      "geckoSources": "Fonti: Wikipedia (CC BY-SA 4.0) · GBIF · Lista rossa IUCN",
-      "postCockatielsTime": "2 h fa",
-      "postCockatielsTitle": "Le nostre tre calopsiti hanno finalmente preso possesso della nuova voliera",
-      "postQuestionTime": "5 h fa",
-      "postQuestionTitle": "Il mio drago barbuto mangia meno da quando le giornate si accorciano. Vi è capitato?",
-      "reactions": "{count, plural, one {# reazione} other {# reazioni}}",
-      "replies": "{count, plural, one {# risposta} other {# risposte}}",
-      "postQuestionBody": "Il punto caldo è a 34 °C, beve normalmente, ma da una settimana ignora i grilli."
+      "geckoTip": "Dimagrisce senza motivo o la coda diventa molto sottile? Portalo dal veterinario.",
+      "vaccineCore": "Leptospirosi",
+      "publicDomain": "Pubblico dominio",
+      "geckoDiet": "Alimentazione",
+      "geckoDietValue": "insetti vivi, calcio",
+      "geckoActivity": "Attività",
+      "geckoActivityValue": "di notte",
+      "geckoLevel": "Livello",
+      "geckoLevelValue": "principiante"
     },
     "tour": {
-      "title": "Ogni cura annotata. Ogni scadenza rispettata.",
-      "intro": "Moka, Pixel e Fleur sono animali di esempio. Le loro schermate, invece, sono proprio quelle dell'app.",
-      "previewNote": "Anteprima dell'app, dati di esempio",
+      "title": "Il suo habitat, il suo libretto, i suoi promemoria.",
+      "intro": "Schermate dell’app con animali di esempio: Moka il cane, Pixel il geco leopardo e un banco di neon. Per seguirne più di uno serve Premium.",
+      "previewNote": "Anteprima dell’app, dati di esempio",
       "soon": "Presto",
       "record": {
         "label": "Libretto sanitario",
         "title": "Tutto quello che il veterinario ti chiederà, già annotato.",
-        "body": "Vaccini, trattamenti, pesate e referti delle visite, datati e in ordine. La curva del peso si aggiorna a ogni pesata, e il libretto si stampa o si condivide prima della visita."
+        "body": "Vaccini, terapie, pesate e visite, datati e in ordine. La curva del peso si aggiorna a ogni pesata, e il libretto si stampa prima della visita."
       },
       "reminders": {
         "label": "Promemoria e agenda",
         "title": "Il promemoria giusto, al momento giusto.",
-        "body": "Sverminazione ogni tre mesi, pasto ogni due giorni, vaccino ogni anno: Captivia tiene il calendario e ti avvisa con una notifica o un'e-mail. I tuoi appuntamenti compaiono anche nell'agenda del telefono."
+        "body": "Una compressa al giorno, un pasto ogni due giorni, un cambio d’acqua ogni settimana: Captivia tiene il calendario e ti avvisa con una notifica. Con un account gratuito, anche per e-mail e nell’agenda del telefono."
       },
       "species": {
         "label": "Schede delle specie",
         "title": "Risposte con le fonti, non sentito dire.",
-        "body": "Temperatura, alimentazione, comportamento, salute, normativa: ogni scheda dice di cosa ha bisogno il tuo animale e da dove viene l'informazione."
+        "body": "Temperatura, alimentazione, comportamento, salute, normativa: ogni scheda dice di cosa ha bisogno il tuo animale e da dove viene l’informazione."
       },
-      "community": {
-        "label": "Comunità",
-        "title": "Presto: gli altri appassionati.",
-        "body": "Condividi le foto dei tuoi animali, fai le tue domande, rispondi a quelle degli altri. Il libretto sanitario resta privato.",
-        "cta": "Entra nella community"
+      "habitat": {
+        "label": "Progetta l’habitat",
+        "title": "Guarda il suo terrario o il suo acquario prima di comprarlo.",
+        "body": "Scegli una delle {count} specie e le misure: vedi l’habitat in 3D e in scala, con le temperature di riferimento e l’elenco di ciò che serve. I parametri vengono da fonti citate.",
+        "cta": "Apri e prova, senza account"
+      },
+      "more": {
+        "title": "E inoltre",
+        "free": "Senza account",
+        "account": "Account gratuito",
+        "dangers": {
+          "title": "È pericoloso per il tuo animale?",
+          "body": "Cioccolato, uva, gigli: cerca un alimento o una pianta, vedi cosa fare e chi chiamare."
+        },
+        "sitter": {
+          "title": "Parti per qualche giorno?",
+          "body": "Un link mostra le cure del giorno a chi si occupa del tuo animale. Le spunta, senza creare un account."
+        },
+        "lost": {
+          "title": "E se si perde?",
+          "body": "Un avviso con la sua foto, l’ultimo luogo noto e come contattarti: una pagina da condividere, una locandina da stampare."
+        },
+        "quiz": {
+          "title": "Conosci i suoi bisogni?",
+          "body": "Domande e foto, con una spiegazione dopo ogni risposta."
+        },
+        "community": {
+          "title": "La community",
+          "body": "Foto, domande e risposte tra appassionati. Il libretto sanitario resta privato."
+        },
+        "readings": {
+          "title": "L’acqua va bene?",
+          "body": "Annota temperatura, pH o umidità e confrontali con quello che serve al tuo animale."
+        },
+        "expenses": {
+          "title": "E il budget?",
+          "body": "Crocchette, lettiera, veterinario: il totale del mese e dell’anno."
+        },
+        "habitatGame": {
+          "title": "Che cosa non va?",
+          "body": "Un habitat in 3D contiene errori comuni. Trovali, poi guarda perché lo sono."
+        },
+        "dangerSort": {
+          "title": "Pericoloso o no?",
+          "body": "Un alimento, una pianta, un animale: tu scegli, la risposta arriva con la sua fonte."
+        },
+        "whoAmI": {
+          "title": "Chi sono?",
+          "body": "Un animale da indovinare, un indizio alla volta."
+        }
       }
     },
     "gallery": {
@@ -935,15 +1016,15 @@
     },
     "photos": {
       "dogGoldenRetriever": "Golden retriever di profilo, con lo sguardo in alto, nel bosco",
-      "catTabby": "Giovane gatto tigrato seduto, rivolto all'obiettivo",
+      "catTabby": "Giovane gatto tigrato seduto, rivolto all’obiettivo",
       "rabbitStraw": "Coniglio bianco e nero che beve da una ciotola di legno sulla paglia",
-      "budgerigars": "Due pappagallini ondulati verdi e gialli, uno di fronte all'altro",
+      "budgerigars": "Due pappagallini ondulati verdi e gialli, uno di fronte all’altro",
       "beardedDragon": "Testa di un drago barbuto, squame in rilievo, su un ramo",
       "neonTetra": "Neon blu e rosso che nuota tra le piante di un acquario",
       "horse": "Testa di un cavallo grigio chiaro con la cavezza, dalla lunga criniera",
       "hen": "Gallina rossiccia con cresta rossa, di profilo",
       "catStraw": "Gatto rosso e bianco sdraiato al sole sulla paglia",
-      "leopardGecko": "Geco leopardino maculato sulla sabbia",
+      "leopardGecko": "Geco leopardo maculato sulla sabbia",
       "cockatiels": "Tre calopsiti in fila su un ramo"
     },
     "galleryNames": {
@@ -956,99 +1037,72 @@
       "horse": "Cavallo",
       "hen": "Gallina"
     },
-    "steps": {
-      "title": "Tre passi e ci sei.",
-      "one": {
-        "title": "Presentaci il tuo animale",
-        "body": "Specie, nome, data di nascita. Una foto, se ti va."
-      },
-      "two": {
-        "title": "Annota quello che conta",
-        "body": "L'ultimo vaccino, la terapia in corso, il peso di oggi. Il resto arriverà settimana dopo settimana."
-      },
-      "three": {
-        "title": "Lasciati avvisare",
-        "body": "Una notifica o un'e-mail prima di ogni scadenza, e gli appuntamenti nella tua agenda."
-      },
-      "cta": "Aggiungi il mio primo animale"
-    },
     "offer": {
       "title": "Gratis per un animale. Premium quando la famiglia cresce.",
-      "intro": "Inizia senza account. Creane uno per salvare i tuoi dati e passa a Premium il giorno in cui arriva un secondo animale.",
       "caption": "Cosa include ogni formula",
       "feature": "Cosa include",
       "guest": "Senza account",
       "guestPrice": "Gratis",
-      "guestHint": "Su questo dispositivo",
+      "guestHint": "Eliminato dopo 90 giorni senza visite",
       "free": "Account gratuito",
       "freePrice": "Gratis",
       "freeHint": "Salvato e sincronizzato",
       "premium": "Premium",
       "premiumPrice": "Abbonamento mensile o annuale",
-      "premiumHint": "Prezzo indicato nell'app prima di ogni acquisto",
-      "rows": {
-        "animals": "Animali",
-        "record": "Libretto sanitario completo: vaccini, trattamenti, pesate",
-        "reminders": "Promemoria e agenda delle cure",
-        "species": "Schede delle specie con fonti",
-        "sync": "Backup e accesso da più dispositivi",
-        "qr": "Codice QR dell'animale (libretto in sola lettura)"
-      },
-      "several": "Più di uno",
+      "premiumHint": "Prezzo indicato nell’app prima di ogni acquisto",
       "included": "Incluso",
       "notIncluded": "Non incluso",
       "keepData": "Inizi senza account? Il giorno in cui ne crei uno, il tuo animale e tutto il suo libretto vengono con te.",
-      "cta": "Inizia gratis"
+      "cta": "Inizia gratis",
+      "introPremium": "Passa a Premium il giorno in cui arriva un secondo animale.",
+      "introPremiumLater": "Premium, per seguire più animali, arriverà con l’app mobile.",
+      "premiumPriceLater": "In arrivo",
+      "premiumHintLater": "Con l’app mobile"
     },
     "trust": {
       "title": "Il libretto del tuo animale riguarda solo te.",
       "private": {
-        "title": "Privato per impostazione",
-        "body": "Nessuno oltre a te vede il libretto. Non si pubblica nulla senza il tuo consenso, nemmeno quando aprirà la comunità."
+        "title": "Privato per impostazione predefinita",
+        "body": "Solo tu vedi il libretto. Decidi tu cosa condividere, e puoi smettere in qualsiasi momento."
       },
       "europe": {
-        "title": "Ospitato in Europa",
+        "title": "I tuoi dati a Francoforte",
         "body": "Il server e il database di Captivia si trovano a Francoforte, in Germania."
-      },
-      "sources": {
-        "title": "Fonti, non voci",
-        "body": "Wikipedia, GBIF, Lista rossa IUCN, CITES: ogni scheda cita le proprie."
       },
       "noAds": {
         "title": "Nessun cookie pubblicitario",
         "body": "I tuoi dati non vengono né venduti né affittati. Puoi eliminare il tuo account e tutto il suo contenuto in qualsiasi momento."
       },
-      "privacyLink": "Leggi l'informativa sulla privacy"
+      "privacyLink": "Leggi l’informativa sulla privacy"
     },
     "search": {
       "title": "Hai in mente una specie?",
-      "body": "Apri una scheda ancora prima di creare il libretto: boa, geco leopardino, calopsite, coniglio ariete…",
+      "body": "Apri una scheda ancora prima di creare il libretto: boa, geco leopardo, calopsite, coniglio ariete…",
       "label": "Cerca una specie",
-      "placeholder": "Es. geco leopardino",
+      "placeholder": "Es. geco leopardo",
       "submit": "Cerca",
       "browse": "Sfoglia per gruppo",
       "suggestions": "Suggerimenti",
       "results": "{count, plural, one {# scheda trovata} other {# schede trovate}}",
       "resultsTitle": "Risultati",
-      "unavailable": "La ricerca non è disponibile al momento. Riprova tra qualche istante."
+      "unavailable": "La ricerca non è disponibile al momento. Riprova tra qualche istante.",
+      "suggestionCount": "{count, plural, =0 {Nessun suggerimento} one {# suggerimento} other {# suggerimenti}}"
     },
     "faq": {
       "title": "Le domande che ci fanno",
       "free": {
         "q": "È davvero gratis?",
-        "a": "Sì, per un animale: libretto sanitario, promemoria, agenda e schede delle specie inclusi. Premium serve quando segui più animali; si attiva nell'app mobile, dove il prezzo è indicato prima di ogni acquisto."
+        "a": "Sì, per un animale: libretto sanitario, promemoria, schede e progettazione dell’habitat inclusi. Premium serve quando segui più animali.",
+        "premium": "Si attiva nell’app mobile, dove il prezzo è indicato prima di ogni acquisto.",
+        "premiumLater": "Arriverà con l’app mobile, non ancora pubblicata."
       },
       "account": {
         "q": "Serve un account?",
-        "a": "No. Inizi subito, senza account. Un account gratuito serve a salvare i tuoi dati e a ritrovarli su un altro dispositivo."
-      },
-      "upgrade": {
-        "q": "Se creo un account più avanti, perdo quello che ho annotato?",
-        "a": "No. Il tuo animale e il suo libretto vengono collegati al nuovo account, senza dover riscrivere nulla."
+        "a": "No. Inizi subito, senza account; in quel caso il libretto viene eliminato dopo 90 giorni senza visite. Un account gratuito lo conserva e te lo porta su un altro dispositivo."
       },
       "animals": {
         "q": "Quali animali posso seguire?",
-        "a": "Cani, gatti, conigli e roditori, uccelli, rettili, anfibi, pesci, cavalli, pollame… Le schede si basano su GBIF, il database mondiale della biodiversità, e si arricchiscono regolarmente."
+        "a": "Cani, gatti, conigli e roditori, uccelli, rettili, anfibi, pesci, cavalli, pollame… Le schede si basano su GBIF, il database mondiale della biodiversità, e si arricchiscono regolarmente. Un banco di pesci sta in un solo libretto."
       },
       "vet": {
         "q": "Captivia sostituisce il mio veterinario?",
@@ -1060,7 +1114,9 @@
       },
       "devices": {
         "q": "Su quali dispositivi funziona Captivia?",
-        "a": "Su computer, tablet e telefono, nel browser. Le app per Android e iOS usano lo stesso account."
+        "a": "Su computer, tablet e telefono, nel browser.",
+        "apps": "C’è anche un’app per {platforms}, con lo stesso account.",
+        "iphone": "Su iPhone, per ricevere le notifiche occorre aggiungere Captivia alla schermata Home; crea prima un account per ritrovare lì il tuo libretto."
       }
     },
     "final": {
@@ -1068,6 +1124,14 @@
       "body": "Un nome, una specie, e il suo libretto è aperto. I promemoria arriveranno da soli.",
       "cta": "Aggiungi il mio primo animale",
       "secondary": "Ho già un account"
+    },
+    "habitat": {
+      "group": "Gruppo",
+      "groupValue": "{count} o più",
+      "alt": {
+        "leopard": "Vista 3D di un terrario per geco leopardo: fondo profondo, tre rifugi, pietra piatta sotto la lampada, piante e ciotola d’acqua",
+        "neon": "Vista 3D di un acquario per neon: sabbia, radice, piante alte, foglie secche sul fondo e plafoniera"
+      }
     }
   },
   "notifications": {
@@ -1540,30 +1604,16 @@
     "noMatchBenefit": "Scegli «Tutti i tipi» per vedere tutti i negozi."
   },
   "subscription": {
-    "benefitAnimals": "Animali illimitati in «I miei animali»",
-    "benefitHealth": "Libretto sanitario completo per ogni animale",
-    "benefitQR": "Codice QR per animale: scansionandolo si visualizzano le informazioni e il libretto sanitario",
-    "benefits": "Con Premium hai accesso a:",
-    "currentPlan": "Sei già Premium.",
     "monthly": "Mensile",
-    "subscribeError": "Impossibile attivare l'abbonamento. Riprova più tardi.",
-    "subscribeSuccess": "Abbonamento attivato. Ora hai accesso a tutte le funzionalità Premium.",
-    "subtitle": "Sblocca tutti i vantaggi di Captivia",
-    "title": "Abbonamento Premium",
     "yearly": "Annuale",
-    "inAppOnly": "Abbonamento disponibile nell'app mobile Captivia",
-    "inAppOnlyHint": "Scarica l'app dall'App Store o da Google Play per abbonarti. Sul sito non è previsto alcun pagamento.",
     "statusTitle": "Il tuo abbonamento",
     "sourceLabel": "Sottoscritto tramite",
     "sourceAPPLE": "App Store",
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Attivato dal team Captivia",
-    "renewsOn": "Rinnovo automatico il {date}",
-    "endsOn": "Accesso Premium fino al {date}",
     "billingIssue": "Problema di pagamento: aggiorna il metodo di pagamento nello store.",
     "expired": "Il tuo abbonamento è scaduto.",
-    "manage": "Gestisci il mio abbonamento",
-    "benefitHabitat": "Progetta l’habitat: sposta gli elementi e conserva più progetti"
+    "manage": "Gestisci il mio abbonamento"
   },
   "legal": {
     "englishFallback": "In attesa della traduzione, fa fede la versione inglese.",
@@ -1615,7 +1665,7 @@
     "registerTitle": "Registrati",
     "resetPasswordTitle": "Reimposta la password",
     "settingsTitle": "Account",
-    "speciesDescription": "{name}: scheda pratica completa su habitat, alimentazione, comportamento, salute e normativa.",
+    "speciesDescription": "{name}: habitat, alimentazione, comportamento, salute e normativa.",
     "speciesFallbackDescription": "Scheda pratica di una specie: habitat, alimentazione, comportamento, salute e normativa.",
     "speciesTitle": "Scheda della specie",
     "storeDescription": "Attrezzatura, alimenti e accessori consigliati in base alle esigenze di ogni specie, con link di affiliazione chiaramente indicati.",
@@ -1637,7 +1687,17 @@
     "habitatGameTitle": "Che cosa non va? Trova gli errori dell’habitat",
     "habitatGameDescription": "Un acquario o un terrario in 3D contiene errori frequenti. Trovali, leggi la spiegazione con la fonte e guarda l’habitat sistemato. Senza account.",
     "dangersTitle": "È tossico per il mio animale? Alimenti, piante, farmaci",
-    "dangersDescription": "Cioccolato, gigli, uva, ibuprofene: che cosa dicono le fonti per cane, gatto, coniglio e altri animali, i sintomi possibili e il numero da chiamare."
+    "dangersDescription": "Cioccolato, gigli, uva, ibuprofene: che cosa dicono le fonti per cane, gatto, coniglio e altri animali, i sintomi possibili e il numero da chiamare.",
+    "legalNoticeTitle": "Note legali",
+    "legalNoticeDescription": "Chi pubblica Captivia, chi è responsabile dei contenuti e chi ospita il servizio.",
+    "privacyTitle": "Informativa sulla privacy",
+    "privacyDescription": "Quali dati conserva Captivia, perché, per quanto tempo, con quali fornitori e come esercitare i tuoi diritti (GDPR).",
+    "termsTitle": "Termini di utilizzo",
+    "termsDescription": "Le regole del servizio Captivia: account, età minima, contenuti, condivisione pubblica, limiti delle informazioni e responsabilità.",
+    "sourcesTitle": "Fonti e licenze",
+    "sourcesDescription": "Le banche dati aperte, le foto e i riferimenti su cui si basa Captivia, con le loro licenze e i loro autori.",
+    "accessibilityTitle": "Accessibilità",
+    "accessibilityDescription": "Il livello di accessibilità a cui punta Captivia, che cosa verifichiamo e i limiti noti."
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -1919,48 +1979,62 @@
     "freeFooter": "È il tuo piano attuale: niente da pagare, senza limiti di tempo.",
     "newTab": "(nuova scheda)",
     "whereTitle": "Abbonamento dall’app mobile",
-    "whereText": "Premium si sottoscrive nell’app Captivia, tramite App Store o Google Play. Il sito non accetta pagamenti.",
+    "whereText": "Premium si sottoscrive nell’app Captivia per {platforms}. Il sito non accetta pagamenti.",
     "statusPlan": "Piano",
     "renewsLabel": "Rinnovo il",
     "endsLabel": "Accesso fino al",
-    "choiceTitle": "Due piani, la stessa cura",
+    "choiceTitle": "Gratis o Premium",
     "freeName": "Gratis",
     "freeAudience": "Per un animale",
     "freePrice": "0 €",
     "freePriceNote": "Senza limiti di tempo, senza carta di credito.",
     "freePoint1": "Il libretto sanitario completo del tuo animale",
     "freePoint2": "I promemoria, l’agenda delle cure e l’abbonamento al calendario",
-    "freePoint3": "Il libretto stampabile da consegnare al veterinario",
+    "freePoint3": "La progettazione dell’habitat in 3D e le schede delle specie, con le fonti",
     "premiumTag": "Più animali",
     "premiumAudience": "Per tutti i tuoi animali",
     "premiumPrice": "Abbonamento mensile o annuale",
     "premiumPriceNote": "Prezzo mostrato nell’app prima di ogni acquisto.",
     "premiumPoint1": "Tutti gli animali che vuoi, ognuno con il suo libretto e i suoi promemoria",
     "premiumPoint2": "Una pagina pubblica e un codice QR per ogni animale",
-    "premiumPoint3": "Il monitoraggio della riproduzione",
+    "premiumPoint3": "I progetti di habitat salvati e il monitoraggio della riproduzione",
     "compareTitle": "Cosa è incluso",
     "featureColumn": "Funzione",
     "features": {
       "animals": "Animali seguiti",
-      "record": "Libretto sanitario: vaccini, trattamenti, pesate, visite",
-      "reminders": "Promemoria, agenda delle cure e abbonamento al calendario",
+      "record": "Libretto sanitario: vaccini, terapie, pesate, visite",
+      "reminders": "Promemoria e agenda delle cure",
       "print": "Libretto stampabile per il veterinario",
-      "species": "Schede delle specie con fonti",
+      "species": "Schede delle specie, con le fonti",
       "export": "Esportazione di tutti i tuoi dati",
-      "publicPage": "Pagina pubblica dell’animale e codice QR",
-      "breeding": "Monitoraggio della riproduzione"
+      "publicPage": "Pagina pubblica e codice QR dell’animale",
+      "breeding": "Monitoraggio della riproduzione",
+      "habitat": "Progettazione dell’habitat in 3D",
+      "sync": "Backup, più dispositivi, promemoria via e-mail, agenda del telefono",
+      "habitatProjects": "Habitat: spostare l’arredo e salvare i progetti",
+      "dangers": "Pericoli: alimenti, piante e prodotti",
+      "readings": "Misurazioni dell’acquario o del terrario",
+      "expenses": "Controllo delle spese",
+      "sitter": "Link per chi accudisce l’animale",
+      "lost": "Avviso di smarrimento"
     },
     "included": "Incluso",
     "notIncluded": "Non incluso",
     "unlimited": "Illimitato",
     "faqTitle": "Buono a sapersi",
     "faq1Q": "Dove ci si abbona?",
-    "faq1A": "Nell’app mobile Captivia, con il tuo account App Store o Google Play. Il sito mostra il tuo abbonamento, ma non vende nulla.",
+    "faq1A": "Nell’app mobile Captivia, con il tuo account dello store. Il sito mostra il tuo abbonamento, ma non vende nulla.",
     "faq2Q": "Come si disdice?",
     "faq2A": "In qualsiasi momento, dalla gestione degli abbonamenti del tuo store. Premium resta attivo fino alla fine del periodo già pagato.",
     "faq3Q": "E senza account?",
     "faq3A": "La prova senza account copre un animale. Per Premium, crea prima un account: il tuo animale e il suo libretto vengono conservati.",
-    "storeLinksLabel": "Scarica l’app"
+    "storeLinksLabel": "Scarica l’app",
+    "premiumPriceNoteLater": "Disponibile con l’app mobile, non ancora pubblicata.",
+    "whereTitleLater": "Premium arriverà con l’app mobile",
+    "whereTextLater": "Non è ancora pubblicata, e il sito non accetta pagamenti. Fino ad allora, il tuo piano gratuito non cambia.",
+    "faq1ALater": "Nell’app mobile Captivia, quando sarà pubblicata. Il sito mostrerà il tuo abbonamento, ma non vende nulla.",
+    "faq3ALater": "La prova senza account copre un animale. Crea un account quando vuoi: il tuo animale e il suo libretto restano salvati.",
+    "premiumPriceLater": "In arrivo"
   },
   "speciesSearch": {
     "title": "Specie",
@@ -4487,5 +4561,23 @@
         "cost": "99 USD per caso, controlli successivi inclusi"
       }
     }
+  },
+  "accessibility": {
+    "title": "Accessibilità",
+    "lead": "Captivia deve potersi usare con la tastiera, con uno screen reader, con caratteri grandi o con il tema scuro. Ecco a che punto siamo.",
+    "levelTitle": "Il livello a cui puntiamo",
+    "levelBody": "Seguiamo le <link>linee guida internazionali WCAG 2.2</link>, al livello AA. Nessun ente indipendente ha ancora verificato l’intero sito: per questo non lo dichiariamo conforme.",
+    "checksTitle": "Che cosa verifichiamo",
+    "checksAutomated": "Lo strumento axe-core analizza le pagine pubbliche e quelle del libretto, con il tema chiaro e con quello scuro. Correggiamo i difetti che classifica come seri o critici.",
+    "checksKeyboard": "Con la tastiera, un link porta subito al contenuto, l’elemento attivo resta visibile e il tasto Esc chiude le finestre.",
+    "checksColour": "Uno stato è sempre scritto (fatto, in ritardo, troppo piccolo): il colore da solo non porta alcuna informazione.",
+    "checksMotion": "Le animazioni si fermano se il tuo dispositivo chiede di ridurre i movimenti, e l’ingrandimento della pagina non è mai bloccato.",
+    "limitsTitle": "I limiti noti",
+    "limitsScene": "La vista 3D di Progetta l’habitat non è descritta agli screen reader. Le impostazioni, l’elenco dell’attrezzatura e le cifre della pagina danno le stesse indicazioni in testo.",
+    "limitsReaders": "Non tutte le pagine sono ancora state provate con un vero screen reader (VoiceOver, TalkBack, NVDA).",
+    "limitsPhotos": "Le foto che aggiungi vengono annunciate con il nome dell’animale, non con ciò che mostrano.",
+    "limitsLegal": "I documenti legali sono scritti in francese e in inglese; le altre lingue mostrano la versione inglese.",
+    "contactTitle": "Un ostacolo? Segnalacelo",
+    "contactBody": "Scrivi a <link>{email}</link> indicando la pagina, che cosa volevi fare e il dispositivo o lo strumento che usavi. Se ti manca un’informazione, te la inviamo in un’altra forma."
   }
 }

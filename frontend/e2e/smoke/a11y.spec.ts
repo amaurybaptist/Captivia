@@ -12,6 +12,7 @@ const PUBLIC_PAGES = [
   '/verifier-email',
   '/species/2435099',
   '/especes',
+  '/habitat',
   '/dangers',
   '/dangers?q=lily&groupe=cat',
   '/guides',
@@ -26,6 +27,7 @@ const PUBLIC_PAGES = [
   '/sources-et-licences',
   '/sources-et-licences/photos-du-quiz',
   '/transparency',
+  '/accessibilite',
   '/suppression-compte',
   '/page-introuvable-axe',
   '/animal-public/kaa-e2e',
@@ -115,7 +117,7 @@ test.describe('Accessibilité (axe-core)', () => {
   test.describe('sombre', () => {
     test.use({ colorScheme: 'dark' });
 
-    for (const path of ['/', '/login', '/species/2435099', '/jeu', '/mentions-legales', '/animal-public/kaa-e2e', '/guides?category=reptiles', '/guides?category=marine']) {
+    for (const path of PUBLIC_PAGES) {
       test(`${path} (sombre) : aucune violation sérieuse`, async ({ page }) => {
         await page.goto(path);
         await waitForContent(page);
@@ -123,7 +125,7 @@ test.describe('Accessibilité (axe-core)', () => {
       });
     }
 
-    for (const path of ['/mes-animaux', '/mes-animaux/animal-e2e-1', '/mes-animaux/animal-e2e-1/releves', '/depenses', '/agenda', '/parametres/abonnement']) {
+    for (const path of PRIVATE_PAGES) {
       test(`${path} (sombre, connecté) : aucune violation sérieuse`, async ({ page, api }) => {
         await signIn(page);
         api.animals = [fixture<MockAnimal>('animal')];

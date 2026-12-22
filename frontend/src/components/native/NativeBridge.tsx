@@ -21,7 +21,7 @@ import {
   type SyncResult,
 } from '@/lib/local-reminders';
 import { forgetNativePushSession, pushNotificationRoute, syncNativePush } from '@/lib/native-push';
-import { IS_MOBILE_BUILD, animalDetailPath, isNative, tokenStorage } from '@/lib/platform';
+import { animalDetailPath, isNative, tokenStorage } from '@/lib/platform';
 import { TOKEN_KEY, readStorage } from '@/lib/session';
 import { dropRecoveredPhoto, recoverPhoto, type RestoredResult } from '@/lib/pending-photo';
 import { syncPurchasesUser } from '@/lib/purchases';
@@ -102,7 +102,7 @@ function takeLaunchUrl(): boolean {
 }
 
 /**
- * Pont avec le système, monté une seule fois (layout racine), actif seulement dans l'app native :
+ * Pont avec le système, monté une seule fois (`NativeMount`, layout racine), actif seulement dans l'app native :
  * - Universal Links / App Links (`appUrlOpen`) → route de l'app (W6-09) ;
  * - rappels locaux (W6-06) et push natif (W6-07) : synchronisés après la connexion (invité compris),
  *   à chaque retour au premier plan et après la création d'un soin ; annulés à la déconnexion ; une
@@ -319,10 +319,3 @@ export function NativeBridgeEffects() {
     </>
   );
 }
-
-/** Monté dans le layout racine ; rien sur le web (hors export mobile). */
-export function NativeBridge() {
-  return IS_MOBILE_BUILD ? <NativeBridgeEffects /> : null;
-}
-
-export default NativeBridge;

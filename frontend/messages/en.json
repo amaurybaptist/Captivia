@@ -719,7 +719,8 @@
     "errorDescription": "An unexpected problem occurred. You can try again; if it persists, go back to the home page.",
     "retry": "Try again",
     "backHome": "Back to home",
-    "reference": "Reference: {digest}"
+    "reference": "Reference: {digest}",
+    "notFoundElsewhere": "Or open one of these pages"
   },
   "footer": {
     "about": "About",
@@ -732,7 +733,14 @@
     "tagline": "You love them, we remember the rest.",
     "terms": "Terms of use",
     "transparency": "Transparency & affiliation",
-    "description": "Your animals' health record, care reminders and sourced species profiles, in one place."
+    "description": "Your pets’ health record, care reminders and sourced species guides, in one place.",
+    "exploreLabel": "Open to everyone",
+    "species": "Species guides",
+    "habitat": "Habitat studio",
+    "dangers": "Hazards",
+    "guides": "Habitat guides",
+    "quiz": "Quiz",
+    "accessibility": "Accessibility"
   },
   "nav": {
     "species": "Species",
@@ -811,29 +819,72 @@
   },
   "landing": {
     "meta": {
-      "title": "Captivia — your pets' health record and reminders",
-      "description": "Vaccines, treatments, weigh-ins, vet appointments: log them once and Captivia reminds you right on time. Free for one pet, no account needed to start.",
+      "title": "Captivia — your pets’ health record and reminders",
+      "description": "Health record, care reminders, sourced species guides and a 3D habitat studio for dogs, cats, reptiles and fish. Free for one pet, no account needed to start.",
       "ogAlt": "A golden retriever in profile, with the headline: You love them. Captivia remembers the rest.",
       "ogCredit": "Photo: Dietmar Rabich, CC BY-SA 4.0"
     },
     "hero": {
       "titleLead": "You love them.",
       "titleRest": "Captivia remembers the rest.",
-      "lead": "Vaccines, dewormers, weigh-ins, vet visits: log them once and Captivia reminds you when they're due. For a cat, a dog, a rabbit… or a leopard gecko.",
+      "lead": "Your pets’ health record and reminders. Write down a vaccine, a treatment or a water change once; Captivia tells you when it’s due again.",
       "ctaPrimary": "Start for free",
       "ctaSecondary": "I already have an account",
       "reassurance": "No account, no credit card. Free for one pet.",
       "species": "Dogs · cats · rabbits · birds · reptiles · fish",
       "photoAlt": "Tan dog up to its neck in water, looking at the camera in the evening light",
-      "previewCaption": "Captivia's “Today” screen, with sample pets."
+      "previewCaption": "Captivia’s “Today” screen, with sample pets."
+    },
+    "profiles": {
+      "title": "A gecko, an aquarium, an old dog: who lives with you?",
+      "gecko": {
+        "title": "A leopard gecko",
+        "settings": "{basking} under the lamp, {cool} on the cool side: the right settings for the terrarium, with their sources.",
+        "reminders": "A reminder for feeding and for cleaning.",
+        "weight": "Weight on a chart, weigh-in by weigh-in.",
+        "cta": "See the terrarium in 3D"
+      },
+      "aquarium": {
+        "title": "An aquarium",
+        "size": "The right tank before you buy it: {count} neon tetras need at least {litres} L.",
+        "water": "A reminder on water change day.",
+        "settings": "Water at {temperature}, sand, plants: the list of what the species needs.",
+        "cta": "See the aquarium in 3D"
+      },
+      "dog": {
+        "title": "An old dog",
+        "treatment": "A reminder for medication, daily or every few hours.",
+        "vaccines": "The next vaccine shown a month ahead, and a notification on the day.",
+        "print": "Vaccines, doses and weigh-ins on a sheet to print before the appointment.",
+        "cta": "Start the record"
+      }
+    },
+    "paper": {
+      "title": "Why not a paper notebook?",
+      "silent": {
+        "title": "It doesn’t remind you",
+        "body": "Captivia sends you a notification on the day."
+      },
+      "drawer": {
+        "title": "It stays in a drawer",
+        "body": "Captivia opens on your phone, at the vet’s or on holiday."
+      },
+      "answers": {
+        "title": "It has no answers",
+        "body": "Here, every species has its guide: temperature, diet, health, sources cited."
+      },
+      "lost": {
+        "title": "It gets lost",
+        "body": "With a free account, everything is backed up and follows you to another device."
+      },
+      "note": "And if you like paper, you can print the record."
     },
     "sample": {
       "today": "Today",
       "dueToday": "{count, plural, one {task today} other {tasks today}}",
       "overdue": "{count, plural, one {overdue} other {overdue}}",
-      "alertAction": "Book an appointment",
       "markDone": "Mark as done",
-      "timelineLabel": "Today's care",
+      "timelineLabel": "Today’s care",
       "weekLabel": "Coming up",
       "allDay": "All day",
       "status": {
@@ -852,81 +903,111 @@
       },
       "care": {
         "dewormTitle": "Dewormer",
-        "dewormDetail": "Moka · 1 tablet",
+        "dewormDetail": "Moka · tablet",
         "feedTitle": "Feeding",
         "feedDetail": "Pixel · 5 calcium-dusted crickets",
         "terrariumTitle": "Terrarium clean-out",
-        "terrariumDetail": "Pixel · due yesterday",
+        "terrariumDetail": "Pixel · water, hides and floor",
         "weighTitle": "Weigh-in",
-        "weighDetail": "Fleur · before her meal",
-        "hayTitle": "Fresh hay and greens",
-        "hayDetail": "Fleur · 1 bundle, 3 endive leaves",
+        "weighDetail": "Moka · before dinner",
         "vetTitle": "Vet visit",
         "vetDetail": "Moka · Dr Lambert · check-up and vaccine",
         "moltTitle": "Shed check",
-        "moltDetail": "Pixel · moisten the humid hide"
+        "moltDetail": "Pixel · moisten the humid hide",
+        "waterTitle": "Water change",
+        "waterDetail": "Neon tetras · 20% of the volume"
       },
       "lastWeighing": "Last weigh-in",
-      "lastWeighingValue": "4.5 kg · 12 days ago",
       "nextVaccine": "Next vaccine",
-      "nextVaccineValue": "in 6 days",
       "vaccinesTitle": "Vaccines",
-      "vaccineFeline": "Panleukopenia and cat flu",
       "vaccineRabies": "Rabies",
       "vaccineDueSoon": "Booster in 6 days",
       "vaccineUpToDate": "Up to date",
       "weightTitle": "Weight",
-      "weightChart": "Moka's weight curve: from 4.1 kg to 4.5 kg over a year",
-      "appointmentTitle": "Fleur's yearly check-up is due",
-      "appointmentBody": "Last visit 11 months ago.",
-      "geckoName": "Leopard gecko",
-      "geckoFacts": {
-        "hotSpot": "Basking spot",
-        "activity": "Active at",
-        "activityValue": "dusk and dawn",
-        "diet": "Diet",
-        "dietValue": "live insects",
-        "lifespan": "Lifespan in captivity",
-        "lifespanValue": "15–20 years"
-      },
+      "weightChart": "Moka’s weight curve: from {from} to {to} over a year",
       "geckoStatus": "IUCN status",
       "geckoLc": "Least Concern",
       "geckoTipLabel": "Good to know",
-      "geckoTip": "A thinning tail is often the first sign of weight loss: worth mentioning to your vet.",
-      "geckoSources": "Sources: Wikipedia (CC BY-SA 4.0) · GBIF · IUCN Red List",
-      "postCockatielsTime": "2 h ago",
-      "postCockatielsTitle": "Our three cockatiels finally moved into the new aviary",
-      "postQuestionTime": "5 h ago",
-      "postQuestionTitle": "My bearded dragon eats less now the days are getting shorter. Anyone else?",
-      "reactions": "{count, plural, one {# reaction} other {# reactions}}",
-      "replies": "{count, plural, one {# reply} other {# replies}}",
-      "postQuestionBody": "Basking spot is at 34 °C, he drinks normally, but he's been ignoring crickets for a week."
+      "geckoTip": "Losing weight for no reason, or a tail that has become very thin? Take your gecko to the vet.",
+      "vaccineCore": "Leptospirosis",
+      "publicDomain": "Public domain",
+      "geckoDiet": "Diet",
+      "geckoDietValue": "live insects, calcium",
+      "geckoActivity": "Active",
+      "geckoActivityValue": "at night",
+      "geckoLevel": "Level",
+      "geckoLevelValue": "beginner"
     },
     "tour": {
-      "title": "Every treatment logged. Every date kept.",
-      "intro": "Moka, Pixel and Fleur are sample pets. Their screens, though, are the real app.",
+      "title": "Their home, their record, their reminders.",
+      "intro": "Screens from the app, with example animals: Moka the dog, Pixel the leopard gecko and a shoal of neon tetras. Tracking several at once takes Premium.",
       "previewNote": "App preview, sample data",
       "soon": "Coming soon",
       "record": {
         "label": "Health record",
         "title": "Everything your vet will ask for, already written down.",
-        "body": "Vaccines, treatments, weigh-ins and visit notes, dated and in order. The weight curve updates with every weigh-in, and the record prints or shares before the appointment."
+        "body": "Vaccines, treatments, weigh-ins and visits, dated and in order. The weight curve updates with every weigh-in, and you can print the record before the appointment."
       },
       "reminders": {
         "label": "Reminders and calendar",
         "title": "The right reminder, right on time.",
-        "body": "Dewormer every three months, feeding every other day, vaccines once a year: Captivia keeps the schedule and reminds you by notification or email. Your appointments show up in your phone's calendar too."
+        "body": "A tablet every day, a meal every other day, a water change every week: Captivia keeps the schedule and sends you a notification. With a free account, also by email and in your phone’s calendar."
       },
       "species": {
         "label": "Species guides",
         "title": "Sourced answers, not hearsay.",
         "body": "Temperature, diet, behaviour, health, regulations: every guide says what your pet needs, and where the information comes from."
       },
-      "community": {
-        "label": "Community",
-        "title": "Coming soon: fellow pet people.",
-        "body": "Share photos of your pets, ask your questions, answer other people's. Your pet's health record stays private.",
-        "cta": "Join the community"
+      "habitat": {
+        "label": "Habitat studio",
+        "title": "See the terrarium or the aquarium before you buy it.",
+        "body": "Pick one of {count} species and the size of the enclosure: the studio draws the habitat in 3D, to scale, with the temperatures to aim for and a list of what you need. The settings come from cited sources.",
+        "cta": "Open the studio, no account needed"
+      },
+      "more": {
+        "title": "And there’s more",
+        "free": "No account needed",
+        "account": "Free account",
+        "dangers": {
+          "title": "Is it dangerous for your pet?",
+          "body": "Chocolate, grapes, lilies: look up a food or a plant, see what to do and who to call."
+        },
+        "sitter": {
+          "title": "Away for a few days?",
+          "body": "A link shows the day’s care to whoever is looking after your pet. They tick it off, without creating an account."
+        },
+        "lost": {
+          "title": "What if your pet goes missing?",
+          "body": "A notice with a photo, the last known place and how to reach you: a page to share, a poster to print."
+        },
+        "quiz": {
+          "title": "Do you know what they need?",
+          "body": "Questions and photos, with an explanation after every answer."
+        },
+        "community": {
+          "title": "The community",
+          "body": "Photos, questions and answers between pet people. The health record stays private."
+        },
+        "readings": {
+          "title": "Is the water right?",
+          "body": "Log temperature, pH or humidity, and compare them with what your pet needs."
+        },
+        "expenses": {
+          "title": "What about the budget?",
+          "body": "Food, litter, vet: the total for the month and the year."
+        },
+        "habitatGame": {
+          "title": "What’s wrong here?",
+          "body": "A 3D habitat contains common mistakes. Find them, then see why they matter."
+        },
+        "dangerSort": {
+          "title": "Dangerous or not?",
+          "body": "A food, a plant, an animal: you sort them, and the answer comes with its source."
+        },
+        "whoAmI": {
+          "title": "Who am I?",
+          "body": "An animal to guess, one clue at a time."
+        }
       }
     },
     "gallery": {
@@ -956,63 +1037,37 @@
       "horse": "Horse",
       "hen": "Hen"
     },
-    "steps": {
-      "title": "Three steps and you're set.",
-      "one": {
-        "title": "Introduce your pet",
-        "body": "Species, name, date of birth. A photo if you like."
-      },
-      "two": {
-        "title": "Log what matters",
-        "body": "The last vaccine, the current treatment, today's weight. The rest will follow week by week."
-      },
-      "three": {
-        "title": "Let us remind you",
-        "body": "A notification or an email before every due date, and appointments in your calendar."
-      },
-      "cta": "Add my first pet"
-    },
     "offer": {
       "title": "Free for one pet. Premium when the family grows.",
-      "intro": "Start without an account. Create one to back up your data, and switch to Premium the day a second pet arrives.",
       "caption": "What each plan includes",
       "feature": "What you get",
       "guest": "No account",
       "guestPrice": "Free",
-      "guestHint": "On this device",
+      "guestHint": "Deleted after 90 days without a visit",
       "free": "Free account",
       "freePrice": "Free",
       "freeHint": "Backed up and synced",
       "premium": "Premium",
       "premiumPrice": "Monthly or yearly subscription",
       "premiumHint": "Price shown in the app before any purchase",
-      "rows": {
-        "animals": "Pets",
-        "record": "Full health record: vaccines, treatments, weigh-ins",
-        "reminders": "Reminders and care calendar",
-        "species": "Sourced species guides",
-        "sync": "Backup and access from several devices",
-        "qr": "Pet QR code (read-only record)"
-      },
-      "several": "Several",
       "included": "Included",
       "notIncluded": "Not included",
       "keepData": "Starting without an account? The day you create one, your pet and its whole record come with you.",
-      "cta": "Start for free"
+      "cta": "Start for free",
+      "introPremium": "Switch to Premium the day a second pet arrives.",
+      "introPremiumLater": "Premium, for several pets, will arrive with the mobile app.",
+      "premiumPriceLater": "Coming later",
+      "premiumHintLater": "With the mobile app"
     },
     "trust": {
-      "title": "Your pet's record is nobody's business but yours.",
+      "title": "Your pet’s record is nobody’s business but yours.",
       "private": {
         "title": "Private by default",
-        "body": "Nobody but you sees the record. Nothing is published without your consent, even once the community opens."
+        "body": "Only you see the record. You decide what you share, and you can stop at any time."
       },
       "europe": {
-        "title": "Hosted in Europe",
-        "body": "Captivia's server and database are in Frankfurt, Germany."
-      },
-      "sources": {
-        "title": "Sources, not rumours",
-        "body": "Wikipedia, GBIF, the IUCN Red List, CITES: every guide cites its own."
+        "title": "Your data in Frankfurt",
+        "body": "Captivia’s server and database are in Frankfurt, Germany."
       },
       "noAds": {
         "title": "No advertising cookies",
@@ -1030,37 +1085,38 @@
       "suggestions": "Suggested species",
       "results": "{count, plural, one {# guide found} other {# guides found}}",
       "resultsTitle": "Results",
-      "unavailable": "Search is unavailable right now. Please try again in a moment."
+      "unavailable": "Search is unavailable right now. Please try again in a moment.",
+      "suggestionCount": "{count, plural, =0 {No suggestions} one {# suggestion} other {# suggestions}}"
     },
     "faq": {
       "title": "Questions people ask us",
       "free": {
         "q": "Is it really free?",
-        "a": "Yes, for one pet: health record, reminders, calendar and species guides included. Premium is for when you look after several pets; you subscribe in the mobile app, and the price is shown there before any purchase."
+        "a": "Yes, for one pet: health record, reminders, species guides and habitat studio included. Premium is for when you look after several pets.",
+        "premium": "You subscribe in the mobile app, and the price is shown there before any purchase.",
+        "premiumLater": "It will arrive with the mobile app, which isn’t out yet."
       },
       "account": {
         "q": "Do I need an account?",
-        "a": "No. You can start right away, without an account. A free account backs up your data so you can find it on another device."
-      },
-      "upgrade": {
-        "q": "If I create an account later, will I lose what I've logged?",
-        "a": "No. Your pet and its record are attached to your new account, with nothing to re-enter."
+        "a": "No. You start right away, without an account; the record is then deleted after 90 days without a visit. A free account keeps it and brings it to another device."
       },
       "animals": {
         "q": "Which animals can I keep track of?",
-        "a": "Dogs, cats, rabbits and rodents, birds, reptiles, amphibians, fish, horses, poultry… The guides draw on GBIF, the global biodiversity database, and keep growing."
+        "a": "Dogs, cats, rabbits and rodents, birds, reptiles, amphibians, fish, horses, poultry… The guides draw on GBIF, the global biodiversity database, and keep growing. A shoal of fish can share a single record."
       },
       "vet": {
         "q": "Does Captivia replace my vet?",
-        "a": "No, and that's not its job. Captivia helps you forget nothing and arrive at the appointment with a complete history. The health guides tell you what should prompt a visit."
+        "a": "No, and that’s not its job. Captivia helps you keep track of everything and arrive at the appointment with a complete history. The health guides tell you what should prompt a visit."
       },
       "data": {
-        "q": "Where is my pet's data stored?",
+        "q": "Where is my pet’s data stored?",
         "a": "On a server and a database located in Frankfurt, Germany. It is never sold or rented, and you can delete it at any time."
       },
       "devices": {
         "q": "Which devices does Captivia work on?",
-        "a": "Computers, tablets and phones, in the browser. The Android and iOS apps use the same account."
+        "a": "Computers, tablets and phones, in the browser.",
+        "apps": "There is also an app for {platforms}, with the same account.",
+        "iphone": "On iPhone, notifications require adding Captivia to your home screen; create an account first so you find your record there."
       }
     },
     "final": {
@@ -1068,6 +1124,14 @@
       "body": "A name, a species, and the record is open. The reminders will follow.",
       "cta": "Add my first pet",
       "secondary": "I already have an account"
+    },
+    "habitat": {
+      "group": "Group",
+      "groupValue": "{count} or more",
+      "alt": {
+        "leopard": "3D view of a leopard gecko terrarium: deep floor, three hides, a flat stone under the lamp, plants and a water bowl",
+        "neon": "3D view of a neon tetra aquarium: sand, driftwood, tall plants, dead leaves on the bottom and a light unit"
+      }
     }
   },
   "legal": {
@@ -1547,30 +1611,16 @@
     "noMatchBenefit": "Choose “All types” to see every shop."
   },
   "subscription": {
-    "benefitAnimals": "Unlimited animals in « My animals »",
-    "benefitHealth": "Full health record for each animal",
-    "benefitQR": "QR code per animal: when scanned, shows info and health record",
-    "benefits": "With Premium you get:",
-    "currentPlan": "You are already Premium.",
     "monthly": "Monthly",
-    "subscribeError": "Could not activate subscription. Please try again.",
-    "subscribeSuccess": "Subscription activated. You now have access to all Premium features.",
-    "subtitle": "Unlock all Captivia benefits",
-    "title": "Premium subscription",
     "yearly": "Yearly",
-    "inAppOnly": "Subscription available in the Captivia mobile app",
-    "inAppOnlyHint": "Download the app from the App Store or Google Play to subscribe. No payment is offered on the website.",
     "statusTitle": "Your subscription",
     "sourceLabel": "Subscribed via",
     "sourceAPPLE": "App Store",
     "sourceGOOGLE": "Google Play",
     "sourceMANUAL": "Activated by the Captivia team",
-    "renewsOn": "Renews automatically on {date}",
-    "endsOn": "Premium access until {date}",
     "billingIssue": "Payment issue: please update your payment method in the store.",
     "expired": "Your subscription has expired.",
-    "manage": "Manage my subscription",
-    "benefitHabitat": "Habitat studio: move the decor and keep several projects"
+    "manage": "Manage my subscription"
   },
   "transparency": {
     "affiliateIndependence": "Equipment and food recommendations depend on the needs of the species, not on commission rates.",
@@ -1615,7 +1665,7 @@
     "registerTitle": "Sign up",
     "resetPasswordTitle": "Reset password",
     "settingsTitle": "Account",
-    "speciesDescription": "{name}: a complete practical guide to habitat, feeding, behaviour, health and legislation.",
+    "speciesDescription": "{name}: habitat, diet, behaviour, health and regulations.",
     "speciesFallbackDescription": "A practical species guide: habitat, feeding, behaviour, health and legislation.",
     "speciesTitle": "Species guide",
     "storeDescription": "Equipment, food and accessories recommended for the needs of each species, with clearly labelled affiliate links.",
@@ -1637,7 +1687,17 @@
     "habitatGameTitle": "What’s wrong here? Spot the habitat mistakes",
     "habitatGameDescription": "A 3D aquarium or terrarium contains common mistakes. Spot them, read the sourced explanation, then see the habitat fixed. No account needed.",
     "dangersTitle": "Is it toxic for my pet? Foods, plants and medicines",
-    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call."
+    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call.",
+    "legalNoticeTitle": "Legal notice",
+    "legalNoticeDescription": "Who publishes Captivia, who is responsible for its content and who hosts the service.",
+    "privacyTitle": "Privacy policy",
+    "privacyDescription": "What data Captivia stores, why, for how long, with which providers, and how to exercise your rights (GDPR).",
+    "termsTitle": "Terms of use",
+    "termsDescription": "The rules of the Captivia service: account, minimum age, content, public sharing, limits of the information and liability.",
+    "sourcesTitle": "Sources and licences",
+    "sourcesDescription": "The open databases, photos and references Captivia relies on, with their licences and authors.",
+    "accessibilityTitle": "Accessibility",
+    "accessibilityDescription": "The accessibility level Captivia aims for, what we check and the known limits."
   },
   "agenda": {
     "title": "Care agenda",
@@ -1912,55 +1972,69 @@
     "point3": "Sourced species guides to better understand the animals you share your life with."
   },
   "plans": {
-    "title": "A record for each of your animals",
-    "lead": "Captivia is free for one animal, full health record included. Premium lets you follow as many as you like.",
+    "title": "A record for each of your pets",
+    "lead": "Captivia is free for one pet, full health record included. Premium lets you keep track of as many as you like.",
     "currentPlanLabel": "Your plan",
     "yourPlan": "Your plan",
     "freeFooter": "This is your current plan: nothing to pay, no time limit.",
     "newTab": "(new tab)",
     "whereTitle": "Subscribe from the mobile app",
-    "whereText": "Premium is purchased in the Captivia app, through the App Store or Google Play. The website takes no payments.",
+    "whereText": "Premium is purchased in the Captivia app for {platforms}. The website takes no payments.",
     "statusPlan": "Plan",
     "renewsLabel": "Renews on",
     "endsLabel": "Access until",
-    "choiceTitle": "Two plans, the same care",
+    "choiceTitle": "Free or Premium",
     "freeName": "Free",
-    "freeAudience": "For one animal",
+    "freeAudience": "For one pet",
     "freePrice": "€0",
     "freePriceNote": "No time limit, no credit card.",
-    "freePoint1": "Your animal’s full health record",
+    "freePoint1": "Your pet’s full health record",
     "freePoint2": "Reminders, the care agenda and calendar subscription",
-    "freePoint3": "A printable record to hand to your vet",
-    "premiumTag": "Several animals",
-    "premiumAudience": "For all your animals",
+    "freePoint3": "The 3D habitat studio and species guides, with sources",
+    "premiumTag": "Several pets",
+    "premiumAudience": "For all your pets",
     "premiumPrice": "Monthly or yearly subscription",
     "premiumPriceNote": "Price shown in the app before any purchase.",
-    "premiumPoint1": "As many animals as you like, each with its own record and reminders",
-    "premiumPoint2": "A public page and a QR code for each animal",
-    "premiumPoint3": "Breeding records",
+    "premiumPoint1": "As many pets as you like, each with its own record and reminders",
+    "premiumPoint2": "A public page and a QR code for each pet",
+    "premiumPoint3": "Saved habitat projects and breeding records",
     "compareTitle": "What’s included",
     "featureColumn": "Feature",
     "features": {
-      "animals": "Animals followed",
+      "animals": "Pets you can track",
       "record": "Health record: vaccines, treatments, weigh-ins, visits",
-      "reminders": "Reminders, care agenda and calendar subscription",
+      "reminders": "Reminders and care calendar",
       "print": "Printable record for the vet",
-      "species": "Sourced species guides",
+      "species": "Species guides, with sources",
       "export": "Export of all your data",
-      "publicPage": "Public animal page and QR code",
-      "breeding": "Breeding records"
+      "publicPage": "Public page and QR code for your pet",
+      "breeding": "Breeding records",
+      "habitat": "3D habitat studio",
+      "sync": "Backup, several devices, email reminders, phone calendar",
+      "habitatProjects": "Studio: move the decor and keep your projects",
+      "dangers": "Hazards: foods, plants and products",
+      "readings": "Aquarium or terrarium readings",
+      "expenses": "Expense tracking",
+      "sitter": "Link for your pet sitter",
+      "lost": "Lost-pet notice"
     },
     "included": "Included",
     "notIncluded": "Not included",
     "unlimited": "Unlimited",
     "faqTitle": "Good to know",
     "faq1Q": "Where do I subscribe?",
-    "faq1A": "In the Captivia mobile app, with your App Store or Google Play account. The website shows your subscription but sells nothing.",
+    "faq1A": "In the Captivia mobile app, with your store account. The website shows your subscription but sells nothing.",
     "faq2Q": "How do I stop?",
     "faq2A": "Any time, from your store’s subscription settings. Premium stays active until the end of the period already paid.",
     "faq3Q": "What about without an account?",
-    "faq3A": "Trying without an account covers one animal. For Premium, create an account first: your animal and its record are kept.",
-    "storeLinksLabel": "Get the app"
+    "faq3A": "Trying without an account covers one pet. For Premium, create an account first: your pet and its record are kept.",
+    "storeLinksLabel": "Get the app",
+    "premiumPriceNoteLater": "Available with the mobile app, which isn’t out yet.",
+    "whereTitleLater": "Premium will arrive with the mobile app",
+    "whereTextLater": "It isn’t out yet, and the website takes no payments. Until then, your free plan stays the same.",
+    "faq1ALater": "In the Captivia mobile app, once it is out. The website will show your subscription but sells nothing.",
+    "faq3ALater": "Trying without an account covers one pet. Create an account whenever you like: your pet and its record are kept.",
+    "premiumPriceLater": "Coming later"
   },
   "speciesSearch": {
     "title": "Species",
@@ -4487,5 +4561,23 @@
         "cost": "99 USD per incident, follow-up included"
       }
     }
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "lead": "Captivia should work with a keyboard, a screen reader, large text or a dark theme. Here is where we stand.",
+    "levelTitle": "The level we aim for",
+    "levelBody": "We follow the <link>international WCAG 2.2 guidelines</link>, at level AA. No independent body has audited the whole site yet, so we do not claim that it conforms.",
+    "checksTitle": "What we check",
+    "checksAutomated": "The axe-core tool analyses the public pages and the health record pages, in light and dark themes. We fix the defects it rates serious or critical.",
+    "checksKeyboard": "With a keyboard, a link jumps straight to the content, the active element stays visible and the Escape key closes dialogs.",
+    "checksColour": "A status is always written out (done, overdue, too small): colour alone never carries information.",
+    "checksMotion": "Animations stop if your device asks for reduced motion, and zooming in on the page is never blocked.",
+    "limitsTitle": "Known limits",
+    "limitsScene": "The 3D view of the habitat studio is not described to screen readers. The settings, the equipment list and the figures on the page give the same guidance as text.",
+    "limitsReaders": "Not every page has been tried with an actual screen reader yet (VoiceOver, TalkBack, NVDA).",
+    "limitsPhotos": "The photos you add are announced by the animal’s name, not by what they show.",
+    "limitsLegal": "The legal documents are written in French and English; the other languages show the English version.",
+    "contactTitle": "Hit a barrier? Tell us",
+    "contactBody": "Write to <link>{email}</link> with the page, what you were trying to do and the device or tool you were using. If you are missing information, we will send it to you in another form."
   }
 }

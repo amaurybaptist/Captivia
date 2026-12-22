@@ -130,15 +130,15 @@ test.describe('Outils du compte', () => {
     const premium = page.getByRole('article', { name: /Premium/ });
     await expect(free.getByText('Votre formule', { exact: true })).toBeVisible();
     await expect(premium.getByText('Votre formule', { exact: true })).toHaveCount(0);
-    await expect(premium.getByText('Abonnement mensuel ou annuel')).toBeVisible();
-    await expect(premium.getByText('Tarif affiché dans l’app avant tout achat.')).toBeVisible();
+    await expect(premium.getByText('À venir', { exact: true })).toBeVisible();
+    await expect(premium.getByText('Proposé avec l’application mobile, pas encore publiée.')).toBeVisible();
     // Le tarif vient des stores : aucun montant d'abonnement codé en dur, aucun achat sur le site.
     await expect(premium).not.toContainText(/\d+[,.]\d{2}\s?€|€\s?\d/);
     await expect(page.getByRole('button', { name: /s['’]abonner|acheter|payer|restaurer/i })).toHaveCount(0);
-    // L'abonnement se prend dans l'app : fiches des stores (marqueur tant qu'elles ne sont pas publiées).
-    const stores = premium.getByRole('list', { name: 'Télécharger l’application' });
-    await expect(stores).toContainText('App Store');
-    await expect(stores).toContainText('Google Play');
+    // L'abonnement se prend dans l'app : sans fiche publiée, la page n'annonce aucun store et ne montre aucun marqueur.
+    await expect(premium.getByText('Premium arrivera avec l’application mobile')).toBeVisible();
+    await expect(premium.getByRole('list', { name: 'Télécharger l’application' })).toHaveCount(0);
+    await expect(page.getByRole('main')).not.toContainText(/À COMPLÉTER|App Store|Google Play/);
 
     // Comparatif : 1 animal en gratuit, illimité en Premium.
     const table = page.getByRole('table');

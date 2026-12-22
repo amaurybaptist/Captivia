@@ -296,7 +296,7 @@ toutes les vignettes « dégradé + initiale » et les icônes dans des carrés 
 `credit`, sauf `userPhoto` : photo de l'animal prise par son propriétaire), repli en silhouette.
 `creditPlacement` : `caption` (défaut) | `overlay` | `external`. Photos de `public/images/` :
 `photoSources(clé)` (`src/content/photos.ts`) ou directement `CommonsPhoto` (`src/components`),
-dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur par le layout.
+dont les textes alternatifs (`landing.photos.*`) sont transmis au navigateur dans `(app)` et `(auth)` (§ 6.1).
 
 ### 5.11 Composants du quotidien — `ui/AnimalCard`, `Pills`, `Alert`, `Tip`, `Offer`, `MediaCard`
 
@@ -343,7 +343,7 @@ bibliothèque. Une seule série par graphique, en `--accent` ; textes en `--ink`
 ### 6.1 Trois cadres, un par groupe de routes
 
 Le layout `src/app/[locale]/layout.tsx` ne pose aucun cadre : polices, fournisseurs (`AuthProvider`,
-next-intl), `ErrorBoundary` et `NativeBridge` seulement. Chaque groupe de routes
+next-intl), `ErrorBoundary` et `NativeMount` (app installée) seulement. Chaque groupe de routes
 apporte le sien (les groupes ne changent pas les URL) :
 
 | Groupe | Cadre | Pages |
@@ -351,7 +351,12 @@ apporte le sien (les groupes ne changent pas les URL) :
 | `(marketing)` | `MarketingFrame` (`components/frames`) | landing, pages légales, transparence, suppression de compte, **page publique d'un animal** |
 | `(auth)` | `AccountFrame` (`components/frames`) | connexion, inscription, mot de passe oublié / nouveau, vérification d'e-mail, `/sauvegarder` |
 | `(app)` | `AppShell` | aujourd'hui, animaux et carnet, agenda, espèces (fiches, atelier, guides, quiz), communauté, compte, hors ligne, magasin |
-| (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx` (les pages de l'app ont le leur, `(app)/error.tsx`, dans `AppShell`), `not-found.tsx` (et `[...rest]`, qui déclenche la 404) |
+| (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx` (les pages de l'app ont le leur, `(app)/error.tsx`, dans `AppShell`), `not-found.tsx` (`notFound()` appelé par une page), `src/app/global-not-found.tsx` (toute adresse inconnue, rendue côté serveur) |
+
+**Textes envoyés au navigateur** : le layout racine n'envoie que ceux du cadre ; chaque groupe ajoute les
+siens (`RouteMessages`, listes dans `src/lib/route-messages.ts`). Un composant client qui lit un nouvel espace
+de noms hors de `(app)` l'ajoute à la liste de son groupe : `route-messages.test.tsx` suit les imports
+et nomme le texte manquant. Le cadre de `(app)` est `components/frames/AppFrame.tsx`.
 
 `error.tsx` et `not-found.tsx` de `[locale]` remplacent le layout du groupe où l'erreur survient et
 sont rendus directement dans le layout `[locale]` : ils importent donc eux-mêmes `MarketingFrame`
@@ -479,12 +484,28 @@ formulaire sur le papier à gauche (`Field`, `Button`, `Alert`) ; dès 1024 px, 
 
 ### 6.7 Landing (`(marketing)/page.tsx`, `src/components/landing/`)
 
-Accroche + aperçu réel de l'écran « Aujourd'hui » → quatre aperçus (carnet, agenda, fiche,
-communauté « Bientôt ») → espèces en photos → trois étapes → offre (Sans compte / Gratuit /
-Premium) → confiance → recherche de fiches → FAQ → dernier appel. Aperçus composés avec les vrais
-composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (illustration
-`aria-hidden`, légende et crédits). Sections sous la ligne de flottaison montées à l'approche
-(`DeferredMount`) et en `content-visibility: auto`. Textes : `docs/MESSAGING.md`.
+Accroche + aperçu réel de l'écran « Aujourd'hui » → trois foyers (gecko, aquarium, vieux chien) →
+pourquoi pas un carnet papier → atelier d'habitat (`HabitatShowcase`) → trois
+aperçus (carnet, agenda, fiche) → « Et aussi », une ligne par fonction → espèces en photos →
+offre (Sans compte / Gratuit / Premium) → confiance → recherche de fiches → FAQ → dernier
+appel. Aperçus composés avec les vrais composants et les données d'exemple de `landing/sample.ts` dans
+`PreviewFrame` (illustration `aria-hidden`, légende et crédits). Sections sous la ligne de
+flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: auto`. Textes :
+`docs/MESSAGING.md`.
+
+- **Contenu et présentation séparés** : `landing/content.ts` compose les textes, chiffres, liens et l'ordre
+  de chaque section ; `LandingSections.tsx` ne fait que les mettre en page. Une nouvelle direction
+  artistique ne touche que le second.
+- **Fonctions annoncées** : un interrupteur par fonction (`src/lib/shipped-features.ts`).
+- **Jours relatifs** (`CareTimeline` `dayLabel`, `Intl.RelativeTimeFormat`) : la page est produite au
+  build, une date écrite y vieillirait.
+- **Atelier** : vues prises une fois dans la vraie scène, sur fond transparent
+  (`node scripts/capture-habitat.mjs <adresse du site>`), jamais Three.js ici. À refaire quand la scène
+  ou la taille proposée change : un test compare les dimensions aux données. Les chiffres affichés sont
+  lus dans `content/habitat/species.json`.
+- **Offre** : `src/lib/offer.ts`, commun à la page Abonnement.
+- **Liens** : `IntentLink` précharge à l'approche (souris, doigt, clavier), jamais à l'affichage ; pied de
+  page et marque : `prefetch={false}`.
 
 ### 6.8 Pages légales, transparence, page publique, 404
 
@@ -495,8 +516,13 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
 - **Page publique d'un animal** (`(marketing)/animal-public`, jamais indexée) : `Figure` (photo du
   propriétaire ou silhouette), binôme latin, faits en filets, vaccins datés en mono, lien discret vers
   l'essai sans compte. Cadre marketing : la personne qui reçoit un lien découvre le site.
-- **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton, dans
-  `MarketingFrame`.
+- **404** : page de carnet en pointillés, silhouette d'oiseau « fig. 404 », un bouton et trois pages
+  ouvertes à tous, dans `MarketingFrame`. Lisible sans JavaScript, dans la langue de l'adresse.
+- **Accessibilité** (`/accessibilite`) : niveau visé, méthode, limites connues. On n'y écrit pas
+  « conforme » : aucun audit externe n'a été fait. La date de relecture change avec le contenu.
+- **Images de partage** (`src/lib/share-image.tsx`, 1200×630, JPEG) : papier, texte en Fraunces à
+  gauche, photo créditée à droite. Une par langue (`/fr/og.jpg`), une par espèce photographiée
+  (`/og/especes/<espèce>.jpg`), toutes composées au build.
 
 ### 6.9 Communauté (`(app)/communaute`, `src/components/community/`)
 
@@ -628,7 +654,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
 - **Pont « mode sombre », palette remappée, alias `--captivia-*`, `tailwind.config.ts` supprimés** ;
   palette Tailwind remise à zéro (`--color-*: initial`) ; garde-fou grep en CI (§ 9).
 - **Photos Commons sur les écrans de compte et l'essai** (`CommonsPhoto`), crédit en légende ;
-  `landing.photos` transmis au navigateur par le layout.
+  `landing.photos` transmis au navigateur dans ces deux groupes.
 - **« Bon à savoir »** : lecture des champs réels de l'API (`tempMin/tempMax`,
   `humidityMin/humidityMax`) via `formatRange` partagé (`lib/units.ts`) ; le jeu d'essai suit.
 - **Dates** : format long court partout dans la fiche animal ; colonne de frise élargie.
@@ -658,7 +684,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
 
 - **`SiteChrome` supprimé**, ainsi que `APP_ROUTE_GROUP` / `MARKETING_ROUTE_GROUP` : plus de cadre
   deviné d'après le segment actif. Le layout racine ne garde que `<html>`, polices, fournisseurs,
-  `ErrorBoundary` et `NativeBridge` ; chaque groupe pose son cadre (§ 6.1).
+  `ErrorBoundary` et `NativeMount` ; chaque groupe pose son cadre (§ 6.1).
 - **Groupe `(auth)` plutôt que `(marketing)`** pour les six écrans de compte. Le cadre marketing
   affichait « Connexion » et « S'inscrire » au-dessus d'un formulaire de connexion ou d'inscription,
   une navigation complète qui détourne d'une tâche à une seule issue, et un pied de six liens plus une
@@ -673,7 +699,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
   sans layout de groupe, ils portent leur cadre ; `SiteFooter` devient isomorphe (`useTranslations`)
   pour être importable depuis le composant client `error.tsx`.
 - **Export mobile** : les routes miroir de `mobile/app/` suivent les groupes
-  (`mobile/app/[locale]/(marketing)/animal-public/`) ; `[...rest]` reste écarté du build.
+  (`mobile/app/[locale]/(marketing)/animal-public/`) ; `global-not-found.tsx` est écarté du build.
 
 ### 10.8 Choix du thème (octobre 2026)
 
@@ -689,8 +715,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
   l'injecte lui-même dans l'en-tête. Un `<head>` explicite contenant ce script provoquait une
   erreur d'hydratation uniquement sur le déploiement de production, malgré un aperçu valide.
 
-**Reste à faire** (hors design) : dater les aperçus de la landing (`SAMPLE_TODAY`, fixe) si l'on
-veut qu'ils suivent le jour courant. La locale `pt` est du
+La locale `pt` est du
 **portugais européen (pt-PT, AO90)** : « palavra-passe », « eliminar », « guardar », « subscrição »,
 « ficheiro », « telemóvel », « ecrã », « boletim de saúde » ; adresse en « o seu », impératif à la
 3e personne, enclise (« Inscreva-se »), jamais de gérondif (« a fazer », pas « fazendo »).

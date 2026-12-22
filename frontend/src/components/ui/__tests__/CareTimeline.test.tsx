@@ -61,6 +61,22 @@ describe('ui/CareTimeline', () => {
     expect(third.querySelector('time')).toHaveTextContent('Journée');
   });
 
+  it('jour relatif : écrit une fois par jour, sans <time> qui annoncerait une date inventée', () => {
+    renderTimeline({
+      items: [
+        { ...items[0], dayLabel: 'demain' },
+        { ...items[1], dayLabel: 'demain' },
+        { ...items[2], dayLabel: 'dans 3 jours' },
+      ],
+    });
+    const [first, second, third] = screen.getAllByRole('listitem');
+    expect(document.querySelector('time')).toBeNull();
+    expect(first).toHaveTextContent(/demain\s*08:00/);
+    expect(second).not.toHaveTextContent('demain');
+    expect(second).toHaveTextContent('20:00');
+    expect(third).toHaveTextContent(/dans 3 jours\s*Journée/);
+  });
+
   it('soin sauté : titre barré ; action propre à une entrée', () => {
     renderTimeline({
       items: [

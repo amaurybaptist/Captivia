@@ -21,8 +21,6 @@ export function buildEnContent(locale: string): LegalContent {
   return {
     legalNotice: {
       title: 'Legal notice',
-      description:
-        'Publisher identity, publication director and hosting providers of the Captivia service (French law on confidence in the digital economy, art. 6 III).',
       sections: [
         {
           id: 'publisher',
@@ -136,8 +134,6 @@ export function buildEnContent(locale: string): LegalContent {
 
     privacy: {
       title: 'Privacy policy',
-      description:
-        'Data processed by Captivia, purposes, legal bases, processors, retention periods, trackers and how to exercise your rights (GDPR).',
       sections: [
         {
           id: 'controller',
@@ -424,8 +420,6 @@ export function buildEnContent(locale: string): LegalContent {
 
     terms: {
       title: 'Terms of use',
-      description:
-        'Rules for accessing and using the Captivia service: account, minimum age, content, public sharing, limits of the information provided and liability.',
       sections: [
         {
           id: 'purpose',
@@ -609,8 +603,6 @@ export function buildEnContent(locale: string): LegalContent {
 
     sources: {
       title: 'Sources and licences',
-      description:
-        'Open data sources used by Captivia (Wikipedia, Wikidata, GBIF, Open Pet Food Facts, Species+/CITES, PubMed…), licences and attributions.',
       sections: [
         {
           id: 'principle',

@@ -10,6 +10,8 @@ export interface StoreLink {
   key: 'appStore' | 'googlePlay';
   /** Nom de marque du store (non traduit). */
   name: string;
+  /** Système des appareils servis par ce store. */
+  platform: 'iOS' | 'Android';
   /** URL https de la fiche, ou marqueur `[À COMPLÉTER : …]`. */
   href: string;
 }
@@ -29,11 +31,13 @@ export function storeLinks(): StoreLink[] {
     {
       key: 'appStore',
       name: 'App Store',
+      platform: 'iOS',
       href: httpsUrl(process.env.NEXT_PUBLIC_APP_STORE_URL, '[À COMPLÉTER : lien App Store]'),
     },
     {
       key: 'googlePlay',
       name: 'Google Play',
+      platform: 'Android',
       href: httpsUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL, '[À COMPLÉTER : lien Google Play]'),
     },
   ];
@@ -42,4 +46,9 @@ export function storeLinks(): StoreLink[] {
 /** Vrai tant que le lien n'est pas renseigné. */
 export function isPendingStoreLink(link: StoreLink): boolean {
   return isLegalMarker(link.href);
+}
+
+/** Stores où l'app est publiée. Seuls ceux-là sont nommés sur le site : liste vide, aucune app annoncée. */
+export function publishedStoreLinks(): StoreLink[] {
+  return storeLinks().filter((link) => !isPendingStoreLink(link));
 }
