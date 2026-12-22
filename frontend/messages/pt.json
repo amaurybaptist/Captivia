@@ -2036,7 +2036,7 @@
         "body": "Outra pessoa da equipa tem de tomar esta decisão."
       },
       "sameOperator": {
-        "title": "Foi você que tomou a primeira decisão",
+        "title": "A primeira decisão foi sua",
         "body": "O recurso é analisado por outra pessoa da equipa."
       },
       "statementRequired": {
@@ -2700,7 +2700,7 @@
       "appealDeleted": "O conteúdo foi apagado: anular a decisão não o faz voltar. O membro poderá publicá-lo de novo.",
       "blockedBy": {
         "OWN_CASE": "Este recurso é seu: outra pessoa da equipa vai analisá-lo.",
-        "SAME_OPERATOR": "Foi você que tomou a decisão contestada: outra pessoa da equipa vai analisar este recurso."
+        "SAME_OPERATOR": "A decisão contestada é sua: outra pessoa da equipa vai analisar este recurso."
       }
     }
   },
