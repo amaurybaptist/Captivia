@@ -63,7 +63,8 @@ export interface SceneMarker {
   reading?: string;
   tone?: SceneTag['tone'];
 }
-export type MarkerState = 'open' | 'picked' | 'found' | 'missed' | 'wrong';
+/** `due` : une erreur connue que la réparation n'a pas encore atteinte. */
+export type MarkerState = 'open' | 'due' | 'picked' | 'found' | 'missed' | 'wrong';
 export interface SceneTag {
   id: string;
   text: string;

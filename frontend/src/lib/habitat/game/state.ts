@@ -28,6 +28,8 @@ const SHELTERS = ['hide_warm', 'hide_cool', 'hide_humid', 'caves', 'cork_bark', 
 const BARE = [...SHELTERS, 'floating_plants', 'leaf_litter', 'moss', 'smooth_rocks'];
 /** Diamètre dessiné quand la roue convient ; la citation (docs/HABITAT-JEU.json) en donne le minimum. */
 const RIGHT_WHEEL_CM = 31;
+/** Le minimum publié, 12 pouces. */
+export const MIN_WHEEL_CM = 30.5;
 const DRAWN_WHEEL_CM = 30;
 const SMALL_WHEEL_CM = 18;
 /** Au-delà, la scène ne dessine plus tous les animaux posés : le nombre annoncé se compte à l'image. */

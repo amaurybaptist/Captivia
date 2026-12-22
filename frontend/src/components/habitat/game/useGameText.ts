@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { grossLitres, isAquatic } from '@/lib/habitat/studio/sizing';
 import { habitatSpeciesName } from '@/lib/habitat/studio/species';
 import type { HabitatSpecies } from '@/lib/habitat/studio/types';
-import { humidityRange, minimumFor, sceneOf, sheltersIn, speciesOf, wholeGrounds } from '@/lib/habitat/game/state';
+import { humidityRange, MIN_WHEEL_CM, minimumFor, sceneOf, sheltersIn, speciesOf, wholeGrounds } from '@/lib/habitat/game/state';
 import type { HabitatState, Proof, Topic } from '@/lib/habitat/game/types';
 import { formatDimensions, formatNeed } from '../studio/format';
 
@@ -117,6 +117,8 @@ export function useGameText() {
           return `${nf.format(water!.salinityMin!)}–${nf.format(water!.salinityMax!)}`;
         case 'humidity':
           return formatNeed(locale, ...humidityRange(species), '%')!;
+        case 'wheel':
+          return t('expected.atLeast', { size: t('values.wheel', { size: unit(MIN_WHEEL_CM, 'cm') }) });
         case 'company':
           return social?.groupMin && social.mode !== 'pair' ? t('expected.group', { count: social.groupMin }) : value(right, topic);
         default:

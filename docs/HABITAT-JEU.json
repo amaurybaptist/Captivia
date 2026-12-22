@@ -177,7 +177,7 @@
       { "fault": "heat_high", "text": "reasons.out_of_range", "quote": "Basking area temperature: 85-90°F (29-32°C)" },
       { "fault": "humidity_low", "text": "warnings.humidity_extremes" },
       { "fault": "uvb_missing", "text": "warnings.uvb_vital" },
-      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "it’s best to always keep a bowl of clean water available on the feeding ledge" }
+      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Versteckplatz; mehrere verzweigte Kletteräste; Wasserbecken" }
     ],
     "chameleon": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "the minimum recommended enclosure size for a single veiled chameleon is" },

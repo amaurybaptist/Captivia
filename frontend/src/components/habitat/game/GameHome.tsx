@@ -35,7 +35,7 @@ function DailyCard({ owner, today, onDaily }: Pick<GameHomeProps, 'owner' | 'tod
     <Card as="section" title={t('daily.title')} titleId="habitat-game-daily">
       <div className="grid gap-5">
         <div className="mx-auto w-full max-w-md">
-          <StudioPlan dimensions={dimensions} items={items} markers={[]} measures={measures} title={studio('plan.title', { species: name, size: formatDimensions(locale, dimensions) })} />
+          <StudioPlan legible dimensions={dimensions} items={items} markers={[]} measures={measures} title={studio('plan.title', { species: name, size: formatDimensions(locale, dimensions) })} />
         </div>
         <div className="grid gap-1">
           <p className="m-0 font-display text-h4 font-semibold text-ink">{name}</p>

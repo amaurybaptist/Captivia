@@ -130,21 +130,13 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
   }, [veil]);
 
   const measures = { width: text.centimetres(dimensions.width), depth: text.centimetres(dimensions.depth), height: text.centimetres(dimensions.height) };
-  const [pixels, setPixels] = useState<number | undefined>();
-  const frame = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!frame.current || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(([entry]) => setPixels(Math.round(entry.contentRect.width) - 32));
-    observer.observe(frame.current);
-    return () => observer.disconnect();
-  }, []);
   const drawing: ReactNode = (
-    <StudioPlan pixels={pixels} dimensions={dimensions} items={items} markers={markers} measures={measures} onSelect={touch} title={studio('plan.title', { species: text.name(species.id), size: formatDimensions(locale, dimensions) })} />
+    <StudioPlan legible dimensions={dimensions} items={items} markers={markers} measures={measures} onSelect={touch} title={studio('plan.title', { species: text.name(species.id), size: formatDimensions(locale, dimensions) })} />
   );
 
   return (
     <div className="habitat-studio-stage">
-      <figure ref={frame} className="habitat-studio-frame habitat-game-frame m-0" data-layout={species.layout}>
+      <figure className="habitat-studio-frame habitat-game-frame m-0" data-layout={species.layout}>
         {sceneOn ? (
           <ErrorBoundary fallback={<Fallen onFailure={onFailure}><div className="habitat-game-plan">{drawing}</div></Fallen>}>
             <StudioScene
@@ -172,7 +164,7 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
         )}
         {veil ? <div aria-hidden="true" className="habitat-game-veil" style={{ backgroundImage: `url(${veil})` }} /> : null}
       </figure>
-      <p role="status" className="noprint m-0 text-meta text-ink-2">
+      <p role="status" className={supported ? 'sr-only' : 'noprint m-0 text-meta text-ink-2'}>
         {supported ? null : t('planHint')}
       </p>
       {!supported ? null : (

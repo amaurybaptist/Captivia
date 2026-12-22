@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, buttonClasses } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -29,7 +29,7 @@ function marksOf(scenario: Scenario, round: GameRound, repaired: number, status:
     return scenario.rows.map((topic) => ({ topic, number: number(topic), state: round.picks.includes(topic) ? 'picked' : 'open' }));
   }
   // Chaque erreur réparée passe au vert ; une fois tout réparé, il ne reste que des points réglés.
-  if (round.phase === 'repaired') return scenario.faults.map(({ topic }, i) => ({ topic, number: number(topic), state: i < repaired ? 'found' : 'open' }));
+  if (round.phase === 'repaired') return scenario.faults.map(({ topic }, i) => ({ topic, number: number(topic), state: i < repaired ? 'found' : 'due' }));
   const { found, missed, wrong } = judge(scenario, round.answers[round.answers.length - 1] ?? []);
   return (['found', 'missed', 'wrong'] as const).flatMap((state) => ({ found, missed, wrong })[state].map((topic) => ({ topic, number: number(topic), state, status: status(state) })));
 }
@@ -78,8 +78,8 @@ export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave 
   );
   const changedAt = useRef(-SETTLE_MS);
   useEffect(() => {
-    if (phase !== initial.phase || answers.length !== initial.answers.length) changedAt.current = performance.now();
-  }, [answers.length, initial, phase]);
+    changedAt.current = performance.now();
+  }, [answers.length, phase]);
   // L'heure du geste, pas celle de son traitement : une scène qui se construit peut le retarder.
   const tooSoon = (event: { timeStamp: number }) => event.timeStamp - changedAt.current < SETTLE_MS;
   /** Si la scène a défilé hors de vue, elle revient : c'est elle qui change. */
@@ -132,7 +132,19 @@ export function GamePlay({ initial, onChange, onNewRound, onResumeFree, onLeave 
     // Réparer ou revoir l'habitat de départ ne déplace rien ; changer d'habitat, si.
   }, [index, searching, finished]);
 
-  if (finished) return <GameSummary round={round} scenarios={scenarios} onNewRound={onNewRound} onResumeFree={onResumeFree} onLeave={onLeave} />;
+  if (finished) {
+    // Le second toucher de « Voir le bilan » ne doit ni ouvrir l'atelier ni relancer une partie.
+    const settle = (event: MouseEvent) => {
+      if (!tooSoon(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    return (
+      <div onClickCapture={settle}>
+        <GameSummary round={round} scenarios={scenarios} onNewRound={onNewRound} onResumeFree={onResumeFree} onLeave={onLeave} />
+      </div>
+    );
+  }
 
   const species = speciesOf(scenario.speciesId);
   const adult = text.adult(species);

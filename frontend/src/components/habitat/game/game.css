@@ -82,7 +82,7 @@
 }
 
 /* Repères : la forme change avec l'état, pas seulement la couleur. */
-.habitat-game-frame .habitat-studio-marker[data-state='open'] {
+.habitat-game-frame .habitat-studio-marker:is([data-state='open'], [data-state='due']) {
   background: var(--surface);
   color: var(--ink);
   border-color: var(--accent);

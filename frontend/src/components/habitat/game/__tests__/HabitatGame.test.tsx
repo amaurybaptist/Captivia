@@ -244,6 +244,30 @@ describe('Qu’est-ce qui cloche ?', () => {
     expect(readRound('free', 'appareil', today)).toMatchObject({ phase: 'search', hinted: 0 });
   });
 
+  it.each([
+    ['answer', 'Réparer l’habitat', 'Revoir les erreurs'],
+    ['repaired', 'Revoir les erreurs', 'Réparer l’habitat'],
+  ] as const)('une partie reprise en phase %s ignore aussi le double toucher', async (phase, first, second) => {
+    saveRound('free', 'appareil', { ...newRound('free', 'abc'), phase, answers: [['size']] });
+    mockGo('/jeu/habitat?partie=libre');
+    open();
+    await press(first);
+    await press(second);
+    await press(first, true);
+    expect(readRound('free', 'appareil', today)?.phase).toBe(phase);
+  });
+
+  it('le second toucher de « Voir le bilan » ne relance pas une partie', async () => {
+    saveRound('daily', 'appareil', { ...newRound('daily', today), phase: 'repaired', answers: [['size']] });
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    await press('Voir le bilan');
+    await press('Faire une partie libre', true);
+    expect(readRound('free', 'appareil', today)).toBeNull();
+    await press('Faire une partie libre');
+    expect(readRound('free', 'appareil', today)).not.toBeNull();
+  });
+
   it('Entrée coche la ligne au lieu de valider une réponse incomplète', () => {
     mockGo('/jeu/habitat?partie=jour');
     open();
