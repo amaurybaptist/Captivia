@@ -107,65 +107,9 @@ describe('GbifService', () => {
       await expect(service.getVernacularNames('1')).resolves.toEqual([]);
     });
 
-    it('getIucn et getMetrics renvoient le corps tel quel', async () => {
-      http.get.mockResolvedValue({ data: { iucnRedListCategory: 'LC' } });
-      await expect(service.getIucn('1')).resolves.toEqual({
-        iucnRedListCategory: 'LC',
-      });
-      expect(http.get).toHaveBeenCalledWith('gbif', `${BASE}/species/1/iucn`);
-      await service.getMetrics('1');
-      expect(http.get).toHaveBeenCalledWith(
-        'gbif',
-        `${BASE}/species/1/metrics`,
-      );
-    });
-
-    it('getDistributions et getMedia renvoient results', async () => {
+    it('getMedia renvoie results', async () => {
       http.get.mockResolvedValue({ data: { results: [{ x: 1 }] } });
-      await expect(service.getDistributions('1')).resolves.toEqual([{ x: 1 }]);
       await expect(service.getMedia('1')).resolves.toEqual([{ x: 1 }]);
-    });
-
-    it('countOccurrences normalise le compteur', async () => {
-      http.get.mockResolvedValue({
-        data: { count: '1000', limit: 1, offset: 0 },
-      });
-      await expect(service.countOccurrences('1')).resolves.toEqual({
-        count: 1000,
-        limit: 1,
-        offset: 0,
-      });
-      expect(http.get).toHaveBeenCalledWith(
-        'gbif',
-        `${BASE}/occurrence/search`,
-        { params: { speciesKey: '1', limit: 1 } },
-      );
-    });
-  });
-
-  describe('checkApiHealth', () => {
-    it('healthy quand GBIF répond (une seule tentative, sans retry)', async () => {
-      http.get.mockResolvedValue({ data: { count: 0 } });
-
-      const result = await service.checkApiHealth();
-
-      expect(result).toMatchObject({ status: 'healthy', circuit: 'closed' });
-      expect(http.get).toHaveBeenCalledWith(
-        'gbif',
-        `${BASE}/occurrence/search`,
-        expect.objectContaining({ retry: false }),
-      );
-    });
-
-    it('unhealthy (avec état du disjoncteur) quand GBIF ne répond pas', async () => {
-      http.get.mockRejectedValue(new Error('Network error'));
-      http.circuitState.mockReturnValue('open');
-
-      await expect(service.checkApiHealth()).resolves.toEqual({
-        status: 'unhealthy',
-        error: 'Network error',
-        circuit: 'open',
-      });
     });
   });
 });

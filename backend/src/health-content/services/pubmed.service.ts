@@ -151,50 +151,6 @@ export class PubmedService {
     }
   }
 
-  async getArticleAbstract(pmid: string): Promise<string | null> {
-    if (!PMID_REGEX.test(pmid)) return null;
-    const cacheKey = `${this.cachePrefix}abstract:${pmid}`;
-
-    // Check cache
-    const cached = await this.cacheService.get(cacheKey);
-    if (cached) {
-      return cached as string;
-    }
-
-    try {
-      const response = await this.http.get(
-        'pubmed',
-        `${this.baseUrl}/efetch.fcgi`,
-        {
-          params: {
-            db: 'pubmed',
-            id: pmid,
-            retmode: 'xml',
-            ...this.ncbiParams(),
-          },
-        },
-      );
-
-      // Basic XML parsing (in production, use a proper XML parser)
-      const abstractMatch = String(response.data).match(
-        /<AbstractText[^>]*>(.*?)<\/AbstractText>/s,
-      );
-      const abstract = abstractMatch ? abstractMatch[1] : null;
-
-      if (abstract) {
-        // Cache for 7 days
-        this.cacheService.set(cacheKey, abstract, 604800);
-      }
-
-      return abstract;
-    } catch (error) {
-      this.logger.error(
-        `PubMed abstract fetch error: ${describeHttpError(error)}`,
-      );
-      return null;
-    }
-  }
-
   async searchBySpeciesAndDisease(
     scientificName: string,
     disease?: string,

@@ -145,16 +145,4 @@ export class LegislationService {
       throw e;
     }
   }
-
-  async searchSpeciesPlus(scientificName: string) {
-    return this.speciesPlusService.searchByScientificName(scientificName);
-  }
-
-  async getCitesLegislation(taxonId: number) {
-    return this.speciesPlusService.getCitesLegislation(taxonId);
-  }
-
-  async getEULegislation(taxonId: number) {
-    return this.speciesPlusService.getEULegislation(taxonId);
-  }
 }

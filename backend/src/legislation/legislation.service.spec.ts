@@ -279,48 +279,4 @@ describe('LegislationService', () => {
       ).rejects.toThrow('boom');
     });
   });
-
-  describe('searchSpeciesPlus', () => {
-    it('should search Species+ by scientific name', async () => {
-      const mockResults = [{ id: 1, name: 'Boa constrictor' }];
-      mockSpeciesPlusService.searchByScientificName.mockResolvedValue(
-        mockResults,
-      );
-
-      const result = await service.searchSpeciesPlus('Boa constrictor');
-
-      expect(result).toEqual(mockResults);
-      expect(
-        mockSpeciesPlusService.searchByScientificName,
-      ).toHaveBeenCalledWith('Boa constrictor');
-    });
-  });
-
-  describe('getCitesLegislation', () => {
-    it('should get CITES legislation by taxon ID', async () => {
-      const mockCites = { appendix: 'II', listing: 'active' };
-      mockSpeciesPlusService.getCitesLegislation.mockResolvedValue(mockCites);
-
-      const result = await service.getCitesLegislation(12345);
-
-      expect(result).toEqual(mockCites);
-      expect(mockSpeciesPlusService.getCitesLegislation).toHaveBeenCalledWith(
-        12345,
-      );
-    });
-  });
-
-  describe('getEULegislation', () => {
-    it('should get EU legislation by taxon ID', async () => {
-      const mockEU = { annex: 'B', restrictions: [] };
-      mockSpeciesPlusService.getEULegislation.mockResolvedValue(mockEU);
-
-      const result = await service.getEULegislation(12345);
-
-      expect(result).toEqual(mockEU);
-      expect(mockSpeciesPlusService.getEULegislation).toHaveBeenCalledWith(
-        12345,
-      );
-    });
-  });
 });

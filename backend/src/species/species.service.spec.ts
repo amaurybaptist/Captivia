@@ -47,15 +47,6 @@ describe('SpeciesService', () => {
         ...item,
       }),
     );
-    mockTransformerService.transformVernacularNames.mockImplementation(
-      (arr: Array<{ language: string; name: string }> | null | undefined) => ({
-        results: (arr ?? [])
-          .filter((v) => v.language === 'french')
-          .map((v) => v.name),
-        source: 'gbif',
-        cachedAt: new Date(),
-      }),
-    );
     mockTransformerService.transformMedia.mockImplementation(
       (arr: unknown[] | null | undefined) => arr ?? [],
     );
@@ -345,109 +336,6 @@ describe('SpeciesService', () => {
     });
   });
 
-  describe('getVernacularNames', () => {
-    it('should get vernacular names from GBIF', async () => {
-      const gbifNames = [
-        { language: 'french', name: 'Boa constrictor' },
-        { language: 'english', name: 'Boa Constrictor' },
-      ];
-
-      mockCacheService.get.mockReturnValue(null);
-      mockGbifService.getVernacularNames.mockResolvedValue(gbifNames);
-
-      const result = await service.getVernacularNames('1');
-
-      expect(result).toEqual({
-        results: ['Boa constrictor'],
-        source: 'gbif',
-      });
-      expect(mockGbifService.getVernacularNames).toHaveBeenCalledWith('1');
-      expect(mockCacheService.set).toHaveBeenCalledWith(
-        'vernacular:1',
-        expect.any(Object),
-        43200,
-      );
-    });
-
-    it('should return cached vernacular names when available', async () => {
-      const cachedResult = {
-        results: ['Boa constrictor'],
-        source: 'cache',
-        cachedAt: new Date(),
-      };
-
-      mockCacheService.get.mockReturnValue(cachedResult);
-
-      const result = await service.getVernacularNames('1');
-
-      expect(result).toEqual({
-        results: ['Boa constrictor'],
-        source: 'cache',
-      });
-      expect(mockGbifService.getVernacularNames).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('getIucn', () => {
-    it('should get IUCN status for species', async () => {
-      const mockIucn = {
-        iucnRedListCategory: 'LC',
-      };
-
-      mockGbifService.getIucn.mockResolvedValue(mockIucn);
-
-      const result = await service.getIucn('1');
-
-      expect(result).toEqual(mockIucn);
-      expect(mockGbifService.getIucn).toHaveBeenCalledWith('1');
-      expect(mockCacheService.set).toHaveBeenCalledWith(
-        'iucn:1',
-        mockIucn,
-        86400,
-      );
-    });
-  });
-
-  describe('getDistributions', () => {
-    it('should get distribution data for species', async () => {
-      const mockDistributions = [
-        {
-          country: 'France',
-          countryCode: 'FR',
-        },
-      ];
-
-      mockCacheService.get.mockReturnValue(null);
-      mockGbifService.getDistributions.mockResolvedValue(mockDistributions);
-
-      const result = await service.getDistributions('1');
-
-      expect(result).toEqual(mockDistributions);
-      expect(mockGbifService.getDistributions).toHaveBeenCalledWith('1');
-      expect(mockCacheService.set).toHaveBeenCalledWith(
-        'distributions:1',
-        mockDistributions,
-        86400,
-      );
-    });
-
-    it('should return cached distributions when available', async () => {
-      const mockDistributions = [
-        {
-          country: 'France',
-          countryCode: 'FR',
-        },
-      ];
-
-      mockCacheService.get.mockReturnValue(mockDistributions);
-
-      const result = await service.getDistributions('1');
-
-      expect(result).toEqual(mockDistributions);
-      expect(mockGbifService.getDistributions).not.toHaveBeenCalled();
-    });
-  });
-
   describe('getMedia', () => {
     it('should get media for species from GBIF', async () => {
       const mockMedia = [
@@ -494,99 +382,6 @@ describe('SpeciesService', () => {
         source: 'cache',
       });
       expect(mockGbifService.getMedia).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('getMetrics', () => {
-    it('should get metrics for species', async () => {
-      const mockMetrics = {
-        occurrences: 1000,
-        observations: 500,
-        lastUpdated: new Date('2026-01-31'),
-      };
-
-      mockCacheService.get.mockReturnValue(null);
-      mockGbifService.getMetrics.mockResolvedValue(mockMetrics);
-
-      const result = await service.getMetrics('1');
-
-      expect(result).toEqual(mockMetrics);
-      expect(mockGbifService.getMetrics).toHaveBeenCalledWith('1');
-      expect(mockCacheService.set).toHaveBeenCalledWith(
-        'metrics:1',
-        mockMetrics,
-        604800,
-      );
-    });
-
-    it('should return cached metrics when available', async () => {
-      const mockMetrics = {
-        occurrences: 1000,
-        observations: 500,
-        lastUpdated: new Date('2026-01-31'),
-      };
-
-      mockCacheService.get.mockReturnValue(mockMetrics);
-
-      const result = await service.getMetrics('1');
-
-      expect(result).toEqual(mockMetrics);
-      expect(mockGbifService.getMetrics).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('countOccurrences', () => {
-    it('should count occurrences for species', async () => {
-      const mockCount = {
-        count: 1000,
-        limit: 20,
-        offset: 0,
-      };
-
-      mockCacheService.get.mockReturnValue(null);
-      mockGbifService.countOccurrences.mockResolvedValue(mockCount);
-
-      const result = await service.countOccurrences('1');
-
-      expect(result).toEqual(mockCount);
-      expect(mockGbifService.countOccurrences).toHaveBeenCalledWith('1');
-      expect(mockCacheService.set).toHaveBeenCalledWith(
-        'occurrences:1',
-        mockCount,
-        604800,
-      );
-    });
-
-    it('should return cached count when available', async () => {
-      const mockCount = {
-        count: 1000,
-        limit: 20,
-        offset: 0,
-      };
-
-      mockCacheService.get.mockReturnValue(mockCount);
-
-      const result = await service.countOccurrences('1');
-
-      expect(result).toEqual(mockCount);
-      expect(mockGbifService.countOccurrences).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('clearCacheForSpecies', () => {
-    it('should clear cache for all keys related to species', () => {
-      mockCacheService.clearKey.mockImplementation(jest.fn());
-
-      service.clearCacheForSpecies('1');
-
-      expect(mockCacheService.clearKey).toHaveBeenCalledTimes(7);
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('iucn:1');
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('species:1');
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('media:1');
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('vernacular:1');
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('distributions:1');
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('metrics:1');
-      expect(mockCacheService.clearKey).toHaveBeenCalledWith('occurrences:1');
     });
   });
 
@@ -903,12 +698,10 @@ describe('SpeciesService', () => {
       });
 
       it('panne sans cache → 503 (jamais 500) et rien en cache', async () => {
-        mockGbifService.getDistributions.mockRejectedValue(
-          upstreamHttpError(502),
-        );
+        mockGbifService.getMedia.mockRejectedValue(upstreamHttpError(502));
 
         const error = (await service
-          .getDistributions('1')
+          .getMedia('1')
           .catch((e: unknown) => e)) as HttpException;
 
         expect(error).toBeInstanceOf(HttpException);
@@ -917,32 +710,14 @@ describe('SpeciesService', () => {
       });
 
       it('disjoncteur ouvert + cache périmé → valeurs périmées servies', async () => {
-        mockGbifService.getVernacularNames.mockRejectedValue(
+        mockGbifService.getMedia.mockRejectedValue(
           new ExternalUnavailableError('gbif'),
         );
-        mockCacheService.getStale.mockReturnValue({ results: ['Boa'] });
+        mockCacheService.getStale.mockReturnValue({ results: ['photo'] });
 
-        await expect(service.getVernacularNames('1')).resolves.toEqual({
-          results: ['Boa'],
-          source: 'stale-cache',
+        await expect(service.getMedia('1')).resolves.toMatchObject({
+          results: ['photo'],
         });
-
-        mockGbifService.getMetrics.mockRejectedValue(
-          new ExternalUnavailableError('gbif'),
-        );
-        mockCacheService.getStale.mockReturnValue({ usage: 1 });
-        await expect(service.getMetrics('1')).resolves.toEqual({ usage: 1 });
-
-        mockGbifService.getIucn.mockRejectedValue(
-          new ExternalUnavailableError('gbif'),
-        );
-        mockCacheService.getStale.mockReturnValue({
-          iucnRedListCategory: 'LC',
-        });
-        await expect(service.getIucn('1')).resolves.toEqual({
-          iucnRedListCategory: 'LC',
-        });
-
         expect(mockCacheService.set).not.toHaveBeenCalled();
       });
     });

@@ -32,15 +32,13 @@ describe('PubmedService (résilience)', () => {
     delete process.env.NCBI_EMAIL;
   });
 
-  it('esearch → esummary → efetch passent par le client partagé (fournisseur « pubmed »)', async () => {
+  it('esearch → esummary passent par le client partagé (fournisseur « pubmed »)', async () => {
     const { service, http } = buildService();
     http.get
       .mockResolvedValueOnce({ data: { esearchresult: { idlist: ['1'] } } })
-      .mockResolvedValueOnce({ data: { result: { '1': { title: 't' } } } })
-      .mockResolvedValueOnce({ data: '<AbstractText>abstract</AbstractText>' });
+      .mockResolvedValueOnce({ data: { result: { '1': { title: 't' } } } });
 
     const articles = await service.searchArticles('boa');
-    await service.getArticleAbstract('1');
 
     expect(articles).toEqual([
       expect.objectContaining({
@@ -49,7 +47,7 @@ describe('PubmedService (résilience)', () => {
         url: 'https://pubmed.ncbi.nlm.nih.gov/1/',
       }),
     ]);
-    expect(http.get).toHaveBeenCalledTimes(3);
+    expect(http.get).toHaveBeenCalledTimes(2);
     for (const call of http.get.mock.calls as unknown[][]) {
       expect(call[0]).toBe('pubmed');
     }
@@ -133,9 +131,8 @@ describe('PubmedService (résilience)', () => {
     const errorSpy = jest.spyOn(Logger.prototype, 'error');
 
     await service.searchArticles('boa').catch(() => undefined);
-    await expect(service.getArticleAbstract('1')).resolves.toBeNull();
 
-    expect(errorSpy).toHaveBeenCalledTimes(2);
+    expect(errorSpy).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain('leak');
     expect(String(errorSpy.mock.calls[0][0])).toContain(
       'timeout of 5000ms exceeded',

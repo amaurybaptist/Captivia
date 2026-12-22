@@ -11,14 +11,7 @@ import { SpeciesFilterService } from '../filters/species-filter.service';
 import { SpeciesProfileService } from './species-profile.service';
 import { SpeciesFilter } from '../filters/species-filter.interface';
 import { Media } from '../transformers/data-transformer.interface';
-import type {
-  GbifDistribution,
-  GbifIucn,
-  GbifMatch,
-  GbifMetrics,
-  GbifOccurrenceCount,
-  GbifSpecies,
-} from '../external/gbif.types';
+import type { GbifMatch, GbifSpecies } from '../external/gbif.types';
 import { isBreedId } from './species-parent';
 import type { SectionsInheritedFrom } from './species-profile.service';
 import type {
@@ -165,10 +158,6 @@ function taxonFromGbif(
     genus: t.genus ?? '',
     iucnStatus,
   };
-}
-
-interface VernacularResult {
-  results: string[];
 }
 
 interface MediaResult {
@@ -541,77 +530,6 @@ export class SpeciesService {
     return classMapping[gbifClass] || gbifClass.toLowerCase();
   }
 
-  async getVernacularNames(
-    id: string,
-  ): Promise<{ results: string[]; source: string }> {
-    this.logger.log(`Getting vernacular names for species: ${id}`);
-
-    // Try to get from cache first
-    const cacheKey = `vernacular:${id}`;
-    const cachedNames = this.cacheService.get(cacheKey);
-
-    if (cachedNames) {
-      this.logger.log(`Cache hit for vernacular names: ${id}`);
-      return {
-        results: (cachedNames as VernacularResult).results,
-        source: 'cache',
-      };
-    }
-
-    // If not in cache, fetch from GBIF
-    try {
-      const gbifNames = await this.gbifService.getVernacularNames(
-        await this.gbifKeyFor(id),
-      );
-
-      // Transform the vernacular names using the transformer service
-      const transformedNames =
-        this.transformerService.transformVernacularNames(gbifNames);
-
-      // Cache the results with vernacular-specific TTL (12h)
-      this.cacheService.set(cacheKey, transformedNames, 43200);
-
-      return {
-        results: transformedNames.results,
-        source: 'gbif',
-      };
-    } catch (error) {
-      return this.onGbifFailure(
-        error,
-        'Species not found',
-        `vernacular:${id}`,
-        (stale) => ({
-          results: (stale as VernacularResult).results,
-          source: 'stale-cache',
-        }),
-      );
-    }
-  }
-
-  async getIucn(id: string): Promise<GbifIucn> {
-    this.logger.log(`Getting IUCN status for species: ${id}`);
-    const cacheKey = `iucn:${id}`;
-    const cachedIucn = this.cacheService.get(cacheKey);
-    if (cachedIucn) {
-      return cachedIucn as GbifIucn;
-    }
-    try {
-      const gbifIucn = await this.gbifService.getIucn(
-        await this.gbifKeyFor(id),
-      );
-      // Mise en cache 24 h d'une réponse valide uniquement (jamais d'un échec).
-      if (gbifIucn) this.cacheService.set(cacheKey, gbifIucn, 86400);
-      return gbifIucn;
-    } catch (error) {
-      return this.onGbifFailure(
-        error,
-        'IUCN status not available for this species',
-        `iucn:${id}`,
-        (stale) => stale as GbifIucn,
-      );
-    }
-  }
-
   /**
    * Fiche reproduction d'une espèce (Module B). Retourne 404 propre si aucune
    * ligne SpeciesReproduction n'existe pour ce speciesId (le contenu éditorial
@@ -631,38 +549,6 @@ export class SpeciesService {
       );
     }
     return record;
-  }
-
-  async getDistributions(id: string): Promise<GbifDistribution[]> {
-    this.logger.log(`Getting distributions for species: ${id}`);
-
-    // Try to get from cache first
-    const cacheKey = `distributions:${id}`;
-    const cachedDistributions = this.cacheService.get(cacheKey);
-
-    if (cachedDistributions) {
-      this.logger.log(`Cache hit for distributions: ${id}`);
-      return cachedDistributions as GbifDistribution[];
-    }
-
-    // If not in cache, fetch from GBIF
-    try {
-      const gbifDistributions = await this.gbifService.getDistributions(
-        await this.gbifKeyFor(id),
-      );
-
-      // Cache the results with distributions-specific TTL (24h)
-      this.cacheService.set(cacheKey, gbifDistributions, 86400);
-
-      return gbifDistributions;
-    } catch (error) {
-      return this.onGbifFailure(
-        error,
-        'Species not found',
-        `distributions:${id}`,
-        (stale) => stale as GbifDistribution[],
-      );
-    }
   }
 
   async getMedia(id: string): Promise<{ results: Media[]; source: string }> {
@@ -715,70 +601,6 @@ export class SpeciesService {
     }
   }
 
-  async getMetrics(id: string): Promise<GbifMetrics> {
-    this.logger.log(`Getting metrics for species: ${id}`);
-
-    // Try to get from cache first
-    const cacheKey = `metrics:${id}`;
-    const cachedMetrics = this.cacheService.get(cacheKey);
-
-    if (cachedMetrics) {
-      this.logger.log(`Cache hit for metrics: ${id}`);
-      return cachedMetrics;
-    }
-
-    // If not in cache, fetch from GBIF
-    try {
-      const gbifMetrics = await this.gbifService.getMetrics(
-        await this.gbifKeyFor(id),
-      );
-
-      // Cache the results with metrics-specific TTL (7d)
-      this.cacheService.set(cacheKey, gbifMetrics, 604800);
-
-      return gbifMetrics;
-    } catch (error) {
-      return this.onGbifFailure(
-        error,
-        'Species not found',
-        `metrics:${id}`,
-        (stale) => stale as GbifMetrics,
-      );
-    }
-  }
-
-  async countOccurrences(id: string): Promise<GbifOccurrenceCount> {
-    this.logger.log(`Counting occurrences for species: ${id}`);
-
-    // Try to get from cache first
-    const cacheKey = `occurrences:${id}`;
-    const cachedCount = this.cacheService.get(cacheKey);
-
-    if (cachedCount) {
-      this.logger.log(`Cache hit for occurrences: ${id}`);
-      return cachedCount as GbifOccurrenceCount;
-    }
-
-    // If not in cache, fetch from GBIF
-    try {
-      const gbifCount = await this.gbifService.countOccurrences(
-        await this.gbifKeyFor(id),
-      );
-
-      // Cache the results with occurrences-specific TTL (7d)
-      this.cacheService.set(cacheKey, gbifCount, 604800);
-
-      return gbifCount;
-    } catch (error) {
-      return this.onGbifFailure(
-        error,
-        'Species not found',
-        `occurrences:${id}`,
-        (stale) => stale as GbifOccurrenceCount,
-      );
-    }
-  }
-
   /**
    * Traite l'échec d'un appel GBIF pour un sous-endpoint (noms, IUCN, médias…) :
    * 404 → NotFound ; panne (réseau, 5xx, disjoncteur ouvert) → dernière valeur connue
@@ -807,37 +629,5 @@ export class SpeciesService {
       error,
       'Species data temporarily unavailable',
     );
-  }
-
-  clearCacheForSpecies(id: string): void {
-    const keys = [
-      `species:${id}`,
-      `media:${id}`,
-      `vernacular:${id}`,
-      `iucn:${id}`,
-      `distributions:${id}`,
-      `metrics:${id}`,
-      `occurrences:${id}`,
-    ];
-
-    keys.forEach((key) => this.cacheService.clearKey(key));
-    this.logger.log(`Cache cleared for species: ${id}`);
-  }
-
-  /**
-   * Apply advanced filters to species search results
-   * @param query Search query string
-   * @param limit Maximum number of results
-   * @param offset Offset for pagination
-   * @param filters Filter criteria object
-   * @returns Filtered and transformed search results
-   */
-  async searchSpeciesWithFilters(
-    query: string,
-    limit: number = 20,
-    offset: number = 0,
-    filters?: SpeciesFilter,
-  ) {
-    return this.searchSpecies(query, limit, offset, filters);
   }
 }

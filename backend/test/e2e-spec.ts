@@ -438,12 +438,6 @@ describe('API E2E Tests', () => {
         });
     });
 
-    it('GET /food/search should search food products', () => {
-      return request(httpServer(app))
-        .get('/food/search?q=dog+food')
-        .expect(200);
-    });
-
     it('GET /equipment should return equipment', () => {
       return request(httpServer(app))
         .get('/equipment')

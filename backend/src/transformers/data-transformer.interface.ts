@@ -19,34 +19,6 @@ export interface TransformedSpecies {
   occurrenceCount?: number;
   source: 'gbif' | 'cache' | 'multi';
   cachedAt?: Date;
-
-  // Multi-source fields
-  wikipedia?: WikipediaData | null;
-  wikidata?: WikidataData | null;
-}
-
-export interface WikipediaData {
-  title: string;
-  pageid: number;
-  url: string;
-  thumbnail?: string;
-  extract?: string;
-  extractHtml?: string;
-  originalimage?: string;
-  terms?: Record<string, unknown>;
-  source: 'wikipedia';
-  timestamp?: Date;
-}
-
-export interface WikidataData {
-  id: string;
-  labels?: Record<string, unknown>;
-  descriptions?: Record<string, unknown>;
-  aliases?: Record<string, unknown>;
-  claims?: Record<string, unknown>;
-  sitelinks?: Record<string, unknown>;
-  source: 'wikidata';
-  timestamp?: Date;
 }
 
 export interface Distribution {
@@ -77,20 +49,6 @@ export interface Metrics {
 export interface TransformedSearchResult {
   results: TransformedSpecies[];
   total: number;
-  source: 'gbif' | 'cache' | 'multi';
-  cachedAt?: Date;
-}
-
-export interface TransformedVernacularResult {
-  results: string[];
-  source: 'gbif' | 'cache' | 'multi';
-  cachedAt?: Date;
-}
-
-export interface TransformedOccurrenceCountResult {
-  count: number;
-  limit: number;
-  offset: number;
   source: 'gbif' | 'cache' | 'multi';
   cachedAt?: Date;
 }

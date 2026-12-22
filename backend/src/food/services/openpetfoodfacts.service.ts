@@ -1,11 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { CacheService } from '../../cache/cache.service';
-import { describeHttpError, isValidBarcode } from '../../external/http-safety';
+import { describeHttpError } from '../../external/http-safety';
 import { ExternalHttpService } from '../../external/http/external-http.service';
-import {
-  isUpstreamNotFound,
-  upstreamUnavailable,
-} from '../../external/http/external-errors';
 
 export interface PetFoodSearchResult {
   products: PetFoodProduct[];
@@ -24,17 +20,6 @@ interface OpffSearchResponse {
   page?: number;
 }
 
-/** Réponse de `/product/{code}` (champs lus uniquement). */
-interface OpffProductResponse {
-  status?: number;
-  product?: PetFoodProduct;
-}
-
-/** Réponse de `categories.json` (champs lus uniquement). */
-interface OpffCategoriesResponse {
-  tags?: Array<{ name: string }>;
-}
-
 interface PetFoodProduct {
   code: string;
   product_name: string;
@@ -51,7 +36,6 @@ interface PetFoodProduct {
 @Injectable()
 export class OpenPetFoodFactsService {
   private readonly logger = new Logger(OpenPetFoodFactsService.name);
-  private readonly baseUrl = 'https://world.openpetfoodfacts.org/api/v2';
   private readonly cachePrefix = 'opff:';
 
   // Mapping of species/keywords to appropriate search terms (animal-linked database)
@@ -450,57 +434,6 @@ export class OpenPetFoodFactsService {
     }
   }
 
-  async getProduct(barcode: string): Promise<PetFoodProduct | null> {
-    // Le barcode est interpolé dans l'URL : on n'accepte que 8 à 14 chiffres.
-    if (!isValidBarcode(barcode)) {
-      return null;
-    }
-
-    const cacheKey = `${this.cachePrefix}product:${barcode}`;
-
-    // Check cache
-    const cached = await this.cacheService.get(cacheKey);
-    if (cached) {
-      return JSON.parse(cached as string) as PetFoodProduct;
-    }
-
-    try {
-      const response = await this.http.get<OpffProductResponse>(
-        'openpetfoodfacts',
-        `${this.baseUrl}/product/${barcode}`,
-        {
-          params: {
-            fields:
-              'code,product_name,brands,categories,image_url,ingredients_text,nutrition_grades,allergens,labels,quantity',
-          },
-        },
-      );
-
-      if (response.data.status === 1 && response.data.product) {
-        const product = response.data.product;
-
-        // Cache for 7 days
-        this.cacheService.set(cacheKey, JSON.stringify(product), 604800);
-
-        return product;
-      }
-
-      return null;
-    } catch (error) {
-      // Produit inconnu (404) : réponse valide, pas une panne.
-      if (isUpstreamNotFound(error)) return null;
-      this.logger.error(
-        `Open Pet Food Facts product fetch error: ${describeHttpError(error)}`,
-      );
-      const stale = this.parseCached<PetFoodProduct>(
-        this.cacheService.getStale(cacheKey),
-      );
-      if (stale) return stale;
-      // Ne pas faire passer une panne pour « produit introuvable » (404).
-      throw upstreamUnavailable('Food database temporarily unavailable');
-    }
-  }
-
   async searchBySpecies(
     species: string,
     type?: string,
@@ -524,37 +457,5 @@ export class OpenPetFoodFactsService {
 
     // If no products found with any term, return empty result
     return { products: [], count: 0, page: 1 };
-  }
-
-  async getCategories(): Promise<string[]> {
-    const cacheKey = `${this.cachePrefix}categories`;
-
-    // Check cache
-    const cached = await this.cacheService.get(cacheKey);
-    if (cached) {
-      return JSON.parse(cached as string) as string[];
-    }
-
-    try {
-      const response = await this.http.get<OpffCategoriesResponse>(
-        'openpetfoodfacts',
-        'https://world.openpetfoodfacts.org/categories.json',
-      );
-
-      const categories = response.data.tags?.map((tag) => tag.name) || [];
-
-      // Cache for 7 days
-      this.cacheService.set(cacheKey, JSON.stringify(categories), 604800);
-
-      return categories;
-    } catch (error) {
-      this.logger.error(
-        `Open Pet Food Facts categories error: ${describeHttpError(error)}`,
-      );
-      // Repli sur la dernière liste connue ; sinon liste vide NON mise en cache.
-      return (
-        this.parseCached<string[]>(this.cacheService.getStale(cacheKey)) ?? []
-      );
-    }
   }
 }

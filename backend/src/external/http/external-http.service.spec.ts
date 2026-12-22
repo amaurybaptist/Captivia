@@ -294,7 +294,7 @@ describe('ExternalHttpService', () => {
           .catch(() => undefined);
       }
       expect(t.http.isCircuitOpen('gbif')).toBe(true);
-      expect(t.http.isCircuitOpen('wikipedia')).toBe(false);
+      expect(t.http.isCircuitOpen('pubmed')).toBe(false);
       expect(t.http.circuitStates()).toMatchObject({ gbif: 'open' });
     });
 

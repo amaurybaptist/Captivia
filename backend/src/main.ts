@@ -11,6 +11,15 @@ import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
 import { resolveTrustProxy } from './config/trust-proxy';
 import { applyBodyLimits } from './config/body-limits';
+import {
+  describeDisabledFeatures,
+  readFeatureStatus,
+} from './config/feature-status';
+import {
+  configureHttpServer,
+  drainIdleConnections,
+} from './config/http-server';
+import { assertMigrationsApplied } from './config/migrations-guard';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -87,11 +96,24 @@ async function bootstrap() {
     10,
   );
 
+  try {
+    await assertMigrationsApplied(app.get(PrismaService), logger);
+  } catch (error) {
+    logger.error((error as Error).message);
+    // Les journaux restent en tampon jusqu'à l'écoute : sans cela, le motif du refus serait perdu.
+    app.flushLogs();
+    process.exit(1);
+  }
+
+  const httpServer = app.getHttpServer();
+  configureHttpServer(httpServer);
   await app.listen(port, host);
   logger.log(`Application is running on: http://localhost:${port}`);
   logger.log(`Network: http://<votre-ip>:${port} (pour accès téléphone)`);
   logger.log(`Cache TTL: ${cacheTtl}s`);
   logger.log(`CORS enabled for: ${corsOrigins.join(', ')}`);
+  const disabledFeatures = describeDisabledFeatures(readFeatureStatus());
+  if (disabledFeatures) logger.warn(disabledFeatures);
 
   // Arrêt gracieux : ferme le serveur HTTP, déconnecte Prisma, puis sort avec le code 0.
   const shutdown = async (signal: string) => {
@@ -101,6 +123,7 @@ async function bootstrap() {
       process.exit(1);
     }, 10000);
     forceExit.unref();
+    drainIdleConnections(httpServer);
     try {
       await app.close();
       await app.get(PrismaService, { strict: false }).$disconnect();

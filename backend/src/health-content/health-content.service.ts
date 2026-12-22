@@ -117,8 +117,4 @@ export class HealthContentService {
       throw e;
     }
   }
-
-  async searchPubMed(query: string, maxResults = 10): Promise<unknown[]> {
-    return this.pubmedService.searchArticles(query, maxResults);
-  }
 }

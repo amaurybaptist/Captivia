@@ -11,20 +11,6 @@ import {
   upstreamUnavailable,
 } from '../../external/http/external-errors';
 
-interface SpeciesPlusResponse {
-  id: number;
-  full_name: string;
-  author_year: string;
-  rank: string;
-  cites_listing?: string;
-  eu_listing?: string;
-  distributions?: Array<{
-    iso_code2: string;
-    name: string;
-    type: string;
-  }>;
-}
-
 /** Résumé d'un taxon (résultat de recherche) ; les autres champs sont transmis tels quels. */
 export interface SpeciesPlusTaxonSummary {
   id: number;
@@ -40,24 +26,17 @@ type TaxonList = SpeciesPlusEntry[];
 interface TaxonSearchResponse {
   taxon_concepts?: SpeciesPlusTaxonSummary[];
 }
-interface TaxonDetailsResponse {
-  taxon_concept?: SpeciesPlusResponse;
-}
 interface CitesListingsResponse {
   cites_listings?: SpeciesPlusEntry[];
 }
 interface EuListingsResponse {
   eu_listings?: SpeciesPlusEntry[];
 }
-interface DistributionsResponse {
-  distributions?: SpeciesPlusEntry[];
-}
 
 /**
  * Species+ (CITES / UE) — API qui EXIGE un jeton (`SPECIESPLUS_API_TOKEN`).
- * Sans jeton, l'intégration est désactivée proprement : `isConfigured()` est faux, les
- * routes `/speciesplus/*` répondent 503 `INTEGRATION_DISABLED` et la fiche législation
- * indique `speciesPlus.status = 'disabled'` — aucune donnée n'est inventée.
+ * Sans jeton, l'intégration est désactivée proprement : `isConfigured()` est faux et la fiche
+ * législation indique `speciesPlus.status = 'disabled'` — aucune donnée n'est inventée.
  *
  * Configurée, un échec (réseau, 5xx, disjoncteur ouvert) lève un 503 (ou sert la dernière
  * réponse connue, même périmée) : plus de liste vide « silencieuse », rien n'est mis en
@@ -164,21 +143,6 @@ export class SpeciesPlusService {
     );
   }
 
-  async getTaxonDetails(taxonId: number): Promise<SpeciesPlusResponse | null> {
-    return this.cached<SpeciesPlusResponse | null>(
-      `${this.cachePrefix}taxon:${taxonId}`,
-      'taxon details',
-      async () => {
-        const response = await this.fetchTaxon<TaxonDetailsResponse>(
-          `/taxon_concepts/${taxonId}`,
-          undefined,
-        );
-        return response.data?.taxon_concept ?? null;
-      },
-      null,
-    );
-  }
-
   async getCitesLegislation(taxonId: number): Promise<TaxonList> {
     return this.cached<TaxonList>(
       `${this.cachePrefix}cites:${taxonId}`,
@@ -204,21 +168,6 @@ export class SpeciesPlusService {
           undefined,
         );
         return response.data?.eu_listings || [];
-      },
-      [],
-    );
-  }
-
-  async getDistributions(taxonId: number): Promise<TaxonList> {
-    return this.cached<TaxonList>(
-      `${this.cachePrefix}distribution:${taxonId}`,
-      'distributions',
-      async () => {
-        const response = await this.fetchTaxon<DistributionsResponse>(
-          `/taxon_concepts/${taxonId}/distributions`,
-          undefined,
-        );
-        return response.data?.distributions || [];
       },
       [],
     );
