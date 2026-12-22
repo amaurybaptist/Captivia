@@ -30,7 +30,7 @@ export function decodeKeyset(
   if (
     parts.length !== dates + 1 ||
     // Hors des années à quatre chiffres, la base refuserait la date.
-    days.some((day) => !/^\d{4}-/.test(isoOrEmpty(day))) ||
+    days.some((day) => !/^[1-9]\d{3}-/.test(isoOrEmpty(day))) ||
     !/^[0-9a-f-]{36}$/i.test(id)
   ) {
     throw new BadRequestException({

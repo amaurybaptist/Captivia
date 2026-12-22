@@ -3397,6 +3397,7 @@
     "rangeGeneral": "General aquarium guideline: {range}.",
     "night": "At night (8 pm to 8 am), down to {value} is within range.",
     "dayOnly": "A night reading (8 pm to 8 am) is not compared: the lamp is off.",
+    "dawn": "From 8 am to 10 am the habitat is still warming up: a night-time value is not flagged.",
     "tapWater": "This guideline comes on top of the nitrate already in your tap water.",
     "noRange": "No published range for this reading, so it is shown without a rating.",
     "weeklyRule": "General aquarium guideline: {range} of the volume each week.",

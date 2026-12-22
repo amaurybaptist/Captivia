@@ -134,8 +134,10 @@ const groupSeparator = (locale: string) =>
 
 /** Symbole ou code de la devise choisie, collé avec le montant (« 12,50 € ») ; ceux d'une autre devise restent illisibles. */
 function withoutSymbol(text: string, currency: string, locale: string): string {
-  const symbol = new Intl.NumberFormat(numberLocale(locale), { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).formatToParts(1).find((part) => part.type === 'currency')?.value;
-  for (const mark of [currency, symbol]) {
+  const written = (['symbol', 'narrowSymbol'] as const).map(
+    (currencyDisplay) => new Intl.NumberFormat(numberLocale(locale), { style: 'currency', currency, currencyDisplay }).formatToParts(1).find((part) => part.type === 'currency')?.value.replace(/\s/g, ''),
+  );
+  for (const mark of [...written, currency]) {
     if (!mark) continue;
     if (text.startsWith(mark)) return text.slice(mark.length);
     if (text.endsWith(mark)) return text.slice(0, -mark.length);

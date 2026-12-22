@@ -3397,6 +3397,7 @@
     "rangeGeneral": "Referencia general de acuario: {range}.",
     "night": "De noche (de 20 h a 8 h), hasta {value} sigue dentro del rango.",
     "dayOnly": "Una medición nocturna (de 20 h a 8 h) no se compara: la lámpara está apagada.",
+    "dawn": "De 8 h a 10 h, el hábitat aún se calienta: un valor nocturno no se señala.",
     "tapWater": "Esta referencia se suma a los nitratos que ya contiene tu agua del grifo.",
     "noRange": "No hay rango publicado para esta medida: se muestra sin valoración.",
     "weeklyRule": "Referencia general de acuario: {range} del volumen cada semana.",

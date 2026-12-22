@@ -115,6 +115,7 @@ export default function MetricPanel({
             </Note>
           ) : null}
           {range.dayOnly ? <Note>{t('dayOnly')}</Note> : null}
+          {range.dayOnly || range.night?.min != null ? <Note>{t('dawn')}</Note> : null}
           {range.aboveTap ? <Note>{t('tapWater')}</Note> : null}
         </div>
       ) : events && weekly ? (

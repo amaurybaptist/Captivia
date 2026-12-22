@@ -215,6 +215,14 @@ describe('page « Paramètres de vie »', () => {
     await waitFor(() => expect(mocked.createReading).toHaveBeenCalledWith('a1', 'jeton', { humidity: 60, id: expect.stringMatching(UUID) }));
   });
 
+  it('type d’habitat changé : une mesure déjà remplie reste visible, jamais envoyée en cachette', async () => {
+    setup({ species: TANG });
+    show();
+    fireEvent.change(await field(/GH/), { target: { value: '8' } });
+    fireEvent.change(screen.getByLabelText('Type d’habitat'), { target: { value: 'aquaterrarium' } });
+    expect(await field(/GH/)).toHaveValue('8');
+  });
+
   it('réponse perdue le matin, autre relevé le soir : il ne remplace pas le premier', async () => {
     setup();
     mocked.createReading.mockRejectedValueOnce(new Error('délai dépassé')).mockResolvedValue(reading('x', 0, { ph: 7 }));

@@ -112,6 +112,14 @@ describe('montants', () => {
     }
   });
 
+  it('un montant copié depuis l’app se recolle tel quel dans chaque langue', () => {
+    for (const locale of LOCALES) {
+      for (const [currency, cents] of [['EUR', 123450], ['CAD', 1234], ['USD', 1234], ['XOF', 12500], ['XPF', 500], ['CHF', 1250], ['JPY', 1200], ['BRL', 1234]] as const) {
+        expect([locale, currency, parseAmount(formatMoney(cents, currency, locale), currency, locale)]).toEqual([locale, currency, { cents }]);
+      }
+    }
+  });
+
   it('affichage : décimales de la devise', () => {
     expect(formatMoney(1234, 'EUR', 'fr')).toBe('12,34\u00a0€');
     expect(formatMoney(1234, 'JPY', 'en')).toBe('¥1,234');

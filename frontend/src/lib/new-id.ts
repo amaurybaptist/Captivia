@@ -12,18 +12,24 @@ export function newId(): string {
   return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
 }
 
-/** Envoi en cours de confirmation : son identifiant, et l'heure du premier essai. */
+/** Envoi en cours de confirmation : son identifiant, l'heure du premier essai et ce qu'il portait. */
 export interface Draft {
   id: string;
   since: number;
+  content?: string;
+  /** La liste relue le contient : il est enregistré, une autre saisie ne doit plus le remplacer. */
+  stored?: boolean;
 }
 
 const RETRY_MS = 10 * 60_000;
 
 /**
  * Identifiant d'un envoi. Après une réponse perdue, un nouvel essai garde le même : pas de doublon.
- * Passé dix minutes, c'est une autre saisie : elle ne doit pas remplacer la première.
+ * `content` : la même saisie renvoyée est toujours le même envoi. Autre contenu, ou contenu inconnu : la
+ * correction d'un envoi manqué garde l'identifiant dix minutes ; ensuite c'est une autre saisie.
  */
-export function draftFor(previous: Draft | null, now = Date.now()): Draft {
-  return previous && now - previous.since < RETRY_MS ? previous : { id: newId(), since: now };
+export function draftFor(previous: Draft | null, content?: string, now = Date.now()): Draft {
+  const same = content !== undefined && previous?.content === content;
+  if (previous && (same || (!previous.stored && now - previous.since < RETRY_MS))) return { ...previous, content };
+  return { id: newId(), since: now, content };
 }

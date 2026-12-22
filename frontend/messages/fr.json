@@ -3397,6 +3397,7 @@
     "rangeGeneral": "Repère général d’aquarium : {range}.",
     "night": "La nuit (de 20 h à 8 h), jusqu’à {value} reste dans la plage.",
     "dayOnly": "Un relevé de nuit (de 20 h à 8 h) n’est pas comparé : la lampe est éteinte.",
+    "dawn": "De 8 h à 10 h, l’habitat se réchauffe : une valeur de nuit n’est pas signalée.",
     "tapWater": "Ce repère s’ajoute aux nitrates déjà présents dans votre eau du robinet.",
     "noRange": "Aucune plage publiée pour cette mesure : elle s’affiche sans appréciation.",
     "weeklyRule": "Repère général d’aquarium : {range} du volume chaque semaine.",

@@ -134,11 +134,8 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
       .then(([totals, page]) => {
         if (cancelled) return;
         shown.current = load;
-        // L'envoi dont la réponse s'est perdue est dans la liste : la saisie suivante est une autre dépense.
-        if (page.items.some((item) => item.id === draft.current?.id)) {
-          draft.current = null;
-          setFormError('');
-        }
+        // L'envoi dont la réponse s'est perdue est dans la liste : une autre saisie ne doit pas le remplacer.
+        if (draft.current && page.items.some((item) => item.id === draft.current?.id)) draft.current.stored = true;
         setSummary(totals);
         setExpenses(page.items);
         setCursor(page.nextCursor);
@@ -178,7 +175,10 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     const request = ++totalsAsked.current;
     const totals = await getExpensesSummary(token, filters, monthOf(filters.year)).catch(() => null);
     if (request !== totalsAsked.current) return;
-    if (totals) setSummary(totals);
+    if (totals) {
+      setSummary(totals);
+      setFailed(false);
+    }
     // Un total périmé serait faux : mieux vaut le dire et proposer de recharger.
     else setFailed(true);
   };
@@ -198,7 +198,7 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     setMessage('');
     const load = asked.current;
     try {
-      draft.current = draftFor(draft.current);
+      draft.current = draftFor(draft.current, JSON.stringify(input));
       const created = await createExpense(token, { ...input, id: draft.current.id });
       draft.current = null;
       put(created, load);
@@ -244,14 +244,18 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     setEditing(null);
     setListError('');
     const load = asked.current;
-    setExpenses((all) => all.filter((item) => item.id !== expense.id));
+    const drop = () => setExpenses((all) => all.filter((item) => item.id !== expense.id));
+    drop();
     try {
       await deleteExpense(token, expense.id);
+      // Une liste lue avant la suppression a pu la remettre entre-temps.
+      drop();
       setRemoved(expense);
       await refreshTotals(load);
     } catch (err) {
       // Déjà supprimée (réponse perdue, autre appareil) : le résultat voulu est là.
       if (err instanceof ApiError && err.status === 404) {
+        drop();
         setRemoved(expense);
         await refreshTotals(load);
         return;
@@ -285,7 +289,8 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
   };
 
   const loadMore = async () => {
-    if (!token || !cursor) return;
+    // Pendant un changement de filtre, le curseur est encore celui de l'ancienne liste.
+    if (!token || !cursor || shown.current !== asked.current) return;
     setLoadingMore(true);
     setListError('');
     const load = asked.current;
@@ -467,7 +472,7 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
                     }}
                   />
                   {cursor ? (
-                    <Button variant="secondary" className="mt-4" loading={loadingMore} onClick={() => void loadMore()}>
+                    <Button variant="secondary" className="mt-4" loading={loadingMore} disabled={loading} onClick={() => void loadMore()}>
                       {t('common.loadMore')}
                     </Button>
                   ) : null}

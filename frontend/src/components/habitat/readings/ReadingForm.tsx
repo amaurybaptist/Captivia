@@ -88,8 +88,8 @@ export default function ReadingForm({
   const [errors, setErrors] = useState<Partial<Record<ReadingField | 'takenAt' | 'form', string>>>({});
 
   const { main, more } = fieldsFor(kind, profile);
-  // Une mesure déjà suivie ne se cache pas, même si elle est rare pour ce type d'habitat.
-  const known = (field: ReadingField) => (initial?.[field] ?? latestOf(readings, field)) != null;
+  // Une mesure remplie ou déjà suivie ne se cache pas, même si elle est rare pour ce type d'habitat.
+  const known = (field: ReadingField) => draft[field] !== '' || (initial?.[field] ?? latestOf(readings, field)) != null;
   const shown = [...main, ...more.filter((f) => showMore || known(f) || errors[f])];
   const hidden = more.filter((f) => !shown.includes(f));
   // Le type d'habitat a pu changer pendant la saisie : seul ce qui est à l'écran s'enregistre.

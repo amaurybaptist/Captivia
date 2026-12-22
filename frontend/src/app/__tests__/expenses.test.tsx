@@ -210,6 +210,59 @@ describe('page Dépenses', () => {
     expect(mocked.createExpense.mock.calls[1][1].id).not.toBe(lost);
   });
 
+  it('réponse perdue, puis la liste montre la dépense : la même saisie renvoyée ne crée pas de doublon', async () => {
+    setup([expense()]);
+    const failure = later<never>();
+    let sent = '';
+    mocked.createExpense.mockImplementationOnce((_t, input) => {
+      sent = input.id;
+      return failure.promise.then(() => Promise.reject(new Error('délai dépassé')));
+    });
+    show();
+    await screen.findByText('Croquettes 12 kg');
+    fill('12', 'Alimentation');
+    // La liste relue pendant l'envoi contient déjà la dépense ; la réponse, elle, se perd.
+    setup([expense({ id: sent, label: 'Déjà là' })]);
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'food' } });
+    await screen.findByText('Déjà là');
+    await act(async () => failure.resolve(undefined as never));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    mocked.createExpense.mockResolvedValue(expense({ id: sent }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter la dépense' }));
+    await waitFor(() => expect(mocked.createExpense).toHaveBeenCalledTimes(2));
+    expect(mocked.createExpense.mock.calls[1][1].id).toBe(sent);
+  });
+
+  it('supprimer pendant un changement de filtre : la liste lue avant la suppression ne ramène pas la ligne', async () => {
+    setup([expense()]);
+    show();
+    const row = await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ });
+    const list = later<{ items: Expense[]; nextCursor: null }>();
+    const gone = later<void>();
+    mocked.listExpenses.mockReturnValueOnce(list.promise);
+    mocked.deleteExpense.mockReturnValue(gone.promise);
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'food' } });
+    fireEvent.click(row);
+    fireEvent.click(await screen.findByRole('button', { name: 'Supprimer la dépense' }));
+    await act(async () => list.resolve({ items: [expense()], nextCursor: null }));
+    await act(async () => gone.resolve());
+    expect(await screen.findByRole('button', { name: 'Rétablir' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Modifier la dépense Croquettes/ })).toBeNull();
+  });
+
+  it('« Voir plus » attend la fin d’un changement de filtre : jamais l’ancien curseur avec le nouveau filtre', async () => {
+    setup([expense()]);
+    mocked.listExpenses.mockResolvedValueOnce({ items: [expense()], nextCursor: 'ancien' });
+    show();
+    const more = await screen.findByRole('button', { name: messages.common.loadMore });
+    mocked.listExpenses.mockReturnValue(new Promise(() => undefined));
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'food' } });
+    fireEvent.click(more);
+    await waitFor(() => expect(mocked.listExpenses).toHaveBeenCalledTimes(2));
+    expect(more).toBeDisabled();
+    expect(mocked.listExpenses.mock.calls.every(([, , page]) => !page?.cursor)).toBe(true);
+  });
+
   it('« Voir plus » arrivé après un changement de filtre : il ne se mêle pas à la nouvelle liste', async () => {
     setup([expense()]);
     mocked.listExpenses.mockResolvedValue({ items: [expense()], nextCursor: 'c1' });

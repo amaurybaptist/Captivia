@@ -3397,6 +3397,7 @@
     "rangeGeneral": "Riferimento generale per acquari: {range}.",
     "night": "Di notte (dalle 20 alle 8), fino a {value} resta nell’intervallo.",
     "dayOnly": "Una misurazione notturna (dalle 20 alle 8) non si confronta: la lampada è spenta.",
+    "dawn": "Dalle 8 alle 10 l’habitat si sta ancora scaldando: un valore notturno non viene segnalato.",
     "tapWater": "Questo riferimento si aggiunge ai nitrati già presenti nell’acqua del rubinetto.",
     "noRange": "Nessun intervallo pubblicato per questa misura: è mostrata senza valutazione.",
     "weeklyRule": "Riferimento generale per acquari: {range} del volume ogni settimana.",

@@ -3397,6 +3397,7 @@
     "rangeGeneral": "Referência geral de aquário: {range}.",
     "night": "À noite (das 20h às 8h), até {value} continua dentro do intervalo.",
     "dayOnly": "Uma medição noturna (das 20h às 8h) não é comparada: a lâmpada está desligada.",
+    "dawn": "Das 8h às 10h o habitat ainda está a aquecer: um valor noturno não é assinalado.",
     "tapWater": "Esta referência soma-se aos nitratos já presentes na sua água da torneira.",
     "noRange": "Não há intervalo publicado para esta medição: é apresentada sem apreciação.",
     "weeklyRule": "Referência geral de aquário: {range} do volume por semana.",

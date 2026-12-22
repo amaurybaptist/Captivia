@@ -3397,6 +3397,7 @@
     "rangeGeneral": "Allgemeiner Richtwert für Aquarien: {range}.",
     "night": "Nachts (20 bis 8 Uhr) liegen auch Werte bis hinunter zu {value} im Bereich.",
     "dayOnly": "Nachts (20 bis 8 Uhr) wird nicht verglichen: Die Lampe ist aus.",
+    "dawn": "Von 8 bis 10 Uhr erwärmt sich das Habitat noch: Ein Nachtwert wird nicht gemeldet.",
     "tapWater": "Dieser Richtwert gilt zusätzlich zum Nitrat, das Ihr Leitungswasser schon enthält.",
     "noRange": "Für diesen Messwert ist kein Bereich veröffentlicht, daher steht er ohne Bewertung.",
     "weeklyRule": "Allgemeiner Richtwert für Aquarien: {range} des Volumens pro Woche.",
