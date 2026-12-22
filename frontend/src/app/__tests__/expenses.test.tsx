@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/fr.json';
 
@@ -176,6 +176,111 @@ describe('page Dépenses', () => {
     const [first, second] = mocked.createExpense.mock.calls.map(([, input]) => input.id);
     expect(second).toBe(first);
     expect(await screen.findByText(/C’est noté/)).toBeInTheDocument();
+  });
+
+  const fill = (amount: string, category: string) => {
+    fireEvent.change(screen.getByLabelText('Montant'), { target: { value: amount } });
+    fireEvent.click(screen.getByRole('radio', { name: category }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter la dépense' }));
+  };
+  /** Promesse résolue à la main : la réponse arrive quand le test le décide. */
+  const later = <T,>() => {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>((done) => (resolve = done));
+    return { promise, resolve };
+  };
+
+  it('réponse perdue, puis la liste montre la dépense : la saisie suivante ne la remplace pas', async () => {
+    setup([expense()]);
+    let lost = '';
+    mocked.createExpense.mockImplementationOnce(async (_t, input) => {
+      lost = input.id;
+      throw new Error('délai dépassé');
+    });
+    show();
+    await screen.findByText('Croquettes 12 kg');
+    fill('12', 'Alimentation');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    setup([expense({ id: lost, amountCents: 1200, label: 'Déjà là' }), expense()]);
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'food' } });
+    await screen.findByText('Déjà là');
+    mocked.createExpense.mockResolvedValue(expense({ id: 'e3' }));
+    fill('300', 'Vétérinaire');
+    await waitFor(() => expect(mocked.createExpense).toHaveBeenCalledTimes(2));
+    expect(mocked.createExpense.mock.calls[1][1].id).not.toBe(lost);
+  });
+
+  it('« Voir plus » arrivé après un changement de filtre : il ne se mêle pas à la nouvelle liste', async () => {
+    setup([expense()]);
+    mocked.listExpenses.mockResolvedValue({ items: [expense()], nextCursor: 'c1' });
+    show();
+    const more = later<{ items: Expense[]; nextCursor: string | null }>();
+    const button = await screen.findByRole('button', { name: messages.common.loadMore });
+    mocked.listExpenses.mockReturnValueOnce(more.promise);
+    fireEvent.click(button);
+    mocked.listExpenses.mockResolvedValue({ items: [expense({ id: 'v', label: 'Vaccin', category: 'vet' })], nextCursor: null });
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'vet' } });
+    await screen.findByText('Vaccin');
+    await act(async () => more.resolve({ items: [expense({ id: 'z', label: 'Ancienne page' })], nextCursor: 'c2' }));
+    expect(screen.queryByText('Ancienne page')).toBeNull();
+    expect(screen.queryByRole('button', { name: messages.common.loadMore })).toBeNull();
+  });
+
+  it('ajout confirmé après un changement de filtre : liste et totaux sont relus, jamais ceux de l’ancien filtre', async () => {
+    setup([expense()]);
+    show();
+    await screen.findByText('Croquettes 12 kg');
+    const answer = later<Expense>();
+    mocked.createExpense.mockReturnValue(answer.promise);
+    fill('12', 'Alimentation');
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'vet' } });
+    await waitFor(() => expect(mocked.listExpenses).toHaveBeenCalledTimes(2));
+    await act(async () => answer.resolve(expense({ id: 'e2' })));
+    await waitFor(() => expect(mocked.listExpenses).toHaveBeenCalledTimes(3));
+    expect(mocked.getExpensesSummary.mock.calls.slice(1).every(([, asked]) => asked.category === 'vet')).toBe(true);
+  });
+
+  it('filtre dont la lecture échoue : la liste du précédent ne s’affiche pas à sa place', async () => {
+    setup([expense()]);
+    show();
+    await screen.findByText('Croquettes 12 kg');
+    mocked.listExpenses.mockRejectedValue(new Error('hors ligne'));
+    fireEvent.change(screen.getByLabelText('Catégories'), { target: { value: 'vet' } });
+    expect(await screen.findByRole('button', { name: 'Réessayer' })).toBeInTheDocument();
+    expect(screen.queryByText('Croquettes 12 kg')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Exporter en CSV' })).toBeNull();
+  });
+
+  it('date vidée pendant la frappe : elle reste vide, et n’est pas envoyée comme si c’était aujourd’hui', async () => {
+    setup([]);
+    show();
+    const date = await screen.findByLabelText('Date');
+    fireEvent.change(date, { target: { value: '' } });
+    expect(date).toHaveValue('');
+    fill('12', 'Alimentation');
+    expect(date).toHaveAccessibleDescription(/Choisissez un jour/);
+    expect(mocked.createExpense).not.toHaveBeenCalled();
+  });
+
+  it('animal archivé : il n’est pas proposé pour une nouvelle dépense', async () => {
+    getMyAnimals.mockResolvedValue([{ id: 'a1', name: 'Moka' }, { id: 'a2', name: 'Kaa', archivedAt: '2026-01-01T00:00:00Z' }]);
+    setup([expense()]);
+    show();
+    await waitFor(() => expect(screen.getByLabelText('Animal (facultatif)')).toHaveValue('a1'));
+    expect(within(screen.getByLabelText('Animal (facultatif)')).queryByText('Kaa')).toBeNull();
+  });
+
+  it('rétablir quand l’animal vient d’être supprimé : la dépense revient sans lui', async () => {
+    setup([expense()]);
+    mocked.deleteExpense.mockResolvedValue(undefined);
+    mocked.createExpense.mockRejectedValueOnce(new ApiError(404, 'Animal not found')).mockResolvedValue(expense({ animal: null }));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Supprimer la dépense' }));
+    const undo = await screen.findByRole('button', { name: 'Rétablir' });
+    fireEvent.click(undo);
+    await waitFor(() => expect(mocked.createExpense).toHaveBeenLastCalledWith('jeton', expect.objectContaining({ id: 'e1', animalId: null })));
+    expect(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ })).toBeInTheDocument();
   });
 
   it('modifier : la ligne ouvre la dépense, le montant se relit, l’animal se retire', async () => {

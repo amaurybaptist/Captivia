@@ -5,9 +5,10 @@
  * Même liste que `backend/src/expenses/currencies.ts` (un test compare les deux).
  */
 const TWO_DECIMALS =
-  'AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CNY COP CRC CUP CVE CZK DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GTQ GYD HKD HNL HTG HUF IDR ILS INR IRR JMD KES KGS KHR KPW KYD KZT LAK LBP LKR LRD LSL MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD PAB PEN PGK PHP PKR PLN QAR RON RSD RUB SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TOP TRY TTD TWD TZS UAH USD UYU UZS VES WST XCD YER ZAR ZMW';
-const NO_DECIMALS = 'BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF';
-const THREE_DECIMALS = 'BHD IQD JOD KWD LYD OMR TND';
+  'AED ANG AOA ARS AUD AWG AZN BAM BBD BDT BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CNY CRC CUP CVE CZK DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GTQ GYD HKD HNL HTG HUF ILS INR JMD KES KGS KYD KZT LKR LRD LSL MAD MDL MKD MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD PAB PEN PGK PHP PLN QAR RON RSD RUB SAR SBD SCR SDG SEK SGD SHP SLE SRD SSP STN SVC SZL THB TJS TMT TOP TRY TTD TWD UAH USD UYU VES WST XCD ZAR ZMW';
+/** Sans décimale : aussi les devises dont les centimes ne circulent plus, où une facture dépasse vite un million. */
+const NO_DECIMALS = 'AFN ALL AMD BIF CLP COP DJF GNF IDR IQD IRR ISK JPY KHR KMF KPW KRW LAK LBP MGA MMK MNT PKR PYG RWF SOS SYP TZS UGX UZS VND VUV XAF XOF XPF YER';
+const THREE_DECIMALS = 'BHD JOD KWD LYD OMR TND';
 
 export const CURRENCY_DECIMALS: Readonly<Record<string, number>> = Object.fromEntries([
   ...TWO_DECIMALS.split(' ').map((code) => [code, 2] as const),
@@ -15,6 +16,9 @@ export const CURRENCY_DECIMALS: Readonly<Record<string, number>> = Object.fromEn
   ...THREE_DECIMALS.split(' ').map((code) => [code, 3] as const),
 ]);
 export const CURRENCY_CODES = Object.keys(CURRENCY_DECIMALS).sort();
+
+/** Les textes « pt » sont ceux du Portugal ; pour `Intl`, « pt » seul est le Brésil. */
+const numberLocale = (locale: string) => (locale === 'pt' ? 'pt-PT' : locale);
 
 const decimalsOf = (currency: string) => CURRENCY_DECIMALS[currency] ?? 2;
 
@@ -107,7 +111,7 @@ export const toUnits = (cents: number, currency: string) => cents / 10 ** decima
 
 export function formatMoney(cents: number, currency: string, locale: string): string {
   const digits = decimalsOf(currency);
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(numberLocale(locale), {
     style: 'currency',
     currency,
     minimumFractionDigits: digits,
@@ -118,7 +122,7 @@ export function formatMoney(cents: number, currency: string, locale: string): st
 /** Montant tel qu'on le retape : sans symbole ni séparateur de milliers. */
 export function amountToInput(cents: number, currency: string, locale: string): string {
   const digits = decimalsOf(currency);
-  return new Intl.NumberFormat(locale, { useGrouping: false, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(toUnits(cents, currency));
+  return new Intl.NumberFormat(numberLocale(locale), { useGrouping: false, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(toUnits(cents, currency));
 }
 
 /** Plafond de l'API, dans la plus petite unité. */
@@ -126,7 +130,18 @@ export const MAX_AMOUNT = 100_000_000;
 export type AmountError = 'empty' | 'unreadable' | 'decimals' | 'outOfBounds';
 
 const groupSeparator = (locale: string) =>
-  new Intl.NumberFormat(locale, { useGrouping: true }).formatToParts(1_234_567).find((part) => part.type === 'group')?.value;
+  new Intl.NumberFormat(numberLocale(locale), { useGrouping: true }).formatToParts(1_234_567).find((part) => part.type === 'group')?.value;
+
+/** Symbole ou code de la devise choisie, collé avec le montant (« 12,50 € ») ; ceux d'une autre devise restent illisibles. */
+function withoutSymbol(text: string, currency: string, locale: string): string {
+  const symbol = new Intl.NumberFormat(numberLocale(locale), { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).formatToParts(1).find((part) => part.type === 'currency')?.value;
+  for (const mark of [currency, symbol]) {
+    if (!mark) continue;
+    if (text.startsWith(mark)) return text.slice(mark.length);
+    if (text.endsWith(mark)) return text.slice(0, -mark.length);
+  }
+  return text;
+}
 
 /**
  * Lit un montant tapé ou collé : « 12,50 », « 12.50 », « 1 234,50 », « 1.234,50 », « 1,234.50 ». Un
@@ -134,7 +149,7 @@ const groupSeparator = (locale: string) =>
  * l'est ; sinon la saisie est refusée plutôt que devinée.
  */
 export function parseAmount(raw: string, currency: string, locale: string): { cents: number } | { error: AmountError } {
-  const text = raw.replace(/[\s'’]/g, '');
+  const text = withoutSymbol(raw.replace(/[\s'’]/g, ''), currency, locale);
   if (!text) return { error: 'empty' };
   if (!/^[\d.,]*\d[\d.,]*$/.test(text)) return { error: 'unreadable' };
 
@@ -143,12 +158,13 @@ export function parseAmount(raw: string, currency: string, locale: string): { ce
   const last = separators.at(-1);
   let decimalAt = last ? text.lastIndexOf(last) : -1;
   if (last && new Set(separators).size === 1) {
-    const grouped = separators.length > 1 || (text.length - decimalAt - 1 === 3 && last === groupSeparator(locale));
+    // « 0.500 » : un groupe de milliers ne commence jamais par zéro, c'est une décimale.
+    const grouped = separators.length > 1 || (!text.startsWith('0') && text.length - decimalAt - 1 === 3 && last === groupSeparator(locale));
     if (grouped) decimalAt = -1;
   }
   const whole = decimalAt < 0 ? text : text.slice(0, decimalAt);
   const fraction = decimalAt < 0 ? '' : text.slice(decimalAt + 1);
-  if (/[.,]/.test(whole) && !/^\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(whole)) return { error: 'unreadable' };
+  if (/[.,]/.test(whole) && !/^[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})*$/.test(whole)) return { error: 'unreadable' };
   if (fraction.length > digits) return { error: 'decimals' };
 
   const cents = Number(whole.replace(/[.,]/g, '') || 0) * 10 ** digits + Number(fraction.padEnd(digits, '0') || 0);

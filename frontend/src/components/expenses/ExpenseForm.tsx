@@ -54,7 +54,8 @@ export default function ExpenseForm({
   const [category, setCategory] = useState<ExpenseCategory | ''>(initial?.category ?? '');
   const [animalChoice, setAnimalChoice] = useState<string | null>(initial ? (initial.animal?.id ?? '') : null);
   const animalId = animalChoice ?? defaultAnimalId;
-  const [spentAt, setSpentAt] = useState(initial?.spentAt ?? '');
+  /** `null` : pas touchée, donc aujourd'hui. Vide pendant la frappe d'une date : la remplir effacerait le jour déjà tapé. */
+  const [spentAt, setSpentAt] = useState<string | null>(initial?.spentAt ?? null);
   const [label, setLabel] = useState(initial?.label ?? '');
   const [errors, setErrors] = useState<Errors>({});
   const today = localDayKey(new Date());
@@ -82,7 +83,7 @@ export default function ExpenseForm({
     const parsed = parseAmount(amount, currency, locale);
     if ('error' in parsed) found.amount = amountError(parsed.error);
     if (!category) found.category = t('errors.category');
-    const day = spentAt || today;
+    const day = spentAt ?? today;
     if (day < FIRST_DAY || day > today) found.spentAt = t('errors.date');
     setErrors(found);
     const first = (['amount', 'category', 'spentAt'] as const).find((key) => found[key]);
@@ -188,7 +189,7 @@ export default function ExpenseForm({
             type="date"
             min={FIRST_DAY}
             max={today}
-            value={spentAt || today}
+            value={spentAt ?? today}
             onChange={(e) => {
               setSpentAt(e.target.value);
               setErrors((all) => ({ ...all, spentAt: undefined }));

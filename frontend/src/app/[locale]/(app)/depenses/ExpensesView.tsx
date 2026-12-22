@@ -32,7 +32,7 @@ import {
   type ExpensesSummary,
 } from '@/lib/expenses/api';
 import { expensesToCsv } from '@/lib/expenses/csv';
-import { newId } from '@/lib/new-id';
+import { draftFor, type Draft } from '@/lib/new-id';
 import { saveTextFile } from '@/lib/save-file';
 
 interface NamedAnimal {
@@ -49,10 +49,16 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
   const [today, setToday] = useState(() => new Date());
   // Page rouverte le lendemain : le mois et l'année en cours suivent le calendrier de la personne.
   useEffect(() => {
-    const refresh = () => setToday((known) => (known.toDateString() === new Date().toDateString() ? known : new Date()));
+    const refresh = () => {
+      const now = new Date();
+      if (now.toDateString() === today.toDateString()) return;
+      setToday(now);
+      // Le 1er janvier, la page qui montrait l'année en cours passe à la nouvelle.
+      if (now.getFullYear() !== today.getFullYear()) setFilters((all) => (all.year === today.getFullYear() ? { ...all, year: now.getFullYear() } : all));
+    };
     document.addEventListener('visibilitychange', refresh);
     return () => document.removeEventListener('visibilitychange', refresh);
-  }, []);
+  }, [today]);
   const thisYear = today.getFullYear();
   const monthOf = useCallback((year: number) => (year === thisYear ? today.getMonth() + 1 : 12), [thisYear, today]);
 
@@ -61,7 +67,11 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
   /** Animaux rencontrés hors de la liste (archivés) : leur filtre garde un nom, même sur une année sans dépense. */
   const [others, setOthers] = useState<NamedAnimal[]>([]);
   /** La même dépense renvoyée après une réponse perdue garde son identifiant : pas de doublon. */
-  const draftId = useRef<string | null>(null);
+  const draft = useRef<Draft | null>(null);
+  /** Chargement demandé, chargement affiché : une réponse d'un filtre quitté ne touche plus l'écran. */
+  const asked = useRef(0);
+  const shown = useRef(0);
+  const totalsAsked = useRef(0);
   const [summary, setSummary] = useState<ExpensesSummary | null>(null);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -87,7 +97,8 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     api
       .getMyAnimals(token)
       .then((items) => {
-        if (!cancelled) setAnimals(items.map(({ id, name }) => ({ id, name })));
+        const current = (items as Array<NamedAnimal & { archivedAt?: string | null }>).filter((a) => !a.archivedAt);
+        if (!cancelled) setAnimals(current.map(({ id, name }) => ({ id, name })));
       })
       .catch(() => undefined); // Sans la liste des animaux, une dépense se note quand même.
     return () => {
@@ -117,9 +128,17 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
   useEffect(() => {
     if (authLoading || !token) return;
     let cancelled = false;
+    const load = ++asked.current;
+    totalsAsked.current += 1;
     Promise.all([getExpensesSummary(token, filters, monthOf(filters.year)), listExpenses(token, filters)])
       .then(([totals, page]) => {
         if (cancelled) return;
+        shown.current = load;
+        // L'envoi dont la réponse s'est perdue est dans la liste : la saisie suivante est une autre dépense.
+        if (page.items.some((item) => item.id === draft.current?.id)) {
+          draft.current = null;
+          setFormError('');
+        }
         setSummary(totals);
         setExpenses(page.items);
         setCursor(page.nextCursor);
@@ -152,30 +171,37 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     );
   }
 
-  const refreshTotals = async () => {
+  const refreshTotals = async (load: number) => {
     if (!token) return;
+    // Filtre changé pendant l'envoi, ou liste pas encore lue : tout est relu, une réponse partielle mélangerait deux listes.
+    if (load !== asked.current || shown.current !== asked.current) return setAttempt((n) => n + 1);
+    const request = ++totalsAsked.current;
     const totals = await getExpensesSummary(token, filters, monthOf(filters.year)).catch(() => null);
+    if (request !== totalsAsked.current) return;
     if (totals) setSummary(totals);
     // Un total périmé serait faux : mieux vaut le dire et proposer de recharger.
     else setFailed(true);
   };
 
-  const put = (expense: Expense) =>
+  const put = (expense: Expense, load: number) => {
+    if (load !== asked.current) return;
     setExpenses((all) => {
       const others = all.filter((item) => item.id !== expense.id);
       return matchesFilters(expense, filters) ? sortExpenses([expense, ...others]) : others;
     });
+  };
 
   const add = async (input: ExpenseInput): Promise<boolean> => {
     if (!token) return false;
     setSubmitting(true);
     setFormError('');
     setMessage('');
+    const load = asked.current;
     try {
-      draftId.current ??= newId();
-      const created = await createExpense(token, { ...input, id: draftId.current });
-      draftId.current = null;
-      put(created);
+      draft.current = draftFor(draft.current);
+      const created = await createExpense(token, { ...input, id: draft.current.id });
+      draft.current = null;
+      put(created, load);
       setCurrency(created.currency);
       storeCurrency(created.currency);
       setMessage(
@@ -184,9 +210,10 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
           date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(dayToDate(created.spentAt)),
         }),
       );
-      await refreshTotals();
+      await refreshTotals(load);
       return true;
     } catch (err) {
+      if (err instanceof ApiError && err.status === 409) draft.current = null;
       setFormError(t(errorKey(err)));
       return false;
     } finally {
@@ -198,10 +225,11 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     if (!token || !editing) return false;
     setSubmitting(true);
     setEditError('');
+    const load = asked.current;
     try {
-      put(await updateExpense(token, editing.id, input));
+      put(await updateExpense(token, editing.id, input), load);
       setEditing(null);
-      await refreshTotals();
+      await refreshTotals(load);
       return true;
     } catch (err) {
       setEditError(t(errorKey(err)));
@@ -215,19 +243,20 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     if (!token) return;
     setEditing(null);
     setListError('');
+    const load = asked.current;
     setExpenses((all) => all.filter((item) => item.id !== expense.id));
     try {
       await deleteExpense(token, expense.id);
       setRemoved(expense);
-      await refreshTotals();
+      await refreshTotals(load);
     } catch (err) {
       // Déjà supprimée (réponse perdue, autre appareil) : le résultat voulu est là.
       if (err instanceof ApiError && err.status === 404) {
         setRemoved(expense);
-        await refreshTotals();
+        await refreshTotals(load);
         return;
       }
-      put(expense);
+      put(expense, load);
       setListError(t(errorKey(err)));
     }
   };
@@ -238,9 +267,16 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     const { id, createdAt, amountCents, currency: code, category, spentAt, label, animal } = expense;
     setRemoved(null);
     setListError('');
+    const load = asked.current;
+    const input = { id, createdAt, amountCents, currency: code, category, spentAt, label };
     try {
-      put(await createExpense(token, { id, createdAt, amountCents, currency: code, category, spentAt, label, animalId: animal?.id ?? null }));
-      await refreshTotals();
+      const restored = await createExpense(token, { ...input, animalId: animal?.id ?? null }).catch((err) => {
+        // L'animal a été supprimé entre-temps : la dépense revient sans lui, comme les autres.
+        if (animal && err instanceof ApiError && err.status === 404) return createExpense(token, { ...input, animalId: null });
+        throw err;
+      });
+      put(restored, load);
+      await refreshTotals(load);
     } catch (err) {
       // La dépense n'est pas perdue : « Rétablir » reste proposé, sans risque de doublon.
       setRemoved(expense);
@@ -252,12 +288,14 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
     if (!token || !cursor) return;
     setLoadingMore(true);
     setListError('');
+    const load = asked.current;
     try {
       const page = await listExpenses(token, filters, { cursor });
+      if (load !== asked.current) return;
       setExpenses((all) => sortExpenses([...all, ...page.items.filter((item) => !all.some((known) => known.id === item.id))]));
       setCursor(page.nextCursor);
     } catch (err) {
-      setListError(t(errorKey(err)));
+      if (load === asked.current) setListError(t(errorKey(err)));
     } finally {
       setLoadingMore(false);
     }
@@ -289,6 +327,8 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
   };
 
   const loading = shownFor !== filters && !failed;
+  // Le filtre choisi n'a pas pu être lu : la liste du précédent ne répond pas à la question posée.
+  const listed = failed && shownFor !== filters ? [] : expenses;
   const years = [...new Set([thisYear, filters.year, ...(summary?.years ?? [])])].sort((a, b) => b - a);
   const currencies = summary?.currencies ?? [];
   const filtered = Boolean(filters.animalId || filters.category);
@@ -309,7 +349,7 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
         title={x('title')}
         description={x('lead')}
         actions={
-          expenses.length > 0 ? (
+          listed.length > 0 ? (
             <Button variant="secondary" loading={exporting} onClick={() => void exportCsv()} iconStart={<Download size={18} strokeWidth={1.75} />}>
               {x('export.action')}
             </Button>
@@ -416,10 +456,10 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
                 : null}
               {currencies.length > 1 && !failed ? <p className="m-0 text-ui text-ink-2">{x('totals.separate')}</p> : null}
 
-              {expenses.length > 0 ? (
+              {listed.length > 0 ? (
                 <Card as="section" title={x('list.title')} titleId="expenses-list-title">
                   <ExpenseList
-                    expenses={expenses}
+                    expenses={listed}
                     currencies={failed ? [] : currencies}
                     onOpen={(expense) => {
                       setEditError('');
@@ -453,7 +493,7 @@ export default function ExpensesView({ initialAnimalId = '' }: { initialAnimalId
           />
         ) : null}
       </Modal>
-      {removed ? <UndoToast key={removed.id} message={x('list.deleted')} actionLabel={x('list.undo')} onUndo={() => void undo()} onClose={() => setRemoved(null)} /> : null}
+      <div role="status">{removed ? <UndoToast key={removed.id} message={x('list.deleted')} actionLabel={x('list.undo')} onUndo={() => void undo()} onClose={() => setRemoved(null)} /> : null}</div>
     </div>
   );
 }

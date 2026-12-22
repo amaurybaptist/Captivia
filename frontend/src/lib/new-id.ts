@@ -11,3 +11,19 @@ export function newId(): string {
   const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
   return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
 }
+
+/** Envoi en cours de confirmation : son identifiant, et l'heure du premier essai. */
+export interface Draft {
+  id: string;
+  since: number;
+}
+
+const RETRY_MS = 10 * 60_000;
+
+/**
+ * Identifiant d'un envoi. Après une réponse perdue, un nouvel essai garde le même : pas de doublon.
+ * Passé dix minutes, c'est une autre saisie : elle ne doit pas remplacer la première.
+ */
+export function draftFor(previous: Draft | null, now = Date.now()): Draft {
+  return previous && now - previous.since < RETRY_MS ? previous : { id: newId(), since: now };
+}

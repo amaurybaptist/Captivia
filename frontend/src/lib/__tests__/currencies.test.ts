@@ -67,6 +67,15 @@ describe('montants', () => {
     // En anglais la virgule sépare les milliers, même pour une devise à trois décimales.
     ['en', 'KWD', '1,234', 1_234_000],
     ['en', 'KWD', '1.234', 1234],
+    // Un groupe de milliers ne commence jamais par zéro.
+    ['de', 'KWD', '0.500', 500],
+    ['en', 'KWD', '0,500', 500],
+    // Le montant collé avec sa devise.
+    ['fr', 'EUR', '12,50 €', 1250],
+    ['en', 'USD', '$12.50', 1250],
+    ['fr', 'CHF', 'CHF 12.50', 1250],
+    // Une facture en roupies indonésiennes dépasse vite le million.
+    ['en', 'IDR', '1500000', 1_500_000],
     // Calcul entier : 19,99 × 100 en virgule flottante vaudrait 1998,9999…
     ['fr', 'EUR', '19,99', 1999],
     ['fr', 'EUR', '1000000', 100_000_000],
@@ -84,6 +93,11 @@ describe('montants', () => {
     // « 1.234 » en français : douze cents ou mille ? On demande plutôt que de deviner.
     ['fr', 'EUR', '1.234', 'decimals'],
     ['fr', 'JPY', '12,5', 'decimals'],
+    ['de', 'EUR', '0.500', 'decimals'],
+    ['de', 'EUR', '0.500.000', 'unreadable'],
+    // Symbole d'une autre devise, ou au milieu du montant.
+    ['fr', 'EUR', '$12', 'unreadable'],
+    ['fr', 'EUR', '12€50', 'unreadable'],
     ['fr', 'EUR', '0', 'outOfBounds'],
     ['fr', 'EUR', '1000000,01', 'outOfBounds'],
   ])('%s %s « %s » refusé (%s)', (locale, currency, raw, error) => {
@@ -102,5 +116,7 @@ describe('montants', () => {
     expect(formatMoney(1234, 'EUR', 'fr')).toBe('12,34\u00a0€');
     expect(formatMoney(1234, 'JPY', 'en')).toBe('¥1,234');
     expect(formatMoney(1234, 'KWD', 'fr')).toMatch(/^1,234/);
+    // Portugais du Portugal, pas du Brésil.
+    expect(formatMoney(1234, 'EUR', 'pt')).toBe('12,34\u00a0€');
   });
 });
