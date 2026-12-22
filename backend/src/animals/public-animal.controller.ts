@@ -1,21 +1,34 @@
-import { Controller, Get, Param, Res, UseGuards } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiParam } from '@nestjs/swagger';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import type { Response } from 'express';
-import { AnimalsService } from './animals.service';
-import { RateLimitGuard } from '../common/guards/rate-limit.guard';
+import { PublicAnimalService } from './public-animal.service';
+import { SightingDto } from './dto/lost-notice.dto';
+import {
+  RateLimitGuard,
+  SightingRateLimitGuard,
+} from '../common/guards/rate-limit.guard';
 
 @ApiTags('public')
 @Controller('public/animal')
-@UseGuards(RateLimitGuard)
+@ApiParam({ name: 'slug', description: 'Public slug of the animal' })
 export class PublicAnimalController {
-  constructor(private readonly animalsService: AnimalsService) {}
+  constructor(private readonly publicAnimals: PublicAnimalService) {}
 
   @Get(':slug')
+  @UseGuards(RateLimitGuard)
   @ApiOperation({
     summary:
-      'Get the public profile of an animal by slug (QR scan). No auth. Opt-in by the owner; whitelist of fields only.',
+      'Get the public profile of an animal by slug (QR scan). No auth. Opt-in by the owner; whitelist of fields only. Carries `lost` while a lost notice is active.',
   })
-  @ApiParam({ name: 'slug', description: 'Public slug of the animal' })
   async getBySlug(
     @Param('slug') slug: string,
     @Res({ passthrough: true }) res: Response,
@@ -24,6 +37,22 @@ export class PublicAnimalController {
     // (la révocation du lien doit être immédiate).
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.setHeader('Cache-Control', 'no-store');
-    return this.animalsService.getPublicProfile(slug);
+    return this.publicAnimals.getProfile(slug);
+  }
+
+  @Post(':slug/sightings')
+  @HttpCode(202)
+  @UseGuards(SightingRateLimitGuard)
+  @ApiOperation({
+    summary:
+      'Relay a short message to the owner of a lost animal by e-mail. No auth, nothing stored, owner address never disclosed.',
+  })
+  @ApiResponse({ status: 202, description: 'Message handed over' })
+  @ApiResponse({ status: 404, description: 'No active lost notice' })
+  @ApiResponse({ status: 429, description: 'Too many messages' })
+  @ApiResponse({ status: 503, description: 'SIGHTING_NOT_SENT' })
+  async reportSighting(@Param('slug') slug: string, @Body() dto: SightingDto) {
+    await this.publicAnimals.relaySighting(slug, dto);
+    return { status: 'sent' };
   }
 }

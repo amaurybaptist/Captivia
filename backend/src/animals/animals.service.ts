@@ -8,10 +8,7 @@ import { randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateAnimalDto, UpdateAnimalDto } from './dto/animal.dto';
 import { ensureAnimalOwnership } from '../common/helpers/ownership.helper';
-import {
-  effectivePremium,
-  entitledSubscriptionsSelect,
-} from '../common/operators';
+import { effectivePremium } from '../common/operators';
 import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
@@ -406,8 +403,18 @@ export class AnimalsService {
     });
   }
 
-  private buildPublicUrl(slug: string, locale?: string): string {
-    return `${publicWebBaseUrl()}/${normalizePublicLocale(locale)}/animal-public/${slug}`;
+  /** URL absolue d'une page du site, construite côté serveur (partage, e-mails). */
+  buildAppUrl(path: string, locale?: string): string {
+    return `${publicWebBaseUrl()}/${normalizePublicLocale(locale)}${path}`;
+  }
+
+  buildPublicUrl(slug: string, locale?: string): string {
+    return this.buildAppUrl(`/animal-public/${slug}`, locale);
+  }
+
+  /** Slug de la page publique, créé s'il n'existe pas (l'avis de recherche ne demande pas Premium). */
+  async ensurePublicSlug(animalId: string): Promise<void> {
+    await this.assignNewSlug(animalId, false);
   }
 
   private toPublicLinkState(
@@ -542,91 +549,5 @@ export class AnimalsService {
           throw e;
       }
     }
-  }
-
-  /**
-   * Profil public (QR) — LISTE BLANCHE stricte. Jamais d'id interne, de notes, de details,
-   * d'identité du propriétaire. 404 si le lien est inexistant, désactivé ou si le premium
-   * du propriétaire a expiré.
-   */
-  async getPublicProfile(slug: string) {
-    if (!PUBLIC_SLUG_PATTERN.test(slug)) {
-      throw new NotFoundException('Animal not found');
-    }
-
-    const animal = await this.prisma.animal.findFirst({
-      where: { publicSlug: slug, publicEnabled: true },
-      select: {
-        name: true,
-        sex: true,
-        birthDate: true,
-        photos: true,
-        publicShowHealth: true,
-        user: {
-          select: {
-            isPremium: true,
-            role: true,
-            subscriptions: entitledSubscriptionsSelect(),
-          },
-        },
-        speciesProfile: {
-          select: { commonNameFr: true, scientificName: true },
-        },
-        vaccinations: {
-          select: { name: true, date: true },
-          orderBy: { date: 'desc' },
-          take: 50,
-        },
-        healthRecords: {
-          where: { type: 'vaccine' },
-          select: { title: true, date: true },
-          orderBy: { date: 'desc' },
-          take: 50,
-        },
-      },
-    });
-
-    if (!animal || !isEffectivelyPremium(animal.user)) {
-      throw new NotFoundException('Animal not found');
-    }
-
-    const result: {
-      name: string;
-      species: { commonName: string; scientificName: string } | null;
-      sex: string | null;
-      birthYear: number | null;
-      photo: string | null;
-      vaccinations?: { name: string; date: Date }[];
-    } = {
-      name: animal.name,
-      species: animal.speciesProfile
-        ? {
-            commonName: animal.speciesProfile.commonNameFr,
-            scientificName: animal.speciesProfile.scientificName,
-          }
-        : null,
-      sex: animal.sex,
-      birthYear: animal.birthDate ? animal.birthDate.getUTCFullYear() : null,
-      photo: animal.photos?.[0] ?? null,
-    };
-
-    if (animal.publicShowHealth) {
-      const merged = [
-        ...animal.vaccinations.map((v) => ({ name: v.name, date: v.date })),
-        ...animal.healthRecords.map((r) => ({ name: r.title, date: r.date })),
-      ];
-      // Dédoublonnage nom + jour (un vaccin saisi dans les deux carnets)
-      const seen = new Set<string>();
-      result.vaccinations = merged
-        .sort((a, b) => b.date.getTime() - a.date.getTime())
-        .filter((v) => {
-          const key = `${v.name.trim().toLowerCase()}|${v.date.toISOString().slice(0, 10)}`;
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        });
-    }
-
-    return result;
   }
 }

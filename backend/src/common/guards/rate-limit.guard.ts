@@ -67,13 +67,25 @@ class MemoryRateLimiter {
   }
 }
 
+/** Limiteur à clé libre (IP, animal…) : Redis si REDIS_ENABLED=true, sinon en mémoire. */
+export function createRateLimiter(
+  name: string,
+  points: number,
+  duration: number,
+): { consume(key: string): Promise<RateLimitResult> } {
+  const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
+  return process.env.REDIS_ENABLED === 'true'
+    ? new RedisRateLimiter(keyPrefix, points, duration)
+    : new MemoryRateLimiter(keyPrefix, points, duration);
+}
+
 /**
  * Base rate limiting guard with IP-based tracking.
  * Uses Redis when REDIS_ENABLED=true, otherwise in-memory (no Redis connection).
  */
 abstract class BaseRateLimitGuard implements CanActivate {
   private readonly logger = new Logger('RateLimitGuard');
-  private readonly rateLimiter: RedisRateLimiter | MemoryRateLimiter;
+  private readonly rateLimiter: ReturnType<typeof createRateLimiter>;
 
   /**
    * @param name Identifiant du guard : sert de préfixe de clé. Deux guards de limites
@@ -85,11 +97,7 @@ abstract class BaseRateLimitGuard implements CanActivate {
     protected readonly points: number,
     protected readonly duration: number,
   ) {
-    const keyPrefix = `rate-limit:${name}:${points}:${duration}`;
-    this.rateLimiter =
-      process.env.REDIS_ENABLED === 'true'
-        ? new RedisRateLimiter(keyPrefix, points, duration)
-        : new MemoryRateLimiter(keyPrefix, points, duration);
+    this.rateLimiter = createRateLimiter(name, points, duration);
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -206,5 +214,17 @@ export const GUEST_CREATION_WINDOW_SECONDS = 60 * 60;
 export class GuestCreationRateLimitGuard extends BaseRateLimitGuard {
   constructor() {
     super('guest', GUEST_CREATION_LIMIT, GUEST_CREATION_WINDOW_SECONDS);
+  }
+}
+
+/** Messages « J'ai vu cet animal » acceptés par visiteur et par heure. */
+export const SIGHTING_LIMIT_PER_VISITOR = 5;
+export const SIGHTING_WINDOW_SECONDS = 60 * 60;
+
+/** Route anonyme qui envoie un e-mail au propriétaire d'un animal perdu : volontairement étroite. */
+@Injectable()
+export class SightingRateLimitGuard extends BaseRateLimitGuard {
+  constructor() {
+    super('sighting', SIGHTING_LIMIT_PER_VISITOR, SIGHTING_WINDOW_SECONDS);
   }
 }
