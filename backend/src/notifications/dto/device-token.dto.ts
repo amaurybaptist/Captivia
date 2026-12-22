@@ -8,7 +8,7 @@ import {
   MaxLength,
   ValidateIf,
 } from 'class-validator';
-import { GUEST_LOCALES } from '../../auth/dto/guest.dto';
+import { APP_LOCALES } from '../../mail/mail-locale';
 
 /** Plateformes du push natif (W6-07). */
 export const DEVICE_PLATFORMS = ['android', 'ios'] as const;
@@ -40,9 +40,9 @@ export class RegisterDeviceTokenDto {
   @IsIn(DEVICE_PLATFORMS)
   platform: DevicePlatform;
 
-  @ApiPropertyOptional({ enum: GUEST_LOCALES, example: 'fr' })
+  @ApiPropertyOptional({ enum: APP_LOCALES, example: 'fr' })
   @IsOptional()
-  @IsIn(GUEST_LOCALES)
+  @IsIn(APP_LOCALES)
   locale?: string;
 
   @ApiPropertyOptional({

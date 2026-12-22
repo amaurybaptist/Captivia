@@ -8,7 +8,7 @@ import { ChangePasswordDto } from './change-password.dto';
 
 const validRegister = {
   email: 'jane@example.com',
-  password: 'password123',
+  password: 'gecko-lent-42',
   acceptTerms: true,
   ageConfirmed: true,
 };

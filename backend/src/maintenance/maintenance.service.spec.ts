@@ -47,6 +47,7 @@ describe('maintenanceCutoffs', () => {
   it('derives the retention limits from the given instant', () => {
     const c = maintenanceCutoffs(NOW);
     expect(c.oneTimeTokensExpiredBefore).toEqual(NOW);
+    expect(c.emailLinksBefore).toEqual(new Date(NOW.getTime() - 86_400_000));
     expect(c.refreshTokensBefore).toEqual(
       new Date(NOW.getTime() - 30 * DAY_MS),
     );
@@ -76,6 +77,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
     expect(res.deleted).toEqual({
       passwordResetTokens: 0,
       emailVerificationTokens: 0,
+      emailChangeTokens: 0,
       refreshTokens: 0,
       notificationEvents: 0,
       deviceTokens: 0,
@@ -103,6 +105,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
         }
         if (table === 'PasswordResetToken') return 3;
         if (table === 'EmailVerificationToken') return 2;
+        if (table === 'EmailChangeToken') return 1;
         if (table === 'NotificationEvent') return 11;
         if (table === 'DeviceToken') return 9;
         if (table === 'CommunityModerationAction') return 4;
@@ -118,6 +121,7 @@ describe('MaintenanceService (Prisma simulé)', () => {
     expect(res.deleted).toEqual({
       passwordResetTokens: 3,
       emailVerificationTokens: 2,
+      emailChangeTokens: 1,
       refreshTokens: 2 * MAINTENANCE_BATCH_SIZE + 7,
       notificationEvents: 11,
       deviceTokens: 9,
@@ -138,7 +142,10 @@ describe('MaintenanceService (Prisma simulé)', () => {
       MAINTENANCE_BATCH_SIZE,
     ]);
     const [verify] = deletesFor(statements, 'EmailVerificationToken');
-    expect(verify.values[0]).toEqual(cutoffs.oneTimeTokensExpiredBefore);
+    // Gardés 24 h après usage : un lien ouvert deux fois répond « déjà confirmée ».
+    expect(verify.values[0]).toEqual(cutoffs.emailLinksBefore);
+    const [change] = deletesFor(statements, 'EmailChangeToken');
+    expect(change.values[0]).toEqual(cutoffs.emailLinksBefore);
     const [refresh] = deletesFor(statements, 'RefreshToken');
     expect(refresh.sql).toContain('("expiresAt" < ? OR "revokedAt" < ?)');
     expect(refresh.values.slice(0, 2)).toEqual([

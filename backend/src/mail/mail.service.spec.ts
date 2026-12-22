@@ -1,10 +1,18 @@
 import { Logger } from '@nestjs/common';
 import { MAIL_MAX_ATTEMPTS, MailService } from './mail.service';
 import {
+  RenderedMail,
   escapeHtml,
+  renderAccountDeleted,
   renderCareReminder,
+  renderEmailAlreadyUsed,
+  renderEmailChangeConfirmation,
+  renderEmailChangeRequested,
+  renderEmailChanged,
   renderEmailVerification,
+  renderPasswordChanged,
   renderPasswordReset,
+  renderTestReminder,
   resolveMailLocale,
 } from './mail.templates';
 
@@ -15,7 +23,9 @@ describe('mail templates', () => {
     expect(resolveMailLocale('fr')).toBe('fr');
     expect(resolveMailLocale('fr-FR')).toBe('fr');
     expect(resolveMailLocale('EN_gb')).toBe('en');
-    expect(resolveMailLocale('de')).toBe('en');
+    expect(resolveMailLocale('de-AT')).toBe('de');
+    // Langue que l'interface ne propose pas : anglais.
+    expect(resolveMailLocale('nl')).toBe('en');
     expect(resolveMailLocale(undefined)).toBe('en');
   });
 
@@ -25,7 +35,7 @@ describe('mail templates', () => {
     );
   });
 
-  it('renders the password reset in French and English', () => {
+  it('renders the password reset in the account language', () => {
     const link = 'https://app.example/reset-password?token=abc&x=1';
     const fr = renderPasswordReset('fr', link);
     expect(fr.subject).toMatch(/Réinitialisation/);
@@ -35,12 +45,12 @@ describe('mail templates', () => {
     );
     expect(fr.html).toContain('lang="fr"');
 
-    const en = renderPasswordReset('es', link);
-    expect(en.subject).toBe('Reset your Captivia password');
-    expect(en.html).toContain('lang="en"');
+    const es = renderPasswordReset('es', link);
+    expect(es.subject).toBe('Restablece tu contraseña de Captivia');
+    expect(es.html).toContain('lang="es"');
   });
 
-  it('renders the email verification (W2-04) in French and English', () => {
+  it('renders the email verification (W2-04) in the account language', () => {
     const link = 'https://app.example/verifier-email?token=abc&x=1';
     const fr = renderEmailVerification('fr-FR', link);
     expect(fr.subject).toBe('Confirmez votre adresse e-mail Captivia');
@@ -51,10 +61,10 @@ describe('mail templates', () => {
     );
     expect(fr.html).toContain('lang="fr"');
 
-    const en = renderEmailVerification('pt', link);
-    expect(en.subject).toBe('Confirm your Captivia email address');
-    expect(en.text).toContain('24 hours');
-    expect(en.html).toContain('lang="en"');
+    const pt = renderEmailVerification('pt', link);
+    expect(pt.subject).toBe('Confirme o seu endereço de e-mail Captivia');
+    expect(pt.text).toContain('24 horas');
+    expect(pt.html).toContain('lang="pt"');
   });
 
   it('renders a care reminder with local time, escaped content and a one-line subject', () => {
@@ -66,22 +76,111 @@ describe('mail templates', () => {
       appUrl: 'https://app.example',
     });
     expect(mail.subject).not.toMatch(/[\r\n]/);
-    expect(mail.subject).toMatch(/^Rappel Captivia : Bain/);
+    expect(mail.subject).toMatch(/^Rappel\u00a0: Bain/);
     expect(mail.text).toContain('08:30');
     expect(mail.text).toContain('Rex & "Co"');
     expect(mail.html).not.toContain('<script>');
     expect(mail.html).toContain('&lt;script&gt;');
     expect(mail.html).toContain('Rex &amp; &quot;Co&quot;');
     expect(mail.html).toContain('href="https://app.example"');
+    expect(mail.text).toContain('pour Rex');
 
     const en = renderCareReminder('en', {
       label: 'Feeding',
       scheduledAt: new Date('2026-07-01T06:30:00Z'),
       timezone: 'Not/AZone',
     });
-    expect(en.subject).toBe('Captivia reminder: Feeding');
+    expect(en.subject).toBe('Reminder: Feeding, 06:30');
     expect(en.text).toContain('06:30'); // fuseau invalide → UTC
     expect(en.html).not.toContain('<a ');
+  });
+});
+
+describe('six langues, une seule mise en page', () => {
+  const LOCALES = ['fr', 'en', 'es', 'de', 'it', 'pt'];
+  const link = 'https://app.example/x?token=abc';
+  const at = new Date('2026-12-22T13:30:00Z');
+  const MAILS: [string, (locale: string) => RenderedMail][] = [
+    ['réinitialisation', (l) => renderPasswordReset(l, link)],
+    ['vérification', (l) => renderEmailVerification(l, link)],
+    ['nouvelle adresse', (l) => renderEmailChangeConfirmation(l, link)],
+    [
+      'changement demandé',
+      (l) => renderEmailChangeRequested(l, 'marie@example.com'),
+    ],
+    ['adresse modifiée', (l) => renderEmailChanged(l, 'marie@example.com')],
+    ['adresse déjà prise', (l) => renderEmailAlreadyUsed(l)],
+    ['mot de passe', (l) => renderPasswordChanged(l, at, 'Europe/Paris')],
+    [
+      'compte supprimé',
+      (l) => renderAccountDeleted(l, at, 'Europe/Paris', true),
+    ],
+    [
+      'rappel',
+      (l) =>
+        renderCareReminder(l, {
+          label: 'Bain',
+          animalName: 'Rex',
+          scheduledAt: at,
+          timezone: 'Europe/Paris',
+          appUrl: 'http://localhost:3000',
+        }),
+    ],
+    ['essai', (l) => renderTestReminder(l)],
+  ];
+
+  it.each(MAILS)('%s', (_name, render) => {
+    const mails = LOCALES.map((locale) => render(locale));
+    expect(new Set(mails.map((m) => m.subject)).size).toBe(LOCALES.length);
+    mails.forEach((mail, i) => {
+      expect(mail.html).toContain(`<html lang="${LOCALES[i]}">`);
+      expect(mail.html).toContain('prefers-color-scheme: dark');
+      // Aucune ressource distante : ouvrir un e-mail ne déclenche aucune requête.
+      expect(mail.html).not.toMatch(/<img|@import|url\(/);
+      expect(mail.text).not.toContain('undefined');
+      expect(`${mail.subject}${mail.text}`).not.toMatch(/!/);
+      // L'espace avant les deux-points n'existe qu'en français.
+      if (LOCALES[i] !== 'fr') {
+        expect(`${mail.subject}${mail.text}`).not.toMatch(/[ \u00a0]:/);
+      }
+    });
+  });
+
+  it('les liens des avis portent la langue du compte', () => {
+    process.env.FRONTEND_URL = 'https://app.example/';
+    try {
+      expect(renderPasswordChanged('de', at, 'Europe/Berlin').text).toContain(
+        'https://app.example/de/forgot-password',
+      );
+      expect(renderPasswordChanged('fr', at, 'Europe/Paris').text).toContain(
+        'https://app.example/fr/forgot-password',
+      );
+      // Le planificateur passe l'accueil du site : le bouton ouvre l'agenda, dans la bonne langue.
+      const reminder = renderCareReminder('it', {
+        label: 'Bagno',
+        scheduledAt: at,
+        timezone: 'Europe/Rome',
+        appUrl: 'https://app.example',
+      });
+      expect(reminder.text).toContain('https://app.example/it/agenda');
+    } finally {
+      delete process.env.FRONTEND_URL;
+    }
+  });
+
+  it('une adresse n’est jamais écrite en entier à l’autre boîte', () => {
+    const mail = renderEmailChanged('fr', 'marie@example.com');
+    expect(mail.text).toContain('m•••@example.com');
+    expect(mail.text).not.toContain('marie@');
+  });
+
+  it('compte supprimé : l’abonnement d’une boutique n’est rappelé que s’il existe', () => {
+    expect(renderAccountDeleted('fr', at, 'Europe/Paris', true).text).toContain(
+      'App Store',
+    );
+    expect(
+      renderAccountDeleted('fr', at, 'Europe/Paris', false).text,
+    ).not.toContain('App Store');
   });
 });
 

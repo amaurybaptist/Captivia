@@ -5,6 +5,8 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Patch,
+  Post,
   Request,
   Res,
   UseGuards,
@@ -23,12 +25,44 @@ import {
 } from '../common/guards/rate-limit.guard';
 import { AccountService } from './account.service';
 import { DeleteAccountDto } from './dto/delete-account.dto';
+import { AcceptTermsDto, UpdateProfileDto } from './dto/profile.dto';
+import { GuestForbidden, NoGuestGuard } from '../common/guest';
 
 @ApiTags('account')
 @ApiBearerAuth()
 @Controller('users/me')
 export class AccountController {
   constructor(private readonly accountService: AccountService) {}
+
+  @Patch()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: 'Update my language and time zone (guests included)',
+  })
+  @ApiResponse({ status: 200, description: 'Updated profile' })
+  async updateMe(
+    @Request() req: { user: { id: string } },
+    @Body() dto: UpdateProfileDto,
+  ) {
+    return this.accountService.updateProfile(req.user.id, dto);
+  }
+
+  @Post('terms')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard, NoGuestGuard)
+  @GuestForbidden('terms')
+  @ApiOperation({ summary: 'Accept the current version of the terms' })
+  @ApiResponse({ status: 200, description: 'Updated profile' })
+  @ApiResponse({
+    status: 409,
+    description: 'Not the current version (TERMS_VERSION_MISMATCH)',
+  })
+  async acceptTerms(
+    @Request() req: { user: { id: string } },
+    @Body() dto: AcceptTermsDto,
+  ) {
+    return this.accountService.acceptTerms(req.user.id, dto.version);
+  }
 
   @Delete()
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -38,7 +72,10 @@ export class AccountController {
     summary: 'Delete my account and all my data (password required)',
   })
   @ApiResponse({ status: 204, description: 'Account deleted' })
-  @ApiResponse({ status: 401, description: 'Unauthorized or wrong password' })
+  @ApiResponse({
+    status: 401,
+    description: 'Unauthorized or wrong password (INVALID_PASSWORD)',
+  })
   async deleteMe(
     @Request() req: { user: { id: string } },
     @Body() dto: DeleteAccountDto,

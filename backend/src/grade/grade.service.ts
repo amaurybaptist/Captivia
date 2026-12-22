@@ -42,7 +42,7 @@ const GRADE_THRESHOLDS: { grade: string; minPoints: number }[] = [
   { grade: 'diamond', minPoints: 5000 },
 ];
 
-function pointsToGrade(points: number): string {
+export function pointsToGrade(points: number): string {
   let current = GRADE_THRESHOLDS[0];
   for (const t of GRADE_THRESHOLDS) {
     if (points >= t.minPoints) current = t;

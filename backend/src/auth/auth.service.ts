@@ -14,16 +14,26 @@ import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
+import { localizedUrl } from '../mail/mail-locale';
 import { Prisma, User } from '@prisma/client';
 import {
-  effectivePremium,
   entitledSubscriptionsSelect,
   hasLegacyOperatorEmailsEnv,
 } from '../common/operators';
+import { DEFAULT_TIMEZONE } from '../common/timezone';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { CreateGuestDto, UpgradeGuestDto } from './dto/guest.dto';
 import { GuestAccountException } from '../common/guest';
+import { AttemptLimiterService } from './attempt-limiter.service';
+import { generateOpaqueToken, hashOpaqueToken } from './opaque-token';
+import {
+  PasswordCheckService,
+  invalidPassword,
+} from './password-check.service';
+import { assertNewPassword } from './password-policy';
+import { toPublicUser } from './public-user';
+import { LockedUser, isUniqueViolation, lockUserRow } from './user-lock';
 import {
   BCRYPT_ROUNDS,
   CURRENT_TERMS_VERSION,
@@ -33,6 +43,7 @@ import {
   EMAIL_VERIFICATION_TTL_MS,
   LAST_ACTIVE_TOUCH_INTERVAL_MS,
   PASSWORD_RESET_TTL_MS,
+  REFRESH_REPLAY_GRACE_MS,
   normalizeEmail,
   refreshTokenTtlMs,
 } from './auth.constants';
@@ -46,6 +57,8 @@ export interface TokenPair {
 /** Contexte de la requête qui émet une session (journalisé avec le refresh token). */
 export interface SessionContext {
   userAgent?: string | null;
+  /** Clé de limitation du visiteur (`clientRateLimitKey`) : jamais enregistrée. */
+  ip?: string;
 }
 
 /** Contenu signé des access tokens. */
@@ -55,6 +68,8 @@ export interface JwtPayload {
   email: string | null;
   /** Copie de User.tokenVersion au moment de l'émission (absent = 0 pour les tokens émis avant W1-01). */
   tokenVersion?: number;
+  /** Session (famille de refresh tokens) qui a émis ce jeton ; absent des jetons antérieurs. */
+  sid?: string;
 }
 
 /**
@@ -68,62 +83,13 @@ const DUMMY_PASSWORD_HASH =
 const RESET_REQUESTED_MESSAGE =
   'Si un compte existe pour cet email, un lien de réinitialisation a été envoyé.';
 
-/** Empreinte stockée en base pour un token de reset (jamais le token en clair). */
-export function hashResetToken(token: string): string {
-  return crypto.createHash('sha256').update(token, 'utf8').digest('hex');
-}
-
-/** Même empreinte sha256 pour les refresh tokens et les tokens de vérification d'e-mail. */
-export const hashOpaqueToken = hashResetToken;
-
-/** Token opaque : 32 octets aléatoires en hexadécimal (64 caractères). */
-function generateOpaqueToken(): string {
-  return crypto.randomBytes(32).toString('hex');
-}
-
-function frontendBaseUrl(): string {
-  return (process.env.FRONTEND_URL || 'http://localhost:3000').replace(
-    /\/+$/,
-    '',
-  );
-}
+/** Empreinte d'un lien de réinitialisation : même calcul que les autres tokens opaques. */
+export const hashResetToken = hashOpaqueToken;
 
 const INVALID_REFRESH_MESSAGE = 'Session expirée. Veuillez vous reconnecter.';
 
-/** Colonnes de User relues sous verrou (SELECT … FOR UPDATE). */
-type LockedUser = Pick<
-  User,
-  | 'id'
-  | 'email'
-  | 'locale'
-  | 'tokenVersion'
-  | 'passwordHash'
-  | 'emailVerifiedAt'
-  | 'isGuest'
->;
-
-/**
- * Verrouille la ligne User jusqu'à la fin de la transaction interactive `tx`.
- *
- * Toutes les opérations qui créent ou révoquent des refresh tokens d'un compte (refresh, logout,
- * logout-all, changement et reset du mot de passe) commencent par ce verrou : elles sont donc
- * sérialisées. En READ COMMITTED, chaque instruction exécutée après l'obtention du verrou voit
- * les écritures validées par la transaction qui le détenait : un jeton inséré par une rotation
- * concurrente ne peut plus échapper à l'`updateMany` d'une révocation (revue de sécurité, constat 1).
- */
-async function lockUserRow(
-  tx: Prisma.TransactionClient,
-  userId: string,
-): Promise<LockedUser | null> {
-  const rows = await tx.$queryRaw<LockedUser[]>(
-    Prisma.sql`SELECT "id", "email", "locale", "tokenVersion", "passwordHash", "emailVerifiedAt", "isGuest"
-               FROM "User" WHERE "id" = ${userId} FOR UPDATE`,
-  );
-  return rows[0] ?? null;
-}
-
 type RefreshOutcome =
-  | { status: 'ok'; user: LockedUser }
+  | { status: 'ok'; user: LockedUser; familyId: string }
   | { status: 'invalid' }
   | { status: 'revoked'; reason: string; count: number };
 
@@ -145,6 +111,8 @@ export class AuthService implements OnModuleInit {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly mailService: MailService,
+    private readonly attempts: AttemptLimiterService,
+    private readonly passwords: PasswordCheckService,
   ) {}
 
   onModuleInit(): void {
@@ -160,6 +128,7 @@ export class AuthService implements OnModuleInit {
     const { password, locale } = registerDto;
     // Normalisation défensive (le DTO normalise déjà via @Transform)
     const email = normalizeEmail(registerDto.email);
+    assertNewPassword(password, email);
 
     const existingUser = await this.prisma.user.findUnique({
       where: { email },
@@ -181,15 +150,13 @@ export class AuthService implements OnModuleInit {
           email,
           passwordHash,
           locale: locale || 'fr',
+          timezone: registerDto.timezone ?? DEFAULT_TIMEZONE,
           termsAcceptedAt: new Date(),
           termsVersion: CURRENT_TERMS_VERSION,
         },
       });
     } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
-      ) {
+      if (isUniqueViolation(error)) {
         throw new ConflictException('Email already registered');
       }
       throw error;
@@ -204,6 +171,8 @@ export class AuthService implements OnModuleInit {
   async login(loginDto: LoginDto, context: SessionContext = {}) {
     const { password } = loginDto;
     const email = normalizeEmail(loginDto.email);
+    const ip = context.ip ?? 'unknown';
+    await this.attempts.assertLoginAllowed(email, ip);
 
     const user = await this.prisma.user.findUnique({
       where: { email },
@@ -219,8 +188,10 @@ export class AuthService implements OnModuleInit {
 
     // Un invité n'a ni e-mail ni mot de passe : jamais authentifié par cette route.
     if (!user || user.isGuest || !user.passwordHash || !isPasswordValid) {
+      await this.attempts.loginFailed(email, ip);
       throw new UnauthorizedException('Invalid credentials');
     }
+    await this.attempts.loginSucceeded(email, ip);
 
     return this.buildAuthResponse(user, context);
   }
@@ -241,6 +212,7 @@ export class AuthService implements OnModuleInit {
         email: null,
         passwordHash: null,
         locale: dto.locale || 'fr',
+        timezone: dto.timezone ?? DEFAULT_TIMEZONE,
         lastActiveAt: new Date(),
       },
     });
@@ -259,6 +231,7 @@ export class AuthService implements OnModuleInit {
     context: SessionContext = {},
   ) {
     const email = normalizeEmail(dto.email);
+    assertNewPassword(dto.password, email);
     const passwordHash = await bcrypt.hash(dto.password, BCRYPT_ROUNDS);
     const conflict = () => new ConflictException('Email already registered');
 
@@ -292,6 +265,7 @@ export class AuthService implements OnModuleInit {
             passwordHash,
             isGuest: false,
             ...(dto.locale ? { locale: dto.locale } : {}),
+            ...(dto.timezone ? { timezone: dto.timezone } : {}),
             termsAcceptedAt: now,
             termsVersion: CURRENT_TERMS_VERSION,
             emailVerifiedAt: null,
@@ -303,12 +277,7 @@ export class AuthService implements OnModuleInit {
       });
     } catch (error) {
       // Course avec une inscription simultanée sur la même adresse (index unique).
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
-      ) {
-        throw conflict();
-      }
+      if (isUniqueViolation(error)) throw conflict();
       throw error;
     }
 
@@ -342,30 +311,37 @@ export class AuthService implements OnModuleInit {
 
   /**
    * Recharge l'utilisateur à chaque requête authentifiée (JwtStrategy).
-   * Retourne null si l'utilisateur n'existe plus OU si le token a été émis
-   * avant le dernier changement / reset de mot de passe (tokenVersion).
+   * Retourne null si l'utilisateur n'existe plus, si le token a été émis avant le dernier
+   * changement / reset de mot de passe (tokenVersion) OU si sa session a été déconnectée : un
+   * appareil retiré de la liste perd l'accès tout de suite, sans attendre l'expiration du token.
    */
-  async validateUser(userId: string, tokenVersion = 0) {
+  async validateUser(userId: string, tokenVersion = 0, sessionId?: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      // Abonnements store non échus (W6-08) : premium calculé sans requête supplémentaire.
-      include: { subscriptions: entitledSubscriptionsSelect() },
+      include: {
+        // Abonnements store non échus (W6-08) : premium calculé sans requête supplémentaire.
+        subscriptions: entitledSubscriptionsSelect(),
+        ...(sessionId
+          ? {
+              refreshTokens: {
+                where: { familyId: sessionId, revokedAt: null },
+                select: { id: true },
+                take: 1,
+              },
+            }
+          : {}),
+      },
     });
 
     if (!user || user.tokenVersion !== tokenVersion) {
       return null;
     }
+    if (sessionId && !(user.refreshTokens as { id: string }[]).length) {
+      return null;
+    }
 
     this.touchLastActive(user.id, user.lastActiveAt);
-    return {
-      id: user.id,
-      email: user.email,
-      isGuest: user.isGuest,
-      locale: user.locale,
-      role: user.role,
-      isPremium: effectivePremium(user),
-      emailVerified: user.emailVerifiedAt !== null,
-    };
+    return { ...toPublicUser(user), sessionId: sessionId ?? null };
   }
 
   /** Demande de récupération de mot de passe : crée un token et envoie l'email (ou log en dev) */
@@ -374,12 +350,15 @@ export class AuthService implements OnModuleInit {
     const user = await this.prisma.user.findUnique({
       where: { email },
     });
-    if (!user || !user.email) {
+    // Plafond compté pour toute adresse, connue ou non. Au-delà, le dernier lien envoyé reste
+    // valable : sinon un tiers pourrait l'annuler en boucle.
+    const allowed = await this.attempts.takeResetMail(email);
+    if (!allowed || !user || !user.email) {
       return { message: RESET_REQUESTED_MESSAGE };
     }
     const to = user.email;
 
-    const token = crypto.randomBytes(32).toString('hex');
+    const token = generateOpaqueToken();
     const expiresAt = new Date(Date.now() + PASSWORD_RESET_TTL_MS);
 
     await this.prisma.$transaction([
@@ -392,10 +371,10 @@ export class AuthService implements OnModuleInit {
       }),
     ]);
 
-    const frontendUrl = (
-      process.env.FRONTEND_URL || 'http://localhost:3000'
-    ).replace(/\/+$/, '');
-    const resetLink = `${frontendUrl}/reset-password?token=${token}`;
+    const resetLink = localizedUrl(
+      `/reset-password?token=${token}`,
+      user.locale,
+    );
 
     // Envoi non bloquant : la réponse (et son temps) ne doit pas révéler
     // l'existence du compte ni l'état du serveur SMTP.
@@ -404,28 +383,37 @@ export class AuthService implements OnModuleInit {
     return { message: RESET_REQUESTED_MESSAGE };
   }
 
-  /** Réinitialisation du mot de passe avec le token reçu par email */
+  /**
+   * Réinitialisation du mot de passe avec le token reçu par email. Avoir ouvert le lien prouve que
+   * l'adresse est bien la sienne : elle est confirmée au passage. (Un changement d'adresse
+   * supprime les liens de réinitialisation : le lien vise toujours l'adresse actuelle.)
+   */
   async resetPassword(
     token: string,
     newPassword: string,
   ): Promise<{ message: string }> {
     const invalid = () =>
-      new BadRequestException(
-        'Lien invalide ou expiré. Veuillez demander un nouveau lien.',
-      );
+      new BadRequestException({
+        statusCode: 400,
+        code: 'RESET_LINK_INVALID',
+        message: 'Lien invalide ou expiré. Demandez un nouveau lien.',
+      });
 
     const record = await this.prisma.passwordResetToken.findUnique({
       where: { tokenHash: hashResetToken(token) },
+      include: { user: { select: { email: true } } },
     });
     if (!record || record.expiresAt < new Date()) {
       throw invalid();
     }
+    assertNewPassword(newPassword, record.user?.email);
 
     const passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
 
-    await this.prisma.$transaction(async (tx) => {
+    const updated = await this.prisma.$transaction(async (tx) => {
       // Verrou User d'abord : sérialisé avec tout refresh concurrent de ce compte.
-      if (!(await lockUserRow(tx, record.userId))) throw invalid();
+      const locked = await lockUserRow(tx, record.userId);
+      if (!locked) throw invalid();
       // Consommation atomique : si deux requêtes utilisent le même token en
       // parallèle, une seule supprime la ligne et applique le changement.
       const consumed = await tx.passwordResetToken.deleteMany({
@@ -435,11 +423,17 @@ export class AuthService implements OnModuleInit {
         throw invalid();
       }
       // tokenVersion++ et révocation de TOUS les accès (sessions, flux calendrier, push).
-      await this.revokeEveryAccess(tx, record.userId, { passwordHash });
+      const user = await this.revokeEveryAccess(tx, record.userId, {
+        passwordHash,
+        ...(locked.emailVerifiedAt ? {} : { emailVerifiedAt: new Date() }),
+      });
       await tx.passwordResetToken.deleteMany({
         where: { userId: record.userId },
       });
+      await this.cancelPendingEmailChange(tx, record.userId);
+      return user;
     });
+    this.notifyPasswordChanged(updated);
 
     return { message: 'Mot de passe mis à jour. Vous pouvez vous connecter.' };
   }
@@ -455,34 +449,46 @@ export class AuthService implements OnModuleInit {
     newPassword: string,
     context: SessionContext = {},
   ): Promise<{ message: string } & TokenPair> {
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-    });
-    if (!user) {
-      throw new UnauthorizedException('Utilisateur introuvable');
-    }
-    if (user.isGuest || !user.passwordHash) {
-      throw new GuestAccountException('password');
-    }
-    const isValid = await bcrypt.compare(currentPassword, user.passwordHash);
-    if (!isValid) {
-      throw new UnauthorizedException('Mot de passe actuel incorrect');
-    }
+    const user = await this.passwords.verify(userId, currentPassword);
+    assertNewPassword(newPassword, user.email);
     const passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
     const updated = await this.prisma.$transaction(async (tx) => {
       const locked = await lockUserRow(tx, userId);
-      if (!locked) throw new UnauthorizedException('Utilisateur introuvable');
       // Mot de passe modifié entre la vérification bcrypt et le verrou (requête concurrente) :
       // le mot de passe « actuel » vérifié n'est plus le bon.
-      if (locked.passwordHash !== user.passwordHash) {
-        throw new UnauthorizedException('Mot de passe actuel incorrect');
+      if (!locked || locked.passwordHash !== user.passwordHash) {
+        throw invalidPassword();
       }
+      await this.cancelPendingEmailChange(tx, userId);
       return this.revokeEveryAccess(tx, userId, { passwordHash });
     });
+    this.notifyPasswordChanged(updated);
     return {
       message: 'Mot de passe mis à jour.',
       ...(await this.issueTokenPair(updated, context)),
     };
+  }
+
+  /** Un nouveau mot de passe annule un changement d'adresse en attente (compte peut-être volé). */
+  private async cancelPendingEmailChange(
+    tx: Prisma.TransactionClient,
+    userId: string,
+  ): Promise<void> {
+    const now = new Date();
+    await tx.emailChangeToken.updateMany({
+      where: { userId, expiresAt: { gt: now } },
+      data: { expiresAt: now },
+    });
+  }
+
+  /** Avis de sécurité, sans attendre : un échec d'envoi ne défait pas le changement. */
+  private notifyPasswordChanged(
+    user: Pick<User, 'email' | 'locale' | 'timezone'>,
+  ): void {
+    if (!user.email) return;
+    void this.mailService
+      .sendPasswordChanged(user.email, user.locale, new Date(), user.timezone)
+      .catch(() => undefined);
   }
 
   /**
@@ -541,13 +547,20 @@ export class AuthService implements OnModuleInit {
         },
       }),
     ]);
-    return { accessToken: this.signAccessToken(user), refreshToken };
+    return { accessToken: this.signAccessToken(user, familyId), refreshToken };
   }
 
   /**
    * Rotation : le refresh token présenté est consommé et remplacé. Présenter un
    * token déjà roté (vol probable) révoque toute la famille (toutes les rotations
    * de cette session).
+   *
+   * Une exception : la réponse de la rotation s'est perdue. L'appareil ne connaît alors que l'ancien
+   * token, et le révoquer fermait sa session ; pour un invité, qui n'a pas d'autre accès, l'animal
+   * était perdu. On reconnaît ce cas à ce que le successeur n'a JAMAIS servi (ni rotation, ni
+   * révocation), dans un délai court pour un compte (`REFRESH_REPLAY_GRACE_MS`). Le successeur
+   * perdu est alors remplacé, jamais laissé valable à côté du nouveau : deux porteurs d'un même
+   * token volé finissent toujours par se croiser, et la famille entière tombe.
    *
    * Toute la décision est prise SOUS le verrou de la ligne User (`lockUserRow`) : une rotation
    * ne peut pas s'intercaler dans une révocation (logout, logout-all, changement / reset du mot
@@ -588,8 +601,16 @@ export class AuthService implements OnModuleInit {
           return { status: 'revoked', reason, count: res.count };
         };
 
-        if (record.replacedById) return revokeFamily('réutilisation détectée');
-        if (record.revokedAt || record.expiresAt.getTime() <= now.getTime()) {
+        const lost = record.replacedById
+          ? await this.unusedSuccessor(tx, record, user.isGuest, now)
+          : null;
+        if (record.replacedById && !lost) {
+          return revokeFamily('réutilisation détectée');
+        }
+        if (
+          (record.revokedAt && !lost) ||
+          record.expiresAt.getTime() <= now.getTime()
+        ) {
           return { status: 'invalid' };
         }
         if (
@@ -599,11 +620,20 @@ export class AuthService implements OnModuleInit {
           return revokeFamily('version de jeton périmée');
         }
 
+        const consumed = lost ?? record;
         const claimed = await tx.refreshToken.updateMany({
-          where: { id: record.id, revokedAt: null, replacedById: null },
+          where: { id: consumed.id, revokedAt: null, replacedById: null },
           data: { revokedAt: now, replacedById: newId },
         });
         if (claimed.count !== 1) return { status: 'invalid' };
+        // Le token présenté pointe vers le nouveau : si cette réponse se perd aussi, l'appareil
+        // peut encore réessayer. `revokedAt` ne bouge pas : le délai court depuis la 1re rotation.
+        if (lost) {
+          await tx.refreshToken.update({
+            where: { id: record.id },
+            data: { replacedById: newId },
+          });
+        }
         await tx.refreshToken.create({
           data: {
             id: newId,
@@ -617,7 +647,7 @@ export class AuthService implements OnModuleInit {
             tokenVersion: user.tokenVersion,
           },
         });
-        return { status: 'ok', user };
+        return { status: 'ok', user, familyId: record.familyId };
       },
     );
 
@@ -631,9 +661,25 @@ export class AuthService implements OnModuleInit {
     this.purgeExpiredRefreshTokens(owner.userId);
     this.touchLastActive(owner.userId);
     return {
-      accessToken: this.signAccessToken(outcome.user),
+      accessToken: this.signAccessToken(outcome.user, outcome.familyId),
       refreshToken: newToken,
     };
+  }
+
+  /** Successeur d'un token consommé, s'il n'a jamais servi et que le délai le permet ; sinon null. */
+  private async unusedSuccessor(
+    tx: Prisma.TransactionClient,
+    record: { replacedById: string | null; revokedAt: Date | null },
+    isGuest: boolean,
+    now: Date,
+  ): Promise<{ id: string } | null> {
+    if (!record.replacedById || !record.revokedAt) return null;
+    const age = now.getTime() - record.revokedAt.getTime();
+    if (!isGuest && age > REFRESH_REPLAY_GRACE_MS) return null;
+    return tx.refreshToken.findFirst({
+      where: { id: record.replacedById, revokedAt: null, replacedById: null },
+      select: { id: true },
+    });
   }
 
   /**
@@ -759,7 +805,7 @@ export class AuthService implements OnModuleInit {
     token: string,
   ): Promise<void> {
     if (!user.email) return;
-    const link = `${frontendBaseUrl()}/verifier-email?token=${token}`;
+    const link = localizedUrl(`/verifier-email?token=${token}`, user.locale);
     try {
       const res = await this.mailService.sendEmailVerification(
         user.email,
@@ -778,34 +824,53 @@ export class AuthService implements OnModuleInit {
     }
   }
 
-  /** Consomme le token et marque l'adresse comme vérifiée. */
-  async verifyEmail(
-    token: string,
-  ): Promise<{ message: string; emailVerified: true }> {
+  /**
+   * Marque l'adresse comme vérifiée. Le lien utilisé est expiré, pas supprimé : les messageries
+   * l'ouvrent souvent avant la personne, qui lisait alors « lien invalide » alors que son adresse
+   * venait d'être confirmée. Un lien expiré dont le compte est vérifié répond donc « déjà fait ».
+   */
+  async verifyEmail(token: string): Promise<{
+    message: string;
+    emailVerified: true;
+    alreadyVerified: boolean;
+  }> {
     const invalid = () =>
-      new BadRequestException(
-        'Lien de vérification invalide ou expiré. Demandez un nouveau lien.',
-      );
-    const record = await this.prisma.emailVerificationToken.findUnique({
-      where: { tokenHash: hashOpaqueToken(token) },
+      new BadRequestException({
+        statusCode: 400,
+        code: 'VERIFICATION_LINK_INVALID',
+        message:
+          'Lien de vérification invalide ou expiré. Demandez un nouveau lien.',
+      });
+    const tokenHash = hashOpaqueToken(token);
+    const found = await this.prisma.emailVerificationToken.findUnique({
+      where: { tokenHash },
+      select: { userId: true },
     });
-    if (!record || record.expiresAt.getTime() <= Date.now()) {
-      throw invalid();
-    }
-    await this.prisma.$transaction(async (tx) => {
-      const consumed = await tx.emailVerificationToken.deleteMany({
-        where: { id: record.id, expiresAt: { gt: new Date() } },
+    if (!found) throw invalid();
+    const alreadyVerified = await this.prisma.$transaction(async (tx) => {
+      const user = await lockUserRow(tx, found.userId);
+      const record = await tx.emailVerificationToken.findUnique({
+        where: { tokenHash },
       });
-      if (consumed.count !== 1) throw invalid();
-      await tx.user.updateMany({
-        where: { id: record.userId, emailVerifiedAt: null },
-        data: { emailVerifiedAt: new Date() },
+      if (!user || !record) throw invalid();
+      if (user.emailVerifiedAt) return true;
+      const now = new Date();
+      if (record.expiresAt.getTime() <= now.getTime()) throw invalid();
+      await tx.user.update({
+        where: { id: user.id },
+        data: { emailVerifiedAt: now },
       });
-      await tx.emailVerificationToken.deleteMany({
-        where: { userId: record.userId },
+      await tx.emailVerificationToken.updateMany({
+        where: { userId: user.id, expiresAt: { gt: now } },
+        data: { expiresAt: now },
       });
+      return false;
     });
-    return { message: 'Adresse e-mail vérifiée.', emailVerified: true };
+    return {
+      message: 'Adresse e-mail vérifiée.',
+      emailVerified: true,
+      alreadyVerified,
+    };
   }
 
   /**
@@ -879,11 +944,13 @@ export class AuthService implements OnModuleInit {
 
   private signAccessToken(
     user: Pick<User, 'id' | 'email' | 'tokenVersion'>,
+    sessionId: string,
   ): string {
     const payload: JwtPayload = {
       sub: user.id,
       email: user.email,
       tokenVersion: user.tokenVersion,
+      sid: sessionId,
     };
     return this.jwtService.sign(payload);
   }
@@ -896,16 +963,7 @@ export class AuthService implements OnModuleInit {
   ) {
     return {
       ...(await this.issueTokenPair(user, context)),
-      user: {
-        id: user.id,
-        email: user.email,
-        isGuest: user.isGuest,
-        locale: user.locale,
-        role: user.role,
-        isPremium: effectivePremium(user),
-        emailVerified: user.emailVerifiedAt !== null,
-        createdAt: user.createdAt,
-      },
+      user: toPublicUser(user),
     };
   }
 
