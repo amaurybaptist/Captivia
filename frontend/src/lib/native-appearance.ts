@@ -10,18 +10,18 @@ import { registerPlugin } from '@capacitor/core';
 import { getPlatform, isNative } from './platform';
 
 interface AppearanceApi {
-  apply(options: { dark: boolean }): Promise<void>;
+  apply(options: Record<'dark', boolean>): Promise<void>;
 }
 
 // Jamais renvoyé par une fonction async (voir `platform.ts`).
 const Appearance = registerPlugin<AppearanceApi>('Appearance');
 
-async function applyAppearance(dark: boolean): Promise<void> {
+async function applyAppearance(onDark: boolean): Promise<void> {
   const { StatusBar, Style } = await import('@capacitor/status-bar');
   await Promise.allSettled([
     // `Style.Dark` désigne un fond sombre, donc des icônes claires.
-    StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }),
-    getPlatform() === 'android' ? Appearance.apply({ dark }) : undefined,
+    StatusBar.setStyle({ style: onDark ? Style.Dark : Style.Light }),
+    getPlatform() === 'android' ? Appearance.apply({ 'dark': onDark }) : undefined,
   ]);
 }
 
