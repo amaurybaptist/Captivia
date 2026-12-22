@@ -25,7 +25,12 @@ jest.mock('@/lib/account-api', () => ({
 }));
 
 const claimGuest = jest.fn();
-jest.mock('@/lib/guest', () => ({ ...jest.requireActual('@/lib/guest'), claimGuest: (...args: unknown[]) => claimGuest(...args) }));
+const resumeGuestSession = jest.fn();
+jest.mock('@/lib/guest', () => ({
+  ...jest.requireActual('@/lib/guest'),
+  claimGuest: (...args: unknown[]) => claimGuest(...args),
+  resumeGuestSession: (...args: unknown[]) => resumeGuestSession(...args),
+}));
 
 const syncPush = jest.fn(() => Promise.resolve());
 jest.mock('@/lib/push-notifications', () => ({ syncExistingPushSubscription: (...args: unknown[]) => syncPush(...(args as [])) }));
@@ -60,7 +65,7 @@ const device = (id: string, current = false, over: Record<string, unknown> = {})
 const card = (name: string) => within(screen.getByRole('region', { name }));
 
 beforeEach(() => {
-  [...Object.values(mockApi), ...Object.values(session), deleteMyAccount, claimGuest, hardNavigate, router.push, router.replace, syncPush].forEach((m) =>
+  [...Object.values(mockApi), ...Object.values(session), deleteMyAccount, claimGuest, resumeGuestSession, hardNavigate, router.push, router.replace, syncPush].forEach((m) =>
     m.mockReset(),
   );
   syncPush.mockResolvedValue(undefined);
@@ -93,6 +98,17 @@ describe('profil', () => {
     expect(mockApi.changeEmail).toHaveBeenCalledWith('tok', 'neuve@example.com', 'secret secret');
     // Rien ne change avant l'ouverture du lien.
     expect(card('Profil').getByText('marie@example.com')).toBeInTheDocument();
+  });
+
+  it('adresse non confirmée : un seul envoi de lien à la fois à l’écran', async () => {
+    mockUser = { ...ACCOUNT, emailVerified: false };
+    renderFr(<ComptePage />);
+    expect(card('Profil').getByRole('button', { name: 'Renvoyer le lien' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Changer d’adresse' }));
+    expect(card('Profil').queryByRole('button', { name: 'Renvoyer le lien' })).toBeNull();
+    fireEvent.click(card('Profil').getByRole('button', { name: 'Annuler' }));
+    expect(card('Profil').getByRole('button', { name: 'Renvoyer le lien' })).toBeInTheDocument();
+    await screen.findByText('Application Captivia sur iPhone ou iPad');
   });
 
   it('mauvais mot de passe : l’erreur est sur le bon champ', async () => {
@@ -273,6 +289,24 @@ describe('carnet sans compte gardé sur l’appareil', () => {
     renderFr(<ComptePage />);
     fireEvent.click(await screen.findByRole('button', { name: 'Rattacher à ce compte' }));
     expect(await screen.findByText('Ce carnet sans compte n’existe plus.')).toBeInTheDocument();
+    expect(readParkedGuests()).toEqual([]);
+  });
+
+  it('à rouvrir mais déjà effacé : on le dit au lieu de faire disparaître la carte, et le compte reste ouvert', async () => {
+    resumeGuestSession.mockRejectedValue(new ApiError(401, 'x'));
+    renderFr(<ComptePage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Quitter ce compte et l’ouvrir' }));
+    expect(await screen.findByText('Ce carnet sans compte n’existe plus.')).toBeInTheDocument();
+    expect(session.logout).not.toHaveBeenCalled();
+  });
+
+  it('se rouvre : le compte n’est quitté qu’une fois la session obtenue', async () => {
+    resumeGuestSession.mockResolvedValue({ accessToken: 'a', refreshToken: 'r', user: { id: 'g1', isGuest: true } });
+    renderFr(<ComptePage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Quitter ce compte et l’ouvrir' }));
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith('/mes-animaux'));
+    expect(session.logout.mock.invocationCallOrder[0]).toBeGreaterThan(resumeGuestSession.mock.invocationCallOrder[0]);
+    expect(session.login).toHaveBeenCalledWith('a', { id: 'g1', isGuest: true }, 'r', { guestSettled: true });
     expect(readParkedGuests()).toEqual([]);
   });
 });

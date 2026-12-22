@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SectionHeader, buttonClasses } from '@/components/ui';
-import { Field } from '@/content/legal/ui';
 import { LEGAL, contactMailto } from '@/lib/legal';
 
 /** Section numérotée, même lecture que les documents légaux (`content/legal`). */
@@ -28,6 +27,7 @@ function Section({ id, index, title, children }: { id: string; index: number; ti
  */
 export default function SuppressionComptePage() {
   const t = useTranslations('account');
+  const tAuth = useTranslations('auth');
   const subject = t('emailSubject');
   const base = contactMailto();
   const mailto = base ? `${base}?subject=${encodeURIComponent(subject)}` : null;
@@ -56,19 +56,24 @@ export default function SuppressionComptePage() {
               </p>
             </Section>
 
-            <Section id="delete-by-email" index={2} title={t('emailTitle')}>
-              <p className="m-0 max-w-prose">{t('emailBody', { email: LEGAL.contactEmail, subject })}</p>
-              <p className="m-0">
-                {mailto ? (
-                  <a href={mailto} className={linkClass}>
-                    {LEGAL.contactEmail}
-                  </a>
-                ) : (
-                  <span lang="fr">
-                    <Field value={LEGAL.contactEmail} />
-                  </span>
-                )}
+            <Section id="delete-without-access" index={2} title={t('emailTitle')}>
+              <p className="m-0 max-w-prose">{t('recoverBody')}</p>
+              <p className="m-0 mt-2">
+                <Link href="/forgot-password" className={buttonClasses({ variant: 'secondary' })}>
+                  {tAuth('forgotPassword')}
+                </Link>
               </p>
+              {/* Tant que l'adresse de contact n'est pas connue, on n'annonce pas un e-mail impossible. */}
+              {mailto ? (
+                <>
+                  <p className="m-0 max-w-prose">{t('emailBody', { email: LEGAL.contactEmail, subject })}</p>
+                  <p className="m-0">
+                    <a href={mailto} className={linkClass}>
+                      {LEGAL.contactEmail}
+                    </a>
+                  </p>
+                </>
+              ) : null}
             </Section>
 
             <Section id="delete-what" index={3} title={t('whatTitle')}>

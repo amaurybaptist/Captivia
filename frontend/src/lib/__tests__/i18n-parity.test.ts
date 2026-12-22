@@ -80,9 +80,9 @@ const ALLOWED_PER_LOCALE: Record<(typeof LOCALES)[number], Set<string>> = {
   ]),
   es: new Set(['Email', 'Reptiles', 'Animal', 'Tropical / Subtropical', 'Visible']),
   de: new Set(['Bronze', 'Diamant', 'Profil', 'Rang']),
-  it: new Set(['Dose', 'Email', 'Facile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
+  it: new Set(['Dose', 'E-mail', 'Facile', 'Habitat', 'Bivalve', 'Budget', 'Classe']),
   pt: new Set([
-    'Bronze', 'Dose', 'Email', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
+    'Bronze', 'Dose', 'E-mail', 'Habitat', 'ex. Rango', 'ou', 'Wikipédia',
     'Bivalve', 'Animal', 'Tropical / Subtropical', 'Classe',
     'iPhone ou iPad',
   ]),

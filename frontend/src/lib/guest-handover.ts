@@ -6,7 +6,7 @@
  */
 import { ApiError } from './api';
 import { ANIMAL_LIMIT_CODE, claimGuest, GUEST_SESSION_INVALID_CODE, type ClaimedAnimal } from './guest';
-import { readStorage, REFRESH_TOKEN_KEY } from './session';
+import { readStorage, REFRESH_TOKEN_KEY, USER_KEY } from './session';
 
 export type GuestHandover =
   /** Aucun animal à rattacher : la connexion suit son cours. */
@@ -28,4 +28,18 @@ export async function handOverGuest(accountToken: string): Promise<GuestHandover
     if (err instanceof ApiError && err.code === GUEST_SESSION_INVALID_CODE) return { kind: 'none' };
     return { kind: 'postponed', guestRefreshToken };
   }
+}
+
+/**
+ * Jeton à garder pour l'invité `guestId`. Sa session a pu être renouvelée pendant que la personne
+ * choisissait : le jeton lu plus tôt passerait alors pour volé, et l'animal serait perdu.
+ */
+export function latestGuestToken(guestId: string | undefined, known: string): string {
+  try {
+    const stored = JSON.parse(readStorage(USER_KEY) ?? 'null') as { id?: unknown } | null;
+    if (guestId && stored?.id === guestId) return readStorage(REFRESH_TOKEN_KEY) ?? known;
+  } catch {
+    // profil illisible : le jeton connu reste le meilleur
+  }
+  return known;
 }

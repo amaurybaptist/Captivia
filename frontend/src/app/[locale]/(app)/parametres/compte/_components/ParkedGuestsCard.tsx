@@ -15,7 +15,7 @@ function ParkedGuestRow({ parked, onClaimed, onGone }: { parked: ParkedGuest; on
   const locale = useLocale();
   const router = useRouter();
   const { token } = useAuth();
-  const { resume, resuming, failure } = useResumeGuest();
+  const { resume, resuming, failure } = useResumeGuest({ onGone });
   const [claiming, setClaiming] = useState(false);
   const [refusal, setRefusal] = useState<'full' | 'error' | null>(null);
   const until = new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(parked.expiresAt));

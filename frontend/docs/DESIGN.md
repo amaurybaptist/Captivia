@@ -397,8 +397,8 @@ depuis la section Sources. Matériel : liste sans lien marchand.
 - **Agenda** : une seule `CareTimeline`, période en contrôle segmenté (`aria-pressed`), filtres
   en `Field`, abonnement calendrier en trois étapes numérotées dans la colonne de droite.
 - **Paramètres** : table des matières numérotée en mono + carte du profil ; chaque sous-page
-  s'ouvre sur `SettingsHeader` (retour + `SectionHeader`). Compte en `Card`s, suppression dans un
-  encart brique confirmé en `alertdialog`. Rappels : résumé mono par rappel, interrupteur
+  s'ouvre sur `SettingsHeader` (retour + `SectionHeader`). Compte en `Card`s ; la suppression s'ouvre
+  par un bouton secondaire, le bouton brique plein n'existe que dans l'`alertdialog`. Rappels : résumé mono par rappel, interrupteur
   `role="switch"`, canal en boutons radio natifs.
 - **Abonnement** : deux `PlanCard`s, comparatif en vrai `<table>`, trois questions ; aucun prix.
 - **Grade** : sceau au trait (`GradeSeal`), barre fine `accent`, cinq segments.

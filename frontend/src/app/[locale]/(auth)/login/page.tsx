@@ -6,10 +6,11 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { emailIssue } from '@/lib/email';
 import { setFlash } from '@/lib/flash';
 import { focusField } from '@/lib/focus-error';
 import { GUEST_UPGRADE_PATH, isGuestUser, type AuthPayload } from '@/lib/guest';
-import { handOverGuest } from '@/lib/guest-handover';
+import { handOverGuest, latestGuestToken } from '@/lib/guest-handover';
 import { takeLoginEmail } from '@/lib/login-email';
 import { parkGuest } from '@/lib/parked-guests';
 import { useNextPath, withNext } from '@/lib/return-path';
@@ -19,7 +20,7 @@ import { useGuestAnimalName } from '@/components/guest/useGuestAnimalName';
 import { useStartGuest } from '@/components/guest/useStartGuest';
 import { AuthFrame, OrDivider } from '@/components/auth/AuthFrame';
 import { PasswordField } from '@/components/auth/PasswordField';
-import { Alert, Button, ExternalLink, Field, buttonClasses } from '@/components/ui';
+import { Alert, Button, Field, buttonClasses } from '@/components/ui';
 
 /** Compte reconnu, mais sa formule n'a plus de place pour l'animal suivi sans compte. */
 interface PendingChoice {
@@ -40,10 +41,9 @@ export default function LoginPage() {
   const guest = isGuestUser(user);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
   const [choice, setChoice] = useState<PendingChoice | null>(null);
-  const [mobileLink, setMobileLink] = useState<string | null>(null);
   const emailTaken = useRef(false);
 
   useEffect(() => {
@@ -58,17 +58,6 @@ export default function LoginPage() {
     // Déjà connecté (lien ancien, retour en arrière) : rien à faire ici.
     if (!isLoading && user && !guest) router.replace(home);
   }, [isLoading, user, guest, router, home]);
-
-  useEffect(() => {
-    // Lien « test sur téléphone » : outil de développement uniquement.
-    if (process.env.NODE_ENV !== 'development' || typeof window === 'undefined') return;
-    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    if (!isLocal) return;
-    fetch('/api/mobile-link')
-      .then((r) => r.json())
-      .then((d) => setMobileLink(d.urlFr || d.url))
-      .catch(() => {});
-  }, []);
 
   const open = (session: AuthPayload) => {
     login(session.accessToken, session.user, session.refreshToken, { guestSettled: true });
@@ -86,7 +75,10 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    const issue = emailIssue(email);
+    const missing = { ...(issue ? { email: t(issue) } : {}), ...(password ? {} : { password: t('auth.passwordRequired') }) };
+    setErrors(missing);
+    if (Object.keys(missing).length > 0) return focusField(issue ? 'email' : 'password');
     setLoading(true);
 
     try {
@@ -103,7 +95,7 @@ export default function LoginPage() {
       open(session);
     } catch (err: unknown) {
       // Identifiants refusés : message traduit, jamais le texte brut de l'API.
-      setError(t(errorKey(err, { statuses: { 400: 'auth.invalidCredentials', 401: 'auth.invalidCredentials' } })));
+      setErrors({ form: t(errorKey(err, { statuses: { 400: 'auth.invalidCredentials', 401: 'auth.invalidCredentials' } })) });
       focusField('password');
     } finally {
       setLoading(false);
@@ -124,7 +116,7 @@ export default function LoginPage() {
             fullWidth
             wrap
             onClick={() => {
-              park(choice.guestRefreshToken);
+              park(latestGuestToken(user?.id, choice.guestRefreshToken));
               open(choice.session);
             }}
           >
@@ -173,13 +165,12 @@ export default function LoginPage() {
           </Alert>
         )}
 
-        <form onSubmit={handleSubmit} className="grid gap-5">
-          <Field label={t('auth.emailLabel')} id="email">
+        <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+          <Field label={t('auth.emailLabel')} id="email" error={errors.email}>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
               autoComplete="email"
               inputMode="email"
               autoCapitalize="none"
@@ -193,7 +184,7 @@ export default function LoginPage() {
               label={t('auth.passwordLabel')}
               value={password}
               onChange={setPassword}
-              required
+              error={errors.password}
               autoComplete="current-password"
             />
             <Link href="/forgot-password" className="-mb-2 inline-flex min-h-11 items-center justify-self-end text-ui text-accent-text underline underline-offset-2">
@@ -201,7 +192,7 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          {error && <Alert severity="urgent" title={error} />}
+          {errors.form && <Alert severity="urgent" title={errors.form} />}
 
           <Button type="submit" size="lg" fullWidth loading={loading}>
             {t('auth.loginButton')}
@@ -240,16 +231,6 @@ export default function LoginPage() {
             {t('auth.createAccountLink')}
           </Link>
         </p>
-
-        {process.env.NODE_ENV === 'development' && mobileLink && (
-          <div className="grid gap-1 rounded-card border border-dashed border-line-strong p-4 text-ui text-ink-2">
-            <strong className="text-ink">Lien pour tester sur votre téléphone (même Wi‑Fi)</strong>
-            <ExternalLink href={mobileLink} className="font-mono text-meta break-all text-accent-text">
-              {mobileLink}
-            </ExternalLink>
-            <p className="m-0">Gardez le backend lancé sur ce PC (port 3001).</p>
-          </div>
-        )}
       </div>
     </AuthFrame>
   );

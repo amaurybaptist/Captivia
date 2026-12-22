@@ -1,6 +1,6 @@
 import { ApiError } from '../api';
 import { claimGuest } from '../guest';
-import { handOverGuest } from '../guest-handover';
+import { handOverGuest, latestGuestToken } from '../guest-handover';
 
 jest.mock('../guest', () => ({ ...jest.requireActual('../guest'), claimGuest: jest.fn() }));
 const claim = claimGuest as jest.Mock;
@@ -41,5 +41,23 @@ describe('animal d’un invité à la connexion', () => {
     await expect(handOverGuest('t')).resolves.toEqual({ kind: 'postponed', guestRefreshToken: 'guest-refresh' });
     claim.mockRejectedValue(refusal(503));
     await expect(handOverGuest('t')).resolves.toMatchObject({ kind: 'postponed' });
+  });
+});
+
+describe('jeton d’invité à garder', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('le plus récent, si l’appareil porte encore cet invité', () => {
+    localStorage.setItem('user', JSON.stringify({ id: 'g1', isGuest: true }));
+    localStorage.setItem('refreshToken', 'neuf');
+    expect(latestGuestToken('g1', 'ancien')).toBe('neuf');
+  });
+
+  it('jamais celui d’une autre session, ouverte entre-temps dans un autre onglet', () => {
+    localStorage.setItem('user', JSON.stringify({ id: 'u9' }));
+    localStorage.setItem('refreshToken', 'autre-compte');
+    expect(latestGuestToken('g1', 'ancien')).toBe('ancien');
+    localStorage.setItem('user', '{illisible');
+    expect(latestGuestToken('g1', 'ancien')).toBe('ancien');
   });
 });

@@ -80,6 +80,19 @@ describe('connexion', () => {
     expect(login).not.toHaveBeenCalled();
   });
 
+  it('champs vides ou adresse mal écrite : le message est sur le champ, rien n’est envoyé', async () => {
+    renderFr(<LoginPage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Se connecter' }));
+    expect(await screen.findByText('Indiquez votre adresse e-mail.')).toBeInTheDocument();
+    expect(screen.getByText('Indiquez votre mot de passe.')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText(/^E-mail/)).toHaveFocus());
+
+    fill('marie@example', 'mot de passe long');
+    expect(await screen.findByText('Cette adresse e-mail est incomplète ou mal écrite.')).toBeInTheDocument();
+    expect(screen.getByLabelText(/^E-mail/)).toHaveAttribute('aria-invalid', 'true');
+    expect(apiLogin).not.toHaveBeenCalled();
+  });
+
   it('revient à la page demandée, jamais vers un autre site', async () => {
     visit('?next=%2Fparametres%2Fcompte');
     const view = renderFr(<LoginPage />);
@@ -131,6 +144,17 @@ describe('connexion', () => {
       expect(login).toHaveBeenCalledTimes(1);
       expect(readParkedGuests()).toMatchObject([{ refreshToken: 'g-refresh', animalName: 'Rex' }]);
       expect(takeFlash()).toMatchObject({ key: 'guest.parkedNoticeNamed' });
+    });
+
+    it('compte plein : la session de l’invité renouvelée pendant le choix est celle qui est gardée', async () => {
+      claimGuest.mockRejectedValue(new ApiError(403, 'limit', 'ANIMAL_LIMIT'));
+      localStorage.setItem('user', JSON.stringify(GUEST.user));
+      renderFr(<LoginPage />);
+      fill();
+      const open = await screen.findByRole('button', { name: 'Ouvrir mon compte' });
+      localStorage.setItem('refreshToken', 'g-refresh-2');
+      fireEvent.click(open);
+      expect(readParkedGuests()).toMatchObject([{ refreshToken: 'g-refresh-2' }]);
     });
 
     it('compte plein : rester sans compte referme la session du compte', async () => {

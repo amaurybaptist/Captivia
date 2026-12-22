@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useAuth, type User } from '@/contexts/AuthContext';
 import { api, INVALID_PASSWORD_CODE } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { emailIssue } from '@/lib/email';
 import { focusField } from '@/lib/focus-error';
 import { isGuestUser } from '@/lib/guest';
 import { useChangeLanguage } from '@/lib/use-change-language';
@@ -34,9 +35,8 @@ function ChangeEmailForm({ onSent, onCancel }: { onSent: (email: string) => void
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      return show({ email: t(trimmed ? 'auth.emailInvalid' : 'auth.emailRequired') });
-    }
+    const issue = emailIssue(trimmed);
+    if (issue) return show({ email: t(issue) });
     if (!password) return show({ password: t('profile.currentPasswordRequired') });
     if (!token) return;
     setErrors({});
@@ -130,7 +130,7 @@ function LanguageField({ user }: { user: User }) {
 
   return (
     <div className="grid gap-3">
-      <Field label={tCommon('language')} hint={t('languageHint')} id="account-locale" className="max-w-xs">
+      <Field label={tCommon('language')} hint={t('languageHint')} id="account-locale" className="sm:max-w-xs">
         <select value={locale} disabled={saving} onChange={(e) => void changeLanguage(e.target.value as Locale)}>
           {LOCALES.map((code) => (
             <option key={code} value={code}>
@@ -200,7 +200,8 @@ export function ProfileCard({ user }: { user: User }) {
                 {t(user.emailVerified ? 'account.emailVerified' : 'account.emailUnverified')}
               </Badge>
             ) : null}
-            {!guest && user.emailVerified === false ? (
+            {/* Pendant un changement d'adresse, un seul « Envoyer le lien » : celui de la nouvelle. */}
+            {!guest && user.emailVerified === false && !changing ? (
               <Button variant="secondary" size="sm" onClick={resend} loading={resendState === 'sending'} disabled={resendState === 'sent'}>
                 {t('emailVerification.bannerResend')}
               </Button>

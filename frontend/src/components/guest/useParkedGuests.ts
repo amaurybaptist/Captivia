@@ -35,7 +35,7 @@ export function useParkedGuests(): ParkedGuest[] {
  * « Reprendre sans compte » : rouvre la session mise de côté. Un compte ouvert sur l'appareil n'est
  * déconnecté qu'après la réponse, pour ne jamais se retrouver sans aucune session.
  */
-export function useResumeGuest() {
+export function useResumeGuest({ onGone }: { onGone?: () => void } = {}) {
   const { user, login, logout } = useAuth();
   const [resuming, setResuming] = useState(false);
   const [failure, setFailure] = useState<'gone' | 'error' | null>(null);
@@ -52,14 +52,17 @@ export function useResumeGuest() {
         return true;
       } catch (err) {
         const gone = err instanceof ApiError && (err.status === 401 || err.status === 400);
-        if (gone) forgetParkedGuest(parked.refreshToken);
+        if (gone) {
+          forgetParkedGuest(parked.refreshToken);
+          onGone?.();
+        }
         setFailure(gone ? 'gone' : 'error');
         return false;
       } finally {
         setResuming(false);
       }
     },
-    [user, login, logout],
+    [user, login, logout, onGone],
   );
 
   return { resume, resuming, failure };

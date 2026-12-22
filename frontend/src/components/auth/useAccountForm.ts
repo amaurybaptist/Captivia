@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ApiError } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { emailIssue } from '@/lib/email';
 import { focusField } from '@/lib/focus-error';
 import { isPasswordIssueCode, PASSWORD_ERROR_CODES, passwordIssue } from '@/lib/password';
 import { ACCEPT_TERMS_ID, AGE_CONFIRMED_ID } from './ConsentFields';
@@ -42,11 +43,10 @@ export function useAccountForm() {
   /** Contrôle avant l'envoi ; affiche les erreurs et renvoie `false` s'il y en a. */
   const validate = (): boolean => {
     const next: AccountFormErrors = {};
-    const trimmed = email.trim();
-    if (!trimmed) next.email = t('auth.emailRequired');
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) next.email = t('auth.emailInvalid');
-    const issue = passwordIssue(password);
-    if (issue) next.password = t(issue);
+    const wrongEmail = emailIssue(email);
+    if (wrongEmail) next.email = t(wrongEmail);
+    const wrongPassword = passwordIssue(password);
+    if (wrongPassword) next.password = t(wrongPassword);
     if (!acceptTerms || !ageConfirmed) next.consent = t('auth.consentRequired');
     show(next);
     return Object.keys(next).length === 0;

@@ -183,6 +183,8 @@ export default function AbonnementPage() {
     ? new Date(status.currentPeriodEnd).toLocaleDateString(locale, { dateStyle: 'long' })
     : null;
   const currentLabel = t('plans.yourPlan');
+  // Premium accordé par l'équipe : pas de rythme de paiement à annoncer.
+  const billing = status?.plan && (status.source === 'APPLE' || status.source === 'GOOGLE') ? status.plan : null;
 
   const freeFooter = !premium && !guest ? <p className="m-0 text-ui text-ink-2">{t('plans.freeFooter')}</p> : null;
 
@@ -242,7 +244,7 @@ export default function AbonnementPage() {
               <dt className="text-ink-2">{t('plans.statusPlan')}</dt>
               <dd className="m-0 flex items-center gap-2 text-ink">
                 {premium ? <PremiumBadge label={t('guest.premium')} /> : t('settings.planFreeShort')}
-                {status.plan ? <span>{status.plan === 'yearly' ? t('subscription.yearly') : t('subscription.monthly')}</span> : null}
+                {billing ? <span>{t(billing === 'yearly' ? 'subscription.yearly' : 'subscription.monthly')}</span> : null}
               </dd>
             </div>
             <div className="grid gap-1">

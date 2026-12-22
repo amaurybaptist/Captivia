@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { api } from '@/lib/api';
 import { errorKey } from '@/lib/api-errors';
+import { emailIssue } from '@/lib/email';
 import { focusField } from '@/lib/focus-error';
 import { AuthFrame } from '@/components/auth/AuthFrame';
 import { Alert, Button, Field } from '@/components/ui';
@@ -13,19 +14,21 @@ export default function ForgotPasswordPage() {
   const t = useTranslations();
   const [email, setEmail] = useState('');
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const [error, setError] = useState('');
+  const [errors, setErrors] = useState<{ email?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    const issue = emailIssue(email);
+    setErrors(issue ? { email: t(issue) } : {});
+    if (issue) return focusField('email');
     setLoading(true);
 
     try {
       await api.forgotPassword(email.trim());
       setSentTo(email.trim());
     } catch (err: unknown) {
-      setError(t(errorKey(err, { fallback: 'auth.forgotPasswordError' })));
+      setErrors({ form: t(errorKey(err, { fallback: 'auth.forgotPasswordError' })) });
       focusField('email');
     } finally {
       setLoading(false);
@@ -56,13 +59,12 @@ export default function ForgotPasswordPage() {
   return (
     <AuthFrame title={t('auth.forgotHeading')} lead={t('auth.forgotLead')} photo="rabbitStraw">
       <div className="grid gap-8">
-        <form onSubmit={handleSubmit} className="grid gap-5">
-          <Field label={t('auth.emailLabel')} id="email">
+        <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+          <Field label={t('auth.emailLabel')} id="email" error={errors.email}>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
               autoComplete="email"
               inputMode="email"
               autoCapitalize="none"
@@ -70,7 +72,7 @@ export default function ForgotPasswordPage() {
             />
           </Field>
 
-          {error && <Alert severity="urgent" title={error} />}
+          {errors.form && <Alert severity="urgent" title={errors.form} />}
 
           <Button type="submit" size="lg" fullWidth loading={loading}>
             {t('auth.forgotPasswordSubmit')}

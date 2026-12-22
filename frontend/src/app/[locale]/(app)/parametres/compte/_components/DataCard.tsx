@@ -53,7 +53,8 @@ export function DataCard({ onExported, onDeleted }: { onExported: () => void; on
       <div className="mt-6 grid justify-items-start gap-3 border-t border-line pt-5">
         <h3 className="m-0 text-body font-semibold text-ink">{t(guest ? 'deleteTitleGuest' : 'deleteTitle')}</h3>
         <p className="m-0 text-ui text-ink-2">{t(guest ? 'deleteDescriptionGuest' : 'deleteDescription')}</p>
-        <Button variant="danger" onClick={() => setConfirming(true)}>
+        {/* L'aplat brique attend la confirmation : ici, rien n'est encore supprimé. */}
+        <Button variant="secondary" onClick={() => setConfirming(true)}>
           {t(guest ? 'deleteButtonGuest' : 'deleteButton')}
         </Button>
       </div>

@@ -57,7 +57,7 @@ joints par le code natif : rien à ajouter à la CSP non plus.
 ### Ce que fait `npm run build:mobile`
 
 1. Écarte temporairement les fichiers web incompatibles avec `output: 'export'` :
-   `src/proxy.ts` (middleware next-intl), `src/app/api/**`, `src/app/.well-known/**` (fichiers
+   `src/proxy.ts` (middleware next-intl), `src/app/.well-known/**` (fichiers
    d'association, servis par le site), `src/app/[locale]/[...rest]` (404 en
    `force-dynamic`), le layout SEO de `species/[id]` (fetch API), `manifest.ts`, `robots.ts`, `sitemap.ts`.
 2. Copie les overlays de `mobile/app/**` dans `src/app/**`.

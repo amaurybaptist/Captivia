@@ -41,6 +41,18 @@ describe('page Abonnement', () => {
     expect(screen.queryByText('L’état de votre abonnement n’a pas pu être vérifié.')).not.toBeInTheDocument();
   });
 
+  it('Premium accordé par l’équipe : aucun rythme de paiement annoncé', async () => {
+    getSubscription.mockResolvedValue({ premium: true, isPremium: true, source: 'MANUAL', plan: 'monthly', status: 'ACTIVE' });
+    const view = renderFr(<AbonnementPage />);
+    expect(await screen.findByText('Activation par l’équipe Captivia')).toBeInTheDocument();
+    expect(screen.queryByText('Mensuel')).not.toBeInTheDocument();
+    view.unmount();
+
+    getSubscription.mockResolvedValue({ premium: true, isPremium: true, source: 'GOOGLE', plan: 'yearly', status: 'ACTIVE' });
+    renderFr(<AbonnementPage />);
+    expect(await screen.findByText('Annuel')).toBeInTheDocument();
+  });
+
   it('application pas encore publiée : une phrase, jamais un marqueur interne', async () => {
     mockUser = { ...mockUser, isPremium: false };
     getSubscription.mockResolvedValue({ premium: false, isPremium: false, source: null });
