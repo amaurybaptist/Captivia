@@ -64,6 +64,15 @@ export async function disablePush(token: string) {
 export async function testNotification(token: string): Promise<{ sent: number; failed: number }> {
   return (await checked(await fetch(`${apiBase()}/users/me/test-notification`, { method: 'POST', headers: headers(token) }))).json();
 }
+export async function syncExistingPushSubscription(token: string) {
+  if (!supportsPush() || Notification.permission !== 'granted') return;
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  const subscription = await registration?.pushManager.getSubscription();
+  if (!subscription) return;
+  const capabilities = await getNotificationCapabilities(token);
+  if (!capabilities.push || !capabilities.publicKey) return;
+  await enablePush(token, capabilities.publicKey);
+}
 
 export async function getNotificationTimeZone(token: string): Promise<string> {
   const prefs = await (await checked(await fetch(`${apiBase()}/users/me/notification-preferences`, { headers: headers(token) }))).json();
