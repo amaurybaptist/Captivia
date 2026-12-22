@@ -42,7 +42,6 @@ import {
   Tip,
   Toast,
   buttonClasses,
-  cx,
   silhouetteKindOf,
 } from '@/components/ui';
 import { GuestEntry } from '@/components/guest/GuestEntry';
@@ -325,8 +324,8 @@ function TodayPageContent() {
                         title={text.title}
                         action={
                           alert.level !== 'info' ? (
-                            <Link href={animalDetailPath(alert.animalId)} className={cx(buttonClasses({ variant: 'secondary', size: 'sm' }), 'max-w-full')}>
-                              <span className="truncate">{t('today.openSheet', { name: alert.animalName })}</span>
+                            <Link href={animalDetailPath(alert.animalId)} className={buttonClasses({ variant: 'secondary', size: 'sm', wrap: true, className: 'sm:max-w-xs' })}>
+                              {t('today.openSheet', { name: alert.animalName })}
                             </Link>
                           ) : undefined
                         }
