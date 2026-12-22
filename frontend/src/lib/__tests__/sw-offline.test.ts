@@ -33,7 +33,7 @@ function load({ search = '', source = SOURCE } = {}) {
   const self = {
     location: new URL(`/sw.js${search}`, ORIGIN),
     addEventListener: (kind: string, handler: Handler) => (handlers[kind] = handler),
-    registration: { navigationPreload: { enable: jest.fn().mockResolvedValue(undefined) } },
+    registration: { navigationPreload: { enable: jest.fn().mockResolvedValue(undefined), disable: jest.fn().mockResolvedValue(undefined) } },
     clients: { claim: jest.fn().mockResolvedValue(undefined) },
     skipWaiting: jest.fn(),
   };

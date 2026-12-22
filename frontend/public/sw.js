@@ -16,8 +16,10 @@ const CACHE_VERSION = 'v1';
 const PAGE_CACHE = 'captivia-pages-' + CACHE_VERSION;
 const ASSET_CACHE = 'captivia-assets-' + CACHE_VERSION;
 
-const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|guides|parametres|hors-ligne)(\/|$)/;
+const KEPT_PAGES = /^\/(mes-animaux|agenda|especes|species|habitat|dangers|guides|depenses|parametres|hors-ligne)(\/|$)/;
 const KEPT_FILES = /^\/(theme-init\.js|app-launch\.js|icons\/[^/]+\.png|manifest-[a-z]{2}\.webmanifest)$/;
+// Scripts qui bloquent l'affichage : gardés avec chaque page, comme les fichiers qu'elle cite.
+const BOOT_FILES = ['/theme-init.js', '/app-launch.js'];
 const OFFLINE_PAGE = '/hors-ligne';
 const MAX_PAGES = 40;
 const MAX_ASSETS = 400;
@@ -44,14 +46,35 @@ function isHtml(response) {
   return response.status === 200 && response.type !== 'opaque' && /text\/html/.test(response.headers.get('content-type') || '');
 }
 
+// Next coupe ses données entre deux scripts à une longueur fixe, parfois au milieu d'une adresse.
+const FLIGHT_SEAM = /"\]\)<\/script><script[^>]*>self\.__next_f\.push\(\[1,"/g;
+
 function assetsOf(html) {
-  return Array.from(new Set(html.match(/\/_next\/static\/[^"'\\\s<>)]+/g) || []));
+  return Array.from(new Set(html.replace(FLIGHT_SEAM, '').match(/\/_next\/static\/[^"'\\\s<>)]+/g) || []));
 }
 
 async function keepAsset(cache, url) {
   if (await cache.match(url, { ignoreVary: true })) return;
   const response = await fetch(url);
-  if (response.ok) await cache.put(url, response);
+  if (!response.ok) throw new Error('missing asset');
+  await cache.put(url, response);
+}
+
+// Stockage refusé (navigation privée, cookies bloqués) ou effacé : le site marche comme sans service worker.
+async function heldFile(cacheName, request) {
+  try {
+    return await (await caches.open(cacheName)).match(request, { ignoreVary: true });
+  } catch {
+    return undefined;
+  }
+}
+
+async function keepFile(request, response) {
+  try {
+    await (await caches.open(ASSET_CACHE)).put(request, response);
+  } catch {
+    // Stockage plein ou refusé : le fichier sera redemandé au réseau.
+  }
 }
 
 // Fichiers déjà chargés par la page ouverte, avant que le service worker ne la contrôle.
@@ -85,40 +108,66 @@ async function trimAssets() {
 
 // La réponse est recopiée : une réponse issue d'une redirection serait refusée pour une navigation.
 // Ses en-têtes sont conservés, dont la politique de sécurité (CSP) de la page.
-async function keepPage(pathname, response) {
+// `session` : valeur de `forgotten` quand la page a été demandée.
+async function keepPage(pathname, response, session) {
   const html = await response.text();
   const headers = new Headers(response.headers);
   headers.set(SAVED_AT_HEADER, String(Date.now()));
   headers.delete('content-encoding');
   headers.delete('content-length');
+  // Sans `Vary`, une nouvelle copie remplace l'ancienne au lieu de s'y ajouter.
+  headers.delete('vary');
+  // Un fichier manque (coupure, stockage plein) : la page resterait blanche hors ligne. L'ancienne
+  // copie, complète, reste en place.
   const assets = await caches.open(ASSET_CACHE);
-  await Promise.all(assetsOf(html).map((url) => keepAsset(assets, url).catch(() => undefined)));
+  await Promise.all(BOOT_FILES.concat(assetsOf(html)).map((url) => keepAsset(assets, url)));
   const pages = await caches.open(PAGE_CACHE);
-  const key = pageKey(pathname);
-  await pages.delete(key, { ignoreVary: true });
-  await pages.put(key, new Response(html, { status: 200, headers: headers }));
-  const keys = (await pages.keys()).filter((request) => splitLocale(new URL(request.url).pathname).path !== OFFLINE_PAGE);
-  await Promise.all(keys.slice(0, Math.max(0, keys.length - MAX_PAGES)).map((request) => pages.delete(request)));
+  if (session !== forgotten) return;
+  await pages.put(pageKey(pathname), new Response(html, { status: 200, headers: headers }));
+  // Déconnexion pendant l'écriture : l'effacement est peut-être passé avant.
+  if (session !== forgotten) await forgetPages();
+  await trimPages(pages);
   await trimAssets();
 }
 
-async function heldPage(pathname) {
-  const pages = await caches.open(PAGE_CACHE);
-  return pages.match(pageKey(pathname), { ignoreVary: true });
+const isOfflinePage = (request) => splitLocale(new URL(request.url).pathname).path === OFFLINE_PAGE;
+
+async function trimPages(pages) {
+  const requests = (await pages.keys()).filter((request) => !isOfflinePage(request));
+  if (requests.length <= MAX_PAGES) return;
+  const dated = await Promise.all(
+    requests.map(async (request) => {
+      const page = await pages.match(request);
+      return { request: request, savedAt: Number(page && page.headers.get(SAVED_AT_HEADER)) || 0 };
+    }),
+  );
+  dated.sort((a, b) => a.savedAt - b.savedAt);
+  await Promise.all(dated.slice(0, dated.length - MAX_PAGES).map((entry) => pages.delete(entry.request)));
 }
+
+// Augmente à chaque fin de session : les adresses gardées citent les animaux et les espèces lus.
+let forgotten = 0;
+
+async function forgetPages() {
+  const pages = await caches.open(PAGE_CACHE);
+  await Promise.all((await pages.keys()).filter((request) => !isOfflinePage(request)).map((request) => pages.delete(request)));
+}
+
+const heldPage = (pathname) => heldFile(PAGE_CACHE, pageKey(pathname));
 
 // Pages demandées d'avance par l'app (page ouverte, écrans principaux), sans gêner la navigation.
 async function keepPages(paths) {
   for (const pathname of paths) {
     try {
       if (typeof pathname !== 'string' || !KEPT_PAGES.test(splitLocale(pathname).path)) continue;
+      const session = forgotten;
       const held = await heldPage(pathname);
       if (held && Date.now() - Number(held.headers.get(SAVED_AT_HEADER)) < PAGE_REFRESH_MS) continue;
       // Langue de l'adresse, pas celle du navigateur : sans elle, le site renverrait vers l'autre langue.
       const language = splitLocale(pathname).prefix.slice(1) || 'fr';
       const headers = { accept: 'text/html', 'accept-language': language };
       const response = await fetch(pageKey(pathname), { credentials: 'same-origin', headers: headers });
-      if (isHtml(response) && !response.redirected) await keepPage(pathname, response);
+      if (session === forgotten && isHtml(response) && !response.redirected) await keepPage(pathname, response, session);
     } catch {
       // Réseau perdu ou stockage plein : la page sera demandée à la prochaine visite.
     }
@@ -128,14 +177,16 @@ async function keepPages(paths) {
 async function navigate(event) {
   const pathname = new URL(event.request.url).pathname;
   const kept = KEPT_PAGES.test(splitLocale(pathname).path);
+  const session = forgotten;
+  let copied;
   const network = (async () => {
     const response = (await event.preloadResponse) || (await fetch(event.request));
-    if (kept && isHtml(response) && !response.redirected) {
-      const copy = response.clone();
-      event.waitUntil(keepPage(pathname, copy).catch(() => undefined));
-    }
+    if (kept && isHtml(response) && !response.redirected) copied = keepPage(pathname, response.clone(), session);
     return response;
   })().catch(() => undefined);
+  // Dès maintenant : une fois la copie affichée (réseau lent), le navigateur n'accepte plus de
+  // prolonger l'événement, et la page gardée ne serait jamais remplacée par la nouvelle.
+  event.waitUntil(network.then(() => copied).catch(() => undefined));
 
   let timer;
   const slow = new Promise((resolve) => {
@@ -156,40 +207,39 @@ async function navigate(event) {
 }
 
 // Le nom d'un fichier de `/_next/static` change avec son contenu : la copie est toujours bonne.
-async function immutableAsset(request) {
-  const cache = await caches.open(ASSET_CACHE);
-  const held = await cache.match(request, { ignoreVary: true });
+async function immutableAsset(event) {
+  const held = await heldFile(ASSET_CACHE, event.request);
   if (held) return held;
-  const response = await fetch(request);
-  if (response.ok && response.type === 'basic') await cache.put(request, response.clone()).catch(() => undefined);
+  const response = await fetch(event.request);
+  if (response.ok && response.type === 'basic') event.waitUntil(keepFile(event.request, response.clone()));
   return response;
 }
 
-// Fichiers à nom fixe : réseau d'abord, copie sinon.
-async function siteFile(request) {
-  const cache = await caches.open(ASSET_CACHE);
-  try {
-    const response = await fetch(request);
-    if (response.ok && response.type === 'basic') await cache.put(request, response.clone()).catch(() => undefined);
+// Fichiers à nom fixe : la copie tout de suite, sa mise à jour derrière. Les scripts de démarrage
+// bloquent l'affichage : attendre un réseau qui ne répond pas laisserait la page blanche.
+async function siteFile(event) {
+  const network = fetch(event.request).then((response) => {
+    if (response.ok && response.type === 'basic') event.waitUntil(keepFile(event.request, response.clone()));
     return response;
-  } catch (error) {
-    const held = await cache.match(request, { ignoreVary: true });
-    if (held) return held;
-    throw error;
-  }
+  });
+  event.waitUntil(network.catch(() => undefined));
+  return (await heldFile(ASSET_CACHE, event.request)) || network;
 }
 
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     (async () => {
-      if (typeof caches !== 'undefined') {
+      try {
         const current = offline ? [PAGE_CACHE, ASSET_CACHE] : [];
         const names = await caches.keys();
         await Promise.all(
           names.filter((name) => name.startsWith('captivia-') && !current.includes(name)).map((name) => caches.delete(name)),
         );
+      } catch {
+        // Stockage refusé : rien n'y est gardé.
       }
-      if (offline && self.registration.navigationPreload) await self.registration.navigationPreload.enable();
+      const preload = self.registration.navigationPreload;
+      if (preload) await (offline ? preload.enable() : preload.disable()).catch(() => undefined);
       await self.clients.claim();
     })(),
   );
@@ -204,14 +254,19 @@ if (offline) {
     if (request.mode === 'navigate') {
       if (!url.pathname.startsWith('/api/')) event.respondWith(navigate(event));
     } else if (url.pathname.startsWith('/_next/static/')) {
-      event.respondWith(immutableAsset(request));
+      event.respondWith(immutableAsset(event));
     } else if (KEPT_FILES.test(url.pathname)) {
-      event.respondWith(siteFile(request));
+      event.respondWith(siteFile(event));
     }
   });
 
   self.addEventListener('message', function (event) {
     const data = event.data || {};
+    if (data.type === 'captivia:forget-pages') {
+      forgotten += 1;
+      event.waitUntil(forgetPages().catch(() => undefined));
+      return;
+    }
     if (data.type !== 'captivia:keep-pages') return;
     if (Array.isArray(data.pages)) event.waitUntil(keepPages(data.pages.slice(0, 10)));
     if (Array.isArray(data.assets)) event.waitUntil(keepAssets(data.assets.slice(0, 200)));
