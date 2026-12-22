@@ -154,7 +154,7 @@ Le reste de l'habitat vient des données de l'atelier (`rightState`) et doit êt
 | `src/lib/habitat/game/round.ts`, `storage.ts` | déroulé, reprise ; `captivia:habitat-game:{daily,free}:v1:<compte>` sur l'appareil |
 | `src/components/habitat/game/` | écrans ; `HabitatGameEntry` est l'entrée à poser ailleurs, sans charger la 3D |
 
-La scène et le plan sont ceux de l'atelier. Trois options de `StudioScene` ne servent qu'au jeu : des repères libres avec un état (`markers[].position`, `markers[].state`), le couvercle (`lid`) et un courant fort (`strongFlow`). Sans elles, l'atelier est inchangé. Sans WebGL, le plan coté remplace la scène ; la liste donne toutes les mesures dans les deux cas.
+La scène et le plan sont ceux de l'atelier. Trois options de `StudioScene` ne servent qu'au jeu : des repères libres avec un état (`markers[].position`, `markers[].state`), le couvercle (`lid`) et un courant fort (`strongFlow`). Sans elles, l'atelier est inchangé. Sans WebGL, le plan coté remplace la scène, avec les mêmes repères à toucher ; la liste donne toutes les mesures dans les deux cas.
 
 ### Ajouter ou corriger une erreur
 
