@@ -184,7 +184,9 @@ Noms latins : `<i lang="la">Boa constrictor</i>` (ou `.latin`) — Fraunces ital
   tout est coupé sous `prefers-reduced-motion`. Pas de déplacement au survol : les liens et
   lignes changent de couleur (`hover:text-accent-text`), les boutons de fond.
 - **Focus** : anneau 2 px `--focus`, décalage 2 px, au clavier seulement (`:focus-visible`).
-- **Zones tactiles** ≥ 44 px (`min-h-11`) ; `size="sm"` (36 px) remonte à 44 px au doigt.
+- **Zones tactiles** ≥ 44 px (`min-h-11`) ; `size="sm"` (36 px) remonte à 44 px au doigt. Lien court au
+  milieu d'une mise en page serrée (fil d'Ariane, pseudo) : classe `cv-hit`, qui étend la zone à toucher sans
+  rien déplacer. Vérifié par `e2e/smoke/shell.spec.ts`.
 
 ## 4. Architecture CSS (`src/app/globals.css`)
 
@@ -323,15 +325,15 @@ valeurs fixes (il remplace tout le document).
 ### 6.1 Trois cadres, un par groupe de routes
 
 Le layout `src/app/[locale]/layout.tsx` ne pose aucun cadre : polices, fournisseurs (`AuthProvider`,
-next-intl), `ErrorBoundary`, `NativeWelcome` et `NativeBridge` seulement. Chaque groupe de routes
+next-intl), `ErrorBoundary` et `NativeBridge` seulement. Chaque groupe de routes
 apporte le sien (les groupes ne changent pas les URL) :
 
 | Groupe | Cadre | Pages |
 | --- | --- | --- |
 | `(marketing)` | `MarketingFrame` (`components/frames`) | landing, pages légales, transparence, suppression de compte, **page publique d'un animal** |
 | `(auth)` | `AccountFrame` (`components/frames`) | connexion, inscription, mot de passe oublié / nouveau, vérification d'e-mail, `/sauvegarder` |
-| `(app)` | `AppShell` | mes animaux, agenda, espèces, fiche espèce, paramètres, abonnement, magasin, communauté |
-| (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx`, `not-found.tsx` (et `[...rest]`, qui déclenche la 404) |
+| `(app)` | `AppShell` | aujourd'hui, animaux et carnet, agenda, espèces (fiches, atelier, guides, quiz), communauté, compte, hors ligne, magasin |
+| (hors groupe) | `MarketingFrame` apporté par le fichier | `error.tsx` (les pages de l'app ont le leur, `(app)/error.tsx`, dans `AppShell`), `not-found.tsx` (et `[...rest]`, qui déclenche la 404) |
 
 `error.tsx` et `not-found.tsx` de `[locale]` remplacent le layout du groupe où l'erreur survient et
 sont rendus directement dans le layout `[locale]` : ils importent donc eux-mêmes `MarketingFrame`
@@ -351,13 +353,22 @@ cadre d'après le segment.
   « Connexion / S'inscrire », qui doubleraient le formulaire. Pied : trois liens légaux (mentions,
   confidentialité, conditions) et le copyright en mono, sur une ligne. Le formulaire et sa planche
   (`AuthFrame`, § 6.6) occupent la page.
-- **App** (`AppShell`, groupe `(app)`) : mes animaux, agenda, espèces, fiche espèce, paramètres,
-  abonnement, magasin. < 1024 px : barre haute + **onglets en bas** (Mes animaux, Agenda,
-  Espèces, Communauté « Bientôt » sans lien, Compte), 60 px + `safe-area-inset-bottom`. ≥ 1024 px :
-  **rail** 240 px. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
+- **App** (`AppShell`, groupe `(app)`) : cinq destinations, les mêmes partout : **Aujourd'hui, Agenda,
+  Espèces, Communauté, Compte**. < 1024 px : barre haute de 56 px sur une ligne + **onglets en bas**, 60 px
+  + `safe-area-inset-bottom` ; sous 480 px de haut, la barre haute défile avec la page. ≥ 1024 px :
+  **rail** 240 px, collant ; sa liste défile si elle ne tient pas, son pied (profil, déconnexion) reste
+  visible. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne qui
+  défile et reste collée sous la barre ; une entrée `ready: false` y attend sa page sans lien mort. Le
+  **Magasin** n'apparaît nulle part tant que `NEXT_PUBLIC_SHOP_ENABLED` n'est pas `true`. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
   sans lien. Pied du rail : profil ou « Invité · Créer un compte » (lien discret, jamais
   de modale). `AppShell` rend `<main id="main-content">` et le lien d'évitement ; le layout `(app)`
   place le bandeau de vérification d'e-mail en tête du contenu.
+- **Bandeaux** : une ligne de texte et ses actions, 44 px au doigt ; sur téléphone, les actions passent
+  sous le texte. Un seul à la fois quand c'est possible : l'invitation à installer attend que l'adresse
+  soit vérifiée et se place en fin de page. La **mention hors ligne** (`ConnectionBoundary`,
+  [`OFFLINE.md`](OFFLINE.md)) est un filet creusé, sans couleur d'alerte : l'app fonctionne.
+- **Éléments collants** : `html` et `body` portent `overflow-x: clip`, jamais `hidden`, qui en ferait des
+  zones de défilement et décollerait le rail et les barres.
 
 ### 6.2 Tableau de bord « Aujourd'hui » (`/mes-animaux`)
 
@@ -596,7 +607,7 @@ Avant de fusionner un lot visuel : captures 1440 et 390, clair et sombre, aucun 
 
 - **`SiteChrome` supprimé**, ainsi que `APP_ROUTE_GROUP` / `MARKETING_ROUTE_GROUP` : plus de cadre
   deviné d'après le segment actif. Le layout racine ne garde que `<html>`, polices, fournisseurs,
-  `ErrorBoundary`, `NativeWelcome` et `NativeBridge` ; chaque groupe pose son cadre (§ 6.1).
+  `ErrorBoundary` et `NativeBridge` ; chaque groupe pose son cadre (§ 6.1).
 - **Groupe `(auth)` plutôt que `(marketing)`** pour les six écrans de compte. Le cadre marketing
   affichait « Connexion » et « S'inscrire » au-dessus d'un formulaire de connexion ou d'inscription,
   une navigation complète qui détourne d'une tâche à une seule issue, et un pied de six liens plus une
@@ -667,3 +678,20 @@ Sur le site web, les six cartes d’espèces défilent horizontalement dans un c
 ### 10.15 — Croquis et accès aux boutiques depuis Guides (GUI-02, 2026-10-04)
 
 Les plans d’aménagement s’enregistrent à la demande dans le stockage local du navigateur, séparément par catégorie et espèce. Un export JSON télécharge les mesures et emplacements choisis. Les trois dimensions ne sont préremplies que lorsque la fiche espèce sourcée fournit trois axes numériques et une unité explicite ; les températures, l’humidité et les autres conseils restent visibles dans les données sourcées de la fiche. Le croquis ne valide pas un habitat. Le bouton du magasin mène au filtre de catégorie existant ; les boutiques et leurs produits restent issus du catalogue partenaire, sans suggestions commerciales inventées.
+
+### 10.16 — Coquille, hors ligne et app installée (décembre 2026)
+
+- **Une seule navigation** : mêmes cinq destinations et mêmes mots dans le rail, les onglets, l'en-tête du
+  site et le menu. « Mes animaux » devient « Aujourd'hui », ce que la page montre ; la liste des animaux garde
+  son nom. Guides, atelier et quiz quittent la barre pour le sommaire d'« Espèces ».
+- **Magasin retiré de la navigation et du plan du site** tant que son catalogue est vide : une destination
+  vide coûte plus de confiance qu'une absence.
+- **Couches CSS** : ordre `theme, base, forms, components, utilities, fields`. Les styles de champ gagnaient
+  sur les utilitaires ou les perdaient selon l'ordre d'import ; seule la taille de 16 px au doigt (zoom de
+  Safari) reste au-dessus des utilitaires.
+- **L'app arrive sur « Aujourd'hui »** (installée ou native). L'écran de bienvenue de l'app native
+  disparaît : la page propose déjà d'essayer sans compte ou de se connecter.
+- **Icônes** à la couleur mousse `#2F5D46` ; favicon réduit à la feuille, sans nervures ni pastille.
+- **Crédits des photos** du choix d'espèce réunis sous la liste : aucun lien sortant entre deux choix.
+- **Installation** : l'API du navigateur encore expérimentale (`navigator.install`) n'est pas utilisée ;
+  `beforeinstallprompt` sur Chromium, marche à suivre écrite sur iPhone et iPad.

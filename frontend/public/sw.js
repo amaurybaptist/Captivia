@@ -54,7 +54,15 @@ async function keepAsset(cache, url) {
   if (response.ok) await cache.put(url, response);
 }
 
-// Retire les fichiers que plus aucune page conservée ne cite (anciennes publications du site).
+// Fichiers déjà chargés par la page ouverte, avant que le service worker ne la contrôle.
+async function keepAssets(urls) {
+  const cache = await caches.open(ASSET_CACHE);
+  for (const url of urls) {
+    if (typeof url === 'string' && url.startsWith('/_next/static/')) await keepAsset(cache, url).catch(() => undefined);
+  }
+}
+
+// Au-delà du plafond, retire d'abord les plus anciens fichiers que plus aucune page conservée ne cite.
 async function trimAssets() {
   const assets = await caches.open(ASSET_CACHE);
   const held = await assets.keys();
@@ -65,9 +73,13 @@ async function trimAssets() {
     const page = await pages.match(request, { ignoreVary: true });
     for (const url of assetsOf(await page.text())) used.add(url);
   }
+  let excess = held.length - MAX_ASSETS;
   for (const request of held) {
+    if (excess <= 0) return;
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/_next/') && !used.has(url.pathname + url.search)) await assets.delete(request);
+    if (!url.pathname.startsWith('/_next/') || used.has(url.pathname + url.search)) continue;
+    await assets.delete(request);
+    excess -= 1;
   }
 }
 
@@ -102,7 +114,10 @@ async function keepPages(paths) {
       if (typeof pathname !== 'string' || !KEPT_PAGES.test(splitLocale(pathname).path)) continue;
       const held = await heldPage(pathname);
       if (held && Date.now() - Number(held.headers.get(SAVED_AT_HEADER)) < PAGE_REFRESH_MS) continue;
-      const response = await fetch(pageKey(pathname), { credentials: 'same-origin', headers: { accept: 'text/html' } });
+      // Langue de l'adresse, pas celle du navigateur : sans elle, le site renverrait vers l'autre langue.
+      const language = splitLocale(pathname).prefix.slice(1) || 'fr';
+      const headers = { accept: 'text/html', 'accept-language': language };
+      const response = await fetch(pageKey(pathname), { credentials: 'same-origin', headers: headers });
       if (isHtml(response) && !response.redirected) await keepPage(pathname, response);
     } catch {
       // Réseau perdu ou stockage plein : la page sera demandée à la prochaine visite.
@@ -197,7 +212,9 @@ if (offline) {
 
   self.addEventListener('message', function (event) {
     const data = event.data || {};
-    if (data.type === 'captivia:keep-pages' && Array.isArray(data.pages)) event.waitUntil(keepPages(data.pages.slice(0, 10)));
+    if (data.type !== 'captivia:keep-pages') return;
+    if (Array.isArray(data.pages)) event.waitUntil(keepPages(data.pages.slice(0, 10)));
+    if (Array.isArray(data.assets)) event.waitUntil(keepAssets(data.assets.slice(0, 200)));
   });
 }
 

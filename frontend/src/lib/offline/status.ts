@@ -33,7 +33,6 @@ export function subscribeOfflineStatus(listener: () => void): () => void {
   if (listeners.size === 0) {
     window.addEventListener('online', syncNetwork);
     window.addEventListener('offline', syncNetwork);
-    status = { ...status, offline: isOffline() };
   }
   listeners.add(listener);
   return () => {
@@ -44,7 +43,11 @@ export function subscribeOfflineStatus(listener: () => void): () => void {
   };
 }
 
-export const getOfflineStatus = (): OfflineStatus => status;
+export function getOfflineStatus(): OfflineStatus {
+  // Personne n'écoute encore le réseau : l'état lu au premier rendu doit être le bon.
+  if (listeners.size === 0 && status.offline !== isOffline()) status = { ...status, offline: isOffline() };
+  return status;
+}
 export const getServerOfflineStatus = (): OfflineStatus => INITIAL;
 
 /** L'API vient de répondre. */

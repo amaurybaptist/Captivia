@@ -62,6 +62,7 @@ import type {
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { isGuestUser } from '@/lib/guest';
 import { sameName } from '@/lib/species';
+import { errorKey } from '@/lib/api-errors';
 import { useDocumentTitle } from '@/lib/use-document-title';
 import { GuestFeatureNote } from '@/components/guest/GuestFeatureNote';
 
@@ -412,7 +413,7 @@ export default function AnimalDetailPage({
       if (cancelled()) return;
       if (isSessionExpired(error)) return;
       console.error('Error fetching animal:', error);
-      setError(t('animals.errorLoadingAnimal'));
+      setError(t(errorKey(error, { fallback: 'animals.errorLoadingAnimal' })));
     } finally {
       if (!cancelled()) setLoading(false);
     }

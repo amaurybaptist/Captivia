@@ -13,6 +13,7 @@ const keepPages = jest.fn();
 jest.mock('@/lib/service-worker', () => ({ keepPagesOffline: (path: string) => keepPages(path) }));
 
 const SAVED_AT = new Date(2026, 11, 21, 18, 5).getTime();
+const notice = () => document.querySelector<HTMLElement>('[data-connection]')!;
 let mounts = 0;
 function Page() {
   useState(() => (mounts += 1));
@@ -40,15 +41,15 @@ beforeEach(() => {
 
 it('en ligne : rien', () => {
   render(tree());
-  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  expect(notice()).toBeEmptyDOMElement();
 });
 
 it('hors ligne : date des données affichées', () => {
   render(tree());
   act(() => network(false));
-  expect(screen.getByRole('status')).toHaveTextContent('Hors ligne. Ce que vous avez déjà ouvert reste lisible.');
+  expect(notice()).toHaveTextContent('Hors ligne. Ce que vous avez déjà ouvert reste lisible.');
   act(() => noteServedFromStore(SAVED_AT));
-  expect(screen.getByRole('status')).toHaveTextContent('Hors ligne, données du 21 décembre à 18:05.');
+  expect(notice()).toHaveTextContent('Hors ligne, données du 21 décembre à 18:05.');
   // Rien à actualiser sans réseau.
   expect(screen.queryByRole('button')).toBeNull();
 });
@@ -56,7 +57,7 @@ it('hors ligne : date des données affichées', () => {
 it('API injoignable avec du réseau : la mention est différente et propose d’actualiser', () => {
   render(tree());
   act(() => noteServedFromStore(SAVED_AT));
-  expect(screen.getByRole('status')).toHaveTextContent('Captivia ne répond pas, données du 21 décembre à 18:05.');
+  expect(notice()).toHaveTextContent('Captivia ne répond pas, données du 21 décembre à 18:05.');
   fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }));
   expect(mounts).toBe(2);
 });
@@ -70,7 +71,7 @@ it('au retour du réseau, la page se met à jour seule', () => {
     noteLive();
   });
   expect(mounts).toBe(2);
-  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  expect(notice()).toBeEmptyDOMElement();
 });
 
 it('mais jamais pendant une saisie : le bouton attend', () => {
@@ -84,7 +85,7 @@ it('mais jamais pendant une saisie : le bouton attend', () => {
   });
   expect(mounts).toBe(1);
   expect(screen.getByLabelText('note')).toHaveValue('Kiwi a mangé');
-  expect(screen.getByRole('status')).toHaveTextContent('De nouveau en ligne. Données affichées : 21 décembre à 18:05.');
+  expect(notice()).toHaveTextContent('De nouveau en ligne. Données affichées : 21 décembre à 18:05.');
   expect(screen.getByRole('button', { name: 'Actualiser' })).toBeInTheDocument();
 });
 

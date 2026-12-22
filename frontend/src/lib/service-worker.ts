@@ -16,6 +16,15 @@ export function registerServiceWorker(): Promise<ServiceWorkerRegistration> {
 /** Écrans principaux, toujours lisibles hors ligne une fois l'app ouverte. */
 const CORE_PAGES = ['/mes-animaux', '/agenda', '/especes', '/hors-ligne'];
 
+/** Fichiers déjà chargés par la page, dont les sections chargées à la demande, absentes de son HTML. */
+function loadedAssets(): string[] {
+  const prefix = `${window.location.origin}/_next/static/`;
+  return performance
+    .getEntriesByType('resource')
+    .filter((entry) => entry.name.startsWith(prefix))
+    .map((entry) => entry.name.slice(window.location.origin.length));
+}
+
 /** Demande au service worker de garder la page ouverte et les écrans principaux. */
 export async function keepPagesOffline(pathname: string): Promise<void> {
   if (!supported() || process.env.NODE_ENV === 'development') return;
@@ -27,6 +36,7 @@ export async function keepPagesOffline(pathname: string): Promise<void> {
     const { active } = await navigator.serviceWorker.ready;
     active?.postMessage({
       type: 'captivia:keep-pages',
+      assets: loadedAssets(),
       pages: connection?.saveData ? [`${prefix}/hors-ligne`] : [pathname, ...CORE_PAGES.map((page) => prefix + page)],
     });
   } catch {

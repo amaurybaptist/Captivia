@@ -2,3 +2,8 @@
 export function hardNavigate(url: string): void {
   window.location.assign(url);
 }
+
+/** Rechargement de la page ouverte. */
+export function hardReload(): void {
+  window.location.reload();
+}

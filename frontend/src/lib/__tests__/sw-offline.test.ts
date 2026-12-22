@@ -126,12 +126,21 @@ it('une page jamais ouverte mène à la page « hors ligne », dans la langue et
   sw.dispatch('message', { data: { type: 'captivia:keep-pages', pages: ['/es/hors-ligne', '/reset-password'] } });
   await sw.settle();
   expect([...sw.stores.get('captivia-pages-v1')!.store.keys()]).toEqual([`${ORIGIN}/es/hors-ligne`]);
+  expect(sw.fetchMock).toHaveBeenCalledWith(`${ORIGIN}/es/hors-ligne`, expect.objectContaining({ headers: expect.objectContaining({ 'accept-language': 'es' }) }));
   offline(sw);
   // `Response.redirect` n'accepte qu'une adresse absolue hors navigateur : la réponse suffit.
   const redirect = jest.spyOn(Response, 'redirect').mockImplementation((url) => new Response(String(url)));
   const answer = await sw.navigate('/es/species/12?onglet=soins');
   expect(await answer!.text()).toBe('/es/hors-ligne?from=%2Fes%2Fspecies%2F12%3Fonglet%3Dsoins');
   redirect.mockRestore();
+});
+
+it('garde aussi les morceaux chargés à la demande, absents du HTML', async () => {
+  const sw = load();
+  online(sw);
+  sw.dispatch('message', { data: { type: 'captivia:keep-pages', pages: [], assets: ['/_next/static/chunks/section.js', '/autre.js'] } });
+  await sw.settle();
+  expect([...sw.stores.get('captivia-assets-v1')!.store.keys()]).toEqual([`${ORIGIN}/_next/static/chunks/section.js`]);
 });
 
 it('la nouvelle version efface les caches de l’ancienne, et seulement les siens', async () => {

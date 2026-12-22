@@ -39,6 +39,8 @@ test.describe('Reconnaître les espèces', () => {
     const photo = page.getByRole('img', { name: 'Gecko Léopard', exact: true });
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+    // Crédits réunis sous la liste : aucun lien sortant entre deux choix.
+    await page.getByText('Crédits des photos').click();
     await expect(page.getByRole('link', { name: 'George Chernilevsky' })).toBeVisible();
     await choice.click();
     await expect(page.getByRole('button', { name: 'Suivant' })).toBeEnabled();

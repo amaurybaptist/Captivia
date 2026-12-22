@@ -54,7 +54,8 @@ const smokeLaunchOptions = {
   ...launchOptions,
   args: ['--host-resolver-rules=MAP localhost 127.0.0.1'],
 };
-const smokeUse = { baseURL: SMOKE_URL, locale: 'fr-FR', launchOptions: smokeLaunchOptions };
+// Service worker bloqué : il servirait des pages sans passer par `page.route`. offline.spec.ts l'autorise.
+const smokeUse = { baseURL: SMOKE_URL, locale: 'fr-FR', serviceWorkers: 'block' as const, launchOptions: smokeLaunchOptions };
 const integrationUse = { baseURL: INTEGRATION_URL, launchOptions };
 const integrationMatch = ['integration/**/*.spec.ts', 'manual-modals-flow.spec.ts'];
 

@@ -240,6 +240,7 @@ Textes des stores modifiés : `npm run store:check` (longueurs, `frontend/script
 | Vision, offre, ton | [`docs/PRODUCT.md`](docs/PRODUCT.md) |
 | Mots publiés | [`docs/MESSAGING.md`](docs/MESSAGING.md) |
 | Système visuel | [`frontend/docs/DESIGN.md`](frontend/docs/DESIGN.md) |
+| Hors ligne, service worker, app installable | [`frontend/docs/OFFLINE.md`](frontend/docs/OFFLINE.md) |
 | Mise en ligne, variables d'environnement, CSP | [`docs/DEPLOY.md`](docs/DEPLOY.md) |
 | Exploitation, incidents, purges, secrets | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) |
 | Mobile (Capacitor, push, liens universels) | [`docs/MOBILE.md`](docs/MOBILE.md) |

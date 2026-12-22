@@ -92,9 +92,9 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
   return (
     <>
       {/* Région annoncée toujours présente : son changement est lu, pas seulement son apparition. */}
-      <div role="status" className="noprint">
+      <div aria-live="polite" className="noprint" data-connection={message ? (offline ? 'offline' : unreachable ? 'unreachable' : 'back') : 'live'}>
         {message ? (
-          <div className="border-b border-line bg-sunken text-ink" data-connection={offline ? 'offline' : unreachable ? 'unreachable' : 'back'}>
+          <div className="border-b border-line bg-sunken text-ink">
             <div className="cv-container flex flex-wrap items-center gap-x-3 py-1 text-ui">
               <CloudOff size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-ink-2" />
               <p className="m-0 min-w-0 flex-1 py-2 leading-snug">{message}</p>
