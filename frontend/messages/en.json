@@ -1280,6 +1280,11 @@
         "voliere": "Aviary",
         "vivarium": "Vivariums",
         "bassin": "Pond"
+      },
+      "size": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
       }
     },
     "pubmedNote": "Articles from PubMed (NCBI), in English",
@@ -1405,7 +1410,9 @@
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
     "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
     "dangersTitle": "Is it toxic for my pet? Foods, plants and medicines",
-    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call."
+    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call.",
+    "guidesTitle": "Habitat guides: cages, terrariums, aquariums",
+    "guidesDescription": "Space, equipment and care for dogs, cats, rabbits, rodents, birds, reptiles, fish and insects. Dimensions by species, with cited sources."
   },
   "agenda": {
     "title": "Care agenda",
@@ -2535,30 +2542,88 @@
   },
   "guides": {
     "title": "Habitat guides",
-    "intro": "Set up a home that suits your animal: space, equipment, setup and care, with sources for further reading.",
+    "intro": "A home that suits your animal: space, equipment, setup and care, with sources.",
     "open": "Habitat guide",
     "chooseSpecies": "A guide for your species",
+    "change": "Choose another guide",
     "myAnimals": "My animals",
     "chooseAnimal": "Choose one of my animals",
     "animalsError": "Could not load your animals.",
     "searchSpecies": "Search species",
-    "searchHint": "Enter at least two characters, in English or using the scientific name.",
+    "searchHint": "At least two characters. If nothing comes up, try the scientific name.",
     "search": "Search",
     "loadError": "Could not load this species guide.",
     "noResults": "No species found. Try its scientific name.",
     "categoriesTitle": "Choose a category",
     "chooseWater": "For this fish, choose freshwater or marine according to its habitat.",
-    "speciesIntro": "The details below come from the selected species profile. They help tailor the guide for its category.",
+    "chooseHabitat": "Does this species live in water or on land? Choose its environment.",
+    "speciesIntro": "These figures come from the species profile, with their sources.",
     "noHabitat": "Habitat needs for this species have not yet been documented with a source.",
     "noDimensions": "Minimum dimensions are not listed for this species. Have them confirmed before buying its habitat.",
     "noEquipment": "Equipment for this species is temporarily unavailable.",
     "fullSpecies": "View the full species profile",
-    "categoryScope": "These guidelines apply to the category. Select your species to see its own dimensions and parameters.",
+    "workshop": {
+      "intro": "The same measurements as in the habitat studio, from cited sources.",
+      "sizes": "Its size",
+      "forCount": "{count, plural, one {for one animal} other {for # animals}}",
+      "noSize": "No published size could be verified for this species.",
+      "quantities": "Quantities for an enclosure of {size}. They change with its size, in the studio."
+    },
+    "zones": {
+      "title": "Living areas",
+      "dogs": {
+        "rest": {
+          "title": "Sleeping",
+          "text": "A bed somewhere quiet, dry and free of draughts, big enough to stretch out in."
+        },
+        "refuge": {
+          "title": "Retreat",
+          "text": "A place of its own, away from whatever frightens it."
+        },
+        "eat": {
+          "title": "Food and water",
+          "text": "Water within reach at all times and clean bowls."
+        },
+        "toilet": {
+          "title": "Toilet",
+          "text": "A separate place, away from where it sleeps."
+        },
+        "play": {
+          "title": "Exercise and play",
+          "text": "Room to move, safe toys and time with you, according to its age and health."
+        }
+      },
+      "cats": {
+        "rest": {
+          "title": "Sleeping",
+          "text": "A bed where nobody disturbs it."
+        },
+        "refuge": {
+          "title": "High spots and hideouts",
+          "text": "High perches and hiding places where it feels safe."
+        },
+        "eat": {
+          "title": "Food and water",
+          "text": "Water and food, well away from the litter tray."
+        },
+        "toilet": {
+          "title": "Toilet",
+          "text": "A clean litter tray it can reach without passing anything that scares it."
+        },
+        "play": {
+          "title": "Scratching and play",
+          "text": "A steady scratching post where it can stretch right out, and some toys."
+        }
+      }
+    },
+    "categoryScope": "These guidelines cover the whole group. Choose your species to see its dimensions and settings.",
+    "speciesScope": "These guidelines cover the whole group. For measurements, follow those of the species.",
     "installation": "Set up and care",
     "checklist": "Equipment checklist",
-    "checklistHint": "Check off what you have prepared. This list stays available while this guide is open.",
+    "checklistHint": "Your ticks stay on this device.",
+    "checklistProgress": "{done} of {total} ready",
     "sources": "Guide sources",
-    "start": "Choose a category or species to open its guide.",
+    "start": "Choose a category or a species: its guide opens here.",
     "unknownCategory": "Choose the category that matches this species.",
     "planTitle": "Your measured plan",
     "planIntro": "Enter the dimensions and choose where to place equipment. Measurements are prefilled only when the sourced species sheet gives three explicit dimensions. The sketch records your choices; it does not certify a minimum size or validated setup for the species.",
@@ -2706,7 +2771,7 @@
         }
       },
       "insects": {
-        "title": "Insects",
+        "title": "Insects and other invertebrates",
         "space": "Identify the species before choosing an enclosure: stick insects, mantises and cockroaches need different setups. Stick insects need enough room to moult; humidity needs vary by species.",
         "setup": "For stick insects, provide suitable supports and food plants, with fresh food available. Adjust ventilation, temperature and water according to the species guidance. For other insects, follow their specific needs.",
         "care": "Check plant condition and keep the enclosure clean. Avoid overcrowding and leave room for moulting. Select and prepare food plants for stick insects to avoid contaminants.",
@@ -2739,8 +2804,6 @@
       "centre": "Centre",
       "right": "Right"
     },
-    "shopForAnimal": "Find shops for this animal",
-    "planShopHint": "The shop opens with this species category selected, when partner stores are listed for it.",
     "planSave": "Save this sketch on this device",
     "planExport": "Download sketch",
     "planSaved": "Sketch saved on this device.",

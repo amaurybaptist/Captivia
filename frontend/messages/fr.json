@@ -1280,6 +1280,11 @@
         "voliere": "Volière",
         "vivarium": "Vivarium",
         "bassin": "Bassin"
+      },
+      "size": {
+        "small": "Petite taille",
+        "medium": "Taille moyenne",
+        "large": "Grande taille"
       }
     },
     "pubmedNote": "Articles de PubMed (NCBI), en anglais",
@@ -1405,7 +1410,9 @@
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
     "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
     "dangersTitle": "Est-ce dangereux pour mon animal ? Aliments, plantes, médicaments",
-    "dangersDescription": "Chocolat, lis, raisin, ibuprofène : ce que disent les sources pour le chien, le chat, le lapin et d’autres animaux, les signes possibles et le numéro à appeler."
+    "dangersDescription": "Chocolat, lis, raisin, ibuprofène : ce que disent les sources pour le chien, le chat, le lapin et d’autres animaux, les signes possibles et le numéro à appeler.",
+    "guidesTitle": "Guides d’aménagement : cage, terrarium, aquarium",
+    "guidesDescription": "L’espace, le matériel et l’entretien pour chien, chat, lapin, rongeur, oiseau, reptile, poisson ou insecte. Dimensions par espèce et sources citées."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -2535,30 +2542,88 @@
   },
   "guides": {
     "title": "Guides d’aménagement",
-    "intro": "Préparez un lieu de vie adapté à votre animal : espace, matériel, installation et entretien, avec des sources pour aller plus loin.",
+    "intro": "Un lieu de vie adapté à votre animal : l’espace, le matériel, l’installation et l’entretien, avec les sources.",
     "open": "Guide d’aménagement",
     "chooseSpecies": "Un guide pour votre espèce",
+    "change": "Choisir un autre guide",
     "myAnimals": "Mes animaux",
     "chooseAnimal": "Choisir un de mes animaux",
     "animalsError": "Vos animaux n’ont pas pu être chargés.",
     "searchSpecies": "Rechercher une espèce",
-    "searchHint": "Saisissez au moins deux caractères, en français ou avec le nom scientifique.",
+    "searchHint": "Deux caractères au moins. Si rien ne sort, essayez le nom scientifique.",
     "search": "Rechercher",
     "loadError": "Le guide de cette espèce n’a pas pu être chargé.",
     "noResults": "Aucune espèce trouvée. Essayez son nom scientifique.",
     "categoriesTitle": "Choisir une catégorie",
     "chooseWater": "Pour ce poisson, choisissez eau douce ou eau de mer selon son milieu de vie.",
-    "speciesIntro": "Les paramètres ci-dessous viennent de la fiche de l’espèce sélectionnée. Ils permettent de préciser le guide de sa catégorie.",
+    "chooseHabitat": "Cette espèce vit-elle dans l’eau ou sur terre ? Choisissez son milieu de vie.",
+    "speciesIntro": "Ces mesures viennent de la fiche de l’espèce, avec leurs sources.",
     "noHabitat": "Les besoins d’habitat de cette espèce ne sont pas encore documentés avec une source.",
     "noDimensions": "Dimensions minimales non renseignées pour cette espèce. Faites-les confirmer avant d’acheter son habitat.",
     "noEquipment": "La liste de matériel de cette espèce est momentanément indisponible.",
     "fullSpecies": "Voir la fiche complète de l’espèce",
-    "categoryScope": "Ces repères concernent la catégorie. Sélectionnez votre espèce pour connaître ses dimensions et ses paramètres propres.",
+    "workshop": {
+      "intro": "Les mêmes mesures que dans l’atelier d’habitat, tirées de sources citées.",
+      "sizes": "Sa taille",
+      "forCount": "{count, plural, one {pour un animal} other {pour # animaux}}",
+      "noSize": "Aucune taille publiée n’a pu être vérifiée pour cette espèce.",
+      "quantities": "Quantités pour une cuve de {size}. Elles changent avec la taille, dans l’atelier."
+    },
+    "zones": {
+      "title": "Ses zones de vie",
+      "dogs": {
+        "rest": {
+          "title": "Se reposer",
+          "text": "Un couchage au calme, au sec et sans courant d’air, assez grand pour qu’il s’étende."
+        },
+        "refuge": {
+          "title": "Se retirer",
+          "text": "Un endroit à lui, où il peut s’éloigner de ce qui l’effraie."
+        },
+        "eat": {
+          "title": "Boire et manger",
+          "text": "De l’eau toujours accessible et des gamelles propres."
+        },
+        "toilet": {
+          "title": "Faire ses besoins",
+          "text": "Un endroit distinct, à l’écart de celui où il dort."
+        },
+        "play": {
+          "title": "Bouger et jouer",
+          "text": "De la place, des jouets sûrs et du temps avec vous, selon son âge et sa santé."
+        }
+      },
+      "cats": {
+        "rest": {
+          "title": "Se reposer",
+          "text": "Un couchage où personne ne vient le déranger."
+        },
+        "refuge": {
+          "title": "Se percher, se cacher",
+          "text": "Des places en hauteur et des cachettes, là où il se sent en sécurité."
+        },
+        "eat": {
+          "title": "Boire et manger",
+          "text": "L’eau et la nourriture, à distance de la litière."
+        },
+        "toilet": {
+          "title": "Faire ses besoins",
+          "text": "Une litière propre, qu’il rejoint sans croiser ce qui lui fait peur."
+        },
+        "play": {
+          "title": "Griffer et jouer",
+          "text": "Un griffoir stable où il s’étire de tout son long, et des jouets."
+        }
+      }
+    },
+    "categoryScope": "Ces repères valent pour tout le groupe. Choisissez votre espèce pour voir ses dimensions et ses réglages.",
+    "speciesScope": "Ces repères valent pour tout le groupe. Pour les mesures, suivez celles de l’espèce.",
     "installation": "Installer et entretenir",
     "checklist": "Matériel à préparer",
-    "checklistHint": "Cochez ce que vous avez préparé. Cette liste reste disponible tant que ce guide est ouvert.",
+    "checklistHint": "Vos coches restent sur cet appareil.",
+    "checklistProgress": "{done} sur {total} prêts",
     "sources": "Sources du guide",
-    "start": "Choisissez une catégorie ou une espèce pour ouvrir son guide.",
+    "start": "Choisissez une catégorie ou une espèce : son guide s’ouvre ici.",
     "unknownCategory": "Choisissez la catégorie qui correspond à cette espèce.",
     "planTitle": "Votre plan coté",
     "planIntro": "Reportez les dimensions et choisissez les emplacements du matériel. Une mesure est préremplie uniquement si la fiche sourcée donne trois dimensions explicites. Le croquis représente vos choix, pas une dimension minimale ni un aménagement validé pour l’espèce.",
@@ -2706,7 +2771,7 @@
         }
       },
       "insects": {
-        "title": "Insectes",
+        "title": "Insectes et autres invertébrés",
         "space": "Identifiez l’espèce avant de choisir son enceinte : phasmes, mantes et blattes ne demandent pas le même aménagement. Pour les phasmes, gardez suffisamment d’espace pour la mue ; l’humidité nécessaire varie selon l’espèce.",
         "setup": "Pour les phasmes, préparez des supports et des plantes alimentaires adaptées, avec de la nourriture fraîche disponible. Ajustez la ventilation, la température et l’apport d’eau aux recommandations de l’espèce. Pour les autres insectes, utilisez leurs besoins propres.",
         "care": "Surveillez l’état des végétaux et la propreté de l’enceinte. Évitez le surpeuplement et laissez de la place pendant les mues. Les plantes destinées aux phasmes doivent être choisies et préparées pour éviter les contaminants.",
@@ -2739,8 +2804,6 @@
       "centre": "Au centre",
       "right": "À droite"
     },
-    "shopForAnimal": "Voir les boutiques pour cette espèce",
-    "planShopHint": "Le magasin s’ouvre sur la catégorie de cette espèce, si des boutiques partenaires y sont référencées.",
     "planSave": "Enregistrer ce croquis sur cet appareil",
     "planExport": "Télécharger le croquis",
     "planSaved": "Croquis enregistré sur cet appareil.",

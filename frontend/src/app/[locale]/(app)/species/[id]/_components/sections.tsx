@@ -376,7 +376,7 @@ export function EquipmentSection({ equipment }: { equipment: EquipmentData }) {
               {recs.map((rec) => (
                 <li key={rec.id} className="flex flex-wrap items-baseline justify-between gap-x-3 text-body text-ink">
                   <span>{rec.labelKey ? t(`species.equipmentItems.${rec.labelKey}`) : rec.label}</span>
-                  {rec.size ? <span className="font-mono text-meta text-ink-2">{rec.size}</span> : null}
+                  {rec.size ? <span className="font-mono text-meta text-ink-2">{valueLabel(t, 'size', rec.size)}</span> : null}
                 </li>
               ))}
             </ul>

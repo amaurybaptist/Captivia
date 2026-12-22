@@ -1,4 +1,4 @@
-import { guideCategoryForSpecies, guidePath, GUIDE_CATEGORIES, isGuideCategory } from '../guides';
+import { guideCategoryForSpecies, guideChoicesForSpecies, guidePath, GUIDE_CATEGORIES, isGuideCategory } from '../guides';
 
 describe('guidePath', () => {
   it('builds the catalogue path or encodes a species id as a query value', () => {
@@ -27,6 +27,28 @@ describe('guideCategoryForSpecies', () => {
     ['Arachnida', 'arachnids'],
   ] as const)('maps class %s to %s', (speciesClass, category) => {
     expect(guideCategoryForSpecies({ class: speciesClass, scientificName: 'Unknown species' })).toBe(category);
+  });
+
+  // GBIF range les reptiles dans quatre classes : un gecko ou une tortue ouvrait « Choisissez la catégorie ».
+  it.each(['Squamata', 'Testudines', 'Crocodylia', 'Sphenodontia'])('reconnaît la classe GBIF %s comme reptile', (speciesClass) => {
+    expect(guideCategoryForSpecies({ class: speciesClass, scientificName: 'Unknown species' })).toBe('reptiles');
+  });
+
+  it('fait passer la catégorie relue de la fiche avant la classe GBIF', () => {
+    expect(guideCategoryForSpecies({ scientificName: 'Coenobita clypeatus', class: 'Malacostraca', profile: { category: 'insecte' } })).toBe('insects');
+    expect(guideCategoryForSpecies({ scientificName: 'Lissachatina fulica', class: 'Gastropoda', profile: { category: 'insecte' } })).toBe('insects');
+  });
+
+  it('range les crevettes d’eau douce en aquarium, même classées « insecte »', () => {
+    expect(guideCategoryForSpecies({ scientificName: 'Neocaridina davidi', class: 'Malacostraca', profile: { category: 'insecte' } })).toBe('freshwater');
+  });
+
+  it('laisse choisir le milieu quand la taxonomie ne le dit pas', () => {
+    expect(guideChoicesForSpecies({ class: 'Actinopterygii' })).toEqual(['freshwater', 'marine']);
+    expect(guideChoicesForSpecies({ profile: { category: 'poisson' } })).toEqual(['freshwater', 'marine']);
+    expect(guideCategoryForSpecies({ class: 'Malacostraca', scientificName: 'Lysmata amboinensis' })).toBeNull();
+    expect(guideChoicesForSpecies({ class: 'Malacostraca' })).toEqual(['freshwater', 'marine', 'insects']);
+    expect(guideChoicesForSpecies({ class: 'Polychaeta' })).toHaveLength(GUIDE_CATEGORIES.length);
   });
 
   it('does not guess freshwater or marine from a fish class', () => {

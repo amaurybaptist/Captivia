@@ -1273,6 +1273,11 @@
         "voliere": "Voliera",
         "vivarium": "Vivario",
         "bassin": "Laghetto"
+      },
+      "size": {
+        "small": "Taglia piccola",
+        "medium": "Taglia media",
+        "large": "Taglia grande"
       }
     },
     "pubmedNote": "Articoli da PubMed (NCBI), in inglese",
@@ -1405,7 +1410,9 @@
     "habitatTitle": "Progetta l’habitat: acquario e terrario in 3D",
     "habitatDescription": "Acquario o terrario in 3D e in scala, con parametri in base alle misure, elenco dell’attrezzatura e fonti. Aperto a tutti, senza account.",
     "dangersTitle": "È tossico per il mio animale? Alimenti, piante, farmaci",
-    "dangersDescription": "Cioccolato, gigli, uva, ibuprofene: che cosa dicono le fonti per cane, gatto, coniglio e altri animali, i sintomi possibili e il numero da chiamare."
+    "dangersDescription": "Cioccolato, gigli, uva, ibuprofene: che cosa dicono le fonti per cane, gatto, coniglio e altri animali, i sintomi possibili e il numero da chiamare.",
+    "guidesTitle": "Guide per l’allestimento: gabbia, terrario, acquario",
+    "guidesDescription": "Spazio, attrezzatura e cura per cane, gatto, coniglio, roditore, uccello, rettile, pesce o insetto. Dimensioni per specie e fonti citate."
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -2535,30 +2542,88 @@
   },
   "guides": {
     "title": "Guide per l’allestimento",
-    "intro": "Prepara un ambiente adatto al tuo animale: spazio, attrezzatura, allestimento e manutenzione, con fonti per approfondire.",
+    "intro": "Un ambiente adatto al tuo animale: spazio, attrezzatura, allestimento e manutenzione, con le fonti.",
     "open": "Guida per l’allestimento",
     "chooseSpecies": "Una guida per la tua specie",
+    "change": "Scegli un’altra guida",
     "myAnimals": "I miei animali",
     "chooseAnimal": "Scegli uno dei miei animali",
     "animalsError": "Non è stato possibile caricare i tuoi animali.",
     "searchSpecies": "Cerca una specie",
-    "searchHint": "Inserisci almeno due caratteri, in francese o con il nome scientifico.",
+    "searchHint": "Almeno due caratteri. Se non compare nulla, prova con il nome scientifico.",
     "search": "Cerca",
     "loadError": "Impossibile caricare la guida per questa specie.",
     "noResults": "Nessuna specie trovata. Prova il suo nome scientifico.",
     "categoriesTitle": "Scegli una categoria",
     "chooseWater": "Per questo pesce, scegli acqua dolce o marina in base al suo ambiente.",
-    "speciesIntro": "I parametri seguenti provengono dalla scheda della specie selezionata e permettono di personalizzare la guida della categoria.",
+    "chooseHabitat": "Questa specie vive in acqua o sulla terraferma? Scegli il suo ambiente.",
+    "speciesIntro": "Questi dati provengono dalla scheda della specie, con le fonti.",
     "noHabitat": "Le esigenze di habitat di questa specie non sono ancora documentate con una fonte.",
     "noDimensions": "Le dimensioni minime di questa specie non sono indicate. Verificale prima di acquistare il suo habitat.",
     "noEquipment": "L’elenco dell’attrezzatura per questa specie non è al momento disponibile.",
     "fullSpecies": "Vedi la scheda completa della specie",
-    "categoryScope": "Queste indicazioni riguardano la categoria. Seleziona la tua specie per conoscerne dimensioni e parametri specifici.",
+    "workshop": {
+      "intro": "Le stesse misure del progetto dell’habitat, tratte da fonti citate.",
+      "sizes": "Le dimensioni",
+      "forCount": "{count, plural, one {per un animale} other {per # animali}}",
+      "noSize": "Per questa specie non è stato possibile verificare dimensioni pubblicate.",
+      "quantities": "Quantità per una vasca di {size}. Cambiano con le dimensioni, nel progetto."
+    },
+    "zones": {
+      "title": "I suoi spazi",
+      "dogs": {
+        "rest": {
+          "title": "Dormire",
+          "text": "Una cuccia in un luogo tranquillo, asciutto e senza correnti d’aria, dove possa distendersi."
+        },
+        "refuge": {
+          "title": "Rifugiarsi",
+          "text": "Un posto tutto suo, dove allontanarsi da ciò che lo spaventa."
+        },
+        "eat": {
+          "title": "Bere e mangiare",
+          "text": "Acqua sempre a disposizione e ciotole pulite."
+        },
+        "toilet": {
+          "title": "Fare i bisogni",
+          "text": "Un posto distinto, lontano da dove dorme."
+        },
+        "play": {
+          "title": "Muoversi e giocare",
+          "text": "Spazio, giochi sicuri e tempo con te, secondo l’età e la salute."
+        }
+      },
+      "cats": {
+        "rest": {
+          "title": "Dormire",
+          "text": "Una cuccia dove nessuno lo disturba."
+        },
+        "refuge": {
+          "title": "Salire in alto e nascondersi",
+          "text": "Posti in alto e nascondigli in cui si senta al sicuro."
+        },
+        "eat": {
+          "title": "Bere e mangiare",
+          "text": "Acqua e cibo, lontani dalla lettiera."
+        },
+        "toilet": {
+          "title": "Fare i bisogni",
+          "text": "Una lettiera pulita, da raggiungere senza incontrare ciò che lo spaventa."
+        },
+        "play": {
+          "title": "Graffiare e giocare",
+          "text": "Un tiragraffi stabile su cui allungarsi per intero, e dei giochi."
+        }
+      }
+    },
+    "categoryScope": "Queste indicazioni valgono per tutto il gruppo. Scegli la tua specie per vederne dimensioni e parametri.",
+    "speciesScope": "Queste indicazioni valgono per tutto il gruppo. Per le misure, segui quelle della specie.",
     "installation": "Allestimento e manutenzione",
     "checklist": "Attrezzatura da preparare",
-    "checklistHint": "Seleziona ciò che hai preparato. L’elenco resta disponibile finché la guida è aperta.",
+    "checklistHint": "Le tue spunte restano su questo dispositivo.",
+    "checklistProgress": "{done} su {total} pronti",
     "sources": "Fonti della guida",
-    "start": "Scegli una categoria o una specie per aprire la guida.",
+    "start": "Scegli una categoria o una specie: la guida si apre qui.",
     "unknownCategory": "Scegli la categoria adatta a questa specie.",
     "planTitle": "La tua pianta quotata",
     "planIntro": "Inserisci le dimensioni e scegli dove collocare l’attrezzatura. Le misure sono precompilate solo se la scheda della specie, con fonti, riporta tre dimensioni esplicite. Il progetto rappresenta le tue scelte, non certifica una misura minima né un allestimento convalidato.",
@@ -2706,7 +2771,7 @@
         }
       },
       "insects": {
-        "title": "insetti",
+        "title": "Insetti e altri invertebrati",
         "space": "Identifica la specie prima di scegliere il recinto: insetti stecco, mantidi e blatte hanno esigenze diverse. Gli insetti stecco hanno bisogno di spazio sufficiente per la muta; l’umidità necessaria varia secondo la specie.",
         "setup": "Per gli insetti stecco, prepara supporti e piante adatte come alimento e lascia a disposizione cibo fresco. Regola ventilazione, temperatura e apporto d’acqua secondo le indicazioni della specie. Per gli altri insetti, segui le loro esigenze specifiche.",
         "care": "Controlla lo stato delle piante e la pulizia del recinto. Evita il sovraffollamento e lascia spazio per le mute. Scegli e prepara le piante destinate agli insetti stecco in modo da evitare contaminanti.",
@@ -2739,8 +2804,6 @@
       "centre": "Al centro",
       "right": "A destra"
     },
-    "shopForAnimal": "Trova negozi per questo animale",
-    "planShopHint": "Il negozio si apre con la categoria di questa specie selezionata, se sono presenti negozi partner.",
     "planSave": "Salva questo progetto su questo dispositivo",
     "planExport": "Scarica il progetto",
     "planSaved": "Progetto salvato su questo dispositivo.",

@@ -98,29 +98,8 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
   }
 
   return <Card as="section" title={t('planTitle')} titleId={figureId}>
-    <p className="mt-0 text-ink-2">{t('planIntro')}</p>
-    <div className="mb-4 flex flex-wrap items-center gap-3">
-      <Button type="button" variant="secondary" onClick={savePlan}>{t('planSave')}</Button>
-      <Button type="button" variant="quiet" onClick={exportPlan}>{t('planExport')}</Button>
-      <span role="status" className="text-meta text-ink-2">{saveState === 'saved' ? t('planSaved') : saveState === 'error' ? t('planSaveError') : ''}</span>
-    </div>
-    <details className="mb-4">
-      <summary className="min-h-11 cursor-pointer py-2 text-ui font-medium">{t('planEquipment')}</summary>
-      <div className="grid gap-3 pt-3 sm:grid-cols-2">
-        {equipment.slice(0, 5).map((material, index) => <Field key={`${index}-${material}`} label={material}>
-          <select
-            value={positions[index] ?? 'none'}
-            onChange={(event) => setPositions((current) => {
-              const next = [...current];
-              next[index] = event.target.value;
-              return next;
-            })}
-          >
-            {(['none', 'left', 'centre', 'right'] as const).map((position) => <option key={position} value={position}>{t(`planPositions.${position}`)}</option>)}
-          </select>
-        </Field>)}
-      </div>
-    </details>
+    <div className="grid gap-5">
+    <p className="m-0 max-w-[68ch] text-ink-2">{t('planIntro')}</p>
     <div className="grid gap-3 sm:grid-cols-3">
       {[
         { key: 'length', value: length, set: setLength },
@@ -130,7 +109,7 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
         <input type="number" min="0.1" max="50000" step="any" inputMode="decimal" value={field.value} onChange={(event) => field.set(event.target.value)} />
       </Field>)}
     </div>
-    {volume === null ? <p className="text-meta text-ink-2">{t('planHint')}</p> : <div className="mt-5 grid gap-4">
+    {volume === null ? <p className="m-0 text-ui text-ink-2">{t('planHint')}</p> : <div className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2" aria-label={t('planAlt', { length: nf.format(dimensions[0]), width: nf.format(dimensions[1]), height: nf.format(dimensions[2]) })}>
         <figure className="m-0 rounded-control border border-line bg-paper p-3">
           <figcaption className="text-ui font-medium">{t('planTop')}</figcaption>
@@ -150,5 +129,28 @@ export function HabitatPlan({ equipment = [], storageKey = 'general', suggestedD
       <output aria-live="polite" className="font-mono text-body">{t('planVolume', { litres: nf.format(volume) })}</output>
       <p className="m-0 text-meta text-ink-2">{t('planVolumeHint')}</p>
     </div>}
+    <details>
+      <summary className="min-h-11 cursor-pointer py-2 text-ui font-medium">{t('planEquipment')}</summary>
+      <div className="grid gap-3 pt-3 sm:grid-cols-2">
+        {equipment.slice(0, 5).map((material, index) => <Field key={`${index}-${material}`} label={material}>
+          <select
+            value={positions[index] ?? 'none'}
+            onChange={(event) => setPositions((current) => {
+              const next = [...current];
+              next[index] = event.target.value;
+              return next;
+            })}
+          >
+            {(['none', 'left', 'centre', 'right'] as const).map((position) => <option key={position} value={position}>{t(`planPositions.${position}`)}</option>)}
+          </select>
+        </Field>)}
+      </div>
+    </details>
+    <div className="flex flex-wrap items-center gap-3">
+      <Button type="button" variant="secondary" onClick={savePlan}>{t('planSave')}</Button>
+      <Button type="button" variant="quiet" onClick={exportPlan}>{t('planExport')}</Button>
+      <span role="status" className="text-meta text-ink-2">{saveState === 'saved' ? t('planSaved') : saveState === 'error' ? t('planSaveError') : ''}</span>
+    </div>
+    </div>
   </Card>;
 }

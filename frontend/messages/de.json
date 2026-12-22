@@ -1273,6 +1273,11 @@
         "voliere": "Voliere",
         "vivarium": "Vivarien",
         "bassin": "Teich"
+      },
+      "size": {
+        "small": "Klein",
+        "medium": "Mittelgroß",
+        "large": "Groß"
       }
     },
     "pubmedNote": "Artikel aus PubMed (NCBI), auf Englisch",
@@ -1405,7 +1410,9 @@
     "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
     "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
     "dangersTitle": "Ist das giftig für mein Tier? Futter, Pflanzen, Medikamente",
-    "dangersDescription": "Schokolade, Lilien, Weintrauben, Ibuprofen: Was die Quellen für Hunde, Katzen, Kaninchen und andere Tiere sagen, mögliche Anzeichen und die Nummer für den Notfall."
+    "dangersDescription": "Schokolade, Lilien, Weintrauben, Ibuprofen: Was die Quellen für Hunde, Katzen, Kaninchen und andere Tiere sagen, mögliche Anzeichen und die Nummer für den Notfall.",
+    "guidesTitle": "Einrichtungsratgeber: Käfig, Terrarium, Aquarium",
+    "guidesDescription": "Platz, Ausstattung und Pflege für Hund, Katze, Kaninchen, Nagetier, Vogel, Reptil, Fisch und Insekt. Maße je Tierart, mit Quellen."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -2535,30 +2542,88 @@
   },
   "guides": {
     "title": "Einrichtungsratgeber",
-    "intro": "Richten Sie einen passenden Lebensraum für Ihr Tier ein: Platz, Ausstattung, Einrichtung und Pflege, mit Quellen zum Weiterlesen.",
+    "intro": "Ein Lebensraum, der zu Ihrem Tier passt: Platz, Ausstattung, Einrichtung und Pflege, mit Quellen.",
     "open": "Einrichtungsratgeber",
     "chooseSpecies": "Ein Ratgeber für Ihre Tierart",
+    "change": "Anderen Ratgeber wählen",
     "myAnimals": "Meine Tiere",
     "chooseAnimal": "Eines meiner Tiere auswählen",
     "animalsError": "Ihre Tiere konnten nicht geladen werden.",
     "searchSpecies": "Tierart suchen",
-    "searchHint": "Geben Sie mindestens zwei Zeichen ein, auf Deutsch oder mit dem wissenschaftlichen Namen.",
+    "searchHint": "Mindestens zwei Zeichen. Falls nichts erscheint, versuchen Sie den wissenschaftlichen Namen.",
     "search": "Suchen",
     "loadError": "Der Ratgeber für diese Tierart konnte nicht geladen werden.",
     "noResults": "Keine Tierart gefunden. Versuchen Sie es mit dem wissenschaftlichen Namen.",
     "categoriesTitle": "Kategorie auswählen",
     "chooseWater": "Wählen Sie bei diesem Fisch je nach Lebensraum Süß- oder Meerwasser.",
-    "speciesIntro": "Die folgenden Angaben stammen aus dem Profil der ausgewählten Tierart. Sie helfen dabei, den Ratgeber für diese Kategorie anzupassen.",
+    "chooseHabitat": "Lebt diese Art im Wasser oder an Land? Wählen Sie ihren Lebensraum.",
+    "speciesIntro": "Diese Werte stammen aus dem Artenprofil, mit Quellen.",
     "noHabitat": "Für den Lebensraum dieser Tierart liegen noch keine belegten Angaben vor.",
     "noDimensions": "Für diese Tierart sind keine Mindestmaße angegeben. Lassen Sie sie bestätigen, bevor Sie den Lebensraum kaufen.",
     "noEquipment": "Die Ausstattungsliste für diese Tierart ist vorübergehend nicht verfügbar.",
     "fullSpecies": "Vollständiges Artenprofil ansehen",
-    "categoryScope": "Diese Richtwerte gelten für die Kategorie. Wählen Sie Ihre Tierart aus, um ihre eigenen Maße und Parameter zu sehen.",
+    "workshop": {
+      "intro": "Dieselben Werte wie im Habitatplaner, aus angegebenen Quellen.",
+      "sizes": "Die Größe",
+      "forCount": "{count, plural, one {für ein Tier} other {für # Tiere}}",
+      "noSize": "Für diese Art ließ sich keine veröffentlichte Größe bestätigen.",
+      "quantities": "Mengen für ein Becken von {size}. Im Habitatplaner passen sie sich der Größe an."
+    },
+    "zones": {
+      "title": "Die Lebensbereiche",
+      "dogs": {
+        "rest": {
+          "title": "Schlafen",
+          "text": "Ein ruhiger, trockener Schlafplatz ohne Zugluft, groß genug zum Ausstrecken."
+        },
+        "refuge": {
+          "title": "Rückzug",
+          "text": "Ein eigener Platz, an dem er Abstand zu allem findet, was ihm Angst macht."
+        },
+        "eat": {
+          "title": "Fressen und Trinken",
+          "text": "Jederzeit erreichbares Wasser und saubere Näpfe."
+        },
+        "toilet": {
+          "title": "Lösen",
+          "text": "Ein eigener Ort, abseits des Schlafplatzes."
+        },
+        "play": {
+          "title": "Bewegen und Spielen",
+          "text": "Platz, sicheres Spielzeug und Zeit mit Ihnen, passend zu Alter und Gesundheit."
+        }
+      },
+      "cats": {
+        "rest": {
+          "title": "Schlafen",
+          "text": "Ein Schlafplatz, an dem ihn niemand stört."
+        },
+        "refuge": {
+          "title": "Erhöhte Plätze und Verstecke",
+          "text": "Hohe Liegeplätze und Verstecke, in denen er sich sicher fühlt."
+        },
+        "eat": {
+          "title": "Fressen und Trinken",
+          "text": "Wasser und Futter, mit Abstand zur Katzentoilette."
+        },
+        "toilet": {
+          "title": "Katzentoilette",
+          "text": "Eine saubere Toilette, die er erreicht, ohne an etwas Beängstigendem vorbeizumüssen."
+        },
+        "play": {
+          "title": "Kratzen und Spielen",
+          "text": "Ein standfester Kratzbaum zum Ausstrecken und Spielzeug."
+        }
+      }
+    },
+    "categoryScope": "Diese Richtwerte gelten für die ganze Gruppe. Wählen Sie Ihre Tierart, um ihre Maße und Werte zu sehen.",
+    "speciesScope": "Diese Richtwerte gelten für die ganze Gruppe. Bei den Maßen zählen die der Tierart.",
     "installation": "Einrichten und pflegen",
     "checklist": "Ausstattung vorbereiten",
-    "checklistHint": "Markieren Sie, was Sie vorbereitet haben. Diese Liste bleibt verfügbar, solange dieser Ratgeber geöffnet ist.",
+    "checklistHint": "Ihre Häkchen bleiben auf diesem Gerät gespeichert.",
+    "checklistProgress": "{done} von {total} bereit",
     "sources": "Quellen des Ratgebers",
-    "start": "Wählen Sie eine Kategorie oder Tierart aus, um den Ratgeber zu öffnen.",
+    "start": "Wählen Sie eine Kategorie oder eine Tierart: Der Ratgeber öffnet sich hier.",
     "unknownCategory": "Wählen Sie die passende Kategorie für diese Tierart.",
     "planTitle": "Ihr bemaßter Plan",
     "planIntro": "Tragen Sie die Maße ein und wählen Sie die Positionen der Ausstattung. Maße werden nur vorausgefüllt, wenn das belegte Artenprofil drei ausdrückliche Abmessungen enthält. Die Skizze zeigt Ihre Auswahl und bestätigt weder Mindestmaße noch eine geprüfte Haltung.",
@@ -2706,7 +2771,7 @@
         }
       },
       "insects": {
-        "title": "Insekten",
+        "title": "Insekten und andere Wirbellose",
         "space": "Bestimmen Sie die Tierart, bevor Sie ein Gehege wählen: Gespenstschrecken, Fangschrecken und Schaben brauchen unterschiedliche Bedingungen. Gespenstschrecken brauchen genug Platz für die Häutung; der Feuchtigkeitsbedarf hängt von der Art ab.",
         "setup": "Bieten Sie Gespenstschrecken geeignete Kletterstrukturen und Futterpflanzen sowie frisches Futter. Passen Sie Belüftung, Temperatur und Wasserangebot an die Empfehlungen der Tierart an. Richten Sie andere Insekten nach deren Bedürfnissen ein.",
         "care": "Kontrollieren Sie die Pflanzen und halten Sie das Gehege sauber. Vermeiden Sie zu viele Tiere und lassen Sie während der Häutung ausreichend Platz. Wählen und bereiten Sie Futterpflanzen für Gespenstschrecken so vor, dass Verunreinigungen vermieden werden.",
@@ -2739,8 +2804,6 @@
       "centre": "In der Mitte",
       "right": "Rechts"
     },
-    "shopForAnimal": "Shops für dieses Tier ansehen",
-    "planShopHint": "Der Shop öffnet mit der Kategorie dieser Art, sofern dafür Partnergeschäfte eingetragen sind.",
     "planSave": "Skizze auf diesem Gerät speichern",
     "planExport": "Skizze herunterladen",
     "planSaved": "Skizze auf diesem Gerät gespeichert.",
