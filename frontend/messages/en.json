@@ -1068,7 +1068,9 @@
     "themeDescription": "Choose how the website and app look.",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "expensesTitle": "Expenses",
+    "expensesDescription": "What your animals cost: totals by month, year and category."
   },
   "species": {
     "allowed": "Allowed",
@@ -1404,7 +1406,8 @@
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
     "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
-    "readingsTitle": "Habitat readings"
+    "readingsTitle": "Habitat readings",
+    "expensesTitle": "Expenses"
   },
   "agenda": {
     "title": "Care agenda",
@@ -3426,5 +3429,89 @@
     "cardOpen": "View and add",
     "cardLast": "Latest reading: {when}.",
     "cardEmpty": "Temperature, humidity, pH: keep your readings in one place and compare them with published ranges where they exist."
+  },
+  "expenses": {
+    "title": "Expenses",
+    "lead": "What your animals cost, month after month. Only you can see this page.",
+    "form": {
+      "title": "New expense",
+      "amount": "Amount",
+      "currency": "Currency",
+      "currencySuggested": "Suggested",
+      "currencyAll": "All currencies",
+      "category": "Category",
+      "animal": "Animal (optional)",
+      "noAnimal": "None",
+      "date": "Date",
+      "label": "Description (optional)",
+      "submit": "Add expense",
+      "saved": "Noted: {amount}, {date}.",
+      "editTitle": "Edit expense",
+      "delete": "Delete expense"
+    },
+    "categories": {
+      "food": "Food",
+      "vet": "Vet",
+      "medication": "Medication",
+      "equipment": "Equipment",
+      "grooming": "Grooming",
+      "insurance": "Insurance",
+      "boarding": "Boarding",
+      "other": "Other"
+    },
+    "errors": {
+      "empty": "Enter an amount.",
+      "unreadable": "This amount can’t be read. Example: {example}.",
+      "decimals": "{count, plural, =0 {This currency has no decimals.} one {At most one digit after the point.} other {At most # digits after the point.}}",
+      "outOfBounds": "Between {min} and {max}.",
+      "category": "Choose a category.",
+      "date": "Choose a day between 2000 and today.",
+      "load": "The expenses could not be loaded",
+      "export": "The file could not be created. Try again in a moment."
+    },
+    "filters": {
+      "legend": "Show",
+      "year": "Year",
+      "animal": "Animals",
+      "category": "Categories",
+      "allAnimals": "All",
+      "noAnimal": "No animal",
+      "allCategories": "All",
+      "reset": "Clear filters"
+    },
+    "totals": {
+      "title": "Totals",
+      "year": "{year} total",
+      "count": "{count, plural, one {# expense} other {# expenses}}",
+      "separate": "Each currency keeps its own total: amounts are not converted.",
+      "byCategory": "By category in {year}",
+      "noneInYear": "No expenses in {year}."
+    },
+    "chart": {
+      "label": "Expenses per month ({currency})",
+      "lastTwelve": "Last twelve months: {total}",
+      "wholeYear": "January to December: {total}",
+      "table": "View months as a table",
+      "month": "Month"
+    },
+    "list": {
+      "title": "All expenses",
+      "deleted": "Expense deleted.",
+      "undo": "Undo",
+      "emptyTitle": "No expenses yet",
+      "emptyText": "Note the next one, however small: the month’s total and the breakdown by category appear here.",
+      "noMatch": "No expense matches these filters."
+    },
+    "export": {
+      "action": "Export as CSV",
+      "fileName": "expenses",
+      "animalColumn": "Animal",
+      "labelColumn": "Description"
+    },
+    "card": {
+      "open": "View and add",
+      "add": "Add an expense",
+      "empty": "Food, vet, equipment: keep track of what {name} costs."
+    }
   }
 }

@@ -74,7 +74,7 @@ export default function BarChart({
                 />
               ) : null}
               <text x={xs[i]} y={HEIGHT - 6} textAnchor="middle" fontSize={11} fontWeight={active === i ? 600 : 400} fill={active === i ? 'var(--ink)' : 'var(--ink-2)'}>
-                {slot >= 44 ? bar.short : bar.narrow}
+                {slot >= 38 ? bar.short : bar.narrow}
               </text>
             </g>
           );

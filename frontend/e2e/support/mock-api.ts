@@ -151,6 +151,48 @@ export function communityPost(overrides: Partial<MockCommunityPost> & { id: stri
   };
 }
 
+export interface MockExpense {
+  id: string;
+  category: string;
+  amountCents: number;
+  currency: string;
+  /** `YYYY-MM-DD` */
+  spentAt: string;
+  label: string | null;
+  createdAt: string;
+  animal: { id: string; name: string } | null;
+}
+
+/** GET /users/me/expenses/summary : un bloc par devise, douze mois finissant au mois demandé. */
+function expensesSummary(expenses: MockExpense[], query: URLSearchParams) {
+  const year = Number(query.get('year'));
+  const month = Number(query.get('month'));
+  const window = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(year, month - 12 + i, 1)).toISOString().slice(0, 7));
+  const sum = (list: MockExpense[]) => list.reduce((total, e) => total + e.amountCents, 0);
+  return {
+    year,
+    month,
+    years: [...new Set(expenses.map((e) => Number(e.spentAt.slice(0, 4))))],
+    currencies: [...new Set(expenses.map((e) => e.currency))].map((currency) => {
+      const own = expenses.filter((e) => e.currency === currency);
+      const ofYear = own.filter((e) => e.spentAt.startsWith(`${year}-`));
+      const categories = [...new Set(ofYear.map((e) => e.category))];
+      return {
+        currency,
+        yearCents: sum(ofYear),
+        count: ofYear.length,
+        monthCents: sum(own.filter((e) => e.spentAt.startsWith(window[11]))),
+        twelveMonthsCents: sum(own.filter((e) => window.includes(e.spentAt.slice(0, 7)))),
+        byCategory: categories.map((category) => {
+          const list = ofYear.filter((e) => e.category === category);
+          return { category, cents: sum(list), count: list.length };
+        }),
+        months: window.map((key) => ({ month: key, cents: sum(own.filter((e) => e.spentAt.startsWith(key))) })),
+      };
+    }),
+  };
+}
+
 export interface MockApi {
   /** Animaux de l'utilisateur (modifiable avant la navigation). */
   animals: MockAnimal[];
@@ -158,6 +200,9 @@ export interface MockApi {
   agenda: MockAgendaItem[];
   /** Sous-collections d'un animal (`measurements`, `vaccinations`…), vides par défaut. */
   collections: Record<string, unknown[]>;
+  /** Relevés d'habitat et dépenses, du plus récent au plus ancien ; les ajouts s'y inscrivent. */
+  readings: Array<Record<string, unknown>>;
+  expenses: MockExpense[];
   /** Toutes les requêtes reçues, dans l'ordre. */
   calls: RecordedCall[];
   /** Requêtes sans route simulée (doit rester vide). */
@@ -193,6 +238,8 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     animals: [],
     agenda: [],
     collections: {},
+    readings: [],
+    expenses: [],
     calls: [],
     unmocked: [],
     upgradedUser: null,
@@ -531,6 +578,32 @@ export async function installMockApi(page: Page): Promise<MockApi> {
         sourceId: routine.id,
       });
       return json(route, 201, routine);
+    }
+    // Relevés d'habitat.
+    if (/^\/users\/me\/animals\/[^/]+\/readings$/.test(pathname)) {
+      if (method === 'GET') return json(route, 200, { items: api.readings, nextCursor: null });
+      if (method === 'POST') {
+        const fields = ['temperatureC', 'hotspotC', 'humidity', 'ph', 'salinity', 'ammonia', 'nitrite', 'nitrate', 'gh', 'kh', 'waterChangePercent', 'notes'];
+        const empty = Object.fromEntries(fields.map((field) => [field, null]));
+        const created = { ...empty, takenAt: new Date().toISOString(), ...((body ?? {}) as object), id: `reading-e2e-${api.readings.length + 1}` };
+        api.readings.unshift(created);
+        return json(route, 201, created);
+      }
+    }
+    // Dépenses.
+    if (pathname === '/users/me/expenses/summary' && method === 'GET') return json(route, 200, expensesSummary(api.expenses, url.searchParams));
+    if (pathname === '/users/me/expenses') {
+      if (method === 'GET') {
+        const year = url.searchParams.get('year') ?? '';
+        return json(route, 200, { items: api.expenses.filter((e) => e.spentAt.startsWith(year)), nextCursor: null });
+      }
+      if (method === 'POST') {
+        const { animalId, ...data } = (body ?? {}) as Omit<MockExpense, 'id' | 'createdAt' | 'animal'> & { animalId: string | null };
+        const animal = api.animals.find((a) => a.id === animalId);
+        const created = { ...data, id: `expense-e2e-${api.expenses.length + 1}`, createdAt: new Date().toISOString(), animal: animal ? { id: animal.id, name: animal.name } : null };
+        api.expenses.unshift(created);
+        return json(route, 201, created);
+      }
     }
     // Agenda agrégé (tableau de bord « Aujourd'hui », page Agenda).
     if (method === 'GET' && pathname === '/users/me/agenda') {

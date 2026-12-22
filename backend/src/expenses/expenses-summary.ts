@@ -17,6 +17,8 @@ export interface CurrencySummary {
   count: number;
   /** Total du mois demandé. */
   monthCents: number;
+  /** Total des douze mois de `months`. */
+  twelveMonthsCents: number;
   /** Répartition de l'année, de la plus forte à la plus faible. */
   byCategory: { category: ExpenseCategory; cents: number; count: number }[];
   /** Douze mois consécutifs, du plus ancien au mois demandé ; 0 quand il n'y a rien. */
@@ -59,6 +61,10 @@ export function summarizeExpenses(
         count: sum(ofYear, 'count'),
         monthCents: sum(
           rows.filter((r) => r.month === current),
+          'cents',
+        ),
+        twelveMonthsCents: sum(
+          rows.filter((r) => window.includes(r.month)),
           'cents',
         ),
         byCategory: categories

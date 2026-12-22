@@ -120,6 +120,7 @@ describe('Dépenses : totaux', () => {
     expect(eur).toMatchObject({
       yearCents: 7000,
       monthCents: 1000,
+      twelveMonthsCents: 16900,
       count: 3,
       byCategory: [
         { category: 'vet', cents: 5500, count: 1 },

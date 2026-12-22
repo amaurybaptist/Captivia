@@ -1061,7 +1061,9 @@
     "themeDescription": "Escolha o aspeto do site e da aplicação.",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
-    "themeDark": "Escuro"
+    "themeDark": "Escuro",
+    "expensesTitle": "Despesas",
+    "expensesDescription": "O que custam os seus animais: total do mês, do ano e por categoria."
   },
   "species": {
     "allowed": "Permitido",
@@ -1404,7 +1406,8 @@
     "communityTitle": "Comunidade",
     "habitatTitle": "Oficina de habitats: aquário e terrário em 3D",
     "habitatDescription": "Aquário ou terrário em 3D, à escala, com valores a manter consoante o tamanho e lista do equipamento, tudo com fontes. Acesso livre, sem conta.",
-    "readingsTitle": "Parâmetros do habitat"
+    "readingsTitle": "Parâmetros do habitat",
+    "expensesTitle": "Despesas"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -3426,5 +3429,89 @@
     "cardOpen": "Ver e adicionar",
     "cardLast": "Última medição: {when}.",
     "cardEmpty": "Temperatura, humidade, pH: guarde as suas medições num só lugar e compare-as com os intervalos publicados, quando existem."
+  },
+  "expenses": {
+    "title": "Despesas",
+    "lead": "O que custam os seus animais, mês após mês. Esta página só é visível para si.",
+    "form": {
+      "title": "Nova despesa",
+      "amount": "Montante",
+      "currency": "Moeda",
+      "currencySuggested": "Sugeridas",
+      "currencyAll": "Todas as moedas",
+      "category": "Categoria",
+      "animal": "Animal (opcional)",
+      "noAnimal": "Nenhum",
+      "date": "Data",
+      "label": "Descrição (opcional)",
+      "submit": "Adicionar a despesa",
+      "saved": "Registado: {amount}, {date}.",
+      "editTitle": "Alterar a despesa",
+      "delete": "Eliminar a despesa"
+    },
+    "categories": {
+      "food": "Alimentação",
+      "vet": "Veterinário",
+      "medication": "Medicamentos",
+      "equipment": "Equipamento",
+      "grooming": "Banhos e tosquias",
+      "insurance": "Seguro",
+      "boarding": "Hotel e pet sitting",
+      "other": "Outros"
+    },
+    "errors": {
+      "empty": "Indique um montante.",
+      "unreadable": "Não é possível ler este montante. Exemplo: {example}.",
+      "decimals": "{count, plural, =0 {Esta moeda não tem casas decimais.} one {No máximo uma casa decimal.} other {No máximo # casas decimais.}}",
+      "outOfBounds": "Entre {min} e {max}.",
+      "category": "Escolha uma categoria.",
+      "date": "Escolha um dia entre 2000 e hoje.",
+      "load": "Não foi possível carregar as despesas",
+      "export": "Não foi possível criar o ficheiro. Tente novamente dentro de momentos."
+    },
+    "filters": {
+      "legend": "Mostrar",
+      "year": "Ano",
+      "animal": "Animais",
+      "category": "Categorias",
+      "allAnimals": "Todos",
+      "noAnimal": "Sem animal",
+      "allCategories": "Todas",
+      "reset": "Limpar os filtros"
+    },
+    "totals": {
+      "title": "Totais",
+      "year": "Total de {year}",
+      "count": "{count, plural, one {# despesa} other {# despesas}}",
+      "separate": "Cada moeda tem o seu próprio total: os montantes não são convertidos.",
+      "byCategory": "Por categoria em {year}",
+      "noneInYear": "Nenhuma despesa em {year}."
+    },
+    "chart": {
+      "label": "Despesas por mês ({currency})",
+      "lastTwelve": "Últimos doze meses: {total}",
+      "wholeYear": "De janeiro a dezembro: {total}",
+      "table": "Ver os meses em tabela",
+      "month": "Mês"
+    },
+    "list": {
+      "title": "Todas as despesas",
+      "deleted": "Despesa eliminada.",
+      "undo": "Anular",
+      "emptyTitle": "Ainda sem despesas",
+      "emptyText": "Registe a próxima, mesmo pequena: o total do mês e a repartição por categoria aparecem aqui.",
+      "noMatch": "Nenhuma despesa corresponde a estes filtros."
+    },
+    "export": {
+      "action": "Exportar em CSV",
+      "fileName": "despesas",
+      "animalColumn": "Animal",
+      "labelColumn": "Descrição"
+    },
+    "card": {
+      "open": "Ver e adicionar",
+      "add": "Registar uma despesa",
+      "empty": "Alimentação, veterinário, equipamento: tenha noção de quanto custa {name}."
+    }
   }
 }

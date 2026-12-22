@@ -1061,7 +1061,9 @@
     "themeDescription": "Elige la apariencia del sitio y de la aplicación.",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
-    "themeDark": "Oscuro"
+    "themeDark": "Oscuro",
+    "expensesTitle": "Gastos",
+    "expensesDescription": "Lo que cuestan tus animales: total del mes, del año y por categoría."
   },
   "species": {
     "allowed": "Permitido",
@@ -1404,7 +1406,8 @@
     "communityTitle": "Comunidad",
     "habitatTitle": "Taller de hábitat: acuario y terrario en 3D",
     "habitatDescription": "Acuario o terrario a escala en 3D, parámetros según el tamaño del recinto y lista de material, con fuentes. No hace falta cuenta.",
-    "readingsTitle": "Parámetros del hábitat"
+    "readingsTitle": "Parámetros del hábitat",
+    "expensesTitle": "Gastos"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -3426,5 +3429,89 @@
     "cardOpen": "Ver y añadir",
     "cardLast": "Última medición: {when}.",
     "cardEmpty": "Temperatura, humedad, pH: guarda tus medidas en un mismo lugar y compáralas con los rangos publicados cuando existan."
+  },
+  "expenses": {
+    "title": "Gastos",
+    "lead": "Lo que cuestan tus animales, mes a mes. Esta página solo la ves tú.",
+    "form": {
+      "title": "Nuevo gasto",
+      "amount": "Importe",
+      "currency": "Moneda",
+      "currencySuggested": "Sugeridas",
+      "currencyAll": "Todas las monedas",
+      "category": "Categoría",
+      "animal": "Animal (opcional)",
+      "noAnimal": "Ninguno",
+      "date": "Fecha",
+      "label": "Concepto (opcional)",
+      "submit": "Añadir el gasto",
+      "saved": "Anotado: {amount}, {date}.",
+      "editTitle": "Modificar el gasto",
+      "delete": "Eliminar el gasto"
+    },
+    "categories": {
+      "food": "Alimentación",
+      "vet": "Veterinario",
+      "medication": "Medicamentos",
+      "equipment": "Equipamiento",
+      "grooming": "Peluquería",
+      "insurance": "Seguro",
+      "boarding": "Guardería",
+      "other": "Otros"
+    },
+    "errors": {
+      "empty": "Indica un importe.",
+      "unreadable": "No se entiende este importe. Ejemplo: {example}.",
+      "decimals": "{count, plural, =0 {Esta moneda no lleva decimales.} one {Un decimal como máximo.} other {# decimales como máximo.}}",
+      "outOfBounds": "Entre {min} y {max}.",
+      "category": "Elige una categoría.",
+      "date": "Elige un día entre 2000 y hoy.",
+      "load": "No se han podido cargar los gastos",
+      "export": "No se ha podido crear el archivo. Inténtalo de nuevo en un momento."
+    },
+    "filters": {
+      "legend": "Mostrar",
+      "year": "Año",
+      "animal": "Animales",
+      "category": "Categorías",
+      "allAnimals": "Todos",
+      "noAnimal": "Sin animal",
+      "allCategories": "Todas",
+      "reset": "Quitar los filtros"
+    },
+    "totals": {
+      "title": "Totales",
+      "year": "Total de {year}",
+      "count": "{count, plural, one {# gasto} other {# gastos}}",
+      "separate": "Cada moneda tiene su propio total: los importes no se convierten.",
+      "byCategory": "Por categoría en {year}",
+      "noneInYear": "Ningún gasto en {year}."
+    },
+    "chart": {
+      "label": "Gastos por mes ({currency})",
+      "lastTwelve": "Últimos doce meses: {total}",
+      "wholeYear": "De enero a diciembre: {total}",
+      "table": "Ver los meses en una tabla",
+      "month": "Mes"
+    },
+    "list": {
+      "title": "Todos los gastos",
+      "deleted": "Gasto eliminado.",
+      "undo": "Deshacer",
+      "emptyTitle": "Aún no hay gastos",
+      "emptyText": "Anota el próximo, aunque sea pequeño: el total del mes y el reparto por categoría aparecen aquí.",
+      "noMatch": "Ningún gasto coincide con estos filtros."
+    },
+    "export": {
+      "action": "Exportar en CSV",
+      "fileName": "gastos",
+      "animalColumn": "Animal",
+      "labelColumn": "Concepto"
+    },
+    "card": {
+      "open": "Ver y añadir",
+      "add": "Anotar un gasto",
+      "empty": "Alimentación, veterinario, equipamiento: lleva la cuenta de lo que cuesta {name}."
+    }
   }
 }

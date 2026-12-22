@@ -1061,7 +1061,9 @@
     "themeDescription": "Scegli l’aspetto del sito e dell’app.",
     "themeSystem": "Sistema",
     "themeLight": "Chiaro",
-    "themeDark": "Scuro"
+    "themeDark": "Scuro",
+    "expensesTitle": "Spese",
+    "expensesDescription": "Quanto costano i tuoi animali: totale del mese, dell’anno e per categoria."
   },
   "species": {
     "allowed": "Consentito",
@@ -1404,7 +1406,8 @@
     "communityTitle": "Community",
     "habitatTitle": "Progetta l’habitat: acquario e terrario in 3D",
     "habitatDescription": "Acquario o terrario in 3D e in scala, con parametri in base alle misure, elenco dell’attrezzatura e fonti. Aperto a tutti, senza account.",
-    "readingsTitle": "Parametri dell’habitat"
+    "readingsTitle": "Parametri dell’habitat",
+    "expensesTitle": "Spese"
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -3426,5 +3429,89 @@
     "cardOpen": "Vedi e aggiungi",
     "cardLast": "Ultima misurazione: {when}.",
     "cardEmpty": "Temperatura, umidità, pH: conserva le tue misure in un unico posto e confrontale con gli intervalli pubblicati, quando esistono."
+  },
+  "expenses": {
+    "title": "Spese",
+    "lead": "Quanto costano i tuoi animali, mese dopo mese. Questa pagina la vedi solo tu.",
+    "form": {
+      "title": "Nuova spesa",
+      "amount": "Importo",
+      "currency": "Valuta",
+      "currencySuggested": "Suggerite",
+      "currencyAll": "Tutte le valute",
+      "category": "Categoria",
+      "animal": "Animale (facoltativo)",
+      "noAnimal": "Nessuno",
+      "date": "Data",
+      "label": "Descrizione (facoltativa)",
+      "submit": "Aggiungi la spesa",
+      "saved": "Annotato: {amount}, {date}.",
+      "editTitle": "Modifica la spesa",
+      "delete": "Elimina la spesa"
+    },
+    "categories": {
+      "food": "Cibo",
+      "vet": "Veterinario",
+      "medication": "Farmaci",
+      "equipment": "Attrezzatura",
+      "grooming": "Toelettatura",
+      "insurance": "Assicurazione",
+      "boarding": "Pensione e pet sitter",
+      "other": "Altro"
+    },
+    "errors": {
+      "empty": "Indica un importo.",
+      "unreadable": "Questo importo non è leggibile. Esempio: {example}.",
+      "decimals": "{count, plural, =0 {Questa valuta non ha decimali.} one {Al massimo un decimale.} other {Al massimo # decimali.}}",
+      "outOfBounds": "Tra {min} e {max}.",
+      "category": "Scegli una categoria.",
+      "date": "Scegli un giorno tra il 2000 e oggi.",
+      "load": "Non è stato possibile caricare le spese",
+      "export": "Non è stato possibile creare il file. Riprova tra un momento."
+    },
+    "filters": {
+      "legend": "Mostra",
+      "year": "Anno",
+      "animal": "Animali",
+      "category": "Categorie",
+      "allAnimals": "Tutti",
+      "noAnimal": "Senza animale",
+      "allCategories": "Tutte",
+      "reset": "Rimuovi i filtri"
+    },
+    "totals": {
+      "title": "Totali",
+      "year": "Totale {year}",
+      "count": "{count, plural, one {# spesa} other {# spese}}",
+      "separate": "Ogni valuta ha il proprio totale: gli importi non vengono convertiti.",
+      "byCategory": "Per categoria nel {year}",
+      "noneInYear": "Nessuna spesa nel {year}."
+    },
+    "chart": {
+      "label": "Spese al mese ({currency})",
+      "lastTwelve": "Ultimi dodici mesi: {total}",
+      "wholeYear": "Da gennaio a dicembre: {total}",
+      "table": "Vedi i mesi in tabella",
+      "month": "Mese"
+    },
+    "list": {
+      "title": "Tutte le spese",
+      "deleted": "Spesa eliminata.",
+      "undo": "Ripristina",
+      "emptyTitle": "Nessuna spesa per ora",
+      "emptyText": "Annota la prossima, anche piccola: il totale del mese e la ripartizione per categoria compaiono qui.",
+      "noMatch": "Nessuna spesa corrisponde a questi filtri."
+    },
+    "export": {
+      "action": "Esporta in CSV",
+      "fileName": "spese",
+      "animalColumn": "Animale",
+      "labelColumn": "Descrizione"
+    },
+    "card": {
+      "open": "Vedi e aggiungi",
+      "add": "Annota una spesa",
+      "empty": "Cibo, veterinario, attrezzatura: tieni il conto di quanto costa {name}."
+    }
   }
 }

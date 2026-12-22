@@ -1061,7 +1061,9 @@
     "themeDescription": "Wählen Sie das Erscheinungsbild von Website und App.",
     "themeSystem": "System",
     "themeLight": "Hell",
-    "themeDark": "Dunkel"
+    "themeDark": "Dunkel",
+    "expensesTitle": "Ausgaben",
+    "expensesDescription": "Was Ihre Tiere kosten: Summen nach Monat, Jahr und Kategorie."
   },
   "species": {
     "allowed": "Erlaubt",
@@ -1404,7 +1406,8 @@
     "communityTitle": "Community",
     "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
     "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
-    "readingsTitle": "Habitatwerte"
+    "readingsTitle": "Habitatwerte",
+    "expensesTitle": "Ausgaben"
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -3426,5 +3429,89 @@
     "cardOpen": "Ansehen und ergänzen",
     "cardLast": "Letzte Messung: {when}.",
     "cardEmpty": "Temperatur, Luftfeuchtigkeit, pH-Wert: Bewahren Sie Ihre Messwerte an einem Ort auf und vergleichen Sie sie mit veröffentlichten Bereichen, sofern es welche gibt."
+  },
+  "expenses": {
+    "title": "Ausgaben",
+    "lead": "Was Ihre Tiere kosten, Monat für Monat. Diese Seite sehen nur Sie.",
+    "form": {
+      "title": "Neue Ausgabe",
+      "amount": "Betrag",
+      "currency": "Währung",
+      "currencySuggested": "Vorgeschlagen",
+      "currencyAll": "Alle Währungen",
+      "category": "Kategorie",
+      "animal": "Tier (optional)",
+      "noAnimal": "Keines",
+      "date": "Datum",
+      "label": "Bezeichnung (optional)",
+      "submit": "Ausgabe hinzufügen",
+      "saved": "Eingetragen: {amount}, {date}.",
+      "editTitle": "Ausgabe bearbeiten",
+      "delete": "Ausgabe löschen"
+    },
+    "categories": {
+      "food": "Futter",
+      "vet": "Tierarzt",
+      "medication": "Medikamente",
+      "equipment": "Ausstattung",
+      "grooming": "Pflege",
+      "insurance": "Versicherung",
+      "boarding": "Betreuung",
+      "other": "Sonstiges"
+    },
+    "errors": {
+      "empty": "Geben Sie einen Betrag ein.",
+      "unreadable": "Dieser Betrag ist nicht lesbar. Beispiel: {example}.",
+      "decimals": "{count, plural, =0 {Diese Währung hat keine Nachkommastellen.} one {Höchstens eine Nachkommastelle.} other {Höchstens # Nachkommastellen.}}",
+      "outOfBounds": "Zwischen {min} und {max}.",
+      "category": "Wählen Sie eine Kategorie.",
+      "date": "Wählen Sie einen Tag zwischen 2000 und heute.",
+      "load": "Die Ausgaben konnten nicht geladen werden",
+      "export": "Die Datei konnte nicht erstellt werden. Versuchen Sie es gleich noch einmal."
+    },
+    "filters": {
+      "legend": "Anzeigen",
+      "year": "Jahr",
+      "animal": "Tiere",
+      "category": "Kategorien",
+      "allAnimals": "Alle",
+      "noAnimal": "Ohne Tier",
+      "allCategories": "Alle",
+      "reset": "Filter zurücksetzen"
+    },
+    "totals": {
+      "title": "Summen",
+      "year": "Gesamt {year}",
+      "count": "{count, plural, one {# Ausgabe} other {# Ausgaben}}",
+      "separate": "Jede Währung hat ihre eigene Summe: Beträge werden nicht umgerechnet.",
+      "byCategory": "Nach Kategorie {year}",
+      "noneInYear": "Keine Ausgaben im Jahr {year}."
+    },
+    "chart": {
+      "label": "Ausgaben pro Monat ({currency})",
+      "lastTwelve": "Letzte zwölf Monate: {total}",
+      "wholeYear": "Januar bis Dezember: {total}",
+      "table": "Monate als Tabelle anzeigen",
+      "month": "Monat"
+    },
+    "list": {
+      "title": "Alle Ausgaben",
+      "deleted": "Ausgabe gelöscht.",
+      "undo": "Rückgängig",
+      "emptyTitle": "Noch keine Ausgaben",
+      "emptyText": "Tragen Sie die nächste ein, auch eine kleine: Monatssumme und Aufteilung nach Kategorien stehen dann hier.",
+      "noMatch": "Zu diesen Filtern gibt es keine Ausgabe."
+    },
+    "export": {
+      "action": "Als CSV exportieren",
+      "fileName": "ausgaben",
+      "animalColumn": "Tier",
+      "labelColumn": "Bezeichnung"
+    },
+    "card": {
+      "open": "Ansehen und ergänzen",
+      "add": "Ausgabe eintragen",
+      "empty": "Futter, Tierarzt, Ausstattung: Behalten Sie im Blick, was {name} kostet."
+    }
   }
 }

@@ -1,0 +1,234 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import messages from '../../../messages/fr.json';
+
+jest.unmock('next-intl');
+
+const mockSession: { user: object | null; token: string | null; isLoading: boolean } = { user: { id: 'u1' }, token: 'jeton', isLoading: false };
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => mockSession }));
+jest.mock('@/components/guest/GuestEntry', () => ({ GuestEntry: () => <p>Entrée</p> }));
+jest.mock('@/i18n/navigation', () => ({
+  __esModule: true,
+  Link: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>,
+}));
+jest.mock('@/lib/api', () => ({ ...jest.requireActual('@/lib/api'), api: { getMyAnimals: jest.fn() } }));
+jest.mock('@/lib/expenses/api', () => ({
+  ...jest.requireActual('@/lib/expenses/api'),
+  getExpensesSummary: jest.fn(),
+  listExpenses: jest.fn(),
+  listAllExpenses: jest.fn(),
+  createExpense: jest.fn(),
+  updateExpense: jest.fn(),
+  deleteExpense: jest.fn(),
+}));
+jest.mock('@/lib/save-file', () => ({ saveTextFile: jest.fn() }));
+
+import { ApiError, api } from '@/lib/api';
+import * as expensesApi from '@/lib/expenses/api';
+import type { CurrencySummary, Expense } from '@/lib/expenses/api';
+import { saveTextFile } from '@/lib/save-file';
+import AnimalExpensesLink from '@/components/expenses/AnimalExpensesLink';
+import ExpensesView from '../[locale]/(app)/depenses/ExpensesView';
+
+const mocked = expensesApi as unknown as Record<'getExpensesSummary' | 'listExpenses' | 'listAllExpenses' | 'createExpense' | 'updateExpense' | 'deleteExpense', jest.Mock>;
+const getMyAnimals = api.getMyAnimals as jest.Mock;
+
+const YEAR = new Date().getFullYear();
+const MONTH = String(new Date().getMonth() + 1).padStart(2, '0');
+const expense = (change: Partial<Expense> = {}): Expense => ({
+  id: 'e1', category: 'food', amountCents: 4590, currency: 'EUR', spentAt: `${YEAR}-${MONTH}-01`, label: 'Croquettes 12 kg', createdAt: '2026-01-01T10:00:00Z', animal: { id: 'a1', name: 'Moka' }, ...change,
+});
+const totals = (currency: string, yearCents: number): CurrencySummary => ({
+  currency,
+  yearCents,
+  count: 1,
+  monthCents: yearCents,
+  twelveMonthsCents: yearCents,
+  byCategory: [{ category: 'food', cents: yearCents, count: 1 }],
+  months: Array.from({ length: 12 }, (_, i) => {
+    const date = new Date(YEAR, Number(MONTH) - 12 + i, 15);
+    return { month: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`, cents: i === 11 ? yearCents : 0 };
+  }),
+});
+const setup = (items: Expense[], currencies: CurrencySummary[] = items.length ? [totals('EUR', 4590)] : []) => {
+  mocked.getExpensesSummary.mockResolvedValue({ year: YEAR, month: Number(MONTH), years: items.length ? [YEAR] : [], currencies });
+  mocked.listExpenses.mockResolvedValue({ items, nextCursor: null });
+};
+const show = (node = <ExpensesView />) =>
+  render(
+    <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+      {node}
+    </NextIntlClientProvider>,
+  );
+
+beforeEach(() => {
+  jest.resetAllMocks();
+  localStorage.clear();
+  mockSession.user = { id: 'u1' };
+  getMyAnimals.mockResolvedValue([{ id: 'a1', name: 'Moka' }, { id: 'a2', name: 'Kaa' }]);
+});
+
+describe('page Dépenses', () => {
+  it('sans session : l’entrée de l’app', () => {
+    mockSession.user = null;
+    show();
+    expect(screen.getByText('Entrée')).toBeInTheDocument();
+  });
+
+  it('ajout rapide : un montant et une catégorie suffisent ; le formulaire est prêt pour la suivante', async () => {
+    setup([]);
+    mocked.createExpense.mockResolvedValue(expense({ category: 'vet', amountCents: 6500, label: null, animal: null }));
+    show();
+    expect(await screen.findByText('Aucune dépense pour l’instant')).toBeInTheDocument();
+    setup([expense({ category: 'vet', amountCents: 6500 })], [totals('EUR', 6500)]);
+
+    fireEvent.change(screen.getByLabelText('Montant'), { target: { value: '65' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Vétérinaire' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter la dépense' }));
+
+    await waitFor(() =>
+      expect(mocked.createExpense).toHaveBeenCalledWith('jeton', {
+        amountCents: 6500,
+        currency: expect.stringMatching(/^[A-Z]{3}$/),
+        category: 'vet',
+        spentAt: expect.stringMatching(new RegExp(`^${YEAR}-`)),
+        animalId: null,
+        label: null,
+      }),
+    );
+    expect(await screen.findByText(/C’est noté\s: 65,00\s€/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText('Montant')).toHaveValue(''));
+    expect(screen.getByRole('radio', { name: 'Vétérinaire' })).not.toBeChecked();
+    expect(localStorage.getItem('captivia.currency')).toBe('EUR');
+    // Les totaux viennent de l'API, redemandés après l'ajout.
+    expect((await screen.findAllByText(/65,00\s€/)).length).toBeGreaterThan(1);
+  });
+
+  it('montant illisible, catégorie absente : rien n’est envoyé et le montant prend le focus', async () => {
+    setup([]);
+    show();
+    fireEvent.change(await screen.findByLabelText('Montant'), { target: { value: 'douze' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter la dépense' }));
+    expect(screen.getByLabelText('Montant')).toHaveFocus();
+    expect(screen.getByLabelText('Montant')).toHaveAccessibleDescription(/ne se lit pas/);
+    expect(screen.getByText('Choisissez une catégorie.')).toBeInTheDocument();
+    expect(mocked.createExpense).not.toHaveBeenCalled();
+  });
+
+  it('deux devises : un bloc et un total chacune, jamais de somme', async () => {
+    setup([expense(), expense({ id: 'e2', currency: 'CHF', amountCents: 1000 })], [totals('EUR', 4590), totals('CHF', 1000)]);
+    show();
+    const euro = await screen.findByRole('region', { name: 'Euro' });
+    const franc = screen.getByRole('region', { name: 'Franc suisse' });
+    expect(within(euro).getAllByText(/^45,90\s€$/).length).toBeGreaterThan(0);
+    expect(within(franc).getAllByText(/^10,00\sCHF$/).length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/55,90/);
+    expect(within(euro).getByRole('slider')).toHaveAttribute('aria-valuetext', expect.stringMatching(/45,90\s€$/));
+  });
+
+  it('les filtres interrogent l’API ; année passée : douze mois jusqu’à décembre', async () => {
+    setup([expense()]);
+    mocked.getExpensesSummary.mockResolvedValue({ year: YEAR, month: Number(MONTH), years: [YEAR, YEAR - 1], currencies: [totals('EUR', 4590)] });
+    show();
+    fireEvent.change(await screen.findByLabelText('Année'), { target: { value: String(YEAR - 1) } });
+    fireEvent.change(screen.getByLabelText('Animaux'), { target: { value: 'none' } });
+    const filters = { year: YEAR - 1, animalId: 'none', category: '' };
+    await waitFor(() => expect(mocked.getExpensesSummary).toHaveBeenLastCalledWith('jeton', filters, 12));
+    expect(mocked.listExpenses).toHaveBeenLastCalledWith('jeton', filters);
+  });
+
+  it('depuis la fiche d’un animal : ses dépenses sont filtrées et l’ajout le vise', async () => {
+    setup([expense()]);
+    show(<ExpensesView initialAnimalId="a2" />);
+    await waitFor(() => expect(mocked.listExpenses).toHaveBeenCalledWith('jeton', expect.objectContaining({ animalId: 'a2' })));
+    await waitFor(() => expect(screen.getByLabelText('Animal (facultatif)')).toHaveValue('a2'));
+  });
+
+  it('lien vers un animal disparu : la page s’ouvre sans ce filtre', async () => {
+    setup([expense()]);
+    mocked.listExpenses.mockRejectedValueOnce(new ApiError(404, 'Animal not found'));
+    show(<ExpensesView initialAnimalId="parti" />);
+    expect(await screen.findByText('Croquettes 12 kg')).toBeInTheDocument();
+    expect(screen.getByLabelText('Animaux')).toHaveValue('');
+  });
+
+  it('modifier : la ligne ouvre la dépense, le montant se relit, l’animal se retire', async () => {
+    setup([expense()]);
+    mocked.updateExpense.mockResolvedValue(expense({ amountCents: 5000, animal: null }));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ }));
+    const dialog = await screen.findByRole('dialog');
+    const amount = within(dialog).getByLabelText('Montant');
+    expect(amount).toHaveValue('45,90');
+    fireEvent.change(amount, { target: { value: '50' } });
+    fireEvent.change(within(dialog).getByLabelText('Animal (facultatif)'), { target: { value: '' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enregistrer' }));
+    await waitFor(() => expect(mocked.updateExpense).toHaveBeenCalledWith('jeton', 'e1', expect.objectContaining({ amountCents: 5000, currency: 'EUR', animalId: null })));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('supprimer puis rétablir : la même dépense revient', async () => {
+    setup([expense()]);
+    mocked.deleteExpense.mockResolvedValue(undefined);
+    mocked.createExpense.mockResolvedValue(expense({ id: 'e9' }));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Supprimer la dépense' }));
+    await waitFor(() => expect(mocked.deleteExpense).toHaveBeenCalledWith('jeton', 'e1'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Rétablir' }));
+    await waitFor(() =>
+      expect(mocked.createExpense).toHaveBeenCalledWith('jeton', { amountCents: 4590, currency: 'EUR', category: 'food', spentAt: `${YEAR}-${MONTH}-01`, label: 'Croquettes 12 kg', animalId: 'a1' }),
+    );
+    expect(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ })).toBeInTheDocument();
+  });
+
+  it('suppression refusée : la ligne revient, avec un message', async () => {
+    setup([expense()]);
+    mocked.deleteExpense.mockRejectedValue(new ApiError(500, 'Internal'));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Supprimer la dépense' }));
+    expect(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ })).toBeInTheDocument();
+    expect(screen.queryByText('Internal')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Rétablir' })).toBeNull();
+  });
+
+  it('export : toutes les dépenses filtrées, dans un fichier nommé d’après l’année', async () => {
+    setup([expense()]);
+    mocked.listAllExpenses.mockResolvedValue([expense(), expense({ id: 'e2', label: '=1+1' })]);
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Exporter en CSV' }));
+    await waitFor(() => expect(saveTextFile).toHaveBeenCalled());
+    const file = (saveTextFile as jest.Mock).mock.calls[0][0];
+    expect(file.fileName).toBe(`captivia-depenses-${YEAR}.csv`);
+    expect(file.content).toContain(`"Date";"Montant";"Devise";"Catégorie";"Animal";"Libellé"`);
+    expect(file.content).toContain(`"'=1+1"`);
+  });
+
+  it('service indisponible : on peut réessayer', async () => {
+    mocked.getExpensesSummary.mockRejectedValueOnce(new Error('hors ligne'));
+    mocked.listExpenses.mockResolvedValue({ items: [expense()], nextCursor: null });
+    show();
+    const retry = await screen.findByRole('button', { name: 'Réessayer' });
+    setup([expense()]);
+    fireEvent.click(retry);
+    expect(await screen.findByText('Croquettes 12 kg')).toBeInTheDocument();
+  });
+});
+
+describe('fiche animal : accès aux dépenses', () => {
+  it('total de l’année par devise, et lien filtré', async () => {
+    setup([expense()], [totals('EUR', 4590), totals('CHF', 1000)]);
+    show(<AnimalExpensesLink animalId="a1" name="Moka" />);
+    expect(await screen.findByText(/45,90\s€ · 10,00\sCHF/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Voir et ajouter' })).toHaveAttribute('href', '/depenses?animal=a1');
+    expect(mocked.getExpensesSummary).toHaveBeenCalledWith('jeton', { animalId: 'a1', year: YEAR }, Number(MONTH));
+  });
+
+  it('service indisponible : la carte garde son lien', async () => {
+    mocked.getExpensesSummary.mockRejectedValue(new Error('hors ligne'));
+    show(<AnimalExpensesLink animalId="a1" name="Moka" />);
+    expect(await screen.findByText(/ce que coûte Moka/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Noter une dépense' })).toBeInTheDocument();
+  });
+});

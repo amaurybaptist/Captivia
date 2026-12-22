@@ -95,6 +95,7 @@ backend/                      API NestJS 11 + Prisma 6 (PostgreSQL)
   src/auth, account/          sessions, invité → compte, vérification d'e-mail ; export / suppression RGPD
   src/animals, routines, medications, vaccinations, vet-appointments, animal-measurements, breeding/
                               animaux et carnet de santé
+  src/environment-readings, expenses/   relevés d'habitat, dépenses (totaux par devise)
   src/notifications/          scheduler des rappels, Web Push, push natif FCM / APNs
   src/agenda/                 agenda des soins, flux ICS
   src/subscription, entitlement/   webhook RevenueCat, droit Premium

@@ -1068,7 +1068,9 @@
     "themeDescription": "Choisissez l’apparence du site et de l’application.",
     "themeSystem": "Système",
     "themeLight": "Clair",
-    "themeDark": "Sombre"
+    "themeDark": "Sombre",
+    "expensesTitle": "Dépenses",
+    "expensesDescription": "Ce que coûtent vos animaux : total du mois, de l’année et par catégorie."
   },
   "species": {
     "allowed": "Autorisé",
@@ -1404,7 +1406,8 @@
     "communityTitle": "Communauté",
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
     "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
-    "readingsTitle": "Paramètres de vie"
+    "readingsTitle": "Paramètres de vie",
+    "expensesTitle": "Dépenses"
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -3426,5 +3429,89 @@
     "cardOpen": "Voir et ajouter",
     "cardLast": "Dernier relevé : {when}.",
     "cardEmpty": "Température, humidité, pH : gardez vos mesures au même endroit et comparez-les aux plages publiées quand elles existent."
+  },
+  "expenses": {
+    "title": "Dépenses",
+    "lead": "Ce que coûtent vos animaux, mois après mois. Cette page n’est visible que de vous.",
+    "form": {
+      "title": "Nouvelle dépense",
+      "amount": "Montant",
+      "currency": "Devise",
+      "currencySuggested": "Proposées",
+      "currencyAll": "Toutes les devises",
+      "category": "Catégorie",
+      "animal": "Animal (facultatif)",
+      "noAnimal": "Aucun",
+      "date": "Date",
+      "label": "Libellé (facultatif)",
+      "submit": "Ajouter la dépense",
+      "saved": "C’est noté : {amount}, {date}.",
+      "editTitle": "Modifier la dépense",
+      "delete": "Supprimer la dépense"
+    },
+    "categories": {
+      "food": "Alimentation",
+      "vet": "Vétérinaire",
+      "medication": "Médicaments",
+      "equipment": "Matériel",
+      "grooming": "Toilettage",
+      "insurance": "Assurance",
+      "boarding": "Garde",
+      "other": "Autre"
+    },
+    "errors": {
+      "empty": "Indiquez un montant.",
+      "unreadable": "Ce montant ne se lit pas. Exemple : {example}.",
+      "decimals": "{count, plural, =0 {Cette devise s’écrit sans décimales.} one {Un chiffre au plus après la virgule.} other {# chiffres au plus après la virgule.}}",
+      "outOfBounds": "Entre {min} et {max}.",
+      "category": "Choisissez une catégorie.",
+      "date": "Choisissez un jour entre 2000 et aujourd’hui.",
+      "load": "Les dépenses n’ont pas pu être chargées",
+      "export": "Le fichier n’a pas pu être créé. Réessayez dans un instant."
+    },
+    "filters": {
+      "legend": "Afficher",
+      "year": "Année",
+      "animal": "Animaux",
+      "category": "Catégories",
+      "allAnimals": "Tous",
+      "noAnimal": "Sans animal",
+      "allCategories": "Toutes",
+      "reset": "Retirer les filtres"
+    },
+    "totals": {
+      "title": "Totaux",
+      "year": "Total {year}",
+      "count": "{count, plural, one {# dépense} other {# dépenses}}",
+      "separate": "Chaque devise garde son propre total : les montants ne sont pas convertis.",
+      "byCategory": "Par catégorie en {year}",
+      "noneInYear": "Aucune dépense en {year}."
+    },
+    "chart": {
+      "label": "Dépenses par mois ({currency})",
+      "lastTwelve": "Douze derniers mois : {total}",
+      "wholeYear": "De janvier à décembre : {total}",
+      "table": "Voir les mois en tableau",
+      "month": "Mois"
+    },
+    "list": {
+      "title": "Toutes les dépenses",
+      "deleted": "Dépense supprimée.",
+      "undo": "Rétablir",
+      "emptyTitle": "Aucune dépense pour l’instant",
+      "emptyText": "Notez la prochaine, même petite : le total du mois et la répartition par catégorie s’affichent ici.",
+      "noMatch": "Aucune dépense ne correspond à ces filtres."
+    },
+    "export": {
+      "action": "Exporter en CSV",
+      "fileName": "depenses",
+      "animalColumn": "Animal",
+      "labelColumn": "Libellé"
+    },
+    "card": {
+      "open": "Voir et ajouter",
+      "add": "Noter une dépense",
+      "empty": "Alimentation, vétérinaire, matériel : gardez le compte de ce que coûte {name}."
+    }
   }
 }
