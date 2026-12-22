@@ -6,8 +6,8 @@ import { MailService } from '../src/mail/mail.service';
 import { randomUUID } from 'crypto';
 import * as webPush from 'web-push';
 import { PrismaService } from '../src/prisma/prisma.service';
-import { RoutinesService } from '../src/routines/routines.service';
 import { GradeService } from '../src/grade/grade.service';
+import { CareChanges } from '../src/notifications/care-changes';
 import { NotificationsSchedulerService } from '../src/notifications/notifications-scheduler.service';
 
 jest.mock('web-push', () => ({
@@ -16,7 +16,7 @@ jest.mock('web-push', () => ({
 }));
 jest.setTimeout(30000);
 const prisma = new PrismaService();
-const grade = new GradeService(prisma, new RoutinesService(prisma));
+const grade = new GradeService(prisma);
 const delivery = new NotificationDeliveryService(prisma);
 const mail = new MailService();
 const scheduler = () => {
@@ -30,10 +30,16 @@ const scheduler = () => {
     mail,
     dispatcher,
     delivery,
+    new CareChanges(),
   );
 };
 const speciesId = 2147483001;
+/**
+ * La base date elle-même ses lignes à l'heure réelle : les soins de ce scénario fixé en octobre
+ * portent donc des dates explicites (un soin modifié après son heure n'est pas annoncé en retard).
+ */
 const anchor = new Date('2026-01-01T12:00:00Z');
+const dated = { createdAt: anchor, updatedAt: anchor };
 const now = new Date('2026-10-17T10:35:00Z'); // 12:35 en Belgique
 let userId: string;
 let animalId: string;
@@ -80,6 +86,8 @@ beforeEach(async () => {
     data: {
       email: `notification-${randomUUID()}@example.test`,
       passwordHash: 'local-test-only',
+      emailVerifiedAt: anchor,
+      timezone: 'Europe/Brussels',
     },
   });
   userId = user.id;
@@ -93,7 +101,7 @@ beforeEach(async () => {
       type: 'nourrissage',
       frequency: 'daily',
       schedule: { time: '12:35', recurrence: 'daily' },
-      createdAt: anchor,
+      ...dated,
     },
   });
   routineId = routine.id;
@@ -101,9 +109,8 @@ beforeEach(async () => {
     data: {
       userId,
       types: {},
-      schedule: { start: '00:00', end: '23:59' },
-      timeZone: 'Europe/Brussels',
-      createdAt: anchor,
+      schedule: {},
+      ...dated,
     },
   });
 });
@@ -136,20 +143,20 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
     const [first] = await grade.getOrCreateTodayEvents(userId, '2026-10-17');
     expect(first.scheduledAt).toBe('2026-10-17T10:35:00.000Z');
     await grade.setEventStatus(userId, first.id, 'done');
-    const [again] = await grade.getOrCreateTodayEvents(
-      userId,
-      '2026-10-17',
-      true,
-    );
+    const [again] = await grade.getOrCreateTodayEvents(userId, '2026-10-17');
     expect(again).toMatchObject({
       id: first.id,
       status: 'done',
       pointsAwarded: 2,
     });
-    expect(await grade.setEventStatus(userId, first.id, 'done')).toBeNull();
+    // Répéter le geste réussit et ne change rien.
+    expect(await grade.setEventStatus(userId, first.id, 'done')).toMatchObject({
+      event: { status: 'done', pointsAwarded: 2 },
+      grade: { points: 2 },
+    });
     expect(await grade.deleteEvent(userId, first.id)).toBe(false);
     expect(
-      await grade.getOrCreateTodayEvents(userId, '2026-10-17', true),
+      await grade.getOrCreateTodayEvents(userId, '2026-10-17'),
     ).toHaveLength(1);
     expect(
       (await prisma.user.findUniqueOrThrow({ where: { id: userId } })).points,
@@ -158,7 +165,7 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
   it('une création et une attribution uniques même avec des appels concurrents', async () => {
     const batches = await Promise.all(
       Array.from({ length: 4 }, () =>
-        grade.getOrCreateTodayEvents(userId, '2026-10-17', true),
+        grade.getOrCreateTodayEvents(userId, '2026-10-17'),
       ),
     );
     expect(new Set(batches.map((batch) => batch[0].id)).size).toBe(1);
@@ -167,7 +174,8 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
       grade.setEventStatus(userId, id, 'done'),
       grade.setEventStatus(userId, id, 'done'),
     ]);
-    expect(results.filter(Boolean)).toHaveLength(1);
+    expect(results.map((r) => r?.event.pointsAwarded)).toEqual([2, 2]);
+    expect(await prisma.actionLog.count({ where: { animalId } })).toBe(1);
     expect(
       (await prisma.user.findUniqueOrThrow({ where: { id: userId } })).points,
     ).toBe(2);
@@ -181,14 +189,10 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
         type: 'entretien',
         frequency: 'daily',
         schedule: { time: '15:20' },
-        createdAt: anchor,
+        ...dated,
       },
     });
-    const second = await grade.getOrCreateTodayEvents(
-      userId,
-      '2026-10-17',
-      true,
-    );
+    const second = await grade.getOrCreateTodayEvents(userId, '2026-10-17');
     expect(second).toHaveLength(2);
     expect(second.find((e) => e.id === first.id)?.status).toBe('skipped');
     await prisma.routine.update({
@@ -196,7 +200,7 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
       data: { active: false },
     });
     expect(
-      await grade.getOrCreateTodayEvents(userId, '2026-10-17', true),
+      await grade.getOrCreateTodayEvents(userId, '2026-10-17'),
     ).toHaveLength(1);
   });
   it('ne transforme pas un traitement hebdomadaire en rappel quotidien', async () => {
@@ -211,6 +215,7 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
         dose: 'Selon ordonnance',
         frequency: 'weekly',
         startDate: new Date('2026-10-16T00:00:00Z'),
+        ...dated,
       },
     });
     expect(
@@ -263,22 +268,38 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
     await worker.runOnce(new Date(now.getTime() + 61000));
     expect(webPush.sendNotification).toHaveBeenCalledTimes(2);
   });
-  it('n’envoie pas un rappel supprimé, terminé ou explicitement désactivé par son libellé', async () => {
+  it('n’envoie ni un rappel supprimé, ni un soin déjà fait', async () => {
     await subscribe();
-    await prisma.notificationPreference.update({
-      where: { userId },
-      data: { types: { Nourrissage: false } },
-    });
-    await scheduler().runOnce(now);
-    expect(webPush.sendNotification).not.toHaveBeenCalled();
-    await prisma.notificationPreference.update({
-      where: { userId },
-      data: { types: {} },
-    });
     const [event] = await grade.getOrCreateTodayEvents(userId, '2026-10-17');
     await grade.deleteEvent(userId, event.id);
     await scheduler().runOnce(now);
     expect(webPush.sendNotification).not.toHaveBeenCalled();
+
+    const early = new Date('2026-10-18T06:00:00Z');
+    const [tomorrow] = await grade.getOrCreateTodayEvents(userId, '2026-10-18');
+    await grade.setOccurrenceStatuses(
+      userId,
+      [
+        {
+          type: 'routine',
+          sourceId: routineId,
+          scheduledAt: tomorrow.scheduledAt,
+          status: 'done',
+        },
+      ],
+      early,
+    );
+    await scheduler().runOnce(new Date(tomorrow.scheduledAt));
+    expect(webPush.sendNotification).not.toHaveBeenCalled();
+  });
+  it('un sujet personnel coupé ne fait taire aucun soin : les routines se règlent chez l’animal', async () => {
+    await subscribe();
+    await prisma.notificationPreference.update({
+      where: { userId },
+      data: { types: { Nourrissage: false }, updatedAt: anchor },
+    });
+    await scheduler().runOnce(now);
+    expect(webPush.sendNotification).toHaveBeenCalledTimes(1);
   });
   it('un rappel futur reporté est retardé, jamais avancé', async () => {
     const [event] = await grade.getOrCreateTodayEvents(userId, '2026-10-17');
@@ -292,7 +313,7 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
       clock.mockRestore();
     }
   });
-  it('un report de deux heures est livré malgré la fenêtre de rattrapage d’une heure', async () => {
+  it('un report de deux heures est livré à l’heure dite', async () => {
     await subscribe();
     const worker = scheduler();
     await worker.runOnce(now);
@@ -320,12 +341,10 @@ describe('Rappels et livraisons — PostgreSQL réel isolé', () => {
       data: { schedule: { start: '14:00', end: '22:00' } },
     });
     await worker.runOnce(now);
+    await worker.runOnce(new Date('2026-10-17T11:59:00Z')); // 13:59
     expect(webPush.sendNotification).not.toHaveBeenCalled();
-    await prisma.notificationPreference.update({
-      where: { userId },
-      data: { schedule: { start: '00:00', end: '23:59' } },
-    });
-    await worker.runOnce(now);
+    // Le rappel attend l'ouverture de la plage, il n'est pas perdu.
+    await worker.runOnce(new Date('2026-10-17T12:00:00Z'));
     expect(webPush.sendNotification).toHaveBeenCalledTimes(1);
   });
   it('un échec sur un deuxième appareil ne renvoie pas le rappel au premier', async () => {

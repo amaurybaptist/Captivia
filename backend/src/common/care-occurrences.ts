@@ -9,18 +9,17 @@ import {
 /**
  * Occurrences des soins : SOURCE DE VÉRITÉ UNIQUE (fonctions pures, sans base de données).
  *
- * Utilisée à l'identique par :
- *  - le générateur de rappels serveur (`GradeService`, `NotificationEvent`) ;
- *  - l'Agenda des soins (`AgendaService`, vue, flux iCalendar) — d'où l'app native tire ses
- *    notifications locales (W6-06) ;
- *  - la couverture locale du scheduler (`notifications/local-coverage.ts`, W6-07), qui exige la
- *    correspondance EXACTE des instants entre rappel serveur et Agenda.
- * Toute règle de récurrence (fréquences des médicaments et des routines, dates de début / fin,
- * fuseau `User.timezone`, changements d'heure) se modifie ICI, jamais dans un appelant : rappels
- * serveur, Agenda et rappels du téléphone restent ainsi toujours cohérents.
+ * Toute règle de récurrence (fréquences des routines, des traitements et des rappels personnels,
+ * dates de début / fin, fuseau `User.timezone`, changements d'heure) se modifie ICI, jamais dans
+ * un appelant : `common/care-engine.ts` s'en sert pour l'agenda, le flux iCalendar, les rappels
+ * envoyés par le serveur et ceux que l'app programme sur le téléphone, et un instant qui différerait
+ * d'une milliseconde entre deux d'entre eux ferait sonner deux fois (ou jamais) le même soin.
+ *
+ * Règle commune : jamais d'occurrence antérieure à la création du soin. Un soin créé à 14 h pour
+ * 08:00 commence le lendemain, il n'est pas « en retard » à peine enregistré.
  */
 
-/** Heure LOCALE des rappels « du jour » (médicament, RDV vétérinaire, vaccin). */
+/** Heure LOCALE par défaut d'une prise, et des rappels de rendez-vous et de vaccin. */
 export const REMINDER_ANCHOR_HOUR = 8;
 
 /** Mapping des noms de jours (format seed) vers getDay() JS : 0=dimanche … 6=samedi */
@@ -38,10 +37,14 @@ export interface NormalizedSchedule {
   time?: string;
   recurrence?: string;
   date?: string;
+  /** Premier jour du soin (`YYYY-MM-DD`) : rien avant, et point de départ du rythme. */
+  startDate?: string;
   weekDay?: number;
   dayOfMonth?: number;
   intervalHours?: number;
   days?: number[];
+  /** Heures pleines de l'ancien format « personnalisé ». */
+  hours?: number[];
 }
 
 /** Heure HH:mm (1 ou 2 chiffres pour l'heure : l'ancien format scheduler produit "8:00"). */
@@ -64,10 +67,18 @@ function parseTime(
   return m ? [Number(m[1]), Number(m[2])] : fallback;
 }
 
+function dateOrUndefined(v: unknown): string | undefined {
+  if (typeof v !== 'string' || !SCHEDULE_DATE_REGEX.test(v)) return undefined;
+  const ms = Date.parse(`${v}T00:00:00Z`);
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === v
+    ? v
+    : undefined;
+}
+
 /**
  * Normalise les formats de schedule rencontrés dans le codebase, avec des bornes défensives
  * (le JSON vient de l'utilisateur : toute valeur hors bornes est ignorée) :
- * - frontend (routines + prefs) : { time: '08:00', recurrence: 'daily', weekDay?, dayOfMonth?, date?, intervalHours? }
+ * - frontend (routines + prefs) : { time: '08:00', recurrence: 'daily', weekDay?, dayOfMonth?, date?, startDate?, intervalHours? }
  * - seed :                        { days: ['tuesday','friday'], time: '19:00' }
  * - ancien format scheduler :     { hour: 8, day: 2, date: 15, hours: [8, 20] }
  */
@@ -82,10 +93,17 @@ export function normalizeSchedule(raw: unknown): NormalizedSchedule {
       : undefined;
   const hour = boundedInt(s.hour, 0, 23);
   if (!time && hour !== undefined) time = `${hour}:00`;
-  const firstHour = Array.isArray(s.hours)
-    ? boundedInt(s.hours[0], 0, 23)
-    : undefined;
-  if (!time && firstHour !== undefined) time = `${firstHour}:00`;
+  const hours = Array.isArray(s.hours)
+    ? [
+        ...new Set(
+          s.hours
+            .slice(0, 24)
+            .map((h) => boundedInt(h, 0, 23))
+            .filter((h): h is number => h !== undefined),
+        ),
+      ]
+    : [];
+  if (!time && hours.length > 0) time = `${hours[0]}:00`;
 
   const weekDay = boundedInt(s.weekDay, 0, 6) ?? boundedInt(s.day, 0, 6);
 
@@ -108,17 +126,17 @@ export function normalizeSchedule(raw: unknown): NormalizedSchedule {
     ];
   }
 
-  const rawDate = typeof s.date === 'string' ? s.date : undefined;
-
   return {
     time,
     recurrence:
       typeof s.recurrence === 'string' ? s.recurrence.slice(0, 32) : undefined,
-    date: rawDate && SCHEDULE_DATE_REGEX.test(rawDate) ? rawDate : undefined,
+    date: dateOrUndefined(s.date),
+    startDate: dateOrUndefined(s.startDate),
     weekDay,
-    dayOfMonth: boundedInt(s.dayOfMonth, 1, 31),
+    dayOfMonth: boundedInt(s.dayOfMonth, 1, 31) ?? boundedInt(s.date, 1, 31),
     intervalHours: boundedInt(s.intervalHours, 1, 24),
     days: days && days.length > 0 ? days : undefined,
+    hours: hours.length > 0 ? hours.sort((a, b) => a - b) : undefined,
   };
 }
 
@@ -128,13 +146,20 @@ const EVERY_N_DAYS: Record<string, number> = {
   every_3_days: 3,
 };
 
+/** Quantième voulu, ramené au dernier jour des mois plus courts (31 → 30 avril, 28 février). */
+function isDayOfMonth(day: string, wanted: number): boolean {
+  const isLastDay = dayOfMonthOf(addDays(day, 1)) === 1;
+  const current = dayOfMonthOf(day);
+  return current === wanted || (isLastDay && current < wanted);
+}
+
 /**
  * Vérifie si la récurrence d'un schedule correspond au jour calendaire LOCAL `day` (YYYY-MM-DD).
  *
- * `every_2_days` / `every_3_days` : comptés à partir du jour d'ancrage `sch.date` (s'il est fourni)
- * ou `anchorDay` (jour local de création de la routine / des préférences), et non plus selon la
- * parité du nombre de jours depuis l'epoch : la première occurrence tombe le jour de départ, et
- * le rythme ne dépend ni du fuseau ni de l'instant de calcul. Avant l'ancrage : aucune occurrence.
+ * Le rythme part de `sch.startDate`, sinon de `anchorDay` (jour local de création) : rien avant ce
+ * jour, « tous les N jours » compté à partir de lui (ou de `sch.date`, ancien champ), jour de la
+ * semaine et quantième repris de lui quand ils ne sont pas précisés. « Une seule fois » ne dépend
+ * que de `sch.date`.
  */
 export function matchesSchedule(
   sch: NormalizedSchedule,
@@ -142,27 +167,29 @@ export function matchesSchedule(
   anchorDay?: string,
 ): boolean {
   const rec = sch.recurrence || 'daily';
-  if (rec === 'once') {
-    if (!sch.date || sch.date !== day) return false;
-  } else if (rec === 'weekly') {
-    const dayOfWeek = weekdayOf(day);
-    if (sch.days && sch.days.length > 0) {
-      // Format seed : plusieurs jours par semaine (ex: ['tuesday','friday'])
-      if (!sch.days.includes(dayOfWeek)) return false;
-    } else {
-      const wanted = sch.weekDay ?? 0;
-      if (dayOfWeek !== wanted) return false;
-    }
-  } else if (rec === 'monthly') {
-    const wanted = sch.dayOfMonth ?? 1;
-    if (dayOfMonthOf(day) !== wanted) return false;
-  } else if (EVERY_N_DAYS[rec]) {
-    const period = EVERY_N_DAYS[rec];
-    const anchor = sch.date ?? anchorDay;
-    const diff = anchor ? dayNumber(day) - dayNumber(anchor) : dayNumber(day); // sans ancrage (ancien appelant) : repli sur l'epoch
-    if (diff < 0 || diff % period !== 0) return false;
-  } else if (rec === 'custom') {
-    return false;
+  if (rec === 'once') return sch.date === day;
+
+  const start = sch.startDate ?? anchorDay;
+  if (start && day < start) return false;
+
+  if (rec === 'weekly') {
+    if (sch.days) return sch.days.includes(weekdayOf(day));
+    return weekdayOf(day) === (sch.weekDay ?? (start ? weekdayOf(start) : 0));
+  }
+  if (rec === 'monthly') {
+    return isDayOfMonth(
+      day,
+      sch.dayOfMonth ?? (start ? dayOfMonthOf(start) : 1),
+    );
+  }
+  if (EVERY_N_DAYS[rec]) {
+    const anchor = sch.date ?? start;
+    const diff = dayNumber(day) - (anchor ? dayNumber(anchor) : 0);
+    return diff >= 0 && diff % EVERY_N_DAYS[rec] === 0;
+  }
+  // « Personnalisé » : ancien format, une liste d'heures ; sans elle, aucun horaire à rappeler.
+  if (rec === 'custom') {
+    return !!sch.hours && (!sch.days || sch.days.includes(weekdayOf(day)));
   }
   return true;
 }
@@ -174,12 +201,32 @@ export type LocalTimeResolver = (
   minute: number,
 ) => Date;
 
+/** Instants d'une liste d'heures murales du même jour, sans doublon (02:00 et 03:00 désignent le
+ * même instant le jour du passage à l'heure d'été). */
+function resolveTimes(
+  times: readonly (readonly [number, number])[],
+  day: string,
+  resolve: LocalTimeResolver,
+): Date[] {
+  const seen = new Set<number>();
+  const out: Date[] = [];
+  for (const [h, m] of times) {
+    const at = resolve(day, h, m);
+    if (seen.has(at.getTime())) continue;
+    seen.add(at.getTime());
+    out.push(at);
+  }
+  return out.sort((a, b) => a.getTime() - b.getTime());
+}
+
 /**
- * Occurrences d'un schedule pour le jour LOCAL `day` : 1 événement, ou une grille horaire (≤ 24)
- * si `hourly`. Les heures (« 08:00 ») sont des heures murales du fuseau de l'utilisateur,
- * converties en instants UTC par `resolve` (changements d'heure compris ; doublons retirés,
- * ex. 02:00 et 03:00 le jour du passage à l'heure d'été). Partagé avec l'Agenda des soins : la
- * vue « à venir » reste strictement identique aux rappels réellement générés.
+ * Occurrences d'un schedule pour le jour LOCAL `day` : une seule, une liste d'heures (ancien
+ * format personnalisé) ou une grille si `hourly`. Les heures (« 08:00 ») sont des heures murales
+ * du fuseau de l'utilisateur, converties en instants UTC par `resolve`.
+ *
+ * La grille « toutes les N heures » d'une routine repart CHAQUE JOUR de l'heure de début (minutes
+ * comprises) : « toutes les 2 h dès 07:30 » ne réveille personne à 3 h du matin. L'intervalle
+ * continu, nuit comprise, est réservé aux traitements (`medicationOccurrencesOn`).
  */
 export function scheduleOccurrences(
   sch: NormalizedSchedule,
@@ -188,20 +235,20 @@ export function scheduleOccurrences(
   day: string,
   resolve: LocalTimeResolver,
 ): Date[] {
-  if (rec === 'hourly') {
-    const interval = Math.max(1, Math.min(24, sch.intervalHours ?? 2));
-    const [startH] = parseTime(time);
-    const out: Date[] = [];
-    const seen = new Set<number>();
-    for (let hour = startH; hour < 24; hour += interval) {
-      const at = resolve(day, hour, 0);
-      if (seen.has(at.getTime())) continue;
-      seen.add(at.getTime());
-      out.push(at);
-    }
-    return out;
-  }
   const [h, m] = parseTime(time);
+  if (sch.hours && (rec === 'hourly' || rec === 'custom')) {
+    return resolveTimes(
+      sch.hours.map((hour) => [hour, m] as const),
+      day,
+      resolve,
+    );
+  }
+  if (rec === 'hourly') {
+    const interval = sch.intervalHours ?? 2;
+    const grid: [number, number][] = [];
+    for (let hour = h; hour < 24; hour += interval) grid.push([hour, m]);
+    return resolveTimes(grid, day, resolve);
+  }
   return [resolve(day, h, m)];
 }
 
@@ -213,20 +260,71 @@ export interface MedicationOccurrenceSource {
   endDate: Date | null;
   frequency: string;
   intervalHours: number | null;
+  /** « Tous les N jours / mois » (`every_x_days`, `every_x_months`). */
+  intervalCount?: number | null;
+  /** Heures de prise locales « HH:mm » ; vide ou absent = 08:00. */
+  times?: string[] | null;
+  /** Aucune prise antérieure à la saisie du traitement (absent : aucune limite). */
+  createdAt?: Date | null;
   /** Absent : réputé actif (les appelants qui lisent la base filtrent déjà `active: true`). */
   active?: boolean;
+}
+
+/** Heures de prise valides, triées et sans doublon ; 08:00 à défaut. */
+export function medicationTimes(
+  times: string[] | null | undefined,
+): [number, number][] {
+  const valid = new Map<number, [number, number]>();
+  for (const value of times ?? []) {
+    const m = SCHEDULE_TIME_REGEX.exec(value);
+    if (m) {
+      valid.set(Number(m[1]) * 60 + Number(m[2]), [Number(m[1]), Number(m[2])]);
+    }
+  }
+  if (valid.size === 0) return [[REMINDER_ANCHOR_HOUR, 0]];
+  return [...valid.entries()].sort((a, b) => a[0] - b[0]).map(([, t]) => t);
+}
+
+/** Mois écoulés entre deux jours calendaires (sans tenir compte du quantième). */
+function monthsBetween(from: string, to: string): number {
+  return (
+    (Number(to.slice(0, 4)) - Number(from.slice(0, 4))) * 12 +
+    (Number(to.slice(5, 7)) - Number(from.slice(5, 7)))
+  );
+}
+
+function medicationMatchesDay(
+  m: MedicationOccurrenceSource,
+  startDay: string,
+  day: string,
+): boolean {
+  const n = m.intervalCount && m.intervalCount > 0 ? m.intervalCount : 1;
+  switch (m.frequency) {
+    case 'weekly':
+      return weekdayOf(day) === weekdayOf(startDay);
+    case 'every_x_days':
+      return (dayNumber(day) - dayNumber(startDay)) % n === 0;
+    case 'every_x_months':
+      return (
+        monthsBetween(startDay, day) % n === 0 &&
+        isDayOfMonth(day, dayOfMonthOf(startDay))
+      );
+    default:
+      // Quotidien, et fréquence inconnue (donnée historique).
+      return true;
+  }
 }
 
 /**
  * Prises d'un médicament le jour LOCAL `day` (fuseau porté par `resolve`). `startDate` /
  * `endDate` sont des dates calendaires (saisies sans heure, stockées à minuit UTC), bornes
  * incluses ; un médicament inactif n'a aucune prise.
- *  - `daily` : 08:00 heure locale, chaque jour ;
- *  - `weekly` : 08:00 heure locale, uniquement le jour de la semaine de `startDate` ;
- *  - `every_x_hours` (`intervalHours` ≥ 1) : grille d'intervalles RÉELS de N heures depuis 08:00
- *    locale du premier jour (une prise « toutes les 8 h » reste espacée de 8 h à travers un
- *    changement d'heure) ; sans intervalle valide : comme `daily` ;
- *  - fréquence inconnue : comme `daily` (comportement historique).
+ *  - `daily`, `weekly` (jour de la semaine de `startDate`), `every_x_days`, `every_x_months`
+ *    (quantième de `startDate`, dernier jour des mois plus courts) : à chacune des heures de
+ *    prise ;
+ *  - `every_x_hours` (`intervalHours` ≥ 1) : grille d'intervalles RÉELS de N heures depuis la
+ *    première heure de prise du premier jour (une prise « toutes les 8 h » reste espacée de 8 h à
+ *    travers un changement d'heure) ; sans intervalle valide : comme `daily`.
  */
 export function medicationOccurrencesOn(
   m: MedicationOccurrenceSource,
@@ -237,29 +335,32 @@ export function medicationOccurrencesOn(
   const startDay = m.startDate.toISOString().slice(0, 10);
   const endDay = m.endDate ? m.endDate.toISOString().slice(0, 10) : null;
   if (day < startDay || (endDay && day > endDay)) return [];
+  const times = medicationTimes(m.times);
+  const notBefore = m.createdAt?.getTime() ?? -Infinity;
+
   if (
     m.frequency === 'every_x_hours' &&
     m.intervalHours &&
     m.intervalHours > 0
   ) {
     const step = m.intervalHours * HOUR_MS;
-    const anchor = resolve(startDay, REMINDER_ANCHOR_HOUR, 0).getTime();
+    const anchor = resolve(startDay, times[0][0], times[0][1]).getTime();
     const dayStart = resolve(day, 0, 0).getTime();
     const nextDayStart = resolve(addDays(day, 1), 0, 0).getTime();
     const k0 = Math.max(0, Math.ceil((dayStart - anchor) / step));
     const out: Date[] = [];
     for (let ms = anchor + k0 * step; ms < nextDayStart; ms += step) {
-      out.push(new Date(ms));
+      if (ms >= notBefore) out.push(new Date(ms));
     }
     return out;
   }
-  if (m.frequency === 'weekly' && weekdayOf(day) !== weekdayOf(startDay)) {
-    return [];
-  }
-  return [resolve(day, REMINDER_ANCHOR_HOUR, 0)];
+  if (!medicationMatchesDay(m, startDay, day)) return [];
+  return resolveTimes(times, day, resolve).filter(
+    (at) => at.getTime() >= notBefore,
+  );
 }
 
-/** Champs d'une routine qui déterminent ses occurrences. */
+/** Champs d'une routine (ou d'un rappel personnel) qui déterminent ses occurrences. */
 export interface RoutineOccurrenceSource {
   schedule: unknown;
   frequency: string;
@@ -274,6 +375,7 @@ export interface RoutinePlan {
   time: string;
   rec: string;
   createdDay: string;
+  createdAt: Date;
 }
 
 export function routinePlan(
@@ -288,22 +390,25 @@ export function routinePlan(
     time: sch.time,
     rec: sch.recurrence || r.frequency || 'daily',
     createdDay: localDay(r.createdAt, timeZone),
+    createdAt: r.createdAt,
   };
 }
 
 /**
- * Occurrences d'une routine le jour LOCAL `day` : aucune avant le jour local de création, puis
- * selon la récurrence (`matchesSchedule`, ancrée sur ce jour) et l'heure murale du fuseau.
+ * Occurrences d'une routine le jour LOCAL `day`, selon sa récurrence (`matchesSchedule`) et
+ * l'heure murale du fuseau ; aucune avant l'instant de création.
  */
 export function routineOccurrencesOn(
   plan: RoutinePlan,
   day: string,
   resolve: LocalTimeResolver,
 ): Date[] {
-  const { sch, time, rec, createdDay } = plan;
+  const { sch, time, rec, createdDay, createdAt } = plan;
   if (day < createdDay) return [];
   if (!matchesSchedule({ ...sch, time, recurrence: rec }, day, createdDay)) {
     return [];
   }
-  return scheduleOccurrences(sch, rec, time, day, resolve);
+  return scheduleOccurrences(sch, rec, time, day, resolve).filter(
+    (at) => at.getTime() >= createdAt.getTime(),
+  );
 }

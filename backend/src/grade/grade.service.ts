@@ -1,31 +1,31 @@
-import { Injectable } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
-import { PrismaService } from '../prisma/prisma.service';
-import { RoutinesService } from '../routines/routines.service';
 import {
-  addDays,
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { NotificationEvent, Prisma } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import {
   localDay,
   localDayBounds,
   makeLocalTimeResolver,
   resolveTimeZone,
 } from '../common/timezone';
+import { routineOccurrencesOn, routinePlan } from '../common/care-occurrences';
 import {
-  REMINDER_ANCHOR_HOUR,
-  SCHEDULE_TIME_REGEX,
-  matchesSchedule,
-  medicationOccurrencesOn,
-  normalizeSchedule,
-  routineOccurrencesOn,
-  routinePlan,
-  scheduleOccurrences,
-} from '../common/care-occurrences';
+  CareReminder,
+  CareSources,
+  CareType,
+  activeAnimalWhere,
+  careRemindersOn,
+  careSourceKey,
+  loadCareSources,
+  vaccineDueDay,
+  vaccineEventAt,
+} from '../common/care-engine';
 import {
+  careReminderLabel,
   medicationLabel,
-  reminderTypeLabel,
-  routineLabel,
-  vaccineDueLabel,
-  vetAppointmentLabel,
-  vetReminderLabel,
 } from '../notifications/reminder-labels';
 
 /** Seules les routines (rappels liés à une routine) donnent des points. 2 pts par routine effectuée. */
@@ -33,6 +33,15 @@ const POINTS_PER_ROUTINE_DONE = 2;
 
 /** Plafond défensif d'événements générés par jour et par utilisateur (anti-DoS, W0-07). */
 export const MAX_EVENTS_PER_DAY = 200;
+
+/** Pas de points au-delà de 24 h avant ou après l'heure prévue (ni en avance, ni antidaté). */
+const POINTS_WINDOW_MS = 24 * 3_600_000;
+/** Un soin plus ancien n'a plus d'événement (purge à 90 jours) : son statut ne se change plus. */
+export const MAX_STATUS_AGE_DAYS = 90;
+/** Un soin trop lointain ne se coche pas : aucune écriture sans borne dans l'avenir. */
+export const MAX_STATUS_AHEAD_DAYS = 400;
+export const MIN_SNOOZE_MINUTES = 5;
+export const MAX_SNOOZE_MINUTES = 120;
 
 const GRADE_THRESHOLDS: { grade: string; minPoints: number }[] = [
   { grade: 'bronze', minPoints: 0 },
@@ -94,12 +103,69 @@ type NewEvent = Prisma.NotificationEventCreateManyInput & {
   scheduledAt: Date;
 };
 
+export type CareStatus = 'done' | 'skipped' | 'pending';
+
+export interface OccurrenceStatusChange {
+  type: CareType;
+  sourceId: string;
+  /** Instant du soin (`date` de l'élément d'agenda). */
+  scheduledAt: string;
+  status: CareStatus;
+  /** Avec `pending` : reporte le rappel de N minutes. */
+  snoozeMinutes?: number;
+}
+
+export interface OccurrenceState {
+  id: string;
+  type: CareType;
+  sourceId: string;
+  scheduledAt: string;
+  status: CareStatus | 'cancelled';
+  eventId: string | null;
+  snoozedUntil: string | null;
+  pointsAwarded: number;
+}
+
+const eventKey = (sourceKey: string | null, at: Date): string =>
+  `${sourceKey}|${at.getTime()}`;
+
+/** Ligne `NotificationEvent` d'un rappel. */
+function eventOf(
+  userId: string,
+  r: CareReminder,
+  ctx: { locale: string; timeZone: string },
+): NewEvent {
+  return {
+    userId,
+    type:
+      r.type === 'routine'
+        ? r.source.type
+        : r.type === 'reminder'
+          ? r.source.id
+          : r.type,
+    label: careReminderLabel(r, ctx),
+    scheduledAt: r.at,
+    status: 'pending',
+    pointsAwarded: 0,
+    sourceKey: r.sourceKey,
+    ...(r.type === 'reminder' ? {} : { animalId: r.source.animal.id }),
+    ...(r.type === 'routine' ? { routineId: r.source.id } : {}),
+    ...(r.type === 'medication' ? { medicationId: r.source.id } : {}),
+    ...(r.type === 'vet_appointment' ? { appointmentId: r.source.id } : {}),
+    ...(r.type === 'vaccination' ? { vaccinationId: r.source.id } : {}),
+  };
+}
+
+/**
+ * Événements de soins (`NotificationEvent`) : génération du jour, statut (« fait », « ignoré »,
+ * retour à « à faire »), points et historique. Les instants viennent tous de `common/care-engine`.
+ *
+ * L'événement est la SEULE source du statut d'un soin ; il est unique par compte, source et
+ * instant, donc créé au plus une fois, que le soin soit coché avant ou après sa génération.
+ */
 @Injectable()
 export class GradeService {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly routinesService: RoutinesService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async getGrade(userId: string) {
     const user = await this.prisma.user.findUnique({
@@ -140,83 +206,143 @@ export class GradeService {
   }
 
   /**
-   * Événements du jour LOCAL `dateStr` (défaut : aujourd'hui dans le fuseau de l'utilisateur),
-   * générés s'ils n'existent pas encore. Les bornes du jour sont celles du jour local (instants
-   * UTC de minuit à minuit dans `User.timezone`), comme pour le scheduler et l'agenda.
+   * Rappels du jour LOCAL `dateStr` (défaut : aujourd'hui dans le fuseau du compte), générés s'ils
+   * n'existent pas encore. La génération est idempotente et ne supprime rien : identifiants,
+   * reports, envois déjà faits et points survivent à un nouvel appel. Un événement dont la source a
+   * changé depuis reste en base (réactiver une routine ne doit pas donner ses points deux fois)
+   * mais n'est plus rendu.
+   *
+   * `create: false` : lecture seule (jour passé, où rien n'est plus à rappeler).
    */
   async getOrCreateTodayEvents(
     userId: string,
     dateStr?: string,
-    _refresh = false,
-  ): Promise<
-    {
-      id: string;
-      type: string;
-      label: string | null;
-      scheduledAt: string;
-      status: string;
-      pointsAwarded: number;
-    }[]
-  > {
+    { create = true }: { create?: boolean } = {},
+  ) {
     const { timeZone, locale } = await this.userSettings(userId);
     const day = dateStr ?? localDay(new Date(), timeZone);
     const { start, end } = localDayBounds(day, timeZone);
-    const dayWhere = { userId, scheduledAt: { gte: start, lte: end } };
+    const readEvents = () =>
+      this.prisma.notificationEvent.findMany({
+        where: { userId, scheduledAt: { gte: start, lte: end } },
+        orderBy: { scheduledAt: 'asc' },
+        take: MAX_EVENTS_PER_DAY * 2,
+      });
 
-    let events = await this.prisma.notificationEvent.findMany({
-      where: dayWhere,
-      orderBy: { scheduledAt: 'asc' },
-      take: MAX_EVENTS_PER_DAY * 2,
-    });
-
-    // Reconcile the current sources without deleting pending or delivered occurrences.
-    // A refresh must retain ids, snoozes, delivery claims and completion points.
-    const candidates = await this.buildCandidateEvents(
-      userId,
-      day,
-      timeZone,
-      locale,
-    );
+    const [reminders, existing] = await Promise.all([
+      this.remindersOf(userId, day, timeZone),
+      readEvents(),
+    ]);
+    let events = existing;
     const present = new Set(
-      events.map(
-        (event) => `${event.sourceKey}:${event.scheduledAt.toISOString()}`,
-      ),
+      events.map((e) => eventKey(e.sourceKey, e.scheduledAt)),
     );
-    const missing = candidates.filter(
-      (event) =>
-        !present.has(
-          `${event.sourceKey}:${new Date(event.scheduledAt).toISOString()}`,
-        ),
+    const missing = reminders.filter(
+      (r) => !present.has(eventKey(r.sourceKey, r.at)),
     );
     const budget = Math.max(0, MAX_EVENTS_PER_DAY - events.length);
-    if (missing.length && budget > 0) {
+    if (create && missing.length > 0 && budget > 0) {
       await this.prisma.notificationEvent.createMany({
-        data: missing.slice(0, budget),
+        data: missing
+          .slice(0, budget)
+          .map((r) => eventOf(userId, r, { locale, timeZone })),
         skipDuplicates: true,
       });
+      events = await readEvents();
     }
-    events = await this.prisma.notificationEvent.findMany({
-      where: dayWhere,
-      orderBy: { scheduledAt: 'asc' },
-      take: MAX_EVENTS_PER_DAY * 2,
-    });
-    const current = new Set(
-      candidates.map(
-        (event) =>
-          `${event.sourceKey}:${new Date(event.scheduledAt).toISOString()}`,
-      ),
-    );
-    // Hidden occurrences remain in the DB so re-enabling a routine cannot award points twice.
-    events = events.filter(
-      (event) =>
-        !event.sourceKey ||
-        current.has(`${event.sourceKey}:${event.scheduledAt.toISOString()}`),
-    );
-    events = events.filter(
-      (event) => event.status !== 'dismissed' && event.status !== 'obsolete',
-    );
 
-    return events.map((e) => ({
+    const current = new Map(
+      reminders.map((r) => [eventKey(r.sourceKey, r.at), r]),
+    );
+    return events
+      .filter((e) => e.status !== 'dismissed' && e.status !== 'obsolete')
+      .flatMap((e) => {
+        const reminder = current.get(eventKey(e.sourceKey, e.scheduledAt));
+        if (e.sourceKey && !reminder) return [];
+        return [
+          {
+            ...this.eventView(e),
+            // Intitulé actuel : un soin renommé depuis la génération, une langue changée.
+            label: reminder
+              ? careReminderLabel(reminder, { locale, timeZone })
+              : e.label,
+            animalId: e.animalId ?? null,
+            animalName:
+              reminder && reminder.type !== 'reminder'
+                ? reminder.source.animal.name
+                : null,
+          },
+        ];
+      });
+  }
+
+  /** Rappels du jour pour l'écran : rien n'est créé pour un jour déjà passé. */
+  async listEvents(userId: string, date?: string) {
+    const { timeZone } = await this.userSettings(userId);
+    const today = localDay(new Date(), timeZone);
+    return this.getOrCreateTodayEvents(userId, date ?? today, {
+      create: !date || date >= today,
+    });
+  }
+
+  /** Rappels du jour, sans doublon, plafonnés par ordre de priorité. */
+  private async remindersOf(
+    userId: string,
+    day: string,
+    timeZone: string,
+  ): Promise<CareReminder[]> {
+    const sources = await loadCareSources(this.prisma, {
+      userId,
+      fromDay: day,
+      toDay: day,
+      timeZone,
+      withFutureAppointments: true,
+    });
+    const seen = new Set<string>();
+    const reminders = careRemindersOn(
+      sources,
+      day,
+      timeZone,
+      makeLocalTimeResolver(timeZone),
+    ).filter((r) => {
+      const key = eventKey(r.sourceKey, r.at);
+      return seen.has(key) ? false : seen.add(key);
+    });
+    return (await this.withoutSettledVaccines(userId, reminders)).slice(
+      0,
+      MAX_EVENTS_PER_DAY,
+    );
+  }
+
+  /** Un vaccin déjà coché n'est plus annoncé à J-30 ni à J-7. */
+  private async withoutSettledVaccines(
+    userId: string,
+    reminders: CareReminder[],
+  ): Promise<CareReminder[]> {
+    const early = reminders.filter(
+      (r) =>
+        r.type === 'vaccination' && r.at.getTime() < r.occurrenceAt.getTime(),
+    );
+    if (early.length === 0) return reminders;
+    const settled = await this.prisma.notificationEvent.findMany({
+      where: {
+        userId,
+        status: { in: ['done', 'skipped'] },
+        OR: early.map((r) => ({
+          sourceKey: r.sourceKey,
+          scheduledAt: r.occurrenceAt,
+        })),
+      },
+      select: { sourceKey: true },
+    });
+    const keys = new Set(settled.map((e) => e.sourceKey));
+    return reminders.filter(
+      (r) => !early.includes(r) || !keys.has(r.sourceKey),
+    );
+  }
+
+  private eventView(e: NotificationEvent) {
+    return {
       id: e.id,
       type: e.type,
       label: e.label,
@@ -228,323 +354,386 @@ export class GradeService {
       medicationId: e.medicationId ?? undefined,
       appointmentId: e.appointmentId ?? undefined,
       vaccinationId: e.vaccinationId ?? undefined,
-    }));
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Statut d'un soin
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Statut d'un rappel par son identifiant (`null` : inconnu, supprimé, ou animal archivé). Une
+   * répétition identique ne change rien et réussit ; « pending » annule un geste.
+   */
+  async setEventStatus(userId: string, eventId: string, status: CareStatus) {
+    const { timeZone } = await this.userSettings(userId);
+    const event = await this.prisma.$transaction(async (tx) => {
+      const locked = await this.lockEvent(tx, userId, { id: eventId });
+      if (
+        !locked ||
+        locked.status === 'dismissed' ||
+        locked.status === 'obsolete'
+      ) {
+        return null;
+      }
+      return this.applyStatus(tx, locked, status, timeZone);
+    });
+    if (!event) return null;
+    return { event: this.eventView(event), grade: await this.getGrade(userId) };
   }
 
   /**
-   * Construit (sans écrire) la liste des événements du jour local `day`, par ordre de priorité :
-   * RDV vétérinaires, rappels de vaccin, médicaments, routines, préférences. Dédoublonnée par
-   * (sourceKey, scheduledAt) et plafonnée à MAX_EVENTS_PER_DAY. Heures murales converties dans
-   * `timeZone`. Médicaments et routines : instants calculés par `common/care-occurrences` (source
-   * unique partagée avec l'Agenda et la couverture locale). Libellés dans la langue du compte
-   * (`notifications/reminder-labels`) : envoyés tels quels en push et par e-mail.
+   * Statut d'un soin de l'agenda, désigné par sa source et son instant. L'événement est créé au
+   * besoin : un soin se coche même si aucun rappel n'a encore été généré. Le soin doit exister
+   * (même calcul que l'agenda) et appartenir au compte, sinon 404.
    */
-  private async buildCandidateEvents(
+  async setOccurrenceStatuses(
     userId: string,
-    day: string,
-    timeZone: string,
-    locale = 'fr',
-  ): Promise<NewEvent[]> {
+    changes: OccurrenceStatusChange[],
+    now: Date = new Date(),
+  ): Promise<OccurrenceState[]> {
+    const { timeZone, locale } = await this.userSettings(userId);
     const resolve = makeLocalTimeResolver(timeZone);
-
-    const out: NewEvent[] = [];
-    const seen = new Set<string>();
-    const push = (ev: NewEvent): void => {
-      if (out.length >= MAX_EVENTS_PER_DAY) return;
-      const key = `${ev.sourceKey}|${ev.scheduledAt.getTime()}`;
-      if (seen.has(key)) return;
-      seen.add(key);
-      out.push(ev);
+    const sourcesByDay = new Map<string, Promise<CareSources>>();
+    const sourcesOf = (day: string) => {
+      let sources = sourcesByDay.get(day);
+      if (!sources) {
+        sources = loadCareSources(this.prisma, {
+          userId,
+          fromDay: day,
+          toDay: day,
+          timeZone,
+        });
+        sourcesByDay.set(day, sources);
+      }
+      return sources;
     };
-    /** Rappels « du jour » (RDV, vaccin) : 08:00 heure locale. */
-    const at8 = (): Date => resolve(day, REMINDER_ANCHOR_HOUR, 0);
 
-    // Module A — Événements depuis les RDV vétérinaires (Premium). `date` est un instant : son
-    // jour est le jour LOCAL de l'utilisateur.
-    const scheduledAppointments = await this.prisma.vetAppointment.findMany({
-      where: { status: 'scheduled', animal: { userId } },
-      take: MAX_EVENTS_PER_DAY,
-    });
-    for (const appt of scheduledAppointments) {
-      const apptDay = localDay(appt.date, timeZone);
+    const out: OccurrenceState[] = [];
+    for (const change of changes) {
+      const at = new Date(change.scheduledAt);
+      const age = now.getTime() - at.getTime();
+      const dayMs = 24 * 3_600_000;
+      if (
+        Number.isNaN(at.getTime()) ||
+        age > MAX_STATUS_AGE_DAYS * dayMs ||
+        age < -MAX_STATUS_AHEAD_DAYS * dayMs
+      ) {
+        throw new BadRequestException(
+          `scheduledAt must be between ${MAX_STATUS_AGE_DAYS} days ago and ${MAX_STATUS_AHEAD_DAYS} days ahead`,
+        );
+      }
+      if (change.type === 'vet_appointment') {
+        out.push(await this.setAppointmentStatus(userId, change, at));
+        continue;
+      }
 
-      // Événement du jour du RDV
-      if (apptDay === day) {
-        push({
+      // Un vaccin est dû un jour, sans heure : son événement est posé à 08:00 heure locale.
+      const day =
+        change.type === 'vaccination' && at.getTime() % dayMs === 0
+          ? at.toISOString().slice(0, 10)
+          : localDay(at, timeZone);
+      const sources = await sourcesOf(day);
+      const reminder = this.occurrenceReminder(
+        sources,
+        change,
+        day,
+        at,
+        timeZone,
+        resolve,
+      );
+      out.push(
+        await this.setEventStatusOf(
           userId,
-          type: 'vet_appointment',
-          label: vetAppointmentLabel(appt.vetName, locale),
-          scheduledAt: at8(),
-          status: 'pending',
-          pointsAwarded: 0,
-          appointmentId: appt.id,
-          animalId: appt.animalId,
-          sourceKey: `appointment:${appt.id}`,
-        });
-      }
-
-      // Rappels J-N (reminderDays jours avant le RDV). Un rappel J-0 est déjà couvert par
-      // l'événement du jour (même clé + même heure → dédoublonné par `push`).
-      for (const n of (appt.reminderDays ?? []).slice(0, 10)) {
-        if (addDays(apptDay, -n) !== day) continue;
-        push({
-          userId,
-          type: 'vet_appointment',
-          label: vetReminderLabel(appt.vetName, n, locale),
-          scheduledAt: at8(),
-          status: 'pending',
-          pointsAwarded: 0,
-          appointmentId: appt.id,
-          animalId: appt.animalId,
-          sourceKey: `appointment:${appt.id}`,
-        });
-      }
+          change,
+          at,
+          change.type === 'vaccination' ? vaccineEventAt(day, resolve) : at,
+          reminder && eventOf(userId, reminder, { locale, timeZone }),
+          timeZone,
+          now,
+        ),
+      );
     }
-
-    // Module C — Événements de rappel vaccin (Premium) : un rappel est créé le
-    // jour où nextDueDate (date calendaire) == aujourd'hui (jour local)
-    const vaccinations = await this.prisma.vaccination.findMany({
-      where: { animal: { userId }, nextDueDate: { not: null } },
-      take: MAX_EVENTS_PER_DAY * 2,
-    });
-    for (const vac of vaccinations) {
-      if (!vac.nextDueDate) continue;
-      if (vac.nextDueDate.toISOString().slice(0, 10) !== day) continue;
-
-      push({
-        userId,
-        type: 'vaccination',
-        label: vaccineDueLabel(vac.name, locale),
-        scheduledAt: at8(),
-        status: 'pending',
-        pointsAwarded: 0,
-        vaccinationId: vac.id,
-        animalId: vac.animalId,
-        sourceKey: `vaccination:${vac.id}`,
-      });
-    }
-
-    // Module A — Prises des médicaments actifs (Premium) : MÊME calcul que l'Agenda et que les
-    // rappels locaux de l'app (`medicationOccurrencesOn`) — hebdomadaire : uniquement le jour de
-    // la semaine du début ; toutes les N heures : grille depuis 08:00 du premier jour.
-    const activeMedications = await this.prisma.medication.findMany({
-      where: { active: true, animal: { userId } },
-      orderBy: { id: 'asc' },
-      take: MAX_EVENTS_PER_DAY,
-    });
-    for (const med of activeMedications) {
-      for (const scheduledAt of medicationOccurrencesOn(med, day, resolve)) {
-        push({
-          userId,
-          type: 'medication',
-          label: medicationLabel(med),
-          scheduledAt,
-          status: 'pending',
-          pointsAwarded: 0,
-          medicationId: med.id,
-          animalId: med.animalId,
-          sourceKey: `medication:${med.id}`,
-        });
-      }
-    }
-
-    // Routines (associées aux animaux) — TOUJOURS générées, même sans préférences de
-    // notification. MÊME calcul que l'Agenda (`routinePlan` / `routineOccurrencesOn`) : aucune
-    // occurrence avant le jour local de création, récurrence ancrée sur ce jour.
-    const activeRoutines = await this.routinesService.getActiveRoutines(userId);
-    for (const routine of activeRoutines) {
-      const plan = routinePlan(routine, timeZone);
-      if (!plan) continue; // sans heure : aucun rappel (ni dans l'Agenda)
-      const typeLabel = routineLabel(routine, locale);
-      for (const scheduledAt of routineOccurrencesOn(plan, day, resolve)) {
-        push({
-          userId,
-          type: routine.type,
-          label: typeLabel,
-          scheduledAt,
-          status: 'pending',
-          routineId: routine.id,
-          animalId: routine.animalId,
-          sourceKey: `routine:${routine.id}`,
-        });
-      }
-    }
-
-    // Types personnalisés des préférences (absents de l'Agenda).
-    const prefs = await this.prisma.notificationPreference.findUnique({
-      where: { userId },
-    });
-    if (
-      prefs?.types &&
-      typeof prefs.types === 'object' &&
-      !Array.isArray(prefs.types)
-    ) {
-      const types = prefs.types as Record<string, boolean>;
-      const rawSchedules =
-        prefs.typeSchedules && typeof prefs.typeSchedules === 'object'
-          ? (prefs.typeSchedules as Record<string, unknown>)
-          : {};
-      const rawStart =
-        prefs.schedule &&
-        typeof prefs.schedule === 'object' &&
-        typeof (prefs.schedule as { start?: unknown }).start === 'string'
-          ? (prefs.schedule as { start: string }).start
-          : undefined;
-      const globalStart =
-        rawStart && SCHEDULE_TIME_REGEX.test(rawStart) ? rawStart : '08:00';
-      const prefsAnchor = localDay(prefs.createdAt, timeZone);
-
-      for (const [type, enabled] of Object.entries(types).slice(0, 100)) {
-        if (!enabled) continue;
-        const value = rawSchedules[type];
-        const raw =
-          value && typeof value === 'object' && !Array.isArray(value)
-            ? (value as Record<string, unknown>)
-            : {};
-        // Preserve the local recurrence anchor of schedules created by the existing editor.
-        const sch = normalizeSchedule({
-          ...raw,
-          date: raw.date ?? raw.startDate,
-        });
-        const time = sch.time ?? globalStart;
-        const rec = sch.recurrence || 'daily';
-        if (
-          !matchesSchedule({ ...sch, time, recurrence: rec }, day, prefsAnchor)
-        )
-          continue;
-
-        for (const scheduledAt of scheduleOccurrences(
-          sch,
-          rec,
-          time,
-          day,
-          resolve,
-        )) {
-          push({
-            userId,
-            type,
-            // Clé connue (« uvb », « Santé »…) → libellé lisible dans la langue du compte.
-            label: reminderTypeLabel(type, locale),
-            scheduledAt,
-            status: 'pending',
-            sourceKey: `pref:${type}`,
-          });
-        }
-      }
-    }
-
-    // Ordre de PRIORITÉ (pas chronologique) : l'appelant tronque au budget restant, et des
-    // routines ou types personnalisés fréquents ne doivent jamais évincer un RDV, un vaccin ou
-    // une prise de médicament (même règle que l'Agenda). La lecture finale est triée par date.
     return out;
   }
 
-  async setEventStatus(
+  /** Le soin désigné existe-t-il à cet instant ? Son rappel, sinon `null`. */
+  private occurrenceReminder(
+    sources: CareSources,
+    change: OccurrenceStatusChange,
+    day: string,
+    at: Date,
+    timeZone: string,
+    resolve: ReturnType<typeof makeLocalTimeResolver>,
+  ): CareReminder | null {
+    const sourceKey = careSourceKey(change.type, change.sourceId);
+    if (change.type === 'vaccination') {
+      const source = sources.vaccinations.find((v) => v.id === change.sourceId);
+      if (!source || vaccineDueDay(source) !== day) return null;
+      const eventAt = vaccineEventAt(day, resolve);
+      return {
+        type: 'vaccination',
+        source,
+        sourceKey,
+        at: eventAt,
+        occurrenceAt: eventAt,
+      };
+    }
+    return (
+      careRemindersOn(sources, day, timeZone, resolve).find(
+        (r) => r.sourceKey === sourceKey && r.at.getTime() === at.getTime(),
+      ) ?? null
+    );
+  }
+
+  private async setEventStatusOf(
     userId: string,
-    eventId: string,
-    status: 'done' | 'skipped',
-  ): Promise<{ event: unknown; grade: unknown } | null> {
-    // Transition atomique pending -> done|skipped + crédit de points dans UNE transaction :
-    // `updateMany where status = 'pending'` ne réussit (count === 1) que pour UNE requête, donc
-    // deux requêtes parallèles ne peuvent pas créditer deux fois les points.
-    const applied = await this.prisma.$transaction(async (tx) => {
-      const ev = await tx.notificationEvent.findFirst({
-        where: { id: eventId, userId },
-        select: { routineId: true, scheduledAt: true },
-      });
-      if (!ev) return false;
-
-      // Seules les routines (ev.routineId) donnent des points. Les notifications seules n'en donnent pas.
-      // Pas de points hors de la fenêtre [maintenant − 24 h ; maintenant + 24 h] (tolérance de fuseau) :
-      // ni pour le futur (« faire » à l'avance les routines des 12 prochains mois), ni pour un
-      // événement antidaté (farming). Le passage à « done » reste permis, sans points.
-      const delta = ev.scheduledAt.getTime() - Date.now();
-      const inPointsWindow = Math.abs(delta) <= 24 * 3600 * 1000;
-      const pointsToAdd =
-        status === 'done' && ev.routineId && inPointsWindow
-          ? POINTS_PER_ROUTINE_DONE
-          : 0;
-
-      const res = await tx.notificationEvent.updateMany({
-        where: { id: eventId, userId, status: 'pending' },
-        data: { status, pointsAwarded: pointsToAdd },
-      });
-      if (res.count !== 1) return false;
-
-      if (pointsToAdd > 0) {
-        const user = await tx.user.update({
-          where: { id: userId },
-          data: { points: { increment: pointsToAdd } },
-          select: { points: true },
-        });
-        await tx.user.update({
-          where: { id: userId },
-          data: { grade: pointsToGrade(user.points) },
-        });
+    change: OccurrenceStatusChange,
+    at: Date,
+    eventAt: Date,
+    data: NewEvent | null,
+    timeZone: string,
+    now: Date,
+  ): Promise<OccurrenceState> {
+    const sourceKey = careSourceKey(change.type, change.sourceId);
+    const { status, snoozeMinutes } = change;
+    const event = await this.prisma.$transaction(async (tx) => {
+      const where = { sourceKey, scheduledAt: eventAt };
+      let locked = await this.lockEvent(tx, userId, where);
+      // Un soin qui n'existe plus (horaire modifié) ne peut qu'être décoché.
+      if (!data && (!locked || locked.status === 'pending')) {
+        throw new NotFoundException('Care occurrence not found');
       }
-      return true;
+      if (!locked) {
+        if (status === 'pending' && snoozeMinutes === undefined) return null;
+        await tx.notificationEvent.createMany({
+          data: [data as NewEvent],
+          skipDuplicates: true,
+        });
+        locked = await this.lockEvent(tx, userId, where);
+        if (!locked) throw new NotFoundException('Care occurrence not found');
+      }
+      const updated = await this.applyStatus(tx, locked, status, timeZone, now);
+      return snoozeMinutes === undefined
+        ? updated
+        : this.applySnooze(tx, updated, snoozeMinutes, now);
     });
-
-    if (!applied) return null;
-
-    const updated = await this.prisma.notificationEvent.findUnique({
-      where: { id: eventId },
-    });
-    const grade = await this.getGrade(userId);
     return {
-      event: updated
-        ? {
-            id: updated.id,
-            type: updated.type,
-            label: updated.label,
-            scheduledAt: updated.scheduledAt.toISOString(),
-            status: updated.status,
-            pointsAwarded: updated.pointsAwarded,
-            routineId: updated.routineId ?? undefined,
-            medicationId: updated.medicationId ?? undefined,
-            appointmentId: updated.appointmentId ?? undefined,
-            vaccinationId: updated.vaccinationId ?? undefined,
-          }
-        : null,
-      grade,
+      id: `${change.type}:${change.sourceId}:${at.toISOString()}`,
+      type: change.type,
+      sourceId: change.sourceId,
+      scheduledAt: at.toISOString(),
+      status: event ? (event.status as CareStatus) : 'pending',
+      eventId: event?.id ?? null,
+      snoozedUntil: event?.snoozedUntil?.toISOString() ?? null,
+      pointsAwarded: event?.pointsAwarded ?? 0,
+    };
+  }
+
+  /** Un rendez-vous porte lui-même son statut : fait, annulé ou prévu. */
+  private async setAppointmentStatus(
+    userId: string,
+    change: OccurrenceStatusChange,
+    at: Date,
+  ): Promise<OccurrenceState> {
+    if (change.snoozeMinutes !== undefined) {
+      throw new BadRequestException('A vet appointment cannot be snoozed');
+    }
+    const stored = {
+      done: 'done',
+      skipped: 'cancelled',
+      pending: 'scheduled',
+    }[change.status];
+    const { count } = await this.prisma.vetAppointment.updateMany({
+      where: {
+        id: change.sourceId,
+        date: at,
+        animal: activeAnimalWhere(userId),
+      },
+      data: { status: stored },
+    });
+    if (count === 0) throw new NotFoundException('Care occurrence not found');
+    return {
+      id: `vet_appointment:${change.sourceId}:${at.toISOString()}`,
+      type: 'vet_appointment',
+      sourceId: change.sourceId,
+      scheduledAt: at.toISOString(),
+      status: change.status === 'skipped' ? 'cancelled' : change.status,
+      eventId: null,
+      snoozedUntil: null,
+      pointsAwarded: 0,
     };
   }
 
   /**
-   * Supprime uniquement le rappel du jour (l'événement affiché).
-   * Ne supprime pas la routine ni les préférences de notification.
+   * Lit et VERROUILLE un événement du compte : deux gestes simultanés sur le même soin passent
+   * l'un après l'autre, jamais deux fois les points.
    */
+  private async lockEvent(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    key: { id: string } | { sourceKey: string; scheduledAt: Date },
+  ): Promise<NotificationEvent | null> {
+    const event = await tx.notificationEvent.findFirst({
+      where: {
+        ...key,
+        userId,
+        OR: [{ animalId: null }, { animal: { archivedAt: null } }],
+      },
+      select: { id: true },
+    });
+    if (!event) return null;
+    await tx.$queryRaw`SELECT 1 FROM "NotificationEvent" WHERE "id" = ${event.id} FOR UPDATE`;
+    return tx.notificationEvent.findUnique({ where: { id: event.id } });
+  }
+
+  /** Change le statut d'un événement verrouillé, avec ses points et sa ligne d'historique. */
+  private async applyStatus(
+    tx: Prisma.TransactionClient,
+    ev: NotificationEvent,
+    status: CareStatus,
+    timeZone: string,
+    now: Date = new Date(),
+  ): Promise<NotificationEvent> {
+    if (ev.status === status) return ev;
+
+    const points =
+      status === 'done' ? await this.pointsFor(tx, ev, timeZone, now) : 0;
+    const updated = await tx.notificationEvent.update({
+      where: { id: ev.id },
+      data: {
+        status,
+        pointsAwarded: points,
+        // Un geste annulé après l'heure ne fait pas resonner un rappel déjà passé.
+        ...(status === 'pending' &&
+        !ev.notifiedAt &&
+        (ev.snoozedUntil ?? ev.scheduledAt).getTime() <= now.getTime()
+          ? { notifiedAt: now }
+          : {}),
+      },
+    });
+
+    if (points !== ev.pointsAwarded) {
+      await tx.$executeRaw`UPDATE "User" SET "points" = GREATEST("points" + ${points - ev.pointsAwarded}, 0) WHERE "id" = ${ev.userId}`;
+      const user = await tx.user.findUniqueOrThrow({
+        where: { id: ev.userId },
+        select: { points: true },
+      });
+      await tx.user.update({
+        where: { id: ev.userId },
+        data: { grade: pointsToGrade(user.points) },
+      });
+    }
+
+    if (status === 'done') await this.logCare(tx, ev, timeZone, now);
+    else if (ev.status === 'done') {
+      await tx.actionLog.deleteMany({ where: { id: ev.id } });
+    }
+    return updated;
+  }
+
+  /**
+   * Points d'un soin fait : seules les routines en donnent, dans les 24 h autour de l'heure prévue,
+   * et pas plus de fois par jour qu'il n'y a d'occurrences (déplacer l'heure d'une routine entre
+   * deux gestes ne crée pas de points).
+   */
+  private async pointsFor(
+    tx: Prisma.TransactionClient,
+    ev: NotificationEvent,
+    timeZone: string,
+    now: Date,
+  ): Promise<number> {
+    if (
+      !ev.routineId ||
+      Math.abs(ev.scheduledAt.getTime() - now.getTime()) > POINTS_WINDOW_MS
+    ) {
+      return 0;
+    }
+    const routine = await tx.routine.findUnique({
+      where: { id: ev.routineId },
+      select: {
+        schedule: true,
+        frequency: true,
+        createdAt: true,
+        active: true,
+      },
+    });
+    const plan = routine && routinePlan(routine, timeZone);
+    if (!plan) return 0;
+    const day = localDay(ev.scheduledAt, timeZone);
+    const { start, end } = localDayBounds(day, timeZone);
+    const rewarded = await tx.notificationEvent.count({
+      where: {
+        userId: ev.userId,
+        routineId: ev.routineId,
+        scheduledAt: { gte: start, lte: end },
+        pointsAwarded: { gt: 0 },
+        id: { not: ev.id },
+      },
+    });
+    const planned = routineOccurrencesOn(
+      plan,
+      day,
+      makeLocalTimeResolver(timeZone),
+    ).length;
+    return rewarded < planned ? POINTS_PER_ROUTINE_DONE : 0;
+  }
+
+  /**
+   * Trace d'un soin fait dans l'historique de l'animal, conservée au-delà des événements (purgés à
+   * 90 jours). Même identifiant que l'événement : une annulation la retrouve sans lien en base.
+   * Rendez-vous et vaccins ont déjà leur propre ligne dans le carnet.
+   */
+  private async logCare(
+    tx: Prisma.TransactionClient,
+    ev: NotificationEvent,
+    timeZone: string,
+    now: Date,
+  ): Promise<void> {
+    if (!ev.animalId || (!ev.routineId && !ev.medicationId)) return;
+    const [routine, medication] = await Promise.all([
+      ev.routineId
+        ? tx.routine.findUnique({ where: { id: ev.routineId } })
+        : null,
+      ev.medicationId
+        ? tx.medication.findUnique({ where: { id: ev.medicationId } })
+        : null,
+    ]);
+    const earlierDay =
+      localDay(ev.scheduledAt, timeZone) < localDay(now, timeZone);
+    await tx.actionLog.createMany({
+      data: [
+        {
+          id: ev.id,
+          animalId: ev.animalId,
+          type: ev.medicationId ? 'medication' : (routine?.type ?? ev.type),
+          note: medication
+            ? medicationLabel(medication)
+            : (routine?.name ?? null),
+          // Soin d'hier coché ce matin : il a eu lieu hier.
+          doneAt: earlierDay ? ev.scheduledAt : now,
+        },
+      ],
+      skipDuplicates: true,
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Report et suppression
+  // ---------------------------------------------------------------------------
+
+  /** Reporte le rappel d'un soin à faire, jamais avant son heure ni avant un report précédent. */
   async snoozeEvent(userId: string, eventId: string, minutes?: number) {
     const prefs = await this.prisma.notificationPreference.findUnique({
       where: { userId },
+      select: { snooze: true },
     });
-    const delay = Math.min(120, Math.max(5, minutes ?? prefs?.snooze ?? 15));
-    const existing = await this.prisma.notificationEvent.findFirst({
-      where: { id: eventId, userId, status: 'pending' },
+    const event = await this.prisma.$transaction(async (tx) => {
+      const locked = await this.lockEvent(tx, userId, { id: eventId });
+      if (!locked || locked.status !== 'pending') return null;
+      return this.applySnooze(tx, locked, minutes ?? prefs?.snooze ?? 15);
     });
-    if (!existing) return null;
-    const base = Math.max(
-      Date.now(),
-      existing.scheduledAt.getTime(),
-      existing.snoozedUntil?.getTime() || 0,
-    );
-    const result = await this.prisma.notificationEvent.updateMany({
-      where: {
-        id: eventId,
-        userId,
-        status: 'pending',
-        deliveryVersion: existing.deliveryVersion,
-      },
-      data: {
-        snoozedUntil: new Date(base + delay * 60000),
-        deliveryVersion: { increment: 1 },
-        notifiedAt: null,
-      },
-    });
-    if (!result.count) return null;
-    const event = await this.prisma.notificationEvent.findUniqueOrThrow({
-      where: { id: eventId },
-    });
+    if (!event) return null;
     return {
       ...event,
       scheduledAt: event.scheduledAt.toISOString(),
@@ -552,9 +741,36 @@ export class GradeService {
     };
   }
 
+  private applySnooze(
+    tx: Prisma.TransactionClient,
+    ev: NotificationEvent,
+    minutes: number,
+    now: Date = new Date(Date.now()),
+  ): Promise<NotificationEvent> {
+    const delay = Math.min(
+      MAX_SNOOZE_MINUTES,
+      Math.max(MIN_SNOOZE_MINUTES, minutes),
+    );
+    const base = Math.max(
+      now.getTime(),
+      ev.scheduledAt.getTime(),
+      ev.snoozedUntil?.getTime() ?? 0,
+    );
+    return tx.notificationEvent.update({
+      where: { id: ev.id },
+      data: {
+        snoozedUntil: new Date(base + delay * 60_000),
+        deliveryVersion: { increment: 1 },
+        notifiedAt: null,
+      },
+    });
+  }
+
+  /**
+   * Supprime le rappel du jour (l'événement affiché), pas la routine. Un soin « fait » n'est pas
+   * supprimable : le regénérer permettrait de recréditer ses points.
+   */
   async deleteEvent(userId: string, eventId: string): Promise<boolean> {
-    // Un événement déjà « fait » n'est pas supprimable : supprimer puis régénérer (refresh)
-    // permettrait de le refaire et de recréditer ses points indéfiniment.
     const deleted = await this.prisma.notificationEvent.updateMany({
       where: {
         id: eventId,

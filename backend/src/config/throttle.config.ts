@@ -42,3 +42,8 @@ export const DEVICE_TOKEN_THROTTLE_LIMIT = IS_TEST ? TEST_LIMIT : 30;
 export const DEVICE_TOKEN_THROTTLE = {
   default: { ttl: WINDOW_MS, limit: DEVICE_TOKEN_THROTTLE_LIMIT },
 };
+
+/** Rappel d'essai : il part vraiment (push, e-mail). 3 par minute suffisent à un réglage. */
+export const TEST_REMINDER_THROTTLE = {
+  default: { ttl: WINDOW_MS, limit: IS_TEST ? TEST_LIMIT : 3 },
+};

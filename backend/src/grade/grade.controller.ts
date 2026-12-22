@@ -31,22 +31,23 @@ export class GradeController {
 
   @Get('notification-events')
   @ApiOperation({
-    summary:
-      'Get notification events for a day (default today), create from preferences if empty',
+    summary: 'Care reminders of a local day (default today)',
+    description:
+      'Reminders of today and of a future day are generated on read; a past day is read only.',
   })
   async getNotificationEvents(
     @Request() req: { user: { id: string } },
     @Query() query: NotificationEventsQueryDto,
   ) {
-    return this.gradeService.getOrCreateTodayEvents(
-      req.user.id,
-      query.date,
-      query.refresh === '1' || query.refresh === 'true',
-    );
+    return this.gradeService.listEvents(req.user.id, query.date);
   }
 
   @Patch('notification-events/:id')
-  @ApiOperation({ summary: 'Mark event as done (gain points) or skipped' })
+  @ApiOperation({
+    summary: 'Mark a reminder done, skipped, or pending again (undo)',
+    description:
+      'Idempotent. Undoing takes back the points and the history entry.',
+  })
   async setEventStatus(
     @Request() req: { user: { id: string } },
     @Param('id') id: string,

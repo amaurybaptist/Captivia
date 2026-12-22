@@ -1,7 +1,5 @@
-import type { PushDispatcher } from './push-dispatcher';
 import { createServer, Socket } from 'net';
-import { NotificationsService } from './notifications.service';
-import { PrismaService } from '../prisma/prisma.service';
+import { MailService } from '../mail/mail.service';
 
 it('livre réellement un email à un serveur SMTP local, sans destinataire externe', async () => {
   const variables = [
@@ -62,17 +60,21 @@ it('livre réellement un email à un serveur SMTP local, sans destinataire exter
     process.env.MAIL_REQUIRE_TLS = 'false';
     delete process.env.MAIL_USER;
     delete process.env.MAIL_PASS;
-    const service = new NotificationsService(
-      {} as PrismaService,
-      {} as PushDispatcher,
+    const sent = await new MailService().sendCareReminder(
+      'recipient@example.test',
+      'fr',
+      {
+        label: 'Rappel local',
+        animalName: 'Kiwi',
+        scheduledAt: new Date('2026-10-16T06:00:00Z'),
+        timezone: 'Europe/Paris',
+        appUrl: null,
+      },
     );
-    await service.sendEmail('recipient@example.test', {
-      title: 'Rappel local',
-      body: 'Nettoyage pour Kiwi',
-    });
+    expect(sent).toMatchObject({ sent: true, simulated: false });
     expect(recipient).toBe('RCPT TO:<recipient@example.test>');
-    expect(message).toContain('Subject: Rappel local');
-    expect(message).toContain('Nettoyage pour Kiwi');
+    expect(message).toMatch(/^Subject: .*Rappel local/m);
+    expect(message).toContain('Kiwi');
   } finally {
     for (const socket of sockets) socket.destroy();
     await new Promise<void>((resolve) => server.close(() => resolve()));

@@ -74,6 +74,8 @@ export class NotificationEventsQueryDto {
 
 /** Corps de PATCH /users/me/notification-events/:id. */
 export class SetEventStatusDto {
-  @IsIn(['done', 'skipped'], { message: 'status must be done or skipped' })
-  status: 'done' | 'skipped';
+  @IsIn(['done', 'skipped', 'pending'], {
+    message: 'status must be done, skipped or pending',
+  })
+  status: 'done' | 'skipped' | 'pending';
 }

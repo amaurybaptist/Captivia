@@ -112,30 +112,23 @@ export function buildFcmMessage(
 }
 
 /**
- * Le rappel est-il déjà programmé en notification locale sur cet appareil ? Seulement si :
- * - le scheduler a établi que l'app programme CE rappel à CET instant (`payload.localReminder`,
- *   cf. `localReminderFor` : routines et médicaments de l'Agenda, jamais RDV ni vaccins) ;
- * - l'instant précède la fin de la couverture déclarée par l'appareil (`localRemindersUntil`) ;
- * - la source (routine, médicament) n'a pas changé depuis l'état des soins que l'appareil a
- *   programmé (`localRemindersAsOf`) : une routine créée ou modifiée ailleurs (site web) alors que
- *   l'app n'a pas resynchronisé n'est pas programmée sur le téléphone.
+ * Les rappels de ce message sont-ils déjà programmés en notification locale sur cet appareil ?
+ * Pour chacun :
+ * - l'app le programme (`payload.localReminders`, même moteur que l'agenda) ;
+ * - il sonne avant la fin de la couverture déclarée par l'appareil (`localRemindersUntil`) ;
+ * - rien n'a changé depuis l'état des soins que l'appareil a programmé (`localRemindersAsOf`) : un
+ *   soin créé, modifié ou reporté ailleurs (site web) alors que l'app n'a pas resynchronisé n'est
+ *   pas programmé sur le téléphone.
  */
 export function coveredLocally(
   device: Pick<DeviceToken, 'localRemindersUntil' | 'localRemindersAsOf'>,
   payload: PushReminderPayload,
 ): boolean {
-  const ref = payload.localReminder;
+  const refs = payload.localReminders;
   const until = device.localRemindersUntil;
   const asOf = device.localRemindersAsOf;
-  if (!ref || !(until instanceof Date) || !(asOf instanceof Date)) return false;
-  const at = ref.at.getTime();
-  const updated = ref.sourceUpdatedAt.getTime();
-  return (
-    !Number.isNaN(at) &&
-    !Number.isNaN(updated) &&
-    at < until.getTime() &&
-    updated <= asOf.getTime()
-  );
+  if (!refs?.length || !until || !asOf) return false;
+  return refs.every((ref) => ref.at < until && ref.sourceUpdatedAt <= asOf);
 }
 
 /** Attend `work` au plus `ms` : true si le délai a expiré avant. */
@@ -212,16 +205,18 @@ export class NativePushSender {
     payload: PushReminderPayload,
   ): Promise<PushDeliveryResult> {
     const result = emptyDelivery();
-    if (!this.client) return result;
     const client = this.client;
-    const deadline = payload.nativeDeadline;
+    // Sans FCM, un téléphone peut tout de même avoir programmé ces rappels : il est atteint.
+    if (!client && !payload.localReminders?.length) return result;
+    const deadline = client ? payload.nativeDeadline : undefined;
     if (deadline !== undefined && this.now() >= deadline) {
       this.logRateLimited(
         'DEADLINE',
         `Budget du push natif épuisé pour cette exécution (${NATIVE_PUSH_RUN_BUDGET_MS / 1000} s) : envois natifs sautés jusqu'au prochain passage.`,
         'warn',
       );
-      return result;
+      // Compté en échec : ces appareils n'ont rien reçu, le rappel doit repasser.
+      return { ...result, failed: 1 };
     }
 
     const devices = await this.prisma.deviceToken.findMany({
@@ -244,6 +239,7 @@ export class NativePushSender {
           result.covered = (result.covered ?? 0) + 1;
           return;
         }
+        if (!client) return;
         inFlight.add(device.id);
         try {
           const context = payload.delivery;
@@ -251,8 +247,7 @@ export class NativePushSender {
             const local = emptyDelivery();
             try {
               const sent = await this.deliveries.send(
-                context.eventId,
-                context.version,
+                context.events,
                 `native:${device.id}`,
                 async () => {
                   await this.sendOne(client, device, payload, nowMs, local);

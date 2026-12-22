@@ -1,8 +1,10 @@
 import {
   BadRequestException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { createHash, randomBytes } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import {
@@ -15,17 +17,41 @@ import {
   resolveTimeZone,
 } from '../common/timezone';
 import {
-  REMINDER_ANCHOR_HOUR,
+  LocalTimeResolver,
   medicationOccurrencesOn,
   routineOccurrencesOn,
   routinePlan,
 } from '../common/care-occurrences';
+import {
+  CareSources,
+  CareType,
+  activeAnimalWhere,
+  careRemindersOn,
+  careSourceKey,
+  latestVaccinations,
+  loadCareSources,
+  vaccineDueDay,
+  vaccineEventAt,
+} from '../common/care-engine';
+import {
+  DeliveryWindow,
+  deliveryWindowOf,
+  reminderDeliveryAt,
+} from '../common/delivery-window';
+import {
+  careReminderLabel,
+  medicationLabel,
+  reminderTypeLabel,
+  routineLabel,
+} from '../notifications/reminder-labels';
 import { agendaLabels } from './agenda.labels';
 import { buildIcs } from './ics';
 import type {
   AgendaItem,
   AgendaItemStatus,
+  AgendaReminder,
   AgendaResult,
+  OverviewAnimal,
 } from './agenda.types';
 
 const DAY_MS = 86_400_000;
@@ -35,11 +61,18 @@ export const MAX_AGENDA_DAYS = 366;
 export const DEFAULT_AGENDA_DAYS = 30;
 /** Nombre maximal d'éléments renvoyés (au-delà : `truncated: true`). */
 export const MAX_AGENDA_ITEMS = 2500;
-/** Plafonds de lecture par source (anti-emballement). */
-const SOURCE_TAKE = 1000;
-/** Fenêtre du flux iCalendar : 7 jours passés + 84 jours à venir = 92 jours. */
+/** Soins oubliés : jours passés relus, et plafond d'éléments rendus. */
+export const MISSED_DAYS = 7;
+export const MAX_MISSED_ITEMS = 200;
+/**
+ * Flux iCalendar : 7 jours passés, puis 84 jours de soins courants. Rendez-vous et vaccins vont
+ * jusqu'à 400 jours : un rappel annuel doit déjà figurer dans l'agenda de la personne.
+ */
 const FEED_PAST_DAYS = 7;
 const FEED_FUTURE_DAYS = 84;
+const FEED_LONG_DAYS = 400;
+/** Animaux rendus par la vue d'ensemble. */
+const OVERVIEW_ANIMALS = 500;
 const TOKEN_REGEX = /^[A-Za-z0-9_-]{20,128}$/;
 
 export interface AgendaRange {
@@ -121,13 +154,14 @@ const TYPE_ORDER: Record<AgendaItem['type'], number> = {
   medication: 1,
   routine: 2,
   vaccination: 3,
+  reminder: 4,
 };
 
 function compareItems(a: AgendaItem, b: AgendaItem): number {
   return (
     a.date.localeCompare(b.date) ||
     TYPE_ORDER[a.type] - TYPE_ORDER[b.type] ||
-    a.animalName.localeCompare(b.animalName) ||
+    (a.animalName ?? '').localeCompare(b.animalName ?? '') ||
     a.title.localeCompare(b.title) ||
     a.id.localeCompare(b.id)
   );
@@ -150,15 +184,48 @@ function collectByDay(
   return out;
 }
 
+/** Ce que la base sait d'une occurrence. */
+interface EventState {
+  id: string;
+  status: string;
+  snoozedUntil: Date | null;
+  createdAt?: Date;
+}
+
+/** Contexte commun à tous les éléments d'une réponse. */
+interface AgendaContext {
+  locale: string;
+  timeZone: string;
+  resolve: LocalTimeResolver;
+  now: Date;
+  events: Map<string, EventState>;
+}
+
+export interface AgendaOptions {
+  /** Un seul animal du compte (404 s'il ne l'est pas). */
+  animalId?: string;
+  /** Rappels personnels et soins oubliés compris. */
+  full?: boolean;
+  /** Liste des rappels à programmer sur l'appareil. */
+  reminders?: boolean;
+}
+
+/** Sans les rappels personnels : un client d'une version précédente ne connaît pas ce type. */
+const BASIC_TYPES: readonly CareType[] = [
+  'vet_appointment',
+  'vaccination',
+  'medication',
+  'routine',
+];
+const ALL_TYPES: readonly CareType[] = [...BASIC_TYPES, 'reminder'];
+
 /**
- * Agenda des soins : vue unique des soins à venir pour TOUS les animaux de l'utilisateur.
+ * Agenda des soins : vue unique des soins de TOUS les animaux de l'utilisateur.
  *
- * Les occurrences de médicaments et de routines sont calculées avec les mêmes fonctions que le
- * générateur de rappels (`common/care-occurrences`, utilisé aussi par `GradeService`) et dans le
- * même fuseau (`User.timezone`) : l'agenda montre exactement ce qui
- * sera notifié. Le statut (`done` / `skipped`) est repris des `NotificationEvent` déjà générés ;
- * sans événement, l'occurrence est `pending`. Toutes les requêtes sont filtrées par
- * `animal.userId` : isolation stricte entre utilisateurs.
+ * Les occurrences viennent de `common/care-engine`, comme les rappels et les points, dans le même
+ * fuseau (`User.timezone`) : l'agenda montre exactement ce qui sera rappelé. Le statut est celui du
+ * `NotificationEvent` ; sans événement, le soin est à faire ; un rappel supprimé n'est plus montré.
+ * Toutes les requêtes sont filtrées par `animal.userId` : isolation stricte entre utilisateurs.
  */
 @Injectable()
 export class AgendaService {
@@ -169,33 +236,326 @@ export class AgendaService {
     from?: string,
     to?: string,
     now: Date = new Date(),
+    options: AgendaOptions = {},
   ): Promise<AgendaResult> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { locale: true, timezone: true },
+      select: {
+        locale: true,
+        timezone: true,
+        ...(options.reminders
+          ? { notificationPreferences: { select: { schedule: true }, take: 1 } }
+          : {}),
+      },
     });
     if (!user) throw new UnauthorizedException();
+    const { animalId } = options;
+    if (animalId) await this.assertAnimal(userId, animalId);
+
     const timeZone = resolveTimeZone(user.timezone);
-    const range = resolveAgendaRange(
-      from,
-      to,
-      localDay(now, timeZone),
+    const today = localDay(now, timeZone);
+    const range = resolveAgendaRange(from, to, today, timeZone);
+    // Les oublis n'ont de sens que sur une période qui contient aujourd'hui.
+    const missedRange =
+      options.full && range.fromDay <= today && today <= range.toDay
+        ? rangeOfDays(
+            addDays(today, -MISSED_DAYS),
+            addDays(today, -1),
+            timeZone,
+          )
+        : null;
+
+    // Un rappel d'hier soir peut sonner aujourd'hui (heures calmes, report) : un jour de recul.
+    const loaded = rangeOfDays(
+      [
+        range.fromDay,
+        missedRange?.fromDay ?? range.fromDay,
+        options.reminders ? addDays(range.fromDay, -1) : range.fromDay,
+      ].sort()[0],
+      range.toDay,
       timeZone,
     );
-    const { items, truncated } = await this.buildItems(
+
+    const sources = await loadCareSources(this.prisma, {
       userId,
-      user.locale,
-      range,
+      fromDay: loaded.fromDay,
+      toDay: loaded.toDay,
       timeZone,
-    );
+      animalId,
+      withFutureAppointments: options.reminders,
+    });
+    const ctx: AgendaContext = {
+      locale: user.locale,
+      timeZone,
+      resolve: makeLocalTimeResolver(timeZone),
+      now,
+      events: await this.eventStates(userId, loaded.start, loaded.end),
+    };
+
+    const { items, truncated } = this.buildItems(sources, range, ctx, {
+      types: options.full ? ALL_TYPES : BASIC_TYPES,
+    });
     return {
       from: range.fromDay,
       to: range.toDay,
+      today,
+      timeZone,
       items,
       truncated,
       // Instant serveur pris AVANT la lecture des soins (W6-07) : l'app le renvoie avec sa
       // couverture locale ; une source modifiée après lui n'est pas réputée programmée.
       generatedAt: now.toISOString(),
+      ...(options.full
+        ? {
+            missed: missedRange
+              ? this.missedItems(sources, missedRange, ctx)
+              : [],
+          }
+        : {}),
+      ...(options.reminders
+        ? {
+            reminders: await this.upcomingReminders(
+              userId,
+              sources,
+              range,
+              ctx,
+              deliveryWindowOf(user.notificationPreferences?.[0]?.schedule),
+            ),
+          }
+        : {}),
+    };
+  }
+
+  private async assertAnimal(userId: string, animalId: string): Promise<void> {
+    const animal = await this.prisma.animal.findFirst({
+      where: { id: animalId, userId },
+      select: { id: true },
+    });
+    if (!animal) throw new NotFoundException('Animal not found');
+  }
+
+  /** États connus des occurrences de la période, par source et instant. */
+  private async eventStates(
+    userId: string,
+    start: Date,
+    end: Date,
+  ): Promise<Map<string, EventState>> {
+    const events = await this.prisma.notificationEvent.findMany({
+      where: {
+        userId,
+        sourceKey: { not: null },
+        scheduledAt: { gte: start, lte: end },
+      },
+      select: {
+        id: true,
+        sourceKey: true,
+        scheduledAt: true,
+        status: true,
+        snoozedUntil: true,
+        createdAt: true,
+      },
+      take: 20_000,
+    });
+    return new Map(
+      events.map((e) => [`${e.sourceKey}|${e.scheduledAt.getTime()}`, e]),
+    );
+  }
+
+  /** Soins restés à faire les jours précédents, du plus récent au plus ancien. */
+  private missedItems(
+    sources: CareSources,
+    range: AgendaRange,
+    ctx: AgendaContext,
+  ): AgendaItem[] {
+    return this.buildItems(sources, range, ctx, {
+      types: ALL_TYPES,
+      max: MAX_MISSED_ITEMS,
+      keep: (item) => item.late,
+    }).items.reverse();
+  }
+
+  /** Rappels encore à donner sur la période, avec report et heures calmes. */
+  private async upcomingReminders(
+    userId: string,
+    sources: CareSources,
+    range: AgendaRange,
+    ctx: AgendaContext,
+    window: DeliveryWindow | null,
+  ): Promise<AgendaReminder[]> {
+    const { locale, timeZone, resolve, now, events } = ctx;
+    // Un vaccin coché en avance n'est plus annoncé, même si son échéance est hors période.
+    const settled = new Set(
+      (
+        await this.prisma.notificationEvent.findMany({
+          where: {
+            userId,
+            vaccinationId: { in: sources.vaccinations.map((v) => v.id) },
+            scheduledAt: { gte: range.start },
+            status: { in: ['done', 'skipped'] },
+          },
+          select: { sourceKey: true, scheduledAt: true },
+        })
+      ).map((e) => `${e.sourceKey}|${e.scheduledAt.getTime()}`),
+    );
+
+    const out: AgendaReminder[] = [];
+    const firstDay = addDays(range.fromDay, -1);
+    for (let day = firstDay; day <= range.toDay; day = addDays(day, 1)) {
+      if (out.length >= MAX_AGENDA_ITEMS) break;
+      for (const r of careRemindersOn(sources, day, timeZone, resolve)) {
+        const event = events.get(`${r.sourceKey}|${r.at.getTime()}`);
+        if (event && event.status !== 'pending') continue;
+        if (settled.has(`${r.sourceKey}|${r.occurrenceAt.getTime()}`)) continue;
+        const at = event?.snoozedUntil
+          ? event.snoozedUntil
+          : reminderDeliveryAt(r, window, timeZone, resolve);
+        // Rangé au jour où il sonne : deux périodes qui se suivent ne le donnent qu'une fois.
+        if (at <= now || at < range.start || at > range.end) continue;
+        const animal = r.type === 'reminder' ? null : r.source.animal;
+        out.push({
+          id: `${r.type}:${r.source.id}:${r.at.toISOString()}`,
+          at: at.toISOString(),
+          type: r.type,
+          sourceId: r.source.id,
+          occurrenceAt: r.occurrenceAt.toISOString(),
+          animalId: animal?.id ?? null,
+          animalName: animal?.name ?? null,
+          title: careReminderLabel(r, { locale, timeZone, now: at }),
+        });
+      }
+    }
+    return out.sort(
+      (a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Vue d'ensemble de tous les animaux
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Repères de chaque animal suivi, sans limite de nombre ni de date : dernières pesées,
+   * traitements en cours, dernière injection par vaccin, prochain rendez-vous. Les règles
+   * d'alerte restent côté client (`animalAlerts`), qui reçoit ici de quoi les appliquer à tous.
+   */
+  async getOverview(userId: string, now: Date = new Date()) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { timezone: true },
+    });
+    if (!user) throw new UnauthorizedException();
+    const timeZone = resolveTimeZone(user.timezone);
+    const today = localDay(now, timeZone);
+    const animals = await this.prisma.animal.findMany({
+      where: activeAnimalWhere(userId),
+      select: { id: true, name: true },
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+      take: OVERVIEW_ANIMALS,
+    });
+    const ids = animals.map((a) => a.id);
+    const inAnimals = { animalId: { in: ids } };
+
+    const [weighings, medications, vaccinations, appointments] =
+      ids.length === 0
+        ? [[], [], [], []]
+        : await Promise.all([
+            this.prisma.$queryRaw<
+              {
+                id: string;
+                animalId: string;
+                weightKg: number;
+                measuredAt: Date;
+              }[]
+            >(Prisma.sql`
+              SELECT "id", "animalId", "weightKg", "measuredAt" FROM (
+                SELECT "id", "animalId", "weightKg", "measuredAt",
+                       ROW_NUMBER() OVER (PARTITION BY "animalId" ORDER BY "measuredAt" DESC, "createdAt" DESC) AS rank
+                FROM "AnimalMeasurement"
+                WHERE "weightKg" IS NOT NULL AND "animalId" IN (${Prisma.join(ids)})
+              ) ranked WHERE rank <= 2 ORDER BY "measuredAt" DESC`),
+            this.prisma.medication.findMany({
+              where: {
+                ...inAnimals,
+                active: true,
+                OR: [
+                  { endDate: null },
+                  { endDate: { gte: new Date(`${today}T00:00:00.000Z`) } },
+                ],
+              },
+              orderBy: [{ startDate: 'asc' }, { id: 'asc' }],
+            }),
+            this.prisma.vaccination.findMany({
+              where: inAnimals,
+              select: {
+                id: true,
+                animalId: true,
+                name: true,
+                date: true,
+                nextDueDate: true,
+                createdAt: true,
+              },
+            }),
+            this.prisma.vetAppointment.findMany({
+              // Une heure de marge : le rendez-vous en cours reste « le prochain ».
+              where: {
+                ...inAnimals,
+                status: 'scheduled',
+                date: { gte: new Date(now.getTime() - 3_600_000) },
+              },
+              orderBy: [{ date: 'asc' }, { id: 'asc' }],
+              distinct: ['animalId'],
+            }),
+          ]);
+    const latest = latestVaccinations(vaccinations);
+
+    return {
+      generatedAt: now.toISOString(),
+      today,
+      timeZone,
+      animals: animals.map((animal): OverviewAnimal => {
+        const mine = <T extends { animalId: string }>(rows: T[]) =>
+          rows.filter((row) => row.animalId === animal.id);
+        const next = mine(appointments)[0];
+        return {
+          id: animal.id,
+          name: animal.name,
+          measurements: mine(weighings).map((w) => ({
+            id: w.id,
+            weightKg: w.weightKg,
+            measuredAt: w.measuredAt.toISOString(),
+          })),
+          medications: mine(medications).map((m) => ({
+            id: m.id,
+            name: m.name,
+            dose: m.dose,
+            unit: m.unit,
+            kind: m.kind,
+            frequency: m.frequency,
+            intervalHours: m.intervalHours,
+            intervalCount: m.intervalCount,
+            times: m.times,
+            startDate: m.startDate.toISOString(),
+            endDate: m.endDate?.toISOString() ?? null,
+            active: m.active,
+          })),
+          vaccinations: mine(latest).map((v) => ({
+            id: v.id,
+            name: v.name,
+            date: v.date.toISOString(),
+            nextDueDate: v.nextDueDate?.toISOString() ?? null,
+          })),
+          nextAppointment: next
+            ? {
+                id: next.id,
+                vetName: next.vetName,
+                reason: next.reason,
+                location: next.location,
+                date: next.date.toISOString(),
+                status: next.status,
+              }
+            : null,
+        };
+      }),
     };
   }
 
@@ -230,10 +590,14 @@ export class AgendaService {
     });
   }
 
-  /** Flux iCalendar d'un jeton ; 401 si le jeton est absent, mal formé, inconnu ou révoqué. */
+  /**
+   * Flux iCalendar d'un jeton ; 401 si le jeton est absent, mal formé, inconnu ou révoqué.
+   * `alarms: false` retire les alertes des rendez-vous et des vaccins.
+   */
   async getFeedByToken(
     token: string | undefined,
     now: Date = new Date(),
+    { alarms = true }: { alarms?: boolean } = {},
   ): Promise<string> {
     if (!token || !TOKEN_REGEX.test(token))
       throw new UnauthorizedException('Invalid calendar token');
@@ -245,259 +609,299 @@ export class AgendaService {
 
     const timeZone = resolveTimeZone(user.timezone);
     const today = localDay(now, timeZone);
-    const range = rangeOfDays(
-      addDays(today, -FEED_PAST_DAYS),
-      addDays(today, FEED_FUTURE_DAYS),
+    const from = addDays(today, -FEED_PAST_DAYS);
+    const long = rangeOfDays(from, addDays(today, FEED_LONG_DAYS), timeZone);
+    const short = rangeOfDays(from, addDays(today, FEED_FUTURE_DAYS), timeZone);
+    const sources = await loadCareSources(this.prisma, {
+      userId: user.id,
+      fromDay: long.fromDay,
+      toDay: long.toDay,
       timeZone,
-    );
-    const { items } = await this.buildItems(
-      user.id,
-      user.locale,
-      range,
+    });
+    const ctx: AgendaContext = {
+      locale: user.locale,
       timeZone,
+      resolve: makeLocalTimeResolver(timeZone),
+      now,
+      events: await this.eventStates(user.id, long.start, long.end),
+    };
+    const items = [
+      ...this.buildItems(sources, long, ctx, {
+        types: ['vet_appointment', 'vaccination'],
+      }).items,
+      ...this.buildItems(sources, short, ctx, {
+        types: ['medication', 'routine', 'reminder'],
+      }).items,
+    ].sort(compareItems);
+    const hoursBefore = new Map(
+      sources.appointments.map((a) => [a.id, a.reminderHours]),
     );
     // Les instants sont émis en UTC (DTSTART:…Z) : corrects quel que soit le fuseau du client.
-    return buildIcs(items, { labels: agendaLabels(user.locale), now });
+    return buildIcs(items, {
+      labels: agendaLabels(user.locale),
+      now,
+      alarmHoursBefore: alarms
+        ? (item) => {
+            if (item.status !== 'pending') return null;
+            // Vaccin : à 08:00 sept jours avant le jour dû, le temps de prendre rendez-vous.
+            if (item.type === 'vaccination') return 7 * 24 - 8;
+            if (item.type !== 'vet_appointment') return null;
+            return hoursBefore.get(item.sourceId) ?? null;
+          }
+        : undefined,
+    });
   }
 
   // ---------------------------------------------------------------------------
-  // Agrégation
+  // Éléments d'agenda
   // ---------------------------------------------------------------------------
 
   /**
-   * Construit les éléments de la période, au plus `MAX_AGENDA_ITEMS`.
+   * Construit les éléments de la période, au plus `max`.
    *
    * Priorité des sources (revue de sécurité, constat 5) : des routines fréquentes (ex. horaires)
    * ne doivent JAMAIS évincer un RDV, un rappel de vaccin ou un médicament. Les sources sont
-   * donc servies dans l'ordre RDV → vaccins → médicaments → routines, chacune dans l'ordre
-   * chronologique et dans la limite des places restantes ; le tri final mélange le tout par date.
-   * `truncated` signale qu'au moins un élément a été omis (réduire la période).
+   * donc servies dans l'ordre RDV → vaccins → médicaments → routines → rappels personnels, chacune
+   * dans l'ordre chronologique et dans la limite des places restantes ; le tri final mélange le
+   * tout par date. `truncated` signale qu'au moins un élément a été omis (réduire la période).
    */
-  private async buildItems(
-    userId: string,
-    locale: string,
+  private buildItems(
+    sources: CareSources,
     range: AgendaRange,
-    timeZone: string,
-  ): Promise<{ items: AgendaItem[]; truncated: boolean }> {
-    const labels = agendaLabels(locale);
-    const resolve = makeLocalTimeResolver(timeZone);
-    const { start, end } = range;
-    // Champs « date calendaire » (sans heure, stockés à minuit UTC) : bornes calendaires.
-    const calStart = new Date(dayToUtcMidnight(range.fromDay));
-    const calEnd = new Date(dayToUtcMidnight(range.toDay) + DAY_MS - 1);
-    const owned = { animal: { userId } };
-    const animalSelect = {
-      animal: { select: { id: true, name: true } },
-    } as const;
-
-    const [routines, medications, vaccinations, appointments, events] =
-      await Promise.all([
-        this.prisma.routine.findMany({
-          where: { active: true, ...owned },
-          include: animalSelect,
-          orderBy: { id: 'asc' },
-          take: SOURCE_TAKE,
-        }),
-        this.prisma.medication.findMany({
-          where: {
-            active: true,
-            ...owned,
-            startDate: { lte: calEnd },
-            OR: [{ endDate: null }, { endDate: { gte: calStart } }],
-          },
-          include: animalSelect,
-          orderBy: { id: 'asc' },
-          take: SOURCE_TAKE,
-        }),
-        this.prisma.vaccination.findMany({
-          where: { ...owned, nextDueDate: { gte: calStart, lte: calEnd } },
-          include: animalSelect,
-          orderBy: [{ nextDueDate: 'asc' }, { id: 'asc' }],
-          take: SOURCE_TAKE * 2,
-        }),
-        this.prisma.vetAppointment.findMany({
-          where: { ...owned, date: { gte: start, lte: end } },
-          include: animalSelect,
-          orderBy: [{ date: 'asc' }, { id: 'asc' }],
-          take: SOURCE_TAKE * 2,
-        }),
-        this.prisma.notificationEvent.findMany({
-          where: {
-            userId,
-            sourceKey: { not: null },
-            scheduledAt: { gte: start, lte: end },
-          },
-          select: { sourceKey: true, scheduledAt: true, status: true },
-          take: 20_000,
-        }),
-      ]);
-
-    const statusByEvent = new Map<string, AgendaItemStatus>();
-    for (const e of events) {
-      const status: AgendaItemStatus =
-        e.status === 'done'
-          ? 'done'
-          : e.status === 'skipped'
-            ? 'skipped'
-            : 'pending';
-      statusByEvent.set(`${e.sourceKey}|${e.scheduledAt.getTime()}`, status);
-    }
-    const statusOf = (sourceKey: string, at: Date): AgendaItemStatus =>
-      statusByEvent.get(`${sourceKey}|${at.getTime()}`) ?? 'pending';
-
-    const makeItem = (
-      item: Omit<AgendaItem, 'id' | 'day'>,
-      day: string,
-    ): AgendaItem => ({
-      ...item,
-      id: `${item.type}:${item.sourceId}:${item.date}`,
-      day,
-    });
-
-    // Jours LOCAUX de la période.
+    ctx: AgendaContext,
+    {
+      types,
+      max = MAX_AGENDA_ITEMS,
+      keep = () => true,
+    }: {
+      types: readonly CareType[];
+      max?: number;
+      keep?: (item: AgendaItem) => boolean;
+    },
+  ): { items: AgendaItem[]; truncated: boolean } {
+    const { locale, timeZone, resolve, now } = ctx;
     const days: string[] = [];
     for (let d = range.fromDay; d <= range.toDay; d = addDays(d, 1)) {
       days.push(d);
     }
 
     const out: AgendaItem[] = [];
-    let truncated = false;
+    let truncated = sources.capped;
     /** Ajoute une source (déjà chronologique) dans la limite des places restantes. */
-    const take = (items: AgendaItem[], sourceCapped = false): void => {
-      const room = MAX_AGENDA_ITEMS - out.length;
-      if (items.length > room || sourceCapped) truncated = true;
+    const take = (items: AgendaItem[]): void => {
+      const room = max - out.length;
+      if (items.length > room) truncated = true;
       out.push(...items.slice(0, Math.max(0, room)));
     };
+    const visible = (item: AgendaItem | null): item is AgendaItem =>
+      item !== null && keep(item);
+    const byDay = (itemsOn: (day: string) => (AgendaItem | null)[]) =>
+      collectByDay(days, max - out.length, (day) =>
+        itemsOn(day).filter(visible),
+      );
 
-    // 1. Rendez-vous vétérinaires (programmés, effectués, annulés) : instant, jour local.
-    take(
-      appointments
-        .map((a) =>
-          makeItem(
-            {
-              date: a.date.toISOString(),
-              allDay: false,
-              type: 'vet_appointment',
-              animalId: a.animal.id,
-              animalName: a.animal.name,
-              title: a.vetName,
-              detail:
-                [a.reason, a.location]
-                  .filter((v): v is string => !!v)
-                  .join(' - ') || null,
-              status:
-                a.status === 'done'
-                  ? 'done'
-                  : a.status === 'cancelled'
-                    ? 'cancelled'
-                    : 'pending',
-              sourceId: a.id,
-            },
-            localDay(a.date, timeZone),
-          ),
-        )
-        .sort(compareItems),
-      appointments.length >= SOURCE_TAKE * 2,
-    );
-
-    // 2. Rappels de vaccin : prochaine échéance (journée entière, date calendaire).
-    take(
-      vaccinations
-        .filter((v) => v.nextDueDate)
-        .map((v) => {
-          const dayStr = (v.nextDueDate as Date).toISOString().slice(0, 10);
-          return makeItem(
-            {
-              date: `${dayStr}T00:00:00.000Z`,
-              allDay: true,
-              type: 'vaccination',
-              animalId: v.animal.id,
-              animalName: v.animal.name,
-              title: v.name,
-              detail: v.notes ?? null,
-              // Le rappel généré est posé à 08:00 (heure locale) du jour d'échéance.
-              status: statusOf(
-                `vaccination:${v.id}`,
-                resolve(dayStr, REMINDER_ANCHOR_HOUR, 0),
-              ),
-              sourceId: v.id,
-            },
-            dayStr,
+    for (const type of types) {
+      switch (type) {
+        // Programmés, effectués, annulés : le statut est celui du rendez-vous lui-même.
+        case 'vet_appointment':
+          take(
+            sources.appointments
+              .filter((a) => a.date >= range.start && a.date <= range.end)
+              .map((a): AgendaItem => {
+                const status: AgendaItemStatus =
+                  a.status === 'done' || a.status === 'cancelled'
+                    ? a.status
+                    : 'pending';
+                const date = a.date.toISOString();
+                return {
+                  id: `${type}:${a.id}:${date}`,
+                  date,
+                  day: localDay(a.date, timeZone),
+                  allDay: false,
+                  type,
+                  kind: null,
+                  animalId: a.animal.id,
+                  animalName: a.animal.name,
+                  title: a.vetName,
+                  detail:
+                    [a.reason, a.location]
+                      .filter((v): v is string => !!v)
+                      .join(' - ') || null,
+                  status,
+                  late: status === 'pending' && a.date < now,
+                  sourceId: a.id,
+                  eventId: null,
+                  snoozedUntil: null,
+                };
+              })
+              .filter(visible)
+              .sort(compareItems),
           );
-        })
-        .sort(compareItems),
-      vaccinations.length >= SOURCE_TAKE * 2,
-    );
-
-    // 3. Médicaments en cours (actifs, dans [startDate, endDate], dates calendaires) : 08:00
-    //    heure locale (comme le rappel généré), ou toutes les N heures depuis 08:00 du 1er jour.
-    const meds = medications.map((m) => ({
-      m,
-      title: `${m.name} (${m.dose}${m.unit ? ` ${m.unit}` : ''})`,
-    }));
-    take(
-      collectByDay(days, MAX_AGENDA_ITEMS - out.length, (day) => {
-        const items: AgendaItem[] = [];
-        for (const { m, title } of meds) {
-          for (const at of medicationOccurrencesOn(m, day, resolve)) {
-            items.push(
-              makeItem(
-                {
-                  date: at.toISOString(),
-                  allDay: false,
-                  type: 'medication',
-                  animalId: m.animal.id,
-                  animalName: m.animal.name,
-                  title,
-                  detail: m.notes ?? null,
-                  status: statusOf(`medication:${m.id}`, at),
-                  sourceId: m.id,
-                },
-                day,
+          break;
+        // Échéance d'un jour entier, dont l'événement est posé à 08:00 heure locale.
+        case 'vaccination':
+          take(
+            sources.vaccinations
+              .flatMap((v) => {
+                const day = vaccineDueDay(v);
+                if (!day || day < range.fromDay || day > range.toDay) return [];
+                return [
+                  this.item(ctx, {
+                    type,
+                    source: { ...v, updatedAt: undefined },
+                    at: new Date(dayToUtcMidnight(day)),
+                    eventAt: vaccineEventAt(day, resolve),
+                    day,
+                    allDay: true,
+                    kind: null,
+                    title: v.name,
+                    detail: v.notes ?? null,
+                  }),
+                ];
+              })
+              .filter(visible)
+              .sort(compareItems),
+          );
+          break;
+        case 'medication': {
+          const meds = sources.medications.map((m) => ({
+            m,
+            title: medicationLabel(m),
+          }));
+          take(
+            byDay((day) =>
+              meds.flatMap(({ m, title }) =>
+                medicationOccurrencesOn(m, day, resolve).map((at) =>
+                  this.item(ctx, {
+                    type,
+                    source: m,
+                    at,
+                    day,
+                    kind: m.kind ?? 'treatment',
+                    title,
+                    detail: m.notes ?? null,
+                  }),
+                ),
               ),
-            );
-          }
+            ),
+          );
+          break;
         }
-        return items;
-      }),
-    );
-
-    // 4. Routines — mêmes règles de récurrence ET même fuseau que le générateur de rappels.
-    const plans = routines.flatMap((r) => {
-      const plan = routinePlan(r, timeZone);
-      if (!plan) return []; // sans heure : aucun rappel généré non plus
-      return [
-        { r, plan, title: r.name || labels.routineTypes[r.type] || r.type },
-      ];
-    });
-    take(
-      collectByDay(days, MAX_AGENDA_ITEMS - out.length, (day) => {
-        const items: AgendaItem[] = [];
-        for (const { r, plan, title } of plans) {
-          for (const at of routineOccurrencesOn(plan, day, resolve)) {
-            items.push(
-              makeItem(
-                {
-                  date: at.toISOString(),
-                  allDay: false,
-                  type: 'routine',
-                  animalId: r.animal.id,
-                  animalName: r.animal.name,
-                  title,
-                  detail: null,
-                  status: statusOf(`routine:${r.id}`, at),
-                  sourceId: r.id,
-                },
-                day,
+        case 'routine': {
+          const plans = sources.routines.flatMap((r) => {
+            const plan = routinePlan(r, timeZone);
+            return plan ? [{ r, plan, title: routineLabel(r, locale) }] : [];
+          });
+          take(
+            byDay((day) =>
+              plans.flatMap(({ r, plan, title }) =>
+                routineOccurrencesOn(plan, day, resolve).map((at) =>
+                  this.item(ctx, {
+                    type,
+                    source: r,
+                    at,
+                    day,
+                    kind: r.type,
+                    title,
+                    detail: null,
+                  }),
+                ),
               ),
-            );
-          }
+            ),
+          );
+          break;
         }
-        return items;
-      }),
-    );
+        case 'reminder': {
+          const plans = sources.personal.flatMap((r) => {
+            const plan = routinePlan(r, timeZone);
+            return plan
+              ? [{ r, plan, title: reminderTypeLabel(r.id, locale) }]
+              : [];
+          });
+          take(
+            byDay((day) =>
+              plans.flatMap(({ r, plan, title }) =>
+                routineOccurrencesOn(plan, day, resolve).map((at) =>
+                  this.item(ctx, {
+                    type,
+                    source: r,
+                    at,
+                    day,
+                    kind: null,
+                    title,
+                    detail: null,
+                  }),
+                ),
+              ),
+            ),
+          );
+        }
+      }
+    }
 
     out.sort(compareItems);
     return { items: out, truncated };
+  }
+
+  /** Une occurrence et ce que la base en sait ; `null` si son rappel a été supprimé. */
+  private item(
+    ctx: AgendaContext,
+    o: {
+      type: CareType;
+      source: {
+        id: string;
+        animal?: { id: string; name: string };
+        updatedAt?: Date;
+      };
+      at: Date;
+      /** Instant de l'événement qui porte le statut (défaut : `at`). */
+      eventAt?: Date;
+      day: string;
+      allDay?: boolean;
+      kind: string | null;
+      title: string;
+      detail: string | null;
+    },
+  ): AgendaItem | null {
+    const { type, source, at, day, allDay = false } = o;
+    const event = ctx.events.get(
+      `${careSourceKey(type, source.id)}|${(o.eventAt ?? at).getTime()}`,
+    );
+    if (event?.status === 'dismissed' || event?.status === 'obsolete') {
+      return null;
+    }
+    const status: AgendaItemStatus =
+      event?.status === 'done' || event?.status === 'skipped'
+        ? event.status
+        : 'pending';
+    const past = allDay
+      ? day < localDay(ctx.now, ctx.timeZone)
+      : at.getTime() < ctx.now.getTime();
+    // Horaire changé (ou routine réactivée) après cette heure, jamais annoncée : pas un oubli.
+    const editedSince =
+      !!source.updatedAt &&
+      source.updatedAt.getTime() > at.getTime() &&
+      !(event?.createdAt && event.createdAt.getTime() <= at.getTime());
+    const date = at.toISOString();
+    return {
+      id: `${type}:${source.id}:${date}`,
+      date,
+      day,
+      allDay,
+      type,
+      kind: o.kind,
+      animalId: source.animal?.id ?? null,
+      animalName: source.animal?.name ?? null,
+      title: o.title,
+      detail: o.detail,
+      status,
+      late: status === 'pending' && past && !editedSince,
+      sourceId: source.id,
+      eventId: event?.id ?? null,
+      snoozedUntil:
+        status === 'pending'
+          ? (event?.snoozedUntil?.toISOString() ?? null)
+          : null,
+    };
   }
 }

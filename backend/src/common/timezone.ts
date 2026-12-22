@@ -40,6 +40,18 @@ function partsFormatter(timeZone: string): Intl.DateTimeFormat {
   return fmt;
 }
 
+/** Fuseau IANA connu de l'environnement (« Europe/Paris », « UTC ») ? */
+export function isTimeZone(timeZone: string): boolean {
+  // « +02:00 » est accepté par `Intl` mais ne suit aucun changement d'heure.
+  if (!/^[A-Za-z]/.test(timeZone)) return false;
+  try {
+    partsFormatter(timeZone);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Fuseau IANA valide, sinon `DEFAULT_TIMEZONE`. */
 export function resolveTimeZone(timeZone: string | null | undefined): string {
   if (!timeZone) return DEFAULT_TIMEZONE;

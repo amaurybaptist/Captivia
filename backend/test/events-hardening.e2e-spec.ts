@@ -36,6 +36,9 @@ describe('Notification events hardening (W0-07)', () => {
   let userId: string;
   let animalId: string;
   const today = new Date().toISOString().slice(0, 10);
+  // Jour entier devant soi : un rappel créé maintenant n'a pas d'occurrence déjà passée.
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const LONG_AGO = new Date('2026-01-01T00:00:00Z');
 
   const auth = () => ({ Authorization: `Bearer ${token}` });
   const patchPrefs = (body: unknown) =>
@@ -202,13 +205,18 @@ describe('Notification events hardening (W0-07)', () => {
           Soin: { time: '09:00', recurrence: 'once', date: '2026-10-05' },
           Brosse: { time: '09:00', recurrence: 'monthly', dayOfMonth: 15 },
         },
-        schedule: { start: '08:00', end: '22:00' },
+        schedule: { start: '07:30', end: '22:00' },
         snooze: 15,
         deliveryChannel: 'push',
       }).expect(200);
       const prefs = bodyOf<PrefsBody>(res);
       expect(prefs.typeSchedules.Nourrissage.time).toBe('08:00');
-      expect(prefs.schedule).toEqual({ start: '08:00', end: '22:00' });
+      expect(prefs.schedule).toEqual({ start: '07:30', end: '22:00' });
+      // « 08:00–22:00 » n'a jamais été choisi : l'ancien écran l'envoyait à la place de chacun.
+      const imposed = await patchPrefs({
+        schedule: { start: '08:00', end: '22:00' },
+      }).expect(200);
+      expect(bodyOf<PrefsBody>(imposed).schedule).toEqual({});
     });
   });
 
@@ -255,7 +263,7 @@ describe('Notification events hardening (W0-07)', () => {
           },
         },
       }).expect(200);
-      const first = await getEvents(`?date=${today}`).expect(200);
+      const first = await getEvents(`?date=${tomorrow}`).expect(200);
       const hydr = bodyOf<EventBody[]>(first).filter(
         (e) => e.type === 'Hydratation',
       );
@@ -264,7 +272,7 @@ describe('Notification events hardening (W0-07)', () => {
       // appels parallèles : aucun doublon (index unique + skipDuplicates)
       await Promise.all(
         [1, 2, 3].map(() =>
-          getEvents(`?date=${today}&refresh=true`).expect(200),
+          getEvents(`?date=${tomorrow}&refresh=true`).expect(200),
         ),
       );
       const count = await prisma.notificationEvent.count({
@@ -285,7 +293,7 @@ describe('Notification events hardening (W0-07)', () => {
         };
       }
       await patchPrefs({ types, typeSchedules }).expect(200); // 50 × 24 = 1200 candidats
-      const res = await getEvents(`?date=${today}&refresh=true`).expect(200);
+      const res = await getEvents(`?date=${tomorrow}&refresh=true`).expect(200);
       expect(bodyOf<EventBody[]>(res).length).toBeLessThanOrEqual(
         MAX_EVENTS_PER_DAY,
       );
@@ -305,9 +313,10 @@ describe('Notification events hardening (W0-07)', () => {
             recurrence: 'hourly',
             intervalHours: -5,
           },
+          createdAt: LONG_AGO,
         },
       });
-      const res = await getEvents(`?date=${today}`).expect(200);
+      const res = await getEvents(`?date=${tomorrow}`).expect(200);
       expect(bodyOf<EventBody[]>(res).length).toBeLessThanOrEqual(
         MAX_EVENTS_PER_DAY,
       );
@@ -328,6 +337,7 @@ describe('Notification events hardening (W0-07)', () => {
           type: 'nourrissage',
           frequency: 'daily',
           schedule: { time: '06:00', recurrence: 'daily' },
+          createdAt: LONG_AGO,
         },
       });
       routineId = routine.id;
@@ -349,12 +359,12 @@ describe('Notification events hardening (W0-07)', () => {
             .send({ status: 'done' }),
         ),
       );
-      const statuses = results.map((r) => r.status).sort();
-      expect(statuses.filter((s) => s === 200)).toHaveLength(1);
-      expect(statuses.filter((s) => s === 404)).toHaveLength(4);
+      // Geste idempotent : cinq réponses identiques, un seul crédit, une seule ligne d'historique.
+      expect(results.map((r) => r.status)).toEqual([200, 200, 200, 200, 200]);
 
       const after = await prisma.user.findUnique({ where: { id: userId } });
       expect(after!.points - before!.points).toBe(2);
+      expect(await prisma.actionLog.count({ where: { animalId } })).toBe(1);
     });
 
     it('refresh keeps the done event and does not recreate it (no re-credit)', async () => {
@@ -370,12 +380,12 @@ describe('Notification events hardening (W0-07)', () => {
       expect(mine[0].status).toBe('done');
       expect(mine[0].pointsAwarded).toBe(2);
 
-      // impossible de le refaire
+      // le refaire ne recrédite rien
       await request(httpServer(app))
         .patch(`/users/me/notification-events/${mine[0].id}`)
         .set(auth())
         .send({ status: 'done' })
-        .expect(404);
+        .expect(200);
 
       expect(
         (await prisma.user.findUnique({ where: { id: userId } }))!.points,

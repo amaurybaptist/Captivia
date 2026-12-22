@@ -6,15 +6,26 @@ import { GradeModule } from '../grade/grade.module';
 import { GradeService } from '../grade/grade.service';
 import { MailModule } from '../mail/mail.module';
 import { MailService } from '../mail/mail.service';
+import { localDay } from '../common/timezone';
+import { windowFromQuietHours } from '../common/delivery-window';
+import { CareChanges } from './care-changes';
+import { effectiveChannel, normalizeChannel } from './notification-channels';
+import {
+  MAX_DELIVERY_ATTEMPTS,
+  NotificationDeliveryService,
+} from './notification-delivery.service';
 import {
   DISPATCH_CONCURRENCY,
+  FULL_PASS_EVERY_MS,
+  MAX_ROUTINE_EMAILS_PER_DAY,
   NotificationsSchedulerService,
   REMINDERS_LOCK_KEY,
-  effectiveChannel,
-  localDay,
-  normalizeChannel,
 } from './notifications-scheduler.service';
-import { PUSH_SENDER, PushReminderPayload } from './push-sender';
+import {
+  PUSH_SENDER,
+  PushDeliveryResult,
+  PushReminderPayload,
+} from './push-sender';
 import { NATIVE_PUSH_RUN_BUDGET_MS } from './native-push-sender';
 
 describe('reminder helpers', () => {
@@ -32,10 +43,12 @@ describe('reminder helpers', () => {
     expect(normalizeChannel(undefined)).toBe('push');
   });
 
-  it('falls back to push for an account without e-mail (guest)', () => {
-    expect(effectiveChannel('email', null)).toBe('push');
-    expect(effectiveChannel('both', null)).toBe('push');
-    expect(effectiveChannel('both', 'a@b.c')).toBe('both');
+  it('push sans adresse (invité) ou tant que l’adresse n’est pas vérifiée', () => {
+    const verified = new Date();
+    expect(effectiveChannel('email', null, null)).toBe('push');
+    expect(effectiveChannel('both', 'a@b.c', null)).toBe('push');
+    expect(effectiveChannel('both', 'a@b.c', verified)).toBe('both');
+    expect(effectiveChannel('email', 'a@b.c', verified)).toBe('email');
   });
 });
 
@@ -51,10 +64,20 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     ReturnType<MailService['sendCareReminder']>,
     Parameters<MailService['sendCareReminder']>
   >;
-  const sendToUser = jest.fn<Promise<boolean>, [string, PushReminderPayload]>();
-  const push = { sendToUser };
+  const REACHED: PushDeliveryResult = { sent: 1, failed: 0, removed: 0 };
+  const NO_DEVICE: PushDeliveryResult = { sent: 0, failed: 0, removed: 0 };
+  const FAILED: PushDeliveryResult = { sent: 0, failed: 1, removed: 0 };
+  const deliver = jest.fn<
+    Promise<PushDeliveryResult>,
+    [string, PushReminderPayload]
+  >();
+  const push = { deliver };
   const pushesTo = (userId: string) =>
-    sendToUser.mock.calls.filter((c) => c[0] === userId);
+    deliver.mock.calls.filter((c) => c[0] === userId);
+  const pushOnce = (outcome: PushDeliveryResult, userId: string) =>
+    deliver.mockImplementation((id) =>
+      Promise.resolve(id === userId ? outcome : REACHED),
+    );
   const userIds: string[] = [];
 
   // Date fixe dans le futur : isole les événements du test des données de seed « réelles ».
@@ -65,6 +88,8 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
       imports: [PrismaModule, GradeModule, MailModule],
       providers: [
         NotificationsSchedulerService,
+        NotificationDeliveryService,
+        CareChanges,
         { provide: PUSH_SENDER, useValue: push },
       ],
     }).compile();
@@ -76,7 +101,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    sendToUser.mockResolvedValue(true);
+    deliver.mockReset().mockResolvedValue(REACHED);
     sendCareReminder = jest
       .spyOn(mail, 'sendCareReminder')
       .mockResolvedValue({ sent: true, simulated: false, attempts: 1 });
@@ -99,7 +124,12 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
 
   async function createUser(
     deliveryChannel: string | null,
-    extra: { locale?: string; timezone?: string } = {},
+    extra: {
+      locale?: string;
+      timezone?: string;
+      emailVerifiedAt?: Date | null;
+      schedule?: object;
+    } = {},
   ) {
     const user = await prisma.user.create({
       data: {
@@ -107,6 +137,10 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
         passwordHash: 'x',
         locale: extra.locale ?? 'fr',
         timezone: extra.timezone ?? 'Europe/Paris',
+        emailVerifiedAt:
+          extra.emailVerifiedAt === undefined
+            ? new Date('2026-01-01T00:00:00Z')
+            : extra.emailVerifiedAt,
       },
     });
     userIds.push(user.id);
@@ -115,7 +149,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
         data: {
           userId: user.id,
           types: {},
-          schedule: { start: '00:00', end: '23:59' },
+          schedule: extra.schedule ?? {},
           deliveryChannel,
         },
       });
@@ -138,6 +172,35 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
       },
     });
   }
+
+  const createAnimal = (userId: string, name: string) =>
+    prisma.animal.create({ data: { userId, speciesId: 5221172, name } });
+
+  const createRoutine = (
+    animalId: string,
+    over: {
+      name?: string;
+      type?: string;
+      time?: string;
+      createdAt?: Date;
+    } = {},
+  ) =>
+    prisma.routine.create({
+      data: {
+        animalId,
+        name: over.name ?? null,
+        type: over.type ?? 'nourrissage',
+        frequency: 'daily',
+        schedule: { time: over.time ?? '08:00', recurrence: 'daily' },
+        createdAt: over.createdAt ?? new Date('2031-03-01T00:00:00Z'),
+      },
+    });
+
+  const eventsOf = (userId: string) =>
+    prisma.notificationEvent.findMany({
+      where: { userId },
+      orderBy: { scheduledAt: 'asc' },
+    });
 
   const mailsTo = (email: string | null) =>
     sendCareReminder.mock.calls.filter((c) => c[0] === email);
@@ -165,7 +228,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
       const res = await scheduler.runOnce(NOW);
       expect(res.locked).toBe(false);
       expect(sendCareReminder).not.toHaveBeenCalled();
-      expect(sendToUser).not.toHaveBeenCalled();
+      expect(deliver).not.toHaveBeenCalled();
       const after = await prisma.notificationEvent.findUnique({
         where: { id: ev.id },
       });
@@ -204,21 +267,13 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     expect(mailsTo(user.email)).toHaveLength(1);
   });
 
-  it('W6-07 : seuls les rappels que l’app programme au même instant portent `localReminder` (RDV J-N et 08:00 du jour : jamais)', async () => {
+  it('W6-07 : chaque rappel dit à quelle heure, et depuis quel état, un téléphone a pu le programmer', async () => {
     const user = await createUser('push', { timezone: 'UTC' });
-    const animal = await prisma.animal.create({
-      data: { userId: user.id, speciesId: 5221172, name: 'Kaa' },
-    });
+    const animal = await createAnimal(user.id, 'Kaa');
     // Tous générés à 08:00 (UTC) le 10/03/2031 ; NOW = 08:03 : tous dus.
-    const routine = await prisma.routine.create({
-      data: {
-        animalId: animal.id,
-        name: 'Brumisation',
-        type: 'entretien',
-        frequency: 'daily',
-        schedule: { time: '08:00', recurrence: 'daily' },
-        createdAt: new Date('2031-03-01T00:00:00Z'),
-      },
+    const routine = await createRoutine(animal.id, {
+      name: 'Brumisation',
+      type: 'entretien',
     });
     const medication = await prisma.medication.create({
       data: {
@@ -229,55 +284,55 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
         startDate: new Date('2031-03-01T00:00:00Z'),
       },
     });
-    // RDV le 13 à 14:00 avec rappel J-3 (aujourd'hui 08:00) ; RDV du jour à 15:00 (08:00).
-    await prisma.vetAppointment.create({
-      data: {
-        animalId: animal.id,
-        vetName: 'Dr Loin',
-        date: new Date('2031-03-13T14:00:00Z'),
-        reminderDays: [3],
-      },
-    });
-    await prisma.vetAppointment.create({
-      data: {
-        animalId: animal.id,
-        vetName: 'Dr Jour',
-        date: new Date('2031-03-10T15:00:00Z'),
-        reminderDays: [],
-      },
-    });
-    // Type personnalisé (préférences) « Bain » à 08:00 : absent de l'Agenda.
-    await prisma.notificationPreference.update({
+    // Rendez-vous le 13 à 14:00, rappelé trois jours avant ; un autre le jour même à 15:00.
+    const appointment = (
+      vetName: string,
+      date: string,
+      reminderDays: number[],
+    ) =>
+      prisma.vetAppointment.create({
+        data: {
+          animalId: animal.id,
+          vetName,
+          date: new Date(date),
+          reminderDays,
+        },
+      });
+    const far = await appointment('Dr Loin', '2031-03-13T14:00:00Z', [3]);
+    await appointment('Dr Jour', '2031-03-10T15:00:00Z', []);
+    const prefs = await prisma.notificationPreference.update({
       where: { userId: user.id },
-      data: {
-        types: { Bain: true },
-        schedule: { start: '08:00', end: '23:59' },
-      },
+      data: { types: { Bain: true } },
     });
 
     const before = Date.now();
     await scheduler.runOnce(NOW);
     const payloads = pushesTo(user.id).map((c) => c[1]);
-    const byTitle = (title: string) => payloads.find((p) => p.title === title);
     expect(payloads).toHaveLength(5);
-
-    const at8 = new Date('2031-03-10T08:00:00Z');
-    expect(byTitle('Brumisation')?.localReminder).toEqual({
-      at: at8,
-      sourceUpdatedAt: routine.updatedAt,
-    });
-    expect(byTitle('Vermifuge (1)')?.localReminder).toEqual({
-      at: at8,
-      sourceUpdatedAt: medication.updatedAt,
-    });
-    // L'app ne programme qu'une notification à l'heure du RDV : J-3 et 08:00 du jour partent.
+    const at = new Date('2031-03-10T08:00:00Z');
+    // Les réglages de rappel ont changé en dernier : un téléphone synchronisé avant l'ignore.
+    const covered = [{ at, sourceUpdatedAt: prefs.updatedAt }];
     expect(
-      byTitle('Rendez-vous vétérinaire dans 3 jours : Dr Loin'),
-    ).not.toHaveProperty('localReminder');
+      Math.max(...[routine, medication, far].map((r) => r.updatedAt.getTime())),
+    ).toBeLessThanOrEqual(prefs.updatedAt.getTime());
     expect(
-      byTitle("Rendez-vous vétérinaire aujourd'hui : Dr Jour"),
-    ).not.toHaveProperty('localReminder');
-    expect(byTitle('Bain')).not.toHaveProperty('localReminder');
+      Object.fromEntries(payloads.map((p) => [p.title, p.localReminders])),
+    ).toEqual({
+      Brumisation: covered,
+      'Vermifuge (1)': covered,
+      'Rendez-vous vétérinaire dans 3 jours : Dr Loin': covered,
+      "Rendez-vous vétérinaire aujourd'hui à 15:00 : Dr Jour": covered,
+      Bain: covered,
+    });
+    // Le toucher peut ouvrir le soin précis.
+    expect(payloads.find((p) => p.title === 'Brumisation')?.data).toMatchObject(
+      {
+        careType: 'routine',
+        sourceId: routine.id,
+        animalId: animal.id,
+        scheduledAt: at.toISOString(),
+      },
+    );
 
     // Échéance du canal natif posée pour toute l'exécution.
     for (const p of payloads) {
@@ -344,7 +399,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     const valid = await stale(daily.id, 'Quotidien');
 
     await scheduler.runOnce(NOW);
-    expect(pushesTo(user.id).map((c) => c[1].title)).toEqual(['Quotidien']);
+    expect(pushesTo(user.id).map((c) => c[1].title)).toEqual(['Quotidien (1)']);
     const left = await prisma.notificationEvent.findMany({
       where: { id: { in: [wrongDay.id, stopped.id, valid.id] } },
       select: { id: true },
@@ -361,7 +416,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
       data: {
         userId: guest.id,
         types: {},
-        schedule: { start: '00:00', end: '23:59' },
+        schedule: {},
         deliveryChannel: 'both',
       },
     });
@@ -390,13 +445,9 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     expect(after?.notifiedAt).not.toBeNull();
   });
 
-  it('"both" sends e-mail and push; ignores events outside the window or already handled', async () => {
+  it('"both" sends e-mail and push; ignores future and handled events', async () => {
     const user = await createUser('both');
     const due = await createDueEvent(user.id);
-    const tooOld = await createDueEvent(
-      user.id,
-      new Date(NOW.getTime() - 11 * 60_000),
-    );
     const future = await createDueEvent(
       user.id,
       new Date(NOW.getTime() + 60_000),
@@ -412,7 +463,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     expect(mailsTo(user.email)).toHaveLength(1);
     expect(pushesTo(user.id)).toHaveLength(1);
     const rows = await prisma.notificationEvent.findMany({
-      where: { id: { in: [due.id, tooOld.id, future.id, done.id] } },
+      where: { id: { in: [due.id, future.id, done.id] } },
     });
     const notified = rows.filter((r) => r.notifiedAt).map((r) => r.id);
     expect(notified).toEqual([due.id]);
@@ -455,6 +506,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
         frequency: 'daily',
         // Heure LOCALE (Paris, heure d'hiver UTC+1) : 09:00 → 08:00Z.
         schedule: { time: '09:00', recurrence: 'daily' },
+        createdAt: new Date('2031-03-01T00:00:00Z'),
       },
     });
     // Même instant UTC pour un utilisateur de New York (heure d'été depuis le 9 mars 2031, UTC-4).
@@ -468,6 +520,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
         type: 'nourrissage',
         frequency: 'daily',
         schedule: { time: '04:00', recurrence: 'daily' },
+        createdAt: new Date('2031-03-01T00:00:00Z'),
       },
     });
 
@@ -492,7 +545,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
     const user = await createUser('push');
     const ev = await createDueEvent(user.id);
     let lockFreeDuringSend: boolean | undefined;
-    sendToUser.mockImplementation(async (userId) => {
+    deliver.mockImplementation(async (userId) => {
       if (userId === user.id) {
         // Pendant l'envoi, une autre instance doit pouvoir prendre le verrou.
         lockFreeDuringSend = await prisma.$transaction(async (tx) => {
@@ -502,7 +555,7 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
           return rows[0]?.locked === true;
         });
       }
-      return true;
+      return REACHED;
     });
 
     const res = await scheduler.runOnce(NOW);
@@ -530,15 +583,17 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
       moduleRef.get(GradeService),
       mail,
       push,
+      moduleRef.get(NotificationDeliveryService),
+      new CareChanges(),
     );
-    sendToUser.mockImplementation(async (userId) => {
-      if (userId !== user.id) return true;
+    deliver.mockImplementation(async (userId) => {
+      if (userId !== user.id) return REACHED;
       inFlight++;
       maxInFlight = Math.max(maxInFlight, inFlight);
       overlapping ??= other.runOnce(new Date(NOW.getTime() + 1_000));
       await new Promise((r) => setTimeout(r, 20));
       inFlight--;
-      return true;
+      return REACHED;
     });
 
     const res = await scheduler.runOnce(NOW);
@@ -592,6 +647,281 @@ describeDb('NotificationsSchedulerService (Prisma réel)', () => {
       where: { id: event.id },
     });
     expect(row.notifiedAt).toBeNull();
+  });
+
+  describe('aucun rappel perdu', () => {
+    const minutes = (n: number) => new Date(NOW.getTime() + n * 60_000);
+
+    it('serveur arrêté 45 minutes : un seul message, avec la dernière occurrence de chaque soin', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '07:30' });
+      await createRoutine(animal.id, { name: 'Balade', time: '07:45' });
+      await prisma.medication.create({
+        data: {
+          animalId: animal.id,
+          name: 'Collyre',
+          dose: '1',
+          frequency: 'every_x_hours',
+          intervalHours: 1,
+          startDate: new Date('2031-03-10T00:00:00Z'),
+          times: ['05:50'],
+        },
+      });
+
+      // Premier passage à 08:03 : 05:50, 06:50 et 07:50 sont passés pour le collyre.
+      await scheduler.runOnce(NOW);
+      expect(pushesTo(user.id)).toHaveLength(1);
+      const [, payload] = pushesTo(user.id)[0];
+      expect(payload.title).toBe('3 rappels de soins');
+      expect(payload.body).toBe(
+        'Repas (Moka) ; Balade (Moka) ; Collyre (1) (Moka)',
+      );
+      expect(payload.data).toMatchObject({ type: 'digest', count: 3 });
+
+      // Rien ne se répète au passage suivant.
+      await scheduler.runOnce(minutes(1));
+      expect(pushesTo(user.id)).toHaveLength(1);
+    });
+
+    it('seul rappel en retard : l’heure d’origine est dite', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '07:15' });
+      await scheduler.runOnce(NOW);
+      expect(pushesTo(user.id)[0][1]).toMatchObject({
+        title: 'Repas',
+        body: 'Moka, prévu à 07:15',
+      });
+    });
+
+    it('heures calmes : le rappel de 07:00 part à leur fin, le traitement à son heure', async () => {
+      const user = await createUser('push', {
+        timezone: 'UTC',
+        schedule: windowFromQuietHours({ start: '22:00', end: '08:30' }),
+      });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '07:58' });
+      await prisma.medication.create({
+        data: {
+          animalId: animal.id,
+          name: 'Insuline',
+          dose: '2 UI',
+          frequency: 'daily',
+          startDate: new Date('2031-03-01T00:00:00Z'),
+        },
+      });
+      await scheduler.runOnce(NOW);
+      expect(pushesTo(user.id).map((c) => c[1].title)).toEqual([
+        'Insuline (2 UI)',
+      ]);
+      await scheduler.tick(minutes(26)); // 08:29
+      expect(pushesTo(user.id)).toHaveLength(1);
+      await scheduler.tick(minutes(27)); // 08:30
+      expect(pushesTo(user.id).map((c) => c[1].title)).toEqual([
+        'Insuline (2 UI)',
+        'Repas',
+      ]);
+    });
+
+    it('routine créée à 08:01 pour 07:00 : aucun rappel « en retard »', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, {
+        time: '07:00',
+        createdAt: new Date('2031-03-10T08:01:00Z'),
+      });
+      await scheduler.runOnce(NOW);
+      expect(await eventsOf(user.id)).toHaveLength(0);
+      expect(pushesTo(user.id)).toHaveLength(0);
+    });
+  });
+
+  describe('rien d’inutile', () => {
+    it('rendez-vous annulé et animal archivé après la génération : rappels supprimés, pas envoyés', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const [kept, archived] = [
+        await createAnimal(user.id, 'Présent'),
+        await createAnimal(user.id, 'Parti'),
+      ];
+      await createRoutine(kept.id, { name: 'Repas' });
+      await createRoutine(archived.id, { name: 'Bain' });
+      const rdv = await prisma.vetAppointment.create({
+        data: {
+          animalId: kept.id,
+          vetName: 'Dr M',
+          date: new Date('2031-03-10T15:00:00Z'),
+          reminderDays: [],
+        },
+      });
+      const early = new Date('2031-03-10T06:00:00Z');
+      await scheduler.runOnce(early);
+      // Deux routines, et le rendez-vous à 08:00 puis deux heures avant.
+      expect(await eventsOf(user.id)).toHaveLength(4);
+
+      await prisma.vetAppointment.update({
+        where: { id: rdv.id },
+        data: { status: 'cancelled' },
+      });
+      await prisma.animal.update({
+        where: { id: archived.id },
+        data: { archivedAt: early },
+      });
+      await scheduler.runOnce(NOW);
+      expect(pushesTo(user.id).map((c) => c[1].title)).toEqual(['Repas']);
+      // Le rappel de 13:00 du rendez-vous annulé n'est plus montré non plus.
+      const listed = await moduleRef
+        .get(GradeService)
+        .getOrCreateTodayEvents(user.id, '2031-03-10');
+      expect(listed.map((e) => e.label)).toEqual(['Repas']);
+    });
+
+    it('au repos : aucune requête, jusqu’au prochain rappel ou au passage complet', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '08:20' });
+      await scheduler.runOnce(NOW);
+
+      const transaction = jest.spyOn(prisma, '$transaction');
+      const users = jest.spyOn(prisma.user, 'findMany');
+      const events = jest.spyOn(prisma.notificationEvent, 'findFirst');
+      try {
+        for (let m = 1; m < 17; m++) {
+          await expect(scheduler.tick(minutes(m))).resolves.toBeNull();
+        }
+        for (const spy of [transaction, users, events]) {
+          expect(spy).not.toHaveBeenCalled();
+        }
+        // 08:20 : rappel donné à l'heure.
+        await expect(scheduler.tick(minutes(17))).resolves.toMatchObject({
+          due: 1,
+        });
+        expect(pushesTo(user.id)).toHaveLength(1);
+        await expect(scheduler.tick(minutes(18))).resolves.toBeNull();
+        // Filet : passage complet au bout de 30 minutes.
+        await expect(
+          scheduler.tick(new Date(NOW.getTime() + FULL_PASS_EVERY_MS)),
+        ).resolves.toMatchObject({ locked: true });
+      } finally {
+        [transaction, users, events].forEach((spy) => spy.mockRestore());
+      }
+    });
+
+    it('soin ajouté entre deux passages : rappelé à l’heure, dès que le compte est signalé', async () => {
+      const user = await createUser('push', { timezone: 'UTC' });
+      await scheduler.runOnce(NOW);
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas', time: '08:10' });
+      await expect(scheduler.tick(minutes(1))).resolves.toBeNull();
+      moduleRef.get(CareChanges).mark(user.id);
+      await expect(scheduler.tick(minutes(2))).resolves.toMatchObject({
+        generated: 1,
+      });
+      await scheduler.tick(minutes(7));
+      expect(pushesTo(user.id)).toHaveLength(1);
+    });
+
+    const minutes = (n: number) => new Date(NOW.getTime() + n * 60_000);
+  });
+
+  describe('canaux', () => {
+    it('adresse non vérifiée : jamais d’e-mail, même demandé', async () => {
+      const user = await createUser('email', { emailVerifiedAt: null });
+      const other = await createUser('push', { emailVerifiedAt: null });
+      await createDueEvent(user.id);
+      await createDueEvent(other.id);
+      deliver.mockResolvedValue(NO_DEVICE);
+      await scheduler.runOnce(NOW);
+      expect(mailsTo(user.email)).toHaveLength(0);
+      expect(mailsTo(other.email)).toHaveLength(0);
+      expect(pushesTo(user.id)).toHaveLength(1); // le push prend le relais
+    });
+
+    it('push sans aucun appareil : e-mail de repli, sauf refus', async () => {
+      const user = await createUser('push');
+      const refused = await createUser('push', {
+        schedule: { emailFallback: false },
+      });
+      await createDueEvent(user.id);
+      await createDueEvent(refused.id);
+      deliver.mockResolvedValue(NO_DEVICE);
+      await scheduler.runOnce(NOW);
+      expect(mailsTo(user.email)).toHaveLength(1);
+      expect(mailsTo(refused.email)).toHaveLength(0);
+      const [event] = await eventsOf(user.id);
+      expect(event.notifiedAt).not.toBeNull();
+    });
+
+    it('push en échec : retenté avec un délai croissant, puis e-mail au dernier essai', async () => {
+      const user = await createUser('push');
+      const ev = await createDueEvent(user.id);
+      pushOnce(FAILED, user.id);
+      let at = NOW;
+      for (let i = 0; i < MAX_DELIVERY_ATTEMPTS; i++) {
+        expect(mailsTo(user.email)).toHaveLength(0);
+        await scheduler.runOnce(at);
+        expect(pushesTo(user.id)).toHaveLength(i + 1);
+        at = new Date(at.getTime() + 16 * 60_000);
+      }
+      expect(mailsTo(user.email)).toHaveLength(1);
+      const row = await prisma.notificationEvent.findUnique({
+        where: { id: ev.id },
+      });
+      expect(row?.notifiedAt).not.toBeNull();
+      await scheduler.runOnce(at);
+      expect(pushesTo(user.id)).toHaveLength(MAX_DELIVERY_ATTEMPTS);
+    });
+
+    it('plusieurs rappels à la même minute : un seul e-mail', async () => {
+      const user = await createUser('email', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      await createRoutine(animal.id, { name: 'Repas' });
+      await createRoutine(animal.id, { name: 'Voir https://exemple.test/x' });
+      await scheduler.runOnce(NOW);
+      expect(mailsTo(user.email)).toHaveLength(1);
+      const [, , data] = mailsTo(user.email)[0];
+      expect(data.label).toContain('Repas (Moka)');
+      expect(data.label).not.toContain('exemple.test');
+    });
+
+    it('plafond quotidien d’e-mails : les routines s’arrêtent, jamais un traitement', async () => {
+      const user = await createUser('email', { timezone: 'UTC' });
+      const animal = await createAnimal(user.id, 'Moka');
+      const past = await createDueEvent(
+        user.id,
+        new Date('2031-03-09T12:00:00Z'),
+      );
+      await prisma.notificationEvent.update({
+        where: { id: past.id },
+        data: { status: 'done' },
+      });
+      await prisma.notificationDelivery.createMany({
+        data: Array.from({ length: MAX_ROUTINE_EMAILS_PER_DAY }, (_, i) => ({
+          eventId: past.id,
+          channel: 'email',
+          version: i,
+          sentAt: new Date(NOW.getTime() - (i + 1) * 60_000),
+        })),
+      });
+      await createRoutine(animal.id, { name: 'Repas' });
+      await scheduler.runOnce(NOW);
+      expect(mailsTo(user.email)).toHaveLength(0);
+
+      await prisma.medication.create({
+        data: {
+          animalId: animal.id,
+          name: 'Insuline',
+          dose: '2 UI',
+          frequency: 'daily',
+          startDate: new Date('2031-03-01T00:00:00Z'),
+          times: ['08:10'],
+        },
+      });
+      await scheduler.runOnce(new Date('2031-03-10T08:10:00Z'));
+      expect(mailsTo(user.email).map((c) => c[2].label)).toEqual([
+        'Insuline (2 UI)',
+      ]);
+    });
   });
 
   it('honors both scheduler flags and remains disabled in tests', async () => {

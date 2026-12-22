@@ -15,6 +15,8 @@ interface Fixtures {
   medications?: unknown[];
   vaccinations?: unknown[];
   appointments?: unknown[];
+  events?: { status: string }[];
+  preferences?: { schedule?: unknown } & Record<string, unknown>;
 }
 
 function serviceWith(f: Fixtures): AgendaService {
@@ -22,6 +24,7 @@ function serviceWith(f: Fixtures): AgendaService {
     id: 'u1',
     locale: 'fr',
     timezone: f.timezone === undefined ? 'Europe/Paris' : f.timezone,
+    notificationPreferences: f.preferences ? [f.preferences] : [],
   };
   const prisma = {
     user: { findUnique: () => Promise.resolve(user) },
@@ -31,7 +34,17 @@ function serviceWith(f: Fixtures): AgendaService {
     vetAppointment: {
       findMany: () => Promise.resolve(f.appointments ?? []),
     },
-    notificationEvent: { findMany: () => Promise.resolve([]) },
+    notificationEvent: {
+      findMany: ({ where }: { where: { status?: { in: string[] } } }) =>
+        Promise.resolve(
+          (f.events ?? []).filter(
+            (e) => where.status?.in.includes(e.status) ?? true,
+          ),
+        ),
+    },
+    notificationPreference: {
+      findUnique: () => Promise.resolve(f.preferences ?? null),
+    },
   } as unknown as PrismaService;
   return new AgendaService(prisma);
 }
@@ -238,5 +251,143 @@ describe('AgendaService — douze mois', () => {
     const res = await svc.getAgenda('u1', '2028-01-01', '2028-12-31', NOW);
     expect(res.items).toHaveLength(MAX_AGENDA_ITEMS);
     expect(res.truncated).toBe(true);
+  });
+});
+
+describe('AgendaService : statut, oublis et rappels à programmer', () => {
+  const at = (iso: string) => new Date(iso);
+  const event = (
+    sourceKey: string,
+    scheduledAt: string,
+    over: Record<string, unknown> = {},
+  ) => ({
+    id: `ev-${scheduledAt}`,
+    sourceKey,
+    scheduledAt: at(scheduledAt),
+    status: 'pending',
+    snoozedUntil: null,
+    createdAt,
+    ...over,
+  });
+
+  it('statut de chaque occurrence ; soins oubliés des 7 derniers jours à part', async () => {
+    const svc = serviceWith({
+      routines: [routine('r1', { time: '08:00', recurrence: 'daily' })],
+      events: [
+        event('routine:r1', '2026-10-02T06:00:00.000Z', { status: 'done' }),
+        event('routine:r1', '2026-10-01T06:00:00.000Z', { status: 'skipped' }),
+        event('routine:r1', '2026-09-30T06:00:00.000Z', {
+          status: 'dismissed',
+        }),
+      ],
+    });
+    const res = await svc.getAgenda('u1', '2026-10-02', '2026-10-03', NOW, {
+      full: true,
+    });
+    expect(res.items.map((i) => [i.day, i.status, i.eventId])).toEqual([
+      ['2026-10-02', 'done', 'ev-2026-10-02T06:00:00.000Z'],
+      ['2026-10-03', 'pending', null],
+    ]);
+    expect(res.missed?.map((i) => i.day)).toEqual([
+      '2026-09-29',
+      '2026-09-28',
+      '2026-09-27',
+      '2026-09-26',
+      '2026-09-25',
+    ]);
+    expect(res.missed?.every((i) => i.late)).toBe(true);
+    // Période qui ne contient pas aujourd'hui : rien d'oublié à montrer.
+    const later = await svc.getAgenda('u1', '2026-11-01', '2026-11-02', NOW, {
+      full: true,
+    });
+    expect(later.missed).toEqual([]);
+  });
+
+  it('routine créée ou déplacée après l’heure : jamais « en retard »', async () => {
+    const svc = serviceWith({
+      routines: [
+        {
+          ...routine('créée', { time: '08:00', recurrence: 'daily' }),
+          createdAt: at('2026-10-02T09:00:00Z'),
+        },
+        {
+          ...routine('déplacée', { time: '08:00', recurrence: 'daily' }),
+          updatedAt: at('2026-10-02T09:00:00Z'),
+        },
+        routine('oubliée', { time: '08:00', recurrence: 'daily' }),
+      ],
+    });
+    const res = await svc.getAgenda('u1', '2026-10-02', '2026-10-02', NOW);
+    expect(res.items.map((i) => [i.sourceId, i.late])).toEqual([
+      ['déplacée', false],
+      ['oubliée', true],
+    ]);
+  });
+
+  it('un client d’une version précédente ne reçoit pas les rappels personnels', async () => {
+    const svc = serviceWith({
+      preferences: {
+        types: { Bain: true },
+        typeSchedules: { Bain: { time: '18:00', recurrence: 'daily' } },
+        createdAt,
+        updatedAt: createdAt,
+      },
+    });
+    const day = '2026-10-03';
+    expect((await svc.getAgenda('u1', day, day, NOW)).items).toEqual([]);
+    const full = await svc.getAgenda('u1', day, day, NOW, { full: true });
+    expect(full.items).toEqual([
+      expect.objectContaining({
+        type: 'reminder',
+        sourceId: 'Bain',
+        title: 'Bain',
+        animalId: null,
+        date: '2026-10-03T16:00:00.000Z',
+      }),
+    ]);
+  });
+
+  it('rappels : reports, heures calmes et soins déjà faits pris en compte, une seule fois par période', async () => {
+    const svc = serviceWith({
+      timezone: 'UTC',
+      routines: [
+        routine('soir', { time: '23:00', recurrence: 'daily' }),
+        routine('matin', { time: '09:00', recurrence: 'daily' }),
+      ],
+      preferences: {
+        types: {},
+        schedule: { start: '08:00', end: '21:59', chosen: true },
+        createdAt,
+        updatedAt: createdAt,
+      },
+      events: [
+        event('routine:matin', '2026-10-03T09:00:00.000Z', { status: 'done' }),
+        event('routine:matin', '2026-10-04T09:00:00.000Z', {
+          snoozedUntil: at('2026-10-04T09:30:00Z'),
+        }),
+      ],
+    });
+    const list = async (from: string, to: string) =>
+      (
+        await svc.getAgenda('u1', from, to, at('2026-10-03T00:30:00Z'), {
+          reminders: true,
+        })
+      ).reminders?.map((r) => [r.sourceId, r.at.slice(0, 16)]);
+    // Le rappel de 23:00 la veille sonne à la fin des heures calmes, le lendemain à 08:00.
+    const first = [
+      ['soir', '2026-10-03T08:00'],
+      ['soir', '2026-10-04T08:00'],
+      ['matin', '2026-10-04T09:30'],
+    ];
+    const second = [
+      ['soir', '2026-10-05T08:00'],
+      ['matin', '2026-10-05T09:00'],
+    ];
+    await expect(list('2026-10-03', '2026-10-04')).resolves.toEqual(first);
+    await expect(list('2026-10-05', '2026-10-05')).resolves.toEqual(second);
+    await expect(list('2026-10-03', '2026-10-05')).resolves.toEqual([
+      ...first,
+      ...second,
+    ]);
   });
 });

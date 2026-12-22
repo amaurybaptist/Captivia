@@ -1,6 +1,8 @@
 import { NotificationDeliveryService } from './notification-delivery.service';
 import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
+import { CareChanges, CareChangesInterceptor } from './care-changes';
 import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { NotificationsSchedulerService } from './notifications-scheduler.service';
@@ -21,6 +23,8 @@ import { MailModule } from '../mail/mail.module';
     DeviceTokensController,
   ],
   providers: [
+    CareChanges,
+    { provide: APP_INTERCEPTOR, useClass: CareChangesInterceptor },
     NotificationDeliveryService,
     NotificationsService,
     NotificationsSchedulerService,
