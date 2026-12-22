@@ -324,6 +324,27 @@ describe('AgendaService : statut, oublis et rappels à programmer', () => {
     ]);
   });
 
+  it('« en retard » une heure après l’heure prévue, ou dès le lendemain', async () => {
+    const svc = serviceWith({
+      routines: [routine('soir', { time: '23:30', recurrence: 'daily' })],
+    });
+    // 23:30 à Paris = 21:30 UTC.
+    const lateAt = async (now: string) =>
+      (await svc.getAgenda('u1', '2026-10-02', '2026-10-02', at(now))).items[0]
+        .late;
+    expect(await lateAt('2026-10-02T21:29:00Z')).toBe(false);
+    expect(await lateAt('2026-10-02T21:50:00Z')).toBe(false);
+    expect(await lateAt('2026-10-02T22:10:00Z')).toBe(true);
+    const morning = serviceWith({
+      routines: [routine('matin', { time: '08:00', recurrence: 'daily' })],
+    });
+    const morningLate = async (now: string) =>
+      (await morning.getAgenda('u1', '2026-10-02', '2026-10-02', at(now)))
+        .items[0].late;
+    expect(await morningLate('2026-10-02T06:59:00Z')).toBe(false);
+    expect(await morningLate('2026-10-02T07:01:00Z')).toBe(true);
+  });
+
   it('un client d’une version précédente ne reçoit pas les rappels personnels', async () => {
     const svc = serviceWith({
       preferences: {

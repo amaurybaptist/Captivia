@@ -71,6 +71,8 @@ export const MAX_MISSED_ITEMS = 200;
 const FEED_PAST_DAYS = 7;
 const FEED_FUTURE_DAYS = 84;
 const FEED_LONG_DAYS = 400;
+/** Un soin du jour est « en retard » une heure après la sienne, pas à la minute. */
+const LATE_GRACE_MS = 3_600_000;
 /** Animaux rendus par la vue d'ensemble. */
 const OVERVIEW_ANIMALS = 500;
 const TOKEN_REGEX = /^[A-Za-z0-9_-]{20,128}$/;
@@ -208,6 +210,16 @@ export interface AgendaOptions {
   full?: boolean;
   /** Liste des rappels à programmer sur l'appareil. */
   reminders?: boolean;
+}
+
+function isPast(
+  care: { at: Date; day: string; allDay?: boolean },
+  { now, timeZone }: { now: Date; timeZone: string },
+): boolean {
+  return (
+    care.day < localDay(now, timeZone) ||
+    (!care.allDay && care.at.getTime() < now.getTime() - LATE_GRACE_MS)
+  );
 }
 
 /** Sans les rappels personnels : un client d'une version précédente ne connaît pas ce type. */
@@ -713,10 +725,11 @@ export class AgendaService {
                     ? a.status
                     : 'pending';
                 const date = a.date.toISOString();
+                const day = localDay(a.date, timeZone);
                 return {
                   id: `${type}:${a.id}:${date}`,
                   date,
-                  day: localDay(a.date, timeZone),
+                  day,
                   allDay: false,
                   type,
                   kind: null,
@@ -728,7 +741,9 @@ export class AgendaService {
                       .filter((v): v is string => !!v)
                       .join(' - ') || null,
                   status,
-                  late: status === 'pending' && a.date < now,
+                  late:
+                    status === 'pending' &&
+                    isPast({ at: a.date, day }, { now, timeZone }),
                   sourceId: a.id,
                   eventId: null,
                   snoozedUntil: null,
@@ -874,9 +889,7 @@ export class AgendaService {
       event?.status === 'done' || event?.status === 'skipped'
         ? event.status
         : 'pending';
-    const past = allDay
-      ? day < localDay(ctx.now, ctx.timeZone)
-      : at.getTime() < ctx.now.getTime();
+    const past = isPast({ at, day, allDay }, ctx);
     // Horaire changé (ou routine réactivée) après cette heure, jamais annoncée : pas un oubli.
     const editedSince =
       !!source.updatedAt &&

@@ -28,7 +28,10 @@ export interface AgendaItem {
   /** Précision facultative (notes du médicament, motif / lieu du RDV…). */
   detail: string | null;
   status: AgendaItemStatus;
-  /** À faire, heure passée. Faux pour un soin modifié après son heure et jamais annoncé. */
+  /**
+   * À faire, heure passée depuis plus d'une heure (ou jour passé). Faux pour un soin modifié après
+   * son heure et jamais annoncé.
+   */
   late: boolean;
   /** Id de la routine / du médicament / de la vaccination / du RDV / du sujet d'origine. */
   sourceId: string;
