@@ -170,6 +170,10 @@ jobs:
         env:
           NEXT_PUBLIC_API_URL: https://api.example.com
         run: npm run build
+      # Poids par page (scripts, HTML, polices préchargées) lu dans le build : docs/CI.md.
+      - name: Budget des pages
+        working-directory: frontend
+        run: npm run budget:check
 
   # Images Docker de production : on vérifie seulement qu'elles se construisent (pas de push).
   # Image Docker (≈ 7 min) : construite sur main et en manuel seulement ; Render la
