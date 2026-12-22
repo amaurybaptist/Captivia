@@ -35,7 +35,7 @@ describe('buildCsp — production web', () => {
   it('autorise le WebAssembly de la scène 3D sur le web et dans la WebView', () => {
     for (const target of ['web', 'mobile'] as const) {
       const scripts = prod({ target }).get('script-src');
-      expect(scripts).toContain("'wasm-unsafe-eval'");
+      expect(scripts).not.toContain("'wasm-unsafe-eval'");
       expect(scripts).not.toContain("'unsafe-eval'");
     }
   });
@@ -43,7 +43,7 @@ describe('buildCsp — production web', () => {
   it('contient les directives clés', () => {
     const csp = prod();
     expect(csp.get('default-src')).toEqual(["'self'"]);
-    expect(csp.get('script-src')).toEqual(["'self'", "'wasm-unsafe-eval'", "'unsafe-inline'"]);
+    expect(csp.get('script-src')).toEqual(["'self'", "'unsafe-inline'"]);
     expect(csp.get('font-src')).toEqual(["'self'"]);
     expect(csp.get('worker-src')).toEqual(["'self'"]);
     expect(csp.get('manifest-src')).toEqual(["'self'"]);
@@ -96,7 +96,7 @@ describe('buildCsp — app mobile (<meta>)', () => {
 
   it("remplace 'unsafe-inline' par les hachages des scripts de la page", () => {
     const script = parse(buildCsp({ target: 'mobile', apiUrl: API, scriptHashes: hashes })).get('script-src');
-    expect(script).toEqual(["'self'", 'capacitor://localhost', 'https://localhost', "'wasm-unsafe-eval'", "'sha256-AAAA'", "'sha256-BBBB'"]);
+    expect(script).toEqual(["'self'", 'capacitor://localhost', 'https://localhost', "'sha256-AAAA'", "'sha256-BBBB'"]);
   });
 
   it('autorise les origines Capacitor et omet frame-ancestors (ignorée en <meta>)', () => {

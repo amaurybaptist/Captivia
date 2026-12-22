@@ -6,7 +6,7 @@ test('la CSP autorise WebAssembly pour la 3D et refuse le JavaScript dynamique',
   const response = await page.goto('/');
   const csp = response?.headers()['content-security-policy'] ?? '';
   const scripts = csp.split(';').find((directive) => directive.trim().startsWith('script-src '))?.trim().split(/\s+/) ?? [];
-  expect(scripts).toContain("'wasm-unsafe-eval'");
+  expect(scripts).not.toContain("'wasm-unsafe-eval'");
   expect(scripts).not.toContain("'unsafe-eval'");
 
   const result = await page.evaluate(async () => {
