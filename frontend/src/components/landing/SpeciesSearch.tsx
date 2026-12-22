@@ -1,10 +1,12 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { api, type SearchSpeciesFilters } from '@/lib/api';
 import { Link } from '@/i18n/navigation';
 import { speciesPath } from '@/lib/platform';
+import { groupLabelKey, normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { Button } from '@/components/ui/Button';
 import { cx } from '@/components/ui/cx';
 
@@ -14,26 +16,7 @@ const GROUPS = ['Mammalia', 'Aves', 'Reptilia', 'Amphibia', 'Actinopterygii', 'I
 const PAGE_SIZE = 24;
 const SUGGEST_DELAY_MS = 300;
 
-interface SpeciesSearchResult {
-  key: number;
-  scientificName: string;
-  canonicalName?: string;
-  vernacularNames?: string[];
-  class?: string;
-  order?: string;
-  family?: string;
-  rank?: string;
-  iucnStatus?: string;
-}
-
-function isSpeciesSearchResult(value: unknown): value is SpeciesSearchResult {
-  if (typeof value !== 'object' || value === null) return false;
-  const candidate = value as Record<string, unknown>;
-  return typeof candidate.key === 'number' && typeof candidate.scientificName === 'string';
-}
-
-const normalize = (results: unknown[] | undefined) => (results ?? []).filter(isSpeciesSearchResult);
-const displayName = (s: SpeciesSearchResult) => s.vernacularNames?.[0] || s.canonicalName || s.scientificName;
+const normalize = (results: unknown[] | undefined) => (results ?? []).map(normalizeSpeciesResult).filter((s): s is SpeciesSummary => s !== null);
 
 /**
  * Recherche de fiches espèces (fonction réelle de l'API) : champ libellé, suggestions pendant la
@@ -42,17 +25,18 @@ const displayName = (s: SpeciesSearchResult) => s.vernacularNames?.[0] || s.cano
  */
 export function SpeciesSearch() {
   const t = useTranslations();
+  const locale = useLocale();
   const inputId = useId();
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<string | null>(null);
-  const [results, setResults] = useState<SpeciesSearchResult[]>([]);
+  const [results, setResults] = useState<SpeciesSummary[]>([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
   /** Requête des résultats affichés (« Voir plus » la reprend, même si le champ a changé). */
   const [searchedQuery, setSearchedQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [suggestions, setSuggestions] = useState<SpeciesSearchResult[] | null>(null);
+  const [suggestions, setSuggestions] = useState<SpeciesSummary[] | null>(null);
   /** Une recherche a répondu : sans résultat, on le dit. */
   const [searched, setSearched] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -63,11 +47,12 @@ export function SpeciesSearch() {
   /** Dernière recherche : une réponse en retard n'écrase pas la suivante. */
   const searchRequest = useRef(0);
 
-  const groupLabel = (value?: string) => {
-    if (!value) return '';
+  const groupLabel = (value: string) => {
     const key = `home.taxonomy.${value}`;
     return t.has(key) ? t(key) : value;
   };
+  const displayOf = (s: SpeciesSummary) => speciesDisplayName(locale, s.commonNameFr, s.latin, s.names);
+  const groupOf = (s: SpeciesSummary) => (s.group ? t(groupLabelKey(s.group, s.silhouette)) : null);
 
   const cancelSuggestions = () => {
     suggestRequest.current += 1;
@@ -197,19 +182,23 @@ export function SpeciesSearch() {
             ) : (
               <ul aria-label={t('landing.search.suggestions')} className="m-0 list-none p-1">
                 {suggestions.map((s) => (
-                  <li key={s.key}>
+                  <li key={s.id}>
                     <Link
-                      href={speciesPath(s.key)}
+                      href={speciesPath(s.id)}
                       onClick={closeSuggestions}
                       className="flex min-h-11 items-baseline justify-between gap-3 rounded-control px-3 py-2 text-ink no-underline hover:bg-sunken"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate font-medium">{displayName(s)}</span>
-                        <i lang="la" className="latin block truncate text-ui text-ink-2">
-                          {s.scientificName}
-                        </i>
+                        <span className="block truncate font-medium">
+                          <SpeciesName display={displayOf(s)} />
+                        </span>
+                        {displayOf(s).isLatin ? null : (
+                          <i lang="la" className="latin block truncate text-ui text-ink-2">
+                            {s.latin}
+                          </i>
+                        )}
                       </span>
-                      {s.class ? <span className="shrink-0 text-meta text-ink-2">{groupLabel(s.class)}</span> : null}
+                      {s.group ? <span className="shrink-0 text-meta text-ink-2">{groupOf(s)}</span> : null}
                     </Link>
                   </li>
                 ))}
@@ -263,23 +252,23 @@ export function SpeciesSearch() {
             </div>
             <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((s) => (
-                <li key={s.key}>
+                <li key={s.id}>
                   <Link
-                    href={speciesPath(s.key)}
+                    href={speciesPath(s.id)}
                     data-testid="species-result"
                     className="grid h-full gap-1 rounded-card border border-line bg-surface p-4 text-ink no-underline transition-colors hover:border-line-field"
                   >
-                    <span className="font-display text-h4 font-semibold">{displayName(s)}</span>
-                    <span className="text-ui text-ink-2">
-                      <i lang="la" className="latin">
-                        {s.scientificName}
-                      </i>
+                    <span className="font-display text-h4 font-semibold">
+                      <SpeciesName display={displayOf(s)} />
                     </span>
-                    {s.class || s.order || s.family ? (
-                      <span className="font-mono text-meta text-ink-2">
-                        {[groupLabel(s.class), s.order, s.family].filter(Boolean).join(' · ')}
+                    {displayOf(s).isLatin ? null : (
+                      <span className="text-ui text-ink-2">
+                        <i lang="la" className="latin">
+                          {s.latin}
+                        </i>
                       </span>
-                    ) : null}
+                    )}
+                    {s.group ? <span className="text-meta text-ink-2">{groupOf(s)}</span> : null}
                   </Link>
                 </li>
               ))}

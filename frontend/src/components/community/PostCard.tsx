@@ -1,5 +1,6 @@
 'use client';
 
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Flag, Heart, MessageCircle, PawPrint, Pencil, Share2, Trash2, UserX, type LucideIcon } from 'lucide-react';
@@ -219,7 +220,7 @@ export default function PostCard({
             <span>
               <span className="font-medium text-ink">{post.animal.name}</span>
               {' · '}
-              {species.isLatin ? null : `${species.name} `}
+              {species.isLatin ? null : <><SpeciesName display={species} />{' '}</>}
               <i lang="la" className="latin">
                 {post.animal.scientificName}
               </i>

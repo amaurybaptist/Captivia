@@ -7,8 +7,6 @@ export interface EquipmentContext {
   category: string;
   habitats: {
     habitatType: string | null;
-    activityEnrichment: string | null;
-    lightNeeds: string | null;
     sources: Prisma.JsonValue | null;
   }[];
 }
@@ -26,6 +24,54 @@ export const DOG_EQUIPMENT_SOURCE =
   'https://www.gov.uk/government/publications/code-of-practice-for-the-welfare-of-dogs';
 export const CAT_EQUIPMENT_SOURCE =
   'https://www.gov.uk/government/publications/code-of-practice-for-the-welfare-of-cats';
+
+/** Libellé générique d'une catégorie : traduit par le site (`labelKey`), en français pour les autres clients. */
+export const EQUIPMENT_LABELS: Readonly<
+  Record<string, { label: string; labelKey: string }>
+> = {
+  terrarium: { label: 'Terrarium adapté à l’espèce', labelKey: 'terrarium' },
+  vivarium: { label: 'Vivarium adapté à l’espèce', labelKey: 'vivarium' },
+  aquarium: { label: 'Aquarium adapté à l’espèce', labelKey: 'aquarium' },
+  aquaterrarium: {
+    label: 'Aquaterrarium adapté à l’espèce',
+    labelKey: 'aquaterrarium',
+  },
+  cage: { label: 'Cage adaptée à l’espèce', labelKey: 'cage' },
+  voliere: { label: 'Volière adaptée à l’espèce', labelKey: 'aviary' },
+  enclos: { label: 'Enclos adapté à l’espèce', labelKey: 'enclosure' },
+  bassin: { label: 'Bassin adapté à l’espèce', labelKey: 'pond' },
+  chauffage: {
+    label: 'Chauffage réglé par un thermostat',
+    labelKey: 'heating',
+  },
+  uvb: { label: 'Éclairage UVB', labelKey: 'uvb' },
+  substrat: { label: 'Substrat pour le sol', labelKey: 'substrate' },
+  cachette: { label: 'Cachettes', labelKey: 'hides' },
+  gamelle: { label: 'Gamelle d’eau', labelKey: 'waterBowl' },
+  branche: { label: 'Branches pour grimper', labelKey: 'branches' },
+  filtration: { label: 'Filtre', labelKey: 'filter' },
+  plateforme: {
+    label: 'Plateforme pour sortir de l’eau',
+    labelKey: 'baskingPlatform',
+  },
+  thermostat: { label: 'Thermostat', labelKey: 'thermostat' },
+  thermometre: {
+    label: 'Thermomètre et hygromètre',
+    labelKey: 'thermometer',
+  },
+};
+
+/** Logements : une fiche qui en cite un ne reçoit pas celui déduit de son habitat. */
+export const HOUSING: readonly string[] = [
+  'cage',
+  'terrarium',
+  'vivarium',
+  'aquarium',
+  'aquaterrarium',
+  'voliere',
+  'enclos',
+  'bassin',
+];
 
 /** Les races ont le même nom scientifique que leur espèce ; aucun test sur « chat »/« chien » dans le nom commun. */
 export function domesticGroup(scientificName: string): 'dog' | 'cat' | null {
@@ -67,37 +113,15 @@ export function equipmentDefaults(species: EquipmentContext): {
   // Sans habitat documenté, aucun équipement d'une autre espèce n'est proposé.
   const habitat = species.habitats[0];
   if (!habitat) return { recommendations, sources };
-  const housing: Record<string, [string, string]> = {
-    terrarium: ['Terrarium adapté à l’espèce', 'terrarium'],
-    vivarium: ['Vivarium adapté à l’espèce', 'vivarium'],
-    aquarium: ['Aquarium adapté à l’espèce', 'aquarium'],
-    aquaterrarium: ['Aquaterrarium adapté à l’espèce', 'aquaterrarium'],
-    cage: ['Cage adaptée à l’espèce', 'cage'],
-    voliere: ['Volière adaptée à l’espèce', 'aviary'],
-    enclos: ['Enclos adapté à l’espèce', 'enclosure'],
-    bassin: ['Bassin adapté à l’espèce', 'pond'],
-  };
   const type = habitat.habitatType
     ? habitat.habitatType
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
     : null;
-  const enclosure = type ? housing[type] : undefined;
-  if (enclosure && type) {
-    add(type, enclosure[0], enclosure[1]);
-  }
-  // On conserve les aménagements de la fiche sourcée, sans inventer de dimensions ni d'accessoires universels.
-  if (
-    habitat.activityEnrichment &&
-    /perchoir|branche|cachette|plante|roue|substrat|abri/i.test(
-      habitat.activityEnrichment,
-    )
-  ) {
-    add('decoration', habitat.activityEnrichment);
-  }
-  if (habitat.lightNeeds && /uvb/i.test(habitat.lightNeeds)) {
-    add('uvb', habitat.lightNeeds);
+  // L'habitat seul : aménagements et éclairage de la fiche sont des phrases, lues dans « Habitat ».
+  if (type && HOUSING.includes(type)) {
+    add(type, EQUIPMENT_LABELS[type].label, EQUIPMENT_LABELS[type].labelKey);
   }
   if (Array.isArray(habitat.sources)) {
     sources.push(

@@ -7,7 +7,8 @@ import { api, type Animal, type AnimalMeasurement } from '@/lib/api';
 import { sortByDateDesc } from '@/lib/carnet';
 import { dayKey, localDayKey } from '@/lib/dates';
 import { formatWeight, fromKilograms, toKilograms, type WeightUnit } from '@/lib/weight';
-import { Field, cx, type SilhouetteKind } from '@/components/ui';
+import { Field, cx } from '@/components/ui';
+import type { AnimalClass } from '@/lib/animal-class';
 import WeightChart from '@/components/WeightChart';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
@@ -35,7 +36,7 @@ interface Props {
   now: Date;
   notify: Notify;
   /** Classe de l'animal : repère une première pesée saisie dans la mauvaise unité. */
-  kind: SilhouetteKind;
+  kind: AnimalClass;
   unit: WeightUnit;
   onUnitChange: (unit: WeightUnit) => void;
   readOnly?: boolean;

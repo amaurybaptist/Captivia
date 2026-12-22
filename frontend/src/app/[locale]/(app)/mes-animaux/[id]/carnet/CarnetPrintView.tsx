@@ -10,12 +10,14 @@ import { buildCarnetHtml, canShareCarnetOnWeb, carnetFileName, shareCarnetOnWeb 
 import { addMonths, dayKey, formatDay, localDayKey } from '@/lib/dates';
 import { breedingCounted, breedingEventKey } from '@/lib/breeding';
 import { frequencyText, nextIntakeText, treatmentState } from '@/lib/medications';
-import { commonName, latinName, type SpeciesSheet } from '@/lib/today';
+import { animalClassOf } from '@/lib/animal-class';
+import { latinName, sheetDisplayName, type SpeciesSheet } from '@/lib/today';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { animalDetailPath, isNative } from '@/lib/platform';
 import { loginHref } from '@/lib/return-path';
 import { isShareCancelled, saveOrShareFile } from '@/lib/save-file';
 import { formatWeight, weightUnitOf } from '@/lib/weight';
-import { Button, Skeleton, SkeletonGroup, buttonClasses, silhouetteKindOf } from '@/components/ui';
+import { Button, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
 import PrintCurve from './PrintCurve';
 import { CARNET_CSS } from './print-styles';
 
@@ -133,7 +135,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
         setCarnet(data);
         setStatus('ready');
         try {
-          const info = (await api.getSpecies(String(data.animal.speciesId))) as SpeciesInfo;
+          const info = (await api.getSpecies(String(data.animal.speciesId), locale)) as SpeciesInfo;
           if (!cancelled) setSpecies(info);
         } catch {
           // Nom d'espèce facultatif : le carnet reste utilisable sans.
@@ -147,7 +149,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, user, token, id, router, attempt]);
+  }, [authLoading, user, token, id, router, attempt, locale]);
 
   // Le titre du document devient le nom de fichier proposé par « Enregistrer en PDF ».
   const animalName = carnet?.animal.name;
@@ -273,11 +275,10 @@ export default function CarnetPrintView({ id }: { id: string }) {
     const { animal } = carnet;
     // Nom commun dans la langue du carnet, puis le binôme latin sans l'autorité (« Linnaeus, 1758 »).
     const latin = latinName(species);
-    const common = commonName(species, locale);
-    const speciesName = common ?? latin;
-    const scientific = common && latin && latin !== common ? latin : undefined;
+    const speciesName = sheetDisplayName(species, locale);
+    const scientific = speciesName && !speciesName.isLatin ? latin : undefined;
     const edited = fmtDateTime(carnet.exportedAt ?? new Date().toISOString()) ?? '';
-    const kind = silhouetteKindOf(species?.class || species?.profile?.category);
+    const kind = animalClassOf(species?.class, species?.profile?.category);
     const lastKg = view.measurements.find((m) => m.weightKg != null)?.weightKg;
     const unit = weightUnitOf(animal.id, lastKg, kind);
     const height = new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter', maximumFractionDigits: 1 });
@@ -342,7 +343,7 @@ export default function CarnetPrintView({ id }: { id: string }) {
               <div>
                 <dt>{t('animals.species')}</dt>
                 <dd>
-                  {speciesName ?? `#${animal.speciesId}`}
+                  {speciesName ? <SpeciesName display={speciesName} /> : `#${animal.speciesId}`}
                   {scientific && (
                     <em className="carnet-latin" lang="la">
                       {' '}({scientific})

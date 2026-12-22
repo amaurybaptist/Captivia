@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactElement, ReactNode } from 'react';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import de from '../../../../messages/de.json';
 import fr from '../../../../messages/fr.json';
 import { ApiError, api } from '@/lib/api';
@@ -148,9 +148,9 @@ describe('photos entières', () => {
 });
 
 describe('carte de publication', () => {
-  const kaa = { name: 'Kaa', species: 'Boa constricteur', scientificName: 'Boa constrictor' };
+  const kaa = { name: 'Kaa', species: 'Boa constricteur', names: { de: 'Abgottschlange' }, scientificName: 'Boa constrictor' };
 
-  it('l’espèce suit la langue du lecteur : jamais un nom français hors du français', () => {
+  it('l’espèce suit la langue du lecteur ; sans traduction, le nom français est annoncé comme tel', () => {
     const { unmount } = show(<PostCard post={post({ animal: kaa })} token="t" />);
     expect(screen.getByText(/Boa constricteur/)).toBeInTheDocument();
     unmount();
@@ -160,7 +160,15 @@ describe('carte de publication', () => {
       </Social>,
     );
     expect(screen.queryByText(/Boa constricteur/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Abgottschlange/)).toBeInTheDocument();
     expect(screen.getByText(/Boa constrictor/)).toBeInTheDocument();
+    cleanup();
+    render(
+      <Social messages={de} locale="de">
+        <PostCard post={post({ animal: { ...kaa, names: {} } })} token="t" />
+      </Social>,
+    );
+    expect(screen.getByText('Boa constricteur')).toHaveAttribute('lang', 'fr');
   });
 
   it('« modifié » n’apparaît que sur une publication modifiée ; partager transmet la publication', () => {

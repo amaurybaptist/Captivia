@@ -833,6 +833,7 @@ describe('Communauté (E2E)', () => {
       expect(question.animal).toEqual({
         name: 'Pixel',
         species: expect.any(String),
+        names: expect.any(Object),
         scientificName: expect.any(String),
       });
       expect(question.speciesCategory).toBe('REPTILE'); // déduite de l'espèce

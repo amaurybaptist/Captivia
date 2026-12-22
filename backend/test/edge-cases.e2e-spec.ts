@@ -304,9 +304,15 @@ describe('Edge Cases Tests', () => {
   describe('Pagination Edge Cases', () => {
     it('should handle offset beyond available results', () => {
       return request(httpServer(app))
-        .get('/species/search?q=gecko&offset=100000')
+        .get('/species/search?q=gecko&offset=10000')
         .expect(200);
     }, 30000);
+
+    it('refuse un décalage hors des bornes', () => {
+      return request(httpServer(app))
+        .get('/species/search?q=gecko&offset=100000')
+        .expect(400);
+    });
 
     it('should handle pagination at exact boundary', () => {
       // q=gecko : profil seed local (1 résultat) ; offset 20 dépasse → fallback GBIF.

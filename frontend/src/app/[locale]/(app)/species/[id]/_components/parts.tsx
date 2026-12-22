@@ -5,9 +5,13 @@
  * (dl), sources en note, libellés de valeurs éditoriales et plages chiffrées.
  */
 import type { ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { Card, ExternalLink, cx } from '@/components/ui';
-import type { SourceRef } from './types';
+import { SpeciesName } from '@/components/species/SpeciesName';
+import { speciesPath } from '@/lib/platform';
+import { speciesDisplayName } from '@/lib/species';
+import type { InheritedFrom, SourceRef } from './types';
 
 type T = ReturnType<typeof useTranslations>;
 
@@ -32,6 +36,46 @@ export function valueLabel(t: T, group: string, value: string | null | undefined
   if (t.has(key)) return t(key);
   const raw = value.trim();
   return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+/** Valeur du vocabulaire de la fiche : traduite si elle est connue, sinon citée dans sa langue. */
+export function EditorialValue({ group, value, lang }: { group: string; value: string | null | undefined; lang?: string }) {
+  const t = useTranslations();
+  const label = valueLabel(t, group, value);
+  if (!label) return null;
+  const translated = t.has(`species.values.${group}.${valueKey(value!)}`);
+  return !translated && lang ? <span lang={lang}>{label}</span> : <>{label}</>;
+}
+
+/** Langue à annoncer pour un texte rédigé : `undefined` quand c'est celle de l'app. */
+export function useContentLang(contentLocale: string | null | undefined): string | undefined {
+  const locale = useLocale();
+  const lang = contentLocale || 'fr';
+  return lang === locale ? undefined : lang;
+}
+
+/**
+ * Ce qu'il faut savoir avant de lire une section : texte resté en français dans une app en une
+ * autre langue, repères repris de l'espèce par une race.
+ */
+export function ContentNotes({ contentLocale, inheritedFrom }: { contentLocale?: string | null; inheritedFrom?: InheritedFrom | null }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const inFrench = useContentLang(contentLocale) === 'fr';
+  if (!inFrench && !inheritedFrom) return null;
+  return (
+    <div className="grid gap-1 text-ui text-ink-2">
+      {inheritedFrom ? (
+        <p className="m-0">
+          {t('species.inherited')}{' '}
+          <Link href={speciesPath(inheritedFrom.speciesId)} className="text-accent-text underline decoration-1 underline-offset-2">
+            <SpeciesName display={speciesDisplayName(locale, inheritedFrom.commonNameFr, inheritedFrom.scientificName, inheritedFrom.names)} />
+          </Link>
+        </p>
+      ) : null}
+      {inFrench ? <p className="m-0">{t('species.contentInFrench')}</p> : null}
+    </div>
+  );
 }
 
 export { formatRange } from '@/lib/units';
@@ -63,6 +107,8 @@ export interface FactItem {
   mono?: boolean;
   /** Occupe toute la largeur (texte long). */
   wide?: boolean;
+  /** Langue de la valeur, si ce n'est pas celle de l'app. */
+  lang?: string;
 }
 
 /** Repères d'une section : libellé discret, valeur à l'encre ; deux colonnes au-delà de 640 px. */
@@ -74,7 +120,7 @@ export function FactList({ items, label }: { items: Array<FactItem | null | fals
       {facts.map((fact, i) => (
         <div key={i} className={cx('grid content-start gap-1', fact.wide && 'sm:col-span-2')}>
           <dt className="text-meta text-ink-2">{fact.label}</dt>
-          <dd className={cx('m-0 text-body text-ink', fact.mono && 'font-mono')}>{fact.value}</dd>
+          <dd lang={fact.lang} className={cx('m-0 max-w-prose text-body text-ink', fact.mono && 'font-mono')}>{fact.value}</dd>
         </div>
       ))}
     </dl>
@@ -125,7 +171,7 @@ export function SourceNote({ sources }: { sources: Array<SourceRef | string> | n
 }
 
 /** Liste à puces fines (aliments, permis, restrictions). */
-export function InkList({ items, marker = 'dot' }: { items: string[]; marker?: 'dot' | 'cross' }) {
+export function InkList({ items, marker = 'dot', lang }: { items: string[]; marker?: 'dot' | 'cross'; lang?: string }) {
   return (
     <ul className="m-0 grid list-none gap-1.5 p-0">
       {items.map((item, i) => (
@@ -133,7 +179,7 @@ export function InkList({ items, marker = 'dot' }: { items: string[]; marker?: '
           <span aria-hidden="true" className="font-mono text-ink-2">
             {marker === 'cross' ? '×' : '·'}
           </span>
-          <span>{item}</span>
+          <span lang={lang}>{item}</span>
         </li>
       ))}
     </ul>

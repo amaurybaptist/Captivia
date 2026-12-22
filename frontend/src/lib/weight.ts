@@ -3,7 +3,7 @@
  * pèse au gramme, un chien au kilo : l'unité est celle choisie pour cet animal, sinon celle que
  * suggère sa dernière pesée, sinon celle de sa classe.
  */
-import type { SilhouetteKind } from '@/components/ui/AnimalSilhouette';
+import type { AnimalClass } from '@/lib/animal-class';
 
 export type WeightUnit = 'g' | 'kg';
 
@@ -27,12 +27,12 @@ export function saveWeightUnit(animalId: string, unit: WeightUnit): void {
   }
 }
 
-export function defaultWeightUnit(lastKg: number | null | undefined, kind: SilhouetteKind = 'other'): WeightUnit {
+export function defaultWeightUnit(lastKg: number | null | undefined, kind: AnimalClass = 'other'): WeightUnit {
   if (typeof lastKg === 'number' && lastKg > 0) return lastKg >= 1 ? 'kg' : 'g';
   return kind === 'mammal' ? 'kg' : 'g';
 }
 
-export function weightUnitOf(animalId: string, lastKg: number | null | undefined, kind?: SilhouetteKind): WeightUnit {
+export function weightUnitOf(animalId: string, lastKg: number | null | undefined, kind?: AnimalClass): WeightUnit {
   return readWeightUnit(animalId) ?? defaultWeightUnit(lastKg, kind);
 }
 

@@ -75,6 +75,9 @@ const webConfig: NextConfig = {
       // Ancienne adresse de l'atelier d'habitat (favoris, liens déjà partagés) ; `?animal=` est gardé.
       { source: '/guide', destination: '/habitat', permanent: true },
       { source: '/:locale(en|es|de|it|pt)/guide', destination: '/:locale/habitat', permanent: true },
+      // « /species » sans identifiant n'est une page que dans l'app mobile (`/species/?id=`).
+      { source: '/species', destination: '/especes', permanent: true },
+      { source: '/:locale(en|es|de|it|pt)/species', destination: '/:locale/especes', permanent: true },
     ];
   },
   async headers() {

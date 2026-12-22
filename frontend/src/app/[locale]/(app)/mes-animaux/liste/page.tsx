@@ -10,7 +10,8 @@ import { errorKey } from '@/lib/api-errors';
 import { isGuestUser } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
-import { ageOf, formatAge, latinName, type SpeciesSheet } from '@/lib/today';
+import { ageOf, formatAge, latinName, sheetDisplayName, type SpeciesSheet } from '@/lib/today';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import {
   Alert,
   AnimalCard,
@@ -100,7 +101,7 @@ export default function AnimalsListPage() {
     if (!speciesKey) return;
     let cancelled = false;
     const ids = speciesKey.split(',').map(Number);
-    Promise.allSettled(ids.map(async (id) => [id, (await api.getSpecies(String(id))) as SpeciesSheet] as const)).then((results) => {
+    Promise.allSettled(ids.map(async (id) => [id, (await api.getSpecies(String(id), locale)) as SpeciesSheet] as const)).then((results) => {
       if (cancelled) return;
       const next: Record<number, SpeciesSheet | null> = {};
       results.forEach((r, i) => {
@@ -111,7 +112,7 @@ export default function AnimalsListPage() {
     return () => {
       cancelled = true;
     };
-  }, [speciesKey]);
+  }, [speciesKey, locale]);
 
   const handleCardPhotoFile = async (file: Blob, id: string | undefined) => {
     if (!id || !token) return;
@@ -239,7 +240,7 @@ export default function AnimalsListPage() {
                     detail={[sex, age ? formatAge(age, locale) : null].filter(Boolean).join(' · ') || undefined}
                     group={animal.groupName ?? undefined}
                     photo={animal.photos?.[0]}
-                    kind={silhouetteKindOf(sheet?.class || sheet?.profile?.category)}
+                    kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
                     href={animalDetailPath(animal.id)}
                   />
                 </li>
@@ -255,13 +256,14 @@ export default function AnimalsListPage() {
             {animals.map((animal) => {
               const sheet = species[animal.speciesId];
               const age = ageOf(animal.birthDate, now);
+              const display = sheetDisplayName(sheet, locale);
               const uploading = photoUploading && photoAnimalId === animal.id;
               return (
                 <li key={animal.id} className="grid">
                   <AnimalCard
                     name={animal.name}
                     latin={latinName(sheet, animal.speciesName) ?? undefined}
-                    kind={silhouetteKindOf(sheet?.class || sheet?.profile?.category)}
+                    kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
                     photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
                     href={animalDetailPath(animal.id)}
                     linkAs={Link}
@@ -278,6 +280,7 @@ export default function AnimalsListPage() {
                       ) : undefined
                     }
                     facts={[
+                      ...(display && !display.isLatin ? [{ label: t('animals.species'), value: <span className="font-sans"><SpeciesName display={display} /></span> }] : []),
                       ...(animal.sex === 'male' || animal.sex === 'female'
                         ? [{ label: t('animals.sex'), value: <span className="font-sans">{t(`animals.${animal.sex}`)}</span> }]
                         : []),

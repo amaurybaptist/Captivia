@@ -45,9 +45,9 @@ function useSpeciesInfo(speciesId: number | null, locale: string | null) {
 
     void (async () => {
       try {
-        const species = (await api.getSpecies(String(speciesId))) as Species & SpeciesSheet;
+        const species = (await api.getSpecies(String(speciesId), locale)) as Species & SpeciesSheet;
         merge({ species, status: 'ready' });
-        const name = species.canonicalName || species.scientificName;
+        const name = species.scientificName;
         if (cancelled || !name) return;
         await optional('food', async () => {
           const food = (await api.getFoodBySpecies(name)) as { products?: SpeciesFoodProduct[] };

@@ -12,7 +12,8 @@ import type { AbstractIntlMessages } from 'next-intl';
 
 /** Cadre du site (en-tête, session, pied), erreurs et page 404 : présents partout. */
 export const FRAME_MESSAGES = [
-  'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings',
+  // `attribution.publicDomain` : crédit des photos.
+  'attribution.publicDomain', 'common', 'emailVerification', 'errors', 'footer', 'home', 'learnNav', 'nav', 'offline.pageText', 'offline.pageTitle', 'settings',
   // Bandeau du compte : conditions mises à jour et mots laissés par l'écran précédent (`lib/flash.ts`).
   'terms', 'account.deletedNotice', 'account.deletedNoticeGuest', 'account.languageNotSaved', 'account.languageSaved', 'account.switchedElsewhere',
   'animals.remove.done', 'guest.claimed', 'guest.parkedNotice', 'guest.parkedNoticeNamed',
@@ -34,7 +35,7 @@ export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'emai
 const SERVER_ONLY = ['accessibility', 'dangersData', 'landing', 'legal', 'seo', 'transparency'];
 
 export function appMessageNames(all: AbstractIntlMessages): string[] {
-  return [...Object.keys(all).filter((name) => !SERVER_ONLY.includes(name) && !FRAME_MESSAGES.includes(name)), 'landing.photos'];
+  return [...Object.keys(all).filter((name) => !SERVER_ONLY.includes(name) && !FRAME_MESSAGES.includes(name)), 'landing.photos', 'landing.search.results'];
 }
 
 /** Garde les espaces de noms demandés (`auth`) ou une de leurs parties (`landing.photos`, `animals.remove.done`). */

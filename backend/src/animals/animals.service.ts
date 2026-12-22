@@ -21,6 +21,7 @@ import { effectivePremium } from '../common/operators';
 import { EntitlementService } from '../entitlement/entitlement.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { ensureNotGuest } from '../common/guest';
+import { currentSpeciesId } from '../species/retired-species';
 import { SpeciesCatalogService } from '../species/species-catalog.service';
 import { assertLineage, type LineageState } from './lineage';
 import { eraseLostNotice, forgetLostCheck } from './lost-notice.policy';
@@ -153,7 +154,8 @@ export class AnimalsService {
   async create(userId: string, createAnimalDto: CreateAnimalDto) {
     // Espèce absente du catalogue (choisie dans le repli GBIF) : fiche minimale créée depuis
     // GBIF, ou 400 explicite avec un `code` — jamais une 500 de clé étrangère (audit 5).
-    await this.speciesCatalog.ensureSpecies(createAnimalDto.speciesId);
+    const speciesId = currentSpeciesId(createAnimalDto.speciesId);
+    await this.speciesCatalog.ensureSpecies(speciesId);
     return this.prisma
       .$transaction(async (tx) => {
         await queueAccountWrites(tx, userId);
@@ -178,7 +180,7 @@ export class AnimalsService {
         return tx.animal.create({
           data: {
             userId,
-            speciesId: createAnimalDto.speciesId,
+            speciesId,
             name: createAnimalDto.name,
             birthDate: createAnimalDto.birthDate
               ? calendarDate(createAnimalDto.birthDate)
@@ -433,8 +435,9 @@ export class AnimalsService {
     }> = {};
 
     if (updateAnimalDto.speciesId !== undefined) {
-      await this.speciesCatalog.ensureSpecies(updateAnimalDto.speciesId);
-      updateData.speciesId = updateAnimalDto.speciesId;
+      const speciesId = currentSpeciesId(updateAnimalDto.speciesId);
+      await this.speciesCatalog.ensureSpecies(speciesId);
+      updateData.speciesId = speciesId;
     }
     if (updateAnimalDto.name !== undefined) {
       updateData.name = updateAnimalDto.name;

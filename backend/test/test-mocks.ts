@@ -22,13 +22,10 @@ export const mockTransformerService = {
   transformMedia: jest.fn(),
 };
 
-export const mockFilterService = {
-  applyFilters: jest.fn(),
-  buildGbifQuery: jest.fn(),
-};
-
 export const mockSpeciesProfileService = {
   searchFromProfile: jest.fn(),
   getBySpeciesId: jest.fn(),
   getScientificName: jest.fn(),
+  suggest: jest.fn(),
+  namesFor: jest.fn(),
 };

@@ -126,10 +126,12 @@ export function canDismissReminder(item: AgendaItem, today: string): boolean {
 
 /**
  * Conseils tirés de la fiche espèce : la prévention de chaque affection décrite, puis les repères
- * d'ambiance. Vide s'il n'y a rien de sourcé.
+ * d'ambiance. Un texte resté en français n'est pas glissé dans une app en allemand. Vide s'il n'y a
+ * rien de sourcé.
  */
 export function speciesTips(species: SpeciesSheet | null | undefined, health: SpeciesHealthSheet | null | undefined, locale: string): SpeciesTip[] {
-  const tips: SpeciesTip[] = (health?.editorial?.diseases ?? []).flatMap(({ name, prevention }) =>
+  const readable = (health?.editorial?.contentLocale ?? 'fr') === locale;
+  const tips: SpeciesTip[] = (readable ? (health?.editorial?.diseases ?? []) : []).flatMap(({ name, prevention }) =>
     prevention?.trim() ? [{ kind: 'prevention' as const, topic: name, text: prevention.trim() }] : [],
   );
   const habitat = species?.habitat;

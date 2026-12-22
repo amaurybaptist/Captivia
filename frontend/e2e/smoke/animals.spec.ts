@@ -4,7 +4,7 @@ import { expect, fixture, signIn, test, type MockAnimal } from '../support/test'
 /** Ajout d'un animal par le parcours en étapes : espèce, puis nom et naissance. */
 async function addKaa(page: import('@playwright/test').Page) {
   await page.locator('#animal-species').fill('boa');
-  await page.getByRole('button', { name: /Boa constrictor/ }).click();
+  await page.getByRole('option', { name: /Boa constrictor/ }).click();
   await page.getByRole('button', { name: 'Suivant' }).click();
   await expect(page.getByRole('heading', { name: "Comment s'appelle-t-il ?" })).toBeVisible();
   await page.locator('#animal-name').fill('Kaa');
@@ -146,7 +146,7 @@ test.describe('Mes animaux', () => {
 
     // Texte saisi mais aucune espèce sélectionnée dans la liste de suggestions.
     await page.locator('#animal-species').fill('boa');
-    await expect(page.getByRole('button', { name: /Boa constrictor/ })).toBeVisible();
+    await expect(page.getByRole('option', { name: /Boa constrictor/ })).toBeVisible();
 
     await expect(page.getByRole('button', { name: 'Suivant' })).toBeDisabled();
     await expect(page.locator('#animal-name')).toHaveCount(0);

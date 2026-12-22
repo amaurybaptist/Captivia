@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { speciesGroup } from '../species/species-groups';
 import { MailService } from '../mail/mail.service';
 import {
   effectivePremium,
@@ -39,6 +40,8 @@ export interface PublicSpecies {
   commonName: string;
   scientificName: string;
   category: string;
+  /** Animal courant (« dog ») ou, à défaut, la catégorie : silhouette sans photo. */
+  group: string;
   /** Noms courants sourcés, par langue (hors français). */
   names: Record<string, string>;
 }
@@ -68,6 +71,7 @@ export const PUBLIC_SPECIES_SELECT = {
   commonNameFr: true,
   scientificName: true,
   category: true,
+  subcategory: true,
   names: { select: { locale: true, name: true } },
 } satisfies Prisma.SpeciesProfileSelect;
 
@@ -81,6 +85,9 @@ export function toPublicSpecies(
     commonName: profile.commonNameFr,
     scientificName: profile.scientificName,
     category: profile.category,
+    group:
+      speciesGroup(profile.scientificName, profile.subcategory) ??
+      profile.category,
     names: Object.fromEntries(profile.names.map((n) => [n.locale, n.name])),
   };
 }

@@ -8,20 +8,29 @@ import {
   SpeciesProfile,
   SpeciesReproduction,
 } from '@prisma/client';
-import { matchAliases } from './species-aliases';
+import { foldWords } from './fold-words';
+import {
+  COMMON_SPECIES,
+  speciesGroup,
+  type SpeciesGroup,
+} from './species-groups';
+import { parseSearchQuery, type SearchTerm } from './species-search';
 import {
   BREED_ID_MIN,
   findParentSpecies,
   InheritedFrom,
   isBreedId,
-  scientificNameVariants,
   toInheritedFrom,
 } from './species-parent';
 
-/** Échappe les jokers de LIKE (barre oblique inverse, %, _) : la requête est cherchée telle quelle. */
-function escapeLike(value: string): string {
-  return value.replace(/[\\%_]/g, (c) => `\\${c}`);
-}
+/**
+ * Dernière race du premier lot du catalogue : les plus connues, saisies à la main, dans leur ordre
+ * de notoriété. Les races importées en masse viennent ensuite, par ordre alphabétique.
+ */
+const LAST_WELL_KNOWN_BREED = 2_000_000_265;
+
+/** Nom sourcé par langue (en, es, de, it, pt) ; absent : aucun nom fiable dans cette langue. */
+export type SpeciesNames = Record<string, string>;
 
 interface SpeciesFilterProfile {
   category?: string;
@@ -50,6 +59,10 @@ export interface SpeciesProfileDetail {
   inheritedFrom?: SectionsInheritedFrom | null;
 }
 
+export type ReproductionDetail = SpeciesReproduction & {
+  inheritedFrom: InheritedFrom | null;
+};
+
 /** Résultat de recherche construit à partir d'une fiche espèce locale. */
 export interface ProfileSearchItem {
   key: number;
@@ -57,8 +70,11 @@ export interface ProfileSearchItem {
   canonicalName: string;
   scientificName: string;
   vernacularName: string;
+  names: SpeciesNames;
   category: string;
   subcategory: string | null;
+  /** Animal courant (chien, serpent, tortue…) : silhouette et vocabulaire du site. */
+  group: SpeciesGroup | null;
   domesticationType: string;
   description: string | null;
   lastReviewedAt: Date | null;
@@ -77,15 +93,15 @@ export class SpeciesProfileService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Recherche dans le catalogue local, triée par pertinence (M10) :
-   *  0. nom commun égal à la requête (ou alias exact : « chat », « dog », « Hund »…) ;
-   *  1. nom commun qui commence par la requête ;
-   *  2. un mot du nom commun commence par la requête, ou race d'une espèce trouvée par alias ;
-   *  3. nom commun qui contient la requête ;
-   *  4. nom scientifique qui commence par la requête, 5. qui la contient ;
-   *  6. description qui la contient.
-   * À pertinence égale : les espèces avant les races, puis l'ordre alphabétique. Les filtres
-   * « contient » s'appuient sur les index trigram (pg_trgm) de commonNameFr et scientificName.
+   * Recherche dans le catalogue local (`SpeciesProfile.searchText`, voir species-search.ts).
+   * Tous les mots tapés sont exigés, chacun comme début d'un mot des noms de la fiche ou de son
+   * espèce ; un mot de groupe (« serpent ») doit être entier. Ordre :
+   *  0. nom ou alias égal à la requête, dans n'importe quelle langue ;
+   *  1. animal courant dont un nom contient les mots tapés, ou courant dans le groupe demandé ;
+   *  2. race de l'espèce demandée, ou animal du groupe demandé ;
+   *  3. mots entiers d'un nom, 4. début du nom, 5. autre correspondance.
+   * À rang égal : animaux courants, espèces, races les plus connues, puis ordre alphabétique et
+   * identifiant (pagination stable). Sans texte, même ordre dans la catégorie demandée.
    */
   async searchFromProfile(
     query: string,
@@ -93,39 +109,54 @@ export class SpeciesProfileService {
     offset: number = 0,
     filters?: SpeciesFilterProfile,
   ): Promise<ProfileSearchResult> {
-    this.logger.log(
-      `Searching profiles: query="${query}", limit=${limit}, offset=${offset}, filters=${JSON.stringify(filters)}`,
-    );
-
-    const q = (query ?? '').trim();
-    const like = escapeLike(q);
-    const aliasHits = matchAliases(q);
-    const aliasIds = [...aliasHits.keys()];
-    const aliasRanks = aliasIds.map((id) => aliasHits.get(id) as number);
-    // Races des espèces trouvées par alias (« chat » → Persan, Abyssin…), rang 2.
-    const aliasSpecies =
-      aliasIds.length > 0
-        ? await this.prisma.speciesProfile.findMany({
-            where: { speciesId: { in: aliasIds } },
-            select: { scientificName: true },
-          })
-        : [];
-    const breedOf = [
-      ...new Set(
-        aliasSpecies.flatMap((a) => scientificNameVariants(a.scientificName)),
-      ),
-    ];
-
-    const conditions: Prisma.Sql[] = [
-      Prisma.sql`(
-        p."commonNameFr" ILIKE ${'%' + like + '%'}
-        OR p."scientificName" ILIKE ${'%' + like + '%'}
-        OR p."description" ILIKE ${'%' + like + '%'}
-        OR a."sid" IS NOT NULL
-        OR (p."speciesId" >= ${BREED_ID_MIN}
-          AND lower(p."scientificName") = ANY(${breedOf}::text[]))
-      )`,
-    ];
+    const parsed = parseSearchQuery(query ?? '');
+    const text = Prisma.sql`p."searchText"`;
+    const own = Prisma.sql`split_part(${text}, '|', 1)`;
+    const parent = Prisma.sql`split_part(${text}, '|', 2)`;
+    const conditions: Prisma.Sql[] = [Prisma.sql`p."searchText" <> ''`];
+    let relevance = Prisma.sql`5`;
+    if ((query ?? '').trim()) {
+      // Requête sans lettre ni chiffre (« ??? ») : rien à chercher.
+      if (parsed.terms.length === 0) {
+        return { results: [], total: 0, source: 'profile' };
+      }
+      const forms = ({ word, stem }: SearchTerm) => [...new Set([word, stem])];
+      const groupPatterns = (term: SearchTerm) =>
+        forms(term).map((w) => `%~${w};%`);
+      const everyWord = Prisma.join(
+        parsed.terms.map(
+          (term) =>
+            Prisma.sql`(${text} LIKE ${`% ${term.stem}%`} OR ${text} LIKE ANY(${groupPatterns(term)}::text[]))`,
+        ),
+        ' AND ',
+      );
+      const joined = parsed.compact.filter((c) => c.length >= 5);
+      conditions.push(
+        joined.length > 0
+          ? Prisma.sql`((${everyWord}) OR ${text} LIKE ANY(${joined.map((c) => `%=${c}%`)}::text[]))`
+          : Prisma.sql`(${everyWord})`,
+      );
+      const exact = parsed.compact.map((c) => `%=${c};%`);
+      const inGroup =
+        parsed.terms.length === 1
+          ? Prisma.sql`${text} LIKE ANY(${groupPatterns(parsed.terms[0])}::text[])`
+          : Prisma.sql`false`;
+      const wholeWords = Prisma.join(
+        parsed.terms.map(
+          (term) =>
+            Prisma.sql`${own} LIKE ANY(${forms(term).map((w) => `% ${w} %`)}::text[])`,
+        ),
+        ' AND ',
+      );
+      relevance = Prisma.sql`CASE
+        WHEN ${own} LIKE ANY(${exact}::text[]) THEN 0
+        WHEN c."position" IS NOT NULL AND ((${wholeWords}) OR ${inGroup}) THEN 1
+        WHEN ${parent} LIKE ANY(${exact}::text[]) OR ${inGroup} THEN 2
+        WHEN ${wholeWords} THEN 3
+        WHEN ${own} LIKE ${` ${parsed.terms[0].stem}%`} THEN 4
+        ELSE 5
+      END`;
+    }
     if (filters?.category) {
       conditions.push(Prisma.sql`p."category" = ${filters.category}`);
     }
@@ -135,60 +166,115 @@ export class SpeciesProfileService {
       );
     }
     const where = Prisma.join(conditions, ' AND ');
-    const aliasJoin = Prisma.sql`LEFT JOIN unnest(${aliasIds}::int[], ${aliasRanks}::int[]) AS a("sid", "rank") ON a."sid" = p."speciesId"`;
-    const relevance = Prisma.sql`LEAST(
-      COALESCE(a."rank", 99),
-      CASE
-        WHEN p."speciesId" >= ${BREED_ID_MIN}
-          AND lower(p."scientificName") = ANY(${breedOf}::text[]) THEN 2
-        ELSE 99
-      END,
-      CASE
-        WHEN lower(p."commonNameFr") = lower(${q}) THEN 0
-        WHEN p."commonNameFr" ILIKE ${like + '%'} THEN 1
-        WHEN p."commonNameFr" ILIKE ${'% ' + like + '%'}
-          OR p."commonNameFr" ILIKE ${"%'" + like + '%'}
-          OR p."commonNameFr" ILIKE ${'%-' + like + '%'} THEN 2
-        WHEN p."commonNameFr" ILIKE ${'%' + like + '%'} THEN 3
-        WHEN p."scientificName" ILIKE ${like + '%'} THEN 4
-        WHEN p."scientificName" ILIKE ${'%' + like + '%'} THEN 5
-        ELSE 6
-      END
-    )`;
 
     const [profiles, counted] = await Promise.all([
       this.prisma.$queryRaw<SpeciesProfile[]>`
         SELECT p.*
         FROM "SpeciesProfile" p
-        ${aliasJoin}
+        LEFT JOIN unnest(${[...COMMON_SPECIES]}::int[]) WITH ORDINALITY AS c("sid", "position")
+          ON c."sid" = p."speciesId"
         WHERE ${where}
         ORDER BY ${relevance} ASC,
+          c."position" ASC NULLS LAST,
           (p."speciesId" >= ${BREED_ID_MIN}) ASC,
+          CASE WHEN p."speciesId" BETWEEN ${BREED_ID_MIN} AND ${LAST_WELL_KNOWN_BREED} THEN p."speciesId" END ASC NULLS LAST,
           p."commonNameFr" ASC,
-          p."id" ASC
+          p."speciesId" ASC
         LIMIT ${limit} OFFSET ${offset}
       `,
       this.prisma.$queryRaw<{ total: bigint }[]>`
-        SELECT count(*) AS "total"
-        FROM "SpeciesProfile" p
-        ${aliasJoin}
-        WHERE ${where}
+        SELECT count(*) AS "total" FROM "SpeciesProfile" p WHERE ${where}
       `,
     ]);
 
-    const results = profiles.map((profile) =>
-      this.transformProfileToSearchResult(profile),
-    );
-
     return {
-      results,
+      results: await this.toSearchItems(profiles),
       total: Number(counted[0]?.total ?? 0),
       source: 'profile',
     };
   }
 
   /**
-   * Fiche locale et sections éditoriales (alimentation, habitat, comportement). Pour une race,
+   * Fiches au nom le plus proche d'une requête sans résultat (« yorkshir terier ») : propositions
+   * présentées comme telles, jamais mêlées aux résultats.
+   */
+  async suggest(
+    query: string,
+    category?: string,
+  ): Promise<ProfileSearchItem[]> {
+    const words = foldWords(query).join(' ');
+    if (words.length < 4) return [];
+    const inCategory = category
+      ? Prisma.sql`AND p."category" = ${category}`
+      : Prisma.empty;
+    const profiles = await this.prisma.$queryRaw<SpeciesProfile[]>`
+      SELECT p.* FROM "SpeciesProfile" p,
+        LATERAL (SELECT word_similarity(${words}, split_part(p."searchText", '|', 1)) AS "score") s
+      WHERE s."score" >= 0.5 ${inCategory}
+      ORDER BY s."score" DESC, p."speciesId" ASC
+      LIMIT 3
+    `;
+    return this.toSearchItems(profiles);
+  }
+
+  /** Fiches qui ont un contenu propre (description ou section) : à indexer par les moteurs. */
+  async listIndexable(): Promise<{ id: number; updatedAt: Date }[]> {
+    const rows = await this.prisma.speciesProfile.findMany({
+      where: {
+        OR: [
+          { NOT: { OR: [{ description: null }, { description: '' }] } },
+          { feedings: { some: {} } },
+          { habitats: { some: {} } },
+          { behaviors: { some: {} } },
+          { healthContents: { some: {} } },
+        ],
+      },
+      select: { speciesId: true, updatedAt: true },
+      orderBy: { speciesId: 'asc' },
+    });
+    return rows.map((r) => ({ id: r.speciesId, updatedAt: r.updatedAt }));
+  }
+
+  /** Noms sourcés dans les autres langues (`{ en: 'Dog', de: 'Haushund' }`), par fiche. */
+  async namesFor(speciesIds: number[]): Promise<Map<number, SpeciesNames>> {
+    const byId = new Map<number, SpeciesNames>();
+    if (speciesIds.length === 0) return byId;
+    const rows = await this.prisma.speciesName.findMany({
+      where: { speciesId: { in: speciesIds } },
+      select: { speciesId: true, locale: true, name: true },
+    });
+    for (const row of rows) {
+      const names = byId.get(row.speciesId) ?? {};
+      names[row.locale] = row.name;
+      byId.set(row.speciesId, names);
+    }
+    return byId;
+  }
+
+  private async toSearchItems(
+    profiles: SpeciesProfile[],
+  ): Promise<ProfileSearchItem[]> {
+    const names = await this.namesFor(profiles.map((p) => p.speciesId));
+    return profiles.map((profile) => ({
+      key: profile.speciesId,
+      name: profile.commonNameFr || profile.scientificName,
+      canonicalName: profile.commonNameFr || profile.scientificName,
+      scientificName: profile.scientificName,
+      vernacularName: profile.commonNameFr,
+      names: names.get(profile.speciesId) ?? {},
+      category: profile.category,
+      subcategory: profile.subcategory,
+      group: speciesGroup(profile.scientificName, profile.subcategory),
+      domesticationType: profile.domesticationType,
+      description: profile.description,
+      lastReviewedAt: profile.lastReviewedAt ?? null,
+    }));
+  }
+
+  /**
+   * Fiche locale et sections éditoriales (alimentation, habitat, comportement), chacune dans la
+   * langue demandée si elle existe, sinon en français : `locale` de la section dit laquelle, pour
+   * que l'interface l'annonce. Pour une race,
    * une section absente est héritée de l'espèce parente (`inheritedFrom`) : jamais de section
    * générée par modèle, toujours la donnée sourcée de l'espèce.
    */
@@ -251,66 +337,53 @@ export class SpeciesProfileService {
     speciesId: number,
     locale: string,
   ): Promise<Sections> {
-    const where = { speciesId_locale: { speciesId, locale } };
-    const [feeding, habitat, behavior] = await Promise.all([
-      this.prisma.speciesFeeding.findUnique({ where }),
-      this.prisma.speciesHabitat.findUnique({ where }),
-      this.prisma.speciesBehavior.findUnique({ where }),
+    const where = { speciesId, locale: { in: [...new Set([locale, 'fr'])] } };
+    const [feedings, habitats, behaviors] = await Promise.all([
+      this.prisma.speciesFeeding.findMany({ where }),
+      this.prisma.speciesHabitat.findMany({ where }),
+      this.prisma.speciesBehavior.findMany({ where }),
     ]);
-    return { feeding, habitat, behavior };
+    const best = <T extends { locale: string }>(rows: T[]): T | null =>
+      rows.find((r) => r.locale === locale) ?? rows[0] ?? null;
+    return {
+      feeding: best(feedings),
+      habitat: best(habitats),
+      behavior: best(behaviors),
+    };
   }
 
   /**
-   * Fiche reproduction éditoriale (Module B) : ligne SpeciesReproduction pour
-   * speciesId, locale 'fr' en priorité, fallback sur n'importe quelle autre
-   * locale si la fiche fr n'existe pas encore. Une race sans fiche hérite de
-   * celle de son espèce parente.
+   * Fiche reproduction, dans la langue demandée sinon en français. Une race sans fiche reprend
+   * celle de son espèce, signalée par `inheritedFrom`.
    */
   async getReproduction(
     speciesId: number,
-  ): Promise<SpeciesReproduction | null> {
-    const own = await this.findReproduction(speciesId);
-    if (own || !isBreedId(speciesId)) {
-      return own;
-    }
+    locale: string = 'fr',
+  ): Promise<ReproductionDetail | null> {
+    const own = await this.findReproduction(speciesId, locale);
+    if (own) return { ...own, inheritedFrom: null };
+    if (!isBreedId(speciesId)) return null;
     const parent = await findParentSpecies(this.prisma, speciesId);
-    return parent ? this.findReproduction(parent.speciesId) : null;
+    if (!parent) return null;
+    const inherited = await this.findReproduction(parent.speciesId, locale);
+    return inherited
+      ? { ...inherited, inheritedFrom: toInheritedFrom(parent) }
+      : null;
   }
 
   private async findReproduction(
     speciesId: number,
+    locale: string,
   ): Promise<SpeciesReproduction | null> {
-    const fr = await this.prisma.speciesReproduction.findUnique({
-      where: {
-        speciesId_locale: {
-          speciesId,
-          locale: 'fr',
-        },
-      },
-    });
-    if (fr) {
-      return fr;
-    }
-    return this.prisma.speciesReproduction.findFirst({
+    const rows = await this.prisma.speciesReproduction.findMany({
       where: { speciesId },
       orderBy: { locale: 'asc' },
     });
-  }
-
-  private transformProfileToSearchResult(
-    profile: SpeciesProfile,
-  ): ProfileSearchItem {
-    return {
-      key: profile.speciesId,
-      name: profile.commonNameFr || profile.scientificName,
-      canonicalName: profile.commonNameFr || profile.scientificName,
-      scientificName: profile.scientificName,
-      vernacularName: profile.commonNameFr,
-      category: profile.category,
-      subcategory: profile.subcategory,
-      domesticationType: profile.domesticationType,
-      description: profile.description,
-      lastReviewedAt: profile.lastReviewedAt ?? null,
-    };
+    return (
+      rows.find((r) => r.locale === locale) ??
+      rows.find((r) => r.locale === 'fr') ??
+      rows[0] ??
+      null
+    );
   }
 }

@@ -1,5 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { isConsistentTaxon, SpeciesService } from './species.service';
+import {
+  isConsistentTaxon,
+  isInGbifClass,
+  isSameSpecies,
+  SpeciesService,
+} from './species.service';
 import { SpeciesProfileService } from './species-profile.service';
 import { HttpException, NotFoundException } from '@nestjs/common';
 import { AxiosError } from 'axios';
@@ -7,12 +12,10 @@ import { ExternalUnavailableError } from '../external/http/external-errors';
 import { CacheService } from '../cache/cache.service';
 import { GbifService } from '../external/gbif.service';
 import { SpeciesTransformerService } from '../transformers/species-transformer.service';
-import { SpeciesFilterService } from '../filters/species-filter.service';
 import {
   mockCacheService,
   mockGbifService,
   mockTransformerService,
-  mockFilterService,
   mockSpeciesProfileService,
 } from '../../test/test-mocks';
 
@@ -50,14 +53,9 @@ describe('SpeciesService', () => {
     mockTransformerService.transformMedia.mockImplementation(
       (arr: unknown[] | null | undefined) => arr ?? [],
     );
-    mockFilterService.applyFilters.mockImplementation(
-      (results: unknown[] | null | undefined, _filters: unknown) => ({
-        results: results ?? [],
-        total: results?.length ?? 0,
-        filtersApplied: [] as string[],
-      }),
-    );
-    // Profile DB vide par défaut → fallback GBIF ; détail sans profil local
+    // Catalogue vide par défaut ; détail sans profil local
+    mockSpeciesProfileService.suggest.mockResolvedValue([]);
+    mockSpeciesProfileService.namesFor.mockResolvedValue(new Map());
     mockSpeciesProfileService.searchFromProfile.mockResolvedValue({
       results: [],
       total: 0,
@@ -81,7 +79,6 @@ describe('SpeciesService', () => {
           provide: SpeciesTransformerService,
           useValue: mockTransformerService,
         },
-        { provide: SpeciesFilterService, useValue: mockFilterService },
         { provide: SpeciesProfileService, useValue: mockSpeciesProfileService },
       ],
     }).compile();
@@ -93,35 +90,26 @@ describe('SpeciesService', () => {
   });
 
   describe('searchSpecies', () => {
-    const mockResults = [
-      {
-        key: 1,
-        canonicalName: 'Boa Constrictor',
-        scientificName: 'Boa constrictor',
-        rank: 'SPECIES',
-        iucnRedListCategory: 'LC',
-      },
-    ];
+    const gecko = {
+      key: 5221172,
+      canonicalName: 'Gecko léopard',
+      scientificName: 'Eublepharis macularius',
+      category: 'reptile',
+    };
 
-    it('should return profile results directly when the local profile DB matches', async () => {
-      const profileResults = [
-        {
-          key: 5221172,
-          canonicalName: 'Gecko léopard',
-          scientificName: 'Eublepharis macularius',
-          category: 'reptile',
-        },
-      ];
+    it('renvoie les fiches du catalogue, sans interroger GBIF', async () => {
       mockSpeciesProfileService.searchFromProfile.mockResolvedValue({
-        results: profileResults,
+        results: [gecko],
         total: 1,
         source: 'profile',
       });
 
-      const result = await service.searchSpecies('gecko', 20, 0);
+      const result = await service.searchSpecies('gecko', 20, 0, {
+        class: 'Reptilia',
+      });
 
       expect(result).toEqual({
-        results: profileResults,
+        results: [{ ...gecko, euInvasive: false }],
         total: 1,
         source: 'profile',
       });
@@ -129,97 +117,123 @@ describe('SpeciesService', () => {
         'gecko',
         20,
         0,
-        {},
+        { category: 'reptile', domesticationType: undefined },
       );
       expect(mockGbifService.searchSpecies).not.toHaveBeenCalled();
+      expect(mockSpeciesProfileService.suggest).not.toHaveBeenCalled();
     });
 
-    it('should fall back to GBIF when the local profile DB is empty', async () => {
-      mockCacheService.get.mockReturnValue(null);
-      mockGbifService.searchSpecies.mockResolvedValue({
-        results: mockResults,
-        total: 1,
-      });
+    it('mot inconnu : liste vide et noms approchants, aucune espèce GBIF glissée dans la liste', async () => {
+      mockSpeciesProfileService.suggest.mockResolvedValue([gecko]);
 
-      const result = await service.searchSpecies('boa', 20, 0);
-
-      expect(result.results).toEqual(mockResults);
-      expect(result.total).toBe(1);
-      expect(result.source).toBe('gbif');
-      // limit * 3 plafonné à 60
-      expect(mockGbifService.searchSpecies).toHaveBeenCalledWith('boa', 60, 0);
-      expect(mockSpeciesProfileService.searchFromProfile).toHaveBeenCalledWith(
-        'boa',
-        20,
-        0,
-        {},
-      );
-    });
-
-    it('repli GBIF : écarte les plantes et les rangs supérieurs à l’espèce (« instrument »)', async () => {
-      mockGbifService.searchSpecies.mockResolvedValue({
-        results: [
-          {
-            key: 165689944,
-            canonicalName: 'Lagenaria siceraria',
-            kingdom: 'Plantae',
-            rank: 'SPECIES',
-          },
-          {
-            key: 9,
-            canonicalName: 'Instrumentidae',
-            kingdom: 'Animalia',
-            rank: 'FAMILY',
-          },
-          {
-            key: 9710074,
-            canonicalName: 'Niphargus cymbalus',
-            kingdom: 'Animalia',
-            rank: 'SPECIES',
-          },
-        ],
-      });
-
-      const result = await service.searchSpecies('instrument', 20, 0);
-
-      expect(result.results.map((r) => r.key)).toEqual([9710074]);
-    });
-
-    it('should handle empty GBIF results', async () => {
-      mockCacheService.get.mockReturnValue(null);
-      mockGbifService.searchSpecies.mockResolvedValue({
-        results: [],
-        total: 0,
-      });
-
-      const result = await service.searchSpecies('nonexistent', 20, 0);
+      const result = await service.searchSpecies('geko', 20, 0);
 
       expect(result.results).toEqual([]);
       expect(result.total).toBe(0);
-      expect(result.source).toBe('gbif');
+      expect(result.suggestions).toEqual([{ ...gecko, euInvasive: false }]);
+      expect(mockGbifService.searchSpecies).not.toHaveBeenCalled();
     });
 
-    it('should map class filter to profile category and filter GBIF results', async () => {
+    it('source gbif : écarte les plantes, les rangs supérieurs et les autres classes', async () => {
       mockGbifService.searchSpecies.mockResolvedValue({
         results: [
-          { key: 1, class: 'Reptilia' },
-          { key: 2, class: 'Mammalia' },
+          { key: 1, kingdom: 'Plantae', rank: 'SPECIES' },
+          { key: 9, kingdom: 'Animalia', rank: 'FAMILY', class: 'Aves' },
+          {
+            key: 3,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            class: 'Aves',
+            scientificName: 'Gracula religiosa',
+            vernacularNames: [
+              { vernacularName: 'Mainate religieux', language: 'fra' },
+            ],
+          },
+          {
+            key: 4,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            class: 'Mammalia',
+            vernacularName: 'Mainate',
+          },
+          // Trouvée par GBIF dans une description, pas dans un nom.
+          {
+            key: 5,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            class: 'Aves',
+            scientificName: 'Sturnus vulgaris',
+          },
         ],
-        total: 2,
       });
 
-      const result = await service.searchSpecies('boa', 10, 0, {
-        class: 'Reptilia',
-      });
-
-      expect(mockSpeciesProfileService.searchFromProfile).toHaveBeenCalledWith(
-        'boa',
-        10,
+      const result = await service.searchSpecies(
+        'mainate',
+        20,
         0,
-        { category: 'reptile' },
+        { class: 'Aves' },
+        'gbif',
       );
-      expect(result.results).toEqual([{ key: 1, class: 'Reptilia' }]);
+
+      expect(result.results.map((r) => r.key)).toEqual([3]);
       expect(result.source).toBe('gbif');
+      expect(
+        mockSpeciesProfileService.searchFromProfile,
+      ).not.toHaveBeenCalled();
+    });
+
+    it('source gbif : signale aussi une espèce de la liste de l’Union', async () => {
+      mockGbifService.searchSpecies.mockResolvedValue({
+        results: [
+          {
+            key: 2434552,
+            kingdom: 'Animalia',
+            rank: 'SPECIES',
+            canonicalName: 'Nyctereutes procyonoides',
+            scientificName: 'Nyctereutes procyonoides (Gray, 1834)',
+          },
+        ],
+      });
+      const result = await service.searchSpecies(
+        'nyctereutes procyonoides',
+        20,
+        0,
+        {},
+        'gbif',
+      );
+      expect(result.results[0]).toMatchObject({ euInvasive: true });
+    });
+
+    it('signale une espèce de la liste de l’Union (le seul statut affirmé sans relecture)', async () => {
+      mockSpeciesProfileService.searchFromProfile.mockResolvedValue({
+        results: [
+          {
+            ...gecko,
+            key: 551789,
+            scientificName: 'Trachemys scripta elegans',
+          },
+        ],
+        total: 1,
+        source: 'profile',
+      });
+      const result = await service.searchSpecies('tortue', 20, 0);
+      expect(result.results[0]).toMatchObject({ euInvasive: true });
+    });
+  });
+
+  describe('isInGbifClass', () => {
+    it.each([
+      [{ class: 'Squamata' }, 'Reptilia', true],
+      [{ class: 'Testudines' }, 'Reptilia', true],
+      [{ order: 'Squamata', phylum: 'Chordata' }, 'Reptilia', true],
+      [{ class: 'Mammalia' }, 'Reptilia', false],
+      [{ order: 'Cypriniformes', phylum: 'Chordata' }, 'Actinopterygii', true],
+      [{ order: 'Squamata', phylum: 'Chordata' }, 'Actinopterygii', false],
+      [{ order: 'Araneae', phylum: 'Arthropoda' }, 'Actinopterygii', false],
+      [{ class: 'Arachnida' }, 'Arachnida', true],
+      [{ class: 'Insecta' }, 'Arachnida', false],
+    ])('%j dans %s : %s', (item, wanted, expected) => {
+      expect(isInGbifClass(item, wanted)).toBe(expected);
     });
   });
 
@@ -251,8 +265,12 @@ describe('SpeciesService', () => {
       expect(result).toEqual({
         key: 5221172,
         name: 'Gecko léopard',
+        names: {},
         canonicalName: 'Gecko léopard',
         scientificName: 'Eublepharis macularius',
+        group: 'lizard',
+        euInvasive: null,
+        outsideCatalog: false,
         rank: 'SPECIES',
         kingdom: 'Animalia',
         phylum: '',
@@ -279,7 +297,7 @@ describe('SpeciesService', () => {
       expect(mockGbifService.getSpecies).toHaveBeenCalledWith('5221172');
       expect(mockGbifService.matchSpecies).not.toHaveBeenCalled();
       expect(mockCacheService.set).toHaveBeenCalledWith(
-        'species:5221172',
+        'species:5221172:fr',
         expect.any(Object),
         86400,
       );
@@ -313,7 +331,7 @@ describe('SpeciesService', () => {
 
       expect(result).toEqual(cachedSpecies);
       expect(mockGbifService.getSpecies).not.toHaveBeenCalled();
-      expect(mockCacheService.get).toHaveBeenCalledWith('species:1');
+      expect(mockCacheService.get).toHaveBeenCalledWith('species:1:fr');
     });
 
     it('should throw NotFoundException when species not found', async () => {
@@ -444,6 +462,67 @@ describe('SpeciesService', () => {
       ).toBe(false);
     });
 
+    it('isSameSpecies : même genre ne suffit pas, synonymes et hybrides tolérés', () => {
+      const reticulated = {
+        canonicalName: 'Python reticulatus',
+        species: 'Malayopython reticulatus',
+        accepted: 'Malayopython reticulatus (Schneider, 1801)',
+      };
+      expect(isSameSpecies(reticulated, 'Python regius')).toBe(false);
+      expect(isSameSpecies(reticulated, 'Malayopython reticulatus')).toBe(true);
+      expect(
+        isSameSpecies(
+          { canonicalName: 'Pelophylax esculentus' },
+          'Pelophylax kl. esculentus',
+        ),
+      ).toBe(true);
+    });
+
+    it('« Python royal » : la clé du python réticulé est écartée au profit du nom', async () => {
+      const python = {
+        kingdom: 'Animalia',
+        phylum: 'Chordata',
+        class: 'Squamata',
+        family: 'Pythonidae',
+        rank: 'SPECIES',
+      };
+      mockGbifService.getSpecies.mockResolvedValue({
+        ...python,
+        key: 7587934,
+        genus: 'Malayopython',
+        canonicalName: 'Python reticulatus',
+        species: 'Malayopython reticulatus',
+      });
+      mockGbifService.matchSpecies.mockResolvedValue({
+        ...python,
+        usageKey: 2465380,
+        matchType: 'EXACT',
+        genus: 'Python',
+        canonicalName: 'Python regius',
+      });
+      mockSpeciesProfileService.getBySpeciesId.mockResolvedValue({
+        profile: {
+          speciesId: 7587934,
+          commonNameFr: 'Python royal',
+          scientificName: 'Python regius',
+          category: 'reptile',
+          subcategory: null,
+          searchText: ' python royal ',
+        },
+      });
+
+      const result = await service.getSpecies('7587934');
+
+      expect(result).toMatchObject({
+        key: 7587934,
+        gbifKey: 2465380,
+        genus: 'Python',
+        group: 'snake',
+      });
+      // Index de recherche interne : jamais dans la réponse publique.
+      expect(result.profile).not.toHaveProperty('searchText');
+    });
+
     it('« Chien » : la plante de la clé locale est écartée, la classification vient du nom', async () => {
       mockGbifService.getSpecies.mockResolvedValue(puya);
       mockGbifService.matchSpecies.mockResolvedValue(canisMatch);
@@ -550,7 +629,7 @@ describe('SpeciesService', () => {
       it('panne GBIF : réponse locale (vide) marquée degraded, SANS écriture en cache', async () => {
         mockGbifService.searchSpecies.mockRejectedValue(upstreamHttpError(503));
 
-        const result = await service.searchSpecies('boa', 20, 0);
+        const result = await service.searchSpecies('boa', 20, 0, {}, 'gbif');
 
         expect(result.results).toEqual([]);
         expect(result.degraded).toBe(true);
@@ -563,7 +642,7 @@ describe('SpeciesService', () => {
         );
 
         await expect(
-          service.searchSpecies('boa', 20, 0),
+          service.searchSpecies('boa', 20, 0, {}, 'gbif'),
         ).resolves.toMatchObject({
           results: [],
           degraded: true,
@@ -578,7 +657,7 @@ describe('SpeciesService', () => {
           new ExternalUnavailableError('gbif'),
         );
 
-        const result = await service.searchSpecies('boa', 20, 0);
+        const result = await service.searchSpecies('boa', 20, 0, {}, 'gbif');
 
         expect(result).toEqual({ ...stale, stale: true });
         expect(mockCacheService.set).not.toHaveBeenCalled();
@@ -590,9 +669,9 @@ describe('SpeciesService', () => {
           total: 1,
         });
 
-        await service.searchSpecies('boa', 20, 0);
+        await service.searchSpecies('boa', 20, 0, {}, 'gbif');
         expect(mockCacheService.set).toHaveBeenCalledWith(
-          expect.stringContaining('search:gbif:boa'),
+          expect.stringContaining('search:gbif:v3:boa'),
           expect.objectContaining({ source: 'gbif' }),
           3600,
         );
@@ -600,7 +679,9 @@ describe('SpeciesService', () => {
         const cached = { results: [{ key: 1 }], total: 1, source: 'gbif' };
         mockCacheService.get.mockReturnValue(cached);
         mockGbifService.searchSpecies.mockClear();
-        await expect(service.searchSpecies('boa', 20, 0)).resolves.toBe(cached);
+        await expect(
+          service.searchSpecies('boa', 20, 0, {}, 'gbif'),
+        ).resolves.toBe(cached);
         expect(mockGbifService.searchSpecies).not.toHaveBeenCalled();
       });
     });
@@ -662,7 +743,7 @@ describe('SpeciesService', () => {
 
         expect(result.degraded).toBeUndefined();
         expect(mockCacheService.set).toHaveBeenCalledWith(
-          'species:5221172',
+          'species:5221172:fr',
           expect.any(Object),
           86400,
         );

@@ -14,7 +14,6 @@ import { HealthModule } from './health/health.module';
 import { CommonModule } from './common/common.module';
 import { CacheModule } from './cache/cache.module';
 import { TransformerModule } from './transformers/transformer.module';
-import { FilterModule } from './filters/filter.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { HealthContentModule } from './health-content/health-content.module';
@@ -86,7 +85,6 @@ import { ExternalHttpModule } from './external/http/external-http.module';
     MaintenanceModule,
     CacheModule.registerAsync(),
     TransformerModule,
-    FilterModule,
     SpeciesModule,
     HealthModule,
     CommonModule,

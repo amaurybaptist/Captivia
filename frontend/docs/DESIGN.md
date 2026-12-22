@@ -283,7 +283,10 @@ faire est une ligne à cocher (`CareRow`, § 5.13), jamais une pastille de frise
 
 `<AnimalSilhouette kind={silhouetteKindOf(species.class)} size={64} className="text-ink-3" />` —
 `reptile | bird | mammal | amphibian | fish | invertebrate | other`, au trait 1,5 px. Remplace
-toutes les vignettes « dégradé + initiale » et les icônes dans des carrés pastel.
+toutes les vignettes « dégradé + initiale » et les icônes dans des carrés pastel. Le groupe calculé par
+l'API (`species.group`) prime : `silhouetteKindOf(species.group, species.class, category)` donne un
+chat, un chien, un cheval, une tortue ou une araignée, jamais un lapin pour un chat ; `other` si le
+groupe est inconnu.
 
 ### 5.10 Figure et CommonsPhoto — photos
 
@@ -463,16 +466,31 @@ cartes autonomes.
 
 ### 6.4 Espèces : recherche et fiche
 
-`/especes` : recherche pendant la frappe (≥ 2 caractères, 350 ms), filtres par groupe, texte et
-groupe dans l'URL, cartes illustrées (photo GBIF sous licence libre ou silhouette). Fiche
-`species/[id]` : planche (photo créditée, binôme, autorité, n° GBIF), sections ancrées en cartes
-(alimentation, habitat, comportement, santé, reproduction, législation, matériel, sources),
-sommaire collant en bureau, une seule action principale (« Ajouter un animal de cette espèce »).
-Sous l'en-tête, en mono discret : « Fiche vérifiée le 2 oct. 2026 » (`lastReviewedAt`, date
-localisée par `useFormatter`), rien si la fiche n'a pas été relue (`null`).
-Santé : références **PubMed** sous « Articles de PubMed (NCBI), en anglais », titres en
-`lang="en"`, liens externes `rel="noopener noreferrer"` avec mention « nouvel onglet », renvoi
-depuis la section Sources. Matériel : liste sans lien marchand.
+`/especes` : à l'arrivée, les animaux les plus courants (`src/content/common-species.ts`, douze puis
+trente, vrais liens présents dans le HTML, sans appel à l'API), puis les groupes en photos. Dès qu'un
+texte (≥ 2 caractères, 350 ms) ou un groupe est choisi, les résultats remontent juste sous le champ,
+précédés d'**une seule** rangée de groupes (`GroupFilter`) ; le focus va à leur titre. Texte et groupe
+dans l'URL. Aucun résultat sans rapport : des « noms proches » sont présentés comme tels, et GBIF
+n'est interrogé qu'à la demande, dans son propre bloc (`GbifResults`).
+
+**Nom d'une espèce** : toujours `speciesDisplayName()` + `<SpeciesName>` (`lib/species.ts`,
+`components/species/SpeciesName.tsx`) : le nom dans la langue de l'écran s'il existe, sinon le nom
+français annoncé `lang="fr"` avec le nom latin. Jamais un nom traduit à la main.
+
+Fiche `species/[id]` : planche (photo créditée, n° GBIF au-dessus du nom, binôme, autorité), sections
+ancrées en cartes (alimentation, habitat, comportement, santé, reproduction, matériel, législation,
+sources), sommaire collant en bureau, une seule action principale (« Ajouter un animal de cette
+espèce »), jamais coupée. Sur le web, le texte de la fiche est dans le HTML (`layout.tsx` →
+`InitialSheet`) ; l'app mobile la charge elle-même. Une section sans source n'existe pas : la fiche
+dit qu'elle est encore courte. Mentions courtes (`ContentNotes`) : texte resté en français, repères
+repris de l'espèce pour une race. `lastReviewedAt` (`ReviewedNote`) : rien si `null`.
+Santé : articles **PubMed** repliés sous « Pour les professionnels », titres en `lang="en"`.
+Législation : aucun statut tant qu'il n'a pas été relu ; liens officiels par pays
+(`src/content/legal-sources.ts`), alerte pour les espèces de la liste de l'Union. Matériel : liste
+sans lien marchand, absente si elle ne dit que « enclos ».
+
+**Choisir une espèce dans un formulaire** : `SpeciesPicker` (combobox : flèches, Entrée, Échap ;
+animaux courants avant la saisie ; crédits des photos sous la liste).
 
 ### 6.5 Outils et compte
 
@@ -604,7 +622,10 @@ flottaison montées à l'approche (`DeferredMount`) et en `content-visibility: a
 
 - **Seulement des photos sous licence libre vérifiée** : Wikimedia Commons CC0, CC BY, CC BY-SA,
   domaine public ; photos GBIF dont l'auteur est renseigné et la licence reconnue libre (NC, ND,
-  « tous droits réservés » refusées). **Jamais d'image générée.**
+  « tous droits réservés » refusées). **Jamais d'image générée.** Une race ou l'animal de
+  l'utilisateur ne reçoit pas la photo de son espèce : silhouette.
+- Licence écrite par `LicenseLabel` : code tel quel (« CC BY-SA 4.0 »), « Domaine public » traduit et
+  sans « © ». Dans une liste, crédits regroupés sous la liste (`PhotoCredits`).
 - Chaque fichier de `public/images/` est inscrit dans `public/images/CREDITS.md` et dans
   `src/content/photos.ts` **avant** usage, et affiché avec son crédit (auteur, licence, source).
 - Cadrage : l'animal entier ou la tête, fond naturel, lumière du jour ; pas de mains, pas de
@@ -802,6 +823,9 @@ des surfaces opaques. Les animations et le défilement animé respectent la réd
 
 Les photos des six cartes sont exportées en 640/1200/1600 px, en 16:9 sans agrandissement. Les textures réelles sont recadrées en 800 × 550 px ; chaque variante AVIF/WebP reste sous 150 Ko. Les plumes roses, écailles vertes et peaux colorées donnent des fonds plus lumineux, dosés à 38 % en clair et 27 % en sombre.
 
+*Décembre 2026* : sept cartes (les arachnides ont la leur) ; elles servent d'entrée et laissent place à
+la rangée de groupes dès qu'une recherche est en cours (§ 6.4, § 10.18).
+
 ### 10.14 — Carrousel du site des catégories (ESP-03, 2026-10-04)
 
 Sur le site web, les six cartes d’espèces défilent horizontalement dans un carrousel natif avec repères d’accrochage légers. Les petites largeurs montrent la carte suivante pour signaler le défilement ; les grands écrans affichent plusieurs cartes. Le rail a un focus clavier visible, chaque carte garde son focus et son appui, le balayage horizontal ne choisit pas une catégorie et le balayage vertical fait défiler la page. En compilation mobile native, la même recherche garde sa liste verticale : le mode de build sélectionne explicitement le style et retire l’arrêt de tabulation du rail. Un navigateur de téléphone garde la présentation horizontale du site.
@@ -809,24 +833,6 @@ Sur le site web, les six cartes d’espèces défilent horizontalement dans un c
 ### 10.15 — Croquis et accès aux boutiques depuis Guides (GUI-02, 2026-10-04)
 
 Les plans d’aménagement s’enregistrent à la demande dans le stockage local du navigateur, séparément par catégorie et espèce. Un export JSON télécharge les mesures et emplacements choisis. Les trois dimensions ne sont préremplies que lorsque la fiche espèce sourcée fournit trois axes numériques et une unité explicite ; les températures, l’humidité et les autres conseils restent visibles dans les données sourcées de la fiche. Le croquis ne valide pas un habitat. Le bouton du magasin mène au filtre de catégorie existant ; les boutiques et leurs produits restent issus du catalogue partenaire, sans suggestions commerciales inventées.
-
-### 10.19 — Communauté prête à ouvrir (décembre 2026)
-
-- **Pastille dans le volet, pas dans les onglets du bas** : la coquille n'interroge pas la communauté à
-  chaque page. Le nombre non lu est relu à l'ouverture du volet et au retour sur l'onglet, au plus une
-  fois par demi-minute (`communityStatus.ts`).
-- **Ouvrir une publication vaut lecture** de ce qui la concerne. Une décision de l'équipe ne devient
-  lue que si on l'ouvre.
-- **Un « j'aime » ne sonne jamais** sur un appareil. Une réponse peut sonner, si le membre l'a demandé.
-- **Une suppression est définitive, et le dire** : la décision, le recours, l'e-mail et l'écran de
-  l'équipe annoncent qu'un contenu supprimé ne reviendra pas. « Masquer » reste la première action.
-- **Retour après connexion** : `?next=` (`lib/return-path.ts`) rouvre la page demandée. Seuls les
-  chemins connus de l'app sont suivis.
-- **Le verbe d'une action n'est jamais celui du bouton de sortie** : « Revenir sur la décision » à côté
-  d'« Annuler », pas « Annuler la décision ». Ce que l'équipe écrit s'appelle « exposé des motifs »
-  quand elle reproche, « votre réponse » quand elle répond, « note » quand personne ne la reçoit.
-- **Un contenu masqué ne se classe pas sans suite** : il se rétablit ou reste masqué, avec un motif.
-- **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.
 
 ### 10.16 — Coquille, hors ligne et app installée (décembre 2026)
 
@@ -851,3 +857,32 @@ Les plans d’aménagement s’enregistrent à la demande dans le stockage local
 avant : elles obligeaient à défiler pour voir un repas, et la frise ne se cochait pas. L'agenda et
 le calendrier, les deux pages de réglages des rappels et les deux pages de grade montraient les
 mêmes données avec des règles différentes : chaque sujet n'a plus qu'une page.
+
+### 10.18 — Espèces : noms, honnêteté, accès direct (décembre 2026)
+
+- **Noms par langue** (table `SpeciesName`, Wikidata CC0) et une seule fonction d'affichage (§ 6.4).
+- **Recherche exacte** : tous les mots exigés, sans accents ni pluriels ; animaux courants d'abord ;
+  plus aucun résultat GBIF mêlé au catalogue.
+- **Statut légal non relu : pas affiché**. Un « autorisé » faux coûte plus cher qu'un lien officiel.
+- **Sections sans source retirées** ; la fiche dit ce qui manque et renvoie au vétérinaire.
+- **N° GBIF au-dessus du nom** sur la fiche, à toutes les largeurs : à côté de la photo, la marge de
+  `SectionHeader` coupait le nom et le bouton entre 768 et 1100 px.
+- **Rang** : « Race » seulement chez une espèce domestique (`speciesRankOf`).
+
+### 10.19 — Communauté prête à ouvrir (décembre 2026)
+
+- **Pastille dans le volet, pas dans les onglets du bas** : la coquille n'interroge pas la communauté à
+  chaque page. Le nombre non lu est relu à l'ouverture du volet et au retour sur l'onglet, au plus une
+  fois par demi-minute (`communityStatus.ts`).
+- **Ouvrir une publication vaut lecture** de ce qui la concerne. Une décision de l'équipe ne devient
+  lue que si on l'ouvre.
+- **Un « j'aime » ne sonne jamais** sur un appareil. Une réponse peut sonner, si le membre l'a demandé.
+- **Une suppression est définitive, et le dire** : la décision, le recours, l'e-mail et l'écran de
+  l'équipe annoncent qu'un contenu supprimé ne reviendra pas. « Masquer » reste la première action.
+- **Retour après connexion** : `?next=` (`lib/return-path.ts`) rouvre la page demandée. Seuls les
+  chemins connus de l'app sont suivis.
+- **Le verbe d'une action n'est jamais celui du bouton de sortie** : « Revenir sur la décision » à côté
+  d'« Annuler », pas « Annuler la décision ». Ce que l'équipe écrit s'appelle « exposé des motifs »
+  quand elle reproche, « votre réponse » quand elle répond, « note » quand personne ne la reçoit.
+- **Un contenu masqué ne se classe pas sans suite** : il se rétablit ou reste masqué, avec un motif.
+- **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.

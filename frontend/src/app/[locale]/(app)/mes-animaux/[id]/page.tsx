@@ -60,6 +60,7 @@ import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { animalCarnetPath, speciesPath } from '@/lib/platform';
 import { loginHref } from '@/lib/return-path';
+import { animalClassOf } from '@/lib/animal-class';
 import { sameName } from '@/lib/species';
 import { animalAlerts, commonName, formatRelativeDays, lastWeighing, latinName, sheetTimeline, speciesTip, type AnimalAlert } from '@/lib/today';
 import { useDocumentTitle } from '@/lib/use-document-title';
@@ -222,7 +223,8 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
   const species = info.species;
   const latin = latinName(species);
   const common = commonName(species, locale);
-  const kind = silhouetteKindOf(species?.class || species?.profile?.category);
+  const silhouette = silhouetteKindOf(species?.group, species?.class, species?.profile?.category);
+  const kind = animalClassOf(species?.class, species?.profile?.category);
   const archived = !!animal.archivedAt;
   const reason = animal.archiveReason ?? 'other';
   const unit = chosenUnit?.animalId === animal.id ? chosenUnit.unit : weightUnitOf(animal.id, lastWeighing(measurements.items)?.weightKg, kind);
@@ -230,7 +232,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     saveWeightUnit(animal.id, next);
     setChosenUnit({ animalId: animal.id, unit: next });
   };
-  const habitatId = habitatSpeciesId(species?.canonicalName || species?.scientificName);
+  const habitatId = habitatSpeciesId(latin);
   const tip = speciesTip(species, info.health, locale);
   const sex = animal.sex === 'male' || animal.sex === 'female' ? t(`animals.${animal.sex}`) : undefined;
 
@@ -375,9 +377,9 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
       <header className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-6">
         <div className={archived && reason === 'deceased' ? 'grayscale' : undefined}>
           {animal.photos?.[0] ? (
-            <Figure src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} userPhoto ratio="1/1" priority sizes="11rem" fallbackKind={kind} />
+            <Figure src={animal.photos[0]} alt={t('today.photoAlt', { name: animal.name })} userPhoto ratio="1/1" priority sizes="11rem" fallbackKind={silhouette} />
           ) : (
-            <Figure ratio="1/1" fallbackKind={kind} />
+            <Figure ratio="1/1" fallbackKind={silhouette} />
           )}
           <input ref={photoInputRef} type="file" accept="image/*" className="hidden" tabIndex={-1} aria-hidden onChange={onPhotoInputChange} />
           {photoBusy ? (
@@ -602,7 +604,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
                   </div>
                 )}
               </Card>
-              <SpeciesInfoTabs speciesHealth={info.health} speciesLegislation={info.legislation} speciesEquipment={info.equipment} speciesFood={info.food} />
+              <SpeciesInfoTabs species={species} speciesHealth={info.health} speciesLegislation={info.legislation} speciesEquipment={info.equipment} speciesFood={info.food} />
             </>
           )}
         </div>

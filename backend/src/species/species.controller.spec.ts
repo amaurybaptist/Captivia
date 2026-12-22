@@ -70,6 +70,7 @@ describe('SpeciesController', () => {
         20,
         0,
         expect.any(Object),
+        'catalog',
       );
     });
 
@@ -88,6 +89,7 @@ describe('SpeciesController', () => {
         20,
         0,
         expect.any(Object),
+        'catalog',
       );
     });
   });
@@ -103,16 +105,16 @@ describe('SpeciesController', () => {
 
       mockSpeciesService.getSpecies.mockResolvedValue(mockSpecies);
 
-      const result = await controller.getSpecies({ id: '1' });
+      const result = await controller.getSpecies({ id: '1' }, { locale: 'de' });
 
       expect(result).toEqual(mockSpecies);
-      expect(mockSpeciesService.getSpecies).toHaveBeenCalledWith('1');
+      expect(mockSpeciesService.getSpecies).toHaveBeenCalledWith('1', 'de');
     });
 
     it('should throw NotFoundException for non-numeric id', async () => {
-      await expect(controller.getSpecies({ id: 'invalid' })).rejects.toThrow(
-        'Species not found',
-      );
+      await expect(
+        controller.getSpecies({ id: 'invalid' }, {}),
+      ).rejects.toThrow('Species not found');
       expect(mockSpeciesService.getSpecies).not.toHaveBeenCalled();
     });
 
@@ -121,7 +123,7 @@ describe('SpeciesController', () => {
         new NotFoundException('Species with ID 999999 not found'),
       );
 
-      await expect(controller.getSpecies({ id: '999999' })).rejects.toThrow(
+      await expect(controller.getSpecies({ id: '999999' }, {})).rejects.toThrow(
         'Species not found',
       );
     });

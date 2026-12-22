@@ -6,11 +6,7 @@ import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import {
-  importEnrichment,
-  reviewDateFor,
-  startOfUtcDay,
-} from '../prisma/import-enrichment';
+import { importEnrichment, reviewDateFor } from '../prisma/import-enrichment';
 
 jest.setTimeout(60000);
 
@@ -71,7 +67,7 @@ describe('import-enrichment — lastReviewedAt (W5-04)', () => {
       select: { lastReviewedAt: true },
     });
 
-  it("reviewDateFor : reviewedAt de l'entrée > reviewedAt du rapport > mtime arrondi au jour", () => {
+  it("reviewDateFor : reviewedAt de l'entrée > reviewedAt du rapport > aucune date", () => {
     const p = path.join(tmp, 'verify', 'unit.json');
     fs.writeFileSync(
       p,
@@ -80,10 +76,8 @@ describe('import-enrichment — lastReviewedAt (W5-04)', () => {
         { speciesId: 2 },
       ]),
     );
-    const mtime = new Date('2026-07-10T15:42:11.000Z');
-    fs.utimesSync(p, mtime, mtime);
-    expect(reviewDateFor(p, 1).toISOString()).toBe('2026-08-01T00:00:00.000Z');
-    expect(reviewDateFor(p, 2).toISOString()).toBe('2026-07-10T00:00:00.000Z');
+    expect(reviewDateFor(p, 1)?.toISOString()).toBe('2026-08-01T00:00:00.000Z');
+    expect(reviewDateFor(p, 2)).toBeNull();
 
     fs.writeFileSync(
       p,
@@ -92,13 +86,10 @@ describe('import-enrichment — lastReviewedAt (W5-04)', () => {
         entries: [{ speciesId: 2 }],
       }),
     );
-    expect(reviewDateFor(p, 2).toISOString()).toBe('2026-06-30T12:00:00.000Z');
-    expect(startOfUtcDay(new Date('2026-07-10T23:59:59Z')).toISOString()).toBe(
-      '2026-07-10T00:00:00.000Z',
-    );
+    expect(reviewDateFor(p, 2)?.toISOString()).toBe('2026-06-30T12:00:00.000Z');
   });
 
-  it('renseigne la date du rapport (mtime arrondi) pour les fiches dont du contenu est importé', async () => {
+  it('sans date dans le rapport, ne prend jamais la date du fichier pour une relecture', async () => {
     writeLot(
       'T1',
       [entry(ids[0])],
@@ -107,10 +98,8 @@ describe('import-enrichment — lastReviewedAt (W5-04)', () => {
     );
     const report = await importEnrichment(prisma, path.join(tmp, 'out'));
     expect(report.created.description).toBe(1);
-    expect(report.reviewed).toBe(1);
-    expect((await reviewedAt(ids[0]))?.lastReviewedAt?.toISOString()).toBe(
-      '2026-05-12T00:00:00.000Z',
-    );
+    expect(report.reviewed).toBe(0);
+    expect((await reviewedAt(ids[0]))?.lastReviewedAt).toBeNull();
   });
 
   it('utilise reviewedAt du rapport quand il existe', async () => {

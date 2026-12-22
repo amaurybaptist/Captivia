@@ -11,6 +11,8 @@ export interface SpeciesPhotoFigureProps {
   fallbackKind: SilhouetteKind;
   ratio?: FigureRatio;
   sizes?: string;
+  /** Photo d'en-tête : chargée sans attendre. */
+  priority?: boolean;
   creditPlacement?: FigureProps['creditPlacement'];
   className?: string;
 }
@@ -32,6 +34,7 @@ export function SpeciesPhotoFigure({
   fallbackKind,
   ratio = '4/3',
   sizes,
+  priority,
   creditPlacement = 'caption',
   className,
 }: SpeciesPhotoFigureProps) {
@@ -52,6 +55,7 @@ export function SpeciesPhotoFigure({
       alt={alt}
       ratio={ratio}
       sizes={sizes}
+      priority={priority}
       fallbackKind={fallbackKind}
       creditPlacement={creditPlacement}
       credit={photoCredit(photo)}

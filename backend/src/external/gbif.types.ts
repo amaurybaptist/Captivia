@@ -51,6 +51,9 @@ export interface GbifSpecies {
   order: string;
   family: string;
   genus: string;
+  /** Espèce acceptée (« Malayopython reticulatus ») et nom accepté d'un synonyme. */
+  species?: string;
+  accepted?: string;
   iucn?: { status?: string };
   iucnRedListCategory?: string;
   vernacularNames?: GbifVernacularName[];

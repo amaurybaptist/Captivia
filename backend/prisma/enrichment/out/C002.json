@@ -1,0 +1,1842 @@
+[
+ {
+  "speciesId": 5287871,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Aliment complet pour chien",
+     "frequency": "au moins une fois par jour",
+     "notes": "Une quantité adaptée à son poids, à son âge et à son activité."
+    },
+    {
+     "name": "Eau propre",
+     "frequency": "à volonté",
+     "notes": "Sans eau, il peut tomber gravement malade en quelques heures."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Chocolat et oignon",
+     "reason": "Toxiques pour le chien."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/nutrition-general-feeding-guidelines-for-dogs",
+     "title": "Nutrition – General Feeding Guidelines for Dogs — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet",
+     "title": "Dog diet — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Un coin de repos sec, propre, calme et sans courant d’air, et un endroit où se mettre à l’abri de ce qui l’inquiète.",
+   "activityEnrichment": "Des promenades, des jouets sûrs, du jeu avec vous ou des chiens amicaux.",
+   "hygieneNotes": "Des sorties régulières pour ses besoins, toutes les quelques heures au moins.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/environment",
+     "title": "Dog environment — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/walking",
+     "title": "Walking your dog — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Joueur et sociable, il s’ennuie ou s’inquiète s’il n’a pas assez à faire. Son caractère dépend de son âge, de sa race et de ce qu’il a vécu.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "De bons compagnons, à condition d’apprendre à l’enfant à lire ses signaux et de ne jamais les laisser seuls ensemble : les jeunes enfants sont les plus souvent mordus.",
+   "compatibilityWithOtherAnimals": "Laissez-le voir régulièrement d’autres chiens s’il les apprécie. S’il a peur ou menace, évitez la rencontre et demandez conseil.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/behaviour",
+     "title": "Dog behaviour — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company",
+     "title": "Keeping your dog company — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company/children",
+     "title": "Children and dogs — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5281802,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Aliment complet pour chat, à base de viande",
+     "frequency": "tous les jours",
+     "notes": "En plusieurs petits repas : il mange peu et souvent."
+    },
+    {
+     "name": "Eau propre",
+     "frequency": "à volonté",
+     "notes": "Loin du bac à litière."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Oignon",
+     "reason": "Toxique pour le chat."
+    },
+    {
+     "name": "Lait de vache",
+     "reason": "Il ne remplace pas l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet",
+     "title": "Cat diet — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "libre",
+   "minSpaceSize": "Des endroits en hauteur où grimper et se reposer, et des cachettes sûres.",
+   "activityEnrichment": "Des jeux et un griffoir stable, assez haut pour qu’il s’étire de tout son long.",
+   "hygieneNotes": "Un bac garni d’une couche épaisse de litière, à l’écart du repas et du couchage.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment",
+     "title": "Cat environment — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/behaviour",
+     "title": "Cat behaviour — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il dort de longues heures et, éveillé, il a besoin de bouger. Son instinct le pousse à chasser.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Il préfère souvent être le seul chat. Présentez-le peu à peu, en échangeant d’abord les odeurs.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/behaviour",
+     "title": "Cat behaviour — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/company",
+     "title": "Introducing your cat to other people and pets — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Blocage urinaire",
+     "symptoms": "Il va et vient à sa litière, force, miaule, urine peu ou pas du tout.",
+     "prevention": "Surveillez chaque jour ce qu’il urine, surtout chez le mâle : son urètre est long et étroit.",
+     "whenToConsult": "En urgence : un blocage complet peut vite être mortel."
+    },
+    {
+     "name": "Typhus du chat (panleucopénie)",
+     "symptoms": "Fièvre, abattement, perte d’appétit, puis vomissements ; parfois diarrhée.",
+     "prevention": "La vaccination, dès 6 à 9 semaines.",
+     "whenToConsult": "En urgence chez le chaton : il se déshydrate vite."
+    },
+    {
+     "name": "Maladie rénale chronique",
+     "symptoms": "Il boit et urine davantage ; plus tard, il maigrit, mange moins, vomit.",
+     "prevention": "Une visite chaque année : les signes apparaissent tard, surtout chez le chat âgé.",
+     "whenToConsult": "Dès qu’il boit nettement plus que d’habitude."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-emergencies-in-cats",
+     "title": "Urinary Emergencies in Cats — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-panleukopenia",
+     "title": "Feline Panleukopenia — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/chronic-kidney-disease-in-cats",
+     "title": "Chronic Kidney Disease in Cats — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/health",
+     "title": "Cat health — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5288995,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Herbe et foin de bonne qualité",
+     "frequency": "la base, tous les jours",
+     "notes": "Sans moisissure ni poussière."
+    },
+    {
+     "name": "Aliment concentré pour chevaux",
+     "frequency": "selon ses besoins",
+     "notes": "Surtout de la fin de l’automne au début du printemps, pour garder son poids."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Séneçon et if",
+     "reason": "Plantes toxiques : arrachez-les avant de mettre le cheval au pré, même sèches."
+    },
+    {
+     "name": "Tontes de gazon, grandes quantités de pommes",
+     "reason": "Elles fermentent : elles peuvent être mortelles."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Changez sa ration peu à peu, sur deux semaines. L’herbe riche du printemps et de l’automne favorise la fourbure.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet",
+     "title": "What to feed your horse — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "minSpaceSize": "De la place pour bouger dehors, avec un abri contre le soleil, le vent et les températures extrêmes.",
+   "hygieneNotes": "Au box, un lieu propre, aéré et sans courant d’air, et pas de longues périodes enfermé.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/environment",
+     "title": "Horse environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal de troupeau : il a besoin d’autres chevaux près de lui.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Ne le laissez pas seul dans un pré.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/company",
+     "title": "Horse company — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5228265,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour pondeuses",
+     "frequency": "environ 120 g par jour",
+     "notes": "Jusqu’à 180 g en hiver, pour une poule adulte."
+    },
+    {
+     "name": "Gravier insoluble",
+     "frequency": "à disposition",
+     "notes": "Sans dents, elle s’en sert pour broyer sa nourriture."
+    },
+    {
+     "name": "Coquille d’huître",
+     "frequency": "à disposition",
+     "notes": "Du calcium pour des coquilles solides."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Restes de cuisine",
+     "reason": "Ils peuvent transmettre des maladies."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://fr.wikipedia.org/wiki/Poule_domestique",
+     "title": "Poule domestique — Wikipédia"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens",
+     "title": "Keeping chickens as pets — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "enclos",
+   "minSpaceSize": "Au moins 1 m² par poule dans le poulailler, 15 cm de perchoir chacune, un nid de 30 × 30 × 30 cm pour cinq poules.",
+   "activityEnrichment": "Des copeaux de bois où prendre des bains de poussière, surtout quand il pleut.",
+   "hygieneNotes": "Fermez le poulailler la nuit, avec un grillage soudé : un renard traverse le grillage à poules.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens",
+     "title": "Keeping chickens as pets — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Active et plutôt calme. Les poules suivent une hiérarchie : manque de place ou changement brusque, et elles se piquent les plumes.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Au moins trois poules qui s’entendent. Une nouvelle venue se présente d’abord à distance.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens",
+     "title": "Keeping chickens as pets — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5347054,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour petits oiseaux",
+     "frequency": "tous les jours",
+     "notes": "La base : 60 à 80 % de la ration."
+    },
+    {
+     "name": "Légumes, verdure et fruits",
+     "frequency": "tous les jours",
+     "notes": "20 à 25 % de la ration au plus."
+    },
+    {
+     "name": "Graines",
+     "frequency": "en petite quantité",
+     "notes": "Jamais seules : elles manquent de vitamines et de calcium."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Bâtonnets au miel",
+     "reason": "Des graines collées avec du sucre, pauvres en nutriments."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet",
+     "title": "Basic Information Sheet: Parakeet — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/budgies-feeding",
+     "title": "Budgies – Feeding — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 27,
+   "minSpaceSize": "Au moins 46 cm de large et de long ; la longueur compte plus que la hauteur. Barreaux espacés d’environ 1 cm.",
+   "activityEnrichment": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+   "hygieneNotes": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet",
+     "title": "Basic Information Sheet: Parakeet — LafeberVet"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Vive, douce et sociable, elle s’attache aux personnes de la maison.",
+   "sociability": "grégaire",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/budgies-general",
+     "title": "Budgies – General Information — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Gale du bec et des pattes",
+     "symptoms": "Croûtes sèches et poreuses sur le bec, la face et les pattes.",
+     "prevention": "Observez son bec et ses pattes chaque semaine.",
+     "whenToConsult": "Dès l’apparition des croûtes : ces acariens se traitent."
+    },
+    {
+     "name": "Goitre par manque d’iode",
+     "symptoms": "Respiration bruyante, sifflements, voix qui change.",
+     "prevention": "Pas de régime tout en graines.",
+     "whenToConsult": "Dès que la respiration devient bruyante."
+    },
+    {
+     "name": "Psittacose",
+     "symptoms": "Plumes ébouriffées, peu d’énergie, respiration difficile, écoulement des yeux et du nez, perte d’appétit.",
+     "prevention": "Faites tester tout nouvel oiseau avant de le mettre avec les autres.",
+     "whenToConsult": "Rapidement. Cette maladie se transmet à l’humain : lavez-vous les mains après chaque contact."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds",
+     "title": "Nutritional Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds",
+     "title": "Disorders Affecting Multiple Body Systems of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5307065,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour canari",
+     "frequency": "tous les jours",
+     "notes": "75 à 80 % de la ration ; avec un peu de graines, 1 à 2 cuillères à café par oiseau."
+    },
+    {
+     "name": "Légumes frais",
+     "frequency": "tous les jours, en petite portion",
+     "notes": "Hachés très fin."
+    },
+    {
+     "name": "Graines",
+     "frequency": "en petite quantité",
+     "notes": "Elles favorisent l’obésité."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Bâtonnets au miel",
+     "reason": "Des graines collées avec du sucre."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/canaries-feeding",
+     "title": "Canaries – Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/canaries-general",
+     "title": "Canaries – General Information — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Pour un canari : au moins 61 × 31 × 31 cm. Plus grand s’ils sont plusieurs.",
+   "activityEnrichment": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+   "hygieneNotes": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/canaries-general",
+     "title": "Canaries – General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit et délicat, il aime être tranquille et n’apprécie pas d’être tenu. Le mâle chante ; en mue, stressé ou malade, il se tait.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Un enfant peut apprendre à en prendre soin, avec un adulte à ses côtés.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird",
+     "title": "Choosing a Pet Bird — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/canaries-general",
+     "title": "Canaries – General Information — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens des voies respiratoires",
+     "symptoms": "Respiration difficile, bec ouvert, queue qui bat, cliquetis, éternuements.",
+     "prevention": "Cage désinfectée ; pas de contact avec un oiseau atteint.",
+     "whenToConsult": "Dès que la respiration s’entend. L’effort et la manipulation aggravent les signes."
+    },
+    {
+     "name": "Kyste plumaire",
+     "symptoms": "Une boule sous la peau, là où une plume n’a pas pu sortir.",
+     "prevention": "Fréquent chez certaines lignées : observez ses ailes.",
+     "whenToConsult": "Dès que vous sentez une boule."
+    },
+    {
+     "name": "Rétention d’œuf",
+     "symptoms": "Femelle posée au fond de la cage, faible, qui pousse ; ventre gonflé, respiration difficile.",
+     "prevention": "Une alimentation qui apporte assez de calcium.",
+     "whenToConsult": "En urgence."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds",
+     "title": "Lung and Airway Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds",
+     "title": "Skin and Feather Disorders of Pet Birds — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/reproductive-disorders-of-pet-birds",
+     "title": "Reproductive Disorders of Pet Birds — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5347189,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour oiseaux",
+     "frequency": "tous les jours",
+     "notes": "La base de sa ration, complétée de légumes frais."
+    },
+    {
+     "name": "Fruits, légumes et verdure",
+     "frequency": "tous les jours",
+     "notes": "20 à 25 % de la ration au plus, bien lavés."
+    },
+    {
+     "name": "Graines",
+     "frequency": "en petite quantité",
+     "notes": "Appréciées, mais incomplètes."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "Potentiellement toxiques pour les oiseaux."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatiels-feeding",
+     "title": "Cockatiels – Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Au moins 60 × 60 × 90 cm par oiseau.",
+   "activityEnrichment": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+   "hygieneNotes": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatiels-general",
+     "title": "Cockatiels – General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Douce et plutôt silencieuse. Une sortie de cage chaque jour l’empêche de s’ennuyer.",
+   "sociability": "grégaire",
+   "compatibilityWithChildren": "Son calme convient à une famille avec des enfants.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/cockatiels-general",
+     "title": "Cockatiels – General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+     "title": "Pet birds — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5345021,
+  "feeding": {
+   "dietType": "granivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés pour oiseaux",
+     "frequency": "tous les jours",
+     "notes": "La base de sa ration, complétée de légumes frais."
+    },
+    {
+     "name": "Fruits, légumes et verdure",
+     "frequency": "tous les jours",
+     "notes": "20 à 40 % de la ration, lavés et coupés petit."
+    },
+    {
+     "name": "Graines",
+     "frequency": "en petite quantité",
+     "notes": "Jamais l’essentiel de la ration."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat et oignon",
+     "reason": "Potentiellement toxiques pour les oiseaux."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/lovebirds-feeding",
+     "title": "Lovebirds – Feeding — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird",
+     "title": "Feeding a Pet Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Au moins 90 cm de long, 60 cm de large et 60 cm de haut.",
+   "activityEnrichment": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+   "hygieneNotes": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/lovebirds-general",
+     "title": "Lovebirds – General Information — VCA Animal Hospitals"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird",
+     "title": "Providing a Home for a Bird — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Vif et territorial : il peut attaquer s’il a peur ou se sent menacé.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "À deux, ils s’attachent souvent davantage l’un à l’autre qu’à vous. Ne mélangez pas les espèces dans une même cage.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/lovebirds-general",
+     "title": "Lovebirds – General Information — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5285143,
+  "feeding": {
+   "dietType": "herbivore",
+   "recommendedFoods": [
+    {
+     "name": "Foin de bonne qualité",
+     "frequency": "à volonté",
+     "notes": "La plus grande part de sa ration."
+    },
+    {
+     "name": "Granulés pour octodon",
+     "frequency": "tous les jours, en petite quantité",
+     "notes": "À défaut, granulés pour cochon d’Inde ou chinchilla, sans mélasse."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Fruits et friandises du commerce",
+     "reason": "Trop sucrés : l’octodon est sujet au diabète."
+    },
+    {
+     "name": "Carotte, patate douce, betterave, panais",
+     "reason": "Sucrés eux aussi : un tout petit morceau, de temps en temps."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet",
+     "title": "Degu diet — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "minSpaceSize": "Assez grand pour courir, sauter, grimper, creuser et nicher : plusieurs étages et un fond plein.",
+   "activityEnrichment": "Des branches de pommier, de poirier ou de hêtre, une roue, des tunnels et un bain de sable à chinchilla d’environ 4 cm.",
+   "hygieneNotes": "Pas plus de 20 °C : il supporte mal la chaleur. Une couche épaisse de foin ou de papier déchiqueté ; au nettoyage, remettez un peu de l’ancienne litière propre, l’odeur le rassure.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment",
+     "title": "Degu environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour et bavard, il passe son temps à creuser et à ronger.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Jamais seul : même avec beaucoup d’attention, il a besoin d’autres octodons.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus",
+     "title": "Keeping degus as pets — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/company",
+     "title": "Keeping degus together — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 104054378,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Granulés complets pour rongeurs",
+     "frequency": "tous les jours",
+     "notes": "15 à 20 % de protéines."
+    },
+    {
+     "name": "Légumes et fruits",
+     "frequency": "en petites quantités",
+     "notes": "Avec les friandises, 10 % de la ration au plus."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Il stocke sa nourriture dans ses bajoues ou la cache dans la cage : c’est normal.",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet",
+     "title": "Hamster diet — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 18,
+   "tempMax": 26,
+   "minSpaceSize": "Un sol plein, une litière épaisse pour creuser et de quoi faire son nid.",
+   "activityEnrichment": "Une roue à surface pleine, jamais en grille, et une petite boîte pour dormir.",
+   "hygieneNotes": "Litière en papier, propre et peu poussiéreuse. Pas de cèdre ni de pin.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal nocturne : il dort le jour et s’active la nuit.",
+   "sociability": "solitaire",
+   "compatibilityWithChildren": "Son rythme nocturne et sa petite taille en font un animal peu adapté aux jeunes enfants.",
+   "compatibilityWithOtherAnimals": "Une cohabitation à deux ou trois est parfois possible si elle commence très jeune, mais les disputes arrivent, même tard. Seul, il ne manque de rien.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster",
+     "title": "Providing a Home for a Hamster — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company",
+     "title": "Hamster company — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/selecting-a-hamster",
+     "title": "Selecting a Hamster — Merck Veterinary Manual"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Diarrhée",
+     "symptoms": "Poils mouillés autour de la queue, peu d’énergie, peu d’appétit, perte de poids.",
+     "prevention": "Moins de stress, pas de changement brusque d’alimentation.",
+     "whenToConsult": "Sans attendre. Ne donnez jamais d’antibiotique sans ordonnance."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Écoulement du nez ou des yeux, respiration difficile, perte d’appétit, peu d’activité.",
+     "prevention": "Peu de stress, cage propre.",
+     "whenToConsult": "Dès que la respiration change."
+    },
+    {
+     "name": "Abcès",
+     "symptoms": "Une poche de pus sous la peau.",
+     "prevention": "Pas de cohabitation forcée ni d’accessoire coupant : les abcès suivent souvent une morsure ou une coupure.",
+     "whenToConsult": "Dès que vous sentez une boule."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters",
+     "title": "Disorders and Diseases of Hamsters — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5210786,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Aliment pour poisson rouge",
+     "frequency": "deux à trois fois par jour",
+     "notes": "Ce qu’il mange en 2 à 5 minutes, pas plus."
+    },
+    {
+     "name": "Compléments variés",
+     "frequency": "de temps en temps",
+     "notes": "En petite quantité s’ils sont riches en protéines."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Blocs de nourriture pour les vacances",
+     "reason": "Ils libèrent trop d’aliments, qui pourrissent dans l’eau."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Mieux vaut trop peu que trop : une eau de mauvaise qualité lui nuit plus vite que la faim.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://fr.wikipedia.org/wiki/Carassius_auratus",
+     "title": "Carassius auratus — Wikipédia"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What to feed your fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 10,
+   "tempMax": 21,
+   "minSpaceSize": "Jamais un bocal : un aquarium filtré de plus de 40 litres, en comptant 2 litres par demi-centimètre de poisson.",
+   "hygieneNotes": "Changez 30 % de l’eau chaque semaine. Rincez la mousse du filtre dans l’eau retirée, jamais sous le robinet.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Points blancs (ichthyophthiriose)",
+     "symptoms": "De minuscules points blancs sur la peau, les ouïes et les nageoires.",
+     "prevention": "Quarantaine des nouveaux poissons avant de les mettre avec les autres.",
+     "whenToConsult": "Dès les premiers points."
+    },
+    {
+     "name": "Pourriture des nageoires",
+     "symptoms": "Le tissu entre les rayons des nageoires s’abîme et disparaît.",
+     "prevention": "Une eau propre : 30 % renouvelée chaque semaine et un filtre entretenu.",
+     "whenToConsult": "Si une nageoire s’effiloche ou si le poisson nage de façon inhabituelle."
+    },
+    {
+     "name": "Intoxication à l’ammoniac",
+     "symptoms": "Il happe l’air à la surface sans s’arrêter.",
+     "prevention": "Laissez le filtre tourner quelque temps avant d’introduire des poissons, et n’en ajoutez pas trop à la fois.",
+     "whenToConsult": "Testez l’eau. Si l’ammoniac atteint 2 mg/L, changez au moins la moitié de l’eau et demandez conseil."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5300016,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Petites proies vivantes ou congelées",
+     "frequency": "régulièrement",
+     "notes": "Daphnies, artémias, vers de vase."
+    },
+    {
+     "name": "Granulés pour combattant",
+     "frequency": "tous les jours, en petite quantité",
+     "notes": "Il grossit vite : ne le suralimentez pas."
+    }
+   ],
+   "mealFrequency": "daily",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/betta-splendens",
+     "title": "Betta splendens — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What to feed your fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 30,
+   "minSpaceSize": "Un aquarium d’au moins 45 × 30 cm au sol pour un seul poisson, filtré et chauffé.",
+   "activityEnrichment": "Des plantes hautes ou flottantes et des feuilles séchées, où il se cache.",
+   "hygieneNotes": "Un couvercle, et de l’air sous le couvercle : il respire en surface et saute bien.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/betta-splendens",
+     "title": "Betta splendens — Seriously Fish"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Il défend son territoire et attaque les poissons aux longues nageoires, qu’il prend pour des rivaux.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Un seul par aquarium. Mâles et femelles vivent séparés.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/betta-splendens",
+     "title": "Betta splendens — Seriously Fish"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Pourriture des nageoires",
+     "symptoms": "Le tissu entre les rayons des nageoires s’abîme et disparaît.",
+     "prevention": "Une eau propre : 30 % renouvelée chaque semaine et un filtre entretenu.",
+     "whenToConsult": "Si une nageoire s’effiloche ou si le poisson nage de façon inhabituelle."
+    },
+    {
+     "name": "Points blancs (ichthyophthiriose)",
+     "symptoms": "De minuscules points blancs sur la peau, les ouïes et les nageoires.",
+     "prevention": "Quarantaine des nouveaux poissons avant de les mettre avec les autres.",
+     "whenToConsult": "Dès les premiers points."
+    },
+    {
+     "name": "Intoxication à l’ammoniac",
+     "symptoms": "Il happe l’air à la surface sans s’arrêter.",
+     "prevention": "Laissez le filtre tourner quelque temps avant d’introduire des poissons, et n’en ajoutez pas trop à la fois.",
+     "whenToConsult": "Testez l’eau. Si l’ammoniac atteint 2 mg/L, changez au moins la moitié de l’eau et demandez conseil."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5300156,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes pour poissons tropicaux",
+     "frequency": "deux à trois fois par jour",
+     "notes": "Ce qu’ils mangent en 2 à 5 minutes."
+    },
+    {
+     "name": "Aliments variés",
+     "frequency": "de temps en temps",
+     "notes": "Pour compléter les paillettes."
+    }
+   ],
+   "mealFrequency": "daily",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-reticulata",
+     "title": "Poecilia reticulata — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What to feed your fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 17,
+   "tempMax": 28,
+   "minSpaceSize": "Au moins 45 × 30 × 30 cm (environ 40 litres), avec un filtre.",
+   "activityEnrichment": "Des plantes, dont quelques-unes flottantes : les alevins s’y cachent.",
+   "hygieneNotes": "Changez 30 % de l’eau chaque semaine et entretenez le filtre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-reticulata",
+     "title": "Poecilia reticulata — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Vif et paisible, très prolifique : une femelle peut donner 5 à 100 petits, et encore pendant six mois sans mâle.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "En groupe, avec plusieurs femelles par mâle ; ou d’un seul sexe si vous ne voulez pas de petits. Il vit bien avec d’autres poissons calmes.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/poecilia-reticulata",
+     "title": "Poecilia reticulata — Seriously Fish"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Points blancs (ichthyophthiriose)",
+     "symptoms": "De minuscules points blancs sur la peau, les ouïes et les nageoires.",
+     "prevention": "Quarantaine des nouveaux poissons avant de les mettre avec les autres.",
+     "whenToConsult": "Dès les premiers points."
+    },
+    {
+     "name": "Pourriture des nageoires",
+     "symptoms": "Le tissu entre les rayons des nageoires s’abîme et disparaît.",
+     "prevention": "Une eau propre : 30 % renouvelée chaque semaine et un filtre entretenu.",
+     "whenToConsult": "Si une nageoire s’effiloche ou si le poisson nage de façon inhabituelle."
+    },
+    {
+     "name": "Intoxication à l’ammoniac",
+     "symptoms": "Il happe l’air à la surface sans s’arrêter.",
+     "prevention": "Laissez le filtre tourner quelque temps avant d’introduire des poissons, et n’en ajoutez pas trop à la fois.",
+     "whenToConsult": "Testez l’eau. Si l’ammoniac atteint 2 mg/L, changez au moins la moitié de l’eau et demandez conseil."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish",
+     "title": "Disorders and Diseases of Fish — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5299984,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Paillettes ou petits granulés",
+     "frequency": "tous les jours",
+     "notes": "Ce qu’ils mangent en 2 à 5 minutes."
+    },
+    {
+     "name": "Petites proies vivantes ou congelées",
+     "frequency": "régulièrement",
+     "notes": "Vers de vase, daphnies."
+    }
+   ],
+   "mealFrequency": "daily",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+     "title": "Paracheirodon innesi — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet",
+     "title": "What to feed your fish — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 21,
+   "tempMax": 25,
+   "minSpaceSize": "Un aquarium d’au moins 60 × 30 cm au sol, avec un filtre.",
+   "hygieneNotes": "Changez 30 % de l’eau chaque semaine et entretenez le filtre.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+     "title": "Paracheirodon innesi — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Petit poisson de banc, paisible : en groupe, il se montre davantage.",
+   "sociability": "grégaire",
+   "compatibilityWithOtherAnimals": "Au moins 8 à 10 néons ensemble.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+     "title": "Paracheirodon innesi — Seriously Fish"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie du néon",
+     "symptoms": "Agitation, taches blanches sur la peau, poisson à l’écart du banc.",
+     "prevention": "Observez les poissons avant de les acheter et mettez les nouveaux en quarantaine.",
+     "whenToConsult": "Dès les premiers signes : avancée, elle ne se traite presque plus."
+    },
+    {
+     "name": "Points blancs (ichthyophthiriose)",
+     "symptoms": "De minuscules points blancs sur la peau, les ouïes et les nageoires.",
+     "prevention": "Quarantaine des nouveaux poissons avant de les mettre avec les autres.",
+     "whenToConsult": "Dès les premiers points."
+    },
+    {
+     "name": "Pourriture des nageoires",
+     "symptoms": "Le tissu entre les rayons des nageoires s’abîme et disparaît.",
+     "prevention": "Une eau propre : 30 % renouvelée chaque semaine et un filtre entretenu.",
+     "whenToConsult": "Si une nageoire s’effiloche ou si le poisson nage de façon inhabituelle."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi",
+     "title": "Paracheirodon innesi — Seriously Fish"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health",
+     "title": "Fish health — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish",
+     "title": "Routine Health Care of Fish — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+     "title": "Fish environment — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5221172,
+  "feeding": {
+   "dietType": "insectivore",
+   "recommendedFoods": [
+    {
+     "name": "Insectes vivants variés",
+     "frequency": "un jour sur deux",
+     "notes": "Grillons, criquets, larves, pas plus gros que sa tête. Chaque jour pour un jeune."
+    },
+    {
+     "name": "Calcium en poudre",
+     "frequency": "à disposition",
+     "notes": "Une petite coupelle qu’il lèche."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Teignes de ruche, en quantité",
+     "reason": "Trop grasses : de temps en temps seulement."
+    }
+   ],
+   "mealFrequency": "every_2_days",
+   "specificNeeds": "Nourrissez les insectes avec un aliment riche en vitamines 24 à 48 heures avant.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+     "title": "Leopard gecko — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 24,
+   "tempMax": 30,
+   "minSpaceSize": "Pour un adulte : au moins 60 × 30 cm au sol et 40 cm de haut.",
+   "lightNeeds": "Un tube UVB de 2 à 5 % sur un tiers à la moitié de la longueur, côté chaud.",
+   "activityEnrichment": "Des cachettes, dont une humide garnie de mousse, qui l’aide à muer.",
+   "hygieneNotes": "Retirez les déjections aussitôt, grand nettoyage chaque mois, mains lavées avant et après.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+     "title": "Leopard gecko — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Muscles qui tressaillent, pattes gonflées, os fragiles, puis membres, mâchoire ou queue déformés.",
+     "prevention": "Lampe UVB adaptée, bonne température, apport de calcium et de vitamine D3.",
+     "whenToConsult": "Dès qu’une patte gonfle ou tremble : les déformations sont définitives."
+    },
+    {
+     "name": "Mue incomplète",
+     "symptoms": "Peau morte qui reste sur les yeux, la queue ou les doigts.",
+     "prevention": "La bonne humidité et une cachette humide.",
+     "whenToConsult": "Si de la peau reste sur les yeux ou les doigts. Ne tirez pas dessus."
+    },
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Bouche ouverte pour respirer, écoulement du nez, respiration difficile.",
+     "prevention": "La bonne température, la bonne humidité et un terrarium propre.",
+     "whenToConsult": "Dès que la respiration change."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko",
+     "title": "Leopard gecko — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2465641,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Feuilles et légumes",
+     "frequency": "une fois par jour",
+     "notes": "60 % de la ration d’un adulte : cresson, roquette, chicorée, pissenlit, courge râpée."
+    },
+    {
+     "name": "Insectes vivants",
+     "frequency": "une fois par jour",
+     "notes": "40 % chez l’adulte, 65 % chez le jeune ; pas plus gros que sa bouche."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Épinards",
+     "reason": "Ils empêchent d’absorber le calcium."
+    },
+    {
+     "name": "Chou et chou kale, en quantité",
+     "reason": "Trop, ils perturbent les hormones."
+    }
+   ],
+   "mealFrequency": "daily",
+   "specificNeeds": "Un voile de vitamines et de minéraux sur les insectes avant de les donner.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon",
+     "title": "Bearded dragon — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif le jour, il se chauffe longuement. Il s’habitue à être manipulé, après une première semaine au calme.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Un seul par terrarium : ensemble, ils se blessent, parfois gravement.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon",
+     "title": "Bearded dragon — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Muscles qui tressaillent, pattes gonflées, os fragiles, puis membres, mâchoire ou queue déformés.",
+     "prevention": "Lampe UVB adaptée, bonne température, apport de calcium et de vitamine D3.",
+     "whenToConsult": "Dès qu’une patte gonfle ou tremble : les déformations sont définitives."
+    },
+    {
+     "name": "Parasites intestinaux",
+     "symptoms": "Constipation ou diarrhée, avec perte de poids.",
+     "prevention": "Déjections retirées aussitôt, restes enlevés chaque jour. Pas de copeaux ni de rafle de maïs au sol : avalés, ils bloquent l’intestin.",
+     "whenToConsult": "Si les selles changent ou s’il maigrit."
+    },
+    {
+     "name": "Mue incomplète",
+     "symptoms": "Peau morte qui reste sur les yeux, la queue ou les doigts.",
+     "prevention": "La bonne humidité et une cachette humide.",
+     "whenToConsult": "Si de la peau reste sur les yeux ou les doigts. Ne tirez pas dessus."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon",
+     "title": "Bearded dragon — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2488955,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Souris décongelée",
+     "frequency": "tous les 7 à 14 jours",
+     "notes": "Une souris adulte pour un adulte ; un souriceau tous les 5 à 6 jours pour un jeune."
+    },
+    {
+     "name": "Caille ou rat",
+     "frequency": "environ une fois par mois",
+     "notes": "Pour varier."
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Présentez la proie avec une pince. Attendez 48 heures avant de le manipuler.",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+     "title": "Corn snake — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 20,
+   "tempMax": 30,
+   "humidityMin": 40,
+   "humidityMax": 50,
+   "minSpaceSize": "Aussi long que le serpent : pour 150 cm, au moins 150 × 50 × 50 cm, bien fermé.",
+   "lightNeeds": "Un tube UVB faible (2 à 7 %), du côté chaud.",
+   "activityEnrichment": "Au moins deux cachettes, une au chaud et une au frais, et des branches où grimper.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+     "title": "Corn snake — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Actif, il vit surtout au sol et grimpe bien. Laissez-le tranquille pendant la mue.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Un seul par terrarium.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake",
+     "title": "Corn snake — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 7587934,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Rongeur décongelé",
+     "frequency": "tous les 7 à 14 jours",
+     "notes": "Selon son poids ; tous les 5 à 6 jours pour un jeune."
+    },
+    {
+     "name": "Caille",
+     "frequency": "environ une fois par mois",
+     "notes": "Pour varier."
+    }
+   ],
+   "mealFrequency": "weekly",
+   "specificNeeds": "Il refuse souvent de manger pendant la mue. S’il s’arrête d’un coup, vérifiez l’installation et demandez conseil.",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+     "title": "Royal python — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "terrarium",
+   "tempMin": 24,
+   "tempMax": 32,
+   "humidityMin": 50,
+   "humidityMax": 60,
+   "minSpaceSize": "Aussi long que le serpent : pour 120 cm, au moins 120 × 40 × 40 cm.",
+   "activityEnrichment": "Beaucoup de cachettes : un espace grand, ouvert et vide le stresse.",
+   "hygieneNotes": "Retirez les déjections aussitôt, grand nettoyage chaque mois.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+     "title": "Royal python — RSPCA"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Calme, actif à l’aube et au crépuscule. Inquiet, il se roule en boule.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Un seul par terrarium.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+     "title": "Royal python — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Infection respiratoire",
+     "symptoms": "Bouche ouverte pour respirer, écoulement du nez, respiration difficile.",
+     "prevention": "La bonne température, la bonne humidité et un terrarium propre.",
+     "whenToConsult": "Dès que la respiration change."
+    },
+    {
+     "name": "Acariens",
+     "symptoms": "Moins d’énergie, peau rugueuse, longs moments passés dans l’eau.",
+     "prevention": "Matériel propre ; tout nouveau reptile tenu à l’écart au début.",
+     "whenToConsult": "Dès que vous en voyez : ils peuvent transmettre des maladies et provoquer une anémie."
+    },
+    {
+     "name": "Mue incomplète",
+     "symptoms": "Peau morte qui reste sur les yeux, la queue ou les doigts.",
+     "prevention": "La bonne humidité et une cachette humide.",
+     "whenToConsult": "Si de la peau reste sur les yeux ou les doigts. Ne tirez pas dessus."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    },
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython",
+     "title": "Royal python — RSPCA"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 551789,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Poissons variés",
+     "frequency": "tous les deux jours",
+     "notes": "Changez d’espèce de poisson d’une fois à l’autre."
+    },
+    {
+     "name": "Plantes aquatiques et petites proies",
+     "frequency": "tous les deux jours",
+     "notes": "Crevettes d’eau douce, vers de vase."
+    }
+   ],
+   "mealFrequency": "every_2_days",
+   "specificNeeds": "Ce qu’elle mange en cinq minutes, pas plus, puis retirez les restes : ils salissent l’eau et elle grossit vite.",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin",
+     "title": "Terrapin — RSPCA"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "tempMin": 22,
+   "tempMax": 35,
+   "minSpaceSize": "80 litres d’eau par 5 cm de carapace : 400 litres pour une adulte de 25 cm, avec une plage sèche sous la lampe.",
+   "lightNeeds": "Une lampe UVB de 7 à 12 % sur les deux tiers du bac, et une lampe chauffante au-dessus de la plage.",
+   "hygieneNotes": "Un bon filtre, et les mains lavées après chaque contact : elle peut porter des salmonelles.",
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin",
+     "title": "Terrapin — RSPCA"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Maladie osseuse métabolique",
+     "symptoms": "Gonflements autour de la bouche ou des yeux, carapace irrégulière ou molle.",
+     "prevention": "Lampe UVB adaptée, bonne température, alimentation variée avec compléments.",
+     "whenToConsult": "Dès que la carapace ramollit ou se déforme."
+    },
+    {
+     "name": "Pneumonie",
+     "symptoms": "Bouche ouverte pour respirer, écoulement du nez, respiration difficile.",
+     "prevention": "Une eau à la bonne température, propre, et une alimentation riche en vitamine A.",
+     "whenToConsult": "Dès que la respiration change."
+    },
+    {
+     "name": "Infection de la bouche (stomatite)",
+     "symptoms": "D’abord de petits points rouge violacé dans la bouche.",
+     "prevention": "Un bac propre et une bonne alimentation.",
+     "whenToConsult": "Dès que vous voyez ces points : non traitée, l’infection gagne les poumons ou l’intestin."
+    }
+   ],
+   "sources": [
+    {
+     "type": "guide",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin",
+     "title": "Terrapin — RSPCA"
+    },
+    {
+     "type": "vet",
+     "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles",
+     "title": "Disorders and Diseases of Reptiles — Merck Veterinary Manual"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 2437140,
+  "feeding": {
+   "dietType": "omnivore",
+   "recommendedFoods": [
+    {
+     "name": "Aliment pour hérisson, mêlé à des croquettes pour chat allégées",
+     "frequency": "tous les jours",
+     "notes": "Le soir : il mange la nuit."
+    },
+    {
+     "name": "Insectes nourris",
+     "frequency": "deux à trois fois par semaine",
+     "notes": "Vers de farine, grillons, en petite quantité."
+    },
+    {
+     "name": "Pomme, poire, carotte cuite",
+     "frequency": "deux à trois fois par semaine",
+     "notes": "En petits morceaux."
+    }
+   ],
+   "foodsToAvoid": [
+    {
+     "name": "Avocat",
+     "reason": "Toxique pour lui."
+    },
+    {
+     "name": "Lait",
+     "reason": "Il ne le digère pas."
+    },
+    {
+     "name": "Noix, graines, carotte crue",
+     "reason": "Elles peuvent se coincer dans son palais."
+    }
+   ],
+   "mealFrequency": "daily",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding",
+     "title": "Feeding Hedgehogs — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "cage",
+   "tempMin": 21,
+   "tempMax": 29,
+   "minSpaceSize": "Assez grande pour courir, à fond plein et parois lisses ; barreaux espacés de 2,5 cm au plus.",
+   "activityEnrichment": "Une cachette et une roue à surface pleine : ses pattes se prennent dans le grillage.",
+   "hygieneNotes": "Cage lavée à l’eau et au savon chaque semaine au moins, puis bien rincée.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing",
+     "title": "Hedgehogs – Housing — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "behavior": {
+   "generalBehavior": "Animal nocturne : il dort le jour, à l’abri de la lumière, et s’active la nuit.",
+   "sociability": "solitaire",
+   "compatibilityWithOtherAnimals": "Un seul par cage.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing",
+     "title": "Hedgehogs – Housing — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Acariens des piquants",
+     "symptoms": "Piquants qui tombent, poils perdus, peau qui pèle ou forme des croûtes.",
+     "prevention": "Litière et cage propres, pas de contact avec un animal atteint.",
+     "whenToConsult": "Dès que des piquants tombent."
+    },
+    {
+     "name": "Obésité",
+     "symptoms": "Il ne se met plus en boule, marche ou court avec peine.",
+     "prevention": "Pas de croquettes pour chat seules ; une roue et de la place.",
+     "whenToConsult": "Si vous le voyez s’arrondir : l’obésité abîme son foie."
+    },
+    {
+     "name": "Tumeurs",
+     "symptoms": "Perte de poids, perte d’appétit, abattement ; saignement vaginal chez la femelle.",
+     "prevention": "Un contrôle vétérinaire régulier aide à les voir tôt.",
+     "whenToConsult": "Dès l’un de ces signes, surtout après trois ans."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases",
+     "title": "Hedgehogs – Diseases — VCA Animal Hospitals"
+    }
+   ]
+  }
+ },
+ {
+  "speciesId": 5209105,
+  "feeding": {
+   "dietType": "carnivore",
+   "recommendedFoods": [
+    {
+     "name": "Vers de terre en morceaux",
+     "frequency": "tous les 2 à 3 jours",
+     "notes": "Chaque jour pour un jeune."
+    },
+    {
+     "name": "Vers aquatiques frais ou congelés",
+     "frequency": "tous les 2 à 3 jours",
+     "notes": "Ce qu’il mange en 2 à 5 minutes."
+    }
+   ],
+   "mealFrequency": "every_2_days",
+   "specificNeeds": "Retirez les restes. Il avale tout ce qui passe : pas de gravier.",
+   "foodsToAvoid": [],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/axolotls",
+     "title": "Axolotls as Pets — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "habitat": {
+   "habitatType": "aquarium",
+   "minSpaceSize": "Un aquarium d’eau douce filtré, sans chlore, au courant doux, toujours sous 24 °C. Il atteint 23 à 25 cm.",
+   "activityEnrichment": "Des plantes et des abris où se cacher.",
+   "hygieneNotes": "Un sol et un décor qu’il ne peut pas avaler. Un courant fort abîme ses branchies.",
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/axolotls",
+     "title": "Axolotls as Pets — VCA Animal Hospitals"
+    }
+   ]
+  },
+  "health": {
+   "diseases": [
+    {
+     "name": "Eau trop chaude",
+     "symptoms": "Au-dessus de 24 °C, il devient mou et flotte sans contrôle ; les infections suivent.",
+     "prevention": "Une eau fraîche, surveillée au thermomètre.",
+     "whenToConsult": "S’il flotte sans pouvoir descendre."
+    },
+    {
+     "name": "Eau de mauvaise qualité",
+     "symptoms": "Yeux qui gonflent quand les nitrites montent.",
+     "prevention": "Testez l’eau, retirez les restes, entretenez le filtre.",
+     "whenToConsult": "Si les yeux gonflent ou s’il reste apathique."
+    },
+    {
+     "name": "Perte d’appétit",
+     "symptoms": "Il ne mange plus.",
+     "prevention": "Une eau propre et fraîche.",
+     "whenToConsult": "S’il refuse plusieurs repas : parasite ou infection sont possibles."
+    }
+   ],
+   "sources": [
+    {
+     "type": "vet",
+     "url": "https://vcahospitals.com/know-your-pet/axolotls",
+     "title": "Axolotls as Pets — VCA Animal Hospitals"
+    }
+   ]
+  }
+ }
+]

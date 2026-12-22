@@ -69,7 +69,7 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
             const info = overview?.find(({ id }) => id === animal.id);
             const left = items?.filter((item) => item.animalId === animal.id && item.status === 'pending').length ?? 0;
             const nextVisit = visit(info);
-            const kind = silhouetteKindOf(sheet?.class ?? sheet?.profile?.category);
+            const kind = silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category);
             return (
               <li key={animal.id} className="relative flex items-center gap-3 border-t border-line p-3 first:border-t-0 hover:bg-sunken">
                 {animal.photos?.[0] ? (
@@ -101,7 +101,7 @@ export function AnimalsPanel({ animals, species, overview, items, today, timeZon
               key={animal.id}
               name={animal.name}
               latin={latinName(sheet, (animal as { speciesName?: string }).speciesName)}
-              kind={silhouetteKindOf(sheet?.class ?? sheet?.profile?.category)}
+              kind={silhouetteKindOf(sheet?.group, sheet?.class, sheet?.profile?.category)}
               photo={animal.photos?.[0] ? { src: animal.photos[0], alt: t('today.photoAlt', { name: animal.name }), userPhoto: true } : undefined}
               href={animalDetailPath(animal.id)}
               linkAs={Link}

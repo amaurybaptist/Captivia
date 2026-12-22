@@ -6,6 +6,7 @@ jest.mock('@/lib/api', () => ({
 }));
 
 jest.mock('next-intl', () => ({
+  useLocale: () => 'fr',
   useTranslations: () =>
     Object.assign((key: string, values?: { count?: number }) => (values?.count === undefined ? key : `${key} ${values.count}`), { has: () => false }),
 }));

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-jest.mock('next-intl', () => ({ useTranslations: () => (key: string) => key, useLocale: () => 'fr' }));
+jest.mock('next-intl', () => ({ useLocale: () => 'fr', useTranslations: () => (key: string) => key }));
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
   return { ...actual, api: { ...actual.api, searchSpecies: jest.fn(), getMedia: jest.fn(), createAnimal: jest.fn(), getRoutineTemplates: jest.fn(), createRoutine: jest.fn() } };
@@ -46,9 +46,9 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     fireEvent.click(screen.getByText('speciesSearch.photoCredits'));
     screen.getByText('speciesSearch.photoCredits').closest('details')!.open = true;
     expect(screen.getByRole('link', { name: 'George Chernilevsky' })).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org/wiki/File:'));
-    expect(screen.getByRole('link', { name: 'Domaine public' }).getAttribute('rel')).toContain('license');
-    fireEvent.click(screen.getByRole('button', { name: /Gecko Léopard/ }));
-    expect(await screen.findByText('onboarding.speciesChosen')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'attribution.publicDomain' }).getAttribute('rel')).toContain('license');
+    fireEvent.click(screen.getByRole('option', { name: /Gecko Léopard/ }));
+    expect(await screen.findByText(/onboarding\.speciesChosen/)).toBeInTheDocument();
     expect(mockApi.getMedia).not.toHaveBeenCalled();
   });
 
@@ -60,7 +60,7 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 350));
     });
-    fireEvent.click(await screen.findByRole('button', { name: /Chien/ }));
+    fireEvent.click(await screen.findByRole('option', { name: /Chien/ }));
     fireEvent.click(screen.getByRole('button', { name: 'common.next' }));
 
     const birth = await screen.findByLabelText('animals.birthDate');
@@ -103,30 +103,21 @@ describe('choix d’espèce dans l’ajout d’un animal', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('au clavier, les flèches parcourent les espèces proposées et reviennent au champ', async () => {
+  it('Échap ferme la liste sans fermer la fenêtre qui la contient', async () => {
     mockApi.getMedia.mockResolvedValue({ results: [] });
-    mockApi.searchSpecies.mockResolvedValue({ results: [{ key: 1, scientificName: 'Canis lupus', vernacularName: 'Loup' }, { key: 2, scientificName: 'Canis aureus', vernacularName: 'Chacal' }] });
+    mockApi.searchSpecies.mockResolvedValue({ results: [{ key: 1, scientificName: 'Canis lupus', vernacularName: 'Loup', category: 'mammifère' }] });
     render(<AddAnimalFlow token="token" isGuest={false} onCreated={jest.fn()} onClose={jest.fn()} />);
     const field = screen.getByRole('combobox');
+    field.focus();
     fireEvent.change(field, { target: { value: 'canis' } });
-    const wolf = await screen.findByRole('button', { name: /Loup/ });
-    fireEvent.keyDown(field, { key: 'ArrowDown' });
-    expect(wolf).toHaveFocus();
-    fireEvent.keyDown(wolf, { key: 'ArrowDown' });
-    expect(screen.getByRole('button', { name: /Chacal/ })).toHaveFocus();
-    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
-    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
-    expect(field).toHaveFocus();
+    await screen.findByRole('option', { name: /Loup/ });
 
-    // Échap : la liste se ferme, la fenêtre qui la contient n'entend rien.
     const outer = jest.fn();
     document.addEventListener('keydown', outer, true);
-    fireEvent.keyDown(field, { key: 'ArrowDown' });
-    outer.mockClear();
-    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    fireEvent.keyDown(field, { key: 'Escape' });
     document.removeEventListener('keydown', outer, true);
     expect(outer).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: /Loup/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /Loup/ })).not.toBeInTheDocument();
     expect(field).toHaveFocus();
   });
 

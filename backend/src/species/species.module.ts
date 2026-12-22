@@ -5,7 +5,6 @@ import { SpeciesProfileService } from './species-profile.service';
 import { SpeciesCatalogService } from './species-catalog.service';
 import { CacheModule } from '../cache/cache.module';
 import { TransformerModule } from '../transformers/transformer.module';
-import { FilterModule } from '../filters/filter.module';
 import { ExternalModule } from '../external/external.module';
 import {
   CatalogRateLimitGuard,
@@ -14,13 +13,7 @@ import {
 import { PrismaModule } from '../prisma/prisma.module';
 
 @Module({
-  imports: [
-    CacheModule,
-    TransformerModule,
-    FilterModule,
-    ExternalModule,
-    PrismaModule,
-  ],
+  imports: [CacheModule, TransformerModule, ExternalModule, PrismaModule],
   controllers: [SpeciesController],
   providers: [
     SpeciesService,

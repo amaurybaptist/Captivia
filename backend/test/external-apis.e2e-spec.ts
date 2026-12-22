@@ -138,12 +138,23 @@ describe('API externes — pannes des fournisseurs (aucun 500, cache non pollué
     expect(bodyOf<Payload>(up).degraded).toBeUndefined();
   });
 
+  it('Open Pet Food Facts en panne : hors chien et chat, liste vide sans « panne »', async () => {
+    outage.opff = true;
+    // Hors chien et chat, aucune catégorie fiable : liste vide sans interroger le service, donc
+    // sans « panne ». Le paramètre des applis déjà installées reste accepté.
+    const hen = await request(url)
+      .get('/food/species/Gallus%20gallus%20domesticus?type=dry')
+      .expect(200);
+    expect(bodyOf<Payload>(hen)).toEqual({ products: [], count: 0, page: 1 });
+    outage.opff = false;
+  });
+
   it('GBIF en panne : la recherche renvoie 200, le détail local reste servi (repli sur le SpeciesProfile)', async () => {
     outage.gbif = true;
 
-    // Recherche sans résultat local → fallback GBIF en échec : 200, pas de 500
+    // Recherche hors catalogue demandée, GBIF en échec : 200 « degraded », pas de 500
     const search = await request(url)
-      .get('/species/search?q=zzfallback')
+      .get('/species/search?q=zzfallback&source=gbif')
       .expect(200);
     expect(bodyOf<Payload>(search).results).toEqual([]);
     expect(bodyOf<Payload>(search).degraded).toBe(true);
@@ -165,12 +176,14 @@ describe('API externes — pannes des fournisseurs (aucun 500, cache non pollué
     outage.gbif = true;
     // Quelques requêtes supplémentaires pour franchir le seuil d'ouverture (5 échecs consécutifs)
     for (let i = 0; i < 3; i++) {
-      await request(url).get(`/species/search?q=zzfallback${i}`).expect(200);
+      await request(url)
+        .get(`/species/search?q=zzfallback${i}&source=gbif`)
+        .expect(200);
     }
     const before = fakeExternalCalls.length;
 
     const res = await request(url)
-      .get('/species/search?q=zzbreaker')
+      .get('/species/search?q=zzbreaker&source=gbif')
       .expect(200);
     expect(bodyOf<Payload>(res).degraded).toBe(true);
     const gbifCallsWhileOpen = fakeExternalCalls

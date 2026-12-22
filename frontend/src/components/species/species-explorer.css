@@ -28,7 +28,17 @@
   border-radius: var(--radius-card);
   min-width: 0;
 }
-.species-explorer__filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.species-group-filter {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
 .species-explorer__texture-credit {
   margin: 0;
   padding: 12px 16px;

@@ -3,6 +3,7 @@ import { CacheService } from '../../cache/cache.service';
 import { describeHttpError } from '../../external/http-safety';
 import { ExternalHttpService } from '../../external/http/external-http.service';
 import { upstreamUnavailable } from '../../external/http/external-errors';
+import { scientificNameVariants } from '../../species/species-parent';
 
 export interface PubMedArticle {
   pmid: string;
@@ -49,7 +50,7 @@ const PMID_REGEX = /^\d{1,10}$/;
 export class PubmedService {
   private readonly logger = new Logger(PubmedService.name);
   private readonly baseUrl = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
-  private readonly cachePrefix = 'pubmed:';
+  private readonly cachePrefix = 'pubmed:v2:';
 
   constructor(
     private readonly cacheService: CacheService,
@@ -88,6 +89,7 @@ export class PubmedService {
             db: 'pubmed',
             term: query,
             retmax: maxResults,
+            sort: 'relevance',
             retmode: 'json',
             ...this.ncbiParams(),
           },
@@ -151,22 +153,34 @@ export class PubmedService {
     }
   }
 
+  /**
+   * Synthèses et recommandations vétérinaires sur une espèce, les plus pertinentes d'abord. Une
+   * espèce peu étudiée ne renvoie rien : mieux vaut aucune référence qu'un article sans rapport.
+   */
   async searchBySpeciesAndDisease(
     scientificName: string,
     disease?: string,
   ): Promise<PubMedArticle[]> {
-    let query = `${scientificName}[Title/Abstract]`;
-
-    if (disease) {
-      query += ` AND (${disease}[Title/Abstract] OR disease[Title/Abstract] OR health[Title/Abstract])`;
-    } else {
-      query += ` AND (disease[Title/Abstract] OR health[Title/Abstract] OR pathology[Title/Abstract])`;
-    }
-
-    // Add filters for veterinary/animal health
-    query +=
-      ' AND (veterinary[Title/Abstract] OR animal[Title/Abstract] OR reptile[Title/Abstract])';
-
+    // Sous-espèces domestiques : les articles sont indexés au nom d'espèce (« Canis lupus »
+    // donnerait le loup, d'où les synonymes du catalogue).
+    const names = [
+      ...new Set(
+        scientificNameVariants(scientificName).map((n) =>
+          n.replace(/["[\]]/g, ''),
+        ),
+      ),
+    ];
+    const species = names
+      .flatMap((n) => [`"${n}"[MeSH Terms]`, `"${n}"[Title/Abstract]`])
+      .join(' OR ');
+    const query = [
+      `(${species})`,
+      '"veterinary"[MeSH Subheading]',
+      '(review[Publication Type] OR guideline[Publication Type])',
+      ...(disease
+        ? [`"${disease.replace(/["[\]]/g, '')}"[Title/Abstract]`]
+        : []),
+    ].join(' AND ');
     return this.searchArticles(query, 5);
   }
 }

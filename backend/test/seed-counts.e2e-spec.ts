@@ -5,6 +5,7 @@
 import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
+import { RETIRED_SPECIES } from '../src/species/retired-species';
 
 describe('Seed complet (comptages minimaux)', () => {
   const prisma = new PrismaClient();
@@ -19,14 +20,14 @@ describe('Seed complet (comptages minimaux)', () => {
     await prisma.$disconnect();
   });
 
-  it('contient au moins 296 fiches espèces (GBIF)', async () => {
+  it('contient au moins 290 fiches espèces (GBIF)', async () => {
     const count = await prisma.speciesProfile.count({
       where: { speciesId: { lt: 2_000_000_001 } },
     });
-    expect(count).toBeGreaterThanOrEqual(296);
+    expect(count).toBeGreaterThanOrEqual(290);
   });
 
-  it('contient les races de breeds-data.json, hors entrées non animales exclues', async () => {
+  it('contient les races de breeds-data.json, hors entrées non animales et doublons retirés', async () => {
     expect(breeds.length).toBeGreaterThanOrEqual(1379);
     const excluded: number[] = (
       JSON.parse(
@@ -42,7 +43,10 @@ describe('Seed complet (comptages minimaux)', () => {
         ),
       ) as { ids: number[] }
     ).ids;
-    const kept = breeds.filter((b) => !excluded.includes(b.speciesId));
+    const kept = breeds.filter(
+      (b) =>
+        !excluded.includes(b.speciesId) && !(b.speciesId in RETIRED_SPECIES),
+    );
     const found = await prisma.speciesProfile.count({
       where: { speciesId: { in: kept.map((b) => b.speciesId) } },
     });
@@ -56,7 +60,7 @@ describe('Seed complet (comptages minimaux)', () => {
     const races = await prisma.speciesProfile.count({
       where: { speciesId: { gte: 2_000_000_001 } },
     });
-    expect(races).toBeGreaterThanOrEqual(1211);
+    expect(races).toBeGreaterThanOrEqual(1100);
   });
 
   it('aucune race ne porte de section générée par modèle (B1 : sources génériques des modèles)', async () => {
@@ -108,6 +112,42 @@ describe('Seed complet (comptages minimaux)', () => {
         },
       }),
     ).toBe(0);
+  });
+
+  it('noms par langue : importés, sourcés, jamais une copie du nom français', async () => {
+    const perLocale = await prisma.speciesName.groupBy({
+      by: ['locale'],
+      _count: true,
+    });
+    const count = Object.fromEntries(
+      perLocale.map((r) => [r.locale, r._count]),
+    );
+    expect(count.en).toBeGreaterThan(1300);
+    expect(count.de).toBeGreaterThan(1000);
+    expect(count.es).toBeGreaterThan(600);
+    expect(count.it).toBeGreaterThan(600);
+    expect(count.pt).toBeGreaterThan(500);
+    expect(count.fr).toBeUndefined();
+  });
+
+  it('aucune fiche retirée, aucune section sans source, aucun statut légal présenté comme relu', async () => {
+    expect(
+      await prisma.speciesProfile.count({
+        where: {
+          speciesId: { in: Object.keys(RETIRED_SPECIES).map(Number) },
+        },
+      }),
+    ).toBe(0);
+    const [row] = await prisma.$queryRaw<Array<{ n: bigint; l: bigint }>>`
+      SELECT (SELECT count(*) FROM (
+        SELECT "sources" FROM "SpeciesFeeding"
+        UNION ALL SELECT "sources" FROM "SpeciesHabitat"
+        UNION ALL SELECT "sources" FROM "SpeciesBehavior"
+        UNION ALL SELECT "sources" FROM "SpeciesHealthContent"
+      ) s WHERE jsonb_array_length("sources") = 0) AS n,
+      (SELECT count(*) FROM "SpeciesLegislation"
+        WHERE "details" ->> 'needsReview' IS DISTINCT FROM 'true') AS l`;
+    expect([Number(row.n), Number(row.l)]).toEqual([0, 0]);
   });
 
   it('persiste sourceUrl pour les profils qui en fournissent une', async () => {

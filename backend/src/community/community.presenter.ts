@@ -21,7 +21,13 @@ export const authorSelect = {
 
 export const animalSelect = {
   name: true,
-  speciesProfile: { select: { commonNameFr: true, scientificName: true } },
+  speciesProfile: {
+    select: {
+      commonNameFr: true,
+      scientificName: true,
+      names: { select: { locale: true, name: true } },
+    },
+  },
 } satisfies Prisma.AnimalSelect;
 
 /** `countedComments` : réponses que `viewerId` peut lire, pour que le compteur dise vrai. */
@@ -91,7 +97,13 @@ export interface PostView {
   /** Dernière modification par l'auteur ; null si le texte est d'origine. */
   editedAt: Date | null;
   author: AuthorView;
-  animal: { name: string; species: string; scientificName: string } | null;
+  animal: {
+    name: string;
+    species: string;
+    /** Noms de l'espèce dans les autres langues (`{ de: 'Haushund' }`). */
+    names: Record<string, string>;
+    scientificName: string;
+  } | null;
   media: MediaView[];
   likeCount: number;
   commentCount: number;
@@ -142,6 +154,9 @@ export class CommunityPresenter {
         ? {
             name: row.animal.name,
             species: row.animal.speciesProfile.commonNameFr,
+            names: Object.fromEntries(
+              row.animal.speciesProfile.names.map((n) => [n.locale, n.name]),
+            ),
             scientificName: row.animal.speciesProfile.scientificName,
           }
         : null,

@@ -1,4 +1,4 @@
-import type { SilhouetteKind } from '@/components/ui/AnimalSilhouette';
+import type { AnimalClass } from '@/lib/animal-class';
 
 /**
  * Valeurs des formulaires de la fiche animal (fonctions pures, testées) : les champs sont gardés
@@ -79,7 +79,7 @@ export function isSuspiciousChange(previous: number | null | undefined, next: nu
  * Première pesée à faire confirmer : au-delà, l'unité est sans doute la mauvaise (« 45 » saisi en
  * kilogrammes pour un gecko de 45 g). Seuils larges, ils ne servent qu'à poser la question.
  */
-const FIRST_WEIGHT_KG: Record<SilhouetteKind, number> = {
+const FIRST_WEIGHT_KG: Record<AnimalClass, number> = {
   mammal: 100,
   reptile: 30,
   bird: 15,
@@ -88,7 +88,7 @@ const FIRST_WEIGHT_KG: Record<SilhouetteKind, number> = {
   invertebrate: 1,
   other: 100,
 };
-export function isUnlikelyFirstWeight(kg: number, kind: SilhouetteKind): boolean {
+export function isUnlikelyFirstWeight(kg: number, kind: AnimalClass): boolean {
   // Classe inconnue (espèce pas encore lue, ou source en panne) : l'unité proposée ne vaut rien, on relit le poids.
   return kind === 'other' || kg > FIRST_WEIGHT_KG[kind];
 }

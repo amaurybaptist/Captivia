@@ -116,7 +116,7 @@ export function useTodayData(token: string | null, locale: string): TodayData {
       const tipId = pickOfTheDay(ids, deviceDay());
       await Promise.all([
         ...ids.map(async (id) => {
-          const sheet = await api.getSpecies(String(id)).catch(() => null);
+          const sheet = await api.getSpecies(String(id), locale).catch(() => null);
           if (!stale) setSpecies((previous) => ({ ...previous, [id]: sheet as SpeciesSheet | null }));
         }),
         tipId === null

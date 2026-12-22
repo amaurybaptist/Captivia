@@ -6,7 +6,8 @@ import { api, type Animal, type BreedingEventType, type BreedingRecord } from '@
 import { COUNTED_EVENTS, breedingCounted, breedingEventKey, breedingEventsFor } from '@/lib/breeding';
 import { sortByDateDesc } from '@/lib/carnet';
 import { dayKey, localDayKey } from '@/lib/dates';
-import { Badge, Field, type SilhouetteKind } from '@/components/ui';
+import { Badge, Field } from '@/components/ui';
+import type { AnimalClass } from '@/lib/animal-class';
 import RecordSection from './RecordSection';
 import { ConfirmDelete, FieldRow, FormDialog, Mono, RecordItem, RecordMenu } from './parts';
 import { DATE_ERROR_KEYS, MAX_OFFSPRING_COUNT, checkDate, optionalText, parseOffspringCount } from './formValues';
@@ -39,7 +40,7 @@ interface Props {
   records: Records<BreedingRecord>;
   now: Date;
   notify: Notify;
-  kind: SilhouetteKind;
+  kind: AnimalClass;
   readOnly?: boolean;
   createRequest?: number;
 }

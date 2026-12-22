@@ -44,7 +44,7 @@ test.describe('Mode invité', () => {
     // Premier animal : le parcours en étapes, directement sur la page (espèce, puis nom).
     await expect(page.getByText('Étape 1 sur 3')).toBeVisible();
     await page.locator('#animal-species').fill('boa');
-    await page.getByRole('button', { name: /Boa constrictor/ }).click();
+    await page.getByRole('option', { name: /Boa constrictor/ }).click();
     await page.getByRole('button', { name: 'Suivant' }).click();
     await page.locator('#animal-name').fill('Kaa');
     await page.getByRole('button', { name: 'Enregistrer' }).click();

@@ -133,7 +133,7 @@ describe('fiche animal', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Nala' })).toBeInTheDocument();
     expect(screen.queryByText('Pogona vitticeps')).not.toBeInTheDocument();
-    expect(apiMock.getSpecies).not.toHaveBeenCalledWith('1');
+    expect(apiMock.getSpecies).not.toHaveBeenCalledWith('1', expect.anything());
   });
 
   it('constat 5 : changer d’animal efface l’espèce de la fiche précédente', async () => {
@@ -150,7 +150,7 @@ describe('fiche animal', () => {
 
     rerender(<AnimalDetailPage params={params('a2')} />);
     expect(await screen.findByRole('heading', { level: 1, name: 'Nala' })).toBeInTheDocument();
-    await waitFor(() => expect(apiMock.getSpecies).toHaveBeenCalledWith('2'));
+    await waitFor(() => expect(apiMock.getSpecies).toHaveBeenCalledWith('2', 'fr'));
     expect(screen.queryByText('Pogona vitticeps')).not.toBeInTheDocument();
     (console.error as jest.Mock).mockRestore();
   });
@@ -345,7 +345,7 @@ describe('fiche animal', () => {
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 350));
       });
-      fireEvent.click(within(dialog).getByRole('button', { name: /Dragon de Lawson/ }));
+      fireEvent.click(within(dialog).getByRole('option', { name: /Dragon de Lawson/ }));
       expect(within(dialog).getByText(/animals\.edit\.speciesNote/)).toBeInTheDocument();
       await save();
       expect(apiMock.updateAnimal).toHaveBeenCalledWith('a1', expect.objectContaining({ speciesId: 77, name: 'Rango' }), 'tok');

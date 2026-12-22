@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import AnimalSilhouette, { type SilhouetteKind } from './AnimalSilhouette';
 import ExternalLink from './ExternalLink';
+import LicenseLabel, { isCopyrighted } from './LicenseLabel';
 import { cx } from './cx';
 
 /** Crédit obligatoire de toute photo (cf. public/images/CREDITS.md et DESIGN.md § 7). */
@@ -121,17 +122,17 @@ const RATIO_CLASS: Record<FigureRatio, string> = {
 function CreditLine({ credit }: { credit: PhotoCredit }) {
   return (
     <>
-      ©{' '}
+      {isCopyrighted(credit.license) ? '© ' : null}
       <ExternalLink href={credit.sourceUrl} className="underline decoration-1 underline-offset-2">
         {credit.author}
       </ExternalLink>
       {' · '}
       {credit.licenseUrl ? (
         <ExternalLink href={credit.licenseUrl} rel="license" className="underline decoration-1 underline-offset-2">
-          {credit.license}
+          <LicenseLabel license={credit.license} />
         </ExternalLink>
       ) : (
-        credit.license
+        <LicenseLabel license={credit.license} />
       )}
     </>
   );
@@ -193,7 +194,7 @@ export default function Figure(props: FigureProps) {
           />
         ) : (
           <div className="cv-photo__fallback">
-            <AnimalSilhouette kind={fallbackKind} size={72} title={props.alt || undefined} />
+            <AnimalSilhouette kind={fallbackKind} size={72} className="max-h-[64%] max-w-[64%]" title={props.alt || undefined} />
           </div>
         )}
         {overlayCredit ? (

@@ -7,19 +7,25 @@ import {
 import { CacheService } from '../cache/cache.service';
 import { GbifService } from '../external/gbif.service';
 import { SpeciesTransformerService } from '../transformers/species-transformer.service';
-import { SpeciesFilterService } from '../filters/species-filter.service';
 import { SpeciesProfileService } from './species-profile.service';
-import { SpeciesFilter } from '../filters/species-filter.interface';
 import { Media } from '../transformers/data-transformer.interface';
 import type { GbifMatch, GbifSpecies } from '../external/gbif.types';
+import { euInvasiveNotice, type EuInvasiveNotice } from './eu-invasive-species';
+import { foldWords } from './fold-words';
+import { currentSpeciesId } from './retired-species';
+import { parseSearchQuery } from './species-search';
+import { speciesGroup, type SpeciesGroup } from './species-groups';
 import { isBreedId } from './species-parent';
-import type { SectionsInheritedFrom } from './species-profile.service';
+import type {
+  ReproductionDetail,
+  SectionsInheritedFrom,
+  SpeciesNames,
+} from './species-profile.service';
 import type {
   SpeciesBehavior,
   SpeciesFeeding,
   SpeciesHabitat,
   SpeciesProfile,
-  SpeciesReproduction,
 } from '@prisma/client';
 import {
   isUpstreamError,
@@ -39,6 +45,11 @@ export interface SpeciesSearchItem {
   canonicalName?: string;
   scientificName?: string;
   vernacularNames?: unknown[];
+  /** Noms sourcés dans les autres langues (fiche locale). */
+  names?: SpeciesNames;
+  group?: SpeciesGroup | null;
+  /** Inscrite sur la liste des espèces exotiques envahissantes de l'Union. */
+  euInvasive?: boolean;
   media?: unknown[];
   iucnStatus?: string;
   metrics?: { usage?: number };
@@ -49,6 +60,8 @@ export interface SpeciesSearchResponse {
   results: SpeciesSearchItem[];
   total: number;
   source?: string;
+  /** Recherche locale sans résultat : fiches au nom approchant, à présenter comme des suggestions. */
+  suggestions?: SpeciesSearchItem[];
   cachedAt?: Date;
   /** GBIF indisponible : résultat local (éventuellement vide), non mis en cache. */
   degraded?: boolean;
@@ -71,6 +84,12 @@ export interface SpeciesDetail {
   genus: string;
   status: string;
   vernacularNames: string[];
+  /** Noms sourcés dans les autres langues (vide : aucun nom fiable, afficher le nom français). */
+  names: SpeciesNames;
+  /** Animal courant (chien, serpent, tortue…), null sans groupe usuel. */
+  group: SpeciesGroup | null;
+  /** Inscription sur la liste des espèces exotiques envahissantes de l'Union (null : non). */
+  euInvasive: EuInvasiveNotice | null;
   iucnStatus: string | undefined;
   distributions: never[];
   media: never[];
@@ -79,7 +98,8 @@ export interface SpeciesDetail {
   source: 'profile' | 'gbif';
   /** W5-04 — date de la dernière vérification éditoriale (ISO 8601) ; null = jamais vérifiée. */
   lastReviewedAt: Date | null;
-  profile: SpeciesProfile | null;
+  /** Sans `searchText`, l'index de recherche : du texte interne, inutile au site. */
+  profile: Omit<SpeciesProfile, 'searchText'> | null;
   feeding: SpeciesFeeding | null | undefined;
   habitat: SpeciesHabitat | null | undefined;
   behavior: SpeciesBehavior | null | undefined;
@@ -87,6 +107,8 @@ export interface SpeciesDetail {
   inheritedFrom: SectionsInheritedFrom | null;
   /** Clé GBIF du taxon dont la classification est affichée (null : aucune classification fiable). */
   gbifKey: number | null;
+  /** Fiche enregistrée depuis GBIF ou choisie dans GBIF : pas de contenu rédigé par Captivia. */
+  outsideCatalog: boolean;
   /** Fiche renvoyée sans taxonomie (GBIF indisponible), non mise en cache. */
   degraded?: boolean;
   /** Fiche servie depuis le cache périmé. */
@@ -142,6 +164,31 @@ export function isConsistentTaxon(
   ].includes(local);
 }
 
+/** Épithète d'espèce, sans les marques d'hybride (« Pelophylax kl. esculentus » → « esculentus »). */
+function epithetOf(name: string | undefined): string {
+  const words = (name ?? '')
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((word) => !/^(kl\.|x|×)$/.test(word));
+  return words[1] ?? '';
+}
+
+/**
+ * La clé enregistrée doit désigner la même espèce, pas seulement le même genre : celle de la fiche
+ * « Python royal » mène chez GBIF au python réticulé, dont elle montrait la photo et le statut.
+ */
+export function isSameSpecies(
+  taxon: { canonicalName?: string; species?: string; accepted?: string },
+  localScientificName: string,
+): boolean {
+  const local = epithetOf(localScientificName);
+  const known = [taxon.canonicalName, taxon.species, taxon.accepted]
+    .map(epithetOf)
+    .filter(Boolean);
+  return !local || known.length === 0 || known.includes(local);
+}
+
 function taxonFromGbif(
   key: number,
   t: GbifSpecies | GbifMatch,
@@ -160,6 +207,93 @@ function taxonFromGbif(
   };
 }
 
+export type SpeciesSearchSource = 'catalog' | 'gbif';
+
+export interface SpeciesSearchFilters {
+  /** Classe GBIF du groupe choisi (Mammalia, Aves…), traduite en catégorie du catalogue. */
+  class?: string;
+  /** domestique, semi-domestique ou NAC (fiches Captivia seulement). */
+  domesticationType?: string;
+}
+
+/** Ordres de reptiles que GBIF publie comme classes ou sans classe. */
+const REPTILE_TAXA = new Set([
+  'reptilia',
+  'squamata',
+  'testudines',
+  'crocodylia',
+  'rhynchocephalia',
+  'sphenodontia',
+]);
+const FISH_CLASSES = new Set([
+  'actinopterygii',
+  'elasmobranchii',
+  'holocephali',
+  'sarcopterygii',
+  'myxini',
+  'petromyzonti',
+  'cephalaspidomorphi',
+]);
+
+/**
+ * GBIF cherche aussi dans ses descriptions : « nyctereutes procyonoides » ramenait un acarien. Seule
+ * compte une espèce dont un nom porte tous les mots demandés.
+ */
+export function namesCarry(
+  item: Partial<GbifSpecies>,
+  terms: readonly { stem: string }[],
+): boolean {
+  const vernacular = (item.vernacularNames ?? []).flatMap((v) =>
+    typeof v === 'string'
+      ? [v]
+      : Object.entries(v).flatMap(([key, value]) =>
+          key === 'language' || typeof value !== 'string' ? [] : [value],
+        ),
+  );
+  const words = [
+    item.canonicalName,
+    item.scientificName,
+    item.vernacularName,
+    ...vernacular,
+  ].flatMap((name) => (name ? foldWords(name) : []));
+  return terms.every(({ stem }) => words.some((w) => w.startsWith(stem)));
+}
+
+/**
+ * Appartenance d'un résultat GBIF à une classe demandée par le site. La taxonomie de référence de
+ * GBIF n'a ni « Reptilia » ni classe pour les poissons osseux : on compare à l'ordre pour les
+ * premiers, à « Chordata sans classe » pour les seconds.
+ */
+export function isInGbifClass(
+  item: Partial<Pick<GbifSpecies, 'class' | 'order' | 'phylum'>>,
+  wanted: string,
+): boolean {
+  const cls = (item.class ?? '').toLowerCase();
+  const order = (item.order ?? '').toLowerCase();
+  switch (wanted.toLowerCase()) {
+    case 'reptilia':
+      return REPTILE_TAXA.has(cls) || REPTILE_TAXA.has(order);
+    case 'actinopterygii':
+      return (
+        FISH_CLASSES.has(cls) ||
+        (!cls &&
+          !!order &&
+          item.phylum === 'Chordata' &&
+          !REPTILE_TAXA.has(order))
+      );
+    default:
+      return cls === wanted.toLowerCase();
+  }
+}
+
+/** Fiche minimale créée depuis GBIF par le carnet (SpeciesCatalogService) : ni texte ni élevage. */
+function isMinimalProfile(profile: SpeciesProfile): boolean {
+  return (
+    !profile.description &&
+    (profile.sourceUrl ?? '').startsWith('https://www.gbif.org/species/')
+  );
+}
+
 interface MediaResult {
   results: Media[];
 }
@@ -172,117 +306,114 @@ export class SpeciesService {
     private cacheService: CacheService,
     private gbifService: GbifService,
     private transformerService: SpeciesTransformerService,
-    private filterService: SpeciesFilterService,
     private speciesProfileService: SpeciesProfileService,
   ) {}
 
+  /**
+   * Recherche dans le catalogue Captivia. Un mot inconnu donne une liste vide (et des noms
+   * approchants), jamais d'espèces GBIF glissées parmi nos fiches : `source: 'gbif'` est une
+   * recherche distincte, demandée par l'utilisateur.
+   */
   async searchSpecies(
     query: string,
     limit: number = 20,
     offset: number = 0,
-    filters?: SpeciesFilter,
+    filters?: SpeciesSearchFilters,
+    source: SpeciesSearchSource = 'catalog',
   ): Promise<SpeciesSearchResponse> {
-    this.logger.log(
-      `Searching for species: ${query}, filters=${JSON.stringify(filters)}`,
+    if (source === 'gbif') {
+      return this.searchGbif(query, limit, offset, filters?.class);
+    }
+    const category = filters?.class
+      ? this.mapGbifClassToCategory(filters.class)
+      : undefined;
+    const found = await this.speciesProfileService.searchFromProfile(
+      query,
+      limit,
+      offset,
+      { category, domesticationType: filters?.domesticationType },
     );
+    const suggestions =
+      found.total === 0 && query.trim()
+        ? await this.speciesProfileService.suggest(query, category)
+        : [];
+    const flag = <T extends { scientificName: string }>(item: T) => ({
+      ...item,
+      euInvasive: euInvasiveNotice(item.scientificName) !== null,
+    });
+    return {
+      ...found,
+      results: found.results.map(flag),
+      ...(suggestions.length > 0 ? { suggestions: suggestions.map(flag) } : {}),
+    };
+  }
 
-    const profileFilters: { category?: string; domesticationType?: string } =
-      {};
-    if (filters?.class) {
-      profileFilters.category = this.mapGbifClassToCategory(filters.class);
-    }
-    if (filters?.domesticationType) {
-      profileFilters.domesticationType = filters.domesticationType;
-    }
-
-    let result: SpeciesSearchResponse =
-      await this.speciesProfileService.searchFromProfile(
-        query,
-        limit,
+  /** Espèces animales de GBIF, filtrées sur la classe demandée ; une liste vide reste vide. */
+  private async searchGbif(
+    query: string,
+    limit: number,
+    offset: number,
+    gbifClass?: string,
+  ): Promise<SpeciesSearchResponse> {
+    const q = query.trim().slice(0, 100);
+    if (!q) return { results: [], total: 0, source: 'gbif' };
+    const cacheKey = `search:gbif:v3:${q.toLowerCase()}:${limit}:${offset}:${gbifClass ?? ''}`;
+    const cached = this.cacheService.get(cacheKey) as
+      | SpeciesSearchResponse
+      | undefined;
+    if (cached) return cached;
+    try {
+      const response = await this.gbifService.searchSpecies(
+        q,
+        Math.min(limit * 3, 60),
         offset,
-        profileFilters,
       );
-
-    // Fallback to GBIF when no profile results (recherche vide ou base profils limitée)
-    if ((result.results?.length ?? 0) === 0) {
-      const searchQuery = (query?.trim() || 'animal').slice(0, 100);
-      const gbifLimit = Math.min(limit * 3, 60);
-      const cacheKey = `search:gbif:${searchQuery.toLowerCase()}:${limit}:${offset}:${filters?.class ?? ''}`;
-      const cached = this.cacheService.get(cacheKey) as
+      const { terms } = parseSearchQuery(q);
+      const animals = (response.results || []).filter(
+        (item) =>
+          namesCarry(item, terms) &&
+          (!item.kingdom || item.kingdom === 'Animalia') &&
+          (!item.rank || MATCH_RANKS.has(String(item.rank))) &&
+          (!gbifClass || isInGbifClass(item, gbifClass)),
+      );
+      const result: SpeciesSearchResponse =
+        this.transformerService.transformSearchResults(animals.slice(0, limit));
+      result.results = result.results.map((item) => ({
+        ...item,
+        euInvasive:
+          euInvasiveNotice(item.canonicalName || item.scientificName) !== null,
+      }));
+      result.total = animals.length;
+      result.source = 'gbif';
+      this.cacheService.set(cacheKey, result, 3600);
+      return result;
+    } catch (err) {
+      // Panne GBIF : dernière réponse connue, sinon liste vide signalée `degraded`, non mise en cache.
+      this.logger.warn(`GBIF search failed: ${(err as Error).message}`);
+      const stale = this.cacheService.getStale(cacheKey) as
         | SpeciesSearchResponse
         | undefined;
-      if (cached) {
-        return cached;
-      }
-      this.logger.log(
-        `Profile empty, falling back to GBIF with query="${searchQuery}"`,
-      );
-      try {
-        const gbifResponse = await this.gbifService.searchSpecies(
-          searchQuery,
-          gbifLimit,
-          offset,
-        );
-        // Animaux uniquement, au rang espèce ou inférieur : la requête GBIF filtre déjà le règne
-        // (highertaxonKey), ce filtre écarte en plus les résultats d'un autre règne déclaré.
-        let gbifResults = (gbifResponse.results || []).filter(
-          (item) =>
-            (!item.kingdom || item.kingdom === 'Animalia') &&
-            (!item.rank || MATCH_RANKS.has(String(item.rank))),
-        );
-        if (filters?.class) {
-          gbifResults = gbifResults.filter(
-            (item) =>
-              item.class &&
-              String(item.class).toLowerCase() === filters.class!.toLowerCase(),
-          );
-          if (gbifResults.length === 0) {
-            gbifResults = (gbifResponse.results || [])
-              .filter((item) => !item.kingdom || item.kingdom === 'Animalia')
-              .slice(0, limit);
-          }
-        }
-        const sliced = gbifResults.slice(0, limit);
-        result = this.transformerService.transformSearchResults(sliced);
-        result.total = gbifResults.length;
-        result.source = 'gbif';
-        // Réponse GBIF valide (même vide : « aucune espèce ») : mise en cache 1 h.
-        this.cacheService.set(cacheKey, result, 3600);
-      } catch (err) {
-        // Panne GBIF : jamais de 500 sur une recherche. Repli sur la dernière réponse
-        // connue (même périmée), sinon sur le résultat local (vide) — NON mis en cache.
-        this.logger.warn(`GBIF fallback failed: ${(err as Error).message}`);
-        const stale = this.cacheService.getStale(cacheKey) as
-          | SpeciesSearchResponse
-          | undefined;
-        if (stale) {
-          return { ...stale, stale: true };
-        }
-        result = { ...result, degraded: true };
-      }
+      return stale
+        ? { ...stale, stale: true }
+        : { results: [], total: 0, source: 'gbif', degraded: true };
     }
-
-    return result;
   }
 
-  private getCategorySearchQuery(gbifClass: string): string {
-    const queryByClass: Record<string, string> = {
-      Aves: 'bird',
-      Mammalia: 'mammal',
-      Reptilia: 'reptile',
-      Amphibia: 'amphibian',
-      Actinopterygii: 'fish',
-      Insecta: 'insect',
-      Arachnida: 'spider',
-    };
-    return queryByClass[gbifClass] || gbifClass.toLowerCase();
+  /** Fiches à indexer (plan du site) : celles qui ont un contenu propre. */
+  async listIndexable(): Promise<{ id: number; updatedAt: Date }[]> {
+    return this.speciesProfileService.listIndexable();
   }
 
-  async getSpecies(id: string): Promise<SpeciesDetail> {
-    this.logger.log(`Getting species details: ${id}`);
+  async getSpecies(
+    requestedId: string,
+    locale: string = 'fr',
+  ): Promise<SpeciesDetail> {
+    // Ancien lien vers une fiche en double : la fiche conservée est servie.
+    const id = /^\d{1,10}$/.test(requestedId)
+      ? String(currentSpeciesId(Number(requestedId)))
+      : requestedId;
 
-    // Try to get from cache first
-    const cacheKey = `species:${id}`;
+    const cacheKey = `species:${id}:${locale}`;
     const cachedSpecies = this.cacheService.get(cacheKey);
 
     if (cachedSpecies) {
@@ -299,8 +430,11 @@ export class SpeciesService {
     // Get from profile database
     const profileDetail = await this.speciesProfileService.getBySpeciesId(
       speciesId,
-      'fr',
+      locale,
     );
+    const names =
+      (await this.speciesProfileService.namesFor([speciesId])).get(speciesId) ??
+      {};
 
     // Classification GBIF : fiche locale → taxon cohérent avec son nom scientifique (M11) ;
     // sans fiche locale → le speciesId est une clé GBIF (espèce choisie dans le repli GBIF).
@@ -360,6 +494,7 @@ export class SpeciesService {
     let response: SpeciesDetail;
 
     if (profileDetail.profile) {
+      const { searchText: _index, ...profile } = profileDetail.profile;
       // Build response with local profile data + GBIF classification
       response = {
         key: profileDetail.profile.speciesId,
@@ -379,6 +514,12 @@ export class SpeciesService {
         genus,
         status: 'UNKNOWN',
         vernacularNames: [profileDetail.profile.commonNameFr],
+        names,
+        group: speciesGroup(
+          profileDetail.profile.scientificName,
+          profileDetail.profile.subcategory,
+        ),
+        euInvasive: euInvasiveNotice(profileDetail.profile.scientificName),
         iucnStatus,
         distributions: [],
         media: [],
@@ -387,12 +528,13 @@ export class SpeciesService {
         source: 'profile',
         // W5-04 — date de la dernière vérification éditoriale (ISO 8601) ; null = jamais vérifiée.
         lastReviewedAt: profileDetail.profile.lastReviewedAt ?? null,
-        profile: profileDetail.profile,
+        profile,
         feeding: profileDetail.feeding,
         habitat: profileDetail.habitat,
         behavior: profileDetail.behavior,
         inheritedFrom: profileDetail.inheritedFrom ?? null,
         gbifKey: taxon?.key ?? null,
+        outsideCatalog: isMinimalProfile(profileDetail.profile),
       };
     } else {
       // Fallback: build response from GBIF data only (no local editorial content).
@@ -414,6 +556,9 @@ export class SpeciesService {
         genus,
         status: gbif.taxonomicStatus || 'UNKNOWN',
         vernacularNames: vernacularName ? [vernacularName] : [],
+        names: {},
+        group: speciesGroup(gbif.canonicalName || gbif.scientificName || ''),
+        euInvasive: euInvasiveNotice(gbif.canonicalName || gbif.scientificName),
         iucnStatus,
         distributions: [],
         media: [],
@@ -427,6 +572,7 @@ export class SpeciesService {
         behavior: null,
         inheritedFrom: null,
         gbifKey: taxon?.key ?? null,
+        outsideCatalog: true,
       };
     }
 
@@ -464,7 +610,11 @@ export class SpeciesService {
     if (!isBreedId(speciesId)) {
       try {
         const byKey = await this.gbifService.getSpecies(String(speciesId));
-        if (byKey && isConsistentTaxon(byKey, scientificName)) {
+        if (
+          byKey &&
+          isConsistentTaxon(byKey, scientificName) &&
+          isSameSpecies(byKey, scientificName)
+        ) {
           taxon = taxonFromGbif(
             byKey.key ?? speciesId,
             byKey,
@@ -506,10 +656,10 @@ export class SpeciesService {
    */
   private async gbifKeyFor(id: string): Promise<string> {
     if (!/^[1-9]\d{0,14}$/.test(id)) return id;
-    const speciesId = Number(id);
+    const speciesId = currentSpeciesId(Number(id));
     const scientificName =
       await this.speciesProfileService.getScientificName(speciesId);
-    if (scientificName === null) return id;
+    if (scientificName === null) return String(speciesId);
     const taxon = await this.resolveTaxon(speciesId, scientificName);
     if (!taxon) {
       throw new NotFoundException('Species not found');
@@ -535,14 +685,19 @@ export class SpeciesService {
    * ligne SpeciesReproduction n'existe pour ce speciesId (le contenu éditorial
    * est rempli par le Module E).
    */
-  async getReproduction(id: string): Promise<SpeciesReproduction> {
+  async getReproduction(
+    id: string,
+    locale: string = 'fr',
+  ): Promise<ReproductionDetail> {
     if (!/^[1-9]\d*$/.test(id)) {
       throw new NotFoundException(
         'Reproduction data not available for this species',
       );
     }
-    const speciesId = Number(id);
-    const record = await this.speciesProfileService.getReproduction(speciesId);
+    const record = await this.speciesProfileService.getReproduction(
+      currentSpeciesId(Number(id)),
+      locale,
+    );
     if (!record) {
       throw new NotFoundException(
         'Reproduction data not available for this species',

@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { ExternalLink, IucnBadge } from '@/components/ui';
+import { Badge, IucnBadge } from '@/components/ui';
 import { speciesPath } from '@/lib/platform';
-import { speciesDisplayName, type SpeciesSummary } from '@/lib/species';
+import { groupLabelKey, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
+import { PhotoCreditLinks } from './PhotoCredits';
+import { SpeciesName } from './SpeciesName';
 import { SpeciesPhotoFigure } from './SpeciesPhotoFigure';
 import { useSpeciesPhoto } from './useSpeciesPhoto';
 
@@ -39,8 +41,8 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
   const locale = useLocale();
   const [ref, near] = useNearViewport<HTMLLIElement>();
   const photo = useSpeciesPhoto(species.id, near, { latin: species.latin, commonNameFr: species.commonNameFr });
-  const { name, isLatin } = speciesDisplayName(locale, species.commonNameFr, species.latin);
-  const groupLabel = species.group ? t(`home.taxonomy.${species.group.gbifClass}`) : null;
+  const display = speciesDisplayName(locale, species.commonNameFr, species.latin, species.names);
+  const groupLabel = species.group ? t(groupLabelKey(species.group, species.silhouette)) : null;
   const ready = photo.status === 'ready' ? photo.photo : null;
 
   return (
@@ -51,8 +53,8 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
     >
       <SpeciesPhotoFigure
         state={photo}
-        alt={t('speciesSearch.photoAlt', { name })}
-        fallbackKind={species.group?.silhouette ?? 'other'}
+        alt={t('speciesSearch.photoAlt', { name: display.name })}
+        fallbackKind={species.silhouette}
         ratio="fill"
         sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 6rem"
         creditPlacement="external"
@@ -64,38 +66,26 @@ export function SpeciesCard({ species }: { species: SpeciesSummary }) {
             href={speciesPath(species.id)}
             className="text-ink no-underline after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-focus"
           >
-            {isLatin ? (
-              <i lang="la" className="latin">
-                {name}
-              </i>
-            ) : (
-              name
-            )}
+            <SpeciesName display={display} />
           </Link>
         </h3>
-        {!isLatin ? (
+        {!display.isLatin ? (
           <p className="m-0 truncate text-ui text-ink-2">
             <i lang="la" className="latin">
               {species.latin}
             </i>
           </p>
         ) : null}
-        {groupLabel || species.iucn ? (
+        {groupLabel || species.iucn || species.euInvasive ? (
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             {groupLabel ? <span className="text-meta text-ink-2">{groupLabel}</span> : null}
             {species.iucn ? <IucnBadge category={species.iucn} label={t(`species.iucn.${species.iucn}`)} showLabel={false} /> : null}
+            {species.euInvasive ? <Badge tone="warn">{t('species.euInvasive.short')}</Badge> : null}
           </div>
         ) : null}
         {ready ? (
           <p className="relative z-10 m-0 mt-1 font-mono text-meta break-words text-ink-2">
-            {t('speciesSearch.photoBy')}{' '}
-            <ExternalLink href={ready.sourceUrl} className="text-ink-2 underline decoration-1 underline-offset-2">
-              {ready.author}
-            </ExternalLink>
-            {' · '}
-            <ExternalLink href={ready.license.url} rel="license" className="text-ink-2 underline decoration-1 underline-offset-2">
-              {ready.license.label}
-            </ExternalLink>
+            {t('speciesSearch.photoBy')} <PhotoCreditLinks photo={ready} />
           </p>
         ) : null}
       </div>

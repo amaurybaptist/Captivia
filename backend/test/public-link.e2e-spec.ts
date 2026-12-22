@@ -236,7 +236,7 @@ describe('Public animal link (W0-06)', () => {
       sex: 'female',
       birthYear: 2021,
       photo: 'https://img.example.test/gecko.jpg',
-      species: { commonName: 'Gecko Léopard' },
+      species: { commonName: 'Gecko léopard', names: {}, group: 'lizard' },
     });
     const raw = JSON.stringify(res.body);
     for (const forbidden of [

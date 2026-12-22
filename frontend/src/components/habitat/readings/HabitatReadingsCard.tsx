@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { identityOf, type IdentifiableSpecies } from '@/lib/habitat/readings/identity';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
-import { silhouetteKindOf } from '@/components/ui';
+import { animalClassOf } from '@/lib/animal-class';
 
 export interface HabitatReadingsCardProps {
   animalId: string;
@@ -23,7 +23,7 @@ const Content = dynamic(() => import('./HabitatReadingsCardContent'), { ssr: fal
 export default function HabitatReadingsCard({ animalId, species, readOnly }: HabitatReadingsCardProps) {
   if (!species) return null;
   const { scientificName, animalClass } = identityOf(species);
-  const group = silhouetteKindOf(animalClass);
+  const group = animalClassOf(animalClass);
   if (!habitatSpeciesId(scientificName) && (group === 'mammal' || group === 'bird')) return null;
   return <Content key={animalId} animalId={animalId} scientificName={scientificName} animalClass={animalClass} readOnly={readOnly} />;
 }

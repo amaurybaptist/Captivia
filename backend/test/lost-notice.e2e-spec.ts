@@ -192,6 +192,7 @@ describe('Avis de recherche (animal perdu)', () => {
     expect(Object.keys(profile.species ?? {}).sort()).toEqual([
       'category',
       'commonName',
+      'group',
       'names',
       'scientificName',
     ]);

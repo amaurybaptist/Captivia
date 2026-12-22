@@ -1,5 +1,5 @@
 /** Reproduction : événements proposés et comptés selon la classe, partagés par la fiche et le carnet imprimé. */
-import type { SilhouetteKind } from '@/components/ui/AnimalSilhouette';
+import type { AnimalClass } from '@/lib/animal-class';
 import type { BreedingEventType } from './api';
 
 /**
@@ -12,14 +12,14 @@ const BIRD_EVENTS: BreedingEventType[] = ['mating', 'laying', 'incubation', 'hat
 const MIXED_EVENTS: BreedingEventType[] = ['mating', 'laying', 'incubation', 'hatching', 'pregnancy', 'birth'];
 const ALL_EVENTS: BreedingEventType[] = ['heat', 'mating', 'laying', 'incubation', 'hatching', 'pregnancy', 'birth', 'weaning'];
 
-export function breedingEventsFor(kind: SilhouetteKind): BreedingEventType[] {
+export function breedingEventsFor(kind: AnimalClass): BreedingEventType[] {
   if (kind === 'mammal') return MAMMAL_EVENTS;
   if (kind === 'bird') return BIRD_EVENTS;
   return kind === 'other' ? ALL_EVENTS : MIXED_EVENTS;
 }
 
 /** « Saillie » se dit d'un mammifère ; un python et un geai s'accouplent. */
-export function breedingEventKey(type: BreedingEventType, kind: SilhouetteKind): string {
+export function breedingEventKey(type: BreedingEventType, kind: AnimalClass): string {
   return type === 'mating' && kind !== 'mammal' ? 'animals.breeding.matingOther' : `animals.breeding.${type}`;
 }
 

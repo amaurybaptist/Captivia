@@ -12,7 +12,7 @@ import { ApiError, authFetch, isBackendUnavailable } from './api';
 import { mediaOriginFor } from './csp';
 import { COMMUNITY_BUILD_FLAG } from './community-flag';
 import { isJwtExpired, readStorage, TOKEN_KEY } from './session';
-import { speciesDisplayName } from './species';
+import { speciesDisplayName, type SpeciesNames } from './species';
 
 // ---------------------------------------------------------------------------------------------
 // Types (miroir de backend/src/community/community.presenter.ts et des services)
@@ -68,7 +68,7 @@ export interface CommunityPost {
   editedAt?: string | null;
   author: CommunityAuthor;
   /** Animal montré par l'auteur : nom et espèce, rien d'autre (jamais le carnet). */
-  animal: { name: string; species: string; scientificName: string } | null;
+  animal: { name: string; species: string; names?: SpeciesNames; scientificName: string } | null;
   media: CommunityMedia[];
   likeCount: number;
   commentCount: number;
@@ -545,9 +545,9 @@ export function isAllowedMediaUrl(
   }
 }
 
-/** Nom d'espèce d'un animal montré : français pour un lecteur francophone, sinon le nom latin (comme les fiches). */
-export function animalSpeciesName(animal: { species: string; scientificName: string }, locale: string) {
-  return speciesDisplayName(locale, animal.species, animal.scientificName);
+/** Nom d'espèce d'un animal montré, dans la langue du lecteur s'il existe (comme les fiches). */
+export function animalSpeciesName(animal: { species: string; names?: SpeciesNames; scientificName: string }, locale: string) {
+  return speciesDisplayName(locale, animal.species, animal.scientificName, animal.names);
 }
 
 /**

@@ -245,11 +245,11 @@ export default function AddAnimalFlow({
             </p>
           </div>
           <Field label={t('animals.animalName')} required error={fieldErrors.name} id="animal-name">
-            <input ref={nameRef} type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />
+            <input ref={nameRef} type="text" value={name} onChange={(e) => { setName(e.target.value); setFieldErrors((found) => ({ ...found, name: undefined })); }} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('animals.birthDate')} hint={t('animals.birthDateHelp')} error={fieldErrors.birthDate} id="animal-birthdate">
-              <input ref={birthDateRef} type="date" value={birthDate} max={localDayKey(new Date())} onChange={(e) => setBirthDate(e.target.value)} className="font-mono" />
+              <input ref={birthDateRef} type="date" value={birthDate} max={localDayKey(new Date())} onChange={(e) => { setBirthDate(e.target.value); setFieldErrors((found) => ({ ...found, birthDate: undefined })); }} className="font-mono" />
             </Field>
             <fieldset className="m-0 grid min-w-0 content-start gap-1.5 border-0 p-0">
               <legend className="mb-1.5 p-0 text-ui font-medium text-ink">{t('animals.sex')}</legend>

@@ -17,8 +17,18 @@ describe('ui/AnimalSilhouette', () => {
     expect(screen.getByRole('img', { name: 'Oiseau' })).toBeInTheDocument();
   });
 
+  it('groupe d’abord, classe ensuite : jamais un lapin pour un chat', () => {
+    expect(silhouetteKindOf('cat', 'Mammalia')).toBe('cat');
+    expect(silhouetteKindOf(null, '', 'Mammalia')).toBe('mammal');
+    expect(silhouetteKindOf('primate', 'Mammalia')).toBe('mammal');
+    expect(silhouetteKindOf('livestock')).toBe('ruminant');
+    // Une crevette est rangée avec les insectes : elle n'en a pas la silhouette.
+    expect(silhouetteKindOf('shrimp', 'insecte')).toBe('other');
+  });
+
   it.each<[string | null, SilhouetteKind]>([
     ['Reptilia', 'reptile'],
+    ['Testudines', 'turtle'],
     ['Squamata', 'reptile'],
     ['Aves', 'bird'],
     ['oiseau', 'bird'],
@@ -26,7 +36,7 @@ describe('ui/AnimalSilhouette', () => {
     ['Amphibia', 'amphibian'],
     ['Actinopterygii', 'fish'],
     ['Insecta', 'invertebrate'],
-    ['Arachnida', 'invertebrate'],
+    ['Arachnida', 'spider'],
     ['Plantae', 'other'],
     [null, 'other'],
   ])('silhouetteKindOf(%p) → %p', (input, expected) => {

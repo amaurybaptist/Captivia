@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react';
 import { DangersLink } from '@/components/dangers/DangersLink';
 import { GuideChecklist } from '@/components/guides/GuideChecklist';
 import { HabitatPlan, parseHabitatDimensions } from '@/components/guides/HabitatPlan';
+import { SpeciesName } from '@/components/species/SpeciesName';
 import { LivingZones } from '@/components/guides/LivingZones';
 import { WorkshopGuide, workshopCategory } from '@/components/guides/WorkshopGuide';
 import { Alert, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses } from '@/components/ui';
@@ -68,13 +69,13 @@ function GuideView() {
     if (!id || !/^\d+$/.test(id)) return;
     let cancelled = false;
     Promise.all([
-      api.getSpecies(id) as Promise<SpeciesData>,
+      api.getSpecies(id, locale) as Promise<SpeciesData>,
       api.getRecommendedEquipment(Number(id)).catch(() => null) as Promise<EquipmentData | null>,
     ]).then(([species, equipment]) => {
       if (!cancelled) { setSheet({ id, species, equipment }); setFailure(null); }
     }).catch(() => { if (!cancelled) setFailure(id); });
     return () => { cancelled = true; };
-  }, [id, attempt]);
+  }, [id, attempt, locale]);
 
   useEffect(() => {
     if (!token) return;
@@ -184,11 +185,11 @@ function GuideView() {
           {results?.length === 0 ? <p className="m-0 text-ink-2">{t('guides.noResults')}</p> : null}
           {results && results.length > 0 ? (
             <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
-              {results.map((species) => (
+              {results.map((species) => ({ species, display: speciesDisplayName(locale, species.commonNameFr, species.latin, species.names) })).map(({ species, display }) => (
                 <li key={species.id}>
                   <Link href={guidePath(species.id)} className={buttonClasses({ variant: 'secondary', wrap: true, className: 'w-full justify-start gap-x-3 text-left' })}>
-                    {speciesDisplayName(locale, species.commonNameFr, species.latin).name}
-                    <i lang="la" className="latin font-normal text-ink-2">{species.latin}</i>
+                    <SpeciesName display={display} />
+                    {display.isLatin ? null : <i lang="la" className="latin font-normal text-ink-2">{species.latin}</i>}
                   </Link>
                 </li>
               ))}
@@ -240,7 +241,7 @@ function GuideView() {
               <SectionHeader
                 level={2}
                 id="guide-selected-species"
-                title={speciesDisplayName(locale, current.species.profile?.commonNameFr, latin ?? '').name}
+                title={<SpeciesName display={speciesDisplayName(locale, current.species.profile?.commonNameFr, latin ?? '', current.species.names)} />}
                 latin={latin}
                 description={workshop ? t('guides.workshop.intro') : documentedHabitat ? t('guides.speciesIntro') : undefined}
                 actions={

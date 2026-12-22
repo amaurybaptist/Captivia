@@ -63,7 +63,7 @@ it('une réponse périmée ne remplace pas le guide de la dernière espèce choi
   let resolveFirst!: (value: unknown) => void;
   mocked.getSpecies.mockImplementationOnce(() => new Promise((resolve) => { resolveFirst = resolve; }));
   const { rerender } = render(<GuidesPage />);
-  await waitFor(() => expect(mocked.getSpecies).toHaveBeenCalledWith('1'));
+  await waitFor(() => expect(mocked.getSpecies).toHaveBeenCalledWith('1', 'fr'));
   (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('species=2'));
   mocked.getSpecies.mockResolvedValueOnce({ scientificName: 'Felis catus', class: 'Mammalia', profile: { commonNameFr: 'Chat' } });
   rerender(<GuidesPage />);
@@ -134,7 +134,7 @@ it('le seul animal du compte ouvre son guide sans rien choisir', async () => {
   mocked.getMyAnimals.mockResolvedValue([{ id: 'boa-1', name: 'Kaa', speciesId: 1 }]);
   render(<GuidesPage />);
   expect(await screen.findByRole('heading', { name: 'Boa constricteur' })).toBeInTheDocument();
-  expect(mocked.getSpecies).toHaveBeenCalledWith('1');
+  expect(mocked.getSpecies).toHaveBeenCalledWith('1', 'fr');
   expect(screen.queryByText('guides.start')).not.toBeInTheDocument();
   // La page s'ouvre en haut : rien ne défile sans un geste de la personne.
   expect(scrollIntoView).not.toHaveBeenCalled();

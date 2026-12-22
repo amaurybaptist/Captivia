@@ -3,7 +3,7 @@
  * comparer. Les plages et leurs pages viennent de `docs/HABITAT-SOURCES.json`
  * (`scripts/build-habitat-data.mjs`) ; sans plage publiée, il n'y a pas d'appréciation.
  */
-import { silhouetteKindOf } from '@/components/ui/AnimalSilhouette';
+import { animalClassOf } from '@/lib/animal-class';
 import data from '@/content/habitat/readings.json';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import type { ReadingField } from './api';
@@ -92,7 +92,7 @@ const AQUATIC_GENERA = /^(caridina|neocaridina|cherax|procambarus|hymenochirus|x
 export function habitatProfile(scientificName?: string | null, animalClass?: string | null): HabitatProfile | null {
   const id = habitatSpeciesId(scientificName);
   const known = id ? SPECIES[id] : undefined;
-  const group = silhouetteKindOf(animalClass);
+  const group = animalClassOf(animalClass);
   if (id && known) {
     const kind = KIND_OF_LAYOUT[known.layout] ?? 'terrarium';
     return { speciesId: id, kind, certain: true, fish: known.group === 'fish', hotspot: Boolean(known.air?.basking), ambient: Boolean(known.air && !known.air.cool) };

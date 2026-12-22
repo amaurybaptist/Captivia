@@ -4,7 +4,11 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import * as Tabs from '@radix-ui/react-tabs';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { Card } from '@/components/ui';
+import { usefulEquipment } from '@/lib/equipment';
+import { speciesPath } from '@/lib/platform';
+import type { SpeciesData } from '../../../species/[id]/_components/types';
 import { SectionLoading } from './parts';
 import type { SpeciesHealthData, SpeciesLegislationData, SpeciesEquipmentData, SpeciesFoodProduct } from './types';
 
@@ -15,6 +19,8 @@ const SpeciesEquipmentTab = dynamic(() => import('./SpeciesEquipmentTab'), { loa
 const SpeciesFoodTab = dynamic(() => import('./SpeciesFoodTab'), { loading: () => <SectionLoading /> });
 
 interface Props {
+  /** Fiche de l'espèce : alimentation sourcée, noms, lien vers la fiche complète. */
+  species?: SpeciesData | null;
   speciesHealth: SpeciesHealthData | null;
   speciesLegislation: SpeciesLegislationData | null;
   speciesEquipment: SpeciesEquipmentData | null;
@@ -25,10 +31,23 @@ const TAB_CLASS =
   'min-h-11 shrink-0 border-b-2 border-transparent px-3 text-ui font-medium text-ink-2 transition-colors ' +
   'hover:text-ink data-[state=active]:border-accent data-[state=active]:text-ink';
 
-/** Repères de l'espèce (santé, réglementation, matériel, alimentation) en onglets accessibles. */
-export default function SpeciesInfoTabs({ speciesHealth, speciesLegislation, speciesEquipment, speciesFood }: Props) {
+/**
+ * Repères de l'espèce en onglets accessibles. « Matériel » n'apparaît que s'il apprend quelque
+ * chose : une ligne « Enclos adapté à l'espèce » renvoie plutôt à la section Habitat de la fiche.
+ */
+export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegislation, speciesEquipment, speciesFood }: Props) {
   const t = useTranslations();
   const [activeTab, setActiveTab] = useState('health');
+  const latin = species?.profile?.scientificName ?? undefined;
+  const speciesId = species?.profile?.speciesId ?? species?.key;
+  const tabs = [
+    { id: 'health', label: t('species.health'), content: <SpeciesHealthTab speciesHealth={speciesHealth} /> },
+    { id: 'food', label: t('species.food'), content: <SpeciesFoodTab species={species} speciesFood={speciesFood} /> },
+    ...(speciesEquipment && usefulEquipment(speciesEquipment.recommendations).length > 0
+      ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} /> }]
+      : []),
+    { id: 'legislation', label: t('species.legal'), content: <SpeciesLegislationTab speciesLegislation={speciesLegislation} latin={latin} euInvasive={species?.euInvasive} /> },
+  ];
 
   return (
     <Card as="section" id="espece" padding="none" aria-labelledby="species-tabs-title" className="scroll-mt-20">
@@ -38,31 +57,28 @@ export default function SpeciesInfoTabs({ speciesHealth, speciesLegislation, spe
             {t('animals.sheet.speciesTitle')}
           </h2>
           <Tabs.List aria-label={t('animals.sheet.speciesTitle')} className="-mb-px flex max-w-full gap-1 overflow-x-auto">
-            <Tabs.Trigger value="health" className={TAB_CLASS}>
-              {t('species.health')}
-            </Tabs.Trigger>
-            <Tabs.Trigger value="legislation" className={TAB_CLASS}>
-              {t('species.legal')}
-            </Tabs.Trigger>
-            <Tabs.Trigger value="equipment" className={TAB_CLASS}>
-              {t('species.equipment')}
-            </Tabs.Trigger>
-            <Tabs.Trigger value="food" className={TAB_CLASS}>
-              {t('species.food')}
-            </Tabs.Trigger>
+            {tabs.map((tab) => (
+              <Tabs.Trigger key={tab.id} value={tab.id} className={TAB_CLASS}>
+                {tab.label}
+              </Tabs.Trigger>
+            ))}
           </Tabs.List>
         </div>
         <div className="p-4 sm:p-6">
-          <Tabs.Content value="health">{activeTab === 'health' && <SpeciesHealthTab speciesHealth={speciesHealth} />}</Tabs.Content>
-          <Tabs.Content value="legislation">
-            {activeTab === 'legislation' && <SpeciesLegislationTab speciesLegislation={speciesLegislation} />}
-          </Tabs.Content>
-          <Tabs.Content value="equipment">
-            {activeTab === 'equipment' && <SpeciesEquipmentTab speciesEquipment={speciesEquipment} />}
-          </Tabs.Content>
-          <Tabs.Content value="food">{activeTab === 'food' && <SpeciesFoodTab speciesFood={speciesFood} />}</Tabs.Content>
+          {tabs.map((tab) => (
+            <Tabs.Content key={tab.id} value={tab.id}>
+              {activeTab === tab.id ? tab.content : null}
+            </Tabs.Content>
+          ))}
         </div>
       </Tabs.Root>
+      {speciesId ? (
+        <p className="m-0 border-t border-line px-4 py-2 sm:px-6">
+          <Link href={`${speciesPath(speciesId)}#habitat`} className="inline-flex min-h-11 items-center text-ui text-accent-text underline decoration-1 underline-offset-2">
+            {t('animals.sheet.habitatOnSpecies')}
+          </Link>
+        </p>
+      ) : null}
     </Card>
   );
 }

@@ -16,7 +16,7 @@ test.describe('Reconnaître les espèces', () => {
   });
 
   test('catalogue : les photos du chien, du chat et du gecko se chargent avec leurs crédits', async ({ page, api }) => {
-    await page.goto('/especes');
+    await page.goto('/especes?q=animal');
     const cards = page.getByTestId('species-card');
     await expect(cards).toHaveCount(3);
     for (const animal of animals) {
@@ -35,8 +35,9 @@ test.describe('Reconnaître les espèces', () => {
     await signIn(page);
     await page.goto('/mes-animaux');
     await page.locator('#animal-species').fill('gecko');
-    const choice = page.getByRole('button', { name: /Gecko Léopard/ });
-    const photo = page.getByRole('img', { name: 'Gecko Léopard', exact: true });
+    const choice = page.getByRole('option', { name: /Gecko Léopard/ });
+    // L'image est décorative : le nom est écrit à côté.
+    const photo = choice.locator('img');
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
     // Crédits réunis sous la liste : aucun lien sortant entre deux choix.

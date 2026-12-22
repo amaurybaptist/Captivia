@@ -59,11 +59,14 @@ describe('déroulé d’une partie', () => {
 describe('partie suivante', () => {
   it('reprend rarement une espèce de la partie qui vient de se jouer', () => {
     const species = (round: GameRound) => scenariosOf(round).map((scenario) => scenario.speciesId);
+    // Tirage à graine fixe : le hasard ne décide pas du résultat du test.
+    let seed = 1;
+    const draw = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
     for (const scope of ['all', 'water', 'land'] as const) {
-      let round = drawFreeRound(scope, null);
+      let round = drawFreeRound(scope, null, draw);
       let again = 0;
       for (let i = 0; i < 40; i += 1) {
-        const next = drawFreeRound(scope, round);
+        const next = drawFreeRound(scope, round, draw);
         again += species(next).filter((id) => species(round).includes(id)).length;
         expect(parseRound(next)).toEqual(next);
         round = next;

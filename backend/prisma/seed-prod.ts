@@ -1,6 +1,10 @@
 import { Prisma, PrismaClient } from '@prisma/client';
+import { EQUIPMENT_LABELS } from '../src/equipment/equipment-defaults';
+import { RETIRED_SPECIES } from '../src/species/retired-species';
 import { importBreedsBulk } from './breeds-bulk';
+import { catalogProfile } from './catalog-profile';
 import { importEnrichment } from './import-enrichment';
+import { importNames } from './import-names';
 
 // ============================================
 // SEED PROD — Données éditoriales uniquement
@@ -10,7 +14,7 @@ import { importEnrichment } from './import-enrichment';
 //  - Idempotent : uniquement des upserts (findUnique/create/update) par ID explicite
 //    ou par clé naturelle (speciesId, locale) / (speciesId, country) / (speciesId, type, order).
 //  - SpeciesRoutineTemplate (Module D) : générés par catégorie depuis SpeciesProfile.
-//  - Aucun deleteMany : rien n'est jamais détruit.
+//  - Rien n'est détruit, sauf les lignes de matériel de la première version de ce seed, remplacées.
 //  - Exécutable autant de fois que nécessaire (`npx prisma db seed`).
 //
 // Pour les fixtures de démo (user test, Rango, routine), voir seed-dev.ts.
@@ -41,45 +45,9 @@ interface SpeciesProfileData {
   category: string;
   subcategory?: string;
   domesticationType: string;
-  description?: string;
-  /** URL de la page Wikipedia FR d'où provient la description (traçabilité).
-   *  Présente dans les fichiers de données ; non persistée (pas de colonne en base). */
-  sourceUrl?: string;
-}
-
-interface SpeciesFeedingData {
-  speciesId: number;
-  locale?: string;
-  dietType: string;
-  recommendedFoods: Array<{ name: string; frequency: string; notes?: string }>;
-  foodsToAvoid: Array<{ name: string; reason: string }>;
-  mealFrequency: string;
-  specificNeeds?: string;
-}
-
-interface SpeciesHabitatData {
-  speciesId: number;
-  locale?: string;
-  habitatType: string;
-  tempMin: number;
-  tempMax: number;
-  humidityMin?: number;
-  humidityMax?: number;
-  minSpaceSize: string;
-  lightNeeds: string;
-  activityEnrichment: string;
-  hygieneNotes?: string;
-  costEstimate?: string;
-}
-
-interface SpeciesBehaviorData {
-  speciesId: number;
-  locale?: string;
-  generalBehavior: string;
-  sociability: string;
-  difficultyLevel: string;
-  compatibilityWithChildren?: string;
-  compatibilityWithOtherAnimals?: string;
+  description?: string | null;
+  /** Page d'où vient la description (attribution CC BY-SA pour Wikipédia). */
+  sourceUrl?: string | null;
 }
 
 function validateSpeciesProfile(data: SpeciesProfileData): boolean {
@@ -100,290 +68,46 @@ function validateSpeciesProfile(data: SpeciesProfileData): boolean {
   return true;
 }
 
-function validateSpeciesFeeding(data: SpeciesFeedingData): boolean {
-  if (!data.speciesId || !data.dietType || !data.mealFrequency || !Array.isArray(data.recommendedFoods) || !Array.isArray(data.foodsToAvoid)) {
-    console.warn(`⚠️ Invalid SpeciesFeeding: missing required fields for species ${data.speciesId}`);
-    return false;
+/** Crée ou met à jour les fiches ; les sections sourcées viennent de import-enrichment.ts. */
+async function seedProfiles(profiles: SpeciesProfileData[]): Promise<number> {
+  let count = 0;
+  for (const species of profiles) {
+    if (species.speciesId in RETIRED_SPECIES || !validateSpeciesProfile(species)) continue;
+    const data = {
+      ...catalogProfile(species),
+      category: species.category,
+      subcategory: species.subcategory,
+      domesticationType: species.domesticationType,
+    };
+    // Une description et sa source s'écrivent ensemble ; sans description ici, celle posée par
+    // l'enrichissement est conservée.
+    const text = data.description
+      ? { description: data.description, sourceUrl: species.sourceUrl ?? null }
+      : { description: undefined };
+    await prisma.speciesProfile.upsert({
+      where: { speciesId: species.speciesId },
+      update: { ...data, ...text },
+      create: { speciesId: species.speciesId, ...data, ...text },
+    });
+    count++;
   }
-  return true;
-}
-
-function validateSpeciesHabitat(data: SpeciesHabitatData): boolean {
-  if (!data.speciesId || !data.habitatType || data.tempMin === undefined || data.tempMax === undefined || !data.minSpaceSize || !data.lightNeeds || !data.activityEnrichment) {
-    console.warn(`⚠️ Invalid SpeciesHabitat: missing required fields for species ${data.speciesId}`);
-    return false;
-  }
-  const validCosts = ['faible', 'moyen', 'élevé'];
-  if (data.costEstimate && !validCosts.includes(data.costEstimate)) {
-    console.warn(`⚠️ Invalid costEstimate for species ${data.speciesId}: ${data.costEstimate}`);
-    return false;
-  }
-  return true;
-}
-
-function validateSpeciesBehavior(data: SpeciesBehaviorData): boolean {
-  if (!data.speciesId || !data.generalBehavior || !data.sociability || !data.difficultyLevel) {
-    console.warn(`⚠️ Invalid SpeciesBehavior: missing required fields for species ${data.speciesId}`);
-    return false;
-  }
-  const validSociability = ['solitaire', 'grégaire', 'semi-grégaire'];
-  if (!validSociability.includes(data.sociability)) {
-    console.warn(`⚠️ Invalid sociability for species ${data.speciesId}: ${data.sociability}`);
-    return false;
-  }
-  const validDifficulty = ['débutant', 'intermédiaire', 'expert'];
-  if (!validDifficulty.includes(data.difficultyLevel)) {
-    console.warn(`⚠️ Invalid difficultyLevel for species ${data.speciesId}: ${data.difficultyLevel}`);
-    return false;
-  }
-  return true;
+  return count;
 }
 
 export async function main() {
   console.log('🌱 Starting PROD seed (editorial data only)...');
 
   // ============================================
-  // 0. SpeciesProfile + Related data
+  // 0. SpeciesProfile
   // ============================================
-  console.log('📋 Seeding SpeciesProfiles and related data...');
-
+  // species-data.ts : animaux les plus courants ; species-massive-data.ts : autres espèces,
+  // générées par scripts/enrich-species.ts. Aucune section ici (alimentation, habitat, santé…) :
+  // une donnée d'élevage n'entre en base que sourcée, par import-enrichment.ts.
+  console.log('📋 Seeding SpeciesProfiles...');
   const { SPECIES_DATABASE } = await import('./species-data');
-  const { EXTENDED_SPECIES_DATABASE } = await import('./extended-species-data');
-  const { BATCH2_SPECIES_DATABASE } = await import('./batch-2-species-data');
-
-  const allSpecies = [...SPECIES_DATABASE, ...EXTENDED_SPECIES_DATABASE, ...BATCH2_SPECIES_DATABASE];
-  let feedingCount = 0;
-  let habitatCount = 0;
-  let behaviorCount = 0;
-  let profileCount = 0;
-
-  for (const species of allSpecies) {
-    // Validate with proper speciesId check
-    const feedingData: SpeciesFeedingData = {
-      speciesId: species.speciesId,
-      dietType: species.feeding!.dietType as string,
-      recommendedFoods: (species.feeding!.recommendedFoods as Array<{ name: string; frequency: string; notes?: string }>),
-      foodsToAvoid: species.feeding!.foodsToAvoid as Array<{ name: string; reason: string }>,
-      mealFrequency: species.feeding!.mealFrequency as string,
-      specificNeeds: species.feeding!.specificNeeds as string | undefined,
-    };
-    const habitatData: SpeciesHabitatData = {
-      speciesId: species.speciesId,
-      habitatType: species.habitat!.habitatType as string,
-      tempMin: species.habitat!.tempMin,
-      tempMax: species.habitat!.tempMax,
-      humidityMin: species.habitat!.humidityMin,
-      humidityMax: species.habitat!.humidityMax,
-      minSpaceSize: species.habitat!.minSpaceSize as string,
-      lightNeeds: species.habitat!.lightNeeds as string,
-      activityEnrichment: species.habitat!.activityEnrichment as string,
-      hygieneNotes: species.habitat!.hygieneNotes as string | undefined,
-      costEstimate: species.habitat!.costEstimate as string,
-    };
-    const behaviorData: SpeciesBehaviorData = {
-      speciesId: species.speciesId,
-      generalBehavior: species.behavior!.generalBehavior as string,
-      sociability: species.behavior!.sociability as string,
-      difficultyLevel: species.behavior!.difficultyLevel as string,
-      compatibilityWithChildren: species.behavior!.compatibilityWithChildren as string | undefined,
-      compatibilityWithOtherAnimals: species.behavior!.compatibilityWithOtherAnimals as string | undefined,
-    };
-
-    if (!validateSpeciesProfile(species)) continue;
-    if (!validateSpeciesFeeding(feedingData)) continue;
-    if (!validateSpeciesHabitat(habitatData)) continue;
-    if (!validateSpeciesBehavior(behaviorData)) continue;
-
-    // Upsert SpeciesProfile (idempotent, par speciesId)
-    try {
-      await (prisma as any).speciesProfile.upsert({
-        where: { speciesId: species.speciesId },
-        update: {
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-        create: {
-          speciesId: species.speciesId,
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-      });
-      profileCount++;
-
-      // Upsert SpeciesFeeding (par (speciesId, locale))
-      await (prisma as any).speciesFeeding.upsert({
-        where: {
-          speciesId_locale: {
-            speciesId: species.speciesId,
-            locale: 'fr',
-          },
-        },
-        update: {
-          dietType: feedingData.dietType,
-          recommendedFoods: feedingData.recommendedFoods,
-          foodsToAvoid: feedingData.foodsToAvoid,
-          mealFrequency: feedingData.mealFrequency,
-          specificNeeds: feedingData.specificNeeds,
-        },
-        create: {
-          speciesId: species.speciesId,
-          locale: 'fr',
-          dietType: feedingData.dietType,
-          recommendedFoods: feedingData.recommendedFoods,
-          foodsToAvoid: feedingData.foodsToAvoid,
-          mealFrequency: feedingData.mealFrequency,
-          specificNeeds: feedingData.specificNeeds,
-        },
-      });
-      feedingCount++;
-
-      // Upsert SpeciesHabitat (par (speciesId, locale))
-      await (prisma as any).speciesHabitat.upsert({
-        where: {
-          speciesId_locale: {
-            speciesId: species.speciesId,
-            locale: 'fr',
-          },
-        },
-        update: habitatData,
-        create: {
-          speciesId: species.speciesId,
-          locale: 'fr',
-          habitatType: habitatData.habitatType,
-          tempMin: habitatData.tempMin,
-          tempMax: habitatData.tempMax,
-          humidityMin: habitatData.humidityMin,
-          humidityMax: habitatData.humidityMax,
-          minSpaceSize: habitatData.minSpaceSize,
-          lightNeeds: habitatData.lightNeeds,
-          activityEnrichment: habitatData.activityEnrichment,
-          hygieneNotes: habitatData.hygieneNotes,
-          costEstimate: habitatData.costEstimate,
-        },
-      });
-      habitatCount++;
-
-      // Upsert SpeciesBehavior (par (speciesId, locale))
-      await (prisma as any).speciesBehavior.upsert({
-        where: {
-          speciesId_locale: {
-            speciesId: species.speciesId,
-            locale: 'fr',
-          },
-        },
-        update: behaviorData,
-        create: {
-          speciesId: species.speciesId,
-          locale: 'fr',
-          generalBehavior: behaviorData.generalBehavior,
-          sociability: behaviorData.sociability,
-          difficultyLevel: behaviorData.difficultyLevel,
-          compatibilityWithChildren: behaviorData.compatibilityWithChildren,
-          compatibilityWithOtherAnimals: behaviorData.compatibilityWithOtherAnimals,
-        },
-      });
-      behaviorCount++;
-
-      // SpeciesHealthContent (from species.health in file) — upsert par (speciesId, locale)
-      const health = (species as { health?: { locale: string; diseases: unknown[]; sources: unknown[] } }).health;
-      if (health) {
-        await (prisma as any).speciesHealthContent.upsert({
-          where: {
-            speciesId_locale: { speciesId: species.speciesId, locale: health.locale || 'fr' },
-          },
-          update: { diseases: health.diseases, sources: health.sources },
-          create: {
-            speciesId: species.speciesId,
-            locale: health.locale || 'fr',
-            diseases: health.diseases,
-            sources: health.sources,
-          },
-        });
-      }
-
-      // SpeciesLegislation (from species.legislation in file) — upsert par (speciesId, country)
-      const legislationList = (species as { legislation?: Array<{ country: string; status: string; details: object; sources: string[] }> }).legislation;
-      if (legislationList && Array.isArray(legislationList)) {
-        for (const leg of legislationList) {
-          const details = leg.country === 'BE'
-            ? { ...leg.details, needsReview: true }
-            : leg.details;
-          await (prisma as any).speciesLegislation.upsert({
-            where: {
-              speciesId_country: { speciesId: species.speciesId, country: leg.country },
-            },
-            update: { status: leg.status, details, sources: leg.sources },
-            create: {
-              speciesId: species.speciesId,
-              country: leg.country,
-              status: leg.status,
-              details,
-              sources: leg.sources,
-            },
-          });
-        }
-      }
-    } catch (error) {
-      console.error(`❌ Error seeding species ${species.speciesId} (${species.commonNameFr}):`, error);
-    }
-  }
-
-  console.log(`✅ Seeded ${profileCount} species profiles`);
-  console.log(`✅ Seeded ${feedingCount} feeding records`);
-  console.log(`✅ Seeded ${habitatCount} habitat records`);
-  console.log(`✅ Seeded ${behaviorCount} behavior records`);
-
-  // ============================================
-  // 0a-bis. SpeciesProfile — batch massif (pipeline sourcé GBIF + Wikipedia)
-  // ============================================
-  // MASSIVE_SPECIES_DATABASE (species-massive-data.ts) : profils générés par
-  // scripts/enrich-species.ts — speciesId = nubKey GBIF résolue via l'API GBIF,
-  // description = extract Wikipedia FR (sourceUrl = page source, traçabilité).
-  // Profils uniquement : feeding/habitat/behavior ne sont pas encore sourcés
-  // pour ces espèces (les champs absents restent absents, comme pour le reste
-  // du seed). Les SpeciesRoutineTemplates sont générés plus bas, par catégorie,
-  // pour TOUTES les espèces en base (y compris celles-ci).
-  console.log('🌱 Seeding massive species profiles (source: GBIF + Wikipedia)...');
-
   const { MASSIVE_SPECIES_DATABASE } = await import('./species-massive-data');
-  let massiveProfileCount = 0;
-  for (const species of MASSIVE_SPECIES_DATABASE) {
-    if (!validateSpeciesProfile(species)) continue;
-    try {
-      await (prisma as any).speciesProfile.upsert({
-        where: { speciesId: species.speciesId },
-        update: {
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-        create: {
-          speciesId: species.speciesId,
-          commonNameFr: species.commonNameFr,
-          scientificName: species.scientificName,
-          category: species.category,
-          subcategory: species.subcategory,
-          domesticationType: species.domesticationType,
-          description: species.description,
-        },
-      });
-      massiveProfileCount++;
-    } catch (error) {
-      console.error(`❌ Error seeding massive species ${species.speciesId} (${species.commonNameFr}):`, error);
-    }
-  }
-  console.log(`✅ Seeded ${massiveProfileCount} massive species profiles`);
+  const profileCount = await seedProfiles([...SPECIES_DATABASE, ...MASSIVE_SPECIES_DATABASE]);
+  console.log(`✅ Seeded ${profileCount} species profiles`);
 
   // ============================================
   // 0b. SpeciesRoutineTemplate (Module D) — générés par catégorie
@@ -452,338 +176,91 @@ export async function main() {
   // ============================================
   console.log('📦 Seeding RecommendedEquipment...');
 
-  // General recommendations (speciesId: null)
-  const generalEquipment = [
+  // Un objet par ligne, sans puissance ni dimension : aucune source ne les donnait, et la section
+  // « Habitat » de la fiche porte les valeurs sourcées. `labelKey` se déduit de la catégorie.
+  const equipment: Array<{ speciesId: number | null; items: Array<[category: string, searchTerm: string]> }> = [
     {
       speciesId: null,
-      category: 'thermostat',
-      label: 'Thermostat digital',
-      size: null,
-      searchTerms: ['thermostat reptile', 'thermostat terrarium digital'],
-      order: 0,
-    },
-    {
-      speciesId: null,
-      category: 'thermometre',
-      label: 'Thermomètre hygromètre digital',
-      size: null,
-      searchTerms: ['thermomètre reptile', 'hygromètre terrarium'],
-      order: 1,
-    },
-    {
-      speciesId: null,
-      category: 'pulverisateur',
-      label: 'Pulvérisateur brumisateur',
-      size: null,
-      searchTerms: ['pulvérisateur terrarium', 'brumisateur reptile'],
-      order: 2,
-    },
-    {
-      speciesId: null,
-      category: 'pince',
-      label: 'Pince de nourrissage inox',
-      size: null,
-      searchTerms: ['pince nourrissage reptile', 'pince terrarium'],
-      order: 3,
-    },
-    {
-      speciesId: null,
-      category: 'desinfectant',
-      label: 'Désinfectant terrarium',
-      size: null,
-      searchTerms: ['désinfectant terrarium', 'nettoyant reptile'],
-      order: 4,
-    },
-  ];
-
-  // Boa constrictor equipment
-  const boaEquipment = [
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'cage',
-      label: 'Terrarium 150x60x60cm',
-      size: 'large',
-      searchTerms: ['terrarium boa', 'terrarium 150cm', 'terrarium grand serpent'],
-      order: 0,
+      items: [
+        ['thermostat', 'thermostat terrarium'],
+        ['thermometre', 'thermomètre hygromètre terrarium'],
+      ],
     },
     {
       speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'chauffage',
-      label: 'Tapis chauffant 45W',
-      size: 'large',
-      searchTerms: ['tapis chauffant reptile', 'tapis chauffant terrarium 45w'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'chauffage',
-      label: 'Lampe céramique 100W',
-      size: 'large',
-      searchTerms: ['lampe céramique reptile', 'chauffage céramique 100w'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'substrat',
-      label: 'Copeaux de coco',
-      size: null,
-      searchTerms: ['substrat coco reptile', 'copeaux coco terrarium'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'cachette',
-      label: 'Cachette grande taille',
-      size: 'large',
-      searchTerms: ['cachette serpent', 'cachette terrarium grande'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'gamelle',
-      label: 'Gamelle eau grand format',
-      size: 'large',
-      searchTerms: ['gamelle serpent', 'gamelle eau terrarium grande'],
-      order: 5,
-    },
-  ];
-
-  // Gecko leopard equipment
-  const geckoEquipment = [
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'cage',
-      label: 'Terrarium 60x45x30cm',
-      size: 'medium',
-      searchTerms: ['terrarium gecko', 'terrarium 60cm', 'terrarium gecko leopard'],
-      order: 0,
+      items: [
+        ['terrarium', 'terrarium serpent'],
+        ['chauffage', 'chauffage terrarium'],
+        ['substrat', 'substrat terrarium'],
+        ['cachette', 'cachette serpent'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
     {
       speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'chauffage',
-      label: 'Tapis chauffant 14W',
-      size: 'small',
-      searchTerms: ['tapis chauffant gecko', 'tapis chauffant 14w'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'substrat',
-      label: 'Sable excavator ou papier absorbant',
-      size: null,
-      searchTerms: ['substrat gecko leopard', 'sable excavator'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'cachette',
-      label: 'Cachette humide (mue)',
-      size: 'small',
-      searchTerms: ['cachette humide gecko', 'boîte mue reptile'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'cachette',
-      label: 'Cachette sèche zone froide',
-      size: 'small',
-      searchTerms: ['cachette gecko', 'cachette terrarium petite'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'gamelle',
-      label: 'Gamelle eau petite',
-      size: 'small',
-      searchTerms: ['gamelle gecko', 'gamelle eau petite reptile'],
-      order: 5,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'alimentation',
-      label: 'Calcium + D3',
-      size: null,
-      searchTerms: ['calcium gecko', 'supplément calcium reptile D3'],
-      order: 6,
-    },
-  ];
-
-  // Iguana equipment
-  const iguanaEquipment = [
-    {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'cage',
-      label: 'Terrarium 200x100x150cm',
-      size: 'large',
-      searchTerms: ['terrarium iguane', 'terrarium grand arboricole'],
-      order: 0,
+      items: [
+        ['terrarium', 'terrarium gecko'],
+        ['chauffage', 'chauffage terrarium'],
+        ['substrat', 'substrat terrarium'],
+        ['cachette', 'cachette gecko'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
     {
       speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'uvb',
-      label: 'Lampe UVB 10.0 T5',
-      size: 'large',
-      searchTerms: ['lampe uvb 10.0', 'tube uvb reptile T5'],
-      order: 1,
+      items: [
+        ['terrarium', 'terrarium iguane'],
+        ['uvb', 'éclairage UVB terrarium'],
+        ['chauffage', 'chauffage terrarium'],
+        ['branche', 'branche terrarium'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
     {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'chauffage',
-      label: 'Spot chauffant 150W',
-      size: 'large',
-      searchTerms: ['spot chauffant reptile', 'lampe chauffante 150w'],
-      order: 2,
+      speciesId: SPECIES_IDS.TORTUE,
+      items: [
+        ['aquaterrarium', 'aquaterrarium tortue'],
+        ['filtration', 'filtre aquaterrarium'],
+        ['chauffage', 'chauffage aquaterrarium'],
+        ['uvb', 'éclairage UVB tortue'],
+        ['plateforme', 'plateforme tortue aquatique'],
+      ],
     },
     {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'substrat',
-      label: 'Écorces de coco',
-      size: null,
-      searchTerms: ['substrat écorce coco', 'substrat iguane'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'branche',
-      label: 'Branches grimpoir',
-      size: 'large',
-      searchTerms: ['branches terrarium', 'grimpoir reptile'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'gamelle',
-      label: 'Gamelle eau grande',
-      size: 'large',
-      searchTerms: ['gamelle iguane', 'gamelle eau grande reptile'],
-      order: 5,
+      speciesId: SPECIES_IDS.PYTHON_ROYAL,
+      items: [
+        ['terrarium', 'terrarium serpent'],
+        ['chauffage', 'chauffage terrarium'],
+        ['cachette', 'cachette serpent'],
+        ['substrat', 'substrat terrarium'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
   ];
-
-  // Tortue equipment
-  const tortueEquipment = [
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'cage',
-      label: 'Aquaterrarium 120x60x60cm',
-      size: 'large',
-      searchTerms: ['aquaterrarium tortue', 'bassin tortue aquatique'],
-      order: 0,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'filtration',
-      label: 'Filtre externe 1200 l/h',
-      size: 'large',
-      searchTerms: ['filtre tortue', 'filtre aquaterrarium'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'chauffage',
-      label: 'Chauffage 300W submersible',
-      size: 'large',
-      searchTerms: ['chauffage aquaterrarium', 'thermostat aquatique'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'uvb',
-      label: 'Lampe UVB 10.0 T8',
-      size: 'large',
-      searchTerms: ['lampe uvb tortue', 'tube uvb aquatique'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'substrat',
-      label: 'Sable pour fond aquatique',
+  const allEquipment = equipment.flatMap(({ speciesId, items }) =>
+    items.map(([category, searchTerm], order) => ({
+      id: `${speciesId ?? 'general'}-${category}`,
+      speciesId,
+      category,
+      label: EQUIPMENT_LABELS[category].label,
       size: null,
-      searchTerms: ['sable tortue', 'substrat aquatique'],
-      order: 4,
+      searchTerms: [searchTerm],
+      order,
+    })),
+  );
+  // Lignes de la première version (« 120x60x60cm », « 300W »), reconnues à leur identifiant numéroté.
+  const seededIds = equipment.map((entry) => entry.speciesId ?? 'general');
+  await prisma.recommendedEquipment.deleteMany({
+    where: {
+      OR: seededIds.flatMap((id) =>
+        ['cage', 'chauffage', 'substrat', 'cachette', 'gamelle', 'uvb', 'branche', 'filtration', 'alimentation', 'pince', 'thermostat', 'thermometre', 'pulverisateur', 'desinfectant'].map(
+          (category) => ({ id: { startsWith: `${id}-${category}-` } }),
+        ),
+      ),
     },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'cachette',
-      label: 'Roche ou plateforme flottante',
-      size: 'large',
-      searchTerms: ['plateforme tortue', 'roche aquaterrarium'],
-      order: 5,
-    },
-  ];
-
-  // Python royal equipment
-  const pythonRoyalEquipment = [
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'cage',
-      label: 'Terrarium 120x60x60cm',
-      size: 'medium',
-      searchTerms: ['terrarium python royal', 'terrarium serpent moyen'],
-      order: 0,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'chauffage',
-      label: 'Tapis chauffant 45W avec thermostat',
-      size: 'medium',
-      searchTerms: ['tapis chauffant python', 'thermostat serpent'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'cachette',
-      label: 'Cachette tempérée',
-      size: 'medium',
-      searchTerms: ['cachette python', 'cachette terrarium moyen'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'substrat',
-      label: 'Copeaux de coco ou aspen',
-      size: null,
-      searchTerms: ['substrat python', 'copeaux terrarium'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'gamelle',
-      label: 'Gamelle eau terrarium',
-      size: 'medium',
-      searchTerms: ['gamelle serpent', 'gamelle terrarium'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'pince',
-      label: 'Pince de nourrissage',
-      size: null,
-      searchTerms: ['pince python', 'pince nourrissage'],
-      order: 5,
-    },
-  ];
-
-  const allEquipment = [
-    ...generalEquipment,
-    ...boaEquipment,
-    ...geckoEquipment,
-    ...iguanaEquipment,
-    ...tortueEquipment,
-    ...pythonRoyalEquipment,
-  ];
-
-  for (const eq of allEquipment) {
-    await prisma.recommendedEquipment.upsert({
-      where: {
-        id: `${eq.speciesId || 'general'}-${eq.category}-${eq.order}`,
-      },
-      update: eq,
-      create: {
-        id: `${eq.speciesId || 'general'}-${eq.category}-${eq.order}`,
-        ...eq,
-      },
-    });
+  });
+  for (const { id, ...item } of allEquipment) {
+    await prisma.recommendedEquipment.upsert({ where: { id }, update: item, create: { id, ...item } });
   }
 
   console.log(`✅ Created ${allEquipment.length} equipment recommendations`);
@@ -834,6 +311,12 @@ export async function main() {
   if (enrichment.skipped.length) {
     console.log(`  ⚠️  ${enrichment.skipped.length} section(s) ignorée(s) (invalides ou non sourcées)`);
   }
+
+  // ============================================
+  // Noms par langue, puis texte de recherche de toutes les fiches
+  // ============================================
+  const names = await importNames(prisma);
+  console.log(`✅ Names: ${names.written} écrits, ${names.removed} remplacés ou retirés ; ${names.searchTextUpdated} textes de recherche recalculés`);
 
   console.log('\n🎉 PROD seed completed successfully!');
 }

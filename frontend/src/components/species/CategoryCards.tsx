@@ -6,6 +6,8 @@ import { Check } from 'lucide-react';
 import { PHOTOS, photoSources, type PhotoKey } from '@/content/photos';
 import { SPECIES_GROUPS, type SpeciesGroup } from '@/lib/species';
 import { IS_MOBILE_BUILD } from '@/lib/platform';
+import { ExternalLink } from '@/components/ui/ExternalLink';
+import { LicenseLabel, isCopyrighted } from '@/components/ui/LicenseLabel';
 import './category-cards.css';
 
 export interface CategoryCardsProps {
@@ -25,7 +27,7 @@ const GROUP_PHOTOS: Record<SpeciesGroup['id'], PhotoKey> = {
 };
 
 const DEFAULT_GROUP_ORDER: readonly SpeciesGroup['id'][] = [
-  'mammals', 'birds', 'fish', 'reptiles', 'amphibians', 'insects',
+  'mammals', 'birds', 'fish', 'reptiles', 'amphibians', 'insects', 'arachnids',
 ];
 
 function CategoryCard({
@@ -99,10 +101,16 @@ function CategoryCard({
         </span>
       </button>
       <p className="species-category-card__credit">
-        © <a href={credit.sourceUrl} target="_blank" rel="noreferrer">{credit.author}</a>
+        {isCopyrighted(credit.license) ? '© ' : null}
+        <ExternalLink href={credit.sourceUrl}>{credit.author}</ExternalLink>
+        {' · '}
         {credit.licenseUrl ? (
-          <> · <a href={credit.licenseUrl} target="_blank" rel="license noreferrer">{credit.license}</a></>
-        ) : <> · {credit.license}</>}
+          <ExternalLink href={credit.licenseUrl} rel="license">
+            <LicenseLabel license={credit.license} />
+          </ExternalLink>
+        ) : (
+          <LicenseLabel license={credit.license} />
+        )}
       </p>
     </article>
   );

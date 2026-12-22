@@ -138,4 +138,17 @@ describe('PubmedService (résilience)', () => {
       'timeout of 5000ms exceeded',
     );
   });
+
+  it('fiche santé : synthèses vétérinaires sur l’espèce nommée, les plus pertinentes d’abord (ESPECES-06)', async () => {
+    const { service, http } = buildService();
+    http.get.mockResolvedValue({ data: { esearchresult: { idlist: [] } } });
+
+    await service.searchBySpeciesAndDisease('Boa constrictor');
+
+    const [, , { params }] = http.get.mock.calls[0] as HttpGetCall;
+    expect(params.sort).toBe('relevance');
+    expect(params.term).toContain('"boa constrictor"[Title/Abstract]');
+    expect(params.term).toContain('"veterinary"[MeSH Subheading]');
+    expect(params.term).toMatch(/review|guideline/);
+  });
 });

@@ -5,6 +5,21 @@
  * `difficulty`…) pour les fiches et jeux d'essai antérieurs.
  */
 import type { SpeciesReproduction } from '@/lib/api';
+import type { SpeciesNames } from '@/lib/species';
+
+/** Espèce dont une race reprend des repères, faute d'en avoir de propres. */
+export interface InheritedFrom {
+  speciesId: number;
+  commonNameFr?: string | null;
+  scientificName: string;
+  names?: SpeciesNames | null;
+}
+
+/** Inscription sur la liste des espèces exotiques envahissantes de l'Union (texte officiel daté). */
+export interface EuInvasiveNotice {
+  version: string;
+  url: string;
+}
 
 /** Source citée par une section éditoriale. */
 export interface SourceRef {
@@ -21,6 +36,8 @@ export interface FoodEntry {
 }
 
 export interface SpeciesFeeding {
+  /** Langue du texte servi (`fr` tant qu'il n'est pas traduit). */
+  locale?: string;
   dietType?: string | null;
   mealFrequency?: string | null;
   feedingFrequency?: string | null;
@@ -32,6 +49,7 @@ export interface SpeciesFeeding {
 }
 
 export interface SpeciesHabitat {
+  locale?: string;
   habitatType?: string | null;
   tempMin?: number | null;
   tempMax?: number | null;
@@ -50,6 +68,7 @@ export interface SpeciesHabitat {
 }
 
 export interface SpeciesBehavior {
+  locale?: string;
   generalBehavior?: string | null;
   sociability?: string | null;
   difficultyLevel?: string | null;
@@ -73,6 +92,17 @@ export interface SpeciesData {
   family?: string;
   genus?: string;
   distribution?: string | string[];
+  /** Noms sourcés dans les autres langues (`{}` : aucun). */
+  names?: SpeciesNames | null;
+  /** Animal courant (« dog », « snake »…) : silhouette. */
+  group?: string | null;
+  euInvasive?: EuInvasiveNotice | null;
+  /** Taxon GBIF dont la classification est affichée ; `null` : aucun rapprochement sûr. */
+  gbifKey?: number | null;
+  /** Enregistrée depuis GBIF par un utilisateur : aucun texte de Captivia. */
+  outsideCatalog?: boolean;
+  /** Sections reprises de l'espèce par une race. */
+  inheritedFrom?: (InheritedFrom & { sections?: string[] }) | null;
   /** Date de la dernière relecture éditoriale de la fiche (ISO), `null` si elle n'a pas été vérifiée. */
   lastReviewedAt?: string | null;
   profile?: {
@@ -102,16 +132,18 @@ export interface HealthData {
   editorial?: {
     diseases?: Disease[];
     sources?: SourceRef[];
-    updatedAt?: string;
+    contentLocale?: string;
     needsReview?: boolean;
   } | null;
+  inheritedFrom?: InheritedFrom | null;
   pubmed?: Array<{ pmid: string; title: string; journal?: string; pubDate?: string; url?: string }>;
   needsReview?: boolean;
 }
 
 export interface LegislationItem {
   country: string;
-  status: string;
+  /** `null` tant que le statut n'a pas été relu. */
+  status?: string | null;
   details?: {
     citesAppendix?: string | null;
     euAnnex?: string | null;
@@ -126,6 +158,7 @@ export interface LegislationItem {
 
 export interface LegislationData {
   editorial?: LegislationItem[];
+  euInvasive?: EuInvasiveNotice | null;
 }
 
 export interface EquipmentRecommendation {
@@ -133,7 +166,7 @@ export interface EquipmentRecommendation {
   category: string;
   label: string;
   labelKey?: string;
-  size?: string;
+  size?: string | null;
 }
 
 export interface EquipmentData {
@@ -141,7 +174,12 @@ export interface EquipmentData {
   sources?: Array<SourceRef | string>;
 }
 
-export type ReproductionData = SpeciesReproduction & { sources?: SourceRef[] | null };
+export type ReproductionData = Omit<SpeciesReproduction, 'speciesId'> & {
+  speciesId?: number;
+  locale?: string;
+  sources?: SourceRef[] | null;
+  inheritedFrom?: InheritedFrom | null;
+};
 
 export interface SpeciesSheet {
   species: SpeciesData;

@@ -4,8 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Mail, MessageSquare, Phone } from 'lucide-react';
 import type { PublicAnimalProfile, PublicLostNotice } from '@/lib/api';
-import { speciesGroupOf } from '@/lib/species';
-import { Badge, Card, Figure, SectionHeader, Skeleton, buttonClasses, cx, type ButtonVariant } from '@/components/ui';
+import { Badge, Card, Figure, SectionHeader, Skeleton, buttonClasses, cx, silhouetteKindOf, type ButtonVariant } from '@/components/ui';
 import { formatDay, phoneHref, sexKey, speciesLabel } from './format';
 
 export interface PublicAnimalViewProps {
@@ -119,7 +118,7 @@ export function PublicAnimalView({ profile, preview, children }: PublicAnimalVie
   const { lost } = profile;
   const sex = sexKey(profile.sex);
   const Heading = preview ? 'h4' : 'h2';
-  const kind = speciesGroupOf({ category: profile.species?.category })?.silhouette ?? 'other';
+  const kind = silhouetteKindOf(profile.species?.group, profile.species?.category);
   const species = speciesLabel(profile.species, locale, (key) => t(key));
   const summary = [
     species,
