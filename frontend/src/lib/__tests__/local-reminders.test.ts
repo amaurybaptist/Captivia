@@ -492,6 +492,20 @@ describe('syncLocalReminders', () => {
     expect((await sync()).outcome).toBe('unavailable');
   });
 
+  it('déconnexion pendant une synchronisation : rien n’est programmé ni retenu', async () => {
+    let release: (v: unknown) => void = () => undefined;
+    mockFetchAgenda.mockImplementationOnce(() => new Promise((r) => (release = r)));
+    const running = sync();
+    await new Promise((r) => setTimeout(r, 0));
+    const cleared = clearLocalReminders();
+    release({ items: hourly(3) });
+    expect((await running).outcome).toBe('unavailable');
+    await cleared;
+    expect(ln.pending).toHaveLength(0);
+    mockFetchAgenda.mockRejectedValueOnce(new AgendaApiError('network', 0));
+    expect((await sync()).outcome).toBe('unavailable');
+  });
+
   it('sérialise les synchronisations concurrentes', async () => {
     let release: (v: unknown) => void = () => undefined;
     mockFetchAgenda.mockImplementationOnce(() => new Promise((r) => (release = r)));

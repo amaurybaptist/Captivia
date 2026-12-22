@@ -46,14 +46,20 @@ voix haute les écritures et demande au service worker de garder la page ouverte
    `token`, `link`, `share` ou `secret` sont toujours exclues.
 3. **Un compte ne lit que ses données.** La clé porte l'identifiant du compte, lu dans le jeton de la
    requête. Lecture et écriture sont refusées si la session en cours n'est plus celle de ce compte ; une
-   réponse arrivée après la déconnexion n'est pas enregistrée.
-4. **Effacement.** Déconnexion, session révoquée ou compte supprimé : toutes les données, et les pages dont
-   l'adresse cite un animal ou une espèce. Connexion ou reprise de session : tout ce qui appartient à un
-   autre compte.
+   réponse arrivée après la déconnexion n'est pas enregistrée. Les lectures d'un compte se font en
+   `no-store` : le cache HTTP du navigateur ne se vide pas à la demande.
+4. **Effacement.** Fin de session, quelle qu'en soit la cause, ou connexion d'un autre compte par-dessus :
+   toutes les données, les pages dont l'adresse cite un animal ou une espèce, les notifications affichées,
+   les rappels programmés et les entrées `localStorage` de l'app. `src/lib/device-data.ts` liste les
+   réglages de l'appareil qui restent (thème, invitation à installer…) : **toute autre clé `captivia.*` part**.
+   Un effacement interrompu est repris au lancement suivant (`forgetLeftovers`). La page affichée est
+   remontée, les autres onglets suivent. L'invité qui crée son compte garde tout : c'est le même compte.
 5. **Durée et volume.** 30 jours, 160 réponses, 5 Mo par réponse, 40 pages. Au-delà, les plus anciennes
    partent.
-6. **CSP.** Une page est conservée avec ses en-têtes, CSP comprise, et avec les fichiers qu'elle cite : une
-   page et ses scripts viennent toujours de la même publication. Rien d'une autre origine n'est conservé.
+6. **CSP.** Une page est conservée avec ses en-têtes, CSP comprise, et avec les fichiers qu'elle cite
+   (`BOOT_FILES`, chargés avant tout, compris) : une page et ses scripts viennent toujours de la même
+   publication. S'il manque un seul fichier, la page n'est pas gardée et l'ancienne copie reste. Rien d'une
+   autre origine n'est conservé.
 7. **Jamais conservées** : page publique d'un animal, réinitialisation du mot de passe, vérification
    d'e-mail, flux internes de Next (RSC), réponses de l'API.
 
@@ -80,6 +86,8 @@ viennent d'autres sites : sans réseau, la silhouette les remplace.
   `SHARED_PATHS` si elle est publique) et un cas dans `src/lib/offline/__tests__/offline.test.ts`. L'appel
   passe par `api.*` ou `authFetch`. Ne pas ajouter une route qui rend un jeton, un lien d'accès, une donnée
   d'autrui ou un résultat qui serait trompeur une fois vieilli (paiement, droits).
+- **Réglage de l'appareil** (`localStorage`) : s'il doit survivre à la déconnexion, l'ajouter à
+  `DEVICE_KEYS` (`src/lib/device-data.ts`). Rien de personnel n'y a sa place.
 - **Page** : ajouter son premier segment à `KEPT_PAGES` (`public/sw.js`) et un cas dans
   `src/lib/__tests__/sw-offline.test.ts`. Elle est gardée à sa première ouverture ; `CORE_PAGES`
   (`src/lib/service-worker.ts`) liste celles gardées d'office.
@@ -87,7 +95,10 @@ viennent d'autres sites : sans réseau, la silhouette les remplace.
   fermer une fenêtre ni vider une saisie avant la réponse de l'API.
 
 Tests : `src/lib/offline/__tests__`, `src/lib/__tests__/sw-offline.test.ts`,
-`src/components/offline/__tests__`, et `e2e/smoke/offline.spec.ts` (vrai service worker, vraie base).
+`src/components/offline/__tests__`, et dans un vrai navigateur, avec le vrai service worker et la vraie base :
+`e2e/smoke/offline.spec.ts` (lecture), `offline-accounts.spec.ts` (rien d'un compte ne reste : tout le
+stockage de l'appareil est relu) et `service-worker.spec.ts` (publications, coupures, stockage plein ou
+refusé, arrêt d'urgence).
 
 ## 6. App installable (site)
 

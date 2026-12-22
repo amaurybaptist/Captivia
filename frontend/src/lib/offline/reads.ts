@@ -6,7 +6,7 @@
  * ni écrit si la session en cours n'est plus celle de ce compte.
  */
 import { API_URL } from '../config';
-import { jwtSubject, readStorage, TOKEN_KEY } from '../session';
+import { jwtSubject, readStorage, removeStorage, TOKEN_KEY, writeStorage } from '../session';
 import { readTarget, type ReadTarget } from './policy';
 import { noteServedFromStore } from './status';
 import { MAX_AGE_MS, MAX_BODY_LENGTH, SHARED_OWNER, indexedDbStore, type ReadStore, type StoredRead } from './store';
@@ -19,6 +19,9 @@ export interface OfflineRead {
 
 let store: ReadStore = indexedDbStore;
 let available = () => typeof indexedDB !== 'undefined' && typeof Response !== 'undefined';
+
+/** Posée avant la première écriture d'un compte, retirée quand tout est effacé (`forgetLeftovers`). */
+const HELD_KEY = 'captivia.offlineHeld';
 
 const currentAccount = () => {
   const token = readStorage(TOKEN_KEY);
@@ -83,6 +86,7 @@ export function offlineRead(url: string, method: string | undefined, bearer: str
         const body = await response.text();
         if (body.length === 0 || body.length > MAX_BODY_LENGTH) return;
         JSON.parse(body);
+        if (owner !== SHARED_OWNER && allowed() && readStorage(HELD_KEY) === null) writeStorage(HELD_KEY, '1');
         await store.put({ key, owner, pathname, search, body, savedAt: Date.now() }, allowed);
       } catch {
         // Corps illisible ou non JSON : rien à conserver.
@@ -106,6 +110,8 @@ const PAGE_CACHE_PREFIX = 'captivia-pages-';
 /** Les pages ne contiennent rien de personnel, mais leurs adresses citent les animaux et les espèces lues. */
 async function forgetPages() {
   if (typeof caches === 'undefined') return;
+  // Une page que le service worker est en train de garder ne doit pas revenir après l'effacement.
+  navigator.serviceWorker?.controller?.postMessage({ type: 'captivia:forget-pages' });
   for (const name of await caches.keys()) {
     if (!name.startsWith(PAGE_CACHE_PREFIX)) continue;
     const pages = await caches.open(name);
@@ -121,11 +127,18 @@ async function forgetPages() {
  */
 export async function forgetOfflineData(keepAccount?: string): Promise<void> {
   try {
-    if (available()) await store.forget(keepAccount ? [keepAccount, SHARED_OWNER] : []);
-    if (!keepAccount) await forgetPages();
+    const done = !available() || (await store.forget(keepAccount ? [keepAccount, SHARED_OWNER] : []));
+    if (keepAccount) return;
+    await forgetPages();
+    if (done && currentAccount() === null) removeStorage(HELD_KEY);
   } catch {
-    // Stockage indisponible : rien n'y a été écrit non plus.
+    // Effacement incomplet : `forgetLeftovers` le reprend au prochain lancement.
   }
+}
+
+/** Au lancement sans session : finit un effacement interrompu (onglet fermé, base occupée). */
+export async function forgetLeftovers(): Promise<void> {
+  if (readStorage(HELD_KEY) !== null) await forgetOfflineData();
 }
 
 /** Tests uniquement : remplace IndexedDB (absent de jsdom). */

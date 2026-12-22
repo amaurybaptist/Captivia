@@ -13,6 +13,17 @@ export function registerServiceWorker(): Promise<ServiceWorkerRegistration> {
   return navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope: '/' });
 }
 
+/** Fin de session : les rappels déjà affichés nomment les animaux et les soins du compte. */
+export async function closeNotifications(): Promise<void> {
+  if (!supported()) return;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration('/');
+    (await registration?.getNotifications?.())?.forEach((notification) => notification.close());
+  } catch {
+    // Service worker refusé par le navigateur : aucune notification à fermer.
+  }
+}
+
 /** Écrans principaux, toujours lisibles hors ligne une fois l'app ouverte. */
 const CORE_PAGES = ['/mes-animaux', '/agenda', '/especes', '/hors-ligne'];
 

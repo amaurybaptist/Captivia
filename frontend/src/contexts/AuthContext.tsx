@@ -10,12 +10,17 @@ import {
   TOKEN_REFRESHED_EVENT,
   USER_KEY,
   isJwtExpired,
+  isOtherAccount,
+  jwtSubject,
   readStorage,
   refreshAccessToken,
   removeStorage,
   writeStorage,
 } from '@/lib/session';
-import { forgetOfflineData } from '@/lib/offline/reads';
+import { forgetPersonalEntries } from '@/lib/device-data';
+import { hardReload } from '@/lib/hard-navigate';
+import { forgetLeftovers, forgetOfflineData } from '@/lib/offline/reads';
+import { closeNotifications } from '@/lib/service-worker';
 import { unsubscribeFromPush } from '@/lib/web-push';
 import { PUSH_TOKEN_KEY, currentNativePushToken, unregisterNativePush } from '@/lib/native-push';
 
@@ -61,7 +66,9 @@ function clearStoredSession() {
   removeStorage(REFRESH_TOKEN_KEY);
   removeStorage(USER_KEY);
   // Après le retrait du jeton : une réponse encore en route ne peut plus rien réécrire.
+  forgetPersonalEntries();
   void forgetOfflineData();
+  void closeNotifications();
   // W6-07 : session terminée sans passer par `logout()` (401 / `auth:logout`, session révoquée au
   // lancement…) : le jeton de push de l'appareil, encore connu, est invalidé auprès de FCM / APNs
   // (le serveur, injoignable avec cette session, le purgera sur UNREGISTERED). Après `logout()`,
@@ -116,7 +123,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         let storedToken = initialToken;
         const fetchMe = (t: string) =>
-          fetch(`${API_URL}/auth/me`, { headers: { Authorization: `Bearer ${t}` } });
+          fetch(`${API_URL}/auth/me`, { cache: 'no-store', headers: { Authorization: `Bearer ${t}` } });
         let res = await fetchMe(storedToken);
         // W1-01 : access token expiré → une tentative de rafraîchissement avant de déconnecter.
         // Un jeton repris d'un autre onglet (`reused`) puis refusé déclenche un vrai refresh, une fois.
@@ -182,6 +189,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           void refreshAccessToken(storedToken)
             .then((refreshed) => {
               if (cancelled) return;
+              // Session changée depuis (déconnexion, autre compte) : le résultat concerne l'ancienne.
+              if (parseStoredUser(readStorage(USER_KEY) ?? '')?.id !== storedUser.id) return;
+              void forgetOfflineData(storedUser.id);
               if (refreshed.ok) {
                 setToken(refreshed.accessToken);
                 setUser(storedUser);
@@ -213,6 +223,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } else if (storedToken || storedUserRaw) {
       // Session incomplète (l'un sans l'autre) : inutilisable.
       clearStoredSession();
+    } else {
+      void forgetLeftovers();
     }
 
     setIsLoading(false);
@@ -234,23 +246,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener(TOKEN_REFRESHED_EVENT, onRefreshed);
   }, []);
 
+  const userId = user?.id ?? null;
   useEffect(() => {
-    // Synchronisation entre onglets : rotation (nouveau jeton) ou déconnexion (clé vidée) faite
-    // dans un autre onglet. `storage` n'est jamais émis dans l'onglet qui a écrit.
+    // Session changée ailleurs : rotation (nouveau jeton), déconnexion (clé vidée) ou autre compte.
+    const adopt = (next: string | null) => {
+      if (!next) {
+        setToken(null);
+        setUser(null);
+        // Une réponse reçue ici pendant la déconnexion a pu être écrite après l'effacement.
+        void forgetOfflineData();
+        return;
+      }
+      const owner = jwtSubject(next);
+      if (userId && owner && owner !== userId) {
+        // Rien de l'ancien compte ne doit rester à l'écran ni en mémoire : l'onglet repart de zéro.
+        hardReload();
+        return;
+      }
+      setToken(next);
+      const stored = parseStoredUser(readStorage(USER_KEY) ?? '');
+      if (!userId && stored && (!owner || stored.id === owner)) setUser(stored);
+    };
+    // Synchronisation entre onglets. `storage` n'est jamais émis dans l'onglet qui a écrit.
     const onStorage = (event: StorageEvent) => {
       // `key === null` : localStorage.clear() dans un autre onglet.
       if (event.key !== null && event.key !== TOKEN_KEY) return;
-      const next = event.key === null ? null : event.newValue;
-      if (next) {
-        setToken(next);
-      } else {
-        setToken(null);
-        setUser(null);
-      }
+      adopt(event.key === null ? null : event.newValue);
+    };
+    // Bouton « Précédent » : le navigateur peut rendre la page telle qu'elle était avant la déconnexion.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted && userId) adopt(readStorage(TOKEN_KEY));
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', onPageShow);
+    };
+  }, [userId]);
 
   const reloadUser = useCallback(async (): Promise<User | null> => {
     const current = readStorage(TOKEN_KEY);
@@ -270,12 +303,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = (newToken: string, newUser: User, newRefreshToken?: string) => {
+    // Connexion par-dessus une session ouverte (invité qui retrouve son compte, autre compte).
+    const previous = readStorage(TOKEN_KEY);
+    if (previous && isOtherAccount(newToken, previous)) {
+      forgetPersonalEntries();
+      // Avant de changer de jeton : pages lues par l'autre compte comprises.
+      void forgetOfflineData();
+      void closeNotifications();
+    }
     setToken(newToken);
     setUser(newUser);
-    writeStorage(TOKEN_KEY, newToken);
+    // Le jeton en dernier : c'est lui qui prévient les autres onglets, qui lisent alors le profil.
     writeStorage(USER_KEY, JSON.stringify(newUser));
     if (newRefreshToken) writeStorage(REFRESH_TOKEN_KEY, newRefreshToken);
     else removeStorage(REFRESH_TOKEN_KEY);
+    writeStorage(TOKEN_KEY, newToken);
     void forgetOfflineData(newUser.id);
   };
 

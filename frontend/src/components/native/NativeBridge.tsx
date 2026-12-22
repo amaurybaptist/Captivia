@@ -212,7 +212,8 @@ export function NativeBridgeEffects() {
     if (!userId) {
       sawSignedOut.current = true;
       forgetNativePushSession();
-      if (previous) void clearLocalReminders();
+      // Même sans session vue pendant cette exécution : elle a pu être révoquée app fermée.
+      void clearLocalReminders();
       return;
     }
     if (userId === previous || !state.current) return;

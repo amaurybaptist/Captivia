@@ -9,6 +9,8 @@ import messages from '../../../../messages/fr.json';
 
 let pathname = '/agenda';
 jest.mock('@/i18n/navigation', () => ({ usePathname: () => pathname }));
+let account: { id: string } | null = null;
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: account }) }));
 const keepPages = jest.fn();
 jest.mock('@/lib/service-worker', () => ({ keepPagesOffline: (path: string) => keepPages(path) }));
 
@@ -33,6 +35,7 @@ const network = (online: boolean) => {
 
 beforeEach(() => {
   mounts = 0;
+  account = { id: 'anna' };
   pathname = '/agenda';
   resetOfflineStatusForTests();
   Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true });
@@ -103,4 +106,26 @@ it('la page ouverte est demandée au service worker une fois affichée', () => {
   act(() => jest.advanceTimersByTime(3000));
   expect(keepPages).toHaveBeenCalledWith(window.location.pathname);
   jest.useRealTimers();
+});
+
+it.each([
+  ['fin de session', null],
+  ['autre compte', { id: 'bruno' }],
+])('%s : la page repart de zéro, saisie comprise', (_, next) => {
+  const view = render(tree());
+  fireEvent.input(screen.getByLabelText('note'), { target: { value: 'Kiwi a mangé' } });
+  account = next;
+  view.rerender(tree());
+  expect(mounts).toBe(2);
+  expect(screen.getByLabelText('note')).toHaveValue('');
+});
+
+it('la session qui arrive et l’invité devenu compte gardent la page', () => {
+  account = null;
+  const view = render(tree());
+  account = { id: 'anna' };
+  view.rerender(tree());
+  account = { id: 'anna' };
+  view.rerender(tree());
+  expect(mounts).toBe(1);
 });

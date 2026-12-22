@@ -35,7 +35,9 @@ export function writeStorage(key: string, value: string) {
   try {
     tokenStorage.setItem(key, value);
   } catch {
-    // Stockage indisponible : la session reste valable en mémoire pour l'onglet courant.
+    // Stockage indisponible ou plein : la session reste valable en mémoire pour l'onglet courant.
+    // L'ancienne valeur part : au prochain lancement, elle rouvrirait la session précédente.
+    removeStorage(key);
   }
 }
 
@@ -81,6 +83,12 @@ export function jwtSubject(token: string): string | null {
   return typeof sub === 'string' && sub ? sub : null;
 }
 
+/** Deux jetons lisibles de comptes différents. Un jeton illisible ne prouve rien : `false`. */
+export function isOtherAccount(token: string, reference: string): boolean {
+  const [a, b] = [jwtSubject(token), jwtSubject(reference)];
+  return a !== null && b !== null && a !== b;
+}
+
 function emitRefreshed(accessToken: string) {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(TOKEN_REFRESHED_EVENT, { detail: { accessToken } }));
@@ -93,6 +101,8 @@ async function doRefresh(failedAccessToken?: string, force = false): Promise<Ref
   // Un autre onglet (ou une requête plus rapide) a déjà renouvelé la session : on la réutilise,
   // sauf si ce jeton est lui-même expiré (sinon le rejeu échouerait et déconnecterait à tort).
   const current = readStorage(TOKEN_KEY);
+  // Un autre compte s'est connecté entre-temps : la requête de l'ancien ne se rejoue pas à son nom.
+  if (failedAccessToken && current && isOtherAccount(current, failedAccessToken)) return { ok: false, revoked: false };
   if (
     !force &&
     failedAccessToken &&
@@ -120,8 +130,11 @@ async function doRefresh(failedAccessToken?: string, force = false): Promise<Ref
   }
   if (!response.ok) {
     const revoked = response.status === 400 || response.status === 401;
-    if (revoked && readStorage(REFRESH_TOKEN_KEY) === refreshToken) {
-      removeStorage(REFRESH_TOKEN_KEY);
+    if (revoked) {
+      const stored = readStorage(REFRESH_TOKEN_KEY);
+      // Session remplacée pendant la requête : ce refus ne concerne que l'ancienne.
+      if (stored && stored !== refreshToken) return { ok: false, revoked: false };
+      if (stored) removeStorage(REFRESH_TOKEN_KEY);
     }
     return { ok: false, revoked };
   }

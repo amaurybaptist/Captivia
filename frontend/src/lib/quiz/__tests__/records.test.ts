@@ -30,10 +30,10 @@ it.each(['oops', '-1', '21', '1.2', '{}', 'null', '"5"'])(
 );
 
 it('reste utilisable si le stockage est refusé ou saturé', () => {
-  jest.spyOn(localStorage, 'getItem').mockImplementation(() => {
+  jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
     throw new Error('Refusé');
   });
-  jest.spyOn(localStorage, 'setItem').mockImplementation(() => {
+  jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('Saturé');
   });
   expect(readRecord(config)).toBeNull();

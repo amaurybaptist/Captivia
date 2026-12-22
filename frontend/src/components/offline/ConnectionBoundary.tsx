@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { CloudOff } from 'lucide-react';
 import { usePathname } from '@/i18n/navigation';
 import { Button } from '@/components/ui';
+import { useAuth } from '@/contexts/AuthContext';
 import Toast from '@/components/ui/Toast';
 import { API_URL } from '@/lib/config';
 import { getOfflineStatus, getServerOfflineStatus, noteLive, resetSavedAt, subscribeOfflineStatus } from '@/lib/offline/status';
@@ -25,7 +26,16 @@ export function ConnectionBoundary({ children }: { children: ReactNode }) {
   const locale = useLocale();
   const pathname = usePathname();
   const { offline, unreachable, savedAt, refusedWrites } = useSyncExternalStore(subscribeOfflineStatus, getOfflineStatus, getServerOfflineStatus);
+  const { user } = useAuth();
   const [generation, setGeneration] = useState(0);
+  // Fin de session ou autre compte : la page repart de zéro, sans rien garder de ce qu'elle affichait.
+  // L'arrivée d'une session (chargement, connexion) et l'invité devenu compte gardent la page.
+  const account = user?.id ?? null;
+  const [shownAccount, setShownAccount] = useState(account);
+  if (account !== shownAccount) {
+    setShownAccount(account);
+    if (shownAccount !== null) setGeneration((value) => value + 1);
+  }
   const [dismissedWrites, setDismissedWrites] = useState(0);
   const content = useRef<HTMLDivElement>(null);
   /** Une saisie en cours sur la page : ne jamais la perdre en actualisant. */

@@ -9,11 +9,12 @@ export type ReadScope = 'account' | 'shared';
 const ACCOUNT_PATHS = [
   /^\/users\/me\/animals(\/|$)/,
   /^\/users\/me\/habitats(\/|$)/,
+  /^\/users\/me\/expenses(\/|$)/,
   /^\/users\/me\/agenda$/,
   /^\/users\/me\/notification-events$/,
   /^\/users\/me\/grade$/,
 ];
-const SHARED_PATHS = [/^\/species\/\d+(\/|$)/, /^\/equipment$/];
+const SHARED_PATHS = [/^\/species\/\d+(\/|$)/, /^\/equipment$/, /^\/dangers(\/|$)/];
 
 /** Liens et jetons d'accès (QR public, lien de garde, flux d'agenda) : jamais conservés. */
 const SECRET_SEGMENT = /(token|link|share|secret)/i;

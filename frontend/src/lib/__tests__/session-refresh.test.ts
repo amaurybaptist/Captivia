@@ -1,5 +1,5 @@
 import { api, BACKEND_UNAVAILABLE_MESSAGE } from '../api';
-import { REFRESH_TOKEN_KEY, TOKEN_KEY, TOKEN_REFRESHED_EVENT } from '../session';
+import { REFRESH_TOKEN_KEY, TOKEN_KEY, TOKEN_REFRESHED_EVENT, writeStorage } from '../session';
 
 global.fetch = jest.fn();
 const fetchMock = () => global.fetch as jest.Mock;
@@ -133,6 +133,45 @@ describe('lib/api — refresh token sur 401', () => {
 
     expect(logoutListener).not.toHaveBeenCalled();
     expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-1');
+  });
+
+  describe('session d’un autre compte ouverte entre-temps', () => {
+    const tokenOf = (sub: string) => `x.${Buffer.from(JSON.stringify({ sub, exp: 4102444800 })).toString('base64url')}.y`;
+
+    it('la requête de l’ancien compte n’est pas rejouée au nom du nouveau', async () => {
+      localStorage.setItem(TOKEN_KEY, tokenOf('bruno'));
+      localStorage.setItem(REFRESH_TOKEN_KEY, 'refresh-bruno');
+      fetchMock().mockResolvedValueOnce(jsonResponse(401, {}));
+      await expect(api.getMyAnimals(tokenOf('anna'))).rejects.toThrow();
+      expect(fetchMock()).toHaveBeenCalledTimes(1);
+      expect(logoutListener).not.toHaveBeenCalled();
+      expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-bruno');
+    });
+
+    it('un renouvellement refusé trop tard ne déconnecte pas le nouveau compte', async () => {
+      localStorage.setItem(TOKEN_KEY, tokenOf('anna'));
+      localStorage.setItem(REFRESH_TOKEN_KEY, 'refresh-anna');
+      fetchMock().mockImplementation(async (url: string) => {
+        if (url.endsWith('/auth/refresh')) {
+          localStorage.setItem(TOKEN_KEY, tokenOf('bruno'));
+          localStorage.setItem(REFRESH_TOKEN_KEY, 'refresh-bruno');
+        }
+        return jsonResponse(401, {});
+      });
+      await expect(api.getMyAnimals(tokenOf('anna'))).rejects.toThrow();
+      expect(logoutListener).not.toHaveBeenCalled();
+      expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe('refresh-bruno');
+    });
+  });
+
+  it('stockage plein : la session précédente ne revient pas au lancement suivant', () => {
+    localStorage.setItem(TOKEN_KEY, 'ancien');
+    const full = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    writeStorage(TOKEN_KEY, 'nouveau');
+    full.mockRestore();
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
   });
 
   it('logoutAll / verifyEmail / resendVerification appellent les bons endpoints', async () => {

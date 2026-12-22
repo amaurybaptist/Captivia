@@ -2,7 +2,7 @@
 import { api, authFetch, OfflineError, SLOW_READ_MS } from '../../api';
 import { API_URL } from '../../config';
 import { readTarget } from '../policy';
-import { closestAgenda, forgetOfflineData, setReadStoreForTests } from '../reads';
+import { closestAgenda, forgetLeftovers, forgetOfflineData, setReadStoreForTests } from '../reads';
 import { getOfflineStatus, resetOfflineStatusForTests } from '../status';
 import { SHARED_OWNER, type ReadStore, type StoredRead } from '../store';
 
@@ -32,6 +32,7 @@ class FakeResponse {
 }
 
 let entries: Map<string, StoredRead>;
+let storeBusy = false;
 const memory: ReadStore = {
   get: async (key) => entries.get(key),
   siblings: async (owner, pathname) => [...entries.values()].filter((entry) => entry.owner === owner && entry.pathname === pathname),
@@ -39,7 +40,9 @@ const memory: ReadStore = {
     if (allowed()) entries.set(entry.key, entry);
   },
   forget: async (keep) => {
+    if (storeBusy) return false;
     for (const entry of [...entries.values()]) if (!keep.includes(entry.owner)) entries.delete(entry.key);
+    return true;
   },
 };
 
@@ -53,6 +56,7 @@ const read = async (url: string, token: string) => (await authFetch(url, { heade
 beforeEach(() => {
   (global as { Response?: unknown }).Response = FakeResponse;
   entries = new Map();
+  storeBusy = false;
   setReadStoreForTests(memory);
   resetOfflineStatusForTests();
   fetchMock.mockReset();
@@ -69,10 +73,11 @@ afterEach(() => {
 describe('liste des lectures conservées', () => {
   const target = (path: string, bearer = true, method = 'GET') => readTarget(`${API_URL}${path}`, API_URL, method, bearer);
 
-  it.each(['/users/me/animals', '/users/me/animals/12/weights', '/users/me/animals/12/carnet/export', '/users/me/agenda?from=a&to=b', '/users/me/habitats'])(
+  it.each(['/users/me/animals', '/users/me/animals/12/weights', '/users/me/animals/12/carnet/export', '/users/me/agenda?from=a&to=b', '/users/me/habitats', '/users/me/expenses?year=2026', '/users/me/animals/12/readings'])(
     'carnet et agenda : %s est rattaché au compte',
     (path) => expect(target(path)?.scope).toBe('account'),
   );
+  it('les dangers domestiques sont partagés, sans compte', () => expect(target('/dangers?locale=fr', false)?.scope).toBe('shared'));
   it('une fiche d’espèce est partagée, sans compte', () => expect(target('/species/4/care-sheet?locale=fr', false)?.scope).toBe('shared'));
   it.each(['/users/me/animals/12/public-link', '/users/me/calendar-token', '/users/me/animals/12/share', '/auth/me', '/community/posts', '/admin/users'])(
     'jamais écrit sur l’appareil : %s',
@@ -88,6 +93,14 @@ describe('liste des lectures conservées', () => {
 });
 
 describe('sans réseau', () => {
+  it('les lectures d’un compte n’entrent pas dans le cache HTTP du navigateur, les fiches publiques si', async () => {
+    fetchMock.mockResolvedValue(new FakeResponse('[1]'));
+    await read(ANIMALS, ANNA);
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ cache: 'no-store' });
+    await api.getSpecies('4');
+    expect(fetchMock.mock.calls[1][1]?.cache).not.toBe('no-store');
+  });
+
   it('rend la dernière réponse et la date de la copie', async () => {
     fetchMock.mockResolvedValueOnce(new FakeResponse('[{"name":"Mochi"}]'));
     await read(ANIMALS, ANNA);
@@ -193,6 +206,17 @@ describe('cloisonnement des comptes', () => {
     entries.set('shared', { key: 'shared', owner: SHARED_OWNER, pathname: '/species/4', search: '', body: '{}', savedAt: Date.now() });
     await forgetOfflineData('bruno');
     expect([...entries.values()].map((entry) => entry.owner)).toEqual([SHARED_OWNER]);
+  });
+
+  it('un effacement interrompu est repris au lancement suivant, sans session', async () => {
+    storeBusy = true;
+    localStorage.removeItem('token');
+    await forgetOfflineData();
+    expect(entries.size).toBe(1);
+    storeBusy = false;
+    await forgetLeftovers();
+    expect(entries.size).toBe(0);
+    expect(localStorage).toHaveLength(0);
   });
 
   it('une réponse arrivée après la déconnexion n’est pas écrite', async () => {

@@ -102,7 +102,7 @@ async function sendToBackend(
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(body),
-    });
+    }, { quiet: method === 'DELETE' });
     return res.ok;
   } catch {
     return false;
@@ -204,10 +204,14 @@ export async function unsubscribeFromPush(token: string): Promise<boolean> {
   try {
     const subscription = await getCurrentSubscription();
     if (!subscription) return true;
-    // Un échec serveur n'empêche pas la désinscription locale : l'abonnement orphelin est
-    // purgé par le backend à la première réponse 404/410.
-    await sendToBackend(token, 'DELETE', { endpoint: subscription.endpoint });
-    return await subscription.unsubscribe();
+    // Le navigateur se désabonne sans attendre le serveur : une déconnexion hors ligne ou un onglet
+    // fermé ne doit pas laisser arriver les rappels du compte. Un abonnement orphelin côté serveur
+    // y est purgé à la première réponse 404/410.
+    const [, done] = await Promise.all([
+      sendToBackend(token, 'DELETE', { endpoint: subscription.endpoint }),
+      subscription.unsubscribe(),
+    ]);
+    return done;
   } catch {
     return false;
   }

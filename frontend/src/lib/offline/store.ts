@@ -17,8 +17,8 @@ export interface ReadStore {
   siblings(owner: string, pathname: string): Promise<StoredRead[]>;
   /** `allowed` est relu juste avant l'écriture : une déconnexion entre-temps l'annule. */
   put(entry: StoredRead, allowed: () => boolean): Promise<void>;
-  /** Efface tout, sauf les entrées des propriétaires cités. */
-  forget(keep: string[]): Promise<void>;
+  /** Efface tout, sauf les entrées des propriétaires cités. `false` si l'effacement n'a pas abouti. */
+  forget(keep: string[]): Promise<boolean>;
 }
 
 export const SHARED_OWNER = 'shared';
@@ -32,7 +32,12 @@ const STORE = 'reads';
 let opening: Promise<IDBDatabase | null> | null = null;
 
 function openDatabase(): Promise<IDBDatabase | null> {
-  opening ??= new Promise<IDBDatabase | null>((resolve) => {
+  opening ??= new Promise<IDBDatabase | null>((settle) => {
+    const resolve = (db: IDBDatabase | null) => {
+      // Un échec n'est pas définitif : l'effacement d'une déconnexion doit pouvoir réessayer.
+      if (!db) opening = null;
+      settle(db);
+    };
     try {
       const request = indexedDB.open(DB_NAME, 1);
       request.onupgradeneeded = () => {
@@ -60,6 +65,7 @@ function openDatabase(): Promise<IDBDatabase | null> {
   return opening;
 }
 
+/** Rend `undefined` si la transaction n'a pas abouti. */
 async function run<T>(mode: IDBTransactionMode, work: (reads: IDBObjectStore, done: (value: T) => void) => void): Promise<T | undefined> {
   const db = await openDatabase();
   if (!db) return undefined;
@@ -119,8 +125,9 @@ export const indexedDbStore: ReadStore = {
       prune(reads, entry.savedAt);
     });
   },
-  forget: async (keep) => {
-    await run<void>('readwrite', (reads) => {
+  forget: async (keep) =>
+    (await run<boolean>('readwrite', (reads, done) => {
+      done(true);
       if (keep.length === 0) {
         reads.clear();
         return;
@@ -131,6 +138,5 @@ export const indexedDbStore: ReadStore = {
         if (!keep.includes((cursor.value as StoredRead).owner)) cursor.delete();
         cursor.continue();
       };
-    });
-  },
+    })) === true,
 };

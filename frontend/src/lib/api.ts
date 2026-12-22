@@ -82,6 +82,8 @@ export interface RequestOptions {
    * session expirée (ex. mot de passe actuel incorrect). Jamais déclenché sur 403.
    */
   logoutOn401?: boolean;
+  /** Écriture d'arrière-plan : son échec sans réseau n'est pas annoncé à l'écran. */
+  quiet?: boolean;
 }
 
 function timeoutSignal(ms: number): AbortSignal {
@@ -153,14 +155,16 @@ function isWrite(init?: RequestInit): boolean {
   return !['GET', 'HEAD'].includes((init?.method ?? 'GET').toUpperCase());
 }
 
-async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: number): Promise<Response> {
+async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: number, quiet = false): Promise<Response> {
+  // Réponse d'un compte : hors du cache HTTP du navigateur, que la déconnexion ne peut pas vider.
+  const cache: RequestInit = !init?.cache && !isWrite(init) && hasAuthorization(init) ? { cache: 'no-store' } : {};
   try {
-    return await fetch(url, { ...init, signal: init?.signal ?? timeoutSignal(timeoutMs) });
+    return await fetch(url, { ...init, ...cache, signal: init?.signal ?? timeoutSignal(timeoutMs) });
   } catch (err) {
     if (isNetworkError(err) || isTimeoutError(err)) {
       if (isOffline()) {
         const write = isWrite(init);
-        if (write) noteWriteRefused();
+        if (write && !quiet) noteWriteRefused();
         throw new OfflineError(write);
       }
       throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
@@ -177,8 +181,8 @@ async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: n
  * échec passager (réseau, 5xx) → `BACKEND_UNAVAILABLE_MESSAGE`, sans déconnexion.
  */
 async function sessionFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
-  const { timeoutMs = REQUEST_TIMEOUT_MS, logoutOn401 } = options;
-  const response = await rawFetch(url, init, timeoutMs);
+  const { timeoutMs = REQUEST_TIMEOUT_MS, logoutOn401, quiet } = options;
+  const response = await rawFetch(url, init, timeoutMs, quiet);
   if (response.status !== 401 || !(logoutOn401 ?? hasAuthorization(init))) {
     return response;
   }
@@ -189,11 +193,11 @@ async function sessionFetch(url: string, init?: RequestInit, options: RequestOpt
   }
   let refreshed = await refreshAccessToken(failedToken);
   if (!refreshed.ok) return refreshFailed(refreshed.revoked, response);
-  let retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs);
+  let retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs, quiet);
   if (retried.status === 401 && refreshed.reused) {
     refreshed = await refreshAccessToken(refreshed.accessToken, { force: true });
     if (!refreshed.ok) return refreshFailed(refreshed.revoked, retried);
-    retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs);
+    retried = await rawFetch(url, withBearer(init, refreshed.accessToken), timeoutMs, quiet);
   }
   if (retried.status === 401) notifyUnauthorized();
   return retried;
