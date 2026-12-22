@@ -168,6 +168,15 @@ describe('six langues, une seule mise en page', () => {
     }
   });
 
+  it('français : la ponctuation double ne passe jamais seule à la ligne', () => {
+    const mail = renderEmailVerification('fr', 'https://captivia.test/x');
+    expect(mail.html).toContain('la vôtre\u00a0: elle');
+    expect(mail.text).toContain('la vôtre : elle');
+    expect(
+      renderEmailVerification('en', 'https://captivia.test/x').html,
+    ).not.toContain('\u00a0');
+  });
+
   it('une adresse n’est jamais écrite en entier à l’autre boîte', () => {
     const mail = renderEmailChanged('fr', 'marie@example.com');
     expect(mail.text).toContain('m•••@example.com');

@@ -97,8 +97,15 @@ export function renderMail(content: MailContent): RenderedMail {
     footer,
   ].join('\n');
 
+  // Ponctuation double jamais seule en début de ligne ; la version texte garde des espaces simples.
+  const prose = (value: string) =>
+    escapeHtml(
+      lang === 'fr'
+        ? value.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0')
+        : value,
+    );
   const p = (value: string, cls: string, style: string) =>
-    `<p class="${cls}" style="margin:0 0 16px;font-family:${SANS};${style}">${escapeHtml(value)}</p>`;
+    `<p class="${cls}" style="margin:0 0 16px;font-family:${SANS};${style}">${prose(value)}</p>`;
   const body = 'font-size:16px;line-height:1.55;color:#1D2B24';
   const small = 'font-size:14px;line-height:1.5;color:#5B655E';
 
@@ -134,7 +141,7 @@ export function renderMail(content: MailContent): RenderedMail {
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">` +
     `<tr><td class="c-pad" style="padding:0 32px 14px"><span class="c-ink" style="font-family:${SERIF};font-size:20px;font-weight:600;color:#1D2B24">${SITE_NAME}</span></td></tr>` +
     `<tr><td class="c-card c-pad" style="padding:28px 32px 14px;background-color:#FFFDF8;border:1px solid #E2DCCF;border-radius:14px">` +
-    `<h1 class="c-ink" style="margin:0 0 16px;font-family:${SERIF};font-size:24px;font-weight:600;line-height:1.25;color:#1D2B24">${escapeHtml(title)}</h1>` +
+    `<h1 class="c-ink" style="margin:0 0 16px;font-family:${SERIF};font-size:24px;font-weight:600;line-height:1.25;color:#1D2B24">${prose(title)}</h1>` +
     paragraphs.map((value) => p(value, 'c-ink', body)).join('') +
     fieldsHtml +
     actionHtml +
