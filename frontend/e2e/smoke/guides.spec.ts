@@ -6,33 +6,36 @@ const CATEGORIES = [
 ];
 
 test.describe('Guides d’aménagement', () => {
-  test('ouvre chacune des 12 catégories et permet de cocher le matériel', async ({ page }) => {
-    await page.goto('/guides');
-    await expect(page.getByRole('heading', { level: 1, name: 'Guides d’aménagement' })).toBeVisible();
-    await expect(page).toHaveTitle(/cage, terrarium, aquarium/);
-    await expect(page.locator('a[href*="category="]')).toHaveCount(12);
+  // En deux moitiés : les douze à la suite approchaient la limite de 30 s sur une machine chargée.
+  for (const [half, categories] of [CATEGORIES.slice(0, 6), CATEGORIES.slice(6)].entries()) {
+    test(`ouvre chacune des 12 catégories et permet de cocher le matériel (${half + 1}/2)`, async ({ page }) => {
+      await page.goto('/guides');
+      await expect(page.getByRole('heading', { level: 1, name: 'Guides d’aménagement' })).toBeVisible();
+      await expect(page).toHaveTitle(/cage, terrarium, aquarium/);
+      await expect(page.locator('a[href*="category="]')).toHaveCount(12);
 
-    for (const [index, category] of CATEGORIES.entries()) {
-      // Une fois un guide ouvert, le choix se replie : le guide vient en tête de page.
-      if (index > 0) await page.getByText('Choisir un autre guide').click();
-      const link = page.locator(`a[href*="category=${category}"]`).first();
-      expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
-      await link.click();
-      await expect(page).toHaveURL(new RegExp(`[?&]category=${category}(?:&|$)`));
-      await expect(link).toHaveAttribute('aria-current', 'page');
-      await expect(link).toBeHidden();
-      await expect(page.locator('#guide-category-title')).toBeInViewport();
-      await expect(page.getByRole('heading', { level: 3, name: 'Matériel à préparer' })).toBeVisible();
-      const firstItem = page.getByRole('checkbox').first();
-      await firstItem.check();
-      await expect(firstItem).toBeChecked();
-    }
+      for (const [index, category] of categories.entries()) {
+        // Une fois un guide ouvert, le choix se replie : le guide vient en tête de page.
+        if (index > 0) await page.getByText('Choisir un autre guide').click();
+        const link = page.locator(`a[href*="category=${category}"]`).first();
+        expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+        await link.click();
+        await expect(page).toHaveURL(new RegExp(`[?&]category=${category}(?:&|$)`));
+        await expect(link).toHaveAttribute('aria-current', 'page');
+        await expect(link).toBeHidden();
+        await expect(page.locator('#guide-category-title')).toBeInViewport();
+        await expect(page.getByRole('heading', { level: 3, name: 'Matériel à préparer' })).toBeVisible();
+        const firstItem = page.getByRole('checkbox').first();
+        await firstItem.check();
+        await expect(firstItem).toBeChecked();
+      }
 
-    // Les coches restent sur l'appareil.
-    await page.reload();
-    await expect(page.getByRole('checkbox').first()).toBeChecked();
-    await expect(page.getByText('1 sur 5 prêts')).toBeVisible();
-  });
+      // Les coches restent sur l'appareil.
+      await page.reload();
+      await expect(page.getByRole('checkbox').first()).toBeChecked();
+      await expect(page.getByText('1 sur 5 prêts')).toBeVisible();
+    });
+  }
 
   test('recherche une espèce et ouvre son guide depuis le clavier', async ({ page, api }) => {
     await page.goto('/guides');
