@@ -95,7 +95,12 @@ export default function RiddleRound({ riddle, riddles, copy, locale, round, numb
       </form>
       <div className="flex flex-wrap gap-3">
         {round.revealed < total ? (
-          <Button variant="secondary" onClick={() => { setNotice(''); act(revealNext(round)); }}>
+          <Button variant="secondary" onClick={(event) => {
+            // Un double appui ne dévoile qu'un indice.
+            if (event.detail > 1) return;
+            setNotice('');
+            act(revealNext(round));
+          }}>
             {copy.play.next}
           </Button>
         ) : null}

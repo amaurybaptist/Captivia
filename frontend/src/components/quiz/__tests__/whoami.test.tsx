@@ -105,3 +105,12 @@ it('garde le verdict affiché quand un double appui renvoie un champ vidé', asy
   expect(screen.getByText('Ce n’est pas cet animal. Voici un indice de plus.')).toBeTruthy();
   expect(readRiddleRound('daily', 'appareil', localDayKey(new Date()))?.round.revealed).toBe(2);
 });
+
+it('ne dévoile qu’un indice sur un double appui', async () => {
+  search = 'partie=jour';
+  open();
+  const next = await screen.findByRole('button', { name: 'Voir l’indice suivant' });
+  fireEvent.click(next, { detail: 1 });
+  fireEvent.click(next, { detail: 2 });
+  expect(readRiddleRound('daily', 'appareil', localDayKey(new Date()))?.round.revealed).toBe(2);
+});
