@@ -11,6 +11,7 @@ import { apiOrigin } from '@/lib/csp';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { NativeMount } from '@/components/native/NativeMount';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import { WakeNotice } from '@/components/WakeNotice';
 import { bodyClasses, fontVariables } from '../fonts';
 import { IntlProvider } from './IntlProvider';
 import '../globals.css';
@@ -91,6 +92,7 @@ export default async function LocaleLayout({
             <ErrorBoundary>{children}</ErrorBoundary>
             {/* App installée : premier lancement, liens universels, rappels, bouton retour (rien sur le site). */}
             <NativeMount />
+            <WakeNotice />
           </AuthProvider>
         </IntlProvider>
       </body>

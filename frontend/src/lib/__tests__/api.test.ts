@@ -325,7 +325,8 @@ describe('API Client', () => {
     it('traduit un timeout en erreur « backend indisponible »', async () => {
       const timeout = new Error('The operation timed out.');
       timeout.name = 'TimeoutError';
-      fetchMock().mockRejectedValue(timeout);
+      // La santé est injoignable elle aussi : rien n'est rejoué (la reprise est dans wake.test.ts).
+      fetchMock().mockImplementation((url: string) => Promise.reject(url.endsWith('/health') ? new TypeError('Failed to fetch') : timeout));
 
       const err = await api.getSpecies('1').catch((e) => e);
 

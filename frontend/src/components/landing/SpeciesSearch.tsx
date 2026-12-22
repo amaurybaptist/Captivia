@@ -238,9 +238,12 @@ export function SpeciesSearch() {
         {loading && results.length === 0 ? <p className="m-0 text-ui text-ink-2">{t('common.loading')}</p> : null}
         {noResults ? <p className="m-0 text-ui text-ink-2">{t('home.noResults')}</p> : null}
         {error && !loading ? (
-          <p role="alert" className="m-0 rounded-control bg-danger-soft px-4 py-3 text-ui text-ink shadow-[inset_3px_0_0_var(--danger)]">
-            {error}
-          </p>
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-danger-soft px-4 py-3 text-ui text-ink shadow-[inset_3px_0_0_var(--danger)]">
+            <p className="m-0">{error}</p>
+            <Button variant="secondary" size="sm" className="min-h-11" onClick={() => runSearch(0, group, query)}>
+              {t('common.retry')}
+            </Button>
+          </div>
         ) : null}
         {results.length > 0 ? (
           <section aria-labelledby={`${inputId}-results`} className="grid gap-3">
