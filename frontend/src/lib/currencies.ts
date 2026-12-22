@@ -143,7 +143,7 @@ export function parseAmount(raw: string, currency: string, locale: string): { ce
   const last = separators.at(-1);
   let decimalAt = last ? text.lastIndexOf(last) : -1;
   if (last && new Set(separators).size === 1) {
-    const grouped = separators.length > 1 || (text.length - decimalAt - 1 === 3 && digits !== 3 && last === groupSeparator(locale));
+    const grouped = separators.length > 1 || (text.length - decimalAt - 1 === 3 && last === groupSeparator(locale));
     if (grouped) decimalAt = -1;
   }
   const whole = decimalAt < 0 ? text : text.slice(0, decimalAt);

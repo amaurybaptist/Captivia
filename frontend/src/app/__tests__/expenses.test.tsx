@@ -11,7 +11,7 @@ jest.mock('@/i18n/navigation', () => ({
   __esModule: true,
   Link: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>,
 }));
-jest.mock('@/lib/api', () => ({ ...jest.requireActual('@/lib/api'), api: { getMyAnimals: jest.fn() } }));
+jest.mock('@/lib/api', () => ({ ...jest.requireActual('@/lib/api'), api: { getMyAnimals: jest.fn(), getAnimal: jest.fn() } }));
 jest.mock('@/lib/expenses/api', () => ({
   ...jest.requireActual('@/lib/expenses/api'),
   getExpensesSummary: jest.fn(),
@@ -32,6 +32,7 @@ import ExpensesView from '../[locale]/(app)/depenses/ExpensesView';
 
 const mocked = expensesApi as unknown as Record<'getExpensesSummary' | 'listExpenses' | 'listAllExpenses' | 'createExpense' | 'updateExpense' | 'deleteExpense', jest.Mock>;
 const getMyAnimals = api.getMyAnimals as jest.Mock;
+const getAnimal = api.getAnimal as jest.Mock;
 
 const YEAR = new Date().getFullYear();
 const MONTH = String(new Date().getMonth() + 1).padStart(2, '0');
@@ -94,6 +95,7 @@ describe('page Dépenses', () => {
         spentAt: expect.stringMatching(new RegExp(`^${YEAR}-`)),
         animalId: null,
         label: null,
+        id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       }),
     );
     expect(await screen.findByText(/C’est noté\s: 65,00\s€/)).toBeInTheDocument();
@@ -146,10 +148,34 @@ describe('page Dépenses', () => {
 
   it('lien vers un animal disparu : la page s’ouvre sans ce filtre', async () => {
     setup([expense()]);
-    mocked.listExpenses.mockRejectedValueOnce(new ApiError(404, 'Animal not found'));
+    getAnimal.mockRejectedValue(new ApiError(404, 'Animal not found'));
     show(<ExpensesView initialAnimalId="parti" />);
+    await waitFor(() => expect(mocked.listExpenses).toHaveBeenLastCalledWith('jeton', expect.objectContaining({ animalId: '' })));
     expect(await screen.findByText('Croquettes 12 kg')).toBeInTheDocument();
     expect(screen.getByLabelText('Animaux')).toHaveValue('');
+  });
+
+  it('animal archivé, hors de la liste : son filtre garde son nom et une facture s’ajoute encore', async () => {
+    setup([expense()]);
+    getAnimal.mockResolvedValue({ id: 'a3', name: 'Pixel' });
+    show(<ExpensesView initialAnimalId="a3" />);
+    await waitFor(() => expect(screen.getByLabelText('Animaux')).toHaveDisplayValue('Pixel'));
+    expect(screen.getByLabelText('Animal (facultatif)')).toHaveDisplayValue('Pixel');
+  });
+
+  it('réponse perdue : le second envoi porte le même identifiant', async () => {
+    setup([expense()]);
+    mocked.createExpense.mockRejectedValueOnce(new Error('délai dépassé')).mockResolvedValue(expense({ id: 'e2' }));
+    show();
+    fireEvent.change(await screen.findByLabelText('Montant'), { target: { value: '12' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Alimentation' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter la dépense' }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter la dépense' }));
+    await waitFor(() => expect(mocked.createExpense).toHaveBeenCalledTimes(2));
+    const [first, second] = mocked.createExpense.mock.calls.map(([, input]) => input.id);
+    expect(second).toBe(first);
+    expect(await screen.findByText(/C’est noté/)).toBeInTheDocument();
   });
 
   it('modifier : la ligne ouvre la dépense, le montant se relit, l’animal se retire', async () => {
@@ -170,14 +196,14 @@ describe('page Dépenses', () => {
   it('supprimer puis rétablir : la même dépense revient', async () => {
     setup([expense()]);
     mocked.deleteExpense.mockResolvedValue(undefined);
-    mocked.createExpense.mockResolvedValue(expense({ id: 'e9' }));
+    mocked.createExpense.mockResolvedValue(expense());
     show();
     fireEvent.click(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'Supprimer la dépense' }));
     await waitFor(() => expect(mocked.deleteExpense).toHaveBeenCalledWith('jeton', 'e1'));
     fireEvent.click(await screen.findByRole('button', { name: 'Rétablir' }));
     await waitFor(() =>
-      expect(mocked.createExpense).toHaveBeenCalledWith('jeton', { amountCents: 4590, currency: 'EUR', category: 'food', spentAt: `${YEAR}-${MONTH}-01`, label: 'Croquettes 12 kg', animalId: 'a1' }),
+      expect(mocked.createExpense).toHaveBeenCalledWith('jeton', { id: 'e1', createdAt: '2026-01-01T10:00:00Z', amountCents: 4590, currency: 'EUR', category: 'food', spentAt: `${YEAR}-${MONTH}-01`, label: 'Croquettes 12 kg', animalId: 'a1' }),
     );
     expect(await screen.findByRole('button', { name: /Modifier la dépense Croquettes/ })).toBeInTheDocument();
   });

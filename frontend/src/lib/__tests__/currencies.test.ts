@@ -64,6 +64,9 @@ describe('montants', () => {
     ['fr', 'EUR', '12,', 1200],
     ['fr', 'JPY', '1200', 1200],
     ['fr', 'KWD', '1,234', 1234],
+    // En anglais la virgule sépare les milliers, même pour une devise à trois décimales.
+    ['en', 'KWD', '1,234', 1_234_000],
+    ['en', 'KWD', '1.234', 1234],
     // Calcul entier : 19,99 × 100 en virgule flottante vaudrait 1998,9999…
     ['fr', 'EUR', '19,99', 1999],
     ['fr', 'EUR', '1000000', 100_000_000],

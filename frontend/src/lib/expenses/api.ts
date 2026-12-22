@@ -21,6 +21,10 @@ export interface Expense {
 }
 
 export interface ExpenseInput {
+  /** Choisi par l'appareil : le même envoi répété ne crée qu'une dépense. */
+  id?: string;
+  /** Seulement pour rétablir une dépense supprimée à sa place dans la liste. */
+  createdAt?: string;
   amountCents: number;
   currency: string;
   category: ExpenseCategory;
