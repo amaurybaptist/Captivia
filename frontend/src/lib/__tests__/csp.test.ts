@@ -32,7 +32,7 @@ describe('buildCsp — production web', () => {
     expect(prod({ target: 'mobile' }).get('script-src')).not.toContain("'unsafe-eval'");
   });
 
-  it('autorise le WebAssembly de la scène 3D sur le web et dans la WebView', () => {
+  it('n’autorise ni WebAssembly ni eval, sur le web comme dans la WebView', () => {
     for (const target of ['web', 'mobile'] as const) {
       const scripts = prod({ target }).get('script-src');
       expect(scripts).not.toContain("'wasm-unsafe-eval'");
