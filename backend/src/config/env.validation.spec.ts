@@ -294,15 +294,17 @@ describe('envValidationSchema', () => {
       expect(error).toBeUndefined();
     });
 
+    // La fonction reste éteinte et le motif est journalisé (feature-status.spec.ts).
     it.each([
-      [{ VAPID_PUBLIC_KEY: 'publique' }, 'VAPID_PRIVATE_KEY'],
-      [{ VAPID_PRIVATE_KEY: 'privee' }, 'VAPID_PUBLIC_KEY'],
-      [
-        { VAPID_PUBLIC_KEY: '', VAPID_PRIVATE_KEY: 'privee' },
-        'VAPID_PUBLIC_KEY',
-      ],
-      [{ VAPID_SUBJECT: 'contact@example.test' }, 'mailto:'],
-      [{ MAIL_USER: 'compte' }, 'MAIL_PASS'],
+      { VAPID_PUBLIC_KEY: 'publique' },
+      { VAPID_PRIVATE_KEY: 'privee' },
+      { VAPID_SUBJECT: 'contact@example.test' },
+      { MAIL_USER: 'compte' },
+    ])('un réglage incomplet n’empêche pas de démarrer : %j', (env) => {
+      expect(validate({ ...baseProd, ...env }).error).toBeUndefined();
+    });
+
+    it.each([
       [{ MAIL_PORT: 'smtp' }, 'MAIL_PORT'],
       [{ REMINDERS_ENABLED: 'non' }, 'REMINDERS_ENABLED'],
       [{ QUIZ_ALIAS_SECRET: 'court' }, 'QUIZ_ALIAS_SECRET'],

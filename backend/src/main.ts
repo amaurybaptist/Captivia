@@ -13,6 +13,7 @@ import { resolveTrustProxy } from './config/trust-proxy';
 import { applyBodyLimits } from './config/body-limits';
 import {
   describeDisabledFeatures,
+  describeSettingsProblems,
   readFeatureStatus,
 } from './config/feature-status';
 import {
@@ -112,8 +113,11 @@ async function bootstrap() {
   logger.log(`Network: http://<votre-ip>:${port} (pour accès téléphone)`);
   logger.log(`Cache TTL: ${cacheTtl}s`);
   logger.log(`CORS enabled for: ${corsOrigins.join(', ')}`);
-  const disabledFeatures = describeDisabledFeatures(readFeatureStatus());
+  const features = readFeatureStatus();
+  const disabledFeatures = describeDisabledFeatures(features);
   if (disabledFeatures) logger.warn(disabledFeatures);
+  const settingsProblems = describeSettingsProblems(features);
+  if (settingsProblems) logger.error(settingsProblems);
 
   // Arrêt gracieux : ferme le serveur HTTP, déconnecte Prisma, puis sort avec le code 0.
   const shutdown = async (signal: string) => {

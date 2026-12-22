@@ -1,5 +1,5 @@
 import { readFcmConfig } from '../notifications/fcm.config';
-import { readVapidConfig } from '../notifications/vapid.config';
+import { readVapidConfig, vapidProblem } from '../notifications/vapid.config';
 
 export interface FeatureStatus {
   id: string;
@@ -8,6 +8,18 @@ export interface FeatureStatus {
   enabled: boolean;
   /** Variables à renseigner pour l'activer ; jamais leur valeur. */
   variables: string[];
+  /** Réglage commencé mais incomplet ou faux : ce qu'il faut corriger. */
+  problem: string | null;
+}
+
+function mailProblem(set: (name: string) => boolean): string | null {
+  const names = ['MAIL_USER', 'MAIL_PASS', 'MAIL_FROM'];
+  if (!set('MAIL_HOST')) return names.some(set) ? 'MAIL_HOST manque' : null;
+  if (set('MAIL_USER') && !set('MAIL_PASS')) return 'MAIL_PASS manque';
+  if (set('MAIL_PASS') && !set('MAIL_USER')) return 'MAIL_USER manque';
+  return set('MAIL_FROM')
+    ? null
+    : 'MAIL_FROM manque, les rappels par e-mail ne partent pas';
 }
 
 /**
@@ -19,12 +31,16 @@ export function readFeatureStatus(
   env: NodeJS.ProcessEnv = process.env,
 ): FeatureStatus[] {
   const set = (name: string) => Boolean(env[name]?.trim());
-  return [
+  const vapid = vapidProblem(env);
+  const features: (Omit<FeatureStatus, 'problem'> & {
+    problem?: string | null;
+  })[] = [
     {
       id: 'mail',
       label: 'e-mails (mot de passe, vérification, rappels)',
       enabled: set('MAIL_HOST'),
       variables: ['MAIL_HOST', 'MAIL_USER', 'MAIL_PASS', 'MAIL_FROM'],
+      problem: mailProblem(set),
     },
     {
       id: 'reminders',
@@ -37,8 +53,9 @@ export function readFeatureStatus(
     {
       id: 'web-push',
       label: 'notifications du navigateur',
-      enabled: readVapidConfig(env) !== null,
+      enabled: readVapidConfig(env) !== null && vapid === null,
       variables: ['VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY'],
+      problem: vapid,
     },
     {
       id: 'native-push',
@@ -71,6 +88,10 @@ export function readFeatureStatus(
       variables: ['SPECIESPLUS_API_TOKEN'],
     },
   ];
+  return features.map((feature) => ({
+    ...feature,
+    problem: feature.problem ?? null,
+  }));
 }
 
 /** Ligne de journal au démarrage, ou null si tout est actif. */
@@ -81,5 +102,16 @@ export function describeDisabledFeatures(
   if (disabled.length === 0) return null;
   return `Fonctions désactivées : ${disabled
     .map((feature) => `${feature.label} [${feature.variables.join(', ')}]`)
+    .join(' ; ')}.`;
+}
+
+/** Ligne de journal des réglages commencés mais incomplets, ou null s'il n'y en a pas. */
+export function describeSettingsProblems(
+  features: FeatureStatus[],
+): string | null {
+  const wrong = features.filter((feature) => feature.problem);
+  if (wrong.length === 0) return null;
+  return `Réglages à corriger : ${wrong
+    .map((feature) => `${feature.label} : ${feature.problem}`)
     .join(' ; ')}.`;
 }
