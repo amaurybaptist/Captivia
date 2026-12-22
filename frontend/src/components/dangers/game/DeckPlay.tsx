@@ -131,7 +131,6 @@ export function DeckPlay({ round, texts, who, onAnswer, onNext }: DeckPlayProps)
               </Link>
             </p>
           </div>
-          <div aria-hidden="true" className="h-14 lg:hidden" />
           <div className="noprint fixed inset-x-0 bottom-[calc(var(--tabbar-h,60px)+env(safe-area-inset-bottom,0px))] z-20 border-t border-line-strong bg-paper px-[max(var(--gutter,16px),env(safe-area-inset-left,0px))] py-2 lg:static lg:border-0 lg:p-0">
             <Button size="lg" onClick={onNext} className="w-full lg:w-auto">
               {round.answers.length === round.ids.length ? t('seeSummary') : t('next')}

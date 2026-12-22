@@ -85,12 +85,12 @@ export function DeckSummary({ round, texts, who, children }: { round: DeckRound;
                     <Link href={dangersPath(round.group, card.item.id)} className="font-semibold text-ink underline underline-offset-2">
                       {words.name(card)}
                     </Link>
-                    {` · ${t(`levels.${card.level}`)}`}
                   </p>
+                  <p className="m-0 text-ui text-ink">{t(`levels.${card.level}`)}</p>
                   {verdict !== 'right' ? (
                     <>
-                      <p className="m-0 text-ui font-medium text-ink">{t('yourAnswer', { level: t(`levels.${answer}`) })}</p>
-                      <p className="m-0 max-w-prose text-ui text-ink-2">{words.why(card)}</p>
+                      <p className="m-0 text-ui text-ink-2">{t('yourAnswer', { level: t(`levels.${answer}`) })}</p>
+                      {card.level === 'safe_small' ? null : <p className="m-0 max-w-prose text-ui text-ink-2">{words.why(card)}</p>}
                     </>
                   ) : null}
                 </div>

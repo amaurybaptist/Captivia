@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button, Card, Field, SectionHeader, Skeleton, SkeletonGroup, buttonClasses } from '@/components/ui';
+import { Button, Card, Field, SectionHeader, Skeleton, SkeletonGroup, buttonClasses, cx } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link } from '@/i18n/navigation';
 import { PLAYABLE_GROUPS, drawDeck, gameCards, gameLevels, isOver, isPlayable, markSeenCards, readDeck, readSeenCards, saveDeck, type DeckRound, type GameLevel } from '@/lib/dangers/game';
@@ -176,7 +176,8 @@ function Game({ owner, texts }: { owner: string; texts: DangerTexts }) {
         ) : (
           <Setup saved={round && !isOver(round) ? round : null} onStart={start} onResume={() => setOpen(true)} />
         )}
-        <div className="noprint">
+        {/* La barre « Carte suivante » ne doit pas couvrir le bas de page. */}
+        <div className={cx('noprint', playing && round.feedback && 'pb-16 lg:pb-0')}>
           <EmergencyToggle texts={texts} />
         </div>
       </div>
