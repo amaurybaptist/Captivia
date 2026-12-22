@@ -1403,7 +1403,9 @@
     "speciesSearchDescription": "Look up a species and open its guide: diet, habitat, behaviour, health and regulations, with sources.",
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "dangersTitle": "Is it toxic for my pet? Foods, plants and medicines",
+    "dangersDescription": "Chocolate, lilies, grapes, ibuprofen: what the sources say for dogs, cats, rabbits and other animals, the possible signs and the number to call."
   },
   "agenda": {
     "title": "Care agenda",
@@ -3316,7 +3318,264 @@
     "label": "Species section",
     "sheets": "Species guides",
     "habitat": "Habitat studio",
+    "dangers": "Hazards",
     "guides": "Guides",
     "quiz": "Quiz"
+  },
+  "dangers": {
+    "title": "Is it dangerous for your pet?",
+    "lead": "Look up a food, a plant, a medicine or a product. The answer depends on the animal, and every source is cited.",
+    "call": {
+      "title": "If your pet has eaten it, call",
+      "titleVet": "If your pet has eaten it, call a vet",
+      "strip": "If your pet has eaten it",
+      "action": "Call {name}: {number}",
+      "never": "Do not make them vomit or give them anything.",
+      "neverSource": "Advice from the Belgian Poison Centre:",
+      "openNow": "Open now",
+      "closedNow": "Closed now",
+      "animalsOnly": "Centre for animals only",
+      "alsoAnimals": "Human poison centre that also advises on animals",
+      "vetFirst": "This centre asks you to call your vet first.",
+      "country": "Country",
+      "otherCountry": "Other country",
+      "more": "{count, plural, one {Another centre} other {Other centres}}",
+      "vetAnd": "{count, plural, =0 {And your vet} other {Your vet and other numbers}}",
+      "noCentre": "No poison centre open to pet owners has been confirmed for this country.",
+      "hours": {
+        "always": "Day and night, every day",
+        "daily0830": "Every day, 8:30am to midnight",
+        "weekdays8to16": "For animals: 8am–4pm on weekdays, 10am–4pm at weekends and on public holidays",
+        "unknown": "Hours for animals not stated"
+      },
+      "cost": {
+        "free": "Free call",
+        "unknown": "Cost not stated by the centre",
+        "consultation_fee": "A consultation fee applies"
+      }
+    },
+    "animal": "For which animal?",
+    "anyAnimal": "All animals",
+    "myAnimals": "My animals",
+    "myAnimalsAll": "All my animals ({names})",
+    "byGroup": "By group",
+    "chooseAnimal": "Choose your animal: what a dog tolerates can be dangerous for a cat or a rabbit.",
+    "search": "What do you want to check?",
+    "searchHint": "For example grapes, lily, ibuprofen or antifreeze.",
+    "clear": "Clear search",
+    "filter": "Category",
+    "kinds": {
+      "all": "All",
+      "food": "Food",
+      "plant": "Plants",
+      "medicine": "Medicines",
+      "household": "Home",
+      "other": "Other"
+    },
+    "groups": {
+      "dog": "Dog",
+      "cat": "Cat",
+      "rabbit": "Rabbit",
+      "rodent": "Rodent",
+      "ferret": "Ferret",
+      "horse": "Horse",
+      "bird": "Bird",
+      "reptile": "Reptile",
+      "amphibian": "Amphibian",
+      "fish": "Fish",
+      "invertebrate": "Insect, arachnid, crustacean, snail",
+      "other": "Another animal"
+    },
+    "target": {
+      "dog": "dogs",
+      "cat": "cats",
+      "rabbit": "rabbits",
+      "rodent": "rodents",
+      "ferret": "ferrets",
+      "horse": "horses",
+      "bird": "birds",
+      "reptile": "reptiles",
+      "amphibian": "amphibians",
+      "fish": "fish",
+      "invertebrate": "invertebrates",
+      "other": "this animal"
+    },
+    "level": {
+      "dangerous": "Dangerous",
+      "caution": "Caution",
+      "safe_small": "Small amounts allowed",
+      "safe": "Safe according to the source",
+      "unknown": "No source found"
+    },
+    "answer": {
+      "dangerous": "Dangerous for {animal}",
+      "caution": "Caution for {animal}",
+      "safe_small": "Small amounts allowed for {animal}",
+      "safe": "Safe for {animal}, according to the source",
+      "unknown": "No source found for {animal}"
+    },
+    "anyLevel": {
+      "dangerous": "Dangerous for at least one animal",
+      "caution": "Caution for at least one animal",
+      "unknown": "No source found for at least one animal",
+      "safe_small": "Small amounts allowed, depending on the animal",
+      "safe": "Safe according to the source, for the animals listed"
+    },
+    "unknownAdvice": "This does not prove there is no danger. Keep it out of reach and ask your vet.",
+    "notes": {
+      "rabbitPlants": "For a rabbit, the Rabbit Welfare Association advises treating all house plants as toxic.",
+      "safePlants": "This applies to small amounts and an untreated plant.",
+      "rodents": "Sources often cover a single rodent species. Open the source to check yours."
+    },
+    "details": {
+      "signs": "Possible signs, sometimes described in another species",
+      "noSigns": "The source does not describe any signs. Do not wait to see some before you call.",
+      "delay": "Timing",
+      "others": "For other animals",
+      "levels": "By animal",
+      "sources": "{count, plural, one {Read the source:} other {Read the sources:}}",
+      "share": "Share this entry",
+      "copied": "Link copied",
+      "copyFailed": "Could not copy: the address is {url}",
+      "via": "Found through “{name}”"
+    },
+    "results": {
+      "count": "{count, plural, one {# entry} other {# entries}}",
+      "title": "Results for “{query}”",
+      "others": "Other entries",
+      "close": "Nothing exact for “{query}”. You may be looking for:",
+      "none": "We have no entry for “{query}”",
+      "noneInKind": "No entry in this category.",
+      "browse": "All entries"
+    },
+    "about": {
+      "title": "How to read these entries",
+      "levels": "Each entry rests on a cited source, for the group of animals shown. Many only say “toxic”: the difference between “dangerous” and “caution” is our reading. A source may refer to one part of a plant, a dose or a form of a product: open it for the details.",
+      "signs": "The signs are those the source describes, sometimes in another species. They can appear late: do not wait to see them before you call.",
+      "plants": "One common name can refer to several plants. Compare the Latin name with the label."
+    },
+    "print": {
+      "button": "Print the fridge list",
+      "share": "Share the fridge list",
+      "shareFailed": "The list could not be shared. Try again.",
+      "title": "Keep away: dangerous for {animal}",
+      "note": "Something missing from this list is not necessarily safe. Details and sources: {url}"
+    },
+    "link": {
+      "label": "Foods and plants to avoid"
+    }
+  },
+  "dangersData": {
+    "signs": {
+      "vomiting": "vomiting",
+      "diarrhoea": "diarrhoea",
+      "seizures": "seizures",
+      "tremors": "tremors",
+      "ataxia": "unsteady gait",
+      "lethargy": "lethargy",
+      "loss_of_appetite": "loss of appetite",
+      "breathing_difficulty": "difficulty breathing",
+      "weakness": "weakness",
+      "depression": "listlessness",
+      "drooling": "excessive drooling",
+      "hyperthermia": "overheating",
+      "abdominal_pain": "abdominal pain",
+      "thirst": "unusual thirst",
+      "kidney_failure": "kidney failure",
+      "fast_heart_rate": "fast heart rate",
+      "blockage": "blocked throat or gut",
+      "bleeding": "bleeding",
+      "abnormal_heart_rhythm": "abnormal heart rhythm",
+      "sudden_death": "sudden death",
+      "low_blood_sugar": "low blood sugar",
+      "liver_failure": "liver failure",
+      "anaemia": "anaemia",
+      "bloating": "bloating",
+      "burns": "burns",
+      "oral_irritation": "mouth irritation",
+      "skin_irritation": "skin irritation",
+      "swallowing_difficulty": "difficulty swallowing",
+      "dilated_pupils": "dilated pupils"
+    },
+    "delays": {
+      "chocolate": "Signs usually appear within 6–12 hours after ingestion.",
+      "grape-raisin": "In dogs, vomiting or diarrhoea usually starts within 6–12 hours after ingestion.",
+      "tamarind": "Vomiting or diarrhoea usually starts within 6–12 hours after ingestion.",
+      "onion-garlic": "Signs of anaemia may take several days to appear.",
+      "xylitol": "In dogs, signs of low blood sugar can start within 30 minutes or be delayed up to 12–18 hours.",
+      "avocado": "Heart damage can develop within 24 to 48 hours in mammals and birds.",
+      "macadamia-nut": "Dogs typically show signs within 12 hours after ingestion.",
+      "alcohol": "Signs generally begin within 30–60 minutes after ingestion.",
+      "salt": "In dogs, vomiting starts within several hours after ingestion.",
+      "wild-mushrooms": "Some mushroom toxins act within 15–30 minutes; others cause no signs for up to 24 hours.",
+      "mouldy-food": "Signs can start within 1–2 hours or up to several hours.",
+      "fireflies": "Death often occurs within a few hours.",
+      "paracetamol": "In cats, blood changes develop within a few hours.",
+      "permethrin": "In cats, signs can develop within hours or be delayed up to 72 hours.",
+      "fipronil": "Seizures can start a couple of hours after exposure or as long as 20 days later.",
+      "minoxidil": "Signs usually occur within 45 minutes to a few hours.",
+      "vitamin-d": "With calcipotriene cream, signs usually occur within 24–36 hours after ingestion.",
+      "nasal-decongestants": "Signs usually appear within 30 minutes to 4 hours after ingestion.",
+      "amitraz-collar": "Signs typically appear within 30 minutes to 2 hours after ingestion.",
+      "cannabis": "Signs appear within 1–2 hours after ingestion, up to 4 hours in fasted dogs.",
+      "antifreeze": "In dogs and cats, first signs appear 30 minutes to 12 hours after ingestion.",
+      "essential-oils": "Signs develop within minutes to hours.",
+      "potpourri-fabric-softener": "Signs after oral exposure arise within 6–12 hours of ingestion.",
+      "anticoagulant-rodenticide": "Bleeding is typically noted 3–7 days after ingestion.",
+      "bromethalin": "In dogs, high doses may cause convulsions within 4–36 hours.",
+      "phosphide-baits": "Signs can occur within minutes or, rarely, take up to 24 hours.",
+      "slug-pellets": "In dogs, neurological signs develop 30 minutes to 6 hours after ingestion.",
+      "nicotine": "Signs generally appear within 15 minutes to an hour of ingestion.",
+      "ptfe-fumes": "Overheated PTFE can kill a small bird within a few minutes.",
+      "zinc": "Digestive signs can develop within minutes to several hours, or even several days.",
+      "iron-products": "Signs usually develop within 6 hours after exposure."
+    },
+    "vets": {
+      "FR": "Your vet must respond to every request, either directly or by referring you to a colleague.",
+      "BE": "Call your vet as soon as you suspect poisoning.",
+      "LU": "The Collège vétérinaire publishes the list of on-call vets.",
+      "CH": "Contact your veterinary practice. The Swiss Veterinary Society can help you find one nearby.",
+      "DE": "Call a vet first, at a practice or an animal hospital: Germany has no poison centre just for animals.",
+      "AT": "Call your vet. In Vienna, the Vetmeduni university clinic takes emergency calls for small animals day and night.",
+      "ES": "You can also go straight to a veterinary centre.",
+      "IT": "Contact your vet straight away: a few hours can change the outcome.",
+      "PT": "Look for a “hospital veterinário”: Portuguese law requires it to run a permanent emergency service. DGAV publishes the list of authorised centres.",
+      "GB": "Every UK veterinary practice provides 24-hour emergency first aid. Call yours to find out about its out-of-hours service.",
+      "IE": "Contact your vet, or their out-of-hours emergency service, without delay.",
+      "NL": "Call your vet immediately, with the packaging or plant label to hand. Out of hours, always phone the emergency service before you travel.",
+      "US": "Call your vet. If you can’t reach them, contact your local emergency animal hospital.",
+      "CA": "If your animal has been poisoned, seek veterinary help immediately.",
+      "OTHER": "Call your vet, or the nearest emergency animal hospital."
+    },
+    "services": {
+      "antipoisons-be": {
+        "note": "People take priority."
+      },
+      "antipoisons-lu": {
+        "note": "Belgian centre; people take priority."
+      },
+      "toxinfo": {
+        "note": "From abroad: +41 44 251 51 51."
+      },
+      "muenchen": {
+        "note": "People take priority; it answers questions about animals when it can."
+      },
+      "bonn": {
+        "note": "Animals come second to people."
+      },
+      "milano": {
+        "note": "The centre asks for the caller’s identity."
+      },
+      "animalpoisonline": {
+        "cost": "£35 Monday to Friday 8am–8pm, £45 at all other times, by bank card",
+        "note": "Collapse, coma, convulsions or difficulty breathing: call your vet directly."
+      },
+      "aspca": {
+        "cost": "A consultation fee may apply"
+      },
+      "petpoison": {
+        "cost": "99 USD per incident, follow-up included"
+      }
+    }
   }
 }

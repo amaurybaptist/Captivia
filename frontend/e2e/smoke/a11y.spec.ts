@@ -11,6 +11,8 @@ const PUBLIC_PAGES = [
   '/verifier-email',
   '/species/2435099',
   '/especes',
+  '/dangers',
+  '/dangers?q=lily&groupe=cat',
   '/guides',
   '/guides?category=reptiles',
   '/guides?category=marine',

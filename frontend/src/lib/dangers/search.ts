@@ -166,7 +166,9 @@ function run(index: DangerIndexEntry[], query: string, score: WordScore, every: 
     if (!best) continue;
     const wanted = best.term;
     const exact = wanted.text === text || (every && tokens.every((token) => wanted.words.some((word) => token === word || sameStem(token, word))));
-    found.push({ item, score: best.score, exact, ...(wanted.alias ? { via: wanted.label } : {}) });
+    // « Trouvé avec « pomme » » n'apprend rien quand la fiche s'appelle déjà « Pomme ».
+    const named = tokens.every((token) => terms[0].words.some((word) => word.startsWith(token) || sameStem(token, word)));
+    found.push({ item, score: best.score, exact, ...(wanted.alias && !named ? { via: wanted.label } : {}) });
   }
   return found.sort((a, b) => a.score - b.score);
 }

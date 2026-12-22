@@ -14,6 +14,7 @@ interface LearnSection {
 export const LEARN_SECTIONS: LearnSection[] = [
   { href: '/especes', labelKey: 'learnNav.sheets', match: ['/especes'] },
   { href: '/habitat', labelKey: 'learnNav.habitat', match: ['/habitat'] },
+  { href: '/dangers', labelKey: 'learnNav.dangers', match: ['/dangers'] },
   { href: '/guides', labelKey: 'learnNav.guides', match: ['/guides'] },
   { href: '/jeu', labelKey: 'learnNav.quiz', match: ['/jeu'] },
 ];

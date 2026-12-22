@@ -95,8 +95,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   // Les textes de la landing sont rendus côté serveur : seuls `landing.search` (composant client
   // de recherche) et `landing.photos` (textes alternatifs de `CommonsPhoto`, écrans de compte et
-  // essai) sont transmis au navigateur, pour ne pas alourdir chaque page de ~11 Ko.
+  // essai) sont transmis au navigateur, pour ne pas alourdir chaque page de ~11 Ko. De même,
+  // `dangersData` (signes, délais, consignes) n'est lu que par la page « Dangers », sur le serveur.
   const { landing, ...shared } = await getMessages({ locale });
+  delete (shared as Record<string, unknown>).dangersData;
   const landingMessages = landing as Record<string, unknown> | undefined;
   const messages = { ...shared, landing: { search: landingMessages?.search, photos: landingMessages?.photos } };
 

@@ -64,18 +64,31 @@ export function dangerLocale(locale: string): DangerLocale {
   return (DANGER_LOCALES as readonly string[]).includes(locale) ? (locale as DangerLocale) : 'fr';
 }
 
-/** Niveau d'une fiche pour un groupe ; sans groupe, le plus grave de tous. */
-export function levelFor(item: DangerItem, group: DangerGroup | null): ShownLevel {
-  if (group) return item.levels[group]?.[0] ?? 'unknown';
-  return DANGER_LEVELS.find((level) => Object.values(item.levels).some((entry) => entry?.[0] === level)) ?? 'unknown';
+/** Du plus grave au plus rassurant : ne rien savoir passe après « prudence », avant tout niveau rassurant. */
+export const SHOWN_LEVELS: readonly ShownLevel[] = ['dangerous', 'caution', 'unknown', 'safe_small', 'safe'];
+
+export interface LevelGroups {
+  level: ShownLevel;
+  groups: DangerGroup[];
 }
 
-/** Groupes concernés par chaque niveau, du plus grave au moins grave. */
-export function groupsByLevel(item: DangerItem, except?: DangerGroup | null): { level: DangerLevel; groups: DangerGroup[] }[] {
-  return DANGER_LEVELS.map((level) => ({
-    level,
-    groups: (Object.keys(item.levels) as DangerGroup[]).filter((g) => g !== except && item.levels[g]?.[0] === level),
-  })).filter((entry) => entry.groups.length > 0);
+/**
+ * Ce que disent les sources, niveau par niveau. `selection` : les animaux de la personne, chacun ayant
+ * sa réponse, même s'il n'y en a pas ; vide, on montre tous les groupes sourcés.
+ */
+export function breakdown(item: DangerItem, selection: readonly DangerGroup[]): LevelGroups[] {
+  const groups = selection.length > 0 ? selection : (Object.keys(item.levels) as DangerGroup[]);
+  return SHOWN_LEVELS.map((level) => ({ level, groups: groups.filter((group) => levelFor(item, group) === level) })).filter((entry) => entry.groups.length > 0);
+}
+
+/** Niveau d'une fiche pour un groupe. */
+export function levelFor(item: DangerItem, group: DangerGroup): ShownLevel {
+  return item.levels[group]?.[0] ?? 'unknown';
+}
+
+/** Le niveau le plus grave de la sélection : celui qui classe la fiche. */
+export function worstLevel(item: DangerItem, selection: readonly DangerGroup[]): ShownLevel {
+  return breakdown(item, selection)[0].level;
 }
 
 /** Domaine lisible d'une source (« rspca.org.uk »). */

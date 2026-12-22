@@ -7960,10 +7960,10 @@
    "species": [
     {
      "group": "dog",
-     "level": "safe",
+     "level": "caution",
      "evidence": {
-      "quote": "Scientific Name: Lilium species Family: Liliaceae Toxicity: Toxic to Cats Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lily"
+      "quote": "Chez le chien, même à forte dose on n'observe que des troubles gastro-intestinaux modérés.",
+      "url": "https://www.centre-antipoison-animal.com/le-lys.html"
      }
     },
     {
@@ -8012,7 +8012,7 @@
     "es": "Hemerocallis",
     "de": "Taglilie",
     "it": "Emerocallide",
-    "pt": "Hemerocale"
+    "pt": "Lírio-de-um-dia"
    },
    "aliases": {
     "fr": [
@@ -8032,8 +8032,7 @@
      "giglio di un giorno"
     ],
     "pt": [
-     "lírio-de-um-dia",
-     "lírio-de-são-josé"
+     "hemerocale"
     ]
    },
    "species": [
@@ -8258,7 +8257,7 @@
     "es": "Diefembaquia",
     "de": "Dieffenbachie",
     "it": "Dieffenbachia",
-    "pt": "Comigo-ninguém-pode"
+    "pt": "Difembáquia"
    },
    "aliases": {
     "fr": [
@@ -8278,7 +8277,7 @@
     ],
     "it": [],
     "pt": [
-     "difembáquia"
+     "comigo-ninguém-pode"
     ]
    },
    "species": [
@@ -8300,10 +8299,10 @@
     },
     {
      "group": "rabbit",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Dumbcane (Dieffenbachia) Eggplant (plant) Elderberry (unripe berries) Elephant Ear Flowering Tobacco Foxglove",
-      "url": "https://rabbit.org/?p=4429"
+      "quote": "Dieffenbachia Foliage and stems are highly toxic Dieffenbachia",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -8402,8 +8401,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Window leaf All parts are toxic Monstera deliciosa",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -8428,7 +8427,7 @@
     "es": "Poto",
     "de": "Efeutute",
     "it": "Potos",
-    "pt": "Jiboia"
+    "pt": "Pothos"
    },
    "aliases": {
     "fr": [
@@ -8453,7 +8452,7 @@
      "edera del diavolo"
     ],
     "pt": [
-     "pothos",
+     "jiboia",
      "hera-do-diabo"
     ]
    },
@@ -8617,7 +8616,7 @@
     "es": "Sansevieria",
     "de": "Bogenhanf",
     "it": "Sansevieria",
-    "pt": "Espada-de-são-jorge"
+    "pt": "Língua-de-sogra"
    },
    "aliases": {
     "fr": [
@@ -8640,8 +8639,8 @@
      "lingua di suocera"
     ],
     "pt": [
-     "língua-de-sogra",
-     "sansevéria"
+     "sansevieria",
+     "espada-de-são-jorge"
     ]
    },
    "species": [
@@ -8689,7 +8688,7 @@
     "es": "Aloe vera",
     "de": "Echte Aloe",
     "it": "Aloe vera",
-    "pt": "Babosa"
+    "pt": "Aloé vera"
    },
    "aliases": {
     "fr": [
@@ -8710,7 +8709,8 @@
      "aloe"
     ],
     "pt": [
-     "aloé vera"
+     "aloé",
+     "babosa"
     ]
    },
    "species": [
@@ -8742,8 +8742,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Aloe Vera Plant juices are toxic. Aloe barbadensis",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -8823,8 +8823,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "House plants such as the spider and rubber plant",
-      "url": "https://woodgreen.org.uk/pet-advice/rabbit/what-to-feed-your-rabbits/"
+      "quote": "qui concernent dans la majorité des cas des chats, mais aussi des chiens, des lapins et des rongeurs",
+      "url": "https://www.centre-antipoison-animal.com/ficus.html"
      }
     },
     {
@@ -8984,8 +8984,8 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "Garden plants to avoid: Snowdrops Hyacinths (including grape hyacinths) Bluebells Crocuses Daffodils Tulips Bulbs: any bulb-grown plant must be kept out of areas where rabbits graze Azalea Anemone Buttercups Clematis Cyclamen",
-      "url": "https://firstvet.com/uk/articles/which-plants-are-poisonous-for-rabbits"
+      "quote": "Rhododendron All parts are highly toxic Azalea spp",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -9344,8 +9344,8 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "buttercups, foxgloves, primrose, delphiniums/larkspur, columbine (aquilegia) hellebore, comfrey, poppy, periwinkle, monkshood, nightshade, ivy, privet, holly and yew are all reasonably common garden plants and all are toxic",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Les doses mortelles sont d'environ 500 g à 1 kg pour une vache, 200 g pour un cheval, 20 g chez le lapin.",
+      "url": "https://www.centre-antipoison-animal.com/if.html"
      }
     },
     {
@@ -9386,7 +9386,7 @@
     "es": "Ricino",
     "de": "Wunderbaum",
     "it": "Ricino",
-    "pt": "Mamona"
+    "pt": "Rícino"
    },
    "aliases": {
     "fr": [],
@@ -9404,7 +9404,7 @@
     ],
     "it": [],
     "pt": [
-     "rícino",
+     "mamona",
      "carrapateira"
     ]
    },
@@ -9437,8 +9437,8 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "Boxwood (leaves/twigs) Buckeye (seeds) Buckthorn (berries) Caladium Calla (rhizome) Castor Bean (seed) Christmas Rose",
-      "url": "https://rabbit.org/?p=4429"
+      "quote": "Castor Bean The seeds are highly toxic Ricinus communis",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -9534,7 +9534,7 @@
     },
     {
      "group": "rabbit",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
@@ -9615,6 +9615,14 @@
      "evidence": {
       "quote": "Scientific Name: Hydrangea arborescens Family: Hydrangeaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hydrangea"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "Les intoxications sont rencontrées surtout chez les animaux de compagnie (chats, chiens, lapins).",
+      "url": "https://www.centre-antipoison-animal.com/hortensia.html"
      }
     },
     {
@@ -9829,7 +9837,7 @@
   {
    "id": "mistletoe",
    "kind": "plant",
-   "scientificName": "Phoradendron spp.",
+   "scientificName": "Viscum album",
    "names": {
     "fr": "Gui",
     "en": "Mistletoe",
@@ -9840,23 +9848,105 @@
    },
    "aliases": {
     "fr": [
-     "gui américain"
+     "gui blanc"
     ],
     "en": [
-     "American mistletoe"
+     "European mistletoe"
     ],
     "es": [
-     "muérdago americano"
+     "muérdago blanco"
     ],
     "de": [
-     "Amerikanische Mistel"
+     "Weißbeerige Mistel"
     ],
     "it": [
-     "vischio americano"
+     "vischio comune"
     ],
     "pt": [
-     "visco-americano"
+     "visco-branco"
     ]
+   },
+   "species": [
+    {
+     "group": "dog",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Hund: Salivation, Vomitus, Diarrhoe, Polyurie, Hypothermie, Ataxie, Mydriasis, Hyperästhesie, Muskelzuckungen, Todesfälle.",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0125_vet.htm"
+     }
+    },
+    {
+     "group": "cat",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Les intoxications ont surtout lieu chez les animaux de compagnie lors des fêtes de fin d'année avec l'ingestion de baies du gui accroché dans la maison.",
+      "url": "https://www.centre-antipoison-animal.com/le-gui.html"
+     }
+    },
+    {
+     "group": "horse",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Pferd: Kolik, Dyspnoe, Inkoordination, Todesfälle selten.",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0125_vet.htm"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Mistletoe All parts are toxic Viscum album",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
+     }
+    },
+    {
+     "group": "bird",
+     "level": "caution",
+     "evidence": {
+      "quote": "Mistletoe Santalales spp. Berries Milkweed Asclepias spp. All parts",
+      "url": "https://parrots.org/wp-content/uploads/2025/02/Common-Household-Poisons-for-Parrots.pdf"
+     }
+    },
+    {
+     "group": "reptile",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Viscum album (EUROPEAN MISTLETOE); leaves, stems; gastrointestinal tract affected by toxalbumins.",
+      "url": "https://www.anapsid.org/resources/plants-oz.html"
+     }
+    }
+   ],
+   "signs": [
+    "vomiting",
+    "diarrhoea",
+    "ataxia",
+    "drooling",
+    "dilated_pupils"
+   ],
+   "signsEvidence": {
+    "quote": "Hund: Salivation, Vomitus, Diarrhoe, Polyurie, Hypothermie, Ataxie, Mydriasis, Hyperästhesie, Muskelzuckungen, Todesfälle.",
+    "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0125_vet.htm"
+   }
+  },
+  {
+   "id": "american-mistletoe",
+   "kind": "plant",
+   "scientificName": "Phoradendron spp.",
+   "names": {
+    "fr": "Gui américain",
+    "en": "American mistletoe",
+    "es": "Muérdago americano",
+    "de": "Amerikanische Mistel",
+    "it": "Vischio americano",
+    "pt": "Visco-americano"
+   },
+   "aliases": {
+    "fr": [],
+    "en": [],
+    "es": [],
+    "de": [],
+    "it": [],
+    "pt": []
    },
    "species": [
     {
@@ -9887,13 +9977,13 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "If you like to go foraging to collect different treats for your rabbit, be sure to avoid the following plants: Arum Bryony Hemlock Ragwort St John's Wort Mistletoe",
-      "url": "https://firstvet.com/uk/articles/which-plants-are-poisonous-for-rabbits"
+      "quote": "Larkspur Lily-of-the-Valley Lupine Mayapple Mistletoe (berries) Morning Glory",
+      "url": "https://rabbit.org/?p=4429"
      }
     },
     {
      "group": "bird",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "Mistletoe Santalales spp. Berries Milkweed Asclepias spp. All parts",
       "url": "https://parrots.org/wp-content/uploads/2025/02/Common-Household-Poisons-for-Parrots.pdf"
@@ -9929,7 +10019,7 @@
     "es": "Flor de Pascua",
     "de": "Weihnachtsstern",
     "it": "Stella di Natale",
-    "pt": "Bico-de-papagaio"
+    "pt": "Poinsétia"
    },
    "aliases": {
     "fr": [
@@ -9950,8 +10040,8 @@
      "poinsettia"
     ],
     "pt": [
-     "poinsétia",
-     "estrela-do-natal"
+     "estrela-de-natal",
+     "bico-de-papagaio"
     ]
    },
    "species": [
@@ -9983,8 +10073,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Poinsettia All parts are toxic Euphorbia pulcherrima",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -10023,7 +10113,7 @@
     "es": "Kalanchoe",
     "de": "Kalanchoe",
     "it": "Kalanchoe",
-    "pt": "Calanchoê"
+    "pt": "Kalanchoe"
    },
    "aliases": {
     "fr": [
@@ -10041,6 +10131,7 @@
     ],
     "it": [],
     "pt": [
+     "calanchoe",
      "flor-da-fortuna"
     ]
    },
@@ -10065,7 +10156,7 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "depression, rapid breathing, teeth grinding, ataxia, paralysis, opisthotonos (rabbit), and death (rat).",
+      "quote": "Within hours of ingesting toxic dose, depression, rapid breathing, teeth grinding, ataxia, paralysis, opisthotonos (rabbit), and death (rat).",
       "url": "https://www.merckvetmanual.com/toxicology/poisonous-plants/houseplants-and-ornamentals-toxic-to-animals"
      }
     },
@@ -10654,7 +10745,7 @@
      "colocasia"
     ],
     "pt": [
-     "inhame-coco",
+     "inhame",
      "orelha-de-elefante"
     ]
    },
@@ -10729,7 +10820,7 @@
     "es": "Singonio",
     "de": "Purpurtute",
     "it": "Singonio",
-    "pt": "Singônio"
+    "pt": "Singónio"
    },
    "aliases": {
     "fr": [
@@ -10779,8 +10870,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Arrowhead Syngonium spp Asarabacca, European ginger Asarum europaeum",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -10809,7 +10900,6 @@
    },
    "aliases": {
     "fr": [
-     "flamant rose",
      "langue de feu"
     ],
     "en": [
@@ -10858,8 +10948,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Filodendron Philodendron spp Flamingo flower Anthurium andreanum",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -11002,10 +11092,10 @@
     },
     {
      "group": "rabbit",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Chez le lapin, les troubles digestifs peuvent être mortels.",
+      "url": "https://www.centre-antipoison-animal.com/le-schefflera.html"
      }
     }
    ],
@@ -11035,25 +11125,32 @@
    "aliases": {
     "fr": [
      "dragonnier",
-     "dragonnier de Madagascar"
+     "dragonnier de Madagascar",
+     "bambou de la chance",
+     "lucky bamboo"
     ],
     "en": [
      "dragon tree",
      "corn plant",
-     "ribbon plant"
+     "ribbon plant",
+     "lucky bamboo"
     ],
     "es": [
      "tronco del Brasil",
-     "palo de Brasil"
+     "palo de Brasil",
+     "bambú de la suerte"
     ],
     "de": [
-     "Dracaena"
+     "Dracaena",
+     "Glücksbambus"
     ],
     "it": [
-     "tronchetto della felicità"
+     "tronchetto della felicità",
+     "bambù della fortuna"
     ],
     "pt": [
-     "pau-d'água"
+     "pau-d'água",
+     "bambu-da-sorte"
     ]
    },
    "species": [
@@ -11206,7 +11303,7 @@
     "es": "Esparraguera",
     "de": "Zierspargel",
     "it": "Asparago ornamentale",
-    "pt": "Aspargo-ornamental"
+    "pt": "Espargo-ornamental"
    },
    "aliases": {
     "fr": [
@@ -11226,7 +11323,7 @@
      "asparagina"
     ],
     "pt": [
-     "aspargo-samambaia"
+     "asparagus"
     ]
    },
    "species": [
@@ -11276,7 +11373,7 @@
     "es": "Begonia",
     "de": "Begonie",
     "it": "Begonia",
-    "pt": "Begônia"
+    "pt": "Begónia"
    },
    "aliases": {
     "fr": [],
@@ -11317,8 +11414,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Begonia x tuberhybrida, B. semperflorens-cultorum All parts are toxic Begonia spp",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -11362,7 +11459,7 @@
      "pelargonio"
     ],
     "pt": [
-     "pelargônio",
+     "pelargónio",
      "sardinheira"
     ]
    },
@@ -11655,8 +11752,8 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "Favourites such as anything growing from a bulb – snowdrops, hyacinths (including grape hyacinths), bluebells, crocuses, daffodils, tulips and any other bulb-grown plant should be kept out of areas where rabbits graze",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Autumn Crocus, Meadow Saffron The bulbs are toxic Colchicum autumnale",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -11722,15 +11819,15 @@
    "species": [
     {
      "group": "dog",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Scientific Name: Helleborus niger Family: Ranunculaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hellebore"
+      "quote": "LD Schwein, Hund p.o.: 4-8 g frische Wurzeln/Tier (Wiesner, 1967).",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0099_vet.htm"
      }
     },
     {
      "group": "cat",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
       "quote": "Scientific Name: Helleborus niger Family: Ranunculaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hellebore"
@@ -11738,18 +11835,18 @@
     },
     {
      "group": "horse",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Scientific Name: Helleborus niger Family: Ranunculaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hellebore"
+      "quote": "TD Rind, Pferd p.o.: 8-10 g frische Wurzeln/Tier (Wiesner, 1967).",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0099_vet.htm"
      }
     },
     {
      "group": "rabbit",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "buttercups, foxgloves, primrose, delphiniums/larkspur, columbine (aquilegia) hellebore, comfrey, poppy, periwinkle, monkshood, nightshade, ivy, privet, holly and yew are all reasonably common garden plants and all are toxic",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Christmas Rose, black hellebore All parts are toxic Helleborus niger",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -11782,7 +11879,7 @@
     "es": "Espuela de caballero",
     "de": "Rittersporn",
     "it": "Speronella",
-    "pt": "Esporinha"
+    "pt": "Delfínio"
    },
    "aliases": {
     "fr": [
@@ -11800,7 +11897,8 @@
      "delfinio"
     ],
     "pt": [
-     "delfínio"
+     "esporas-de-jardim",
+     "esporinha"
     ]
    },
    "species": [
@@ -11932,7 +12030,7 @@
     },
     {
      "group": "bird",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "Horse Chestnut Aesculus spp. Nuts, twigs",
       "url": "https://parrots.org/wp-content/uploads/2025/02/Common-Household-Poisons-for-Parrots.pdf"
@@ -11989,10 +12087,10 @@
    "species": [
     {
      "group": "dog",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Scientific Name: Buxus spp. Family: Buxaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/boxwood"
+      "quote": "Letale Dosis Hund (p.o.): 5 g/kg Körpergewicht Blätter, 0.8 g/kg Körpergewicht Buxin.",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0017_vet.htm"
      }
     },
     {
@@ -12456,6 +12554,14 @@
       "quote": "Scientific Name: Chrysanthemum spp. Family: Compositae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chrysanthemum"
      }
+    },
+    {
+     "group": "rabbit",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Leaves and stems are highly toxic Chrysanthemum indicum",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
+     }
     }
    ],
    "signs": [
@@ -12513,6 +12619,14 @@
      "evidence": {
       "quote": "Scientific Name: Dahlia species Family: Compositae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dahlia"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "Flowers: Acacia Aconite Antirrhinum Arum Anemone Columbine Daffodil Dahlia Delphinium",
+      "url": "https://thebritishrabbitcouncil.org/in-the-garden.php"
      }
     }
    ],
@@ -12763,7 +12877,7 @@
     "es": "Peonía",
     "de": "Pfingstrose",
     "it": "Peonia",
-    "pt": "Peônia"
+    "pt": "Peónia"
    },
    "aliases": {
     "fr": [],
@@ -12796,6 +12910,14 @@
      "evidence": {
       "quote": "Scientific Name: Paeonis officinalis Family: Paeniaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peony"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "Peony Flowers and seeds are toxic Paeonia spp",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -12835,7 +12957,7 @@
     "es": "Vinca de Madagascar",
     "de": "Madagaskar-Immergrün",
     "it": "Pervinca del Madagascar",
-    "pt": "Vinca"
+    "pt": "Vinca-de-madagáscar"
    },
    "aliases": {
     "fr": [
@@ -12856,7 +12978,7 @@
      "vinca rosea"
     ],
     "pt": [
-     "vinca-de-madagascar"
+     "vinca"
     ]
    },
    "species": [
@@ -12886,7 +13008,7 @@
     },
     {
      "group": "rabbit",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "buttercups, foxgloves, primrose, delphiniums/larkspur, columbine (aquilegia) hellebore, comfrey, poppy, periwinkle, monkshood, nightshade, ivy, privet, holly and yew are all reasonably common garden plants and all are toxic",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
@@ -12902,7 +13024,7 @@
     },
     {
      "group": "reptile",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "Vinca spp. (PERIWINKLE); entire plant; contains hallucinogens.",
       "url": "https://www.anapsid.org/resources/plants-oz.html"
@@ -13022,7 +13144,7 @@
     "es": "Hierba mora",
     "de": "Schwarzer Nachtschatten",
     "it": "Erba morella",
-    "pt": "Maria-pretinha"
+    "pt": "Erva-moura"
    },
    "aliases": {
     "fr": [],
@@ -13037,7 +13159,7 @@
      "morella"
     ],
     "pt": [
-     "erva-moura"
+     "maria-pretinha"
     ]
    },
    "species": [
@@ -13069,8 +13191,8 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "buttercups, foxgloves, primrose, delphiniums/larkspur, columbine (aquilegia) hellebore, comfrey, poppy, periwinkle, monkshood, nightshade, ivy, privet, holly and yew are all reasonably common garden plants and all are toxic",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Black Nightshade Unripe berries are toxic Solanum nigrum",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -13226,8 +13348,7 @@
      "tabacco ornamentale"
     ],
     "pt": [
-     "fumo",
-     "fumo-bravo"
+     "tabaco-ornamental"
     ]
    },
    "species": [
@@ -13317,7 +13438,7 @@
     ],
     "it": [],
     "pt": [
-     "pé de tomate"
+     "folhas de tomateiro"
     ]
    },
    "species": [
@@ -13477,7 +13598,7 @@
     "es": "Cannabis",
     "de": "Hanf",
     "it": "Cannabis",
-    "pt": "Cannabis"
+    "pt": "Canábis"
    },
    "aliases": {
     "fr": [
@@ -13501,7 +13622,7 @@
      "marijuana"
     ],
     "pt": [
-     "maconha",
+     "marijuana",
      "cânhamo"
     ]
    },
@@ -13528,6 +13649,14 @@
      "evidence": {
       "quote": "Scientific Name: Cannabis sativa Family: Cannabaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/marijuana"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Marijuana Flowers and stems are highly toxic Cannabis sativa",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -13613,6 +13742,14 @@
       "quote": "Scientific Name: Dianthus caryophyllus Family: Caryophyllaceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/carnation"
      }
+    },
+    {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "Carnation, clove pinks All members of the Dianthus family are toxic Dianthus spp",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
+     }
     }
    ],
    "signs": [
@@ -13633,7 +13770,7 @@
     "es": "Gardenia",
     "de": "Gardenie",
     "it": "Gardenia",
-    "pt": "Gardênia"
+    "pt": "Gardénia"
    },
    "aliases": {
     "fr": [
@@ -13809,7 +13946,7 @@
     },
     {
      "group": "rabbit",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
@@ -13893,8 +14030,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Snow on the Mountain All species are mildly toxic Euphorbia spp",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -13925,7 +14062,7 @@
     "es": "Tradescantia",
     "de": "Dreimasterblume",
     "it": "Erba miseria",
-    "pt": "Trapoeraba"
+    "pt": "Tradescância"
    },
    "aliases": {
     "fr": [
@@ -13946,7 +14083,7 @@
      "tradescanzia"
     ],
     "pt": [
-     "tradescântia"
+     "erva-da-fortuna"
     ]
    },
    "species": [
@@ -14089,6 +14226,7 @@
      "nandina"
     ],
     "pt": [
+     "bambu-sagrado",
      "bambu-do-céu"
     ]
    },
@@ -14138,7 +14276,7 @@
     "en": "Rosary pea",
     "es": "Regaliz americano",
     "de": "Paternostererbse",
-    "it": "Albero del rosario",
+    "it": "Abro",
     "pt": "Jequiriti"
    },
    "aliases": {
@@ -14155,7 +14293,7 @@
     ],
     "de": [],
     "it": [
-     "abro"
+     "albero del rosario"
     ],
     "pt": [
      "olho-de-pombo"
@@ -14315,7 +14453,7 @@
    "kind": "plant",
    "scientificName": "Cicuta maculata",
    "names": {
-    "fr": "Ciguë maculée",
+    "fr": "Cicutaire maculée",
     "en": "Water hemlock",
     "es": "Cicuta de agua",
     "de": "Gefleckter Wasserschierling",
@@ -14324,7 +14462,7 @@
    },
    "aliases": {
     "fr": [
-     "cicutaire maculée"
+     "ciguë aquatique"
     ],
     "en": [
      "spotted water hemlock",
@@ -14412,7 +14550,7 @@
     "es": "Laurel de montaña",
     "de": "Berglorbeer",
     "it": "Alloro di montagna",
-    "pt": "Louro-da-montanha"
+    "pt": "Loureiro-da-montanha"
    },
    "aliases": {
     "fr": [
@@ -14432,7 +14570,7 @@
      "kalmia"
     ],
     "pt": [
-     "kálmia"
+     "kalmia"
     ]
    },
    "species": [
@@ -14486,7 +14624,7 @@
     "es": "Helecho común",
     "de": "Adlerfarn",
     "it": "Felce aquilina",
-    "pt": "Samambaia-do-campo"
+    "pt": "Feto-comum"
    },
    "aliases": {
     "fr": [],
@@ -14500,6 +14638,7 @@
     "de": [],
     "it": [],
     "pt": [
+     "feto-dos-montes",
      "feto-águia"
     ]
    },
@@ -14617,8 +14756,8 @@
      "group": "reptile",
      "level": "dangerous",
      "evidence": {
-      "quote": "RAGWORT (Senecio jacobaea); entire plant; pyrrolizidine alkaloids cause hepatic veno-occlusive disease (Budd-Chiari syndrome) in humans.",
-      "url": "https://www.anapsid.org/resources/plants-oz.html"
+      "quote": "SCOTCH BROOM seeds SENECIO SNAP DRAGON SWEET PEA",
+      "url": "https://britishcheloniagroup.org.uk/caresheets/poisonplants"
      }
     }
    ],
@@ -14824,6 +14963,14 @@
      }
     },
     {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "Beech mast Gorse seeds Laburnum Oak (leaves and acorns) Snowberry",
+      "url": "https://thebritishrabbitcouncil.org/in-the-garden.php"
+     }
+    },
+    {
      "group": "bird",
      "level": "caution",
      "evidence": {
@@ -14860,7 +15007,7 @@
     "es": "Bonetero",
     "de": "Spindelstrauch",
     "it": "Evonimo",
-    "pt": "Evônimo"
+    "pt": "Evónimo"
    },
    "aliases": {
     "fr": [],
@@ -14878,7 +15025,9 @@
      "fusaggine",
      "berretta da prete"
     ],
-    "pt": []
+    "pt": [
+     "barrete-de-padre"
+    ]
    },
    "species": [
     {
@@ -14903,6 +15052,14 @@
      "evidence": {
       "quote": "Scientific Name: Euonymus atropurpurea Family: Celastraceae Toxicity: Toxic to Dogs, Toxic to Cats, Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/burning-bush"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "European spindle tree All parts are toxic Euonymus europaeus",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     },
     {
@@ -14944,7 +15101,7 @@
     "es": "Oxalis",
     "de": "Sauerklee",
     "it": "Acetosella",
-    "pt": "Trevo-roxo"
+    "pt": "Oxális"
    },
    "aliases": {
     "fr": [
@@ -14955,7 +15112,7 @@
      "wood sorrel"
     ],
     "es": [
-     "acedera",
+     "acederilla",
      "trébol morado"
     ],
     "de": [
@@ -14965,7 +15122,8 @@
      "ossalide"
     ],
     "pt": [
-     "azedinha"
+     "trevo-azedo",
+     "azedas"
     ]
    },
    "species": [
@@ -14995,7 +15153,7 @@
     },
     {
      "group": "rabbit",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "Other plants to leave when foraging are Aconite, Celandine, Corncockle, Cowslip, Dock, Fool's Parsley, Henbane, Hedge Garlic, Ivy, Spurge, Traveller's Joy, Tree Lupin, Wild Garlic and Wood Sorrel.",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
@@ -15003,7 +15161,7 @@
     },
     {
      "group": "bird",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "Shamrock Plant Oxalis triangularis All parts",
       "url": "https://parrots.org/wp-content/uploads/2025/02/Common-Household-Poisons-for-Parrots.pdf"
@@ -15011,7 +15169,7 @@
     },
     {
      "group": "reptile",
-     "level": "dangerous",
+     "level": "caution",
      "evidence": {
       "quote": "Oxalis pes-caprae (BERMUDA BUTTERCUP, BERMUDA OXALIS, SORREL, SOURSOB); leaves; plant contains soluble oxalates.",
       "url": "https://www.anapsid.org/resources/plants-oz.html"
@@ -15073,8 +15231,8 @@
      "group": "rabbit",
      "level": "dangerous",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "The roots are toxic Clivia miniata",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -15230,8 +15388,8 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Bird of Paradise All parts are toxic Strelitzia reginae",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -15283,9 +15441,9 @@
     },
     {
      "group": "horse",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Scientific Name: Juglans nigra Family: Juglandaceae Toxicity: Toxic to Dogs, Toxic to Horses Non-Toxicity: Non-Toxic to Cats",
+      "quote": "Clinical Signs: Dogs: moldy nuts/hulls can cause tremors and seizures, ingestion of shavings can cause incoordination; Horses: laminitis, colic",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/black-walnut"
      }
     }
@@ -15346,10 +15504,10 @@
     },
     {
      "group": "rabbit",
-     "level": "safe",
+     "level": "caution",
      "evidence": {
-      "quote": "You can feed your rabbits plenty of different garden plants and herbs when they're in season. Here are some examples: Buddleia Calendula Hollyhocks (leaves) Lavender Nasturtium Roses Sunflowers Wallflowers Wild geranium Basil Bay borage Catnip Thyme",
-      "url": "https://woodgreen.org.uk/pet-advice/rabbit/what-to-feed-your-rabbits/"
+      "quote": "Catnip Toxic when fresh Nepeta cataria / Nepeta mussinii",
+      "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
      }
     }
    ],
@@ -15672,7 +15830,7 @@
     "es": "Cinta",
     "de": "Grünlilie",
     "it": "Falangio",
-    "pt": "Clorofito"
+    "pt": "Clorófito"
    },
    "aliases": {
     "fr": [
@@ -15681,7 +15839,6 @@
     ],
     "en": [
      "spider ivy",
-     "ribbon plant",
      "airplane plant"
     ],
     "es": [
@@ -15694,8 +15851,7 @@
      "nastrino"
     ],
     "pt": [
-     "gravatinha",
-     "paulistinha"
+     "planta-aranha"
     ]
    },
    "species": [
@@ -15799,14 +15955,6 @@
       "quote": "Scientific Name: Calathea spp. Family: Marantaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -15822,7 +15970,7 @@
     "es": "Helecho de Boston",
     "de": "Schwertfarn",
     "it": "Felce di Boston",
-    "pt": "Samambaia-americana"
+    "pt": "Feto-de-boston"
    },
    "aliases": {
     "fr": [
@@ -15841,7 +15989,7 @@
      "nefrolepide"
     ],
     "pt": [
-     "samambaia-de-boston"
+     "nefrolépis"
     ]
    },
    "species": [
@@ -15859,14 +16007,6 @@
      "evidence": {
       "quote": "Scientific Name: Nephrolepis exalta bostoniensis Family: Dryopteridaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/boston-fern"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     },
     {
@@ -15941,14 +16081,6 @@
       "quote": "Scientific Name: Dypsis lutescens Family: Palmae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/areca-palm"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16012,14 +16144,6 @@
       "quote": "Scientific Name: Phalaenopsis sp. Family: Orchidaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/phalaenopsis-orchid"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16070,14 +16194,6 @@
      "evidence": {
       "quote": "Scientific Name: Haworthia species Family: Liliaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/haworthia"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -16198,14 +16314,6 @@
       "quote": "Scientific Name: Saintpaulia spp. Family: Gesneriaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/african-violet"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16261,14 +16369,6 @@
       "quote": "Scientific Name: Chamaedorea elegans Family: Palmae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/parlor-palm"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16304,6 +16404,7 @@
      "kentia"
     ],
     "pt": [
+     "kentia",
      "palmeira-quência"
     ]
    },
@@ -16323,14 +16424,6 @@
       "quote": "Scientific Name: Howea forsteriana Family: Howea forsteriana Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/kentia-palm"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16346,7 +16439,7 @@
     "es": "Pachira",
     "de": "Glückskastanie",
     "it": "Pachira",
-    "pt": "Munguba"
+    "pt": "Pachira"
    },
    "aliases": {
     "fr": [
@@ -16366,8 +16459,7 @@
      "castagno della Guiana"
     ],
     "pt": [
-     "pachira",
-     "cacau-selvagem"
+     "castanheiro-da-guiana"
     ]
    },
    "species": [
@@ -16394,14 +16486,6 @@
       "quote": "Scientific Name: Pachira aquatica Family: Malvaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/money-tree"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16417,7 +16501,7 @@
     "es": "Fitonia",
     "de": "Mosaikpflanze",
     "it": "Fittonia",
-    "pt": "Fitônia"
+    "pt": "Fitónia"
    },
    "aliases": {
     "fr": [
@@ -16465,14 +16549,6 @@
       "quote": "Scientific Name: Fittonia verschaffeltii Family: Acanthaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/nerve-plant"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16488,7 +16564,7 @@
     "es": "Hipoestes",
     "de": "Punktblume",
     "it": "Hypoestes",
-    "pt": "Confete"
+    "pt": "Hipoestes"
    },
    "aliases": {
     "fr": [
@@ -16507,7 +16583,7 @@
     ],
     "it": [],
     "pt": [
-     "hipoeste"
+     "confete"
     ]
    },
    "species": [
@@ -16533,14 +16609,6 @@
      "evidence": {
       "quote": "Scientific Name: Hypoestes phyllostachya Family: Acanthaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/polka-dot-plant"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -16601,14 +16669,6 @@
       "quote": "Scientific Name: Aspidistra elatior Family: Liliaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cast-iron-plant"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16621,22 +16681,17 @@
    "names": {
     "fr": "Plectranthus",
     "en": "Swedish ivy",
-    "es": "Planta del dinero",
+    "es": "Hiedra sueca",
     "de": "Schwedischer Efeu",
     "it": "Plectranthus",
-    "pt": "Dólar"
+    "pt": "Hera-sueca"
    },
    "aliases": {
     "fr": [
-     "lierre suédois",
-     "plante dollar"
+     "lierre suédois"
     ],
-    "en": [
-     "creeping charlie"
-    ],
-    "es": [
-     "hiedra sueca"
-    ],
+    "en": [],
+    "es": [],
     "de": [
      "Harfenstrauch",
      "Mottenkönig"
@@ -16644,10 +16699,7 @@
     "it": [
      "edera svedese"
     ],
-    "pt": [
-     "hera-sueca",
-     "planta-dinheiro"
-    ]
+    "pt": []
    },
    "species": [
     {
@@ -16672,14 +16724,6 @@
      "evidence": {
       "quote": "Scientific Name: Plectranthus australis Family: Pilea: Uriticaeae; Plectranthus: Lamiaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/swedish-ivy"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     },
     {
@@ -16704,7 +16748,7 @@
     "es": "Cactus de Navidad",
     "de": "Weihnachtskaktus",
     "it": "Cactus di Natale",
-    "pt": "Flor-de-maio"
+    "pt": "Cacto-de-natal"
    },
    "aliases": {
     "fr": [
@@ -16722,7 +16766,7 @@
     ],
     "it": [],
     "pt": [
-     "cacto-de-natal"
+     "flor-de-maio"
     ]
    },
    "species": [
@@ -16749,14 +16793,6 @@
       "quote": "Scientific Name: Schlumbergera bridgesii Family: Cactaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/christmas-cactus"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -16775,9 +16811,7 @@
     "pt": "Echeveria"
    },
    "aliases": {
-    "fr": [
-     "artichaut"
-    ],
+    "fr": [],
     "en": [
      "hens and chickens"
     ],
@@ -16813,14 +16847,6 @@
      "evidence": {
       "quote": "Scientific Name: Echeveria glauca Family: Crassulaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/blue-echeveria"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     },
     {
@@ -16862,9 +16888,7 @@
      "Eselsschwanz"
     ],
     "it": [],
-    "pt": [
-     "dedo-de-moça"
-    ]
+    "pt": []
    },
    "species": [
     {
@@ -16889,14 +16913,6 @@
      "evidence": {
       "quote": "Scientific Name: Sedum morganianum Family: Crassulaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/burros-tail"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     },
     {
@@ -16971,14 +16987,6 @@
      "evidence": {
       "quote": "Scientific Name: Lithops naureeniae Family: Aizoaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/living-stones"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -17123,7 +17131,7 @@
     "es": "Boca de dragón",
     "de": "Löwenmaul",
     "it": "Bocca di leone",
-    "pt": "Boca-de-leão"
+    "pt": "Boca-de-lobo"
    },
    "aliases": {
     "fr": [
@@ -17132,7 +17140,6 @@
     ],
     "en": [],
     "es": [
-     "conejito",
      "dragoncillo"
     ],
     "de": [
@@ -17140,7 +17147,11 @@
      "Löwenmäulchen"
     ],
     "it": [],
-    "pt": []
+    "pt": [
+     "bocas-de-lobo",
+     "boca-de-leão",
+     "antirrino"
+    ]
    },
    "species": [
     {
@@ -17165,6 +17176,14 @@
      "evidence": {
       "quote": "Scientific Name: Antirrhinum majus Family: Scrophulariaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/common-snapdragon"
+     }
+    },
+    {
+     "group": "rabbit",
+     "level": "caution",
+     "evidence": {
+      "quote": "Flowers: Acacia Aconite Antirrhinum Arum Anemone Columbine Daffodil Dahlia Delphinium",
+      "url": "https://thebritishrabbitcouncil.org/in-the-garden.php"
      }
     },
     {
@@ -17207,9 +17226,7 @@
     ],
     "de": [],
     "it": [],
-    "pt": [
-     "moça-e-velha"
-    ]
+    "pt": []
    },
    "species": [
     {
@@ -17303,10 +17320,10 @@
    "scientificName": "Hibiscus syriacus",
    "names": {
     "fr": "Hibiscus de Syrie",
-    "en": "Hibiscus",
+    "en": "Rose of Sharon",
     "es": "Hibisco de Siria",
     "de": "Straucheibisch",
-    "it": "Ibisco",
+    "it": "Ibisco di Siria",
     "pt": "Hibisco-da-síria"
    },
    "aliases": {
@@ -17315,7 +17332,8 @@
      "hibiscus"
     ],
     "en": [
-     "rose of Sharon"
+     "hibiscus",
+     "althea"
     ],
     "es": [
      "rosa de Siria",
@@ -17326,7 +17344,7 @@
      "Hibiskus"
     ],
     "it": [
-     "ibisco di Siria"
+     "ibisco"
     ],
     "pt": [
      "hibisco"
@@ -17391,7 +17409,10 @@
     "es": [],
     "de": [],
     "it": [],
-    "pt": []
+    "pt": [
+     "cameleira",
+     "japoneira"
+    ]
    },
    "species": [
     {
@@ -17436,9 +17457,7 @@
    },
    "aliases": {
     "fr": [],
-    "en": [
-     "jessamine"
-    ],
+    "en": [],
     "es": [],
     "de": [
      "Jasmin"
@@ -17739,7 +17758,7 @@
     "es": "Cilantro",
     "de": "Koriander",
     "it": "Coriandolo",
-    "pt": "Coentro"
+    "pt": "Coentros"
    },
    "aliases": {
     "fr": [
@@ -17754,7 +17773,9 @@
     ],
     "de": [],
     "it": [],
-    "pt": []
+    "pt": [
+     "coentro"
+    ]
    },
    "species": [
     {
@@ -17807,8 +17828,7 @@
    },
    "aliases": {
     "fr": [
-     "citronnelle",
-     "mélisse citronnelle"
+     "mélisse officinale"
     ],
     "en": [
      "melissa"
@@ -17819,9 +17839,7 @@
     "de": [
      "Melisse"
     ],
-    "it": [
-     "cedronella"
-    ],
+    "it": [],
     "pt": [
      "melissa"
     ]
@@ -17868,31 +17886,31 @@
    "kind": "plant",
    "scientificName": "Phyllostachys aurea",
    "names": {
-    "fr": "Bambou",
-    "en": "Bamboo",
-    "es": "Bambú",
-    "de": "Bambus",
-    "it": "Bambù",
-    "pt": "Bambu"
+    "fr": "Bambou doré",
+    "en": "Golden bamboo",
+    "es": "Bambú dorado",
+    "de": "Goldrohrbambus",
+    "it": "Bambù dorato",
+    "pt": "Bambu-dourado"
    },
    "aliases": {
     "fr": [
-     "bambou doré"
+     "bambou"
     ],
     "en": [
-     "golden bamboo"
+     "bamboo"
     ],
     "es": [
-     "bambú dorado"
+     "bambú"
     ],
     "de": [
-     "Goldrohrbambus"
+     "Bambus"
     ],
     "it": [
-     "bambù dorato"
+     "bambù"
     ],
     "pt": [
-     "bambu-dourado"
+     "bambu"
     ]
    },
    "species": [
@@ -17959,7 +17977,9 @@
     "it": [
      "platicerio"
     ],
-    "pt": []
+    "pt": [
+     "feto-chifre-de-veado"
+    ]
    },
    "species": [
     {
@@ -17984,14 +18004,6 @@
      "evidence": {
       "quote": "Scientific Name: Platycerium bifurcatum Family: Polypodiaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/common-staghorn-fern"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -18057,14 +18069,6 @@
       "quote": "Scientific Name: Pilea cadieri Family: Urticaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aluminum-plant"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -18080,7 +18084,7 @@
     "es": "Peperomia",
     "de": "Zwergpfeffer",
     "it": "Peperomia",
-    "pt": "Peperômia"
+    "pt": "Peperómia"
    },
    "aliases": {
     "fr": [
@@ -18113,14 +18117,6 @@
      "evidence": {
       "quote": "Scientific Name: Peperomia obtusifolia Family: Pipericeae Toxicity: Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/baby-rubber-plant"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -18167,18 +18163,18 @@
    "species": [
     {
      "group": "dog",
-     "level": "safe",
+     "level": "caution",
      "evidence": {
-      "quote": "Scientific Name: Hoya carnosa Family: Asclepiadaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honey-plant"
+      "quote": "Bei Hunden und Katzen sind bisher nur Magen-Darm-Symptome beobachtet worden.",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0228_vet.htm"
      }
     },
     {
      "group": "cat",
-     "level": "safe",
+     "level": "caution",
      "evidence": {
-      "quote": "Scientific Name: Hoya carnosa Family: Asclepiadaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honey-plant"
+      "quote": "Bei Hunden und Katzen sind bisher nur Magen-Darm-Symptome beobachtet worden.",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0228_vet.htm"
      }
     },
     {
@@ -18193,8 +18189,16 @@
      "group": "rabbit",
      "level": "caution",
      "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
+      "quote": "Wax plant Wisteria Wood Sorrel Yew",
+      "url": "https://firstvet.com/us/articles/your-rabbits-guide-to-safe-and-dangerous-plants-to-eat"
+     }
+    },
+    {
+     "group": "bird",
+     "level": "dangerous",
+     "evidence": {
+      "quote": "Gefährliche Pflanze für Ziervögel. Ungiftig für Schildkröten und Jemenchamäleon.",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0228_vet.htm"
      }
     }
    ],
@@ -18246,10 +18250,10 @@
     },
     {
      "group": "cat",
-     "level": "safe",
+     "level": "caution",
      "evidence": {
-      "quote": "Scientific Name: Beaucarnea recurvata Family: Agavaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
-      "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pony-tail"
+      "quote": "Eine Katze musste mehr als 24 Stunden lang heftig erbrechen, nachdem sie an einer Beaucarnea gefressen hatte (Tox Info Suisse).",
+      "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0191_vet.htm"
      }
     },
     {
@@ -18261,14 +18265,6 @@
      }
     },
     {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
-    },
-    {
      "group": "bird",
      "level": "safe",
      "evidence": {
@@ -18277,8 +18273,13 @@
      }
     }
    ],
-   "signs": [],
-   "signsEvidence": null
+   "signs": [
+    "vomiting"
+   ],
+   "signsEvidence": {
+    "quote": "Eine Katze musste mehr als 24 Stunden lang heftig erbrechen, nachdem sie an einer Beaucarnea gefressen hatte (Tox Info Suisse).",
+    "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0191_vet.htm"
+   }
   },
   {
    "id": "lipstick-plant",
@@ -18296,9 +18297,7 @@
     "fr": [
      "plante rouge à lèvres"
     ],
-    "en": [
-     "basket plant"
-    ],
+    "en": [],
     "es": [
      "aeschynanthus",
      "planta lápiz de labios"
@@ -18337,14 +18336,6 @@
      "evidence": {
       "quote": "Scientific Name: Aeschynanthus humilis Family: Gesneraceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lipstick-plant"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -18396,14 +18387,6 @@
      "evidence": {
       "quote": "Scientific Name: Sinningia speciosa Family: Gesneriaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/gloxinia"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -18460,14 +18443,6 @@
      "evidence": {
       "quote": "Scientific Name: Neoregalia spp. Family: Bromiliaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/blushing-bromeliad"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -18527,14 +18502,6 @@
       "quote": "Scientific Name: Guzmania lingulata minor Family: Bromeliaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/orange-star"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -18592,14 +18559,6 @@
       "quote": "Scientific Name: Musa acuminata Family: Musaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/banana"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -18630,7 +18589,8 @@
      "dionea"
     ],
     "pt": [
-     "vênus-papa-moscas"
+     "vénus-papa-moscas",
+     "apanha-moscas"
     ]
    },
    "species": [
@@ -18656,14 +18616,6 @@
      "evidence": {
       "quote": "Scientific Name: Dionaea muscipula Family: Droseraceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/venus-fly-trap"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -18885,7 +18837,7 @@
     "es": "Alegría de la casa",
     "de": "Fleißiges Lieschen",
     "it": "Fior di vetro",
-    "pt": "Beijinho"
+    "pt": "Impatiens"
    },
    "aliases": {
     "fr": [
@@ -18908,8 +18860,8 @@
      "balsamina"
     ],
     "pt": [
-     "maria-sem-vergonha",
-     "impatiens"
+     "não-me-toques",
+     "maria-sem-vergonha"
     ]
    },
    "species": [
@@ -18951,7 +18903,7 @@
     "es": "Astromelia",
     "de": "Inkalilie",
     "it": "Alstroemeria",
-    "pt": "Astromélia"
+    "pt": "Alstroeméria"
    },
    "aliases": {
     "fr": [
@@ -18972,7 +18924,9 @@
     "it": [
      "giglio degli Incas"
     ],
-    "pt": []
+    "pt": [
+     "astromélia"
+    ]
    },
    "species": [
     {
@@ -19083,23 +19037,20 @@
     "es": "Malva real",
     "de": "Stockrose",
     "it": "Malvone",
-    "pt": "Malva-rosa"
+    "pt": "Malva-real"
    },
    "aliases": {
     "fr": [
      "passerose"
     ],
     "en": [],
-    "es": [
-     "malvarrosa"
-    ],
+    "es": [],
     "de": [
      "Stockmalve"
     ],
-    "it": [
-     "malvarosa"
-    ],
+    "it": [],
     "pt": [
+     "malva-da-índia",
      "alceia"
     ]
    },
@@ -19158,7 +19109,7 @@
     "es": "Aciano",
     "de": "Kornblume",
     "it": "Fiordaliso",
-    "pt": "Centáurea"
+    "pt": "Fidalguinhos"
    },
    "aliases": {
     "fr": [
@@ -19176,7 +19127,7 @@
     "it": [],
     "pt": [
      "escovinha",
-     "fidalguinhos"
+     "centáurea-azul"
     ]
    },
    "species": [
@@ -19246,9 +19197,7 @@
     "it": [
      "vite d'appartamento"
     ],
-    "pt": [
-     "uva-de-salão"
-    ]
+    "pt": []
    },
    "species": [
     {
@@ -19273,14 +19222,6 @@
      "evidence": {
       "quote": "Scientific Name: Cissus rhombifolia Family: Vitaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/grape-ivy"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],
@@ -19413,7 +19354,6 @@
     ],
     "en": [
      "Krauss's spikemoss",
-     "club moss",
      "selaginella"
     ],
     "es": [
@@ -19449,14 +19389,6 @@
       "quote": "Scientific Name: Selaginella kraussiana Family: Selaginellaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/moss-fern"
      }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
-     }
     }
    ],
    "signs": [],
@@ -19472,7 +19404,7 @@
     "es": "Peperomia sandía",
     "de": "Wassermelonen-Peperomie",
     "it": "Peperomia anguria",
-    "pt": "Peperômia-melancia"
+    "pt": "Peperómia-melancia"
    },
    "aliases": {
     "fr": [
@@ -19505,14 +19437,6 @@
      "evidence": {
       "quote": "Scientific Name: Peperomia argyreia Family: Piperaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats",
       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/watermelon-peperomia"
-     }
-    },
-    {
-     "group": "rabbit",
-     "level": "caution",
-     "evidence": {
-      "quote": "All house plants should be considered toxic. There is such a huge variety it's impossible to list them all. Few are safe, and it's far better to consider them all dangerous",
-      "url": "https://rabbitwelfare.co.uk/poisonous-plants"
      }
     }
    ],

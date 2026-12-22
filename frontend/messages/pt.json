@@ -1403,7 +1403,9 @@
     "speciesSearchDescription": "Pesquise uma espécie e abra a sua ficha: alimentação, habitat, comportamento, saúde e legislação, com fontes.",
     "communityTitle": "Comunidade",
     "habitatTitle": "Oficina de habitats: aquário e terrário em 3D",
-    "habitatDescription": "Aquário ou terrário em 3D, à escala, com valores a manter consoante o tamanho e lista do equipamento, tudo com fontes. Acesso livre, sem conta."
+    "habitatDescription": "Aquário ou terrário em 3D, à escala, com valores a manter consoante o tamanho e lista do equipamento, tudo com fontes. Acesso livre, sem conta.",
+    "dangersTitle": "É tóxico para o meu animal? Alimentos, plantas, medicamentos",
+    "dangersDescription": "Chocolate, lírios, uvas, ibuprofeno: o que dizem as fontes sobre cães, gatos, coelhos e outros animais, os sinais possíveis e o número a que ligar."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -3316,7 +3318,264 @@
     "label": "Secção Espécies",
     "sheets": "Fichas de espécies",
     "habitat": "Oficina de habitats",
+    "dangers": "Perigos",
     "guides": "Guias",
     "quiz": "Quiz"
+  },
+  "dangers": {
+    "title": "É perigoso para o seu animal?",
+    "lead": "Procure um alimento, uma planta, um medicamento ou um produto. A resposta depende do animal, e cada fonte está citada.",
+    "call": {
+      "title": "Se o ingeriu, ligue para",
+      "titleVet": "Se o ingeriu, ligue a um veterinário",
+      "strip": "Se o ingeriu",
+      "action": "Ligar para {name}: {number}",
+      "never": "Não o faça vomitar nem lhe dê nada.",
+      "neverSource": "Indicação do centro antivenenos belga:",
+      "openNow": "Aberto agora",
+      "closedNow": "Fechado agora",
+      "animalsOnly": "Centro só para animais",
+      "alsoAnimals": "Centro para pessoas, que também responde sobre animais",
+      "vetFirst": "Este centro pede que ligue primeiro ao seu veterinário.",
+      "country": "País",
+      "otherCountry": "Outro país",
+      "more": "{count, plural, one {Outro centro} other {Outros centros}}",
+      "vetAnd": "{count, plural, =0 {E o seu veterinário} other {O seu veterinário e outros números}}",
+      "noCentre": "Não foi confirmado nenhum centro antivenenos aberto a donos de animais neste país.",
+      "hours": {
+        "always": "Dia e noite, todos os dias",
+        "daily0830": "Todos os dias, das 8h30 à meia-noite",
+        "weekdays8to16": "Para animais: 8h–16h nos dias úteis, 10h–16h ao fim de semana e feriados",
+        "unknown": "Horário para animais não indicado"
+      },
+      "cost": {
+        "free": "Chamada gratuita",
+        "unknown": "Custo não indicado pelo centro",
+        "consultation_fee": "Consulta paga"
+      }
+    },
+    "animal": "Para que animal?",
+    "anyAnimal": "Todos os animais",
+    "myAnimals": "Os meus animais",
+    "myAnimalsAll": "Todos os meus animais ({names})",
+    "byGroup": "Por grupo",
+    "chooseAnimal": "Escolha o seu animal: o que um cão tolera pode ser perigoso para um gato ou um coelho.",
+    "search": "O que quer verificar?",
+    "searchHint": "Por exemplo, uvas, lírio, ibuprofeno ou anticongelante.",
+    "clear": "Limpar a pesquisa",
+    "filter": "Categoria",
+    "kinds": {
+      "all": "Tudo",
+      "food": "Alimentos",
+      "plant": "Plantas",
+      "medicine": "Medicamentos",
+      "household": "Casa",
+      "other": "Outros"
+    },
+    "groups": {
+      "dog": "Cão",
+      "cat": "Gato",
+      "rabbit": "Coelho",
+      "rodent": "Roedor",
+      "ferret": "Furão",
+      "horse": "Cavalo",
+      "bird": "Ave",
+      "reptile": "Réptil",
+      "amphibian": "Anfíbio",
+      "fish": "Peixe",
+      "invertebrate": "Inseto, aracnídeo, crustáceo, caracol",
+      "other": "Outro animal"
+    },
+    "target": {
+      "dog": "cães",
+      "cat": "gatos",
+      "rabbit": "coelhos",
+      "rodent": "roedores",
+      "ferret": "furões",
+      "horse": "cavalos",
+      "bird": "aves",
+      "reptile": "répteis",
+      "amphibian": "anfíbios",
+      "fish": "peixes",
+      "invertebrate": "invertebrados",
+      "other": "este animal"
+    },
+    "level": {
+      "dangerous": "Perigoso",
+      "caution": "Cuidado",
+      "safe_small": "Pequena quantidade admitida",
+      "safe": "Sem perigo segundo a fonte",
+      "unknown": "Sem fonte"
+    },
+    "answer": {
+      "dangerous": "Perigoso para {animal}",
+      "caution": "Cuidado para {animal}",
+      "safe_small": "Pequena quantidade admitida para {animal}",
+      "safe": "Sem perigo para {animal}, segundo a fonte",
+      "unknown": "Sem fonte para {animal}"
+    },
+    "anyLevel": {
+      "dangerous": "Perigoso para pelo menos um animal",
+      "caution": "Cuidado para pelo menos um animal",
+      "unknown": "Sem fonte para pelo menos um animal",
+      "safe_small": "Pequena quantidade admitida, conforme o animal",
+      "safe": "Sem perigo segundo a fonte, para os animais indicados"
+    },
+    "unknownAdvice": "Isso não prova que não haja perigo. Mantenha-o fora do seu alcance e pergunte ao seu veterinário.",
+    "notes": {
+      "rabbitPlants": "Para um coelho, a Rabbit Welfare Association aconselha a considerar tóxicas todas as plantas de interior.",
+      "safePlants": "Isto aplica-se a pequenas quantidades e a uma planta não tratada.",
+      "rodents": "As fontes falam muitas vezes de uma única espécie de roedor. Abra a fonte para verificar a sua."
+    },
+    "details": {
+      "signs": "Sinais possíveis, por vezes descritos noutra espécie",
+      "noSigns": "A fonte não descreve sinais. Não espere por eles para ligar.",
+      "delay": "Prazo",
+      "others": "Para outros animais",
+      "levels": "Conforme o animal",
+      "sources": "{count, plural, one {Ler a fonte:} other {Ler as fontes:}}",
+      "share": "Partilhar esta ficha",
+      "copied": "Link copiado",
+      "copyFailed": "Não foi possível copiar: o endereço é {url}",
+      "via": "Encontrado com «{name}»"
+    },
+    "results": {
+      "count": "{count, plural, one {# ficha} other {# fichas}}",
+      "title": "Resultados para «{query}»",
+      "others": "Outras fichas",
+      "close": "Nada exato para «{query}». Talvez procurasse:",
+      "none": "Não temos ficha sobre «{query}»",
+      "noneInKind": "Nenhuma ficha nesta categoria.",
+      "browse": "Todas as fichas"
+    },
+    "about": {
+      "title": "Como ler estas fichas",
+      "levels": "Cada ficha assenta numa fonte citada, para o grupo de animais indicado. Muitas dizem apenas «tóxico»: a diferença entre «perigoso» e «cuidado» é a nossa leitura. Uma fonte pode referir-se a uma parte da planta, a uma dose ou a uma forma do produto: abra-a para ver os detalhes.",
+      "signs": "Os sinais são os que a fonte descreve, por vezes noutra espécie. Podem surgir tarde: não espere por eles para ligar.",
+      "plants": "Um mesmo nome comum pode designar várias plantas. Compare o nome latino com a etiqueta."
+    },
+    "print": {
+      "button": "Imprimir a lista para o frigorífico",
+      "share": "Partilhar a lista para o frigorífico",
+      "shareFailed": "Não foi possível partilhar a lista. Tente novamente.",
+      "title": "Manter longe: perigoso para {animal}",
+      "note": "O que não consta desta lista pode ser perigoso. Detalhes e fontes: {url}"
+    },
+    "link": {
+      "label": "Alimentos e plantas a evitar"
+    }
+  },
+  "dangersData": {
+    "signs": {
+      "vomiting": "vómitos",
+      "diarrhoea": "diarreia",
+      "seizures": "convulsões",
+      "tremors": "tremores",
+      "ataxia": "andar cambaleante",
+      "lethargy": "letargia",
+      "loss_of_appetite": "perda de apetite",
+      "breathing_difficulty": "dificuldade em respirar",
+      "weakness": "fraqueza",
+      "depression": "prostração",
+      "drooling": "salivação excessiva",
+      "hyperthermia": "temperatura demasiado alta",
+      "abdominal_pain": "dor abdominal",
+      "thirst": "sede invulgar",
+      "kidney_failure": "insuficiência renal",
+      "fast_heart_rate": "batimento cardíaco acelerado",
+      "blockage": "obstrução da garganta ou do intestino",
+      "bleeding": "hemorragias",
+      "abnormal_heart_rhythm": "ritmo cardíaco anormal",
+      "sudden_death": "morte súbita",
+      "low_blood_sugar": "descida do açúcar no sangue",
+      "liver_failure": "insuficiência hepática",
+      "anaemia": "anemia",
+      "bloating": "barriga inchada",
+      "burns": "queimaduras",
+      "oral_irritation": "irritação da boca",
+      "skin_irritation": "irritação da pele",
+      "swallowing_difficulty": "dificuldade em engolir",
+      "dilated_pupils": "pupilas dilatadas"
+    },
+    "delays": {
+      "chocolate": "Os sinais surgem geralmente entre 6 e 12 horas após a ingestão.",
+      "grape-raisin": "No cão, os vómitos ou a diarreia começam geralmente entre 6 e 12 horas após a ingestão.",
+      "tamarind": "Os vómitos ou a diarreia começam geralmente entre 6 e 12 horas após a ingestão.",
+      "onion-garlic": "Os sinais de anemia podem demorar vários dias a surgir.",
+      "xylitol": "No cão, os sinais de descida do açúcar no sangue podem começar em 30 minutos ou demorar até 12 a 18 horas.",
+      "avocado": "Nos mamíferos e nas aves, o coração pode ser afetado em 24 a 48 horas.",
+      "macadamia-nut": "O cão mostra geralmente sinais nas 12 horas após a ingestão.",
+      "alcohol": "Os sinais começam, em geral, entre 30 e 60 minutos após a ingestão.",
+      "salt": "No cão, os vómitos começam nas horas seguintes à ingestão.",
+      "wild-mushrooms": "Algumas toxinas atuam em 15 a 30 minutos. Outras não dão qualquer sinal durante um período que pode chegar às 24 horas.",
+      "mouldy-food": "Os sinais podem começar em 1 a 2 horas, ou só após várias horas.",
+      "fireflies": "A morte ocorre muitas vezes em poucas horas.",
+      "paracetamol": "No gato, o sangue altera-se em poucas horas.",
+      "permethrin": "No gato, os sinais podem surgir em algumas horas ou demorar até 72 horas.",
+      "fipronil": "As convulsões podem começar cerca de duas horas após a exposição, ou até 20 dias mais tarde.",
+      "minoxidil": "Os sinais surgem geralmente entre 45 minutos e algumas horas.",
+      "vitamin-d": "Com um creme de calcipotriol, os sinais surgem geralmente entre 24 e 36 horas após a ingestão.",
+      "nasal-decongestants": "Os sinais surgem geralmente entre 30 minutos e 4 horas após a ingestão.",
+      "amitraz-collar": "Os sinais surgem geralmente entre 30 minutos e 2 horas após a ingestão.",
+      "cannabis": "Os sinais surgem 1 a 2 horas após a ingestão, até 4 horas num cão em jejum.",
+      "antifreeze": "No cão e no gato, os primeiros sinais surgem entre 30 minutos e 12 horas após a ingestão.",
+      "essential-oils": "Os sinais surgem em minutos ou horas.",
+      "potpourri-fabric-softener": "Se o produto foi lambido ou engolido, os sinais surgem em 6 a 12 horas.",
+      "anticoagulant-rodenticide": "As hemorragias notam-se geralmente 3 a 7 dias após a ingestão.",
+      "bromethalin": "No cão, doses elevadas podem causar convulsões em 4 a 36 horas.",
+      "phosphide-baits": "Os sinais podem surgir em minutos ou, raramente, demorar até 24 horas.",
+      "slug-pellets": "No cão, os sinais neurológicos surgem entre 30 minutos e 6 horas após a ingestão.",
+      "nicotine": "Os sinais surgem, em geral, entre 15 minutos e uma hora após a ingestão.",
+      "ptfe-fumes": "O PTFE sobreaquecido pode matar uma ave pequena em poucos minutos.",
+      "zinc": "Os sinais digestivos podem surgir em minutos, várias horas ou mesmo vários dias.",
+      "iron-products": "Os sinais surgem geralmente nas 6 horas após a exposição."
+    },
+    "vets": {
+      "FR": "O seu veterinário deve responder a qualquer pedido, diretamente ou encaminhando para um colega.",
+      "BE": "Ligue ao seu veterinário assim que suspeitar de uma intoxicação.",
+      "LU": "O Collège vétérinaire publica a lista dos veterinários de serviço.",
+      "CH": "Contacte a sua clínica veterinária. A Sociedade dos Veterinários Suíços ajuda a encontrar uma perto de si.",
+      "DE": "Ligue primeiro a um veterinário, no consultório ou na clínica: a Alemanha não tem um centro antivenenos só para animais.",
+      "AT": "Ligue ao seu veterinário. Em Viena, a clínica universitária Vetmeduni atende urgências de pequenos animais dia e noite.",
+      "ES": "Também pode ir diretamente a um centro veterinário.",
+      "IT": "Contacte de imediato o seu veterinário: poucas horas podem mudar o prognóstico.",
+      "PT": "Procure um hospital veterinário: a lei obriga-o a ter um serviço permanente de urgências. A DGAV publica a lista dos centros autorizados.",
+      "GB": "Todas as clínicas veterinárias do Reino Unido prestam primeiros socorros dia e noite. Ligue à sua para saber qual é o serviço de urgência.",
+      "IE": "Contacte sem demora o seu veterinário ou o respetivo serviço de urgência.",
+      "NL": "Ligue de imediato ao seu veterinário, com a embalagem ou a etiqueta da planta à mão. Fora do horário, ligue ao serviço de urgência antes de sair.",
+      "US": "Ligue ao seu veterinário. Se não atender, contacte a clínica veterinária de urgência mais próxima.",
+      "CA": "Em caso de intoxicação, procure de imediato ajuda veterinária.",
+      "OTHER": "Ligue ao seu veterinário ou à clínica veterinária de urgência mais próxima."
+    },
+    "services": {
+      "antipoisons-be": {
+        "note": "As pessoas têm prioridade."
+      },
+      "antipoisons-lu": {
+        "note": "Centro belga, as pessoas têm prioridade."
+      },
+      "toxinfo": {
+        "note": "Do estrangeiro: +41 44 251 51 51."
+      },
+      "muenchen": {
+        "note": "As pessoas têm prioridade: responde sobre animais quando pode."
+      },
+      "bonn": {
+        "note": "Os animais são atendidos depois das pessoas."
+      },
+      "milano": {
+        "note": "O centro pede a identificação de quem liga."
+      },
+      "animalpoisonline": {
+        "cost": "35 £ nos dias úteis das 8h às 20h, 45 £ no restante horário, com cartão",
+        "note": "Colapso, coma, convulsões ou dificuldade em respirar: ligue diretamente ao seu veterinário."
+      },
+      "aspca": {
+        "cost": "A consulta pode ser cobrada"
+      },
+      "petpoison": {
+        "cost": "99 USD por caso, acompanhamento incluído"
+      }
+    }
   }
 }

@@ -73,7 +73,7 @@ function buildItems({ foods, plants }) {
 
   const publish = (entry, id) => {
     if (!KINDS.includes(entry.kind)) fail(`rubrique inconnue ${entry.kind} (${entry.id})`);
-    const names = Object.fromEntries(LOCALES.map((l) => [l, entry.names?.[l]?.trim() || fail(`nom ${l} manquant (${entry.id})`)]));
+    const names = Object.fromEntries(LOCALES.map((l) => [l, entry.names?.[l]?.trim().replaceAll("'", '’') || fail(`nom ${l} manquant (${entry.id})`)]));
     if (entry.kind === 'plant' && !entry.scientificName?.trim()) fail(`nom latin manquant (${entry.id})`);
     const aliases = Object.fromEntries(
       LOCALES.map((l) => {

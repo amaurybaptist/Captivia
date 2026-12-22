@@ -1403,7 +1403,9 @@
     "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihren Steckbrief: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
     "communityTitle": "Community",
     "habitatTitle": "Habitatplaner: Aquarium und Terrarium in 3D",
-    "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar."
+    "habitatDescription": "Aquarium oder Terrarium maßstabsgetreu in 3D: Werte passend zur Beckengröße und eine Materialliste mit Quellen. Ohne Konto nutzbar.",
+    "dangersTitle": "Ist das giftig für mein Tier? Futter, Pflanzen, Medikamente",
+    "dangersDescription": "Schokolade, Lilien, Weintrauben, Ibuprofen: Was die Quellen für Hunde, Katzen, Kaninchen und andere Tiere sagen, mögliche Anzeichen und die Nummer für den Notfall."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -3316,7 +3318,264 @@
     "label": "Bereich Arten",
     "sheets": "Steckbriefe",
     "habitat": "Habitatplaner",
+    "dangers": "Gefahren",
     "guides": "Ratgeber",
     "quiz": "Quiz"
+  },
+  "dangers": {
+    "title": "Ist das gefährlich für Ihr Tier?",
+    "lead": "Suchen Sie ein Lebensmittel, eine Pflanze, ein Medikament oder ein Produkt. Die Antwort hängt vom Tier ab, und jede Quelle ist angegeben.",
+    "call": {
+      "title": "Wenn Ihr Tier davon gefressen hat, rufen Sie an",
+      "titleVet": "Wenn Ihr Tier davon gefressen hat, rufen Sie eine Tierarztpraxis an",
+      "strip": "Wenn Ihr Tier davon gefressen hat",
+      "action": "{name} anrufen: {number}",
+      "never": "Nicht zum Erbrechen bringen, nichts eingeben.",
+      "neverSource": "Empfehlung der belgischen Giftnotrufzentrale:",
+      "openNow": "Jetzt erreichbar",
+      "closedNow": "Jetzt nicht erreichbar",
+      "animalsOnly": "Beratung nur für Tiere",
+      "alsoAnimals": "Giftnotruf für Menschen, der auch zu Tieren berät",
+      "vetFirst": "Diese Stelle bittet darum, zuerst die Tierarztpraxis anzurufen.",
+      "country": "Land",
+      "otherCountry": "Anderes Land",
+      "more": "{count, plural, one {Eine weitere Stelle} other {Weitere Stellen}}",
+      "vetAnd": "{count, plural, =0 {Und Ihre Tierarztpraxis} other {Tierarztpraxis und weitere Nummern}}",
+      "noCentre": "Für dieses Land ist kein Giftnotruf bestätigt, der Tierhaltende berät.",
+      "hours": {
+        "always": "Rund um die Uhr, jeden Tag",
+        "daily0830": "Täglich von 8:30 Uhr bis Mitternacht",
+        "weekdays8to16": "Für Tiere: werktags 8 bis 16 Uhr, an Wochenenden und Feiertagen 10 bis 16 Uhr",
+        "unknown": "Zeiten für Tiere nicht angegeben"
+      },
+      "cost": {
+        "free": "Kostenlos",
+        "unknown": "Kosten nicht angegeben",
+        "consultation_fee": "Kostenpflichtige Beratung"
+      }
+    },
+    "animal": "Für welches Tier?",
+    "anyAnimal": "Alle Tiere",
+    "myAnimals": "Meine Tiere",
+    "myAnimalsAll": "Alle meine Tiere ({names})",
+    "byGroup": "Nach Gruppe",
+    "chooseAnimal": "Wählen Sie Ihr Tier: Was ein Hund verträgt, kann für Katze oder Kaninchen gefährlich sein.",
+    "search": "Was möchten Sie prüfen?",
+    "searchHint": "Zum Beispiel Weintrauben, Lilie, Ibuprofen oder Frostschutzmittel.",
+    "clear": "Suche löschen",
+    "filter": "Bereich",
+    "kinds": {
+      "all": "Alle",
+      "food": "Lebensmittel",
+      "plant": "Pflanzen",
+      "medicine": "Medikamente",
+      "household": "Haushalt",
+      "other": "Sonstiges"
+    },
+    "groups": {
+      "dog": "Hund",
+      "cat": "Katze",
+      "rabbit": "Kaninchen",
+      "rodent": "Nagetier",
+      "ferret": "Frettchen",
+      "horse": "Pferd",
+      "bird": "Vogel",
+      "reptile": "Reptil",
+      "amphibian": "Amphibie",
+      "fish": "Fisch",
+      "invertebrate": "Insekt, Spinnentier, Krebstier, Schnecke",
+      "other": "Anderes Tier"
+    },
+    "target": {
+      "dog": "Hunde",
+      "cat": "Katzen",
+      "rabbit": "Kaninchen",
+      "rodent": "Nagetiere",
+      "ferret": "Frettchen",
+      "horse": "Pferde",
+      "bird": "Vögel",
+      "reptile": "Reptilien",
+      "amphibian": "Amphibien",
+      "fish": "Fische",
+      "invertebrate": "Wirbellose",
+      "other": "dieses Tier"
+    },
+    "level": {
+      "dangerous": "Gefährlich",
+      "caution": "Vorsicht",
+      "safe_small": "Kleine Menge erlaubt",
+      "safe": "Laut Quelle ungefährlich",
+      "unknown": "Keine Quelle"
+    },
+    "answer": {
+      "dangerous": "Gefährlich für {animal}",
+      "caution": "Vorsicht bei {animal}",
+      "safe_small": "Kleine Menge erlaubt für {animal}",
+      "safe": "Laut Quelle ungefährlich für {animal}",
+      "unknown": "Keine Quelle für {animal}"
+    },
+    "anyLevel": {
+      "dangerous": "Für mindestens ein Tier gefährlich",
+      "caution": "Bei mindestens einem Tier Vorsicht",
+      "unknown": "Für mindestens ein Tier keine Quelle",
+      "safe_small": "Kleine Menge erlaubt, je nach Tier",
+      "safe": "Laut Quelle ungefährlich, für die genannten Tiere"
+    },
+    "unknownAdvice": "Das beweist nicht, dass keine Gefahr besteht. Halten Sie es außer Reichweite und fragen Sie Ihre Tierarztpraxis.",
+    "notes": {
+      "rabbitPlants": "Für Kaninchen rät die Rabbit Welfare Association, alle Zimmerpflanzen als giftig zu betrachten.",
+      "safePlants": "Das gilt für kleine Mengen und eine unbehandelte Pflanze.",
+      "rodents": "Quellen beziehen sich oft auf eine einzige Nagetierart. Prüfen Sie in der Quelle, ob Ihre gemeint ist."
+    },
+    "details": {
+      "signs": "Mögliche Anzeichen, teils bei einer anderen Tierart beschrieben",
+      "noSigns": "Die Quelle beschreibt keine Anzeichen. Warten Sie mit dem Anruf nicht, bis Sie welche sehen.",
+      "delay": "Zeitraum",
+      "others": "Für andere Tiere",
+      "levels": "Je nach Tier",
+      "sources": "{count, plural, one {Quelle lesen:} other {Quellen lesen:}}",
+      "share": "Diesen Eintrag teilen",
+      "copied": "Link kopiert",
+      "copyFailed": "Kopieren nicht möglich: Die Adresse lautet {url}",
+      "via": "Gefunden über „{name}“"
+    },
+    "results": {
+      "count": "{count, plural, one {# Eintrag} other {# Einträge}}",
+      "title": "Ergebnisse für „{query}“",
+      "others": "Weitere Einträge",
+      "close": "Kein genauer Treffer für „{query}“. Vielleicht meinten Sie:",
+      "none": "Zu „{query}“ haben wir keinen Eintrag",
+      "noneInKind": "Kein Eintrag in diesem Bereich.",
+      "browse": "Alle Einträge"
+    },
+    "about": {
+      "title": "So lesen Sie diese Einträge",
+      "levels": "Jeder Eintrag stützt sich auf eine angegebene Quelle für die genannte Tiergruppe. Viele sagen nur „giftig“: Der Unterschied zwischen „gefährlich“ und „Vorsicht“ ist unsere Einordnung. Eine Quelle kann sich auf einen Pflanzenteil, eine Dosis oder eine Produktform beziehen: Einzelheiten stehen dort.",
+      "signs": "Die Anzeichen sind die in der Quelle beschriebenen, manchmal bei einer anderen Tierart. Sie können spät auftreten: Warten Sie mit dem Anruf nicht darauf.",
+      "plants": "Ein Trivialname kann mehrere Pflanzen bezeichnen. Vergleichen Sie den lateinischen Namen mit dem Etikett."
+    },
+    "print": {
+      "button": "Liste für den Kühlschrank drucken",
+      "share": "Liste für den Kühlschrank teilen",
+      "shareFailed": "Die Liste konnte nicht geteilt werden. Versuchen Sie es erneut.",
+      "title": "Fernhalten: gefährlich für {animal}",
+      "note": "Was hier fehlt, ist nicht zwangsläufig ungefährlich. Einzelheiten und Quellen: {url}"
+    },
+    "link": {
+      "label": "Gefährliches Futter und Pflanzen"
+    }
+  },
+  "dangersData": {
+    "signs": {
+      "vomiting": "Erbrechen",
+      "diarrhoea": "Durchfall",
+      "seizures": "Krampfanfälle",
+      "tremors": "Zittern",
+      "ataxia": "schwankender Gang",
+      "lethargy": "starke Mattigkeit",
+      "loss_of_appetite": "Appetitlosigkeit",
+      "breathing_difficulty": "Atemnot",
+      "weakness": "Schwäche",
+      "depression": "Teilnahmslosigkeit",
+      "drooling": "starkes Speicheln",
+      "hyperthermia": "Überhitzung",
+      "abdominal_pain": "Bauchschmerzen",
+      "thirst": "ungewöhnlicher Durst",
+      "kidney_failure": "Nierenversagen",
+      "fast_heart_rate": "Herzrasen",
+      "blockage": "Verschluss von Rachen oder Darm",
+      "bleeding": "Blutungen",
+      "abnormal_heart_rhythm": "Herzrhythmusstörungen",
+      "sudden_death": "plötzlicher Tod",
+      "low_blood_sugar": "Unterzuckerung",
+      "liver_failure": "Leberversagen",
+      "anaemia": "Blutarmut",
+      "bloating": "aufgeblähter Bauch",
+      "burns": "Verätzungen oder Verbrennungen",
+      "oral_irritation": "Reizung im Maul",
+      "skin_irritation": "Hautreizung",
+      "swallowing_difficulty": "Schluckbeschwerden",
+      "dilated_pupils": "erweiterte Pupillen"
+    },
+    "delays": {
+      "chocolate": "Anzeichen treten meist innerhalb von 6 bis 12 Stunden nach der Aufnahme auf.",
+      "grape-raisin": "Beim Hund beginnen Erbrechen oder Durchfall meist innerhalb von 6 bis 12 Stunden nach der Aufnahme.",
+      "tamarind": "Erbrechen oder Durchfall beginnen meist innerhalb von 6 bis 12 Stunden nach der Aufnahme.",
+      "onion-garlic": "Anzeichen von Blutarmut zeigen sich mitunter erst nach mehreren Tagen.",
+      "xylitol": "Beim Hund kann eine Unterzuckerung schon nach 30 Minuten einsetzen oder sich erst nach bis zu 12 bis 18 Stunden zeigen.",
+      "avocado": "Bei Säugetieren und Vögeln kann das Herz innerhalb von 24 bis 48 Stunden geschädigt werden.",
+      "macadamia-nut": "Hunde zeigen meist innerhalb von 12 Stunden nach der Aufnahme Anzeichen.",
+      "alcohol": "Anzeichen beginnen in der Regel innerhalb von 30 bis 60 Minuten nach der Aufnahme.",
+      "salt": "Beim Hund beginnt das Erbrechen innerhalb einiger Stunden nach der Aufnahme.",
+      "wild-mushrooms": "Manche Pilzgifte wirken innerhalb von 15 bis 30 Minuten, andere verursachen bis zu 24 Stunden lang keine Anzeichen.",
+      "mouldy-food": "Anzeichen können innerhalb von 1 bis 2 Stunden oder erst nach mehreren Stunden beginnen.",
+      "fireflies": "Der Tod tritt oft innerhalb weniger Stunden ein.",
+      "paracetamol": "Bei der Katze verändert sich das Blut innerhalb weniger Stunden.",
+      "permethrin": "Bei der Katze können Anzeichen innerhalb von Stunden auftreten oder sich bis zu 72 Stunden verzögern.",
+      "fipronil": "Krampfanfälle können etwa zwei Stunden nach dem Kontakt beginnen oder erst bis zu 20 Tage später.",
+      "minoxidil": "Anzeichen treten meist innerhalb von 45 Minuten bis wenigen Stunden auf.",
+      "vitamin-d": "Bei Calcipotriol-Creme treten Anzeichen meist innerhalb von 24 bis 36 Stunden nach der Aufnahme auf.",
+      "nasal-decongestants": "Anzeichen treten meist 30 Minuten bis 4 Stunden nach der Aufnahme auf.",
+      "amitraz-collar": "Anzeichen treten meist 30 Minuten bis 2 Stunden nach der Aufnahme auf.",
+      "cannabis": "Anzeichen treten innerhalb von 1 bis 2 Stunden nach der Aufnahme auf, bei nüchternen Hunden nach bis zu 4 Stunden.",
+      "antifreeze": "Bei Hund und Katze treten die ersten Anzeichen 30 Minuten bis 12 Stunden nach der Aufnahme auf.",
+      "essential-oils": "Anzeichen entwickeln sich innerhalb von Minuten bis Stunden.",
+      "potpourri-fabric-softener": "Nach dem Lecken oder Schlucken treten Anzeichen innerhalb von 6 bis 12 Stunden auf.",
+      "anticoagulant-rodenticide": "Blutungen fallen meist 3 bis 7 Tage nach der Aufnahme auf.",
+      "bromethalin": "Beim Hund können hohe Dosen innerhalb von 4 bis 36 Stunden Krampfanfälle auslösen.",
+      "phosphide-baits": "Anzeichen können innerhalb von Minuten auftreten oder, selten, bis zu 24 Stunden auf sich warten lassen.",
+      "slug-pellets": "Beim Hund treten neurologische Anzeichen 30 Minuten bis 6 Stunden nach der Aufnahme auf.",
+      "nicotine": "Anzeichen treten in der Regel 15 Minuten bis eine Stunde nach der Aufnahme auf.",
+      "ptfe-fumes": "Überhitztes PTFE kann einen kleinen Vogel innerhalb weniger Minuten töten.",
+      "zinc": "Verdauungsstörungen können innerhalb von Minuten bis mehreren Stunden, sogar erst nach mehreren Tagen auftreten.",
+      "iron-products": "Anzeichen treten meist innerhalb von 6 Stunden nach dem Kontakt auf."
+    },
+    "vets": {
+      "FR": "Ihre Tierarztpraxis muss auf jede Anfrage reagieren, selbst oder durch Verweis an eine andere Praxis.",
+      "BE": "Rufen Sie bei Verdacht auf eine Vergiftung Ihre Tierarztpraxis an.",
+      "LU": "Das Collège vétérinaire veröffentlicht die Liste der diensthabenden Tierarztpraxen.",
+      "CH": "Wenden Sie sich an Ihre Tierarztpraxis. Die Gesellschaft Schweizer Tierärztinnen und Tierärzte hilft, eine in Ihrer Nähe zu finden.",
+      "DE": "Rufen Sie zuerst eine Tierarztpraxis oder Tierklinik an: In Deutschland gibt es keinen eigenen Giftnotruf für Tiere.",
+      "AT": "Rufen Sie Ihre Tierarztpraxis an. In Wien ist die Universitätsklinik der Vetmeduni im Notfall für Kleintiere rund um die Uhr erreichbar.",
+      "ES": "Sie können auch direkt eine Tierarztpraxis aufsuchen.",
+      "IT": "Wenden Sie sich sofort an Ihre Tierarztpraxis: Wenige Stunden können über die Heilungsaussichten entscheiden.",
+      "PT": "Suchen Sie ein „hospital veterinário“: Es muss nach portugiesischem Recht einen ständigen Notdienst anbieten. Die DGAV veröffentlicht die Liste der zugelassenen Zentren.",
+      "GB": "Jede Tierarztpraxis im Vereinigten Königreich leistet rund um die Uhr erste Hilfe. Rufen Sie Ihre an, um den Notdienst zu erfragen.",
+      "IE": "Wenden Sie sich unverzüglich an Ihre Tierarztpraxis oder deren Notdienst.",
+      "NL": "Rufen Sie sofort Ihre Tierarztpraxis an und halten Sie Verpackung oder Pflanzenetikett bereit. Außerhalb der Sprechzeiten rufen Sie den Notdienst an, bevor Sie losfahren.",
+      "US": "Rufen Sie Ihre Tierarztpraxis an. Ist sie nicht erreichbar, wenden Sie sich an die nächste Tier-Notfallklinik.",
+      "CA": "Holen Sie bei einer Vergiftung sofort tierärztliche Hilfe.",
+      "OTHER": "Rufen Sie Ihre Tierarztpraxis oder die nächste Tier-Notfallklinik an."
+    },
+    "services": {
+      "antipoisons-be": {
+        "note": "Menschen haben Vorrang."
+      },
+      "antipoisons-lu": {
+        "note": "Belgisches Zentrum, Menschen haben Vorrang."
+      },
+      "toxinfo": {
+        "note": "Aus dem Ausland: +41 44 251 51 51."
+      },
+      "muenchen": {
+        "note": "Menschen haben Vorrang, Fragen zu Tieren beantwortet die Stelle nach Möglichkeit."
+      },
+      "bonn": {
+        "note": "Tiere kommen erst nach Menschen an die Reihe."
+      },
+      "milano": {
+        "note": "Die Stelle fragt nach den Personalien der anrufenden Person."
+      },
+      "animalpoisonline": {
+        "cost": "35 £ montags bis freitags von 8 bis 20 Uhr, sonst 45 £, per Karte",
+        "note": "Kollaps, Koma, Krämpfe oder Atemnot: Rufen Sie direkt Ihre Tierarztpraxis an."
+      },
+      "aspca": {
+        "cost": "Es kann eine Beratungsgebühr anfallen"
+      },
+      "petpoison": {
+        "cost": "99 USD pro Fall, einschließlich Nachbetreuung"
+      }
+    }
   }
 }

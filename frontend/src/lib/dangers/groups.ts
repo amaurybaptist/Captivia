@@ -9,13 +9,16 @@ export function isDangerGroup(value: string | null | undefined): value is Danger
   return value === 'other' || (DANGER_GROUPS as readonly string[]).includes(value ?? '');
 }
 
-/** `/dangers`, avec le groupe et, s'il y a lieu, une fiche précise (identifiant stable, commun aux six langues). */
-export function dangersPath(group?: DangerGroup | null, item?: string): string {
-  const query = new URLSearchParams();
-  if (item) query.set('q', item);
-  if (group) query.set('groupe', group);
-  const text = query.toString();
-  return text ? `/dangers?${text}` : '/dangers';
+/** `/dangers`, avec les groupes choisis et, s'il y a lieu, une fiche précise (identifiant stable, commun aux six langues). */
+export function dangersPath(groups?: DangerGroup | readonly DangerGroup[] | null, query?: string): string {
+  const chosen = typeof groups === 'string' ? [groups] : (groups ?? []);
+  const params = [query ? `q=${encodeURIComponent(query)}` : '', chosen.length > 0 ? `groupe=${chosen.join(',')}` : ''].filter(Boolean);
+  return params.length > 0 ? `/dangers?${params.join('&')}` : '/dangers';
+}
+
+/** Groupes d'une adresse partagée ; les valeurs inconnues sont ignorées. */
+export function parseGroups(value: string | null | undefined): DangerGroup[] {
+  return [...new Set((value ?? '').split(',').filter(isDangerGroup))];
 }
 
 export interface DangerSpecies {

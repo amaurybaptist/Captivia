@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DANGER_ITEMS, DANGER_LEVELS, DANGER_LOCALES, DANGER_SOURCES, EMERGENCY, groupsByLevel, levelFor } from '../data';
-import { DANGER_GROUPS, dangerGroupOf, dangersPath, isDangerGroup } from '../groups';
+import { DANGER_ITEMS, DANGER_LEVELS, DANGER_LOCALES, DANGER_SOURCES, EMERGENCY, breakdown, levelFor, worstLevel } from '../data';
+import { DANGER_GROUPS, dangerGroupOf, dangersPath, isDangerGroup, parseGroups } from '../groups';
 import { emergencyCountry, guessCountry, isOpen, localTime } from '../emergency';
 import { buildIndex, normalizeText, searchDangers } from '../search';
 
@@ -47,12 +47,15 @@ describe('données publiées', () => {
     }
   });
 
-  it('sans animal choisi, montrent le niveau le plus grave', () => {
-    const lily = DANGER_ITEMS.find((item) => item.latin === 'Lilium spp.')!;
-    expect(levelFor(lily, 'cat')).toBe('dangerous');
-    expect(levelFor(lily, null)).toBe('dangerous');
-    expect(groupsByLevel(lily)[0].groups).toContain('cat');
-    expect(groupsByLevel(lily, 'cat').flatMap((entry) => entry.groups)).not.toContain('cat');
+  it('classent une fiche sur l’animal le plus exposé, et l’inconnu avant tout niveau rassurant', () => {
+    const lily = byId('lily');
+    expect(worstLevel(lily, [])).toBe('dangerous');
+    expect(worstLevel(lily, ['dog', 'cat'])).toBe('dangerous');
+    expect(breakdown(lily, ['cat'])).toEqual([{ level: 'dangerous', groups: ['cat'] }]);
+    const parlorPalm = DANGER_ITEMS.find((item) => item.levels.dog?.[0] === 'safe' && !item.levels.fish)!;
+    expect(worstLevel(parlorPalm, ['dog'])).toBe('safe');
+    expect(worstLevel(parlorPalm, ['dog', 'fish'])).toBe('unknown');
+    expect(breakdown(parlorPalm, ['dog', 'fish'])).toEqual([{ level: 'unknown', groups: ['fish'] }, { level: 'safe', groups: ['dog'] }]);
   });
 });
 
@@ -144,6 +147,10 @@ describe('groupe d’un animal', () => {
     expect(dangersPath()).toBe('/dangers');
     expect(dangersPath('cat')).toBe('/dangers?groupe=cat');
     expect(dangersPath('cat', 'chocolate')).toBe('/dangers?q=chocolate&groupe=cat');
+    expect(dangersPath(['dog', 'cat'])).toBe('/dangers?groupe=dog,cat');
+    expect(dangersPath(null, 'thé vert')).toBe('/dangers?q=th%C3%A9%20vert');
+    expect(parseGroups('dog,dragon,cat,dog')).toEqual(['dog', 'cat']);
+    expect(parseGroups(null)).toEqual([]);
     expect(isDangerGroup('cat')).toBe(true);
     expect(isDangerGroup('dragon')).toBe(false);
   });

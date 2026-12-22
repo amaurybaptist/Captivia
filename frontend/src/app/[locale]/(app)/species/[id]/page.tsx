@@ -1,5 +1,6 @@
 'use client';
 
+import { dangerGroupOf } from '@/lib/dangers/groups';
 import { guidePath } from '@/lib/guides';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 
@@ -32,6 +33,7 @@ import {
   cx,
   type IucnCategory,
 } from '@/components/ui';
+import { DangersLink } from '@/components/dangers/DangersLink';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
 import { useSpeciesPhoto } from '@/components/species/useSpeciesPhoto';
 import { ReviewedNote } from './_components/ReviewedNote';
@@ -285,6 +287,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
                   <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
                   {t('species.addAnimal')}
                 </Link>
+                <DangersLink group={dangerGroupOf(species)} variant="quiet" />
               </div>
             }
           />
