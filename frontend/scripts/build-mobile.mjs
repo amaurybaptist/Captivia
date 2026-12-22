@@ -48,6 +48,7 @@ const EXCLUDED = [
   'src/app/manifest.ts',
   'src/app/robots.ts',
   'src/app/sitemap.ts',
+  'src/app/[locale]/IntlProvider.tsx', // textes recopiés dans chaque page → un fichier par langue (overlay)
   // Page de présentation du site, remplacée par l'overlay qui ouvre l'accueil de l'app, et son
   // image Open Graph (next/og, lecture de fichier au build).
   'src/app/[locale]/(marketing)/page.tsx',
@@ -226,11 +227,42 @@ function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
 `;
 }
 
+/**
+ * Fichiers de `public/` sans usage dans l'app : service worker du Web Push (remplacé par les rappels et
+ * le push natifs), crédits rédigés pour le dépôt, et images AVIF. L'app n'utilise que les WebP
+ * (`src/content/photos.ts`), lus par toutes les WebViews visées, iOS 14 et 15 compris.
+ */
+function pruneOut() {
+  let bytes = 0;
+  for (const file of listFiles(OUT)) {
+    const rel = path.relative(OUT, file).split(path.sep).join('/');
+    if (rel !== 'sw.js' && !/^images\/.+\.(avif|md)$/.test(rel)) continue;
+    bytes += fs.statSync(file).size;
+    fs.rmSync(file);
+  }
+  log(`${(bytes / 1e6).toFixed(1)} Mo de fichiers propres au site retirés`);
+}
+
+/** Poids de l'export par dossier, du plus lourd au plus léger (Google Play refuse plus de 200 Mo). */
+function reportWeight() {
+  const sizes = new Map();
+  for (const file of listFiles(OUT)) {
+    const [top] = path.relative(OUT, file).split(path.sep);
+    sizes.set(top, (sizes.get(top) ?? 0) + fs.statSync(file).size);
+  }
+  const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} Mo`;
+  const total = [...sizes.values()].reduce((sum, size) => sum + size, 0);
+  const top = [...sizes].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  log(`poids de out/ : ${mb(total)} (${top.map(([name, size]) => `${name} ${mb(size)}`).join(', ')})`);
+}
+
 async function postProcess() {
   const { locales, defaultLocale } = readLocales();
   const missing = locales.filter((l) => !fs.existsSync(path.join(OUT, l, 'index.html')));
   if (missing.length) throw new Error(`Export incomplet : out/<locale>/index.html manquant pour ${missing.join(', ')}`);
   if (fs.existsSync(path.join(OUT, 'index.html'))) throw new Error('out/index.html existe déjà (route racine inattendue)');
+
+  pruneOut();
 
   const cspFor = cspFactory(await loadCspModule());
   const shimHash = scriptHash(PAGE_SHIM);
@@ -254,6 +286,7 @@ async function postProcess() {
     .sort();
   fs.writeFileSync(path.join(OUT, 'index.html'), bootstrapHtml({ locales, defaultLocale, routes, cspFor }));
   log(`${htmlFiles.length} page(s) HTML traitées, ${routes.length} route(s) par locale, amorce out/index.html écrite`);
+  reportWeight();
 }
 
 // --- main ----------------------------------------------------------------------------------------

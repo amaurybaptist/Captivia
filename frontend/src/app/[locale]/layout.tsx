@@ -2,14 +2,15 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
-import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '../../../i18n/routing';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { NativeWelcome } from '@/components/guest/NativeWelcome';
 import { NativeBridge } from '@/components/native/NativeBridge';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
+import { IntlProvider } from './IntlProvider';
 import '../globals.css';
 
 /*
@@ -93,19 +94,13 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  // Les textes de la landing sont rendus côté serveur : seuls `landing.search` (composant client
-  // de recherche) et `landing.photos` (textes alternatifs de `CommonsPhoto`, écrans de compte et
-  // essai) sont transmis au navigateur, pour ne pas alourdir chaque page de ~11 Ko.
-  const { landing, ...shared } = await getMessages({ locale });
-  const landingMessages = landing as Record<string, unknown> | undefined;
-  const messages = { ...shared, landing: { search: landingMessages?.search, photos: landingMessages?.photos } };
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}>
       <body className="min-h-screen flex flex-col w-full bg-paper text-ink font-sans antialiased">
         {/* Next injecte ce script dans le head ; le layout garde le head implicite pour l'hydratation Netlify. */}
         <Script src="/theme-init.js" strategy="beforeInteractive" />
-        <NextIntlClientProvider messages={messages}>
+        <IntlProvider locale={locale}>
           <AuthProvider>
             {/* Aucun cadre ici : chaque groupe de routes apporte le sien — (app) AppShell, (marketing)
                 MarketingFrame, (auth) AccountFrame — ; error.tsx et not-found.tsx portent MarketingFrame. */}
@@ -115,7 +110,7 @@ export default async function LocaleLayout({
             {/* App mobile : liens universels, rappels locaux, bouton retour Android (rien sur le web). */}
             <NativeBridge />
           </AuthProvider>
-        </NextIntlClientProvider>
+        </IntlProvider>
       </body>
     </html>
   );
