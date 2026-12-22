@@ -3,6 +3,7 @@ import { act, configure, fireEvent, render, screen, waitFor, within } from '@tes
 import { NextIntlClientProvider } from 'next-intl';
 import { renderToString } from 'react-dom/server';
 import de from '../../../../messages/de.json';
+import en from '../../../../messages/en.json';
 import fr from '../../../../messages/fr.json';
 import { useAuth } from '@/contexts/AuthContext';
 import { api } from '@/lib/api';
@@ -124,7 +125,7 @@ describe('la réponse', () => {
 
   it('ne présente jamais l’absence de source comme une absence de danger', async () => {
     const item = DANGER_ITEMS.find((entry) => !entry.levels.fish && entry.id === 'chocolate')!;
-    await open(`/dangers?groupe=fish&q=${item.id}`);
+    await open(`/dangers?groupe=fish&fiche=${item.id}`);
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe(item.names.fr);
     expect(answer()).toHaveTextContent('Rien de sourcé pour les poissons');
     expect(answer()).toHaveTextContent('Cela ne prouve pas qu’il n’y a pas de danger.');
@@ -133,14 +134,14 @@ describe('la réponse', () => {
   });
 
   it('ne prête pas au lapin les signes décrits chez le chat', async () => {
-    await open('/dangers?groupe=rabbit&q=lily');
+    await open('/dangers?groupe=rabbit&fiche=lily');
     expect(answer()).toHaveTextContent('Prudence pour le lapin');
-    expect(answer()).toHaveTextContent('Signes décrits chez le chat. La source n’en décrit pas chez le lapin');
+    expect(answer()).toHaveTextContent('Signes décrits chez le chat. Données manquantes dans la source chez le lapin');
     expect(answer()).not.toHaveTextContent('Signes possibles chez le lapin');
   });
 
   it('affiche le désaccord des sources, avec les deux sources à lire', async () => {
-    await open('/dangers?groupe=cat&q=spider-plant');
+    await open('/dangers?groupe=cat&fiche=spider-plant');
     expect(answer()).toHaveTextContent('Sources en désaccord pour le chat');
     expect(answer()).toHaveTextContent('Les sources se contredisent pour le chat.');
     expect(within(answer()).getByRole('link', { name: /merckvetmanual\.com/ })).toBeInTheDocument();
@@ -148,7 +149,7 @@ describe('la réponse', () => {
   });
 
   it('nomme le rongeur dont parle la source, au lieu de tous les rassurer', async () => {
-    await open('/dangers?groupe=rodent&q=carrot');
+    await open('/dangers?groupe=rodent&fiche=carrot');
     expect(answer()).toHaveTextContent('Petite quantité admise pour le cobaye');
     expect(answer()).not.toHaveTextContent('admise pour les rongeurs');
     // Recherche effacée : la liste, restée en attente, prend l'animal choisi et dit la même chose.
@@ -166,14 +167,14 @@ describe('la réponse', () => {
   });
 
   it('dit que « prudence » est un minimum quand le lapin n’a qu’une règle générale', async () => {
-    await open('/dangers?groupe=rabbit&q=sago-palm');
+    await open('/dangers?groupe=rabbit&fiche=sago-palm');
     expect(answer()).toHaveTextContent('« prudence » est un minimum');
   });
 
   it('un mot à plusieurs sens ne donne pas de verdict seul : la plus grave d’abord, et la raison', async () => {
     await open('/dangers?groupe=dog');
     search('palmier');
-    expect(await screen.findByText(/Ce mot peut désigner plusieurs fiches/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Ce mot peut désigner plusieurs fiches/)).toBeInTheDocument();
     expect(screen.queryByRole('article')).toBeNull();
     const shown = within(screen.getByRole('region', { name: /Résultats pour/ })).getAllByRole('listitem');
     expect(shown[0]).toHaveTextContent('Cycas');
@@ -199,7 +200,7 @@ describe('la réponse', () => {
   });
 
   it('rappelle la règle générale de l’association du lapin sur les plantes d’intérieur', async () => {
-    await open('/dangers?groupe=rabbit&q=sago-palm');
+    await open('/dangers?groupe=rabbit&fiche=sago-palm');
     expect(answer()).toHaveTextContent('considérer toutes les plantes d’intérieur comme toxiques');
     expect(within(answer()).getAllByRole('link', { name: /rabbitwelfare\.co\.uk/ }).length).toBeGreaterThan(0);
   });
@@ -229,8 +230,24 @@ describe('la réponse', () => {
     await waitFor(() => expect(window.location.search).toBe('?q=lys&groupe=cat'));
   });
 
+  it('un mot partagé reste une recherche : « bamboo » ne devient pas la réponse d’une seule plante', async () => {
+    await open('/dangers?q=bamboo&groupe=cat', { locale: 'en', messages: en as unknown as typeof fr });
+    expect(screen.getByRole('searchbox')).toHaveValue('bamboo');
+    expect(screen.queryByRole('article')).toBeNull();
+    // La prudence s'entend aussi, pas seulement le nombre de fiches.
+    expect(screen.getAllByRole('status').map((node) => node.textContent).join(' ')).toContain('The most serious come first');
+  });
+
+  it('un lien vers une fiche l’ouvre, même quand son nom en désigne plusieurs', async () => {
+    await open('/dangers?fiche=rose&groupe=cat');
+    expect(answer()).toHaveTextContent('Sans danger pour le chat');
+    await waitFor(() => expect(window.location.search).toBe('?fiche=rose&groupe=cat'));
+    search('rose ');
+    await waitFor(() => expect(screen.queryByRole('article')).toBeNull());
+  });
+
   it('se lit dans la langue de la personne, lien partagé compris', async () => {
-    await open('/dangers?q=chocolate&groupe=dog', { locale: 'de', messages: de as unknown as typeof fr });
+    await open('/dangers?fiche=chocolate&groupe=dog', { locale: 'de', messages: de as unknown as typeof fr });
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toMatch(/Schokolade/);
     expect(answer()).toHaveTextContent('Gefährlich für Hunde');
   });
@@ -267,6 +284,59 @@ describe('le choix de l’animal', () => {
     expect(answer()).toHaveTextContent('Rien de sourcé pour les reptiles');
   });
 
+  it('n’oublie aucun animal, même au-delà de douze espèces, et dit combien ne sont pas nommés', async () => {
+    mine(Array.from({ length: 14 }, (_, at) => ({ id: `a${at}`, name: `Nom${at}`, speciesId: String(at + 1) })));
+    await open();
+    await waitFor(() => expect(animal().selectedOptions[0]).toHaveTextContent('Tous mes animaux (Nom0, Nom1, Nom2 et +11)'));
+    expect(within(animal()).getByRole('option', { name: 'Nom13' })).toBeInTheDocument();
+  });
+
+  it('une espèce illisible ne fait pas passer l’animal restant pour le seul du compte', async () => {
+    mine([{ id: 'a', name: 'Moka', speciesId: '1' }, { id: 'b', name: 'Coco', speciesId: '2' }]);
+    (api.getSpecies as jest.Mock).mockImplementation(async (id: string) => {
+      if (id === '2') throw new Error('réseau');
+      return cat;
+    });
+    await open();
+    expect(await screen.findByRole('option', { name: 'Moka' })).toBeInTheDocument();
+    expect(animal().value).toBe('');
+    expect(screen.queryByRole('option', { name: /Tous mes animaux/ })).toBeNull();
+  });
+
+  it('les animaux du compte passent avant un ancien choix', async () => {
+    localStorage.setItem('captivia.dangers-group', 'dog');
+    mine([{ id: 'a', name: 'Moka', speciesId: '1' }, { id: 'b', name: 'Kiwi', speciesId: '2' }]);
+    await open();
+    await waitFor(() => expect(animal().value).toBe('mine'));
+    fireEvent.change(animal(), { target: { value: 'mine' } });
+    expect(localStorage.getItem('captivia.dangers-group')).toBeNull();
+  });
+
+  it('en attendant les animaux du compte, ne suppose pas l’ancien choix', async () => {
+    localStorage.setItem('captivia.dangers-group', 'dog');
+    mine([]);
+    (api.getMyAnimals as jest.Mock).mockReturnValue(new Promise(() => {}));
+    await open();
+    expect(animal()).toHaveValue('');
+  });
+
+  it('après une déconnexion, le menu dit le même animal que la réponse', async () => {
+    mine([{ id: 'a', name: 'Moka', speciesId: '1' }, { id: 'b', name: 'Kiwi', speciesId: '2' }]);
+    window.history.replaceState(null, '', '/dangers');
+    const { rerender } = render(page());
+    await waitFor(() => expect(animal().value).toBe('mine'));
+    fireEvent.change(animal(), { target: { value: 'a:a' } });
+    (useAuth as jest.Mock).mockReturnValue({ user: null, token: null });
+    rerender(page('fr', { ...fr }));
+    await waitFor(() => expect(animal()).toHaveValue('cat'));
+  });
+
+  it('sans rien à lister pour l’animal, l’impression garde la page', async () => {
+    await open('/dangers?groupe=amphibian');
+    expect(document.querySelector('.fridge')).toBeNull();
+    expect(document.querySelector('.dangers-page')).not.toHaveClass('noprint');
+  });
+
   it('garde le dernier groupe choisi pour la visite suivante', async () => {
     await open();
     fireEvent.change(animal(), { target: { value: 'bird' } });
@@ -285,6 +355,8 @@ it('imprime une liste par rubrique, avec le numéro et sans rien promettre du re
   await open('/dangers?groupe=cat');
   expect(screen.getByRole('button', { name: 'Imprimer la liste pour le frigo' })).toBeInTheDocument();
   const sheet = document.querySelector('.fridge') as HTMLElement;
+  // La réserve se lit sur la même page que le numéro, jamais seule sur la suivante.
+  expect(sheet.querySelector('.fridge-call + .fridge-note')).not.toBeNull();
   expect(sheet).toHaveTextContent('À garder loin : dangereux pour le chat');
   expect(sheet).toHaveTextContent('02 40 68 77 40');
   expect(sheet).toHaveTextContent('Lis Lilium spp.');

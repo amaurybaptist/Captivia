@@ -4802,7 +4802,7 @@
       "hours": {
         "always": "Giorno e notte, tutti i giorni",
         "daily0830": "Tutti i giorni, dalle 8:30 a mezzanotte",
-        "weekdays8to16": "Per gli animali: 8-16 nei giorni feriali, 10-16 nel fine settimana e nei festivi",
+        "weekdays8to16": "Per gli animali: 8-16 dal lunedì al venerdì, 10-16 nel fine settimana e nei festivi",
         "unknown": "Orari per gli animali non indicati"
       },
       "cost": {
@@ -4917,13 +4917,13 @@
     "details": {
       "signs": {
         "named": "Sintomi possibili {among}",
-        "elsewhere": "Sintomi descritti {among}. La fonte non ne descrive {mine}",
+        "elsewhere": "Sintomi descritti {among}. Dati mancanti nella fonte {mine}",
         "unspecified": "Sintomi possibili. La fonte non precisa in quale animale"
       },
       "noSigns": "La fonte non descrive sintomi. Non aspettare di vederli per chiamare.",
       "delay": {
         "named": "Tempo {among}",
-        "elsewhere": "Tempo descritto {among}, non {mine}",
+        "elsewhere": "Tempo descritto {among}. Dati mancanti nella fonte {mine}",
         "unspecified": "Tempo. La fonte non precisa per quale animale"
       },
       "others": "Per altri animali",
@@ -4998,7 +4998,7 @@
     },
     "delays": {
       "chocolate": "I sintomi compaiono di solito entro 6-12 ore dall’ingestione.",
-      "grape-raisin": "Nel cane, vomito o diarrea iniziano di solito entro 6-12 ore dall’ingestione.",
+      "grape-raisin": "Nel cane, vomito o diarrea iniziano di solito entro 6-12 ore dall’ingestione. L’insufficienza renale può arrivare qualche giorno dopo.",
       "tamarind": "Vomito o diarrea iniziano di solito entro 6-12 ore dall’ingestione.",
       "onion-garlic": "I sintomi di anemia possono comparire anche dopo diversi giorni.",
       "xylitol": "Nel cane, i sintomi di calo degli zuccheri possono iniziare entro 30 minuti o ritardare fino a 12-18 ore.",
@@ -5017,7 +5017,7 @@
       "nasal-decongestants": "I sintomi compaiono di solito da 30 minuti a 4 ore dopo l’ingestione.",
       "amitraz-collar": "I sintomi compaiono di solito da 30 minuti a 2 ore dopo l’ingestione.",
       "cannabis": "I sintomi compaiono entro 1-2 ore dall’ingestione, fino a 4 ore in un cane a digiuno.",
-      "antifreeze": "Nel cane e nel gatto, i primi sintomi compaiono da 30 minuti a 12 ore dopo l’ingestione.",
+      "antifreeze": "Nel cane e nel gatto, i primi sintomi compaiono da 30 minuti a 12 ore dopo l’ingestione. L’animale può sembrare migliorare e poi peggiorare molto dopo uno o due giorni.",
       "essential-oils": "I sintomi compaiono nel giro di minuti o ore.",
       "potpourri-fabric-softener": "Se il prodotto è stato leccato o ingerito, i sintomi compaiono entro 6-12 ore.",
       "anticoagulant-rodenticide": "I sanguinamenti si notano di solito 3-7 giorni dopo l’ingestione.",

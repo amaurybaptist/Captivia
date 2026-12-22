@@ -18,7 +18,7 @@ describe('données publiées', () => {
   it('gardent chaque fiche, chaque niveau sourcé et des identifiants uniques', () => {
     const ids = DANGER_ITEMS.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(source.foods.length + source.plants.length - 3);
+    expect(ids).toHaveLength(source.foods.length + source.plants.length - 5);
     for (const item of DANGER_ITEMS) {
       expect(Object.keys(item.levels).length).toBeGreaterThan(0);
       for (const [level, at] of Object.values(item.levels)) {
@@ -74,6 +74,28 @@ describe('ce que la source dit, et pour quel animal', () => {
     expect(signsFor(byId('monstera'), ['dog'])[0].signs).toContain('vomiting');
     expect(signsFor(byId('begonia'), ['dog'])).toEqual([{ about: 'named', groups: ['dog'], signs: ['vomiting', 'drooling'] }]);
     expect(signsFor(byId('begonia'), ['horse'])).toEqual([{ about: 'named', groups: ['horse'], signs: ['kidney_failure'] }]);
+  });
+
+  it('ne prête de vomissements à aucun animal qui ne vomit pas', () => {
+    for (const item of DANGER_ITEMS)
+      for (const { groups, signs } of item.signs) if (signs.includes('vomiting')) expect([item.id, groups.filter((group) => ['horse', 'rabbit', 'rodent'].includes(group))]).toEqual([item.id, []]);
+  });
+
+  it.each([
+    ['aspirin', 'dog', 'dangerous'],
+    ['raw-fish', 'cat', 'dangerous'],
+    ['weedkiller', 'dog', 'dangerous'],
+    ['caffeine', 'rabbit', 'dangerous'],
+    ['vitamin-d', 'reptile', 'dangerous'],
+    ['oak', 'dog', 'caution'],
+  ] as const)('%s, %s : au moins aussi grave que ce que dit la source', (id, group, level) => {
+    expect(levelFor(byId(id), group)).toBe(level);
+  });
+
+  it('un fruit et sa plante font une seule fiche, au niveau le plus prudent', () => {
+    expect(byId('banana-plant')).toBeUndefined();
+    expect(levelFor(byId('banana'), 'dog')).toBe('safe_small');
+    expect(levelFor(byId('strawberry'), 'rabbit')).toBe('safe_small');
   });
 
   it('dit quand la source ne précise pas l’animal', () => {
@@ -245,6 +267,128 @@ describe('recherche', () => {
     expect(top(query)).toBe(id);
   });
 
+  it.each([
+    // La phrase que l'on écrit dans l'urgence, avec des noms de deux ou trois lettres.
+    ['fr', 'mon chat a mangé du lys', 'cat', 'lily'],
+    ['fr', 'pollen de lys', 'cat', 'lily'],
+    ['fr', 'mon chien a mangé un os', 'dog', 'bones'],
+    ['fr', 'mon chat a mangé du thé', 'cat', 'caffeine'],
+    ['fr', 'les ifs', 'horse', 'yew'],
+    ['es', 'mi perro comió ajo', 'dog', 'onion-garlic'],
+    ['it', 'il mio cane ha mangiato uva', 'dog', 'grape-raisin'],
+    ['en', 'my horse ate yew', 'horse', 'yew'],
+    ['en', 'my dog ate a grape', 'dog', 'grape-raisin'],
+    ['de', 'mein Hund hat Knoblauch gefressen', 'dog', 'onion-garlic'],
+    ['de', 'mein Hund hat Knochen gefressen', 'dog', 'bones'],
+    ['en', 'Clorox', 'cat', 'bleach-disinfectants'],
+    ['fr', 'chewing-gum sans sucre', 'dog', 'xylitol'],
+  ] as const)('en %s, « %s » (%s) répond par la bonne fiche', (locale, query, group, id) => {
+    expect(searchDangers(buildIndex(DANGER_ITEMS, locale), query, [group]).answer?.item.id).toBe(id);
+  });
+
+  it.each([
+    // Ce qu'une fiche exclut ne la désigne pas : « fromage (sans ail ni oignon) ».
+    ['fr', 'fromage à l’ail', 'onion-garlic'],
+    ['en', 'garlic cheese', 'onion-garlic'],
+    ['de', 'Käse mit Knoblauch', 'onion-garlic'],
+    ['en', 'peanut butter with xylitol', 'xylitol'],
+    ['it', 'ossa di pollo', 'bones'],
+    ['de', 'Popcorn mit Salz', 'salt'],
+    // Un mot composé ou mal écrit, dont une moitié est rassurante.
+    ['de', 'Sagopalme', 'sago-palm'],
+    ['de', 'Alpnveilchen', 'cyclamen'],
+    ['de', 'Kidnybohnen', 'raw-dried-beans'],
+    ['fr', 'poireaa', 'onion-garlic'],
+    ['it', 'rose', 'desert-rose'],
+    ['en', 'grape seed', 'grape-raisin'],
+    ['fr', 'poulet', 'bones'],
+  ] as const)('en %s, « %s » montre d’abord le danger', (locale, query, id) => {
+    const { answer, matches } = searchDangers(buildIndex(DANGER_ITEMS, locale), query, ['dog']);
+    expect(matches[0].item.id).toBe(id);
+    expect(answer === null || answer.item.id === id).toBe(true);
+  });
+
+  it('ne présente jamais comme une réponse une liste où tout rassure', () => {
+    for (const [locale, query] of [['fr', 'orchidée'], ['fr', 'violette'], ['fr', 'cacahuète'], ['en', 'pepper'], ['en', 'marigold'], ['de', 'Feuerbohnen'], ['it', 'alloro']] as const) {
+      const { answer, approximate } = searchDangers(buildIndex(DANGER_ITEMS, locale), query, ['dog']);
+      expect([query, answer, approximate]).toEqual([query, null, true]);
+    }
+  });
+
+  it.each([
+    ['fr', 'mon chien a mangé du '],
+    ['en', 'my cat chewed '],
+    ['es', 'mi perro comió '],
+    ['de', 'meine Katze hat geleckt '],
+    ['it', 'il mio cane ha mangiato '],
+    ['pt', 'o meu cão comeu '],
+  ] as const)('en %s, chaque nom et synonyme dangereux se retrouve au bout de « %s »', (locale, phrase) => {
+    const index = buildIndex(DANGER_ITEMS, locale);
+    const lost = DANGER_ITEMS.filter((item) => gravest(item) === 'dangerous').flatMap((item) =>
+      [item.names[locale].replace(/ ?\(.*?\)/g, ''), ...item.aliases[locale]].filter((name) => !searchDangers(index, phrase + name).matches.some((match) => match.item.id === item.id)),
+    );
+    expect(lost).toEqual([]);
+  });
+
+  it.each([
+    ['fr', 'carotte', 'et', 'sans sel'],
+    ['en', 'carrot', 'and', 'without salt'],
+    ['es', 'zanahoria', 'y', 'sin sal'],
+    ['de', 'Karotte', 'und', 'ohne Salz'],
+    ['it', 'carota', 'e', 'senza sale'],
+    ['pt', 'cenoura', 'e', 'sem sal'],
+  ] as const)('en %s, un aliment sûr (« %s ») à côté d’un danger ne rassure jamais et ne le cache pas', (locale, safe, and, without) => {
+    const index = buildIndex(DANGER_ITEMS, locale);
+    const wrong = DANGER_ITEMS.filter((item) => levelFor(item, 'dog') === 'dangerous').flatMap((item) => {
+      // « Raw, green or sprouted potato » : le premier mot seul ne nomme rien.
+      const name = item.names[locale].replace(/ ?\(.*?\)/g, '').replace(/^(Raw|Rohe),/, '$1').split(',')[0];
+      return [`${safe} ${and} ${name}`, `${safe} ${without} ${and} ${name}`].filter((query) => {
+        const { answer, matches } = searchDangers(index, query, ['dog']);
+        return (answer && levelFor(answer.item, 'dog') !== 'dangerous') || !matches.slice(0, 5).some((match) => match.item.id === item.id);
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it.each([
+    ['fr', 'beurre de cacahuète sans sucre', 'dog', 'xylitol'],
+    ['en', 'peanut butter without sugar', 'dog', 'xylitol'],
+    ['de', 'Popcorn ohne Zucker', 'dog', 'xylitol'],
+    ['it', 'burro di arachidi senza zucchero', 'dog', 'xylitol'],
+    ['fr', 'pipette antipuces', 'cat', 'permethrin'],
+    ['en', 'dog flea drops', 'cat', 'permethrin'],
+    ['en', 'roses and lilies', 'cat', 'lily'],
+    ['en', 'lillies', 'cat', 'lily'],
+    ['fr', 'ognon', 'dog', 'onion-garlic'],
+    ['en', 'narccissus', 'dog', 'daffodil'],
+    ['de', 'Zimmerpalme', 'cat', 'sago-palm'],
+    ['de', 'Eibenzweige', 'horse', 'yew'],
+    ['de', 'Nüssen', 'dog', 'macadamia-nut'],
+  ] as const)('en %s, « %s » (%s) met en tête le danger, pas son voisin', (locale, query, group, id) => {
+    const { answer, matches } = searchDangers(buildIndex(DANGER_ITEMS, locale), query, [group]);
+    expect(matches[0]?.item.id).toBe(id);
+    expect(answer === null || answer.item.id === id).toBe(true);
+  });
+
+  it('un bout de mot reconnu n’empêche pas de chercher la faute de frappe', () => {
+    const { approximate, matches } = searchDangers(buildIndex(DANGER_ITEMS, 'en'), 'metaldahyde', ['dog']);
+    expect(approximate).toBe(true);
+    expect(matches.map(({ item }) => item.id)).toContain('slug-pellets');
+  });
+
+  it('une marque mène au produit le plus grave qu’elle vend, pas seulement au moins grave', () => {
+    const frontline = searchDangers(buildIndex(DANGER_ITEMS, 'fr'), 'frontline', ['cat']);
+    expect(frontline.answer).toBeNull();
+    expect(frontline.matches.map(({ item }) => item.id)).toEqual(['permethrin', 'fipronil']);
+    for (const locale of DANGER_LOCALES) expect(searchDangers(buildIndex(DANGER_ITEMS, locale), 'Advantix', ['cat']).answer?.item.id).toBe('permethrin');
+  });
+
+  it('un nom courant partagé ne mène pas à la seule plante rassurante', () => {
+    const index = buildIndex(DANGER_ITEMS, 'en');
+    expect(searchDangers(index, 'money plant', ['bird']).matches[0].item.id).toBe('pothos');
+    expect(searchDangers(index, 'rubber plant', ['dog']).matches[0].item.id).toBe('weeping-fig');
+  });
+
   it('dit par quel synonyme la fiche a été trouvée', () => {
     const match = searchDangers(fr, 'Schokolade').matches[0];
     expect(match.via && normalizeText(match.via)).toContain('schokolade');
@@ -279,6 +423,7 @@ describe('groupe d’un animal', () => {
     expect(dangersPath()).toBe('/dangers');
     expect(dangersPath('cat')).toBe('/dangers?groupe=cat');
     expect(dangersPath('cat', 'chocolate')).toBe('/dangers?q=chocolate&groupe=cat');
+    expect(dangersPath('cat', undefined, 'chocolate')).toBe('/dangers?fiche=chocolate&groupe=cat');
     expect(dangersPath(['dog', 'cat'])).toBe('/dangers?groupe=dog,cat');
     expect(dangersPath(null, 'thé vert')).toBe('/dangers?q=th%C3%A9%20vert');
     expect(parseGroups('dog,dragon,cat,dog')).toEqual(['dog', 'cat']);
@@ -299,6 +444,9 @@ describe('numéro d’urgence', () => {
     expect(guessCountry('fr', ['fr-FR'], 'Europe/Brussels')).toBe('BE');
     expect(guessCountry('fr', ['en-US'], 'Europe/Paris')).toBe('FR');
     expect(guessCountry('en', ['en-GB'], 'America/Indiana/Knox')).toBe('US');
+    expect(guessCountry('en', ['en-GB'], 'America/Indianapolis')).toBe('US');
+    expect(guessCountry('en', ['en-GB'], 'America/Coral_Harbour')).toBe('CA');
+    expect(guessCountry('fr', ['en-US'], 'Pacific/Marquesas')).toBe('FR');
     expect(guessCountry('fr', ['fr-FR'], 'Asia/Tokyo')).toBe('OTHER');
     expect(guessCountry('fr', ['fr-CH', 'fr'], 'UTC')).toBe('CH');
     expect(guessCountry('de', ['de'], undefined)).toBe('DE');

@@ -64,7 +64,7 @@ const KEPT_QUERY: Record<string, readonly string[]> = {
   '/depenses': ['animal'],
   '/jeu/habitat': ['partie'],
   '/jeu/qui-suis-je': ['partie'],
-  '/dangers': ['q', 'groupe'],
+  '/dangers': ['fiche', 'q', 'groupe'],
   '/guides': ['category', 'species', 'animal'],
   '/communaute': ['type', 'espece', 'q'],
   '/communaute/nouvelle': ['type'],

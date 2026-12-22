@@ -59,10 +59,14 @@ function Explorer({ texts }: { texts: DangerTexts }) {
   const language = dangerLocale(locale);
   const { t, or, answer } = useDangerWords();
   const native = useIsNative();
-  const animals = useMyDangerAnimals();
+  const { list: animals, complete } = useMyDangerAnimals();
 
   const [query, setQuery] = useState('');
   const [choice, setChoice] = useState<Choice>(null);
+  /** Fiche ouverte par un lien : elle reste affichée tant que son nom n'est pas modifié. */
+  const [linked, setLinked] = useState<DangerItem | null>(null);
+  /** Dernier groupe choisi sur cet appareil : il ne sert que sans animaux connus, qui passent avant lui. */
+  const [remembered, setRemembered] = useState<DangerGroup | null>(null);
   const [kind, setKind] = useState<DangerKind | null>(null);
   const [ready, setReady] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -79,18 +83,21 @@ function Explorer({ texts }: { texts: DangerTexts }) {
     queueMicrotask(() => {
       if (cancelled) return;
       const params = new URLSearchParams(window.location.search);
-      const wanted = params.get('q') ?? window.location.hash.slice(1);
+      const wanted = params.get('fiche') ?? window.location.hash.slice(1);
       const item = DANGER_ITEMS.find((entry) => entry.id === wanted);
+      const asked = item?.names[language] ?? params.get('q')?.slice(0, 80);
       const typed = form.current?.querySelector('input')?.value || early.query;
       if (typed) setQuery(typed);
-      else if (item || params.get('q')) setQuery(item ? item.names[language] : wanted.slice(0, 80));
+      else if (asked) {
+        setQuery(asked);
+        setLinked(item ?? null);
+      }
       const groups = parseGroups(params.get('groupe'));
-      const stored = groups.length > 0 ? null : storedGroup();
       if (isDangerGroup(early.animal)) {
         setChoice({ value: early.animal, groups: [early.animal] });
         storeGroup(early.animal);
       } else if (groups.length > 0) setChoice({ value: groups.length === 1 ? groups[0] : 'shared', groups });
-      else if (stored) setChoice({ value: stored, groups: [stored] });
+      setRemembered(storedGroup());
       setReady(true);
     });
     return () => {
@@ -102,14 +109,23 @@ function Explorer({ texts }: { texts: DangerTexts }) {
 
   const mine = useMemo(() => [...new Set(animals.map((animal) => animal.group))], [animals]);
   // Sans choix explicite, les animaux du compte décident : un seul est présélectionné, plusieurs sont réunis.
-  const selected: { value: string; groups: DangerGroup[] } =
-    choice ?? (animals.length === 1 ? { value: `a:${animals[0].id}`, groups: mine } : animals.length > 1 ? { value: 'mine', groups: mine } : { value: '', groups: [] });
+  const selected = ((): { value: string; groups: DangerGroup[] } => {
+    if (choice) {
+      // Après une déconnexion, l'animal choisi n'est plus dans le menu : son groupe y reste, comme dans la réponse.
+      const gone = choice.value === 'mine' ? animals.length < 2 : choice.value.startsWith('a:') && !animals.some(({ id }) => `a:${id}` === choice.value);
+      return gone ? { value: choice.groups.length === 1 ? choice.groups[0] : 'shared', groups: choice.groups } : choice;
+    }
+    if (!complete) return { value: '', groups: [] };
+    if (animals.length === 0) return remembered ? { value: remembered, groups: [remembered] } : { value: '', groups: [] };
+    return animals.length === 1 ? { value: `a:${animals[0].id}`, groups: mine } : { value: 'mine', groups: mine };
+  })();
   const key = selected.groups.join(',');
   const selection = useMemo(() => parseGroups(key), [key]);
 
   const choose = (value: string) => {
     if (value === 'mine') {
       setChoice({ value, groups: mine });
+      storeGroup(null);
       return;
     }
     const animal = value.startsWith('a:') ? animals.find((entry) => `a:${entry.id}` === value) : undefined;
@@ -118,23 +134,25 @@ function Explorer({ texts }: { texts: DangerTexts }) {
     storeGroup(group);
   };
 
+  const opened = linked && query === linked.names[language] ? linked : null;
+
   useEffect(() => {
     if (!ready) return;
     const timer = setTimeout(() => {
-      const path = dangersPath(selection, query.trim());
+      const path = opened ? dangersPath(selection, undefined, opened.id) : dangersPath(selection, query.trim());
       window.history.replaceState(window.history.state, '', window.location.pathname + (path.includes('?') ? path.slice(path.indexOf('?')) : ''));
     }, 400);
     return () => clearTimeout(timer);
-  }, [ready, query, selection]);
+  }, [ready, query, selection, opened]);
 
   const index = useMemo(() => buildIndex(DANGER_ITEMS, language), [language]);
   // Sans attente : la réponse passe avant la liste, qui peut encore s'installer.
   const searched = query.trim();
   const found = useMemo(() => searchDangers(index, searched, selection), [index, searched, selection]);
   const searching = searched.length >= 2;
-  const best = searching ? found.answer : null;
+  const best = !searching ? null : opened ? { item: opened, via: undefined } : found.answer;
   // La rubrique trie les listes ; elle ne cache jamais la réponse à ce qui a été cherché.
-  const others = best ? found.matches.slice(1) : found.matches;
+  const others = best ? found.matches.filter(({ item }) => item !== best.item) : found.matches;
   const rest = kind ? others.filter((match) => match.item.kinds.includes(kind)) : others;
 
   // La liste cachée par une recherche n'est pas refaite pour un nouvel animal : la réponse passe avant elle.
@@ -145,6 +163,7 @@ function Explorer({ texts }: { texts: DangerTexts }) {
   // Une liste déjà rangée pour un autre animal ne reste pas sous les yeux.
   const stale = listSelection.length > 0 && listSelection !== selection;
   const fridgeSelection = useDeferredValue(selection);
+  const printed = useMemo(() => fridgeSelection.length > 0 && DANGER_ITEMS.some((item) => worstLevel(item, fridgeSelection) === 'dangerous'), [fridgeSelection]);
   const printable = useMemo(() => selection.length > 0 && DANGER_ITEMS.some((item) => worstLevel(item, selection) === 'dangerous'), [selection]);
 
   // Lu à voix haute dès la réponse : le verdict d'abord, ou ce qu'il faut faire quand il n'y en a pas.
@@ -154,7 +173,12 @@ function Explorer({ texts }: { texts: DangerTexts }) {
       ? `${best.item.names[language]}. ${breakdown(best.item, selection).map(({ level, groups }) => answer(level, groups, best.item)).join('. ')}`
       : found.matches.length === 0
         ? `${t('results.none', { query: searched })}. ${t('results.noneAdvice')}`
-        : `${t(found.approximate ? 'results.close' : 'results.title', { query: searched })} ${t('results.count', { count: found.matches.length })}`;
+        : [
+            `${t(found.approximate ? 'results.close' : 'results.title', { query: searched })} ${t('results.count', { count: found.matches.length })}`,
+            found.approximate ? t('results.closeAdvice') : found.ambiguous ? t('results.ambiguous') : '',
+          ]
+            .filter(Boolean)
+            .join('. ');
 
   const filters = (
     <div role="group" aria-label={t('filter')} className="danger-kinds">
@@ -185,7 +209,8 @@ function Explorer({ texts }: { texts: DangerTexts }) {
 
   return (
     <>
-      <div className="cv-container dangers-page noprint">
+      {/* Sans liste à imprimer, l'impression garde la page : ni feuille vide, ni liste vide qui rassurerait. */}
+      <div className={`cv-container dangers-page${printed ? ' noprint' : ''}`}>
         <SectionHeader title={t('title')} />
         <EmergencyCall texts={texts} />
 
@@ -226,7 +251,7 @@ function Explorer({ texts }: { texts: DangerTexts }) {
               {selected.value === 'shared' ? <option value="shared">{selection.map((group) => t(`groups.${group}`)).join(', ')}</option> : null}
               {animals.length > 0 ? (
                 <optgroup label={t('myAnimals')}>
-                  {animals.length > 1 ? <option value="mine">{t('myAnimalsAll', { names: new Intl.ListFormat(locale).format(animals.slice(0, 4).map((animal) => animal.name)) })}</option> : null}
+                  {animals.length > 1 && complete ? <option value="mine">{t('myAnimalsAll', { names: namesOf(animals, locale) })}</option> : null}
                   {animals.map((animal) => (
                     <option key={animal.id} value={`a:${animal.id}`}>
                       {animal.name}
@@ -256,15 +281,15 @@ function Explorer({ texts }: { texts: DangerTexts }) {
               {others.length > 0 ? (
                 <section aria-labelledby="danger-rest" className="grid gap-3">
                   <h2 id="danger-rest" className="m-0 text-h4">
-                    {found.approximate ? t('results.close', { query: searched }) : best ? t('results.others') : t('results.title', { query: searched })}
+                    {best ? t('results.others') : t(found.approximate ? 'results.close' : 'results.title', { query: searched })}
                   </h2>
-                  {found.ambiguous ? <p className="m-0 text-ink-2">{t('results.ambiguous')}</p> : null}
-                  {found.approximate ? <p className="m-0 text-ink-2">{t('results.closeAdvice')}</p> : null}
+                  {found.ambiguous && !best ? <p className="m-0 text-ink-2">{t('results.ambiguous')}</p> : null}
+                  {found.approximate && !best ? <p className="m-0 text-ink-2">{t('results.closeAdvice')}</p> : null}
                   {others.length > 5 || kind ? filters : null}
                   {rest.length > 0 ? <DangerRows items={rest} selection={selection} texts={texts} /> : <p className="m-0 text-ink-2">{t('results.noneInKind')}</p>}
                 </section>
               ) : null}
-              {found.matches.length === 0 ? (
+              {found.matches.length === 0 && !best ? (
                 <Alert severity="warning" title={t('results.none', { query: searched })}>
                   {t('results.noneAdvice')}
                 </Alert>
@@ -306,7 +331,7 @@ function Explorer({ texts }: { texts: DangerTexts }) {
           <p>{t('about.plants')}</p>
         </section>
       </div>
-      {fridgeSelection.length > 0 ? (
+      {printed ? (
         <div className="fridge-print">
           <style>{`${FRIDGE_CSS}@media print{${FRIDGE_PAGE_CSS}}`}</style>
           <FridgeList ref={fridge} selection={fridgeSelection} texts={texts} />
@@ -315,6 +340,12 @@ function Explorer({ texts }: { texts: DangerTexts }) {
     </>
   );
 }
+
+/** Quatre noms au plus ; au-delà, le nombre des autres : la liste ne laisse pas croire qu'elle est entière. */
+const namesOf = (animals: { name: string }[], locale: string) => {
+  const names = animals.map((animal) => animal.name);
+  return new Intl.ListFormat(locale).format(names.length > 4 ? [...names.slice(0, 3), `+${names.length - 3}`] : names);
+};
 
 function DangerRows({ items, selection, texts, anchored = false }: { items: { item: DangerItem; via?: string }[]; selection: readonly DangerGroup[]; texts: DangerTexts; anchored?: boolean }) {
   return (

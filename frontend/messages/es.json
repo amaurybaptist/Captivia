@@ -4917,13 +4917,13 @@
     "details": {
       "signs": {
         "named": "Síntomas posibles {among}",
-        "elsewhere": "Síntomas descritos {among}. La fuente no describe ninguno {mine}",
+        "elsewhere": "Síntomas descritos {among}. Faltan datos en la fuente {mine}",
         "unspecified": "Síntomas posibles. La fuente no precisa en qué animal"
       },
       "noSigns": "La fuente no describe síntomas. No esperes a verlos para llamar.",
       "delay": {
         "named": "Plazo {among}",
-        "elsewhere": "Plazo descrito {among}, no {mine}",
+        "elsewhere": "Plazo descrito {among}. Faltan datos en la fuente {mine}",
         "unspecified": "Plazo. La fuente no precisa para qué animal"
       },
       "others": "Para otros animales",
@@ -4998,7 +4998,7 @@
     },
     "delays": {
       "chocolate": "Los síntomas suelen aparecer en las 6 a 12 horas siguientes a la ingestión.",
-      "grape-raisin": "En el perro, los vómitos o la diarrea suelen empezar en las 6 a 12 horas siguientes a la ingestión.",
+      "grape-raisin": "En el perro, los vómitos o la diarrea suelen empezar en las 6 a 12 horas siguientes a la ingestión. El fallo renal puede llegar unos días después.",
       "tamarind": "Los vómitos o la diarrea suelen empezar en las 6 a 12 horas siguientes a la ingestión.",
       "onion-garlic": "Los síntomas de anemia pueden tardar varios días en aparecer.",
       "xylitol": "En el perro, los síntomas de bajada de azúcar pueden empezar en 30 minutos o retrasarse hasta 12-18 horas.",
@@ -5017,7 +5017,7 @@
       "nasal-decongestants": "Los síntomas suelen aparecer en un plazo de 30 minutos a 4 horas tras la ingestión.",
       "amitraz-collar": "Los síntomas suelen aparecer en un plazo de 30 minutos a 2 horas tras la ingestión.",
       "cannabis": "Los síntomas aparecen en un plazo de 1 a 2 horas tras la ingestión, de hasta 4 horas en un perro en ayunas.",
-      "antifreeze": "En el perro y el gato, los primeros síntomas aparecen entre 30 minutos y 12 horas después de la ingestión.",
+      "antifreeze": "En el perro y el gato, los primeros síntomas aparecen entre 30 minutos y 12 horas después de la ingestión. El animal puede parecer que mejora y empeorar mucho uno o dos días después.",
       "essential-oils": "Los síntomas aparecen en minutos u horas.",
       "potpourri-fabric-softener": "Si lo ha lamido o tragado, los síntomas aparecen en un plazo de 6 a 12 horas.",
       "anticoagulant-rodenticide": "Las hemorragias suelen notarse entre 3 y 7 días después de la ingestión.",

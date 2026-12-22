@@ -4802,7 +4802,7 @@
       "hours": {
         "always": "Rund um die Uhr, jeden Tag",
         "daily0830": "Täglich von 8:30 Uhr bis Mitternacht",
-        "weekdays8to16": "Für Tiere: werktags 8 bis 16 Uhr, an Wochenenden und Feiertagen 10 bis 16 Uhr",
+        "weekdays8to16": "Für Tiere: montags bis freitags 8 bis 16 Uhr, an Wochenenden und Feiertagen 10 bis 16 Uhr",
         "unknown": "Zeiten für Tiere nicht angegeben"
       },
       "cost": {
@@ -4917,13 +4917,13 @@
     "details": {
       "signs": {
         "named": "Mögliche Anzeichen {among}",
-        "elsewhere": "Anzeichen {among} beschrieben. {mine} beschreibt die Quelle keine",
+        "elsewhere": "Anzeichen {among} beschrieben. In der Quelle fehlen Angaben {mine}",
         "unspecified": "Mögliche Anzeichen. Die Quelle nennt die Tierart nicht"
       },
       "noSigns": "Die Quelle beschreibt keine Anzeichen. Warten Sie mit dem Anruf nicht, bis Sie welche sehen.",
       "delay": {
         "named": "Zeit bis zu den Anzeichen {among}",
-        "elsewhere": "Zeit bis zu den Anzeichen {among}, nicht {mine}",
+        "elsewhere": "Zeit bis zu den Anzeichen {among}. In der Quelle fehlen Angaben {mine}",
         "unspecified": "Zeit bis zu den Anzeichen. Die Quelle nennt die Tierart nicht"
       },
       "others": "Für andere Tiere",
@@ -4998,7 +4998,7 @@
     },
     "delays": {
       "chocolate": "Anzeichen treten meist innerhalb von 6 bis 12 Stunden nach der Aufnahme auf.",
-      "grape-raisin": "Beim Hund beginnen Erbrechen oder Durchfall meist innerhalb von 6 bis 12 Stunden nach der Aufnahme.",
+      "grape-raisin": "Beim Hund beginnen Erbrechen oder Durchfall meist innerhalb von 6 bis 12 Stunden nach der Aufnahme. Das Nierenversagen kann einige Tage später folgen.",
       "tamarind": "Erbrechen oder Durchfall beginnen meist innerhalb von 6 bis 12 Stunden nach der Aufnahme.",
       "onion-garlic": "Anzeichen von Blutarmut zeigen sich mitunter erst nach mehreren Tagen.",
       "xylitol": "Beim Hund kann eine Unterzuckerung schon nach 30 Minuten einsetzen oder sich erst nach bis zu 12 bis 18 Stunden zeigen.",
@@ -5017,7 +5017,7 @@
       "nasal-decongestants": "Anzeichen treten meist innerhalb von 30 Minuten bis 4 Stunden nach der Aufnahme auf.",
       "amitraz-collar": "Anzeichen treten meist innerhalb von 30 Minuten bis 2 Stunden nach der Aufnahme auf.",
       "cannabis": "Anzeichen treten innerhalb von 1 bis 2 Stunden nach der Aufnahme auf, bei nüchternen Hunden nach bis zu 4 Stunden.",
-      "antifreeze": "Bei Hund und Katze treten die ersten Anzeichen 30 Minuten bis 12 Stunden nach der Aufnahme auf.",
+      "antifreeze": "Bei Hund und Katze treten die ersten Anzeichen 30 Minuten bis 12 Stunden nach der Aufnahme auf. Dem Tier kann es scheinbar besser gehen, ein bis zwei Tage später aber viel schlechter.",
       "essential-oils": "Anzeichen entwickeln sich innerhalb von Minuten bis Stunden.",
       "potpourri-fabric-softener": "Nach dem Lecken oder Schlucken treten Anzeichen innerhalb von 6 bis 12 Stunden auf.",
       "anticoagulant-rodenticide": "Blutungen fallen meist 3 bis 7 Tage nach der Aufnahme auf.",

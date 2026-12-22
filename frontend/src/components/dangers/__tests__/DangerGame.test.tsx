@@ -15,7 +15,7 @@ jest.mock('@/i18n/navigation', () => ({
 }));
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: null, token: null, isLoading: false }) }));
 const mockAnimals: { id: string; name: string; group: 'cat' | 'rodent' }[] = [];
-jest.mock('../useMyDangerAnimals', () => ({ useMyDangerAnimals: () => mockAnimals }));
+jest.mock('../useMyDangerAnimals', () => ({ useMyDangerAnimals: () => ({ list: mockAnimals, complete: true }) }));
 
 const open = () =>
   render(

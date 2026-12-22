@@ -33,7 +33,7 @@ function Setup({ saved, onStart, onResume }: { saved: DeckRound | null; onStart:
   const t = useTranslations('dangerGame');
   const dangers = useTranslations('dangers');
   const { and } = useDangerWords();
-  const animals = useMyDangerAnimals();
+  const { list: animals } = useMyDangerAnimals();
   const [choice, setChoice] = useState<string | null>(null);
   const [remembered] = useState(lastGroup);
 

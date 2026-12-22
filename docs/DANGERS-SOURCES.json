@@ -255,7 +255,9 @@
      "Kaffeebohnen",
      "Teebeutel",
      "Cola",
-     "Energydrink"
+     "Energydrink",
+     "Schwarztee",
+     "Grüntee"
     ],
     "it": [
      "caffè",
@@ -301,10 +303,10 @@
     },
     {
      "group": "rabbit",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Some plants and foods (such as high-salt or high-fat treats or those containing caffeine) are unsafe for rabbits.",
-      "url": "https://www.merckvetmanual.com/all-other-pets/rabbits/diet-for-rabbits"
+      "quote": "Chocolate and caffeine: Both contain theobromine and caffeine, which are toxic to small animals and can affect the heart and nervous system.",
+      "url": "https://ontariospca.ca/blog/foods-that-are-toxic-to-pocket-pets/"
      }
     },
     {
@@ -369,7 +371,8 @@
      "Sultaninen",
      "Korinthen",
      "Trauben",
-     "Stollen"
+     "Stollen",
+     "Weinbeeren"
     ],
     "it": [
      "uva passa",
@@ -443,14 +446,18 @@
     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/poisoning/common"
    },
    "delay": {
-    "text_en": "In dogs, vomiting or diarrhoea usually starts within 6–12 hours after ingestion.",
+    "text_en": "In dogs, vomiting or diarrhoea usually starts within 6–12 hours after ingestion. Kidney failure can follow a few days later.",
     "evidence": {
      "quote": "Most dogs with grape, raisin, or tamarind toxicosis develop vomiting or diarrhea within 6–12 hours after ingestion.",
      "url": "https://www.merckvetmanual.com/toxicology/food-hazards/raisin-and-grape-toxicosis-in-dogs"
     },
     "groups": [
      "dog"
-    ]
+    ],
+    "laterEvidence": {
+     "quote": "Poisoning may initially result in vomiting and diarrhoea and subsequently in kidney failure (which may occur a few days after the initial effects).",
+     "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/poisoning/common"
+    }
    },
    "signsFor": [
     {
@@ -560,7 +567,9 @@
      "échalote",
      "poudre d'oignon",
      "ail en poudre",
-     "allium"
+     "allium",
+     "ail des ours",
+     "cébette"
     ],
     "en": [
      "onions",
@@ -570,7 +579,9 @@
      "shallots",
      "onion powder",
      "garlic powder",
-     "allium"
+     "allium",
+     "wild garlic",
+     "ramsons"
     ],
     "es": [
      "cebolla",
@@ -578,7 +589,8 @@
      "puerro",
      "cebollino",
      "cebolla en polvo",
-     "ajo en polvo"
+     "ajo en polvo",
+     "ajo de oso"
     ],
     "de": [
      "Zwiebeln",
@@ -595,7 +607,9 @@
      "porro",
      "scalogno",
      "cipolla in polvere",
-     "aglio in polvere"
+     "aglio in polvere",
+     "cipollotto",
+     "aglio orsino"
     ],
     "pt": [
      "cebola",
@@ -603,7 +617,8 @@
      "alho-porro",
      "cebolinho",
      "cebola em pó",
-     "alho em pó"
+     "alho em pó",
+     "alho-de-urso"
     ]
    },
    "species": [
@@ -974,7 +989,9 @@
     ],
     "de": [
      "Macadamia",
-     "Queenslandnuss"
+     "Queenslandnuss",
+     "Nüsse",
+     "Nuss"
     ],
     "it": [
      "macadamia",
@@ -1169,7 +1186,8 @@
      "Bier",
      "Schnaps",
      "Ethanol",
-     "Handdesinfektion"
+     "Handdesinfektion",
+     "Apfelwein"
     ],
     "it": [
      "vino",
@@ -1339,33 +1357,39 @@
      "os cuit",
      "os de poulet",
      "os à moelle",
-     "carcasse"
+     "carcasse",
+     "os de dinde"
     ],
     "en": [
      "cooked bone",
      "chicken bone",
      "marrow bone",
-     "carcass"
+     "carcass",
+     "turkey bone"
     ],
     "es": [
      "hueso cocido",
      "hueso de pollo",
-     "carcasa"
+     "carcasa",
+     "hueso de pavo"
     ],
     "de": [
      "Hühnerknochen",
      "Geflügelknochen",
-     "Markknochen"
+     "Markknochen",
+     "Putenknochen"
     ],
     "it": [
      "osso cotto",
      "osso di pollo",
-     "carcassa"
+     "carcassa",
+     "osso di tacchino"
     ],
     "pt": [
      "osso cozido",
      "osso de frango",
-     "carcaça"
+     "carcaça",
+     "osso de peru"
     ]
    },
    "species": [
@@ -2992,7 +3016,7 @@
    "species": [
     {
      "group": "cat",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
       "quote": "Thiamine deficiency is most common in cats; however, it has also been reported in dogs ( 1 ). Causes include inadequately formulated commercial diets, vegetarian diets, food preserved with sulfur dioxide (which destroys thiamine), and raw fish diets",
       "url": "https://www.merckvetmanual.com/nervous-system/diseases-of-the-spinal-column-and-cord/nutritional-disorders-of-the-spinal-column-and-cord-in-animals"
@@ -3342,13 +3366,17 @@
      "tylenol",
      "panadol",
      "painkiller",
-     "cold and flu tablets"
+     "cold and flu tablets",
+     "calpol",
+     "excedrin",
+     "co-codamol"
     ],
     "es": [
      "gelocatil",
      "termalgin",
      "efferalgan",
-     "analgésico"
+     "analgésico",
+     "apiretal"
     ],
     "de": [
      "Tylenol",
@@ -3464,13 +3492,15 @@
      "advil",
      "nurofen",
      "anti-inflammatory",
-     "NSAID"
+     "NSAID",
+     "motrin"
     ],
     "es": [
      "espidifen",
      "nurofen",
      "antiinflamatorio",
-     "AINE"
+     "AINE",
+     "dalsy"
     ],
     "de": [
      "Nurofen",
@@ -3565,33 +3595,43 @@
      "voltarène",
      "aleve",
      "naprosyne",
-     "gel anti-inflammatoire"
+     "gel anti-inflammatoire",
+     "apranax",
+     "kétoprofène"
     ],
     "en": [
      "aleve",
      "voltaren",
-     "anti-inflammatory gel"
+     "anti-inflammatory gel",
+     "ketoprofen"
     ],
     "es": [
      "voltaren",
      "naprosyn",
-     "gel antiinflamatorio"
+     "gel antiinflamatorio",
+     "enantyum",
+     "ketoprofeno"
     ],
     "de": [
      "Voltaren",
      "Aleve",
-     "Schmerzgel"
+     "Schmerzgel",
+     "Ketoprofen"
     ],
     "it": [
      "voltaren",
      "synflex",
      "momendol",
-     "gel antinfiammatorio"
+     "gel antinfiammatorio",
+     "oki",
+     "aulin",
+     "ketoprofene"
     ],
     "pt": [
      "voltaren",
      "naprosyn",
-     "gel anti-inflamatório"
+     "gel anti-inflamatório",
+     "cetoprofeno"
     ]
    },
    "species": [
@@ -3697,9 +3737,9 @@
     },
     {
      "group": "dog",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Dogs tolerate aspirin better than cats do; however, prolonged use in dogs can lead to gastric ulcers",
+      "quote": "Acute aspirin ingestion of 450 mg/kg in dogs can result in GI disturbances, hyperthermia, panting, seizures, or coma.",
       "url": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals"
      }
     }
@@ -3732,34 +3772,72 @@
      "pipette chien",
      "antiparasitaire",
      "pyréthrinoïde",
-     "spray anti-moustiques"
+     "spray anti-moustiques",
+     "Advantix",
+     "Vectra 3D",
+     "Exspot",
+     "Effitix",
+     "Frontline Tri-Act",
+     "Frontect",
+     "pipette antipuces"
     ],
     "en": [
      "flea treatment",
      "spot-on",
      "pyrethroid",
-     "flea spray"
+     "flea spray",
+     "Advantix",
+     "Vectra 3D",
+     "Exspot",
+     "Effitix",
+     "Frontline Tri-Act",
+     "Frontect",
+     "flea drops"
     ],
     "es": [
      "pipeta para perros",
      "antiparasitario",
-     "piretroide"
+     "piretroide",
+     "Advantix",
+     "Vectra 3D",
+     "Exspot",
+     "Effitix",
+     "Frontline Tri-Act",
+     "Frontect"
     ],
     "de": [
      "Spot-on",
      "Flohmittel",
      "Zeckenmittel",
-     "Pyrethroid"
+     "Pyrethroid",
+     "Advantix",
+     "Vectra 3D",
+     "Exspot",
+     "Effitix",
+     "Frontline Tri-Act",
+     "Frontect"
     ],
     "it": [
      "spot-on",
      "antiparassitario",
-     "piretroide"
+     "piretroide",
+     "Advantix",
+     "Vectra 3D",
+     "Exspot",
+     "Effitix",
+     "Frontline Tri-Act",
+     "Frontect"
     ],
     "pt": [
      "pipeta para cães",
      "desparasitante externo",
-     "piretroide"
+     "piretroide",
+     "Advantix",
+     "Vectra 3D",
+     "Exspot",
+     "Effitix",
+     "Frontline Tri-Act",
+     "Frontect"
     ]
    },
    "species": [
@@ -4245,7 +4323,7 @@
     },
     {
      "group": "reptile",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
       "quote": "Well-meaning owners, breeders, and veterinarians often over-supplement captive reptiles. Chronic overdosing of Vitamin D can cause calcification of the gastrointestinal tissue, the kidneys, lungs, heart, blood vessels, and joints.",
       "url": "https://www.petpoisonhelpline.com/uncategorized/wildlife-exotics-poisoning-concerns/"
@@ -4710,7 +4788,7 @@
     "url": "https://hospital.vetmed.wsu.edu/2021/10/29/antifreeze-poisoning-in-dogs-and-cats/"
    },
    "delay": {
-    "text_en": "In dogs and cats, first signs appear 30 minutes to 12 hours after ingestion.",
+    "text_en": "In dogs and cats, first signs appear 30 minutes to 12 hours after ingestion. The animal may seem better, then get much worse a day or two later.",
     "evidence": {
      "quote": "Cats and dogs, 30 minutes to 12 hours after ingestion: Clinical signs mimic ethanol (alcohol) intoxication Gastrointestinal signs: vomiting Polydipsia, polyuria CNS signs: depression, stupor, ataxia, knuckling, decreased proprioception",
      "url": "https://www.merckvetmanual.com/toxicology/ethylene-glycol-toxicosis/ethylene-glycol-toxicosis-in-animals"
@@ -4718,7 +4796,11 @@
     "groups": [
      "dog",
      "cat"
-    ]
+    ],
+    "laterEvidence": {
+     "quote": "The pet may appear to feel better only to get much worse a day or two later as its kidneys fail.",
+     "url": "https://hospital.vetmed.wsu.edu/2021/10/29/antifreeze-poisoning-in-dogs-and-cats/"
+    }
    },
    "signsFor": [
     {
@@ -5028,13 +5110,15 @@
      "chlorine bleach",
      "household cleaner",
      "bathroom cleaner",
-     "detergent"
+     "detergent",
+     "Clorox"
     ],
     "es": [
      "lejía",
      "limpiador",
      "detergente",
-     "lavandina"
+     "lavandina",
+     "Clorox"
     ],
     "de": [
      "Chlorreiniger",
@@ -5105,7 +5189,8 @@
    "signs": [
     "vomiting",
     "diarrhoea",
-    "breathing_difficulty"
+    "breathing_difficulty",
+    "swallowing_difficulty"
    ],
    "signsEvidence": {
     "quote": "very toxic to ferrets and can result in vomiting, diarrhoea and severe blistering and/or ulceration of the mouth and throat, which may cause difficulties with breathing and swallowing.",
@@ -5120,7 +5205,8 @@
      "signs": [
       "vomiting",
       "diarrhoea",
-      "breathing_difficulty"
+      "breathing_difficulty",
+      "swallowing_difficulty"
      ]
     }
    ]
@@ -5141,7 +5227,8 @@
      "soude caustique",
      "pastille lave-vaisselle",
      "détartrant",
-     "acide"
+     "acide",
+     "Destop"
     ],
     "en": [
      "caustic soda",
@@ -5204,7 +5291,8 @@
     "thirst",
     "vomiting",
     "abdominal_pain",
-    "breathing_difficulty"
+    "breathing_difficulty",
+    "swallowing_difficulty"
    ],
    "signsEvidence": {
     "quote": "Clinical signs of corrosive-agent toxicosis that can occur after ingestion include vocalization, hypersalivation, lethargy, polydipsia, vomiting (with or without blood), abdominal pain, dysphagia, pharyngeal edema, dyspnea",
@@ -5314,7 +5402,8 @@
     "de": [
      "Knopfzelle",
      "Lithiumbatterie",
-     "Akku"
+     "Akku",
+     "Knopfbatterie"
     ],
     "it": [
      "batteria a bottone",
@@ -5337,7 +5426,8 @@
    ],
    "signs": [
     "burns",
-    "breathing_difficulty"
+    "breathing_difficulty",
+    "swallowing_difficulty"
    ],
    "signsEvidence": {
     "quote": "If your pet eats a battery it could cause burns to their mouth, throat, and stomach, as well as causing difficulties breathing and swallowing.",
@@ -5363,39 +5453,46 @@
      "appât pour souris",
      "bromadiolone",
      "difénacoum",
-     "warfarine"
+     "warfarine",
+     "brodifacoum"
     ],
     "en": [
      "rodenticide",
      "mouse bait",
      "bromadiolone",
      "difenacoum",
-     "warfarin"
+     "warfarin",
+     "brodifacoum"
     ],
     "es": [
      "matarratas",
      "cebo para ratones",
      "bromadiolona",
-     "warfarina"
+     "warfarina",
+     "brodifacoum"
     ],
     "de": [
      "Rodentizid",
      "Mäuseköder",
      "Bromadiolon",
      "Warfarin",
-     "Cumarin"
+     "Cumarin",
+     "brodifacoum",
+     "Mäusegift"
     ],
     "it": [
      "veleno per topi",
      "rodenticida",
      "bromadiolone",
-     "warfarin"
+     "warfarin",
+     "brodifacoum"
     ],
     "pt": [
      "veneno para ratos",
      "isco para ratos",
      "bromadiolona",
-     "varfarina"
+     "varfarina",
+     "brodifacoum"
     ]
    },
    "species": [
@@ -6654,12 +6751,12 @@
    "id": "weedkiller",
    "kind": "household",
    "names": {
-    "fr": "Désherbants (glyphosate)",
-    "en": "Weedkillers (glyphosate)",
-    "es": "Herbicidas (glifosato)",
-    "de": "Unkrautvernichter (Glyphosat)",
-    "it": "Diserbanti (glifosato)",
-    "pt": "Herbicidas (glifosato)"
+    "fr": "Désherbants (dont glyphosate)",
+    "en": "Weedkillers (including glyphosate)",
+    "es": "Herbicidas (incluido glifosato)",
+    "de": "Unkrautvernichter (auch Glyphosat)",
+    "it": "Diserbanti (compreso glifosato)",
+    "pt": "Herbicidas (incluindo glifosato)"
    },
    "aliases": {
     "fr": [
@@ -6704,17 +6801,17 @@
     },
     {
      "group": "dog",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Dogs and cats show eye and skin irritation, dyspnea, nausea, and ataxia when exposed during or subsequent to an application of organophosphate herbicide to weeds or grass.",
+      "quote": "Animals, including humans, have died as a result of drinking from contaminated containers.",
       "url": "https://www.merckvetmanual.com/toxicology/herbicide-poisoning/organic-herbicides-toxic-to-animals"
      }
     },
     {
      "group": "cat",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
-      "quote": "Dogs and cats show eye and skin irritation, dyspnea, nausea, and ataxia when exposed during or subsequent to an application of organophosphate herbicide to weeds or grass.",
+      "quote": "Animals, including humans, have died as a result of drinking from contaminated containers.",
       "url": "https://www.merckvetmanual.com/toxicology/herbicide-poisoning/organic-herbicides-toxic-to-animals"
      }
     }
@@ -8254,6 +8351,12 @@
      "evidence": {
       "quote": "Carrot, sweet potato and fruits, such as apples, make tasty treats for bunnies, but are high in sugar or starch, so should only be eaten a couple of times a week.",
       "url": "https://www.bluecross.org.uk/advice/rabbit/what-food-is-best-for-rabbits"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Snow-on-the-Mountain Sweet Pea (seeds) Sweet Potato Skunk Cabbage",
+       "url": "https://rabbit.org/?p=4429"
+      }
      }
     }
    ],
@@ -8329,28 +8432,23 @@
    },
    "aliases": {
     "fr": [
-     "beurre d’arachide",
-     "cacahuète"
+     "beurre d’arachide"
     ],
     "en": [
-     "peanut butter",
-     "peanut"
+     "peanut butter"
     ],
     "es": [
      "crema de cacahuete",
-     "maní"
+     "mantequilla de maní"
     ],
     "de": [
-     "Erdnussmus",
-     "Erdnuss"
+     "Erdnussmus"
     ],
     "it": [
-     "burro d’arachidi",
-     "arachide"
+     "burro d’arachidi"
     ],
     "pt": [
-     "pasta de amendoim",
-     "amendoim"
+     "pasta de amendoim"
     ]
    },
    "species": [
@@ -8645,6 +8743,12 @@
      "evidence": {
       "quote": "Chez le chien, même à forte dose on n'observe que des troubles gastro-intestinaux modérés.",
       "url": "https://www.centre-antipoison-animal.com/le-lys.html"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Scientific Name: Lilium species Family: Liliaceae Toxicity: Toxic to Cats Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Horses",
+       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lily"
+      }
      }
     },
     {
@@ -8869,11 +8973,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "seizures",
+      "abnormal_heart_rhythm"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "seizures",
       "abnormal_heart_rhythm"
      ]
@@ -8902,7 +9014,8 @@
     ],
     "es": [
      "laurel de flor",
-     "laurel rosa"
+     "laurel rosa",
+     "baladre"
     ],
     "de": [
      "Rosenlorbeer"
@@ -9218,7 +9331,8 @@
     "en": [
      "golden pothos",
      "devil's ivy",
-     "taro vine"
+     "taro vine",
+     "money plant"
     ],
     "es": [
      "potos",
@@ -9635,26 +9749,34 @@
    "aliases": {
     "fr": [
      "ficus pleureur",
-     "figuier pleureur"
+     "figuier pleureur",
+     "caoutchouc",
+     "plante caoutchouc"
     ],
     "en": [
      "ficus",
-     "Benjamin fig"
+     "Benjamin fig",
+     "rubber plant",
+     "Indian rubber plant"
     ],
     "es": [
      "ficus benjamina",
-     "ficus llorón"
+     "ficus llorón",
+     "árbol del caucho"
     ],
     "de": [
      "Ficus benjamina",
-     "Benjamini"
+     "Benjamini",
+     "Gummibaum"
     ],
     "it": [
-     "ficus"
+     "ficus",
+     "albero della gomma"
     ],
     "pt": [
      "ficus",
-     "fícus-benjamina"
+     "fícus-benjamina",
+     "árvore-da-borracha"
     ]
    },
    "species": [
@@ -9798,11 +9920,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "seizures",
+      "drooling",
+      "abnormal_heart_rhythm"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "seizures",
       "drooling",
@@ -9911,11 +10043,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "weakness",
+      "drooling",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "weakness",
       "drooling",
@@ -10008,11 +10150,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "drooling",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "drooling",
       "depression"
@@ -10121,11 +10272,22 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "drooling",
+      "abnormal_heart_rhythm"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "tremors",
       "seizures",
@@ -10225,11 +10387,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "tremors",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "tremors",
       "depression"
@@ -10262,7 +10433,10 @@
      "tejo común"
     ],
     "de": [
-     "Europäische Eibe"
+     "Europäische Eibe",
+     "Eibenzweige",
+     "Eibennadeln",
+     "Eibenhecke"
     ],
     "it": [
      "albero della morte"
@@ -10451,11 +10625,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "seizures",
+      "oral_irritation",
+      "kidney_failure"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "seizures",
       "oral_irritation",
@@ -10493,7 +10677,10 @@
     ],
     "de": [
      "Japanischer Palmfarn",
-     "Sagopalmfarn"
+     "Sagopalmfarn",
+     "Sagopalme",
+     "Zimmerpalme",
+     "Palmenblatt"
     ],
     "it": [
      "palma del sagù"
@@ -10566,11 +10753,18 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "liver_failure"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "liver_failure"
      ]
     }
@@ -10671,11 +10865,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "depression"
      ]
@@ -10779,11 +10981,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "weakness",
+      "abnormal_heart_rhythm"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "weakness",
       "abnormal_heart_rhythm"
@@ -10882,11 +11093,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "depression"
      ]
@@ -11179,11 +11398,18 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "oral_irritation"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "oral_irritation"
      ]
     }
@@ -11487,11 +11713,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "drooling",
+      "abdominal_pain"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "drooling",
       "abdominal_pain"
@@ -12642,11 +12877,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "ataxia",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "ataxia",
       "depression"
      ]
@@ -12907,11 +13150,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "skin_irritation",
+      "depression",
+      "loss_of_appetite"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "skin_irritation",
       "depression",
       "loss_of_appetite"
@@ -13013,11 +13265,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "weakness",
+      "breathing_difficulty",
+      "liver_failure"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "weakness",
       "breathing_difficulty",
@@ -13122,8 +13384,7 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting"
@@ -13224,11 +13485,18 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea"
      ]
     }
@@ -13545,11 +13813,22 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "seizures",
+      "ataxia",
+      "depression",
+      "dilated_pupils"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "seizures",
       "ataxia",
@@ -13750,7 +14029,7 @@
    ],
    "signs": [
     "ataxia",
-    "abnormal_heart_rhythm"
+    "fast_heart_rate"
    ],
    "signsEvidence": {
     "quote": "Clinical Signs: Gastrointestinal upset (most common), incoordination, increased heart rate, death (rare).",
@@ -13765,7 +14044,7 @@
      ],
      "signs": [
       "ataxia",
-      "abnormal_heart_rhythm"
+      "fast_heart_rate"
      ]
     }
    ]
@@ -13855,11 +14134,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "depression"
      ]
@@ -13967,11 +14254,23 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "ataxia",
+      "drooling",
+      "oral_irritation",
+      "depression",
+      "loss_of_appetite"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "ataxia",
       "drooling",
@@ -14078,11 +14377,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "drooling"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "drooling"
      ]
@@ -14162,11 +14469,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "ataxia",
+      "drooling",
+      "skin_irritation"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "ataxia",
       "drooling",
@@ -14344,11 +14661,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "lethargy",
+      "drooling"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "lethargy",
       "drooling"
@@ -14429,11 +14755,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "lethargy",
+      "drooling"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "lethargy",
       "drooling"
@@ -14511,11 +14846,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "depression"
      ]
@@ -14605,11 +14948,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "depression"
      ]
@@ -14677,7 +15028,7 @@
     },
     {
      "group": "rabbit",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
       "quote": "buttercups, foxgloves, primrose, delphiniums/larkspur, columbine (aquilegia) hellebore, comfrey, poppy, periwinkle, monkshood, nightshade, ivy, privet, holly and yew are all reasonably common garden plants and all are toxic",
       "url": "https://rabbitwelfare.co.uk/poisonous-plants"
@@ -14715,11 +15066,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "tremors",
+      "seizures",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "tremors",
       "seizures",
@@ -14822,8 +15183,7 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting"
@@ -15144,11 +15504,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "ataxia",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "ataxia",
       "depression"
      ]
@@ -15504,11 +15872,23 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "lethargy",
+      "seizures",
+      "ataxia",
+      "drooling",
+      "depression",
+      "dilated_pupils"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "lethargy",
       "seizures",
       "ataxia",
@@ -15677,11 +16057,19 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "skin_irritation"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "skin_irritation"
      ]
@@ -15753,11 +16141,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "weakness",
+      "drooling",
+      "depression"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "weakness",
       "drooling",
@@ -15849,11 +16247,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "abnormal_heart_rhythm",
+      "depression",
+      "loss_of_appetite"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "abnormal_heart_rhythm",
       "depression",
@@ -15944,11 +16352,18 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "oral_irritation"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "oral_irritation"
      ]
     }
@@ -16303,7 +16718,7 @@
     "vomiting",
     "diarrhoea",
     "tremors",
-    "abnormal_heart_rhythm"
+    "fast_heart_rate"
    ],
    "signsEvidence": {
     "quote": "Clinical Signs: Severe vomiting and diarrhea (sometimes bloody), tremors, high heart rate, fever, shock, death. Seeds are very toxic (seed coat must be broken).",
@@ -16313,14 +16728,23 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
       "diarrhoea",
       "tremors",
-      "abnormal_heart_rhythm"
+      "fast_heart_rate"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
+      "diarrhoea",
+      "tremors",
+      "fast_heart_rate"
      ]
     }
    ]
@@ -17006,6 +17430,14 @@
    },
    "species": [
     {
+     "group": "dog",
+     "level": "caution",
+     "evidence": {
+      "quote": "Common autumn-season poisons include acorns.",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/poisoning"
+     }
+    },
+    {
      "group": "horse",
      "level": "dangerous",
      "evidence": {
@@ -17119,7 +17551,7 @@
     },
     {
      "group": "rabbit",
-     "level": "caution",
+     "level": "dangerous",
      "evidence": {
       "quote": "European spindle tree All parts are toxic Euonymus europaeus",
       "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
@@ -17157,11 +17589,21 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "weakness",
+      "abnormal_heart_rhythm",
+      "abdominal_pain"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "weakness",
       "abnormal_heart_rhythm",
@@ -17438,11 +17880,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "drooling",
+      "kidney_failure"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "drooling",
       "kidney_failure"
@@ -17529,11 +17980,18 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "lethargy"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "lethargy"
      ]
     }
@@ -17665,6 +18123,12 @@
      "evidence": {
       "quote": "Catnip Toxic when fresh Nepeta cataria / Nepeta mussinii",
       "url": "https://medirabbit.com/EN/GI_diseases/Food/Tox/Tox_en.htm"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Basil Bay borage Catnip Thyme Chamomile Chervil Coriander Dill Fennel",
+       "url": "https://woodgreen.org.uk/pet-advice/rabbit/what-to-feed-your-rabbits/"
+      }
      }
     }
    ],
@@ -17846,6 +18310,12 @@
      "evidence": {
       "quote": "mint, basil, parsley, rosemary, thyme can all be grown quickly in a small space (indoors and out) and provide a great sensory nutritional treat.",
       "url": "https://www.parrots.org/pdfs/PlantsforParrots.pdf"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "European Pennyroyal Mentha pulegium All parts",
+       "url": "https://parrots.org/wp-content/uploads/2025/02/Common-Household-Poisons-for-Parrots.pdf"
+      }
      }
     }
    ],
@@ -17861,11 +18331,18 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea"
      ]
     }
@@ -17932,6 +18409,12 @@
      "evidence": {
       "quote": "Parsley Ostriches, (C) Ducks (E) Philodendron Budgerigars (E) Poinsettia Budgerigars (E) Rhododendron Budgerigars (E) Virginia Creeper Budgerigars (E) Yew Pheasants, (E) Canaries (C) Some plants are toxic to pet birds.",
       "url": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1572736/full"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "mint, basil, parsley, rosemary, thyme can all be grown quickly in a small space (indoors and out) and provide a great sensory nutritional treat.",
+       "url": "https://www.parrots.org/pdfs/PlantsforParrots.pdf"
+      }
      }
     }
    ],
@@ -18036,11 +18519,20 @@
     {
      "groups": [
       "dog",
-      "cat",
-      "horse"
+      "cat"
      ],
      "signs": [
       "vomiting",
+      "diarrhoea",
+      "skin_irritation",
+      "loss_of_appetite"
+     ]
+    },
+    {
+     "groups": [
+      "horse"
+     ],
+     "signs": [
       "diarrhoea",
       "skin_irritation",
       "loss_of_appetite"
@@ -20431,6 +20923,12 @@
      "evidence": {
       "quote": "Bei Hunden und Katzen sind bisher nur Magen-Darm-Symptome beobachtet worden.",
       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0228_vet.htm"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Scientific Name: Hoya carnosa Family: Asclepiadaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
+       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honey-plant"
+      }
      }
     },
     {
@@ -20439,6 +20937,12 @@
      "evidence": {
       "quote": "Bei Hunden und Katzen sind bisher nur Magen-Darm-Symptome beobachtet worden.",
       "url": "https://www.vetpharm.uzh.ch/giftdb/pflanzen/0228_vet.htm"
+     },
+     "disputed": {
+      "evidence": {
+       "quote": "Scientific Name: Hoya carnosa Family: Asclepiadaceae Non-Toxicity: Non-Toxic to Dogs, Non-Toxic to Cats, Non-Toxic to Horses",
+       "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/honey-plant"
+      }
      }
     },
     {
@@ -21625,6 +22129,9 @@
      "evidence": {
       "quote": "Although data specific for cats are not available, all four plant species used in this study are generally considered safe and not toxic or addictive for cats and humans.",
       "url": "https://bmcvetres.biomedcentral.com/articles/10.1186/s12917-017-0987-6"
+     },
+     "disputed": {
+      "evidence": null
      }
     }
    ],

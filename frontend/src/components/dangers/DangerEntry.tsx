@@ -43,7 +43,7 @@ function ShareEntry({ item, selection }: { item: DangerItem; selection: readonly
   const t = useTranslations('dangers.details');
   const locale = useLocale();
   const [notice, setNotice] = useState('');
-  const url = webPageUrl(locale, dangersPath(selection, item.id));
+  const url = webPageUrl(locale, dangersPath(selection, undefined, item.id));
   const share = async () => {
     const title = item.names[dangerLocale(locale)];
     if (navigator.share) {
@@ -100,7 +100,7 @@ function EntryBody({ item, selection, texts, via, answered = false, share = true
     ...groups.map((g) => item.levels[g]![1]),
     ...groups.flatMap((g) => item.disputed?.[g] ?? []),
     ...(risky || elsewhere ? item.signs.map(({ source }) => source) : []),
-    ...(risky && item.delay ? [item.delay.source] : []),
+    ...(risky && item.delay ? [item.delay.source, ...(item.delay.later === undefined ? [] : [item.delay.later])] : []),
     ...others.flatMap(({ groups: list }) => list.map((g) => item.levels[g]![1])),
   ];
   const sources = [...new Set(cited)].map((at) => DANGER_SOURCES[at]);

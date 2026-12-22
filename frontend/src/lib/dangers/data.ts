@@ -40,7 +40,7 @@ export interface DangerItem {
   /** Le niveau du lapin vient d'une règle générale, pas de cette plante. */
   rabbitRule?: true;
   signs: SignStatement[];
-  delay?: { groups: DangerGroup[]; source: number };
+  delay?: { groups: DangerGroup[]; source: number; later?: number };
 }
 
 export interface OpeningSlot {

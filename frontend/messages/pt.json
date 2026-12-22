@@ -4917,13 +4917,13 @@
     "details": {
       "signs": {
         "named": "Sinais possíveis {among}",
-        "elsewhere": "Sinais descritos {among}. A fonte não descreve nenhum {mine}",
+        "elsewhere": "Sinais descritos {among}. Dados em falta na fonte {mine}",
         "unspecified": "Sinais possíveis. A fonte não indica em que animal"
       },
       "noSigns": "A fonte não descreve sinais. Não espere por eles para ligar.",
       "delay": {
         "named": "Prazo {among}",
-        "elsewhere": "Prazo descrito {among}, não {mine}",
+        "elsewhere": "Prazo descrito {among}. Dados em falta na fonte {mine}",
         "unspecified": "Prazo. A fonte não indica para que animal"
       },
       "others": "Para outros animais",
@@ -4998,7 +4998,7 @@
     },
     "delays": {
       "chocolate": "Os sinais surgem geralmente nas 6 a 12 horas após a ingestão.",
-      "grape-raisin": "No cão, os vómitos ou a diarreia começam geralmente nas 6 a 12 horas após a ingestão.",
+      "grape-raisin": "No cão, os vómitos ou a diarreia começam geralmente nas 6 a 12 horas após a ingestão. A insuficiência renal pode surgir alguns dias depois.",
       "tamarind": "Os vómitos ou a diarreia começam geralmente nas 6 a 12 horas após a ingestão.",
       "onion-garlic": "Os sinais de anemia podem demorar vários dias a surgir.",
       "xylitol": "No cão, os sinais de descida do açúcar no sangue podem começar em 30 minutos ou demorar até 12 a 18 horas.",
@@ -5017,7 +5017,7 @@
       "nasal-decongestants": "Os sinais surgem geralmente num prazo de 30 minutos a 4 horas após a ingestão.",
       "amitraz-collar": "Os sinais surgem geralmente num prazo de 30 minutos a 2 horas após a ingestão.",
       "cannabis": "Os sinais surgem num prazo de 1 a 2 horas após a ingestão, até 4 horas num cão em jejum.",
-      "antifreeze": "No cão e no gato, os primeiros sinais surgem entre 30 minutos e 12 horas após a ingestão.",
+      "antifreeze": "No cão e no gato, os primeiros sinais surgem entre 30 minutos e 12 horas após a ingestão. O animal pode parecer melhorar e piorar muito um ou dois dias depois.",
       "essential-oils": "Os sinais surgem em minutos ou horas.",
       "potpourri-fabric-softener": "Se o produto foi lambido ou engolido, os sinais surgem em 6 a 12 horas.",
       "anticoagulant-rodenticide": "As hemorragias notam-se geralmente 3 a 7 dias após a ingestão.",
