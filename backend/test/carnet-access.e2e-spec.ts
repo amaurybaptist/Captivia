@@ -205,6 +205,55 @@ describe('Carnet — accès et limite d’animaux (E2E)', () => {
     }
   });
 
+  it('fin de Premium : tout reste lisible, exportable et supprimable, seuls les ajouts Premium s’arrêtent', async () => {
+    const owner = await account({ isPremium: true });
+    const first = await filledAnimal(owner);
+    const second = await filledAnimal(owner);
+    await prisma.user.update({
+      where: { id: owner.user.id },
+      data: { isPremium: false },
+    });
+
+    for (const { id, entries } of [first, second]) {
+      const list = await owner.call('get', `/${id}/breeding`).expect(200);
+      expect(JSON.stringify(list.body)).toContain(entries.breeding);
+      const file = await owner.call('get', `/${id}/carnet/export`).expect(200);
+      expect(JSON.stringify(file.body)).toContain(entries.breeding);
+      for (const section of SECTION_NAMES) {
+        const premium = section === 'breeding';
+        const created = await owner.call(
+          'post',
+          `/${id}/${section}`,
+          SECTIONS[section].create,
+        );
+        expect([section, created.status]).toEqual([
+          section,
+          premium ? 403 : 201,
+        ]);
+        const updated = await owner.call(
+          'patch',
+          `/${id}/${section}/${entries[section]}`,
+          SECTIONS[section].update,
+        );
+        expect([section, updated.status]).toEqual([
+          section,
+          premium ? 403 : 200,
+        ]);
+        if (premium)
+          expect(bodyOf<ErrorBody>(updated).code).toBe('PREMIUM_REQUIRED');
+        const removed = await owner.call(
+          'delete',
+          `/${id}/${section}/${entries[section]}`,
+        );
+        expect([section, removed.status < 300]).toEqual([section, true]);
+      }
+    }
+    const third = await owner
+      .call('post', '', { speciesId: SPECIES_ID, name: 'Troisième' })
+      .expect(403);
+    expect(bodyOf<ErrorBody>(third).code).toBe('ANIMAL_LIMIT');
+  });
+
   it('invité : un carnet complet sur son animal, ni page publique ni second animal', async () => {
     const guest = await account({ isGuest: true });
     const id = await guest.animal();

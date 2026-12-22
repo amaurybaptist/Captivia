@@ -5,7 +5,11 @@ import {
   Injectable,
 } from '@nestjs/common';
 
-/** Run after JwtAuthGuard: its user comes freshly from the database, not JWT claims. */
+/**
+ * Création et modification d'une fonction Premium. Jamais sur la lecture ni la suppression : à la
+ * fin de l'abonnement, ce qui a été écrit reste lisible, exportable et supprimable (docs/PRODUCT.md).
+ * Après JwtAuthGuard : l'utilisateur vient de la base, pas du jeton.
+ */
 @Injectable()
 export class PremiumGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
@@ -15,7 +19,7 @@ export class PremiumGuard implements CanActivate {
     if (request.user?.isPremium !== true) {
       throw new ForbiddenException({
         code: 'PREMIUM_REQUIRED',
-        message: 'Le concepteur d’habitat est réservé aux membres Premium.',
+        message: 'Cette fonction est réservée aux membres Premium.',
       });
     }
     return true;

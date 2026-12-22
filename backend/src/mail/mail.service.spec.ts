@@ -12,6 +12,8 @@ import {
   renderEmailVerification,
   renderPasswordChanged,
   renderPasswordReset,
+  renderPaymentProblem,
+  renderSubscriptionEnded,
   renderTestReminder,
   resolveMailLocale,
 } from './mail.templates';
@@ -127,6 +129,8 @@ describe('six langues, une seule mise en page', () => {
         }),
     ],
     ['essai', (l) => renderTestReminder(l)],
+    ['fin d’abonnement', (l) => renderSubscriptionEnded(l, at, 'Europe/Paris')],
+    ['paiement refusé', (l) => renderPaymentProblem(l, null)],
   ];
 
   it.each(MAILS)('%s', (_name, render) => {
@@ -181,6 +185,14 @@ describe('six langues, une seule mise en page', () => {
     const mail = renderEmailChanged('fr', 'marie@example.com');
     expect(mail.text).toContain('m•••@example.com');
     expect(mail.text).not.toContain('marie@');
+  });
+
+  it('paiement refusé : le bouton mène à la page de l’abonnement chez le store', () => {
+    const store = 'https://apps.apple.com/account/subscriptions';
+    expect(renderPaymentProblem('fr', store).text).toContain(store);
+    expect(renderPaymentProblem('fr', null).text).toContain(
+      '/parametres/abonnement',
+    );
   });
 
   it('compte supprimé : l’abonnement d’une boutique n’est rappelé que s’il existe', () => {

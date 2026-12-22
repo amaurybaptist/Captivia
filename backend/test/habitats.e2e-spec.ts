@@ -161,7 +161,6 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
     });
     const forgedClaim = jwt.sign({ sub: b.id, isPremium: true });
     for (const call of [
-      () => request(app.getHttpServer() as Server).get(api),
       () =>
         request(app.getHttpServer() as Server)
           .post(api)
@@ -170,21 +169,27 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
         request(app.getHttpServer() as Server)
           .patch(`${api}/${body(project).id}`)
           .send({ name: 'Gratuit', snapshot: snapshot(), revision: 1 }),
-      () =>
-        request(app.getHttpServer() as Server).delete(
-          `${api}/${body(project).id}?revision=1`,
-        ),
     ]) {
       const response = await call()
         .set('Authorization', auth(forgedClaim))
         .expect(403);
       expect(response.body).toMatchObject({ code: 'PREMIUM_REQUIRED' });
     }
+    // Lecture et suppression n'ouvrent que ses propres projets.
+    const mine = await request(app.getHttpServer() as Server)
+      .get(api)
+      .set('Authorization', auth(forgedClaim))
+      .expect(200);
+    expect(JSON.stringify(mine.body)).not.toContain(body(project).id);
+    await request(app.getHttpServer() as Server)
+      .delete(`${api}/${body(project).id}?revision=1`)
+      .set('Authorization', auth(forgedClaim))
+      .expect(404);
     expect(await prisma.habitatProject.count({ where: { userId: b.id } })).toBe(
       0,
     );
   });
-  it('une révocation bloque immédiatement le même JWT sans effacer les projets', async () => {
+  it('une révocation bloque immédiatement l’écriture du même JWT ; les projets restent lisibles', async () => {
     const project = await createProject();
     await prisma.user.update({
       where: { id: a.id },
@@ -193,15 +198,11 @@ describe('Habitats — HTTP/JWT/PostgreSQL réel isolé', () => {
     await request(app.getHttpServer() as Server)
       .get(api)
       .set('Authorization', auth(tokenA))
-      .expect(403);
+      .expect(200);
     await request(app.getHttpServer() as Server)
       .patch(`${api}/${body(project).id}`)
       .set('Authorization', auth(tokenA))
       .send({ name: 'Non autorisé', snapshot: snapshot(), revision: 1 })
-      .expect(403);
-    await request(app.getHttpServer() as Server)
-      .delete(`${api}/${body(project).id}?revision=1`)
-      .set('Authorization', auth(tokenA))
       .expect(403);
     expect(await prisma.habitatProject.count({ where: { userId: a.id } })).toBe(
       1,

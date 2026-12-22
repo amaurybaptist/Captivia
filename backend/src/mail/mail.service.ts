@@ -13,6 +13,8 @@ import {
   renderEmailVerification,
   renderPasswordChanged,
   renderPasswordReset,
+  renderPaymentProblem,
+  renderSubscriptionEnded,
   renderTestReminder,
 } from './mail.templates';
 
@@ -194,6 +196,25 @@ export class MailService {
       to,
       ...renderAccountDeleted(locale, at, timezone, storeSubscription),
     });
+  }
+
+  /** Fin d'un abonnement : ce qui reste, ce qui s'arrête. */
+  sendSubscriptionEnded(
+    to: string,
+    locale: string | null | undefined,
+    at: Date,
+    timezone: string,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderSubscriptionEnded(locale, at, timezone) });
+  }
+
+  /** Renouvellement refusé : `manageUrl` est la page du store où changer de moyen de paiement. */
+  sendPaymentProblem(
+    to: string,
+    locale: string | null | undefined,
+    manageUrl: string | null,
+  ): Promise<MailResult> {
+    return this.send({ to, ...renderPaymentProblem(locale, manageUrl) });
   }
 
   private logSimulated(serialized: unknown): void {

@@ -360,7 +360,10 @@ function notice(
     footer: ACCOUNT_FOOTER[lang],
   };
   if (path && t.button) {
-    content.action = { label: t.button, url: localizedUrl(path, lang) };
+    content.action = {
+      label: t.button,
+      url: path.startsWith('https://') ? path : localizedUrl(path, lang),
+    };
   }
   return renderMail(content);
 }
@@ -711,6 +714,154 @@ export function renderAccountDeleted(
     ],
     footer: t.footer,
   });
+}
+
+const SUBSCRIPTION_ENDED: Copy<NoticeCopy> = {
+  fr: {
+    subject: 'Votre abonnement Captivia Premium a pris fin',
+    title: 'Votre abonnement a pris fin',
+    lines: (when) => [
+      `Premium s’est arrêté le ${when}. Tous vos animaux, leurs carnets et leurs rappels restent là, et vous pouvez continuer à y noter les soins.`,
+      'Vos projets d’habitat et votre suivi de reproduction se lisent, s’exportent et se suppriment toujours, mais ne se modifient plus. La page permanente de vos animaux et son QR code ne répondent plus. Pour ajouter un animal, il faut de nouveau Premium.',
+      'Si vous vous réabonnez, tout reprend où vous l’avez laissé.',
+    ],
+    button: 'Voir mon abonnement',
+  },
+  en: {
+    subject: 'Your Captivia Premium subscription has ended',
+    title: 'Your subscription has ended',
+    lines: (when) => [
+      `Premium ended on ${when}. All your animals, their health records and their reminders are still there, and you can keep logging care.`,
+      'You can still read, export and delete your habitat projects and breeding records, but no longer edit them. Your animals’ permanent pages and their QR codes no longer respond. Adding an animal requires Premium again.',
+      'If you subscribe again, everything picks up where you left it.',
+    ],
+    button: 'See my subscription',
+  },
+  es: {
+    subject: 'Tu suscripción a Captivia Premium ha terminado',
+    title: 'Tu suscripción ha terminado',
+    lines: (when) => [
+      `Premium terminó el ${when}. Todos tus animales, sus cartillas y sus recordatorios siguen ahí, y puedes seguir anotando los cuidados.`,
+      'Tus proyectos de hábitat y tu seguimiento de la reproducción se pueden leer, exportar y eliminar, pero ya no modificar. La página permanente de tus animales y su código QR ya no responden. Para añadir un animal hace falta Premium de nuevo.',
+      'Si vuelves a suscribirte, todo sigue donde lo dejaste.',
+    ],
+    button: 'Ver mi suscripción',
+  },
+  de: {
+    subject: 'Ihr Captivia-Premium-Abonnement ist beendet',
+    title: 'Ihr Abonnement ist beendet',
+    lines: (when) => [
+      `Premium endete am ${when}. Alle Ihre Tiere, ihre Gesundheitsakten und Erinnerungen sind weiterhin da, und Sie können die Pflege weiter eintragen.`,
+      'Ihre Habitat-Projekte und Ihre Zuchtdokumentation können Sie weiterhin lesen, exportieren und löschen, aber nicht mehr ändern. Die dauerhafte Seite Ihrer Tiere und ihr QR-Code antworten nicht mehr. Um ein Tier hinzuzufügen, brauchen Sie wieder Premium.',
+      'Wenn Sie erneut abonnieren, geht alles dort weiter, wo Sie aufgehört haben.',
+    ],
+    button: 'Mein Abonnement ansehen',
+  },
+  it: {
+    subject: 'Il tuo abbonamento Captivia Premium è terminato',
+    title: 'Il tuo abbonamento è terminato',
+    lines: (when) => [
+      `Premium è terminato il ${when}. Tutti i tuoi animali, i loro libretti e i loro promemoria sono ancora lì, e puoi continuare ad annotare le cure.`,
+      'I tuoi progetti di habitat e il registro della riproduzione si possono leggere, esportare ed eliminare, ma non più modificare. La pagina permanente dei tuoi animali e il suo codice QR non rispondono più. Per aggiungere un animale serve di nuovo Premium.',
+      'Se ti abboni di nuovo, tutto riprende da dove l’avevi lasciato.',
+    ],
+    button: 'Vedi il mio abbonamento',
+  },
+  pt: {
+    subject: 'A sua subscrição Captivia Premium terminou',
+    title: 'A sua subscrição terminou',
+    lines: (when) => [
+      `O Premium terminou em ${when}. Todos os seus animais, os respetivos boletins e lembretes continuam disponíveis, e pode continuar a registar os cuidados.`,
+      'Os seus projetos de habitat e o registo de reprodução podem ser lidos, exportados e eliminados, mas já não alterados. A página permanente dos seus animais e o respetivo código QR deixaram de responder. Para adicionar um animal é novamente necessário o Premium.',
+      'Se voltar a subscrever, tudo continua onde ficou.',
+    ],
+    button: 'Ver a minha subscrição',
+  },
+};
+
+/** Fin de l'abonnement : ce qui reste, ce qui s'arrête, ce qui revient. */
+export function renderSubscriptionEnded(
+  locale: string | null | undefined,
+  at: Date,
+  timezone: string,
+): RenderedMail {
+  const lang = resolveMailLocale(locale);
+  return notice(
+    locale,
+    SUBSCRIPTION_ENDED,
+    formatIn(at, timezone, lang, { dateStyle: 'long' }),
+    '/parametres/abonnement',
+  );
+}
+
+const PAYMENT_PROBLEM: Copy<NoticeCopy> = {
+  fr: {
+    subject: 'Captivia Premium\u00a0: votre paiement n’est pas passé',
+    title: 'Votre paiement n’est pas passé',
+    lines: () => [
+      'La boutique d’applications n’a pas pu renouveler votre abonnement Premium. Elle va réessayer\u00a0: vérifiez votre moyen de paiement.',
+      'Si le paiement échoue encore, Premium s’arrêtera. Vos animaux et leurs carnets, eux, resteront.',
+    ],
+    button: 'Vérifier mon moyen de paiement',
+  },
+  en: {
+    subject: 'Captivia Premium: your payment did not go through',
+    title: 'Your payment did not go through',
+    lines: () => [
+      'The app store could not renew your Premium subscription. It will try again: check your payment method.',
+      'If the payment keeps failing, Premium will end. Your animals and their health records will stay.',
+    ],
+    button: 'Check my payment method',
+  },
+  es: {
+    subject: 'Captivia Premium: tu pago no se ha realizado',
+    title: 'Tu pago no se ha realizado',
+    lines: () => [
+      'La tienda de aplicaciones no ha podido renovar tu suscripción Premium. Lo volverá a intentar: comprueba tu método de pago.',
+      'Si el pago sigue fallando, Premium terminará. Tus animales y sus cartillas se conservarán.',
+    ],
+    button: 'Comprobar mi método de pago',
+  },
+  de: {
+    subject: 'Captivia Premium: Ihre Zahlung ist fehlgeschlagen',
+    title: 'Ihre Zahlung ist fehlgeschlagen',
+    lines: () => [
+      'Der App-Store konnte Ihr Premium-Abonnement nicht verlängern. Er versucht es erneut: Prüfen Sie Ihre Zahlungsmethode.',
+      'Schlägt die Zahlung weiter fehl, endet Premium. Ihre Tiere und deren Gesundheitsakten bleiben erhalten.',
+    ],
+    button: 'Zahlungsmethode prüfen',
+  },
+  it: {
+    subject: 'Captivia Premium: il pagamento non è andato a buon fine',
+    title: 'Il pagamento non è andato a buon fine',
+    lines: () => [
+      'Lo store non è riuscito a rinnovare il tuo abbonamento Premium. Riproverà: controlla il tuo metodo di pagamento.',
+      'Se il pagamento continua a non riuscire, Premium terminerà. I tuoi animali e i loro libretti resteranno.',
+    ],
+    button: 'Controlla il metodo di pagamento',
+  },
+  pt: {
+    subject: 'Captivia Premium: o seu pagamento não foi efetuado',
+    title: 'O seu pagamento não foi efetuado',
+    lines: () => [
+      'A loja de aplicações não conseguiu renovar a sua subscrição Premium. Vai tentar novamente: verifique o seu método de pagamento.',
+      'Se o pagamento continuar a falhar, o Premium terminará. Os seus animais e os respetivos boletins serão conservados.',
+    ],
+    button: 'Verificar o meu método de pagamento',
+  },
+};
+
+/** Renouvellement refusé. `manageUrl` : page du store où changer de moyen de paiement. */
+export function renderPaymentProblem(
+  locale: string | null | undefined,
+  manageUrl: string | null,
+): RenderedMail {
+  return notice(
+    locale,
+    PAYMENT_PROBLEM,
+    '',
+    manageUrl ?? '/parametres/abonnement',
+  );
 }
 
 const REMINDER: Copy<{
