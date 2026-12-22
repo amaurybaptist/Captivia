@@ -21,6 +21,7 @@ export const CARNET_CSS = `
 .carnet-brand{margin:0;font-family:var(--c-serif);font-size:1rem;font-weight:600;color:var(--c-accent)}
 .carnet-title{margin:0;font-family:var(--c-serif);font-size:1.9rem;font-weight:500;line-height:1.15;letter-spacing:-.01em}
 .carnet-edited{margin:0;font-family:var(--c-mono);font-size:.75rem;color:var(--c-ink-2);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:479px){.carnet-header{grid-template-columns:1fr}.carnet-edited{text-align:left}}
 .carnet-rule{height:5px;border-top:2px solid var(--c-ink);border-bottom:1px solid var(--c-ink);margin:0 0 1.25rem}
 .carnet-subject{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;margin:0 0 1rem}
 .carnet-name{margin:0;font-family:var(--c-serif);font-size:1.5rem;font-weight:600}

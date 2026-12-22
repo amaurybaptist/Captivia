@@ -6,7 +6,7 @@ type NativeWindow = { __nativeCalls: NativeCall[]; __fireNative: (plugin: string
 
 function jwt(): string {
   const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
-  return `${encode({ alg: 'HS256' })}.${encode({ exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;
+  return `${encode({ alg: 'HS256' })}.${encode({ sub: fixture<{ id: string }>('user').id, exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;
 }
 
 /** Session gardée par le téléphone (Preferences). */
