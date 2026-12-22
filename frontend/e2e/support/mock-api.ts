@@ -413,6 +413,8 @@ export async function installMockApi(page: Page): Promise<MockApi> {
       bearer === GUEST_TOKEN ? GUEST_USER : bearer === UPGRADED_TOKEN && api.upgradedUser ? api.upgradedUser : user;
 
     // --- Espèces (public) ---
+    // L'application vérifie que l'API est réveillée avant d'ouvrir un essai ou de relire après un 503.
+    if (method === 'GET' && pathname === '/health') return json(route, 200, { status: 'ok' });
     if (method === 'GET' && pathname === '/species/search') {
       return json(route, 200, fixture('species-search'));
     }
