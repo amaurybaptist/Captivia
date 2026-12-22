@@ -8,6 +8,7 @@ import { speciesPath } from '@/lib/platform';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesPhoto, type SpeciesSummary } from '@/lib/species';
 import { COMMON_SPECIES } from '@/content/common-species';
 import { AnimalSilhouette, Button, Field, cx, silhouetteKindOf } from '@/components/ui';
+import { LegalReminder } from '@/components/species/LegalReminder';
 import { PhotoCredits } from '@/components/species/PhotoCredits';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { SpeciesPhotoFigure } from '@/components/species/SpeciesPhotoFigure';
@@ -362,6 +363,8 @@ export default function SpeciesPicker({
             {t('animals.speciesInvasiveLink')}
           </Link>
         </p>
+      ) : value ? (
+        <LegalReminder speciesId={value.id} />
       ) : null}
     </div>
   );

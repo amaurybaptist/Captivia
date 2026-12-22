@@ -92,7 +92,12 @@ describe('LegislationService', () => {
       expect(
         mockPrismaService.speciesLegislation.findMany,
       ).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { speciesId: 123, country: 'FR' } }),
+        expect.objectContaining({
+          where: {
+            speciesId: 123,
+            OR: [{ country: 'FR' }, { country: { startsWith: 'FR-' } }],
+          },
+        }),
       );
     });
 
@@ -131,6 +136,64 @@ describe('LegislationService', () => {
       const result = await service.getSpeciesLegislation(2000000001);
       expect(result.editorial).toEqual([hidden]);
       expect(result.inheritedFrom?.speciesId).toBe(5287871);
+    });
+
+    const cited = {
+      needsReview: true,
+      regime: 'free_up_to',
+      freeUpTo: 10,
+      citations: [
+        {
+          article: 'annexe 2',
+          quote: 'De 1 à 10',
+          lang: 'fr',
+          text: {
+            title: 'Arrêté du 8 octobre 2018',
+            url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT1',
+            version: '2025-09-05',
+          },
+        },
+      ],
+    };
+
+    it('texte cité mais non relu : le détail est publié, à confirmer, sans statut', async () => {
+      mockPrismaService.speciesLegislation.findMany.mockResolvedValue([
+        { ...mockLegislation, details: cited },
+      ]);
+      const { editorial } = await service.getSpeciesLegislation(123);
+      expect(editorial[0]).toMatchObject({
+        needsReview: true,
+        status: null,
+        details: cited,
+      });
+    });
+
+    it('race nommée par un texte : la règle de la race s’ajoute à celle de l’espèce', async () => {
+      const breedRule = { rule: 'prohibited', citations: cited.citations };
+      mockPrismaService.speciesLegislation.findMany
+        .mockResolvedValueOnce([
+          {
+            ...mockLegislation,
+            country: 'GB',
+            details: { needsReview: true, citations: [], breedRule },
+          },
+        ])
+        .mockResolvedValueOnce([
+          { ...mockLegislation, country: 'FR', details: cited },
+          { ...mockLegislation, country: 'GB', details: cited },
+        ]);
+      mockPrismaService.speciesProfile.findUnique.mockResolvedValue({
+        scientificName: 'Canis lupus familiaris',
+      });
+      mockPrismaService.speciesProfile.findFirst.mockResolvedValue({
+        speciesId: 5287871,
+        commonNameFr: 'Chien',
+        scientificName: 'Canis familiaris',
+      });
+      const { editorial } = await service.getSpeciesLegislation(2000000105);
+      expect(editorial.map((row) => row.country)).toEqual(['FR', 'GB']);
+      expect(editorial[0].details).toEqual(cited);
+      expect(editorial[1].details).toEqual({ ...cited, breedRule });
     });
 
     it('espèce de la liste de l’Union : la version et le lien du règlement', async () => {

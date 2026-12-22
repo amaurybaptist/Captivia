@@ -148,8 +148,9 @@ test.describe('Fiche espèce', () => {
     // Ces articles n'ont pas servi à écrire la fiche : ils ne figurent pas dans ses sources.
     await expect(page.getByRole('region', { name: 'Sources' })).not.toContainText('PubMed');
     const legal = page.getByRole('region', { name: 'Législation' });
-    await expect(legal).toContainText('Le droit de garder cet animal dépend du pays');
-    await expect(legal).toContainText('Certificat de capacité requis (fixture)');
+    await expect(legal).toContainText("un particulier peut détenir jusqu'à 3 adultes sans déclaration ni autorisation");
+    await expect(legal).toContainText('À confirmer auprès de');
+    await expect(legal.getByRole('link', { name: /Arrêté du 8 octobre 2018/ }).first()).toHaveAttribute('href', /^https:\/\/www\.legifrance\.gouv\.fr\//);
     await expect(page.getByRole('region', { name: 'Sources' }).getByRole('link', { name: "Guide d'élevage de test" })).toHaveCount(1);
 
     // Navigation dans la page : ancres (mobile) ou sommaire collant (bureau).
@@ -196,16 +197,16 @@ test.describe('Fiche espèce', () => {
     }
   });
 
-  test('statut réglementaire non relu : aucun statut affiché, où le demander', async ({ page }) => {
-    const legislation = fixture<{ editorial: Array<{ details: Record<string, unknown> }> }>('species-legislation');
-    legislation.editorial[0].details.needsReview = true;
-    await overrideApi(page, '/species/2435099/legislation', legislation);
+  test('règle non relue : mention « À confirmer », pays au choix et rien d’affirmé sans texte', async ({ page }) => {
     await page.goto('/species/2435099');
     const legal = page.getByRole('region', { name: 'Législation' });
-    await expect(legal).toContainText("Plutôt que d'afficher un statut que nous n'avons pas vérifié");
-    await expect(legal).not.toContainText('Certificat de capacité requis (fixture)');
-    await expect(legal.getByRole('link', { name: 'Boa constrictor dans Species+' })).toHaveAttribute('href', /^https:\/\/(www\.)?speciesplus\.net\//);
+    await expect(legal.getByText('À confirmer', { exact: true })).toBeVisible();
+    await expect(legal).toContainText('Une lecture des textes, pas un avis juridique');
+    await legal.getByLabel('Votre pays').selectOption('CH');
+    await expect(legal.getByRole('heading', { name: 'Suisse' })).toBeVisible();
+    await expect(legal).toContainText('Cela ne veut pas dire que sa détention est libre');
   });
+
 
   test('depuis la recherche de la landing', async ({ page }) => {
     await page.goto('/');

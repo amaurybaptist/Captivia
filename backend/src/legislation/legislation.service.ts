@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PaginationQueryDto, toPage } from '../common/dto/pagination-query.dto';
 import { SpeciesPlusService } from './services/speciesplus.service';
 import { describeHttpError } from '../external/http-safety';
+import { isSourcedEntry, LegislationDetails } from './legislation-entry';
 import { euInvasiveNotice } from '../species/eu-invasive-species';
 import { currentSpeciesId } from '../species/retired-species';
 import {
@@ -21,7 +22,11 @@ function isOfficialPage(source: string): boolean {
   );
 }
 
-/** Ligne telle que l'API la publie : sans relecture humaine sourcée, ni statut ni détail. */
+/**
+ * Ligne telle que l'API la publie. `status`, un verdict, attend une relecture humaine sourcée. Le
+ * détail se publie avant cette relecture s'il cite les textes officiels (`isSourcedEntry`), toujours
+ * avec `needsReview: true` ; sans citation, il est tu.
+ */
 export function toPublicLegislation(row: SpeciesLegislation) {
   const details = (row.details ?? {}) as { needsReview?: unknown };
   const reviewed =
@@ -30,9 +35,35 @@ export function toPublicLegislation(row: SpeciesLegislation) {
     country: row.country,
     needsReview: !reviewed,
     status: reviewed ? row.status : null,
-    details: reviewed ? row.details : null,
+    details: reviewed || isSourcedEntry(row.details) ? row.details : null,
     sources: row.sources,
   };
+}
+
+type PublicLegislation = ReturnType<typeof toPublicLegislation>;
+
+const breedRuleOf = (row: PublicLegislation) =>
+  (row.details as Partial<LegislationDetails> | null)?.breedRule ?? null;
+
+/** Lignes d'une race : celles de son espèce, complétées par la règle qui nomme la race. */
+function mergeBreedRules(
+  own: PublicLegislation[],
+  parent: PublicLegislation[],
+): PublicLegislation[] {
+  const rules = new Map(own.map((row) => [row.country, row]));
+  const merged = parent.map((row) => {
+    const mine = rules.get(row.country);
+    rules.delete(row.country);
+    if (!mine || !row.details) return mine ?? row;
+    return {
+      ...row,
+      details: { ...(row.details as object), breedRule: breedRuleOf(mine) },
+      sources: [...new Set([...mine.sources, ...row.sources])],
+    } as PublicLegislation;
+  });
+  return [...merged, ...rules.values()].sort((a, b) =>
+    a.country.localeCompare(b.country),
+  );
 }
 
 @Injectable()
@@ -45,9 +76,10 @@ export class LegislationService {
   ) {}
 
   /**
-   * Réglementation d'une espèce, par pays. Un statut n'est donné que s'il a été relu par une
-   * personne ET s'il cite une page officielle précise ; sinon la ligne revient sans statut ni
-   * détail, `needsReview: true`. Une race reprend les lignes de son espèce (`inheritedFrom`).
+   * Réglementation d'une espèce, par pays (`country=BE` renvoie aussi les Régions, `BE-WAL`…). Un
+   * statut n'est donné que s'il a été relu par une personne ET s'il cite une page officielle
+   * précise. Une race reprend les lignes de son espèce (`inheritedFrom`), avec les règles qui la
+   * nomment (`details.breedRule`).
    */
   async getSpeciesLegislation(
     requestedId: number,
@@ -55,20 +87,24 @@ export class LegislationService {
     page?: PaginationQueryDto,
   ) {
     const speciesId = currentSpeciesId(requestedId);
-    const where = country ? { country: country.toUpperCase() } : {};
+    const code = country?.toUpperCase();
+    const where = code
+      ? { OR: [{ country: code }, { country: { startsWith: `${code}-` } }] }
+      : {};
     const find = (id: number) =>
       this.prisma.speciesLegislation.findMany({
         where: { speciesId: id, ...where },
         orderBy: [{ country: 'asc' }, { id: 'asc' }],
         ...(country ? {} : toPage(page)),
       });
-    let rows = await find(speciesId);
+    let editorial = (await find(speciesId)).map(toPublicLegislation);
     let inheritedFrom: InheritedFrom | null = null;
-    if (rows.length === 0 && isBreedId(speciesId)) {
+    if (isBreedId(speciesId) && editorial.every(breedRuleOf)) {
       const parent = await findParentSpecies(this.prisma, speciesId);
       if (parent) {
-        rows = await find(parent.speciesId);
+        const rows = (await find(parent.speciesId)).map(toPublicLegislation);
         if (rows.length > 0) inheritedFrom = toInheritedFrom(parent);
+        editorial = mergeBreedRules(editorial, rows);
       }
     }
     const profile = await this.prisma.speciesProfile.findUnique({
@@ -85,8 +121,8 @@ export class LegislationService {
 
     return {
       speciesId,
-      country: country?.toUpperCase(),
-      editorial: rows.map(toPublicLegislation),
+      country: code,
+      editorial,
       inheritedFrom,
       euInvasive: euInvasiveNotice(profile?.scientificName),
       speciesPlus,

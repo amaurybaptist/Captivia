@@ -5,6 +5,7 @@ import { importBreedsBulk } from './breeds-bulk';
 import { catalogProfile } from './catalog-profile';
 import { applyCorrections } from './apply-corrections';
 import { importEnrichment } from './import-enrichment';
+import { importLegislation } from './import-legislation';
 import { importNames } from './import-names';
 
 // ============================================
@@ -317,6 +318,12 @@ export async function main() {
   const corrections = await applyCorrections(prisma);
   console.log(`✅ Corrections: ${corrections.applied} appliquée(s), ${corrections.already} déjà en place`);
   for (const s of corrections.skipped) console.log(`  ⚠️  ${s}`);
+
+  // ============================================
+  // Réglementation (prisma/legislation/<PAYS>.json) : seule source des lignes non relues
+  // ============================================
+  const legislation = await importLegislation(prisma);
+  console.log(`✅ Legislation: ${legislation.written} écrites, ${legislation.unchanged} inchangées, ${legislation.removed} retirées, ${legislation.kept} relues conservées`);
 
   // ============================================
   // Noms par langue, puis texte de recherche de toutes les fiches

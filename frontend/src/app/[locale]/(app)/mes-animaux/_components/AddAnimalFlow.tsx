@@ -9,6 +9,7 @@ import { ANIMAL_LIMIT_CODE } from '@/lib/guest';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
 import { Button, Field, Steps, cx } from '@/components/ui';
 import { AddAnimalLockedSlot } from '@/components/guest/AddAnimalLockedSlot';
+import { LegalReminder } from '@/components/species/LegalReminder';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import FirstCareStep from './FirstCareStep';
 import SpeciesPicker, { SPECIES_ERROR_CODES, type PickedSpecies } from './SpeciesPicker';
@@ -243,6 +244,8 @@ export default function AddAnimalFlow({
               {species?.label && species.label !== species.name ? <span className="text-ink">{species.label} · </span> : null}
               <i lang="la" className="latin text-ink">{species?.name}</i>
             </p>
+            {/* Venu d'une fiche espèce : l'étape du choix, qui porte ce rappel, n'a pas été vue. */}
+            {preselected && species?.id === preselected.id ? <LegalReminder speciesId={species.id} /> : null}
           </div>
           <Field label={t('animals.animalName')} required error={fieldErrors.name} id="animal-name">
             <input ref={nameRef} type="text" value={name} onChange={(e) => { setName(e.target.value); setFieldErrors((found) => ({ ...found, name: undefined })); }} placeholder={t('animals.namePlaceholder')} autoComplete="off" maxLength={100} />

@@ -79,12 +79,6 @@ Un seul fichier : `<OUT_DIR>/template-<espece>.json` avec EXACTEMENT ce schéma 
     ],
     "sources": [{ "type": "vet", "url": "https://...", "title": "..." }]
   },
-  "legislation": {
-    "country": "FR",
-    "status": "allowed",
-    "details": { "citesAppendix": null, "euAnnex": null, "permits": [], "restrictions": [] },
-    "sources": [{ "type": "official", "url": "https://...", "title": "..." }]
-  },
   "reproduction": {
     "season": "toute l'année",
     "gestationDays": 63,
@@ -109,16 +103,16 @@ Un seul fichier : `<OUT_DIR>/template-<espece>.json` avec EXACTEMENT ce schéma 
 - `behavior.difficultyLevel` : `débutant` | `intermédiaire` | `expert`
 - `feeding.mealFrequency` : `daily` | `every_2_days` | `weekly` | `variable`
 - `health.diseases[]` : 3+ maladies réalistes pour l'espèce
-- `legislation.status` : `allowed` | `permit_required` | `prohibited`
+- `legislation` : ne pas remplir. La réglementation vient de `prisma/legislation/<PAYS>.json` (voir `docs/LEGISLATION.md`) ; toute autre ligne non relue est retirée à l'import.
 - `reproduction.breedingDifficulty` : `facile` | `modere` | `avance`
 
 ## CAS PARTICULIERS PAR TYPE
 
-- **Poissons** : habitatType=`aquarium`, minSpaceSize=volume (ex: « 60L pour un banc de 6 »), températures de l'eau (tempMin/Max = eau), pas de législation spécifique (allowed), reproduction par ponte (incubationDays).
-- **Reptiles/amphibiens** : terrarium, températures point chaud/froid précises, hygrométrie, UVB obligatoire pour la plupart ; législation = permit_required si Arrêté 21/11/1997 (vérifier INPN), CITES pour espèces protégées.
+- **Poissons** : habitatType=`aquarium`, minSpaceSize=volume (ex: « 60L pour un banc de 6 »), températures de l'eau (tempMin/Max = eau), reproduction par ponte (incubationDays).
+- **Reptiles/amphibiens** : terrarium, températures point chaud/froid précises, hygrométrie, UVB obligatoire pour la plupart.
 - **Oiseaux** : volière/cage, incubationDays (pas gestation), litière, perchoirs.
 - **Arachnides/insectes** : terrarium, alimentation vivante (criquets, blattes, vers), domesticationType=NAC.
-- **Mammifères NAC** (cochon d'Inde, lapin, hamster...) : foin à volonté pour herbivores, vitamine C pour cochon d'Inde, législation mostly allowed.
+- **Mammifères NAC** (cochon d'Inde, lapin, hamster...) : foin à volonté pour herbivores, vitamine C pour cochon d'Inde.
 - **Élevage** (bovin, mouton, chèvre, porc, cheval) : enclos/pâturage, alimentation fourrage+céréales, identification obligatoire (boucles), santé = parasitisme.
 
 ## RAPPEL

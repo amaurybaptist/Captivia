@@ -7,12 +7,11 @@
  * la fiche animal : un même repère s'y lit de la même façon.
  */
 import { useLocale, useTranslations } from 'next-intl';
-import { countryName } from '@/lib/country';
 import { usefulEquipment } from '@/lib/equipment';
 import { photoSourceName, type SpeciesPhoto } from '@/lib/species';
 import { Alert, Badge, ExternalLink, LicenseLabel } from '@/components/ui';
-import { BelgianLegalNotice } from '@/components/species/BelgianLegalNotice';
-import { isDomesticTaxon, legalSourcesFor, speciesPlusUrl } from '@/content/legal-sources';
+import { LegislationByCountry } from '@/components/species/LegislationByCountry';
+import { isDomesticTaxon, speciesPlusUrl } from '@/content/legal-sources';
 import {
   ContentNotes,
   EditorialValue,
@@ -42,7 +41,6 @@ import type {
 } from './types';
 
 const LINK = 'text-accent-text underline decoration-1 underline-offset-2';
-const LEGAL_ROW = 'grid gap-x-6 gap-y-0.5 sm:grid-cols-[10rem_minmax(0,1fr)]';
 
 /** Mention « à confirmer » : contenu pas encore relu. */
 function ToConfirm() {
@@ -363,9 +361,6 @@ export function ReproductionSection({ reproduction: r }: { reproduction: Reprodu
 
 /* ----------------------------------------------------------------------------------------- */
 
-const STATUS_TONE = { allowed: 'ok', prohibited: 'danger', permit_required: 'warn' } as const;
-const STATUS_KEY = { allowed: 'allowed', prohibited: 'prohibited', permit_required: 'permitRequired' } as const;
-
 /** Espèce exotique envahissante de l'Union : le texte officiel, sa date, jamais un verdict de Captivia. */
 export function EuInvasiveAlert({ notice }: { notice: { version: string; url: string } }) {
   const t = useTranslations();
@@ -383,10 +378,6 @@ export function EuInvasiveAlert({ notice }: { notice: { version: string; url: st
   );
 }
 
-/**
- * Réglementation : ce qui est vérifié (liste de l'Union, statut relu), puis où demander le reste.
- * Un statut non relu n'est jamais affiché ni sous-entendu : l'API ne le renvoie plus.
- */
 interface LegislationProps {
   legislation: LegislationData | null;
   latin?: string;
@@ -394,73 +385,21 @@ interface LegislationProps {
   euInvasive?: EuInvasiveNotice | null;
 }
 
+/** Réglementation : ce que disent les textes cités, le pays de la personne d'abord, puis où confirmer. */
 export function LegislationBody({ legislation, latin, euInvasive }: LegislationProps) {
   const t = useTranslations();
-  const locale = useLocale();
-  const reviewed = (legislation?.editorial ?? []).filter(
-    (item) => item.country !== 'BE' && !item.needsReview && !item.details?.needsReview && item.status && item.status in STATUS_TONE,
-  );
-  const domestic = isDomesticTaxon(latin);
   const invasive = legislation?.euInvasive ?? euInvasive;
   return (
     <>
       {invasive ? <EuInvasiveAlert notice={invasive} /> : null}
-      {reviewed.length > 0 ? (
-        <ul className="m-0 grid list-none divide-y divide-line p-0">
-          {reviewed.map((item) => {
-            const status = item.status as keyof typeof STATUS_TONE;
-            const permits = item.details?.permits ?? [];
-            const restrictions = item.details?.restrictions ?? [];
-            return (
-              <li key={item.country} className="grid gap-3 py-4 first:pt-1 last:pb-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="m-0 font-display text-h4 font-semibold text-ink">{countryName(item.country, locale)}</h3>
-                  <Badge tone={STATUS_TONE[status]} dot>
-                    {t(`species.${STATUS_KEY[status]}`)}
-                  </Badge>
-                </div>
-                <FactList
-                  items={[
-                    item.details?.citesAppendix && { label: t('species.citesStatus'), value: t('species.annex', { value: item.details.citesAppendix }), mono: true },
-                    item.details?.euAnnex && { label: t('species.euRegulation'), value: t('species.annex', { value: item.details.euAnnex }), mono: true },
-                    permits.length > 0 && { label: t('species.permits'), value: <InkList items={permits} />, wide: true },
-                    restrictions.length > 0 && { label: t('species.restrictions'), value: <InkList items={restrictions} marker="cross" />, wide: true },
-                  ]}
-                />
-                <SourceNote sources={item.sources} />
-              </li>
-            );
-          })}
-        </ul>
+      <LegislationByCountry items={legislation?.editorial ?? []} />
+      {latin && !isDomesticTaxon(latin) ? (
+        <p className="m-0 text-ui">
+          <ExternalLink href={speciesPlusUrl(latin)} className={LINK}>
+            {t('species.law.speciesPlus', { name: latin })}
+          </ExternalLink>
+        </p>
       ) : null}
-      <div className="grid gap-3">
-        <p className="m-0 max-w-prose text-body text-ink">{t(domestic ? 'species.legalCheck.domestic' : 'species.legalCheck.intro')}</p>
-        <dl className="m-0 grid gap-3 empty:hidden">
-          {latin && !domestic ? (
-            <div className={LEGAL_ROW}>
-              <dt className="text-ui text-ink-2">{t('species.legalCheck.international')}</dt>
-              <dd className="m-0 text-ui">
-                <ExternalLink href={speciesPlusUrl(latin)} className={LINK}>
-                  {t('species.legalCheck.speciesPlus', { name: latin })}
-                </ExternalLink>
-              </dd>
-            </div>
-          ) : null}
-          {domestic
-            ? null
-            : legalSourcesFor(locale).map((source) => (
-                <div key={source.country} className={LEGAL_ROW}>
-                  <dt className="text-ui text-ink-2">{countryName(source.country, locale)}</dt>
-                  <dd className="m-0 text-ui">
-                    <ExternalLink href={source.url} lang={source.lang === locale ? undefined : source.lang} className={LINK}>
-                      {source.title}
-                    </ExternalLink>
-                  </dd>
-                </div>
-              ))}
-        </dl>
-      </div>
-      <BelgianLegalNotice />
     </>
   );
 }
