@@ -101,6 +101,18 @@ describe('SpeciesSearch', () => {
     });
   });
 
+  it('recherche en panne : « Réessayer » relance la même demande', async () => {
+    searchSpecies.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    render(<SpeciesSearch />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'chien' } });
+    fireEvent.click(screen.getByRole('button', { name: 'landing.search.submit' }));
+
+    fireEvent.click(await screen.findByRole('button', { name: 'common.retry' }));
+
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'common.retry' })).not.toBeInTheDocument());
+    expect(searchSpecies.mock.calls.filter(([query]) => query === 'chien')).toHaveLength(2);
+  });
+
   it('une recherche sans résultat le dit', async () => {
     render(<SpeciesSearch />);
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zz' } });
