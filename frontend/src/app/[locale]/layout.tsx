@@ -7,7 +7,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '../../../i18n/routing';
 import { buildPageMetadata, getSiteUrl, SITE_NAME } from '@/lib/seo';
 import { AuthProvider } from '@/contexts/AuthContext';
-import { NativeWelcome } from '@/components/guest/NativeWelcome';
 import { NativeBridge } from '@/components/native/NativeBridge';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
 import { IntlProvider } from './IntlProvider';
@@ -105,8 +104,6 @@ export default async function LocaleLayout({
             {/* Aucun cadre ici : chaque groupe de routes apporte le sien — (app) AppShell, (marketing)
                 MarketingFrame, (auth) AccountFrame — ; error.tsx et not-found.tsx portent MarketingFrame. */}
             <ErrorBoundary>{children}</ErrorBoundary>
-            {/* App mobile : premier lancement sans session → essai sans compte proposé. */}
-            <NativeWelcome />
             {/* App mobile : liens universels, rappels locaux, bouton retour Android (rien sur le web). */}
             <NativeBridge />
           </AuthProvider>

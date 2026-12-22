@@ -132,22 +132,3 @@ export function snoozeGuestBanner(now = Date.now()): void {
     // stockage indisponible : le bandeau reviendra au prochain chargement
   }
 }
-
-const WELCOME_SEEN_KEY = 'captivia.welcomeSeen';
-
-/** Premier lancement de l'app mobile : l'accueil « Essayer sans compte » a-t-il déjà été proposé ? */
-export function hasSeenWelcome(): boolean {
-  try {
-    return localStorage.getItem(WELCOME_SEEN_KEY) === '1';
-  } catch {
-    return true;
-  }
-}
-
-export function markWelcomeSeen(): void {
-  try {
-    localStorage.setItem(WELCOME_SEEN_KEY, '1');
-  } catch {
-    // ignoré
-  }
-}

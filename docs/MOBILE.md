@@ -225,7 +225,7 @@ lien vers un paiement web dans l'app (règle 3.1.1). Xcode : ajouter la capacit�
 
 `@capacitor/local-notifications` (W6-06) : rappels de routines, médicaments, vaccins et RDV programmés
 sur l'appareil, fonctionnent hors ligne. Icône Android `ic_stat_captivia` (silhouette blanche sur fond transparent, versionnée dans
-`mobile/android-template/res/drawable-*/` : à copier après `cap add android`, § 11.2), couleur `#0aa678` (`capacitor.config.ts`). Android 13+ :
+`mobile/android-template/res/drawable-*/` : à copier après `cap add android`, § 11.2), couleur `#2F5D46` (`capacitor.config.ts`). Android 13+ :
 demander `POST_NOTIFICATIONS` ; Android 14+ : `SCHEDULE_EXACT_ALARM` seulement si nécessaire. Le push
 distant (FCM/APNs, W6-07) complète ces rappels : § 7.3.
 
@@ -407,7 +407,7 @@ couverture retenue.
     android:value="captivia-reminders-v2" />
 ```
 
-  avec `<color name="captivia_notification">#0AA678</color>` dans `res/values/colors.xml`. Le canal
+  avec `<color name="captivia_notification">#2F5D46</color>` dans `res/values/colors.xml`. Le canal
   `captivia-reminders-v2` (visibilité privée) est créé par l'app (§ 7.1) et l'API l'indique dans
   chaque message (`android.notification.channel_id`) ; `POST_NOTIFICATIONS` est déjà déclarée.
 

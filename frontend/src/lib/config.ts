@@ -59,6 +59,9 @@ export const API_URL: string = resolveApiUrl({
   hostname: typeof window !== 'undefined' ? window.location.hostname : undefined,
 });
 
+/** Page d'arrivée de l'app (« Aujourd'hui ») : logo, app installée, app native. */
+export const APP_HOME_PATH = '/mes-animaux';
+
 /** Longueur du mot de passe : alignée sur la validation backend (inscription, reset, changement). */
 export const PASSWORD_MIN_LENGTH = 10;
 export const PASSWORD_MAX_LENGTH = 128;

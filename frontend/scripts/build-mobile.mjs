@@ -208,7 +208,7 @@ const PAGE_SHIM =
   "history.replaceState(history.state,'',p+l.search+l.hash)}var m=/^\\/([a-z]{2})(\\/|$)/.exec(p);" +
   "if(m)localStorage.setItem('captivia.locale',m[1])}catch(e){}})();";
 
-function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
+export function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
   const script = bootstrapScript({ locales, defaultLocale, routes });
   return `<!DOCTYPE html>
 <html lang="${defaultLocale}">
@@ -229,14 +229,14 @@ function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
 
 /**
  * Fichiers de `public/` sans usage dans l'app : service worker du Web Push (remplacé par les rappels et
- * le push natifs), crédits rédigés pour le dépôt, et images AVIF. L'app n'utilise que les WebP
+ * le push natifs), manifestes et captures de l'installation web, textes rédigés pour le dépôt, et images AVIF. L'app n'utilise que les WebP
  * (`src/content/photos.ts`), lus par toutes les WebViews visées, iOS 14 et 15 compris.
  */
 function pruneOut() {
   let bytes = 0;
   for (const file of listFiles(OUT)) {
     const rel = path.relative(OUT, file).split(path.sep).join('/');
-    if (rel !== 'sw.js' && !/^images\/.+\.(avif|md)$/.test(rel)) continue;
+    if (rel !== 'sw.js' && !/\.(avif|md|webmanifest)$|^images\/pwa\//.test(rel)) continue;
     bytes += fs.statSync(file).size;
     fs.rmSync(file);
   }
@@ -330,4 +330,4 @@ async function main() {
   log('terminé : lancez `npx cap sync` pour copier out/ dans les projets natifs');
 }
 
-await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
