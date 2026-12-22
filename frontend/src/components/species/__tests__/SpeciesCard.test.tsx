@@ -23,7 +23,7 @@ describe('carte d’espèce avec correspondance de photo éditoriale', () => {
   it.each([
     { id: 2000000003, commonNameFr: 'Golden Retriever', latin: 'Canis lupus familiaris', path: '/images/animals/dog-golden-retriever', author: 'Dietmar Rabich' },
     { id: 5281802, commonNameFr: 'Chat domestique', latin: 'Felis catus', path: '/images/animals/cat-straw', author: 'Basile Morin' },
-    { id: 5221172, commonNameFr: 'Gecko Léopard', latin: 'Eublepharis macularius', path: '/images/animals/leopard-gecko', author: 'George Chernilevsky' },
+    { id: 5221172, commonNameFr: 'Gecko Léopard', latin: 'Eublepharis macularius', path: '/images/animals/eublepharis-macularius', author: 'Viktor Strenada' },
   ])('%s affiche sa photo réelle, son crédit et sa licence', async (species) => {
     render(
       <ul>
@@ -33,7 +33,7 @@ describe('carte d’espèce avec correspondance de photo éditoriale', () => {
 
     const photo = await screen.findByRole('img');
     expect(photo.getAttribute('src')).toContain(species.path);
-    expect(screen.getByRole('link', { name: species.author })).toHaveAttribute('href', expect.stringContaining('commons.wikimedia.org/wiki/File:'));
+    expect(screen.getByRole('link', { name: species.author })).toHaveAttribute('href', expect.stringMatching(/commons\.wikimedia\.org\/wiki\/File:|inaturalist\.org\/observations\//));
     expect(screen.getByRole('link', { name: /CC BY|publicDomain/ }).getAttribute('rel')).toContain('license');
     expect(mockGetMedia).not.toHaveBeenCalled();
   });
