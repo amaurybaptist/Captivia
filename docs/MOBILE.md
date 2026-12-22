@@ -90,7 +90,8 @@ navigation « dure »). L'amorce :
 - `/` → locale mémorisée (`localStorage['captivia.locale']`), sinon langue du téléphone, sinon `fr` ;
 - `/<chemin>` sans locale → préfixé par cette locale ;
 - routes dynamiques web → routes à query (ci-dessous), en conservant la query et le hash ;
-- route inconnue → accueil de la locale ;
+- `/` et route inconnue → accueil de l'app (`/<locale>/mes-animaux/`) : la page de présentation du site
+  n'est pas embarquée ;
 - recharge `/<locale>/<page>/index.html`, puis le script injecté rétablit l'URL canonique
   (`history.replaceState` vers `/<locale>/<page>/`) **avant** l'hydratation du routeur Next.
 
@@ -101,6 +102,7 @@ La navigation côté client (RSC `*.txt` exportés, qui ont une extension) n'est
 | Web | App |
 | --- | --- |
 | `/mes-animaux/<id>` | `/mes-animaux/detail?id=<id>` |
+| `/mes-animaux/<id>/carnet` | `/mes-animaux/carnet?id=<id>` |
 | `/species/<id>` | `/species?id=<id>` |
 | `/animal-public/<slug>` | `/animal-public?slug=<slug>` |
 | `/communaute/publication/<id>` | `/communaute/publication?id=<id>` |
@@ -202,7 +204,7 @@ seulement si `isNative()` :
 Ajouter les origines de la WebView à `CORS_ORIGIN` (Render), séparées par des virgules :
 
 ```
-CORS_ORIGIN=https://captivia-app.netlify.app,capacitor://localhost,https://localhost
+CORS_ORIGIN=https://captivia.net,https://captivia-app.netlify.app,capacitor://localhost,https://localhost
 ```
 
 - iOS : `capacitor://localhost` (`server.iosScheme`) ;
@@ -491,9 +493,14 @@ Route handlers `src/app/.well-known/apple-app-site-association/route.ts` et
   mettrait en cache.
 - Sinon : **200** `application/json`, `Cache-Control: public, max-age=3600`, sans redirection (exigé
   par Apple). `src/proxy.ts` laisse passer `/.well-known/*` sans préfixe de locale.
-- Chemins déclarés à iOS (avec et sans préfixe de locale) : `/mes-animaux`, `/mes-animaux/*`,
-  `/animal-public/*`, `/species/*`, `/especes`, `/reset-password`, `/verifier-email`. La landing et les
-  pages légales restent dans le navigateur.
+- Chemins confiés à l'app (`APP_LINK_PATHS` de `src/lib/app-links.ts`, chacun avec et sans préfixe de
+  langue) : `/mes-animaux`, `/mes-animaux/*`, `/animal-public/*`, `/species/*`, `/especes`, `/agenda`,
+  `/agenda/*`, `/habitat`, `/guide`, `/guides`, `/jeu`, `/parametres/notifications`, `/communaute`,
+  `/communaute/*`, `/community/decisions/*`, `/reset-password`, `/verifier-email`. L'accueil du site, les
+  pages légales, la connexion et l'abonnement réglé sur le site restent dans le navigateur.
+- `src/lib/__tests__/mobile-routes.test.ts` échoue si cette liste, l'`intent-filter` du manifeste Android ou
+  cette section divergent, et si une page ajoutée sous `src/app/[locale]` n'est ni connue de l'app
+  (`STATIC_ROUTES`, `DYNAMIC_ROUTES`) ni déclarée comme restant dans le navigateur.
 - Écartés de l'export mobile (`scripts/build-mobile.mjs`).
 
 Contrôle local :
@@ -509,43 +516,26 @@ curl -s  http://127.0.0.1:3000/.well-known/assetlinks.json
 
 1. developer.apple.com → *Identifiers* → `app.captivia` : cocher **Associated Domains**.
 2. Xcode → cible App → *Signing & Capabilities* → **+ Capability → Associated Domains** :
-   `applinks:captivia-app.netlify.app` (puis le domaine définitif ; un domaine par ligne). Le fichier
+   `applinks:captivia.net` et `applinks:captivia-app.netlify.app` (un domaine par ligne). Le fichier
    `App.entitlements` est versionné avec le projet iOS.
 3. Apple récupère le fichier via son CDN à l'installation :
-   `https://app-site-association.cdn-apple.com/a/v1/captivia-app.netlify.app`. En développement,
-   `applinks:captivia-app.netlify.app?mode=developer` + *Réglages → Développeur → Associated Domains
+   `https://app-site-association.cdn-apple.com/a/v1/captivia.net`. En développement,
+   `applinks:captivia.net?mode=developer` + *Réglages → Développeur → Associated Domains
    Development* contournent le cache.
 
 ### 8.3 Android : intent-filter `autoVerify`
 
-Dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` (déjà
-`launchMode="singleTask"` dans le gabarit Capacitor) :
+Versionné dans `mobile/android/app/src/main/AndroidManifest.xml`, sur `MainActivity` : domaines
+`captivia.net` et `captivia-app.netlify.app`, un `<data>` par chemin de `APP_LINK_PATHS` (`path` ou
+`pathPrefix`), puis les mêmes en `pathPattern="/..…"` pour le préfixe de langue. La liste attendue est
+produite par `androidPathData()` ; après un ajout, le test affiche les lignes à recopier.
 
-```xml
-<intent-filter android:autoVerify="true">
-    <action android:name="android.intent.action.VIEW" />
-    <category android:name="android.intent.category.DEFAULT" />
-    <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="https" android:host="captivia-app.netlify.app" />
-    <data android:pathPrefix="/mes-animaux" />
-    <data android:pathPrefix="/animal-public/" />
-    <data android:pathPrefix="/species/" />
-    <data android:path="/especes" />
-    <data android:path="/reset-password" />
-    <data android:path="/verifier-email" />
-    <!-- Préfixe de locale (/en/…, /de/…) -->
-    <data android:pathPattern="/../mes-animaux.*" />
-    <data android:pathPattern="/../animal-public/.*" />
-    <data android:pathPattern="/../species/.*" />
-    <data android:pathPattern="/../especes" />
-    <data android:pathPattern="/../reset-password" />
-    <data android:pathPattern="/../verifier-email" />
-</intent-filter>
-```
+`www.captivia.net` n'y figure pas : cet hôte redirige vers `captivia.net`, or Android refuse une
+redirection sur `assetlinks.json` (et, avant Android 12, un seul hôte en échec annule tous les autres).
 
 Vérification sur appareil : `adb shell pm verify-app-links --re-verify app.captivia` puis
 `adb shell pm get-app-links app.captivia` (état `verified`), ou l'API
-`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://captivia-app.netlify.app&relation=delegate_permission/common.handle_all_urls`.
+`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://captivia.net&relation=delegate_permission/common.handle_all_urls`.
 
 ### 8.4 Empreintes SHA-256 (Play App Signing)
 
@@ -580,7 +570,7 @@ signature de Google**, plus celle de la **clé d'upload** (builds installés hor
 | autre domaine, schéma non http(s), identifiants dans l'URL | `null` : lien ignoré |
 
 Sans préfixe, la locale courante de l'app est utilisée. Domaines acceptés : hôte de
-`NEXT_PUBLIC_SITE_URL`, `captivia-app.netlify.app`, et leurs variantes `www.`. Les routes produites ont
+`NEXT_PUBLIC_SITE_URL`, `captivia.net`, `captivia-app.netlify.app`, et leurs variantes `www.`. Les routes produites ont
 la barre finale de l'export statique (`trailingSlash`).
 
 ## 9. Checklist stores

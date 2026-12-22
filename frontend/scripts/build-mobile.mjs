@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { bootstrapScript } from './mobile-bootstrap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'out');
@@ -47,23 +48,12 @@ const EXCLUDED = [
   'src/app/manifest.ts',
   'src/app/robots.ts',
   'src/app/sitemap.ts',
-  // Image Open Graph de la landing (next/og, lecture de fichier au build) : sans objet dans l'app.
+  // Page de présentation du site, remplacée par l'overlay qui ouvre l'accueil de l'app, et son
+  // image Open Graph (next/og, lecture de fichier au build).
+  'src/app/[locale]/(marketing)/page.tsx',
   'src/app/[locale]/(marketing)/opengraph-image.tsx',
 ];
 
-/**
- * Routes dynamiques web → routes à query de l'app (miroir de src/lib/platform.ts) :
- * [préfixe (segments séparés par « / »), route de l'app, nom du paramètre]. Le dernier segment de
- * l'URL web devient le paramètre (`/communaute/u/<pseudo>` → `/communaute/u/?handle=<pseudo>`).
- */
-const DYNAMIC_ROUTES = [
-  ['mes-animaux', '/mes-animaux/detail/', 'id'],
-  ['species', '/species/', 'id'],
-  ['animal-public', '/animal-public/', 'slug'],
-  ['communaute/publication', '/communaute/publication/', 'id'],
-  ['communaute/u', '/communaute/u/', 'handle'],
-  ['communaute/decisions', '/communaute/decisions/', 'id'],
-];
 const PLACEHOLDER_SEGMENT = '/_/';
 
 const log = (msg) => console.log(`[build:mobile] ${msg}`);
@@ -218,15 +208,7 @@ const PAGE_SHIM =
   "if(m)localStorage.setItem('captivia.locale',m[1])}catch(e){}})();";
 
 function bootstrapHtml({ locales, defaultLocale, routes, cspFor }) {
-  const script = `(function(){
-var LOCALES=${JSON.stringify(locales)},DEF=${JSON.stringify(defaultLocale)},ROUTES=${JSON.stringify(routes)},DYN=${JSON.stringify(DYNAMIC_ROUTES)};
-function pick(){try{var s=localStorage.getItem('captivia.locale');if(LOCALES.indexOf(s)>=0)return s}catch(e){}
-var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(LOCALES.indexOf(c)>=0)return c}return DEF}
-var l=location,seg=l.pathname.split('/').filter(Boolean);if(seg[seg.length-1]==='index.html')seg.pop();
-var loc=LOCALES.indexOf(seg[0])>=0?seg.shift():pick(),q=new URLSearchParams(l.search),rest='/'+seg.join('/')+(seg.length?'/':'');
-if(seg.length>=2&&ROUTES.indexOf(rest)<0){for(var j=0;j<DYN.length;j++){var pre=DYN[j][0].split('/'),last=seg[seg.length-1];if(seg.length===pre.length+1&&seg.slice(0,-1).join('/')===DYN[j][0]){try{q.set(DYN[j][2],decodeURIComponent(last))}catch(e){q.set(DYN[j][2],last)}rest=DYN[j][1];break}}}
-if(ROUTES.indexOf(rest)<0)rest='/';var s=q.toString();l.replace('/'+loc+rest+'index.html'+(s?'?'+s:'')+l.hash);
-})();`;
+  const script = bootstrapScript({ locales, defaultLocale, routes });
   return `<!DOCTYPE html>
 <html lang="${defaultLocale}">
 <head>
@@ -235,8 +217,8 @@ if(ROUTES.indexOf(rest)<0)rest='/';var s=q.toString();l.replace('/'+loc+rest+'in
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Captivia</title>
-<style>html,body{margin:0;min-height:100%;background:#f4f7f2}</style>
-<!-- Amorce de l'app (scripts/build-mobile.mjs) : / → /<locale>/, routes dynamiques → routes à query. -->
+<style>html{min-height:100%;background:#f6f3ec}html[data-theme=dark]{background:#121714}</style>
+<!-- Amorce de l'app (scripts/build-mobile.mjs) : / → /<locale>/mes-animaux/, routes dynamiques → routes à query. -->
 <script>${script}</script>
 </head>
 <body></body>

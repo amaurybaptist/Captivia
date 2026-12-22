@@ -6,7 +6,7 @@
  * `src/lib/platform.ts` et `docs/MOBILE.md` § 3). Fonctions pures, sans dépendance au navigateur.
  */
 import { routing } from '../../i18n/routing';
-import { DEFAULT_SITE_URL, getSiteUrl } from './site-url';
+import { DEFAULT_SITE_URL, LEGACY_SITE_URL, getSiteUrl } from './site-url';
 
 const LOCALES: readonly string[] = routing.locales;
 const DEFAULT_LOCALE: string = routing.defaultLocale;
@@ -19,16 +19,20 @@ const STATIC_ROUTES = new Set([
   '/mes-animaux',
   '/mes-animaux/liste',
   '/agenda',
+  '/agenda/calendrier',
   '/especes',
   '/habitat',
+  '/guide',
   '/guides',
   '/jeu',
   '/magasin',
   '/parametres',
   '/parametres/compte',
   '/parametres/notifications',
+  '/parametres/notifications/avance',
   '/parametres/abonnement',
   '/parametres/grade',
+  '/parametres/grade/rapports',
   '/login',
   '/register',
   '/forgot-password',
@@ -65,14 +69,14 @@ const enc = encodeURIComponent;
 export interface DeepLinkOptions {
   /** Locale courante de l'app : utilisée quand l'URL n'en porte pas (site : français sans préfixe). */
   locale?: string;
-  /** Hôtes acceptés (défaut : hôte de `NEXT_PUBLIC_SITE_URL`, hôte par défaut, et leurs variantes `www.`). */
+  /** Hôtes acceptés (défaut : voir `defaultAllowedHosts`, avec leurs variantes `www.`). */
   allowedHosts?: readonly string[];
 }
 
-/** Hôtes associés à l'app : site public (`NEXT_PUBLIC_SITE_URL`) et domaine par défaut, avec ou sans `www.`. */
+/** Hôtes associés à l'app : site public (`NEXT_PUBLIC_SITE_URL`), domaine de production et adresse Netlify, avec ou sans `www.`. */
 export function defaultAllowedHosts(): string[] {
   const hosts = new Set<string>();
-  for (const origin of [getSiteUrl(), DEFAULT_SITE_URL]) {
+  for (const origin of [getSiteUrl(), DEFAULT_SITE_URL, LEGACY_SITE_URL]) {
     try {
       const host = new URL(origin).hostname.toLowerCase();
       hosts.add(host);
