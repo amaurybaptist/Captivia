@@ -1423,7 +1423,9 @@
     "dangersTitle": "Ist das giftig für mein Tier? Futter, Pflanzen, Medikamente",
     "dangersDescription": "Schokolade, Lilien, Weintrauben, Ibuprofen: Was die Quellen für Hunde, Katzen, Kaninchen und andere Tiere sagen, mögliche Anzeichen und die Nummer für den Notfall.",
     "dangerGameTitle": "Gefährlich oder nicht? Spiel zu Lebensmitteln und Pflanzen",
-    "dangerGameDescription": "Ordnen Sie Lebensmittel, Pflanzen und Haushaltsprodukte für Hund, Katze oder Kaninchen ein. Jede Antwort nennt ihre Quelle."
+    "dangerGameDescription": "Ordnen Sie Lebensmittel, Pflanzen und Haushaltsprodukte für Hund, Katze oder Kaninchen ein. Jede Antwort nennt ihre Quelle.",
+    "whoAmITitle": "Wer bin ich? Das Tierrätsel des Tages",
+    "whoAmIDescription": "Erraten Sie das Tier mit höchstens sieben Hinweisen. Täglich ein Rätsel für alle und freies Spiel."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -4347,5 +4349,41 @@
     "changeAnimal": "Anderes Tier",
     "urgency": "Hat ein Tier etwas verschluckt?",
     "urgencyClose": "Notrufnummer ausblenden"
+  },
+  "whoAmI": {
+    "title": "Wer bin ich?",
+    "intro": "Ein Tier beschreibt sich Hinweis für Hinweis. Je weniger Sie brauchen, desto besser.",
+    "leave": "Beenden",
+    "back": "Zurück zum Spiel",
+    "loadFailed": "Die Rätsel konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "number": "Rätsel Nr. {number}",
+    "daily": {
+      "title": "Rätsel des Tages",
+      "text": "Für alle das gleiche. Morgen gibt es ein neues.",
+      "start": "Rätsel des Tages spielen",
+      "resume": "Fortsetzen",
+      "review": "Lösung noch einmal ansehen"
+    },
+    "free": {
+      "title": "Freies Spiel",
+      "text": "Ein zufälliges Rätsel zu den Tieren im Spiel, so oft Sie möchten.",
+      "start": "Neues Rätsel",
+      "resume": "Fortsetzen",
+      "replaces": "Ein neues Rätsel ersetzt das laufende."
+    },
+    "suggestions": "Vorgeschlagene Tiere",
+    "suggestionCount": "{count, plural, =0 {Keine Vorschläge} one {# Vorschlag} other {# Vorschläge}}",
+    "already": "Das haben Sie schon versucht.",
+    "empty": "Geben Sie den Namen eines Tieres ein.",
+    "tried": "Schon versucht: {list}.",
+    "photoAlt": "Foto des gesuchten Tieres",
+    "sheet": "Steckbrief lesen: {name}",
+    "tryFree": "Freies Spiel ausprobieren",
+    "again": "Neues Rätsel",
+    "share": "Teilen",
+    "copied": "Ergebnis kopiert, ohne die Lösung.",
+    "copyFailed": "Das Ergebnis konnte nicht kopiert werden.",
+    "allClues": "Hinweise noch einmal lesen"
   }
 }

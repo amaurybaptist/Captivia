@@ -1423,7 +1423,9 @@
     "dangersTitle": "¿Es tóxico para mi animal? Alimentos, plantas, medicamentos",
     "dangersDescription": "Chocolate, azucenas, uvas, ibuprofeno: lo que dicen las fuentes sobre perros, gatos, conejos y otros animales, los síntomas posibles y el número al que llamar.",
     "dangerGameTitle": "¿Peligroso o no? El juego de alimentos y plantas",
-    "dangerGameDescription": "Clasifica alimentos, plantas y productos de casa para tu perro, gato o conejo. Cada respuesta cita su fuente."
+    "dangerGameDescription": "Clasifica alimentos, plantas y productos de casa para tu perro, gato o conejo. Cada respuesta cita su fuente.",
+    "whoAmITitle": "¿Quién soy? El acertijo animal del día",
+    "whoAmIDescription": "Adivina el animal con siete pistas como máximo. Un acertijo al día, igual para todos, y partidas libres."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -4347,5 +4349,41 @@
     "changeAnimal": "Cambiar de animal",
     "urgency": "¿Un animal ha tragado algo?",
     "urgencyClose": "Ocultar el número de urgencia"
+  },
+  "whoAmI": {
+    "title": "¿Quién soy?",
+    "intro": "Un animal se describe pista a pista. Cuantas menos necesites, mejor.",
+    "leave": "Salir",
+    "back": "Volver al juego",
+    "loadFailed": "No se han podido cargar los acertijos. Comprueba tu conexión y vuelve a intentarlo.",
+    "retry": "Reintentar",
+    "number": "Acertijo n.º {number}",
+    "daily": {
+      "title": "Acertijo del día",
+      "text": "El mismo para todos. Mañana llega otro.",
+      "start": "Jugar el acertijo de hoy",
+      "resume": "Continuar",
+      "review": "Ver la respuesta"
+    },
+    "free": {
+      "title": "Partida libre",
+      "text": "Un acertijo al azar entre los animales del juego, tantas veces como quieras.",
+      "start": "Nuevo acertijo",
+      "resume": "Continuar",
+      "replaces": "Un acertijo nuevo sustituye al que está en curso."
+    },
+    "suggestions": "Animales sugeridos",
+    "suggestionCount": "{count, plural, =0 {Sin sugerencias} one {# sugerencia} other {# sugerencias}}",
+    "already": "Ya lo has propuesto.",
+    "empty": "Escribe el nombre de un animal.",
+    "tried": "Ya propuesto: {list}.",
+    "photoAlt": "Foto del animal que hay que adivinar",
+    "sheet": "Leer la ficha: {name}",
+    "tryFree": "Probar una partida libre",
+    "again": "Nuevo acertijo",
+    "share": "Compartir",
+    "copied": "Resultado copiado, sin la respuesta.",
+    "copyFailed": "No se ha podido copiar el resultado.",
+    "allClues": "Releer las pistas"
   }
 }

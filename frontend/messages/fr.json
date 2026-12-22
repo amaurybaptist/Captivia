@@ -1423,7 +1423,9 @@
     "dangersTitle": "Est-ce dangereux pour mon animal ? Aliments, plantes, médicaments",
     "dangersDescription": "Chocolat, lis, raisin, ibuprofène : ce que disent les sources pour le chien, le chat, le lapin et d’autres animaux, les signes possibles et le numéro à appeler.",
     "dangerGameTitle": "Dangereux ou pas ? Le jeu des aliments et plantes",
-    "dangerGameDescription": "Classez aliments, plantes et produits de la maison pour votre chien, chat ou lapin. Chaque réponse cite sa source."
+    "dangerGameDescription": "Classez aliments, plantes et produits de la maison pour votre chien, chat ou lapin. Chaque réponse cite sa source.",
+    "whoAmITitle": "Qui suis-je ? L’énigme animale du jour",
+    "whoAmIDescription": "Devinez l’animal en sept indices au plus. Une énigme par jour, la même pour tous, et des parties libres."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -4347,5 +4349,41 @@
     "changeAnimal": "Changer d’animal",
     "urgency": "Un animal a avalé quelque chose ?",
     "urgencyClose": "Masquer le numéro d’urgence"
+  },
+  "whoAmI": {
+    "title": "Qui suis-je ?",
+    "intro": "Un animal se décrit indice après indice. Moins il vous en faut, mieux c’est.",
+    "leave": "Quitter",
+    "back": "Revenir à l’accueil du jeu",
+    "loadFailed": "Les énigmes n’ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.",
+    "retry": "Réessayer",
+    "number": "Énigme n° {number}",
+    "daily": {
+      "title": "Énigme du jour",
+      "text": "La même pour tout le monde. Une nouvelle arrive demain.",
+      "start": "Jouer l’énigme du jour",
+      "resume": "Reprendre",
+      "review": "Revoir la réponse"
+    },
+    "free": {
+      "title": "Partie libre",
+      "text": "Une énigme au hasard parmi les animaux du jeu, autant de fois que vous voulez.",
+      "start": "Nouvelle énigme",
+      "resume": "Reprendre",
+      "replaces": "Une nouvelle énigme remplace celle en cours."
+    },
+    "suggestions": "Animaux proposés",
+    "suggestionCount": "{count, plural, =0 {Aucune proposition} one {# proposition} other {# propositions}}",
+    "already": "Vous l’avez déjà proposé.",
+    "empty": "Écrivez le nom d’un animal.",
+    "tried": "Déjà proposé : {list}.",
+    "photoAlt": "Photo de l’animal à deviner",
+    "sheet": "Lire la fiche : {name}",
+    "tryFree": "Essayer une partie libre",
+    "again": "Nouvelle énigme",
+    "share": "Partager",
+    "copied": "Résultat copié, sans la réponse.",
+    "copyFailed": "Le résultat n’a pas pu être copié.",
+    "allClues": "Relire les indices"
   }
 }

@@ -1423,7 +1423,9 @@
     "dangersTitle": "É tóxico para o meu animal? Alimentos, plantas, medicamentos",
     "dangersDescription": "Chocolate, lírios, uvas, ibuprofeno: o que dizem as fontes sobre cães, gatos, coelhos e outros animais, os sinais possíveis e o número a que ligar.",
     "dangerGameTitle": "Perigoso ou não? O jogo de alimentos e plantas",
-    "dangerGameDescription": "Classifique alimentos, plantas e produtos de casa para o seu cão, gato ou coelho. Cada resposta indica a fonte."
+    "dangerGameDescription": "Classifique alimentos, plantas e produtos de casa para o seu cão, gato ou coelho. Cada resposta indica a fonte.",
+    "whoAmITitle": "Quem sou eu? A adivinha animal do dia",
+    "whoAmIDescription": "Adivinhe o animal com sete pistas no máximo. Uma adivinha por dia, igual para todos, e partidas livres."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -4347,5 +4349,41 @@
     "changeAnimal": "Mudar de animal",
     "urgency": "Um animal engoliu alguma coisa?",
     "urgencyClose": "Ocultar o número de urgência"
+  },
+  "whoAmI": {
+    "title": "Quem sou eu?",
+    "intro": "Um animal descreve-se pista a pista. Quanto menos precisar, melhor.",
+    "leave": "Sair",
+    "back": "Voltar ao jogo",
+    "loadFailed": "Não foi possível carregar as adivinhas. Verifique a ligação e tente de novo.",
+    "retry": "Tentar de novo",
+    "number": "Adivinha n.º {number}",
+    "daily": {
+      "title": "Adivinha do dia",
+      "text": "A mesma para todos. Amanhã há outra.",
+      "start": "Jogar a adivinha de hoje",
+      "resume": "Retomar",
+      "review": "Rever a resposta"
+    },
+    "free": {
+      "title": "Partida livre",
+      "text": "Uma adivinha ao acaso entre os animais do jogo, quantas vezes quiser.",
+      "start": "Nova adivinha",
+      "resume": "Retomar",
+      "replaces": "Uma nova adivinha substitui a que está em curso."
+    },
+    "suggestions": "Animais sugeridos",
+    "suggestionCount": "{count, plural, =0 {Sem sugestões} one {# sugestão} other {# sugestões}}",
+    "already": "Já tinha proposto esse.",
+    "empty": "Escreva o nome de um animal.",
+    "tried": "Já proposto: {list}.",
+    "photoAlt": "Foto do animal a adivinhar",
+    "sheet": "Ler a ficha: {name}",
+    "tryFree": "Experimentar a partida livre",
+    "again": "Nova adivinha",
+    "share": "Partilhar",
+    "copied": "Resultado copiado, sem a resposta.",
+    "copyFailed": "Não foi possível copiar o resultado.",
+    "allClues": "Reler as pistas"
   }
 }

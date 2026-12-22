@@ -1423,7 +1423,9 @@
     "dangersTitle": "È tossico per il mio animale? Alimenti, piante, farmaci",
     "dangersDescription": "Cioccolato, gigli, uva, ibuprofene: che cosa dicono le fonti per cane, gatto, coniglio e altri animali, i sintomi possibili e il numero da chiamare.",
     "dangerGameTitle": "Pericoloso o no? Il gioco su alimenti e piante",
-    "dangerGameDescription": "Classifica alimenti, piante e prodotti di casa per cane, gatto o coniglio. Ogni risposta cita la fonte."
+    "dangerGameDescription": "Classifica alimenti, piante e prodotti di casa per cane, gatto o coniglio. Ogni risposta cita la fonte.",
+    "whoAmITitle": "Chi sono? L’indovinello animale del giorno",
+    "whoAmIDescription": "Indovina l’animale con al massimo sette indizi. Un indovinello al giorno, uguale per tutti, e partite libere."
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -4347,5 +4349,41 @@
     "changeAnimal": "Cambia animale",
     "urgency": "Un animale ha ingerito qualcosa?",
     "urgencyClose": "Nascondi il numero di emergenza"
+  },
+  "whoAmI": {
+    "title": "Chi sono?",
+    "intro": "Un animale si descrive un indizio alla volta. Meno te ne servono, meglio è.",
+    "leave": "Esci",
+    "back": "Torna al gioco",
+    "loadFailed": "Non è stato possibile caricare gli indovinelli. Controlla la connessione e riprova.",
+    "retry": "Riprova",
+    "number": "Indovinello n. {number}",
+    "daily": {
+      "title": "Indovinello del giorno",
+      "text": "Uguale per tutti. Domani ne arriva un altro.",
+      "start": "Gioca l’indovinello di oggi",
+      "resume": "Riprendi",
+      "review": "Rivedi la risposta"
+    },
+    "free": {
+      "title": "Partita libera",
+      "text": "Un indovinello a caso tra gli animali del gioco, quante volte vuoi.",
+      "start": "Nuovo indovinello",
+      "resume": "Riprendi",
+      "replaces": "Un nuovo indovinello sostituisce quello in corso."
+    },
+    "suggestions": "Animali suggeriti",
+    "suggestionCount": "{count, plural, =0 {Nessun suggerimento} one {# suggerimento} other {# suggerimenti}}",
+    "already": "L’hai già proposto.",
+    "empty": "Scrivi il nome di un animale.",
+    "tried": "Già proposto: {list}.",
+    "photoAlt": "Foto dell’animale da indovinare",
+    "sheet": "Leggi la scheda: {name}",
+    "tryFree": "Prova una partita libera",
+    "again": "Nuovo indovinello",
+    "share": "Condividi",
+    "copied": "Risultato copiato, senza la risposta.",
+    "copyFailed": "Non è stato possibile copiare il risultato.",
+    "allClues": "Rileggi gli indizi"
   }
 }
