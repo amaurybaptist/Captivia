@@ -7,6 +7,7 @@ import { ExternalLink, buttonClasses } from '@/components/ui';
 import { countryName } from '@/lib/country';
 import { sourceName, type EmergencyService } from '@/lib/dangers/data';
 import { EMERGENCY_COUNTRIES, OTHER_COUNTRY, defaultCountry, emergencyCountry, isOpen, readCountry, subscribeCountry, writeCountry } from '@/lib/dangers/emergency';
+import { onScreen } from './early';
 import type { DangerTexts } from './texts';
 
 /** Page belge qui porte la consigne : ne pas faire vomir, ne rien faire prendre. */
@@ -83,6 +84,13 @@ export function EmergencyCall({ texts }: { texts: DangerTexts }) {
   const { code, entry, lead, others } = useEmergency(locale);
   const block = useRef<HTMLElement>(null);
   const [out, setOut] = useState(false);
+  const [early] = useState(() => onScreen('.danger-call select'));
+
+  useEffect(() => {
+    if (early && early !== defaultCountry(locale)) writeCountry(early);
+    // Un choix fait avant l'installation de la page : repris une fois, au montage.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Le numéro reste sous la main quand le bloc a défilé hors de l'écran.
   useEffect(() => {

@@ -15,6 +15,7 @@ import { FridgeList } from './FridgeList';
 import { LevelMark } from './LevelMark';
 import { FRIDGE_CSS, FRIDGE_PAGE_CSS } from './fridge-styles';
 import type { DangerTexts } from './texts';
+import { onScreen } from './early';
 import { useDangerWords } from './useDangerWords';
 import { useMyDangerAnimals } from './useMyDangerAnimals';
 import './dangers.css';
@@ -36,6 +37,15 @@ const storedGroup = (): DangerGroup | null => {
   }
 };
 
+function storeGroup(group: DangerGroup | null) {
+  try {
+    if (group) localStorage.setItem(GROUP_KEY, group);
+    else localStorage.removeItem(GROUP_KEY);
+  } catch {
+    // Sans stockage, le choix tient le temps de la visite.
+  }
+}
+
 export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
   const t = useTranslations('dangers');
   const locale = useLocale();
@@ -53,6 +63,7 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
   const form = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const fridge = useRef<HTMLDivElement>(null);
+  const [early] = useState(() => ({ animal: onScreen('.danger-form__animal select'), query: onScreen('.danger-form__search input') }));
 
   // À l'ouverture : l'adresse partagée d'abord, puis le dernier animal choisi sur cet appareil.
   // `window.location` plutôt que `useSearchParams`, qui viderait la page rendue pour les moteurs.
@@ -63,10 +74,15 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
       const params = new URLSearchParams(window.location.search);
       const wanted = params.get('q') ?? window.location.hash.slice(1);
       const item = DANGER_ITEMS.find((entry) => entry.id === wanted);
-      if (item || params.get('q')) setQuery(item ? item.names[language] : wanted.slice(0, 80));
+      const typed = form.current?.querySelector('input')?.value || early.query;
+      if (typed) setQuery(typed);
+      else if (item || params.get('q')) setQuery(item ? item.names[language] : wanted.slice(0, 80));
       const groups = parseGroups(params.get('groupe'));
       const stored = groups.length > 0 ? null : storedGroup();
-      if (groups.length > 0) setChoice({ value: groups.length === 1 ? groups[0] : 'shared', groups });
+      if (isDangerGroup(early.animal)) {
+        setChoice({ value: early.animal, groups: [early.animal] });
+        storeGroup(early.animal);
+      } else if (groups.length > 0) setChoice({ value: groups.length === 1 ? groups[0] : 'shared', groups });
       else if (stored) setChoice({ value: stored, groups: [stored] });
       setReady(true);
     });
@@ -92,12 +108,7 @@ export default function DangersExplorer({ texts }: { texts: DangerTexts }) {
     const animal = value.startsWith('a:') ? animals.find((entry) => `a:${entry.id}` === value) : undefined;
     const group = animal?.group ?? (isDangerGroup(value) ? value : null);
     setChoice({ value, groups: group ? [group] : [] });
-    try {
-      if (group) localStorage.setItem(GROUP_KEY, group);
-      else localStorage.removeItem(GROUP_KEY);
-    } catch {
-      // Sans stockage, le choix tient le temps de la visite.
-    }
+    storeGroup(group);
   };
 
   useEffect(() => {

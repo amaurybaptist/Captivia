@@ -1,6 +1,7 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { act, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import { renderToString } from 'react-dom/server';
 import de from '../../../../messages/de.json';
 import fr from '../../../../messages/fr.json';
 import { useAuth } from '@/contexts/AuthContext';
@@ -27,13 +28,14 @@ jest.mock('@/lib/api', () => ({ ...jest.requireActual('@/lib/api'), api: { getMy
 configure({ defaultHidden: true, asyncUtilTimeout: 5000 });
 jest.setTimeout(20_000);
 
+const page = (locale = 'fr', messages = fr) => (
+  <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Paris">
+    <DangersExplorer texts={messages.dangersData as unknown as DangerTexts} />
+  </NextIntlClientProvider>
+);
 const open = async (url = '/dangers', { locale = 'fr', messages = fr }: { locale?: string; messages?: typeof fr } = {}) => {
   window.history.replaceState(null, '', url);
-  render(
-    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Paris">
-      <DangersExplorer texts={messages.dangersData as unknown as DangerTexts} />
-    </NextIntlClientProvider>,
-  );
+  render(page(locale, messages));
   await act(async () => {});
 };
 const animal = () => screen.getByRole('combobox', { name: /Pour quel animal/ }) as HTMLSelectElement;
@@ -122,6 +124,22 @@ describe('la réponse', () => {
     fireEvent.change(animal(), { target: { value: 'dog' } });
     search('raisin');
     await waitFor(() => expect(window.location.search).toBe('?q=raisin&groupe=dog'));
+  });
+
+  it('garde le pays, l’animal et le mot choisis avant que la page réponde aux gestes', async () => {
+    window.history.replaceState(null, '', '/dangers?q=raisin&groupe=dog');
+    // La page telle qu'elle arrive du serveur, avant tout script.
+    const container = document.body.appendChild(document.createElement('div'));
+    container.innerHTML = renderToString(page());
+    localStorage.clear();
+    (screen.getByRole('combobox', { name: 'Pays' }) as HTMLSelectElement).value = 'BE';
+    animal().value = 'cat';
+    (screen.getByRole('searchbox') as HTMLInputElement).value = 'lys';
+    render(page(), { container, hydrate: true });
+    await waitFor(() => expect(answer()).toHaveTextContent('Dangereux pour le chat'));
+    expect(animal()).toHaveValue('cat');
+    expect(screen.getByRole('link', { name: /070 245 245/ })).toHaveAttribute('href', 'tel:+3270245245');
+    await waitFor(() => expect(window.location.search).toBe('?q=lys&groupe=cat'));
   });
 
   it('se lit dans la langue de la personne, lien partagé compris', async () => {
