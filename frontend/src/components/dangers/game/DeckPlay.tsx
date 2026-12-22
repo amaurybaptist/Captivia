@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button, ExternalLink, cx } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { sourceName } from '@/lib/dangers/data';
-import { gameCards, gameLevels, judge, type DeckRound, type GameCard, type GameLevel } from '@/lib/dangers/game';
+import { gameCards, gameLevels, isGood, judge, type DeckRound, type GameCard, type GameLevel } from '@/lib/dangers/game';
 import { dangersPath } from '@/lib/dangers/groups';
 import { LevelMark } from '../LevelMark';
 import type { DangerTexts } from '../texts';
@@ -61,17 +61,19 @@ export function DeckPlay({ round, texts, who, onAnswer, onNext }: DeckPlayProps)
   };
 
   // Vers la gauche, le plus grave ; vers la droite, le moins grave. La réponse du milieu reste aux boutons.
-  const swiped = drag <= -SWIPE ? levels[0] : drag >= SWIPE ? levels[levels.length - 1] : null;
+  const levelAt = (distance: number) => (distance <= -SWIPE ? levels[0] : distance >= SWIPE ? levels[levels.length - 1] : null);
+  const swiped = levelAt(drag);
   const release = (event: PointerEvent, cancelled = false) => {
     if (start.current?.id !== event.pointerId) return;
+    const answered = cancelled ? null : levelAt(event.clientX - start.current.x);
     start.current = null;
     setDrag(0);
-    if (!cancelled && swiped) onAnswer(swiped);
+    if (answered) onAnswer(answered);
   };
   const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   return (
-    <section ref={board} aria-labelledby="deck-card" onKeyDown={handleKey} className="grid scroll-mt-28 gap-4">
+    <section ref={board} aria-labelledby="deck-card" tabIndex={-1} onKeyDown={handleKey} className="grid scroll-mt-28 gap-4 outline-none">
       <div className="grid gap-2">
         <p className="m-0 text-ui text-ink-2">
           <span className="font-medium text-ink">{t('progress', { position: position + 1, total: round.ids.length })}</span>
@@ -112,7 +114,7 @@ export function DeckPlay({ round, texts, who, onAnswer, onNext }: DeckPlayProps)
 
       {round.feedback ? (
         <>
-          <div ref={feedback} className={cx('grid scroll-mt-28 scroll-mb-40 gap-3 border-l-2 pl-4 lg:scroll-mb-24', verdict === 'right' ? 'border-ok' : 'border-accent')}>
+          <div ref={feedback} className={cx('grid scroll-mt-28 scroll-mb-40 gap-3 border-l-2 pl-4 lg:scroll-mb-24', isGood(verdict!) ? 'border-ok' : 'border-accent')}>
             <h3 ref={result} tabIndex={-1} className="m-0 font-display text-h4 font-semibold text-ink outline-none">
               {t(`verdict.${verdict!}`)}
             </h3>

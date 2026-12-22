@@ -52,7 +52,8 @@ export default function RiddleRound({ riddle, riddles, copy, locale, round, numb
   const submit = () => {
     const after = guess(round, input, riddle, riddles, locale);
     if (after === round) {
-      setNotice(input.trim() ? t('already') : t('empty'));
+      // Un double appui renvoie un champ déjà vidé : le verdict affiché reste.
+      if (input.trim() || !notice) setNotice(input.trim() ? t('already') : t('empty'));
       field.current?.focus();
       return;
     }

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../messages/fr.json';
-import { gameCards, readDeck } from '@/lib/dangers/game';
+import { gameCards, readDeck, saveDeck } from '@/lib/dangers/game';
 import DangerGame from '../game/DangerGame';
 import type { DangerTexts } from '../texts';
 
@@ -63,4 +63,17 @@ it('garde le numéro d’urgence à un geste', () => {
   open();
   fireEvent.click(screen.getByRole('button', { name: 'Un animal a avalé quelque chose ?' }));
   expect(screen.getAllByRole('link').some((link) => link.getAttribute('href')?.startsWith('tel:'))).toBe(true);
+});
+
+it('ne reproche jamais « dangereux » devant une carte à éviter ou limiter', () => {
+  const ids = gameCards('cat').filter(({ level }) => level === 'caution').slice(0, 2).map(({ item }) => item.id);
+  saveDeck('appareil', { group: 'cat', animal: 'Mimi', ids, answers: [], feedback: false });
+  open();
+  fireEvent.click(screen.getByRole('button', { name: 'Reprendre' }));
+  for (const next of ['Carte suivante', 'Voir ce qu’il faut retenir']) {
+    fireEvent.click(screen.getByRole('button', { name: 'Dangereux' }));
+    expect(screen.getByRole('heading', { name: 'La prudence est justifiée' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: next }));
+  }
+  expect(screen.getByRole('heading', { name: '2 cartes bien classées sur 2' })).toBeTruthy();
 });

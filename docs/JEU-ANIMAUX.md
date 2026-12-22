@@ -242,4 +242,11 @@ Les quatre jeux se rejoignent sur `/jeu` (`components/quiz/OtherGames.tsx`). Tou
 
 Le thème « Comprendre son animal » reste en partie libre : le serveur ne le connaît pas, l’interface ne le propose pas en partie classée. Pour l’y faire entrer, ajouter la catégorie au DTO et relancer `node scripts/generate-quiz-bank.cjs`.
 
-« Dangereux ou pas ? » ne tire que des couples élément / groupe dont le niveau est établi dans les données de la page Dangers (`settledDangers`), sans le niveau « sans danger connu ». La liste `DOUBTED` et l’exclusion de certaines sources reptiles, dans `lib/dangers/game.ts`, écartent les cas sur lesquels les sources divergent : y revenir à chaque révision des données. Un groupe n’est jouable qu’avec au moins dix cartes réparties sur deux niveaux (chien, chat, lapin, oiseau, cheval, furet, reptile).
+« Dangereux ou pas ? » ne tire que des couples élément / groupe dont le niveau est établi dans les données de la page Dangers (`settledDangers`), sans le niveau « sans danger connu ». Dans `lib/dangers/game.ts` :
+
+- « À éviter ou limiter » ne concerne que les aliments et les plantes. Un médicament ou un produit de la maison n’y entre pas : « limiter » le paracétamol d’un furet ou la vitamine D d’un reptile serait un mauvais conseil ;
+- `SET_ASIDE` écarte, avec la raison, les cas que les sources se disputent, ceux dont la preuve ne vise pas exactement la fiche et ceux dont le nom donne la réponse ;
+- la limite entre « dangereux » et « à éviter ou limiter » est notre lecture : répondre « dangereux » à une carte « à éviter ou limiter » compte comme juste ;
+- un groupe n’est jouable qu’avec au moins dix cartes réparties sur deux niveaux : chien, chat, lapin, cheval, oiseau. Les autres voient l’explication et le lien vers la page Dangers.
+
+À chaque révision des données, relire `SET_ASIDE` : `src/lib/dangers/__tests__/game.test.ts` relit les citations brutes et échoue si une carte contredit l’une d’elles, si une carte « à limiter » a des signes graves ou si son nom donne la réponse.

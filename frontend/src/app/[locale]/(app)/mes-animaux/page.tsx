@@ -490,7 +490,7 @@ function TodayPageContent() {
             ) : null}
           </div>
 
-          {user ? <DailyPetQuestion pets={pets} owner={String(user.id)} /> : null}
+          {user ? <DailyPetQuestion key={user.id} pets={pets} owner={String(user.id)} /> : null}
         </>
       )}
 

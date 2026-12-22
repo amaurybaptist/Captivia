@@ -10,6 +10,7 @@ import { useDangerWords } from '../useDangerWords';
 /** Les mots d'une carte : son nom dans la langue et la phrase qui dit pourquoi. */
 export function useDeckWords(group: DangerGroup, texts: DangerTexts, locale: string) {
   const t = useTranslations('dangerGame');
+  const dangers = useTranslations('dangers');
   const { among, and } = useDangerWords();
   const language = dangerLocale(locale);
   const list = new Intl.ListFormat(locale, { type: 'conjunction' });
@@ -22,7 +23,9 @@ export function useDeckWords(group: DangerGroup, texts: DangerTexts, locale: str
         const words = list.format([...new Set(signs)].slice(0, 4).map((sign) => texts.signs[sign]).filter(Boolean));
         if (words) return card.signs.length ? t('why.named', { among: among([group]), signs: words }) : t('why.general', { signs: words });
       }
-      return t(`why.${card.level}`, { animal: and([group]) });
+      const animal = and([group]);
+      if (card.level === 'safe_small') return dangers('notes.small');
+      return t(card.level === 'caution' && card.item.kinds[0] === 'plant' ? 'why.cautionPlant' : `why.${card.level}`, { animal });
     },
   };
 }

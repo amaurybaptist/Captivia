@@ -4329,6 +4329,7 @@
     "keyboard2": "Con el teclado: teclas 1 y 2.",
     "verdict": {
       "right": "Bien visto",
+      "careful": "La prudencia está justificada",
       "over": "Más prudente de lo necesario",
       "under": "Para recordar: es más arriesgado"
     },
@@ -4337,8 +4338,8 @@
       "named": "Signos descritos {among}: {signs}.",
       "general": "Signos que describe la fuente: {signs}.",
       "dangerous": "La fuente citada lo señala como un peligro para {animal}.",
-      "caution": "Según la fuente citada, es mejor no dejarlo al alcance de {animal}, o solo muy poco.",
-      "safe_small": "La fuente citada lo admite en poca cantidad para {animal}, no como comida."
+      "caution": "La fuente citada lo desaconseja o pide limitarlo para {animal}: léela antes de darle.",
+      "cautionPlant": "La fuente citada incluye esta planta entre las que hay que evitar para {animal}: mantenla fuera de su alcance."
     },
     "source": "Fuente: {name}",
     "sheet": "Ver la ficha",

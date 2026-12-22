@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ChevronDown, Check, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, cx } from '@/components/ui';
@@ -60,11 +61,22 @@ interface Asked {
 export default function DailyPetQuestion({ pets, owner }: { pets: PetForQuestion[]; owner: string }) {
   const t = useTranslations('dailyQuestion');
   const locale = quizLocale(useLocale());
-  const [date] = useState(() => localDayKey(new Date()));
-  const [today, setToday] = useState<Today>(() => read(owner, date));
+  const [today, setToday] = useState<Today>(() => read(owner, localDayKey(new Date())));
+  const { date } = today;
   const [asked, setAsked] = useState<Asked | null>(null);
   // La page se redessine souvent : seule une liste d'animaux différente refait le tirage.
   const signature = JSON.stringify(pets);
+  const result = useRef<HTMLParagraphElement>(null);
+
+  // Une app laissée ouverte la nuit repart sur la question du nouveau jour.
+  useEffect(() => {
+    const refresh = () => {
+      const now = localDayKey(new Date());
+      if (document.visibilityState === 'visible') setToday((current) => (current.date === now ? current : read(owner, now)));
+    };
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, [owner]);
 
   useEffect(() => {
     if (today.closed || signature === '[]') return;
@@ -99,6 +111,11 @@ export default function DailyPetQuestion({ pets, owner }: { pets: PetForQuestion
   const { pet, question, href, order } = asked;
   const selected = today.id === question.id && today.selected !== undefined ? today.selected : null;
   const good = selected === question.answer;
+  const answer = (index: number) => {
+    // Les réponses disparaissent : le clavier et le lecteur d'écran passent à la correction.
+    flushSync(() => save({ id: question.id, selected: index }));
+    result.current?.focus();
+  };
   const save = (change: Partial<Today>) => {
     const next = { ...today, ...change };
     write(owner, next);
@@ -118,30 +135,27 @@ export default function DailyPetQuestion({ pets, owner }: { pets: PetForQuestion
             <ul className="m-0 grid list-none gap-2 p-0">
               {order.map((index) => (
                 <li key={index} className="grid">
-                  <button type="button" onClick={() => save({ id: question.id, selected: index })} className="min-h-11 rounded-control border border-line-field bg-surface px-3 py-2 text-left text-body text-ink transition-colors hover:border-accent hover:bg-sunken">
+                  <button type="button" onClick={() => answer(index)} className="min-h-11 rounded-control border border-line-field bg-surface px-3 py-2 text-left text-body text-ink transition-colors hover:border-accent hover:bg-sunken">
                     {question.options[index]}
                   </button>
                 </li>
               ))}
             </ul>
-          ) : null}
-          <div role="status" className={cx('grid gap-2', selected !== null && 'border-l-2 pl-3', good ? 'border-ok' : 'border-accent')}>
-            {selected !== null ? (
-              <>
-                <p className="m-0 flex items-start gap-2 text-body font-semibold text-ink">
-                  {good ? <Check size={20} strokeWidth={2.25} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" /> : null}
-                  {good ? t('right') : t('answer', { answer: question.options[question.answer] })}
+          ) : (
+            <div className={cx('grid gap-2 border-l-2 pl-3', good ? 'border-ok' : 'border-accent')}>
+              <p ref={result} tabIndex={-1} className="m-0 flex items-start gap-2 text-body font-semibold text-ink outline-none">
+                {good ? <Check size={20} strokeWidth={2.25} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" /> : null}
+                {good ? t('right') : t('answer', { answer: question.options[question.answer] })}
+              </p>
+              <p className="m-0 text-body text-ink">{question.explanation}</p>
+              <p className="m-0 text-ui text-ink-2">{question.didYouKnow}</p>
+              {href ? (
+                <p className="m-0">
+                  <CompanionLink href={href} />
                 </p>
-                <p className="m-0 text-body text-ink">{question.explanation}</p>
-                <p className="m-0 text-ui text-ink-2">{question.didYouKnow}</p>
-                {href ? (
-                  <p className="m-0">
-                    <CompanionLink href={href} />
-                  </p>
-                ) : null}
-              </>
-            ) : null}
-          </div>
+              ) : null}
+            </div>
+          )}
         </div>
       </details>
       <Button variant="quiet" size="sm" className="absolute top-0.5 right-0" aria-label={t('close')} title={t('close')} onClick={() => save({ closed: true })}>

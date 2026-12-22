@@ -4329,6 +4329,7 @@
     "keyboard2": "Mit der Tastatur: Tasten 1 und 2.",
     "verdict": {
       "right": "Gut erkannt",
+      "careful": "Vorsicht ist hier richtig",
       "over": "Vorsichtiger als nötig",
       "under": "Gut zu merken: Das ist riskanter"
     },
@@ -4337,8 +4338,8 @@
       "named": "Beschriebene Anzeichen {among}: {signs}.",
       "general": "Von der Quelle beschriebene Anzeichen: {signs}.",
       "dangerous": "Die genannte Quelle stuft das als Gefahr für {animal} ein.",
-      "caution": "Laut der genannten Quelle sollte {animal} nicht oder nur sehr wenig davon bekommen.",
-      "safe_small": "Die genannte Quelle erlaubt es für {animal} in kleinen Mengen, nicht als Mahlzeit."
+      "caution": "Die genannte Quelle rät davon ab oder empfiehlt, die Menge für {animal} zu begrenzen. Lesen Sie sie, bevor Sie etwas geben.",
+      "cautionPlant": "Die genannte Quelle zählt diese Pflanze zu denen, die für {animal} zu meiden sind. Stellen Sie sie außer Reichweite."
     },
     "source": "Quelle: {name}",
     "sheet": "Zum Eintrag",

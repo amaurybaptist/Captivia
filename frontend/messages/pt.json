@@ -3770,7 +3770,7 @@
     "creditsPhotos": "Fotografias",
     "companion": {
       "hint": "Necessidades, comportamento e sinais a conhecer. Apenas em partida livre, sem classificação.",
-      "didYouKnow": "Sabia que?",
+      "didYouKnow": "Sabia que…?",
       "sheet": "Ficha Captivia",
       "habitat": "Preparar o seu habitat",
       "dangers": "Alimentos e produtos perigosos"
@@ -4329,6 +4329,7 @@
     "keyboard2": "No teclado: teclas 1 e 2.",
     "verdict": {
       "right": "Bem visto",
+      "careful": "A prudência justifica-se",
       "over": "Mais cauteloso do que o necessário",
       "under": "A reter: é mais arriscado"
     },
@@ -4337,8 +4338,8 @@
       "named": "Sinais descritos {among}: {signs}.",
       "general": "Sinais descritos pela fonte: {signs}.",
       "dangerous": "A fonte citada assinala-o como um perigo para {animal}.",
-      "caution": "Segundo a fonte citada, é melhor não o deixar ao alcance de {animal}, ou dar muito pouco.",
-      "safe_small": "A fonte citada admite-o em pequena quantidade para {animal}, não como refeição."
+      "caution": "A fonte citada desaconselha-o ou pede que se limite para {animal}: leia-a antes de dar.",
+      "cautionPlant": "A fonte citada inclui esta planta entre as que devem ser evitadas para {animal}: mantenha-a fora do alcance."
     },
     "source": "Fonte: {name}",
     "sheet": "Ver a ficha",

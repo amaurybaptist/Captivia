@@ -4324,11 +4324,12 @@
       "caution": "À éviter ou limiter pour {animal}",
       "safe_small": "Admis en petite quantité pour {animal}"
     },
-    "swipeHint": "Vous pouvez aussi balayer la carte : à gauche « {left} », à droite « {right} ».",
+    "swipeHint": "Vous pouvez aussi balayer la carte : à gauche « {left} », à droite « {right} ».",
     "keyboard3": "Au clavier : touches 1 à 3.",
     "keyboard2": "Au clavier : touches 1 et 2.",
     "verdict": {
       "right": "Bien vu",
+      "careful": "La prudence est justifiée",
       "over": "Plus prudent que nécessaire",
       "under": "À retenir : c’est plus risqué"
     },
@@ -4337,8 +4338,8 @@
       "named": "Signes décrits {among} : {signs}.",
       "general": "Signes décrits par la source : {signs}.",
       "dangerous": "La source citée le signale comme un danger pour {animal}.",
-      "caution": "D’après la source citée, mieux vaut ne pas en laisser à la portée de {animal}, ou très peu.",
-      "safe_small": "La source citée l’admet en petite quantité pour {animal}, pas comme un repas."
+      "caution": "La source citée le déconseille ou demande de le limiter pour {animal} : lisez-la avant d’en donner.",
+      "cautionPlant": "La source citée classe cette plante parmi celles à éviter pour {animal} : gardez-la hors de portée."
     },
     "source": "Source : {name}",
     "sheet": "Voir la fiche",
@@ -4347,7 +4348,7 @@
     "result": "{right, plural, =0 {Aucune carte bien classée} one {# carte bien classée} other {# cartes bien classées}} sur {total}",
     "resultUnder": "{count, plural, one {Une est plus risquée que vous ne le pensiez : elle vient en premier.} other {# sont plus risquées que vous ne le pensiez : elles viennent en premier.}}",
     "remember": "À retenir pour {who}",
-    "reading": "La différence entre « dangereux » et « à éviter ou limiter » est notre lecture des sources. Ce jeu ne montre que des cas établis : un produit absent n’est pas forcément sans danger.",
+    "reading": "La différence entre « dangereux » et « à éviter ou limiter » est notre lecture des sources. Ce jeu ne montre que des cas établis : un produit absent n’est pas forcément sans danger.",
     "further": "Pour aller plus loin",
     "allSheets": "Toutes les fiches pour {animal}",
     "again": "Rejouer",

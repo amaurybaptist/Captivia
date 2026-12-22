@@ -76,7 +76,7 @@ export default function QuestionBoard(props: QuestionBoardProps) {
   // Sans photo, une question « Comprendre son animal » garde toute la largeur.
   const sidePhoto = !photoRound && (!companion || photoCredit !== null);
   return (
-    <section ref={board} aria-labelledby="quiz-question" onKeyDown={handleKey} className="grid scroll-mt-28 gap-5">
+    <section ref={board} aria-labelledby="quiz-question" tabIndex={-1} onKeyDown={handleKey} className="grid scroll-mt-28 gap-5 outline-none">
       <div className="grid gap-2">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-ui text-ink-2">
           <p className="m-0">

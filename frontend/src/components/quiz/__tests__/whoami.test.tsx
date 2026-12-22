@@ -92,3 +92,16 @@ it('enchaîne en partie libre et la reprend depuis l’accueil', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Nouvelle énigme' }));
   expect(readRiddleRound('free', 'appareil')!.round.riddleId).not.toBe(first);
 });
+
+it('garde le verdict affiché quand un double appui renvoie un champ vidé', async () => {
+  const riddles = await loadRiddles('fr');
+  const { riddle } = dailyRiddle(riddles, localDayKey(new Date()))!;
+  search = 'partie=jour';
+  open();
+  const wrong = riddles.find(({ id }) => id !== riddle.id)!;
+  fireEvent.change(await screen.findByRole('combobox'), { target: { value: wrong.name } });
+  fireEvent.click(screen.getByRole('button', { name: 'Proposer' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Proposer' }));
+  expect(screen.getByText('Ce n’est pas cet animal. Voici un indice de plus.')).toBeTruthy();
+  expect(readRiddleRound('daily', 'appareil', localDayKey(new Date()))?.round.revealed).toBe(2);
+});

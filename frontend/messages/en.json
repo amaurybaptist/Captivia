@@ -4329,6 +4329,7 @@
     "keyboard2": "Keyboard: keys 1 and 2.",
     "verdict": {
       "right": "Well spotted",
+      "careful": "Caution is the right call",
       "over": "More cautious than needed",
       "under": "Worth remembering: it is riskier"
     },
@@ -4337,8 +4338,8 @@
       "named": "Signs described {among}: {signs}.",
       "general": "Signs described by the source: {signs}.",
       "dangerous": "The source flags it as a danger for {animal}.",
-      "caution": "According to the source, it is best kept away from {animal}, or given very sparingly.",
-      "safe_small": "The source allows it in small amounts for {animal}, not as a meal."
+      "caution": "The source advises against it, or says to limit it, for {animal}: read it before giving any.",
+      "cautionPlant": "The source lists this plant among those to avoid for {animal}: keep it out of reach."
     },
     "source": "Source: {name}",
     "sheet": "See the full entry",

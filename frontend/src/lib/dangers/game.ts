@@ -15,19 +15,49 @@ export const DECK_SIZE = 10;
 /** Listes reptiles extrapolées de l'humain et du bétail : affichées sur la page, jamais jouées. */
 const EXTRAPOLATED = /anapsid\.org|britishcheloniagroup|tortoisetrust/;
 
-/** Réserves de relecture que les données ne marquent pas comme désaccords : preuve faible ou isolée. */
-const DOUBTED: Partial<Record<DangerGroup, readonly string[]>> = {
-  cat: ['mistletoe'],
-  horse: ['raw-green-potato'],
-  rabbit: ['chrysanthemum', 'weeping-fig'],
+/**
+ * Cas écartés du jeu, à relire à chaque révision des données. La page des dangers les montre avec leurs
+ * réserves ; une carte, elle, donne une réponse pour vraie.
+ */
+const SET_ASIDE: Partial<Record<DangerGroup, readonly string[]>> = {
+  dog: [
+    'lily', 'hoya', // L'ASPCA les dit non toxiques pour le chien, une autre source les signale.
+    'citrus', // La source ne vise que l'écorce.
+    'nutmeg', // Seulement à très forte dose, avec des signes graves : aucune des trois réponses ne le dit bien.
+    'pumpkin', 'broccoli', 'sweet-potato', // Leur nom (« cuit pour le chien ») donne la réponse.
+  ],
+  cat: [
+    'mistletoe', // La preuve parle d'animaux de compagnie, sans nommer le chat.
+    'hoya', 'nutmeg', 'broccoli', // Comme pour le chien.
+    'catnip', // Donnée aux chats comme jouet, et classée toxique par l'ASPCA.
+    'raw-fish', // Une carence sur la durée, avec des signes graves : « limiter » serait trompeur.
+  ],
+  rabbit: [
+    'chrysanthemum', 'weeping-fig', 'hoya', 'catnip', 'spider-plant', // Une seule liste, sans détail ou contredite ailleurs.
+    'periwinkle', // La source parle de la pervenche des jardins, la fiche de celle de Madagascar.
+    'grape-raisin', // Classé « prudence », alors que la source l'admet en très petite quantité.
+    'alcohol', 'caffeine', 'salt', // La source les exclut sans dire à quel point : « limiter » serait trompeur.
+    'sweet-potato', // « Cuite pour le chien ».
+  ],
+  horse: [
+    'raw-green-potato', // « Can be toxic », sans plus.
+    'salt', // Un excès est dangereux, mais la pierre à sel fait partie de sa ration.
+  ],
+  bird: ['sage', 'burros-tail', 'american-mistletoe'], // Une seule liste, au niveau du genre ou de l'ordre.
 };
 
 export type GameCard = SettledDanger & { level: GameLevel };
 
+/** « À éviter ou limiter » n'a de sens que pour ce qui se mange : on ne limite ni un médicament ni un désinfectant. */
+const canBeLimited = ({ item }: SettledDanger): boolean => item.kinds.some((kind) => kind === 'food' || kind === 'plant');
+
 export function gameCards(group: DangerGroup): GameCard[] {
   return settledDangers(group).filter(
     (entry): entry is GameCard =>
-      entry.level !== 'safe' && !DOUBTED[group]?.includes(entry.item.id) && !(group === 'reptile' && EXTRAPOLATED.test(entry.source)),
+      entry.level !== 'safe' &&
+      (entry.level !== 'caution' || canBeLimited(entry)) &&
+      !SET_ASIDE[group]?.includes(entry.item.id) &&
+      !(group === 'reptile' && EXTRAPOLATED.test(entry.source)),
   );
 }
 
@@ -68,13 +98,20 @@ export function drawDeck(group: DangerGroup, seed: string, seen: ReadonlySet<str
   return drawOrder(piles.flatMap(({ pile, take }) => pile.slice(0, take)), random).map((card) => card.item.id);
 }
 
-/** `over` : réponse plus prudente que la source ; `under` : moins prudente, à retenir en premier. */
-export type Verdict = 'right' | 'over' | 'under';
+/**
+ * `careful` : « dangereux » pour un cas « à éviter ou limiter ». La limite entre les deux est notre lecture,
+ * beaucoup de sources disent seulement « toxique » : la prudence n'est jamais comptée comme une erreur.
+ * `over` : inquiétude pour un aliment admis ; `under` : moins prudent que la source, à retenir en premier.
+ */
+export type Verdict = 'right' | 'careful' | 'over' | 'under';
 
 export function judge(truth: GameLevel, answer: GameLevel): Verdict {
-  const gap = GAME_LEVELS.indexOf(answer) - GAME_LEVELS.indexOf(truth);
-  return gap === 0 ? 'right' : gap < 0 ? 'over' : 'under';
+  if (answer === truth) return 'right';
+  if (truth === 'safe_small') return 'over';
+  return answer === 'dangerous' ? 'careful' : 'under';
 }
+
+export const isGood = (verdict: Verdict): boolean => verdict === 'right' || verdict === 'careful';
 
 export interface DeckRound {
   group: DangerGroup;

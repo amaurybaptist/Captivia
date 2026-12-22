@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Printer, Share2 } from 'lucide-react';
 import { Alert, Button, buttonClasses } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
-import { GAME_LEVELS, gameCards, judge, type DeckRound, type GameCard } from '@/lib/dangers/game';
+import { GAME_LEVELS, gameCards, isGood, judge, type DeckRound, type GameCard } from '@/lib/dangers/game';
 import { dangersPath } from '@/lib/dangers/groups';
 import { useIsNative } from '@/lib/platform';
 import { FridgeList } from '../FridgeList';
@@ -29,14 +29,14 @@ export function DeckSummary({ round, texts, who, children }: { round: DeckRound;
   const [sharing, setSharing] = useState(false);
   const [failed, setFailed] = useState(false);
   const cards = new Map(gameCards(round.group).map((card) => [card.item.id, card]));
-  const rank = { under: 0, over: 1, right: 2 };
+  const rank = { under: 0, over: 1, careful: 2, right: 2 };
   const rows = round.ids
     .map((id, index) => {
       const card = cards.get(id) as GameCard;
       return { card, answer: round.answers[index], verdict: judge(card.level, round.answers[index]) };
     })
     .sort((a, b) => rank[a.verdict] - rank[b.verdict] || GAME_LEVELS.indexOf(a.card.level) - GAME_LEVELS.indexOf(b.card.level));
-  const right = rows.filter(({ verdict }) => verdict === 'right').length;
+  const right = rows.filter(({ verdict }) => isGood(verdict)).length;
   const under = rows.filter(({ verdict }) => verdict === 'under').length;
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export function DeckSummary({ round, texts, who, children }: { round: DeckRound;
                     </Link>
                   </p>
                   <p className="m-0 text-ui text-ink">{t(`levels.${card.level}`)}</p>
-                  {verdict !== 'right' ? (
+                  {!isGood(verdict) ? (
                     <>
                       <p className="m-0 text-ui text-ink-2">{t('yourAnswer', { level: t(`levels.${answer}`) })}</p>
                       {card.level === 'safe_small' ? null : <p className="m-0 max-w-prose text-ui text-ink-2">{words.why(card)}</p>}
