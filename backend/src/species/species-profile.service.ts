@@ -9,7 +9,11 @@ import {
   SpeciesReproduction,
 } from '@prisma/client';
 import { foldWords } from './fold-words';
-import { COMMON_SPECIES } from './species-groups';
+import {
+  COMMON_SPECIES,
+  speciesGroup,
+  type SpeciesGroup,
+} from './species-groups';
 import { parseSearchQuery, type SearchTerm } from './species-search';
 import {
   BREED_ID_MIN,
@@ -69,6 +73,8 @@ export interface ProfileSearchItem {
   names: SpeciesNames;
   category: string;
   subcategory: string | null;
+  /** Animal courant (chien, serpent, tortue…) : silhouette et vocabulaire du site. */
+  group: SpeciesGroup | null;
   domesticationType: string;
   description: string | null;
   lastReviewedAt: Date | null;
@@ -258,6 +264,7 @@ export class SpeciesProfileService {
       names: names.get(profile.speciesId) ?? {},
       category: profile.category,
       subcategory: profile.subcategory,
+      group: speciesGroup(profile.scientificName, profile.subcategory),
       domesticationType: profile.domesticationType,
       description: profile.description,
       lastReviewedAt: profile.lastReviewedAt ?? null,

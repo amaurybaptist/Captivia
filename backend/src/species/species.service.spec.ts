@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import {
   isConsistentTaxon,
   isInGbifClass,
+  isSameSpecies,
   SpeciesService,
 } from './species.service';
 import { SpeciesProfileService } from './species-profile.service';
@@ -237,6 +238,7 @@ describe('SpeciesService', () => {
         names: {},
         canonicalName: 'Gecko léopard',
         scientificName: 'Eublepharis macularius',
+        group: 'lizard',
         euInvasive: null,
         outsideCatalog: false,
         rank: 'SPECIES',
@@ -607,6 +609,67 @@ describe('SpeciesService', () => {
           'Eublepharis macularius',
         ),
       ).toBe(false);
+    });
+
+    it('isSameSpecies : même genre ne suffit pas, synonymes et hybrides tolérés', () => {
+      const reticulated = {
+        canonicalName: 'Python reticulatus',
+        species: 'Malayopython reticulatus',
+        accepted: 'Malayopython reticulatus (Schneider, 1801)',
+      };
+      expect(isSameSpecies(reticulated, 'Python regius')).toBe(false);
+      expect(isSameSpecies(reticulated, 'Malayopython reticulatus')).toBe(true);
+      expect(
+        isSameSpecies(
+          { canonicalName: 'Pelophylax esculentus' },
+          'Pelophylax kl. esculentus',
+        ),
+      ).toBe(true);
+    });
+
+    it('« Python royal » : la clé du python réticulé est écartée au profit du nom', async () => {
+      const python = {
+        kingdom: 'Animalia',
+        phylum: 'Chordata',
+        class: 'Squamata',
+        family: 'Pythonidae',
+        rank: 'SPECIES',
+      };
+      mockGbifService.getSpecies.mockResolvedValue({
+        ...python,
+        key: 7587934,
+        genus: 'Malayopython',
+        canonicalName: 'Python reticulatus',
+        species: 'Malayopython reticulatus',
+      });
+      mockGbifService.matchSpecies.mockResolvedValue({
+        ...python,
+        usageKey: 2465380,
+        matchType: 'EXACT',
+        genus: 'Python',
+        canonicalName: 'Python regius',
+      });
+      mockSpeciesProfileService.getBySpeciesId.mockResolvedValue({
+        profile: {
+          speciesId: 7587934,
+          commonNameFr: 'Python royal',
+          scientificName: 'Python regius',
+          category: 'reptile',
+          subcategory: null,
+          searchText: ' python royal ',
+        },
+      });
+
+      const result = await service.getSpecies('7587934');
+
+      expect(result).toMatchObject({
+        key: 7587934,
+        gbifKey: 2465380,
+        genus: 'Python',
+        group: 'snake',
+      });
+      // Index de recherche interne : jamais dans la réponse publique.
+      expect(result.profile).not.toHaveProperty('searchText');
     });
 
     it('« Chien » : la plante de la clé locale est écartée, la classification vient du nom', async () => {

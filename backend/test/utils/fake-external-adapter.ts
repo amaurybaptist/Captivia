@@ -253,6 +253,14 @@ const routes: FakeRoute[] = [
         data: { products, count: products.length, page: 1 },
       };
     }
+    if (url.pathname === '/api/v2/search') {
+      const products =
+        params.categories_tags_en === 'dog-foods' ? [OPFF_PRODUCT] : [];
+      return {
+        status: 200,
+        data: { products, count: products.length, page: 1 },
+      };
+    }
     if (url.pathname === '/categories.json') {
       return { status: 200, data: { tags: [{ name: 'Dog food' }] } };
     }

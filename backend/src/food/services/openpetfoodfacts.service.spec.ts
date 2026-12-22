@@ -157,14 +157,97 @@ describe('OpenPetFoodFactsService (résilience)', () => {
   });
 
   describe('searchBySpecies', () => {
-    it("s'arrête au premier résultat dégradé (pas de rafale d'appels vers un fournisseur en panne)", async () => {
+    const DOG_FOOD = {
+      code: '1',
+      product_name: 'Croquettes au poulet',
+      brands: 'Marque',
+      categories_tags: ['en:pet-food', 'en:dog-food', 'en:dry-dog-food'],
+    };
+
+    // La recherche libre rendait des pâtées pour chat « au poulet » pour une poule, et des
+    // friandises pour chien pour un furet (constat CRIT-01).
+    it.each([
+      ['la poule', 'Gallus gallus domesticus'],
+      ['la perruche ondulée', 'Melopsittacus undulatus'],
+      ['le poisson rouge', 'Carassius auratus'],
+      ['le furet', 'Mustela putorius furo'],
+      ['le lapin', 'Oryctolagus cuniculus'],
+      ['le nom courant « Lapin nain »', 'Lapin nain'],
+    ])('%s : aucun produit, et aucun appel réseau', async (_name, species) => {
       const { service, http } = buildService();
+      http.get.mockResolvedValue({ data: { products: [DOG_FOOD], count: 1 } });
+
+      await expect(service.searchBySpecies(species)).resolves.toEqual({
+        products: [],
+        count: 0,
+        page: 1,
+      });
+      expect(http.get).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['Canis lupus familiaris', 'dog-foods'],
+      ['Canis familiaris', 'dog-foods'],
+      ['Chien', 'dog-foods'],
+      ['Felis catus', 'cat-foods'],
+    ])(
+      '%s : catégorie %s, jamais une recherche par mot',
+      async (species, category) => {
+        const { service, http } = buildService();
+        http.get.mockResolvedValue({ data: { products: [], count: 0 } });
+
+        await service.searchBySpecies(species);
+
+        expect(http.get).toHaveBeenCalledTimes(1);
+        const [, , { params }] = http.get.mock.calls[0] as [
+          string,
+          string,
+          { params: Record<string, unknown> },
+        ];
+        expect(params).toMatchObject({ categories_tags_en: category });
+        expect(params).not.toHaveProperty('search_terms');
+      },
+    );
+
+    it('chien : écarte ce qui est rangé ou nommé pour le chat, et les produits sans nom', async () => {
+      const { service, http, cache } = buildService();
+      http.get.mockResolvedValue({
+        data: {
+          products: [
+            DOG_FOOD,
+            { ...DOG_FOOD, code: '2', categories_tags: ['en:cat-food'] },
+            {
+              ...DOG_FOOD,
+              code: '3',
+              categories_tags: ['en:dog-food', 'en:wet-cat-food'],
+            },
+            { ...DOG_FOOD, code: '4', product_name: 'Pâtée pour chats' },
+            { ...DOG_FOOD, code: '5', product_name: ' ' },
+            {
+              ...DOG_FOOD,
+              code: '6',
+              categories_tags: ['en:dog-and-cat-food'],
+            },
+          ],
+        },
+      });
+
+      const result = await service.searchBySpecies('Canis lupus familiaris');
+
+      expect(result.products.map((product) => product.code)).toEqual(['1']);
+      expect(result.count).toBe(1);
+      expect(cache.set).toHaveBeenCalledTimes(1);
+    });
+
+    it('panne : liste vide signalée, un seul appel, rien en cache', async () => {
+      const { service, http, cache } = buildService();
       http.get.mockRejectedValue(httpError(503));
 
-      const result = await service.searchBySpecies('boa');
+      const result = await service.searchBySpecies('Canis lupus familiaris');
 
-      expect(result.degraded).toBe(true);
+      expect(result).toMatchObject({ products: [], degraded: true });
       expect(http.get).toHaveBeenCalledTimes(1);
+      expect(cache.set).not.toHaveBeenCalled();
     });
   });
 

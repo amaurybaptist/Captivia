@@ -19,6 +19,7 @@ import type {
 } from '../external/gbif.types';
 import { euInvasiveNotice, type EuInvasiveNotice } from './eu-invasive-species';
 import { currentSpeciesId } from './retired-species';
+import { speciesGroup, type SpeciesGroup } from './species-groups';
 import { isBreedId } from './species-parent';
 import type {
   ReproductionDetail,
@@ -51,6 +52,7 @@ export interface SpeciesSearchItem {
   vernacularNames?: unknown[];
   /** Noms sourcés dans les autres langues (fiche locale). */
   names?: SpeciesNames;
+  group?: SpeciesGroup | null;
   /** Inscrite sur la liste des espèces exotiques envahissantes de l'Union. */
   euInvasive?: boolean;
   media?: unknown[];
@@ -89,6 +91,8 @@ export interface SpeciesDetail {
   vernacularNames: string[];
   /** Noms sourcés dans les autres langues (vide : aucun nom fiable, afficher le nom français). */
   names: SpeciesNames;
+  /** Animal courant (chien, serpent, tortue…), null sans groupe usuel. */
+  group: SpeciesGroup | null;
   /** Inscription sur la liste des espèces exotiques envahissantes de l'Union (null : non). */
   euInvasive: EuInvasiveNotice | null;
   iucnStatus: string | undefined;
@@ -99,7 +103,8 @@ export interface SpeciesDetail {
   source: 'profile' | 'gbif';
   /** W5-04 — date de la dernière vérification éditoriale (ISO 8601) ; null = jamais vérifiée. */
   lastReviewedAt: Date | null;
-  profile: SpeciesProfile | null;
+  /** Sans `searchText`, l'index de recherche : du texte interne, inutile au site. */
+  profile: Omit<SpeciesProfile, 'searchText'> | null;
   feeding: SpeciesFeeding | null | undefined;
   habitat: SpeciesHabitat | null | undefined;
   behavior: SpeciesBehavior | null | undefined;
@@ -162,6 +167,31 @@ export function isConsistentTaxon(
     genusOf(taxon.canonicalName),
     genusOf(taxon.scientificName),
   ].includes(local);
+}
+
+/** Épithète d'espèce, sans les marques d'hybride (« Pelophylax kl. esculentus » → « esculentus »). */
+function epithetOf(name: string | undefined): string {
+  const words = (name ?? '')
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((word) => !/^(kl\.|x|×)$/.test(word));
+  return words[1] ?? '';
+}
+
+/**
+ * La clé enregistrée doit désigner la même espèce, pas seulement le même genre : celle de la fiche
+ * « Python royal » mène chez GBIF au python réticulé, dont elle montrait la photo et le statut.
+ */
+export function isSameSpecies(
+  taxon: { canonicalName?: string; species?: string; accepted?: string },
+  localScientificName: string,
+): boolean {
+  const local = epithetOf(localScientificName);
+  const known = [taxon.canonicalName, taxon.species, taxon.accepted]
+    .map(epithetOf)
+    .filter(Boolean);
+  return !local || known.length === 0 || known.includes(local);
 }
 
 function taxonFromGbif(
@@ -442,6 +472,7 @@ export class SpeciesService {
     let response: SpeciesDetail;
 
     if (profileDetail.profile) {
+      const { searchText: _index, ...profile } = profileDetail.profile;
       // Build response with local profile data + GBIF classification
       response = {
         key: profileDetail.profile.speciesId,
@@ -462,6 +493,10 @@ export class SpeciesService {
         status: 'UNKNOWN',
         vernacularNames: [profileDetail.profile.commonNameFr],
         names,
+        group: speciesGroup(
+          profileDetail.profile.scientificName,
+          profileDetail.profile.subcategory,
+        ),
         euInvasive: euInvasiveNotice(profileDetail.profile.scientificName),
         iucnStatus,
         distributions: [],
@@ -471,7 +506,7 @@ export class SpeciesService {
         source: 'profile',
         // W5-04 — date de la dernière vérification éditoriale (ISO 8601) ; null = jamais vérifiée.
         lastReviewedAt: profileDetail.profile.lastReviewedAt ?? null,
-        profile: profileDetail.profile,
+        profile,
         feeding: profileDetail.feeding,
         habitat: profileDetail.habitat,
         behavior: profileDetail.behavior,
@@ -500,6 +535,7 @@ export class SpeciesService {
         status: gbif.taxonomicStatus || 'UNKNOWN',
         vernacularNames: vernacularName ? [vernacularName] : [],
         names: {},
+        group: speciesGroup(gbif.canonicalName || gbif.scientificName || ''),
         euInvasive: euInvasiveNotice(gbif.canonicalName || gbif.scientificName),
         iucnStatus,
         distributions: [],
@@ -552,7 +588,11 @@ export class SpeciesService {
     if (!isBreedId(speciesId)) {
       try {
         const byKey = await this.gbifService.getSpecies(String(speciesId));
-        if (byKey && isConsistentTaxon(byKey, scientificName)) {
+        if (
+          byKey &&
+          isConsistentTaxon(byKey, scientificName) &&
+          isSameSpecies(byKey, scientificName)
+        ) {
           taxon = taxonFromGbif(
             byKey.key ?? speciesId,
             byKey,

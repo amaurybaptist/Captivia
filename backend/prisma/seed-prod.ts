@@ -1,4 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client';
+import { EQUIPMENT_LABELS } from '../src/equipment/equipment-defaults';
 import { RETIRED_SPECIES } from '../src/species/retired-species';
 import { importBreedsBulk } from './breeds-bulk';
 import { catalogProfile } from './catalog-profile';
@@ -13,7 +14,7 @@ import { importNames } from './import-names';
 //  - Idempotent : uniquement des upserts (findUnique/create/update) par ID explicite
 //    ou par clé naturelle (speciesId, locale) / (speciesId, country) / (speciesId, type, order).
 //  - SpeciesRoutineTemplate (Module D) : générés par catégorie depuis SpeciesProfile.
-//  - Aucun deleteMany : rien n'est jamais détruit.
+//  - Rien n'est détruit, sauf les lignes de matériel de la première version de ce seed, remplacées.
 //  - Exécutable autant de fois que nécessaire (`npx prisma db seed`).
 //
 // Pour les fixtures de démo (user test, Rango, routine), voir seed-dev.ts.
@@ -175,338 +176,91 @@ export async function main() {
   // ============================================
   console.log('📦 Seeding RecommendedEquipment...');
 
-  // General recommendations (speciesId: null)
-  const generalEquipment = [
+  // Un objet par ligne, sans puissance ni dimension : aucune source ne les donnait, et la section
+  // « Habitat » de la fiche porte les valeurs sourcées. `labelKey` se déduit de la catégorie.
+  const equipment: Array<{ speciesId: number | null; items: Array<[category: string, searchTerm: string]> }> = [
     {
       speciesId: null,
-      category: 'thermostat',
-      label: 'Thermostat digital',
-      size: null,
-      searchTerms: ['thermostat reptile', 'thermostat terrarium digital'],
-      order: 0,
-    },
-    {
-      speciesId: null,
-      category: 'thermometre',
-      label: 'Thermomètre hygromètre digital',
-      size: null,
-      searchTerms: ['thermomètre reptile', 'hygromètre terrarium'],
-      order: 1,
-    },
-    {
-      speciesId: null,
-      category: 'pulverisateur',
-      label: 'Pulvérisateur brumisateur',
-      size: null,
-      searchTerms: ['pulvérisateur terrarium', 'brumisateur reptile'],
-      order: 2,
-    },
-    {
-      speciesId: null,
-      category: 'pince',
-      label: 'Pince de nourrissage inox',
-      size: null,
-      searchTerms: ['pince nourrissage reptile', 'pince terrarium'],
-      order: 3,
-    },
-    {
-      speciesId: null,
-      category: 'desinfectant',
-      label: 'Désinfectant terrarium',
-      size: null,
-      searchTerms: ['désinfectant terrarium', 'nettoyant reptile'],
-      order: 4,
-    },
-  ];
-
-  // Boa constrictor equipment
-  const boaEquipment = [
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'cage',
-      label: 'Terrarium 150x60x60cm',
-      size: 'large',
-      searchTerms: ['terrarium boa', 'terrarium 150cm', 'terrarium grand serpent'],
-      order: 0,
+      items: [
+        ['thermostat', 'thermostat terrarium'],
+        ['thermometre', 'thermomètre hygromètre terrarium'],
+      ],
     },
     {
       speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'chauffage',
-      label: 'Tapis chauffant 45W',
-      size: 'large',
-      searchTerms: ['tapis chauffant reptile', 'tapis chauffant terrarium 45w'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'chauffage',
-      label: 'Lampe céramique 100W',
-      size: 'large',
-      searchTerms: ['lampe céramique reptile', 'chauffage céramique 100w'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'substrat',
-      label: 'Copeaux de coco',
-      size: null,
-      searchTerms: ['substrat coco reptile', 'copeaux coco terrarium'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'cachette',
-      label: 'Cachette grande taille',
-      size: 'large',
-      searchTerms: ['cachette serpent', 'cachette terrarium grande'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.BOA_CONSTRICTOR,
-      category: 'gamelle',
-      label: 'Gamelle eau grand format',
-      size: 'large',
-      searchTerms: ['gamelle serpent', 'gamelle eau terrarium grande'],
-      order: 5,
-    },
-  ];
-
-  // Gecko leopard equipment
-  const geckoEquipment = [
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'cage',
-      label: 'Terrarium 60x45x30cm',
-      size: 'medium',
-      searchTerms: ['terrarium gecko', 'terrarium 60cm', 'terrarium gecko leopard'],
-      order: 0,
+      items: [
+        ['terrarium', 'terrarium serpent'],
+        ['chauffage', 'chauffage terrarium'],
+        ['substrat', 'substrat terrarium'],
+        ['cachette', 'cachette serpent'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
     {
       speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'chauffage',
-      label: 'Tapis chauffant 14W',
-      size: 'small',
-      searchTerms: ['tapis chauffant gecko', 'tapis chauffant 14w'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'substrat',
-      label: 'Papier absorbant ou carrelage',
-      size: null,
-      searchTerms: ['papier absorbant', 'carrelage terrarium'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'cachette',
-      label: 'Cachette humide (mue)',
-      size: 'small',
-      searchTerms: ['cachette humide gecko', 'boîte mue reptile'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'cachette',
-      label: 'Cachette sèche zone froide',
-      size: 'small',
-      searchTerms: ['cachette gecko', 'cachette terrarium petite'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'gamelle',
-      label: 'Gamelle eau petite',
-      size: 'small',
-      searchTerms: ['gamelle gecko', 'gamelle eau petite reptile'],
-      order: 5,
-    },
-    {
-      speciesId: SPECIES_IDS.GECKO_LEOPARD,
-      category: 'alimentation',
-      label: 'Calcium + D3',
-      size: null,
-      searchTerms: ['calcium gecko', 'supplément calcium reptile D3'],
-      order: 6,
-    },
-  ];
-
-  // Iguana equipment
-  const iguanaEquipment = [
-    {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'cage',
-      label: 'Terrarium 200x100x150cm',
-      size: 'large',
-      searchTerms: ['terrarium iguane', 'terrarium grand arboricole'],
-      order: 0,
+      items: [
+        ['terrarium', 'terrarium gecko'],
+        ['chauffage', 'chauffage terrarium'],
+        ['substrat', 'substrat terrarium'],
+        ['cachette', 'cachette gecko'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
     {
       speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'uvb',
-      label: 'Lampe UVB 10.0 T5',
-      size: 'large',
-      searchTerms: ['lampe uvb 10.0', 'tube uvb reptile T5'],
-      order: 1,
+      items: [
+        ['terrarium', 'terrarium iguane'],
+        ['uvb', 'éclairage UVB terrarium'],
+        ['chauffage', 'chauffage terrarium'],
+        ['branche', 'branche terrarium'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
     {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'chauffage',
-      label: 'Spot chauffant 150W',
-      size: 'large',
-      searchTerms: ['spot chauffant reptile', 'lampe chauffante 150w'],
-      order: 2,
+      speciesId: SPECIES_IDS.TORTUE,
+      items: [
+        ['aquaterrarium', 'aquaterrarium tortue'],
+        ['filtration', 'filtre aquaterrarium'],
+        ['chauffage', 'chauffage aquaterrarium'],
+        ['uvb', 'éclairage UVB tortue'],
+        ['plateforme', 'plateforme tortue aquatique'],
+      ],
     },
     {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'substrat',
-      label: 'Écorces de coco',
-      size: null,
-      searchTerms: ['substrat écorce coco', 'substrat iguane'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'branche',
-      label: 'Branches grimpoir',
-      size: 'large',
-      searchTerms: ['branches terrarium', 'grimpoir reptile'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.IGUANA_IGUANA,
-      category: 'gamelle',
-      label: 'Gamelle eau grande',
-      size: 'large',
-      searchTerms: ['gamelle iguane', 'gamelle eau grande reptile'],
-      order: 5,
+      speciesId: SPECIES_IDS.PYTHON_ROYAL,
+      items: [
+        ['terrarium', 'terrarium serpent'],
+        ['chauffage', 'chauffage terrarium'],
+        ['cachette', 'cachette serpent'],
+        ['substrat', 'substrat terrarium'],
+        ['gamelle', 'gamelle eau terrarium'],
+      ],
     },
   ];
-
-  // Tortue equipment
-  const tortueEquipment = [
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'cage',
-      label: 'Aquaterrarium 120x60x60cm',
-      size: 'large',
-      searchTerms: ['aquaterrarium tortue', 'bassin tortue aquatique'],
-      order: 0,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'filtration',
-      label: 'Filtre externe 1200 l/h',
-      size: 'large',
-      searchTerms: ['filtre tortue', 'filtre aquaterrarium'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'chauffage',
-      label: 'Chauffage 300W submersible',
-      size: 'large',
-      searchTerms: ['chauffage aquaterrarium', 'thermostat aquatique'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'uvb',
-      label: 'Lampe UVB 10.0 T8',
-      size: 'large',
-      searchTerms: ['lampe uvb tortue', 'tube uvb aquatique'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'substrat',
-      label: 'Sable pour fond aquatique',
+  const allEquipment = equipment.flatMap(({ speciesId, items }) =>
+    items.map(([category, searchTerm], order) => ({
+      id: `${speciesId ?? 'general'}-${category}`,
+      speciesId,
+      category,
+      label: EQUIPMENT_LABELS[category].label,
       size: null,
-      searchTerms: ['sable tortue', 'substrat aquatique'],
-      order: 4,
+      searchTerms: [searchTerm],
+      order,
+    })),
+  );
+  // Lignes de la première version (« 120x60x60cm », « 300W »), reconnues à leur identifiant numéroté.
+  const seededIds = equipment.map((entry) => entry.speciesId ?? 'general');
+  await prisma.recommendedEquipment.deleteMany({
+    where: {
+      OR: seededIds.flatMap((id) =>
+        ['cage', 'chauffage', 'substrat', 'cachette', 'gamelle', 'uvb', 'branche', 'filtration', 'alimentation', 'pince', 'thermostat', 'thermometre', 'pulverisateur', 'desinfectant'].map(
+          (category) => ({ id: { startsWith: `${id}-${category}-` } }),
+        ),
+      ),
     },
-    {
-      speciesId: SPECIES_IDS.TORTUE,
-      category: 'cachette',
-      label: 'Roche ou plateforme flottante',
-      size: 'large',
-      searchTerms: ['plateforme tortue', 'roche aquaterrarium'],
-      order: 5,
-    },
-  ];
-
-  // Python royal equipment
-  const pythonRoyalEquipment = [
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'cage',
-      label: 'Terrarium 120x60x60cm',
-      size: 'medium',
-      searchTerms: ['terrarium python royal', 'terrarium serpent moyen'],
-      order: 0,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'chauffage',
-      label: 'Tapis chauffant 45W avec thermostat',
-      size: 'medium',
-      searchTerms: ['tapis chauffant python', 'thermostat serpent'],
-      order: 1,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'cachette',
-      label: 'Cachette tempérée',
-      size: 'medium',
-      searchTerms: ['cachette python', 'cachette terrarium moyen'],
-      order: 2,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'substrat',
-      label: 'Copeaux de coco ou aspen',
-      size: null,
-      searchTerms: ['substrat python', 'copeaux terrarium'],
-      order: 3,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'gamelle',
-      label: 'Gamelle eau terrarium',
-      size: 'medium',
-      searchTerms: ['gamelle serpent', 'gamelle terrarium'],
-      order: 4,
-    },
-    {
-      speciesId: SPECIES_IDS.PYTHON_ROYAL,
-      category: 'pince',
-      label: 'Pince de nourrissage',
-      size: null,
-      searchTerms: ['pince python', 'pince nourrissage'],
-      order: 5,
-    },
-  ];
-
-  const allEquipment = [
-    ...generalEquipment,
-    ...boaEquipment,
-    ...geckoEquipment,
-    ...iguanaEquipment,
-    ...tortueEquipment,
-    ...pythonRoyalEquipment,
-  ];
-
-  for (const eq of allEquipment) {
-    await prisma.recommendedEquipment.upsert({
-      where: {
-        id: `${eq.speciesId || 'general'}-${eq.category}-${eq.order}`,
-      },
-      update: eq,
-      create: {
-        id: `${eq.speciesId || 'general'}-${eq.category}-${eq.order}`,
-        ...eq,
-      },
-    });
+  });
+  for (const { id, ...item } of allEquipment) {
+    await prisma.recommendedEquipment.upsert({ where: { id }, update: item, create: { id, ...item } });
   }
 
   console.log(`✅ Created ${allEquipment.length} equipment recommendations`);

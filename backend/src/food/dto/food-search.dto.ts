@@ -59,10 +59,3 @@ export class FoodSpeciesParamDto {
   @MaxLength(FOOD_QUERY_MAX_LENGTH)
   species: string;
 }
-
-export class FoodSpeciesQueryDto {
-  @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  type?: string;
-}

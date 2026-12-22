@@ -208,8 +208,16 @@ describe('API externes — pannes des fournisseurs (aucun 500, cache non pollué
 
   it('Open Pet Food Facts en panne : /food/species/:species → 200 (jamais 500), /food/product → 503 (pas un faux 404)', async () => {
     outage.opff = true;
-    const species = await request(url).get('/food/species/boa').expect(200);
+    const species = await request(url)
+      .get('/food/species/Canis%20lupus%20familiaris')
+      .expect(200);
     expect(bodyOf<Payload>(species).degraded).toBe(true);
+    // Hors chien et chat, aucune catégorie fiable : liste vide sans interroger le service, donc
+    // sans « panne ». Le paramètre des applis déjà installées reste accepté.
+    const hen = await request(url)
+      .get('/food/species/Gallus%20gallus%20domesticus?type=dry')
+      .expect(200);
+    expect(bodyOf<Payload>(hen)).toEqual({ products: [], count: 0, page: 1 });
 
     const product = await request(url)
       .get('/food/product/3017620422003')

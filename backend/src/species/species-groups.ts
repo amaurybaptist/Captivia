@@ -11,6 +11,7 @@ export type SpeciesGroup =
   | 'rabbit'
   | 'horse'
   | 'livestock'
+  | 'pig'
   | 'rodent'
   | 'primate'
   | 'parrot'
@@ -40,6 +41,7 @@ export const GROUP_WORDS: Readonly<Record<SpeciesGroup, readonly string[]>> = {
   rabbit: ['rongeurs et lapins'],
   horse: ['équidé', 'poney', 'pony', 'poni', 'pônei'],
   livestock: ['animal de ferme', 'farm animal', 'nutztier'],
+  pig: ['animal de ferme', 'farm animal', 'nutztier'],
   rodent: [
     'rongeur',
     'rodent',
@@ -225,7 +227,8 @@ const GROUP_BY_GENUS: Readonly<Record<string, SpeciesGroup>> = Object.entries({
   cat: 'felis',
   rabbit: 'oryctolagus',
   horse: 'equus',
-  livestock: 'bos capra ovis sus lama vicugna',
+  livestock: 'bos capra ovis lama vicugna',
+  pig: 'sus',
   rodent:
     'cavia chinchilla cricetulus cuniculus dasyprocta dolichotis hydrochoerus hystrix jaculus lagidium meriones mesocricetus micromys mus octodon phodopus pteromys pteromyidae rattus sciurus tamias',
   primate: 'callithrix galago lemur saguinus tarsius',
