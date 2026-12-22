@@ -13,6 +13,14 @@ function hasPage(href: string): boolean {
 
 const withPage = Object.entries(FEATURES as Record<string, ShippedFeature>).filter(([, feature]) => feature.href ?? feature.page);
 
+// Plan du site relu comme au build : sans API, les pages du site seules.
+beforeAll(() => {
+  process.env.NEXT_PHASE = 'phase-production-build';
+});
+afterAll(() => {
+  delete process.env.NEXT_PHASE;
+});
+
 describe('fonctions annoncées', () => {
   it.each(withPage)('%s : interrupteur et page s’accordent', (key, { shipped, href, page: witness }) => {
     const address = href ?? witness!;

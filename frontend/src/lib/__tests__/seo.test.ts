@@ -8,6 +8,14 @@ jest.mock('next-intl/server', () => ({ getTranslations: jest.fn() }));
 jest.mock('next-intl', () => ({ hasLocale: () => true }));
 jest.mock('next-intl/routing', () => ({ defineRouting: (routing: unknown) => routing }));
 
+// Plan du site relu comme au build : sans API, les pages du site seules.
+beforeAll(() => {
+  process.env.NEXT_PHASE = 'phase-production-build';
+});
+afterAll(() => {
+  delete process.env.NEXT_PHASE;
+});
+
 describe('buildPageMetadata', () => {
   it('sans adresse, n’annonce ni canonical ni hreflang : surtout pas ceux de l’accueil', () => {
     const metadata = buildPageMetadata({ locale: 'fr', title: 'Réglages' });

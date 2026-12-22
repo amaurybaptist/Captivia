@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
+// Au build, une API muette ne bloque pas la publication (test plus bas pour la suite).
+beforeEach(() => {
+  process.env.NEXT_PHASE = 'phase-production-build';
+});
+afterAll(() => {
+  delete process.env.NEXT_PHASE;
+});
+
 const load = async (shop: boolean, api: () => Promise<unknown> = () => Promise.reject(new TypeError('Failed to fetch'))) => {
   global.fetch = jest.fn(api) as unknown as typeof fetch;
   let build!: typeof import('../sitemap').default;
@@ -19,7 +27,7 @@ it('le magasin n’est au plan du site que lorsqu’il est ouvert, dans les six 
   expect((await load(false)).filter((url) => url.endsWith('/especes'))).toHaveLength(6);
 });
 
-it('les fiches de l’API y sont dans les six langues ; API injoignable, le reste demeure', async () => {
+it('les fiches de l’API y sont dans les six langues ; API injoignable au build, le reste demeure', async () => {
   // Absent de jsdom.
   AbortSignal.timeout ??= () => new AbortController().signal;
   const urls = await load(false, async () => ({ ok: true, json: async () => [{ id: 42, updatedAt: '2026-12-01T00:00:00.000Z' }] }));
@@ -27,6 +35,12 @@ it('les fiches de l’API y sont dans les six langues ; API injoignable, le rest
   const without = await load(false);
   expect(without.filter((url) => url.includes('/species/'))).toEqual([]);
   for (const page of ['/especes', '/guides', '/jeu', '/habitat', '/dangers']) expect(without).toContain(`https://captivia.net${page}`);
+});
+
+it('site en ligne, API muette ou en erreur : l’échec remonte, Next garde le dernier plan complet', async () => {
+  delete process.env.NEXT_PHASE;
+  await expect(load(false)).rejects.toThrow('Failed to fetch');
+  await expect(load(false, async () => ({ ok: false, status: 503 }))).rejects.toThrow('503');
 });
 
 it('les barres du téléphone suivent le thème choisi, même après une navigation', async () => {

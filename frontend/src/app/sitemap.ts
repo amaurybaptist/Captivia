@@ -43,15 +43,21 @@ function entriesFor(path: string, lastModified?: string): MetadataRoute.Sitemap 
 /** Relu au plus une fois par heure : une API injoignable au build ne retire pas les fiches longtemps. */
 export const revalidate = 3600;
 
-/** Fiches à indexer ; sans réponse de l'API, le plan du site garde les autres pages. */
+const building = () => process.env.NEXT_PHASE === 'phase-production-build';
+
+/**
+ * Fiches à indexer. Au build, une API muette laisse un plan sans elles. Ensuite l'échec remonte :
+ * Next garde le dernier plan complet et réessaie, au lieu de retirer les fiches pour une heure.
+ */
 async function speciesEntries(): Promise<MetadataRoute.Sitemap> {
   try {
     const res = await fetch(`${API_URL}/species/ids`, { next: { revalidate }, signal: AbortSignal.timeout(20_000) });
-    if (!res.ok) return [];
+    if (!res.ok) throw new Error(`Liste des fiches : ${res.status}`);
     const sheets = (await res.json()) as Array<{ id: number; updatedAt?: string }>;
     return sheets.flatMap(({ id, updatedAt }) => entriesFor(`/species/${id}`, updatedAt));
-  } catch {
-    return [];
+  } catch (error) {
+    if (building()) return [];
+    throw error;
   }
 }
 

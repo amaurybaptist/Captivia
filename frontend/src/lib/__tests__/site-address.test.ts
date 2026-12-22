@@ -16,6 +16,14 @@ function netlifyCache(folder: string): string | undefined {
   return block?.match(/Cache-Control = "([^"]+)"/)?.[1];
 }
 
+// Plan du site relu comme au build : sans API, les pages du site seules.
+beforeAll(() => {
+  process.env.NEXT_PHASE = 'phase-production-build';
+});
+afterAll(() => {
+  delete process.env.NEXT_PHASE;
+});
+
 describe('adresse publique unique du site', () => {
   const previous = process.env.NEXT_PUBLIC_SITE_URL;
   beforeEach(() => delete process.env.NEXT_PUBLIC_SITE_URL);
