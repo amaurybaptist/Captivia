@@ -181,6 +181,21 @@ test.describe('Fiche espèce', () => {
     await expect(page.getByText('CC BY 4.0')).toHaveCount(0);
   });
 
+  test('« Ajouter un animal de cette espèce » reste entier à toutes les largeurs, en français et en allemand', async ({ page }) => {
+    for (const path of ['/species/2435099', '/de/species/2435099']) {
+      await page.goto(path);
+      const add = page.getByTestId('add-species-animal');
+      await expect(add).toBeVisible();
+      for (const width of [320, 360, 393, 768, 1024, 1100, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const box = (await add.boundingBox())!;
+        expect(box.x, `${path} à ${width}`).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width, `${path} à ${width}`).toBeLessThanOrEqual(width);
+        expect(await add.evaluate((el) => el.scrollWidth <= el.clientWidth), `${path} à ${width} : libellé entier`).toBe(true);
+      }
+    }
+  });
+
   test('statut réglementaire non relu : aucun statut affiché, où le demander', async ({ page }) => {
     const legislation = fixture<{ editorial: Array<{ details: Record<string, unknown> }> }>('species-legislation');
     legislation.editorial[0].details.needsReview = true;
