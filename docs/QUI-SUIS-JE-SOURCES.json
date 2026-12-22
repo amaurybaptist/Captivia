@@ -2,7 +2,7 @@
   "_note": "« Qui suis-je ? » : une ou plusieurs citations exactes par indice, plus celle du nom scientifique. converted détaille les conversions d’unités. Après une modification : python3 frontend/scripts/check-companions.py --online.",
   "verified": {
     "date": "2026-12-22",
-    "sha256": "d6e6cd453a87c330041756d4d1fc27df5c00f337a4889216fd640e60e6864a26"
+    "sha256": "cf831e52291703ea7f985cce8279c9e65d57b253737e01f8672058e0877f4710"
   },
   "riddles": {
     "dog": {
@@ -1732,8 +1732,8 @@
     "canary": {
       "habitat": [
         {
-          "url": "https://en.wikipedia.org/wiki/Domestic_canary",
-          "quote": "For the wild bird that inhabits islands off western Europe, see Atlantic canary ."
+          "url": "https://en.wikipedia.org/wiki/Atlantic_canary",
+          "quote": "It is endemic to the Canary Islands, Azores and Madeira in the region known as Macaronesia in the eastern Atlantic Ocean"
         },
         {
           "url": "https://en.wikipedia.org/wiki/Domestic_canary",

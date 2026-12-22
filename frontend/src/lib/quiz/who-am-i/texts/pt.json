@@ -1,6 +1,6 @@
 {
   "locale": "pt",
-  "sourceSha256": "eb0daf60218a15e19b5de0709ab92772056f844c9398b51e00389630ca0520da",
+  "sourceSha256": "60df32b35cacf6073f6d4367d01b3f85d106f86b2ede916182de1176c1c82a8d",
   "riddles": {
     "dog": {
       "name": "Cão",
@@ -14,7 +14,7 @@
       ],
       "clues": {
         "habitat": "Encontram-me em todo o mundo, nos ambientes mais variados, onde quer que vivam seres humanos.",
-        "size": "Os nossos tamanhos variam imenso: em adulto, uma das nossas raças mais pequenas pesa de 0,5 a 3 kg e uma das maiores de 50 a 79 kg.",
+        "size": "Os nossos tamanhos variam imenso: na idade adulta, uma das nossas raças mais pequenas pesa de 0,5 a 3 kg e uma das maiores de 50 a 79 kg.",
         "lifespan": "Bem tratado, posso viver 12 anos ou mais. Em geral, os maiores de nós vivem menos tempo do que os pequenos.",
         "behaviour": "Cheiros, posturas, voz, contacto: tenho muitas formas de comunicar. Ao longo dos séculos, fui criado para guardar rebanhos, caçar ou puxar cargas.",
         "feature": "O meu antepassado selvagem é o lobo-cinzento. Hoje, posso guiar pessoas cegas ou detetar explosivos graças ao meu faro."
@@ -130,18 +130,19 @@
         "size": "Meço de 7 a 10,6 cm e peso cerca de 17 a 27 g, menos do que um ovo de galinha pequeno.",
         "lifespan": "Em laboratório, os meus semelhantes viveram em média 26 meses. O recorde conhecido em cativeiro é de 4,8 anos.",
         "behaviour": "Sou tímido e saio à noite. Na natureza, escavo a toca na encosta das dunas de areia.",
-        "feature": "Tenho uma mancha branca por cima de cada olho, como uma sobrancelha, e nenhuma risca no dorso. Na minha família de bochechas com bolsas, sou o mais pequeno."
+        "feature": "Tenho uma mancha branca por cima de cada olho, como uma sobrancelha, e nenhuma risca no dorso. Na minha família, conhecida pelas bolsas nas bochechas, sou o mais pequeno."
       }
     },
     "mouse": {
-      "name": "Rato-doméstico",
+      "name": "Ratinho",
       "aliases": [
+        "rato-doméstico",
         "murganho",
-        "ratinho",
         "ratinho-doméstico",
         "ratinho-branco",
         "rato-caseiro",
-        "camundongo"
+        "camundongo",
+        "ratinho-caseiro"
       ],
       "broad": [
         "rato",
@@ -152,7 +153,7 @@
         "size": "Sem a cauda, meço de 6,5 a 9,5 cm e peso de 12 a 30 g: muito menos do que uma bola de ténis.",
         "lifespan": "Junto dos seres humanos, vivo em média 2 anos.",
         "behaviour": "Ativo sobretudo à noite, trepo, salto e nado bem. Faço ninhos com papel ou trapos e raramente me afasto de casa.",
-        "feature": "Pequeno roedor, tenho uma cauda comprida quase sem pelos, coberta de anéis de escamas. Os machos cantam ultrassons para as fêmeas."
+        "feature": "Pequeno roedor, tenho uma cauda comprida quase sem pelos, coberta de anéis de escamas. Os machos cantam em ultrassons para as fêmeas."
       }
     },
     "rat": {
@@ -266,11 +267,11 @@
         "ouriço-cacheiro"
       ],
       "clues": {
-        "habitat": "Venho do continente dos leões e das zebras, onde vivo em ambientes quentes e secos.",
+        "habitat": "Venho do continente situado a sul do Mediterrâneo, onde vivo em ambientes quentes e secos.",
         "size": "Em adulto, meço cerca de 18 a 23 cm e peso de 300 a 600 g, menos do que um litro de leite.",
         "lifespan": "Em média, vivo de 4 a 6 anos.",
         "behaviour": "Solitário, posso percorrer vários quilómetros numa só noite. Como sobretudo insetos e aranhas.",
-        "feature": "Enrolo-me numa bola e eriço os meus picos, castanhos ou cinzentos com a ponta creme. O focinho e a parte de baixo do corpo têm um pelo claro e macio."
+        "feature": "Enrolo-me numa bola e levanto os meus picos, castanhos ou cinzentos com a ponta creme. O focinho e a parte de baixo do corpo têm um pelo claro e macio."
       }
     },
     "horse": {
@@ -425,7 +426,7 @@
         "roedor"
       ],
       "clues": {
-        "habitat": "Vivo nas florestas do Velho Continente e do norte da Ásia, com preferência pelas árvores grandes e antigas.",
+        "habitat": "Vivo em florestas do Atlântico aos Urais e no norte da Ásia, com preferência pelas árvores grandes e antigas.",
         "size": "Peso de 250 a 340 g, mais ou menos como uma pequena lata de conserva. A minha cauda é quase tão comprida como o corpo.",
         "lifespan": "Em cativeiro, posso viver de 10 a 12 anos. Na natureza, a maioria de nós vive bem menos tempo.",
         "behaviour": "Passo quase todo o tempo nas árvores e não hiberno. Enterro bolotas e nozes para fazer reservas.",
@@ -461,7 +462,7 @@
         "mustelídeo"
       ],
       "clues": {
-        "habitat": "Encontram-me em grande parte do Velho Continente e da Ásia, bem como no Norte de África, sempre perto da água.",
+        "habitat": "Encontram-me do Atlântico aos Urais, em grande parte da Ásia e também no Norte de África, sempre perto da água.",
         "size": "O meu corpo pode medir 90 cm, a que se junta uma cauda que chega aos 45 cm. Peso em média de 7 a 12 kg.",
         "lifespan": "Na natureza, vivo muitas vezes 3 a 4 anos em média. O recorde em cativeiro é de 18,2 anos.",
         "behaviour": "Bastante solitária, saio sobretudo ao crepúsculo e à noite. Caço peixes e às vezes deslizo de barriga na lama ou na neve.",
@@ -495,6 +496,7 @@
       "aliases": [
         "porco-espinho-de-crista",
         "porco-espinho-africano",
+        "porco-espinho-de-crista-africano",
         "porco-espinho-comum"
       ],
       "broad": [
@@ -519,7 +521,7 @@
         "papagaio"
       ],
       "clues": {
-        "habitat": "Na natureza, vivo sobretudo no interior seco da terra dos cangurus, entre o mato e as pradarias.",
+        "habitat": "Na natureza, vivo sobretudo no interior seco do maior país da Oceânia, entre o mato e as pradarias.",
         "size": "Meço 18 a 20 cm com a cauda, e os meus primos selvagens pesam apenas 30 a 40 g.",
         "lifespan": "O recorde registado em cativeiro é de 21 anos, uma idade a que a maioria de nós não chega.",
         "behaviour": "Viajo em grandes bandos, ao sabor do alimento. Vou debicando sementes e posso aprender a imitar a voz humana.",
@@ -557,10 +559,10 @@
         "passeriforme"
       ],
       "clues": {
-        "habitat": "Os meus antepassados selvagens vivem em ilhas, ao largo da Europa Ocidental. Eu vivo perto dos seres humanos há séculos.",
+        "habitat": "Os meus antepassados selvagens vivem em ilhas do oceano Atlântico. Eu vivo perto dos seres humanos há séculos.",
         "size": "Meço em geral 13 a 15 cm e peso 15 a 20 g, tanto como três ou quatro folhas de papel.",
-        "lifespan": "Bem alojado e bem acompanhado, vivo em geral entre 7 e 15 anos.",
-        "behaviour": "Sou mais para o solitário e pouco dado a festas. Quando sou macho, defendo o meu território com música logo de manhãzinha.",
+        "lifespan": "Bem alojado e bem cuidado, vivo em geral entre 7 e 15 anos.",
+        "behaviour": "Sou bastante solitário e pouco dado a carícias. Quando sou macho, defendo o meu território com música logo de manhãzinha.",
         "feature": "Antigamente levavam-me para o fundo das minas de carvão para detetar os gases tóxicos. A minha cor mais conhecida, um amarelo-vivo, tem o meu nome."
       }
     },
@@ -621,7 +623,7 @@
         "habitat": "Venho de regiões secas do sudoeste de África, às vezes à beira do deserto, mas nunca longe da água.",
         "size": "Meço cerca de 15 a 18 cm, muito menos do que uma régua escolar grande, e peso mais ou menos 55 g.",
         "lifespan": "Foi referida uma idade de 34 anos em cativeiro, sem confirmação. É muito mais do que vive a maioria de nós.",
-        "behaviour": "Saio de dia em pequenos bandos de 5 a 20 e trepo paredes com o bico e as patas. Se faz frio, encostamo-nos bem uns aos outros.",
+        "behaviour": "Saio de dia em pequenos bandos de 5 a 20 e trepo pelas paredes com o bico e as patas. Se faz frio, encostamo-nos bem uns aos outros.",
         "feature": "A frente da minha cabeça é cor de pêssego e o fundo das costas é azul-vivo. A fêmea enfia tiras de casca de árvore nas penas para as levar para o ninho."
       }
     },
@@ -697,9 +699,9 @@
       "clues": {
         "habitat": "Venho da Austrália, onde ocupo vastos terrenos secos, com alguns arbustos e árvores pequenas.",
         "size": "Meço 10 a 11 cm e peso cerca de 12 g, mais ou menos como duas folhas de papel e meia.",
-        "lifespan": "Na natureza, vivo 2 a 3 anos. Em cativeiro, conta-se antes com 5 a 7 anos.",
+        "lifespan": "Na natureza, vivo 2 a 3 anos. Em cativeiro, são mais frequentes os 5 a 7 anos.",
         "behaviour": "Vivo em bandos de uma centena de aves e vou debicando sementes. Reconheço os membros do meu grupo pelo canto.",
-        "feature": "O macho tem o bico vermelho, faces de um laranja-vivo e desenhos pretos e brancos. Mete pequenos «bip» na sua canção."
+        "feature": "O macho tem o bico vermelho, faces de um laranja-vivo e desenhos pretos e brancos. Intercala pequenos «bip» no seu canto."
       }
     },
     "gouldian-finch": {
@@ -737,7 +739,7 @@
         "size": "O meu peso muda muito consoante a raça. Em média, a minha espécie pesa cerca de 2,6 kg, um pouco menos do que duas garrafas de água grandes.",
         "lifespan": "Vivo em geral 5 a 10 anos, consoante a raça.",
         "behaviour": "Vivo em grupo, com uma ordem bem definida: as mais bem colocadas passam à frente para a comida e para os melhores lugares no ninho.",
-        "feature": "Tenho uma crista carnuda na cabeça e duas pregas de pele por baixo do bico. Algumas de nós dão mais de 300 ovos por ano."
+        "feature": "Tenho uma crista carnuda na cabeça e duas pregas de pele por baixo do bico. Algumas de nós põem mais de 300 ovos por ano."
       }
     },
     "japanese-quail": {
@@ -756,7 +758,7 @@
         "size": "Na natureza, peso 90 a 100 g, tanto como uma tablete de chocolate. Criada por seres humanos, sou muitas vezes um pouco mais pesada.",
         "lifespan": "A minha vida é bastante curta: em cativeiro, a duração média citada é de 6 anos.",
         "behaviour": "Vivo no chão, escondida na vegetação densa. Tomo muitos banhos de poeira por dia e depois sacudo as penas.",
-        "feature": "Pequena bola castanha às pintas, criam-me pelos meus ovos marmoreados de cerca de 10 g. Na primavera e no verão, o macho tem a garganta ruiva, ao contrário da minha prima da Europa."
+        "feature": "Sou uma pequena bola castanha às pintas e criam-me pelos meus ovos marmoreados de cerca de 10 g. Na primavera e no verão, o macho tem a garganta ruiva, ao contrário da minha prima da Europa."
       }
     },
     "mandarin-duck": {
@@ -771,7 +773,7 @@
       "clues": {
         "habitat": "Sou originário da Ásia Oriental. Frequento os lagos rodeados de floresta e os ribeiros rochosos.",
         "size": "Meço 41 a 49 cm de comprimento, com 65 a 75 cm de envergadura, e peso cerca de 430 a 690 g.",
-        "lifespan": "Vivo muitas vezes 6 a 7 anos. Na natureza, registou-se uma idade de pouco mais de 10 anos graças à anilhagem.",
+        "lifespan": "Vivo muitas vezes 6 a 7 anos. Na natureza, o recorde conhecido, medido numa ave com anilha, passa um pouco dos 10 anos.",
         "behaviour": "Tímido, abrigo-me debaixo dos ramos e empoleiro-me durante o dia. Faço ninho num buraco de árvore, de onde as crias saltam pouco depois de nascerem.",
         "feature": "Na plumagem nupcial, o macho ergue no dorso duas penas laranja em forma de vela. Tem o bico vermelho e um largo crescente branco por cima do olho."
       }
@@ -826,15 +828,15 @@
       "clues": {
         "habitat": "Vivo em quase toda a Austrália, em ambientes abertos com algumas árvores, e até nas grandes cidades.",
         "size": "Meço cerca de 35 cm e peso entre 270 e 350 g, mais ou menos como uma lata de bebida cheia.",
-        "lifespan": "Na natureza, raramente chego aos 20 anos. Em cativeiro, um de nós viveu 40 anos, e fala-se mesmo em 72 anos, sem certezas.",
+        "lifespan": "Na natureza, raramente chego aos 20 anos. Em cativeiro, uma de nós viveu 40 anos, e fala-se mesmo em 72 anos, sem certezas.",
         "behaviour": "Alimento-me de sementes no chão, de manhã e ao fim da tarde, em bandos de 10 a 1000 aves. Para passar o tempo, arranco as folhas das árvores.",
         "feature": "O meu dorso é cinzento-prateado. A face e o peito têm a cor de um rebuçado de morango, sob uma poupa curta e mais clara que posso levantar."
       }
     },
     "green-cheeked-conure": {
-      "name": "Conura-de-face-verde",
+      "name": "Conure-de-face-verde",
       "aliases": [
-        "conure-de-face-verde",
+        "conura-de-face-verde",
         "conura-de-bochechas-verdes",
         "conure-de-bochechas-verdes",
         "pirrura-de-face-verde",
@@ -853,7 +855,7 @@
       "clues": {
         "habitat": "Vivo todo o ano em florestas densas da América do Sul, da Bolívia à Argentina.",
         "size": "Meço 25 a 26 cm e peso 62 a 81 g: menos do que uma tablete de chocolate.",
-        "lifespan": "Bem acompanhada, posso viver 25 a 30 anos em cativeiro. Demasiadas vezes, a média desce para cerca de 10 anos, por falta de cuidados e de boa alimentação.",
+        "lifespan": "Bem tratada, posso viver 25 a 30 anos em cativeiro. Demasiadas vezes, a média desce para cerca de 10 anos, por falta de cuidados e de boa alimentação.",
         "behaviour": "Vivo em bandos de 10 a 20 e raramente me veem sozinha. Ativa de dia, passo a maior parte do tempo no alto das grandes árvores.",
         "feature": "Testa castanha ou cinzenta, círculo branco à volta dos olhos, longa cauda vermelha: tenho fama de ser a menos barulhenta da minha família de pequenos papagaios."
       }
@@ -912,7 +914,7 @@
         "habitat": "Vivo na Austrália, em regiões bastante secas, mas sempre perto da água.",
         "size": "Meço 19 a 21 cm com a cauda e peso cerca de 35 g: o peso de algumas bolachas.",
         "lifespan": "Na natureza, vivo cerca de 3 a 5 anos. Em cativeiro, com bons cuidados, posso ir até aos 10 anos.",
-        "behaviour": "Ando pelo chão em passinhos bamboleantes, à procura de sementes, a duas ou em pequeno grupo. O meu arrulho lento tem um ar melancólico.",
+        "behaviour": "Ando pelo chão em passinhos bamboleantes, à procura de sementes, aos pares ou em pequenos grupos. O meu arrulho lento tem um ar melancólico.",
         "feature": "As minhas asas cinzentas são salpicadas de pontos brancos, e um círculo laranja a vermelho rodeia-me os olhos vermelhos. Sou das mais pequenas da minha família na Austrália."
       }
     },
@@ -973,7 +975,7 @@
         "habitat": "Encontram-me do Norte de África à Sibéria, na floresta, na montanha ou até no deserto. Gosto sobretudo de rochedos.",
         "size": "Meço 56 a 75 cm e as minhas asas abertas podem chegar a 1,88 m, mais do que a altura de muitos adultos.",
         "lifespan": "Na natureza, vivo cerca de 20 anos. Em cativeiro, posso passar dos 60 anos.",
-        "behaviour": "Solitário, defendo ferozmente o meu território. Passo o dia empoleirado, quase imóvel, e fico ativo ao crepúsculo para a noite.",
+        "behaviour": "Solitário, defendo ferozmente o meu território. Passo o dia empoleirado, quase imóvel, e torno-me ativo a partir do crepúsculo.",
         "feature": "Tenho grandes olhos laranja e, na cabeça, dois tufos de penas que se confundem com orelhas. Sou um gigante entre as aves de rapina noturnas."
       }
     },
@@ -995,10 +997,10 @@
       }
     },
     "leopard-gecko": {
-      "name": "Geco-leopardo",
+      "name": "Osga-leopardo",
       "aliases": [
+        "geco-leopardo",
         "gecko-leopardo",
-        "osga-leopardo",
         "lagartixa-leopardo"
       ],
       "broad": [
@@ -1010,7 +1012,7 @@
       ],
       "clues": {
         "habitat": "Venho da Ásia, de regiões desérticas ou semissecas e de pradarias áridas.",
-        "size": "Em adulto, meço de 17 a 25 cm de comprimento, e as fêmeas são em geral mais pequenas.",
+        "size": "Em adulta, meço de 17 a 25 cm de comprimento, e as fêmeas são em geral mais pequenas.",
         "lifespan": "Em cativeiro, vivo muito tempo para o meu tamanho: 15 a 20 anos em média.",
         "behaviour": "De dia, abrigo-me debaixo de uma pedra ou numa toca. À noite, parto à descoberta, e como a minha pele velha quando faço a muda.",
         "feature": "Ao contrário de muitos dos meus primos, tenho pálpebras móveis e nenhuma almofada aderente nos dedos. A minha pele é quase sempre amarela com pintas pretas."
@@ -1038,9 +1040,9 @@
       }
     },
     "ball-python": {
-      "name": "Pitão-real",
+      "name": "Píton-real",
       "aliases": [
-        "píton-real",
+        "pitão-real",
         "pitão-bola",
         "píton-bola"
       ],
@@ -1074,7 +1076,7 @@
         "size": "Em adulta, meço cerca de 90 cm a 1,5 m.",
         "lifespan": "Em cativeiro, posso viver até 15 ou 20 anos.",
         "behaviour": "Trepo às árvores e aos arbustos para caçar. Vejo bastante mal, por isso confio sobretudo no olfato.",
-        "feature": "Não tenho patas nem veneno. O meu dorso laranja ou castanho tem grandes marcas vermelhas contornadas a preto, e o ventre desenha um xadrez preto e branco."
+        "feature": "Não tenho patas nem veneno. O meu dorso laranja ou castanho tem grandes marcas vermelhas contornadas a preto, e o ventre tem um padrão em xadrez preto e branco."
       }
     },
     "boa-constrictor": {
@@ -1166,18 +1168,19 @@
         "size": "Posso medir de 40 a 51 cm de comprimento. As fêmeas são em geral mais pequenas do que os machos.",
         "lifespan": "Em cativeiro, com bons cuidados, os machos podem viver 5 a 7 anos e as fêmeas até 3 anos.",
         "behaviour": "Vivo sozinho e defendo o meu arbusto. Desloco-me devagar e fico muitas vezes imóvel durante muito tempo para passar despercebido.",
-        "feature": "A minha pele muda de cor, e os meus tons muito vivos variam consoante o canto de Madagáscar de onde venho. Quando um macho perde um combate, fica baço."
+        "feature": "A minha pele muda de cor, e os meus tons muito vivos variam consoante a zona de Madagáscar de onde venho. Quando um macho perde um combate, fica baço."
       }
     },
     "crested-gecko": {
-      "name": "Geco-de-crista",
+      "name": "Osga-de-crista",
       "aliases": [
+        "geco-de-crista",
         "gecko-de-crista",
-        "osga-de-crista",
         "lagartixa-de-crista",
         "geco-de-pestanas",
         "geco-crestado",
-        "gecko-crestado"
+        "gecko-crestado",
+        "osga correlophus ciliatus"
       ],
       "broad": [
         "geco",
@@ -1189,9 +1192,9 @@
       "clues": {
         "habitat": "Venho de um arquipélago do Pacífico, onde vivo numa floresta tropical muito chuvosa.",
         "size": "Meço cerca de 20 cm do focinho à ponta da cauda e peso 35 a 45 g.",
-        "lifespan": "Sou pequeno, mas vivo de 15 a 20 anos.",
+        "lifespan": "Sou pequena, mas vivo de 15 a 20 anos.",
         "behaviour": "De dia, descanso na vegetação cerrada. Depois, salto de ramo em ramo graças aos dedos e à cauda, que aderem.",
-        "feature": "Julgaram-me desaparecido até 1994. Pequenas pontas, como pelos, debruam-me a parte de cima dos olhos, e a minha cauda nunca volta a crescer se a perder."
+        "feature": "Julgaram-me desaparecida até 1994. Pequenas pontas, como pelos, debruam-me a parte de cima dos olhos, e a minha cauda nunca volta a crescer se a perder."
       }
     },
     "hermanns-tortoise": {
@@ -1214,11 +1217,11 @@
       }
     },
     "tokay-gecko": {
-      "name": "Geco-tokay",
+      "name": "Osga-tokay",
       "aliases": [
+        "geco-tokay",
         "tokay",
         "gecko-tokay",
-        "osga-tokay",
         "lagartixa-tokay"
       ],
       "broad": [
@@ -1253,7 +1256,7 @@
         "habitat": "Venho da América do Norte, do sul do Canadá ao norte do México: pradarias de erva curta e terrenos secos e arenosos.",
         "size": "Meço cerca de 50 cm em média e peso de 80 a 350 g.",
         "lifespan": "Em cativeiro, vivo habitualmente de 15 a 20 anos.",
-        "behaviour": "Sou ativa sobretudo de manhã cedo e ao fim da tarde. Escavo a areia para encontrar comida e durmo no inverno, de setembro a março.",
+        "behaviour": "Sou ativa sobretudo de manhã cedo e ao fim do dia, já tarde. Escavo a areia para encontrar comida e durmo no inverno, de setembro a março.",
         "feature": "A ponta arrebitada da minha cabeça serve-me de pá. Ameaçada, achato o pescoço e silvo muito alto. Se isso não chegar, viro-me de costas e finjo-me de morta."
       }
     },
@@ -1273,8 +1276,8 @@
       ],
       "clues": {
         "habitat": "Vivo na América, do Canadá à América Central: orlas de floresta, pradarias, colinas rochosas e até dentro das quintas.",
-        "size": "O meu tamanho depende muito da região: de 35 cm a 1,75 m. As maiores das minhas vivem nos trópicos.",
-        "lifespan": "Uma das minhas, apanhada já adulta, ainda viveu 21 anos em cativeiro.",
+        "size": "O meu tamanho depende muito da região: de 35 cm a 1,75 m. As maiores da minha espécie vivem nos trópicos.",
+        "lifespan": "Uma de nós, apanhada já adulta, ainda viveu 21 anos em cativeiro.",
         "behaviour": "Pouco me veem de dia, porque saio de preferência à noite. Inquieta, faço vibrar a cauda, e parece que se ouve uma cascavel.",
         "feature": "Não tenho veneno, mas as minhas cores imitam muitas vezes as de parentes venenosas. Uma velha lenda conta que mamo nas vacas: não é verdade."
       }
@@ -1315,7 +1318,7 @@
         "size": "Com a cauda, posso chegar aos 91 cm. Sem ela, já só meço cerca de 25 cm.",
         "lifespan": "O recorde de longevidade conhecido para a minha espécie é de 13 anos, em cativeiro.",
         "behaviour": "Sou ativo de dia, tão à vontade nas árvores como na água. Entre machos, a convivência corre mal: defendemos com garra o nosso território.",
-        "feature": "Para fugir, corro sobre a água sem me afundar. Sou de um tom de folha brilhante, e o macho tem três velas: na cabeça, no dorso e na cauda."
+        "feature": "Para fugir, corro sobre a água sem me afundar. Tenho a cor de uma folha jovem, e o macho tem três velas: na cabeça, no dorso e na cauda."
       }
     },
     "argentine-tegu": {
@@ -1416,7 +1419,7 @@
         "size": "Meço quase sempre de 9 a 15 cm e posso chegar aos 20 cm e aos 500 g.",
         "lifespan": "Vivo em média 7 a 9 anos na natureza. O recorde em cativeiro é de 16 anos.",
         "behaviour": "Caço de emboscada: espero muito tempo sem me mexer e depois a minha língua dispara como um relâmpago. No inverno, posso enterrar-me no lodo.",
-        "feature": "No meu continente de origem, nenhuma das minhas primas é tão grande como eu. O canto do macho, grave e ronronante, ouve-se a mais de um quilómetro."
+        "feature": "No meu continente de origem, nenhuma das minhas primas é tão grande como eu. O canto do macho, grave e retumbante, ouve-se a mais de um quilómetro."
       }
     },
     "red-eyed-tree-frog": {
@@ -1471,8 +1474,9 @@
       }
     },
     "dyeing-poison-frog": {
-      "name": "Rã-venenosa-azul",
+      "name": "Rã dendrobata",
       "aliases": [
+        "rã-venenosa-azul",
         "rã-flecha-azul",
         "rã-ponta-de-flecha-azul",
         "dendrobata-azul",
@@ -1516,7 +1520,7 @@
         "habitat": "Venho da América do Sul, onde vivo em pradarias.",
         "size": "As fêmeas podem chegar aos 16,5 cm, os machos apenas aos 11,5 cm.",
         "lifespan": "Vivo em média 6 a 7 anos, mas posso chegar aos 10 anos ou mais em cativeiro.",
-        "behaviour": "Fico imóvel à espera de que uma presa passe. Tento engolir quase tudo o que se mexe à minha frente: inseto, rato, ave, lagarto ou serpente.",
+        "behaviour": "Fico imóvel à espera de que uma presa passe. Tento engolir quase tudo o que se mexe à minha frente: inseto, ratinho, ave, lagarto ou serpente.",
         "feature": "A minha boca é mais ou menos metade de mim. Sou redonda e rechonchuda, tenho as patas de trás curtas e deram-me a alcunha de um herói comilão de videojogo."
       }
     },
@@ -1535,9 +1539,9 @@
         "salamandra"
       ],
       "clues": {
-        "habitat": "Vivo sobretudo na Europa, em bosques sombrios onde corre um ribeiro ou repousa um charco.",
+        "habitat": "Vivo sobretudo na Europa, em bosques sombreados onde corre um ribeiro ou repousa um charco.",
         "size": "Meço de 15 a 25 cm, e alguns indivíduos passam dos 30 cm.",
-        "lifespan": "Posso viver muitíssimo tempo: uma das minhas passou mais de 50 anos num museu alemão.",
+        "lifespan": "Posso viver muitíssimo tempo: uma de nós passou mais de 50 anos num museu alemão.",
         "behaviour": "Escondo-me debaixo das pedras e dos troncos caídos e saio sobretudo nas noites amenas. Posso voltar ao mesmo esconderijo de inverno ano após ano.",
         "feature": "Tenho cauda e quatro patas atarracadas. A minha pele preta, com marcas cor de limão, às vezes laranja, avisa os predadores de que sou tóxica."
       }
@@ -1569,7 +1573,7 @@
         "sapo"
       ],
       "clues": {
-        "habitat": "Vivo em grande parte do Velho Continente: florestas, campos, parques e jardins.",
+        "habitat": "Vivo em grande parte das terras que vão do Atlântico aos Urais: florestas, campos, parques e jardins.",
         "size": "Posso medir até cerca de 15 cm. As fêmeas são em geral mais corpulentas do que os machos.",
         "lifespan": "Pensa-se que, na natureza, vivo cerca de 10 a 12 anos. Em cativeiro, alguns chegaram aos 50 anos.",
         "behaviour": "De dia, fico escondido. Ao crepúsculo, saio para caçar. Na primavera, somos muitíssimos a caminhar para os mesmos charcos para nos reproduzirmos.",
@@ -1607,7 +1611,7 @@
       "clues": {
         "habitat": "Vivo em ribeiros de montanha frios e rápidos, em ilhas da Ásia.",
         "size": "Posso chegar a cerca de 1,5 metros de comprimento e pesar até 25 kg.",
-        "lifespan": "Posso viver mais de 50 anos, embora a maioria das minhas morra provavelmente bem antes.",
+        "lifespan": "Posso viver mais de 50 anos, embora a maioria de nós morra provavelmente bem antes.",
         "behaviour": "De dia, durmo debaixo das rochas da corrente. À noite, ando no fundo da água, guiada pelo olfato e pelo tato, porque vejo muito mal.",
         "feature": "Respiro pela pele enrugada e cheia de verrugas, e a minha cabeça é larga e achatada. Inquieta, liberto um líquido com cheiro a pimenta que endurece depressa ao ar."
       }
@@ -1707,7 +1711,7 @@
       "clues": {
         "habitat": "Venho da América do Sul, de ribeiros de floresta com águas lentas e muitas vezes ácidas.",
         "size": "Na natureza, o macho chega a cerca de 2,5 cm. Em aquário, posso ir até aos 5 cm.",
-        "lifespan": "Na natureza, vivo cerca de um ano. Em aquário, são antes 5 anos, e alguns chegam aos 10 anos.",
+        "lifespan": "Na natureza, vivo cerca de um ano. Em aquário, vivo mais perto de 5 anos, e alguns chegam aos 10 anos.",
         "behaviour": "Ativo de dia, nado em cardumes de vários milhares de indivíduos no meu meio natural.",
         "feature": "Uma linha azul-esverdeada cintila no meu flanco. Por baixo, a minha faixa escarlate é mais comprida do que a do meu primo próximo, com quem me confundem."
       }
@@ -1802,7 +1806,7 @@
         "habitat": "Os meus antepassados selvagens vivem na Ásia, em água doce. Eu vivo junto dos seres humanos, quase sempre ao ar livre.",
         "size": "Posso chegar aos 90 cm de comprimento, quase um metro.",
         "lifespan": "Vivo muito tempo: muitas vezes 25 a 50 anos, se a água e os cuidados forem bons.",
-        "behaviour": "Como de tudo, a todas as profundidades. Fui selecionada no país do sol nascente, a partir de peixes criados por cultivadores de arroz.",
+        "behaviour": "Como de tudo, a todas as profundidades. Fui selecionada no país que tem Tóquio como capital, a partir de peixes criados por cultivadores de arroz.",
         "feature": "Existo em dezenas de variedades de cores. Uns barbilhos, espécie de bigodes, ladeiam-me a boca: o meu primo dourado, mais pequeno, não os tem."
       }
     },
@@ -1851,7 +1855,8 @@
       "aliases": [
         "gurami-anão",
         "colisa",
-        "colisa-lália"
+        "colisa-lália",
+        "gourami trichogaster lalius"
       ],
       "broad": [
         "gourami",
@@ -1914,7 +1919,7 @@
         "size": "Posso chegar aos 35 cm sem contar a cauda. Em aquário, veem-me muitas vezes mais pequeno.",
         "lifespan": "Vivo cerca de 6 a 10 anos.",
         "behaviour": "Saio sobretudo à noite. Oriento-me no escuro graças a um fraco campo elétrico que eu próprio produzo.",
-        "feature": "A minha mandíbula de baixo prolonga-se numa ponta comprida. Uso-a para remexer a areia e encontrar vermes."
+        "feature": "A minha mandíbula prolonga-se numa ponta comprida. Uso-a para remexer a areia e encontrar vermes."
       }
     },
     "ancistrus": {
@@ -1939,19 +1944,24 @@
         "size": "Na natureza, meço no máximo cerca de 9 cm, sem contar a cauda.",
         "lifespan": "Com bons cuidados, vivo muitas vezes 5 a 10 anos.",
         "behaviour": "Sou ativo sobretudo à noite e como algas. De dia, escondo-me numa gruta ou entre as pedras. O macho guarda os ovos.",
-        "feature": "O meu corpo está coberto de placas ósseas e a minha boca é uma ventosa. O macho adulto tem na cabeça um tufo de tentáculos de carne."
+        "feature": "O meu corpo está coberto de placas ósseas e a minha boca é uma ventosa. O macho adulto tem na cabeça um tufo de tentáculos carnudos."
       }
     },
     "bronze-corydoras": {
-      "name": "Coridora-bronze",
+      "name": "Corydoras bronze",
       "aliases": [
-        "coridora-aeneus"
+        "coridora-bronze",
+        "coridora-aeneus",
+        "corydora-bronze",
+        "corydoras aeneus"
       ],
       "broad": [
         "coridora",
         "limpa-fundos",
         "peixe-gato",
-        "siluro"
+        "siluro",
+        "corydoras",
+        "corydora"
       ],
       "clues": {
         "habitat": "Venho da América do Sul e da ilha da Trindade. Gosto de águas doces calmas e pouco profundas, de fundo mole.",
@@ -1966,7 +1976,8 @@
       "aliases": [
         "red cherry",
         "camarão red cherry",
-        "neocaridina"
+        "neocaridina",
+        "camarão neocaridina davidi"
       ],
       "broad": [
         "camarão",
@@ -1994,7 +2005,7 @@
         "fasmídeo"
       ],
       "clues": {
-        "habitat": "Venho do sul do país do Taj Mahal. Vivo nas plantas de que me alimento.",
+        "habitat": "Venho do sul do país que tem Nova Deli como capital. Vivo nas plantas de que me alimento.",
         "size": "A fêmea adulta pode chegar aos 10 cm de comprimento, mais ou menos como um giz de escola.",
         "lifespan": "A minha vida dura em geral cerca de um ano.",
         "behaviour": "De dia, fico imóvel. Como sobretudo entre o crepúsculo e a madrugada. Os machos são muito raros: a fêmea reproduz-se sozinha.",
@@ -2013,7 +2024,7 @@
         "habitat": "Venho das florestas tropicais das Filipinas, onde vivo nas árvores e nos arbustos.",
         "size": "A fêmea adulta mede cerca de 8 cm. O macho é mais pequeno: cerca de 5,5 cm.",
         "lifespan": "Vivo mais ou menos um ano. O macho vive menos tempo do que a fêmea.",
-        "behaviour": "Muito calmo de dia, fico ativo à noite. Avanço aos solavancos, como se o vento me empurrasse, e como silvas ou carvalho.",
+        "behaviour": "Muito calmo de dia, fico ativo à noite. Avanço aos solavancos, como se o vento me empurrasse, e alimento-me de silvas ou de carvalho.",
         "feature": "O meu corpo verde é largo e achatado, com nervuras e até falsas marcas de dentadas: confundem-me com um pedaço de planta."
       }
     },
@@ -2046,7 +2057,7 @@
       ],
       "broad": [],
       "clues": {
-        "habitat": "Encontram-me no Velho Continente, na Ásia e em África. Também vivo na América do Norte, onde o ser humano me introduziu.",
+        "habitat": "Encontram-me do Atlântico aos Urais, na Ásia e em África. Também vivo na América do Norte, onde o ser humano me introduziu.",
         "size": "Quando sou fêmea, meço 6 a 8 cm. O macho é um pouco mais pequeno: 5 a 7 cm.",
         "lifespan": "Vivo cerca de um ano. Nasço na primavera e morro com a geada.",
         "behaviour": "Espero sem me mexer, bem camuflado, que um inseto passe mesmo ao pé. Apanho-o então com um gesto rapidíssimo.",
@@ -2139,7 +2150,8 @@
         "tarântula-mexicana-de-joelhos-vermelhos",
         "caranguejeira-de-joelhos-vermelhos",
         "migala-de-joelhos-vermelhos",
-        "aranha-de-joelhos-vermelhos"
+        "aranha-de-joelhos-vermelhos",
+        "tarântula brachypelma hamorii"
       ],
       "broad": [
         "tarântula",
@@ -2148,10 +2160,10 @@
         "aranha"
       ],
       "clues": {
-        "habitat": "Venho da costa do Pacífico do país dos astecas. Aí habito colinas arborizadas, debaixo de rochas ou raízes.",
+        "habitat": "Venho da costa do Pacífico do país situado entre os Estados Unidos e a Guatemala. Aí habito colinas arborizadas, debaixo de rochas ou raízes.",
         "size": "O meu corpo mede cerca de 4,5 a 6 cm. A minha pata mais comprida é maior do que ele: perto de 7 cm.",
         "lifespan": "Quando sou fêmea, vivo em geral 25 a 30 anos. O macho raramente passa dos 10 anos.",
-        "behaviour": "Sou bastante calma e passo muito tempo na toca, de onde surpreendo as presas que passam: insetos grandes, rãs, ratos.",
+        "behaviour": "Sou bastante calma e passo muito tempo na toca, de onde surpreendo as presas que passam: insetos grandes, rãs, ratinhos.",
         "feature": "Tenho oito patas escuras, com anéis de um laranja-vivo nas articulações. Ameaçada, lanço os pelos urticantes do meu abdómen."
       }
     }
