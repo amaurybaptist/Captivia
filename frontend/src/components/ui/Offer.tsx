@@ -117,7 +117,7 @@ export function Steps({ steps, current, progressLabel, className, ...props }: St
   return (
     <div className={cx('grid gap-2', className)}>
       {progressLabel ? <p className="m-0 font-mono text-meta text-ink-2">{progressLabel}</p> : null}
-      <ol className="m-0 flex list-none gap-2 p-0" aria-label={props['aria-label']}>
+      <ol className="m-0 flex min-w-0 list-none gap-2 p-0" aria-label={props['aria-label']}>
         {steps.map((label, index) => {
           const state = index < current ? 'done' : index === current ? 'current' : 'todo';
           return (
