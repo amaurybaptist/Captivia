@@ -3379,7 +3379,7 @@
     "wanted": "O que é preciso",
     "fine": "Aqui não há nada a corrigir.",
     "restFine": "O resto está bem: {list}.",
-    "adviceTitle": "Mais um conselho",
+    "adviceTitle": "Bom saber",
     "repair": "Corrigir o habitat",
     "repairing": "A reparar: {topic}",
     "repaired": "O habitat está corrigido.",
@@ -3504,9 +3504,14 @@
       "needs_dry_air": "Esta serpente precisa de um ar mais para o seco.",
       "dark_shelter": "Um abrigo escuro permite-lhe esconder-se durante o dia.",
       "cold_sluggish": "Abaixo deste intervalo, o animal fica lento e pode deixar de comer.",
-      "below_advised": "É muito menos do que o tamanho aconselhado para este número de animais.",
+      "below_advised": "É muito menos do que o tamanho aconselhado para esta espécie.",
       "strong_current": "Uma corrente forte é de evitar para esta espécie.",
-      "never_alone": "Este peixe muito sociável nunca vive sozinho."
+      "never_alone": "Este peixe muito sociável nunca vive sozinho.",
+      "needs_hiding": "Esta espécie precisa de sítios onde se esconder.",
+      "humid_hide": "Além dos outros abrigos, precisa de um esconderijo onde o ar se mantenha húmido.",
+      "nest_box": "Mesmo que às vezes durma nas suas galerias, o hamster precisa de uma caixa-ninho.",
+      "seals_snugly": "O habitat deve abrir-se sem esforço e fechar bem ajustado.",
+      "water_available": "A água potável deve estar sempre disponível, numa taça estável ou num bebedouro."
     },
     "advice": {
       "calm_water": "Esta espécie prefere água calma.",

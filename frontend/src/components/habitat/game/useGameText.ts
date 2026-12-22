@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { grossLitres, isAquatic } from '@/lib/habitat/studio/sizing';
 import { habitatSpeciesName } from '@/lib/habitat/studio/species';
 import type { HabitatSpecies } from '@/lib/habitat/studio/types';
-import { sceneOf, sheltersIn, speciesOf } from '@/lib/habitat/game/state';
+import { humidityRange, minimumFor, sceneOf, sheltersIn, speciesOf, wholeGrounds } from '@/lib/habitat/game/state';
 import type { HabitatState, Proof, Topic } from '@/lib/habitat/game/types';
 import { formatDimensions, formatNeed } from '../studio/format';
 
@@ -78,8 +78,8 @@ export function useGameText() {
       }
     };
 
-    const minimum = (species: HabitatSpecies): string => {
-      const { width, depth, height, litres, forCount } = species.minimum!;
+    const minimum = (species: HabitatSpecies, company: number): string => {
+      const { width, depth, height, litres, forCount } = minimumFor(species, company)!;
       const parts =
         width !== null && depth !== null && height !== null
           ? [formatDimensions(locale, { width, depth, height })]
@@ -89,7 +89,7 @@ export function useGameText() {
               litres !== null ? unit(litres, 'L') : null,
             ].filter((part): part is string => part !== null);
       const size = parts.join(', ');
-      return forCount > 1 ? t('expected.forGroup', { size, count: forCount }) : t('expected.atLeast', { size });
+      return forCount !== null && forCount > 1 ? t('expected.forGroup', { size, count: forCount }) : t('expected.atLeast', { size });
     };
 
     /** Ce que publient les sources ; à défaut de plage, l'état correct lui-même. */
@@ -98,9 +98,9 @@ export function useGameText() {
       const { air, water, substrate, social } = species;
       switch (topic) {
         case 'size':
-          return minimum(species);
+          return minimum(species, right.company ?? 1);
         case 'ground': {
-          const grounds = upper(new Intl.ListFormat(locale, { type: 'disjunction' }).format(substrate.types.map((type) => studio(`substrates.${type}`))));
+          const grounds = upper(new Intl.ListFormat(locale, { type: 'disjunction' }).format(wholeGrounds(species).map((type) => studio(`substrates.${type}`))));
           return substrate.depthMinCm === null ? grounds : t('expected.groundDepth', { grounds, depth: nf.format(substrate.depthMinCm) });
         }
         case 'heat': {
@@ -116,7 +116,7 @@ export function useGameText() {
         case 'salinity':
           return `${nf.format(water!.salinityMin!)}–${nf.format(water!.salinityMax!)}`;
         case 'humidity':
-          return formatNeed(locale, air!.humidityMin, air!.humidityMax, '%')!;
+          return formatNeed(locale, ...humidityRange(species), '%')!;
         case 'company':
           return social?.groupMin && social.mode !== 'pair' ? t('expected.group', { count: social.groupMin }) : value(right, topic);
         default:

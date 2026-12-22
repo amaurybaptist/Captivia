@@ -3379,7 +3379,7 @@
     "wanted": "What it takes",
     "fine": "Nothing to fix here.",
     "restFine": "Everything else is fine: {list}.",
-    "adviceTitle": "One more tip",
+    "adviceTitle": "Good to know",
     "repair": "Fix the habitat",
     "repairing": "Repairing: {topic}",
     "repaired": "The habitat is fixed.",
@@ -3504,9 +3504,14 @@
       "needs_dry_air": "This snake needs fairly dry air.",
       "dark_shelter": "A dark shelter lets it hide during the day.",
       "cold_sluggish": "Below this range, the animal slows down and may stop feeding.",
-      "below_advised": "This is far below the size advised for this number of animals.",
+      "below_advised": "This is far below the size advised for this species.",
       "strong_current": "A strong current should be avoided for this species.",
-      "never_alone": "This very social fish should never live alone."
+      "never_alone": "This very social fish should never live alone.",
+      "needs_hiding": "This species needs places to hide.",
+      "humid_hide": "On top of its other shelters, it needs a hide where the air stays humid.",
+      "nest_box": "Even if it sometimes sleeps in its burrows, a hamster needs a nest box.",
+      "seals_snugly": "The enclosure needs to open easily and close snugly.",
+      "water_available": "Drinking water must be available at all times, in a stable bowl or a bottle."
     },
     "advice": {
       "calm_water": "This species prefers calm water.",

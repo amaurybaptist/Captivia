@@ -88,6 +88,13 @@ describe('reprise', () => {
     expect(readRound('free', '8', '2026-12-22')).toBeNull();
   });
 
+  it('les erreurs publiées ont changé depuis : la partie recommence', () => {
+    saveRound('free', '7', newRound('free', 'abc'));
+    const name = 'captivia:habitat-game:free:v1:7';
+    localStorage.setItem(name, JSON.stringify({ ...JSON.parse(localStorage.getItem(name)!), data: 'ancien' }));
+    expect(readRound('free', '7', '2026-12-22')).toBeNull();
+  });
+
   it('l’habitat du jour d’hier laisse la place à celui d’aujourd’hui', () => {
     saveRound('daily', '7', newRound('daily', '2026-12-21'));
     expect(readRound('daily', '7', '2026-12-21')).not.toBeNull();

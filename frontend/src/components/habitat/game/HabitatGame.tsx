@@ -28,7 +28,13 @@ function Game({ owner }: { owner: string }) {
   const t = useTranslations('habitatGame');
   const router = useRouter();
   const opened = kindOf(useSearchParams().get('partie'));
-  const [today] = useState(() => dayOf(new Date()));
+  const [today, setToday] = useState(() => dayOf(new Date()));
+  // Une page restée ouverte la nuit propose l'habitat du nouveau jour ; une partie commencée n'est pas touchée.
+  useEffect(() => {
+    const refresh = () => document.visibilityState === 'visible' && setToday(dayOf(new Date()));
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, []);
   // Change à chaque partie ouverte : la précédente laisse la place, même depuis son bilan.
   const [draw, setDraw] = useState(0);
 
@@ -43,12 +49,21 @@ function Game({ owner }: { owner: string }) {
     [opened, owner, router],
   );
   const startFree = useCallback((scope: Scope) => open('free', drawFreeRound(scope, readRound('free', owner, today))), [open, owner, today]);
+  // Depuis le bilan du jour, une partie libre en cours ne s'efface pas sans prévenir : l'accueil propose de la reprendre.
+  const again = useCallback(
+    (scope: Scope) => {
+      const pending = opened === 'daily' ? readRound('free', owner, today) : null;
+      if (pending && pending.phase !== 'finished') leave();
+      else startFree(scope);
+    },
+    [leave, opened, owner, startFree, today],
+  );
 
   return (
     <div className="cv-container grid grid-cols-[minmax(0,1fr)] gap-6 py-6 sm:py-8">
       <SectionHeader title={t('title')} description={opened ? undefined : t('intro')} />
       {opened ? (
-        <OpenRound key={`${opened}-${draw}`} kind={opened} owner={owner} today={today} onNewRound={startFree} onLeave={leave} />
+        <OpenRound key={`${opened}-${draw}`} kind={opened} owner={owner} today={today} onNewRound={again} onLeave={leave} />
       ) : (
         <GameHome owner={owner} today={today} onDaily={() => open('daily')} onStart={startFree} onResume={() => open('free')} />
       )}

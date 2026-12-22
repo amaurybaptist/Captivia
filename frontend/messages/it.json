@@ -3379,7 +3379,7 @@
     "wanted": "Che cosa serve",
     "fine": "Qui non c’è niente da correggere.",
     "restFine": "Il resto va bene: {list}.",
-    "adviceTitle": "Un consiglio in più",
+    "adviceTitle": "Buono a sapersi",
     "repair": "Sistema l’habitat",
     "repairing": "Riparazione: {topic}",
     "repaired": "L’habitat è a posto.",
@@ -3504,9 +3504,14 @@
       "needs_dry_air": "Questo serpente ha bisogno di un’aria piuttosto secca.",
       "dark_shelter": "Un rifugio buio le permette di nascondersi durante il giorno.",
       "cold_sluggish": "Sotto questo intervallo l’animale rallenta e può smettere di mangiare.",
-      "below_advised": "È molto meno della misura consigliata per questo numero di animali.",
+      "below_advised": "È molto meno della misura consigliata per questa specie.",
       "strong_current": "Per questa specie è meglio evitare una corrente forte.",
-      "never_alone": "Questo pesce molto socievole non vive mai da solo."
+      "never_alone": "Questo pesce molto socievole non vive mai da solo.",
+      "needs_hiding": "Questa specie ha bisogno di posti dove nascondersi.",
+      "humid_hide": "Oltre agli altri rifugi, gli serve un nascondiglio in cui l’aria resti umida.",
+      "nest_box": "Anche se a volte dorme nelle sue gallerie, il criceto ha bisogno di una casetta nido.",
+      "seals_snugly": "L’habitat deve aprirsi senza fatica e chiudersi bene.",
+      "water_available": "L’acqua potabile deve essere sempre disponibile, in una ciotola stabile o in un beverino."
     },
     "advice": {
       "calm_water": "Questa specie preferisce l’acqua calma.",

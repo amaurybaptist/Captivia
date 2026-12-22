@@ -11,7 +11,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { newRound } from '@/lib/habitat/game/round';
 import { buildRound, dailyScenario, dayOf } from '@/lib/habitat/game/scenario';
 import { GAME_ADVICE, GAME_PROOFS, GAME_SPECIES_IDS, rightState, topicsOf, withFault } from '@/lib/habitat/game/state';
-import { saveRound } from '@/lib/habitat/game/storage';
+import { readRound, saveRound } from '@/lib/habitat/game/storage';
 import { TOPICS, type Topic } from '@/lib/habitat/game/types';
 import { useGameText } from '../useGameText';
 import HabitatGame from '../HabitatGame';
@@ -114,17 +114,17 @@ describe('Qu’est-ce qui cloche ?', () => {
   });
 
   it('réparer remplace le plan fautif par le plan correct', async () => {
-    // Une graine dont le premier habitat est trop petit : la taille se lit dans le titre du plan.
-    const seed = Array.from({ length: 200 }, (_, i) => `taille-${i}`).find((s) => buildRound(s, 'all')[0].faults[0].topic === 'size')!;
-    const [scenario] = buildRound(seed, 'all');
-    saveRound('free', 'appareil', newRound('free', seed));
+    // Une graine dont le deuxième habitat est trop petit : la taille se lit dans le titre du plan.
+    const seed = Array.from({ length: 200 }, (_, i) => `taille-${i}`).find((s) => buildRound(s, 'all')[1].faults.some((fault) => fault.topic === 'size'))!;
+    const [first, scenario] = buildRound(seed, 'all');
+    saveRound('free', 'appareil', { ...newRound('free', seed), answers: [[first.rows[0]]] });
     mockGo('/jeu/habitat?partie=libre');
     open();
     const plan = () => screen.getByRole('img', { name: /^Plan vu de dessus/ }).getAttribute('aria-label');
     expect(plan()).toContain(`${scenario.found.dimensions.width} × ${scenario.found.dimensions.depth}`);
-    fireEvent.click(line('size'));
+    scenario.faults.forEach(({ topic }) => fireEvent.click(line(topic)));
     await press('Valider');
-    expect(screen.getByRole('heading', { level: 3, name: 'L’erreur est trouvée, sans fausse alerte' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Les 2 erreurs sont trouvées, sans fausse alerte' })).toBeInTheDocument();
     await press('Réparer l’habitat');
     expect(plan()).toContain(`${scenario.right.dimensions.width} × ${scenario.right.dimensions.depth}`);
   });
@@ -206,6 +206,18 @@ describe('Qu’est-ce qui cloche ?', () => {
     await press('Valider');
     await press('Voir le bilan');
     expect(screen.getByText(/1 indice/)).toBeInTheDocument();
+  });
+
+  it('depuis le bilan du jour, une partie libre en cours n’est pas effacée', async () => {
+    saveRound('free', 'appareil', newRound('free', 'abc'));
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+    await press('Valider');
+    await press('Voir le bilan');
+    await press(messages.habitatGame.summary.tryFree);
+    expect(screen.getByText('Une partie est en cours')).toBeInTheDocument();
+    expect(readRound('free', 'appareil', today)?.seed).toBe('abc');
   });
 
   it('n’envoie rien sur le réseau', async () => {

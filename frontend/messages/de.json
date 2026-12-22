@@ -3379,7 +3379,7 @@
     "wanted": "So sollte es sein",
     "fine": "Hier gibt es nichts zu ändern.",
     "restFine": "Alles andere passt: {list}.",
-    "adviceTitle": "Noch ein Rat",
+    "adviceTitle": "Gut zu wissen",
     "repair": "In Ordnung bringen",
     "repairing": "Wird behoben: {topic}",
     "repaired": "Das Habitat ist in Ordnung gebracht.",
@@ -3504,9 +3504,14 @@
       "needs_dry_air": "Diese Schlange braucht eher trockene Luft.",
       "dark_shelter": "In einem dunklen Unterschlupf kann sie sich tagsüber verstecken.",
       "cold_sluggish": "Unterhalb dieses Bereichs wird das Tier träge und frisst womöglich nicht mehr.",
-      "below_advised": "Das liegt deutlich unter der Größe, die für diese Anzahl Tiere empfohlen wird.",
+      "below_advised": "Das liegt deutlich unter der Größe, die für diese Art empfohlen wird.",
       "strong_current": "Eine starke Strömung ist bei dieser Art zu vermeiden.",
-      "never_alone": "Dieser sehr gesellige Fisch lebt nie allein."
+      "never_alone": "Dieser sehr gesellige Fisch lebt nie allein.",
+      "needs_hiding": "Diese Art braucht Verstecke.",
+      "humid_hide": "Neben den anderen Verstecken braucht das Tier eines, in dem die Luft feucht bleibt.",
+      "nest_box": "Auch wenn er manchmal in seinen Gängen schläft, braucht ein Hamster ein Nesthäuschen.",
+      "seals_snugly": "Das Gehege muss sich leicht öffnen lassen und dicht schließen.",
+      "water_available": "Trinkwasser muss jederzeit verfügbar sein, in einem standfesten Napf oder einer Flasche."
     },
     "advice": {
       "calm_water": "Diese Art bevorzugt ruhiges Wasser.",

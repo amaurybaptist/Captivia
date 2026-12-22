@@ -1,5 +1,5 @@
 {
-  "_note": "Jeu « Qu'est-ce qui cloche ? » : ce que le jeu a le droit de dire, espèce par espèce, toujours adossé à une citation de docs/HABITAT-SOURCES.json (`quote` en reprend un passage exact). `species` : les seules erreurs permises. Une erreur exige une source qui impose, interdit, décrit un dommage, ou publie une plage dont le relevé sort franchement. `advice` : une préférence ou une suggestion (« prefer », « appreciate », « provide branches ») n'est jamais une erreur ; elle s'affiche après la réponse, comme conseil. `right` : `unjudged` retire un sujet sur lequel les sources citées se contredisent ; les autres valeurs fixent l'habitat correct là où elles se rejoignent. `text` : warnings.* et items.* (textes de l'atelier), reasons.* et advice.* (habitatGame). Sans `quote`, la citation est celle de l'avertissement nommé dans `text`. `types` : sols concernés. `atLeast` : valeur lue dans la citation. `males` : l'erreur ne vaut que pour des mâles, le jeu l'écrit. `node scripts/build-habitat-data.mjs` refuse une citation introuvable.",
+  "_note": "Jeu « Qu'est-ce qui cloche ? » : ce que le jeu a le droit de dire, espèce par espèce, toujours adossé à une citation de docs/HABITAT-SOURCES.json (`quote` en reprend un passage exact). `species` : les seules erreurs permises. Une erreur exige une source qui impose, interdit, décrit un dommage, ou publie une plage dont le relevé sort franchement. `advice` : une préférence ou une suggestion (« prefer », « appreciate », « provide branches ») n'est jamais une erreur ; elle s'affiche après la réponse, comme conseil. `right` : `unjudged` retire un sujet sur lequel les sources citées se contredisent ; les autres valeurs fixent l'habitat correct là où elles se rejoignent. `contested` : les sources s'accordent sur l'erreur mais pas sur la bonne valeur ; le sujet peut être une erreur, jamais une ligne donnée pour correcte. `dayHumidity` : plage du jour, quand la source en donne une autre pour la nuit ou la brumisation. `partGrounds` : sol à mélanger, jamais proposé seul. `text` : warnings.* et items.* (textes de l'atelier), reasons.* et advice.* (habitatGame). Sans `quote`, la citation est celle de l'avertissement nommé dans `text`. `types` : sols concernés. `atLeast` : valeur lue dans la citation. `males` : l'erreur ne vaut que pour des mâles, le jeu l'écrit. `node scripts/build-habitat-data.mjs` refuse une citation introuvable.",
   "species": {
     "betta": [
       { "fault": "size_small", "text": "warnings.bowl_too_small" },
@@ -56,7 +56,7 @@
     "dwarfgourami": [
       { "fault": "size_small", "text": "reasons.below_advised", "quote": "56 litre tank is just about big enough for a pair provided it is set up correctly" },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "A heater is required to maintain a suitable temperature all year round." },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "provided they have sufficient hiding places and shady areas" }
+      { "fault": "shelter_none", "text": "reasons.needs_hiding", "quote": "provided they have sufficient hiding places and shady areas" }
     ],
     "shrimp": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "as small as 15 l/3.3 gal. Anything less is not really suitable" },
@@ -67,13 +67,13 @@
       { "fault": "water_hot", "text": "warnings.heat_stress" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "warnings.gravel_impaction" },
       { "fault": "flow_strong", "text": "warnings.strong_current" },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Aquarium décor should include pipes, caves, wood and large rounded pebbles to provide lots of cover" },
+      { "fault": "shelter_none", "text": "reasons.needs_hiding", "quote": "Aquarium décor should include pipes, caves, wood and large rounded pebbles to provide lots of cover" },
       { "fault": "lid_missing", "text": "reasons.jumps_out", "quote": "Axolotls cannot climb, but they have been known to leap out of their tank, often with fatal consequences." }
     ],
     "clownfish": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "It is recommended that an aquarium of at least 60 litres is used for a single pair of the smaller species" },
       { "fault": "water_cold", "text": "reasons.heater_needed", "quote": "A heater is required to maintain a suitable temperature all year round." },
-      { "fault": "salinity_high", "text": "warnings.salinity_drift" },
+      { "fault": "salinity_high", "text": "reasons.out_of_range", "quote": "Salinity: Between 1.020-1.025" },
       { "fault": "company_many", "text": "warnings.group_bullying", "quote": "Clownfish should be kept in pairs with one male and one female, as some individuals may be bullied when kept in groups." },
       { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Clownfish need hiding places such as caves, coral, or crevices to feel secure and establish territory." }
     ],
@@ -87,10 +87,10 @@
     ],
     "leopard": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "would require an enclosure of at least 90 x 45 x 45cm" },
-      { "fault": "ground_avoid", "types": ["coco", "aspen"], "text": "reasons.ground_not_advised", "quote": "Wood shavings or chips of all kinds Coconut fiber/coir" },
+      { "fault": "ground_avoid", "types": ["coco", "aspen"], "text": "reasons.ground_not_advised", "quote": "Bad leopard gecko substrates Linoleum Shelf liner Reptile carpet Mulch Wood shavings or chips of all kinds Coconut fiber/coir" },
       { "fault": "ground_avoid", "types": ["fine_gravel"], "text": "reasons.ground_blocks_gut", "quote": "Gravel and pebbles are not recommended for terrestrial species" },
       { "fault": "shelter_one_end", "text": "reasons.hide_each_end", "quote": "Hides or shelters must be provided in different areas across the thermogradient." },
-      { "fault": "shelter_no_humid", "text": "items.hide_humid", "quote": "A humid hide is also required to provide a local area of usable humidity" },
+      { "fault": "shelter_no_humid", "text": "reasons.humid_hide", "quote": "A humid hide is also required to provide a local area of usable humidity" },
       { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "Basking surface temperature: 94-97°F (34-36°C)" },
       { "fault": "cool_high", "text": "reasons.no_cool_side", "quote": "The other end should be cooler, 24-26°C." },
       { "fault": "humidity_high", "text": "reasons.out_of_range", "quote": "It should normally be around 30–40 percent." },
@@ -108,7 +108,7 @@
       { "fault": "heat_low", "text": "reasons.no_warm_spot", "quote": "Basking side surface temperature — 108-113°F (42-45°C)" },
       { "fault": "cool_high", "text": "reasons.no_cool_side", "quote": "to a cooler (22–26°C) shaded end" },
       { "fault": "humidity_high", "text": "reasons.out_of_range", "quote": "which should normally be around 30–40 percent" },
-      { "fault": "uvb_missing", "text": "warnings.uvb_blocked_by_glass" },
+      { "fault": "uvb_missing", "text": "reasons.uvb_required", "quote": "broad-spectrum lighting (UVB 290–300 nm) essential" },
       { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "you should provide a large, shallow dish with clean, fresh water at all times in the cool end" },
       { "fault": "company_many", "text": "warnings.cohabitation_injuries" },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "The vivarium must be secure to prevent escape" },
@@ -129,7 +129,7 @@
       { "fault": "lid_airtight", "text": "reasons.stale_air", "quote": "Good ventilation is essential to prevent the build-up of harmful bacteria" }
     ],
     "python": [
-      { "fault": "size_small", "text": "warnings.enclosure_shorter_than_snake" },
+      { "fault": "size_small", "text": "reasons.below_minimum", "quote": "would meet the minimum requirements for a snake up to 135cm" },
       { "fault": "ground_avoid", "types": ["sand"], "text": "reasons.sand_irritates", "quote": "It’s not recommended to use sand for royal pythons as it may irritate their skin." },
       { "fault": "ground_avoid", "types": ["aspen"], "text": "reasons.ground_too_dry", "quote": "Aspen shavings/chips — Doesn’t hold moisture well" },
       { "fault": "ground_avoid", "types": ["paper_bedding"], "text": "reasons.ground_too_dry", "quote": "Carefresh — Dusty, can’t hold humidity" },
@@ -160,7 +160,7 @@
     "crested": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "An adult requires a 45cm wide by 60 cm tall and 45cm deep enclosure at minimum." },
       { "fault": "ground_avoid", "types": ["cypress"], "text": "reasons.ground_blocks_gut", "quote": "bark and wood chips (impaction risk)" },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "plants are a must. They’re attractive and provide great hiding and climbing opportunities for your pet." },
+      { "fault": "shelter_none", "text": "reasons.needs_hiding", "quote": "plants are a must. They’re attractive and provide great hiding and climbing opportunities for your pet." },
       { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "You will need to provide branches or vines to allow them to do this." },
       { "fault": "heat_high", "text": "warnings.overheating" },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "The normal level of humidity should be 40-50%" },
@@ -172,12 +172,12 @@
     ],
     "daygecko": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "the minimum recommended enclosure size for a single giant day gecko is" },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "They also need places to hide that are not on the ground." },
+      { "fault": "shelter_none", "text": "reasons.needs_hiding", "quote": "They also need places to hide that are not on the ground." },
       { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "Versteckplatz; mehrere verzweigte Kletteräste; Wasserbecken" },
       { "fault": "heat_high", "text": "reasons.out_of_range", "quote": "Basking area temperature: 85-90°F (29-32°C)" },
       { "fault": "humidity_low", "text": "warnings.humidity_extremes" },
       { "fault": "uvb_missing", "text": "warnings.uvb_vital" },
-      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Versteckplatz; mehrere verzweigte Kletteräste; Wasserbecken" }
+      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "it’s best to always keep a bowl of clean water available on the feeding ledge" }
     ],
     "chameleon": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "the minimum recommended enclosure size for a single veiled chameleon is" },
@@ -191,7 +191,7 @@
       { "fault": "lid_airtight", "text": "reasons.stagnant_air", "quote": "Stagnant air, regardless of how humid, is unhealthy." }
     ],
     "dartfrog": [
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "Das Gehege muss Versteckmöglichkeiten wie Höhlen, Spalten, echte oder künstliche Pflanzen, Laub oder vergleichbare Strukturen aufweisen." },
+      { "fault": "shelter_none", "text": "reasons.needs_hiding", "quote": "Das Gehege muss Versteckmöglichkeiten wie Höhlen, Spalten, echte oder künstliche Pflanzen, Laub oder vergleichbare Strukturen aufweisen." },
       { "fault": "air_high", "text": "reasons.out_of_range", "quote": "Provide a temperature gradient of 72-80°F (22-27°C) during the day." },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "Strive for a relative humidity of 80-100%." },
       { "fault": "uvb_missing", "text": "reasons.uvb_bones", "quote": "Ultraviolet B (UVB) lighting is required to prevent metabolic bone disease in amphibians" },
@@ -200,7 +200,7 @@
     ],
     "treefrog": [
       { "fault": "size_small", "text": "reasons.below_minimum", "quote": "It is recommended to use an enclosure with a minimum size of a 60cm cube for a green tree frog." },
-      { "fault": "shelter_none", "text": "reasons.feels_exposed", "quote": "It is important to provide hiding places so that frogs can retreat to privacy." },
+      { "fault": "shelter_none", "text": "reasons.needs_hiding", "quote": "It is important to provide hiding places so that frogs can retreat to privacy." },
       { "fault": "branches_missing", "text": "reasons.needs_climbing", "quote": "the furnishing should provide the frogs with climbing opportunities and elevated perching" },
       { "fault": "air_low", "text": "reasons.out_of_range", "quote": "Litoria caerulea 4 3 13 22-30 70" },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "Maintain humidity at 60-70%." },
@@ -212,7 +212,7 @@
       { "fault": "ground_shallow", "text": "reasons.ground_too_thin", "quote": "The bottom of a tarantula cage should be lined with 3-5 inches of organic potting soil or peat moss." },
       { "fault": "shelter_none", "text": "reasons.dark_shelter", "quote": "all need a dark shelter where they can hide in during daylight hours" },
       { "fault": "air_low", "text": "reasons.cold_sluggish", "quote": "Below this temperature they become sluggish and may stop feeding." },
-      { "fault": "air_high", "text": "warnings.sunlit_window_overheats", "quote": "It’s best to avoid temperatures over 30C." },
+      { "fault": "air_high", "text": "reasons.out_of_range", "quote": "It’s best to avoid temperatures over 30C." },
       { "fault": "humidity_low", "text": "reasons.out_of_range", "quote": "The humidity in the tank should not be less than 50-60%" },
       { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Use a shallow dish, always keep it filled with fresh water" },
       { "fault": "company_many", "text": "reasons.eat_each_other", "quote": "Tarantulas must be housed singly because they are highly cannibalistic." },
@@ -224,7 +224,7 @@
       { "fault": "branches_missing", "text": "reasons.lives_on_branches", "quote": "Make sure the stick insects have enough strong branches with leaves to hang from and eat of." },
       { "fault": "air_low", "text": "reasons.out_of_range", "quote": "This species will do best at 22 – 26° C, but will tolerate 18 – 20° C and have a slower growth rate." },
       { "fault": "humidity_low", "text": "warnings.failed_moult" },
-      { "fault": "lid_missing", "text": "reasons.escapes", "quote": "The door needs to open easily and seal snugly." },
+      { "fault": "lid_missing", "text": "reasons.seals_snugly", "quote": "The door needs to open easily and seal snugly." },
       { "fault": "lid_airtight", "text": "warnings.stagnant_humid_air" }
     ],
     "mantis": [
@@ -241,8 +241,8 @@
       { "fault": "ground_shallow", "text": "reasons.cannot_burrow", "quote": "Hamsters need a deep layer of bedding (no less than 25cm/10 inches) so they can burrow like they would in the wild." },
       { "fault": "air_low", "text": "warnings.cold_torpor" },
       { "fault": "wheel_small", "atLeast": 30, "text": "warnings.wheel_too_small", "quote": "Syrian and Chinese hamsters will need a 12” solid upright wheel." },
-      { "fault": "nest_missing", "text": "items.nest_box", "quote": "it’s important to provide them with nest boxes as well" },
-      { "fault": "dish_missing", "text": "reasons.fresh_water", "quote": "Wasser muss in Trinkwasserqualität in Hängeflaschen oder standfesten, offenen Gefäßen stets verfügbar sein." },
+      { "fault": "nest_missing", "text": "reasons.nest_box", "quote": "it’s important to provide them with nest boxes as well" },
+      { "fault": "dish_missing", "text": "reasons.water_available", "quote": "Wasser muss in Trinkwasserqualität in Hängeflaschen oder standfesten, offenen Gefäßen stets verfügbar sein." },
       { "fault": "company_many", "text": "warnings.fights_can_kill" },
       { "fault": "lid_missing", "text": "reasons.escapes", "quote": "A secure lid and doors" }
     ]
@@ -290,8 +290,12 @@
   },
   "right": {
     "guppy": { "company": 5 },
+    "leopard": { "contested": ["heat"] },
     "bearded": { "basking": 42 },
-    "corn": { "unjudged": ["humidity"], "cool": 24 },
-    "crested": { "humidity": 60 }
+    "corn": { "unjudged": ["humidity"], "contested": ["heat"], "cool": 24 },
+    "python": { "width": 140, "dayHumidity": [50, 60] },
+    "crested": { "contested": ["humidity"], "humidity": 50 },
+    "chameleon": { "dayHumidity": [40, 50] },
+    "hamster": { "height": 60, "partGrounds": ["aspen"] }
   }
 }

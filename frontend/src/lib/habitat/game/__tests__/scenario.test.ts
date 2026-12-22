@@ -10,7 +10,7 @@ import { meetsReference } from '../../studio/sizing';
 import type { HabitatSpecies } from '../../studio/types';
 import planned from '../../../../../../docs/HABITAT-JEU.json';
 import { LEVELS, buildRound, buildScenario, dailyScenario, dayOf, judge, nextHint, repairedState } from '../scenario';
-import { GAME_ADVICE, GAME_PROOFS, GAME_SPECIES_IDS, RIGHT_CHOICES, anchorOf, rightState, sceneOf, sheltersIn, topicOfItem, topicsOf, withFault } from '../state';
+import { GAME_ADVICE, GAME_PROOFS, GAME_SPECIES_IDS, RIGHT_CHOICES, minimumFor, humidityRange, wholeGrounds, anchorOf, rightState, sceneOf, sheltersIn, topicOfItem, topicsOf, withFault } from '../state';
 import { FAULT_KIND, FAULT_TOPIC, SCOPES, TOPICS, type HabitatState, type Topic } from '../types';
 
 const SPECIES = new Map((rawSpecies as unknown as HabitatSpecies[]).map((s) => [s.id, s]));
@@ -28,7 +28,14 @@ function isRight(state: HabitatState, topic: Topic): boolean {
   const solitary = s.social?.mode === 'solitary' || s.cohabitation?.mode === 'alone';
   switch (topic) {
     case 'size':
-      return s.minimum === null || meetsReference(state.dimensions, s.minimum);
+      if (s.minimum === null) return true;
+      if (!meetsReference(state.dimensions, s.minimum)) return false;
+      // Plus d'animaux que n'en prévoit le minimum : la place en plus que publie la source doit y être.
+      if (s.minimum.litres && s.extraPerAnimal?.litres && (state.company ?? 1) > s.minimum.forCount) {
+        const { width, depth, height } = state.dimensions;
+        return (width * depth * height) / 1000 >= s.minimum.litres + s.extraPerAnimal.litres * (state.company! - s.minimum.forCount);
+      }
+      return true;
     case 'ground':
       return s.substrate.types.includes(state.ground.type) && !s.substrate.avoid.includes(state.ground.type) && (s.substrate.depthMinCm === null || (state.ground.depthCm ?? 0) >= s.substrate.depthMinCm);
     case 'shelter':
@@ -143,6 +150,8 @@ describe('erreurs prouvées', () => {
       if (entry.id !== 'treefrog') check(right.air, celsius, true, 'air');
       check(right.ph, acid, true, 'pH');
       if (!RIGHT_CHOICES[entry.id]?.unjudged?.includes('humidity')) check(right.humidity, humid, true, 'humidité');
+      if (!RIGHT_CHOICES[entry.id]?.contested?.includes('heat')) check(right.basking, [...celsius, [entry.air?.baskingMin ?? 0, entry.air?.baskingMax ?? 99]], true, 'point chaud');
+      check(right.cool, [...celsius, [entry.air?.coolMin ?? 0, entry.air?.coolMax ?? 99]], true, 'côté frais');
       for (const proof of GAME_PROOFS[entry.id]) {
         for (const pick of [0, 0.5, 0.99]) {
           const state = withFault(right, proof, pick);
@@ -210,6 +219,9 @@ describe('habitats fabriqués', () => {
           expect(topics).toHaveLength(LEVELS[i].faults.length);
           expect(TOPICS.filter((topic) => !isRight(scenario.found, topic))).toEqual(topics);
           expect(TOPICS.filter((topic) => !isRight(scenario.right, topic))).toEqual([]);
+          // Avec des animaux en trop, ou quand les sources divergent sur la bonne valeur, la ligne n'est pas donnée pour correcte.
+          const doubtful = [...(RIGHT_CHOICES[scenario.speciesId]?.contested ?? []), ...(scenario.faults.some((fault) => fault.code === 'company_many') ? ['size' as const] : [])];
+          expect(doubtful.filter((topic) => scenario.rows.includes(topic) && !topics.includes(topic))).toEqual([]);
           // Toujours une réponse possible, et toujours autre chose que des erreurs dans la liste.
           expect(scenario.rows).toEqual(expect.arrayContaining(topics));
           expect(scenario.rows.length).toBeGreaterThanOrEqual(topics.length);
@@ -265,8 +277,7 @@ describe('difficulté, indices et réparation', () => {
   it('commence par une erreur qui se voit, finit par ce qu’il faut savoir de l’espèce', () => {
     const kinds = seeds.map((seed) => buildRound(seed, 'all').map((s) => s.faults.map((fault) => FAULT_KIND[fault.code])));
     const share = (level: number, kind: string) => kinds.filter((round) => round[level].includes(kind as never)).length / kinds.length;
-    expect(share(0, 'seen')).toBeGreaterThan(0.75);
-    expect(share(0, 'known')).toBe(0);
+    for (const scope of SCOPES) for (const seed of seeds) expect(buildRound(seed, scope)[0].faults.map((fault) => FAULT_KIND[fault.code])).toEqual(['seen']);
     expect(share(4, 'known')).toBeGreaterThan(0.9);
   });
 
@@ -311,6 +322,30 @@ describe('difficulté, indices et réparation', () => {
   });
 });
 
+describe('« Ce qu’il faut »', () => {
+  const of = (id: string) => SPECIES.get(id)!;
+  it('la taille compte les animaux présents', () => {
+    expect(minimumFor(of('goldfish'), 2)).toMatchObject({ litres: 150, forCount: 2 });
+    expect(minimumFor(of('treefrog'), 4)).toMatchObject({ width: 60, height: 100, forCount: 4 });
+    expect(minimumFor(of('leopard'), 1)).toEqual(of('leopard').minimum);
+    for (const id of GAME_SPECIES_IDS) {
+      const { company, dimensions } = rightState(id, 0);
+      const wanted = minimumFor(of(id), company ?? 1);
+      expect({ id, ok: wanted === null || meetsReference(dimensions, wanted) }).toEqual({ id, ok: true });
+    }
+  });
+  it('le sol proposé convient seul, et l’humidité est celle du jour', () => {
+    for (const id of GAME_SPECIES_IDS) expect({ id, grounds: wholeGrounds(of(id)).length > 0, dead: wholeGrounds(of(id)).includes('leaf_litter') }).toEqual({ id, grounds: true, dead: false });
+    expect(wholeGrounds(of('hamster'))).toEqual(['paper_bedding']);
+    expect(humidityRange(of('chameleon'))).toEqual([40, 50]);
+    for (const id of GAME_SPECIES_IDS) {
+      const [min, max] = humidityRange(of(id));
+      const { humidity } = rightState(id, 0);
+      expect({ id, ok: humidity === null || inside(humidity, min, max) }).toEqual({ id, ok: true });
+    }
+  });
+});
+
 describe('scène du jeu', () => {
   it('chaque sujet de la liste a un repère dans l’image, et chaque élément touché son sujet', () => {
     for (const seed of seeds.slice(0, 12)) {
@@ -340,6 +375,6 @@ describe('scène du jeu', () => {
     const small = withFault(rightState('hamster', 0), { fault: 'wheel_small', text: '', source: '' });
     const wheel = (state: HabitatState) => sceneOf(state).items.find((item) => item.kind === 'wheel')!.size[0];
     expect(wheel(small)).toBeCloseTo(0.18);
-    expect(wheel(rightState('hamster', 0))).toBeCloseTo(0.3);
+    expect(wheel(rightState('hamster', 0))).toBeCloseTo(0.31);
   });
 });

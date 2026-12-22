@@ -27,7 +27,8 @@ const SHELTERS = ['hide_warm', 'hide_cool', 'hide_humid', 'caves', 'cork_bark', 
 /** Retirés avec les refuges : sans eux, l'habitat est vraiment nu. */
 const BARE = [...SHELTERS, 'floating_plants', 'leaf_litter', 'moss', 'smooth_rocks'];
 /** Diamètre dessiné quand la roue convient ; la citation (docs/HABITAT-JEU.json) en donne le minimum. */
-const RIGHT_WHEEL_CM = 30;
+const RIGHT_WHEEL_CM = 31;
+const DRAWN_WHEEL_CM = 30;
 const SMALL_WHEEL_CM = 18;
 /** Au-delà, la scène ne dessine plus tous les animaux posés : le nombre annoncé se compte à l'image. */
 const MOST_DRAWN = 6;
@@ -44,15 +45,29 @@ function rightCompany(species: HabitatSpecies): number {
   return groupMin === null ? Math.min(MOST_DRAWN, reference?.forCount ?? 1) : Math.max(groupMin, species.minimum?.forCount ?? 1);
 }
 
+/** Taille minimale publiée pour ce nombre d'animaux. */
+export function minimumFor(species: HabitatSpecies, company: number): HabitatSpecies['minimum'] {
+  const { minimum, recommended, extraPerAnimal: extra } = species;
+  if (!minimum || company <= minimum.forCount) return minimum;
+  if (minimum.litres && extra?.litres) return { ...minimum, litres: minimum.litres + extra.litres * (company - minimum.forCount), forCount: company };
+  return recommended && recommended.forCount !== null && recommended.forCount >= company ? { ...recommended, forCount: company } : minimum;
+}
+
+/** Sols qui conviennent seuls : les feuilles mortes se posent sur un autre sol. */
+export const wholeGrounds = ({ id, substrate }: HabitatSpecies) => substrate.types.filter((type) => type !== 'leaf_litter' && !RIGHT_CHOICES[id]?.partGrounds?.includes(type));
+
+/** Plage d'humidité à atteindre le jour, celle qu'affiche l'hygromètre de la scène. */
+export function humidityRange({ id, air }: HabitatSpecies): [number | null, number | null] {
+  return RIGHT_CHOICES[id]?.dayHumidity ?? [air?.humidityMin ?? null, air?.humidityMax ?? null];
+}
+
 /** Taille conseillée, agrandie si la source demande plus de place pour ce nombre d'animaux. */
 function rightDimensions(species: HabitatSpecies, company: number): Dimensions {
   const d = dimensionsFor(species.recommended ?? species.minimum);
-  const { minimum, extraPerAnimal: extra } = species;
-  if (minimum?.litres && extra?.litres && company > minimum.forCount) {
-    const wanted = minimum.litres + extra.litres * (company - minimum.forCount);
-    if (grossLitres(d) < wanted) d.width = Math.ceil((wanted * 1000) / (d.depth * d.height) / 5) * 5;
-  }
-  return d;
+  const wanted = minimumFor(species, company)?.litres;
+  if (wanted && grossLitres(d) < wanted) d.width = Math.ceil((wanted * 1000) / (d.depth * d.height) / 5) * 5;
+  const { width, height } = RIGHT_CHOICES[species.id] ?? {};
+  return { ...d, width: width ?? d.width, height: height ?? d.height };
 }
 
 /** Nettement sous le minimum publié, jamais « à un centimètre près ». */
@@ -88,7 +103,7 @@ export function rightState(speciesId: string, variant: number): HabitatState {
     basking: spot ? (choice.basking ?? middle(air.baskingMin!, air.baskingMax ?? air.baskingMin!)) : null,
     cool: spot && air.coolMin !== null && air.coolMax !== null ? (choice.cool ?? middle(air.coolMin, air.coolMax)) : null,
     air: air && !spot && air.warmMin !== null && air.warmMax !== null ? middle(air.warmMin, air.warmMax) : null,
-    humidity: air && air.humidityMin !== null ? (choice.humidity ?? rightHumidity(air.humidityMin, air.humidityMax)) : null,
+    humidity: air && air.humidityMin !== null ? (choice.humidity ?? (choice.dayHumidity ? middle(...choice.dayHumidity) : rightHumidity(air.humidityMin, air.humidityMax))) : null,
     uvb: air?.uvb === 'required' || air?.uvb === 'recommended' ? true : null,
     flow: water?.flow === 'low' || water?.flow === 'still' ? 'gentle' : null,
     ph: water && water.phMin !== null && water.phMax !== null ? rightPh(water.phMin, water.phMax) : null,
@@ -190,7 +205,7 @@ export function sceneOf(state: HabitatState): GameScene {
     all.push({ id: 'thermometer-1', code: 'thermometer', kind: 'probe', position: [(-0.92 * state.dimensions.width) / 200, h * 0.7, -state.dimensions.depth / 200 + 0.015], size: [0.045, 0.045, 0.014], rotation: 0, locked: true, custom: false });
   }
   const gone = (item: SceneItem) => state.missing.includes(item.code) || (item.code === 'heater' && state.heater === false) || (item.code === 'uvb' && state.uvb === false);
-  const scale = (state.wheelCm ?? RIGHT_WHEEL_CM) / RIGHT_WHEEL_CM;
+  const scale = (state.wheelCm ?? DRAWN_WHEEL_CM) / DRAWN_WHEEL_CM;
   const items = all.filter((item) => !gone(item)).map((item) => (item.kind === 'wheel' && scale !== 1 ? { ...item, size: item.size.map((n) => n * scale) as Vec3 } : item));
   return { species, dimensions: state.dimensions, items, sizing, absent: all.filter(gone) };
 }

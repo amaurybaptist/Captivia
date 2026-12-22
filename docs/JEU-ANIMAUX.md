@@ -149,11 +149,13 @@ Page `/jeu/habitat`, ouverte sans compte, sur le site comme dans l'app. Un habit
 
 - `species` : les erreurs. La source doit imposer, interdire, décrire un dommage ou publier une plage ou un minimum.
 - `advice` : une préférence ou une suggestion (« prefer », « appreciate », « provide branches »). Jamais une erreur ; elle s'affiche après la réponse, sous « Un conseil en plus ».
-- `right` : valeurs choisies là où plusieurs plages publiées se rejoignent, et `unjudged` pour un sujet sur lequel les sources se contredisent (humidité du serpent des blés), que le jeu n'affiche pas.
+- `right` : valeurs choisies là où plusieurs plages publiées se rejoignent, et `unjudged` pour un sujet sur lequel les sources se contredisent (humidité du serpent des blés), que le jeu n'affiche pas. `contested` : les sources s'accordent sur l'erreur, pas sur la bonne valeur (point chaud du gecko léopard et du serpent des blés, humidité du gecko à crête) ; le sujet peut être une erreur, jamais une ligne donnée pour correcte. « La taille » ne l'est pas non plus quand il y a trop d'animaux.
 
 Une erreur vraie « en général » mais absente des sources de l'espèce ne s'ajoute pas : hognose sans UVB (seulement conseillés), gecko diurne à deux (admis selon le sexe), rainette seule ne sont donc jamais comptés comme des erreurs.
 
 Le reste de l'habitat vient des données de l'atelier (`rightState`) et doit être conforme. Les relevés fautifs sortent franchement de la plage : 4 °C, 15 points d'humidité ou 0,8 de pH au moins ; une cuve trop petite l'est d'au moins 20 %. Ce que la scène ne dessine pas (couche de drainage, garde d'aspiration, points d'accroche) n'est jamais jugé.
+
+Une partie enregistrée porte l'empreinte de `game.json` : si les erreurs publiées changent, elle recommence au lieu d'être rejugée autrement.
 
 ### Carte du code
 

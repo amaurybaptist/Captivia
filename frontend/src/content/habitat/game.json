@@ -216,7 +216,7 @@
    },
    {
     "fault": "shelter_none",
-    "text": "reasons.feels_exposed",
+    "text": "reasons.needs_hiding",
     "source": "https://www.seriouslyfish.com/species/trichogaster-lalius/"
    }
   ],
@@ -258,7 +258,7 @@
    },
    {
     "fault": "shelter_none",
-    "text": "reasons.feels_exposed",
+    "text": "reasons.needs_hiding",
     "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-aquatic-animals/how-to-look-after-axolotls-and-aquatic-frogs/"
    },
    {
@@ -280,7 +280,7 @@
    },
    {
     "fault": "salinity_high",
-    "text": "warnings.salinity_drift",
+    "text": "reasons.out_of_range",
     "source": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/"
    },
    {
@@ -359,7 +359,7 @@
    },
    {
     "fault": "shelter_no_humid",
-    "text": "items.hide_humid",
+    "text": "reasons.humid_hide",
     "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
    },
    {
@@ -448,8 +448,8 @@
    },
    {
     "fault": "uvb_missing",
-    "text": "warnings.uvb_blocked_by_glass",
-    "source": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+    "text": "reasons.uvb_required",
+    "source": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/reptiles/management-and-husbandry-of-reptiles"
    },
    {
     "fault": "dish_missing",
@@ -546,8 +546,8 @@
   "python": [
    {
     "fault": "size_small",
-    "text": "warnings.enclosure_shorter_than_snake",
-    "source": "https://reptifiles.com/ball-python/care-guide/ball-python-terrarium-size"
+    "text": "reasons.below_minimum",
+    "source": "https://static1.squarespace.com/static/6268f004e9da29777b080f8f/t/645aa4a4bce9de6feca4faab/1683661990992/FBH+Recommended+Minimum+Enclosure+Size.pdf"
    },
    {
     "fault": "ground_avoid",
@@ -704,7 +704,7 @@
    },
    {
     "fault": "shelter_none",
-    "text": "reasons.feels_exposed",
+    "text": "reasons.needs_hiding",
     "source": "https://reptifiles.com/crested-gecko/care-guide/crested-gecko-decorations"
    },
    {
@@ -757,7 +757,7 @@
    },
    {
     "fault": "shelter_none",
-    "text": "reasons.feels_exposed",
+    "text": "reasons.needs_hiding",
     "source": "https://reptifiles.com/giant-day-gecko"
    },
    {
@@ -783,7 +783,7 @@
    {
     "fault": "dish_missing",
     "text": "reasons.fresh_water",
-    "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
+    "source": "https://reptifiles.com/giant-day-gecko"
    }
   ],
   "chameleon": [
@@ -841,7 +841,7 @@
   "dartfrog": [
    {
     "fault": "shelter_none",
-    "text": "reasons.feels_exposed",
+    "text": "reasons.needs_hiding",
     "source": "https://download.dght.de/terraristik/Haltungsrichtlinien%20AG%20Anuren_dt.pdf"
    },
    {
@@ -878,7 +878,7 @@
    },
    {
     "fault": "shelter_none",
-    "text": "reasons.feels_exposed",
+    "text": "reasons.needs_hiding",
     "source": "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/green-tree-frog/green-tree-frog-enclosure"
    },
    {
@@ -930,7 +930,7 @@
    },
    {
     "fault": "air_high",
-    "text": "warnings.sunlit_window_overheats",
+    "text": "reasons.out_of_range",
     "source": "https://www.thebts.co.uk/basic-guide-to-keeping/"
    },
    {
@@ -982,7 +982,7 @@
    },
    {
     "fault": "lid_missing",
-    "text": "reasons.escapes",
+    "text": "reasons.seals_snugly",
     "source": "https://australian.museum/learn/animals/insects/care-of-stick-insects/"
    },
    {
@@ -1052,12 +1052,12 @@
    },
    {
     "fault": "nest_missing",
-    "text": "items.nest_box",
+    "text": "reasons.nest_box",
     "source": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster"
    },
    {
     "fault": "dish_missing",
-    "text": "reasons.fresh_water",
+    "text": "reasons.water_available",
     "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003860"
    },
    {
@@ -1169,6 +1169,11 @@
   "guppy": {
    "company": 5
   },
+  "leopard": {
+   "contested": [
+    "heat"
+   ]
+  },
   "bearded": {
    "basking": 42
   },
@@ -1176,10 +1181,35 @@
    "unjudged": [
     "humidity"
    ],
+   "contested": [
+    "heat"
+   ],
    "cool": 24
   },
+  "python": {
+   "width": 140,
+   "dayHumidity": [
+    50,
+    60
+   ]
+  },
   "crested": {
-   "humidity": 60
+   "contested": [
+    "humidity"
+   ],
+   "humidity": 50
+  },
+  "chameleon": {
+   "dayHumidity": [
+    40,
+    50
+   ]
+  },
+  "hamster": {
+   "height": 60,
+   "partGrounds": [
+    "aspen"
+   ]
   }
  }
 }

@@ -117,6 +117,14 @@ export interface Advice {
 /** Réglages de l'habitat correct, là où les sources divergent (docs/HABITAT-JEU.json, `right`). */
 export interface RightChoice {
   unjudged?: Topic[];
+  /** Les sources s'accordent sur l'erreur, pas sur la bonne valeur : jamais donné pour correct. */
+  contested?: Topic[];
+  width?: number;
+  height?: number;
+  /** Plage du jour, quand la source en publie une autre pour la nuit ou la brumisation. */
+  dayHumidity?: [number, number];
+  /** Sols à mélanger, jamais proposés seuls. */
+  partGrounds?: string[];
   company?: number;
   basking?: number;
   cool?: number;
