@@ -167,6 +167,9 @@ describe('accueil : rien d’annoncé qui n’existe pas', () => {
       expect(sheet).toContain(fact);
     }
     await show(SpeciesPreview({ locale: 'fr' }));
+    for (const shown of ['insectes vivants, calcium', 'la nuit', 'débutant', 'queue devient très fine']) {
+      expect(document.body).toHaveTextContent(shown);
+    }
     expect(document.body).not.toHaveTextContent('°C');
   });
 

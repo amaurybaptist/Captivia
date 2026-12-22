@@ -107,7 +107,7 @@ réponses (`landing.paper`) : il ne prévient pas, il reste dans un tiroir, il n
    rend sur un autre appareil.
 3. **Quels animaux puis-je suivre ?** — Chiens, chats, lapins et rongeurs, oiseaux, reptiles,
    amphibiens, poissons, chevaux, volailles… Les fiches s'appuient sur GBIF, la base mondiale de
-   la biodiversité, et s'enrichissent régulièrement. Un banc de poissons tient dans une seule fiche.
+   la biodiversité, et s'enrichissent régulièrement. Un banc de poissons tient dans un seul carnet.
 4. **Captivia remplace-t-il mon vétérinaire ?** — Non, et ce n'est pas son rôle. Captivia vous aide
    à ne rien oublier et à arriver en consultation avec un historique complet. Les fiches santé
    indiquent ce qui doit vous amener à consulter.
@@ -115,8 +115,8 @@ réponses (`landing.paper`) : il ne prévient pas, il reste dans un tiroir, il n
    à Francfort, en Allemagne. Elles ne sont ni vendues ni louées, et vous pouvez les supprimer à
    tout moment.
 6. **Sur quels appareils fonctionne Captivia ?** — Sur ordinateur, tablette et téléphone, dans le
-   navigateur. *Tant que l'app iOS n'est pas publiée* : sur iPhone, ajoutez Captivia à l'écran d'accueil
-   pour recevoir les notifications. *Par store en ligne* : l'app existe aussi pour Android et iOS, avec le même compte.
+   navigateur. *Tant que l'app iOS n'est pas publiée* : sur iPhone, les notifications demandent d'ajouter
+   Captivia à l'écran d'accueil, avec un compte pour y retrouver son carnet. *Par store en ligne* : l'app existe aussi pour Android et iOS, avec le même compte.
 
 ## 6. Micro-copies des boutons et liens
 
