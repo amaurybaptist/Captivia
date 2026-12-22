@@ -55,24 +55,56 @@ export function openExternal(url: string): boolean {
   return true;
 }
 
-type PreferencesApi = typeof import('@capacitor/preferences').Preferences;
-let preferencesPromise: Promise<PreferencesApi> | null = null;
+/**
+ * Module du plugin, chargé à la demande (le bundle web ne l'embarque pas). Toujours le MODULE, à
+ * déstructurer au point d'usage, jamais le plugin : c'est un Proxy qui répond à toute propriété, y
+ * compris `then`. Une promesse résolue avec lui le prend pour un « thenable » et n'aboutit jamais.
+ */
+const importPreferences = () => import('@capacitor/preferences');
 
-/** Chargé à la demande : le bundle web n'embarque pas le plugin. */
-function loadPreferences(): Promise<PreferencesApi> {
-  if (!preferencesPromise) {
-    preferencesPromise = import('@capacitor/preferences').then((m) => m.Preferences);
-  }
-  return preferencesPromise;
-}
+/** Écritures par clé depuis le lancement : une lecture native commencée avant ne doit pas les défaire. */
+const writes = new Map<string, number>();
+const countWrite = (key: string) => writes.set(key, (writes.get(key) ?? 0) + 1);
+const writesOf = (keys: readonly string[]) => keys.reduce((sum, key) => sum + (writes.get(key) ?? 0), 0);
 
 function persistNative(key: string, value: string | null): void {
   if (!isNative()) return;
-  loadPreferences()
-    .then((prefs) => (value === null ? prefs.remove({ key }) : prefs.set({ key, value })))
+  importPreferences()
+    .then(({ Preferences }) => (value === null ? Preferences.remove({ key }) : Preferences.set({ key, value })))
     .catch(() => {
       // Échec natif : le miroir localStorage garde la session pour la durée de vie de la WebView.
     });
+}
+
+/** Au-delà, l'app démarre avec localStorage : un pont natif muet ne doit pas retenir l'écran. */
+export const HYDRATE_TIMEOUT_MS = 2_000;
+
+/** Valeurs natives des clés, lues ensemble : jamais un jeton récent avec un ancien. */
+async function readNative(keys: readonly string[]): Promise<Array<[string, string | null]>> {
+  const { Preferences } = await importPreferences();
+  return Promise.all(
+    keys.map(async (key): Promise<[string, string | null]> => [key, (await Preferences.get({ key })).value]),
+  );
+}
+
+/** @returns vrai si une valeur native a été recopiée. */
+function applyNative(values: ReadonlyArray<[string, string | null]>): boolean {
+  let restored = false;
+  for (const [key, value] of values) {
+    try {
+      const local = localStorage.getItem(key);
+      if (value === null) {
+        // Session antérieure à Preferences (ou écrite avant l'hydratation) : on la persiste.
+        if (local !== null) persistNative(key, local);
+      } else if (value !== local) {
+        localStorage.setItem(key, value);
+        restored = true;
+      }
+    } catch {
+      // localStorage indisponible : rien à restaurer
+    }
+  }
+  return restored;
 }
 
 /**
@@ -88,33 +120,41 @@ export const tokenStorage = {
     return localStorage.getItem(key);
   },
   setItem(key: string, value: string): void {
+    countWrite(key);
     localStorage.setItem(key, value);
     persistNative(key, value);
   },
   removeItem(key: string): void {
+    countWrite(key);
     localStorage.removeItem(key);
     persistNative(key, null);
   },
-  /** Natif : restaure dans localStorage les clés persistées par Preferences. Sans effet sur le web. */
-  async hydrate(keys: readonly string[]): Promise<void> {
+  /**
+   * Natif : restaure dans localStorage les clés persistées par Preferences. Sans effet sur le web.
+   * Aboutit toujours, en `HYDRATE_TIMEOUT_MS` au plus (repli sur localStorage). Si la réponse native
+   * arrive après ce délai et que rien n'a été écrit entre-temps, elle est appliquée quand même et
+   * `onLate` prévient l'appelant : une session d'invité ne se retrouve pas autrement.
+   */
+  async hydrate(keys: readonly string[], onLate?: () => void): Promise<void> {
     if (!isNative()) return;
-    try {
-      const prefs = await loadPreferences();
-      for (const key of keys) {
-        const { value } = await prefs.get({ key });
-        try {
-          if (value !== null) localStorage.setItem(key, value);
-          else if (localStorage.getItem(key) !== null) {
-            // Session antérieure à Preferences (ou écrite avant l'hydratation) : on la persiste.
-            persistNative(key, localStorage.getItem(key));
-          }
-        } catch {
-          // localStorage indisponible : rien à restaurer
-        }
-      }
-    } catch {
-      // Plugin indisponible : on reste sur localStorage.
-    }
+    const before = writesOf(keys);
+    let timedOut = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const read = readNative(keys)
+      .then((values) => {
+        if (writesOf(keys) === before && applyNative(values) && timedOut) onLate?.();
+      })
+      .catch(() => {
+        // Plugin indisponible : on reste sur localStorage.
+      });
+    const guard = new Promise<void>((resolve) => {
+      timer = setTimeout(() => {
+        timedOut = true;
+        resolve();
+      }, HYDRATE_TIMEOUT_MS);
+    });
+    await Promise.race([read, guard]);
+    clearTimeout(timer);
   },
 };
 

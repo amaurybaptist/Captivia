@@ -13,7 +13,7 @@
  *   `GET /auth/me` renvoie `isPremium: true` (webhook RevenueCat), avec un délai borné
  *   (`waitForBackendPremium`). L'entitlement vu par le SDK n'ouvre jamais le Premium à lui seul.
  */
-import type { CustomerInfo, PurchasesOfferings, PurchasesPackage, PurchasesPlugin } from '@revenuecat/purchases-capacitor';
+import type { CustomerInfo, PurchasesOfferings, PurchasesPackage } from '@revenuecat/purchases-capacitor';
 import { getPlatform, isNative } from './platform';
 
 /** Entitlement qui ouvre le Premium : identique à `REVENUECAT_ENTITLEMENT_ID` côté backend. */
@@ -71,18 +71,11 @@ export function storeManageUrl(platform: StorePlatform | null = storePlatform())
 // Plugin et session RevenueCat
 // ---------------------------------------------------------------------------
 
-let pluginPromise: Promise<PurchasesPlugin> | null = null;
-
-/** Chargé à la demande : le bundle web n'embarque pas le plugin. */
-function loadPurchases(): Promise<PurchasesPlugin> {
-  if (!pluginPromise) {
-    pluginPromise = import('@revenuecat/purchases-capacitor').then((m) => m.Purchases);
-    pluginPromise.catch(() => {
-      pluginPromise = null;
-    });
-  }
-  return pluginPromise;
-}
+/**
+ * Module du plugin, chargé à la demande (absent du bundle web) et déstructuré au point d'usage : une
+ * promesse résolue avec `Purchases` lui-même n'aboutirait jamais (voir `platform.ts`).
+ */
+const importPurchases = () => import('@revenuecat/purchases-capacitor');
 
 /** Utilisateur RevenueCat courant (`User.id` Captivia), null si aucun compte n'est identifié. */
 let currentAppUserId: string | null = null;
@@ -98,7 +91,6 @@ function serial<T>(task: () => Promise<T>): Promise<T> {
 
 /** Réinitialise l'état du module (tests). */
 export function resetPurchasesForTests(): void {
-  pluginPromise = null;
   currentAppUserId = null;
   sdkConfigured = false;
   queue = Promise.resolve();
@@ -120,7 +112,7 @@ export async function configurePurchases(user: PurchasesUser | null | undefined)
   if (!apiKey) return false;
   return serial(async () => {
     if (currentAppUserId === user.id) return true;
-    const Purchases = await loadPurchases();
+    const { Purchases } = await importPurchases();
     if (!sdkConfigured) {
       // `configure` une seule fois par exécution native ; une WebView rechargée retrouve un SDK déjà configuré.
       const configured = await Purchases.isConfigured()
@@ -148,7 +140,7 @@ export async function logOutPurchases(): Promise<void> {
   await serial(async () => {
     if (!currentAppUserId) return;
     currentAppUserId = null;
-    const Purchases = await loadPurchases();
+    const { Purchases } = await importPurchases();
     await Purchases.logOut();
   }).catch(() => undefined);
 }
@@ -301,9 +293,10 @@ export class PurchasesNotReadyError extends Error {
   }
 }
 
-async function readyPlugin(user: PurchasesUser | null | undefined): Promise<PurchasesPlugin> {
+/** Module RevenueCat une fois le compte identifié. */
+async function readyModule(user: PurchasesUser | null | undefined) {
   if (!(await configurePurchases(user))) throw new PurchasesNotReadyError();
-  return loadPurchases();
+  return importPurchases();
 }
 
 function isEntitled(info: CustomerInfo | null | undefined): boolean {
@@ -328,7 +321,7 @@ export async function loadPaywall(user: PurchasesUser | null | undefined): Promi
   if (availability === 'missing-key') return { status: 'missing-key' };
   if (!user || user.isGuest) return { status: 'guest' };
   try {
-    const Purchases = await readyPlugin(user);
+    const { Purchases } = await readyModule(user);
     const offerings = await Purchases.getOfferings();
     return { status: 'ready', plans: plansFromOfferings(offerings) };
   } catch (error) {
@@ -346,7 +339,7 @@ export type StoreOutcome =
 /** Achète une formule. Une annulation n'est pas une erreur. Ne lève jamais. */
 export async function purchasePlan(user: PurchasesUser | null | undefined, plan: PaywallPlan): Promise<StoreOutcome> {
   try {
-    const Purchases = await readyPlugin(user);
+    const { Purchases } = await readyModule(user);
     const result = await Purchases.purchasePackage({ aPackage: plan.pkg });
     return { status: 'purchased', entitled: isEntitled(result?.customerInfo) };
   } catch (error) {
@@ -364,7 +357,7 @@ export type RestoreOutcome =
 /** « Restaurer mes achats » : rattache au compte les achats du compte store. Ne lève jamais. */
 export async function restorePlan(user: PurchasesUser | null | undefined): Promise<RestoreOutcome> {
   try {
-    const Purchases = await readyPlugin(user);
+    const { Purchases } = await readyModule(user);
     const { customerInfo } = await Purchases.restorePurchases();
     return isEntitled(customerInfo) ? { status: 'restored' } : { status: 'nothing' };
   } catch (error) {
@@ -384,7 +377,7 @@ export interface CustomerState {
 /** État client RevenueCat ; null sur le web, sans clé, pour un invité ou en cas d'erreur. */
 export async function getCustomerState(user: PurchasesUser | null | undefined): Promise<CustomerState | null> {
   try {
-    const Purchases = await readyPlugin(user);
+    const { Purchases } = await readyModule(user);
     const { customerInfo } = await Purchases.getCustomerInfo();
     return {
       entitled: isEntitled(customerInfo),

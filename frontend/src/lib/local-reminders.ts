@@ -134,15 +134,18 @@ export function staleReminderIds(previous: Iterable<number>, planned: readonly P
 // ---------------------------------------------------------------------------
 
 type LocalNotificationsApi = typeof import('@capacitor/local-notifications').LocalNotifications;
-type PreferencesApi = typeof import('@capacitor/preferences').Preferences;
 
-const loadNotifications = (): Promise<LocalNotificationsApi> =>
-  import('@capacitor/local-notifications').then((m) => m.LocalNotifications);
-const loadPreferences = (): Promise<PreferencesApi> => import('@capacitor/preferences').then((m) => m.Preferences);
+/**
+ * Modules des plugins, à déstructurer au point d'usage : une promesse résolue avec le plugin
+ * lui-même (un Proxy qui répond aussi à `then`) n'aboutit jamais, voir `platform.ts`.
+ */
+const importNotifications = () => import('@capacitor/local-notifications');
+const importPreferences = () => import('@capacitor/preferences');
 
 async function prefGet(key: string): Promise<string | null> {
   try {
-    return (await (await loadPreferences()).get({ key })).value;
+    const { Preferences } = await importPreferences();
+    return (await Preferences.get({ key })).value;
   } catch {
     return null;
   }
@@ -150,9 +153,9 @@ async function prefGet(key: string): Promise<string | null> {
 
 async function prefSet(key: string, value: string | null): Promise<void> {
   try {
-    const prefs = await loadPreferences();
-    if (value === null) await prefs.remove({ key });
-    else await prefs.set({ key, value });
+    const { Preferences } = await importPreferences();
+    if (value === null) await Preferences.remove({ key });
+    else await Preferences.set({ key, value });
   } catch {
     // stockage indisponible : la prochaine synchronisation repartira de zéro
   }
@@ -215,7 +218,8 @@ export type ReminderPermission = 'granted' | 'denied' | 'prompt';
 export async function getReminderPermission(): Promise<ReminderPermission> {
   if (!isNative()) return 'denied';
   try {
-    const { display } = await (await loadNotifications()).checkPermissions();
+    const { LocalNotifications } = await importNotifications();
+    const { display } = await LocalNotifications.checkPermissions();
     return display === 'granted' ? 'granted' : display === 'denied' ? 'denied' : 'prompt';
   } catch {
     return 'denied';
@@ -226,7 +230,8 @@ export async function getReminderPermission(): Promise<ReminderPermission> {
 export async function countScheduledReminders(): Promise<number> {
   if (!isNative()) return 0;
   try {
-    const { notifications } = await (await loadNotifications()).getPending();
+    const { LocalNotifications } = await importNotifications();
+    const { notifications } = await LocalNotifications.getPending();
     return notifications.filter((n) => (n.extra as { kind?: unknown } | undefined)?.kind === REMINDER_KIND).length;
   } catch {
     return 0;
@@ -237,8 +242,8 @@ export async function countScheduledReminders(): Promise<number> {
 export async function cancelAllLocalReminders(): Promise<void> {
   if (!isNative()) return;
   try {
-    const ln = await loadNotifications();
-    await cancelIds(ln, await managedPendingIds(ln));
+    const { LocalNotifications } = await importNotifications();
+    await cancelIds(LocalNotifications, await managedPendingIds(LocalNotifications));
   } catch {
     // plugin indisponible : rien à annuler
   }
@@ -364,12 +369,9 @@ async function doSync({ token, userId, texts, prompt = false, now = new Date() }
   const planned = candidates.slice(0, MAX_PENDING_REMINDERS);
 
   // 2. Permission : jamais demandée au lancement à froid ni sans soin à rappeler.
-  let ln: LocalNotificationsApi;
-  try {
-    ln = await loadNotifications();
-  } catch {
-    return { outcome: 'unsupported', count: 0, source };
-  }
+  const plugin = await importNotifications().catch(() => null);
+  if (!plugin) return { outcome: 'unsupported', count: 0, source };
+  const { LocalNotifications: ln } = plugin;
   let permission = (await ln.checkPermissions()).display;
   if (permission !== 'granted' && permission !== 'denied' && planned.length > 0) {
     const mayAsk = prompt === 'always' || (prompt === 'once' && (await prefGet(PREF_ASKED)) !== '1');
@@ -453,7 +455,8 @@ export async function requestReminderPermission(): Promise<ReminderPermission> {
   if (!isNative()) return 'denied';
   await markReminderPermissionAsked();
   try {
-    const { display } = await (await loadNotifications()).requestPermissions();
+    const { LocalNotifications } = await importNotifications();
+    const { display } = await LocalNotifications.requestPermissions();
     return display === 'granted' ? 'granted' : display === 'denied' ? 'denied' : 'prompt';
   } catch {
     return 'denied';
