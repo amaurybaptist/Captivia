@@ -24,7 +24,7 @@ const config: CapacitorConfig = {
   plugins: {
     LocalNotifications: {
       smallIcon: 'ic_stat_captivia',
-      iconColor: '#0aa678',
+      iconColor: '#2F5D46',
     },
     // Push natif (W6-07, FCM / APNs) : notification affichée aussi quand l'app est au premier plan.
     // Icône et couleur Android : meta-data `com.google.firebase.messaging.default_notification_*`

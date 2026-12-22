@@ -1,0 +1,105 @@
+import { useState } from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { ConnectionBoundary } from '../ConnectionBoundary';
+import { noteLive, noteServedFromStore, noteWriteRefused, resetOfflineStatusForTests } from '@/lib/offline/status';
+
+jest.unmock('next-intl');
+import { NextIntlClientProvider } from 'next-intl';
+import messages from '../../../../messages/fr.json';
+
+let pathname = '/agenda';
+jest.mock('@/i18n/navigation', () => ({ usePathname: () => pathname }));
+const keepPages = jest.fn();
+jest.mock('@/lib/service-worker', () => ({ keepPagesOffline: (path: string) => keepPages(path) }));
+
+const SAVED_AT = new Date(2026, 11, 21, 18, 5).getTime();
+let mounts = 0;
+function Page() {
+  useState(() => (mounts += 1));
+  return <input aria-label="note" />;
+}
+const tree = () => (
+  <NextIntlClientProvider locale="fr" messages={messages}>
+    <ConnectionBoundary>
+      <Page />
+    </ConnectionBoundary>
+  </NextIntlClientProvider>
+);
+const network = (online: boolean) => {
+  Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => online });
+  window.dispatchEvent(new Event(online ? 'online' : 'offline'));
+};
+
+beforeEach(() => {
+  mounts = 0;
+  pathname = '/agenda';
+  resetOfflineStatusForTests();
+  Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true });
+  keepPages.mockClear();
+});
+
+it('en ligne : rien', () => {
+  render(tree());
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});
+
+it('hors ligne : date des données affichées', () => {
+  render(tree());
+  act(() => network(false));
+  expect(screen.getByRole('status')).toHaveTextContent('Hors ligne. Ce que vous avez déjà ouvert reste lisible.');
+  act(() => noteServedFromStore(SAVED_AT));
+  expect(screen.getByRole('status')).toHaveTextContent('Hors ligne, données du 21 décembre à 18:05.');
+  // Rien à actualiser sans réseau.
+  expect(screen.queryByRole('button')).toBeNull();
+});
+
+it('API injoignable avec du réseau : la mention est différente et propose d’actualiser', () => {
+  render(tree());
+  act(() => noteServedFromStore(SAVED_AT));
+  expect(screen.getByRole('status')).toHaveTextContent('Captivia ne répond pas, données du 21 décembre à 18:05.');
+  fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }));
+  expect(mounts).toBe(2);
+});
+
+it('au retour du réseau, la page se met à jour seule', () => {
+  render(tree());
+  act(() => network(false));
+  act(() => noteServedFromStore(SAVED_AT));
+  act(() => {
+    network(true);
+    noteLive();
+  });
+  expect(mounts).toBe(2);
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});
+
+it('mais jamais pendant une saisie : le bouton attend', () => {
+  render(tree());
+  act(() => network(false));
+  act(() => noteServedFromStore(SAVED_AT));
+  fireEvent.input(screen.getByLabelText('note'), { target: { value: 'Kiwi a mangé' } });
+  act(() => {
+    network(true);
+    noteLive();
+  });
+  expect(mounts).toBe(1);
+  expect(screen.getByLabelText('note')).toHaveValue('Kiwi a mangé');
+  expect(screen.getByRole('status')).toHaveTextContent('De nouveau en ligne. Données affichées : 21 décembre à 18:05.');
+  expect(screen.getByRole('button', { name: 'Actualiser' })).toBeInTheDocument();
+});
+
+it('une écriture refusée est dite clairement, à chaque tentative', () => {
+  render(tree());
+  act(() => network(false));
+  act(() => noteWriteRefused());
+  expect(screen.getByRole('alert')).toHaveTextContent('Hors ligne : rien n’a été enregistré.');
+});
+
+it('la page ouverte est demandée au service worker une fois affichée', () => {
+  jest.useFakeTimers();
+  render(tree());
+  expect(keepPages).not.toHaveBeenCalled();
+  act(() => jest.advanceTimersByTime(3000));
+  expect(keepPages).toHaveBeenCalledWith(window.location.pathname);
+  jest.useRealTimers();
+});

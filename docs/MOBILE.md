@@ -87,10 +87,11 @@ Sans serveur, pas de middleware next-intl. Dans le bundle mobile, `i18n/routing.
 Capacitor sert `index.html` **racine** pour toute URL sans extension (démarrage, rechargement,
 navigation « dure »). L'amorce :
 
-- `/` → locale mémorisée (`localStorage['captivia.locale']`), sinon langue du téléphone, sinon `fr` ;
+- `/` et toute route inconnue → « Aujourd'hui » (`/<locale>/mes-animaux/`, `HOME_ROUTE`) : l'app n'a pas de page d'accueil commerciale
+  (`(marketing)/page.tsx` exclue de l'export, remplacée par un renvoi pour les liens internes vers `/`) ;
+- langue : locale mémorisée (`localStorage['captivia.locale']`), sinon langue du téléphone, sinon `fr` ;
 - `/<chemin>` sans locale → préfixé par cette locale ;
 - routes dynamiques web → routes à query (ci-dessous), en conservant la query et le hash ;
-- route inconnue → accueil de la locale ;
 - recharge `/<locale>/<page>/index.html`, puis le script injecté rétablit l'URL canonique
   (`history.replaceState` vers `/<locale>/<page>/`) **avant** l'hydratation du routeur Next.
 
@@ -223,7 +224,7 @@ lien vers un paiement web dans l'app (règle 3.1.1). Xcode : ajouter la capacit�
 
 `@capacitor/local-notifications` (W6-06) : rappels de routines, médicaments, vaccins et RDV programmés
 sur l'appareil, fonctionnent hors ligne. Icône Android `ic_stat_captivia` (silhouette blanche sur fond transparent, versionnée dans
-`mobile/android-template/res/drawable-*/` : à copier après `cap add android`, § 11.2), couleur `#0aa678` (`capacitor.config.ts`). Android 13+ :
+`mobile/android-template/res/drawable-*/` : à copier après `cap add android`, § 11.2), couleur `#2F5D46` (`capacitor.config.ts`). Android 13+ :
 demander `POST_NOTIFICATIONS` ; Android 14+ : `SCHEDULE_EXACT_ALARM` seulement si nécessaire. Le push
 distant (FCM/APNs, W6-07) complète ces rappels : § 7.3.
 
@@ -405,7 +406,7 @@ couverture retenue.
     android:value="captivia-reminders-v2" />
 ```
 
-  avec `<color name="captivia_notification">#0AA678</color>` dans `res/values/colors.xml`. Le canal
+  avec `<color name="captivia_notification">#2F5D46</color>` dans `res/values/colors.xml`. Le canal
   `captivia-reminders-v2` (visibilité privée) est créé par l'app (§ 7.1) et l'API l'indique dans
   chaque message (`android.notification.channel_id`) ; `POST_NOTIFICATIONS` est déjà déclarée.
 
@@ -681,9 +682,9 @@ l'outil). Il télécharge `@capacitor/assets` à la volée ; rien n'est ajouté 
 changement du logo, puis commiter les ressources générées dans `mobile/android` et `mobile/ios`.
 
 **Logo maître (D-15)** : quand le designer livre le logo définitif, remplacer le motif dans
-`scripts/make-mobile-assets.mjs` (constantes `LEAF_*`) **ou** déposer ses PNG dans `mobile/assets/` sans relancer
-le script ; régénérer ensuite les icônes web (`src/app/icon.png`, `apple-icon.png`, `public/icons/*`,
-`public/badge.png`, voir `public/brand/README.md`).
+`scripts/brand-mark.mjs` (constantes `LEAF_*`) **ou** déposer ses PNG dans `mobile/assets/` sans relancer
+le script ; régénérer ensuite les icônes et les manifestes du site avec `npm run assets:web`
+(voir `public/brand/README.md`).
 
 ### 11.2 Icône de notification Android
 

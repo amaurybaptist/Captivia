@@ -1405,7 +1405,8 @@
     "speciesSearchDescription": "Cerca una specie e apri la sua scheda: alimentazione, habitat, comportamento, salute e normativa, con le fonti.",
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "offlineTitle": "Senza rete"
   },
   "agenda": {
     "title": "Agenda delle cure",
@@ -1566,9 +1567,6 @@
     "deleteGuestHint": "Nessuna password da inserire: stai usando Captivia senza account.",
     "loginGuestWarning": "Stai usando Captivia senza account. Accedere apre un altro account: i dati di questa sessione non vi vengono aggiunti.",
     "loginGuestUpgrade": "Crea un account con questi dati",
-    "welcomeTitle": "Benvenuto in Captivia",
-    "welcomeText": "Inizia subito, senza e-mail né password: 1 animale, il suo libretto sanitario, i promemoria e l'agenda.",
-    "welcomeLater": "Più tardi",
     "upgradeDoneTitle": "Il tuo libretto è al sicuro",
     "keptLabel": "Cosa ti segue",
     "keptTitle": "Il tuo animale ti segue, con tutto il suo libretto",
@@ -2531,7 +2529,9 @@
     "invalid": "Alcuni dati non sono validi. Controlla il modulo.",
     "notFound": "Elemento non trovato. Potrebbe essere stato eliminato.",
     "tooManyRequests": "Troppi tentativi di fila. Attendi un minuto prima di riprovare.",
-    "generic": "Qualcosa non ha funzionato. Riprova tra un istante."
+    "generic": "Qualcosa non ha funzionato. Riprova tra un istante.",
+    "offlineWrite": "Senza rete: non è stato salvato nulla. Riprova quando torna la connessione.",
+    "offlineRead": "Senza rete: queste informazioni non sono ancora state aperte su questo dispositivo."
   },
   "guides": {
     "title": "Guide per l’allestimento",
@@ -3320,5 +3320,27 @@
     "guides": "Guide",
     "quiz": "Quiz",
     "dangers": "Pericoli"
+  },
+  "offline": {
+    "saved": "Senza rete, dati del {date}.",
+    "notice": "Senza rete. Ciò che hai già aperto resta leggibile.",
+    "unreachable": "Captivia non risponde, dati del {date}.",
+    "back": "Di nuovo in rete. Dati mostrati: {date}.",
+    "refresh": "Aggiorna",
+    "pageTitle": "Pagina non disponibile senza rete",
+    "pageText": "Captivia conserva su questo dispositivo le pagine che hai già aperto. Questa comparirà appena torna la rete.",
+    "pageLinks": "Da leggere senza rete"
+  },
+  "pwa": {
+    "name": "Captivia, libretto sanitario per animali",
+    "description": "Vaccini, terapie, pesate e appuntamenti dei tuoi animali, con promemoria al momento giusto e schede per specie.",
+    "shotToday": "La giornata dei tuoi animali",
+    "shotAgenda": "L’agenda delle cure",
+    "shotRecord": "La scheda di un animale",
+    "installTitle": "Captivia nella schermata Home",
+    "installText": "L’app si apre sulla giornata dei tuoi animali e il loro libretto resta leggibile senza rete.",
+    "installAction": "Installa",
+    "installSteps": "Tocca Condividi, poi «Aggiungi alla schermata Home».",
+    "installDismiss": "Non proporre più"
   }
 }

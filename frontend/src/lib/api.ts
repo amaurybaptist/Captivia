@@ -2,6 +2,8 @@ import { API_URL } from './config';
 import type { CarnetExport } from './carnet';
 import { refreshAccessToken } from './session';
 import { notifyCareScheduled } from './care-events';
+import { offlineRead } from './offline/reads';
+import { isOffline, noteLive, noteWriteRefused } from './offline/status';
 
 const NETWORK_ERROR_MESSAGES = ['Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource'];
 
@@ -9,10 +11,25 @@ const NETWORK_ERROR_MESSAGES = ['Failed to fetch', 'Load failed', 'NetworkError 
 export function getApiBase(): string { return API_URL; }
 
 export const BACKEND_UNAVAILABLE_MESSAGE =
-  'Le service est momentanément indisponible. Veuillez réessayer dans quelques instants.';
+  'Le service est momentanément indisponible. Réessayez dans quelques instants.';
 
 function isNetworkError(err: unknown): boolean {
   return err instanceof TypeError && NETWORK_ERROR_MESSAGES.some((m) => (err as Error).message?.includes(m));
+}
+
+/**
+ * L'appareil se sait sans réseau. Même message que `BACKEND_UNAVAILABLE_MESSAGE` : tout ce qui traite
+ * déjà un service injoignable traite aussi ce cas ; `errorKey` choisit le texte plus précis.
+ */
+export class OfflineError extends Error {
+  /** Écriture refusée (rien n'a été envoyé ni mis en attente), sinon lecture jamais conservée. */
+  readonly write: boolean;
+
+  constructor(write: boolean) {
+    super(BACKEND_UNAVAILABLE_MESSAGE);
+    this.name = 'OfflineError';
+    this.write = write;
+  }
 }
 
 /** Indique si l’erreur correspond à un backend injoignable (pour affichage soft dans l’UI). */
@@ -132,11 +149,20 @@ function withBearer(init: RequestInit | undefined, token: string): RequestInit {
   return { ...init, headers: next };
 }
 
+function isWrite(init?: RequestInit): boolean {
+  return !['GET', 'HEAD'].includes((init?.method ?? 'GET').toUpperCase());
+}
+
 async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: number): Promise<Response> {
   try {
     return await fetch(url, { ...init, signal: init?.signal ?? timeoutSignal(timeoutMs) });
   } catch (err) {
     if (isNetworkError(err) || isTimeoutError(err)) {
+      if (isOffline()) {
+        const write = isWrite(init);
+        if (write) noteWriteRefused();
+        throw new OfflineError(write);
+      }
       throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
     }
     throw err;
@@ -150,7 +176,7 @@ async function rawFetch(url: string, init: RequestInit | undefined, timeoutMs: n
  * tour, un vrai refresh est tenté, une seule fois. Session révoquée → `auth:logout` ; refresh en
  * échec passager (réseau, 5xx) → `BACKEND_UNAVAILABLE_MESSAGE`, sans déconnexion.
  */
-async function safeFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
+async function sessionFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
   const { timeoutMs = REQUEST_TIMEOUT_MS, logoutOn401 } = options;
   const response = await rawFetch(url, init, timeoutMs);
   if (response.status !== 401 || !(logoutOn401 ?? hasAuthorization(init))) {
@@ -177,6 +203,55 @@ function refreshFailed(revoked: boolean, response: Response): Response {
   if (!revoked) throw new Error(BACKEND_UNAVAILABLE_MESSAGE);
   notifyUnauthorized();
   return response;
+}
+
+/** Réponses d'un relais quand l'API est arrêtée ou redémarre. */
+const GATEWAY_STATUSES = [502, 503, 504];
+/** Au-delà, une copie conservée s'affiche sans attendre la fin de la requête (API en veille, réseau faible). */
+export const SLOW_READ_MS = 5_000;
+/** Dernière écriture réussie : une copie plus ancienne ne remplace pas une réponse simplement lente. */
+let lastWriteAt = 0;
+
+/**
+ * `sessionFetch`, avec la lecture hors ligne (docs/OFFLINE.md) : une réponse utile est conservée sur
+ * l'appareil, et rendue si l'API ne répond pas. Réseau d'abord : la copie n'est jamais préférée à une
+ * réponse, et une réponse 4xx reste une réponse. Les écritures ne sont ni conservées ni rejouées.
+ */
+async function safeFetch(url: string, init?: RequestInit, options: RequestOptions = {}): Promise<Response> {
+  const read = offlineRead(url, init?.method, bearerOf(init));
+  if (!read) {
+    const response = await sessionFetch(url, init, options);
+    if (!GATEWAY_STATUSES.includes(response.status)) noteLive();
+    if (response.ok && isWrite(init)) lastWriteAt = Date.now();
+    return response;
+  }
+
+  let settled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const live = (async () => {
+    try {
+      const response = await sessionFetch(url, init, options);
+      if (GATEWAY_STATUSES.includes(response.status)) return (await read.recall()) ?? response;
+      noteLive();
+      if (response.status === 200 && typeof response.clone === 'function') void read.remember(response.clone());
+      return response;
+    } catch (err) {
+      const held = isBackendUnavailable(err) ? await read.recall() : null;
+      if (held) return held;
+      throw err;
+    } finally {
+      settled = true;
+      clearTimeout(timer);
+    }
+  })();
+  const slow = new Promise<Response>((resolve) => {
+    timer = setTimeout(async () => {
+      if (settled) return;
+      const held = await read.recall(lastWriteAt);
+      if (held) resolve(held);
+    }, SLOW_READ_MS);
+  });
+  return Promise.race([live, slow]);
 }
 
 /**

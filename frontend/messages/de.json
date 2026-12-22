@@ -1405,7 +1405,8 @@
     "speciesSearchDescription": "Suchen Sie eine Art und öffnen Sie ihren Steckbrief: Ernährung, Haltung, Verhalten, Gesundheit und Rechtslage, mit Quellen.",
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "offlineTitle": "Offline"
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -1566,9 +1567,6 @@
     "deleteGuestHint": "Kein Passwort erforderlich: Sie nutzen Captivia ohne Konto.",
     "loginGuestWarning": "Sie nutzen Captivia ohne Konto. Die Anmeldung öffnet ein anderes Konto: Die Daten dieser Sitzung werden ihm nicht hinzugefügt.",
     "loginGuestUpgrade": "Mit diesen Daten ein Konto erstellen",
-    "welcomeTitle": "Willkommen bei Captivia",
-    "welcomeText": "Starte jetzt, ohne E-Mail und Passwort: 1 Tier, sein Gesundheitsheft, Erinnerungen und Pflegekalender.",
-    "welcomeLater": "Später",
     "upgradeDoneTitle": "Ihr Heft ist in Sicherheit",
     "keptLabel": "Was Sie mitnehmen",
     "keptTitle": "Ihr Tier kommt mit, samt seinem ganzen Heft",
@@ -2531,7 +2529,9 @@
     "invalid": "Einige Angaben sind ungültig. Bitte prüfen Sie das Formular.",
     "notFound": "Dieser Eintrag wurde nicht gefunden. Möglicherweise wurde er gelöscht.",
     "tooManyRequests": "Zu viele Versuche hintereinander. Warten Sie eine Minute, bevor Sie es erneut versuchen.",
-    "generic": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal."
+    "generic": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+    "offlineWrite": "Keine Verbindung: Es wurde nichts gespeichert. Wiederholen Sie den Vorgang, sobald das Netz zurück ist.",
+    "offlineRead": "Keine Verbindung: Diese Angaben wurden auf diesem Gerät noch nicht geöffnet."
   },
   "guides": {
     "title": "Einrichtungsratgeber",
@@ -3320,5 +3320,27 @@
     "guides": "Ratgeber",
     "quiz": "Quiz",
     "dangers": "Gefahren"
+  },
+  "offline": {
+    "saved": "Offline, Stand vom {date}.",
+    "notice": "Offline. Was Sie bereits geöffnet haben, bleibt lesbar.",
+    "unreachable": "Captivia antwortet nicht, Stand vom {date}.",
+    "back": "Wieder online. Angezeigter Stand: {date}.",
+    "refresh": "Aktualisieren",
+    "pageTitle": "Seite offline nicht verfügbar",
+    "pageText": "Captivia bewahrt auf diesem Gerät die Seiten auf, die Sie bereits geöffnet haben. Diese hier erscheint, sobald das Netz zurück ist.",
+    "pageLinks": "Ohne Netz lesbar"
+  },
+  "pwa": {
+    "name": "Captivia, Gesundheitsheft für Tiere",
+    "description": "Impfungen, Behandlungen, Gewicht und Termine Ihrer Tiere, mit rechtzeitigen Erinnerungen und Steckbriefen je Art.",
+    "shotToday": "Der Tag Ihrer Tiere",
+    "shotAgenda": "Der Pflegekalender",
+    "shotRecord": "Die Akte eines Tieres",
+    "installTitle": "Captivia auf Ihrem Startbildschirm",
+    "installText": "Die App öffnet sich mit dem Tag Ihrer Tiere, und ihr Heft bleibt auch ohne Netz lesbar.",
+    "installAction": "Installieren",
+    "installSteps": "Tippen Sie auf „Teilen“, dann auf „Zum Home-Bildschirm“.",
+    "installDismiss": "Nicht mehr vorschlagen"
   }
 }

@@ -1405,7 +1405,8 @@
     "speciesSearchDescription": "Pesquise uma espécie e abra a sua ficha: alimentação, habitat, comportamento, saúde e legislação, com fontes.",
     "communityTitle": "Comunidade",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "offlineTitle": "Sem ligação"
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -1566,9 +1567,6 @@
     "deleteGuestHint": "Nenhuma palavra-passe a introduzir: está a usar a Captivia sem conta.",
     "loginGuestWarning": "Está a usar a Captivia sem conta. Iniciar sessão abre outra conta: os dados desta sessão não lhe são adicionados.",
     "loginGuestUpgrade": "Criar uma conta com estes dados",
-    "welcomeTitle": "Bem-vindo à Captivia",
-    "welcomeText": "Comece agora, sem e-mail nem palavra-passe: 1 animal, o seu boletim de saúde, lembretes e agenda.",
-    "welcomeLater": "Mais tarde",
     "upgradeDoneTitle": "O seu caderno está em segurança",
     "keptLabel": "O que vem consigo",
     "keptTitle": "O seu animal vem consigo, com todo o caderno",
@@ -2531,7 +2529,9 @@
     "invalid": "Alguns dados não são válidos. Verifique o formulário.",
     "notFound": "Não encontrámos este elemento. Pode ter sido eliminado.",
     "tooManyRequests": "Demasiadas tentativas seguidas. Aguarde um minuto antes de tentar novamente.",
-    "generic": "Ocorreu um erro. Tente novamente dentro de instantes."
+    "generic": "Ocorreu um erro. Tente novamente dentro de instantes.",
+    "offlineWrite": "Sem ligação: nada foi guardado. Repita quando a rede voltar.",
+    "offlineRead": "Sem ligação: estas informações ainda não foram abertas neste dispositivo."
   },
   "guides": {
     "title": "Guias de instalação",
@@ -3320,5 +3320,27 @@
     "guides": "Guias",
     "quiz": "Quiz",
     "dangers": "Perigos"
+  },
+  "offline": {
+    "saved": "Sem ligação, dados de {date}.",
+    "notice": "Sem ligação. O que já abriu continua legível.",
+    "unreachable": "O Captivia não responde, dados de {date}.",
+    "back": "De novo em linha. Dados apresentados: {date}.",
+    "refresh": "Atualizar",
+    "pageTitle": "Página não disponível sem ligação",
+    "pageText": "O Captivia guarda neste dispositivo as páginas que já abriu. Esta será apresentada assim que a rede voltar.",
+    "pageLinks": "Para ler sem ligação"
+  },
+  "pwa": {
+    "name": "Captivia, boletim de saúde animal",
+    "description": "Vacinas, tratamentos, pesagens e consultas dos seus animais, com lembretes a tempo e fichas por espécie.",
+    "shotToday": "O dia dos seus animais",
+    "shotAgenda": "A agenda de cuidados",
+    "shotRecord": "A ficha de um animal",
+    "installTitle": "Captivia no seu ecrã principal",
+    "installText": "A app abre no dia dos seus animais e o boletim deles continua legível sem ligação.",
+    "installAction": "Instalar",
+    "installSteps": "Toque em Partilhar e depois em «Adicionar ao ecrã principal».",
+    "installDismiss": "Não voltar a sugerir"
   }
 }

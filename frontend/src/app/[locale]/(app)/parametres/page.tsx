@@ -9,6 +9,7 @@ import { isGuestUser } from '@/lib/guest';
 import { languageNames } from '@/components/LanguageSelector';
 import { GuestEntry } from '@/components/guest/GuestEntry';
 import { GuestSaveBanner } from '@/components/guest/GuestSaveBanner';
+import { InstallCard } from '@/components/install/InstallApp';
 import { ThemePreference } from '@/components/ThemePreference';
 import { Badge, Button, Card, PremiumBadge, SectionHeader, Skeleton, SkeletonGroup } from '@/components/ui';
 
@@ -78,6 +79,7 @@ export default function ParametresPage() {
       <GuestSaveBanner dismissible={false} />
       <SectionHeader title={t('settings.title')} description={t('settings.lead')} />
       <Card><ThemePreference /></Card>
+      <InstallCard />
 
       <div className="grid gap-8 md:grid-cols-12">
         <nav aria-label={t('settings.sectionsLabel')} className="md:col-span-8">

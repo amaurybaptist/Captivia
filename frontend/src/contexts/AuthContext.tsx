@@ -15,6 +15,7 @@ import {
   removeStorage,
   writeStorage,
 } from '@/lib/session';
+import { forgetOfflineData } from '@/lib/offline/reads';
 import { unsubscribeFromPush } from '@/lib/web-push';
 import { PUSH_TOKEN_KEY, currentNativePushToken, unregisterNativePush } from '@/lib/native-push';
 
@@ -59,6 +60,8 @@ function clearStoredSession() {
   removeStorage(TOKEN_KEY);
   removeStorage(REFRESH_TOKEN_KEY);
   removeStorage(USER_KEY);
+  // Après le retrait du jeton : une réponse encore en route ne peut plus rien réécrire.
+  void forgetOfflineData();
   // W6-07 : session terminée sans passer par `logout()` (401 / `auth:logout`, session révoquée au
   // lancement…) : le jeton de push de l'appareil, encore connu, est invalidé auprès de FCM / APNs
   // (le serveur, injoignable avec cette session, le purgera sur UNREGISTERED). Après `logout()`,
@@ -199,6 +202,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           };
         }
       } else {
+        void forgetOfflineData(storedUser.id);
         // Hydratation depuis localStorage : uniquement après le montage (indisponible côté serveur,
         // un initialiseur d'état provoquerait un écart d'hydratation SSR/client).
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -272,6 +276,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     writeStorage(USER_KEY, JSON.stringify(newUser));
     if (newRefreshToken) writeStorage(REFRESH_TOKEN_KEY, newRefreshToken);
     else removeStorage(REFRESH_TOKEN_KEY);
+    void forgetOfflineData(newUser.id);
   };
 
   const updateToken = (newToken: string, newRefreshToken?: string) => {

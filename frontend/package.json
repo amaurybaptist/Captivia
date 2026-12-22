@@ -13,7 +13,9 @@
     "build:mobile": "node scripts/build-mobile.mjs",
     "assets:mobile:sources": "node scripts/make-mobile-assets.mjs",
     "assets:mobile": "npx @capacitor/assets generate --assetPath mobile/assets --iosProject mobile/ios/App --androidProject mobile/android",
+    "assets:web": "node scripts/make-web-app.mjs",
     "screenshots:store": "node scripts/store-screenshots.mjs",
+    "screenshots:pwa": "node scripts/store-screenshots.mjs --pwa && node scripts/make-web-app.mjs --manifests",
     "store:check": "node scripts/check-store-texts.mjs",
     "test:notifications:local": "node scripts/check-notifications-local.mjs"
   },

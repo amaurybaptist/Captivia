@@ -1405,7 +1405,8 @@
     "speciesSearchDescription": "Cherchez une espèce et ouvrez sa fiche : alimentation, habitat, comportement, santé et réglementation, sources à l'appui.",
     "communityTitle": "Communauté",
     "habitatTitle": "Atelier d’habitat : aquarium et terrarium en 3D",
-    "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte."
+    "habitatDescription": "Aquarium ou terrarium à l’échelle en 3D, réglages selon la taille de la cuve et liste du matériel, sources à l’appui. Ouvert sans compte.",
+    "offlineTitle": "Hors ligne"
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -1566,9 +1567,6 @@
     "deleteGuestHint": "Aucun mot de passe à saisir : vous utilisez Captivia sans compte.",
     "loginGuestWarning": "Vous utilisez Captivia sans compte. Se connecter ouvre un autre compte : les données de cette session n'y sont pas ajoutées.",
     "loginGuestUpgrade": "Créer un compte avec ces données",
-    "welcomeTitle": "Bienvenue dans Captivia",
-    "welcomeText": "Commencez maintenant, sans e-mail ni mot de passe : 1 animal, son carnet de santé, ses rappels et son agenda.",
-    "welcomeLater": "Plus tard",
     "upgradeDoneTitle": "Votre carnet est à l’abri",
     "keptLabel": "Ce qui vous suit",
     "keptTitle": "Votre animal vous suit, avec tout son carnet",
@@ -2531,7 +2529,9 @@
     "invalid": "Certaines informations ne sont pas valides. Vérifiez le formulaire.",
     "notFound": "Cet élément est introuvable. Il a peut-être été supprimé.",
     "tooManyRequests": "Trop de tentatives d'affilée. Patientez une minute avant de réessayer.",
-    "generic": "Une erreur est survenue. Réessayez dans un instant."
+    "generic": "Une erreur est survenue. Réessayez dans un instant.",
+    "offlineWrite": "Hors ligne : rien n’a été enregistré. Recommencez une fois le réseau revenu.",
+    "offlineRead": "Hors ligne : ces informations n’ont pas encore été ouvertes sur cet appareil."
   },
   "guides": {
     "title": "Guides d’aménagement",
@@ -3320,5 +3320,27 @@
     "guides": "Guides",
     "quiz": "Quiz",
     "dangers": "Dangers"
+  },
+  "offline": {
+    "saved": "Hors ligne, données du {date}.",
+    "notice": "Hors ligne. Ce que vous avez déjà ouvert reste lisible.",
+    "unreachable": "Captivia ne répond pas, données du {date}.",
+    "back": "De nouveau en ligne. Données affichées : {date}.",
+    "refresh": "Actualiser",
+    "pageTitle": "Page non disponible hors ligne",
+    "pageText": "Captivia garde sur cet appareil les pages que vous y avez déjà ouvertes. Celle-ci s’affichera dès que le réseau revient.",
+    "pageLinks": "À lire sans réseau"
+  },
+  "pwa": {
+    "name": "Captivia, carnet de santé animal",
+    "description": "Vaccins, traitements, pesées et rendez-vous de vos animaux, avec les rappels au bon moment et des fiches par espèce.",
+    "shotToday": "La journée de vos animaux",
+    "shotAgenda": "L’agenda des soins",
+    "shotRecord": "La fiche d’un animal",
+    "installTitle": "Captivia sur votre écran d’accueil",
+    "installText": "L’app s’ouvre sur la journée de vos animaux, et leur carnet reste lisible sans réseau.",
+    "installAction": "Installer",
+    "installSteps": "Touchez Partager, puis « Sur l’écran d’accueil ».",
+    "installDismiss": "Ne plus proposer"
   }
 }

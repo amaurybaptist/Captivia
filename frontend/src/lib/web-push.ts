@@ -3,14 +3,14 @@
  * (`pushManager.subscribe` avec la clé VAPID du backend) et désinscription.
  *
  * Web uniquement : sur l'app native (Capacitor), le push passe par les services natifs
- * (W6) et aucun service worker n'est enregistré. Rien ici ne s'exécute au chargement :
- * le service worker n'est enregistré qu'à la première activation par l'utilisateur
- * (la permission est demandée sur un clic, jamais automatiquement).
+ * (W6) et aucun service worker n'est enregistré. La permission est demandée sur un clic,
+ * jamais automatiquement.
  */
 import { authFetch } from '@/lib/api';
 import { API_URL } from '@/lib/config';
+import { SERVICE_WORKER_URL, registerServiceWorker } from '@/lib/service-worker';
 
-export const SERVICE_WORKER_URL = '/sw.js';
+export { SERVICE_WORKER_URL };
 
 /** Avec ou sans abonnement actif dans CE navigateur, et pourquoi pas le cas échéant. */
 export type PushStatus =
@@ -167,7 +167,7 @@ export async function subscribeToPush(
     if (permission === 'denied') return { status: 'denied' };
     if (permission !== 'granted') return { status: 'dismissed' };
 
-    await navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope: '/' });
+    await registerServiceWorker();
     const registration = await navigator.serviceWorker.ready;
 
     let subscription = await registration.pushManager.getSubscription();

@@ -444,6 +444,12 @@
 .bottom-safe {
   bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
+/* Dans l'app sur téléphone : au-dessus de la barre d'onglets. */
+@media (max-width: 1023.98px) {
+  html:has(.app-shell__tabbar) .bottom-safe {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
 
 /* Mouvement réduit : transitions et animations neutralisées. */
 @media (prefers-reduced-motion: reduce) {

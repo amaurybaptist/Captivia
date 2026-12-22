@@ -34,7 +34,8 @@ describe('LocaleLayout theme bootstrap', () => {
     const bodyChildren = body.children.filter((child): child is ts.JsxElement | ts.JsxSelfClosingElement =>
       ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child),
     );
-    expect(bodyChildren.slice(0, 2).map(jsxTag)).toEqual(['Script', 'NextIntlClientProvider']);
+    // Second script : invitation d'installation captée tôt et démarrage de l'app installée.
+    expect(bodyChildren.slice(0, 3).map(jsxTag)).toEqual(['Script', 'Script', 'NextIntlClientProvider']);
 
     const script = bodyChildren[0];
     const attributes = ts.isJsxSelfClosingElement(script) ? script.attributes.properties : script.openingElement.attributes.properties;

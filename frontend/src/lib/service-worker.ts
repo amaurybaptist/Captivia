@@ -1,0 +1,35 @@
+/**
+ * Service worker du site (public/sw.js), partagé par les notifications et la lecture hors ligne.
+ * Jamais dans l'app native, dont les pages sont embarquées.
+ */
+import { IS_MOBILE_BUILD, isNative } from './platform';
+
+/** En développement, il ne traite que les notifications : conserver des pages gênerait la recompilation. */
+export const SERVICE_WORKER_URL = process.env.NODE_ENV === 'development' ? '/sw.js?dev' : '/sw.js';
+
+const supported = () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !IS_MOBILE_BUILD && !isNative();
+
+export function registerServiceWorker(): Promise<ServiceWorkerRegistration> {
+  return navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope: '/' });
+}
+
+/** Écrans principaux, toujours lisibles hors ligne une fois l'app ouverte. */
+const CORE_PAGES = ['/mes-animaux', '/agenda', '/especes', '/hors-ligne'];
+
+/** Demande au service worker de garder la page ouverte et les écrans principaux. */
+export async function keepPagesOffline(pathname: string): Promise<void> {
+  if (!supported() || process.env.NODE_ENV === 'development') return;
+  // Économiseur de données : ne garder que ce qui se charge de toute façon.
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const prefix = /^\/(?:en|es|de|it|pt)(?=\/|$)/.exec(pathname)?.[0] ?? '';
+  try {
+    await registerServiceWorker();
+    const { active } = await navigator.serviceWorker.ready;
+    active?.postMessage({
+      type: 'captivia:keep-pages',
+      pages: connection?.saveData ? [`${prefix}/hors-ligne`] : [pathname, ...CORE_PAGES.map((page) => prefix + page)],
+    });
+  } catch {
+    // Navigation privée ou stockage bloqué : l'app fonctionne en ligne.
+  }
+}

@@ -30,7 +30,7 @@ export const NATIVE_PUSH_KIND = 'captivia-push';
 export const ANDROID_CHANNEL_ID = 'captivia-reminders-v2';
 /** Icône de notification Android (`mobile/android-template/res/drawable-*`). */
 export const ANDROID_SMALL_ICON = 'ic_stat_captivia';
-export const ANDROID_ICON_COLOR = '#0aa678';
+export const ANDROID_ICON_COLOR = '#2F5D46';
 /**
  * Budget du canal natif pour UNE exécution du scheduler (revue de sécurité, constat 5) : au-delà,
  * les envois natifs restants sont sautés pour ce tick (e-mail et Web Push continuent).

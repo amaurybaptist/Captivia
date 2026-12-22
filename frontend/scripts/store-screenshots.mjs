@@ -10,6 +10,9 @@
  * Pages : Aujourd'hui · fiche animal · carnet · agenda · fiche espèce · ajout d'un animal.
  * Tailles : iPhone 6,9" (1320×2868) · iPhone 6,5" (1284×2778) · Play téléphone (1080×1920).
  *
+ * Avec `--pwa` (`npm run screenshots:pwa`) : captures du manifeste web (fenêtre d'installation), en six
+ * langues, écrites en WebP dans `public/images/pwa/`.
+ *
  * Options :
  *   --out <dossier>      destination (défaut : <tmp>/captivia-store-shots) ; rien n'est écrit dans le dépôt
  *   --locales fr,en      langues de l'interface (défaut : fr). La fiche espèce vient de l'API (en français) :
@@ -41,7 +44,8 @@ const opt = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const OUT = path.resolve(opt('out', path.join(os.tmpdir(), 'captivia-store-shots')));
-const LOCALES = opt('locales', 'fr').split(',');
+const PWA = args.includes('--pwa');
+const LOCALES = opt('locales', PWA ? 'fr,en,es,de,it,pt' : 'fr').split(',');
 const ONLY = opt('only', '') ? opt('only', '').split(',') : null;
 const PORT = Number(opt('port', '4410'));
 const BASE = `http://localhost:${PORT}`;
@@ -51,11 +55,17 @@ globalThis.__dirname = path.join(frontendDir, 'e2e', 'support');
 const { installMockApi, API_ORIGIN, PHOTO_ORIGIN } = await import(path.join(frontendDir, 'e2e', 'support', 'mock-api.ts'));
 
 /** Tailles de capture : pixels de sortie = viewport CSS × facteur d'échelle. */
-const SIZES = [
+const STORE_SIZES = [
   { dir: 'iphone-6.9', width: 440, height: 956, scale: 3 }, // 1320 × 2868
   { dir: 'iphone-6.5', width: 428, height: 926, scale: 3 }, // 1284 × 2778
   { dir: 'play', width: 360, height: 640, scale: 3 }, // 1080 × 1920
 ];
+/** Captures du manifeste web, citées par scripts/make-web-app.mjs. */
+const PWA_SIZES = [
+  { dir: 'narrow', width: 390, height: 844, scale: 2, pages: ['aujourdhui', 'agenda', 'animal'] },
+  { dir: 'wide', width: 1280, height: 800, scale: 1, desktop: true, pages: ['aujourdhui'] },
+];
+const SIZES = PWA ? PWA_SIZES : STORE_SIZES;
 
 // --- Jeu de données --------------------------------------------------------------------------------
 
@@ -125,6 +135,106 @@ const COPY = {
     foodNotes: 'Since the spay.',
     medication: { name: 'Flea and tick treatment', dose: '1', unit: 'pipette' },
     search: 'bearded',
+  },
+  es: {
+    user: 'camila@example.com',
+    sexMochi: 'female',
+    notes: null,
+    care: {
+      vermifuge: 'Desparasitación',
+      tcl: 'Trivalente felina',
+      rage: 'Rabia',
+      feed: 'Pienso de la noche',
+      brush: 'Cepillado',
+      vet: 'Revisión anual',
+      weigh: 'Pesaje',
+      uv: 'Cambiar el tubo UVB',
+      mist: 'Pulverización',
+      detailFeed: '45 g',
+    },
+    vet: 'Dra. Martín',
+    vetReason: 'Revisión anual',
+    recordTitle: 'Revisión anual',
+    recordNotes: 'Peso estable, dientes limpios.',
+    foodTitle: 'Pienso para esterilizados',
+    foodNotes: 'Desde la esterilización.',
+    medication: { name: 'Antiparasitario', dose: '1', unit: 'pipeta' },
+    search: 'pogona',
+  },
+  de: {
+    user: 'camilla@example.com',
+    sexMochi: 'female',
+    notes: null,
+    care: {
+      vermifuge: 'Entwurmung',
+      tcl: 'Katzenschnupfen und -seuche',
+      rage: 'Tollwut',
+      feed: 'Trockenfutter am Abend',
+      brush: 'Bürsten',
+      vet: 'Jahreskontrolle',
+      weigh: 'Wiegen',
+      uv: 'UVB-Röhre wechseln',
+      mist: 'Besprühen',
+      detailFeed: '45 g',
+    },
+    vet: 'Dr. Martin',
+    vetReason: 'Jahreskontrolle',
+    recordTitle: 'Jahreskontrolle',
+    recordNotes: 'Gewicht stabil, Zähne sauber.',
+    foodTitle: 'Futter für kastrierte Katzen',
+    foodNotes: 'Seit der Kastration.',
+    medication: { name: 'Parasitenschutz', dose: '1', unit: 'Pipette' },
+    search: 'pogona',
+  },
+  it: {
+    user: 'camilla@example.com',
+    sexMochi: 'female',
+    notes: null,
+    care: {
+      vermifuge: 'Sverminazione',
+      tcl: 'Trivalente felina',
+      rage: 'Rabbia',
+      feed: 'Crocchette della sera',
+      brush: 'Spazzolatura',
+      vet: 'Controllo annuale',
+      weigh: 'Pesata',
+      uv: 'Cambiare il tubo UVB',
+      mist: 'Nebulizzazione',
+      detailFeed: '45 g',
+    },
+    vet: 'Dott.ssa Martini',
+    vetReason: 'Controllo annuale',
+    recordTitle: 'Controllo annuale',
+    recordNotes: 'Peso stabile, denti puliti.',
+    foodTitle: 'Crocchette per sterilizzati',
+    foodNotes: 'Dalla sterilizzazione.',
+    medication: { name: 'Antiparassitario', dose: '1', unit: 'pipetta' },
+    search: 'pogona',
+  },
+  pt: {
+    user: 'camila@example.com',
+    sexMochi: 'female',
+    notes: null,
+    care: {
+      vermifuge: 'Desparasitação',
+      tcl: 'Trivalente felina',
+      rage: 'Raiva',
+      feed: 'Ração da noite',
+      brush: 'Escovagem',
+      vet: 'Consulta anual',
+      weigh: 'Pesagem',
+      uv: 'Trocar a lâmpada UVB',
+      mist: 'Nebulização',
+      detailFeed: '45 g',
+    },
+    vet: 'Dra. Martins',
+    vetReason: 'Consulta anual',
+    recordTitle: 'Consulta anual',
+    recordNotes: 'Peso estável, dentes limpos.',
+    foodTitle: 'Ração para esterilizados',
+    foodNotes: 'Desde a esterilização.',
+    medication: { name: 'Antiparasitário', dose: '1', unit: 'pipeta' },
+    search: 'pogona',
   },
 };
 
@@ -432,9 +542,11 @@ async function shoot(browser, size, locale, spec, index) {
   const context = await browser.newContext({
     viewport: { width: size.width, height: size.height },
     deviceScaleFactor: size.scale,
-    isMobile: true,
-    hasTouch: true,
-    locale: locale === 'fr' ? 'fr-FR' : 'en-GB',
+    isMobile: !size.desktop,
+    hasTouch: !size.desktop,
+    locale: { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', de: 'de-DE', it: 'it-IT', pt: 'pt-PT' }[locale],
+    // Le service worker resservirait des pages d'une capture précédente.
+    serviceWorkers: 'block',
     timezoneId: 'Europe/Paris',
     colorScheme: 'light',
     reducedMotion: 'reduce',
@@ -480,10 +592,19 @@ async function shoot(browser, size, locale, spec, index) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(600);
 
-  const dir = path.join(OUT, size.dir);
-  mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, `${String(index + 1).padStart(2, '0')}-${spec.name}-${locale}.png`);
-  await page.screenshot({ path: file });
+  let file;
+  if (PWA) {
+    const { default: sharp } = await import('sharp');
+    const dir = path.join(frontendDir, 'public', 'images', 'pwa');
+    mkdirSync(dir, { recursive: true });
+    file = path.join(dir, `${spec.name}-${size.dir}-${locale}.webp`);
+    await sharp(await page.screenshot()).webp({ quality: 82, effort: 6 }).toFile(file);
+  } else {
+    const dir = path.join(OUT, size.dir);
+    mkdirSync(dir, { recursive: true });
+    file = path.join(dir, `${String(index + 1).padStart(2, '0')}-${spec.name}-${locale}.png`);
+    await page.screenshot({ path: file });
+  }
   unmocked.push(...api.unmocked);
   await context.close();
   return { file, unmocked };
@@ -518,6 +639,7 @@ try {
     for (const locale of LOCALES) {
       for (const [index, spec] of PAGES.entries()) {
         if (ONLY && !ONLY.includes(spec.name)) continue;
+        if (size.pages && !size.pages.includes(spec.name)) continue;
         if (spec.frOnly && locale !== 'fr') continue;
         try {
           const { file, unmocked } = await shoot(browser, size, locale, spec, index);
@@ -533,5 +655,5 @@ try {
   await browser.close();
   if (server) server.kill();
 }
-console.log(`[captures] dossier : ${OUT}`);
+console.log(`[captures] dossier : ${PWA ? 'public/images/pwa' : OUT}`);
 process.exit(failures ? 1 : 0);

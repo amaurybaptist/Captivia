@@ -56,21 +56,29 @@ export type RefreshResult =
   /** `revoked` : la session est définitivement perdue (pas de refresh token, 400/401). */
   | { ok: false; revoked: boolean };
 
-/**
- * Lit la claim `exp` (secondes) d'un JWT sans vérifier la signature (le backend reste l'autorité).
- * Un jeton illisible ou sans `exp` n'est PAS considéré comme expiré.
- */
-export function isJwtExpired(token: string, now: number = Date.now()): boolean {
+/** Claims d'un JWT, sans vérifier la signature (le backend reste l'autorité). `{}` s'il est illisible. */
+function jwtClaims(token: string): { exp?: unknown; sub?: unknown } {
   try {
     const payload = token.split('.')[1];
-    if (!payload) return false;
+    if (!payload) return {};
     const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
     const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-    const claims = JSON.parse(atob(padded)) as { exp?: unknown };
-    return typeof claims.exp === 'number' && claims.exp * 1000 <= now;
+    return (JSON.parse(atob(padded)) as { exp?: unknown; sub?: unknown } | null) ?? {};
   } catch {
-    return false;
+    return {};
   }
+}
+
+/** Un jeton illisible ou sans `exp` (secondes) n'est PAS considéré comme expiré. */
+export function isJwtExpired(token: string, now: number = Date.now()): boolean {
+  const { exp } = jwtClaims(token);
+  return typeof exp === 'number' && exp * 1000 <= now;
+}
+
+/** Identifiant du compte porté par le jeton ; `null` s'il est illisible. */
+export function jwtSubject(token: string): string | null {
+  const { sub } = jwtClaims(token);
+  return typeof sub === 'string' && sub ? sub : null;
 }
 
 function emitRefreshed(accessToken: string) {

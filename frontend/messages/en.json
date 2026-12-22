@@ -1405,7 +1405,8 @@
     "speciesSearchDescription": "Look up a species and open its guide: diet, habitat, behaviour, health and regulations, with sources.",
     "communityTitle": "Community",
     "habitatTitle": "Habitat studio: aquariums and terrariums in 3D",
-    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed."
+    "habitatDescription": "See an aquarium or terrarium to scale in 3D, with settings based on its size and a sourced equipment list. No account needed.",
+    "offlineTitle": "Offline"
   },
   "agenda": {
     "title": "Care agenda",
@@ -1566,9 +1567,6 @@
     "deleteGuestHint": "No password to enter: you are using Captivia without an account.",
     "loginGuestWarning": "You are using Captivia without an account. Logging in opens another account: this session's data is not added to it.",
     "loginGuestUpgrade": "Create an account with this data",
-    "welcomeTitle": "Welcome to Captivia",
-    "welcomeText": "Start now, no e-mail or password: 1 animal, its health record, reminders and care calendar.",
-    "welcomeLater": "Later",
     "upgradeDoneTitle": "Your record is safe",
     "keptLabel": "What comes with you",
     "keptTitle": "Your animal comes with you, with its whole record",
@@ -2531,7 +2529,9 @@
     "invalid": "Some details aren't valid. Please check the form.",
     "notFound": "We couldn't find this item. It may have been deleted.",
     "tooManyRequests": "Too many attempts in a row. Wait a minute before trying again.",
-    "generic": "Something went wrong. Please try again in a moment."
+    "generic": "Something went wrong. Please try again in a moment.",
+    "offlineWrite": "You are offline: nothing was saved. Try again once you are back online.",
+    "offlineRead": "You are offline, and this has not been opened on this device yet."
   },
   "guides": {
     "title": "Habitat guides",
@@ -3320,5 +3320,27 @@
     "guides": "Guides",
     "quiz": "Quiz",
     "dangers": "Hazards"
+  },
+  "offline": {
+    "saved": "Offline, data from {date}.",
+    "notice": "Offline. Anything you have already opened can still be read.",
+    "unreachable": "Captivia is not responding, data from {date}.",
+    "back": "Back online. Data shown: {date}.",
+    "refresh": "Refresh",
+    "pageTitle": "Page not available offline",
+    "pageText": "Captivia keeps the pages you have already opened on this device. This one will load as soon as you are back online.",
+    "pageLinks": "Readable without a connection"
+  },
+  "pwa": {
+    "name": "Captivia, pet health record",
+    "description": "Vaccinations, treatments, weigh-ins and vet visits for your animals, with timely reminders and care sheets for each species.",
+    "shotToday": "Your animals’ day",
+    "shotAgenda": "The care schedule",
+    "shotRecord": "An animal’s record",
+    "installTitle": "Captivia on your home screen",
+    "installText": "The app opens on your animals’ day, and their records stay readable without a connection.",
+    "installAction": "Install",
+    "installSteps": "Tap Share, then “Add to Home Screen”.",
+    "installDismiss": "Don’t suggest again"
   }
 }
