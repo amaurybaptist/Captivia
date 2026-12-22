@@ -351,8 +351,9 @@ suivent au prochain retour au premier plan.
 - un jeton enregistré par un autre compte (téléphone prêté, déconnexion hors ligne) lui est retiré ;
   le compte qui le reprend reste plafonné à 10 installations (les moins récemment vues partent).
 
-**Notification touchée** : `pushNotificationActionPerformed` → `data.animalId` → fiche de l'animal
-(`animalDetailPath`), sinon l'agenda. Au premier plan, la notification est affichée aussi
+**Notification touchée** : `pushNotificationActionPerformed` → `data.communityPostId` → publication
+de la communauté (`communityPostPath`), `data.animalId` → fiche de l'animal (`animalDetailPath`),
+sinon l'agenda. Au premier plan, la notification est affichée aussi
 (`presentationOptions` de `capacitor.config.ts`).
 
 **Contrat API** (JWT, invités compris, 30 requêtes / min / IP) :

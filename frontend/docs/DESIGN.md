@@ -440,22 +440,40 @@ composants et les données fixes de `landing/sample.ts` dans `PreviewFrame` (ill
 
 - **Ouverture** : drapeau de build `NEXT_PUBLIC_COMMUNITY_ENABLED` + sonde `GET /community/rules`
   (404 = fermée). Fermée : « Bientôt » dans la coquille et page d'annonce, jamais de lien mort.
+  Annonce et invitation à créer un compte partagent `Introduction` : trois raisons de venir, les
+  règles, une photo.
+- **Navigation** (`CommunityNav`, sous le `SectionHeader`) : Fil, Activité, Profil et, pour l'équipe,
+  Modération ; `aria-current`, pastille chiffrée (`CountPill`) dont le sens est lu par les lecteurs
+  d'écran. Un invité ne lit que le fil : pas de navigation. Une page de détail a un lien de retour.
 - **Fil** : `SectionHeader` + un seul bouton plein « Publier » ; filtres type (contrôle segmenté
-  `aria-pressed`) et espèce (`Field`), reflétés dans l'URL ; colonne latérale (profil, règles en
-  bref, pages personnelles). Pagination : bouton « Voir plus » toujours présent, chargement
+  `aria-pressed`), recherche et espèce (`Field`), reflétés dans l'URL ; sur téléphone, recherche et
+  espèce se replient derrière « Rechercher » pour laisser la première publication à l'écran ; colonne
+  latérale (profil, règles en bref, pages personnelles). Pagination : bouton « Voir plus » toujours présent, chargement
   automatique en option (case mémorisée), annonce du nombre d'éléments.
 - **Carte de publication** : surface + filet + rayon 10 comme `MediaCard` ; avatar rond (photo ou
   patte au trait, jamais d'initiales), pseudo, date relative en mono ; photos en `Figure userPhoto`
   (sans crédit, `alt` composé à partir de la légende, de l'animal ou de l'auteur) ; texte en
   `PlainText` (texte brut, aucun lien cliquable) ; question en Fraunces ; animal montré : nom,
-  espèce, binôme latin, rien d'autre. Pied : « j'aime » (`aria-pressed`, cœur qui se remplit en
-  180 ms, coupé sous mouvement réduit), réponses, signalement.
+  espèce (nom français en français, nom latin dans les autres langues), rien d'autre. Pied :
+  « j'aime » (`aria-pressed`, cœur qui se remplit en 180 ms, coupé sous mouvement réduit), réponses,
+  partage, signalement. « modifié » suit la date d'un texte corrigé.
+- **Photos** (`Photos.tsx`) : une photo seule prend le cadre le plus proche de son format
+  (`closestRatio`, de 3/4 à 16/9) ; à plusieurs, une grille régulière. Sur la publication, chaque
+  vignette ouvre la photo entière en plein écran : Échap, flèches, glissement, retour du focus.
+- **Activité** : une ligne = une phrase complète (« @lea et 2 autres personnes aiment… »), avatar et
+  petit pictogramme, extrait, date. Non lu : fond `accent-soft`, filet à gauche, texte en gras et
+  « Non lu : » lu par les lecteurs d'écran.
+- **Réponses** : « Répondre » et « utile » en toutes lettres ; modifier, supprimer et signaler en
+  pictogrammes de 44 px nommés, pour tenir sur une ligne au téléphone.
 - **États** : squelettes à la forme des cartes ; états vides avec un bénéfice et une action ; refus
   de l'API traduits par code (`CommunityNotice` : invité, e-mail à vérifier, âge, profil, règles,
   suspension datée, limite atteinte, image refusée…), jamais le message brut.
 - **Signalement** : `Modal`, liste fermée des motifs en cartes radio (libellé + exemple).
-- **Modération** : onglets Radix (signalements, masqués, recours, journal), chaque décision dans
-  une modale avec motif et exposé obligatoires ; bouton `danger` pour masquer, supprimer, suspendre.
+- **Modération** : onglets Radix en boutons encadrés, distincts de la navigation du volet (contenus,
+  membres, recours, masqués, journal), avec le nombre qui attend ; chaque décision dans une modale
+  avec motif et exposé obligatoires ; bouton `danger` pour masquer, supprimer, suspendre, retirer une
+  photo ou un pseudo. Quand une décision n'est pas permise (son propre contenu, son propre recours, sa
+  propre décision), la raison remplace les boutons.
 
 ## 7. Imagerie
 
@@ -667,3 +685,17 @@ Sur le site web, les six cartes d’espèces défilent horizontalement dans un c
 ### 10.15 — Croquis et accès aux boutiques depuis Guides (GUI-02, 2026-10-04)
 
 Les plans d’aménagement s’enregistrent à la demande dans le stockage local du navigateur, séparément par catégorie et espèce. Un export JSON télécharge les mesures et emplacements choisis. Les trois dimensions ne sont préremplies que lorsque la fiche espèce sourcée fournit trois axes numériques et une unité explicite ; les températures, l’humidité et les autres conseils restent visibles dans les données sourcées de la fiche. Le croquis ne valide pas un habitat. Le bouton du magasin mène au filtre de catégorie existant ; les boutiques et leurs produits restent issus du catalogue partenaire, sans suggestions commerciales inventées.
+
+### 10.17 — Communauté prête à ouvrir (décembre 2026)
+
+- **Pastille dans le volet, pas dans les onglets du bas** : la coquille n'interroge pas la communauté à
+  chaque page. Le nombre non lu est relu à l'ouverture du volet et au retour sur l'onglet, au plus une
+  fois par demi-minute (`communityStatus.ts`).
+- **Ouvrir une publication vaut lecture** de ce qui la concerne. Une décision de l'équipe ne devient
+  lue que si on l'ouvre.
+- **Un « j'aime » ne sonne jamais** sur un appareil. Une réponse peut sonner, si le membre l'a demandé.
+- **Une suppression est définitive, et le dire** : la décision, le recours, l'e-mail et l'écran de
+  l'équipe annoncent qu'un contenu supprimé ne reviendra pas. « Masquer » reste la première action.
+- **Retour après connexion** : `?next=` (`lib/return-path.ts`) rouvre la page demandée. Seuls les
+  chemins connus de l'app sont suivis.
+- **Photo en plein écran sur fond papier**, pas sur noir : la visionneuse garde les deux thèmes.
