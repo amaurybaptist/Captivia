@@ -258,7 +258,7 @@ test.describe('Communauté', () => {
     await page.goto('/communaute/nouvelle');
     const heic = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypheic'), Buffer.alloc(64)]);
     await page.locator('input[type="file"]').setInputFiles({ name: 'IMG_4242.HEIC', mimeType: 'image/heic', buffer: heic });
-    await expect(page.getByText(/IMG_4242\.HEIC : ce format HEIC ne peut pas être lu/)).toBeVisible();
+    await expect(page.getByText(/IMG_4242\.HEIC\u00a0: ce format HEIC ne peut pas être lu/)).toBeVisible();
     expect(api.callsTo('POST', '/community/media')).toHaveLength(0);
   });
 
@@ -339,6 +339,22 @@ test.describe('Communauté', () => {
     await expect(nav.getByRole('link', { name: 'Activité', exact: true })).toBeVisible();
   });
 
+  test('retour au fil : filtre et position retrouvés', async ({ page, api }) => {
+    await signIn(page);
+    seed(api);
+    api.community.posts = Array.from({ length: 8 }, (_, i) => communityPost({ ...api.community.posts[0], id: `${QUESTION_ID.slice(0, -1)}${i}`, body: `Question numéro ${i + 1}` }));
+    await page.goto('/communaute?type=questions');
+    const link = page.getByRole('article').nth(6).locator('a[href*="/publication/"]').first();
+    await link.scrollIntoViewIfNeeded();
+    const left = await page.evaluate(() => window.scrollY);
+    expect(left).toBeGreaterThan(0);
+    await link.click();
+    await expect(page).toHaveURL(/\/publication\//);
+    await page.getByRole('link', { name: 'Retour au fil' }).click();
+    await expect(page).toHaveURL(/\/communaute\?type=questions$/);
+    await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - left)).toBeLessThan(4);
+  });
+
   test('ma publication : photo entière, puis texte modifié', async ({ page, api }) => {
     await signIn(page);
     seed(api);
@@ -349,11 +365,19 @@ test.describe('Communauté', () => {
     const viewer = page.getByRole('dialog', { name: 'Photo 1 sur 1' });
     await expect(viewer.getByRole('img')).toBeVisible();
     await expectNoSeriousA11y(page);
+    // Agrandie, la photo déborde de son cadre, jamais de l'écran : réduire et fermer restent à portée.
+    const zoom = viewer.getByRole('button', { name: 'Agrandir la photo' });
+    await zoom.click();
+    await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+    await expect(viewer.getByRole('button', { name: 'Fermer' })).toBeInViewport({ ratio: 1 });
+    await expectNoSeriousA11y(page);
+    await zoom.click();
+    await expect(zoom).toHaveAttribute('aria-pressed', 'false');
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
     await expect(thumbnail).toBeFocused();
 
-    await page.getByRole('button', { name: 'Modifier', exact: true }).click();
+    await page.getByRole('button', { name: 'Modifier la publication', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Modifier la publication' });
     await dialog.getByLabel('Légende').fill('Sieste au soleil, encore.');
     await dialog.getByRole('button', { name: 'Enregistrer' }).click();
