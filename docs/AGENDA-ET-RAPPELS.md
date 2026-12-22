@@ -131,7 +131,12 @@ Les anciennes adresses `/agenda/calendrier`, `/parametres/notifications/avance` 
 - « Reporter » ne concerne que le rappel : le soin reste à faire, à son heure. Un rendez-vous ne se
   reporte pas ainsi : on en change la date.
 - Une notification ouvre `/agenda?…&action=done|snooze` (`lib/care-link.ts`, repris dans
-  `public/sw.js`) : le geste est fait à l'ouverture, avec la même annulation.
+  `public/sw.js`) : le geste est fait à l'ouverture, avec la même annulation. Les boutons ne sont
+  proposés que pour un soin qui se coche (routine, traitement, rappel personnel) : un vaccin se note au
+  carnet, un rendez-vous s'annonce des jours à l'avance. Un soin hors de la période affichée ouvre la
+  vue Mois à son jour.
+- Les noms de routines recommandées suivent la langue de l'écran (`?locale=`), les rappels celle du compte.
+- Une période jamais lue (réseau coupé) affiche une erreur, jamais une liste vide.
 - Si aucun rappel ne peut arriver, un bandeau le dit sur Aujourd'hui et sur l'Agenda, avec le geste
   qui convient à l'appareil (`useReachability.ts`). « Masquer » vaut un mois.
 - Si l'heure de l'appareil diffère de celle du compte, `TimeZonePrompt` propose de la suivre. Rien ne

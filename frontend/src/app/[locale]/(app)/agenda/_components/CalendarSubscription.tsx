@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { buildFeedUrl, getCalendarTokenStatus, regenerateCalendarToken, revokeCalendarToken } from '@/lib/agenda';
 import { Badge, Button, Card, Field, cx } from '@/components/ui';
@@ -39,6 +39,7 @@ export function CalendarSubscription({ token, userId }: Props) {
   const [url, setUrl] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
 
   useEffect(() => {
@@ -131,9 +132,15 @@ export function CalendarSubscription({ token, userId }: Props) {
           </Field>
         ) : null}
 
+        {active ? (
+          <div className="flex flex-wrap gap-2 border-t border-line pt-4">
+            <Button ref={trigger} size="sm" variant="quiet" className="min-h-11" aria-expanded={confirming} onClick={() => setConfirming(!confirming)} disabled={busy}>
+              {t('regenerate')}
+            </Button>
+
         {confirming ? (
           <div
-            role="alertdialog"
+            role="group"
             aria-labelledby="agenda-regenerate-question"
             className="grid gap-3 rounded-control bg-warn-soft p-4 text-ink shadow-[inset_3px_0_0_var(--warn)]"
           >
@@ -141,23 +148,22 @@ export function CalendarSubscription({ token, userId }: Props) {
               {t('regenerateConfirm')}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="secondary" className="min-h-11" onClick={() => void generate('regenerated')} disabled={busy}>
+              <Button size="sm" variant="secondary" className="min-h-11" onClick={() => {
+                  trigger.current?.focus();
+                  void generate('regenerated');
+                }}
+                disabled={busy}>
                 {t('confirmYes')}
               </Button>
-              <Button size="sm" variant="quiet" className="min-h-11" onClick={() => setConfirming(false)}>
+              <Button size="sm" variant="quiet" className="min-h-11" onClick={() => {
+                  trigger.current?.focus();
+                  setConfirming(false);
+                }}>
                 {t('confirmNo')}
               </Button>
             </div>
           </div>
         ) : null}
-
-        {active ? (
-          <div className="flex flex-wrap gap-2 border-t border-line pt-4">
-            {!confirming ? (
-              <Button size="sm" variant="quiet" className="min-h-11" onClick={() => setConfirming(true)} disabled={busy}>
-                {t('regenerate')}
-              </Button>
-            ) : null}
             <Button size="sm" variant="quiet" className="min-h-11" onClick={() => void revoke()} disabled={busy}>
               {t('revoke')}
             </Button>

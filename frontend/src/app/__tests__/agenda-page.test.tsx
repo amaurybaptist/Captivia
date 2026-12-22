@@ -1,5 +1,5 @@
 /** L'agenda : une adresse, deux vues, et le soin d'une notification retrouvé et noté. */
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 jest.unmock('next-intl');
 jest.mock('@/i18n/navigation', () => jest.requireActual('@/test-support/care').navigationMock());
@@ -235,4 +235,19 @@ it('sans session : l’accueil invité, aucun appel à l’API', () => {
   start([]);
   expect(api.calls).toEqual([]);
   expect(screen.queryByRole('button', { name: 'Mois' })).not.toBeInTheDocument();
+});
+
+it('calendrier externe : régénérer le lien demande confirmation, et y renoncer rend le focus au bouton', async () => {
+  start([], {});
+  api.routes['GET /users/me/agenda/calendar-token'] = { active: true, createdAt: null };
+  cleanup();
+  renderFrench(<AgendaPage />);
+  const trigger = await screen.findByRole('button', { name: 'Régénérer le lien' });
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(trigger);
+  const question = screen.getByRole('group', { name: /L'ancien lien cessera de fonctionner/ });
+  fireEvent.click(within(question).getByRole('button', { name: 'Annuler' }));
+  expect(question).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
+  expect(api.writes()).toEqual([]);
 });
