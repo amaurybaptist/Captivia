@@ -23,10 +23,10 @@ export const FEATURES = {
   quiz: { shipped: true, href: '/jeu' },
   /** Jeu « Qu'est-ce qui cloche ? ». */
   habitatGame: { shipped: true, href: '/jeu/habitat' },
-  /** Tri « Dangereux ou pas ? » (adresse à confirmer à la livraison). */
-  dangerSort: { shipped: false, href: '/jeu/dangers' },
-  /** « Qui suis-je ? » (adresse à confirmer à la livraison). */
-  whoAmI: { shipped: false, href: '/jeu/qui-suis-je' },
+  /** Tri « Dangereux ou pas ? ». */
+  dangerSort: { shipped: true, href: '/jeu/dangers' },
+  /** « Qui suis-je ? ». */
+  whoAmI: { shipped: true, href: '/jeu/qui-suis-je' },
   /** Relevés d'aquarium et de terrarium. */
   readings: { shipped: true, page: '/mes-animaux/[id]/releves' },
   expenses: { shipped: true, href: '/depenses', private: true },

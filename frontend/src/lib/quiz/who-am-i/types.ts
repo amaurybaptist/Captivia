@@ -45,7 +45,8 @@ export interface RiddleText {
   aliases: string[];
   /** Noms trop larges mais sur la bonne piste (« hamster » pour le hamster russe). */
   broad: string[];
-  clues: Record<WrittenClueKind, string>;
+  /** La longévité manque quand les sources et la fiche se contredisent : l'indice est retiré. */
+  clues: Record<Exclude<WrittenClueKind, 'lifespan'>, string> & { lifespan?: string };
 }
 
 export type Riddle = RiddleData & RiddleText;

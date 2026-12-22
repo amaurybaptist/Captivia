@@ -247,6 +247,33 @@ describe('partie libre', () => {
   });
 });
 
+describe('thème « Comprendre son animal »', () => {
+  const companions: ContentQuestion[] = [0, 1].map((i) => ({
+    id: `companions-${i}`,
+    theme: 'companions',
+    difficulty: 'easy' as const,
+    prompt: `Que dit ce chien ${i}`,
+    options: ['Juste', 'Faux A', 'Faux B', 'Faux C'],
+    explanation: `Explication ${i}`,
+    animal: { ...ostrich, taxon: `Canis ${i}`, name: 'Chien', sheetId: null },
+    companion: { didYouKnow: 'Il se lèche la truffe.', href: '/dangers?groupe=dog', group: 'mammal', wholeGroup: false },
+  }));
+
+  it('se choisit en partie libre, explique et mène à la page de l’app, sans photo à vide', async () => {
+    mockLoadQuestions.mockResolvedValue(companions);
+    open();
+    fireEvent.change(screen.getByLabelText('Thème'), { target: { value: 'companions' } });
+    expect(screen.getByText(/sans classement/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Juste/ }));
+    expect(mockLoadQuestions).toHaveBeenCalledWith('companions', 'fr');
+    expect(screen.getByText('Il se lèche la truffe.', { exact: false })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Aliments et produits dangereux' }).getAttribute('href')).toBe('/dangers?groupe=dog');
+    expect(screen.queryByRole('link', { name: 'Wikipédia' })).toBeNull();
+    expect(screen.queryByRole('img')).toBeNull();
+  });
+});
+
 describe('partie classée', () => {
   const question = (n: number): RankedQuestion => ({ id: `ranked-${n}`, category: 'birds', prompt: `Classée ${n}`, options: ['A', 'B', 'C', 'D'] });
   const corrected = (n: number, selected: number): RankedAnswer => ({ ...question(n), taxon: ostrich.taxon, selected, answer: 1, correct: selected === 1, explanation: `Correction ${n}` });

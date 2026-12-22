@@ -1694,7 +1694,11 @@
     "communityBlocksTitle": "Personas bloqueadas",
     "communityDecisionsTitle": "Decisiones y denuncias",
     "communityRulesTitle": "Normas de la comunidad",
-    "communityModerationTitle": "Moderación de la comunidad"
+    "communityModerationTitle": "Moderación de la comunidad",
+    "dangerGameTitle": "¿Peligroso o no? El juego de alimentos y plantas",
+    "dangerGameDescription": "Clasifica alimentos, plantas y productos de casa para tu perro, gato o conejo. Cada respuesta cita su fuente.",
+    "whoAmITitle": "¿Quién soy? El acertijo animal del día",
+    "whoAmIDescription": "Adivina el animal con siete pistas como máximo. Un acertijo al día, igual para todos, y partidas libres."
   },
   "agenda": {
     "title": "Agenda de cuidados",
@@ -3938,7 +3942,7 @@
     "sheets": "Fichas de especies",
     "habitat": "Taller de hábitat",
     "guides": "Guías",
-    "quiz": "Quiz",
+    "quiz": "Juegos",
     "dangers": "Peligros"
   },
   "habitatReadings": {
@@ -4194,13 +4198,14 @@
     },
     "themeLabel": "Tema",
     "themes": {
-      "all": "Todos los temas",
+      "all": "Todas las especies",
       "birds": "Aves",
       "reptiles": "Reptiles",
       "insects": "Insectos",
       "fish": "Peces",
       "mammals": "Mamíferos",
-      "unusual": "Animales insólitos"
+      "unusual": "Animales insólitos",
+      "companions": "Entender a tu animal"
     },
     "levelLabel": "Nivel",
     "levels": {
@@ -4218,7 +4223,7 @@
     "startReplaces": "Una partida nueva sustituye a la que está en curso.",
     "mayReplace": "Captivia no ha podido comprobar si ya hay una partida abierta. Una nueva la sustituiría.",
     "rankedTitle": "Partida clasificatoria",
-    "rankedIntro": "Veinte preguntas de todos los temas, que Captivia corrige una a una. Para la clasificación cuenta tu mejor puntuación de los últimos doce meses. Diez partidas como máximo en veinticuatro horas.",
+    "rankedIntro": "Veinte preguntas de los seis temas sobre especies, que Captivia corrige una a una. Para la clasificación cuenta tu mejor puntuación de los últimos doce meses. Diez partidas como máximo en veinticuatro horas.",
     "rankedNeedsAccount": "La clasificación requiere una cuenta, para contar a cada jugador una sola vez.",
     "createAccount": "Crear una cuenta",
     "login": "Iniciar sesión",
@@ -4306,13 +4311,25 @@
     "creditsTitle": "Fotos del quiz",
     "creditsIntro": "Las {count} fotografías del quiz proceden de Wikimedia Commons e iNaturalist. Se han reducido y convertido al formato WebP. Las fotos con licencia CC BY-SA siguen compartidas con esa licencia.",
     "creditsLicences": "Licencias",
-    "creditsPhotos": "Fotografías"
+    "creditsPhotos": "Fotografías",
+    "companion": {
+      "hint": "Necesidades, comportamiento y señales que conviene conocer. Solo en partida libre, sin clasificación.",
+      "didYouKnow": "¿Lo sabías?",
+      "sheet": "Ficha de Captivia",
+      "habitat": "Preparar su hábitat",
+      "dangers": "Alimentos y productos peligrosos"
+    },
+    "otherGames": {
+      "title": "Otros tres juegos",
+      "habitat": "Encuentra los errores en un hábitat en 3D.",
+      "dangers": "Clasifica alimentos y plantas para tu animal.",
+      "riddle": "Adivina el animal, pista a pista."
+    }
   },
   "habitatGame": {
     "title": "¿Qué falla aquí?",
     "intro": "Un hábitat en 3D contiene errores de los que se ven a menudo. Encuéntralos, entiende por qué lo son y mira cómo se corrige.",
     "leave": "Salir",
-    "play": "Jugar",
     "how": {
       "title": "Cómo se juega",
       "look": "Observa el hábitat y lee las mediciones.",
@@ -5248,5 +5265,114 @@
     "error": "No se ha podido guardar. Inténtalo de nuevo en un momento.",
     "outdatedPage": "Hay una versión más reciente de las condiciones. Recarga la página para leerla.",
     "reload": "Recargar la página"
+  },
+  "dangerGame": {
+    "title": "¿Peligroso o no?",
+    "intro": "Diez alimentos, plantas y productos de casa para clasificar según tu animal.",
+    "loading": "Preparando las cartas…",
+    "leave": "Salir",
+    "setupTitle": "Nueva partida",
+    "animal": "¿Para qué animal?",
+    "rules3": "Cada carta va en una de estas tres respuestas. La corrección explica por qué, con su fuente.",
+    "rules2": "Para este animal, los casos comprobados se reparten en dos respuestas. La corrección explica por qué, con su fuente.",
+    "start": "Empezar",
+    "saved": "Hay una partida en curso",
+    "resume": "Continuar",
+    "replaces": "Una partida nueva sustituye a la que está en curso.",
+    "notEnough": "Hay muy pocos casos comprobados para hacer un juego para {animal}. La página de peligros muestra lo que dicen las fuentes.",
+    "openDangers": "Ver la página de peligros",
+    "progress": "Carta {position} de {total}",
+    "playingFor": "para {who}",
+    "question": "Para {who}, es…",
+    "kinds": {
+      "food": "Alimento",
+      "plant": "Planta",
+      "medicine": "Medicamento",
+      "household": "Producto de casa",
+      "other": "Otro"
+    },
+    "levels": {
+      "dangerous": "Peligroso",
+      "caution": "Evitar o limitar",
+      "safe_small": "Admitido en poca cantidad"
+    },
+    "answers": {
+      "dangerous": "Peligroso para {animal}",
+      "caution": "Mejor evitar o limitar para {animal}",
+      "safe_small": "Admitido en poca cantidad para {animal}"
+    },
+    "swipeHint": "También puedes deslizar la carta: a la izquierda «{left}», a la derecha «{right}».",
+    "keyboard3": "Con el teclado: teclas 1 a 3.",
+    "keyboard2": "Con el teclado: teclas 1 y 2.",
+    "verdict": {
+      "right": "Bien visto",
+      "careful": "La prudencia está justificada",
+      "over": "Más prudente de lo necesario",
+      "under": "Para recordar: es más arriesgado"
+    },
+    "yourAnswer": "Tu respuesta: {level}",
+    "why": {
+      "named": "Signos descritos {among}: {signs}.",
+      "general": "Signos que describe la fuente: {signs}.",
+      "dangerous": "La fuente citada lo señala como un peligro para {animal}.",
+      "caution": "La fuente citada lo desaconseja o pide limitarlo para {animal}: léela antes de darle.",
+      "cautionPlant": "La fuente citada incluye esta planta entre las que hay que evitar para {animal}: mantenla fuera de su alcance."
+    },
+    "source": "Fuente: {name}",
+    "sheet": "Ver la ficha",
+    "next": "Carta siguiente",
+    "seeSummary": "Ver qué recordar",
+    "result": "{right, plural, =0 {Ninguna carta bien clasificada} one {# carta bien clasificada} other {# cartas bien clasificadas}} de {total}",
+    "resultUnder": "{count, plural, one {Una es más arriesgada de lo que pensabas: aparece primero.} other {# son más arriesgadas de lo que pensabas: aparecen primero.}}",
+    "remember": "Para recordar para {who}",
+    "reading": "La diferencia entre «peligroso» y «evitar o limitar» es nuestra lectura de las fuentes. Este juego solo muestra casos comprobados: que un producto no aparezca no significa que sea inofensivo.",
+    "further": "Para saber más",
+    "allSheets": "Todas las fichas para {animal}",
+    "again": "Jugar otra vez",
+    "changeAnimal": "Cambiar de animal",
+    "urgency": "¿Un animal ha tragado algo?",
+    "urgencyClose": "Ocultar el número de urgencia"
+  },
+  "whoAmI": {
+    "title": "¿Quién soy?",
+    "intro": "Un animal se describe pista a pista. Cuantas menos necesites, mejor.",
+    "leave": "Salir",
+    "back": "Volver al juego",
+    "loadFailed": "No se han podido cargar los acertijos. Comprueba tu conexión y vuelve a intentarlo.",
+    "retry": "Reintentar",
+    "number": "Acertijo n.º {number}",
+    "daily": {
+      "title": "Acertijo del día",
+      "text": "El mismo para todos. Mañana llega otro.",
+      "start": "Jugar el acertijo de hoy",
+      "resume": "Continuar",
+      "review": "Ver la respuesta"
+    },
+    "free": {
+      "title": "Partida libre",
+      "text": "Un acertijo al azar entre los animales del juego, tantas veces como quieras.",
+      "start": "Nuevo acertijo",
+      "resume": "Continuar",
+      "replaces": "Un acertijo nuevo sustituye al que está en curso."
+    },
+    "suggestions": "Animales sugeridos",
+    "suggestionCount": "{count, plural, =0 {Sin sugerencias} one {# sugerencia} other {# sugerencias}}",
+    "already": "Ya lo has propuesto.",
+    "empty": "Escribe el nombre de un animal.",
+    "tried": "Ya propuesto: {list}.",
+    "photoAlt": "Foto del animal que hay que adivinar",
+    "sheet": "Leer la ficha: {name}",
+    "tryFree": "Probar una partida libre",
+    "again": "Nuevo acertijo",
+    "share": "Compartir",
+    "copied": "Resultado copiado, sin la respuesta.",
+    "copyFailed": "No se ha podido copiar el resultado.",
+    "allClues": "Releer las pistas"
+  },
+  "dailyQuestion": {
+    "title": "Una pregunta sobre {name}",
+    "close": "Ocultar la pregunta por hoy",
+    "right": "Así es.",
+    "answer": "La respuesta correcta: {answer}"
   }
 }

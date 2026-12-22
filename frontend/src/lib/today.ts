@@ -177,7 +177,7 @@ export interface SpeciesSheet {
   canonicalName?: string;
   vernacularName?: string;
   class?: string;
-  profile?: { commonNameFr?: string | null; category?: string | null; description?: string | null } | null;
+  profile?: { commonNameFr?: string | null; scientificName?: string | null; category?: string | null; description?: string | null } | null;
   /** Ligne SpeciesHabitat de l'API : plages chiffrées (°C, %), pas de texte libre. */
   habitat?: { tempMin?: number | null; tempMax?: number | null; humidityMin?: number | null; humidityMax?: number | null } | null;
 }

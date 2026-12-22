@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { SectionHeader } from '@/components/ui';
 import { A } from '@/content/legal/ui';
-import { quizLocale } from '@/lib/quiz/content';
+import { quizLocale } from '@/lib/quiz/locale';
 import { quizPhotoCredits } from '@/lib/quiz/credits';
 import { buildPageMetadata } from '@/lib/seo';
 

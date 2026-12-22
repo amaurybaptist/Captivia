@@ -15,7 +15,7 @@ import { readRound, saveRound } from '@/lib/habitat/game/storage';
 import { TOPICS, type Topic } from '@/lib/habitat/game/types';
 import { useGameText } from '../useGameText';
 import HabitatGame from '../HabitatGame';
-import HabitatGameEntry from '../HabitatGameEntry';
+import OtherGames from '@/components/quiz/OtherGames';
 
 const mockAddress = { search: '', listeners: new Set<() => void>() };
 const mockGo = (href: string) => {
@@ -314,13 +314,16 @@ describe('Qu’est-ce qui cloche ?', () => {
     global.fetch = before;
   });
 
+  // L'encart isolé a laissé la place à la liste des trois autres jeux de l'accueil du quiz.
   it('l’entrée posée sur le quiz mène au jeu', () => {
     render(
       <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
-        <HabitatGameEntry />
+        <OtherGames />
       </NextIntlClientProvider>,
     );
-    expect(within(screen.getByRole('region', { name: 'Qu’est-ce qui cloche ?' })).getByRole('link', { name: 'Jouer' })).toHaveAttribute('href', '/jeu/habitat');
+    expect(screen.getByRole('link', { name: /Qu’est-ce qui cloche \?/ })).toHaveAttribute('href', '/jeu/habitat');
+    expect(screen.getByRole('link', { name: /Dangereux ou pas \?/ })).toHaveAttribute('href', '/jeu/dangers');
+    expect(screen.getByRole('link', { name: /Qui suis-je \?/ })).toHaveAttribute('href', '/jeu/qui-suis-je');
   });
 });
 

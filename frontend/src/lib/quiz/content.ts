@@ -27,9 +27,6 @@ export interface ContentQuestion extends Omit<QuizQuestion, 'answer'> {
   difficulty: Difficulty;
 }
 
-export const QUIZ_LOCALES: readonly QuizLocale[] = ['fr', 'en', 'es', 'de', 'it', 'pt'];
-export const quizLocale = (value: string): QuizLocale => (QUIZ_LOCALES.includes(value as QuizLocale) ? (value as QuizLocale) : 'fr');
-
 /** Fiche Captivia et compte rendu Animal Diversity Web de chaque animal, quand ils existent (contrôlés au moment de la rédaction). */
 const SOURCES: Record<string, { sheet?: number; adw?: true }> = sources as Record<string, { sheet?: number; adw?: true }>;
 const read = async <T>(file: Promise<{ default: unknown }>) => (await file).default as T;
@@ -57,6 +54,7 @@ const taxonNames = (locale: QuizLocale) => read<Names>(import(`./data/${locale}/
 const imagesOf = (group: Theme | 'photo') => read<Images>(import(`./images/${group}.json`));
 
 export async function loadQuestions(choice: ThemeChoice, locale: QuizLocale): Promise<ContentQuestion[]> {
+  if (choice === 'companions') return (await import('./companions/round')).companionContent(locale);
   const themes = choice === 'all' ? THEMES : [choice];
   const names = await taxonNames(locale);
   const banks = await Promise.all(

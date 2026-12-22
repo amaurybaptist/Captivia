@@ -15,11 +15,17 @@ export type Clue =
   | { kind: Exclude<ClueKind, 'photo'>; text: string }
   | { kind: 'photo'; photo: Riddle['photo'] };
 
+/** Les indices que cette énigme possède, dans l'ordre de révélation. */
+export const clueKindsOf = ({ clues }: { clues?: Riddle['clues'] }): ClueKind[] =>
+  CLUE_KINDS.filter((kind) => kind === 'latin' || kind === 'photo' || !clues || clues[kind] !== undefined);
+
 /** Les `revealed` premiers indices, dans l'ordre de révélation. */
 export function cluesOf(riddle: Riddle, revealed: number = CLUE_KINDS.length): Clue[] {
-  return CLUE_KINDS.slice(0, Math.max(0, revealed)).map((kind) => {
-    if (kind === 'photo') return { kind, photo: riddle.photo };
-    if (kind === 'latin') return { kind, text: maskLatin(riddle.scientificName) };
-    return { kind, text: riddle.clues[kind] };
-  });
+  return clueKindsOf(riddle)
+    .slice(0, Math.max(0, revealed))
+    .map((kind) => {
+      if (kind === 'photo') return { kind, photo: riddle.photo };
+      if (kind === 'latin') return { kind, text: maskLatin(riddle.scientificName) };
+      return { kind, text: riddle.clues[kind]! };
+    });
 }

@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { speciesPath } from '@/lib/platform';
 import type { AnsweredQuestion } from '@/lib/quiz/types';
 import AnimalLinks from './AnimalLinks';
+import CompanionLink from './CompanionLink';
 import { photoOf } from './photo';
 
 interface RoundSummaryProps {
@@ -67,7 +68,21 @@ export default function RoundSummary({ answers, photos = false, lead, note, chil
                   <dd className="m-0 text-ink">{question.options[selected]}</dd>
                 </dl>
                 <p className="m-0 max-w-prose text-body text-ink">{question.explanation}</p>
-                <AnimalLinks animal={question.animal} />
+                {question.companion ? (
+                  <>
+                    <p className="m-0 max-w-prose text-ui text-ink-2">
+                      <span className="font-medium">{t('companion.didYouKnow')} </span>
+                      {question.companion.didYouKnow}
+                    </p>
+                    {question.companion.href ? (
+                      <p className="m-0">
+                        <CompanionLink href={question.companion.href} />
+                      </p>
+                    ) : null}
+                  </>
+                ) : (
+                  <AnimalLinks animal={question.animal} />
+                )}
                 </div>
               </li>
             ))}

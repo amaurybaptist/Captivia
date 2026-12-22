@@ -164,7 +164,7 @@ Une partie enregistrée porte l'empreinte de `game.json` : si les erreurs publi�
 | `src/lib/habitat/game/state.ts` | habitat correct, effet de chaque erreur, scène, place des repères |
 | `src/lib/habitat/game/scenario.ts` | tirage déterministe : une graine donne toujours la même partie |
 | `src/lib/habitat/game/round.ts`, `storage.ts` | déroulé, reprise ; `captivia:habitat-game:{daily,free}:v1:<compte>` sur l'appareil |
-| `src/components/habitat/game/` | écrans ; `HabitatGameEntry` est l'entrée à poser ailleurs, sans charger la 3D |
+| `src/components/habitat/game/` | écrans ; l’entrée du jeu est la liste « Trois autres jeux » de l’accueil (`quiz/OtherGames`) |
 
 La scène et le plan sont ceux de l'atelier. Trois options de `StudioScene` ne servent qu'au jeu : des repères libres avec un état (`markers[].position`, `markers[].state`), le couvercle (`lid`) et un courant fort (`strongFlow`). Sans elles, l'atelier est inchangé. Sans WebGL, le plan coté remplace la scène, avec les mêmes repères à toucher ; la liste donne toutes les mesures dans les deux cas.
 
@@ -178,7 +178,7 @@ Les tests relisent les données brutes sans passer par le code du jeu : ils éch
 
 ## « Comprendre son animal » et « Qui suis-je ? »
 
-Contenu et fonctions pures, prêts à brancher. Aucun écran, aucun appel réseau : tout est calculé sur l’appareil.
+Contenu et fonctions pures ; les écrans sont décrits plus bas (« Écrans »). Aucun appel réseau : tout est calculé sur l’appareil.
 
 ### Le thème « Comprendre son animal »
 
@@ -212,7 +212,7 @@ Le contrôle en ligne n’inscrit sa date et son empreinte que si toutes les cit
 
 ### Le jeu « Qui suis-je ? »
 
-110 espèces, sept indices dans cet ordre : milieu, taille, longévité, comportement, signe particulier, début du nom latin, photo. Les fichiers sont dans `frontend/src/lib/quiz/who-am-i/`.
+110 espèces, sept indices au plus, dans cet ordre : milieu, taille, longévité, comportement, signe particulier, début du nom latin, photo. L’indice de longévité est absent quand la fiche espèce donne un autre chiffre (néon bleu, caméléon casqué) : l’énigme compte alors six indices. Les fichiers sont dans `frontend/src/lib/quiz/who-am-i/`.
 
 | Fonction | Rôle |
 |---|---|
@@ -229,10 +229,24 @@ Quelques espèces ont une voisine presque identique, que le nom courant ne disti
 
 Pour ajouter des espèces : les placer À LA FIN de `riddles.json`, puis ajouter à `DAILY_EDITIONS` une édition qui commence quand la mise à jour est largement installée. Sans cela, deux versions de l’app n’auraient pas la même énigme du jour.
 
-### Brancher le thème
+### Écrans
 
-1. Ajouter `companions` à `CategoryId` (`types.ts`) et au catalogue des thèmes, avec son nom dans les six langues. `loadCompanionQuestions` remplace le chargeur commun : les images viennent de `photos.ts`, pas de `companions-image-subjects.json`.
-2. `check-quiz-content.py` attend au moins 200 questions par banque et une image pour chacune : laisser ce thème à `check-companions.py`, ou adapter la règle.
-3. Pour les parties classées, le serveur doit connaître le thème : liste des catégories du DTO et `node scripts/generate-quiz-bank.cjs`. À défaut, le garder en partie libre.
-4. Question du jour : `dailyQuestionForAnimals(banque, mesAnimaux, jourLocal)`, avec `{ id, scientificName, class, category }` pour chaque animal, puis `companionPath(question, { animal, dangersPath })`.
-5. « Qui suis-je ? » : garder l’objet `Round` tel quel dans le stockage local, avec la date du jour, pour reprendre une partie.
+| Jeu | Page | Code | Clés sur l’appareil |
+|---|---|---|---|
+| Thème « Comprendre son animal » | `/jeu`, partie libre | `lib/quiz/companions/round.ts`, `components/quiz/` | `captivia:quiz:*` |
+| Question du jour | « Aujourd’hui » (`/mes-animaux`) | `components/quiz/DailyPetQuestion.tsx` | `captivia:daily-question:v1:<compte>` |
+| « Dangereux ou pas ? » | `/jeu/dangers` | `lib/dangers/game.ts`, `components/dangers/game/` | `captivia:danger-game:{round,seen}:v1:<compte>` |
+| « Qui suis-je ? » | `/jeu/qui-suis-je` | `lib/quiz/who-am-i/`, `components/quiz/whoami/` | `captivia:who-am-i:{daily,free}:v1:<compte>` |
+
+Les quatre jeux se rejoignent sur `/jeu` (`components/quiz/OtherGames.tsx`). Toutes les clés commencent par `captivia:` et sont effacées à la déconnexion ; aucun résultat n’est envoyé.
+
+Le thème « Comprendre son animal » reste en partie libre : le serveur ne le connaît pas, l’interface ne le propose pas en partie classée. Pour l’y faire entrer, ajouter la catégorie au DTO et relancer `node scripts/generate-quiz-bank.cjs`.
+
+« Dangereux ou pas ? » ne tire que des couples élément / groupe dont le niveau est établi dans les données de la page Dangers (`settledDangers`), sans le niveau « sans danger connu ». Dans `lib/dangers/game.ts` :
+
+- « À éviter ou limiter » ne concerne que les aliments et les plantes. Un médicament ou un produit de la maison n’y entre pas : « limiter » le paracétamol d’un furet ou la vitamine D d’un reptile serait un mauvais conseil ;
+- `SET_ASIDE` écarte, avec la raison, les cas que les sources se disputent, ceux dont la preuve ne vise pas exactement la fiche et ceux dont le nom donne la réponse ;
+- la limite entre « dangereux » et « à éviter ou limiter » est notre lecture : répondre « dangereux » à une carte « à éviter ou limiter » compte comme juste ;
+- un groupe n’est jouable qu’avec au moins dix cartes réparties sur deux niveaux : chien, chat, lapin, cheval, oiseau. Les autres voient l’explication et le lien vers la page Dangers.
+
+À chaque révision des données, relire `SET_ASIDE` : `src/lib/dangers/__tests__/game.test.ts` relit les citations brutes et échoue si une carte contredit l’une d’elles, si une carte « à limiter » a des signes graves ou si son nom donne la réponse.

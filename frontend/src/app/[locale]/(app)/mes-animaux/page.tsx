@@ -21,6 +21,7 @@ import { MissedCares } from '@/components/care/MissedCares';
 import { ReachabilityNotice } from '@/components/care/ReachabilityNotice';
 import { useCareActions } from '@/components/care/useCareActions';
 import { useCareDialogs, useSnoozeMinutes } from '@/components/care/useCareDialogs';
+import DailyPetQuestion, { type PetForQuestion } from '@/components/quiz/DailyPetQuestion';
 import AddAnimalFlow from './_components/AddAnimalFlow';
 import { AnimalsPanel } from './_components/AnimalsPanel';
 import ArchivedAnimals from './_components/ArchivedAnimals';
@@ -193,6 +194,18 @@ function TodayPageContent() {
 
   const row = { timeZone, actions, snoozeMinutes, onEdit: dialogs.edit, onVaccine: dialogs.vaccine };
 
+  // Seulement les animaux dont la fiche est arrivée : le tirage ne change pas en cours de route.
+  const pets: PetForQuestion[] = animals.every((animal, index) => index >= 6 || animal.speciesId in data.species)
+    ? animals.flatMap((animal) => {
+        const sheet = data.species[animal.speciesId];
+        if (!sheet) return [];
+        const { id, name, speciesId } = animal;
+        // Sur certaines fiches, `canonicalName` porte le nom courant : le binôme est cherché ailleurs d'abord.
+        const scientificName = sheet.profile?.scientificName || sheet.scientificName || sheet.canonicalName;
+        return [{ id, name, speciesId, scientificName, class: sheet.class, category: sheet.profile?.category }];
+      })
+    : [];
+
   return (
     <div className="cv-container grid grid-cols-1 gap-6 py-6 sm:py-8">
       {header}
@@ -270,6 +283,7 @@ function TodayPageContent() {
                 turn={new Set(animals.map(({ speciesId }) => speciesId)).size}
               />
             ) : null}
+            <DailyPetQuestion key={user.id} pets={pets} owner={String(user.id)} />
           </div>
         </div>
       )}

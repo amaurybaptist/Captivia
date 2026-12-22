@@ -142,6 +142,8 @@ describe('mapWebUrlToAppRoute — pages statiques', () => {
   it("jeu « Qu'est-ce qui cloche ? », avec la partie ouverte", () => {
     expect(map('/jeu/habitat?partie=jour&x=1')).toBe('/fr/jeu/habitat/?partie=jour');
     expect(map('/de/jeu/habitat')).toBe('/de/jeu/habitat/');
+    expect(map('/jeu/dangers')).toBe('/fr/jeu/dangers/');
+    expect(map('/de/jeu/qui-suis-je?partie=jour')).toBe('/de/jeu/qui-suis-je/?partie=jour');
   });
 
   it('catalogue des espèces, avec sa recherche', () => {

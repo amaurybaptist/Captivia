@@ -351,6 +351,12 @@ export function buildFrContent(locale: string): LegalContent {
                   appareil jusqu&apos;à votre déconnexion ou, sans compte, jusqu&apos;à ce que vous effaciez les données du site.
                 </li>
                 <li>
+                  <strong>Stockage local des autres jeux</strong> — clés commençant par <code>captivia:habitat-game</code>,{' '}
+                  <code>captivia:danger-game</code>, <code>captivia:who-am-i</code> et <code>captivia:daily-question</code> : partie en
+                  cours, cartes et énigmes déjà vues, question du jour répondue ou masquée. Ils suivent la même durée et ne nous
+                  sont pas envoyés.
+                </li>
+                <li>
                   <strong>Cookie de session <code>NEXT_LOCALE</code></strong> : mémorise la langue que vous avez
                   choisie lorsqu&apos;elle diffère de celle de votre navigateur ; il disparaît à la fermeture du
                   navigateur.

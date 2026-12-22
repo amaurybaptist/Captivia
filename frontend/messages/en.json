@@ -1694,7 +1694,11 @@
     "communityBlocksTitle": "Blocked people",
     "communityDecisionsTitle": "Decisions and reports",
     "communityRulesTitle": "Community rules",
-    "communityModerationTitle": "Community moderation"
+    "communityModerationTitle": "Community moderation",
+    "dangerGameTitle": "Dangerous or not? A foods and plants game",
+    "dangerGameDescription": "Sort foods, plants and household products for your dog, cat or rabbit. Every answer names its source.",
+    "whoAmITitle": "Who am I? The daily animal riddle",
+    "whoAmIDescription": "Guess the animal in seven clues at most. One riddle a day, the same for everyone, plus free play."
   },
   "agenda": {
     "title": "Care agenda",
@@ -3938,7 +3942,7 @@
     "sheets": "Species guides",
     "habitat": "Habitat studio",
     "guides": "Guides",
-    "quiz": "Quiz",
+    "quiz": "Games",
     "dangers": "Hazards"
   },
   "habitatReadings": {
@@ -4194,13 +4198,14 @@
     },
     "themeLabel": "Topic",
     "themes": {
-      "all": "All topics",
+      "all": "All species",
       "birds": "Birds",
       "reptiles": "Reptiles",
       "insects": "Insects",
       "fish": "Fish",
       "mammals": "Mammals",
-      "unusual": "Unusual animals"
+      "unusual": "Unusual animals",
+      "companions": "Understanding your pet"
     },
     "levelLabel": "Level",
     "levels": {
@@ -4218,7 +4223,7 @@
     "startReplaces": "A new round replaces the one in progress.",
     "mayReplace": "Captivia could not check whether a round is already open. A new round would replace it.",
     "rankedTitle": "Ranked round",
-    "rankedIntro": "Twenty questions from every topic, marked one by one by Captivia. Your best score from the last twelve months counts towards the ranking. Up to ten rounds in twenty-four hours.",
+    "rankedIntro": "Twenty questions from the six species topics, marked one by one by Captivia. Your best score from the last twelve months counts towards the ranking. Up to ten rounds in twenty-four hours.",
     "rankedNeedsAccount": "The ranking needs an account, so that each player is counted once.",
     "createAccount": "Create an account",
     "login": "Log in",
@@ -4306,13 +4311,25 @@
     "creditsTitle": "Quiz photos",
     "creditsIntro": "The {count} quiz photographs come from Wikimedia Commons and iNaturalist. They have been resized and converted to WebP. Photos under a CC BY-SA licence remain shared under that licence.",
     "creditsLicences": "Licences",
-    "creditsPhotos": "Photographs"
+    "creditsPhotos": "Photographs",
+    "companion": {
+      "hint": "Needs, behaviour and signs to know. Free play only, with no ranking.",
+      "didYouKnow": "Did you know?",
+      "sheet": "Captivia species sheet",
+      "habitat": "Set up its habitat",
+      "dangers": "Dangerous foods and products"
+    },
+    "otherGames": {
+      "title": "Three more games",
+      "habitat": "Spot the mistakes in a 3D habitat.",
+      "dangers": "Sort foods and plants for your pet.",
+      "riddle": "Guess the animal, one clue at a time."
+    }
   },
   "habitatGame": {
     "title": "What’s wrong here?",
     "intro": "A 3D habitat contains the kind of mistakes people often make. Spot them, find out why they matter, then watch the habitat get fixed.",
     "leave": "Leave",
-    "play": "Play",
     "how": {
       "title": "How to play",
       "look": "Look at the habitat and read the measurements.",
@@ -5248,5 +5265,114 @@
     "error": "Saving failed. Try again in a moment.",
     "outdatedPage": "A newer version of the terms exists. Reload the page to read it.",
     "reload": "Reload the page"
+  },
+  "dangerGame": {
+    "title": "Dangerous or not?",
+    "intro": "Ten foods, plants and household products to sort for your pet.",
+    "loading": "Getting the cards ready…",
+    "leave": "Leave",
+    "setupTitle": "New round",
+    "animal": "Which animal?",
+    "rules3": "Each card goes into one of these three answers. The correction says why, with its source.",
+    "rules2": "For this animal, the established cases fall into two answers. The correction says why, with its source.",
+    "start": "Start",
+    "saved": "A round is in progress",
+    "resume": "Resume",
+    "replaces": "A new round replaces the current one.",
+    "notEnough": "Too few established cases to make a game for {animal}. The dangers page shows what the sources say.",
+    "openDangers": "Open the dangers page",
+    "progress": "Card {position} of {total}",
+    "playingFor": "for {who}",
+    "question": "For {who}, it is…",
+    "kinds": {
+      "food": "Food",
+      "plant": "Plant",
+      "medicine": "Medicine",
+      "household": "Household product",
+      "other": "Other"
+    },
+    "levels": {
+      "dangerous": "Dangerous",
+      "caution": "Avoid or limit",
+      "safe_small": "Fine in small amounts"
+    },
+    "answers": {
+      "dangerous": "Dangerous for {animal}",
+      "caution": "Best avoided or limited for {animal}",
+      "safe_small": "Fine in small amounts for {animal}"
+    },
+    "swipeHint": "You can also swipe the card: left for “{left}”, right for “{right}”.",
+    "keyboard3": "Keyboard: keys 1 to 3.",
+    "keyboard2": "Keyboard: keys 1 and 2.",
+    "verdict": {
+      "right": "Well spotted",
+      "careful": "Caution is the right call",
+      "over": "More cautious than needed",
+      "under": "Worth remembering: it is riskier"
+    },
+    "yourAnswer": "Your answer: {level}",
+    "why": {
+      "named": "Signs described {among}: {signs}.",
+      "general": "Signs described by the source: {signs}.",
+      "dangerous": "The source flags it as a danger for {animal}.",
+      "caution": "The source advises against it, or says to limit it, for {animal}: read it before giving any.",
+      "cautionPlant": "The source lists this plant among those to avoid for {animal}: keep it out of reach."
+    },
+    "source": "Source: {name}",
+    "sheet": "See the full entry",
+    "next": "Next card",
+    "seeSummary": "See what to remember",
+    "result": "{right, plural, one {# card} other {# cards}} sorted correctly out of {total}",
+    "resultUnder": "{count, plural, one {One is riskier than you thought: it comes first.} other {# are riskier than you thought: they come first.}}",
+    "remember": "To remember for {who}",
+    "reading": "The line between “dangerous” and “avoid or limit” is our reading of the sources. This game only shows established cases: a product that is missing is not necessarily safe.",
+    "further": "Go further",
+    "allSheets": "All entries for {animal}",
+    "again": "Play again",
+    "changeAnimal": "Change animal",
+    "urgency": "Has a pet swallowed something?",
+    "urgencyClose": "Hide the emergency number"
+  },
+  "whoAmI": {
+    "title": "Who am I?",
+    "intro": "An animal describes itself one clue at a time. The fewer you need, the better.",
+    "leave": "Leave",
+    "back": "Back to the game",
+    "loadFailed": "The riddles could not be loaded. Check your connection, then try again.",
+    "retry": "Try again",
+    "number": "Riddle no. {number}",
+    "daily": {
+      "title": "Today’s riddle",
+      "text": "The same for everyone. A new one comes tomorrow.",
+      "start": "Play today’s riddle",
+      "resume": "Resume",
+      "review": "See the answer again"
+    },
+    "free": {
+      "title": "Free play",
+      "text": "A random riddle from the animals in the game, as often as you like.",
+      "start": "New riddle",
+      "resume": "Resume",
+      "replaces": "A new riddle replaces the current one."
+    },
+    "suggestions": "Suggested animals",
+    "suggestionCount": "{count, plural, =0 {No suggestions} one {# suggestion} other {# suggestions}}",
+    "already": "You have already tried that.",
+    "empty": "Type the name of an animal.",
+    "tried": "Already tried: {list}.",
+    "photoAlt": "Photo of the animal to guess",
+    "sheet": "Read the species sheet: {name}",
+    "tryFree": "Try free play",
+    "again": "New riddle",
+    "share": "Share",
+    "copied": "Result copied, without the answer.",
+    "copyFailed": "The result could not be copied.",
+    "allClues": "Read the clues again"
+  },
+  "dailyQuestion": {
+    "title": "A question about {name}",
+    "close": "Hide the question for today",
+    "right": "That’s right.",
+    "answer": "The right answer: {answer}"
   }
 }

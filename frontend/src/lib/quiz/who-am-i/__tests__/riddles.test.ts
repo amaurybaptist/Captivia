@@ -4,9 +4,14 @@ import { resolve } from 'node:path';
 import { PHOTOS } from '@/content/photos';
 import type { QuizLocale } from '../../types';
 import { loadRiddles } from '../catalog';
-import { cluesOf, maskLatin } from '../clues';
+import { clueKindsOf, cluesOf, maskLatin } from '../clues';
+import { giveUp, resultOf, revealNext, startRound } from '../engine';
 import { answerKey, checkAnswer, normalizeAnswer } from '../match';
 import { CLUE_KINDS, type Riddle, type WrittenClueKind } from '../types';
+
+/** Longévité retirée : la source de l'énigme et la fiche Captivia se contredisent, on ne tranche pas. */
+const NO_LIFESPAN = ['veiled-chameleon', 'neon-tetra'];
+const writtenFor = (id: string) => WRITTEN.filter((kind) => kind !== 'lifespan' || !NO_LIFESPAN.includes(id));
 
 const LOCALES: QuizLocale[] = ['fr', 'en', 'de', 'es', 'it', 'pt'];
 const WRITTEN = CLUE_KINDS.filter(
@@ -106,7 +111,7 @@ describe('Qui suis-je ? : sources', () => {
         expect({
           id,
           kind,
-          unproven: numbers(clues[kind]).filter((value) => !proven.includes(value)),
+          unproven: numbers(clues[kind] ?? '').filter((value) => !proven.includes(value)),
         }).toEqual({ id, kind, unproven: [] });
       }
     }
@@ -127,13 +132,13 @@ describe.each(LOCALES)('Qui suis-je ? en %s', (locale) => {
   it('écrit cinq indices par espèce sans jamais livrer un de ses noms', () => {
     for (const riddle of byLocale[locale]) {
       const { id, name, aliases, clues, scientificName } = riddle;
-      expect(Object.keys(clues)).toEqual(WRITTEN);
+      expect(Object.keys(clues)).toEqual(writtenFor(id));
       const words = (text: string) => ` ${normalizeAnswer(text)} `;
       const secrets = [name, ...aliases, ...scientificName.split(' ')].filter(
         (secret) => normalizeAnswer(secret).length > 2,
       );
-      for (const kind of WRITTEN) {
-        const text = clues[kind];
+      for (const kind of writtenFor(id)) {
+        const text = clues[kind]!;
         expect({
           id,
           kind,
@@ -157,10 +162,10 @@ describe.each(LOCALES)('Qui suis-je ? en %s', (locale) => {
   it('garde les mêmes nombres que le français dans les tailles et les longévités', () => {
     byLocale[locale].forEach(({ id, clues }, index) => {
       for (const kind of ['size', 'lifespan'] as const)
-        expect({ id, kind, numbers: numbers(clues[kind]).sort() }).toEqual({
+        expect({ id, kind, numbers: numbers(clues[kind] ?? '').sort() }).toEqual({
           id,
           kind,
-          numbers: numbers(byLocale.fr[index].clues[kind]).sort(),
+          numbers: numbers(byLocale.fr[index].clues[kind] ?? '').sort(),
         });
     });
   });
@@ -224,4 +229,15 @@ it('révèle les indices dans l’ordre, la photo en dernier', () => {
   expect(cluesOf(riddle).at(-1)).toEqual({ kind: 'photo', photo: riddle.photo });
   expect(maskLatin('Cavia porcellus')).toBe('Ca••• p••••••••');
   expect(maskLatin('Mustela putorius furo')).toBe('Mu••••• p•••••••');
+});
+
+it('retire la longévité des énigmes que la fiche contredit, sans indice vide', () => {
+  for (const id of NO_LIFESPAN) {
+    const riddle = byLocale.fr.find((entry) => entry.id === id)!;
+    expect(clueKindsOf(riddle)).toEqual(CLUE_KINDS.filter((kind) => kind !== 'lifespan'));
+    let round = startRound(riddle);
+    for (let i = 0; i < 10; i++) round = revealNext(round);
+    expect(cluesOf(riddle, round.revealed).at(-1)?.kind).toBe('photo');
+    expect(resultOf(giveUp(round))).toMatchObject({ clues: 6, total: 6 });
+  }
 });

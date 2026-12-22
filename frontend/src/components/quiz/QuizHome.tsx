@@ -4,15 +4,15 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl';
 import { Button, Card, Field, buttonClasses } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
-import HabitatGameEntry from '@/components/habitat/game/HabitatGameEntry';
 import { useAuth } from '@/contexts/AuthContext';
 import { ApiError } from '@/lib/api';
 import { GUEST_UPGRADE_PATH, isGuestUser } from '@/lib/guest';
 import { currentRankedRun, startRankedRun, type RankedRun } from '@/lib/quiz/ranked';
 import { readBest, readRound, readSettings, saveSettings } from '@/lib/quiz/storage';
-import { DIFFICULTIES, PACES, THEMES, type Difficulty, type QuizLocale, type QuizSettings, type ThemeChoice } from '@/lib/quiz/types';
+import { COMPANIONS, DIFFICULTIES, PACES, THEMES, type Difficulty, type QuizLocale, type QuizSettings, type ThemeChoice } from '@/lib/quiz/types';
 import ChoiceGroup from './ChoiceGroup';
 import Leaderboard from './Leaderboard';
+import OtherGames from './OtherGames';
 
 const DEFAULTS: QuizSettings = { game: 'questions', theme: 'all', difficulty: 'easy', pace: 'free' };
 
@@ -76,9 +76,9 @@ function FreeSetup({ owner, starting, startFailed, onStart, onResume }: Omit<Qui
           onChange={(value) => set({ game: value })}
         />
         {game === 'questions' ? (
-          <Field label={t('themeLabel')} id="quiz-theme">
+          <Field label={t('themeLabel')} id="quiz-theme" hint={theme === COMPANIONS ? t('companion.hint') : undefined}>
             <select value={theme} onChange={(event) => set({ theme: event.target.value as ThemeChoice })}>
-              {(['all', ...THEMES] as const).map((value) => (
+              {(['all', COMPANIONS, ...THEMES] as const).map((value) => (
                 <option key={value} value={value}>
                   {t(`themes.${value}`)}
                 </option>
@@ -232,11 +232,12 @@ function RankedSetup({ locale, rankedLevel, onRanked }: Pick<QuizHomeProps, 'loc
 export default function QuizHome({ locale, onRanked, rankedLevel, ...free }: QuizHomeProps) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-2">
-      <FreeSetup {...free} />
-      <RankedSetup locale={locale} rankedLevel={rankedLevel} onRanked={onRanked} />
-      <div className="lg:col-span-2">
-        <HabitatGameEntry />
+      {/* Au pouce, les autres jeux viennent avant le classement, qui est long. */}
+      <div className="grid content-start gap-8">
+        <FreeSetup {...free} />
+        <OtherGames />
       </div>
+      <RankedSetup locale={locale} rankedLevel={rankedLevel} onRanked={onRanked} />
     </div>
   );
 }

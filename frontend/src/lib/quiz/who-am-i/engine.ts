@@ -1,4 +1,5 @@
 import type { QuizLocale } from '../types';
+import { clueKindsOf } from './clues';
 import { answerKey, checkAnswer, type Verdict } from './match';
 import { CLUE_KINDS, type Riddle } from './types';
 
@@ -15,18 +16,20 @@ export interface Round {
   revealed: number;
   guesses: Guess[];
   status: 'playing' | 'found' | 'lost';
+  /** Nombre d'indices de cette énigme, quand elle en a moins que les autres. */
+  total?: number;
 }
 
-export const startRound = (riddle: Pick<Riddle, 'id'>): Round => ({
-  riddleId: riddle.id,
-  revealed: 1,
-  guesses: [],
-  status: 'playing',
-});
+export const totalOf = (round: Round): number => round.total ?? TOTAL_CLUES;
+
+export function startRound(riddle: Pick<Riddle, 'id'> & Partial<Pick<Riddle, 'clues'>>): Round {
+  const total = clueKindsOf(riddle).length;
+  return { riddleId: riddle.id, revealed: 1, guesses: [], status: 'playing', ...(total < TOTAL_CLUES ? { total } : {}) };
+}
 
 /** Indice suivant, à la demande. Sans effet quand la photo est déjà là. */
 export function revealNext(round: Round): Round {
-  return round.status === 'playing' && round.revealed < TOTAL_CLUES
+  return round.status === 'playing' && round.revealed < totalOf(round)
     ? { ...round, revealed: round.revealed + 1 }
     : round;
 }
@@ -51,7 +54,7 @@ export function guess(
   const next: Round = { ...round, guesses: [...round.guesses, { text, verdict }] };
   if (verdict === 'correct') return { ...next, status: 'found' };
   if (verdict === 'close') return next;
-  return round.revealed < TOTAL_CLUES ? revealNext(next) : { ...next, status: 'lost' };
+  return round.revealed < totalOf(round) ? revealNext(next) : { ...next, status: 'lost' };
 }
 
 export const giveUp = (round: Round): Round =>
@@ -66,6 +69,8 @@ export interface Result {
   /** De 7 (dès le premier indice) à 1 (devant la photo) ; 0 si l'animal n'a pas été trouvé. */
   points: number;
   rank: Rank;
+  /** Comme `Round.total`. */
+  total?: number;
 }
 
 /** Résultat d'une partie terminée, `null` tant qu'elle est en cours. */
@@ -79,8 +84,8 @@ export function resultOf(round: Round): Result | null {
       ? 'expert'
       : clues <= 4
         ? 'sharp'
-        : clues < TOTAL_CLUES
+        : clues < totalOf(round)
           ? 'good'
           : 'photo';
-  return { found, clues, points: found ? TOTAL_CLUES + 1 - clues : 0, rank };
+  return { found, clues, points: found ? totalOf(round) + 1 - clues : 0, rank, ...(round.total ? { total: round.total } : {}) };
 }

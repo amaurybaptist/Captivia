@@ -1,7 +1,8 @@
 /** Contrôles du contenu : ils remplacent les anciens scripts Python, et tournent à chaque modification. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { QUIZ_LOCALES, loadPhotoQuestions, loadQuestions, type PhotoMeta, type QuestionMeta, type QuestionText } from '../content';
+import { loadPhotoQuestions, loadQuestions, type PhotoMeta, type QuestionMeta, type QuestionText } from '../content';
+import { QUIZ_LOCALES } from '../locale';
 import { ROUND_LENGTH } from '../session';
 import { DIFFICULTIES, THEMES, type QuizImage, type QuizLocale } from '../types';
 

@@ -1,6 +1,9 @@
 export const THEMES = ['birds', 'reptiles', 'insects', 'fish', 'mammals', 'unusual'] as const;
 export type Theme = (typeof THEMES)[number];
-export type ThemeChoice = Theme | 'all';
+/** « Comprendre son animal » : en partie libre seulement, le serveur des parties classées ne le connaît pas. */
+export const COMPANIONS = 'companions';
+export type QuizTheme = Theme | typeof COMPANIONS;
+export type ThemeChoice = QuizTheme | 'all';
 
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
@@ -45,12 +48,24 @@ export interface QuizAnimal {
 /** Une question telle qu'affichée. `answer` et l'explication restent inconnues avant la réponse d'une partie classée. */
 export interface QuizQuestion {
   id: string;
-  theme: Theme;
+  theme: QuizTheme;
   prompt: string;
   options: string[];
   answer: number | null;
   explanation: string;
   animal: QuizAnimal;
+  companion?: CompanionExtra;
+}
+
+/** Ce qu'une question « Comprendre son animal » ajoute à la correction. */
+export interface CompanionExtra {
+  didYouKnow: string;
+  /** Page de l'app à ouvrir ensuite, déjà résolue ; `null` quand il n'y en a pas. */
+  href: string | null;
+  /** Groupe zoologique, pour la silhouette sans photo. */
+  group: 'mammal' | 'bird' | 'reptile' | 'amphibian' | 'fish' | 'invertebrate';
+  /** La question vaut pour tout un groupe : aucun nom latin n'y a sa place. */
+  wholeGroup: boolean;
 }
 
 export interface AnsweredQuestion {

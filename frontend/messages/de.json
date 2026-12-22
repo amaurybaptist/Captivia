@@ -1694,7 +1694,11 @@
     "communityBlocksTitle": "Blockierte Personen",
     "communityDecisionsTitle": "Entscheidungen und Meldungen",
     "communityRulesTitle": "Regeln der Community",
-    "communityModerationTitle": "Moderation der Community"
+    "communityModerationTitle": "Moderation der Community",
+    "dangerGameTitle": "Gefährlich oder nicht? Spiel zu Lebensmitteln und Pflanzen",
+    "dangerGameDescription": "Ordnen Sie Lebensmittel, Pflanzen und Haushaltsprodukte für Hund, Katze oder Kaninchen ein. Jede Antwort nennt ihre Quelle.",
+    "whoAmITitle": "Wer bin ich? Das Tierrätsel des Tages",
+    "whoAmIDescription": "Erraten Sie das Tier mit höchstens sieben Hinweisen. Täglich ein Rätsel für alle und freies Spiel."
   },
   "agenda": {
     "title": "Pflegekalender",
@@ -3938,7 +3942,7 @@
     "sheets": "Steckbriefe",
     "habitat": "Habitatplaner",
     "guides": "Ratgeber",
-    "quiz": "Quiz",
+    "quiz": "Spiele",
     "dangers": "Gefahren"
   },
   "habitatReadings": {
@@ -4194,13 +4198,14 @@
     },
     "themeLabel": "Thema",
     "themes": {
-      "all": "Alle Themen",
+      "all": "Alle Tierarten",
       "birds": "Vögel",
       "reptiles": "Reptilien",
       "insects": "Insekten",
       "fish": "Fische",
       "mammals": "Säugetiere",
-      "unusual": "Ungewöhnliche Tiere"
+      "unusual": "Ungewöhnliche Tiere",
+      "companions": "Ihr Tier verstehen"
     },
     "levelLabel": "Stufe",
     "levels": {
@@ -4218,7 +4223,7 @@
     "startReplaces": "Eine neue Runde ersetzt die offene.",
     "mayReplace": "Captivia konnte nicht prüfen, ob schon eine Runde offen ist. Eine neue Runde würde sie ersetzen.",
     "rankedTitle": "Wertungsrunde",
-    "rankedIntro": "Zwanzig Fragen aus allen Themen, einzeln von Captivia ausgewertet. Für die Rangliste zählt Ihr bestes Ergebnis der letzten zwölf Monate. Höchstens zehn Runden in vierundzwanzig Stunden.",
+    "rankedIntro": "Zwanzig Fragen aus den sechs Themen zu den Tierarten, einzeln von Captivia ausgewertet. Für die Rangliste zählt Ihr bestes Ergebnis der letzten zwölf Monate. Höchstens zehn Runden in vierundzwanzig Stunden.",
     "rankedNeedsAccount": "Für die Rangliste brauchen Sie ein Konto, damit jede Person nur einmal zählt.",
     "createAccount": "Konto erstellen",
     "login": "Anmelden",
@@ -4306,13 +4311,25 @@
     "creditsTitle": "Fotos im Quiz",
     "creditsIntro": "Die {count} Fotos im Quiz stammen von Wikimedia Commons und iNaturalist. Sie wurden verkleinert und ins WebP-Format umgewandelt. Fotos unter einer CC-BY-SA-Lizenz bleiben unter dieser Lizenz.",
     "creditsLicences": "Lizenzen",
-    "creditsPhotos": "Fotos"
+    "creditsPhotos": "Fotos",
+    "companion": {
+      "hint": "Bedürfnisse, Verhalten und Warnzeichen. Nur im freien Spiel, ohne Rangliste.",
+      "didYouKnow": "Schon gewusst?",
+      "sheet": "Captivia-Steckbrief",
+      "habitat": "Sein Gehege planen",
+      "dangers": "Gefährliche Lebensmittel und Produkte"
+    },
+    "otherGames": {
+      "title": "Drei weitere Spiele",
+      "habitat": "Finden Sie die Fehler in einem 3D-Gehege.",
+      "dangers": "Ordnen Sie Lebensmittel und Pflanzen für Ihr Tier ein.",
+      "riddle": "Erraten Sie das Tier, Hinweis für Hinweis."
+    }
   },
   "habitatGame": {
     "title": "Was stimmt hier nicht?",
     "intro": "In einem 3D-Habitat stecken Fehler, wie sie oft vorkommen. Finden Sie sie, erfahren Sie den Grund und sehen Sie zu, wie es in Ordnung gebracht wird.",
     "leave": "Verlassen",
-    "play": "Spielen",
     "how": {
       "title": "So wird gespielt",
       "look": "Sehen Sie sich das Habitat an und lesen Sie die Messwerte.",
@@ -5248,5 +5265,114 @@
     "error": "Speichern fehlgeschlagen. Versuchen Sie es gleich noch einmal.",
     "outdatedPage": "Es gibt eine neuere Fassung der Bedingungen. Laden Sie die Seite neu, um sie zu lesen.",
     "reload": "Seite neu laden"
+  },
+  "dangerGame": {
+    "title": "Gefährlich oder nicht?",
+    "intro": "Zehn Lebensmittel, Pflanzen und Haushaltsprodukte, die Sie für Ihr Tier einordnen.",
+    "loading": "Karten werden vorbereitet…",
+    "leave": "Beenden",
+    "setupTitle": "Neue Runde",
+    "animal": "Für welches Tier?",
+    "rules3": "Jede Karte passt zu einer dieser drei Antworten. Die Auflösung nennt den Grund und die Quelle.",
+    "rules2": "Bei diesem Tier verteilen sich die belegten Fälle auf zwei Antworten. Die Auflösung nennt den Grund und die Quelle.",
+    "start": "Starten",
+    "saved": "Eine Runde läuft noch",
+    "resume": "Fortsetzen",
+    "replaces": "Eine neue Runde ersetzt die laufende.",
+    "notEnough": "Für {animal} sind zu wenige Fälle belegt, um daraus ein Spiel zu machen. Die Gefahrenseite zeigt, was die Quellen sagen.",
+    "openDangers": "Zur Gefahrenseite",
+    "progress": "Karte {position} von {total}",
+    "playingFor": "für {who}",
+    "question": "Für {who} ist das …",
+    "kinds": {
+      "food": "Lebensmittel",
+      "plant": "Pflanze",
+      "medicine": "Medikament",
+      "household": "Haushaltsprodukt",
+      "other": "Sonstiges"
+    },
+    "levels": {
+      "dangerous": "Gefährlich",
+      "caution": "Meiden oder begrenzen",
+      "safe_small": "In kleinen Mengen erlaubt"
+    },
+    "answers": {
+      "dangerous": "Gefährlich für {animal}",
+      "caution": "Für {animal} meiden oder begrenzen",
+      "safe_small": "Für {animal} in kleinen Mengen erlaubt"
+    },
+    "swipeHint": "Sie können die Karte auch wischen: nach links „{left}“, nach rechts „{right}“.",
+    "keyboard3": "Mit der Tastatur: Tasten 1 bis 3.",
+    "keyboard2": "Mit der Tastatur: Tasten 1 und 2.",
+    "verdict": {
+      "right": "Gut erkannt",
+      "careful": "Vorsicht ist hier richtig",
+      "over": "Vorsichtiger als nötig",
+      "under": "Gut zu merken: Das ist riskanter"
+    },
+    "yourAnswer": "Ihre Antwort: {level}",
+    "why": {
+      "named": "Beschriebene Anzeichen {among}: {signs}.",
+      "general": "Von der Quelle beschriebene Anzeichen: {signs}.",
+      "dangerous": "Die genannte Quelle stuft das als Gefahr für {animal} ein.",
+      "caution": "Die genannte Quelle rät davon ab oder empfiehlt, die Menge für {animal} zu begrenzen. Lesen Sie sie, bevor Sie etwas geben.",
+      "cautionPlant": "Die genannte Quelle zählt diese Pflanze zu denen, die für {animal} zu meiden sind. Stellen Sie sie außer Reichweite."
+    },
+    "source": "Quelle: {name}",
+    "sheet": "Zum Eintrag",
+    "next": "Nächste Karte",
+    "seeSummary": "Das Wichtigste ansehen",
+    "result": "{right, plural, =0 {Keine Karte} one {# Karte} other {# Karten}} von {total} richtig eingeordnet",
+    "resultUnder": "{count, plural, one {Eine ist riskanter als gedacht: Sie steht oben.} other {# sind riskanter als gedacht: Sie stehen oben.}}",
+    "remember": "Das sollten Sie für {who} wissen",
+    "reading": "Die Grenze zwischen „gefährlich“ und „meiden oder begrenzen“ ist unsere Lesart der Quellen. Das Spiel zeigt nur belegte Fälle: Was hier fehlt, ist nicht unbedingt harmlos.",
+    "further": "Mehr dazu",
+    "allSheets": "Alle Einträge für {animal}",
+    "again": "Noch eine Runde",
+    "changeAnimal": "Anderes Tier",
+    "urgency": "Hat ein Tier etwas verschluckt?",
+    "urgencyClose": "Notrufnummer ausblenden"
+  },
+  "whoAmI": {
+    "title": "Wer bin ich?",
+    "intro": "Ein Tier beschreibt sich Hinweis für Hinweis. Je weniger Sie brauchen, desto besser.",
+    "leave": "Beenden",
+    "back": "Zurück zum Spiel",
+    "loadFailed": "Die Rätsel konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "number": "Rätsel Nr. {number}",
+    "daily": {
+      "title": "Rätsel des Tages",
+      "text": "Für alle das gleiche. Morgen gibt es ein neues.",
+      "start": "Rätsel des Tages spielen",
+      "resume": "Fortsetzen",
+      "review": "Lösung noch einmal ansehen"
+    },
+    "free": {
+      "title": "Freies Spiel",
+      "text": "Ein zufälliges Rätsel zu den Tieren im Spiel, so oft Sie möchten.",
+      "start": "Neues Rätsel",
+      "resume": "Fortsetzen",
+      "replaces": "Ein neues Rätsel ersetzt das laufende."
+    },
+    "suggestions": "Vorgeschlagene Tiere",
+    "suggestionCount": "{count, plural, =0 {Keine Vorschläge} one {# Vorschlag} other {# Vorschläge}}",
+    "already": "Das haben Sie schon versucht.",
+    "empty": "Geben Sie den Namen eines Tieres ein.",
+    "tried": "Schon versucht: {list}.",
+    "photoAlt": "Foto des gesuchten Tieres",
+    "sheet": "Steckbrief lesen: {name}",
+    "tryFree": "Freies Spiel ausprobieren",
+    "again": "Neues Rätsel",
+    "share": "Teilen",
+    "copied": "Ergebnis kopiert, ohne die Lösung.",
+    "copyFailed": "Das Ergebnis konnte nicht kopiert werden.",
+    "allClues": "Hinweise noch einmal lesen"
+  },
+  "dailyQuestion": {
+    "title": "Eine Frage zu {name}",
+    "close": "Frage für heute ausblenden",
+    "right": "Genau so ist es.",
+    "answer": "Richtig ist: {answer}"
   }
 }
