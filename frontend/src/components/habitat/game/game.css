@@ -1,0 +1,109 @@
+/* Jeu « Qu'est-ce qui cloche ? » : ce que la scène de l'atelier n'a pas. Uniquement les jetons du système. */
+
+@media (min-width: 1024px) {
+  .habitat-game-bench {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+  .habitat-game-bench > .habitat-studio-stage {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* La suite de la partie se place sous la scène, collée en haut des petits écrans. */
+.habitat-game-anchor {
+  scroll-margin-top: 24px;
+  scroll-margin-bottom: 160px;
+}
+@media (max-width: 1023px) and (min-height: 600px) {
+  .habitat-game-anchor {
+    scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px) + clamp(15rem, 40svh, 26rem) + 24px);
+  }
+}
+
+.habitat-game-plan {
+  display: grid;
+  align-items: center;
+  padding: 16px;
+}
+.habitat-game-plan svg {
+  max-height: clamp(14rem, 38svh, 34rem);
+}
+
+/* Une seule ligne d'outils : elle défile sur un téléphone au lieu de repousser la liste. */
+.habitat-game-tools {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Place du contour de focus, que le défilement couperait. */
+  margin: -4px;
+  padding: 4px;
+}
+.habitat-game-tools::-webkit-scrollbar {
+  display: none;
+}
+.habitat-game-tools > * {
+  flex: none;
+}
+
+/* Image de l'habitat fautif, effacée en fondu par la version corrigée. */
+.habitat-game-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--sunken) center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: habitat-game-reveal 800ms var(--ease) forwards;
+}
+@keyframes habitat-game-reveal {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .habitat-game-veil {
+    display: none;
+  }
+}
+
+/* Repères : la forme change avec l'état, pas seulement la couleur. */
+.habitat-game-frame .habitat-studio-marker[data-state='open'] {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='open']:hover {
+  background: var(--accent-soft);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='picked'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--surface);
+  outline: 2px solid var(--accent);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='found'] {
+  background: var(--ok);
+  color: var(--surface);
+  border-color: var(--surface);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='missed'] {
+  border-radius: 6px;
+  background: var(--warn);
+  color: var(--surface);
+  border-color: var(--surface);
+}
+.habitat-game-frame .habitat-studio-marker[data-state='wrong'] {
+  border-style: dashed;
+  border-color: var(--ink-2);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.habitat-game-frame .habitat-studio-marker[data-state]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

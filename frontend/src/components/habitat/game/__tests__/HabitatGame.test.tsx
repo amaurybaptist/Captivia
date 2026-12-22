@@ -1,0 +1,233 @@
+import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import de from '../../../../../messages/de.json';
+import en from '../../../../../messages/en.json';
+import es from '../../../../../messages/es.json';
+import messages from '../../../../../messages/fr.json';
+import it_ from '../../../../../messages/it.json';
+import pt from '../../../../../messages/pt.json';
+import { useAuth } from '@/contexts/AuthContext';
+import { newRound } from '@/lib/habitat/game/round';
+import { buildRound, dailyScenario, dayOf } from '@/lib/habitat/game/scenario';
+import { GAME_PROOFS, GAME_SPECIES_IDS, rightState, topicsOf, withFault } from '@/lib/habitat/game/state';
+import { saveRound } from '@/lib/habitat/game/storage';
+import { TOPICS, type Topic } from '@/lib/habitat/game/types';
+import { useGameText } from '../useGameText';
+import HabitatGame from '../HabitatGame';
+import HabitatGameEntry from '../HabitatGameEntry';
+
+const mockAddress = { search: '', listeners: new Set<() => void>() };
+const mockGo = (href: string) => {
+  mockAddress.search = href.split('?')[1] ?? '';
+  mockAddress.listeners.forEach((listener) => listener());
+};
+const mockRouter = { push: jest.fn(mockGo), replace: jest.fn(mockGo) };
+
+// Les vrais textes : le test joue comme une personne, pluriels et mesures compris.
+jest.unmock('next-intl');
+jest.mock('next/navigation', () => {
+  const { useMemo, useSyncExternalStore } = jest.requireActual('react');
+  return {
+    useSearchParams: () => {
+      const search = useSyncExternalStore(
+        (listener: () => void) => {
+          mockAddress.listeners.add(listener);
+          return () => mockAddress.listeners.delete(listener);
+        },
+        () => mockAddress.search,
+      );
+      return useMemo(() => new URLSearchParams(search), [search]);
+    },
+  };
+});
+jest.mock('@/i18n/navigation', () => ({
+  useRouter: () => mockRouter,
+  Link: ({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; children: ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
+jest.mock('@/contexts/AuthContext', () => ({ useAuth: jest.fn() }));
+
+const TOPIC = messages.habitatGame.topics;
+const open = () =>
+  render(
+    <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+      <HabitatGame />
+    </NextIntlClientProvider>,
+  );
+const line = (topic: Topic) => screen.getByRole('checkbox', { name: new RegExp(`^(\\d )?${TOPIC[topic]}`) });
+const press = async (name: string | RegExp) => {
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name }));
+  });
+};
+const today = dayOf(new Date());
+
+beforeEach(() => {
+  mockGo('/jeu/habitat');
+  jest.clearAllMocks();
+  // jsdom n'a pas de WebGL : la partie se joue sur le plan et la liste.
+  jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  localStorage.clear();
+  (useAuth as jest.Mock).mockReturnValue({ user: null, token: null, isLoading: false });
+});
+
+describe('Qu’est-ce qui cloche ?', () => {
+  it('l’habitat du jour se joue de bout en bout sans 3D ni compte', async () => {
+    const scenario = dailyScenario(today);
+    open();
+    expect(screen.getByRole('heading', { level: 1, name: 'Qu’est-ce qui cloche ?' })).toBeInTheDocument();
+    await press('Chercher les erreurs');
+    expect(mockAddress.search).toBe('partie=jour');
+    expect(screen.getByText(`Il y a ${scenario.faults.length} erreurs à trouver.`)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Plan vu de dessus/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('checkbox')).toHaveLength(scenario.rows.length);
+    expect(screen.getByRole('button', { name: 'Valider' })).toBeDisabled();
+
+    // Une erreur trouvée, une fausse alerte, le reste passé sous silence.
+    const [first, ...others] = scenario.faults;
+    const wrong = scenario.rows.find((topic) => !scenario.faults.some((fault) => fault.topic === topic))!;
+    fireEvent.click(line(first.topic));
+    fireEvent.click(line(wrong));
+    expect(screen.getByText('2 lignes cochées')).toBeInTheDocument();
+    await press('Valider');
+
+    const verdict = screen.getByRole('heading', { level: 3, name: `1 erreur trouvée sur ${scenario.faults.length}` });
+    expect(verdict).toHaveFocus();
+    const row = (topic: Topic) => within(document.getElementById(`constat-${topic}`)!);
+    expect(row(first.topic).getByText('Trouvée')).toBeInTheDocument();
+    expect(row(first.topic).getByRole('link', { name: /^Source : / })).toHaveAttribute('href', first.proof.source);
+    others.forEach((fault) => expect(row(fault.topic).getByText('Pas repérée')).toBeInTheDocument());
+    expect(row(wrong).getByText('Fausse alerte')).toBeInTheDocument();
+    expect(row(wrong).getByText('Rien à corriger ici.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ouvrir cette espèce dans l’atelier' })).toHaveAttribute('href', expect.stringMatching(new RegExp(`^/habitat\\?espece=${scenario.speciesId}&l=${scenario.right.dimensions.width}&`)));
+
+    await press('Réparer l’habitat');
+    expect(screen.getByText('L’habitat est réparé.')).toBeInTheDocument();
+    await press('Revoir les erreurs');
+    await press('Voir le bilan');
+    expect(screen.getByRole('heading', { level: 2, name: `1 erreur trouvée sur ${scenario.faults.length}` })).toHaveFocus();
+    expect(screen.getByText('1 fausse alerte.')).toBeInTheDocument();
+  });
+
+  it('réparer remplace le plan fautif par le plan correct', async () => {
+    // Une graine dont le premier habitat est trop petit : la taille se lit dans le titre du plan.
+    const seed = Array.from({ length: 200 }, (_, i) => `taille-${i}`).find((s) => buildRound(s, 'all')[0].faults[0].topic === 'size')!;
+    const [scenario] = buildRound(seed, 'all');
+    saveRound('free', 'appareil', newRound('free', seed));
+    mockGo('/jeu/habitat?partie=libre');
+    open();
+    const plan = () => screen.getByRole('img', { name: /^Plan vu de dessus/ }).getAttribute('aria-label');
+    expect(plan()).toContain(`${scenario.found.dimensions.width} × ${scenario.found.dimensions.depth}`);
+    fireEvent.click(line('size'));
+    await press('Valider');
+    expect(screen.getByRole('heading', { level: 3, name: 'L’erreur est trouvée' })).toBeInTheDocument();
+    await press('Réparer l’habitat');
+    expect(plan()).toContain(`${scenario.right.dimensions.width} × ${scenario.right.dimensions.depth}`);
+  });
+
+  it('une partie libre reprend au même endroit après un rechargement', async () => {
+    const view = open();
+    fireEvent.click(screen.getByRole('radio', { name: 'Au sec' }));
+    await press('Commencer');
+    expect(screen.getByText('Habitat 1 sur 5')).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('checkbox')[1]);
+    await press('Valider');
+    await press('Habitat suivant');
+    fireEvent.click(screen.getAllByRole('checkbox')[2]);
+    const species = screen.getByRole('heading', { level: 2 }).textContent;
+    view.unmount();
+
+    open();
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(species!);
+    expect(screen.getByText('Habitat 2 sur 5')).toBeInTheDocument();
+    expect(screen.getAllByRole('checkbox')[2]).toBeChecked();
+    await press('Quitter');
+    expect(screen.getByText('Une partie est en cours')).toBeInTheDocument();
+    expect(screen.getByText('Au sec · Habitat 2 sur 5')).toBeInTheDocument();
+  });
+
+  it('sans partie enregistrée, l’adresse d’une partie libre ramène à l’accueil', async () => {
+    mockGo('/jeu/habitat?partie=libre');
+    open();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer' })).toBeInTheDocument());
+  });
+
+  it('le résultat partagé ne nomme ni l’espèce ni les erreurs', async () => {
+    const scenario = dailyScenario(today);
+    const write = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: write } });
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    scenario.faults.forEach(({ topic }) => fireEvent.click(line(topic)));
+    const species = screen.getByRole('heading', { level: 2 }).textContent!;
+    await press('Valider');
+    await press('Voir le bilan');
+    await press('Partager le résultat');
+    await screen.findByText('Résultat copié.');
+    const shared = write.mock.calls[0][0] as string;
+    expect(shared).toContain(`${scenario.faults.length} erreurs trouvées sur ${scenario.faults.length}`);
+    expect(shared).toMatch(/\/jeu\/habitat$/);
+    expect(shared).not.toContain(species);
+    scenario.faults.forEach(({ topic }) => expect(shared).not.toContain(TOPIC[topic]));
+  });
+
+  it('n’envoie rien sur le réseau', async () => {
+    const fetch = jest.fn();
+    const before = global.fetch;
+    global.fetch = fetch;
+    mockGo('/jeu/habitat?partie=jour');
+    open();
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+    await press('Valider');
+    await press('Voir le bilan');
+    expect(fetch).not.toHaveBeenCalled();
+    global.fetch = before;
+  });
+
+  it('l’entrée posée sur le quiz mène au jeu', () => {
+    render(
+      <NextIntlClientProvider locale="fr" messages={messages} timeZone="Europe/Paris">
+        <HabitatGameEntry />
+      </NextIntlClientProvider>,
+    );
+    expect(within(screen.getByRole('region', { name: 'Qu’est-ce qui cloche ?' })).getByRole('link', { name: 'Jouer' })).toHaveAttribute('href', '/jeu/habitat');
+  });
+});
+
+/** Tout ce que le jeu peut dire d'une espèce, dans la langue demandée. */
+function Everything({ onText }: { onText: (text: string) => void }) {
+  const text = useGameText();
+  for (const id of GAME_SPECIES_IDS) {
+    const right = rightState(id, 0);
+    onText(text.name(id));
+    for (const topic of topicsOf(right)) {
+      onText(text.value(right, topic));
+      onText(text.expected(right, topic));
+    }
+    for (const proof of GAME_PROOFS[id]) {
+      onText(text.why(id, proof));
+      for (const topic of TOPICS.filter((t) => topicsOf(right).includes(t))) onText(text.value(withFault(right, proof, 0.6), topic));
+    }
+  }
+  return null;
+}
+
+describe('textes dans les six langues', () => {
+  it.each(Object.entries({ fr: messages, en, de, es, it: it_, pt }))('%s : chaque valeur, chaque raison et chaque sujet existe', (locale, all) => {
+    const errors: string[] = [];
+    const texts: string[] = [];
+    render(
+      <NextIntlClientProvider locale={locale} messages={all as typeof messages} timeZone="Europe/Paris" onError={(error) => errors.push(error.message)}>
+        <Everything onText={(text) => texts.push(text)} />
+      </NextIntlClientProvider>,
+    );
+    expect(errors).toEqual([]);
+    expect(texts.length).toBeGreaterThan(1000);
+    expect(texts.filter((text) => !text.trim() || /\b(undefined|NaN|null)\b|habitatGame|habitatStudio/.test(text))).toEqual([]);
+    expect(TOPICS.filter((topic) => !(all as typeof messages).habitatGame.topics[topic])).toEqual([]);
+  });
+});

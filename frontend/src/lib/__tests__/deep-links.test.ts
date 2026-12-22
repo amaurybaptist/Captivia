@@ -121,6 +121,11 @@ describe('mapWebUrlToAppRoute — jetons', () => {
 });
 
 describe('mapWebUrlToAppRoute — pages statiques', () => {
+  it("jeu « Qu'est-ce qui cloche ? », avec la partie ouverte", () => {
+    expect(map('/jeu/habitat?partie=jour&x=1')).toBe('/fr/jeu/habitat/?partie=jour');
+    expect(map('/de/jeu/habitat')).toBe('/de/jeu/habitat/');
+  });
+
   it('catalogue des espèces, avec sa recherche', () => {
     expect(map('/especes')).toBe('/fr/especes/');
     expect(map('/en/especes?q=boa&groupe=reptiles&x=1')).toBe('/en/especes/?q=boa&groupe=reptiles');
