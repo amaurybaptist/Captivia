@@ -1281,6 +1281,11 @@
         "voliere": "Volière",
         "vivarium": "Vivarium",
         "bassin": "Bassin"
+      },
+      "size": {
+        "small": "Petite taille",
+        "medium": "Taille moyenne",
+        "large": "Grande taille"
       }
     },
     "pubmedNote": "Articles de PubMed (NCBI), en anglais",
@@ -1409,12 +1414,14 @@
     "readingsTitle": "Paramètres de vie",
     "expensesTitle": "Dépenses",
     "offlineTitle": "Hors ligne",
-    "guidesTitle": "Guides d’aménagement",
-    "guidesDescription": "Préparez un lieu de vie adapté à votre animal : espace, matériel, installation et entretien, avec des sources pour aller plus loin.",
+    "guidesTitle": "Guides d’aménagement : cage, terrarium, aquarium",
+    "guidesDescription": "L’espace, le matériel et l’entretien pour chien, chat, lapin, rongeur, oiseau, reptile, poisson ou insecte. Dimensions par espèce et sources citées.",
     "quizTitle": "Quiz des animaux : espèces et photos",
     "quizDescription": "Des questions et des photos sur les oiseaux, reptiles, insectes, poissons et mammifères, avec une explication après chaque réponse. Ouvert sans compte.",
     "habitatGameTitle": "Qu’est-ce qui cloche ? Trouvez les erreurs de l’habitat",
-    "habitatGameDescription": "Un aquarium ou un terrarium en 3D contient des erreurs courantes. Repérez-les, lisez l’explication et sa source, puis voyez l’habitat réparé. Ouvert sans compte."
+    "habitatGameDescription": "Un aquarium ou un terrarium en 3D contient des erreurs courantes. Repérez-les, lisez l’explication et sa source, puis voyez l’habitat réparé. Ouvert sans compte.",
+    "dangersTitle": "Est-ce dangereux pour mon animal ? Aliments, plantes, médicaments",
+    "dangersDescription": "Chocolat, lis, raisin, ibuprofène : ce que disent les sources pour le chien, le chat, le lapin et d’autres animaux, les signes possibles et le numéro à appeler."
   },
   "agenda": {
     "title": "Agenda des soins",
@@ -2546,30 +2553,88 @@
   },
   "guides": {
     "title": "Guides d’aménagement",
-    "intro": "Préparez un lieu de vie adapté à votre animal : espace, matériel, installation et entretien, avec des sources pour aller plus loin.",
+    "intro": "Un lieu de vie adapté à votre animal : l’espace, le matériel, l’installation et l’entretien, avec les sources.",
     "open": "Guide d’aménagement",
     "chooseSpecies": "Un guide pour votre espèce",
+    "change": "Choisir un autre guide",
     "myAnimals": "Mes animaux",
     "chooseAnimal": "Choisir un de mes animaux",
     "animalsError": "Vos animaux n’ont pas pu être chargés.",
     "searchSpecies": "Rechercher une espèce",
-    "searchHint": "Saisissez au moins deux caractères, en français ou avec le nom scientifique.",
+    "searchHint": "Deux caractères au moins. Si rien ne sort, essayez le nom scientifique.",
     "search": "Rechercher",
     "loadError": "Le guide de cette espèce n’a pas pu être chargé.",
     "noResults": "Aucune espèce trouvée. Essayez son nom scientifique.",
     "categoriesTitle": "Choisir une catégorie",
     "chooseWater": "Pour ce poisson, choisissez eau douce ou eau de mer selon son milieu de vie.",
-    "speciesIntro": "Les paramètres ci-dessous viennent de la fiche de l’espèce sélectionnée. Ils permettent de préciser le guide de sa catégorie.",
+    "chooseHabitat": "Cette espèce vit-elle dans l’eau ou sur terre ? Choisissez son milieu de vie.",
+    "speciesIntro": "Ces mesures viennent de la fiche de l’espèce, avec leurs sources.",
     "noHabitat": "Les besoins d’habitat de cette espèce ne sont pas encore documentés avec une source.",
     "noDimensions": "Dimensions minimales non renseignées pour cette espèce. Faites-les confirmer avant d’acheter son habitat.",
     "noEquipment": "La liste de matériel de cette espèce est momentanément indisponible.",
     "fullSpecies": "Voir la fiche complète de l’espèce",
-    "categoryScope": "Ces repères concernent la catégorie. Sélectionnez votre espèce pour connaître ses dimensions et ses paramètres propres.",
+    "workshop": {
+      "intro": "Les mêmes mesures que dans l’atelier d’habitat, tirées de sources citées.",
+      "sizes": "Sa taille",
+      "forCount": "{count, plural, one {pour un animal} other {pour # animaux}}",
+      "noSize": "Aucune taille publiée n’a pu être vérifiée pour cette espèce.",
+      "quantities": "Quantités pour une cuve de {size}. Elles changent avec la taille, dans l’atelier."
+    },
+    "zones": {
+      "title": "Ses zones de vie",
+      "dogs": {
+        "rest": {
+          "title": "Se reposer",
+          "text": "Un couchage au calme, au sec et sans courant d’air, assez grand pour qu’il s’étende."
+        },
+        "refuge": {
+          "title": "Se retirer",
+          "text": "Un endroit à lui, où il peut s’éloigner de ce qui l’effraie."
+        },
+        "eat": {
+          "title": "Boire et manger",
+          "text": "De l’eau toujours accessible et des gamelles propres."
+        },
+        "toilet": {
+          "title": "Faire ses besoins",
+          "text": "Un endroit distinct, à l’écart de celui où il dort."
+        },
+        "play": {
+          "title": "Bouger et jouer",
+          "text": "De la place, des jouets sûrs et du temps avec vous, selon son âge et sa santé."
+        }
+      },
+      "cats": {
+        "rest": {
+          "title": "Se reposer",
+          "text": "Un couchage où personne ne vient le déranger."
+        },
+        "refuge": {
+          "title": "Se percher, se cacher",
+          "text": "Des places en hauteur et des cachettes, là où il se sent en sécurité."
+        },
+        "eat": {
+          "title": "Boire et manger",
+          "text": "L’eau et la nourriture, à distance de la litière."
+        },
+        "toilet": {
+          "title": "Faire ses besoins",
+          "text": "Une litière propre, qu’il rejoint sans croiser ce qui lui fait peur."
+        },
+        "play": {
+          "title": "Griffer et jouer",
+          "text": "Un griffoir stable où il s’étire de tout son long, et des jouets."
+        }
+      }
+    },
+    "categoryScope": "Ces repères valent pour tout le groupe. Choisissez votre espèce pour voir ses dimensions et ses réglages.",
+    "speciesScope": "Ces repères valent pour tout le groupe. Pour les mesures, suivez celles de l’espèce.",
     "installation": "Installer et entretenir",
     "checklist": "Matériel à préparer",
-    "checklistHint": "Cochez ce que vous avez préparé. Cette liste reste disponible tant que ce guide est ouvert.",
+    "checklistHint": "Vos coches restent sur cet appareil.",
+    "checklistProgress": "{done} sur {total} prêts",
     "sources": "Sources du guide",
-    "start": "Choisissez une catégorie ou une espèce pour ouvrir son guide.",
+    "start": "Choisissez une catégorie ou une espèce : son guide s’ouvre ici.",
     "unknownCategory": "Choisissez la catégorie qui correspond à cette espèce.",
     "planTitle": "Votre plan coté",
     "planIntro": "Reportez les dimensions et choisissez les emplacements du matériel. Une mesure est préremplie uniquement si la fiche sourcée donne trois dimensions explicites. Le croquis représente vos choix, pas une dimension minimale ni un aménagement validé pour l’espèce.",
@@ -2717,7 +2782,7 @@
         }
       },
       "insects": {
-        "title": "Insectes",
+        "title": "Insectes et autres invertébrés",
         "space": "Identifiez l’espèce avant de choisir son enceinte : phasmes, mantes et blattes ne demandent pas le même aménagement. Pour les phasmes, gardez suffisamment d’espace pour la mue ; l’humidité nécessaire varie selon l’espèce.",
         "setup": "Pour les phasmes, préparez des supports et des plantes alimentaires adaptées, avec de la nourriture fraîche disponible. Ajustez la ventilation, la température et l’apport d’eau aux recommandations de l’espèce. Pour les autres insectes, utilisez leurs besoins propres.",
         "care": "Surveillez l’état des végétaux et la propreté de l’enceinte. Évitez le surpeuplement et laissez de la place pendant les mues. Les plantes destinées aux phasmes doivent être choisies et préparées pour éviter les contaminants.",
@@ -2750,10 +2815,7 @@
       "centre": "Au centre",
       "right": "À droite"
     },
-    "shopForAnimal": "Voir les boutiques pour cette espèce",
-    "planShopHint": "Le magasin s’ouvre sur la catégorie de cette espèce, si des boutiques partenaires y sont référencées.",
     "planSave": "Enregistrer ce croquis sur cet appareil",
-    "planExport": "Télécharger le croquis",
     "planSaved": "Croquis enregistré sur cet appareil.",
     "planSaveError": "Enregistrement indisponible dans ce navigateur."
   },
@@ -3910,6 +3972,304 @@
       "climbing": "Cette espèce grimpe volontiers : des branches lui donnent de quoi s’occuper.",
       "shallow_dish": "Une coupelle d’eau peu profonde complète la brumisation.",
       "uvb": "Une lampe UVB est conseillée pour cette espèce."
+    }
+  },
+  "dangers": {
+    "title": "Est-ce dangereux pour lui ?",
+    "lead": "Cherchez un aliment, une plante, un médicament ou un produit. La réponse dépend de l’animal, et chaque source est citée.",
+    "call": {
+      "title": "En cas d’ingestion, appelez",
+      "titleVet": "En cas d’ingestion, appelez un vétérinaire",
+      "strip": "En cas d’ingestion",
+      "action": "Appeler {name} : {number}",
+      "never": "Ne le faites pas vomir, ne lui donnez rien.",
+      "neverSource": "Consigne du Centre Antipoisons belge :",
+      "openNow": "Ouvert en ce moment",
+      "closedNow": "Fermé en ce moment",
+      "animalsOnly": "Centre réservé aux animaux",
+      "alsoAnimals": "Centre humain, qui répond aussi pour les animaux",
+      "vetFirst": "Ce centre demande d’appeler d’abord votre vétérinaire.",
+      "country": "Pays",
+      "otherCountry": "Autre pays",
+      "more": "{count, plural, one {Un autre centre} other {D’autres centres}}",
+      "vetAnd": "{count, plural, =0 {Et votre vétérinaire} other {Votre vétérinaire et les autres numéros}}",
+      "noCentre": "Aucun centre antipoison ouvert aux propriétaires d’animaux n’a été confirmé pour ce pays.",
+      "hours": {
+        "always": "Jour et nuit, tous les jours",
+        "daily0830": "Tous les jours, de 8 h 30 à minuit",
+        "weekdays8to16": "Pour les animaux : 8 h à 16 h en semaine, 10 h à 16 h le week-end et les jours fériés",
+        "unknown": "Horaires pour les animaux non précisés"
+      },
+      "cost": {
+        "free": "Appel gratuit",
+        "unknown": "Coût non précisé par le centre",
+        "consultation_fee": "Consultation payante"
+      },
+      "holidays": "peut changer un jour férié"
+    },
+    "animal": "Pour quel animal ?",
+    "anyAnimal": "Tous les animaux",
+    "myAnimals": "Mes animaux",
+    "myAnimalsAll": "Tous mes animaux ({names})",
+    "byGroup": "Par groupe",
+    "chooseAnimal": "Choisissez votre animal : ce qu’un chien supporte peut être dangereux pour un chat ou un lapin.",
+    "search": "Que voulez-vous vérifier ?",
+    "searchHint": "Par exemple raisin, lis, ibuprofène ou antigel.",
+    "clear": "Effacer la recherche",
+    "filter": "Rubrique",
+    "kinds": {
+      "all": "Tout",
+      "food": "Aliments",
+      "plant": "Plantes",
+      "medicine": "Médicaments",
+      "household": "Maison",
+      "other": "Autres"
+    },
+    "groups": {
+      "dog": "Chien",
+      "cat": "Chat",
+      "rabbit": "Lapin",
+      "rodent": "Rongeur",
+      "ferret": "Furet",
+      "horse": "Cheval",
+      "bird": "Oiseau",
+      "reptile": "Reptile",
+      "amphibian": "Amphibien",
+      "fish": "Poisson",
+      "invertebrate": "Insecte, arachnide, crustacé, escargot",
+      "other": "Autre animal"
+    },
+    "target": {
+      "dog": "le chien",
+      "cat": "le chat",
+      "rabbit": "le lapin",
+      "rodent": "les rongeurs",
+      "ferret": "le furet",
+      "horse": "le cheval",
+      "bird": "les oiseaux",
+      "reptile": "les reptiles",
+      "amphibian": "les amphibiens",
+      "fish": "les poissons",
+      "invertebrate": "les invertébrés",
+      "other": "cet animal"
+    },
+    "among": {
+      "dog": "chez le chien",
+      "cat": "chez le chat",
+      "rabbit": "chez le lapin",
+      "rodent": "chez les rongeurs",
+      "ferret": "chez le furet",
+      "horse": "chez le cheval",
+      "bird": "chez les oiseaux",
+      "reptile": "chez les reptiles",
+      "amphibian": "chez les amphibiens",
+      "fish": "chez les poissons",
+      "invertebrate": "chez les invertébrés",
+      "other": "chez cet animal"
+    },
+    "rodents": {
+      "guinea_pig": "le cobaye",
+      "hamster": "le hamster",
+      "gerbil": "la gerbille",
+      "rat": "le rat",
+      "mouse": "la souris"
+    },
+    "level": {
+      "dangerous": "Dangereux",
+      "caution": "Prudence",
+      "safe_small": "Petite quantité admise",
+      "safe": "Sans danger selon la source",
+      "unknown": "Rien de sourcé",
+      "disputed": "Sources en désaccord"
+    },
+    "answer": {
+      "dangerous": "Dangereux pour {animal}",
+      "caution": "Prudence pour {animal}",
+      "safe_small": "Petite quantité admise pour {animal}",
+      "safe": "Sans danger pour {animal}, selon la source",
+      "unknown": "Rien de sourcé pour {animal}"
+    },
+    "disputed": "Sources en désaccord pour {animal}",
+    "anyLevel": {
+      "dangerous": "Dangereux pour au moins un animal",
+      "caution": "Prudence pour au moins un animal",
+      "unknown": "Rien de sourcé pour au moins un animal",
+      "safe_small": "Petite quantité admise, selon l’animal",
+      "safe": "Sans danger selon la source, pour les animaux cités"
+    },
+    "unknownAdvice": "Cela ne prouve pas qu’il n’y a pas de danger. Gardez-le hors de sa portée et demandez l’avis de votre vétérinaire.",
+    "notes": {
+      "rabbitPlants": "Pour un lapin, la Rabbit Welfare Association conseille de considérer toutes les plantes d’intérieur comme toxiques.",
+      "safePlants": "Cela vaut pour de petites quantités et une plante non traitée. Un même nom désigne parfois une plante dangereuse : comparez le nom latin avec l’étiquette.",
+      "rodents": "La source parle des rongeurs ou des petits animaux en général. Un cobaye, un hamster et un rat peuvent réagir autrement.",
+      "rodentSpecies": "Espèce dont parle la source : {species}. Un autre rongeur peut réagir autrement.",
+      "small": "La source fixe la quantité et la préparation : lisez-la avant d’en donner.",
+      "rabbitRule": "Pour cette plante, la source du lapin donne seulement une règle générale.",
+      "rabbitFloor": "Elle est dangereuse pour d’autres animaux : ici, « prudence » est un minimum.",
+      "disputed": "Les sources se contredisent pour {animal}. Dans le doute, traitez-le comme un danger : gardez-le hors de portée et appelez s’il en a avalé.",
+      "doubted": "Pour {animal}, la source le dit sans danger, mais ce point reste discuté et nous n’avons pas trouvé de seconde source. Dans le doute, gardez-le hors de portée."
+    },
+    "details": {
+      "signs": {
+        "named": "Signes possibles {among}",
+        "elsewhere": "Signes décrits {among}. La source n’en décrit pas {mine}",
+        "unspecified": "Signes possibles. La source ne précise pas chez quel animal"
+      },
+      "noSigns": "La source ne décrit pas de signes. N’attendez pas d’en voir pour appeler.",
+      "delay": {
+        "named": "Délai {among}",
+        "elsewhere": "Délai décrit {among}, pas {mine}",
+        "unspecified": "Délai. La source ne précise pas pour quel animal"
+      },
+      "others": "Pour les autres animaux",
+      "levels": "Selon l’animal",
+      "sources": "{count, plural, one {Lire la source :} other {Lire les sources :}}",
+      "share": "Partager cette fiche",
+      "copied": "Lien copié",
+      "copyFailed": "Copie impossible : l’adresse est {url}",
+      "via": "Trouvé avec « {name} »",
+      "signsTitle": "Signes possibles"
+    },
+    "results": {
+      "count": "{count, plural, one {# fiche} other {# fiches}}",
+      "title": "Résultats pour « {query} »",
+      "others": "Autres fiches",
+      "close": "Rien d’exact pour « {query} ». Vous cherchiez peut-être :",
+      "none": "Nous n’avons pas de fiche sur « {query} »",
+      "noneInKind": "Aucune fiche dans cette rubrique.",
+      "browse": "Toutes les fiches",
+      "ambiguous": "Ce mot peut désigner plusieurs fiches. Les plus graves sont en premier : trouvez la vôtre avant de vous rassurer.",
+      "closeAdvice": "Si ce n’est aucune de ces fiches et qu’il en a avalé, appelez sans attendre.",
+      "noneAdvice": "Cela ne prouve pas qu’il n’y a pas de danger. S’il en a avalé, appelez sans attendre, avec l’emballage ou la plante sous les yeux."
+    },
+    "about": {
+      "title": "Comment lire ces fiches",
+      "levels": "Chaque fiche repose sur une source citée, pour le groupe d’animaux indiqué. Beaucoup disent seulement « toxique » : la différence entre « dangereux » et « prudence » est notre lecture. Une source peut viser une partie de la plante, une dose ou une forme du produit : ouvrez-la pour le détail.",
+      "signs": "Les signes sont ceux que décrit la source, parfois chez une autre espèce. Ils peuvent arriver tard : n’attendez pas de les voir pour appeler.",
+      "plants": "Un même nom courant peut désigner plusieurs plantes. Comparez le nom latin avec l’étiquette."
+    },
+    "print": {
+      "button": "Imprimer la liste pour le frigo",
+      "share": "Partager la liste pour le frigo",
+      "shareFailed": "La liste n’a pas pu être partagée. Réessayez.",
+      "title": "À garder loin : dangereux pour {animal}",
+      "note": "Un produit absent de cette liste n’est pas forcément sans danger. Détails et sources : {url}"
+    },
+    "link": {
+      "label": "Aliments et plantes à éviter"
+    }
+  },
+  "dangersData": {
+    "signs": {
+      "vomiting": "vomissements",
+      "diarrhoea": "diarrhée",
+      "seizures": "convulsions",
+      "tremors": "tremblements",
+      "ataxia": "démarche vacillante",
+      "lethargy": "grande fatigue",
+      "loss_of_appetite": "perte d’appétit",
+      "breathing_difficulty": "difficulté à respirer",
+      "weakness": "faiblesse",
+      "depression": "abattement",
+      "drooling": "salivation excessive",
+      "hyperthermia": "température trop élevée",
+      "abdominal_pain": "douleur au ventre",
+      "thirst": "soif inhabituelle",
+      "kidney_failure": "insuffisance rénale",
+      "fast_heart_rate": "cœur trop rapide",
+      "blockage": "obstruction de la gorge ou de l’intestin",
+      "bleeding": "saignements",
+      "abnormal_heart_rhythm": "rythme cardiaque anormal",
+      "sudden_death": "mort soudaine",
+      "low_blood_sugar": "chute du sucre dans le sang",
+      "liver_failure": "atteinte grave du foie",
+      "anaemia": "anémie",
+      "bloating": "ventre gonflé",
+      "burns": "brûlures",
+      "oral_irritation": "irritation de la bouche",
+      "skin_irritation": "irritation de la peau",
+      "swallowing_difficulty": "difficulté à avaler",
+      "dilated_pupils": "pupilles dilatées"
+    },
+    "delays": {
+      "chocolate": "Les signes apparaissent le plus souvent dans les 6 à 12 heures qui suivent l’ingestion.",
+      "grape-raisin": "Chez le chien, vomissements ou diarrhée commencent le plus souvent dans les 6 à 12 heures qui suivent l’ingestion.",
+      "tamarind": "Vomissements ou diarrhée commencent le plus souvent dans les 6 à 12 heures qui suivent l’ingestion.",
+      "onion-garlic": "Les signes d’anémie peuvent mettre plusieurs jours à apparaître.",
+      "xylitol": "Chez le chien, les signes d’une chute du sucre dans le sang peuvent commencer en 30 minutes ou tarder jusqu’à 12 à 18 heures.",
+      "avocado": "Chez les mammifères et les oiseaux, le cœur peut être atteint dans les 24 à 48 heures.",
+      "macadamia-nut": "Le chien montre le plus souvent des signes dans les 12 heures après l’ingestion.",
+      "alcohol": "Les signes commencent en général dans les 30 à 60 minutes qui suivent l’ingestion.",
+      "salt": "Chez le chien, les vomissements commencent dans les heures qui suivent l’ingestion.",
+      "wild-mushrooms": "Certaines toxines agissent en 15 à 30 minutes. D’autres ne donnent aucun signe avant un délai qui peut atteindre 24 heures.",
+      "mouldy-food": "Les signes peuvent commencer en 1 à 2 heures, ou après plusieurs heures.",
+      "fireflies": "La mort survient souvent en quelques heures.",
+      "paracetamol": "Chez le chat, le sang s’altère en quelques heures.",
+      "permethrin": "Chez le chat, les signes peuvent apparaître en quelques heures ou tarder jusqu’à 72 heures.",
+      "fipronil": "Les convulsions peuvent commencer environ deux heures après l’exposition, ou jusqu’à 20 jours plus tard.",
+      "minoxidil": "Les signes apparaissent le plus souvent dans un délai de 45 minutes à quelques heures.",
+      "vitamin-d": "Avec une crème au calcipotriol, les signes apparaissent le plus souvent dans les 24 à 36 heures qui suivent l’ingestion.",
+      "nasal-decongestants": "Les signes apparaissent le plus souvent dans un délai de 30 minutes à 4 heures après l’ingestion.",
+      "amitraz-collar": "Les signes apparaissent le plus souvent dans un délai de 30 minutes à 2 heures après l’ingestion.",
+      "cannabis": "Les signes apparaissent dans les 1 à 2 heures qui suivent l’ingestion, jusqu’à 4 heures chez un chien à jeun.",
+      "antifreeze": "Chez le chien et le chat, les premiers signes apparaissent 30 minutes à 12 heures après l’ingestion.",
+      "essential-oils": "Les signes apparaissent en quelques minutes à quelques heures.",
+      "potpourri-fabric-softener": "Si le produit a été avalé ou léché, les signes apparaissent dans les 6 à 12 heures.",
+      "anticoagulant-rodenticide": "Les saignements se remarquent le plus souvent 3 à 7 jours après l’ingestion.",
+      "bromethalin": "Chez le chien, de fortes doses peuvent provoquer des convulsions dans les 4 à 36 heures.",
+      "phosphide-baits": "Les signes peuvent survenir en quelques minutes ou, rarement, tarder jusqu’à 24 heures.",
+      "slug-pellets": "Chez le chien, les signes nerveux apparaissent 30 minutes à 6 heures après l’ingestion.",
+      "nicotine": "Les signes apparaissent en général dans un délai de 15 minutes à une heure après l’ingestion.",
+      "ptfe-fumes": "Un revêtement PTFE surchauffé peut tuer un petit oiseau en quelques minutes.",
+      "zinc": "Les signes digestifs peuvent apparaître en quelques minutes à plusieurs heures, voire plusieurs jours.",
+      "iron-products": "Les signes apparaissent le plus souvent dans les 6 heures après l’exposition."
+    },
+    "vets": {
+      "FR": "Votre vétérinaire doit répondre à toute demande, directement ou en vous adressant à un confrère.",
+      "BE": "Appelez votre vétérinaire dès que vous suspectez une intoxication.",
+      "LU": "Le Collège vétérinaire publie la liste des vétérinaires de garde.",
+      "CH": "Adressez-vous à votre cabinet vétérinaire. La Société des vétérinaires suisses aide à en trouver un près de chez vous.",
+      "DE": "Appelez d’abord un vétérinaire, au cabinet ou en clinique : l’Allemagne n’a pas de centre antipoison réservé aux animaux.",
+      "AT": "Appelez votre vétérinaire. À Vienne, la clinique universitaire Vetmeduni répond en urgence jour et nuit pour les petits animaux.",
+      "ES": "Vous pouvez aussi vous rendre directement dans un centre vétérinaire.",
+      "IT": "Adressez-vous aussitôt à votre vétérinaire : quelques heures peuvent changer le pronostic.",
+      "PT": "Cherchez un « hospital veterinário » : la loi portugaise lui impose un service d’urgence permanent. La DGAV publie la liste des centres autorisés.",
+      "GB": "Tout cabinet vétérinaire du Royaume-Uni assure les premiers secours jour et nuit. Appelez le vôtre pour connaître son service de garde.",
+      "IE": "Contactez sans attendre votre vétérinaire ou son service d’urgence hors horaires.",
+      "NL": "Appelez tout de suite votre vétérinaire, avec l’emballage ou l’étiquette de la plante en main. Hors horaires, appelez le service d’urgence avant de vous déplacer.",
+      "US": "Appelez votre vétérinaire. S’il ne répond pas, contactez la clinique vétérinaire d’urgence la plus proche.",
+      "CA": "En cas d’intoxication, cherchez de l’aide vétérinaire tout de suite.",
+      "OTHER": "Appelez votre vétérinaire, ou la clinique vétérinaire d’urgence la plus proche."
+    },
+    "services": {
+      "antipoisons-be": {
+        "note": "Priorité aux personnes."
+      },
+      "antipoisons-lu": {
+        "note": "Centre belge, priorité aux personnes."
+      },
+      "toxinfo": {
+        "note": "Depuis l’étranger : +41 44 251 51 51."
+      },
+      "muenchen": {
+        "note": "Priorité aux personnes : il répond pour les animaux selon ses disponibilités."
+      },
+      "bonn": {
+        "note": "Les animaux passent après les personnes."
+      },
+      "milano": {
+        "note": "Le centre demande l’identité de la personne qui appelle."
+      },
+      "animalpoisonline": {
+        "cost": "35 £ en semaine de 8 h à 20 h, 45 £ le reste du temps, par carte bancaire",
+        "note": "Malaise, coma, convulsions ou difficulté à respirer : appelez directement votre vétérinaire."
+      },
+      "aspca": {
+        "cost": "Une consultation peut être facturée"
+      },
+      "petpoison": {
+        "cost": "99 USD par cas, suivi compris"
+      }
     }
   }
 }

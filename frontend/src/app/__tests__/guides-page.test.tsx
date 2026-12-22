@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -6,19 +6,12 @@ import { api } from '@/lib/api';
 import GuidesPage from '../[locale]/(app)/guides/page';
 
 const mockReplace = jest.fn();
-let mockShop = false;
-jest.mock('@/lib/config', () => ({
-  ...jest.requireActual('@/lib/config'),
-  get SHOP_ENABLED() {
-    return mockShop;
-  },
-}));
 jest.mock('next/navigation', () => ({ useSearchParams: jest.fn() }));
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: jest.fn() }));
 jest.mock('@/lib/api', () => ({ api: { getSpecies: jest.fn(), getRecommendedEquipment: jest.fn(), getMyAnimals: jest.fn(), searchSpecies: jest.fn() } }));
 jest.mock('next-intl', () => ({
   useLocale: () => 'fr',
-  useTranslations: () => Object.assign((key: string) => key, { has: () => false }),
+  useTranslations: () => Object.assign((key: string) => key, { has: (key: string) => key.startsWith('species.values.size.') }),
 }));
 jest.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ replace: mockReplace }),
@@ -26,11 +19,14 @@ jest.mock('@/i18n/navigation', () => ({
 }));
 
 const mocked = api as jest.Mocked<typeof api>;
+// `scrollIntoView` n'existe pas dans jsdom.
+const scrollIntoView = jest.fn();
+Element.prototype.scrollIntoView = scrollIntoView;
 const species = { scientificName: 'Boa constrictor', class: 'Reptilia', profile: { commonNameFr: 'Boa constricteur' } };
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockShop = false;
+  localStorage.clear();
   (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('species=1'));
   (useAuth as jest.Mock).mockReturnValue({ token: null });
   mocked.getSpecies.mockResolvedValue(species);
@@ -88,26 +84,100 @@ it('les deux animaux d’une même espèce restent sélectionnables séparément
 
 it('un poisson demande un choix de milieu et conserve son identité lors du changement', async () => {
   mocked.getSpecies.mockResolvedValue({ scientificName: 'Unknown fish', class: 'Actinopterygii' });
-  render(<GuidesPage />);
-  expect(await screen.findByText('guides.chooseWater')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'guides.categories.freshwater.title' })).toHaveAttribute('href', '/guides?category=freshwater&species=1');
-  expect(screen.getByRole('link', { name: 'guides.categories.marine.title' })).toHaveAttribute('href', '/guides?category=marine&species=1');
+  const { rerender } = render(<GuidesPage />);
+  const choice = within((await screen.findByText('guides.chooseWater')).closest('[role]') as HTMLElement);
+  expect(choice.getAllByRole('link')).toHaveLength(2);
+  expect(choice.getByRole('link', { name: 'guides.categories.freshwater.title' })).toHaveAttribute('href', '/guides?category=freshwater&species=1');
+  expect(choice.getByRole('link', { name: 'guides.categories.marine.title' })).toHaveAttribute('href', '/guides?category=marine&species=1');
+
+  // Le milieu choisi, c'est son guide qui vient à l'écran, pas de nouveau l'en-tête de l'espèce.
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('category=marine&species=1'));
+  rerender(<GuidesPage />);
+  expect(await screen.findByRole('heading', { name: 'guides.categories.marine.title' })).toBeInTheDocument();
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'guides.categories.marine.title' }));
+  expect(screen.getByRole('heading', { name: 'Unknown fish' })).toBeInTheDocument();
 });
 
-it('une erreur d’équipement conserve l’accès aux informations de l’espèce', async () => {
+it('une erreur d’équipement conserve l’accès aux informations de l’espèce, sans bouton vers une boutique', async () => {
   mocked.getRecommendedEquipment.mockRejectedValue(new Error('Unavailable'));
   render(<GuidesPage />);
   expect(await screen.findByRole('heading', { name: 'Boa constricteur' })).toBeInTheDocument();
   expect(screen.getByText('guides.noEquipment')).toBeInTheDocument();
+  // Le magasin n'a pas de boutique à montrer : le guide n'y envoie plus.
+  expect(document.querySelector('a[href^="/magasin"]')).toBeNull();
 });
 
-// Le bouton menait à un magasin vide : il n'apparaît que si le magasin est ouvert.
-it('magasin fermé : aucun bouton vers une page vide ; ouvert : boutiques de la catégorie', async () => {
-  const { unmount } = render(<GuidesPage />);
-  await screen.findByRole('heading', { name: 'Boa constricteur' });
-  expect(screen.queryByRole('link', { name: 'guides.shopForAnimal' })).not.toBeInTheDocument();
-  unmount();
-  mockShop = true;
+it('une espèce de l’atelier suit l’atelier : ni autre dimension, ni plan à remplir, et le lien pour l’ouvrir', async () => {
+  mocked.getSpecies.mockResolvedValue({
+    scientificName: 'Pogona vitticeps (Ahl, 1926)', class: 'Squamata',
+    profile: { commonNameFr: 'Dragon barbu', category: 'reptile', scientificName: 'Pogona vitticeps' },
+    habitat: { minSpaceSize: '100 × 40 × 40 cm', tempMin: 20, tempMax: 25, sources: [{ url: 'https://www.rspca.org.uk/example' }] },
+  });
   render(<GuidesPage />);
-  expect(await screen.findByRole('link', { name: 'guides.shopForAnimal' })).toHaveAttribute('href', '/magasin#store-category-filter');
+  expect(await screen.findByRole('link', { name: 'common.designHabitat' })).toHaveAttribute('href', '/habitat?espece=bearded');
+  expect(screen.getByText(/^120 × 60 × 60\scm$/)).toBeInTheDocument();
+  expect(screen.queryByText('100 × 40 × 40 cm')).not.toBeInTheDocument();
+  expect(screen.queryByText('guides.planTitle')).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'guides.categories.reptiles.title' })).toBeInTheDocument();
+});
+
+it('un poisson de l’atelier n’a pas à choisir son eau', async () => {
+  mocked.getSpecies.mockResolvedValue({ scientificName: 'Amphiprion ocellaris', class: 'Actinopterygii' });
+  render(<GuidesPage />);
+  expect(await screen.findByRole('heading', { name: 'guides.categories.marine.title' })).toBeInTheDocument();
+  expect(screen.queryByText('guides.chooseWater')).not.toBeInTheDocument();
+});
+
+it('le seul animal du compte ouvre son guide sans rien choisir', async () => {
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams());
+  (useAuth as jest.Mock).mockReturnValue({ token: 'test-token' });
+  mocked.getMyAnimals.mockResolvedValue([{ id: 'boa-1', name: 'Kaa', speciesId: 1 }]);
+  render(<GuidesPage />);
+  expect(await screen.findByRole('heading', { name: 'Boa constricteur' })).toBeInTheDocument();
+  expect(mocked.getSpecies).toHaveBeenCalledWith('1');
+  expect(screen.queryByText('guides.start')).not.toBeInTheDocument();
+  // La page s'ouvre en haut : rien ne défile sans un geste de la personne.
+  expect(scrollIntoView).not.toHaveBeenCalled();
+});
+
+it('le guide choisi est amené à l’écran et reçoit le focus', async () => {
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams());
+  const { rerender } = render(<GuidesPage />);
+  expect(screen.getByText('guides.start')).toBeInTheDocument();
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('category=birds'));
+  rerender(<GuidesPage />);
+  const title = await screen.findByRole('heading', { name: 'guides.categories.birds.title' });
+  expect(scrollIntoView).toHaveBeenCalled();
+  expect(document.activeElement).toContainElement(title);
+  expect(screen.queryByText('guides.start')).not.toBeInTheDocument();
+});
+
+it.each(['dogs', 'cats'])('%s : des zones de vie, pas un plan coté', async (category) => {
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams(`category=${category}`));
+  render(<GuidesPage />);
+  expect(await screen.findByRole('region', { name: 'title' })).toHaveTextContent(`${category}.toilet.text`);
+  expect(screen.queryByText('planTitle')).not.toBeInTheDocument();
+});
+
+it('garde les coches d’une visite à l’autre', async () => {
+  (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('category=birds'));
+  const { unmount } = render(<GuidesPage />);
+  fireEvent.click(await screen.findByRole('checkbox', { name: 'guides.categories.birds.equipment.e1' }));
+  unmount();
+  render(<GuidesPage />);
+  expect(await screen.findByRole('checkbox', { name: 'guides.categories.birds.equipment.e1' })).toBeChecked();
+  expect(screen.getByRole('checkbox', { name: 'guides.categories.birds.equipment.e0' })).not.toBeChecked();
+});
+
+it('ne présente pas les phrases de la fiche comme du matériel', async () => {
+  mocked.getRecommendedEquipment.mockResolvedValue({ recommendations: [
+    { id: 'habitat-1-decoration', category: 'decoration', label: 'Cachettes, plantes vivantes, peu activité jour' },
+    { id: 'rec-1', category: 'thermostat', label: 'Thermostat à impulsion', size: 'medium' },
+  ] });
+  render(<GuidesPage />);
+  expect(await screen.findByText('Thermostat à impulsion')).toBeInTheDocument();
+  expect(screen.queryByText(/peu activité jour/)).not.toBeInTheDocument();
+  // La taille s'écrit dans la langue de la personne, pas dans celle de la base.
+  expect(screen.queryByText('medium')).not.toBeInTheDocument();
+  expect(screen.getByText('species.values.size.medium')).toBeInTheDocument();
 });

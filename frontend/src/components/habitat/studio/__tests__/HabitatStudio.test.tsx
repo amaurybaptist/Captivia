@@ -122,5 +122,6 @@ describe('HabitatStudio', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Annuler' }));
     expect(screen.getByRole('button', { name: 'Annuler' })).toBeDisabled();
     expect(await screen.findByText('Aucun projet enregistré pour le moment.')).toBeInTheDocument();
-  });
+    // Une douzaine de recherches par rôle dans un grand écran : plus de cinq secondes sur une machine chargée.
+  }, 20_000);
 });

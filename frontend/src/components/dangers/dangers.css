@@ -1,0 +1,500 @@
+/* « Est-ce dangereux pour lui ? » : l'appel d'abord, la réponse ensuite. Jetons du système (docs/DESIGN.md). */
+
+/* Colonne flexible, pas grille : un élément collant ne sort pas de sa case de grille. */
+.dangers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 20px 32px;
+}
+.fridge-print {
+  display: none;
+}
+
+.danger-mark {
+  flex: none;
+}
+.danger-mark[data-level='dangerous'] {
+  color: var(--danger);
+}
+.danger-mark[data-level='caution'] {
+  color: var(--warn);
+}
+.danger-mark[data-level='unknown'] {
+  color: var(--ink-2);
+}
+.danger-mark[data-level='safe_small'] {
+  color: var(--info);
+}
+.danger-mark[data-level='safe'] {
+  color: var(--ok);
+}
+
+/* ------------------------------------------------------------------ Appel */
+.danger-call {
+  display: grid;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  box-shadow: inset 3px 0 0 var(--danger);
+  font-size: 0.875rem;
+}
+.danger-call p {
+  margin: 0;
+}
+.danger-call__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.danger-call__head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+.danger-call__country {
+  flex: none;
+}
+.danger-call__country select {
+  field-sizing: content;
+  width: auto;
+  max-width: 9.5rem;
+  min-height: 44px;
+  padding-left: 8px;
+  border-color: transparent;
+  background-color: transparent;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.danger-call__lead {
+  display: grid;
+  gap: 8px;
+}
+.danger-call__button {
+  min-height: 52px;
+  font-size: 1.25rem;
+}
+.danger-call__facts > * {
+  display: inline-block;
+}
+.danger-call__facts strong {
+  font-weight: 600;
+}
+.danger-call__note {
+  color: var(--ink-2);
+}
+.danger-call__vet {
+  font-size: 1rem;
+}
+.danger-call__never {
+  font-weight: 600;
+}
+.danger-call__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 500;
+  list-style: none;
+}
+.danger-call__more > summary::-webkit-details-marker {
+  display: none;
+}
+.danger-call__more > summary svg {
+  transition: rotate var(--dur-fast) var(--ease);
+}
+.danger-call__more[open] > summary svg {
+  rotate: 180deg;
+}
+.danger-call__more > div {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+.danger-call__more ul {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.danger-call__more li {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.danger-call__more li > a {
+  min-height: 44px;
+}
+/* Hauteur nulle : le bandeau se pose sur la page sans la décaler quand il apparaît. */
+.danger-strip {
+  position: sticky;
+  top: calc(56px + env(safe-area-inset-top, 0px));
+  z-index: 20;
+  height: 0;
+  margin-bottom: -24px;
+}
+.danger-strip > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 6px var(--gutter);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--danger-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* -------------------------------------------------------------- Recherche */
+.danger-form {
+  display: grid;
+  gap: 14px;
+  /* Le champ monte juste sous le bandeau d'appel : la réponse tient au-dessus du clavier. */
+  scroll-margin-top: 36px;
+}
+.danger-form__box {
+  position: relative;
+  display: block;
+}
+.danger-form__box input {
+  min-height: 52px;
+  padding-right: 48px;
+  font-size: 1.0625rem;
+}
+.danger-form__box input::-webkit-search-cancel-button {
+  display: none;
+}
+.danger-form__box button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.danger-form__animal select {
+  min-height: 52px;
+}
+.danger-form__hint {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.danger-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------- Résultats */
+.danger-results {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  scroll-margin-top: calc(120px + env(safe-area-inset-top, 0px));
+}
+.danger-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.danger-latin {
+  color: var(--ink-2);
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.danger-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.danger-list > li {
+  border-top: 1px solid var(--line);
+}
+.danger-list > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.danger-row {
+  scroll-margin-top: calc(130px + env(safe-area-inset-top, 0px));
+}
+.danger-row > summary,
+.danger-section > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 52px;
+  padding-block: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.danger-row > summary::-webkit-details-marker,
+.danger-section > summary::-webkit-details-marker {
+  display: none;
+}
+.danger-row > summary:hover .danger-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.danger-row__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+.danger-row__level {
+  grid-column: 2;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.danger-row__level > span {
+  display: block;
+}
+.danger-row__level[data-level='dangerous'] {
+  color: var(--danger);
+}
+.danger-row__level[data-level='caution'] {
+  color: var(--warn);
+}
+.danger-row__level > span {
+  color: var(--ink-2);
+}
+.danger-disputed {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.danger-body > .danger-doubt {
+  padding-left: 10px;
+  border-left: 3px solid var(--warn);
+}
+.danger-row__chevron {
+  grid-row: 1;
+  grid-column: 3;
+  color: var(--ink-2);
+  transition: rotate var(--dur-fast) var(--ease);
+}
+details[open] > summary > .danger-row__chevron {
+  rotate: 180deg;
+}
+
+.danger-browse:not([hidden]) {
+  display: grid;
+  gap: 16px;
+}
+.danger-section {
+  border-top: 1px solid var(--line-strong);
+}
+.danger-section > summary {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  min-height: 56px;
+}
+.danger-section > summary h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.danger-section > summary .danger-row__chevron {
+  grid-column: 4;
+}
+.danger-section__note {
+  max-width: 68ch;
+  margin: 0 0 12px;
+  color: var(--ink-2);
+}
+
+.danger-body {
+  display: grid;
+  gap: 12px;
+  max-width: 68ch;
+  padding: 4px 0 16px 32px;
+}
+.danger-body p,
+.danger-body dl,
+.danger-body dd {
+  margin: 0;
+}
+.danger-body dl {
+  display: grid;
+  gap: 12px;
+}
+.danger-body dt {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.danger-levels {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.danger-levels > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.danger-levels > li > svg {
+  margin-top: 3px;
+}
+.danger-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--line-strong);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.danger-sources a {
+  overflow-wrap: anywhere;
+}
+.danger-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-left: -12px;
+}
+.danger-share button {
+  min-height: 44px;
+}
+
+.danger-answer {
+  display: grid;
+  gap: 12px;
+  padding: 20px 16px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.danger-answer > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin: 0;
+  font-size: 1.5rem;
+}
+.danger-answer > h2 .danger-latin {
+  font-size: 1.0625rem;
+}
+.danger-answer__verdict {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--sunken);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.danger-answer__verdict[data-level='dangerous'] {
+  background: var(--danger-soft);
+}
+.danger-answer__verdict[data-level='caution'] {
+  background: var(--warn-soft);
+}
+.danger-answer__verdict[data-level='safe_small'] {
+  background: var(--info-soft);
+}
+.danger-answer__verdict[data-level='safe'] {
+  background: var(--ok-soft);
+}
+.danger-answer .danger-body {
+  padding-left: 0;
+}
+
+.danger-about {
+  display: grid;
+  gap: 8px;
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.danger-about h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+.danger-about p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .danger-call {
+    padding: 10px 20px;
+  }
+  .danger-call__lead {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+  .danger-call__button {
+    padding-inline: 24px;
+  }
+  .danger-call__more li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+  .danger-form {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+    gap: 14px 24px;
+  }
+  .danger-form__hint {
+    grid-column: 1 / -1;
+  }
+  .danger-row > summary {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 24rem) auto;
+  }
+  .danger-row__level {
+    grid-row: 1;
+    grid-column: 3;
+    text-align: right;
+  }
+  .danger-row > summary > .danger-row__chevron {
+    grid-column: 4;
+  }
+  .danger-answer {
+    padding: 28px 32px 16px;
+  }
+}
+@media (min-width: 1024px) {
+  .danger-strip {
+    top: 0;
+  }
+}
+
+/* Écran très bas : la barre du haut défile avec la page, le bandeau prend sa place. */
+@media (max-height: 480px) {
+  .danger-strip {
+    top: 0;
+  }
+}
+@media print {
+  .fridge-print {
+    display: block;
+  }
+}

@@ -1,23 +1,42 @@
 'use client';
 
-import { Suspense, useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link, useRouter } from '@/i18n/navigation';
-import { useAuth } from '@/contexts/AuthContext';
-import { api, type Animal } from '@/lib/api';
-import { SHOP_ENABLED } from '@/lib/config';
-import { GUIDE_CATEGORIES, guideCategoryForSpecies, guidePath, isGuideCategory } from '@/lib/guides';
-import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
-import { speciesPath } from '@/lib/platform';
-import { photoSources } from '@/content/photos';
+import { ChevronDown } from 'lucide-react';
+import { DangersLink } from '@/components/dangers/DangersLink';
+import { GuideChecklist } from '@/components/guides/GuideChecklist';
 import { HabitatPlan, parseHabitatDimensions } from '@/components/guides/HabitatPlan';
-import { GUIDE_SOURCES } from '@/content/habitat-guides';
+import { LivingZones } from '@/components/guides/LivingZones';
+import { WorkshopGuide, workshopCategory } from '@/components/guides/WorkshopGuide';
 import { Alert, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses } from '@/components/ui';
-import { HabitatSection, EquipmentSection, FeedingSection, BehaviorSection } from '../species/[id]/_components/sections';
+import { GUIDE_SOURCES } from '@/content/habitat-guides';
+import { photoSources } from '@/content/photos';
+import { useAuth } from '@/contexts/AuthContext';
+import { Link, useRouter } from '@/i18n/navigation';
+import { api, type Animal } from '@/lib/api';
+import { dangerGroupOf } from '@/lib/dangers/groups';
+import { GUIDE_CATEGORIES, guideCategoryForSpecies, guideChoicesForSpecies, guidePath, isGuideCategory, type GuideCategory } from '@/lib/guides';
+import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import { getHabitatSpecies } from '@/lib/habitat/studio/species';
+import { speciesPath } from '@/lib/platform';
+import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
+import { BehaviorSection, EquipmentSection, FeedingSection, HabitatSection } from '../species/[id]/_components/sections';
 import type { EquipmentData, SpeciesData } from '../species/[id]/_components/types';
+import '@/components/guides/guides.css';
 
 type Sheet = { id: string; species: SpeciesData; equipment: EquipmentData | null };
+
+const sourced = (section: { sources?: { url?: string }[] | null } | null | undefined) => Boolean(section?.sources?.some((source) => source.url?.startsWith('https://')));
+
+/**
+ * Le matériel propre à l'espèce, tel qu'il a été saisi. Les lignes déduites de la fiche (`habitat-…`)
+ * reprennent des phrases entières, « peu d'activité le jour » comprise : la liste du guide les remplace.
+ */
+const ownEquipment = (equipment: EquipmentData | null): EquipmentData | null => {
+  const recommendations = equipment?.recommendations?.filter((entry) => !entry.id.startsWith('habitat-')) ?? [];
+  return recommendations.length > 0 ? { ...equipment, recommendations } : null;
+};
 
 function GuideView() {
   const t = useTranslations();
@@ -25,7 +44,6 @@ function GuideView() {
   const router = useRouter();
   const params = useSearchParams();
   const { token } = useAuth();
-  const id = params.get('species');
   const requestedCategory = params.get('category');
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -37,6 +55,14 @@ function GuideView() {
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState(false);
   const [query, setQuery] = useState<string | null>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const groupGuide = useRef<HTMLElement>(null);
+
+  const personalAnimals = token && animals?.token === token ? animals.items : [];
+  // Une seule bête au compte et rien de demandé : c'est son guide qui s'ouvre.
+  const only = !params.get('species') && !params.get('animal') && !requestedCategory && personalAnimals.length === 1 ? personalAnimals[0] : null;
+  const animal = personalAnimals.find((entry) => entry.id === params.get('animal')) ?? only;
+  const id = params.get('species') ?? (animal ? String(animal.speciesId) : null);
 
   useEffect(() => {
     if (!id || !/^\d+$/.test(id)) return;
@@ -72,17 +98,36 @@ function GuideView() {
   }, [query, attempt]);
 
   const current = sheet?.id === id ? sheet : null;
-  const classified = current ? guideCategoryForSpecies(current.species) : null;
-  const isFish = Boolean(current && /Actinopterygii|Chondrichthyes|Sarcopterygii|Teleostei|poisson|fish/i.test([current.species.class, current.species.profile?.category].join(' ')));
-  const explicitCategory = isGuideCategory(requestedCategory) ? requestedCategory : null;
-  const category = classified || (isFish && explicitCategory && !['freshwater', 'marine'].includes(explicitCategory) ? null : explicitCategory);
-  const chosen = GUIDE_CATEGORIES.find((c) => c.id === category);
-  const personalAnimals = token && animals?.token === token ? animals.items : [];
   const invalidId = id !== null && !/^\d+$/.test(id);
-  const needsCategoryChoice = current && !category;
-  const needsWaterChoice = needsCategoryChoice && isFish;
-  const habitat = current?.species.habitat;
-  const documentedHabitat = habitat?.sources?.some((source) => source.url?.startsWith('https://')) ? habitat : null;
+  const failed = invalidId || (id !== null && failure === id);
+  const latin = current ? current.species.profile?.scientificName || current.species.canonicalName || current.species.scientificName : undefined;
+  const workshop = getHabitatSpecies(habitatSpeciesId(latin));
+  const taxonomy = current ? guideCategoryForSpecies(current.species) : null;
+  const classified = workshop ? workshopCategory(workshop, taxonomy) : taxonomy;
+  const choices = current && !classified ? guideChoicesForSpecies(current.species) : [];
+  const explicitCategory = isGuideCategory(requestedCategory) ? requestedCategory : null;
+  // Avec une espèce, la catégorie demandée ne vaut que si elle fait partie des milieux possibles pour elle.
+  const category: GuideCategory | null = current ? (classified ?? (explicitCategory && choices.includes(explicitCategory) ? explicitCategory : null)) : id && !failed ? null : explicitCategory;
+  const chosen = GUIDE_CATEGORIES.find((entry) => entry.id === category);
+  const opened = Boolean(current || chosen);
+  const loading = Boolean(id && !current && !failed);
+
+  // Le guide choisi vient sous les yeux et reçoit le focus ; une page ouverte par un lien ne bouge pas.
+  const asked = `${id ?? ''}:${category ?? ''}`;
+  const previous = useRef<string | null>(null);
+  useEffect(() => {
+    if (!opened) {
+      if (!loading) previous.current = '';
+      return;
+    }
+    const before = previous.current;
+    previous.current = asked;
+    if (before === null || before === asked || only) return;
+    // Même espèce, milieu choisi à l'instant : c'est le guide de ce milieu qu'on attend.
+    const target = id && before.startsWith(`${id}:`) ? groupGuide.current : result.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+  }, [asked, id, loading, only, opened]);
 
   function search(event: FormEvent) {
     event.preventDefault();
@@ -92,117 +137,207 @@ function GuideView() {
     else setQuery(text.trim());
   }
 
-  return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6">
-      <SectionHeader title={t('guides.title')} description={t('guides.intro')} />
-      <Card as="section" title={t('guides.chooseSpecies')} titleId="guide-species-picker">
+  const categoryLinks = (ids: readonly GuideCategory[], withSpecies = false) => (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {ids.map((entry) => (
+        <Link
+          key={entry}
+          href={`/guides?category=${entry}${withSpecies ? `&species=${id}` : ''}`}
+          aria-current={category === entry ? 'page' : undefined}
+          className={buttonClasses({ variant: 'secondary', wrap: true, className: 'text-center aria-[current]:border-accent aria-[current]:bg-accent-soft aria-[current]:text-accent-text' })}
+        >
+          {t(`guides.categories.${entry}.title`)}
+        </Link>
+      ))}
+    </div>
+  );
+
+  const picker = (
+    <div className="grid gap-6">
+      <section aria-labelledby="guide-species-picker" className="grid gap-4">
+        <h2 id="guide-species-picker" className="m-0 text-h3">{t('guides.chooseSpecies')}</h2>
         <div className="grid items-start gap-4 sm:grid-cols-2">
-          {token ? <Field label={t('guides.myAnimals')} hint={animalError ? t('guides.animalsError') : undefined}>
-            <select value={personalAnimals.some((animal) => animal.id === params.get('animal')) ? params.get('animal')! : ''}
-              onChange={(event) => {
-                const animal = personalAnimals.find((item) => item.id === event.target.value);
-                router.replace(animal ? `${guidePath(animal.speciesId)}&animal=${encodeURIComponent(animal.id)}` : guidePath());
-              }}>
-              <option value="">{t('guides.chooseAnimal')}</option>
-              {personalAnimals.map((animal) => <option key={animal.id} value={animal.id}>{animal.name}</option>)}
-            </select>
-          </Field> : null}
-          <form onSubmit={search} className="grid gap-2">
+          {token ? (
+            <Field label={t('guides.myAnimals')} hint={animalError ? t('guides.animalsError') : undefined}>
+              <select
+                value={animal?.id ?? ''}
+                onChange={(event) => {
+                  const next = personalAnimals.find((entry) => entry.id === event.target.value);
+                  router.replace(next ? `${guidePath(next.speciesId)}&animal=${encodeURIComponent(next.id)}` : guidePath());
+                }}
+              >
+                <option value="">{t('guides.chooseAnimal')}</option>
+                {personalAnimals.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}
+              </select>
+            </Field>
+          ) : null}
+          <form onSubmit={search} role="search" className="grid gap-2">
             <Field label={t('guides.searchSpecies')} hint={t('guides.searchHint')}>
               <input type="search" value={text} onChange={(event) => setText(event.target.value)} minLength={2} maxLength={120} />
             </Field>
-            <Button type="submit" loading={searching} disabled={text.trim().length < 2}>{t('guides.search')}</Button>
+            <Button type="submit" variant="secondary" className="justify-self-start" loading={searching} disabled={text.trim().length < 2}>{t('guides.search')}</Button>
           </form>
         </div>
-        {token && animalError ? <Button variant="quiet" onClick={() => setAttempt((value) => value + 1)}>{t('common.retry')}</Button> : null}
+        {token && animalError ? <Button variant="quiet" className="justify-self-start" onClick={() => setAttempt((value) => value + 1)}>{t('common.retry')}</Button> : null}
         <div aria-live="polite">
           {searchError ? <Alert severity="warning" title={t('guides.loadError')} /> : null}
-          {results?.length === 0 ? <p className="text-ink-2">{t('guides.noResults')}</p> : null}
-          {results && results.length > 0 ? <ul className="mt-4 grid list-none gap-2 p-0 sm:grid-cols-2">
-            {results.map((species) => <li key={species.id}>
-              <Link href={guidePath(species.id)} className={buttonClasses({ variant: 'secondary', wrap: true, className: 'w-full justify-start text-left' })}>
-                {speciesDisplayName(locale, species.commonNameFr, species.latin).name}
-                <span className="font-mono text-meta text-ink-2">{species.latin}</span>
-              </Link>
-            </li>)}
-          </ul> : null}
-        </div>
-      </Card>
-
-      <section aria-labelledby="guide-categories">
-        <h2 id="guide-categories" className="mb-3 font-display text-h3">{t('guides.categoriesTitle')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {GUIDE_CATEGORIES.map((item) => <Link key={item.id}
-            href={`/guides?category=${item.id}${isFish && ['freshwater', 'marine'].includes(item.id) ? `&species=${id}` : ''}`}
-            aria-current={category === item.id ? 'page' : undefined}
-            className={buttonClasses({ variant: category === item.id ? 'primary' : 'secondary', wrap: true, className: 'text-center' })}>
-            {t(`guides.categories.${item.id}.title`)}
-          </Link>)}
+          {results?.length === 0 ? <p className="m-0 text-ink-2">{t('guides.noResults')}</p> : null}
+          {results && results.length > 0 ? (
+            <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+              {results.map((species) => (
+                <li key={species.id}>
+                  <Link href={guidePath(species.id)} className={buttonClasses({ variant: 'secondary', wrap: true, className: 'w-full justify-start gap-x-3 text-left' })}>
+                    {speciesDisplayName(locale, species.commonNameFr, species.latin).name}
+                    <i lang="la" className="latin font-normal text-ink-2">{species.latin}</i>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
+      <section aria-labelledby="guide-categories" className="grid gap-4">
+        <h2 id="guide-categories" className="m-0 text-h3">{t('guides.categoriesTitle')}</h2>
+        {categoryLinks(GUIDE_CATEGORIES.map((entry) => entry.id))}
+      </section>
+    </div>
+  );
 
-      {invalidId || failure === id && id ? <Alert severity="warning" title={t('guides.loadError')}>
-        <Button variant="quiet" onClick={() => { setFailure(null); setAttempt((value) => value + 1); }}>{t('common.retry')}</Button>
-      </Alert> : id && !current ? <LoadingPage /> : null}
-      {needsCategoryChoice ? <Alert severity="info" title={t(needsWaterChoice ? 'guides.chooseWater' : 'guides.unknownCategory')} /> : null}
+  const habitat = current?.species.habitat;
+  const documentedHabitat = !workshop && sourced(habitat) ? habitat! : null;
+  const equipment = current && !workshop && category !== 'dogs' && category !== 'cats' ? ownEquipment(current.equipment) : null;
+  const atHome = category === 'dogs' || category === 'cats';
+  const lines = category ? [0, 1, 2, 3, 4].map((at) => ({ code: `e${at}`, label: t(`guides.categories.${category}.equipment.e${at}`) })) : [];
 
-      {current ? <Card as="section" title={speciesDisplayName(locale, current.species.profile?.commonNameFr, current.species.profile?.scientificName || current.species.scientificName).name} titleId="guide-selected-species">
-        <p className="mt-0 text-ink-2">{t('guides.speciesIntro')}</p>
-        {documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />}
-        {!documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="text-ink-2">{t('guides.noDimensions')}</p> : null}
-        {current.species.behavior?.sources?.some((source) => source.url?.startsWith('https://')) ? <BehaviorSection behavior={current.species.behavior} /> : null}
-        {current.species.feeding?.sources?.some((source) => source.url?.startsWith('https://')) ? <FeedingSection feeding={current.species.feeding} /> : null}
-        {current.equipment ? <EquipmentSection equipment={current.equipment} /> : <p className="text-ink-2">{t('guides.noEquipment')}</p>}
-        {SHOP_ENABLED ? <>
-          <Link href={`/magasin${current.species.profile?.category ? `?category=${encodeURIComponent(current.species.profile.category)}` : ''}#store-category-filter`} className={buttonClasses({ variant: 'primary' })}>{t('guides.shopForAnimal')}</Link>
-          <p className="mt-2 text-meta text-ink-2">{t('guides.planShopHint')}</p>
-        </> : null}
-        <Link href={speciesPath(current.id)} className={buttonClasses({ variant: SHOP_ENABLED ? 'secondary' : 'primary' })}>{t('guides.fullSpecies')}</Link>
-      </Card> : null}
+  return (
+    <div className="cv-container grid gap-8 py-6 sm:py-8">
+      <SectionHeader title={t('guides.title')} description={opened ? undefined : t('guides.intro')} />
 
-      {chosen && category ? <div className="grid gap-6" key={`${category}:${id ?? 'general'}`}>
-        <Card as="section" title={t(`guides.categories.${category}.title`)} titleId="guide-category-title">
-          <p className="mt-0 text-ink-2">{t('guides.categoryScope')}</p>
-          {chosen.photo ? <Figure {...photoSources(chosen.photo)} ratio="16/9" alt={t(`guides.categories.${category}.title`)} className="mb-5 max-w-2xl" /> : null}
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div>
-              <h3 className="font-display text-h4">{t('guides.installation')}</h3>
-              <ol className="grid gap-3 pl-5">
-                {['space', 'setup', 'care'].map((step) => <li key={step} className="pl-1 text-body">{t(`guides.categories.${category}.${step}`)}</li>)}
-              </ol>
-            </div>
-            <div>
-              <h3 className="font-display text-h4">{t('guides.checklist')}</h3>
-              <p className="text-meta text-ink-2">{t('guides.checklistHint')}</p>
-              <ul className="grid list-none gap-2 p-0">
-                {[0, 1, 2, 3, 4].map((index) => <li key={index}>
-                  <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-control border border-line px-3 py-2">
-                    <input type="checkbox" className="shrink-0" />
-                    <span>{t(`guides.categories.${category}.equipment.e${index}`)}</span>
-                  </label>
-                </li>)}
-              </ul>
-            </div>
-          </div>
-        </Card>
-        <HabitatPlan storageKey={`${category}${id ? `-${id}` : ''}`} suggestedDimensions={parseHabitatDimensions(documentedHabitat?.minSpaceSize)} equipment={[0, 1, 2, 3, 4].map((index) => t(`guides.categories.${category}.equipment.e${index}`))} />
-        {category === 'freshwater' || category === 'marine' ? <Card as="section" title={t('guides.diagramsTitle')} titleId="guide-aquarium-diagrams">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <Figure {...photoSources('guideAquariumFilter')} fit="contain" ratio="16/9" alt={t('guides.filterDiagram')} caption={t('guides.filterDiagram')} />
-            <Figure {...photoSources('guideNitrogenCycle')} fit="contain" ratio="16/9" alt={t('guides.cycleDiagram')} caption={t('guides.cycleDiagram')} />
-          </div>
-        </Card> : null}
-        <Card as="section" title={t('guides.sources')} titleId="guide-sources">
-          <ul className="grid list-none gap-3 p-0">
-            {GUIDE_SOURCES[category].map((source) => <li key={source.url}>
-              <ExternalLink href={source.url} lang="en" className="text-accent-text underline underline-offset-2">{source.title}</ExternalLink>
-            </li>)}
-          </ul>
-        </Card>
-      </div> : <p className="text-ink-2">{t('guides.start')}</p>}
+      {opened || loading ? (
+        <details key={asked} className="guide-change noprint">
+          <summary>
+            <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" />
+            {t('guides.change')}
+          </summary>
+          {picker}
+        </details>
+      ) : (
+        picker
+      )}
+
+      {failed ? (
+        <Alert severity="warning" title={t('guides.loadError')}>
+          <Button variant="quiet" onClick={() => { setFailure(null); setAttempt((value) => value + 1); }}>{t('common.retry')}</Button>
+        </Alert>
+      ) : null}
+      {loading ? <LoadingPage /> : null}
+      {!opened && !loading && !failed ? <p className="m-0 text-ink-2">{t('guides.start')}</p> : null}
+
+      {opened ? (
+        <div ref={result} tabIndex={-1} className="guide-result">
+          {current ? (
+            <section aria-labelledby="guide-selected-species" className="grid gap-6">
+              <SectionHeader
+                level={2}
+                id="guide-selected-species"
+                title={speciesDisplayName(locale, current.species.profile?.commonNameFr, latin ?? '').name}
+                latin={latin}
+                description={workshop ? t('guides.workshop.intro') : documentedHabitat ? t('guides.speciesIntro') : undefined}
+                actions={
+                  <div className="flex flex-wrap gap-2">
+                    {workshop ? (
+                      <Link href={animal ? `/habitat?animal=${encodeURIComponent(animal.id)}` : `/habitat?espece=${workshop.id}`} className={buttonClasses()}>
+                        {t('common.designHabitat')}
+                      </Link>
+                    ) : null}
+                    <Link href={speciesPath(current.id)} className={buttonClasses({ variant: 'secondary' })}>{t('guides.fullSpecies')}</Link>
+                  </div>
+                }
+              />
+              {choices.length > 0 ? (
+                <Alert severity="info" title={t(choices.length === 2 ? 'guides.chooseWater' : choices.length === 3 ? 'guides.chooseHabitat' : 'guides.unknownCategory')}>
+                  <div className="mt-3">{categoryLinks(choices, true)}</div>
+                </Alert>
+              ) : null}
+              {workshop ? <WorkshopGuide species={workshop} /> : null}
+              {!workshop && !atHome ? (
+                documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />
+              ) : null}
+              {!workshop && !atHome && !documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="m-0 text-ink-2">{t('guides.noDimensions')}</p> : null}
+              {equipment ? <EquipmentSection equipment={equipment} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
+              {sourced(current.species.behavior) ? <BehaviorSection behavior={current.species.behavior!} /> : null}
+              {sourced(current.species.feeding) ? <FeedingSection feeding={current.species.feeding!} /> : null}
+            </section>
+          ) : null}
+
+          {chosen && category ? (
+            <>
+              <section ref={groupGuide} tabIndex={-1} aria-labelledby="guide-category-title" className="guide-group">
+                <SectionHeader
+                  level={2}
+                  id="guide-category-title"
+                  title={t(`guides.categories.${category}.title`)}
+                  description={atHome ? undefined : t(current ? 'guides.speciesScope' : 'guides.categoryScope')}
+                />
+                <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
+                  <div className="grid content-start gap-4">
+                    <h3 className="m-0 text-h3">{t('guides.installation')}</h3>
+                    <ol role="list" className="guide-steps">
+                      {['space', 'setup', 'care'].map((step) => <li key={step}>{t(`guides.categories.${category}.${step}`)}</li>)}
+                    </ol>
+                  </div>
+                  <div className="grid content-start gap-8">
+                    {chosen.photo ? <Figure {...photoSources(chosen.photo)} ratio="16/9" alt={t(`guides.categories.${category}.title`)} /> : null}
+                    {workshop ? null : (
+                      <section aria-labelledby="guide-checklist" className="grid gap-3">
+                        <h3 id="guide-checklist" className="m-0 text-h3">{t('guides.checklist')}</h3>
+                        <GuideChecklist storageKey={`${category}${id ? `-${id}` : ''}`} lines={lines} />
+                      </section>
+                    )}
+                  </div>
+                </div>
+              </section>
+              {atHome ? <LivingZones category={category} /> : null}
+              {!atHome && !workshop ? (
+                <HabitatPlan
+                  key={`${category}:${id ?? ''}`}
+                  storageKey={`${category}${id ? `-${id}` : ''}`}
+                  suggestedDimensions={parseHabitatDimensions(documentedHabitat?.minSpaceSize)}
+                  equipment={lines.map((line) => line.label)}
+                />
+              ) : null}
+              {category === 'freshwater' || category === 'marine' ? (
+                <Card as="section" title={t('guides.diagramsTitle')} titleId="guide-aquarium-diagrams">
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Figure {...photoSources('guideAquariumFilter')} fit="contain" ratio="16/9" alt={t('guides.filterDiagram')} caption={t('guides.filterDiagram')} />
+                    <Figure {...photoSources('guideNitrogenCycle')} fit="contain" ratio="16/9" alt={t('guides.cycleDiagram')} caption={t('guides.cycleDiagram')} />
+                  </div>
+                </Card>
+              ) : null}
+              <DangersLink group={current ? dangerGroupOf(current.species) : DANGER_GROUP[category]} className="justify-self-start" />
+              <section aria-labelledby="guide-sources" className="grid gap-3">
+                <h3 id="guide-sources" className="m-0 text-h4">{t('guides.sources')}</h3>
+                <ul className="m-0 grid list-none gap-2 p-0 text-ui">
+                  {GUIDE_SOURCES[category].map((source) => (
+                    <li key={source.url}>
+                      <ExternalLink href={source.url} lang="en" className="text-accent-text underline underline-offset-2">{source.title}</ExternalLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
+
+/** Groupe de la page « Dangers » pour un guide ouvert sans espèce ; les autres mammifères n'en ont pas un seul. */
+const DANGER_GROUP: Partial<Record<GuideCategory, 'dog' | 'cat' | 'rodent' | 'rabbit' | 'bird' | 'reptile' | 'amphibian' | 'fish' | 'invertebrate'>> = {
+  dogs: 'dog', cats: 'cat', rodents: 'rodent', rabbits: 'rabbit', birds: 'bird', reptiles: 'reptile', amphibians: 'amphibian',
+  freshwater: 'fish', marine: 'fish', insects: 'invertebrate', arachnids: 'invertebrate',
+};
 
 export default function GuidesPage() {
   return <Suspense fallback={<LoadingPage />}><GuideView /></Suspense>;

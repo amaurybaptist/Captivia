@@ -42,6 +42,7 @@
                 <data android:path="/depenses" />
                 <data android:path="/habitat" />
                 <data android:path="/guide" />
+                <data android:path="/dangers" />
                 <data android:path="/guides" />
                 <data android:path="/jeu" />
                 <data android:path="/jeu/habitat" />
@@ -62,6 +63,7 @@
                 <data android:pathPattern="/../depenses" />
                 <data android:pathPattern="/../habitat" />
                 <data android:pathPattern="/../guide" />
+                <data android:pathPattern="/../dangers" />
                 <data android:pathPattern="/../guides" />
                 <data android:pathPattern="/../jeu" />
                 <data android:pathPattern="/../jeu/habitat" />

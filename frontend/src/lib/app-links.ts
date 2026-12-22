@@ -41,6 +41,7 @@ export const APP_LINK_PATHS = [
   '/depenses',
   '/habitat',
   '/guide',
+  '/dangers',
   '/guides',
   '/jeu',
   '/jeu/habitat',

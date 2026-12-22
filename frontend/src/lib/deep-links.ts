@@ -24,6 +24,7 @@ const STATIC_ROUTES = new Set([
   '/especes',
   '/habitat',
   '/guide',
+  '/dangers',
   '/guides',
   '/jeu',
   '/jeu/habitat',
@@ -52,9 +53,10 @@ const STATIC_ROUTES = new Set([
 const KEPT_QUERY: Record<string, readonly string[]> = {
   '/especes': ['q', 'groupe'],
   '/habitat': ['espece', 'l', 'p', 'h', 'v', 'animal'],
-  '/guides': ['category', 'species'],
   '/depenses': ['animal'],
   '/jeu/habitat': ['partie'],
+  '/dangers': ['q', 'groupe'],
+  '/guides': ['category', 'species', 'animal'],
   '/reset-password': ['token'],
   '/verifier-email': ['token'],
 };

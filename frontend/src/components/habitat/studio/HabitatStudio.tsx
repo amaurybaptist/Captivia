@@ -14,6 +14,7 @@ import { copyText } from '@/lib/clipboard';
 import { isNative, useIsNative } from '@/lib/platform';
 import { fileSlug, saveOrShareFile } from '@/lib/save-file';
 import { webPageUrl } from '@/lib/site-url';
+import { storedChecks, workshopChecksKey, writeChecks } from '@/lib/guide-checks';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
 import { HABITAT_CSS, habitatBodyHtml } from '@/lib/habitat/studio/printable';
@@ -30,6 +31,7 @@ import { StudioEditor } from './StudioEditor';
 import { StudioPlan } from './StudioPlan';
 import { StudioProjects } from './StudioProjects';
 import type { SceneMarker, SceneTag, SceneView } from './StudioScene';
+import { conditionRows } from './conditions';
 import { formatDimensions, formatNeed, formatQuantity, sourceHost } from './format';
 import { useMotionAllowed } from './useMotionAllowed';
 import './studio.css';
@@ -49,6 +51,12 @@ function initialSnapshot(): HabitatSnapshot {
   const species = getHabitatSpecies(DEFAULT_SPECIES) ?? HABITAT_SPECIES[0];
   return newSnapshot(species.id, startingDimensions(species));
 }
+
+/** Ce qui a déjà été coché pour cette espèce, ici ou dans son guide. */
+const withChecks = (snapshot: HabitatSnapshot): HabitatSnapshot => {
+  const checked = storedChecks(workshopChecksKey(snapshot.speciesId));
+  return checked ? { ...snapshot, checked: [...checked] } : snapshot;
+};
 
 /**
  * Atelier d'habitat : choisir une espèce et une taille, voir la cuve en 3D avec ses repères, et repartir
@@ -100,8 +108,8 @@ export default function HabitatStudio() {
       if (shared) {
         const chosen = getHabitatSpecies(shared.speciesId)!;
         const same = draft && draft.speciesId === shared.speciesId && !shared.dimensions ? draft : null;
-        setSnapshot(same ?? { ...newSnapshot(chosen.id, shared.dimensions ?? startingDimensions(chosen)), variant: shared.variant });
-      } else if (draft) setSnapshot(draft);
+        setSnapshot(withChecks(same ?? { ...newSnapshot(chosen.id, shared.dimensions ?? startingDimensions(chosen)), variant: shared.variant }));
+      } else if (draft) setSnapshot(withChecks(draft));
       if (!webglAvailable()) {
         setSceneFailed(true);
         setMode('plan');
@@ -117,7 +125,11 @@ export default function HabitatStudio() {
 
   useEffect(() => {
     if (!ready) return;
-    const timer = setTimeout(() => writeDraft(snapshot), 500);
+    const timer = setTimeout(() => {
+      writeDraft(snapshot);
+      const key = workshopChecksKey(snapshot.speciesId);
+      if (snapshot.checked.length > 0 || storedChecks(key)) writeChecks(key, snapshot.checked);
+    }, 500);
     return () => clearTimeout(timer);
   }, [ready, snapshot]);
 
@@ -144,7 +156,7 @@ export default function HabitatStudio() {
       const wanted = known.find((animal) => animal.id === wantedAnimal);
       if (wanted) {
         setSnapshot((previous) =>
-          previous.speciesId === wanted.speciesId ? { ...previous, animalId: wanted.id } : newSnapshot(wanted.speciesId, startingDimensions(getHabitatSpecies(wanted.speciesId)!), wanted.id),
+          previous.speciesId === wanted.speciesId ? { ...previous, animalId: wanted.id } : withChecks(newSnapshot(wanted.speciesId, startingDimensions(getHabitatSpecies(wanted.speciesId)!), wanted.id)),
         );
       } else if (wantedAnimal && mine.some((animal) => animal.id === wantedAnimal)) setNotice(t('animal.unknownSpecies'));
     })().catch(() => {
@@ -168,7 +180,7 @@ export default function HabitatStudio() {
     (id: string, options: { keepSize?: boolean; animalId?: string } = {}) => {
       const next = getHabitatSpecies(id);
       if (!next) return;
-      setSnapshot((previous) => ({ ...newSnapshot(id, options.keepSize ? previous.dimensions : startingDimensions(next), options.animalId ?? ''), notes: previous.notes }));
+      setSnapshot((previous) => ({ ...withChecks(newSnapshot(id, options.keepSize ? previous.dimensions : startingDimensions(next), options.animalId ?? '')), notes: previous.notes }));
       setPast([]);
       setFuture([]);
       setActive(null);
@@ -243,18 +255,7 @@ export default function HabitatStudio() {
     ...(sizing.waterChangeLitres ? [{ key: 'waterChange', value: `${formatQuantity(locale, sizing.waterChangeLitres)} ${t('units.perWeek')}` }] : []),
     ...(sizing.uvbLengthCm ? [{ key: 'uvb', value: formatQuantity(locale, sizing.uvbLengthCm) }] : []),
   ];
-  const conditions = [
-    ['waterTemp', formatNeed(locale, species.water?.tempMin, species.water?.tempMax, '°C')],
-    ['ph', formatNeed(locale, species.water?.phMin, species.water?.phMax)],
-    ['hardness', formatNeed(locale, species.water?.hardnessMinDgh, species.water?.hardnessMaxDgh, '°dGH')],
-    ['salinity', species.water?.salinityMin ? `${new Intl.NumberFormat(locale, { minimumFractionDigits: 3 }).format(species.water.salinityMin)}–${new Intl.NumberFormat(locale, { minimumFractionDigits: 3 }).format(species.water.salinityMax ?? species.water.salinityMin)}` : null],
-    ['basking', formatNeed(locale, species.air?.baskingMin, species.air?.baskingMax, '°C')],
-    ['warm', formatNeed(locale, species.air?.warmMin, species.air?.warmMax, '°C')],
-    ['cool', formatNeed(locale, species.air?.coolMin, species.air?.coolMax, '°C')],
-    ['night', formatNeed(locale, species.air?.nightMin, species.air?.nightMax, '°C')],
-    ['humidity', formatNeed(locale, species.air?.humidityMin, species.air?.humidityMax, '%')],
-    ['light', sizing.lightHours ? formatQuantity(locale, sizing.lightHours, t('units.hoursPerDay')) : null],
-  ].filter((row): row is [string, string] => row[1] !== null);
+  const conditions = conditionRows(locale, species, sizing.lightHours, t('units.hoursPerDay'));
   const suited = useMemo(
     () => speciesFitting(HABITAT_SPECIES, dimensions, isAquatic(species) ? ['freshwater', 'marine', 'paludarium'] : ['terrestrial', 'arboreal', 'burrowing']).filter((s) => s.id !== species.id),
     [dimensions, species],

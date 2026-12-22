@@ -1,6 +1,7 @@
 'use client';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 
+import { dangerGroupOf } from '@/lib/dangers/groups';
 import { guidePath } from '@/lib/guides';
 
 import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react';
@@ -11,6 +12,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, ApiError, type Animal, type Medication, type VetAppointment, type AnimalMeasurement, type Vaccination, type BreedingRecord } from '@/lib/api';
 import { compressImageToDataUrl, isImageTooLargeError, isUnsupportedImageError } from '@/lib/image';
+import { DangersLink } from '@/components/dangers/DangersLink';
 import { usePhotoPicker } from '@/components/usePhotoPicker';
 import { Link } from '@/i18n/navigation';
 import { currentMedications } from '@/lib/carnet';
@@ -838,6 +840,7 @@ export default function AnimalDetailPage({
                   </ul>
                 )}
                 <Link href={guidePath(animal.speciesId)} className={buttonClasses({ variant: 'secondary', className: 'justify-self-start' })}>{t('guides.open')}</Link>
+                <DangersLink group={dangerGroupOf(species)} className="justify-self-start" />
                 <Link href={speciesPath(animal.speciesId)} className={buttonClasses({ variant: 'quiet', size: 'sm', className: 'justify-self-start' })}>
                   {t('species.viewFullGuide')}
                 </Link>
