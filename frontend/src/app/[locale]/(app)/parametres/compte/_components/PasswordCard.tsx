@@ -15,7 +15,7 @@ import { Alert, Button, Card } from '@/components/ui';
 const OPEN_ID = 'change-password';
 
 /** Mot de passe : l'actuel, puis le nouveau. Les autres appareils sont déconnectés. */
-export function PasswordCard({ onChanged }: { onChanged: () => void }) {
+export function PasswordCard() {
   const t = useTranslations();
   const { user, token, updateToken } = useAuth();
   const [open, setOpen] = useState(false);
@@ -57,7 +57,6 @@ export function PasswordCard({ onChanged }: { onChanged: () => void }) {
       }
       close();
       setDone(true);
-      onChanged();
     } catch (err: unknown) {
       const code = (err as { code?: string }).code;
       const message = t(

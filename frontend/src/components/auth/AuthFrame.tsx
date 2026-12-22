@@ -36,7 +36,9 @@ export function AuthFrame({ title, lead, children, aside, photo = 'catStraw', cl
   useEffect(() => {
     if (shownTitle.current === title) return;
     shownTitle.current = title;
-    if (!document.activeElement || document.activeElement === document.body) heading.current?.focus();
+    // Perdu : sur la page, ou sur `main` après un double clic. Un champ que l'on remplit est laissé.
+    const focused = document.activeElement;
+    if (!focused || focused.contains(heading.current)) heading.current?.focus();
   }, [title]);
 
   return (

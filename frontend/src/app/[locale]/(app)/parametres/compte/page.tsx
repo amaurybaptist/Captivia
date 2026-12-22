@@ -83,7 +83,7 @@ export default function ComptePage() {
           {guest ? null : (
             <>
               <ParkedGuestsCard onClaimed={(name) => setToast(t('guest.claimed', { name }))} />
-              <PasswordCard onChanged={() => setToast(t('common.passwordChanged'))} />
+              <PasswordCard />
               <DevicesCard
                 onLoggedOutEverywhere={() => {
                   setLeaving(true);
