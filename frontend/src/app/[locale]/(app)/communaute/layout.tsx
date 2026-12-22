@@ -1,8 +1,17 @@
 import type { ReactNode } from 'react';
 import { communityMetadata } from '@/lib/community-metadata';
+import { setRequestLocale } from 'next-intl/server';
+import { RouteMessages } from '@/components/i18n/RouteMessages';
+import { APP_SECTION_MESSAGES } from '@/lib/route-messages';
 
 export const generateMetadata = communityMetadata('/communaute', 'communityTitle');
 
-export default function CommunityLayout({ children }: { children: ReactNode }) {
-  return children;
+export default async function CommunityLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return (
+    <RouteMessages locale={locale} names={APP_SECTION_MESSAGES['communaute']}>
+      {children}
+    </RouteMessages>
+  );
 }

@@ -2,5 +2,6 @@ import { createNavigation } from 'next-intl/navigation';
 import { routing } from '../../i18n/routing';
 
 // Locale-aware wrappers around Next.js navigation APIs.
-export const { Link, redirect, usePathname, useRouter, getPathname } =
+export const { redirect, usePathname, useRouter, getPathname } =
   createNavigation(routing);
+export { IntentLink as Link } from '@/components/IntentLink';

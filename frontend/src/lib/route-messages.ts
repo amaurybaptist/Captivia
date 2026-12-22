@@ -34,11 +34,33 @@ export const GARDE_MESSAGES = ['animalPublic.kinds', 'careGuest'];
 /** Connexion, inscription, mot de passe, vérification d'e-mail, sauvegarde. */
 export const AUTH_MESSAGES = ['account', 'apiErrors', 'auth', 'authFrame', 'emailChange', 'guest', 'landing.photos', 'sessions'];
 
-/** L'application reçoit tout le reste, sauf ces textes rendus par le serveur. */
-const SERVER_ONLY = ['accessibility', 'dangersData', 'landing', 'legal', 'seo', 'transparency'];
+/**
+ * Sections de l'app qui ont des textes à elles, chacune les ajoutant dans son layout (`RouteMessages`).
+ * La clé est le dossier sous `(app)`. Envoyés à toute l'app, ces textes triplaient le poids du HTML
+ * de Mes animaux et d'Aujourd'hui.
+ */
+export const APP_SECTION_MESSAGES: Record<string, string[]> = {
+  communaute: ['community'],
+  dangers: ['dangers'],
+  especes: ['species'],
+  guides: ['dangers', 'guides', 'habitatStudio', 'species'],
+  habitat: ['habitatStudio'],
+  jeu: ['dangerGame', 'dangers', 'habitatGame', 'habitatStudio', 'whoAmI'],
+  magasin: ['store'],
+  'mes-animaux/[id]': ['dangers.link', 'guides.open', 'species'],
+  parametres: ['auth', 'emailChange', 'grade', 'subscription'],
+  species: ['dangers', 'guides', 'species'],
+};
 
+/** Absents du socle de l'app : rendus par le serveur, ou ajoutés par la section qui les lit. */
+const SERVER_ONLY = ['accessibility', 'dangersData', 'landing', 'legal', 'seo', 'transparency'];
+const SECTION_ONLY = new Set(Object.values(APP_SECTION_MESSAGES).flat().filter((name) => !name.includes('.')));
+
+/** Socle de l'application : ce que lisent son cadre et les écrans de tous les jours. */
 export function appMessageNames(all: AbstractIntlMessages): string[] {
-  return [...Object.keys(all).filter((name) => !SERVER_ONLY.includes(name) && !FRAME_MESSAGES.includes(name)), 'landing.photos', 'landing.search.results'];
+  const common = Object.keys(all).filter((name) => !SERVER_ONLY.includes(name) && !SECTION_ONLY.has(name) && !FRAME_MESSAGES.includes(name));
+  // `species.law` : rappel des règles sur la liste des animaux.
+  return [...common, 'landing.photos', 'landing.search.results', 'species.law'];
 }
 
 /** Garde les espaces de noms demandés (`auth`) ou une de leurs parties (`landing.photos`, `animals.remove.done`). */

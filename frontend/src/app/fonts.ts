@@ -16,9 +16,23 @@ import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 const fraunces = Fraunces({
   variable: '--font-fraunces',
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   axes: ['opsz', 'SOFT'],
   display: 'swap',
+});
+
+/*
+ * L'italique (120 Ko) sert aux noms latins et au titre de l'accueil : déclarée à part, sous le même
+ * nom de famille, pour ne pas la précharger sur toutes les pages. Le navigateur la demande dès
+ * qu'un texte en italique s'affiche.
+ */
+const frauncesItalic = Fraunces({
+  variable: '--font-fraunces-italic',
+  subsets: ['latin'],
+  style: ['italic'],
+  axes: ['opsz', 'SOFT'],
+  display: 'swap',
+  preload: false,
 });
 
 const plexSans = IBM_Plex_Sans({
@@ -36,7 +50,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 /** Classes à poser sur `<html>` : elles déclarent les trois variables de police. */
-export const fontVariables = `${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`;
+export const fontVariables = `${fraunces.variable} ${frauncesItalic.variable} ${plexSans.variable} ${plexMono.variable}`;
 
 /** Classes du `<body>`, communes aux deux documents. */
 export const bodyClasses = 'min-h-screen flex flex-col w-full bg-paper text-ink font-sans antialiased';
