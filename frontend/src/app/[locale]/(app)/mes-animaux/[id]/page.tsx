@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import {
   Archive,
   ArchiveRestore,
+  BookOpen,
   Heart,
   Camera,
   CalendarPlus,
@@ -331,6 +332,9 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
     { key: 'delete', label: t('animals.deleteAnimal'), icon: Trash2, tone: 'danger', onSelect: () => setDialog({ kind: 'delete' }) },
   ];
 
+  /** Barre du téléphone : l'en-tête n'y montre que le nom latin, la fiche de l'espèce passe par le menu. */
+  const speciesAction: MenuAction = { key: 'species', label: t('animals.sheet.speciesGuide'), icon: BookOpen, href: speciesPath(animal.speciesId) };
+
   /** Rubriques du sommaire, dans l'ordre ; archivé, celles qui n'ont rien à montrer disparaissent. */
   const has = (records: { items: unknown[]; status: string }) => !archived || records.items.length > 0 || records.status === 'error';
   const guest = isGuestUser(user);
@@ -619,7 +623,7 @@ export default function AnimalDetailPage({ params }: { params: Promise<{ locale:
           <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
           {t('animals.sheet.carnetShort')}
         </Link>
-        <ActionMenu label={t('animals.sheet.moreActions', { name: animal.name })} actions={moreActions} variant="secondary" size="md" buttonClassName="min-w-11 px-0">
+        <ActionMenu label={t('animals.sheet.moreActions', { name: animal.name })} actions={[speciesAction, ...moreActions]} variant="secondary" size="md" buttonClassName="min-w-11 px-0">
           <Ellipsis size={20} strokeWidth={1.75} aria-hidden="true" />
         </ActionMenu>
       </div>

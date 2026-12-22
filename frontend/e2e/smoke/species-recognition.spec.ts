@@ -48,17 +48,18 @@ test.describe('Reconnaître les espèces', () => {
     await expect(page.getByRole('heading', { name: "Comment s'appelle-t-il ?" })).toBeVisible();
   });
 
-  test('fiche animal : le bouton vert voisin du carnet ouvre la bonne espèce sans débordement', async ({ page, api }) => {
+  test('fiche animal : l’accès à la fiche de l’espèce ouvre la bonne, sans débordement', async ({ page, api }) => {
     api.animals = [fixture<MockAnimal>('animal')];
     await signIn(page);
     if ((page.viewportSize()?.width ?? 1280) < 1024) await page.setViewportSize({ width: 320, height: 740 });
     await page.goto('/mes-animaux/animal-e2e-1');
     await expect(page.getByRole('heading', { level: 1, name: 'Kaa' })).toBeVisible();
-    const guide = page.getByRole('link', { name: 'Fiche de l’espèce', exact: true });
+    // Ordinateur : bouton de l'en-tête. Téléphone : menu « Plus » de la barre d'actions.
+    const mobile = (page.viewportSize()?.width ?? 1280) < 1024;
+    if (mobile) await page.getByRole('button', { name: 'Autres actions pour Kaa' }).locator('visible=true').click();
+    const guide = page.getByRole(mobile ? 'menuitem' : 'link', { name: 'Fiche de l’espèce', exact: true }).locator('visible=true');
     await expect(guide).toBeVisible();
     await expect(guide).toHaveAttribute('href', '/species/2435099');
-    await expect(guide).toHaveClass(/bg-accent/);
-    expect(await guide.evaluate((link) => link.previousElementSibling?.textContent)).toMatch(/Carnet/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const rect = await guide.boundingBox();
     expect(rect!.x + rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);

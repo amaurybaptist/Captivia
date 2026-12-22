@@ -375,7 +375,6 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     if (method === 'GET' && /^\/species\/\d+$/.test(pathname)) {
       return json(route, 404, { statusCode: 404, message: 'Species not found' });
     }
-    if (method === 'GET' && pathname === '/quiz/leaderboard') return json(route, 200, { entries: [], totalPlayers: 0 });
     if (method === 'GET' && pathname === '/equipment') return json(route, 200, fixture('equipment'));
     if (method === 'GET' && pathname.startsWith('/food/species/')) return json(route, 200, { products: [] });
 

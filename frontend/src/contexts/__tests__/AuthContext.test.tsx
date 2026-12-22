@@ -1,10 +1,10 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { AuthProvider, useAuth } from '../AuthContext';
-import { hardReload } from '@/lib/hard-navigate';
+import { hardRestart } from '@/lib/hard-navigate';
 import { forgetOfflineData } from '@/lib/offline/reads';
 import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
 
-jest.mock('@/lib/hard-navigate', () => ({ ...jest.requireActual('@/lib/hard-navigate'), hardReload: jest.fn() }));
+jest.mock('@/lib/hard-navigate', () => ({ ...jest.requireActual('@/lib/hard-navigate'), hardRestart: jest.fn() }));
 jest.mock('@/lib/offline/reads', () => ({ ...jest.requireActual('@/lib/offline/reads'), forgetOfflineData: jest.fn(async () => undefined), forgetLeftovers: jest.fn(async () => undefined) }));
 
 jest.mock('@/lib/web-push', () => ({
@@ -577,7 +577,7 @@ describe('AuthContext — revue frontend', () => {
     const forgetMock = forgetOfflineData as jest.Mock;
     beforeEach(() => {
       forgetMock.mockClear();
-      (hardReload as jest.Mock).mockClear();
+      (hardRestart as jest.Mock).mockClear();
     });
     const signedIn = () => {
       const { result } = renderHook(() => useAuth(), { wrapper });
@@ -656,10 +656,10 @@ describe('AuthContext — revue frontend', () => {
       });
     });
 
-    it('autre compte connecté dans un autre onglet : cet onglet recharge', () => {
+    it('autre compte connecté dans un autre onglet : cet onglet repart de l’accueil', () => {
       const result = signedIn();
       act(() => void window.dispatchEvent(new StorageEvent('storage', { key: 'token', newValue: tokenOf('u2') })));
-      expect(hardReload).toHaveBeenCalledTimes(1);
+      expect(hardRestart).toHaveBeenCalledTimes(1);
       expect(result.current.token).toBe(tokenOf('u1'));
     });
 

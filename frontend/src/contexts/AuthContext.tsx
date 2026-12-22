@@ -18,7 +18,7 @@ import {
   writeStorage,
 } from '@/lib/session';
 import { forgetPersonalEntries } from '@/lib/device-data';
-import { hardReload } from '@/lib/hard-navigate';
+import { hardRestart } from '@/lib/hard-navigate';
 import { forgetLeftovers, forgetOfflineData } from '@/lib/offline/reads';
 import { closeNotifications } from '@/lib/service-worker';
 import { releaseForeignSubscription, unsubscribeFromPush } from '@/lib/web-push';
@@ -286,7 +286,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const owner = jwtSubject(next);
       if (userId && owner && owner !== userId) {
         // Rien de l'ancien compte ne doit rester à l'écran ni en mémoire : l'onglet repart de zéro.
-        hardReload();
+        hardRestart();
         return;
       }
       setToken(next);

@@ -89,7 +89,7 @@ test('adresse inconnue avec une extension : la vraie page 404, sans JavaScript',
     expect(html).toContain('<title>Page introuvable');
     expect(html).toMatch(/<h1[^>]*>Page introuvable/);
   }
-  for (const path of ['/icon.png', '/favicon.ico', '/sw.js', '/theme-init.js', '/robots.txt', '/manifest.webmanifest']) {
+  for (const path of ['/icon.png', '/favicon.ico', '/sw.js', '/theme-init.js', '/robots.txt', '/manifest-fr.webmanifest']) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
