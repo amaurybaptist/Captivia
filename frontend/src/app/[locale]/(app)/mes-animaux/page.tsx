@@ -232,7 +232,9 @@ function TodayPageContent() {
         const sheet = data.species[animal.speciesId];
         if (!sheet) return [];
         const { id, name, speciesId } = animal;
-        return [{ id, name, speciesId, scientificName: latinName(sheet), class: sheet.class, category: sheet.profile?.category }];
+        // Sur certaines fiches, `canonicalName` porte le nom courant : le binôme est cherché ailleurs d'abord.
+        const scientificName = sheet.profile?.scientificName || sheet.scientificName || sheet.canonicalName;
+        return [{ id, name, speciesId, scientificName, class: sheet.class, category: sheet.profile?.category }];
       })
     : [];
 

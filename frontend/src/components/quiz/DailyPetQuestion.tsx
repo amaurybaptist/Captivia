@@ -106,9 +106,9 @@ export default function DailyPetQuestion({ pets, owner }: { pets: PetForQuestion
   };
 
   return (
-    <div className="flex w-full max-w-2xl items-start gap-1 border-y border-line">
-      <details className="group min-w-0 flex-1">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 text-ui font-medium text-ink [&::-webkit-details-marker]:hidden">
+    <div className="relative w-full max-w-2xl border-y border-line">
+      <details className="group">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 pr-12 text-ui font-medium text-ink [&::-webkit-details-marker]:hidden">
           <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 -rotate-90 text-ink-2 group-open:rotate-0" />
           {t('title', { name: pet.name })}
         </summary>
@@ -144,7 +144,7 @@ export default function DailyPetQuestion({ pets, owner }: { pets: PetForQuestion
           </div>
         </div>
       </details>
-      <Button variant="quiet" size="sm" className="mt-0.5 shrink-0" aria-label={t('close')} title={t('close')} onClick={() => save({ closed: true })}>
+      <Button variant="quiet" size="sm" className="absolute top-0.5 right-0" aria-label={t('close')} title={t('close')} onClick={() => save({ closed: true })}>
         <X size={18} strokeWidth={1.75} aria-hidden="true" />
       </Button>
     </div>
