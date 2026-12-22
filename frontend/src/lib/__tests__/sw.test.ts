@@ -99,8 +99,11 @@ describe('sw.js', () => {
       { action: 'snooze', title: 'Später' },
     ]);
     expect(actions({ ...CARE, locale: 'xx' }).map((a: { title: string }) => a.title)).toEqual(['Fait', 'Plus tard']);
-    // Rappel personnel ou essai : rien à cocher.
+    expect(actions({ ...CARE, careType: 'reminder', locale: 'fr' })).toHaveLength(2);
+    // Essai, envoi groupé ; rendez-vous et vaccin, annoncés des jours à l'avance : rien à cocher.
     expect(actions({ eventId: 'ev1', locale: 'fr' })).toEqual([]);
+    expect(actions({ ...CARE, careType: 'vet_appointment', locale: 'fr' })).toEqual([]);
+    expect(actions({ ...CARE, careType: 'vaccination', locale: 'fr' })).toEqual([]);
   });
 
   const open = async (data: Record<string, unknown>, action?: string) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import { cx } from '@/components/ui';
@@ -29,9 +29,12 @@ export function CareFeedback({ feedback, onDismiss }: Props) {
     return () => clearTimeout(timer);
   }, [feedback, held, onDismiss]);
 
-  const dismiss = () => {
+  // Le message disparaît sous le bouton touché : le focus retourne d'où il venait.
+  const cameFrom = useRef<HTMLElement | null>(null);
+  const leave = (run?: () => void) => {
     setHeld(false);
-    onDismiss();
+    cameFrom.current?.focus({ preventScroll: true });
+    run?.();
   };
 
   return (
@@ -46,7 +49,10 @@ export function CareFeedback({ feedback, onDismiss }: Props) {
             key={feedback.id}
             onMouseEnter={() => setHeld(true)}
             onMouseLeave={() => setHeld(false)}
-            onFocus={() => setHeld(true)}
+            onFocus={(event) => {
+              setHeld(true);
+              if (!event.currentTarget.contains(event.relatedTarget)) cameFrom.current = event.relatedTarget as HTMLElement | null;
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
             }}
@@ -59,10 +65,7 @@ export function CareFeedback({ feedback, onDismiss }: Props) {
             {feedback.undo ? (
               <button
                 type="button"
-                onClick={() => {
-                  setHeld(false);
-                  feedback.undo?.();
-                }}
+                onClick={() => leave(feedback.undo)}
                 className="min-h-11 shrink-0 rounded-control px-3 font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-current"
               >
                 {t('care.feedback.undo')}
@@ -71,7 +74,7 @@ export function CareFeedback({ feedback, onDismiss }: Props) {
             <button
               type="button"
               aria-label={t('common.close')}
-              onClick={dismiss}
+              onClick={() => leave(onDismiss)}
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:outline-current"
             >
               <X size={18} strokeWidth={1.75} aria-hidden="true" />

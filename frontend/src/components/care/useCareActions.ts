@@ -48,7 +48,7 @@ interface Change {
   /** Ce qu'il devient à l'écran, sans attendre la réponse. */
   next: State;
   status: OccurrenceInput['status'];
-  snoozeMinutes?: number;
+  snoozeMinutes?: OccurrenceInput['snoozeMinutes'];
 }
 
 const stateOf = ({ status, late, snoozedUntil }: AgendaItem): State => ({ status, late, snoozedUntil });
@@ -83,7 +83,7 @@ export function useCareActions({ token, timeZone, patch, reload }: Options): Car
           sourceId: item.sourceId,
           scheduledAt: item.date,
           status,
-          ...(snoozeMinutes ? { snoozeMinutes } : {}),
+          ...(snoozeMinutes === undefined ? {} : { snoozeMinutes }),
         }),
       );
       const send = async (): Promise<OccurrenceResult[]> => {
@@ -111,7 +111,8 @@ export function useCareActions({ token, timeZone, patch, reload }: Options): Car
         patch(new Map(changes.filter(({ item }) => current(item.id)).map(({ item }) => [item.id, stateOf(item)])));
         const gone = err instanceof AgendaApiError && err.status === 404;
         show({ text: t(gone ? 'changed' : 'failed'), error: true });
-        if (gone) void reload();
+        // Au-delà d'un envoi, les premiers ont pu passer : seule l'API sait ce qui est enregistré.
+        if (gone || changes.length > BATCH) void reload();
         return null;
       }
     },
@@ -122,10 +123,11 @@ export function useCareActions({ token, timeZone, patch, reload }: Options): Car
   const revert = useCallback(
     async (changes: Change[]) => {
       const undone = await run(
-        changes.map(({ item, next }) => ({
+        changes.map(({ item, next, snoozeMinutes }) => ({
           item: { ...item, ...next },
           next: { ...stateOf(item), snoozedUntil: null },
           status: item.status === 'done' ? 'done' : item.status === 'pending' ? 'pending' : 'skipped',
+          ...(snoozeMinutes ? { snoozeMinutes: null } : {}),
         })),
       );
       if (undone) show({ text: t('restored', { count: changes.length, title: changes[0].item.title }) });

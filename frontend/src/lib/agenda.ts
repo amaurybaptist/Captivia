@@ -113,7 +113,8 @@ export interface OccurrenceInput {
   sourceId: string;
   scheduledAt: string;
   status: 'done' | 'skipped' | 'pending';
-  snoozeMinutes?: number;
+  /** Reporte le rappel ; `null` annule un report. */
+  snoozeMinutes?: number | null;
 }
 
 export interface OccurrenceResult {

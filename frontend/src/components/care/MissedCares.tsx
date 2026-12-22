@@ -26,10 +26,18 @@ export function MissedCares({ items, timeZone, showAnimal, actions }: Props) {
   const tCare = useTranslations('care');
   const locale = useLocale();
   const titleId = useId();
+  const sectionId = useId();
   const [expanded, setExpanded] = useState(false);
   const groups = useMemo(() => groupMissed(items), [items]);
   if (groups.length === 0) return null;
 
+  // La ligne traitée disparaît : le focus passe à la section, ou à la page si c'était la dernière.
+  const mark = (list: AgendaItem[], status: 'done' | 'skipped') => {
+    const section = document.getElementById(sectionId);
+    const last = items.every((item) => item.status !== 'pending' || list.includes(item));
+    (last ? section?.closest('main') : section)?.focus({ preventScroll: true });
+    void actions.mark(list, status);
+  };
   const shown = expanded ? groups : groups.slice(0, SHOWN);
   const when = (item: AgendaItem) => {
     const day = formatDay(item.day, locale, { weekday: 'long', day: 'numeric' });
@@ -37,7 +45,7 @@ export function MissedCares({ items, timeZone, showAnimal, actions }: Props) {
   };
 
   return (
-    <Card as="section" title={t('title')} titleId={titleId}>
+    <Card as="section" id={sectionId} tabIndex={-1} title={t('title')} titleId={titleId}>
       <p className="m-0 mb-2 max-w-prose text-ui text-ink-2">{t('text')}</p>
       <ul className="m-0 grid list-none p-0">
         {shown.map(({ key, items: group }) => {
@@ -61,7 +69,7 @@ export function MissedCares({ items, timeZone, showAnimal, actions }: Props) {
                   variant="secondary"
                   className="min-h-11"
                   aria-label={t('doneLabel', { title: first.title })}
-                  onClick={() => void actions.mark(group, 'done')}
+                  onClick={() => mark(group, 'done')}
                 >
                   {t('done')}
                 </Button>
@@ -70,7 +78,7 @@ export function MissedCares({ items, timeZone, showAnimal, actions }: Props) {
                   variant="quiet"
                   className="min-h-11"
                   aria-label={t('skipLabel', { title: first.title })}
-                  onClick={() => void actions.mark(group, 'skipped')}
+                  onClick={() => mark(group, 'skipped')}
                 >
                   {t('skip')}
                 </Button>
@@ -86,7 +94,7 @@ export function MissedCares({ items, timeZone, showAnimal, actions }: Props) {
               {t('more', { count: groups.length - SHOWN })}
             </Button>
           ) : null}
-          <Button size="sm" variant="quiet" className="min-h-11" onClick={() => void actions.mark(groups.flatMap((g) => g.items), 'skipped')}>
+          <Button size="sm" variant="quiet" className="min-h-11" onClick={() => mark(groups.flatMap((g) => g.items), 'skipped')}>
             {t('skipAll')}
           </Button>
         </div>

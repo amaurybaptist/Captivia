@@ -29,12 +29,15 @@ export function useAgenda(token: string | null, query: AgendaQuery | null): Agen
   const request = useRef(0);
   const version = useRef(0);
   const loadedAt = useRef(0);
+  /** Période de l'agenda affiché. */
+  const shownKey = useRef<string | null>(null);
   const key = query ? JSON.stringify(query) : null;
 
   const load = useCallback(async (): Promise<AgendaResponse | null> => {
     if (!token || !key) return null;
     const current = ++request.current;
     setRefreshing(true);
+    setStatus((previous) => (previous === 'error' ? 'loading' : previous));
     try {
       for (;;) {
         const startedAt = version.current;
@@ -42,13 +45,15 @@ export function useAgenda(token: string | null, query: AgendaQuery | null): Agen
         if (current !== request.current) return null;
         if (startedAt !== version.current) continue;
         loadedAt.current = Date.now();
+        shownKey.current = key;
         setAgenda(next);
         setStatus('ready');
         return next;
       }
     } catch {
-      // Un agenda déjà affiché reste lisible : l'échec d'une relecture n'efface rien.
-      if (current === request.current) setStatus((previous) => (previous === 'ready' ? previous : 'error'));
+      // L'échec d'une relecture n'efface rien. Une autre période, elle, n'a pas été lue : la montrer
+      // vide ferait croire qu'aucun soin n'y est prévu.
+      if (current === request.current) setStatus(shownKey.current === key ? 'ready' : 'error');
       return null;
     } finally {
       if (current === request.current) setRefreshing(false);
@@ -76,15 +81,10 @@ export function useAgenda(token: string | null, query: AgendaQuery | null): Agen
     };
   }, [load]);
 
-  const reload = useCallback(() => {
-    setStatus((previous) => (previous === 'error' ? 'loading' : previous));
-    return load();
-  }, [load]);
-
   const patch = useCallback((patches: AgendaPatches) => {
     version.current++;
     setAgenda((previous) => (previous ? patchAgenda(previous, patches) : previous));
   }, []);
 
-  return { agenda, status, refreshing, reload, patch };
+  return { agenda, status, refreshing, reload: load, patch };
 }

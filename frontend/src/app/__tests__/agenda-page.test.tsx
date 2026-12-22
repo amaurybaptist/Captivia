@@ -78,13 +78,19 @@ describe('vue Liste', () => {
     expect(screen.queryByRole('button', { name: 'Ajouter un soin' })).not.toBeInTheDocument();
   });
 
-  it('un échec de relecture n’efface pas ce qui est affiché', async () => {
+  // Une période jamais lue ne s'affiche pas vide (« aucun soin ») : l'échec est dit. Celle qui était
+  // à l'écran, elle, se retrouve.
+  it('réseau coupé : ce qui est lu reste, une autre période dit qu’elle n’a pas été lue', async () => {
     start(items);
     await screen.findByText('Clinique');
     api.routes['GET /users/me/agenda'] = () => Promise.reject(new TypeError('network'));
-    fireEvent.click(within(screen.getByRole('group', { name: 'Affichage' })).getByRole('button', { name: 'Mois' }));
+    const view = (name: string) => fireEvent.click(within(screen.getByRole('group', { name: 'Affichage' })).getByRole('button', { name }));
+    view('Mois');
+    expect(await screen.findByText("Impossible de charger l'agenda.")).toBeInTheDocument();
+    expect(screen.queryByRole('grid')).not.toBeInTheDocument();
+    view('Liste');
+    expect(await screen.findByText('Clinique')).toBeInTheDocument();
     await settle();
-    expect(await grid()).toBeInTheDocument();
     expect(screen.queryByText("Impossible de charger l'agenda.")).not.toBeInTheDocument();
   });
 });
@@ -160,12 +166,55 @@ describe('notification ouverte', () => {
     expect(api.writes()[0].body).toMatchObject({ status: 'pending', snoozeMinutes: 20 });
   });
 
-  it('par son événement, même s’il date d’hier ; déjà coché, rien ne part', async () => {
-    const missed = careItem({ day: '2026-12-21', eventId: 'ev-9', status: 'done' });
+  it('par son événement, resté à faire hier : coché depuis les oublis', async () => {
+    const missed = careItem({ day: '2026-12-21', eventId: 'ev-9' });
     start([], { url: '/agenda?soin=ev-9&action=done', over: { missed: [missed] } });
-    await waitFor(() => expect(window.location.search).toBe(''));
+    await waitFor(() => expect(api.writes()).toHaveLength(1));
+    expect(api.writes()[0].body).toMatchObject({ scheduledAt: missed.date, status: 'done' });
+    expect(window.location.search).toBe('');
+  });
+
+  /** Répond selon la période demandée, comme l'API. */
+  const byRange = (all: AgendaItem[]) => ({ url }: { url: URL }) => {
+    const from = url.searchParams.get('from') ?? TODAY;
+    const to = url.searchParams.get('to') as string;
+    return agendaOf(all.filter(({ day }) => day >= from && day <= to), { from, to });
+  };
+
+  it('rappel donné à l’avance (rendez-vous, vaccin) : l’agenda va au jour du soin', async () => {
+    const visit = careItem({ sourceId: 'v1', type: 'vet_appointment', day: '2027-01-14', date: '2027-01-14T09:00:00.000Z', title: 'Clinique' });
+    const url = `/agenda?soin=ev-7&soinType=vet_appointment&source=v1&heure=${encodeURIComponent(visit.date)}&action=done`;
+    const { unmount } = start([], { url, agenda: byRange([visit]) });
+    expect(await within(await screen.findByRole('region', { name: 'jeudi 14 janvier' })).findByText('Clinique')).toBeInTheDocument();
+    await waitFor(() => expect(window.location.search).toBe('?vue=mois&jour=2027-01-14'));
+    // Son rappel l'annonce : il ne le coche pas.
     expect(api.writes()).toEqual([]);
     expect(screen.queryByText(/Ce soin a changé/)).not.toBeInTheDocument();
+    unmount();
+
+    // Vaccin : l'échéance n'a qu'un jour, son rappel sonne à 08:00 heure locale.
+    const vaccine = careItem({ sourceId: 'x1', type: 'vaccination', day: '2027-01-21', date: '2027-01-21T00:00:00.000Z', allDay: true, title: 'Rage' });
+    const at = '2027-01-21T07:00:00.000Z';
+    start([], { url: `/agenda?soin=ev-30&soinType=vaccination&source=x1&heure=${encodeURIComponent(at)}`, agenda: byRange([vaccine]) });
+    expect(await within(await screen.findByRole('region', { name: 'jeudi 21 janvier' })).findByText('Rage')).toBeInTheDocument();
+    await waitFor(() => expect(window.location.search).toBe('?vue=mois&jour=2027-01-21'));
+    expect(screen.queryByText(/Ce soin a changé/)).not.toBeInTheDocument();
+  });
+
+  it('vaccin dû, « Fait » : l’injection se note, le rappel ne s’éteint pas en silence', async () => {
+    const vaccine = careItem({ sourceId: 'x1', type: 'vaccination', date: `${TODAY}T00:00:00.000Z`, allDay: true, title: 'Rage' });
+    start([vaccine], { url: `/agenda?soin=e&soinType=vaccination&source=x1&heure=${encodeURIComponent(at)}&action=done` });
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(api.writes()).toEqual([]);
+  });
+
+  it('notification d’hier, soin déjà fait : la journée d’hier s’ouvre, rien ne part', async () => {
+    const done = careItem({ day: '2026-12-21', eventId: 'ev-9', status: 'done' });
+    start([], { url: `/agenda?soin=ev-9&soinType=routine&source=r1&heure=${encodeURIComponent(done.date)}&action=done`, agenda: byRange([done]) });
+    expect(await screen.findByRole('region', { name: 'lundi 21 décembre' })).toBeInTheDocument();
+    await waitFor(() => expect(window.location.search).toBe('?vue=mois&jour=2026-12-21'));
+    await settle();
+    expect(api.writes()).toEqual([]);
   });
 
   it('un soin supprimé depuis : la page le dit', async () => {

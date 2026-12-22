@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { MoreHorizontal } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -58,7 +58,11 @@ export function CareRow({
   const appointment = item.type === 'vet_appointment';
   const vaccination = item.type === 'vaccination';
 
+  // Le bouton touché disparaît avec le panneau : le focus revient d'abord à celui qui l'a ouvert (et
+  // une fenêtre ouverte ensuite l'y rendra).
+  const opener = useRef<HTMLButtonElement>(null);
   const close = (run: () => void) => () => {
+    opener.current?.focus({ preventScroll: true });
     setOpen(false);
     run();
   };
@@ -133,6 +137,7 @@ export function CareRow({
           <div className="flex min-h-14 min-w-0 flex-1 items-start">{text}</div>
         )}
         <Button
+          ref={opener}
           variant="quiet"
           className="-mr-3 mt-1 min-w-11 px-0 text-ink-2"
           aria-expanded={open}

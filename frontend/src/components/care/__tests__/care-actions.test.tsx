@@ -145,8 +145,24 @@ describe('les autres choix', () => {
 
     undo();
     await waitFor(() => expect(sent()).toHaveLength(2));
-    expect(sent()[1]).toEqual(expect.not.objectContaining({ snoozeMinutes: expect.anything() }));
+    // `null` : l'API retire le report. Sans lui, le rappel resterait reporté malgré le message.
+    expect(sent()[1]).toMatchObject({ status: 'pending', snoozeMinutes: null });
     await waitFor(() => expect(screen.getByText('En retard')).toBeInTheDocument());
+  });
+
+  it('le panneau refermé rend le focus au bouton qui l’a ouvert', async () => {
+    renderFrench(<Screen items={[careItem()]} />);
+    more();
+    const later = screen.getByRole('button', { name: 'Reporter de 15 min' });
+    later.focus();
+    fireEvent.click(later);
+    expect(screen.getByRole('button', { name: 'Autres choix pour Nourrissage' })).toHaveFocus();
+    // « Annuler » disparaît lui aussi : retour au même endroit.
+    const cancel = await screen.findByRole('button', { name: 'Annuler' });
+    cancel.focus();
+    fireEvent.click(cancel);
+    await waitFor(() => expect(sent()).toHaveLength(2));
+    expect(screen.getByRole('button', { name: 'Autres choix pour Nourrissage' })).toHaveFocus();
   });
 
   it('passer, puis remettre à faire', async () => {
@@ -221,6 +237,25 @@ describe('soins oubliés', () => {
     await waitFor(() => expect(status()).toHaveTextContent('130 soins passés.'));
     expect(putMany.mock.calls.map(([, inputs]) => inputs.length)).toEqual([100, 30]);
     expect(screen.queryByText('Oubliés ?')).not.toBeInTheDocument();
+  });
+
+  it('un second envoi refusé : la liste est relue, le premier est peut-être enregistré', async () => {
+    const many = Array.from({ length: 130 }, (_, i) => day(21, { sourceId: `r${i}`, title: `Soin ${i}` }));
+    putMany.mockImplementationOnce(async (_token, inputs: OccurrenceInput[]) => ({ occurrences: inputs.map((i) => answer(i)) }));
+    putMany.mockRejectedValueOnce(new AgendaApiError('network', 0));
+    renderFrench(<Screen missed items={many} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tout passer' }));
+    await waitFor(() => expect(status()).toHaveTextContent('Le changement n’a pas été enregistré.'));
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('une ligne réglée rend le focus à la section', async () => {
+    renderFrench(<Screen missed items={[day(21), day(21, { sourceId: 'r2', title: 'Brossage' })]} />);
+    const button = screen.getByRole('button', { name: 'Fait : Nourrissage' });
+    button.focus();
+    fireEvent.click(button);
+    expect(screen.getByRole('region', { name: 'Oubliés ?' })).toHaveFocus();
+    await settle();
   });
 });
 

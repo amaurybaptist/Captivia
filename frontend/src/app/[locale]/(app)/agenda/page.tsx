@@ -42,13 +42,17 @@ function AgendaSkeleton({ label }: { label: string }) {
   );
 }
 
-const matches = (item: AgendaItem, target: AgendaTarget) =>
-  target.eventId !== null && item.eventId === target.eventId
-    ? true
-    : target.sourceId !== null &&
-      item.sourceId === target.sourceId &&
-      (!target.type || item.type === target.type) &&
-      (!target.at || new Date(item.date).getTime() === new Date(target.at).getTime());
+/** Jour du soin visé, dans le fuseau du compte ; `null` si l'adresse ne le dit pas. */
+const targetDay = ({ at }: AgendaTarget, timeZone: string) =>
+  at && !Number.isNaN(Date.parse(at)) ? dayInZone(new Date(at), timeZone) : null;
+
+const matches = (item: AgendaItem, target: AgendaTarget, timeZone: string) =>
+  (target.eventId !== null && item.eventId === target.eventId) ||
+  (target.sourceId !== null &&
+    item.sourceId === target.sourceId &&
+    (!target.type || item.type === target.type) &&
+    // Une échéance sans heure (vaccin) n'a que son jour ; son rappel, lui, sonne à une heure.
+    (!target.at || (item.allDay ? item.day === targetDay(target, timeZone) : Date.parse(item.date) === Date.parse(target.at))));
 
 /**
  * L'agenda des soins, en liste ou par mois. L'adresse porte la vue, le jour et les filtres : un
@@ -131,19 +135,31 @@ function AgendaContent() {
   // Notification ouverte : le soin est retrouvé, l'action demandée faite une fois, l'adresse nettoyée.
   const handled = useRef<string | null>(null);
   const { announce, mark, snooze } = actions;
+  const { vaccine: openVaccine } = dialogs;
   useEffect(() => {
     if (!target || !agenda || status !== 'ready') return;
     const key = JSON.stringify(target);
     if (handled.current === key) return;
+    const found = [...agenda.items, ...(agenda.missed ?? [])].find((item) => matches(item, target, agenda.timeZone));
+    const at = targetDay(target, agenda.timeZone);
+    if (!found && at && (at < agenda.from || at > agenda.to)) {
+      // Rappel donné à l'avance (rendez-vous à J-7, vaccin à J-30) ou notification ancienne : le soin
+      // est à un autre jour que ceux affichés. L'agenda s'y rend, puis conclut.
+      if (view !== 'mois' || day !== at) update({ vue: 'mois', jour: at });
+      return;
+    }
     handled.current = key;
     clearTarget();
-    const found = [...agenda.items, ...(agenda.missed ?? [])].find((item) => matches(item, target));
     if (!found) {
       announce(tCare('feedback.changed'), true);
       return;
     }
-    if (target.action === 'done' && found.status === 'pending') void mark([found], 'done');
-    else if (target.action === 'snooze' && found.status === 'pending' && session) {
+    const pending = found.status === 'pending';
+    if (target.action === 'done' && pending && found.type === 'vaccination') openVaccine(found);
+    else if (found.type === 'vet_appointment' || found.type === 'vaccination') {
+      // Un rendez-vous à venir ne se coche pas depuis l'annonce de sa date.
+    } else if (target.action === 'done' && pending) void mark([found], 'done');
+    else if (target.action === 'snooze' && pending && session) {
       // Le délai réglé par la personne : la page vient de s'ouvrir, il n'est peut-être pas encore lu.
       void loadReminderSettings(session)
         .then((settings) => settings.snooze)
@@ -155,7 +171,7 @@ function AgendaContent() {
       row?.scrollIntoView({ block: 'center' });
       row?.querySelector<HTMLElement>('input, button')?.focus({ preventScroll: true });
     });
-  }, [target, agenda, status, clearTarget, announce, mark, snooze, session, tCare]);
+  }, [target, agenda, status, view, day, update, clearTarget, announce, mark, snooze, openVaccine, session, tCare]);
 
   // Sans session : « Essayer sans compte » ou connexion (plus de redirection vers /login).
   if (!authLoading && !user) return <GuestEntry />;
@@ -231,6 +247,7 @@ function AgendaContent() {
             {agenda && !refreshing ? t('count', { count: items.length }) : ''}
           </p>
 
+          {agenda?.truncated && status !== 'error' ? <Alert severity="warning" title={t('truncated')} /> : null}
           {status === 'error' ? (
             <Alert
               severity="urgent"
@@ -254,7 +271,6 @@ function AgendaContent() {
           ) : (
             <div className="grid items-start gap-6 *:min-w-0 lg:grid-cols-12">
               <div className="grid gap-6 *:min-w-0 lg:col-span-8" aria-busy={refreshing}>
-                {agenda?.truncated ? <Alert severity="warning" title={t('truncated')} /> : null}
                 <MissedCares items={missed} timeZone={timeZone} showAnimal={several} actions={actions} />
                 {!agenda ? (
                   <Card>
@@ -317,9 +333,11 @@ function AgendaContent() {
 // useSearchParams() exige une frontière Suspense (Next.js 16).
 export default function AgendaPage() {
   const t = useTranslations('agenda');
+  const { user } = useAuth();
   return (
     <Suspense fallback={<AgendaSkeleton label={t('loading')} />}>
-      <AgendaContent />
+      {/* Un autre compte repart d'un écran neuf : rien du précédent ne reste affiché. */}
+      <AgendaContent key={user?.id ?? 'none'} />
     </Suspense>
   );
 }

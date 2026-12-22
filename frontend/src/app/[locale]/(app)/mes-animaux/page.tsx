@@ -261,9 +261,11 @@ function TodayPageContent() {
 
 // useSearchParams() exige une frontière Suspense (Next.js 16).
 export default function TodayPage() {
+  const { user } = useAuth();
   return (
     <Suspense fallback={null}>
-      <TodayPageContent />
+      {/* Un autre compte repart d'un écran neuf : rien du précédent ne reste affiché. */}
+      <TodayPageContent key={user?.id ?? 'none'} />
     </Suspense>
   );
 }

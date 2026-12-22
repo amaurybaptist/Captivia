@@ -34,13 +34,16 @@ function careUrl(data, action) {
   return prefix + '/agenda' + (query ? '?' + query : '');
 }
 
-// Actions proposées sur la notification d'un soin. Le service worker n'a pas les textes de l'app.
+// Actions proposées sur la notification d'un soin que l'on coche. Un rendez-vous et un vaccin
+// s'annoncent des jours à l'avance, et un vaccin se note au carnet : ils s'ouvrent, sans bouton. Le
+// service worker n'a pas les textes de l'app.
+const CHECKABLE = ['routine', 'medication', 'reminder'];
 const ACTIONS = {
   done: { fr: 'Fait', de: 'Erledigt', en: 'Done', es: 'Hecho', it: 'Fatto', pt: 'Feito' },
   snooze: { fr: 'Plus tard', de: 'Später', en: 'Later', es: 'Más tarde', it: 'Più tardi', pt: 'Mais tarde' },
 };
 function careActions(data) {
-  if (!data.eventId || !data.sourceId) return [];
+  if (!data.eventId || !data.sourceId || CHECKABLE.indexOf(data.careType) < 0) return [];
   return Object.keys(ACTIONS).map(function (action) {
     return { action: action, title: ACTIONS[action][data.locale] || ACTIONS[action].fr };
   });
