@@ -5,11 +5,12 @@ name: Uptime
 # Ce qui est vérifié : scripts/ci/check-production.mjs.
 #
 # Résultat : deux tickets GitHub, ouverts au premier constat (GitHub prévient par e-mail), tenus à
-# jour, puis fermés seuls. Le job, lui, reste toujours vert : un passage planifié se rattache au
-# dernier commit de main, et Render ne déploie pas un commit dont une vérification a échoué.
+# jour, puis fermés seuls. Le job, lui, reste toujours vert, même si GitHub refuse un appel : un
+# passage planifié se rattache au dernier commit de main, et Render ne déploie pas un commit dont
+# une vérification a échoué. D'où `continue-on-error` sur chaque étape.
 #
-# La base n'est interrogée que toutes les 6 heures : chaque appel la sort de veille, et ces heures
-# sont décomptées du quota Neon.
+# La base n'est contrôlée que toutes les 6 heures : la sortir de veille coûte des heures du quota
+# Neon. Une API endormie s'y connecte aussi en démarrant ; un contrôle par heure, pas davantage.
 #
 # En complément, garder un moniteur extérieur (UptimeRobot, docs/DEPLOY.md § 6) : GitHub coupe les
 # workflows planifiés d'un dépôt public après 60 jours sans activité.
@@ -42,14 +43,18 @@ jobs:
     steps:
       # Historique complet, sans le contenu des fichiers : sert à comparer la version déployée.
       - uses: actions/checkout@v7
+        continue-on-error: true
         with:
           fetch-depth: 0
           filter: blob:none
       - uses: actions/setup-node@v7
+        continue-on-error: true
         with:
           node-version: 22
           package-manager-cache: false
       - name: Contrôler la production
+        id: check
+        continue-on-error: true
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           API_URL: ${{ vars.API_URL }}
@@ -60,7 +65,10 @@ jobs:
           EXPECTED_COMMIT="$(git log -1 --first-parent --format=%H --before='2 hours ago' -- backend)"
           export EXPECTED_COMMIT
           node scripts/ci/check-production.mjs
+      # Sans contrôle abouti, l'absence de constat ne prouve rien : les tickets restent tels quels.
       - name: Tickets
+        if: steps.check.outcome == 'success'
+        continue-on-error: true
         run: |
           down="Production : panne en cours"
           todo="Production : points à régler"

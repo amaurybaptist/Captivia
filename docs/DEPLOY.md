@@ -188,7 +188,7 @@ Tout stockage compatible S3 convient (AWS S3 : `S3_ENDPOINT` vide et région ré
 3. Netlify construit le site en parallèle, sans attendre l'API (§ 6.1). Ouvrir `https://captivia.net`, puis `https://captivia-app.netlify.app/agenda` : la page s'affiche à la nouvelle adresse.
 4. **Seed du catalogue** (une seule fois, idempotent) : *Actions → « Seed production » → Run workflow*. Il applique `prisma migrate deploy` puis `prisma db seed` (espèces, races, magasins affiliés).
 5. Contrôles : recherche d'espèce, inscription d'un compte de test, ajout d'un animal. Vérifier dans les logs Render l'absence d'erreur CORS ou de connexion à la base.
-6. Créer un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API_URL>/health` : il garde l'API Render éveillée et alerte par e-mail en cas de panne. `/health` n'interroge pas la base, qui peut donc se mettre en veille. Le workflow « Uptime » le complète (adresse publique, base, notifications, version déployée), sans le remplacer.
+6. Créer un monitor **UptimeRobot** gratuit (HTTP, toutes les 5 min) sur `<API_URL>/health` : il garde l'API Render éveillée et alerte par e-mail en cas de panne. `/health` n'interroge pas la base ; mais une API toujours éveillée fait tourner en continu le planificateur de rappels, dont chaque lecture sort la base de veille. Deux jours plus tard, lire *Neon → Usage* : si les heures de calcul, rapportées au mois, dépassent l'offre (§ 8), supprimer ce monitor. Le workflow « Uptime » le complète (adresse publique, base, notifications, version déployée), sans le remplacer.
 7. Lancer *Actions → « Database Backup » → Run workflow*, puis *« Uptime » → Run workflow* : aucun ticket ne doit rester ouvert.
 
 ### 6.1 Livraison où le site a besoin de la nouvelle API

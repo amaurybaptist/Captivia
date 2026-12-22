@@ -27,10 +27,6 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v7
-      - name: Secret NEON_DATABASE_URL_DIRECT
-        env:
-          NEON_SECRET: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
-        run: bash scripts/ci/neon-url.sh "Le catalogue n'est pas chargé"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -39,6 +35,11 @@ jobs:
       - name: Install
         working-directory: backend
         run: npm ci
+      # Après l'installation : les scripts des dépendances ne voient pas l'adresse de la base.
+      - name: Secret NEON_DATABASE_URL_DIRECT
+        env:
+          NEON_SECRET: ${{ secrets.NEON_DATABASE_URL_DIRECT }}
+        run: bash scripts/ci/neon-url.sh "Le catalogue n'est pas chargé"
       - name: Prisma migrate deploy
         working-directory: backend
         run: DATABASE_URL="$NEON_URL" npx prisma migrate deploy

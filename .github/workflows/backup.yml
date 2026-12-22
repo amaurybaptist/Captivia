@@ -110,7 +110,7 @@ jobs:
             echo
             echo "Dernier passage : $(date -u '+%Y-%m-%d %H:%M') UTC ([journal](${RUN_URL})). Ce ticket se ferme seul à la première sauvegarde réussie."
           } | tee ticket.md >> "$GITHUB_STEP_SUMMARY"
-          bash scripts/ci/alert-issue.sh open "$ISSUE_TITLE" ticket.md
+          bash scripts/ci/alert-issue.sh open "$ISSUE_TITLE" ticket.md || echo "::warning::Le ticket n'a pas pu être enregistré."
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
 
       - name: Lire l'adresse de la base
@@ -184,8 +184,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # Un ticket resté ouvert ne doit pas faire passer pour ratée une sauvegarde réussie.
       - name: Sauvegarde faite
         if: steps.config.outputs.missing == ''
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -193,12 +195,13 @@ jobs:
           bash scripts/ci/alert-issue.sh close "$ISSUE_TITLE" "Sauvegarde faite et restaurée à titre de contrôle ([journal]($RUN_URL))."
 
       - name: Signaler l'échec
-        if: failure() && steps.config.outputs.missing == ''
+        # `cancelled()` couvre aussi le dépassement des 30 minutes.
+        if: (failure() || cancelled()) && steps.config.outputs.missing == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "La sauvegarde de la base de production a échoué."
+            echo "La sauvegarde de la base de production n'a pas abouti."
             echo
             echo "Dernier passage : $(date -u '+%Y-%m-%d %H:%M') UTC ([journal](${RUN_URL})). La sauvegarde précédente reste disponible 30 jours. Ce ticket se ferme seul à la prochaine sauvegarde réussie."
           } > ticket.md

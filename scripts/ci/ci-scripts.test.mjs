@@ -180,6 +180,7 @@ describe('db-url.sh', () => {
       'postgresql://u:p@h/db?sslmode=require&connect_timeout=15&channel_binding=require',
     );
     assert.equal(strip('postgresql://u:p@h/db?schema=public'), 'postgresql://u:p@h/db');
+    assert.equal(strip('postgresql://u:p@h/db?sslaccept=strict&sslmode=require'), 'postgresql://u:p@h/db?sslmode=require');
     assert.equal(strip('postgresql://u:p@h/db'), 'postgresql://u:p@h/db');
   });
 });
@@ -256,6 +257,41 @@ describe('workflows : la production hors de portée d’une PR', () => {
       readers.find((job) => job.name === 'migrate-production').text,
       /github\.event_name == 'push'/,
     );
+  });
+
+  it('l’adresse de la base n’est lue qu’après l’installation des dépendances', () => {
+    for (const { file, name } of [
+      { file: 'ci.yml', name: 'migrate-production' },
+      { file: 'seed-production.yml', name: 'seed' },
+    ]) {
+      const { text } = jobs.find((job) => job.file === file && job.name === name);
+      const install = text.indexOf('run: npm ci');
+      assert.ok(install > 0 && install < text.indexOf('secrets.NEON_DATABASE_URL_DIRECT'), name);
+    }
+  });
+
+  /** Étapes d'un job : le texte de chacune, à partir de son tiret. */
+  const steps = (file, name) =>
+    jobs
+      .find((job) => job.file === file && job.name === name)
+      .text.split(/^ {6}(?=- )/m)
+      .slice(1);
+
+  // Un job planifié rouge se pose sur le dernier commit de main : Render ne le déploierait plus.
+  it('Uptime ne peut pas échouer, et ne ferme aucun ticket sans contrôle abouti', () => {
+    const uptime = steps('uptime.yml', 'production');
+    assert.equal(uptime.length, 4);
+    for (const step of uptime) assert.match(step, /^ {8}continue-on-error: true$/m, step.split('\n')[0]);
+    const tickets = uptime.find((step) => step.startsWith('- name: Tickets'));
+    assert.match(tickets, /^ {8}if: steps\.check\.outcome == 'success'$/m);
+    assert.match(uptime.find((step) => step.includes('check-production.mjs')), /^ {8}id: check$/m);
+  });
+
+  it('une sauvegarde réussie n’est jamais annoncée ratée, une sauvegarde interrompue l’est', () => {
+    const backup = steps('backup.yml', 'backup');
+    const find = (title) => backup.find((step) => step.startsWith(`- name: ${title}`));
+    assert.match(find('Sauvegarde faite'), /^ {8}continue-on-error: true$/m);
+    assert.match(find("Signaler l'échec"), /if: \(failure\(\) \|\| cancelled\(\)\)/);
   });
 
   it('aucun workflow n’est déclenché par pull_request_target ou workflow_run', () => {

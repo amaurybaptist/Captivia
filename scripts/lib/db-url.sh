@@ -34,7 +34,7 @@ strip_prisma_params() {
         ;;
     esac
     case "$param" in
-      schema=* | pgbouncer=* | connection_limit=* | pool_timeout=* | socket_timeout=* | statement_cache_size=* | "") ;;
+      schema=* | pgbouncer=* | connection_limit=* | pool_timeout=* | socket_timeout=* | statement_cache_size=* | sslaccept=* | sslidentity=* | "") ;;
       *) kept="${kept:+$kept&}$param" ;;
     esac
   done
