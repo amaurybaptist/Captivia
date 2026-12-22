@@ -6,43 +6,48 @@ import {
   Max,
   MaxLength,
   Min,
+  ValidateIf,
 } from 'class-validator';
 import {
   QUIZ_CATEGORIES,
-  type QuizCategory,
+  QUIZ_DIFFICULTIES,
+  QUIZ_LOCALES,
   type QuizDifficulty,
-} from './quiz.service';
+  type QuizLocale,
+} from './quiz.bank';
 
-const categories = ['all', ...QUIZ_CATEGORIES];
-const difficulties = ['easy', 'medium', 'hard'];
-
-export class CreateQuizRunDto {
-  @IsIn(categories)
-  category!: QuizCategory;
-
-  @IsIn(difficulties)
-  difficulty!: QuizDifficulty;
-
-  @IsOptional()
-  @IsIn(['discovery', 'timed'])
-  mode?: string;
+export class QuizLocaleQueryDto {
+  /** Absente des versions antérieures de l'app : le français, langue d'origine des questions. */
+  @ValidateIf((_, value) => value !== undefined)
+  @IsIn(QUIZ_LOCALES)
+  locale: QuizLocale = 'fr';
 }
 
-export class SubmitQuizAnswerDto {
+export class CreateQuizRunDto extends QuizLocaleQueryDto {
+  @IsIn(QUIZ_DIFFICULTIES)
+  difficulty!: QuizDifficulty;
+}
+
+export class SubmitQuizAnswerDto extends QuizLocaleQueryDto {
   @IsString()
   @MaxLength(120)
   questionId!: string;
 
+  /** Rang de l'option choisie, dans l'ordre affiché au joueur. */
   @IsInt()
   @Min(0)
   @Max(3)
   selected!: number;
 }
 
-export class QuizLeaderboardQueryDto {
-  @IsIn(categories)
-  category!: QuizCategory;
-
-  @IsIn(difficulties)
+export class QuizRankingQueryDto {
+  @IsIn(QUIZ_DIFFICULTIES)
   difficulty!: QuizDifficulty;
+}
+
+export class QuizLeaderboardQueryDto extends QuizRankingQueryDto {
+  /** Versions antérieures de l'app : un classement par thème. Il n'en existe plus qu'un par niveau. */
+  @IsOptional()
+  @IsIn(['all', ...QUIZ_CATEGORIES])
+  category?: string;
 }

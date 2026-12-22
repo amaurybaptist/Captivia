@@ -15,10 +15,12 @@ const PUBLIC_PAGES = [
   '/guides',
   '/guides?category=reptiles',
   '/guides?category=marine',
+  '/jeu',
   '/mentions-legales',
   '/confidentialite',
   '/cgu',
   '/sources-et-licences',
+  '/sources-et-licences/photos-du-quiz',
   '/transparency',
   '/suppression-compte',
   '/page-introuvable-axe',
@@ -109,7 +111,7 @@ test.describe('Accessibilité (axe-core)', () => {
   test.describe('sombre', () => {
     test.use({ colorScheme: 'dark' });
 
-    for (const path of ['/', '/login', '/species/2435099', '/mentions-legales', '/animal-public/kaa-e2e', '/guides?category=reptiles', '/guides?category=marine']) {
+    for (const path of ['/', '/login', '/species/2435099', '/jeu', '/mentions-legales', '/animal-public/kaa-e2e', '/guides?category=reptiles', '/guides?category=marine']) {
       test(`${path} (sombre) : aucune violation sérieuse`, async ({ page }) => {
         await page.goto(path);
         await waitForContent(page);

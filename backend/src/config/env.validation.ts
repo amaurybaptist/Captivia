@@ -118,6 +118,11 @@ export const envValidationSchema = Joi.object({
    * tokens périmés et des événements de rappel de plus de 90 jours (docs/RUNBOOK.md).
    */
   MAINTENANCE_ENABLED: Joi.string().valid('true', 'false').default('true'),
+  /**
+   * Quiz : clé des noms de joueur et de l'ordre des réponses. Absente, JWT_SECRET sert à sa place
+   * (le faire tourner renomme alors tous les joueurs du classement).
+   */
+  QUIZ_ALIAS_SECRET: Joi.string().trim().min(16).allow('').optional(),
   GOOGLE_PLAY_PACKAGE_NAME: Joi.string().allow('').optional(),
   /**
    * Intégrations externes (W3-05) — TOUTES optionnelles :

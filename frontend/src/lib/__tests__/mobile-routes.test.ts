@@ -22,6 +22,7 @@ const BROWSER_ONLY = [
   '/hors-ligne',
   '/mentions-legales',
   '/sources-et-licences',
+  '/sources-et-licences/photos-du-quiz',
   '/suppression-compte',
   '/transparency',
 ];

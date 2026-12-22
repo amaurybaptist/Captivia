@@ -18,8 +18,10 @@ const bcrypt = bcryptjs as unknown as {
  *      au push natif — plateforme, langue, dates ; jamais le jeton FCM). Les lecteurs v4 l'ignorent.
  *      Ajouts rétrocompatibles : `animals[].environmentReadings` (relevés d'habitat) et section
  *      `expenses` (dépenses, y compris celles sans animal).
+ * v5 : `quizRuns` (parties classées du quiz et leurs réponses) et `habitatProjects` (projets de
+ *      l'atelier d'habitat).
  */
-export const EXPORT_FORMAT_VERSION = 4;
+export const EXPORT_FORMAT_VERSION = 5;
 
 @Injectable()
 export class AccountService {
@@ -155,6 +157,32 @@ export class AccountService {
             lastSeenAt: true,
           },
         },
+        quizRuns: {
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            category: true,
+            difficulty: true,
+            score: true,
+            createdAt: true,
+            completedAt: true,
+            answers: {
+              orderBy: { position: 'asc' },
+              select: { questionId: true, correct: true, createdAt: true },
+            },
+          },
+        },
+        habitatProjects: {
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            animalId: true,
+            name: true,
+            snapshot: true,
+            createdAt: true,
+            updatedAt: true,
+          },
+        },
         // Sessions (refresh tokens) : métadonnées seulement, JAMAIS l'empreinte du jeton.
         refreshTokens: {
           orderBy: { createdAt: 'asc' },
@@ -178,6 +206,8 @@ export class AccountService {
       notificationEvents,
       pushSubscriptions,
       deviceTokens,
+      quizRuns,
+      habitatProjects,
       refreshTokens,
       calendarToken,
       points,
@@ -204,6 +234,8 @@ export class AccountService {
       notificationEvents,
       pushSubscriptions,
       appInstallations: deviceTokens,
+      quizRuns,
+      habitatProjects,
       community,
     };
   }

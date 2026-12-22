@@ -32,6 +32,10 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      # Pseudonymes du classement du quiz (HMAC). Sans valeur, ils dérivent de JWT_SECRET ; en saisir une
+      # permet de changer JWT_SECRET sans renommer les joueurs (docs/JEU-ANIMAUX.md).
+      - key: QUIZ_ALIAS_SECRET
+        sync: false
       # Origines autorisées (CORS) et URL publique du site. À ajuster si le nom du site
       # Netlify diffère de « captivia ». Obligatoires en production (voir docs/DEPLOY.md).
       # Inclut les origines de la WebView des apps mobiles Capacitor (docs/MOBILE.md § 5) :

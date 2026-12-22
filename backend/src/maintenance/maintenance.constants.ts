@@ -4,6 +4,8 @@
  * `docs/RUNBOOK.md` (§ « Purge et rétention ») et la politique de confidentialité.
  */
 
+import { RANKING_WINDOW_DAYS } from '../quiz/quiz.constants';
+
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
@@ -42,6 +44,15 @@ export const UPLOAD_ATTEMPT_RETENTION_HOURS = 24;
  */
 export const DEVICE_TOKEN_RETENTION_DAYS = 270;
 
+/** Quiz : partie classée abandonnée, supprimée 7 jours après son expiration (réponses comprises). */
+export const QUIZ_OPEN_RUN_RETENTION_DAYS = 7;
+
+/**
+ * Quiz : partie classée terminée, supprimée après 30 jours, sauf la meilleure de chaque joueur à
+ * chaque niveau, gardée tant qu'elle compte au classement (douze mois).
+ */
+export const QUIZ_RUN_RETENTION_DAYS = 30;
+
 /** Seuil d'inactivité au-delà duquel un COMPTE est signalé (aucune suppression automatique). */
 export const INACTIVE_ACCOUNT_MONTHS = 36;
 
@@ -58,6 +69,12 @@ export interface MaintenanceCutoffs {
   uploadAttemptsBefore: Date;
   /** Jetons de push natif dont le dernier enregistrement est antérieur à cette date. */
   deviceTokensBefore: Date;
+  /** Parties de quiz non terminées, expirées avant cette date. */
+  quizOpenRunsBefore: Date;
+  /** Parties de quiz terminées avant cette date, hors meilleur score encore classé. */
+  quizRunsBefore: Date;
+  /** Début de la fenêtre du classement du quiz. */
+  quizRankingSince: Date;
 }
 
 /** Calcule les dates limites de purge pour un instant donné (fonction pure, testable). */
@@ -76,5 +93,8 @@ export function maintenanceCutoffs(now: Date): MaintenanceCutoffs {
       t - UPLOAD_ATTEMPT_RETENTION_HOURS * HOUR_MS,
     ),
     deviceTokensBefore: new Date(t - DEVICE_TOKEN_RETENTION_DAYS * DAY_MS),
+    quizOpenRunsBefore: new Date(t - QUIZ_OPEN_RUN_RETENTION_DAYS * DAY_MS),
+    quizRunsBefore: new Date(t - QUIZ_RUN_RETENTION_DAYS * DAY_MS),
+    quizRankingSince: new Date(t - RANKING_WINDOW_DAYS * DAY_MS),
   };
 }

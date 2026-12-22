@@ -644,6 +644,11 @@ export async function installMockApi(page: Page): Promise<MockApi> {
     // Aucune boutique partenaire référencée (seed de production vide).
     if (method === 'GET' && pathname === '/affiliate-stores') return json(route, 200, []);
 
+    // --- Quiz : classement public ---
+    if (method === 'GET' && pathname === '/quiz/leaderboard') {
+      return json(route, 200, { entries: [{ rank: 1, code: '00FA3B12CD', score: 17, total: 20 }], totalPlayers: 1 });
+    }
+
     // --- Compte (RGPD) ---
     if (method === 'GET' && pathname === '/users/me/export') {
       return json(route, 200, fixture('account-export'), {

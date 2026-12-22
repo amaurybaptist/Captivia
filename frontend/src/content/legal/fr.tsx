@@ -184,6 +184,12 @@ export function buildFrContent(locale: string): LegalContent {
                   (adresse du service de notification et clés de chiffrement).
                 </li>
                 <li>
+                  <strong>Parties classées du quiz</strong> : questions posées, vos réponses, votre score et les dates
+                  de la partie. Le classement public n&apos;affiche que votre score et un pseudonyme attribué
+                  automatiquement (un nom d&apos;animal et un code), sans votre nom ni votre adresse e-mail. Les parties
+                  libres ne nous sont pas transmises.
+                </li>
+                <li>
                   <strong>Réinitialisation du mot de passe</strong> : un jeton à usage unique, valable une heure.
                 </li>
                 <li>
@@ -213,6 +219,10 @@ export function buildFrContent(locale: string): LegalContent {
                 ],
                 [
                   'Envoyer les e-mails nécessaires au service (réinitialisation du mot de passe, informations sur le compte)',
+                  'Exécution du contrat — art. 6.1.b',
+                ],
+                [
+                  'Corriger vos parties classées du quiz et tenir le classement, si vous choisissez d’y jouer',
                   'Exécution du contrat — art. 6.1.b',
                 ],
                 ['Envoyer des notifications push', 'Consentement, donné via l’autorisation du navigateur et retirable à tout moment — art. 6.1.a'],
@@ -303,6 +313,11 @@ export function buildFrContent(locale: string): LegalContent {
                 rappel, puis effacé automatiquement.
               </li>
               <li>
+                Parties classées du quiz : une partie non terminée est effacée sept jours après sa clôture, une partie
+                terminée après 30 jours. Votre meilleure partie à chaque niveau est conservée tant qu&apos;elle compte dans
+                le classement, 12 mois au plus.
+              </li>
+              <li>
                 Jetons de réinitialisation du mot de passe (valables une heure) et de vérification de l&apos;adresse
                 e-mail (valables 24 heures) : effacés automatiquement après leur expiration (purge quotidienne).
               </li>
@@ -333,6 +348,11 @@ export function buildFrContent(locale: string): LegalContent {
                   connexion qui vous maintient authentifié ; <code>user</code> : copie de votre profil (identifiant,
                   e-mail, langue, points, grade, indicateur d&apos;abonnement) pour l&apos;affichage. Ces éléments
                   sont effacés lorsque vous vous déconnectez.
+                </li>
+                <li>
+                  <strong>Stockage local du quiz</strong> — clés commençant par <code>captivia:quiz</code> : dernière
+                  partie libre (en cours ou terminée), meilleurs scores, questions déjà vues et derniers réglages. Ces éléments restent sur votre
+                  appareil jusqu&apos;à votre déconnexion ou, sans compte, jusqu&apos;à ce que vous effaciez les données du site.
                 </li>
                 <li>
                   <strong>Cookie de session <code>NEXT_LOCALE</code></strong> : mémorise la langue que vous avez
@@ -729,6 +749,10 @@ export function buildFrContent(locale: string): LegalContent {
                 <A href="https://eol.org">Encyclopedia of Life</A> : licence propre à chaque contenu, indiquée par
                 EOL.
               </li>
+              <li>
+                <A href="https://animaldiversity.org">Animal Diversity Web</A> (University of Michigan) : lecture
+                proposée après certaines questions du quiz. Aucun de ses textes n&apos;est repris.
+              </li>
             </UL>
           ),
         },
@@ -745,16 +769,26 @@ export function buildFrContent(locale: string): LegalContent {
                 diffusées sous la même licence.
               </P>
               <PhotoCreditsTable lang="fr" />
+              <P>
+                Les photographies du quiz des animaux viennent de Wikimedia Commons et d&apos;iNaturalist ; elles ont été
+                réduites et converties au format WebP. L&apos;auteur et la licence s&apos;affichent sous chaque photo, et la liste
+                complète se trouve sur la page {L(LEGAL_ROUTES.quizPhotos, 'Photos du quiz')}.
+              </P>
             </>
           ),
         },
         {
           id: 'logiciels',
-          title: 'Polices et icônes',
+          title: 'Polices, icônes et textures',
           body: (
             <UL>
               <li>Polices Fraunces, IBM Plex Sans et IBM Plex Mono : SIL Open Font License 1.1.</li>
               <li>Icônes Lucide : licence ISC.</li>
+              <li>
+                Textures de sol de l&apos;atelier d&apos;habitat :{' '}
+                <A href="https://ambientcg.com">ambientCG</A>, CC0 1.0 (domaine public), réduites et converties au
+                format WebP.
+              </li>
             </UL>
           ),
         },

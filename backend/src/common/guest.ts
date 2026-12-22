@@ -22,6 +22,7 @@ export type GuestRestrictedAction =
   | 'publish'
   | 'subscription'
   | 'password'
+  | 'quiz_ranking'
   | 'email_verification';
 
 const GUEST_MESSAGES: Record<GuestRestrictedAction, string> = {
@@ -29,6 +30,7 @@ const GUEST_MESSAGES: Record<GuestRestrictedAction, string> = {
   calendar_feed: 'Create an account to subscribe to your care calendar.',
   publish: 'Create an account to publish in the community.',
   subscription: 'Create an account before subscribing to Premium.',
+  quiz_ranking: 'Create an account to join the quiz ranking.',
   password: 'Guest accounts have no password: create an account first.',
   email_verification:
     'Guest accounts have no e-mail address: create an account first.',

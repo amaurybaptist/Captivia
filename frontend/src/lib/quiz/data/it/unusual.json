@@ -1,0 +1,482 @@
+{
+ "unusual-easy-01": {
+  "prompt": "Quanti cuori ha il polpo comune?",
+  "options": [
+   "Tre",
+   "Uno",
+   "Due",
+   "Otto"
+  ],
+  "explanation": "Due spingono il sangue verso le branchie, il terzo verso il resto del corpo. Il suo sangue è blu perché contiene rame."
+ },
+ "unusual-easy-02": {
+  "prompt": "Quante zampe ha un ragno?",
+  "options": [
+   "Otto",
+   "Sei",
+   "Dieci",
+   "Dodici"
+  ],
+  "explanation": "Sei sono quelle degli insetti. Il ragno crociato, comune nei giardini, ha una croce chiara sul dorso."
+ },
+ "unusual-easy-03": {
+  "prompt": "Che cosa può fare una stella marina che perde un braccio?",
+  "options": [
+   "Farlo ricrescere",
+   "Riattaccarlo",
+   "Nuotare più veloce",
+   "Vivere fuori dall’acqua"
+  ],
+  "explanation": "Servono diversi mesi, a volte più di un anno. Non ha né cervello né sangue: nel suo corpo circola acqua di mare."
+ },
+ "unusual-easy-04": {
+  "prompt": "Che cosa ha di sorprendente l’axolotl?",
+  "options": [
+   "Conserva l’aspetto di larva",
+   "Vive nella sabbia calda",
+   "Canta sott’acqua di notte",
+   "Depone sugli alberi"
+  ],
+  "explanation": "Si riproduce senza mai perdere le branchie piumate. In natura sopravvive solo nei canali di Xochimilco, a Città del Messico."
+ },
+ "unusual-easy-05": {
+  "prompt": "Come respira il lombrico?",
+  "options": [
+   "Attraverso la pelle",
+   "Con i polmoni come noi",
+   "Con le branchie",
+   "Dalla coda"
+  ],
+  "explanation": "La pelle deve restare umida. Le sue gallerie arieggiano il terreno e aiutano l’acqua piovana a penetrare."
+ },
+ "unusual-easy-06": {
+  "prompt": "Di che cosa avvertono le macchie gialle della salamandra pezzata?",
+  "options": [
+   "Del suo veleno",
+   "Della sua età",
+   "Della sua velocità",
+   "Della pioggia in arrivo"
+  ],
+  "explanation": "Ghiandole dietro gli occhi e sul dorso producono una tossina. Lavati le mani se l’hai toccata."
+ },
+ "unusual-easy-07": {
+  "prompt": "Perché il paguro cambia conchiglia?",
+  "options": [
+   "Perché cresce",
+   "Perché evita la luce",
+   "Per pulire la vecchia",
+   "Perché cambia stagione"
+  ],
+  "explanation": "Protegge l’addome molle in una conchiglia vuota di lumaca marina. Lascia le conchiglie in spiaggia: servono da casa."
+ },
+ "unusual-easy-08": {
+  "prompt": "Che cosa non ha una medusa?",
+  "options": [
+   "Un cervello",
+   "I tentacoli",
+   "Una bocca",
+   "Le uova"
+  ],
+  "explanation": "Le basta una rete di nervi per orientarsi. Il suo corpo è fatto per circa il 95 % di acqua."
+ },
+ "unusual-easy-09": {
+  "prompt": "Che cosa rilascia la seppia per fuggire?",
+  "options": [
+   "Inchiostro",
+   "Sabbia del fondo",
+   "Squame",
+   "Una scarica"
+  ],
+  "explanation": "La nube scura confonde l’aggressore mentre lei scappa all’indietro. Può anche cambiare colore in un istante."
+ },
+ "unusual-easy-10": {
+  "prompt": "Che cosa sono gli onischi, o porcellini di terra?",
+  "options": [
+   "Crostacei",
+   "Insetti senza ali",
+   "Vermi",
+   "Ragni"
+  ],
+  "explanation": "Sono parenti dei gamberi che vivono a terra. Respirano meglio nell’umidità e riciclano foglie e legno morto."
+ },
+ "unusual-easy-11": {
+  "prompt": "Come resta attaccata agli scogli la cozza nonostante le onde?",
+  "options": [
+   "Con fili molto resistenti",
+   "Con ventose",
+   "Con i denti",
+   "Con una specie di ancora d’osso"
+  ],
+  "explanation": "Produce questi fili, il bisso, con il piede. Hanno ispirato colle che fanno presa sott’acqua."
+ },
+ "unusual-easy-12": {
+  "prompt": "Per che cosa la medicina usa ancora la sanguisuga?",
+  "options": [
+   "Per aiutare gli innesti",
+   "Per sostituire un vaccino",
+   "Per misurare la pressione",
+   "Per cucire le ferite"
+  ],
+  "explanation": "Dopo un intervento aspira il sangue che ristagna e la saliva impedisce la formazione di coaguli."
+ },
+ "unusual-easy-13": {
+  "prompt": "Come cresce il granchio verde?",
+  "options": [
+   "Cambiando il carapace",
+   "Aggiungendo una zampa",
+   "Gonfiandosi d’aria",
+   "Inghiottendo sabbia"
+  ],
+  "explanation": "Il nuovo carapace resta molle per qualche giorno: allora il granchio si nasconde sotto le alghe."
+ },
+ "unusual-easy-14": {
+  "prompt": "Che cosa mangia soprattutto il riccio di mare viola del Mediterraneo?",
+  "options": [
+   "Alghe",
+   "Pesci",
+   "Granchi",
+   "Sabbia"
+  ],
+  "explanation": "La bocca è sotto, con cinque denti che crescono sempre. Tra gli aculei, piccoli piedi a ventosa lo fanno avanzare."
+ },
+ "unusual-easy-15": {
+  "prompt": "Come si chiama il piccolo della rana verde maggiore?",
+  "options": [
+   "Girino",
+   "Avannotto",
+   "Ninfa",
+   "Pulcino"
+  ],
+  "explanation": "Respira con le branchie e mangia soprattutto alghe. Crescono le zampe, la coda si riassorbe e lascia l’acqua."
+ },
+ "unusual-easy-16": {
+  "prompt": "Che cos’è il corallo?",
+  "options": [
+   "Una colonia di animali",
+   "Una roccia che cresce",
+   "Una pianta marina con radici",
+   "Un’alga indurita"
+  ],
+  "explanation": "Ogni polipo misura pochi millimetri e costruisce uno scheletro calcareo. Al suo interno vivono alghe che lo nutrono."
+ },
+ "unusual-medium-01": {
+  "prompt": "Che cosa può perdere un tardigrado senza morire?",
+  "options": [
+   "Quasi tutta la sua acqua",
+   "La testa",
+   "Tutte e otto le zampe",
+   "La metà posteriore"
+  ],
+  "explanation": "Raggomitolato a «botticella», aspetta anni se serve. Bagnato di nuovo, riprende a camminare."
+ },
+ "unusual-medium-02": {
+  "prompt": "Che cosa fa spesso la femmina del ragno vespa dopo l’accoppiamento?",
+  "options": [
+   "Mangia il maschio",
+   "Cambia colore",
+   "Lascia la ragnatela",
+   "Scava una tana"
+  ],
+  "explanation": "Il maschio è molto più piccolo e cerca di fuggire. A strisce come una vespa, è innocua per noi."
+ },
+ "unusual-medium-03": {
+  "prompt": "Che cos’è la caravella portoghese, spesso scambiata per una medusa?",
+  "options": [
+   "Una colonia di individui",
+   "Un’alga che galleggia",
+   "Un pesce piatto",
+   "Un calamaro gigante"
+  ],
+  "explanation": "Ognuno ha un compito: galleggiare, pescare, digerire o riprodursi. Non toccarla nemmeno spiaggiata: punge ancora."
+ },
+ "unusual-medium-04": {
+  "prompt": "A che cosa serve il sangue blu del limulo?",
+  "options": [
+   "A testare i vaccini",
+   "A fabbricare tinture per tessuti",
+   "A nutrire i pesci",
+   "A fare trasfusioni"
+  ],
+  "explanation": "Si coagula a contatto con certi batteri e rivela una contaminazione. Un reagente di sintesi comincia a sostituirlo."
+ },
+ "unusual-medium-05": {
+  "prompt": "Come sale o scende nell’acqua il nautilo?",
+  "options": [
+   "Regolando l’acqua nelle camere",
+   "Battendo grandi ali",
+   "Inghiottendo pietre",
+   "Aggrappandosi ai pesci di passaggio"
+  ],
+  "explanation": "La conchiglia è divisa in camere. Quando toglie liquido, lo sostituisce un gas e l’animale si alleggerisce."
+ },
+ "unusual-medium-06": {
+  "prompt": "Di che cosa è fatto lo scheletro del «cestino di Venere», una spugna?",
+  "options": [
+   "Di vetro",
+   "Di osso",
+   "Di corno",
+   "Di sabbia incollata"
+  ],
+  "explanation": "Le sue fibre di silice guidano la luce. Spesso una coppia di gamberetti vive chiusa all’interno."
+ },
+ "unusual-medium-07": {
+  "prompt": "Dove si sviluppano le uova del rospo del Suriname?",
+  "options": [
+   "Nella pelle del dorso materno",
+   "Nella bocca del padre",
+   "In un nido di schiuma sull’acqua",
+   "In fondo a una tana"
+  ],
+  "explanation": "Ogni uovo affonda in una celletta. Mesi dopo ne escono piccoli rospi già formati."
+ },
+ "unusual-medium-08": {
+  "prompt": "Che cosa porta il maschio dell’alite ostetrico attorno alle zampe?",
+  "options": [
+   "Un cordone di uova",
+   "Alghe appiccicose",
+   "Conchiglie marine",
+   "Una cintura di veleno"
+  ],
+  "explanation": "Le tiene umide per diverse settimane, poi le immerge in uno stagno quando i girini sono pronti."
+ },
+ "unusual-medium-09": {
+  "prompt": "Perché non bisogna raccogliere un cono geografo vivo?",
+  "options": [
+   "Il suo veleno può uccidere",
+   "Stringe come una morsa",
+   "Emana un odore tossico",
+   "La sua conchiglia taglia come vetro"
+  ],
+  "explanation": "Arpiona i pesci con un dente cavo. Non esiste antidoto: un cono vivo non si tocca."
+ },
+ "unusual-medium-10": {
+  "prompt": "Con che cosa rompe le conchiglie la canocchia pavone?",
+  "options": [
+   "Con zampe a forma di clava",
+   "Con un becco molto affilato",
+   "Con pietre",
+   "Con la coda"
+  ],
+  "explanation": "Il colpo è così rapido che nell’acqua si formano bolle che implodono. Mira al punto più debole."
+ },
+ "unusual-medium-11": {
+  "prompt": "Che cosa mangia la salamandra gigante del Giappone, che può superare 1 m?",
+  "options": [
+   "Pesci, granchi e rane",
+   "Soltanto piante di fiume",
+   "Soltanto carogne",
+   "Fango"
+  ],
+  "explanation": "Quasi cieca, sente i movimenti dell’acqua e risucchia la preda. Respira con la pelle in torrenti freschi."
+ },
+ "unusual-medium-12": {
+  "prompt": "Che cosa può fare la medusa Turritopsis dohrnii se è affamata o ferita?",
+  "options": [
+   "Tornare allo stadio di polipo",
+   "Dividersi in due meduse",
+   "Vivere senza ossigeno",
+   "Vivere fuori dall’acqua"
+  ],
+  "explanation": "Torna allo stadio giovanile e può ricominciare il ciclo. La dicono «immortale», ma spesso viene mangiata."
+ },
+ "unusual-medium-13": {
+  "prompt": "Che cosa può fare il ragno granchio Misumena vatia su un fiore?",
+  "options": [
+   "Passare dal bianco al giallo",
+   "Produrre nettare",
+   "Imitare il ronzio di un’ape",
+   "Chiudere i petali"
+  ],
+  "explanation": "Il cambiamento richiede diversi giorni. A lungo si è creduto che ingannasse le prede, ma le prove sul campo non l’hanno confermato."
+ },
+ "unusual-medium-14": {
+  "prompt": "A che cosa serve l’enorme chela del granchio violinista maschio?",
+  "options": [
+   "A fare segnali alle femmine",
+   "A tagliare i rami delle mangrovie",
+   "A raccogliere l’acqua",
+   "A schiacciare pesci"
+  ],
+  "explanation": "La agita davanti alla tana e la usa anche contro i rivali. Mangia con la chela piccola."
+ },
+ "unusual-medium-15": {
+  "prompt": "Come scende dagli alberi la rana volante di Wallace?",
+  "options": [
+   "Planando con le zampe palmate",
+   "Saltando con un filo di seta come un ragno",
+   "Scivolando sul tronco",
+   "Aggrappandosi a un uccello"
+  ],
+  "explanation": "La pelle tra le lunghe dita fa da paracadute. Può percorrere circa quindici metri."
+ },
+ "unusual-medium-16": {
+  "prompt": "Che cosa fa il maschio del tritone alpestre per corteggiare una femmina?",
+  "options": [
+   "Agita la coda sott’acqua",
+   "Canta tutta la notte sulla riva",
+   "Le offre una lumaca",
+   "Gonfia un sacco rosso"
+  ],
+  "explanation": "Il ventre arancione e la piccola cresta sono più vistosi nella stagione riproduttiva, passata negli stagni."
+ },
+ "unusual-hard-01": {
+  "prompt": "Che cosa conserva la lumaca di mare Elysia chlorotica dalle alghe che mangia?",
+  "options": [
+   "I cloroplasti",
+   "Le radici",
+   "Le spore",
+   "Il sale"
+  ],
+  "explanation": "Queste minuscole fabbriche di zucchero colorano di verde il corpo e restano attive per mesi nelle cellule."
+ },
+ "unusual-hard-02": {
+  "prompt": "Dove teneva i piccoli la rana Rheobatrachus silus, oggi estinta?",
+  "options": [
+   "Nello stomaco",
+   "Sotto la lingua",
+   "Sulla testa",
+   "In una foglia arrotolata"
+  ],
+  "explanation": "La madre ingoiava le uova e smetteva di digerire. Dopo il 1981 la specie non è più stata vista in natura."
+ },
+ "unusual-hard-03": {
+  "prompt": "Con che cosa immobilizza le prede il verme vellutato?",
+  "options": [
+   "Con due getti di colla",
+   "Con un veleno paralizzante",
+   "Con una tela tessuta di notte",
+   "Con un grido acuto"
+  ],
+  "explanation": "La colla esce da due papille vicino alla bocca e si indurisce asciugandosi. Poi morde la preda e vi inietta una saliva che la digerisce."
+ },
+ "unusual-hard-04": {
+  "prompt": "Che cosa tiene tra le chele il granchio pugile Lybia tessellata?",
+  "options": [
+   "Piccoli anemoni",
+   "Ricci di mare",
+   "Conchiglie vuote di lumache",
+   "Spugne"
+  ],
+  "explanation": "Le punture degli anemoni lo difendono. Se ne perde uno, divide l’altro in due."
+ },
+ "unusual-hard-05": {
+  "prompt": "Che cosa fa la lumaca di mare Aeolidia papillosa con le cellule urticanti degli anemoni?",
+  "options": [
+   "Le tiene per difendersi",
+   "Le risputa subito nell’acqua di mare",
+   "Le trasforma in uova",
+   "Le cede ad altre lumache"
+  ],
+  "explanation": "Le conserva sulla punta delle papille del dorso. Poi pochi animali osano mangiarla."
+ },
+ "unusual-hard-06": {
+  "prompt": "Come attira le falene maschio il ragno bolas?",
+  "options": [
+   "Con un odore di femmina",
+   "Con una debole luce azzurrina",
+   "Con un rumore d’ali",
+   "Con gocce di nettare"
+  ],
+  "explanation": "Fa oscillare un filo con in fondo una pallina appiccicosa e cattura la falena che si avvicina."
+ },
+ "unusual-hard-07": {
+  "prompt": "Che cosa produce il gambero pistola quando chiude la chela?",
+  "options": [
+   "Una bolla che scoppia e stordisce",
+   "Una scarica elettrica",
+   "Una nuvola d’inchiostro che acceca la preda",
+   "Una rete di seta collosa"
+  ],
+  "explanation": "Collassando, la bolla produce un rumore fortissimo e un lampo di luce. La preda stordita finisce nella tana."
+ },
+ "unusual-hard-08": {
+  "prompt": "Che cosa ha di particolare il verme Lineus longissimus?",
+  "options": [
+   "Può raggiungere i 30 m",
+   "Brilla nel buio del fondo marino",
+   "Vive nel ghiaccio",
+   "Ha due teste"
+  ],
+  "explanation": "A volte si trova aggrovigliato sotto le pietre delle coste del Nord Atlantico. Il suo muco contiene una tossina potente."
+ },
+ "unusual-hard-09": {
+  "prompt": "Dove sono le pinze velenose del riccio fiore?",
+  "options": [
+   "Tra gli aculei",
+   "Sulla bocca",
+   "Sulla punta degli aculei",
+   "Sotto il guscio"
+  ],
+  "explanation": "Queste piccole pinze, aperte come fiori, iniettano un veleno pericoloso per l’uomo. Non va mai toccato."
+ },
+ "unusual-hard-10": {
+  "prompt": "Come nutre i piccoli la femmina della cecilia Boulengerula taitana?",
+  "options": [
+   "Con la propria pelle",
+   "Con i lombrichi",
+   "Con il latte",
+   "Con uova fresche"
+  ],
+  "explanation": "La pelle si ispessisce e si riempie di grasso, e i piccoli la staccano con denti speciali. Poi la madre la rigenera."
+ },
+ "unusual-hard-11": {
+  "prompt": "Come avanza l’uva spina di mare Pleurobrachia pileus?",
+  "options": [
+   "Battendo file di ciglia",
+   "Pulsando come una medusa",
+   "Rotolando sul fondo del mare",
+   "Battendo le ali"
+  ],
+  "explanation": "Ha otto file di pettini di ciglia, che scompongono la luce in un arcobaleno. Non ha cellule urticanti."
+ },
+ "unusual-hard-12": {
+  "prompt": "Che cosa fanno le setole bianche del vermocane quando lo si tocca?",
+  "options": [
+   "Si conficcano e bruciano",
+   "Diventano fosforescenti nella notte",
+   "Si arrotolano a molla",
+   "Cadono sul fondo"
+  ],
+  "explanation": "Cave e fragili, si spezzano nella pelle. Questo verme mangia coralli e anemoni."
+ },
+ "unusual-hard-13": {
+  "prompt": "Che cosa lancia il cetriolo di mare Holothuria forskali quando è minacciato?",
+  "options": [
+   "Filamenti appiccicosi",
+   "Inchiostro nero",
+   "Spine velenose molto sottili",
+   "Bolle d’aria"
+  ],
+  "explanation": "Questi filamenti bianchi, i tubuli di Cuvier, intrappolano l’aggressore. Poi l’animale li rigenera."
+ },
+ "unusual-hard-14": {
+  "prompt": "Dove vivono i minuscoli acari Demodex folliculorum negli esseri umani?",
+  "options": [
+   "Alla radice di ciglia e peli",
+   "Sotto le unghie dei piedi",
+   "Nello stomaco",
+   "Nell’orecchio interno"
+  ],
+  "explanation": "Quasi tutti gli adulti li ospitano senza saperlo. Misurano circa 0,3 mm ed escono di notte."
+ },
+ "unusual-hard-15": {
+  "prompt": "Che cosa sono i gigli di mare come Metacrinus rotundus?",
+  "options": [
+   "Animali parenti delle stelle marine",
+   "Fiori senza foglie",
+   "Alghe brune",
+   "Funghi marini che crescono sulla roccia del fondo"
+  ],
+  "explanation": "Questi crinoidi esistono da più di 450 milioni di anni. Aprono le braccia per catturare il cibo."
+ },
+ "unusual-hard-16": {
+  "prompt": "Dove tiene le uova la rana marsupiale Gastrotheca marsupiata?",
+  "options": [
+   "In una tasca sul dorso",
+   "In bocca",
+   "Sotto una pietra calda vicino al ruscello",
+   "In un nido di schiuma"
+  ],
+  "explanation": "Il maschio le spinge dentro con le zampe. Settimane dopo la femmina apre la tasca nell’acqua e libera i girini."
+ }
+}
