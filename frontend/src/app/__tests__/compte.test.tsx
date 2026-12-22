@@ -111,6 +111,35 @@ describe('profil', () => {
     await screen.findByText('Application Captivia sur iPhone ou iPad');
   });
 
+  it('le focus suit : premier champ à l’ouverture, bouton retrouvé ensuite', async () => {
+    mockApi.changeEmail.mockResolvedValue({ pendingEmail: 'neuve@example.com' });
+    renderFr(<ComptePage />);
+    const open = () => screen.getByRole('button', { name: 'Changer d’adresse' });
+    fireEvent.click(open());
+    await waitFor(() => expect(screen.getByLabelText(/Nouvelle adresse e-mail/)).toHaveFocus());
+    fireEvent.click(card('Profil').getByRole('button', { name: 'Annuler' }));
+    await waitFor(() => expect(open()).toHaveFocus());
+
+    fireEvent.click(open());
+    fireEvent.change(screen.getByLabelText(/Nouvelle adresse e-mail/), { target: { value: 'neuve@example.com' } });
+    fireEvent.change(card('Profil').getByLabelText(/Mot de passe actuel/), { target: { value: 'secret secret' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Envoyer le lien' }));
+    await screen.findByText('Lien envoyé à neuve@example.com');
+    await waitFor(() => expect(open()).toHaveFocus());
+  });
+
+  it('adresse refusée par l’API : l’erreur est sur son champ', async () => {
+    mockApi.changeEmail.mockRejectedValue(new ApiError(400, 'email must be an email'));
+    renderFr(<ComptePage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Changer d’adresse' }));
+    const email = screen.getByLabelText(/Nouvelle adresse e-mail/);
+    fireEvent.change(email, { target: { value: 'marie..x@example.com' } });
+    fireEvent.change(card('Profil').getByLabelText(/Mot de passe actuel/), { target: { value: 'secret secret' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Envoyer le lien' }));
+    await waitFor(() => expect(email).toHaveAccessibleDescription(/incomplète ou mal écrite/));
+    await waitFor(() => expect(email).toHaveFocus());
+  });
+
   it('mauvais mot de passe : l’erreur est sur le bon champ', async () => {
     mockApi.changeEmail.mockRejectedValue(new ApiError(401, 'x', 'INVALID_PASSWORD'));
     renderFr(<ComptePage />);
@@ -158,6 +187,8 @@ describe('mot de passe', () => {
     await waitFor(() => expect(session.updateToken).toHaveBeenCalledWith('new', 'r2'));
     expect(syncPush).toHaveBeenCalledWith('new');
     expect(await screen.findByText(/Vos autres appareils ont été déconnectés/)).toBeInTheDocument();
+    // Le formulaire a disparu : le focus revient au bouton qui l'avait ouvert.
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Modifier le mot de passe' })).toHaveFocus());
   });
 
   it('place chaque refus sur son champ', async () => {
@@ -184,6 +215,7 @@ describe('appareils connectés', () => {
     fireEvent.click(within(rows[1]).getByRole('button', { name: 'Déconnecter : Firefox sur Windows' }));
     expect(await screen.findByText('Firefox sur Windows : déconnecté.')).toBeInTheDocument();
     expect(mockApi.revokeSession).toHaveBeenCalledWith('tok', 's2');
+    await waitFor(() => expect(screen.getByText('Firefox sur Windows : déconnecté.')).toHaveFocus());
     expect(within(list).getAllByRole('listitem')).toHaveLength(1);
   });
 
@@ -288,7 +320,7 @@ describe('carnet sans compte gardé sur l’appareil', () => {
     claimGuest.mockRejectedValue(new ApiError(400, 'x', 'GUEST_SESSION_INVALID'));
     renderFr(<ComptePage />);
     fireEvent.click(await screen.findByRole('button', { name: 'Rattacher à ce compte' }));
-    expect(await screen.findByText('Ce carnet sans compte n’existe plus.')).toBeInTheDocument();
+    expect(await screen.findByText(/^Ce carnet n’attend plus ici/)).toBeInTheDocument();
     expect(readParkedGuests()).toEqual([]);
   });
 
@@ -296,7 +328,7 @@ describe('carnet sans compte gardé sur l’appareil', () => {
     resumeGuestSession.mockRejectedValue(new ApiError(401, 'x'));
     renderFr(<ComptePage />);
     fireEvent.click(await screen.findByRole('button', { name: 'Quitter ce compte et l’ouvrir' }));
-    expect(await screen.findByText('Ce carnet sans compte n’existe plus.')).toBeInTheDocument();
+    expect(await screen.findByText(/^Ce carnet n’attend plus ici/)).toBeInTheDocument();
     expect(session.logout).not.toHaveBeenCalled();
   });
 

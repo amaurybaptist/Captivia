@@ -12,6 +12,8 @@ import { syncExistingPushSubscription } from '@/lib/push-notifications';
 import { PasswordField } from '@/components/auth/PasswordField';
 import { Alert, Button, Card } from '@/components/ui';
 
+const OPEN_ID = 'change-password';
+
 /** Mot de passe : l'actuel, puis le nouveau. Les autres appareils sont déconnectés. */
 export function PasswordCard({ onChanged }: { onChanged: () => void }) {
   const t = useTranslations();
@@ -34,6 +36,7 @@ export function PasswordCard({ onChanged }: { onChanged: () => void }) {
     setCurrent('');
     setNext('');
     setErrors({});
+    focusField(OPEN_ID);
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -83,11 +86,13 @@ export function PasswordCard({ onChanged }: { onChanged: () => void }) {
       actions={
         open ? undefined : (
           <Button
+            id={OPEN_ID}
             variant="secondary"
             size="sm"
             onClick={() => {
               setDone(false);
               setOpen(true);
+              focusField('current-password');
             }}
           >
             {t('common.changePassword')}

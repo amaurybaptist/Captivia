@@ -1636,7 +1636,7 @@
     "parkedTitleNamed": "{name}’s record is waiting here",
     "parkedResume": "Open it again",
     "parkedResumeText": "It was kept without an account on this device.",
-    "parkedGone": "This record without an account no longer exists.",
+    "parkedGone": "This record is no longer waiting here: it has already joined an account, or was erased after going unused.",
     "parkedError": "That did not go through. The record is intact: try again in a moment.",
     "parkedUnnamed": "Record kept without an account",
     "parkedUntil": "Kept until {date} if not opened again",

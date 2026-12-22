@@ -1636,7 +1636,7 @@
     "parkedTitleNamed": "Le carnet de {name} vous attend ici",
     "parkedResume": "Le rouvrir",
     "parkedResumeText": "Il a été suivi sans compte sur cet appareil.",
-    "parkedGone": "Ce carnet sans compte n’existe plus.",
+    "parkedGone": "Ce carnet n’attend plus ici : il a déjà rejoint un compte, ou a été effacé faute d’utilisation.",
     "parkedError": "Ça n’a pas abouti. Le carnet est intact : réessayez dans un instant.",
     "parkedUnnamed": "Carnet suivi sans compte",
     "parkedUntil": "Gardé jusqu’au {date} s’il n’est pas rouvert",

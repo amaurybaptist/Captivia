@@ -1636,7 +1636,7 @@
     "parkedTitleNamed": "Hier wartet das Heft von {name}",
     "parkedResume": "Wieder öffnen",
     "parkedResumeText": "Es wurde auf diesem Gerät ohne Konto geführt.",
-    "parkedGone": "Dieses Heft ohne Konto existiert nicht mehr.",
+    "parkedGone": "Dieses Heft wartet hier nicht mehr: Es gehört bereits zu einem Konto oder wurde gelöscht, weil es nicht genutzt wurde.",
     "parkedError": "Das hat nicht geklappt. Das Heft ist unversehrt: Versuchen Sie es gleich noch einmal.",
     "parkedUnnamed": "Ohne Konto geführtes Heft",
     "parkedUntil": "Bis {date} aufbewahrt, wenn es nicht wieder geöffnet wird",

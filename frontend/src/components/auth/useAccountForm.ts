@@ -58,6 +58,11 @@ export function useAccountForm() {
       show({ email: t('auth.emailAlreadyUsed'), emailTaken: true });
       return;
     }
+    // Le reste est déjà contrôlé avant l'envoi : une 400 sans code vise l'adresse, plus stricte côté API.
+    if (err instanceof ApiError && err.status === 400 && !err.code) {
+      show({ email: t('auth.emailInvalid') });
+      return;
+    }
     const message = t(errorKey(err, { codes: PASSWORD_ERROR_CODES, fallback }));
     show(err instanceof ApiError && isPasswordIssueCode(err.code) ? { password: message } : { form: message });
   };

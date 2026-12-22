@@ -128,7 +128,7 @@ describe('écran d’entrée', () => {
 
     resumeGuestSession.mockRejectedValueOnce(new ApiError(401, 'x'));
     fireEvent.click(screen.getByRole('button', { name: 'Le rouvrir' }));
-    expect(await screen.findByText('Ce carnet sans compte n’existe plus.')).toBeInTheDocument();
+    expect(await screen.findByText(/^Ce carnet n’attend plus ici/)).toBeInTheDocument();
     expect(readParkedGuests()).toEqual([]);
   });
 });

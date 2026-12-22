@@ -56,7 +56,8 @@ describe('reset-password page', () => {
   it('après le succès, plus de formulaire : la suite est de se connecter', async () => {
     const { container } = render(<ResetPasswordPage />);
     submit(container, 'a-valid-password-1');
-    expect(await screen.findByRole('heading', { name: 'auth.resetDoneHeading' })).toBeInTheDocument();
+    // Le bouton d'envoi a disparu : sans focus sur le titre, le résultat n'est pas annoncé.
+    expect(await screen.findByRole('heading', { name: 'auth.resetDoneHeading' })).toHaveFocus();
     expect(container.querySelector('form')).toBeNull();
     // Session de cet appareil close par la réinitialisation : relue, donc refermée ici aussi.
     expect(reloadUser).toHaveBeenCalled();

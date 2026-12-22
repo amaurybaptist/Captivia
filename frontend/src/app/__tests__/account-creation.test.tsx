@@ -86,6 +86,17 @@ describe.each([
     expect(sessionStorage.getItem('captivia.loginEmail')).toBe('marie@example.com');
   });
 
+  it('adresse refusée par l’API : l’erreur est sur le champ', async () => {
+    call.mockRejectedValue(new ApiError(400, 'email must be an email'));
+    renderFr(page());
+    type(/^E-mail/, 'marie..x@example.com');
+    type(/^Mot de passe/, 'trois mots simples');
+    consent();
+    fireEvent.click(screen.getByRole('button', { name: submit }));
+    expect(await screen.findByText('Cette adresse e-mail est incomplète ou mal écrite.')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText(/^E-mail/)).toHaveFocus());
+  });
+
   it('mot de passe trop courant : l’erreur est sur le champ', async () => {
     call.mockRejectedValue(new ApiError(400, 'Weak', 'WEAK_PASSWORD'));
     renderFr(page());

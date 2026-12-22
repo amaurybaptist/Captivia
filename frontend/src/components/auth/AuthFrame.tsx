@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { cx } from '@/components/ui';
 import { CommonsPhoto } from '@/components/CommonsPhoto';
@@ -28,12 +28,23 @@ export interface AuthFrameProps {
  */
 export function AuthFrame({ title, lead, children, aside, photo = 'catStraw', className }: AuthFrameProps) {
   const headingId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shownTitle = useRef(title);
+
+  // L'écran change d'étape (envoyé, terminé, lien périmé) et le bouton utilisé a disparu : le
+  // nouveau titre prend le focus, sinon rien n'est annoncé et la tabulation repart du haut.
+  useEffect(() => {
+    if (shownTitle.current === title) return;
+    shownTitle.current = title;
+    if (!document.activeElement || document.activeElement === document.body) heading.current?.focus();
+  }, [title]);
+
   return (
     <div className={cx('cv-container py-8 sm:py-12 lg:py-16', className)}>
       <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-x-6">
         <section aria-labelledby={headingId} className="mx-auto w-full max-w-md min-w-0 lg:col-span-5 lg:mx-0 lg:max-w-none lg:py-6">
           <header className="mb-8 grid gap-3">
-            <h1 id={headingId} className="m-0 text-h1 text-balance text-ink">
+            <h1 id={headingId} ref={heading} tabIndex={-1} className="m-0 text-h1 text-balance text-ink outline-none">
               {title}
             </h1>
             {lead ? <p className="m-0 max-w-prose text-body text-ink-2">{lead}</p> : null}

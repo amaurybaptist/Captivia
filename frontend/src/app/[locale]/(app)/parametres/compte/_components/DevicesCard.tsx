@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useAuth } from '@/contexts/AuthContext';
 import { api, ApiError, type DeviceSession } from '@/lib/api';
 import { localDayKey } from '@/lib/dates';
+import { focusField } from '@/lib/focus-error';
 import { Alert, Badge, Button, Card, Modal, Skeleton, SkeletonGroup } from '@/components/ui';
 
 /** Noms propres, non traduits. iPhone et iPad se présentent de la même façon : voir `osIos`. */
@@ -25,6 +26,8 @@ const BROWSER_NAMES: Record<string, string> = {
 };
 /** Au-delà, la liste se déplie : les vieux navigateurs oubliés ne noient pas les appareils utiles. */
 const FOLDED = 5;
+const STATUS_ID = 'sessions-status';
+const revokeId = (session: DeviceSession) => `revoke-${session.id}`;
 
 function useDeviceName() {
   const t = useTranslations('sessions');
@@ -81,6 +84,7 @@ export function DevicesCard({ onLoggedOutEverywhere }: { onLoggedOutEverywhere: 
       await api.revokeSession(token, session.id);
       setMessage({ ok: true, text: t('revoked', { device: nameOf(session) }) });
       setSessions((list) => list?.filter((s) => s.id !== session.id) ?? null);
+      focusField(STATUS_ID);
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
         // Déjà déconnecté entre-temps : la liste est relue.
@@ -146,6 +150,7 @@ export function DevicesCard({ onLoggedOutEverywhere }: { onLoggedOutEverywhere: 
                 </Badge>
               ) : (
                 <Button
+                  id={revokeId(session)}
                   variant="secondary"
                   size="sm"
                   loading={revoking === session.id}
@@ -160,12 +165,24 @@ export function DevicesCard({ onLoggedOutEverywhere }: { onLoggedOutEverywhere: 
         </ul>
       ) : null}
       {hiddenCount > 0 ? (
-        <Button variant="quiet" size="sm" onClick={() => setUnfolded(true)}>
+        <Button
+          variant="quiet"
+          size="sm"
+          onClick={() => {
+            setUnfolded(true);
+            if (sessions) focusField(revokeId(sessions[FOLDED]));
+          }}
+        >
           {t('showAll', { count: hiddenCount })}
         </Button>
       ) : null}
 
-      <p role="status" className={message ? `m-0 mt-2 text-ui font-medium ${message.ok ? 'text-ink' : 'text-danger'}` : 'sr-only'}>
+      <p
+        id={STATUS_ID}
+        role="status"
+        tabIndex={-1}
+        className={message ? `m-0 mt-2 text-ui font-medium ${message.ok ? 'text-ink' : 'text-danger'}` : 'sr-only'}
+      >
         {message?.text}
       </p>
 

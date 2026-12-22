@@ -15,6 +15,7 @@ import { PasswordField } from '@/components/auth/PasswordField';
 import { Alert, Badge, Button, Card, Field } from '@/components/ui';
 import type { Locale } from '../../../../../../../i18n/routing';
 
+const OPEN_ID = 'change-email';
 const LOCALES = Object.keys(languageNames) as Locale[];
 
 /** Nouvelle adresse : rien ne change tant que le lien reçu n'est pas ouvert. */
@@ -58,7 +59,7 @@ function ChangeEmailForm({ onSent, onCancel }: { onSent: (email: string) => void
         }),
       );
       if (code === INVALID_PASSWORD_CODE) show({ password: message });
-      else if (code === 'SAME_EMAIL') show({ email: message });
+      else if (code === 'SAME_EMAIL' || (err as { status?: number }).status === 400) show({ email: message });
       else show({ form: message });
     } finally {
       setSending(false);
@@ -178,11 +179,13 @@ export function ProfileCard({ user }: { user: User }) {
       actions={
         guest || changing ? undefined : (
           <Button
+            id={OPEN_ID}
             variant="secondary"
             size="sm"
             onClick={() => {
               setPending(null);
               setChanging(true);
+              focusField('new-email');
             }}
           >
             {t('emailChange.open')}
@@ -228,10 +231,14 @@ export function ProfileCard({ user }: { user: User }) {
       ) : null}
       {changing ? (
         <ChangeEmailForm
-          onCancel={() => setChanging(false)}
+          onCancel={() => {
+            setChanging(false);
+            focusField(OPEN_ID);
+          }}
           onSent={(email) => {
             setChanging(false);
             setPending(email);
+            focusField(OPEN_ID);
           }}
         />
       ) : null}

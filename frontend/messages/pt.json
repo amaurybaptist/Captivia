@@ -1636,7 +1636,7 @@
     "parkedTitleNamed": "O boletim de {name} está aqui à sua espera",
     "parkedResume": "Voltar a abrir",
     "parkedResumeText": "Foi mantido sem conta neste dispositivo.",
-    "parkedGone": "Este boletim sem conta já não existe.",
+    "parkedGone": "Este boletim já não está aqui à espera: já se juntou a uma conta ou foi apagado por falta de utilização.",
     "parkedError": "Não foi concluído. O boletim está intacto: tente novamente dentro de momentos.",
     "parkedUnnamed": "Boletim mantido sem conta",
     "parkedUntil": "Guardado até {date} se não for reaberto",
