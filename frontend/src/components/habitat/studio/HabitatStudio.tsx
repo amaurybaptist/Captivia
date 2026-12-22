@@ -256,6 +256,7 @@ export default function HabitatStudio() {
     ...(sizing.substrateLitres > 0 ? [{ key: 'substrate', value: `${formatQuantity(locale, { min: sizing.substrateCm, max: sizing.substrateCm, unit: 'cm' })} · ${formatQuantity(locale, { min: sizing.substrateLitres, max: sizing.substrateLitres, unit: 'L' })}` }] : []),
     ...(sizing.heaterWatts && species.water?.heater === 'required' ? [{ key: 'heater', value: formatQuantity(locale, sizing.heaterWatts) }] : []),
     ...(sizing.filterLitresPerHour ? [{ key: 'filter', value: formatQuantity(locale, sizing.filterLitresPerHour) }] : []),
+    ...(sizing.circulationLitresPerHour ? [{ key: 'circulation', value: formatQuantity(locale, sizing.circulationLitresPerHour) }] : []),
     ...(sizing.waterChangeLitres ? [{ key: 'waterChange', value: `${formatQuantity(locale, sizing.waterChangeLitres)} ${t('units.perWeek')}` }] : []),
     ...(sizing.uvbLengthCm ? [{ key: 'uvb', value: formatQuantity(locale, sizing.uvbLengthCm) }] : []),
   ];

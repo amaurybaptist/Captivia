@@ -19,10 +19,14 @@ export const formatDimensions = (locale: string, d: Dimensions) => {
   return `${nf.format(d.width)} × ${nf.format(d.depth)} × ${nf.format(d.height)}${NBSP}cm`;
 };
 
+/** Hébergeurs de fichiers dont le nom ne dit pas qui publie. */
+const PUBLISHERS: Record<string, string> = { 'static1.squarespace.com': 'FBH (PDF)' };
+
 /** « reptifiles.com » : la source se lit avant de l'ouvrir. */
 export function sourceHost(url: string): string {
   try {
-    return new URL(url).hostname.replace(/^www\./, '');
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return PUBLISHERS[host] ?? host;
   } catch {
     return url;
   }

@@ -30,6 +30,8 @@ export interface Sizing {
   totalWeightKg: Quantity | null;
   heaterWatts: Quantity | null;
   filterLitresPerHour: Quantity | null;
+  /** Brassage d'un bac marin, assuré par des pompes dédiées : à ne pas confondre avec la filtration. */
+  circulationLitresPerHour: Quantity | null;
   waterChangeLitres: Quantity | null;
   uvbLengthCm: Quantity | null;
   lightHours: Quantity | null;
@@ -193,7 +195,7 @@ export function computeSizing(species: HabitatSpecies, d: Dimensions, rules: Rul
 
   const lowFlow = species.water?.flow === 'low' || species.water?.flow === 'still';
   const turnover = species.layout === 'marine'
-    ? rules.marine_circulation_per_hour
+    ? rules.marine_filter_turnover_per_hour
     : lowFlow
       ? rules.filter_turnover_low_flow ?? rules.filter_turnover_per_hour
       : rules.filter_turnover_per_hour;
@@ -215,6 +217,7 @@ export function computeSizing(species: HabitatSpecies, d: Dimensions, rules: Rul
     totalWeightKg: isAquatic(species) ? range(rules.total_weight_kg_per_litre, 'kg', grossLitres(d)) : null,
     heaterWatts: netLitres !== null && heated ? range(rules.heater_w_per_litre, 'W', netLitres) : null,
     filterLitresPerHour: netLitres !== null ? range(turnover, 'L/h', netLitres) : null,
+    circulationLitresPerHour: netLitres !== null && species.layout === 'marine' ? range(rules.marine_circulation_per_hour, 'L/h', netLitres) : null,
     waterChangeLitres: netLitres !== null ? range(change, 'L', netLitres / 100) : null,
     uvbLengthCm: uvb ? range(rules.uvb_coverage_fraction, 'cm', d.width) : null,
     lightHours: species.light && (species.light.hoursMin ?? species.light.hoursMax) !== null

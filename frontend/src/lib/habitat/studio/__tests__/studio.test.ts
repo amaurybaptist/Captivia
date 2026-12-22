@@ -68,6 +68,15 @@ describe('calculs selon la taille', () => {
     expect(large.population!.max).toBeGreaterThanOrEqual(small.population!.max);
   });
 
+  it('un bac marin distingue la filtration du brassage', () => {
+    const marine = computeSizing(species('clownfish'), { width: 80, depth: 35, height: 45 }, HABITAT_RULES);
+    const { marine_filter_turnover_per_hour: filter, marine_circulation_per_hour: flow } = HABITAT_RULES;
+    expect(marine.filterLitresPerHour!.max).toBeCloseTo(marine.netLitres! * filter.max!, -1);
+    expect(marine.circulationLitresPerHour!.max).toBeCloseTo(marine.netLitres! * flow.max!, -1);
+    expect(marine.circulationLitresPerHour!.max).toBeGreaterThan(marine.filterLitresPerHour!.max);
+    expect(computeSizing(species('neon'), { width: 60, depth: 30, height: 36 }, HABITAT_RULES).circulationLitresPerHour).toBeNull();
+  });
+
   it('un terrarium sec n’a ni eau, ni filtre, ni chauffage immergé', () => {
     const s = computeSizing(species('leopard'), { width: 120, depth: 60, height: 60 }, HABITAT_RULES);
     expect([s.waterLevelCm, s.netLitres, s.heaterWatts, s.filterLitresPerHour, s.waterChangeLitres]).toEqual([null, null, null, null, null]);

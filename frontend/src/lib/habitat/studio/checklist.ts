@@ -48,6 +48,8 @@ export function buildChecklist(species: HabitatSpecies, sizing: Sizing, rules: R
     list.push({ ...entry, ...(drawn[0] ? { sceneItemId: drawn[0].id } : {}) });
   };
   const wet = holdsWater(species);
+  const marine = species.layout === 'marine';
+  const lowFlow = species.water?.flow === 'low' || species.water?.flow === 'still';
   const reference = species.recommended ?? species.minimum;
 
   add({ code: isAquatic(species) ? 'tank' : 'terrarium', group: 'enclosure', required: true, quantity: { min: sizing.grossLitres, max: sizing.grossLitres, unit: 'L' }, source: reference?.source });
@@ -55,12 +57,12 @@ export function buildChecklist(species: HabitatSpecies, sizing: Sizing, rules: R
 
   // Eau
   if (wet) {
-    if (sizing.filterLitresPerHour) add({ code: 'filter', group: 'water', required: true, quantity: sizing.filterLitresPerHour, source: firstSource(rules, species.layout === 'marine' ? 'marine_circulation_per_hour' : 'filter_turnover_per_hour') });
-    if (sizing.waterChangeLitres) add({ code: 'water_change_kit', group: 'water', required: true, quantity: sizing.waterChangeLitres, source: firstSource(rules, 'water_change_percent_week') });
+    if (sizing.filterLitresPerHour) add({ code: 'filter', group: 'water', required: true, quantity: sizing.filterLitresPerHour, source: firstSource(rules, marine ? 'marine_filter_turnover_per_hour' : lowFlow ? 'filter_turnover_low_flow' : 'filter_turnover_per_hour') });
+    if (sizing.waterChangeLitres) add({ code: 'water_change_kit', group: 'water', required: true, quantity: sizing.waterChangeLitres, source: firstSource(rules, marine ? 'water_change_percent_week_marine' : 'water_change_percent_week') });
     add({ code: 'water_conditioner', group: 'water', required: true });
-    if (species.layout === 'marine') {
+    if (marine) {
       add({ code: 'sea_salt', group: 'water', required: true });
-      add({ code: 'circulation_pump', group: 'water', required: true, source: firstSource(rules, 'marine_circulation_per_hour') });
+      add({ code: 'circulation_pump', group: 'water', required: true, ...(sizing.circulationLitresPerHour ? { quantity: sizing.circulationLitresPerHour } : {}), source: firstSource(rules, 'marine_circulation_per_hour') });
       add({ code: 'skimmer', group: 'water', required: false });
       add({ code: 'live_rock', group: 'decor', required: true, source: firstSource(rules, 'live_rock_kg_per_litre') });
     }
