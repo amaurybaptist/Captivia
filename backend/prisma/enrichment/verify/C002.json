@@ -1,0 +1,2819 @@
+[
+ {
+  "speciesId": 5287871,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "Cats are obligate carnivores, cows are herbivores, and dogs and humans are omnivores.",
+    "url": "https://vcahospitals.com/know-your-pet/nutrition-general-feeding-guidelines-for-dogs"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment complet pour chien",
+    "quote": "Feed your dog at least once a day, unless your vet advises otherwise.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment complet pour chien",
+    "quote": "Give them the right amount to make sure they don't become under or overweight.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Eau propre",
+    "quote": "give your dog constant access to clean drinking water",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Eau propre",
+    "quote": "Without water, your dog could become seriously ill, quickly - within hours.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Chocolat et oignon",
+    "quote": "Some human foods, such as chocolate and onions, can even be poisonous to dogs.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Feed your dog at least once a day, unless your vet advises otherwise.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "give your dog a comfortable, dry, draught-free, clean and quiet place to rest undisturbed",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un coin de repos sec, propre, calme et sans courant d’air, et un endroit où se mettre à l’abri de ce qui l’inquiète.",
+    "quote": "give your dog a comfortable, dry, draught-free, clean and quiet place to rest undisturbed",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un coin de repos sec, propre, calme et sans courant d’air, et un endroit où se mettre à l’abri de ce qui l’inquiète.",
+    "quote": "your dog must be able to get away from things that scare them",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des promenades, des jouets sûrs, du jeu avec vous ou des chiens amicaux.",
+    "quote": "Taking your dog out for a walk is essential for their physical and mental wellbeing.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/walking"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Des sorties régulières pour ses besoins, toutes les quelques heures au moins.",
+    "quote": "At least every few hours, make sure your dog has regular opportunities to go to the toilet.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/environment"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Joueur et sociable, il s’ennuie ou s’inquiète s’il n’a pas assez à faire. Son caractère dépend de son âge, de sa race et de ce qu’il a vécu.",
+    "quote": "Dogs are playful, sociable animals and can become distressed or bored without enough to do.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/behaviour"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Joueur et sociable, il s’ennuie ou s’inquiète s’il n’a pas assez à faire. Son caractère dépend de son âge, de sa race et de ce qu’il a vécu.",
+    "quote": "The way a dog behaves depends on their age, breed (or type), personality and past experiences.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/behaviour"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Dogs are sociable animals who enjoy having company.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "De bons compagnons, à condition d’apprendre à l’enfant à lire ses signaux et de ne jamais les laisser seuls ensemble : les jeunes enfants sont les plus souvent mordus.",
+    "quote": "Dogs and children can be great friends",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company/children"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "De bons compagnons, à condition d’apprendre à l’enfant à lire ses signaux et de ne jamais les laisser seuls ensemble : les jeunes enfants sont les plus souvent mordus.",
+    "quote": "never leave your child alone in the same room as your dog, even your own",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company/children"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "De bons compagnons, à condition d’apprendre à l’enfant à lire ses signaux et de ne jamais les laisser seuls ensemble : les jeunes enfants sont les plus souvent mordus.",
+    "quote": "young children are far more likely to be bitten than any other population group",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company/children"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Laissez-le voir régulièrement d’autres chiens s’il les apprécie. S’il a peur ou menace, évitez la rencontre et demandez conseil.",
+    "quote": "If your dog is friendly towards other dogs, allow them to interact with them regularly.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Laissez-le voir régulièrement d’autres chiens s’il les apprécie. S’il a peur ou menace, évitez la rencontre et demandez conseil.",
+    "quote": "If your dog is scared of, or aggressive towards, other dogs, avoid these situations and go to a vet or clinical animal behaviourist for advice.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/company"
+   }
+  ]
+ },
+ {
+  "speciesId": 5281802,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Cats need a well-balanced, meat-based diet to stay fit and healthy - they can't be vegetarian.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment complet pour chat, à base de viande",
+    "quote": "Cats need a well-balanced, meat-based diet",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment complet pour chat, à base de viande",
+    "quote": "Little and often: cats naturally eat several small meals per day.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Eau propre",
+    "quote": "Make sure your cat always has clean drinking water available.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Eau propre",
+    "quote": "If you provide a litter tray, position their food and water well away from it.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Oignon",
+    "quote": "some human foods can even be poisonous to cats, such as onions",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Lait de vache",
+    "quote": "cow's milk isn't a substitute for water",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Make sure you feed your cat every day and try to split their daily intake into several small meals",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "libre",
+    "quote": "make sure they have safe hiding places in your home",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Des endroits en hauteur où grimper et se reposer, et des cachettes sûres.",
+    "quote": "They often feel safest when high, so provide a suitable high place to climb and rest, for example shelves.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Des endroits en hauteur où grimper et se reposer, et des cachettes sûres.",
+    "quote": "make sure they have safe hiding places in your home",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des jeux et un griffoir stable, assez haut pour qu’il s’étire de tout son long.",
+    "quote": "Make sure they have sturdy scratching posts that are tall enough for them to use fully stretched",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/behaviour"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un bac garni d’une couche épaisse de litière, à l’écart du repas et du couchage.",
+    "quote": "provide them with a litter tray and a deep layer of litter",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il dort de longues heures et, éveillé, il a besoin de bouger. Son instinct le pousse à chasser.",
+    "quote": "cats sleep for many hours of the day, but when they're awake they need opportunities to exercise",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/behaviour"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il dort de longues heures et, éveillé, il a besoin de bouger. Son instinct le pousse à chasser.",
+    "quote": "A cat's natural instinct is to hunt its prey",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/behaviour"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Cats usually enjoy company on their own terms and prefer to be 'the only cat'",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il préfère souvent être le seul chat. Présentez-le peu à peu, en échangeant d’abord les odeurs.",
+    "quote": "prefer to be 'the only cat', so you'll need to introduce them carefully to new pets",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Il préfère souvent être le seul chat. Présentez-le peu à peu, en échangeant d’abord les odeurs.",
+    "quote": "we always recommend that scents are swapped first, before the new pet comes home",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/company"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Blocage urinaire",
+    "quote": "If a cat repeatedly goes to the litter box, strains, cries, licks its genital area, or produces little or no urine—especially a male cat—contact a veterinarian immediately.",
+    "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-emergencies-in-cats"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Blocage urinaire",
+    "quote": "A complete urethral blockage can become fatal rapidly.",
+    "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-emergencies-in-cats"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Blocage urinaire",
+    "quote": "Male cats have a narrow, long urethra that makes them particularly susceptible to urethral obstructions.",
+    "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-emergencies-in-cats"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Typhus du chat (panleucopénie)",
+    "quote": "Short-term infection causes fever, depression, and loss of appetite after an incubation period of 2 to 7 days.",
+    "url": "https://www.merckvetmanual.com/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-panleukopenia"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Typhus du chat (panleucopénie)",
+    "quote": "Vaccines that provide solid, long-lasting immunity are available.",
+    "url": "https://www.merckvetmanual.com/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-panleukopenia"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Typhus du chat (panleucopénie)",
+    "quote": "the first of which is usually given at 6 to 9 weeks of age",
+    "url": "https://www.merckvetmanual.com/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-panleukopenia"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie rénale chronique",
+    "quote": "Typical early signs are excessive thirst and increased urination.",
+    "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/chronic-kidney-disease-in-cats"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie rénale chronique",
+    "quote": "Cats often show no signs they are ill until CKD is advanced.",
+    "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/chronic-kidney-disease-in-cats"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie rénale chronique",
+    "quote": "CKD is more common in older cats.",
+    "url": "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/chronic-kidney-disease-in-cats"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Maladie rénale chronique",
+    "quote": "it's still a good idea to take your cat to the vet for an annual health check",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/health"
+   }
+  ]
+ },
+ {
+  "speciesId": 5288995,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "If your horse is stabled, you should give them plenty of forage",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Herbe et foin de bonne qualité",
+    "quote": "Only feed your horse good quality, mould-free and dust-free forage",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Aliment concentré pour chevaux",
+    "quote": "You may still need to give your horse extra hard feed and forage to maintain their ideal body weight, particularly between late autumn and early spring.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Séneçon et if",
+    "quote": "be sure to remove toxic plants, shrubs and trees such as ragwort and yew",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Tontes de gazon, grandes quantités de pommes",
+    "quote": "Never give them lawn clippings or large amounts of fermentable foods such as apples, as they can be toxic and even fatal.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "you should give them plenty of forage",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Changez sa ration peu à peu, sur deux semaines. L’herbe riche du printemps et de l’automne favorise la fourbure.",
+    "quote": "Always introduce changes gradually, over a couple of weeks",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Changez sa ration peu à peu, sur deux semaines. L’herbe riche du printemps et de l’automne favorise la fourbure.",
+    "quote": "laminitis - a very painful disorder of the feet often triggered by feeding on lush spring and autumn grass",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "enclos",
+    "quote": "Horses need plenty of room to exercise outside as well as access to shelter.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "De la place pour bouger dehors, avec un abri contre le soleil, le vent et les températures extrêmes.",
+    "quote": "Horses need plenty of room to exercise outside as well as access to shelter.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "De la place pour bouger dehors, avec un abri contre le soleil, le vent et les températures extrêmes.",
+    "quote": "horses must be able to take shelter from the sun, wind and extreme temperatures",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/environment"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Au box, un lieu propre, aéré et sans courant d’air, et pas de longues périodes enfermé.",
+    "quote": "If your horse is stabled, ensure all areas are well-ventilated, clean and draught-free.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/environment"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Au box, un lieu propre, aéré et sans courant d’air, et pas de longues périodes enfermé.",
+    "quote": "A horse can become ill or show abnormal behaviour if confined to a stable for long periods.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/environment"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal de troupeau : il a besoin d’autres chevaux près de lui.",
+    "quote": "Horses are social creatures, so they need other horses to keep them company.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/company"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Horses are social creatures, so they need other horses to keep them company.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Ne le laissez pas seul dans un pré.",
+    "quote": "They shouldn't be kept alone in individual paddocks or pens.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/horses/company"
+   }
+  ]
+ },
+ {
+  "speciesId": 5228265,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "L'oiseau est omnivore.",
+    "url": "https://fr.wikipedia.org/wiki/Poule_domestique"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour pondeuses",
+    "quote": "Around 120g per day (and up to 180g in winter) of layers pellets",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Gravier insoluble",
+    "quote": "they also need insoluble grit, such as hard flint grit, which helps them to grind and digest their food",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Coquille d’huître",
+    "quote": "Oyster shell is a soluble grit that can provide extra calcium in their diet",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Restes de cuisine",
+    "quote": "feed kitchen scraps to your chickens due to risk of disease",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Around 120g per day (and up to 180g in winter) of layers pellets",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "enclos",
+    "quote": "Make sure all chickens are in the coop at night",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 1 m² par poule dans le poulailler, 15 cm de perchoir chacune, un nid de 30 × 30 × 30 cm pour cinq poules.",
+    "quote": "Housing of at least 1m² should be provided per bird, where possible.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 1 m² par poule dans le poulailler, 15 cm de perchoir chacune, un nid de 30 × 30 × 30 cm pour cinq poules.",
+    "quote": "from 15cm per chicken",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 1 m² par poule dans le poulailler, 15 cm de perchoir chacune, un nid de 30 × 30 × 30 cm pour cinq poules.",
+    "quote": "at least one box should be provided per five hens (with a minimum of two for any group size), and an individual nest box should be at least 30x30x30cm",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des copeaux de bois où prendre des bains de poussière, surtout quand il pleut.",
+    "quote": "Using a substrate like wood shavings is also great to allow birds to dustbathe",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Fermez le poulailler la nuit, avec un grillage soudé : un renard traverse le grillage à poules.",
+    "quote": "Don’t use chicken wire as it’s not predator-proof – foxes can chew through it.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Fermez le poulailler la nuit, avec un grillage soudé : un renard traverse le grillage à poules.",
+    "quote": "Make sure all chickens are in the coop at night",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active et plutôt calme. Les poules suivent une hiérarchie : manque de place ou changement brusque, et elles se piquent les plumes.",
+    "quote": "Easy-going, active and generally quiet, they make fascinating pets.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Active et plutôt calme. Les poules suivent une hiérarchie : manque de place ou changement brusque, et elles se piquent les plumes.",
+    "quote": "The most common cause of feather pecking is the stress experienced due to change",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Their flock is a vital part of their welfare.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Au moins trois poules qui s’entendent. Une nouvelle venue se présente d’abord à distance.",
+    "quote": "we highly recommend keeping at least three hens (female chickens) that get on well together",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Au moins trois poules qui s’entendent. Une nouvelle venue se présente d’abord à distance.",
+    "quote": "Begin by bringing the new chickens into view of your existing flock, so they can see and hear them, before merging them fully.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+   }
+  ]
+ },
+ {
+  "speciesId": 5347054,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Free-ranging birds are ground feeders foraging for grass seeds and chenopod seeds.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour petits oiseaux",
+    "quote": "Pellets should form the basis of your bird’s diet and represent approximately 60% to 80% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Légumes, verdure et fruits",
+    "quote": "Together, these should account for no more than 20% to 25% of the daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Graines",
+    "quote": "Seeds should only be a very small part of a budgie’s diet and should never be the entire diet.",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Bâtonnets au miel",
+    "quote": "Honey sticks are seeds stuck together with sugar and honey and are similarly nutrient-deficient and overloaded with carbohydrates.",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "approximately 60% to 80% of the daily diet",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Provide a cage that is a minimum of 18 in (46 cm) wide and long.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "Household temperatures of 70-80°F (21-27°C) are generally acceptable",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 27,
+    "quote": "Household temperatures of 70-80°F (21-27°C) are generally acceptable",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 46 cm de large et de long ; la longueur compte plus que la hauteur. Barreaux espacés d’environ 1 cm.",
+    "quote": "Provide a cage that is a minimum of 18 in (46 cm) wide and long.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 46 cm de large et de long ; la longueur compte plus que la hauteur. Barreaux espacés d’environ 1 cm.",
+    "quote": "Cage length is more important than height.",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 46 cm de large et de long ; la longueur compte plus que la hauteur. Barreaux espacés d’environ 1 cm.",
+    "quote": "Cage bar spacing should be approximately 3/8 in (0.95 cm).",
+    "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "provide perches and toys to keep it active",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Avoid mirror toys that might confuse birds and stress them out.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Birds should be let out of their cages to exercise, but make sure they're safe and supervised during this time.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Avoid putting the cage near windows or air-conditioning, because it can get too hot or too cold.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Don't keep the cage in the kitchen, because smoke or cooking fumes can be bad for birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Vive, douce et sociable, elle s’attache aux personnes de la maison.",
+    "quote": "Budgies are generally very social, gentle, and affectionate.",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-general"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Vive, douce et sociable, elle s’attache aux personnes de la maison.",
+    "quote": "These companions interact well with most family members.",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-general"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Budgies are social birds",
+    "url": "https://vcahospitals.com/know-your-pet/budgies-general"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Scaly face and leg mites are common in budgerigars (budgies) and less common in other parrots.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Gale du bec et des pattes",
+    "quote": "Scaly face and leg mites cause a buildup of flaky, dry material on the beak, face, and legs of birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Goitre par manque d’iode",
+    "quote": "When birds are fed an all‑seed, iodine‑deficient diet, the thyroid enlarges and presses on the trachea (main breathing airway) and esophagus, causing a condition called goiter.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Goitre par manque d’iode",
+    "quote": "Typical symptoms of iodine deficiency in birds include loud or harsh breathing, wheezing, clicking sounds, and changes in voice.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/nutritional-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Psittacose",
+    "quote": "Symptoms of psittacosis in birds vary by species but typically include ruffled feathers, low energy, labored breathing, eye and nose discharge, lack of appetite, and decreased vocalizing.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Psittacose",
+    "quote": "Because psittacosis can infect people, proper hygiene is vital when handling sick birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Psittacose",
+    "quote": "All new birds should be tested for psittacosis and other infections before being introduced to a household flock.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/disorders-affecting-multiple-body-systems-of-pet-birds"
+   }
+  ]
+ },
+ {
+  "speciesId": 5307065,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "Wild canaries are generally seed-eaters and consume various seeds, including grass seeds.",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour canari",
+    "quote": "Ideally, pellets will represent approximately 75% to 80% of your bird’s diet.",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour canari",
+    "quote": "most canaries can be maintained on one to two teaspoons per bird per day",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Légumes frais",
+    "quote": "a small portion of fresh vegetables (minced very finely)",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-general"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Graines",
+    "quote": "Canaries eating large amounts of seed are vulnerable to obesity and other nutritional problems.",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Bâtonnets au miel",
+    "quote": "Honey sticks are seeds stuck together with sugar and honey and are not nutritionally balanced.",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "one to two teaspoons per bird per day",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Minimum size for a single canary is 1 ft tall × 1 ft wide × 2 ft long (31 cm × 31 cm × 61 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un canari : au moins 61 × 31 × 31 cm. Plus grand s’ils sont plusieurs.",
+    "quote": "Minimum size for a single canary is 1 ft tall × 1 ft wide × 2 ft long (31 cm × 31 cm × 61 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un canari : au moins 61 × 31 × 31 cm. Plus grand s’ils sont plusieurs.",
+    "quote": "Larger cage sizes are preferable and are required to house more than one canary.",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-general"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "provide perches and toys to keep it active",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Avoid mirror toys that might confuse birds and stress them out.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Birds should be let out of their cages to exercise, but make sure they're safe and supervised during this time.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Avoid putting the cage near windows or air-conditioning, because it can get too hot or too cold.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Don't keep the cage in the kitchen, because smoke or cooking fumes can be bad for birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit et délicat, il aime être tranquille et n’apprécie pas d’être tenu. Le mâle chante ; en mue, stressé ou malade, il se tait.",
+    "quote": "canaries and finches like to be on their own and don’t enjoy being held",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "canaries and finches like to be on their own and don’t enjoy being held",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/choosing-a-pet-bird"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Un enfant peut apprendre à en prendre soin, avec un adulte à ses côtés.",
+    "quote": "Canaries are small, delicate birds, so supervise children when teaching them how to care for your canary.",
+    "url": "https://vcahospitals.com/know-your-pet/canaries-general"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Air sac mites infect the entire respiratory system of birds, especially canaries and Gouldian finches.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Birds heavily infested with air sac mites might have a hard time breathing, bob their tails up and down as they breathe, make high‑pitched noises and clicking sounds, sneeze, and breathe with an open mouth.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des voies respiratoires",
+    "quote": "Stress, handling, and exercise worsen symptoms of air sac mite infestations in birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/lung-and-airway-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Kyste plumaire",
+    "quote": "Feather cysts can occur in any bird but are especially common in blue-and-gold macaws and certain canaries.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Kyste plumaire",
+    "quote": "As the feather grows, a lump or mass (cyst) forms in the skin.",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/skin-and-feather-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "Symptoms of egg binding include sitting on the cage floor, weakness, low energy, straining, bloody droppings, difficulty breathing",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/reproductive-disorders-of-pet-birds"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Rétention d’œuf",
+    "quote": "birds that have a calcium-deficient diet or that have laid numerous eggs one after another can become deficient in calcium and then later become egg-bound",
+    "url": "https://www.merckvetmanual.com/bird-owners/disorders-and-diseases-of-birds/reproductive-disorders-of-pet-birds"
+   }
+  ]
+ },
+ {
+  "speciesId": 5347189,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "In the wild, cockatiels eat a variety of seeds (grass seeds), fruits, berries, and vegetation.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour oiseaux",
+    "quote": "Besides pellets, birds should be fed small amounts of fresh vegetables and fruit each day",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Fruits, légumes et verdure",
+    "quote": "Fruits, vegetables and greens should account for no more than 20%-25% of the cockatiel’s daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Graines",
+    "quote": "Seeds should only be a very small part of a balanced diet but should never be the entire diet.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat et oignon",
+    "quote": "Avocado and onion are potentially toxic and should never be offered to a bird.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "should account for no more than 20%-25% of the cockatiel’s daily diet",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Cage size: Minimum 2 feet x 2 feet x 3 feet (60 cm x 60 cm x 90 cm) per bird.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 60 × 60 × 90 cm par oiseau.",
+    "quote": "Cage size: Minimum 2 feet x 2 feet x 3 feet (60 cm x 60 cm x 90 cm) per bird.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-general"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "provide perches and toys to keep it active",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Avoid mirror toys that might confuse birds and stress them out.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Birds should be let out of their cages to exercise, but make sure they're safe and supervised during this time.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Avoid putting the cage near windows or air-conditioning, because it can get too hot or too cold.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Don't keep the cage in the kitchen, because smoke or cooking fumes can be bad for birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Douce et plutôt silencieuse. Une sortie de cage chaque jour l’empêche de s’ennuyer.",
+    "quote": "They are graceful, gentle, and generally quiet birds, well suited for a household with children.",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-general"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Douce et plutôt silencieuse. Une sortie de cage chaque jour l’empêche de s’ennuyer.",
+    "quote": "Taking them out of their cage daily",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-general"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "finding food, flying and living in groups",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Son calme convient à une famille avec des enfants.",
+    "quote": "well suited for a household with children",
+    "url": "https://vcahospitals.com/know-your-pet/cockatiels-general"
+   }
+  ]
+ },
+ {
+  "speciesId": 5345021,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "granivore",
+    "quote": "In the wild, lovebirds eat a variety of seeds (grass seeds), fruits, berries, and vegetation.",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés pour oiseaux",
+    "quote": "Besides pellets, birds should be fed small amounts of fresh vegetables and fruit each day",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/feeding-a-pet-bird"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Fruits, légumes et verdure",
+    "quote": "Fruits, vegetables, and greens should account for 20%-40% of the lovebird’s daily diet.",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Graines",
+    "quote": "Seeds should only be a very small part of a balanced diet but should never be the majority of the diet.",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat et oignon",
+    "quote": "Avocado and onion are potentially toxic and should never be offered to a bird.",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "should account for 20%-40% of the lovebird’s daily diet",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "Cage size: Minimum 2 wide ft x 2 ft tall x 3 ft long (60 cm x 60 cm x 90 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-general"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 90 cm de long, 60 cm de large et 60 cm de haut.",
+    "quote": "Cage size: Minimum 2 wide ft x 2 ft tall x 3 ft long (60 cm x 60 cm x 90 cm).",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-general"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "provide perches and toys to keep it active",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Avoid mirror toys that might confuse birds and stress them out.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des perchoirs, des jouets et des sorties surveillées hors de la cage. Évitez les miroirs, qui le stressent.",
+    "quote": "Birds should be let out of their cages to exercise, but make sure they're safe and supervised during this time.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Avoid putting the cage near windows or air-conditioning, because it can get too hot or too cold.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Ni près d’une fenêtre, ni près d’une climatisation, ni dans la cuisine : la fumée et les vapeurs sont nocives.",
+    "quote": "Don't keep the cage in the kitchen, because smoke or cooking fumes can be bad for birds.",
+    "url": "https://www.merckvetmanual.com/bird-owners/choosing-and-taking-care-of-a-pet-bird/providing-a-home-for-a-bird"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Vif et territorial : il peut attaquer s’il a peur ou se sent menacé.",
+    "quote": "these animals can be very territorial and aggressive when they feel frightened or threatened",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-general"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Most lovebird pairs can be housed together successfully",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-general"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "À deux, ils s’attachent souvent davantage l’un à l’autre qu’à vous. Ne mélangez pas les espèces dans une même cage.",
+    "quote": "A pair of lovebirds often bond more strongly to each other than their owners",
+    "url": "https://vcahospitals.com/know-your-pet/lovebirds-general"
+   }
+  ]
+ },
+ {
+  "speciesId": 5285143,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "herbivore",
+    "quote": "degus should have constant access as hay is much more important than commercial degu nuggets and should make up the majority of their diet",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Foin de bonne qualité",
+    "quote": "degus should have constant access as hay is much more important than commercial degu nuggets and should make up the majority of their diet",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Granulés pour octodon",
+    "quote": "you can give your degus guinea pig or chinchilla nuggets, as long as they don't contain molasses",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Fruits et friandises du commerce",
+    "quote": "Many fruits can be high in sugar, so don't give these to your degus.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Fruits et friandises du commerce",
+    "quote": "degus are prone to Type 2 diabetes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Carotte, patate douce, betterave, panais",
+    "quote": "Some vegetables - such as carrot, sweet potato, beetroot and parsnips - can also be high in sugar",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "degus should have constant access",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "The bottom of the enclosure should be solid",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Assez grand pour courir, sauter, grimper, creuser et nicher : plusieurs étages et un fond plein.",
+    "quote": "their housing should be large enough for them to run, jump, climb, chew, dust bathe, dig and nest",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches de pommier, de poirier ou de hêtre, une roue, des tunnels et un bain de sable à chinchilla d’environ 4 cm.",
+    "quote": "Give them branches made from safe wood (such as pear, apple or beech)",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des branches de pommier, de poirier ou de hêtre, une roue, des tunnels et un bain de sable à chinchilla d’environ 4 cm.",
+    "quote": "the dust should be around 4cm deep",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Pas plus de 20 °C : il supporte mal la chaleur. Une couche épaisse de foin ou de papier déchiqueté ; au nettoyage, remettez un peu de l’ancienne litière propre, l’odeur le rassure.",
+    "quote": "the temperature in their enclosure should be no higher than 20°C",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Pas plus de 20 °C : il supporte mal la chaleur. Une couche épaisse de foin ou de papier déchiqueté ; au nettoyage, remettez un peu de l’ancienne litière propre, l’odeur le rassure.",
+    "quote": "put some used but unsoiled nesting and bedding material back into the enclosure",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/environment"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour et bavard, il passe son temps à creuser et à ronger.",
+    "quote": "Degus are diurnal, which means they're active during the day and sleep at night.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour et bavard, il passe son temps à creuser et à ronger.",
+    "quote": "they spend lots of time digging and chewing",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "Degus are social animals and live in small groups in the wild.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Jamais seul : même avec beaucoup d’attention, il a besoin d’autres octodons.",
+    "quote": "Even with lots of human contact, degus need to live with other degus and can get depressed if they're kept on their own.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/degus/company"
+   }
+  ]
+ },
+ {
+  "speciesId": 104054378,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "In the wild, hamsters naturally eat a mixture of seeds, cereals, insect larvae and larger insects such as crickets.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Granulés complets pour rongeurs",
+    "quote": "A commercial rat or mouse pellet containing 15–20% protein meets their needs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Légumes et fruits",
+    "quote": "treats should make up no more than 10% of the diet",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "A commercial rat or mouse pellet containing 15–20% protein meets their needs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il stocke sa nourriture dans ses bajoues ou la cache dans la cage : c’est normal.",
+    "quote": "Hamsters often store food in their cheek pouches or hide it in the cage.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "A hamster needs a safe home with a solid floor, deep bedding, and nesting material.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 18,
+    "quote": "stay at about 64–79°F (18–26°C)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 26,
+    "quote": "stay at about 64–79°F (18–26°C)",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un sol plein, une litière épaisse pour creuser et de quoi faire son nid.",
+    "quote": "A hamster needs a safe home with a solid floor, deep bedding, and nesting material.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une roue à surface pleine, jamais en grille, et une petite boîte pour dormir.",
+    "quote": "it should have a solid (not wire) running surface",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Litière en papier, propre et peu poussiéreuse. Pas de cèdre ni de pin.",
+    "quote": "Avoid cedar and pine because they can be poisonous.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne : il dort le jour et s’active la nuit.",
+    "quote": "Because hamsters are nocturnal, they usually are awake at night and sleep during the day.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Generally, hamsters are solitary animals, and prefer to live alone.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company"
+   },
+   {
+    "field": "behavior.compatibilityWithChildren",
+    "value": "Son rythme nocturne et sa petite taille en font un animal peu adapté aux jeunes enfants.",
+    "quote": "hamsters might not be the best pets for young children",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/selecting-a-hamster"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Une cohabitation à deux ou trois est parfois possible si elle commence très jeune, mais les disputes arrivent, même tard. Seul, il ne manque de rien.",
+    "quote": "Some species of hamster, principally dwarf hamsters, can be housed in pairs or trios, as long as the groups are formed early in life",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Une cohabitation à deux ou trois est parfois possible si elle commence très jeune, mais les disputes arrivent, même tard. Seul, il ne manque de rien.",
+    "quote": "Many dwarf hamsters living and pairs or trios may fall out later on in life",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/company"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Diarrhée",
+    "quote": "Signs include wet fur around the tail, low energy, poor appetite, and weight loss.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Diarrhée",
+    "quote": "Never give antibiotics unless a veterinarian prescribes them.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Infection respiratoire",
+    "quote": "Signs include secretions from the nose or eyes, trouble breathing, loss of appetite, and low activity.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Abcès",
+    "quote": "Abscesses are pockets of pus under the skin.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Abcès",
+    "quote": "They usually form after bites, fighting, or cuts from sharp cage items.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/disorders-and-diseases-of-hamsters"
+   }
+  ]
+ },
+ {
+  "speciesId": 5210786,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "Il est omnivore à tendance insectivore et détritivore.",
+    "url": "https://fr.wikipedia.org/wiki/Carassius_auratus"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment pour poisson rouge",
+    "quote": "Always feed as much as the fish can eat within two to five minutes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment pour poisson rouge",
+    "quote": "We recommend feeding fish two or three times a day rather than just once a day.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Compléments variés",
+    "quote": "Only feed small amounts of them to goldfish due to their high protein content.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Blocs de nourriture pour les vacances",
+    "quote": "We don't recommend using holiday 'feeding blocks', as they release a lot of food into the water very quickly and most of it may rot.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "We recommend feeding fish two or three times a day rather than just once a day.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Mieux vaut trop peu que trop : une eau de mauvaise qualité lui nuit plus vite que la faim.",
+    "quote": "it's actually better to underfeed rather than overfeed because fish are more susceptible to poor water quality than a lack of food",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "aquarium",
+    "quote": "No fish should be kept in tanks without a well set up and maintained filter.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 10,
+    "quote": "Goldfish need to be kept within 10–21ºC",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 21,
+    "quote": "Goldfish need to be kept within 10–21ºC",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Jamais un bocal : un aquarium filtré de plus de 40 litres, en comptant 2 litres par demi-centimètre de poisson.",
+    "quote": "Only get a tank larger than 45 x 30 x 30cm (about 40 litres).",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Jamais un bocal : un aquarium filtré de plus de 40 litres, en comptant 2 litres par demi-centimètre de poisson.",
+    "quote": "Allow 2 litres of water per 0.5cm of goldfish length",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Changez 30 % de l’eau chaque semaine. Rincez la mousse du filtre dans l’eau retirée, jamais sous le robinet.",
+    "quote": "you need to carry out weekly 30% water changes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Changez 30 % de l’eau chaque semaine. Rincez la mousse du filtre dans l’eau retirée, jamais sous le robinet.",
+    "quote": "never wash it under the tap as you’ll kill the beneficial bacteria",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "White spot disease (ichthyophthiriasis) – tiny white spots covering skin, gills and fins",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "The purpose of quarantine is to prevent the accidental introduction or spread of infectious disease to an established population of aquarium fish.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pourriture des nageoires",
+    "quote": "Fin rot – wasting of the tissue between fins.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pourriture des nageoires",
+    "quote": "This is why you need to carry out weekly 30% water changes to dilute the waste products your biological filter cannot break down.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pourriture des nageoires",
+    "quote": "Swimming unusually – a fish either sinking to the bottom or swimming to one side is a bad sign.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "When total ammonia levels are high (2 mg/L or higher), at least 50% of the water in the aquarium should be changed.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "a fish continuously gulping and gasping at the surface",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "This involves running the tank filter for some time before adding any fish.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   }
+  ]
+ },
+ {
+  "speciesId": 5300016,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "should be offered plenty of small live or frozen foods such as Daphnia, Artemia or chironomid larvae (bloodworm) regularly",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Petites proies vivantes ou congelées",
+    "quote": "should be offered plenty of small live or frozen foods such as Daphnia, Artemia or chironomid larvae (bloodworm) regularly",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Granulés pour combattant",
+    "quote": "Captive fish will normally accept dried products once they are recognised as edible",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Granulés pour combattant",
+    "quote": "Take care not to overfeed as Betta spp. seem particularly prone to obesity.",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Tropical fish will need daily feeding",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "aquarium",
+    "quote": "This species fares best in a well-planted, shady aquarium with plenty of surface cover",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 22,
+    "quote": "Temperature: 22 – 30 °C",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 30,
+    "quote": "Temperature: 22 – 30 °C",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un aquarium d’au moins 45 × 30 cm au sol pour un seul poisson, filtré et chauffé.",
+    "quote": "An aquarium with base measurements of 45 ∗ 30 cm",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des plantes hautes ou flottantes et des feuilles séchées, où il se cache.",
+    "quote": "This species fares best in a well-planted, shady aquarium with plenty of surface cover",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un couvercle, et de l’air sous le couvercle : il respire en surface et saute bien.",
+    "quote": "it requires occasional access to the layer of humid air that will form above the water surface, and is an excellent jumper",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Il défend son territoire et attaque les poissons aux longues nageoires, qu’il prend pour des rivaux.",
+    "quote": "since a male may view these as rivals",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "only a single individual can be kept per tank in most cases",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par aquarium. Mâles et femelles vivent séparés.",
+    "quote": "only a single individual can be kept per tank in most cases",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par aquarium. Mâles et femelles vivent séparés.",
+    "quote": "Usual practice is also to maintain males and females separately unless breeding.",
+    "url": "https://www.seriouslyfish.com/species/betta-splendens"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pourriture des nageoires",
+    "quote": "Fin rot – wasting of the tissue between fins.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pourriture des nageoires",
+    "quote": "This is why you need to carry out weekly 30% water changes to dilute the waste products your biological filter cannot break down.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Pourriture des nageoires",
+    "quote": "Swimming unusually – a fish either sinking to the bottom or swimming to one side is a bad sign.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "White spot disease (ichthyophthiriasis) – tiny white spots covering skin, gills and fins",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "The purpose of quarantine is to prevent the accidental introduction or spread of infectious disease to an established population of aquarium fish.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "When total ammonia levels are high (2 mg/L or higher), at least 50% of the water in the aquarium should be changed.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "a fish continuously gulping and gasping at the surface",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "This involves running the tank filter for some time before adding any fish.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   }
+  ]
+ },
+ {
+  "speciesId": 5300156,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "today's tank-bred fish are far-removed from their ancestors and will accept most foods offered",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Paillettes pour poissons tropicaux",
+    "quote": "Always feed as much as the fish can eat within two to five minutes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Paillettes pour poissons tropicaux",
+    "quote": "We recommend feeding fish two or three times a day rather than just once a day.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Aliments variés",
+    "quote": "It's also important to supplement fish food flakes with other foods for balanced nutrition and enrichment.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Tropical fish will need daily feeding",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "aquarium",
+    "quote": "Unfussy, though a planted tank with floating vegetation is appreciated.",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 17,
+    "quote": "To hold 17–28°C",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 28,
+    "quote": "To hold 17–28°C",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Au moins 45 × 30 × 30 cm (environ 40 litres), avec un filtre.",
+    "quote": "Only get a tank larger than 45 x 30 x 30cm (about 40 litres).",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des plantes, dont quelques-unes flottantes : les alevins s’y cachent.",
+    "quote": "a planted tank with floating vegetation is appreciated",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Changez 30 % de l’eau chaque semaine et entretenez le filtre.",
+    "quote": "you need to carry out weekly 30% water changes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Vif et paisible, très prolifique : une femelle peut donner 5 à 100 petits, et encore pendant six mois sans mâle.",
+    "quote": "Between 5-100 young may be produced from a single female",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Vif et paisible, très prolifique : une femelle peut donner 5 à 100 petits, et encore pendant six mois sans mâle.",
+    "quote": "the females are still able to produce young for 6 months or more if no males are present",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "needs to be in a group",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "En groupe, avec plusieurs femelles par mâle ; ou d’un seul sexe si vous ne voulez pas de petits. Il vit bien avec d’autres poissons calmes.",
+    "quote": "It is advisable to keep several females to each male",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "En groupe, avec plusieurs femelles par mâle ; ou d’un seul sexe si vous ne voulez pas de petits. Il vit bien avec d’autres poissons calmes.",
+    "quote": "if you do not want a tank full of fry buy fish of only one sex",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "En groupe, avec plusieurs femelles par mâle ; ou d’un seul sexe si vous ne voulez pas de petits. Il vit bien avec d’autres poissons calmes.",
+    "quote": "Does well in a quiet community tank",
+    "url": "https://www.seriouslyfish.com/species/poecilia-reticulata"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "White spot disease (ichthyophthiriasis) – tiny white spots covering skin, gills and fins",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "The purpose of quarantine is to prevent the accidental introduction or spread of infectious disease to an established population of aquarium fish.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pourriture des nageoires",
+    "quote": "Fin rot – wasting of the tissue between fins.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pourriture des nageoires",
+    "quote": "This is why you need to carry out weekly 30% water changes to dilute the waste products your biological filter cannot break down.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pourriture des nageoires",
+    "quote": "Swimming unusually – a fish either sinking to the bottom or swimming to one side is a bad sign.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "When total ammonia levels are high (2 mg/L or higher), at least 50% of the water in the aquarium should be changed.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/disorders-and-diseases-of-fish"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "a fish continuously gulping and gasping at the surface",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Intoxication à l’ammoniac",
+    "quote": "This involves running the tank filter for some time before adding any fish.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   }
+  ]
+ },
+ {
+  "speciesId": 5299984,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "Likely to be omnivorous feeding on small invertebrates, crustacea, filamentous algae, fallen fruit and suchlike in nature.",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Paillettes ou petits granulés",
+    "quote": "Always feed as much as the fish can eat within two to five minutes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Petites proies vivantes ou congelées",
+    "quote": "does best when offered a varied menu which in this case should also contain live and frozen chironomid larvae (bloodworm), mosquito larvae, Daphnia, Moina",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Tropical fish will need daily feeding",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/diet"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "aquarium",
+    "quote": "An aquarium with base dimensions of 60 ∗ 30 cm",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "To hold 21–25°C",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 25,
+    "quote": "To hold 21–25°C",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un aquarium d’au moins 60 × 30 cm au sol, avec un filtre.",
+    "quote": "An aquarium with base dimensions of 60 ∗ 30 cm",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Changez 30 % de l’eau chaque semaine et entretenez le filtre.",
+    "quote": "you need to carry out weekly 30% water changes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Petit poisson de banc, paisible : en groupe, il se montre davantage.",
+    "quote": "Generally peaceful making it an ideal resident of the well-researched community aquarium.",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "grégaire",
+    "quote": "needs to be in a group",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Au moins 8 à 10 néons ensemble.",
+    "quote": "Try to buy a mixed-sex group of at least 8-10 specimens",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie du néon",
+    "quote": "Neons are also susceptible to 'neon tetra disease', a microsporidian infection that is virtually untreatable once advanced.",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie du néon",
+    "quote": "if any are displaying signs of restlessness, white patches on the skin or setting themselves apart from the main school",
+    "url": "https://www.seriouslyfish.com/species/paracheirodon-innesi"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "White spot disease (ichthyophthiriasis) – tiny white spots covering skin, gills and fins",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Points blancs (ichthyophthiriose)",
+    "quote": "The purpose of quarantine is to prevent the accidental introduction or spread of infectious disease to an established population of aquarium fish.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/fish/routine-health-care-of-fish"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Pourriture des nageoires",
+    "quote": "Fin rot – wasting of the tissue between fins.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Pourriture des nageoires",
+    "quote": "This is why you need to carry out weekly 30% water changes to dilute the waste products your biological filter cannot break down.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Pourriture des nageoires",
+    "quote": "Swimming unusually – a fish either sinking to the bottom or swimming to one side is a bad sign.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/health"
+   }
+  ]
+ },
+ {
+  "speciesId": 5221172,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "insectivore",
+    "quote": "Leopard geckos mainly feed on invertebrates in the wild.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Insectes vivants variés",
+    "quote": "These include crickets (for example brown house crickets), calciworms and locusts, no bigger than the size of the gecko’s head.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Insectes vivants variés",
+    "quote": "Juveniles should be fed daily and adults every other day.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Calcium en poudre",
+    "quote": "You should also provide a small bowl of plain calcium powder at all times for your gecko to lick.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Teignes de ruche, en quantité",
+    "quote": "Feed waxworms sparingly as they are high in fat.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "every_2_days",
+    "quote": "Juveniles should be fed daily and adults every other day.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Nourrissez les insectes avec un aliment riche en vitamines 24 à 48 heures avant.",
+    "quote": "24–48 hours prior to feeding them to your gecko",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Your gecko’s enclosure, called a vivarium, must be secure to prevent escape",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 24,
+    "quote": "The other end should be cooler, 24-26°C.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 30,
+    "quote": "until it reaches 28–30°C",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Pour un adulte : au moins 60 × 30 cm au sol et 40 cm de haut.",
+    "quote": "A 60cm long, 40cm high and 30cm deep vivarium is the minimum size recommended for one adult leopard gecko",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un tube UVB de 2 à 5 % sur un tiers à la moitié de la longueur, côté chaud.",
+    "quote": "Fit a 2–5 percent UVB tube for reptiles, one-half to one-third of the vivarium length",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des cachettes, dont une humide garnie de mousse, qui l’aide à muer.",
+    "quote": "Another hide with a waterproof bottom and containing damp moss creates a humid hide.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Retirez les déjections aussitôt, grand nettoyage chaque mois, mains lavées avant et après.",
+    "quote": "clean the whole vivarium and all equipment fully once a month",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Retirez les déjections aussitôt, grand nettoyage chaque mois, mains lavées avant et après.",
+    "quote": "Wash your hands before and after handling the gecko or equipment",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "It is caused by a poor diet with the wrong ratio of calcium to phosphorus and a lack of vitamin D3 or poor husbandry (lack of ultraviolet B light, inadequate temperature control in the cage).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "One of the most common problems that affect captive reptiles is metabolic bone disease (MBD).",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "Symptoms include muscle twitching, swollen legs, fragile bones and eventually, permanently deformed limbs, jaws, spine or tail.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "Spectacles (eyecaps), which are the clear protective layer over the eyes, or bands of skin encircling the tail or toes, may not shed properly and may be retained.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Mue incomplète",
+    "quote": "Poor shedding on the feet can cut off the blood supply and lead to the loss of toes.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/leopardgecko"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection respiratoire",
+    "quote": "Open-mouth breathing, discharge from the nose, and difficulty breathing are frequent signs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection respiratoire",
+    "quote": "unfavorable environmental temperatures, unsanitary conditions, other diseases, malnutrition, and vitamin A deficiency",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   }
+  ]
+ },
+ {
+  "speciesId": 2465641,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "Bearded dragons are ‘omnivorous’, meaning they eat both live invertebrates (called ‘livefood’) and plants and vegetables (called ‘greens’).",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Feuilles et légumes",
+    "quote": "Older bearded dragons (larger than 30cm) need about 40 percent livefood and 60 percent greens.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Feuilles et légumes",
+    "quote": "Safe greens include watercress, rocket, chicory, cress and grated butternut squash",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Insectes vivants",
+    "quote": "about 65 percent livefood, 35 percent greens",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Insectes vivants",
+    "quote": "no bigger than the size of the dragon’s mouth",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Épinards",
+    "quote": "Avoid feeding spinach as this prevents calcium absorption",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Chou et chou kale, en quantité",
+    "quote": "too much cabbage or kale as these can affect hormone production",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Juveniles and adults should be fed once daily.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Un voile de vitamines et de minéraux sur les insectes avant de les donner.",
+    "quote": "Livefood should be dusted lightly with vitamin and mineral supplement powders before feeding.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour, il se chauffe longuement. Il s’habitue à être manipulé, après une première semaine au calme.",
+    "quote": "They’re diurnal – meaning they’re active during the day",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif le jour, il se chauffe longuement. Il s’habitue à être manipulé, après une première semaine au calme.",
+    "quote": "It’s best not to start handling unnecessarily for the first week",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Bearded dragons are a territorial species and males lead a solitary life in the wild.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par terrarium : ensemble, ils se blessent, parfois gravement.",
+    "quote": "Sometimes dragons bite off others’ toes and tails and smaller animals may even be killed, so it’s best to house bearded dragons separately.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "It is caused by a poor diet with the wrong ratio of calcium to phosphorus and a lack of vitamin D3 or poor husbandry (lack of ultraviolet B light, inadequate temperature control in the cage).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "One of the most common problems for captive reptiles is metabolic bone disease (MBD)",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "Symptoms include muscle twitching, swollen legs, fragile bones and eventually, permanently deformed limbs, jaws, spine or tail.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Parasites intestinaux",
+    "quote": "Look for signs of abnormal droppings, including constipation or diarrhoea coupled with weight loss, which can be due to internal parasites.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Parasites intestinaux",
+    "quote": "Loose substrates with large pieces such as bark and wood chips, crushed walnut or corn cob granules are also unsafe as they can easily cause impaction if eaten.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "Spectacles (eyecaps), which are the clear protective layer over the eyes, or bands of skin encircling the tail or toes, may not shed properly and may be retained.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "Poor shedding on the feet can cut off the blood supply and lead to the loss of toes.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon"
+   }
+  ]
+ },
+ {
+  "speciesId": 2488955,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Feed a diet of dead mice, available from pet shops.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris décongelée",
+    "quote": "up to one adult mouse every seven to 14 days",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Souris décongelée",
+    "quote": "Hatchling corn snakes start on one baby mouse, called a ‘pinky’, every five to six days",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Caille ou rat",
+    "quote": "Feeding other prey – such as quails and rats – once a month or so increases variation in their diet.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "weekly",
+    "quote": "up to one adult mouse every seven to 14 days",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Présentez la proie avec une pince. Attendez 48 heures avant de le manipuler.",
+    "quote": "using tongs to offer the prey",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Présentez la proie avec une pince. Attendez 48 heures avant de le manipuler.",
+    "quote": "Wait 48 hours after feeding before handling your snake",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Your snake’s enclosure, called a vivarium, must be secure to prevent escape",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 20,
+    "quote": "The cool end should be 20–24°C.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 30,
+    "quote": "until the basking zone reaches 28–30°C",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 40,
+    "quote": "which should be around 40–50 percent",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 50,
+    "quote": "which should be around 40–50 percent",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Aussi long que le serpent : pour 150 cm, au moins 150 × 50 × 50 cm, bien fermé.",
+    "quote": "a 150cm long corn snake will need a vivarium that measures a minimum of 150cm long, 50cm wide and 50cm deep",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Un tube UVB faible (2 à 7 %), du côté chaud.",
+    "quote": "Fit a low-output, two to seven percent reptile UVB tube",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins deux cachettes, une au chaud et une au frais, et des branches où grimper.",
+    "quote": "Include at least two hides, one at either end of the vivarium",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Au moins deux cachettes, une au chaud et une au frais, et des branches où grimper.",
+    "quote": "provide branches or peg boards",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif, il vit surtout au sol et grimpe bien. Laissez-le tranquille pendant la mue.",
+    "quote": "They’re mainly terrestrial (live on the ground)",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Actif, il vit surtout au sol et grimpe bien. Laissez-le tranquille pendant la mue.",
+    "quote": "Avoid handling your snake around shedding times too, as they may behave defensively.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "You should keep corn snakes on their own because they lead a solitary life in the wild.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par terrarium.",
+    "quote": "You should keep corn snakes on their own",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake"
+   }
+  ]
+ },
+ {
+  "speciesId": 7587934,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "you should feed them a diet of frozen then thawed rodents, available from pet shops",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Rongeur décongelé",
+    "quote": "around every seven to 14 days, depending on the weight of the animal",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Rongeur décongelé",
+    "quote": "Young snakes typically feed every five or six days and move up sizes as they grow.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Caille",
+    "quote": "a quail once a month or so to increase variety",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "weekly",
+    "quote": "around every seven to 14 days, depending on the weight of the animal",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il refuse souvent de manger pendant la mue. S’il s’arrête d’un coup, vérifiez l’installation et demandez conseil.",
+    "quote": "When it’s time to shed, the snake may refuse food and use the humid hide.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Il refuse souvent de manger pendant la mue. S’il s’arrête d’un coup, vérifiez l’installation et demandez conseil.",
+    "quote": "If your snake suddenly stops feeding, consult your reptile specialist vet",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "terrarium",
+    "quote": "Royals will become stressed in large, open, bare spaces",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 24,
+    "quote": "which should measure 24–26°C",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 32,
+    "quote": "until it reaches 30–32°C",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.humidityMin",
+    "value": 50,
+    "quote": "which should normally be around 50–60 percent",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.humidityMax",
+    "value": 60,
+    "quote": "which should normally be around 50–60 percent",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Aussi long que le serpent : pour 120 cm, au moins 120 × 40 × 40 cm.",
+    "quote": "a 120cm long snake will need a minimum 120cm long, 40cm wide and 40cm deep vivarium",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Beaucoup de cachettes : un espace grand, ouvert et vide le stresse.",
+    "quote": "so they should have plenty of cover and multiple hides",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Retirez les déjections aussitôt, grand nettoyage chaque mois.",
+    "quote": "needs to be cleaned once a month",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Calme, actif à l’aube et au crépuscule. Inquiet, il se roule en boule.",
+    "quote": "They are crepuscular (active at dawn and dusk)",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Calme, actif à l’aube et au crépuscule. Inquiet, il se roule en boule.",
+    "quote": "Royals are docile by nature and curl up into a ball when threatened",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "Royal pythons are a naturally solitary species so they should be housed by themselves.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par terrarium.",
+    "quote": "they should be housed by themselves",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "Open-mouth breathing, discharge from the nose, and difficulty breathing are frequent signs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "unfavorable environmental temperatures, unsanitary conditions, other diseases, malnutrition, and vitamin A deficiency",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Infection respiratoire",
+    "quote": "A whistling sound when the snake breathes is one of the symptoms",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Acariens",
+    "quote": "Mites can cause reduced energy and, in heavy infestations, death by anemia (loss of red blood cells).",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Acariens",
+    "quote": "Mites may also transmit disease-causing organisms from other infected animals.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Acariens",
+    "quote": "If your snake is spending long periods of time in the water, it could indicate mites.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "Spectacles (eyecaps), which are the clear protective layer over the eyes, or bands of skin encircling the tail or toes, may not shed properly and may be retained.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Mue incomplète",
+    "quote": "Your snake needs correct levels of humidity to keep their respiratory system healthy and for skin shedding.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython"
+   }
+  ]
+ },
+ {
+  "speciesId": 551789,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "In the wild, they have a varied diet of fish, amphibians, rodents, birds, eggs and many different plants.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Poissons variés",
+    "quote": "Feed your slider every two days and only offer as much as they can eat in five minutes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Poissons variés",
+    "quote": "It’s important to feed a range of fish",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Plantes aquatiques et petites proies",
+    "quote": "Terrapins will also eat live plants – make sure that the plants that you offer are safe, such as pond weed – and live invertebrate foods including river shrimps, blood worms and locusts.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "every_2_days",
+    "quote": "Feed your slider every two days and only offer as much as they can eat in five minutes",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Ce qu’elle mange en cinq minutes, pas plus, puis retirez les restes : ils salissent l’eau et elle grossit vite.",
+    "quote": "use a net to remove uneaten food from the water",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Ce qu’elle mange en cinq minutes, pas plus, puis retirez les restes : ils salissent l’eau et elle grossit vite.",
+    "quote": "will overfeed if allowed to, which can cause obesity",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "aquarium",
+    "quote": "you’ll need to provide a dry area under the heat lamp",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 22,
+    "quote": "set to about 25°C for hatchlings, decreasing to 22°C for adults",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 35,
+    "quote": "until the basking zone reads 30–35°C",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "80 litres d’eau par 5 cm de carapace : 400 litres pour une adulte de 25 cm, avec une plage sèche sous la lampe.",
+    "quote": "A good sized tank allows 80 litres of water per 5cm of shell length.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "80 litres d’eau par 5 cm de carapace : 400 litres pour une adulte de 25 cm, avec une plage sèche sous la lampe.",
+    "quote": "a terrapin with a 25cm long shell will need 400 litres of water",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.lightNeeds",
+    "value": "Une lampe UVB de 7 à 12 % sur les deux tiers du bac, et une lampe chauffante au-dessus de la plage.",
+    "quote": "Fit a 7–12 percent UVB reptile lamp over two-thirds of the tank",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un bon filtre, et les mains lavées après chaque contact : elle peut porter des salmonelles.",
+    "quote": "reptiles can carry salmonella",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "Symptoms of MBD include swellings around the mouth or eyes, or the shell becoming uneven.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Maladie osseuse métabolique",
+    "quote": "Young turtles with MBD can have soft shells, like rubber.",
+    "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pneumonie",
+    "quote": "Open-mouth breathing, discharge from the nose, and difficulty breathing are frequent signs.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Pneumonie",
+    "quote": "Turtles with pneumonia often have an underlying vitamin A deficiency.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "Early signs include tiny, purplish red spots in the mouth.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Infection de la bouche (stomatite)",
+    "quote": "Respiratory or gastrointestinal infection may develop if stomatitis is not treated promptly.",
+    "url": "https://www.merckvetmanual.com/all-other-pets/reptiles/disorders-and-diseases-of-reptiles"
+   }
+  ]
+ },
+ {
+  "speciesId": 2437140,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "omnivore",
+    "quote": "The African pygmy hedgehog (Atelerix albiventris) is an omnivore.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment pour hérisson, mêlé à des croquettes pour chat allégées",
+    "quote": "A pet hedgehog’s diet should mainly consist of high-quality hedgehog food mixed with high-quality, low-fat cat food.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Aliment pour hérisson, mêlé à des croquettes pour chat allégées",
+    "quote": "Hedgehogs are nocturnal and usually eat at night.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Insectes nourris",
+    "quote": "Gut-loaded insects, such as mealworms and crickets, can be offered two to three times a week.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.recommendedFoods[2]",
+    "value": "Pomme, poire, carotte cuite",
+    "quote": "Fresh fruits and vegetables, such as apples, pears, bananas, and bits of cooked carrot can be offered two to three times a week.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[0]",
+    "value": "Avocat",
+    "quote": "Do not feed avocados, as they are toxic to your hedgehog.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[1]",
+    "value": "Lait",
+    "quote": "Do not feed milk, as hedgehogs cannot digest milk.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.foodsToAvoid[2]",
+    "value": "Noix, graines, carotte crue",
+    "quote": "Do not feed nuts, seeds, or hard foods such as raw carrots, as they may get stuck in the roof of the mouth",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "daily",
+    "quote": "Hedgehogs are nocturnal and usually eat at night.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-feeding"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "cage",
+    "quote": "A glass aquarium or smooth-sided cage is a reasonable choice for many owners.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.tempMin",
+    "value": 21,
+    "quote": "Hedgehogs thrive with an environmental temperature of 70ºF to 85ºF (21ºC to 29ºC).",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.tempMax",
+    "value": 29,
+    "quote": "Heatstroke can occur with temperatures above 85ºF (29ºC).",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Assez grande pour courir, à fond plein et parois lisses ; barreaux espacés de 2,5 cm au plus.",
+    "quote": "The cage for an African pygmy hedgehog should be large enough for them to move around and exercise.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Assez grande pour courir, à fond plein et parois lisses ; barreaux espacés de 2,5 cm au plus.",
+    "quote": "the space between the wires is 1 inch (2.5 cm) or less",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette et une roue à surface pleine : ses pattes se prennent dans le grillage.",
+    "quote": "Your hedgehog needs a place to hide, food and water dishes, and an exercise wheel.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Une cachette et une roue à surface pleine : ses pattes se prennent dans le grillage.",
+    "quote": "Do not use a wire wheel because your hedgehog’s feet may get stuck.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Cage lavée à l’eau et au savon chaque semaine au moins, puis bien rincée.",
+    "quote": "Clean the cage with soap and water at least weekly, and rinse well.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne : il dort le jour, à l’abri de la lumière, et s’active la nuit.",
+    "quote": "They are nocturnal, so they are most active at night.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "behavior.generalBehavior",
+    "value": "Animal nocturne : il dort le jour, à l’abri de la lumière, et s’active la nuit.",
+    "quote": "Hedgehogs are nocturnal so they need somewhere to rest away from bright light.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "behavior.sociability",
+    "value": "solitaire",
+    "quote": "In the wild, hedgehogs are solitary animals.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "behavior.compatibilityWithOtherAnimals",
+    "value": "Un seul par cage.",
+    "quote": "In captivity, it is best to keep them in individual cages.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-housing"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des piquants",
+    "quote": "The ‘Quill Mite’, Caparinia tripolis, is the most common external parasite in pet hedgehogs.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Acariens des piquants",
+    "quote": "Clinical signs can include missing spines, hair loss, flaking, and crusting of the skin.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Obésité",
+    "quote": "Obesity is very common in hedgehogs being fed strictly cat food.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Obésité",
+    "quote": "An obese hedgehog cannot curl up in a ball and may have difficulty walking or running on a wheel.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Obésité",
+    "quote": "Obesity often leads to fatty liver disease and a shortened life span.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Tumeurs",
+    "quote": "Cancer may occur in hedgehogs three years of age and older.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Tumeurs",
+    "quote": "clinical signs may not be specific for cancer and simply include weight loss, lack of appetite, and lethargy",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Tumeurs",
+    "quote": "Uterine cancer in female hedgehogs may cause vaginal bleeding.",
+    "url": "https://vcahospitals.com/know-your-pet/hedgehogs-diseases"
+   }
+  ]
+ },
+ {
+  "speciesId": 5209105,
+  "evidence": [
+   {
+    "field": "feeding.dietType",
+    "value": "carnivore",
+    "quote": "Axolotls are carnivores that eat a variety of invertebrate prey.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Vers de terre en morceaux",
+    "quote": "Pieces of earthworms (night crawlers)",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Vers de terre en morceaux",
+    "quote": "Young axolotls should be offered food daily.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.recommendedFoods[0]",
+    "value": "Vers de terre en morceaux",
+    "quote": "Adults do well when fed every 2 to 3 days.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Vers aquatiques frais ou congelés",
+    "quote": "Fresh or frozen blackworms",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.recommendedFoods[1]",
+    "value": "Vers aquatiques frais ou congelés",
+    "quote": "Only offer food that your axolotl can consume entirely in 2 to 5 minutes.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.mealFrequency",
+    "value": "every_2_days",
+    "quote": "Adults do well when fed every 2 to 3 days.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Retirez les restes. Il avale tout ce qui passe : pas de gravier.",
+    "quote": "Remove uneaten food to help maintain water quality.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "feeding.specificNeeds",
+    "value": "Retirez les restes. Il avale tout ce qui passe : pas de gravier.",
+    "quote": "Since axolotls tend to gulp their food, keep small rocks and pebbles out of the aquarium.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.habitatType",
+    "value": "aquarium",
+    "quote": "Axolotls must be kept in an aquarium similar to a freshwater fish aquarium.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un aquarium d’eau douce filtré, sans chlore, au courant doux, toujours sous 24 °C. Il atteint 23 à 25 cm.",
+    "quote": "water temperatures above 24°C (75°F) cause them to become sluggish",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un aquarium d’eau douce filtré, sans chlore, au courant doux, toujours sous 24 °C. Il atteint 23 à 25 cm.",
+    "quote": "Install an aquarium filter.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un aquarium d’eau douce filtré, sans chlore, au courant doux, toujours sous 24 °C. Il atteint 23 à 25 cm.",
+    "quote": "Remove chlorine from tap water.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.minSpaceSize",
+    "value": "Un aquarium d’eau douce filtré, sans chlore, au courant doux, toujours sous 24 °C. Il atteint 23 à 25 cm.",
+    "quote": "Most adults reach about 23 to 25 cm (9 to 10 in) in length.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.activityEnrichment",
+    "value": "Des plantes et des abris où se cacher.",
+    "quote": "Provide plants, rocks, or decorations where your axolotl can hide.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un sol et un décor qu’il ne peut pas avaler. Un courant fort abîme ses branchies.",
+    "quote": "Use a tank bottom and decorations the axolotl cannot swallow.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "habitat.hygieneNotes",
+    "value": "Un sol et un décor qu’il ne peut pas avaler. Un courant fort abîme ses branchies.",
+    "quote": "Rapid or forceful water flow can cause stress and damage the external gills.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "health.diseases[0]",
+    "value": "Eau trop chaude",
+    "quote": "water temperatures above 24°C (75°F) cause them to become sluggish, float uncontrollably, and become susceptible to bacterial and fungal infections",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "health.diseases[1]",
+    "value": "Eau de mauvaise qualité",
+    "quote": "Excess nitrite in the water may cause axolotls’ eyes to bulge",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   },
+   {
+    "field": "health.diseases[2]",
+    "value": "Perte d’appétit",
+    "quote": "An axolotl may stop eating because of poor water quality, intestinal parasitism, or bacterial or fungal infections.",
+    "url": "https://vcahospitals.com/know-your-pet/axolotls"
+   }
+  ]
+ }
+]
