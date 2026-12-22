@@ -11,7 +11,7 @@ test.describe('Paramètres du compte (RGPD)', () => {
 
   test('export des données : téléchargement du fichier JSON', async ({ page, api }) => {
     await page.goto('/parametres/compte');
-    await expect(page.getByRole('heading', { level: 1, name: 'Compte' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Profil et sécurité' })).toBeVisible();
 
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Exporter mes données' }).click();

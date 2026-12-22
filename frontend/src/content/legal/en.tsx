@@ -356,11 +356,11 @@ export function buildEnContent(locale: string): LegalContent {
               <UL>
                 <li>
                   <strong>Free export</strong> of your data in a machine-readable format (JSON):{' '}
-                  {L(LEGAL_ROUTES.accountSettings, 'Settings > Account')}.
+                  {L(LEGAL_ROUTES.accountSettings, 'Account > Profile and security')}.
                 </li>
                 <li>
                   <strong>Deletion of your account</strong> and all related data:{' '}
-                  {L(LEGAL_ROUTES.accountSettings, 'Settings > Account')} (see also{' '}
+                  {L(LEGAL_ROUTES.accountSettings, 'Account > Profile and security')} (see also{' '}
                   {L(LEGAL_ROUTES.accountDeletion, 'Delete my account')}).
                 </li>
                 <li>Rectification: directly in the service (profile, your animals&apos; records).</li>
@@ -442,7 +442,7 @@ export function buildEnContent(locale: string): LegalContent {
               </P>
               <P>
                 You can delete your account at any time, free of charge, from{' '}
-                {L(LEGAL_ROUTES.accountSettings, 'Settings > Account')}.
+                {L(LEGAL_ROUTES.accountSettings, 'Account > Profile and security')}.
               </P>
             </>
           ),

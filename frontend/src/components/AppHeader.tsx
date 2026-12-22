@@ -106,7 +106,7 @@ export function AppHeader() {
       ];
   const isActive = (item: NavItem) => item.match.some((segment) => startsWithSegment(pathname, segment));
 
-  const settingsActive = startsWithSegment(pathname, '/parametres');
+  const settingsActive = startsWithSegment(pathname, '/parametres') || startsWithSegment(pathname, '/depenses');
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   const authState = user ? 'user' : 'guest';

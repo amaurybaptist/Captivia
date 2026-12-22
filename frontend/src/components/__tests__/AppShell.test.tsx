@@ -62,6 +62,14 @@ describe('AppShell', () => {
     expect(hrefs).toEqual(['/especes', '/especes']); // onglet et rail
   });
 
+  it.each(['/parametres/securite', '/depenses'])('%s : la rubrique Compte est active', (path) => {
+    mockedAuth.mockReturnValue({ user: { email: 'a@b.c' }, isLoading: false, logout });
+    (usePathname as jest.Mock).mockReturnValue(path);
+    render(<AppShell>…</AppShell>);
+    const hrefs = screen.getAllByRole('link', { current: 'page' }).map((link) => link.getAttribute('href'));
+    expect(new Set(hrefs)).toEqual(new Set(['/parametres']));
+  });
+
   it('le logo ouvre « Aujourd’hui », pas la page d’accueil commerciale', () => {
     mockedAuth.mockReturnValue({ user: { email: 'a@b.c' }, isLoading: false, logout });
     render(<AppShell>…</AppShell>);

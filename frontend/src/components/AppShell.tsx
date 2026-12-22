@@ -44,7 +44,7 @@ export const APP_DESTINATIONS: AppDestination[] = [
     match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'],
   },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
-  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres'] },
+  { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'] },
 ];
 
 const isActive = (path: string, prefixes: string[]) =>
