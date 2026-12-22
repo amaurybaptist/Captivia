@@ -149,13 +149,24 @@ export class CommunityAlertsService implements OnModuleDestroy {
         ...renderOperatorAlert(operator.locale, {
           kind,
           counts,
-          url: `${frontendUrl()}${frontendLocalePrefix(operator.locale)}/communaute/moderation`,
+          url: `${frontendUrl()}${frontendLocalePrefix(operator.locale)}/communaute/moderation${tabFor(kind, counts)}`,
         }),
       });
       if (res.sent) sent++;
     }
     return sent;
   }
+}
+
+/** Onglet annoncé par le message, sinon le premier qui attend : le lien n'ouvre pas une file vide. */
+function tabFor(
+  kind: OperatorAlertKind,
+  { reports, members, appeals }: PendingCounts,
+): string {
+  if (kind === 'appeal') return '?tab=appeals';
+  if (reports > 0) return '';
+  if (members > 0) return '?tab=members';
+  return appeals > 0 ? '?tab=appeals' : '';
 }
 
 function windowStart(): Date {

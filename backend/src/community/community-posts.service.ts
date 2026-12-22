@@ -216,7 +216,11 @@ export class CommunityPostsService {
     viewer: MediaViewer,
     postId: string,
   ): Promise<
-    PostView & { operatorView: boolean; comments: Page<CommentView> }
+    PostView & {
+      operatorView: boolean;
+      decisionId: string | null;
+      comments: Page<CommentView>;
+    }
   > {
     await this.access.loadActor(viewer.id);
     const { row, operatorView } = await this.postFor(viewer, postId);
@@ -228,7 +232,33 @@ export class CommunityPostsService {
       COMMENTS_PAGE_SIZE,
       operatorView,
     );
-    return { ...this.presenter.post(row, viewer.id), operatorView, comments };
+    return {
+      ...this.presenter.post(row, viewer.id),
+      operatorView,
+      decisionId:
+        row.authorId === viewer.id && row.status !== 'VISIBLE'
+          ? await this.hidingDecision(viewer.id, postId)
+          : null,
+      comments,
+    };
+  }
+
+  /** Décision qui masque la publication : son auteur y lit les motifs et peut la contester. */
+  private async hidingDecision(
+    authorId: string,
+    postId: string,
+  ): Promise<string | null> {
+    const decision = await this.prisma.communityModerationAction.findFirst({
+      where: {
+        subjectId: authorId,
+        targetType: 'POST',
+        targetId: postId,
+        action: { in: ['HIDE', 'AUTO_HIDE'] },
+      },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true },
+    });
+    return decision?.id ?? null;
   }
 
   async listComments(

@@ -31,7 +31,7 @@ import {
   NOTIFICATION_RETRY_MAX_PER_RUN,
   REPORTS_PER_HOUR,
 } from './community.constants';
-import { badRequest, forbidden, notFound } from './community.errors';
+import { badRequest, conflict, forbidden, notFound } from './community.errors';
 import {
   APPEALABLE_ACTIONS,
   AUTO_HIDE_STATEMENT,
@@ -494,7 +494,11 @@ export class CommunityModerationService {
     return this.present(action);
   }
 
-  /** Classement sans suite des signalements ouverts ; le contenu ne sera plus masqué automatiquement. */
+  /**
+   * Classement sans suite des signalements ouverts ; le contenu ne sera plus masqué automatiquement.
+   * Refusé sur un contenu masqué : les signalants liraient « contenu conservé » alors qu'il ne
+   * s'affiche plus. Il se rétablit, ou reste masqué par une décision motivée.
+   */
   async dismiss(
     operatorId: string,
     type: ContentType,
@@ -503,7 +507,18 @@ export class CommunityModerationService {
   ) {
     const statement = this.statement(dto.statement);
     const target = await this.targetToDecide(operatorId, type, id);
-    await this.updateTarget(type, id, { reviewedAt: new Date() });
+    const reviewed = await this.updateTarget(
+      type,
+      id,
+      { reviewedAt: new Date() },
+      { status: 'VISIBLE' },
+    );
+    if (reviewed === 0) {
+      throw conflict(
+        CommunityErrorCode.CONTENT_HIDDEN,
+        'This content is hidden: restore it, or keep it hidden with a reason.',
+      );
+    }
     const closed = await this.closeReports(type, id, 'DISMISSED');
     const action = await this.record(
       {
@@ -1100,18 +1115,19 @@ export class CommunityModerationService {
     } else if (action.action === 'HIDE' && action.subjectId) {
       await this.giveHandleBack(action, operatorId, statement);
     } else if (action.action === 'SUSPEND' && action.subjectId) {
+      // Seulement la suspension contestée : une autre, prononcée depuis, reste en vigueur.
       const n = await this.prisma.user.updateMany({
         where: {
           id: action.subjectId,
-          communitySuspendedUntil: { not: null },
+          communitySuspendedUntil: action.suspendedUntil ?? { not: null },
         },
         data: { communitySuspendedUntil: null },
       });
-      await this.prisma.communityProfile.updateMany({
-        where: { userId: action.subjectId },
-        data: { suspendedUntil: null },
-      });
       if (n.count > 0) {
+        await this.prisma.communityProfile.updateMany({
+          where: { userId: action.subjectId },
+          data: { suspendedUntil: null },
+        });
         await this.prisma.communityModerationAction.create({
           data: {
             action: 'UNSUSPEND',

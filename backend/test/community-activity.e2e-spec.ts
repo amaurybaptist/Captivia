@@ -915,6 +915,87 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       expect(view.comments.items.map((x) => x.id)).toEqual([c]);
     });
 
+    it('l’auteur d’une publication masquée reçoit la décision à lire, et lui seul', async () => {
+      const [ann, op] = [await member('ann'), await operator('opdecide')];
+      const q = await question(ann, 'Question à masquer');
+      type Read = PostBody & { decisionId: string | null };
+      expect((await get<Read>(ann, `/posts/${q.id}`)).decisionId).toBeNull();
+      const hide = bodyOf<IdBody>(
+        await post(op, `/moderation/posts/${q.id}/hide`, {
+          reason: 'OTHER',
+          statement: STATEMENT,
+        }).expect(200),
+      );
+      expect((await get<Read>(ann, `/posts/${q.id}`)).decisionId).toBe(hide.id);
+      expect((await get<Read>(op, `/posts/${q.id}`)).decisionId).toBeNull();
+    });
+
+    it('un contenu masqué ne se classe pas sans suite : il se rétablit ou reste masqué', async () => {
+      const [ann, op] = [await member('ann'), await operator('opkeep')];
+      const reporters = [
+        await member('ben'),
+        await member('cleo'),
+        await member('dan'),
+      ];
+      const q = await question(ann, 'Question signalée trois fois');
+      for (const r of reporters) {
+        await post(r, `/posts/${q.id}/report`, { reason: 'SPAM' }).expect(200);
+      }
+      const status = async () =>
+        (await prisma.communityPost.findUnique({ where: { id: q.id } }))!
+          .status;
+      expect(await status()).toBe('HIDDEN_AUTO');
+
+      const dismissed = await post(op, `/moderation/posts/${q.id}/dismiss`, {
+        statement: STATEMENT,
+      });
+      expect(dismissed.status).toBe(409);
+      expect(bodyOf<ErrorBody>(dismissed).code).toBe(
+        'COMMUNITY_CONTENT_HIDDEN',
+      );
+      const open = () =>
+        prisma.communityReport.count({
+          where: { postId: q.id, status: 'OPEN' },
+        });
+      expect(await open()).toBe(3);
+
+      await post(op, `/moderation/posts/${q.id}/hide`, {
+        reason: 'SPAM',
+        statement: STATEMENT,
+      }).expect(200);
+      expect(await status()).toBe('HIDDEN_MODERATOR');
+      expect(await open()).toBe(0);
+    });
+
+    it('un recours accueilli lève la suspension contestée, pas celle prononcée depuis', async () => {
+      const [ann, op] = [await member('ann'), await operator('optwice')];
+      const suspend = async (days: number) =>
+        bodyOf<IdBody>(
+          await post(op, `/moderation/users/${ann.handle}/suspend`, {
+            reason: 'SPAM',
+            statement: STATEMENT,
+            days,
+          }).expect(200),
+        );
+      const first = await suspend(5);
+      await post(ann, `/me/decisions/${first.id}/appeal`, {
+        text: 'Cette première suspension est injustifiée.',
+      }).expect(201);
+      const second = await suspend(30);
+      const other = await operator('optwice2');
+      await post(other, `/moderation/appeals/${first.id}/resolve`, {
+        outcome: 'REVERSED',
+        statement: STATEMENT,
+      }).expect(200);
+      const until = (await prisma.user.findUnique({
+        where: { id: ann.userId },
+      }))!.communitySuspendedUntil;
+      const kept = await prisma.communityModerationAction.findUnique({
+        where: { id: second.id },
+      });
+      expect(until).toEqual(kept!.suspendedUntil);
+    });
+
     it('lever une suspension par sa décision, même après le départ du membre', async () => {
       const [ann, op] = [await member('ann'), await operator('oplift')];
       const suspend = bodyOf<IdBody>(
@@ -1033,6 +1114,9 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       await settled();
       expect(alerts(op)).toHaveLength(3);
       expect(alerts(op)[2].text).toContain('conteste une décision');
+      expect(alerts(op)[2].text).toContain(
+        '/communaute/moderation?tab=appeals',
+      );
     });
 
     it('rappel quotidien seulement si quelque chose attend depuis longtemps', async () => {
@@ -1056,6 +1140,9 @@ describe('Communauté : activité, modification, modération des membres (E2E)',
       send.mockClear();
       expect(await remind()).toBeGreaterThanOrEqual(1);
       expect(alerts(op)[0].text).toContain('Membres signalés : 1');
+      expect(alerts(op)[0].text).toContain(
+        '/communaute/moderation?tab=members',
+      );
       process.env.COMMUNITY_ENABLED = 'false';
       try {
         expect(await remind()).toBe(0);
