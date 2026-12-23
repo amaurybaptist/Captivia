@@ -220,6 +220,23 @@ Prérequis sur le poste : dépôt cloné, `age`, `psql` et `pg_restore` de versi
 
 Générer une nouvelle paire (§3.2), remplacer le secret `BACKUP_AGE_RECIPIENT` par la nouvelle clé publique, et **conserver l'ancienne clé privée** tant qu'il existe des artefacts chiffrés avec elle (30 jours de rétention).
 
+### 3.6 Revenir au catalogue d'avant le 22 décembre 2026
+
+La migration `20261222120000_species_reviews_and_search` retire 97 fiches en double et les textes sans source. Juste avant, `20261222115000_catalogue_archive` copie les neuf tables du catalogue dans le schéma `archive_20261222` de la même base (environ 3 Mo), avec le lien de chaque animal vers sa fiche, sans nom ni donnée de carnet.
+
+À utiliser si le nouveau catalogue pose un problème qu'un correctif ne règle pas :
+
+1. Revenir à la version précédente de l'API et du site (`docs/DEPLOY.md` § 7) : la nouvelle API ne connaît plus les fiches en double.
+2. Depuis `backend/`, avec l'URL Neon **directe** :
+
+   ```bash
+   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -1 -f prisma/rollback/20261222-catalogue.sql
+   ```
+
+Tout ou rien, et rejouable. Les fiches, leurs textes et le matériel reprennent leur contenu d'alors ; les animaux déplacés retrouvent leur fiche, sauf ceux dont la personne a changé l'espèce depuis. Comptes et carnets ne sont pas touchés. Ne pas relancer « Seed production » ensuite : il remettrait les nouveaux textes.
+
+La copie est à supprimer 30 jours après la mise en ligne (`docs/PLAN-PRODUCTION.md` § 0.3, action 3).
+
 ---
 
 ## 4. Rotation des secrets

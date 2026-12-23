@@ -239,7 +239,7 @@ Toujours commencer par **identifier si la base a changé** : un rollback de code
 - *Expand* (déploiement N) : ajouter colonnes/tables nullables ou avec valeur par défaut, nouveaux index ; ne rien supprimer ni renommer ; l'API N écrit dans l'ancien et le nouveau schéma si nécessaire.
 - *Contract* (déploiement N+1, après stabilisation) : supprimer les colonnes et tables devenues inutiles, durcir les contraintes (`NOT NULL`).
 - Renommer = ajouter la nouvelle colonne, copier les données, basculer le code, supprimer l'ancienne dans une livraison ultérieure.
-- Ainsi, le rollback Render vers N-1 reste sûr après une migration « expand ». En cas de migration destructive erronée : restaurer depuis la branche Neon / l'historique PITR (voir DEP-03 et `docs/RUNBOOK.md` §3).
+- Ainsi, le rollback Render vers N-1 reste sûr après une migration « expand ». Catalogue du 22 décembre 2026 : retour arrière prêt, `docs/RUNBOOK.md` § 3.6. Pour toute autre migration destructive erronée : restaurer depuis la branche Neon / l'historique PITR (voir DEP-03 et `docs/RUNBOOK.md` §3).
 
 Un déploiement dont le check `migrate-production` échoue n'est **pas** déployé par Render (checks non verts) : corriger la migration et repousser.
 

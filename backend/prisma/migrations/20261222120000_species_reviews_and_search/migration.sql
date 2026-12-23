@@ -1,6 +1,6 @@
 -- Fiches espèces : doublons, relectures et recherche. Données seulement, aucun changement de schéma.
 --
--- Après le déploiement, lancer « Seed production » (deploy.yml) : il ajoute les noms dans les autres
+-- Après le déploiement, lancer « Seed production » (seed-production.yml) : il ajoute les noms dans les autres
 -- langues et les sections sourcées des animaux courants, retirées ici quand elles n'avaient pas de source.
 
 -- 1. Fiches en double (src/species/retired-species.ts) : les animaux et le matériel suivent la fiche
@@ -109,6 +109,8 @@ DELETE FROM "_retired" r WHERE NOT EXISTS (SELECT 1 FROM "SpeciesProfile" p WHER
 UPDATE "Animal" a SET "speciesId" = r."keptId" FROM "_retired" r WHERE a."speciesId" = r."id";
 UPDATE "RecommendedEquipment" e SET "speciesId" = r."keptId" FROM "_retired" r WHERE e."speciesId" = r."id";
 DELETE FROM "SpeciesProfile" p USING "_retired" r WHERE p."speciesId" = r."id";
+-- Pour le retour arrière (prisma/rollback/20261222-catalogue.sql).
+CREATE TABLE "archive_20261222"."Retired" AS TABLE "_retired";
 DROP TABLE "_retired";
 
 -- 2. Noms : corrections éditoriales, minuscules (« Berger Allemand », « Chien D’eau »), orthographe latine, races de canards
