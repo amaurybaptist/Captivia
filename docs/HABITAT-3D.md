@@ -70,6 +70,8 @@ Règles de prudence :
 - Three.js, React Three Fiber et Drei, chargés à l'ouverture de la page seulement. Le décor et les animaux sont
   construits par le code (`geometry.ts`, `creatures.ts`) : aucun modèle à télécharger. Trois textures de sol
   ambientCG (CC0, provenance dans `public/textures/habitat/`).
+- Les couleurs d'un animal restent entre 0 et 1 : un mélange poussé au-delà change de teinte (le brun du python
+  royal devenait rouge). `creatures.test.ts` le contrôle pour chaque espèce.
 - Repères, cotes et étiquettes sont du HTML posé sur la scène : lisibles, atteignables au clavier, traduits.
 - Sans WebGL, après une perte de contexte ou une erreur de rendu, le plan coté montre la même disposition.
 - L'eau et les animaux ne bougent que si le système l'autorise (`prefers-reduced-motion`), avec un bouton pause ;
