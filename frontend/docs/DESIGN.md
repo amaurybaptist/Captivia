@@ -420,13 +420,13 @@ cadre d'après le segment.
   « Connexion / S'inscrire », qui doubleraient le formulaire. Pied : trois liens légaux (mentions,
   confidentialité, conditions) et le copyright, sur une ligne. Le formulaire et sa planche
   (`AuthFrame`, § 6.6) occupent la page.
-- **App** (`AppShell`, groupe `(app)`) : cinq destinations, les mêmes partout : **Aujourd'hui, Agenda,
-  Espèces, Communauté, Compte**. < 1024 px : barre haute de 56 px sur une ligne + **onglets en bas**, 60 px
+- **App** (`AppShell`, groupe `(app)`) : six destinations : **Aujourd'hui, Agenda, Espèces,
+  Magasin, Communauté, Compte**. Le rail les montre toutes ; la barre d'onglets en garde cinq : le Magasin y tient
+  la place de la Communauté tant que celle-ci est fermée, puis la lui rend (il reste dans le sommaire d'« Espèces »). < 1024 px : barre haute de 56 px sur une ligne + **onglets en bas**, 60 px
   + `safe-area-inset-bottom` ; sous 480 px de haut, la barre haute défile avec la page. ≥ 1024 px :
   **rail** 240 px, collant ; sa liste défile si elle ne tient pas, son pied (profil, déconnexion) reste
   visible. **« Espèces » a un sommaire** (`LearnNav`) : Fiches, Atelier, Guides, Quiz, sur une ligne qui
-  défile latéralement (elle part avec la page, pour laisser la place au contenu) ; une entrée `ready: false` y attend sa page sans lien mort. Le
-  **Magasin** n'apparaît nulle part tant que `NEXT_PUBLIC_SHOP_ENABLED` n'est pas `true`. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
+  défile latéralement (elle part avec la page, pour laisser la place au contenu) ; une entrée `ready: false` y attend sa page sans lien mort. « Communauté » ne devient un lien que si l'API répond (§ 6.9), sinon « Bientôt »
   sans lien. Pied du rail : profil ou « Invité · Créer un compte » (lien discret, jamais
   de modale). `AppShell` rend `<main id="main-content">` et le lien d'évitement ; le layout `(app)`
   place le bandeau de vérification d'e-mail en tête du contenu.
@@ -538,8 +538,12 @@ animaux courants avant la saisie ; crédits des photos sous la liste).
   mois. Aucune somme entre devises. Une ligne ouvre la dépense ; la suppression y est rangée.
 - **Grade** : sceau au trait (`GradeSeal`), barre fine `accent`, cinq segments, barème des points ;
   une seule page.
-- **Magasin** : sans boutique, un `EmptyState` renvoie aux fiches ; la mention d'affiliation
-  n'apparaît qu'à côté de liens réels.
+- **Magasin** : pays, rayon et article à chercher, puis une carte par magasin (nom, rayons, un bouton). L'ordre
+  est fixe et ne dépend pas des commissions. « Lien affilié » en badge et l'avertissement sous la liste, seulement
+  pour les programmes actifs.
+- **Liens d'achat** (`components/shop/BuyLinks`) : dans les listes de matériel (fiche, onglet d'un animal, guide,
+  atelier), un lien `meta` par article, panier au trait et nom du magasin ; une note dit où il mène et ce qu'il
+  rapporte. Pas de lien quand aucune recherche ne convient, ni sur un animal sauvage ; absents à l'impression.
 
 ### 6.6 Écrans de compte (`(auth)`, `AuthFrame`)
 
@@ -875,8 +879,7 @@ Les plans d’aménagement s’enregistrent à la demande dans le stockage local
 - **Une seule navigation** : mêmes cinq destinations et mêmes mots dans le rail, les onglets, l'en-tête du
   site et le menu. « Mes animaux » devient « Aujourd'hui », ce que la page montre ; la liste des animaux garde
   son nom. Guides, atelier et quiz quittent la barre pour le sommaire d'« Espèces ».
-- **Magasin retiré de la navigation et du plan du site** tant que son catalogue est vide : une destination
-  vide coûte plus de confiance qu'une absence.
+- **Magasin** : retiré de la navigation tant que son catalogue était vide, revenu avec de vrais magasins (§ 6.5).
 - **Couches CSS** : ordre `theme, base, forms, components, utilities, fields`. Les styles de champ gagnaient
   sur les utilitaires ou les perdaient selon l'ordre d'import ; seule la taille de 16 px au doigt (zoom de
   Safari) reste au-dessus des utilitaires.

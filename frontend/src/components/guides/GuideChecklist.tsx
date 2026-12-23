@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { noChecks, readChecks, subscribeChecks, writeChecks } from '@/lib/guide-checks';
 
@@ -9,6 +9,8 @@ export interface GuideChecklistLine {
   label: string;
   /** Quantité ou mention, à droite. */
   note?: string | null;
+  /** Lien d'achat, hors du libellé : le suivre ne coche pas la ligne. */
+  buy?: ReactNode;
 }
 
 /** Liste de matériel d'un guide ; les coches restent sur l'appareil, d'une visite à l'autre. */
@@ -32,6 +34,7 @@ export function GuideChecklist({ storageKey, lines, wide = false }: { storageKey
               <span>{line.label}</span>
               {line.note ? <span className="font-mono text-meta text-ink-2">{line.note}</span> : null}
             </label>
+            {line.buy}
           </li>
         ))}
       </ul>

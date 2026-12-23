@@ -7,7 +7,9 @@
  * la fiche animal : un même repère s'y lit de la même façon.
  */
 import { useLocale, useTranslations } from 'next-intl';
+import { BuyLink, BuyNote } from '@/components/shop/BuyLinks';
 import { usefulEquipment } from '@/lib/equipment';
+import { aisleOfCategory, equipmentTerm } from '@/lib/shop/terms';
 import { photoSourceName, type SpeciesPhoto } from '@/lib/species';
 import { Alert, Badge, ExternalLink, LicenseLabel } from '@/components/ui';
 import { LegislationByCountry } from '@/components/species/LegislationByCountry';
@@ -415,23 +417,34 @@ export function LegislationSection(props: LegislationProps) {
 
 /* ----------------------------------------------------------------------------------------- */
 
-/** Liste de matériel ; reprise par l'onglet « Matériel » d'un animal. */
-export function EquipmentBody({ equipment }: { equipment: EquipmentData }) {
+/**
+ * Liste de matériel et où l'acheter ; reprise par l'onglet « Matériel » d'un animal. `category` est
+ * celle de la fiche (`reptile`…) : « gamelle » ne se cherche pas de même pour un chien et un serpent.
+ */
+export function EquipmentBody({ equipment, category }: { equipment: EquipmentData; category?: string | null }) {
   const t = useTranslations();
   const locale = useLocale();
+  const items = usefulEquipment(equipment.recommendations);
+  const aisle = aisleOfCategory(category);
+  const terms = items.map((rec) => equipmentTerm(rec.category, items, aisle));
   return (
     <>
       <ul className="m-0 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">
-        {usefulEquipment(equipment.recommendations).map((rec) => {
+        {items.map((rec, at) => {
           const size = valueLabel(t, 'size', rec.size);
+          const label = rec.labelKey ? t(`species.equipmentItems.${rec.labelKey}`) : rec.label;
           return (
             <li key={rec.id} className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-dotted border-line pb-2 text-body text-ink">
-              {rec.labelKey ? <span>{t(`species.equipmentItems.${rec.labelKey}`)}</span> : <span lang={locale === 'fr' ? undefined : 'fr'}>{rec.label}</span>}
-              {size ? <span className="font-mono text-meta text-ink-2">{size}</span> : null}
+              <span lang={rec.labelKey || locale === 'fr' ? undefined : 'fr'}>{label}</span>
+              <span className="ml-auto flex flex-wrap items-baseline gap-x-3">
+                {size ? <span className="font-mono text-meta text-ink-2">{size}</span> : null}
+                <BuyLink term={terms[at]} item={label} aisle={aisle} />
+              </span>
             </li>
           );
         })}
       </ul>
+      {terms.some(Boolean) ? <BuyNote aisle={aisle} /> : null}
       <SourceNote sources={equipment.sources} />
     </>
   );
@@ -440,12 +453,12 @@ export function EquipmentBody({ equipment }: { equipment: EquipmentData }) {
 export const hasEquipment = (equipment: EquipmentData | null | undefined): equipment is EquipmentData =>
   usefulEquipment(equipment?.recommendations).length > 0;
 
-export function EquipmentSection({ equipment }: { equipment: EquipmentData }) {
+export function EquipmentSection({ equipment, category }: { equipment: EquipmentData; category?: string | null }) {
   const t = useTranslations();
   if (!hasEquipment(equipment)) return null;
   return (
     <SheetSection id="materiel" title={t('species.sections.equipment')}>
-      <EquipmentBody equipment={equipment} />
+      <EquipmentBody equipment={equipment} category={category} />
     </SheetSection>
   );
 }

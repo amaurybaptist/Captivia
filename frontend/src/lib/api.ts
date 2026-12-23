@@ -729,17 +729,6 @@ export const api = {
     return request(`${API_URL}/equipment?${params.toString()}`);
   },
 
-  // Magasins / liens d'affiliation (par catégorie d'espèce)
-  getAffiliateStores: async (category?: string, type?: string) => {
-    const params = new URLSearchParams();
-    if (category) params.set('category', category);
-    if (type) params.set('type', type);
-    const qs = params.toString();
-    return request<{ id: string; name: string; url: string; description?: string; categories: string[]; types: string[] }[]>(
-      `${API_URL}/affiliate-stores${qs ? `?${qs}` : ''}`
-    );
-  },
-
   // Animals endpoints
   /** Animaux du quotidien : sans ceux qui sont archivés, qu'aucun écran de tous les jours ne propose. */
   getMyAnimals: async (token: string): Promise<Animal[]> =>

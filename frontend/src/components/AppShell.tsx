@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, CircleUserRound, LogOut, MessagesSquare, PawPrint, Store, type LucideIcon } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -26,10 +26,14 @@ export interface AppDestination {
    * Sans session, rien n'est sondé : le lien mène à la page, qui dit elle-même si le volet est ouvert.
    */
   feature?: 'community';
+  /** Reprend dans la barre d'onglets la place d'un volet qui n'est pas ouvert ; toujours dans le rail. */
+  spare?: boolean;
 }
 
 /**
- * Destinations de l'app, identiques dans la barre d'onglets et le rail : 5 au maximum.
+ * Destinations de l'app. Le rail les montre toutes ; la barre d'onglets en a 5 au maximum : tant que
+ * la communauté est fermée, le Magasin y prend sa place au lieu d'un « Bientôt » qui ne mène à rien.
+ * Une fois ouverte, le Magasin reste dans le rail et dans le sommaire d'« Espèces ».
  * « Aujourd'hui » est la page d'arrivée ; l'abonnement et les notifications vivent sous « Compte »,
  * et tout ce qui se consulte sans animal (fiches, atelier, guides, quiz) sous « Espèces », dont le
  * sommaire est `LearnNav`.
@@ -43,6 +47,7 @@ export const APP_DESTINATIONS: AppDestination[] = [
     icon: BookOpen,
     match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'],
   },
+  { href: '/magasin', labelKey: 'common.shop', icon: Store, match: ['/magasin'], spare: true },
   { href: '/communaute', labelKey: 'nav.community', icon: MessagesSquare, match: ['/communaute'], feature: 'community' },
   { href: '/parametres', labelKey: 'nav.account', icon: CircleUserRound, match: ['/parametres', '/depenses'] },
 ];
@@ -52,7 +57,7 @@ const isActive = (path: string, prefixes: string[]) =>
 
 export interface AppShellProps {
   children: ReactNode;
-  /** Destinations (défaut : `APP_DESTINATIONS`). 5 au maximum. */
+  /** Destinations (défaut : `APP_DESTINATIONS`). 5 au maximum dans la barre d'onglets. */
   destinations?: AppDestination[];
 }
 
@@ -69,9 +74,9 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
   const t = useTranslations();
   const pathname = usePathname() ?? '/';
   const { user, isLoading, logout } = useAuth();
-  const items = destinations.slice(0, 5);
   const community = useCommunityAvailability(Boolean(user));
   const communityOpen = community === 'available' || (!isLoading && !user && community === 'unknown');
+  const tabs = destinations.filter((item) => (community === 'available' ? !item.spare : item.feature !== 'community')).slice(0, 5);
   // Invité (sans e-mail) : pictogramme de profil au trait plutôt que des initiales factices.
   const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : <CircleUserRound className="size-4" strokeWidth={1.5} />;
   // Session invité (sans e-mail) : même emplacement que sans session, mais l'invitation mène à la
@@ -140,7 +145,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
         </Link>
         <nav aria-label={t('home.mainNavigation')} className="app-shell__rail-nav">
           <ul className="app-shell__rail-list">
-            {items.map((item) => (
+            {destinations.map((item) => (
               <li key={item.href}>{renderItem(item, 'app-shell__rail-link', 18)}</li>
             ))}
           </ul>
@@ -172,7 +177,7 @@ export function AppShell({ children, destinations = APP_DESTINATIONS }: AppShell
       {/* Barre d'onglets (mobile) */}
       <nav className="app-shell__tabbar noprint" aria-label={t('home.mobileNavigation')}>
         <ul className="app-shell__tabs">
-          {items.map((item) => (
+          {tabs.map((item) => (
             <li key={item.href}>{renderItem(item, 'app-shell__tab', 22)}</li>
           ))}
         </ul>

@@ -98,13 +98,12 @@ it('un poisson demande un choix de milieu et conserve son identité lors du chan
   expect(screen.getByRole('heading', { name: 'Unknown fish' })).toBeInTheDocument();
 });
 
-it('une erreur d’équipement conserve l’accès aux informations de l’espèce, sans bouton vers une boutique', async () => {
+it('une erreur d’équipement conserve l’accès aux informations de l’espèce, et au rayon du magasin', async () => {
   mocked.getRecommendedEquipment.mockRejectedValue(new Error('Unavailable'));
   render(<GuidesPage />);
   expect(await screen.findByRole('heading', { name: 'Boa constricteur' })).toBeInTheDocument();
   expect(screen.getByText('guides.noEquipment')).toBeInTheDocument();
-  // Le magasin n'a pas de boutique à montrer : le guide n'y envoie plus.
-  expect(document.querySelector('a[href^="/magasin"]')).toBeNull();
+  expect(document.querySelector('a[href^="/magasin"]')).toHaveAttribute('href', '/magasin?rayon=terrarium');
 });
 
 it('une espèce de l’atelier suit l’atelier : ni autre dimension, ni plan à remplir, et le lien pour l’ouvrir', async () => {

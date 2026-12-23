@@ -151,7 +151,7 @@ Les deux derniers préviennent par un **ticket GitHub** (*Issues*), ouvert au pr
 | `NEXT_PUBLIC_NATIVE_PUSH` | Build mobile (GitHub Variable `NATIVE_PUSH` → `mobile.yml`) ; inutile sur Netlify | `1` quand les projets natifs ont la configuration Firebase (secret `GOOGLE_SERVICES_JSON_BASE64`, `GoogleService-Info.plist`) | Non : sans elle, l'app n'enregistre aucun jeton push (rappels locaux seulement) ; ne **jamais** la poser sans Firebase (plantage Android, `docs/MOBILE.md` § 7.3) |
 | `NEXT_PUBLIC_APP_STORE_URL`, `NEXT_PUBLIC_PLAY_STORE_URL` | Netlify | URL https des fiches App Store et Google Play | À la publication (sinon le site n'annonce aucune app et dit que Premium arrivera avec elle) |
 | `NEXT_PUBLIC_SENTRY_DSN` | Netlify | projet Sentry UE | Recommandé |
-| `NEXT_PUBLIC_SHOP_ENABLED` | Netlify (et build mobile) | `true` quand le magasin a des produits : il revient dans le menu, le pied de page, les guides et le plan du site | Non : absent, le magasin n'est lié nulle part et sa page reste hors des moteurs de recherche |
+| `NEXT_PUBLIC_AFFILIATE_LINKS` | Netlify ; variable de dépôt `AFFILIATE_LINKS` pour le build mobile | programmes d'affiliation acceptés, voir « Affiliation » plus bas : `FR.amazon=<identifiant>-21 FR.zooplus=https://www.awin1.com/cread.php?awinmid=<marchand>&awinaffid=<compte>&ued={url}` | Non : absent, les liens du magasin et des listes de matériel sont des liens ordinaires, sans commission ni mention |
 | `NEXT_PUBLIC_COMMUNITY_ENABLED` | Netlify (et build mobile) | `false` tant que la communauté est fermée (aucune requête de détection) ; `true` à l'ouverture (lien depuis la landing) | Non : absent, l'app interroge `GET /community/rules` et n'affiche la communauté que si l'API répond (404 = fermée) ; une ouverture est gardée 12 h, une fermeture 1 minute. L'app visible recontrôle automatiquement une fermeture expirée, ainsi qu'au retour dans l'onglet (le navigateur journalise ce 404 dans la console : le fixer à `false` supprime la sonde) |
 | `NEXT_PUBLIC_MEDIA_BASE_URL` | Netlify (et build mobile) | même valeur que `MEDIA_PUBLIC_BASE_URL` côté API (`https://media.<domaine>`) | Oui dès `COMMUNITY_ENABLED=true` avec `MEDIA_DRIVER=s3` : origine ajoutée à la CSP `img-src` ; absente, seule l'API (pilote local) est autorisée |
 | `APPLE_TEAM_ID` | Netlify | Team ID Apple (10 caractères, developer.apple.com → Membership) | Pour les Universal Links iOS (W6-09) : sans elle, `/.well-known/apple-app-site-association` → 404 |
@@ -188,7 +188,17 @@ Une requête traverse Cloudflare, puis le répartiteur de Render, puis l'API. Av
 - **Species+** : intégration réelle, active uniquement si `SPECIESPLUS_API_TOKEN` est défini. Elle alimente la fiche législation.
 - **Aucune route publique ne relaie ces API** : seules restent ouvertes les routes que le site ou l'app appellent. Les autres répondent 404 (`backend/test/closed-routes.e2e-spec.ts`).
 - **PubMed** : intégration réelle, sans clé obligatoire (références affichées sur la fiche santé d'une espèce).
-- **Amazon** : aucune intégration (décision D-09 : la PA-API 5 est remplacée par la Creators API, qui exige un compte Associates actif). La route `/amazon/*` est retirée (404) ; les liens d'affiliation viennent de la table `AffiliateStore`. À rouvrir quand le compte Associates est validé.
+- **Amazon** : aucune API de produits (décision D-09 : la PA-API 5 est remplacée par la Creators API, qui exige un compte Associates actif) ; la route `/amazon/*` est retirée (404). Les liens d'achat ouvrent une recherche, sans API (ci-dessous).
+
+### Affiliation
+
+Le magasin et les listes de matériel ouvrent la recherche de l'article dans un magasin du pays de la personne (`frontend/src/lib/shop/shops.ts`). Chaque lien rapporte une commission dès que le programme est réglé :
+
+1. Ouvrir les comptes : **Amazon** (un compte par site : amazon.fr, amazon.com.be, amazon.de…), et la régie **Awin** pour zooplus et Maxi Zoo (France et Belgique). Chaque marchand accepte ou refuse la candidature.
+2. Poser `NEXT_PUBLIC_AFFILIATE_LINKS` dans Netlify, un programme par magasin et par pays, séparés par des espaces : `PAYS.magasin=valeur`. `PAYS` et `magasin` sont ceux de `shops.ts` ; Amazon prend l'identifiant de suivi seul, une régie l'adresse de son lien profond avec `{url}` à la place de la page du marchand. Une entrée mal formée est ignorée.
+3. Republier le site, puis suivre un lien : l'adresse d'arrivée porte l'identifiant.
+
+Réglé, un lien devient `rel="sponsored"`, laisse voir l'origine du clic (exigée par les programmes), porte « Lien affilié » dans le magasin, et l'avertissement s'affiche sous la liste ; la page Transparence et les mentions légales nomment les enseignes. Les listes de matériel préfèrent le magasin affilié du pays s'il couvre le rayon. La table `AffiliateStore` et `GET /affiliate-stores` ne sont plus lues par le site.
 
 (*) Obligatoires en production : l'API refuse de démarrer sans elles. Elles sont fournies par `render.yaml` ; ne pas les supprimer du Blueprint ni du Dashboard.
 

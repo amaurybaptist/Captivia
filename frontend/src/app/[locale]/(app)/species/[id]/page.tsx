@@ -314,7 +314,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
           {!wild && showBehavior && species.behavior ? <BehaviorSection behavior={species.behavior} inheritedFrom={inherited('behavior')} /> : null}
           {showHealth ? <HealthSection health={health} /> : null}
           {showReproduction && reproduction ? <ReproductionSection reproduction={reproduction} /> : null}
-          {showEquipment ? <EquipmentSection equipment={equipment} /> : null}
+          {showEquipment ? <EquipmentSection equipment={equipment} category={species.profile?.category} /> : null}
           <LegislationSection legislation={legislation} latin={latin} euInvasive={species.euInvasive} />
           {showSources ? <SourcesSection species={species} sectionSources={sectionSources} photo={readyPhoto} /> : null}
         </div>

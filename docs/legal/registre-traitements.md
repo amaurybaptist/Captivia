@@ -127,7 +127,7 @@ Les données saisies sur les **animaux** (carnet de santé, médicaments, vaccin
 
 - GBIF, PubMed (NCBI) et Species+ (CITES) sont interrogés **par le serveur** avec des noms ou identifiants d'espèces uniquement (`backend/src/external/http/` : secrets retirés, aucun en-tête utilisateur transmis). Aucune donnée personnelle ne leur est communiquée : ce ne sont ni des sous-traitants ni des destinataires.
 - Certaines images de produits (Open Pet Food Facts) et ressources sont chargées directement par le navigateur : la source voit l'adresse IP du visiteur, comme pour toute ressource web (mentionné dans la politique de confidentialité).
-- Amazon : **aucune intégration** (route `/amazon/*` retirée, D-09). Un éventuel lien d'affiliation ne transmet aucune donnée.
+- Magasins en ligne (Amazon, zooplus…) : **aucune intégration**, des liens sortants seulement. Un lien affilié porte l'identifiant de Captivia, jamais celui d'une personne ; le magasin et la régie voient l'origine `https://captivia.net` et ce que tout site visité voit.
 
 ### T12 — Administration (rôle opérateur)
 

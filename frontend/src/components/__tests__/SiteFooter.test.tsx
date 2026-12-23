@@ -59,7 +59,7 @@ describe('SiteFooter', () => {
   it('pages ouvertes à tous, dans une zone à part', () => {
     renderFooter();
     const nav = screen.getByRole('navigation', { name: 'footer.exploreLabel' });
-    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/especes', '/habitat', ...(isShipped('dangers') ? ['/dangers'] : []), '/guides', '/jeu']);
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/especes', '/habitat', ...(isShipped('dangers') ? ['/dangers'] : []), '/guides', '/jeu', '/magasin']);
   });
 
   it('marque, description et copyright de l’année, sans mention d’affiliation (aucun lien affilié affiché)', () => {

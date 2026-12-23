@@ -9,7 +9,7 @@ import { LanguageSelector } from '@/components/LanguageSelector';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ThemeToggle } from '@/components/ThemePreference';
 import { useCommunityAvailability } from '@/components/community/useCommunityAvailability';
-import { APP_HOME_PATH, SHOP_ENABLED } from '@/lib/config';
+import { APP_HOME_PATH } from '@/lib/config';
 import { GUEST_UPGRADE_PATH } from '@/lib/guest';
 import { IS_MOBILE_BUILD } from '@/lib/platform';
 
@@ -93,6 +93,7 @@ export function AppHeader() {
         { href: APP_HOME_PATH, label: t('nav.today'), match: ['/mes-animaux'] },
         { href: '/agenda', label: t('nav.agenda'), match: ['/agenda'] },
         { href: '/especes', label: t('nav.species'), match: ['/especes', '/species', '/habitat', '/dangers', '/guides', '/jeu'] },
+        { href: '/magasin', label: t('common.shop'), match: ['/magasin'] },
         ...(communityOpen ? [{ href: '/communaute', label: t('nav.community'), match: ['/communaute'] }] : []),
       ]
     : [
@@ -100,7 +101,7 @@ export function AppHeader() {
         { href: '/habitat', label: t('nav.habitat'), match: ['/habitat'] },
         { href: '/guides', label: t('learnNav.guides'), match: ['/guides'] },
         { href: '/jeu', label: t('learnNav.quiz'), match: ['/jeu'] },
-        ...(SHOP_ENABLED ? [{ href: '/magasin', label: t('common.shop'), match: ['/magasin'] }] : []),
+        { href: '/magasin', label: t('common.shop'), match: ['/magasin'] },
         // L'app native n'a pas de page d'accueil commerciale : l'offre s'y ouvre depuis le compte.
         ...(IS_MOBILE_BUILD ? [] : [{ href: '/#landing-offer', label: t('nav.pricing'), match: [] }]),
       ];

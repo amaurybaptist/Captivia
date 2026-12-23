@@ -788,6 +788,19 @@
       margin-left: auto;
     }
   }
+  /* Six rubriques et deux boutons : les libellés longs (allemand) se resserrent avant 1200 px. */
+  @media (min-width: 1024px) and (max-width: 1199.98px) {
+    .site-header[data-auth='guest'] .site-brand {
+      margin-right: 4px;
+    }
+    .site-nav__list {
+      gap: 0;
+    }
+    .site-nav__link {
+      padding: 0 7px;
+      font-size: 0.875rem;
+    }
+  }
   @media (min-width: 1200px) {
     .site-header[data-auth='user'] .site-nav {
       display: block;

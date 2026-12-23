@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { HOSTS, LEGAL, LEGAL_ROUTES, isLegalPending } from '@/lib/legal';
+import { affiliatedShopNames } from '@/lib/shop/affiliate';
 import { Field } from './Field';
 import { A, ILink, P, Table, UL, type LegalContent } from './ui';
 import { PhotoCreditsTable } from './photos';
@@ -18,6 +19,7 @@ export function buildEnContent(locale: string): LegalContent {
     </ILink>
   );
   const contact = <Field value={LEGAL.contactEmail} />;
+  const affiliates = affiliatedShopNames();
 
   return {
     legalNotice: {
@@ -102,9 +104,10 @@ export function buildEnContent(locale: string): LegalContent {
           title: 'Affiliate links',
           body: (
             <P>
-              {LEGAL.serviceName} does not currently show any affiliate links. If partner links to merchant
-              websites are offered, they are labelled as such and the affiliate programme concerned is named next to
-              them; see the {L(LEGAL_ROUTES.transparency, 'Transparency and affiliation')} page.
+              {affiliates.length > 0
+                ? `${LEGAL.serviceName} shows affiliate links to ${new Intl.ListFormat('en').format(affiliates)}: they are labelled as such and may earn it a commission, at the same price for you; see the `
+                : `${LEGAL.serviceName} does not currently show any affiliate links. If partner links to merchant websites are offered, they are labelled as such and the affiliate programme concerned is named next to them; see the `}
+              {L(LEGAL_ROUTES.transparency, 'Transparency and affiliation')} page.
             </P>
           ),
         },

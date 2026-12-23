@@ -1,219 +1,124 @@
 'use client';
 
-import { useState, useEffect, useSyncExternalStore } from 'react';
-import { useTranslations } from 'next-intl';
-import { api } from '@/lib/api';
-import { errorKey } from '@/lib/api-errors';
+import { useState, useSyncExternalStore } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import {
-  Button,
-  Alert,
-  Badge,
-  Card,
-  EmptyState,
-  ExternalLink,
-  Field,
-  SectionHeader,
-  Skeleton,
-  SkeletonGroup,
-  buttonClasses,
-} from '@/components/ui';
+import { Badge, Card, ExternalLink, Field, SectionHeader, buttonClasses } from '@/components/ui';
+import { countryName } from '@/lib/country';
+import { useHomeCountry } from '@/lib/home-country';
+import { affiliateHref, isAffiliated } from '@/lib/shop/affiliate';
+import { AISLES, SHOP_COUNTRIES, isAisle, shopCountry, shopHref, shopsOf } from '@/lib/shop/shops';
+import { searchWords, shopLanguage, type ShopTerm } from '@/lib/shop/terms';
 
-interface AffiliateStore {
-  id: string;
-  name: string;
-  url: string;
-  description?: string | null;
-  categories: string[];
-  types: string[];
-}
-
-// Les valeurs correspondent aux catégories stockées côté API (en français).
-const CATEGORY_OPTIONS = [
-  { value: '', labelKey: 'store.allCategories' },
-  { value: 'mammifère', labelKey: 'store.categoryMammal' },
-  { value: 'reptile', labelKey: 'store.categoryReptile' },
-  { value: 'oiseau', labelKey: 'store.categoryBird' },
-  { value: 'poisson', labelKey: 'store.categoryFish' },
-  { value: 'amphibien', labelKey: 'store.categoryAmphibian' },
-  { value: 'insecte', labelKey: 'store.categoryInsect' },
-  { value: 'arachnide', labelKey: 'store.categoryArachnid' },
-] as const;
+const EXAMPLE: Record<(typeof AISLES)[number], ShopTerm> = {
+  mammals: 'small_mammal_cage',
+  birds: 'perches',
+  aquarium: 'filter',
+  terrarium: 'thermostat',
+};
 
 function subscribeToLocation(callback: () => void) {
   window.addEventListener('popstate', callback);
   return () => window.removeEventListener('popstate', callback);
 }
-
-function getLocationSearch() {
-  return window.location.search;
-}
-
-function getServerLocationSearch() {
-  return '';
-}
-
-function safeHref(url: string): string {
-  if (!url || typeof url !== 'string') return '#';
-  const trimmed = url.trim();
-  try {
-    new URL(trimmed);
-    return trimmed;
-  } catch {
-    return trimmed.startsWith('http') ? trimmed : '#';
-  }
-}
+const locationSearch = () => window.location.search;
+const noSearch = () => '';
 
 /**
- * Boutiques partenaires (liens d'affiliation, API /affiliate-stores). Tant qu'aucune boutique
- * n'est référencée, la page le dit et renvoie vers les fiches espèces : aucun produit factice,
- * aucune mention d'affiliation sans lien d'affiliation.
+ * Magasins en ligne du pays de la personne, par rayon. Un article saisi ouvre directement la
+ * recherche de chaque magasin. Les liens affiliés portent leur mention, avec l'avertissement du
+ * programme sous la liste ; sans programme actif, ce sont des liens ordinaires.
  */
 export default function MagasinPage() {
-  const t = useTranslations();
-  const [allStores, setAllStores] = useState<AffiliateStore[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [manualCategory, setManualCategory] = useState<string | null>(null);
-  const locationSearch = useSyncExternalStore(subscribeToLocation, getLocationSearch, getServerLocationSearch);
-  const requestedCategory = new URLSearchParams(locationSearch).get('category') ?? '';
-  const selectedCategory = manualCategory ?? (CATEGORY_OPTIONS.some((option) => option.value === requestedCategory) ? requestedCategory : '');
+  const t = useTranslations('store');
+  const tPlans = useTranslations('plans');
+  const tFooter = useTranslations('footer');
+  const locale = useLocale();
+  const [home, chooseHome] = useHomeCountry(locale);
+  const country = shopCountry(home, locale);
+  const requested = new URLSearchParams(useSyncExternalStore(subscribeToLocation, locationSearch, noSearch)).get('rayon');
+  const [chosenAisle, setChosenAisle] = useState<string | null>(null);
+  const selected = chosenAisle ?? requested;
+  const aisle = isAisle(selected) ? selected : null;
+  const [article, setArticle] = useState('');
 
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    api
-      .getAffiliateStores(undefined, undefined)
-      .then((data) => {
-        if (!cancelled) setAllStores(Array.isArray(data) ? data : []);
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          // Détail traduit selon l'erreur, jamais le message brut de l'API.
-          setError(t(errorKey(err)));
-          setAllStores([]);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [t, attempt]);
-
-  const stores = selectedCategory
-    ? allStores.filter((store) => store.categories.includes(selectedCategory))
-    : allStores;
-
-  // Aucune boutique du tout (pas seulement pour le filtre choisi) : pas de filtre à proposer.
-  const catalogEmpty = !loading && !error && allStores.length === 0;
+  const shops = shopsOf(country, aisle);
+  const affiliated = shops.filter((shop) => isAffiliated(country, shop));
 
   return (
     <div className="cv-container grid gap-6 py-6 sm:py-8">
-      <SectionHeader title={t('store.pageTitle')} description={t('store.lead')} />
+      <SectionHeader title={t('pageTitle')} description={t('lead')} />
 
-      {!catalogEmpty ? (
-        <Field label={t('store.filterByCategory')} id="store-category-filter" className="max-w-xs">
-          <select
-            value={selectedCategory}
-            onChange={(e) => {
-              setManualCategory(e.target.value);
-            }}
-          >
-            {CATEGORY_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {t(opt.labelKey)}
+      <div className="grid items-start gap-4 min-[400px]:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
+        <Field label={t('country')} id="shop-country">
+          <select value={country} onChange={(event) => chooseHome(event.target.value)}>
+            {SHOP_COUNTRIES.map((code) => (
+              <option key={code} value={code}>
+                {countryName(code, locale)}
               </option>
             ))}
           </select>
         </Field>
-      ) : null}
-
-      {loading ? (
-        <SkeletonGroup label={t('common.loading')} className="grid gap-6 md:grid-cols-2">
-          <Skeleton shape="block" height={200} />
-          <Skeleton shape="block" height={200} />
-        </SkeletonGroup>
-      ) : error ? (
-        <Alert
-          severity="urgent"
-          title={t('store.loadError')}
-          action={
-            <Button
-              variant="secondary"
-              size="sm"
-              className="min-h-11"
-              onClick={() => {
-                setError(null);
-                setLoading(true);
-                setAttempt((n) => n + 1);
-              }}
-            >
-              {t('common.retry')}
-            </Button>
-          }
+        <Field label={t('aisle')} id="shop-aisle">
+          <select value={aisle ?? ''} onChange={(event) => setChosenAisle(event.target.value)}>
+            <option value="">{t('allAisles')}</option>
+            {AISLES.map((code) => (
+              <option key={code} value={code}>
+                {t(`aisles.${code}`)}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field
+          label={t('article')}
+          id="shop-article"
+          hint={t('articleHint', { example: searchWords(EXAMPLE[aisle ?? 'terrarium'], shopLanguage(country)) })}
+          className="min-[400px]:col-span-2 lg:col-span-1"
         >
-          {error}
-        </Alert>
-      ) : catalogEmpty ? (
-        <EmptyState
-          size="page"
-          headingLevel={2}
-          title={t('store.emptyTitle')}
-          benefit={t('store.emptyBenefit')}
-          action={
-            <Link href="/" className={buttonClasses({ variant: 'secondary' })}>
-              {t('store.emptyAction')}
-            </Link>
-          }
-        />
-      ) : stores.length === 0 ? (
-        <EmptyState headingLevel={2} title={t('store.noMatchTitle')} benefit={t('store.noMatchBenefit')} />
-      ) : (
-        <>
-          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
-            {stores.map((store) => {
-              const href = safeHref(store.url);
-              return (
-                <Card as="li" key={store.id} className="flex flex-col gap-4">
-                  <h2 className="m-0 font-display text-h4 font-semibold text-ink">{store.name}</h2>
-                  {store.description ? <p className="m-0 flex-1 text-ui text-ink-2">{store.description}</p> : null}
-                  {store.types?.length ? (
-                    <div className="flex flex-wrap gap-2">
-                      {store.types.map((type) => (
-                        <Badge key={type}>{type}</Badge>
-                      ))}
-                    </div>
-                  ) : null}
-                  {href !== '#' ? (
-                    <ExternalLink
-                      href={href}
-                      rel="sponsored"
-                      className={buttonClasses({ variant: 'secondary', className: 'self-start' })}
-                    >
-                      {t('store.visitStore')}
-                      <svg viewBox="0 0 16 16" className="size-4" fill="none" aria-hidden="true">
-                        <path d="M6.5 3.5h-3v9h9v-3M9.5 3.5h3v3M12.5 3.5 7.5 8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      <span className="sr-only">{t('plans.newTab')}</span>
-                    </ExternalLink>
-                  ) : null}
-                </Card>
-              );
-            })}
-          </ul>
+          <input type="search" enterKeyHint="done" autoComplete="off" maxLength={80} value={article} onChange={(event) => setArticle(event.target.value)} />
+        </Field>
+      </div>
 
-          {/* Mention d'affiliation : seulement quand des liens d'affiliation sont affichés. */}
-          <aside className="grid gap-1 border-t border-line pt-4 text-meta text-ink-2">
-            <p className="m-0">{t('store.disclaimer')}</p>
-            <Link href="/transparency" className="justify-self-start text-accent-text underline underline-offset-2">
-              {t('footer.transparency')}
-            </Link>
-          </aside>
-        </>
-      )}
+      <p role="status" className="m-0 text-ui text-ink-2">
+        {t('count', { count: shops.length })}
+      </p>
+
+      <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {shops.map((shop) => {
+          const partner = isAffiliated(country, shop);
+          const searching = Boolean(article.trim() && shop.search);
+          return (
+            <Card as="li" key={shop.id} className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="m-0 font-display text-h4 font-semibold text-ink">{shop.name}</h2>
+                {partner ? <Badge>{t('affiliateLink')}</Badge> : null}
+              </div>
+              <p className="m-0 flex-1 text-ui text-ink-2">{shop.aisles.map((code) => t(`aisles.${code}`)).join(' · ')}</p>
+              <ExternalLink
+                href={affiliateHref(country, shop, shopHref(shop, article))}
+                rel={partner ? 'sponsored' : undefined}
+                shareOrigin={partner}
+                className={buttonClasses({ variant: 'secondary', className: 'self-start' })}
+              >
+                {t(searching ? 'searchStore' : 'visitStore')}
+                <span className="sr-only">
+                  {' '}
+                  {shop.name} {tPlans('newTab')}
+                </span>
+              </ExternalLink>
+            </Card>
+          );
+        })}
+      </ul>
+
+      <aside className="grid max-w-[68ch] gap-2 border-t border-line pt-4 text-meta text-ink-2">
+        {affiliated.length > 0 ? <p className="m-0">{t('disclaimer')}</p> : null}
+        {affiliated.some((shop) => shop.id === 'amazon') ? <p className="m-0">{t('buy.amazonStatement')}</p> : null}
+        <p className="m-0">{t('advice')}</p>
+        <Link href="/transparency" className="inline-flex min-h-6 items-center justify-self-start text-accent-text underline underline-offset-2 pointer-coarse:min-h-11">
+          {tFooter('transparency')}
+        </Link>
+      </aside>
     </div>
   );
 }

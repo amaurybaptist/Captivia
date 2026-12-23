@@ -865,7 +865,8 @@
     "dangers": "Hazards",
     "guides": "Habitat guides",
     "quiz": "Quiz",
-    "accessibility": "Accessibility"
+    "accessibility": "Accessibility",
+    "shop": "Shop"
   },
   "nav": {
     "species": "Species",
@@ -1806,28 +1807,33 @@
     }
   },
   "store": {
-    "allCategories": "All types",
-    "categoryAmphibian": "Amphibians",
-    "categoryArachnid": "Arachnids",
-    "categoryBird": "Birds",
-    "categoryFish": "Fish",
-    "categoryInsect": "Insects",
-    "categoryMammal": "Mammals",
-    "categoryReptile": "Reptiles",
-    "disclaimer": "Affiliate links: purchasing via these links supports Captivia. Prices remain the same for you.",
-    "filterByCategory": "Filter by animal type",
-    "forSpecies": "Stores suited to this species",
-    "subtitle": "Partner links for food and equipment suited to your pet.",
-    "title": "Shop",
+    "pageTitle": "Shops",
+    "lead": "Online shops where you can find equipment, food and accessories for your animals.",
+    "country": "Country",
+    "aisle": "Department",
+    "allAisles": "All departments",
+    "aisles": {
+      "mammals": "Mammals",
+      "birds": "Birds",
+      "aquarium": "Aquariums",
+      "terrarium": "Terrariums"
+    },
+    "article": "Item to look for",
+    "articleHint": "For example “{example}”. The buttons then open that search.",
+    "count": "{count, plural, one {# shop} other {# shops}}",
     "visitStore": "Visit site",
-    "pageTitle": "Partner shops",
-    "lead": "Shops chosen for your animals’ food and equipment.",
-    "loadError": "The shops could not be loaded.",
-    "emptyTitle": "No partner shops yet",
-    "emptyBenefit": "In the meantime, each species guide details the food and equipment that suit it.",
-    "emptyAction": "Browse species guides",
-    "noMatchTitle": "No shops for this type of animal",
-    "noMatchBenefit": "Choose “All types” to see every shop."
+    "searchStore": "Search for the item",
+    "affiliateLink": "Affiliate link",
+    "disclaimer": "Affiliate links: if you buy through these links, Captivia earns a commission. The price is the same for you.",
+    "advice": "Compare price, delivery and reviews before ordering. The sale is concluded with the shop.",
+    "buy": {
+      "label": "{shop}: search for “{item}” (new tab)",
+      "note": "Each link opens a search for the item on {shop}. Check the size and material advised here before ordering.",
+      "affiliateNote": "Affiliate links: if you buy from {shop} through these links, Captivia earns a commission. The price is the same for you.",
+      "others": "See other shops",
+      "where": "Where to buy this equipment",
+      "amazonStatement": "As an Amazon Associate I earn from qualifying purchases."
+    }
   },
   "subscription": {
     "monthly": "Monthly",
@@ -1856,7 +1862,7 @@
   "transparency": {
     "affiliateIndependence": "Equipment and food recommendations depend on the needs of the species, not on commission rates.",
     "affiliateLabelled": "If affiliate links are offered, they are marked “Affiliate link” or accompanied by a nearby notice, and the programme concerned is named.",
-    "affiliatePartners": "No affiliate links are shown today. Partner shops, if any, are listed in the <link>Shop</link>.",
+    "affiliatePartners": "Captivia is an affiliate of {shops}. Their links are marked “Affiliate link” in the <link>Shop</link> and in equipment lists.",
     "affiliateSamePrice": "The price is the same whether or not you use our link.",
     "affiliateTitle": "Partner links",
     "backHome": "Back to home",
@@ -1882,7 +1888,7 @@
     "openDataMore": "See sources and licences",
     "openDataTitle": "Open data",
     "title": "Transparency and affiliation",
-    "affiliateNone": "No affiliate links are shown today, and no partner shops are listed."
+    "affiliateNone": "No affiliate links are shown today: the links in the <link>Shop</link> and in equipment lists earn Captivia nothing."
   },
   "seo": {
     "accountDeletionDescription": "How to delete your Captivia account and personal data, in the app or by email.",
@@ -1900,7 +1906,7 @@
     "speciesWildDescription": "{name}: diet, where it lives and behaviour in the wild, with a source for each point.",
     "speciesFallbackDescription": "A practical species guide: habitat, feeding, behaviour, health and legislation.",
     "speciesTitle": "Species guide",
-    "storeDescription": "Equipment, food and accessories recommended for the needs of each species, with clearly labelled affiliate links.",
+    "storeDescription": "Online shops by country and department for your animals’ equipment, food and accessories. Affiliate links are labelled.",
     "storeTitle": "Store",
     "agendaTitle": "Care agenda",
     "verifyEmailTitle": "Email address verification",

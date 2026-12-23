@@ -12,6 +12,7 @@ const OPEN_PAGES = [
   ...(isShipped('dangers') ? ([{ key: 'dangers', path: '/dangers' }] as const) : []),
   { key: 'guides', path: '/guides' },
   { key: 'quiz', path: '/jeu' },
+  { key: 'shop', path: '/magasin' },
 ] as const;
 
 const LEGAL_PAGES = [
@@ -48,8 +49,8 @@ function FooterNav({ id, title, links, children }: { id: string; title: string; 
 
 /**
  * Pied de page global : colophon du carnet — marque et une ligne de description, pages ouvertes à
- * tous, liens légaux en colonnes et copyright en mono. Aucune mention d'affiliation : aucun lien
- * affilié n'est affiché (elle accompagne les liens eux-mêmes, cf. magasin).
+ * tous, liens légaux en colonnes et copyright en mono. Aucune mention d'affiliation : elle
+ * accompagne les liens eux-mêmes (`components/shop`).
  *
  * Sans `'use client'` ni `async` : rendu côté serveur dans le layout `(marketing)`, mais aussi
  * importable depuis `error.tsx` (composant client), d'où `useTranslations` plutôt que `getTranslations`.

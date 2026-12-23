@@ -48,7 +48,7 @@ export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegisla
     ...(wild ? [] : [{ id: 'health', label: t('species.health'), content: <SpeciesHealthTab speciesHealth={speciesHealth} /> }]),
     { id: 'food', label: t('species.food'), content: <SpeciesFoodTab species={species} speciesFood={speciesFood} /> },
     ...(!wild && speciesEquipment && usefulEquipment(speciesEquipment.recommendations).length > 0
-      ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} /> }]
+      ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} category={species?.profile?.category} /> }]
       : []),
     { id: 'legislation', label: t('species.legal'), content: <SpeciesLegislationTab speciesLegislation={speciesLegislation} latin={latin} euInvasive={species?.euInvasive} /> },
   ];

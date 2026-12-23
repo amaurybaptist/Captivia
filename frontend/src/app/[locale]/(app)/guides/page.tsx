@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react';
 import { DangersLink } from '@/components/dangers/DangersLink';
 import { GuideChecklist } from '@/components/guides/GuideChecklist';
 import { HabitatPlan, parseHabitatDimensions } from '@/components/guides/HabitatPlan';
+import { ShopsLink } from '@/components/shop/BuyLinks';
 import { SpeciesName } from '@/components/species/SpeciesName';
 import { LivingZones } from '@/components/guides/LivingZones';
 import { WorkshopGuide, workshopCategory } from '@/components/guides/WorkshopGuide';
@@ -23,6 +24,7 @@ import { GUIDE_CATEGORIES, guideCategoryForSpecies, guideChoicesForSpecies, guid
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { getHabitatSpecies } from '@/lib/habitat/studio/species';
 import { speciesPath } from '@/lib/platform';
+import type { Aisle } from '@/lib/shop/shops';
 import { normalizeSpeciesResult, speciesDisplayName, type SpeciesSummary } from '@/lib/species';
 import { BehaviorSection, EquipmentSection, FeedingSection, HabitatSection } from '../species/[id]/_components/sections';
 import { WildBehaviorSection, WildFeedingSection, WildHabitatSection, WildNotice, hasWildBehavior, hasWildFeeding, hasWildHabitat } from '../species/[id]/_components/wild';
@@ -281,7 +283,7 @@ function GuideView() {
                     documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />
                   ) : null}
                   {!workshop && !atHome && !documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="m-0 text-ink-2">{t('guides.noDimensions')}</p> : null}
-                  {equipment ? <EquipmentSection equipment={equipment} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
+                  {equipment ? <EquipmentSection equipment={equipment} category={current.species.profile?.category} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
                   {sourced(current.species.behavior) ? <BehaviorSection behavior={current.species.behavior!} /> : null}
                   {sourced(current.species.feeding) ? <FeedingSection feeding={current.species.feeding!} /> : null}
                 </>
@@ -317,6 +319,7 @@ function GuideView() {
                       <section aria-labelledby="guide-checklist" className="grid gap-3">
                         <h3 id="guide-checklist" className="m-0 text-h3">{t('guides.checklist')}</h3>
                         <GuideChecklist storageKey={`${category}${id ? `-${id}` : ''}`} lines={lines} />
+                        <p className="m-0 text-ui"><ShopsLink aisle={GUIDE_AISLE[category]}>{t('store.buy.where')}</ShopsLink></p>
                       </section>
                     )}
                   </div>
@@ -362,6 +365,11 @@ function GuideView() {
 const DANGER_GROUP: Partial<Record<GuideCategory, 'dog' | 'cat' | 'rodent' | 'rabbit' | 'bird' | 'reptile' | 'amphibian' | 'fish' | 'invertebrate'>> = {
   dogs: 'dog', cats: 'cat', rodents: 'rodent', rabbits: 'rabbit', birds: 'bird', reptiles: 'reptile', amphibians: 'amphibian',
   freshwater: 'fish', marine: 'fish', insects: 'invertebrate', arachnids: 'invertebrate',
+};
+
+const GUIDE_AISLE: Record<GuideCategory, Aisle> = {
+  dogs: 'mammals', cats: 'mammals', rodents: 'mammals', rabbits: 'mammals', mammals: 'mammals', birds: 'birds', reptiles: 'terrarium',
+  amphibians: 'terrarium', freshwater: 'aquarium', marine: 'aquarium', insects: 'terrarium', arachnids: 'terrarium',
 };
 
 const GUIDE_KIND: Record<GuideCategory, SilhouetteKind> = {
