@@ -132,7 +132,7 @@ const flank = (belly: Rgb, back: Rgb, up: number, from: number): Rgb => mix(bell
  * Python royal : fond brun-noir, taches fauves arrondies sur les flancs, qui rejoignent parfois le dos, ventre
  * crème. Les taches varient en longueur et en hauteur : à intervalles réguliers, elles feraient des anneaux.
  */
-const BALL_PYTHON = { dark: rgb('#2a1f18'), tan: rgb('#a07a4a'), pale: rgb('#c4a271'), belly: rgb('#e0d6bf') };
+const BALL_PYTHON = { ground: rgb('#2a1f18'), tan: rgb('#a07a4a'), pale: rgb('#c4a271'), belly: rgb('#e0d6bf') };
 const ballPython: Paint = (t, up) => {
   const at = t * 19 + noise(t * 9, 1, 5) * 0.8;
   const cell = Math.floor(at);
@@ -141,7 +141,7 @@ const ballPython: Paint = (t, up) => {
   const inside = 1 - Math.hypot((at - cell - 0.5) / (0.36 + vary * 0.12), (up - 0.12) / reach);
   const blotch = Math.min(1, Math.max(0, inside * 3.2));
   const tan = mix(BALL_PYTHON.pale, BALL_PYTHON.tan, Math.min(1, Math.max(0, inside * 1.6)));
-  const skin = t < 0.05 ? BALL_PYTHON.dark : mix(BALL_PYTHON.dark, tan, blotch);
+  const skin = t < 0.05 ? BALL_PYTHON.ground : mix(BALL_PYTHON.ground, tan, blotch);
   return flank(BALL_PYTHON.belly, skin, (up + 0.62) * 5, 0);
 };
 
