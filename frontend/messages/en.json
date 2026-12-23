@@ -3650,6 +3650,7 @@
       "burrowing": "Deep substrate for digging"
     },
     "dimensions": {
+      "adjust": "Size",
       "legend": "Inside dimensions",
       "width": "Length",
       "depth": "Depth",
@@ -3684,7 +3685,7 @@
       "pause": "Pause water",
       "play": "Animate water",
       "shuffle": "Shuffle layout",
-      "hint": "Drag to rotate the view. Tap a number to see what that item is for.",
+      "hint": "Drag to rotate the view; scroll or pinch to zoom. Tap a number to see what that item is for.",
       "unavailable": "The 3D view does not work on this device. The scale plan shows the same layout.",
       "closeDetail": "Close details"
     },

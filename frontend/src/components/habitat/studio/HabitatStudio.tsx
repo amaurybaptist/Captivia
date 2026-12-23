@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Copy, ImageDown, Minus, Pause, Play, Plus, Printer, Share2, Shuffle, X } from 'lucide-react';
+import { Copy, ImageDown, Pause, Play, Printer, Ruler, Share2, Shuffle, X } from 'lucide-react';
 import { Alert, Button, ErrorBoundary, ExternalLink, SectionHeader, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { isGuestUser } from '@/lib/guest';
@@ -28,7 +28,7 @@ import { HABITAT_RULES, HABITAT_SPECIES, HABITAT_SPECIES_IDS, getHabitatSpecies,
 import { CHECKLIST_GROUPS, type Dimensions, type SceneItem, type Vec3 } from '@/lib/habitat/studio/types';
 import { SceneLoading, webglAvailable } from './SceneLoading';
 import { StudioChecklist, useQuantityLabel } from './StudioChecklist';
-import { StudioControls } from './StudioControls';
+import { DimensionsPanel, StudioControls } from './StudioControls';
 import { StudioEditor } from './StudioEditor';
 import { StudioPlan } from './StudioPlan';
 import { StudioProjects } from './StudioProjects';
@@ -85,7 +85,8 @@ export default function HabitatStudio() {
   const [showMarkers, setShowMarkers] = useState(true);
   const [editing, setEditing] = useState(false);
   const [view, setView] = useState<{ name: SceneView; key: number }>({ name: 'three-quarter', key: 0 });
-  const [zoom, setZoom] = useState({ step: 0, key: 0 });
+  const [sizeOpen, setSizeOpen] = useState(false);
+  const sizeButton = useRef<HTMLButtonElement>(null);
   const [notice, setNotice] = useState('');
   const native = useIsNative();
   const printPlan = useRef<HTMLDivElement>(null);
@@ -267,6 +268,11 @@ export default function HabitatStudio() {
     setActive(id);
     setNotice('');
   };
+  const toggleSize = () => {
+    setSizeOpen(!sizeOpen);
+    // Ouvert, le panneau tient à l'écran avec la cuve : la page remonte la scène sous la barre du haut.
+    if (!sizeOpen) requestAnimationFrame(() => stage.current?.scrollIntoView?.({ behavior: motionAllowed ? 'smooth' : 'auto', block: 'start' }));
+  };
   const showInScene = (id: string) => {
     if (!sceneFailed) setMode('3d');
     setShowMarkers(true);
@@ -364,53 +370,72 @@ export default function HabitatStudio() {
 
       <div className="habitat-studio-bench">
         <div className="habitat-studio-stage">
-          <figure ref={stage} className="habitat-studio-frame m-0" data-layout={species.layout} data-place={placeOfHabitat(species)}>
-            {sceneOn ? (
-              <ErrorBoundary fallback={<div className="p-6">{plan}</div>}>
-                <StudioScene
-                  species={species}
-                  dimensions={dimensions}
-                  sizing={sizing}
-                  items={items}
-                  markers={showMarkers ? markers : []}
-                  tags={showMarkers ? tags : []}
-                  measures={showMarkers ? measures : null}
-                  activeItemId={active}
-                  onSelect={select}
-                  onMove={premium && editing ? (id, position) => { const item = items.find((entry) => entry.id === id); if (item) editItem({ ...item, position }, false); } : undefined}
-                  view={view}
-                  zoom={zoom}
-                  animate={animate}
-                  animals={Math.min(population?.min ?? 1, 12)}
-                  onCapture={keepCapture}
-                  onFailure={() => {
-                    setSceneFailed(true);
-                    setMode('plan');
-                  }}
-                />
-              </ErrorBoundary>
-            ) : (
-              <div className="p-4 sm:p-8">{plan}</div>
-            )}
-            {selected ? (
-              <figcaption className="habitat-studio-card" aria-live="polite">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="m-0 font-display text-h4 text-ink">
-                    {numbers.has(selected.id) ? <span className="mr-2 font-mono text-ui text-accent-text">{numbers.get(selected.id)}</span> : null}
-                    {t(`items.${selected.code}.name`)}
-                  </p>
-                  <button type="button" className="-m-2 grid size-11 shrink-0 place-items-center text-ink-2 hover:text-ink" aria-label={t('scene.closeDetail')} onClick={() => select(null)}>
-                    <X size={18} aria-hidden="true" />
-                  </button>
+          <figure ref={stage} className="habitat-studio-frame m-0" data-sizing={sizeOpen || undefined} data-layout={species.layout} data-place={placeOfHabitat(species)}>
+            <div className="habitat-studio-view">
+              {sceneOn ? (
+                <ErrorBoundary fallback={<div className="p-6">{plan}</div>}>
+                  <StudioScene
+                    species={species}
+                    dimensions={dimensions}
+                    sizing={sizing}
+                    items={items}
+                    markers={showMarkers ? markers : []}
+                    tags={showMarkers ? tags : []}
+                    measures={showMarkers ? measures : null}
+                    activeItemId={active}
+                    onSelect={select}
+                    onMove={premium && editing ? (id, position) => { const item = items.find((entry) => entry.id === id); if (item) editItem({ ...item, position }, false); } : undefined}
+                    view={view}
+                    animate={animate}
+                    animals={Math.min(population?.min ?? 1, 12)}
+                    onCapture={keepCapture}
+                    onFailure={() => {
+                      setSceneFailed(true);
+                      setMode('plan');
+                    }}
+                  />
+                </ErrorBoundary>
+              ) : (
+                <div className="habitat-studio-plan p-4 sm:p-8">{plan}</div>
+              )}
+              {selected ? (
+                <div className="habitat-studio-card" aria-live="polite">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="m-0 font-display text-h4 text-ink">
+                      {numbers.has(selected.id) ? <span className="mr-2 font-mono text-ui text-accent-text">{numbers.get(selected.id)}</span> : null}
+                      {t(`items.${selected.code}.name`)}
+                    </p>
+                    <button type="button" className="-m-2 grid size-11 shrink-0 place-items-center text-ink-2 hover:text-ink" aria-label={t('scene.closeDetail')} onClick={() => select(null)}>
+                      <X size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                  {selectedEntry?.quantity ? <p className="m-0 font-mono text-ui text-ink">{quantityLabel(selectedEntry)}</p> : null}
+                  <p className="m-0 text-ui text-ink-2">{t(`items.${selected.code}.why`)}</p>
+                  {selectedEntry?.source ? (
+                    <p className="m-0 text-meta">
+                      <ExternalLink href={selectedEntry.source}>{t('source', { host: sourceHost(selectedEntry.source) })}</ExternalLink>
+                    </p>
+                  ) : null}
                 </div>
-                {selectedEntry?.quantity ? <p className="m-0 font-mono text-ui text-ink">{quantityLabel(selectedEntry)}</p> : null}
-                <p className="m-0 text-ui text-ink-2">{t(`items.${selected.code}.why`)}</p>
-                {selectedEntry?.source ? (
-                  <p className="m-0 text-meta">
-                    <ExternalLink href={selectedEntry.source}>{t('source', { host: sourceHost(selectedEntry.source) })}</ExternalLink>
-                  </p>
-                ) : null}
-              </figcaption>
+              ) : null}
+            </div>
+            {/* Petits écrans : les réglages sont sous la scène, la taille se change donc ici, la cuve sous les yeux. */}
+            <button ref={sizeButton} type="button" className="habitat-studio-size noprint" aria-expanded={sizeOpen} aria-controls="habitat-size" onClick={toggleSize}>
+              <Ruler size={16} aria-hidden="true" />
+              {t('dimensions.adjust')}
+            </button>
+            {sizeOpen ? (
+              <DimensionsPanel
+                id="habitat-size"
+                className="noprint"
+                species={species}
+                dimensions={dimensions}
+                onDimensions={setDimensions}
+                onClose={() => {
+                  setSizeOpen(false);
+                  sizeButton.current?.focus();
+                }}
+              />
             ) : null}
           </figure>
 
@@ -427,12 +452,6 @@ export default function HabitatStudio() {
                     {t(`scene.views.${viewName}`)}
                   </Button>
                 ))}
-                <Button size="sm" variant="secondary" className="px-2.5" aria-label={t('scene.zoomIn')} title={t('scene.zoomIn')} onClick={() => setZoom((z) => ({ step: 1, key: z.key + 1 }))}>
-                  <Plus size={16} aria-hidden="true" />
-                </Button>
-                <Button size="sm" variant="secondary" className="px-2.5" aria-label={t('scene.zoomOut')} title={t('scene.zoomOut')} onClick={() => setZoom((z) => ({ step: -1, key: z.key + 1 }))}>
-                  <Minus size={16} aria-hidden="true" />
-                </Button>
                 <button type="button" className={toggle} aria-pressed={showMarkers} onClick={() => setShowMarkers((value) => !value)}>
                   {t('scene.markers')}
                 </button>

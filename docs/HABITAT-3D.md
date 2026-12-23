@@ -76,6 +76,21 @@ Règles de prudence :
   sinon la scène ne se redessine qu'à la demande.
 - Le lien partagé ne contient que l'espèce, les dimensions et la variante : ni animal, ni note.
 
+## Commandes de la scène
+
+| Geste | Effet |
+| --- | --- |
+| Souris qui glisse, un doigt vers le côté | tourner autour de la cuve, y compris en partant d'un repère |
+| Molette, pincement (écran ou pavé tactile) | se rapprocher de ce qu'on vise ; en s'éloignant, la cuve revient entière et centrée |
+| Deux doigts qui montent ou descendent | incliner la vue |
+| Un doigt vers le haut ou le bas | faire défiler la page |
+| Boutons « Rapprocher » et « Éloigner » | même effet que la molette, pour le clavier ou un seul doigt (WCAG 2.5.1) |
+
+- La page garde la molette quand le geste a commencé hors de la scène, ou quand la cuve est déjà entière.
+- Sous 1 024 px, « Dimensions », en haut à droite de la scène, attache Longueur, Profondeur et Hauteur sous la
+  cuve, avec l'avis sur la taille : tout tient à l'écran. Au bureau, ces réglages sont à côté de la scène.
+- Le jeu « Qu'est-ce qui cloche ? » a les mêmes gestes : ils sont dans `StudioScene.tsx`.
+
 ## Projets enregistrés
 
 | Méthode | Route | Rôle |

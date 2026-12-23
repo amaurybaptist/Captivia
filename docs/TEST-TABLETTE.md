@@ -125,7 +125,7 @@ faire une partie depuis l'ordinateur. Pour le reste, demander à la personne qui
 | 11 | Garde → créer un lien → Partager | Le lien part ; ouvert dans Chrome, la page de garde est complète |
 | 12 | Page de garde → appeler | L'application Téléphone s'ouvre avec le numéro (ou Android dit qu'aucune app ne convient) |
 | 13 | Fiche → Télécharger les données, puis « J'ai déjà un carnet Captivia » | Le sélecteur de fichiers Android voit le fichier, l'aperçu est juste, l'animal est créé ou la limite d'un animal est expliquée |
-| 14 | Atelier : tourner, pincer, changer d'espèce dix fois | Fluide, pas de chauffe marquée, pas d'écran noir |
+| 14 | Atelier : tourner d'un doigt, pincer, incliner à deux doigts, régler les trois « Dimensions », faire défiler la page un doigt sur la cuve, changer d'espèce dix fois | Fluide, la cuve reste visible pendant les réglages, pas de chauffe marquée, pas d'écran noir |
 | 15 | Mettre l'app en arrière-plan dix minutes, revenir | Même page, scène 3D toujours visible |
 | 16 | Écran partagé avec une autre app, puis fenêtre étroite | Mise en page correcte dans les deux tailles |
 | 17 | Taille de police Android au maximum | Tout reste lisible et atteignable |

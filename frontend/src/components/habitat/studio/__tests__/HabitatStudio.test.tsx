@@ -62,6 +62,21 @@ describe('HabitatStudio', () => {
     expect(field('Longueur')).toHaveValue(90);
   });
 
+  it('sur téléphone : « Dimensions » ouvre les trois réglages sous la scène, Échap les referme', async () => {
+    mockSearch = 'espece=leopard&l=120&p=60&h=60';
+    await open();
+    const button = screen.getByRole('button', { name: 'Dimensions' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(button);
+    const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+    fireEvent.change(within(panel).getByRole('slider', { name: 'Longueur' }), { target: { value: '60' } });
+    expect(within(panel).getByText('Trop petit')).toBeInTheDocument();
+    expect(within(panel).getByText('60 × 60 × 60 cm')).toBeInTheDocument();
+    fireEvent.keyDown(within(panel).getByRole('slider', { name: 'Longueur' }), { key: 'Escape' });
+    expect(panel).not.toBeInTheDocument();
+    expect(button).toHaveFocus();
+  });
+
   it('une saisie incomplète attend la sortie du champ, puis reste dans les bornes', async () => {
     await open();
     fireEvent.change(field('Hauteur'), { target: { value: '9000' } });

@@ -3650,6 +3650,7 @@
       "burrowing": "Sol à creuser"
     },
     "dimensions": {
+      "adjust": "Dimensions",
       "legend": "Dimensions intérieures",
       "width": "Longueur",
       "depth": "Profondeur",
@@ -3684,7 +3685,7 @@
       "pause": "Figer l’eau",
       "play": "Animer l’eau",
       "shuffle": "Autre disposition",
-      "hint": "Faites glisser pour tourner autour de la cuve. Touchez un numéro pour savoir à quoi sert l’élément.",
+      "hint": "Faites glisser pour tourner autour de la cuve ; la molette ou deux doigts rapprochent. Touchez un numéro pour savoir à quoi sert l’élément.",
       "unavailable": "La vue 3D ne fonctionne pas sur cet appareil. Le plan coté montre la même disposition.",
       "closeDetail": "Fermer le détail"
     },

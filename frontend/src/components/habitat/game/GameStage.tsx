@@ -3,7 +3,6 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Minus, Plus } from 'lucide-react';
 import { Button, ErrorBoundary, buttonClasses } from '@/components/ui';
 import { placeOfHabitat } from '@/lib/place';
 import { anchorOf, sceneOf, topicOfItem, type GameScene } from '@/lib/habitat/game/state';
@@ -83,7 +82,6 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
   const text = useGameText();
   const motionAllowed = useMotionAllowed();
   const [view, setView] = useState<{ name: SceneView; key: number }>({ name: 'three-quarter', key: 0 });
-  const [zoom, setZoom] = useState({ step: 0, key: 0 });
   const [veil, setVeil] = useState<string | null>(null);
   const capture = useRef<(() => Promise<Blob | null>) | null>(null);
   const keepCapture = useCallback((take: (() => Promise<Blob | null>) | null) => {
@@ -151,7 +149,6 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
               activeItemId={null}
               onSelect={touch}
               view={view}
-              zoom={zoom}
               animate={motionAllowed}
               animals={habitat.company ?? 1}
               onCapture={keepCapture}
@@ -172,12 +169,6 @@ export function GameStage({ supported, plan, onPlan, onFailure, habitat, marks, 
         <div className="habitat-game-tools noprint" role="group" aria-label={studio('scene.toolbar')}>
           {sceneOn ? (
             <>
-              <Button size="sm" variant="secondary" className="px-2.5" aria-label={studio('scene.zoomIn')} title={studio('scene.zoomIn')} onClick={() => setZoom((z) => ({ step: 1, key: z.key + 1 }))}>
-                <Plus size={16} aria-hidden="true" />
-              </Button>
-              <Button size="sm" variant="secondary" className="px-2.5" aria-label={studio('scene.zoomOut')} title={studio('scene.zoomOut')} onClick={() => setZoom((z) => ({ step: -1, key: z.key + 1 }))}>
-                <Minus size={16} aria-hidden="true" />
-              </Button>
               {(['front', 'top', 'three-quarter'] as const).map((name) => (
                 <Button key={name} size="sm" variant="secondary" onClick={() => setView((previous) => ({ name, key: previous.key + 1 }))}>
                   {studio(`scene.views.${name}`)}

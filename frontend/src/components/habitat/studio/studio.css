@@ -7,10 +7,16 @@
   border-radius: var(--radius-card);
   background: var(--tint, var(--sunken));
 }
+/* La scène et ce qui se pose dessus ; le panneau des dimensions s'attache dessous. */
+.habitat-studio-view {
+  position: relative;
+}
 .habitat-studio-canvas {
   position: relative;
   width: 100%;
   height: clamp(20rem, 58svh, 38rem);
+  /* Un doigt vers le haut fait défiler la page, vers le côté il tourne la cuve. Les commandes 3D posent `none` en ligne. */
+  touch-action: pan-y !important;
 }
 .habitat-studio-canvas canvas {
   display: block;
@@ -18,6 +24,85 @@
 }
 .habitat-studio-canvas canvas:active {
   cursor: grabbing;
+}
+
+/* Commandes posées sur la scène, en haut : zoom à gauche, dimensions à droite. */
+.habitat-studio-zoom {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.habitat-studio-zoom button,
+.habitat-studio-size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.habitat-studio-zoom button + button {
+  border-left: 1px solid var(--line);
+}
+.habitat-studio-zoom button:hover {
+  color: var(--ink);
+  background: var(--sunken);
+}
+.habitat-studio-zoom button:focus-visible {
+  outline-offset: -3px;
+}
+.habitat-studio-size {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.habitat-studio-size[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.habitat-studio-sizes {
+  --dimension-label: 5.75rem;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .habitat-studio-size,
+  .habitat-studio-sizes {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .habitat-studio-plan {
+    padding-top: 64px;
+  }
 }
 
 /* Bureau : la scène et, à côté, ses réglages. */
@@ -48,8 +133,14 @@
     height: clamp(15rem, 40svh, 26rem);
   }
 }
-@media (max-width: 1023px) and (min-height: 600px) {
+@media (max-width: 1023px) {
   .habitat-studio-frame {
+    scroll-margin-top: 0;
+  }
+}
+@media (max-width: 1023px) and (min-height: 600px) {
+  /* Dimensions ouvertes, la cuve et ses réglages ne font qu'un : rien à garder en vue pendant qu'on lit la suite. */
+  .habitat-studio-frame:not([data-sizing]) {
     position: sticky;
     top: calc(56px + env(safe-area-inset-top, 0px) + 8px);
     z-index: 20;

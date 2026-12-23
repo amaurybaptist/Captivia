@@ -3650,6 +3650,7 @@
       "burrowing": "Suelo para excavar"
     },
     "dimensions": {
+      "adjust": "Medidas",
       "legend": "Dimensiones interiores",
       "width": "Largo",
       "depth": "Fondo",
@@ -3684,7 +3685,7 @@
       "pause": "Detener el agua",
       "play": "Animar el agua",
       "shuffle": "Otra disposición",
-      "hint": "Arrastra para girar alrededor del recinto. Toca un número y verás para qué sirve el elemento.",
+      "hint": "Arrastra para girar alrededor del recinto; acércate con la rueda o con dos dedos. Toca un número y verás para qué sirve el elemento.",
       "unavailable": "La vista 3D no funciona en este dispositivo. El plano acotado muestra la misma disposición.",
       "closeDetail": "Cerrar el detalle"
     },

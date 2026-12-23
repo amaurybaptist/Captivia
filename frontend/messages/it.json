@@ -3650,6 +3650,7 @@
       "burrowing": "Substrato da scavare"
     },
     "dimensions": {
+      "adjust": "Misure",
       "legend": "Dimensioni interne",
       "width": "Lunghezza",
       "depth": "Profondità",
@@ -3684,7 +3685,7 @@
       "pause": "Ferma l’acqua",
       "play": "Anima l’acqua",
       "shuffle": "Altra disposizione",
-      "hint": "Trascina per girare intorno all’habitat. Tocca un numero per sapere a cosa serve quell’elemento.",
+      "hint": "Trascina per girare intorno all’habitat; con la rotellina o due dita ti avvicini. Tocca un numero per sapere a cosa serve quell’elemento.",
       "unavailable": "La vista 3D non funziona su questo dispositivo. La pianta quotata mostra la stessa disposizione.",
       "closeDetail": "Chiudi i dettagli"
     },

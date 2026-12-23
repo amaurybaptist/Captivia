@@ -3650,6 +3650,7 @@
       "burrowing": "Tiefer Bodengrund zum Graben"
     },
     "dimensions": {
+      "adjust": "Maße",
       "legend": "Innenmaße",
       "width": "Länge",
       "depth": "Tiefe",
@@ -3684,7 +3685,7 @@
       "pause": "Wasser anhalten",
       "play": "Wasser bewegen",
       "shuffle": "Andere Anordnung",
-      "hint": "Ziehen Sie, um das Becken zu drehen. Tippen Sie auf eine Nummer, um zu erfahren, wozu das Element dient.",
+      "hint": "Ziehen Sie, um das Becken zu drehen; mit dem Mausrad oder zwei Fingern zoomen Sie. Tippen Sie auf eine Nummer, um zu erfahren, wozu das Element dient.",
       "unavailable": "Die 3D-Ansicht funktioniert auf diesem Gerät nicht. Der bemaßte Grundriss zeigt dieselbe Anordnung.",
       "closeDetail": "Details schließen"
     },

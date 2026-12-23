@@ -1,11 +1,12 @@
 'use client';
 
 /**
- * La scène 3D de l'atelier. Elle ne contient aucun texte : l'appelant fournit les repères déjà
- * traduits. Le canevas est décoratif pour les lecteurs d'écran, qui disposent de la même information
+ * La scène 3D de l'atelier. L'appelant fournit les repères déjà traduits. Le canevas est décoratif pour les lecteurs d'écran, qui disposent de la même information
  * dans la liste et le plan coté.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useTranslations } from 'next-intl';
+import { Minus, Plus } from 'lucide-react';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, Line, OrbitControls } from '@react-three/drei';
 import {
@@ -87,7 +88,6 @@ export interface StudioSceneProps {
   /** Mode édition : les décors non verrouillés se déplacent en glissant. */
   onMove?: (itemId: string, position: Vec3) => void;
   view: { name: SceneView; key: number };
-  zoom: { step: number; key: number };
   animate: boolean;
   animals: number;
   /** Reçoit la fonction qui photographie la scène, puis `null` au démontage. */
@@ -811,6 +811,9 @@ function measureLines(d: Dimensions): Record<'width' | 'depth' | 'height', { fro
 }
 
 const EDGE = 6;
+/** Place des boutons posés en haut de la scène, et largeur sous laquelle ils occupent toute la ligne. */
+const CONTROLS = { width: 108, height: 60 };
+const PHONE = 600;
 
 /**
  * Place les repères HTML sur la scène, à chaque image dessinée. Ils restent de vrais boutons dans la
@@ -832,15 +835,21 @@ function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDi
   }, [signature, layer, invalidate]);
   const projected = useMemo(() => new Vector3(), []);
   useFrame(({ camera, size }) => {
-    const list = boxes.current;
-    for (const box of list) {
+    const list: typeof boxes.current = [];
+    for (const box of boxes.current) {
       projected.copy(box.point).project(camera);
       box.x = ((projected.x + 1) / 2) * size.width;
       box.y = ((1 - projected.y) / 2) * size.height;
       const away = projected.z > 1 || box.x < -24 || box.y < -24 || box.x > size.width + 24 || box.y > size.height + 24;
       box.node.style.visibility = away ? 'hidden' : 'visible';
+      // Un repère sorti de l'image ne pousse pas ceux qu'on voit.
+      if (!away) list.push(box);
     }
-    for (let pass = 0; pass < 6; pass += 1) {
+    const phone = size.width < PHONE;
+    // Une colonne serrée contre un bord met plusieurs tours à se détendre ; sinon un ou deux suffisent.
+    let crowded = true;
+    for (let pass = 0; crowded && pass < 80; pass += 1) {
+      crowded = false;
       for (let i = 0; i < list.length; i += 1) {
         for (let j = i + 1; j < list.length; j += 1) {
           const a = list[i];
@@ -850,6 +859,7 @@ function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDi
           const px = (a.w + b.w) / 2 + 3 - Math.abs(dx);
           const py = (a.h + b.h) / 2 + 3 - Math.abs(dy);
           if (px <= 0 || py <= 0) continue;
+          crowded ||= px > 0.5 && py > 0.5;
           if (px < py) {
             const push = (px / 2) * (dx < 0 ? -1 : 1);
             a.x -= push;
@@ -863,7 +873,9 @@ function Projector({ points, layer }: { points: Point[]; layer: RefObject<HTMLDi
       }
       for (const box of list) {
         box.x = Math.min(size.width - box.w / 2 - EDGE, Math.max(box.w / 2 + EDGE, box.x));
-        box.y = Math.min(size.height - box.h / 2 - EDGE, Math.max(box.h / 2 + EDGE, box.y));
+        // Sous les commandes posées en haut : toute la largeur sur téléphone, le coin du zoom ailleurs.
+        const top = phone || box.x - box.w / 2 < CONTROLS.width ? CONTROLS.height : EDGE;
+        box.y = Math.min(size.height - box.h / 2 - EDGE, Math.max(box.h / 2 + top, box.y));
       }
     }
     for (const box of list) box.node.style.transform = `translate(${(box.x - box.w / 2).toFixed(1)}px, ${(box.y - box.h / 2).toFixed(1)}px)`;
@@ -879,8 +891,13 @@ const DIRECTIONS: Record<SceneView, Vector3> = {
   top: new Vector3(0, 1, 0.32),
 };
 
+/** Au plus près : un peu moins du tiers de la distance qui montre la cuve entière. */
+const CLOSEST = 0.3;
+/** Multiplie la distance à la cuve, vers le point visé (−1 à 1 dans l'image). Faux : déjà au bout. */
+type Zoomer = (factor: number, at?: { x: number; y: number }) => boolean;
+
 /** Recadre la cuve entière quand sa taille ou la fenêtre change, en gardant l'angle choisi. */
-function Framing({ dimensions: d, view, zoom, controls }: Pick<StudioSceneProps, 'dimensions' | 'view' | 'zoom'> & { controls: RefObject<OrbitControlsImpl | null> }) {
+function Framing({ dimensions: d, view, controls, zoomerRef }: Pick<StudioSceneProps, 'dimensions' | 'view'> & { controls: RefObject<OrbitControlsImpl | null>; zoomerRef: RefObject<Zoomer | null> }) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const { width, height } = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
@@ -898,6 +915,9 @@ function Framing({ dimensions: d, view, zoom, controls }: Pick<StudioSceneProps,
       const probe = new PerspectiveCamera(camera.fov, width / Math.max(1, height), 0.01, 100);
       const target = new Vector3(0, h * 0.5, 0);
       let distance = Math.hypot(w, h, z) * 2.4;
+      // Sur un téléphone, les commandes du haut prennent une ligne : la cuve se cadre dessous.
+      const ceiling = width < PHONE ? 1 - (2 * CONTROLS.height) / Math.max(200, height) : 0.93;
+      const middle = (ceiling - 0.93) / 2;
       const point = new Vector3();
       for (let pass = 0; pass < 14; pass += 1) {
         probe.position.copy(target).addScaledVector(direction, distance);
@@ -913,36 +933,54 @@ function Framing({ dimensions: d, view, zoom, controls }: Pick<StudioSceneProps,
         }
         const half = Math.tan((camera.fov * Math.PI) / 360) * distance;
         target.addScaledVector(new Vector3().setFromMatrixColumn(probe.matrixWorld, 0), ((left + right) / 2) * half * probe.aspect);
-        target.addScaledVector(new Vector3().setFromMatrixColumn(probe.matrixWorld, 1), ((bottom + top) / 2) * half);
-        distance *= Math.max((right - left) / 2 / 0.92, (top - bottom) / 2 / 0.93);
+        target.addScaledVector(new Vector3().setFromMatrixColumn(probe.matrixWorld, 1), ((bottom + top) / 2 - middle) * half);
+        distance *= Math.max((right - left) / 2 / 0.92, (top - bottom) / (ceiling + 0.93));
       }
       return { target, distance };
     },
     [camera.fov, corners, width, height, w, h, z],
   );
-  const reach = useRef(1);
-  const last = useRef({ view: -1, zoom: 0 });
+  const last = useRef(-1);
   useEffect(() => {
-    const reset = last.current.view !== view.key;
-    last.current.view = view.key;
+    const reset = last.current !== view.key;
+    last.current = view.key;
     const direction = reset ? DIRECTIONS[view.name].clone().normalize() : camera.position.clone().sub(controls.current?.target ?? new Vector3(0, h / 2, 0)).normalize();
     const { target, distance } = fitFrom(direction);
-    reach.current = distance;
     camera.position.copy(target).addScaledVector(direction, distance);
     controls.current?.target.copy(target);
     controls.current?.update();
     invalidate();
   }, [camera, controls, fitFrom, h, invalidate, view]);
+
+  // Rapprocher garde sous le doigt ou le curseur ce qu'on y regardait ; éloigner ramène à la cuve entière, jamais plus loin.
   useEffect(() => {
-    if (last.current.zoom === zoom.key) return;
-    last.current.zoom = zoom.key;
-    const target = controls.current?.target ?? new Vector3();
-    const offset = camera.position.clone().sub(target);
-    offset.setLength(Math.min(reach.current * 2.2, Math.max(reach.current * 0.35, offset.length() * (zoom.step > 0 ? 0.82 : 1.22))));
-    camera.position.copy(target).add(offset);
-    controls.current?.update();
-    invalidate();
-  }, [camera, controls, invalidate, zoom]);
+    zoomerRef.current = (factor, at) => {
+      const target = controls.current?.target;
+      if (!target) return false;
+      const offset = camera.position.clone().sub(target);
+      const distance = offset.length();
+      const direction = offset.normalize();
+      const whole = fitFrom(direction);
+      if (factor > 1 && distance > whole.distance * 0.998) return false;
+      const next = Math.min(whole.distance, Math.max(whole.distance * CLOSEST, distance * factor));
+      if (Math.abs(next - distance) < distance * 0.002) return false;
+      if (next > distance) target.lerp(whole.target, Math.min(1, (next - distance) / Math.max(1e-6, whole.distance - distance)));
+      else if (at) {
+        const half = Math.tan((camera.fov * Math.PI) / 360) * distance * (1 - next / distance);
+        target.addScaledVector(new Vector3().setFromMatrixColumn(camera.matrixWorld, 0), at.x * half * camera.aspect);
+        target.addScaledVector(new Vector3().setFromMatrixColumn(camera.matrixWorld, 1), at.y * half);
+        target.clamp(new Vector3(-w / 2, 0, -z / 2), new Vector3(w / 2, h, z / 2));
+      }
+      camera.position.copy(target).addScaledVector(direction, next);
+      controls.current?.update();
+      camera.updateMatrixWorld();
+      invalidate();
+      return true;
+    };
+    return () => {
+      zoomerRef.current = null;
+    };
+  }, [camera, controls, fitFrom, h, invalidate, w, z, zoomerRef]);
   return null;
 }
 
@@ -1024,9 +1062,17 @@ function Movable({ item, selected, onSelect, onMove, onDrag, children }: { item:
 }
 
 export default function StudioScene(props: StudioSceneProps) {
-  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, view, zoom, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
+  const { species, dimensions: d, sizing, items, markers, tags, measures, activeItemId, onSelect, onMove, view, animate, animals, onCapture, onFailure, lid, strongFlow } = props;
+  const t = useTranslations('habitatStudio.scene');
   const controls = useRef<OrbitControlsImpl | null>(null);
+  const zoomerRef = useRef<Zoomer | null>(null);
   const shell = useRef<HTMLDivElement>(null);
+  // Les commandes écoutent toute la scène : un geste parti d'un repère tourne aussi la cuve.
+  const [surface, setSurface] = useState<HTMLDivElement | null>(null);
+  const attach = useCallback((node: HTMLDivElement | null) => {
+    shell.current = node;
+    setSurface(node);
+  }, []);
   const [visible, setVisible] = useState(true);
   const [dragging, setDragging] = useState(false);
   const w = d.width / 100;
@@ -1048,6 +1094,14 @@ export default function StudioScene(props: StudioSceneProps) {
     ...(measures ? (['width', 'depth', 'height'] as const).map((side) => ({ key: `measure-${side}`, position: lines[side].at })) : []),
   ];
 
+  useZoomGestures(shell, zoomerRef, controls);
+
+  // Coupées sur-le-champ : attendre le rendu suivant laisserait la page partir avec le doigt.
+  const drag = (next: boolean) => {
+    if (controls.current) controls.current.enabled = !next;
+    setDragging(next);
+  };
+
   // Hors de l'écran, la scène ne consomme rien.
   useEffect(() => {
     const node = shell.current;
@@ -1058,7 +1112,7 @@ export default function StudioScene(props: StudioSceneProps) {
   }, []);
 
   return (
-    <div ref={shell} className="habitat-studio-canvas">
+    <div ref={attach} className="habitat-studio-canvas">
       <Canvas
         frameloop={moving ? 'always' : 'demand'}
         shadows="soft"
@@ -1080,7 +1134,7 @@ export default function StudioScene(props: StudioSceneProps) {
         }}
       >
         <Time animate={moving} />
-        <Framing dimensions={d} view={view} zoom={zoom} controls={controls} />
+        <Framing dimensions={d} view={view} controls={controls} zoomerRef={zoomerRef} />
         <ambientLight intensity={0.55} />
         <hemisphereLight args={['#fdf8ea', '#5d6b60', 0.75]} />
         <directionalLight
@@ -1114,7 +1168,7 @@ export default function StudioScene(props: StudioSceneProps) {
         {water !== null ? <Water dimensions={d} level={water} marine={species.layout === 'marine'} /> : null}
         {strongFlow && water !== null ? <StrongFlow items={items} dimensions={d} level={water} /> : null}
         {items.map((item) => (
-          <Movable key={item.id} item={item} selected={activeItemId === item.id} onSelect={() => onSelect(item.id)} onMove={onMove} onDrag={setDragging}>
+          <Movable key={item.id} item={item} selected={activeItemId === item.id} onSelect={() => onSelect(item.id)} onMove={onMove} onDrag={drag}>
             <ItemMesh item={item} water={aquatic || (species.layout === 'paludarium' && item.position[1] < (water ?? 0))} reach={Math.max(0.05, h - sizing.substrateCm / 100)} />
           </Movable>
         ))}
@@ -1125,6 +1179,7 @@ export default function StudioScene(props: StudioSceneProps) {
         <OrbitControls
           ref={controls}
           makeDefault
+          domElement={surface ?? undefined}
           enabled={!dragging}
           enablePan={false}
           enableZoom={false}
@@ -1133,7 +1188,6 @@ export default function StudioScene(props: StudioSceneProps) {
           maxPolarAngle={Math.PI / 2.02}
           rotateSpeed={0.7}
         />
-        <TouchScroll />
         <Capture onCapture={onCapture} />
       </Canvas>
       <div ref={layer} className="habitat-studio-layer">
@@ -1174,19 +1228,115 @@ export default function StudioScene(props: StudioSceneProps) {
             ))
           : null}
       </div>
+      {/* La molette et le pincement suffisent à presque tout le monde ; le clavier et un seul doigt passent par ici. */}
+      <div className="habitat-studio-zoom noprint">
+        <button type="button" aria-label={t('zoomIn')} title={t('zoomIn')} onClick={() => zoomerRef.current?.(0.75)}>
+          <Plus size={18} aria-hidden="true" />
+        </button>
+        <button type="button" aria-label={t('zoomOut')} title={t('zoomOut')} onClick={() => zoomerRef.current?.(1 / 0.75)}>
+          <Minus size={18} aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }
 
-/** Un doigt qui glisse vers le haut fait défiler la page ; vers le côté, il tourne la cuve. */
-function TouchScroll() {
-  const gl = useThree((state) => state.gl);
+/** Pause qui sépare deux gestes de molette. */
+const GESTURE_GAP_MS = 180;
+
+/**
+ * Molette, pavé tactile et pincement. La page garde la main tant que c'est elle qu'on fait défiler : un
+ * geste commencé ailleurs continue de la faire défiler, et une cuve déjà entière laisse passer la molette.
+ */
+function useZoomGestures(shell: RefObject<HTMLDivElement | null>, zoomerRef: RefObject<Zoomer | null>, controls: RefObject<OrbitControlsImpl | null>) {
   useEffect(() => {
-    const node = gl.domElement;
-    const frame = requestAnimationFrame(() => {
-      node.style.touchAction = 'pan-y';
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [gl]);
-  return null;
+    const node = shell.current;
+    if (!node) return;
+    const at = (x: number, y: number) => {
+      const box = node.getBoundingClientRect();
+      return { x: ((x - box.left) / box.width) * 2 - 1, y: 1 - ((y - box.top) / box.height) * 2 };
+    };
+
+    let pageScrolled = -Infinity;
+    let zoomed = -Infinity;
+    const elsewhere = (event: WheelEvent) => {
+      if (!node.contains(event.target as Node)) pageScrolled = event.timeStamp;
+    };
+    const wheel = (event: WheelEvent) => {
+      const pinch = event.ctrlKey; // Pincement sur un pavé tactile.
+      if (!pinch && event.timeStamp - pageScrolled < GESTURE_GAP_MS) {
+        pageScrolled = event.timeStamp;
+        return;
+      }
+      const lines = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? 400 : 1;
+      const delta = Math.max(-240, Math.min(240, event.deltaY * lines));
+      const moved = delta !== 0 && zoomerRef.current?.(Math.exp(delta * (pinch ? 0.01 : 0.0016)), at(event.clientX, event.clientY));
+      // Arrivé au bout, l'élan du même geste ne part pas dans la page.
+      if (moved || pinch || event.timeStamp - zoomed < GESTURE_GAP_MS) {
+        event.preventDefault();
+        zoomed = event.timeStamp;
+      }
+    };
+
+    const fingers = new Map<number, { x: number; y: number }>();
+    let spread = 0;
+    let height = 0;
+    let paused = false;
+    const span = () => {
+      const [a, b] = [...fingers.values()];
+      return { length: Math.hypot(a.x - b.x, a.y - b.y), middle: at((a.x + b.x) / 2, (a.y + b.y) / 2) };
+    };
+    const down = (event: PointerEvent) => {
+      if (event.pointerType !== 'touch') return;
+      fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      // Un décor en cours de déplacement garde ses doigts : les commandes sont alors déjà coupées.
+      if (fingers.size !== 2 || !controls.current?.enabled) return;
+      controls.current.enabled = false;
+      paused = true;
+      const { length, middle } = span();
+      spread = length;
+      height = middle.y;
+    };
+    const move = (event: PointerEvent) => {
+      if (!fingers.has(event.pointerId)) return;
+      fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (!paused || fingers.size !== 2) return;
+      const { length, middle } = span();
+      if (length < 10 || spread < 10) return;
+      zoomerRef.current?.(spread / length, middle);
+      // Les deux doigts qui montent ou descendent ensemble inclinent la vue : un seul fait défiler la page.
+      const orbit = controls.current;
+      orbit?.setPolarAngle(Math.min(orbit.maxPolarAngle, Math.max(orbit.minPolarAngle, orbit.getPolarAngle() + (middle.y - height) * 1.6)));
+      spread = length;
+      height = middle.y;
+    };
+    const up = (event: PointerEvent) => {
+      fingers.delete(event.pointerId);
+      if (!paused || fingers.size >= 2) return;
+      paused = false;
+      if (controls.current) controls.current.enabled = true;
+    };
+    // Deux doigts, ou un décor qu'on déplace : la page ne défile pas.
+    const hold = (event: TouchEvent) => {
+      if ((event.touches.length > 1 || !controls.current?.enabled) && event.cancelable) event.preventDefault();
+    };
+
+    window.addEventListener('wheel', elsewhere, { capture: true, passive: true });
+    node.addEventListener('wheel', wheel, { passive: false });
+    node.addEventListener('touchmove', hold, { passive: false });
+    // En capture : avant que les commandes de rotation ne prennent le second doigt.
+    node.addEventListener('pointerdown', down, true);
+    window.addEventListener('pointermove', move, true);
+    window.addEventListener('pointerup', up, true);
+    window.addEventListener('pointercancel', up, true);
+    return () => {
+      window.removeEventListener('wheel', elsewhere, true);
+      node.removeEventListener('wheel', wheel);
+      node.removeEventListener('touchmove', hold);
+      node.removeEventListener('pointerdown', down, true);
+      window.removeEventListener('pointermove', move, true);
+      window.removeEventListener('pointerup', up, true);
+      window.removeEventListener('pointercancel', up, true);
+    };
+  }, [controls, shell, zoomerRef]);
 }

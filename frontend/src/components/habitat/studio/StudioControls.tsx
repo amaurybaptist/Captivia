@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Badge, Button, Field } from '@/components/ui';
+import { cx } from '@/components/ui/cx';
 import { clampDimension, dimensionsFor, fitOf } from '@/lib/habitat/studio/sizing';
 import { HABITAT_SPECIES, habitatSpeciesName } from '@/lib/habitat/studio/species';
 import { DIMENSION_MAX, DIMENSION_MIN, HABITAT_LAYOUTS, type Dimensions, type Fit, type HabitatSpecies } from '@/lib/habitat/studio/types';
@@ -10,8 +11,8 @@ import { formatDimensions } from './format';
 
 const TONES: Record<Fit, 'danger' | 'warn' | 'ok' | 'neutral'> = { too_small: 'danger', minimum: 'warn', met: 'ok', comfortable: 'ok', unknown: 'neutral' };
 
-/** Une dimension : curseur natif et saisie exacte, reliés au même libellé. */
-function Dimension({ side, value, onChange }: { side: keyof Dimensions; value: number; onChange: (value: number) => void }) {
+/** Une dimension : curseur natif et saisie exacte, reliés au même libellé. `inline` : tout sur une ligne. */
+function Dimension({ side, value, inline = false, onChange }: { side: keyof Dimensions; value: number; inline?: boolean; onChange: (value: number) => void }) {
   const t = useTranslations('habitatStudio');
   const id = useId();
   // Frappe en cours, valable tant que la valeur n'a pas changé ailleurs (curseur, « Taille minimale »).
@@ -20,11 +21,11 @@ function Dimension({ side, value, onChange }: { side: keyof Dimensions; value: n
   const max = side === 'width' ? DIMENSION_MAX : 200;
   const progress = ((Math.min(value, max) - DIMENSION_MIN) / (max - DIMENSION_MIN)) * 100;
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-center gap-x-3">
-      <label htmlFor={`${id}-number`} className="text-ui font-medium text-ink">
+    <div className={cx('grid items-center gap-x-3', inline ? 'grid-cols-[auto_minmax(0,1fr)_4.25rem] max-sm:gap-x-2.5' : 'grid-cols-[minmax(0,1fr)_6.75rem]')}>
+      <label htmlFor={`${id}-number`} className={cx('text-ui font-medium text-ink', inline && 'w-[var(--dimension-label)]')}>
         {t(`dimensions.${side}`)}
       </label>
-      <div className="flex items-center gap-1.5">
+      <div className={cx('flex items-center gap-1.5', inline && 'order-last')}>
         <input
           id={`${id}-number`}
           type="number"
@@ -45,13 +46,15 @@ function Dimension({ side, value, onChange }: { side: keyof Dimensions; value: n
             setTyped(null);
           }}
         />
-        <span aria-hidden="true" className="text-meta text-ink-2">
-          cm
-        </span>
+        {inline ? null : (
+          <span aria-hidden="true" className="text-meta text-ink-2">
+            cm
+          </span>
+        )}
       </div>
       <input
         type="range"
-        className="habitat-studio-range col-span-2"
+        className={cx('habitat-studio-range', !inline && 'col-span-2')}
         min={DIMENSION_MIN}
         max={max}
         step={1}
@@ -62,6 +65,57 @@ function Dimension({ side, value, onChange }: { side: keyof Dimensions; value: n
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </div>
+  );
+}
+
+const SIDES = ['width', 'depth', 'height'] as const;
+
+/** Les tailles publiées par les sources, en un geste. */
+function SizePresets({ species, onDimensions }: { species: HabitatSpecies; onDimensions: (d: Dimensions) => void }) {
+  const t = useTranslations('habitatStudio.dimensions');
+  const { minimum, recommended } = species;
+  if (!minimum && !recommended) return null;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {minimum ? (
+        <Button size="sm" variant="secondary" onClick={() => onDimensions(dimensionsFor(minimum))}>
+          {t('useMinimum')}
+        </Button>
+      ) : null}
+      {recommended ? (
+        <Button size="sm" variant="secondary" onClick={() => onDimensions(dimensionsFor(recommended))}>
+          {t('useRecommended')}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+/** Les trois dimensions et l'avis, attachés sous la scène : sur téléphone, la cuve change sous les yeux. */
+export function DimensionsPanel({ id, className, species, dimensions, onDimensions, onClose }: { id: string; className?: string; species: HabitatSpecies; dimensions: Dimensions; onDimensions: (d: Dimensions) => void; onClose: () => void }) {
+  const t = useTranslations('habitatStudio');
+  const locale = useLocale();
+  const fit = fitOf(species, dimensions);
+  return (
+    <fieldset
+      id={id}
+      className={cx('habitat-studio-sizes', className)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose();
+      }}
+    >
+      <legend className="sr-only">{t('dimensions.legend')}</legend>
+      <p className="m-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <Badge tone={TONES[fit]} dot>
+          {t(`fit.${fit}`)}
+        </Badge>
+        <span className="font-mono text-meta text-ink-2">{formatDimensions(locale, dimensions)}</span>
+      </p>
+      {SIDES.map((side) => (
+        <Dimension key={side} inline side={side} value={dimensions[side]} onChange={(value) => onDimensions({ ...dimensions, [side]: value })} />
+      ))}
+      <SizePresets species={species} onDimensions={onDimensions} />
+    </fieldset>
   );
 }
 
@@ -113,9 +167,10 @@ export function StudioControls({ species, dimensions, animals, animalId, onSpeci
           })}
         </select>
       </Field>
-      <fieldset className="m-0 grid gap-4 border-0 p-0">
+      {/* Petits écrans : ces trois réglages sont dans la scène, sous « Dimensions ». */}
+      <fieldset className="m-0 grid gap-4 border-0 p-0 max-lg:hidden">
         <legend className="mb-1 p-0 text-ui font-medium text-ink-2">{t('dimensions.legend')}</legend>
-        {(['width', 'depth', 'height'] as const).map((side) => (
+        {SIDES.map((side) => (
           <Dimension key={side} side={side} value={dimensions[side]} onChange={(value) => onDimensions({ ...dimensions, [side]: value })} />
         ))}
       </fieldset>
@@ -138,18 +193,7 @@ export function StudioControls({ species, dimensions, animals, animalId, onSpeci
                     : t('fit.unknownDetail')}
           </span>
         </p>
-        <div className="flex flex-wrap gap-2">
-          {minimum ? (
-            <Button size="sm" variant="secondary" onClick={() => onDimensions(minimum)}>
-              {t('dimensions.useMinimum')}
-            </Button>
-          ) : null}
-          {recommended ? (
-            <Button size="sm" variant="secondary" onClick={() => onDimensions(recommended)}>
-              {t('dimensions.useRecommended')}
-            </Button>
-          ) : null}
-        </div>
+        <SizePresets species={species} onDimensions={onDimensions} />
       </div>
     </div>
   );

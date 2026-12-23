@@ -3650,6 +3650,7 @@
       "burrowing": "Solo para escavar"
     },
     "dimensions": {
+      "adjust": "Dimensões",
       "legend": "Dimensões interiores",
       "width": "Comprimento",
       "depth": "Profundidade",
@@ -3684,7 +3685,7 @@
       "pause": "Parar a água",
       "play": "Animar a água",
       "shuffle": "Outra disposição",
-      "hint": "Arraste para rodar à volta do habitat. Toque num número para saber para que serve o elemento.",
+      "hint": "Arraste para rodar à volta do habitat; aproxime com a roda do rato ou com dois dedos. Toque num número para saber para que serve o elemento.",
       "unavailable": "A vista 3D não funciona neste dispositivo. O esquema com medidas mostra a mesma disposição.",
       "closeDetail": "Fechar os detalhes"
     },
