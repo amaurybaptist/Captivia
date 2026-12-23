@@ -110,7 +110,7 @@ test.describe('Accueil et langue', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Atelier d’habitat');
   });
 
-  for (const [path, width] of [['/', 390], ['/de', 320], ['/pt', 320]] as const) {
+  for (const [path, width] of [['/', 390], ['/', 320], ['/de', 320], ['/pt', 320]] as const) {
     test(`rien ne dépasse de l’écran : ${path} à ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
@@ -122,6 +122,9 @@ test.describe('Accueil et langue', () => {
           .map((el) => `${el.tagName} ${el.textContent?.slice(0, 40)}`);
       }, width);
       expect(outside).toEqual([]);
+      // Les boutons de l'en-tête gardent une marge : la largeur du texte change d'un appareil à l'autre.
+      const last = await page.locator('.site-menu-button').boundingBox();
+      expect(width - (last!.x + last!.width)).toBeGreaterThanOrEqual(12);
     });
   }
 

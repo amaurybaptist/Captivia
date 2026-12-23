@@ -836,6 +836,12 @@
       background-position: right 0.5rem center;
     }
   }
+  /* Très petit écran : le nom suffit. Sans ce retrait, le bouton du menu touche le bord. */
+  @media (max-width: 359.98px) {
+    .site-header .site-brand__mark {
+      display: none;
+    }
+  }
 
   /* Menu (mobile et largeurs intermédiaires) : feuille plein écran sous l'en-tête. */
   .site-menu {
