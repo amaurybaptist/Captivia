@@ -125,10 +125,30 @@ function lizard(length: number, shape: LizardShape) {
   return m.build();
 }
 
+/** Du ventre au dos. Borné : au-delà de 1, `mix` sort de la teinte du dos et le brun vire au rouge. */
+const flank = (belly: Rgb, back: Rgb, up: number, from: number): Rgb => mix(belly, back, Math.min(1, Math.max(0, up + from)));
+
+/**
+ * Python royal : fond brun-noir, taches fauves arrondies sur les flancs, qui rejoignent parfois le dos, ventre
+ * crème. Les taches varient en longueur et en hauteur : à intervalles réguliers, elles feraient des anneaux.
+ */
+const BALL_PYTHON = { dark: rgb('#2a1f18'), tan: rgb('#a07a4a'), pale: rgb('#c4a271'), belly: rgb('#e0d6bf') };
+const ballPython: Paint = (t, up) => {
+  const at = t * 19 + noise(t * 9, 1, 5) * 0.8;
+  const cell = Math.floor(at);
+  const vary = noise(cell * 3.7, 2, 8);
+  const reach = 0.5 + vary * 0.55;
+  const inside = 1 - Math.hypot((at - cell - 0.5) / (0.36 + vary * 0.12), (up - 0.12) / reach);
+  const blotch = Math.min(1, Math.max(0, inside * 3.2));
+  const tan = mix(BALL_PYTHON.pale, BALL_PYTHON.tan, Math.min(1, Math.max(0, inside * 1.6)));
+  const skin = t < 0.05 ? BALL_PYTHON.dark : mix(BALL_PYTHON.dark, tan, blotch);
+  return flank(BALL_PYTHON.belly, skin, (up + 0.62) * 5, 0);
+};
+
 const SNAKES: Record<string, { girth: number; paint: Paint }> = {
-  corn: { girth: 0.0125, paint: (t, up) => (up > 0.1 && Math.sin(t * 150) > 0.15 ? rgb('#a8412a') : mix(rgb('#e9ddc6'), rgb('#d98a4e'), Math.max(0, up + 0.3))) },
-  python: { girth: 0.026, paint: (t, up) => (up > -0.35 && Math.sin(t * 74 + Math.sin(up * 4) * 1.4) > 0 ? rgb('#33271d') : mix(rgb('#e6dcc4'), rgb('#a87c47'), Math.max(0, up + 0.4))) },
-  hognose: { girth: 0.02, paint: (t, up) => (up > 0 && Math.sin(t * 120) > 0.1 ? rgb('#6d5337') : mix(rgb('#e6dabf'), rgb('#bfa071'), Math.max(0, up + 0.4))) },
+  corn: { girth: 0.0125, paint: (t, up) => (up > 0.1 && Math.sin(t * 150) > 0.15 ? rgb('#a8412a') : flank(rgb('#e9ddc6'), rgb('#d98a4e'), up, 0.3)) },
+  python: { girth: 0.026, paint: ballPython },
+  hognose: { girth: 0.02, paint: (t, up) => (up > 0 && Math.sin(t * 120) > 0.1 ? rgb('#6d5337') : flank(rgb('#e6dabf'), rgb('#bfa071'), up, 0.4)) },
 };
 
 /** Le serpent est lové : sa longueur réelle est conservée le long de la spirale. */
@@ -136,7 +156,7 @@ function snake(length: number, shape: { girth: number; paint: Paint }) {
   const m = new Mesher();
   const r = shape.girth * length;
   const pitch = r * 2.5;
-  const steps = 170;
+  const steps = 480;
   const inner = r * 2.2;
   // Longueur d'une spirale d'Archimède ≈ (R² − r²) / (2b), avec b = pas / 2π.
   const b = pitch / (2 * Math.PI);
@@ -150,10 +170,21 @@ function snake(length: number, shape: { girth: number; paint: Paint }) {
     return new Vector3(Math.cos(angle) * (radius + ripple), r * 0.95, Math.sin(angle) * (radius + ripple) * 0.86);
   });
   void turns;
-  m.tube(path, (t) => {
-    const taper = t < 0.018 ? 0.62 : t < 0.03 ? 0.86 : t < 0.045 ? 0.6 : Math.min(1, 0.6 + (t - 0.045) * 4) * (t > 0.78 ? Math.max(0.05, 1 - (t - 0.78) / 0.23) : 1);
-    return [r * taper * 0.92, r * taper];
-  }, (t, a) => shape.paint(t, Math.sin(a)), { sides: 12 });
+  const head = 0.045;
+  const girthAt = (t: number) => {
+    if (t < head) {
+      // Museau arrondi, tête large, puis cou.
+      const u = t / head;
+      const neck = Math.min(1, Math.max(0, (u - 0.45) / 0.55));
+      return 0.8 * Math.sqrt(Math.min(1, u / 0.32 + 0.004)) * (1 - 0.32 * neck * neck * (3 - 2 * neck));
+    }
+    return Math.min(1, 0.544 + (t - head) * 4) * (t > 0.78 ? Math.max(0.05, 1 - (t - 0.78) / 0.23) : 1);
+  };
+  m.tube(path, (t) => [r * girthAt(t) * 0.92, r * girthAt(t)], (t, a) => shape.paint(t, Math.sin(a)), { sides: 28 });
+  const eye = Math.round(head * 0.34 * steps);
+  const across = path[eye + 1].clone().sub(path[eye - 1]).cross(new Vector3(0, 1, 0)).normalize();
+  for (const side of [-1, 1])
+    m.ellipsoid(path[eye].clone().addScaledVector(across, side * r * 0.66).add(new Vector3(0, r * 0.36, 0)), [r * 0.12, r * 0.12, r * 0.12], () => [0.02, 0.02, 0.02], { rings: 6, sides: 8 });
   return m.build();
 }
 
