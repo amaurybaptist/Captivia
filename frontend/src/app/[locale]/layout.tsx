@@ -82,8 +82,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>
       <body className={bodyClasses}>
-        {/* Next injecte ce script dans le head ; le layout garde le head implicite pour l'hydratation Netlify. */}
-        <Script src="/theme-init.js" strategy="beforeInteractive" />
+        {/* Balise directe, premier élément du body : le thème est posé avant tout affichage. `beforeInteractive` attend
+            le code de Next et laissait voir la page en clair. Le head reste implicite, pour l'hydratation Netlify. */}
+        <script src="/theme-init.js" async={false} />
         <Script src="/app-launch.js" strategy="beforeInteractive" />
         <IntlProvider locale={locale}>
           <AuthProvider>

@@ -237,7 +237,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
             ratio="4/3"
             priority
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className="[&_.cv-photo]:rounded-none [&_figcaption]:px-4 sm:[&_figcaption]:px-6"
+            className="[&_.cv-photo]:rounded-none sm:max-lg:[&>*:first-child]:aspect-[2/1] [&_figcaption]:px-4 sm:[&_figcaption]:px-6"
           />
         </div>
 

@@ -137,6 +137,25 @@ test.describe('Accessibilité (axe-core)', () => {
   test.describe('sombre', () => {
     test.use({ colorScheme: 'dark' });
 
+    test('la page ne s’affiche jamais en clair avant de passer en sombre', async ({ page }) => {
+      await page.addInitScript(() => {
+        const seen: (string | undefined)[] = [];
+        (window as unknown as { themesSeen: typeof seen }).themesSeen = seen;
+        const look = () => {
+          if (document.querySelector('h1')) seen.push(document.documentElement.dataset.theme);
+          requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      });
+      for (const path of ['/', '/especes', '/confidentialite']) {
+        await page.goto(path);
+        await waitForContent(page);
+        const seen = await page.evaluate(() => (window as unknown as { themesSeen: string[] }).themesSeen);
+        expect(seen.length, path).toBeGreaterThan(0);
+        expect([...new Set(seen)], path).toEqual(['dark']);
+      }
+    });
+
     for (const path of PUBLIC_PAGES) {
       test(`${path} (sombre) : aucune violation sérieuse`, async ({ page }) => {
         await page.goto(path);

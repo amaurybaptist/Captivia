@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -53,7 +52,7 @@ export default async function GlobalNotFound() {
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariables}>
       <body className={bodyClasses}>
-        <Script src="/theme-init.js" strategy="beforeInteractive" />
+        <script src="/theme-init.js" async={false} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <AuthProvider>
             <MarketingFrame>

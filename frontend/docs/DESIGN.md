@@ -931,4 +931,7 @@ mêmes données avec des règles différentes : chaque sujet n'a plus qu'une pag
   géantes condensées, aplats saturés) a été écartée : elle prenait le pas sur les soins.
 - **Une teinte par milieu, pas par animal** : six suffisent, et deux chats de la maison ont la même.
 - **Le jaune est rare** : réservé au retard, il se voit parce qu'il n'est nulle part ailleurs.
+- **Le premier écran compte double** : sans session, « Commencez le carnet » (`GuestEntry`) s'ouvre sur un
+  décor. C'est ce que voit une personne qui vient d'installer l'app.
+- **Relire en 800 × 1280 et 1280 × 800** : une carte juste au téléphone peut laisser un grand vide sur tablette.
 - **« Qui suis-je ? » garde toujours le même décor** : une teinte liée à l'animal soufflerait la réponse.

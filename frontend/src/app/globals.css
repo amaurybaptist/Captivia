@@ -1269,6 +1269,9 @@
     filter: grayscale(1) sepia(0.28) hue-rotate(62deg) saturate(0.55) brightness(0.45) contrast(1.1);
   }
   .cv-photo__fallback svg {
+    /* Elle grandit avec son cadre : 72 px perdus dans un grand aplat faisaient un trou. */
+    width: clamp(72px, 24%, 200px);
+    height: auto;
     max-width: 70%;
     max-height: 70%;
   }
