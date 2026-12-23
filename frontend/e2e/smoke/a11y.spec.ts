@@ -80,6 +80,19 @@ async function expectNoSeriousViolations(page: import('@playwright/test').Page, 
 }
 
 test.describe('Accessibilité (axe-core)', () => {
+  test('le contrôle attrape toujours une cible trop petite, où qu’elle soit dans la page', async ({ page }) => {
+    await page.goto('/especes');
+    await waitForContent(page);
+    await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.id = 'cibles-trop-petites';
+      box.innerHTML = '<button style="width:12px;height:12px;padding:0">a</button><button style="width:12px;height:12px;padding:0">b</button>';
+      document.querySelector('main')!.append(box);
+    });
+    const small = (await runAxe(page)).find((v) => v.id === 'target-size');
+    expect(small?.nodes.length).toBe(2);
+  });
+
   for (const path of PUBLIC_PAGES) {
     test(`${path} : aucune violation sérieuse`, async ({ page }) => {
       await page.goto(path);

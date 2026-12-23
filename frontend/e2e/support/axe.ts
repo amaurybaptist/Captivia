@@ -28,11 +28,32 @@ export async function runAxe(page: Page): Promise<AxeViolation[]> {
     const result = await axe.run(document, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
     });
-    return result.violations.map((v) => ({
-      id: v.id,
-      impact: v.impact,
-      help: v.help,
-      nodes: v.nodes.slice(0, 3).map((n) => ({ target: n.target, html: n.html.slice(0, 200) })),
-    }));
+
+    // Une cible à moitié passée sous la barre haute est mesurée sur sa seule partie visible. On la
+    // ramène au milieu de l'écran et on la remesure : trop petite là aussi, elle reste en échec.
+    const small = result.violations.find((v) => v.id === 'target-size');
+    if (small) {
+      const { scrollX: left, scrollY: top } = window;
+      const kept: AxeViolation['nodes'] = [];
+      for (const node of small.nodes) {
+        const selector = node.target[0];
+        const element = typeof selector === 'string' ? document.querySelector(selector) : null;
+        element?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+        const again = await axe.run(document, { runOnly: { type: 'rule', values: ['target-size'] }, elementRef: true });
+        const still = again.violations.flatMap((v) => v.nodes as { element?: Element }[]);
+        if (!element || still.some((n) => n.element === element)) kept.push(node);
+      }
+      window.scrollTo({ left, top, behavior: 'instant' });
+      small.nodes = kept;
+    }
+
+    return result.violations
+      .filter((v) => v.nodes.length > 0)
+      .map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        help: v.help,
+        nodes: v.nodes.slice(0, 3).map((n) => ({ target: n.target, html: n.html.slice(0, 200) })),
+      }));
   });
 }

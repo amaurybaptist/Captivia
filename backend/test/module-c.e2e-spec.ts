@@ -8,6 +8,7 @@ import * as bcrypt from 'bcryptjs';
 import { AppModule } from '../src/app.module';
 import { CacheModule } from '../src/cache/cache.module';
 import { TestCacheModule } from './test-cache.module';
+import { addDays, localDay } from '../src/common/timezone';
 import { PrismaService } from '../src/prisma/prisma.service';
 
 // Boot NestJS + Prisma peut prendre du temps sur Windows
@@ -20,16 +21,14 @@ function makeEmail(tag: string): string {
   return `module-c-${tag}-${Date.now()}-${Math.floor(Math.random() * 1000)}@captivia.local`;
 }
 
-/** Date UTC du jour en YYYY-MM-DD. */
+/** Aujourd'hui dans le fuseau du compte (Paris par défaut) : à 23 h UTC, c'est déjà le lendemain. */
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  return localDay(new Date(), 'Europe/Paris');
 }
 
-/** Date UTC décalée de N jours en YYYY-MM-DD. */
+/** Même jour, décalé de N jours. */
 function dayOffsetStr(n: number): string {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
+  return addDays(todayStr(), n);
 }
 
 /** Forme (partielle) de l'export du carnet (`/carnet/export`) consultée par ces tests. */
