@@ -50,6 +50,8 @@ const SHOPS: Record<ShopCountry, readonly Shop[]> = {
     zooplus('be'),
     { id: 'maxizoo', name: 'Maxi Zoo', url: 'https://www.maxizoo.be/fr/', search: 'https://www.maxizoo.be/fr/search/?text=', aisles: ALL },
     { id: 'ornibird', name: 'Ornibird', url: 'https://www.ornibird.com/fr/', search: 'https://www.ornibird.com/fr/recherche?controller=search&s=', aisles: ['birds'] },
+    // Livre la Belgique (page « Livraison » du magasin).
+    { id: 'fermetropicale', name: 'La Ferme Tropicale', url: 'https://www.lafermetropicale.com/', search: 'https://www.lafermetropicale.com/recherche?controller=search&s=', aisles: ['terrarium'] },
   ],
   CH: [
     // Amazon n'a pas de site suisse.

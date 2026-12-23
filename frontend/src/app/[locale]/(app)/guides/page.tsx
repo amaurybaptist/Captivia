@@ -14,7 +14,9 @@ import { WorkshopGuide, workshopCategory } from '@/components/guides/WorkshopGui
 import { placeOf } from '@/lib/place';
 import { Alert, AnimalSilhouette, Button, Card, ExternalLink, Field, Figure, LoadingPage, SectionHeader, buttonClasses, type SilhouetteKind } from '@/components/ui';
 import { GUIDE_SOURCES } from '@/content/habitat-guides';
+import { petEquipment } from '@/content/pet-equipment';
 import { isWildSpecies } from '@/content/wild-species';
+import { foodOf } from '@/lib/shop/food';
 import { photoSources } from '@/content/photos';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -216,6 +218,7 @@ function GuideView() {
   const habitat = current?.species.habitat;
   const documentedHabitat = !workshop && sourced(habitat) ? habitat! : null;
   const equipment = current && !workshop && category !== 'dogs' && category !== 'cats' ? ownEquipment(current.equipment) : null;
+  const pet = workshop ? undefined : petEquipment(latin);
   const atHome = category === 'dogs' || category === 'cats';
   const lines = category ? [0, 1, 2, 3, 4].map((at) => ({ code: `e${at}`, label: t(`guides.categories.${category}.equipment.e${at}`) })) : [];
 
@@ -283,9 +286,9 @@ function GuideView() {
                     documentedHabitat ? <HabitatSection habitat={documentedHabitat} distribution={null} /> : <Alert severity="info" title={t('guides.noHabitat')} />
                   ) : null}
                   {!workshop && !atHome && !documentedHabitat?.minSpaceSize && !documentedHabitat?.spaceRequirements ? <p className="m-0 text-ink-2">{t('guides.noDimensions')}</p> : null}
-                  {equipment ? <EquipmentSection equipment={equipment} category={current.species.profile?.category} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
+                  {equipment || pet ? <EquipmentSection equipment={equipment} latin={latin} category={current.species.profile?.category} /> : !current.equipment && !workshop && !atHome ? <p className="m-0 text-ink-2">{t('guides.noEquipment')}</p> : null}
                   {sourced(current.species.behavior) ? <BehaviorSection behavior={current.species.behavior!} /> : null}
-                  {sourced(current.species.feeding) ? <FeedingSection feeding={current.species.feeding!} /> : null}
+                  {sourced(current.species.feeding) ? <FeedingSection feeding={current.species.feeding!} food={foodOf({ scientificName: latin, category: current.species.profile?.category, dietType: current.species.feeding!.dietType })} /> : null}
                 </>
               )}
             </section>

@@ -543,7 +543,7 @@ animaux courants avant la saisie ; crédits des photos sous la liste).
   pour les programmes actifs.
 - **Liens d'achat** (`components/shop/BuyLinks`) : dans les listes de matériel (fiche, onglet d'un animal, guide,
   atelier), un lien `meta` par article, panier au trait et nom du magasin ; une note dit où il mène et ce qu'il
-  rapporte. Pas de lien quand aucune recherche ne convient, ni sur un animal sauvage ; absents à l'impression.
+  rapporte. La section Alimentation finit par « Où acheter », un seul aliment. Pas de lien quand aucune recherche ne convient, ni sur un animal sauvage ; absents à l'impression.
 
 ### 6.6 Écrans de compte (`(auth)`, `AuthFrame`)
 

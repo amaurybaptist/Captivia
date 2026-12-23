@@ -7,13 +7,18 @@
  * la fiche animal : un même repère s'y lit de la même façon.
  */
 import { useLocale, useTranslations } from 'next-intl';
-import { BuyLink, BuyNote } from '@/components/shop/BuyLinks';
-import { usefulEquipment } from '@/lib/equipment';
+import dynamic from 'next/dynamic';
+import { BuyFood, BuyLink, BuyNote } from '@/components/shop/BuyLinks';
+import { petEquipment } from '@/content/pet-equipment';
+import { hasEquipment, usefulEquipment } from '@/lib/equipment';
+import { habitatSpeciesId } from '@/lib/habitat/studio/match';
+import type { Food } from '@/lib/shop/food';
 import { aisleOfCategory, equipmentTerm } from '@/lib/shop/terms';
 import { photoSourceName, type SpeciesPhoto } from '@/lib/species';
 import { Alert, Badge, ExternalLink, LicenseLabel } from '@/components/ui';
 import { LegislationByCountry } from '@/components/species/LegislationByCountry';
 import { isDomesticTaxon, speciesPlusUrl } from '@/content/legal-sources';
+import { EquipmentLine, EquipmentList } from './EquipmentList';
 import {
   ContentNotes,
   EditorialValue,
@@ -41,6 +46,9 @@ import type {
   SpeciesFeeding,
   SpeciesHabitat,
 } from './types';
+
+/** Les données de l'atelier pèsent plus que la fiche : chargées seulement pour les espèces qu'il connaît. */
+const StudioEquipment = dynamic(() => import('./StudioEquipment'));
 
 const LINK = 'text-accent-text underline decoration-1 underline-offset-2';
 
@@ -74,8 +82,15 @@ export function hasFeeding(f: SpeciesFeeding | null | undefined): f is SpeciesFe
   );
 }
 
+interface FeedingProps {
+  feeding: SpeciesFeeding;
+  inheritedFrom?: InheritedFrom | null;
+  /** Aliment à acheter (`foodOf`) ; rien quand la fiche ne permet pas de le choisir. */
+  food?: Food | null;
+}
+
 /** Régime, aliments et besoins : le corps de la section, repris par l'onglet « Alimentation » d'un animal. */
-export function FeedingBody({ feeding, inheritedFrom }: { feeding: SpeciesFeeding; inheritedFrom?: InheritedFrom | null }) {
+export function FeedingBody({ feeding, inheritedFrom, food }: FeedingProps) {
   const t = useTranslations();
   const lang = useContentLang(feeding.locale);
   const eat = foodLines(feeding.recommendedFoods, 'eat');
@@ -115,15 +130,16 @@ export function FeedingBody({ feeding, inheritedFrom }: { feeding: SpeciesFeedin
         </div>
       ) : null}
       <SourceNote sources={feeding.sources} />
+      {food ? <BuyFood food={food} /> : null}
     </>
   );
 }
 
-export function FeedingSection({ feeding, inheritedFrom }: { feeding: SpeciesFeeding; inheritedFrom?: InheritedFrom | null }) {
+export function FeedingSection({ feeding, inheritedFrom, food }: FeedingProps) {
   const t = useTranslations();
   return (
     <SheetSection id="alimentation" title={t('species.sections.feeding')}>
-      <FeedingBody feeding={feeding} inheritedFrom={inheritedFrom} />
+      <FeedingBody feeding={feeding} inheritedFrom={inheritedFrom} food={food} />
     </SheetSection>
   );
 }
@@ -417,48 +433,69 @@ export function LegislationSection(props: LegislationProps) {
 
 /* ----------------------------------------------------------------------------------------- */
 
+interface EquipmentProps {
+  equipment: EquipmentData | null | undefined;
+  /** Nom scientifique : l'atelier d'habitat et les listes sourcées en disent plus que le serveur. */
+  latin: string | null | undefined;
+  /** Catégorie de la fiche (`reptile`…) : « gamelle » ne se cherche pas de même pour un chien et un serpent. */
+  category?: string | null;
+}
+
 /**
- * Liste de matériel et où l'acheter ; reprise par l'onglet « Matériel » d'un animal. `category` est
- * celle de la fiche (`reptile`…) : « gamelle » ne se cherche pas de même pour un chien et un serpent.
+ * Liste de matériel et où l'acheter ; reprise par l'onglet « Matériel » d'un animal. La plus précise
+ * l'emporte : celle de l'atelier, puis celle de `content/pet-equipment.ts`, puis celle du serveur.
  */
-export function EquipmentBody({ equipment, category }: { equipment: EquipmentData; category?: string | null }) {
+export function EquipmentBody({ equipment, latin, category }: EquipmentProps) {
   const t = useTranslations();
   const locale = useLocale();
-  const items = usefulEquipment(equipment.recommendations);
+  const studioId = habitatSpeciesId(latin);
+  if (studioId) return <StudioEquipment id={studioId} />;
+  const pet = petEquipment(latin);
+  if (pet) {
+    return (
+      <>
+        <EquipmentList>
+          {pet.items.map(({ key, term }) => {
+            const label = t(`species.equipmentItems.${key}`);
+            return (
+              <EquipmentLine key={key} label={label}>
+                <BuyLink term={term} item={label} aisle={pet.aisle} />
+              </EquipmentLine>
+            );
+          })}
+        </EquipmentList>
+        <BuyNote aisle={pet.aisle} />
+        <SourceNote sources={[{ url: pet.source }]} />
+      </>
+    );
+  }
+  const items = usefulEquipment(equipment?.recommendations);
   const aisle = aisleOfCategory(category);
   const terms = items.map((rec) => equipmentTerm(rec.category, items, aisle));
   return (
     <>
-      <ul className="m-0 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">
+      <EquipmentList>
         {items.map((rec, at) => {
-          const size = valueLabel(t, 'size', rec.size);
           const label = rec.labelKey ? t(`species.equipmentItems.${rec.labelKey}`) : rec.label;
           return (
-            <li key={rec.id} className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-dotted border-line pb-2 text-body text-ink">
-              <span lang={rec.labelKey || locale === 'fr' ? undefined : 'fr'}>{label}</span>
-              <span className="ml-auto flex flex-wrap items-baseline gap-x-3">
-                {size ? <span className="font-mono text-meta text-ink-2">{size}</span> : null}
-                <BuyLink term={terms[at]} item={label} aisle={aisle} />
-              </span>
-            </li>
+            <EquipmentLine key={rec.id} label={label} lang={rec.labelKey || locale === 'fr' ? undefined : 'fr'} amount={valueLabel(t, 'size', rec.size)}>
+              <BuyLink term={terms[at]} item={label} aisle={aisle} />
+            </EquipmentLine>
           );
         })}
-      </ul>
+      </EquipmentList>
       {terms.some(Boolean) ? <BuyNote aisle={aisle} /> : null}
-      <SourceNote sources={equipment.sources} />
+      <SourceNote sources={equipment?.sources} />
     </>
   );
 }
 
-export const hasEquipment = (equipment: EquipmentData | null | undefined): equipment is EquipmentData =>
-  usefulEquipment(equipment?.recommendations).length > 0;
-
-export function EquipmentSection({ equipment, category }: { equipment: EquipmentData; category?: string | null }) {
+export function EquipmentSection(props: EquipmentProps) {
   const t = useTranslations();
-  if (!hasEquipment(equipment)) return null;
+  if (!hasEquipment(props.equipment?.recommendations, props.latin)) return null;
   return (
     <SheetSection id="materiel" title={t('species.sections.equipment')}>
-      <EquipmentBody equipment={equipment} category={category} />
+      <EquipmentBody {...props} />
     </SheetSection>
   );
 }

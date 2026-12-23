@@ -1,11 +1,12 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Badge, ExternalLink } from '@/components/ui';
 import { BuyLink } from '@/components/shop/BuyLinks';
 import { CHECKLIST_GROUPS, type ChecklistEntry, type HabitatSpecies } from '@/lib/habitat/studio/types';
 import { studioAisle, studioTerm } from '@/lib/shop/terms';
-import { formatQuantity, sourceHost } from './format';
+import { sourceHost } from './format';
+import { useQuantityLabel } from './quantity-label';
 
 export interface StudioChecklistProps {
   species: Pick<HabitatSpecies, 'group' | 'layout'>;
@@ -14,18 +15,6 @@ export interface StudioChecklistProps {
   numbers: ReadonlyMap<string, number>;
   onToggle: (code: string) => void;
   onShow: (itemId: string) => void;
-}
-
-export function useQuantityLabel() {
-  const t = useTranslations('habitatStudio');
-  const locale = useLocale();
-  return (entry: Pick<ChecklistEntry, 'quantity' | 'count'>): string | null => {
-    if (!entry.quantity) return entry.count && entry.count > 1 ? `${entry.count} ×` : null;
-    const { unit } = entry.quantity;
-    const label = unit === 'weeks' || unit === 'animals' || unit === 'months' ? t(`units.${unit}`) : unit === 'h' ? t('units.hoursPerDay') : unit === 'L/h' ? 'L/h' : unit;
-    const text = formatQuantity(locale, entry.quantity, label);
-    return entry.count && entry.count > 1 ? `${entry.count} × ${text}` : text;
-  };
 }
 
 /** La liste complète, par rayon : à cocher au fil des achats, avec la raison et la source de chaque ligne. */

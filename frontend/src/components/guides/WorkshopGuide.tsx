@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ExternalLink } from '@/components/ui';
 import { conditionRows, publishedSize } from '@/components/habitat/studio/conditions';
 import { formatDimensions, sourceHost } from '@/components/habitat/studio/format';
-import { useQuantityLabel } from '@/components/habitat/studio/StudioChecklist';
+import { useQuantityLabel } from '@/components/habitat/studio/quantity-label';
 import { BuyLink, BuyNote } from '@/components/shop/BuyLinks';
 import { workshopChecksKey } from '@/lib/guide-checks';
 import type { GuideCategory } from '@/lib/guides';

@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { ExternalLink } from '@/components/ui';
 import { isWildSpecies } from '@/content/wild-species';
+import { foodOf } from '@/lib/shop/food';
 import { FeedingBody, hasFeeding } from '../../../species/[id]/_components/sections';
 import { WildFeedingBody } from '../../../species/[id]/_components/wild';
 import type { SpeciesData } from '../../../species/[id]/_components/types';
@@ -18,7 +19,9 @@ const LINK = 'text-ink-2 underline decoration-1 underline-offset-2';
 export default function SpeciesFoodTab({ species, speciesFood }: { species?: SpeciesData | null; speciesFood: SpeciesFoodProduct[] }) {
   const t = useTranslations();
   const feeding = species?.feeding;
-  const wild = isWildSpecies(species?.profile?.scientificName ?? species?.scientificName);
+  const latin = species?.profile?.scientificName ?? species?.scientificName;
+  const wild = isWildSpecies(latin);
+  const food = foodOf({ scientificName: latin, category: species?.profile?.category, dietType: feeding?.dietType });
   const products = (speciesFood ?? []).filter((food) => food.product_name || food.name).slice(0, 5);
   return (
     <div className="grid gap-6">
@@ -27,7 +30,7 @@ export default function SpeciesFoodTab({ species, speciesFood }: { species?: Spe
           {wild ? (
             <WildFeedingBody feeding={feeding} />
           ) : (
-            <FeedingBody feeding={feeding} inheritedFrom={species?.inheritedFrom?.sections?.includes('feeding') ? species.inheritedFrom : null} />
+            <FeedingBody feeding={feeding} inheritedFrom={species?.inheritedFrom?.sections?.includes('feeding') ? species.inheritedFrom : null} food={food} />
           )}
         </div>
       ) : (

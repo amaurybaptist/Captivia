@@ -29,7 +29,8 @@ import { CHECKLIST_GROUPS, type Dimensions, type SceneItem, type Vec3 } from '@/
 import { SceneLoading, webglAvailable } from './SceneLoading';
 import { BuyNote } from '@/components/shop/BuyLinks';
 import { studioAisle } from '@/lib/shop/terms';
-import { StudioChecklist, useQuantityLabel } from './StudioChecklist';
+import { StudioChecklist } from './StudioChecklist';
+import { useQuantityLabel } from './quantity-label';
 import { DimensionsPanel, StudioControls } from './StudioControls';
 import { StudioEditor } from './StudioEditor';
 import { StudioPlan } from './StudioPlan';

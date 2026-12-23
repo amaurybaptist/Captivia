@@ -10,6 +10,8 @@ import { ApiError, api } from '@/lib/api';
 import { guidePath } from '@/lib/guides';
 import { habitatSpeciesId } from '@/lib/habitat/studio/match';
 import { isWildSpecies } from '@/content/wild-species';
+import { hasEquipment } from '@/lib/equipment';
+import { foodOf } from '@/lib/shop/food';
 import { authorityOf, groupLabelKey, iucnCategoryOf, speciesDisplayName, speciesGroupOf, speciesRankOf } from '@/lib/species';
 import {
   Alert,
@@ -42,7 +44,6 @@ import {
   ReproductionSection,
   SourcesSection,
   hasBehavior,
-  hasEquipment,
   hasFeeding,
   hasHabitat,
   hasHealth,
@@ -179,7 +180,7 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
   const showHabitat = wild ? hasWildHabitat(species.habitat, distribution) : hasHabitat(species.habitat, distribution);
   const showBehavior = wild ? hasWildBehavior(species.behavior) : hasBehavior(species.behavior);
   const showReproduction = hasReproduction(reproduction);
-  const showEquipment = !wild && hasEquipment(equipment);
+  const showEquipment = !wild && hasEquipment(equipment?.recommendations, latin);
   const showHealth = !wild && hasHealth(health);
   const isShort = !wild && !showFeeding && !hasHabitat(species.habitat, null) && !showBehavior && !health?.editorial?.diseases?.length;
 
@@ -309,12 +310,12 @@ export default function SpeciesDetailPage({ params }: { params: Promise<{ locale
           {wild && showFeeding && species.feeding ? <WildFeedingSection feeding={species.feeding} /> : null}
           {wild && showHabitat ? <WildHabitatSection habitat={species.habitat ?? null} distribution={distribution} /> : null}
           {wild && showBehavior && species.behavior ? <WildBehaviorSection behavior={species.behavior} /> : null}
-          {!wild && showFeeding && species.feeding ? <FeedingSection feeding={species.feeding} inheritedFrom={inherited('feeding')} /> : null}
+          {!wild && showFeeding && species.feeding ? <FeedingSection feeding={species.feeding} inheritedFrom={inherited('feeding')} food={foodOf({ scientificName: latin, category: species.profile?.category, dietType: species.feeding.dietType })} /> : null}
           {!wild && showHabitat ? <HabitatSection habitat={species.habitat ?? null} distribution={distribution} inheritedFrom={inherited('habitat')} /> : null}
           {!wild && showBehavior && species.behavior ? <BehaviorSection behavior={species.behavior} inheritedFrom={inherited('behavior')} /> : null}
           {showHealth ? <HealthSection health={health} /> : null}
           {showReproduction && reproduction ? <ReproductionSection reproduction={reproduction} /> : null}
-          {showEquipment ? <EquipmentSection equipment={equipment} category={species.profile?.category} /> : null}
+          {showEquipment ? <EquipmentSection equipment={equipment} latin={latin} category={species.profile?.category} /> : null}
           <LegislationSection legislation={legislation} latin={latin} euInvasive={species.euInvasive} />
           {showSources ? <SourcesSection species={species} sectionSources={sectionSources} photo={readyPhoto} /> : null}
         </div>

@@ -1,6 +1,9 @@
 import { affiliateHref, affiliatedShopNames, buyShop, isAffiliated, parseAffiliateLinks } from '../affiliate';
+import { foodOf, preyShop } from '../food';
 import { AISLES, SHOP_COUNTRIES, shopCountry, shopHref, shopsOf } from '../shops';
 import { NOT_FOR_SALE, SHOP_TERMS, aisleOfCategory, equipmentTerm, searchWords, shopLanguage, studioTerm } from '../terms';
+import { PET_EQUIPMENT, petEquipment } from '@/content/pet-equipment';
+import { isWildSpecies } from '@/content/wild-species';
 import { buildChecklist } from '@/lib/habitat/studio/checklist';
 import { computeSizing, startingDimensions } from '@/lib/habitat/studio/sizing';
 import { HABITAT_RULES, HABITAT_SPECIES } from '@/lib/habitat/studio/species';
@@ -99,5 +102,63 @@ describe('mots de recherche', () => {
     }
     const allowed = new Set<string>([...NOT_FOR_SALE, 'substrate:bare']);
     expect([...without].filter((code) => !allowed.has(code))).toEqual([]);
+  });
+});
+
+describe('animaux hors de l’atelier', () => {
+  it('chaque article a ses mots de recherche dans les six langues', () => {
+    for (const { items } of PET_EQUIPMENT) {
+      expect(new Set(items.map(({ key }) => key)).size).toBe(items.length);
+      for (const { term } of items) for (const country of SHOP_COUNTRIES) expect(searchWords(term, shopLanguage(country))).toMatch(/\S/);
+    }
+    expect(searchWords('tunnel:rabbit', 'fr')).toBe('tunnel lapin');
+    expect(searchWords('hay:guineapig', 'en')).toBe('hay guinea pig');
+  });
+
+  it('les races suivent leur espèce, les espèces voisines non', () => {
+    expect(petEquipment('Oryctolagus cuniculus')).toBeDefined();
+    expect(petEquipment('Gallus gallus domesticus')?.aisle).toBe('birds');
+    expect(petEquipment('Phodopus sungorus')).toBeDefined();
+    expect(petEquipment('Melopsittacus undulatus')).toBe(petEquipment('Serinus canaria domestica'));
+    expect(petEquipment('Equus ferus caballus')).toBeUndefined();
+    expect(petEquipment('Gallus gallus')).toBeUndefined();
+    expect(petEquipment('Aratinga solstitialis')).toBeUndefined();
+    expect(petEquipment('')).toBeUndefined();
+  });
+});
+
+describe('nourriture', () => {
+  const food = (scientificName: string, dietType?: string, category?: string) => foodOf({ scientificName, dietType, category })?.label ?? null;
+
+  it('suit l’espèce, puis son régime', () => {
+    expect(food('Canis lupus familiaris')).toBe('dogFood');
+    expect(food('Oryctolagus cuniculus', 'herbivore')).toBe('hay');
+    expect(food('Python regius', 'carnivore')).toBe('frozenRodents');
+    expect(food('Eublepharis macularius', 'insectivore')).toBe('insects');
+    expect(food('Correlophus ciliatus', 'omnivore')).toBe('geckoFood');
+    expect(food('Uroplatus phantasticus', 'insectivore', 'reptile')).toBe('insects');
+  });
+
+  it('dans le doute, rien', () => {
+    expect(food('Testudo hermanni', 'herbivore', 'reptile')).toBeNull();
+    expect(food('Equus ferus caballus', 'herbivore', 'mammifère')).toBeNull();
+    expect(food('Atelerix albiventris', 'insectivore', 'mammifère')).toBeNull();
+    expect(food('Psittacus erithacus', 'granivore', 'oiseau')).toBeNull();
+    expect(food('')).toBeNull();
+  });
+
+  it('insectes et proies congelées : un magasin spécialisé dont la recherche est vérifiée, sinon rien', () => {
+    const countries = (prey: 'feeder_insects' | 'fruit_flies' | 'frozen_rodents') => SHOP_COUNTRIES.filter((country) => {
+      const shop = preyShop(country, prey);
+      if (shop) expect([shop.aisles, Boolean(shop.search)]).toEqual([['terrarium'], true]);
+      return shop;
+    });
+    expect(countries('feeder_insects')).toEqual(['FR', 'BE', 'DE', 'ES', 'IT', 'PT', 'GB']);
+    expect(countries('fruit_flies')).toEqual(['FR', 'BE', 'DE', 'ES', 'IT', 'PT', 'GB']);
+    expect(countries('frozen_rodents')).toEqual(['FR', 'BE', 'IT', 'PT', 'GB']);
+  });
+
+  it('aucun animal sauvage dans les listes', () => {
+    for (const { taxa } of PET_EQUIPMENT) for (const taxon of taxa) expect([taxon, isWildSpecies(taxon)]).toEqual([taxon, false]);
   });
 });

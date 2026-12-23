@@ -4,6 +4,8 @@
  */
 import type { Aisle, ShopCountry } from './shops';
 
+type Words = readonly [string, string, string, string, string, string];
+
 const LANGUAGES = ['fr', 'en', 'de', 'es', 'it', 'pt'] as const;
 export type ShopLanguage = (typeof LANGUAGES)[number];
 
@@ -87,12 +89,77 @@ const TERMS = {
   dog_toys: ['jouet chien', 'dog toys', 'Hundespielzeug', 'juguetes perro', 'giochi cane', 'brinquedos cão'],
   litter_tray: ['bac à litière chat', 'cat litter tray', 'Katzentoilette', 'arenero gato', 'lettiera gatto', 'caixa de areia gato'],
   scratching_post: ['griffoir chat', 'cat scratching post', 'Kratzbaum', 'rascador gato', 'tiragraffi gatto', 'arranhador gato'],
-} as const satisfies Record<string, readonly [string, string, string, string, string, string]>;
+  // Autres animaux domestiques (`content/pet-equipment.ts`)
+  nest_material: ['matériau nid rongeur', 'small animal nesting material', 'Nistmaterial Kleintiere', 'material nido roedores', 'materiale nido roditori', 'material ninho roedores'],
+  gerbilarium: ['gerbilarium terrarium gerbille', 'gerbil tank gerbilarium', 'Gerbilarium Rennmaus', 'gerbilera terrario jerbos', 'gerbilario gerbilli', 'terrário gerbos'],
+  dust_bath: ['sable de bain chinchilla', 'chinchilla bathing sand', 'Chinchilla Badesand', 'arena baño chinchilla', 'sabbia bagno cincillà', 'areia banho chinchila'],
+  ferret_toys: ['jouet furet', 'ferret toys', 'Frettchen Spielzeug', 'juguetes hurón', 'giochi furetto', 'brinquedos furão'],
+  bird_toys: ['jouet oiseau perruche', 'bird toys', 'Vogelspielzeug', 'juguetes pájaros', 'giochi uccelli', 'brinquedos pássaros'],
+  coop: ['poulailler', 'chicken coop', 'Hühnerstall', 'gallinero', 'pollaio', 'galinheiro'],
+  hen_perch: ['perchoir poule', 'chicken perch', 'Sitzstange Hühner', 'percha gallinas', 'posatoio galline', 'poleiro galinhas'],
+  hen_nest: ['pondoir poule', 'chicken nest box', 'Legenest Hühner', 'nidal gallinas', 'nido galline', 'ninho galinhas'],
+  hen_bedding: ['litière copeaux poulailler', 'chicken coop bedding', 'Einstreu Hühnerstall', 'lecho virutas gallinero', 'lettiera trucioli pollaio', 'cama aparas galinheiro'],
+  hen_drinker: ['abreuvoir poule', 'chicken drinker', 'Hühnertränke', 'bebedero gallinas', 'abbeveratoio galline', 'bebedouro galinhas'],
+  hen_feeder: ['mangeoire poule', 'chicken feeder', 'Futterautomat Hühner', 'comedero gallinas', 'mangiatoia galline', 'comedouro galinhas'],
+  hen_fence: ['grillage soudé poulailler', 'welded mesh chicken run', 'Volierendraht punktgeschweißt', 'malla electrosoldada gallinero', 'rete elettrosaldata pollaio', 'rede eletrossoldada galinheiro'],
+  tortoise_table: ['table tortue terrestre', 'tortoise table', 'Schildkrötentisch Landschildkröte', 'mesa tortuga de tierra', 'tavolo tartaruga terrestre', 'mesa tartaruga terrestre'],
+  // Nourriture (`food.ts`)
+  dog_food: ['croquettes pâtée chien', 'dog food', 'Hundefutter', 'comida perro', 'cibo cane', 'comida cão'],
+  cat_food: ['croquettes pâtée chat', 'cat food', 'Katzenfutter', 'comida gato', 'cibo gatto', 'comida gato'],
+  hen_feed: ['aliment complet poule pondeuse', 'layers pellets', 'Legehennen Alleinfutter', 'pienso gallinas ponedoras', 'mangime completo galline ovaiole', 'ração galinhas poedeiras'],
+  parakeet_food: ['graines perruche', 'budgie parakeet food', 'Sittichfutter', 'comida periquitos', 'mangime pappagallini', 'comida periquitos'],
+  canary_food: ['graines canari', 'canary finch food', 'Kanarienfutter', 'comida canarios', 'mangime canarini', 'comida canários'],
+  fish_food: ['nourriture poisson aquarium', 'aquarium fish food', 'Zierfischfutter', 'comida peces acuario', 'mangime pesci acquario', 'comida peixes aquário'],
+  betta_food: ['nourriture betta', 'betta food', 'Betta Futter', 'comida betta', 'mangime betta', 'comida betta'],
+  goldfish_food: ['nourriture poisson rouge', 'goldfish food', 'Goldfischfutter', 'comida carpín dorado', 'mangime pesci rossi', 'comida peixe dourado'],
+  marine_fish_food: ['nourriture poisson eau de mer', 'marine fish food', 'Meerwasserfische Futter', 'comida peces marinos', 'mangime pesci marini', 'comida peixes marinhos'],
+  shrimp_food: ['nourriture crevette aquarium', 'shrimp food aquarium', 'Garnelenfutter', 'comida gambas acuario', 'mangime caridine', 'comida camarões aquário'],
+  axolotl_food: ['nourriture axolotl', 'axolotl food', 'Axolotl Futter', 'comida ajolote', 'mangime axolotl', 'comida axolote'],
+  turtle_food: ['nourriture tortue aquatique', 'aquatic turtle food', 'Wasserschildkröten Futter', 'comida tortuga acuática', 'mangime tartarughe acquatiche', 'comida tartaruga aquática'],
+  crested_gecko_food: ['nourriture gecko à crête', 'crested gecko food', 'Kronengecko Futter', 'comida gecko crestado', 'cibo geco crestato', 'comida gecko crested'],
+  feeder_insects: ['grillons', 'live crickets', 'Heimchen', 'grillo', 'grilli', 'grilos'],
+  fruit_flies: ['drosophiles', 'fruit fly', 'Drosophila', 'drosophila', 'drosophila', 'mosca da fruta'],
+  frozen_rodents: ['souris congelée', 'frozen mice', 'Frostmäuse', 'ratones congelados', 'topi congelati', 'ratos congelados'],
+} as const satisfies Record<string, Words>;
 
-export type ShopTerm = keyof typeof TERMS;
-export const SHOP_TERMS = Object.keys(TERMS) as ShopTerm[];
+/** Articles dont le nom se complète de celui de l'animal : « tunnel lapin », « tunnel furet ». */
+const PRODUCTS = {
+  cage: ['grande cage', 'large cage', 'großer Käfig', 'jaula grande', 'gabbia grande', 'gaiola grande'],
+  run: ['enclos parc', 'playpen run', 'Freigehege', 'parque recinto', 'recinto', 'parque cercado'],
+  hide: ['maison cachette', 'hideout house', 'Haus Versteck', 'casita escondite', 'casetta nascondiglio', 'casinha esconderijo'],
+  toy: ['jouet à ronger', 'chew toy', 'Nagespielzeug', 'juguete para roer', 'gioco da rosicchiare', 'brinquedo para roer'],
+  tunnel: ['tunnel', 'tunnel', 'Tunnel', 'túnel', 'tunnel', 'túnel'],
+  litter: ['bac à litière', 'litter tray', 'Toilette', 'bandeja sanitaria', 'toilette angolare', 'caixa sanitária'],
+  bedding: ['litière dépoussiérée', 'dust free bedding', 'staubfreie Einstreu', 'lecho sin polvo', 'lettiera depolverata', 'cama sem pó'],
+  hammock: ['hamac', 'hammock', 'Hängematte', 'hamaca', 'amaca', 'cama de rede'],
+  wheel: ['roue exercice', 'exercise wheel', 'Laufrad', 'rueda ejercicio', 'ruota', 'roda exercício'],
+  nestbox: ['boîte nid bois', 'wooden nest box', 'Nistbox Holz', 'caja nido madera', 'casetta nido legno', 'caixa ninho madeira'],
+  bowl: ['gamelle', 'bowl', 'Napf', 'comedero', 'ciotola', 'comedouro'],
+  hay: ['foin', 'hay', 'Heu', 'heno', 'fieno', 'feno'],
+  hayrack: ['râtelier à foin', 'hay rack', 'Heuraufe', 'henera', 'rastrelliera fieno', 'manjedoura feno'],
+  food: ['nourriture', 'food', 'Futter', 'comida', 'cibo', 'comida'],
+} as const satisfies Record<string, Words>;
 
-export const searchWords = (term: ShopTerm, language: ShopLanguage): string => TERMS[term][LANGUAGES.indexOf(language)];
+const ANIMALS = {
+  rabbit: ['lapin', 'rabbit', 'Kaninchen', 'conejo', 'coniglio', 'coelho'],
+  guineapig: ['cochon d’Inde', 'guinea pig', 'Meerschweinchen', 'cobaya', 'porcellino d’India', 'porquinho da Índia'],
+  rat: ['rat', 'rat', 'Ratte', 'rata', 'ratto', 'rato'],
+  hamster: ['hamster', 'hamster', 'Hamster', 'hámster', 'criceto', 'hamster'],
+  gerbil: ['gerbille', 'gerbil', 'Rennmaus', 'jerbo', 'gerbillo', 'gerbo'],
+  chinchilla: ['chinchilla', 'chinchilla', 'Chinchilla', 'chinchilla', 'cincillà', 'chinchila'],
+  degu: ['octodon', 'degu', 'Degu', 'degú', 'degu', 'degu'],
+  ferret: ['furet', 'ferret', 'Frettchen', 'hurón', 'furetto', 'furão'],
+} as const satisfies Record<string, Words>;
+
+export type ShopTerm = keyof typeof TERMS | `${keyof typeof PRODUCTS}:${keyof typeof ANIMALS}`;
+export const SHOP_TERMS = Object.keys(TERMS) as (keyof typeof TERMS)[];
+
+export function searchWords(term: ShopTerm, language: ShopLanguage): string {
+  const at = LANGUAGES.indexOf(language);
+  if (!term.includes(':')) return TERMS[term as keyof typeof TERMS][at];
+  const [product, animal] = term.split(':') as [keyof typeof PRODUCTS, keyof typeof ANIMALS];
+  return `${PRODUCTS[product][at]} ${ANIMALS[animal][at]}`;
+}
 
 /** Un même mot désigne un autre produit selon le milieu : « gamelle » de chien ou de serpent. */
 type Setting = 'aquarium' | 'terrarium' | 'rodent' | 'bird' | 'dog' | 'cat';

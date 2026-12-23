@@ -73,13 +73,18 @@ describe('repères de l’espèce sur la page d’un animal', () => {
 
   it('CRIT-13 : l’onglet Matériel disparaît s’il ne dit que « enclos », la fiche reste à un appui', async () => {
     const generic = { recommendations: [{ id: 'housing', label: "Enclos adapté à l'espèce", labelKey: 'enclosure', category: 'enclos' }], sources: [] };
-    const species = sheet(5283399, 'Lapin domestique', 'Oryctolagus cuniculus');
+    const species = sheet(4409282, 'Cheval', 'Equus ferus caballus');
     const { rerender } = render(<SpeciesInfoTabs species={species} speciesHealth={null} speciesLegislation={null} speciesEquipment={generic} speciesFood={[]} />);
     expect(screen.queryByRole('tab', { name: 'species.equipment' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'animals.sheet.habitatOnSpecies' })).toHaveAttribute('href', '/species/5283399#habitat');
+    expect(screen.getByRole('link', { name: 'animals.sheet.habitatOnSpecies' })).toHaveAttribute('href', '/species/4409282#habitat');
 
     const useful = { ...generic, recommendations: [...generic.recommendations, { id: 'hay', label: 'Râtelier à foin', labelKey: 'hayRack', category: 'alimentation' }] };
     rerender(<SpeciesInfoTabs species={species} speciesHealth={null} speciesLegislation={null} speciesEquipment={useful} speciesFood={[]} />);
+    expect(screen.getByRole('tab', { name: 'species.equipment' })).toBeInTheDocument();
+  });
+  it('lapin : l’onglet Matériel tient sa liste même quand le serveur ne dit que « enclos »', () => {
+    const generic = { recommendations: [{ id: 'housing', label: "Enclos adapté à l'espèce", labelKey: 'enclosure', category: 'enclos' }], sources: [] };
+    render(<SpeciesInfoTabs species={sheet(5283399, 'Lapin domestique', 'Oryctolagus cuniculus')} speciesHealth={null} speciesLegislation={null} speciesEquipment={generic} speciesFood={[]} />);
     expect(screen.getByRole('tab', { name: 'species.equipment' })).toBeInTheDocument();
   });
 });

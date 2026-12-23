@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Card } from '@/components/ui';
 import { isWildSpecies } from '@/content/wild-species';
-import { usefulEquipment } from '@/lib/equipment';
+import { hasEquipment } from '@/lib/equipment';
 import { speciesPath } from '@/lib/platform';
 import type { SpeciesData } from '../../../species/[id]/_components/types';
 import { SectionLoading } from './parts';
@@ -47,8 +47,8 @@ export default function SpeciesInfoTabs({ species, speciesHealth, speciesLegisla
   const tabs = [
     ...(wild ? [] : [{ id: 'health', label: t('species.health'), content: <SpeciesHealthTab speciesHealth={speciesHealth} /> }]),
     { id: 'food', label: t('species.food'), content: <SpeciesFoodTab species={species} speciesFood={speciesFood} /> },
-    ...(!wild && speciesEquipment && usefulEquipment(speciesEquipment.recommendations).length > 0
-      ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} category={species?.profile?.category} /> }]
+    ...(!wild && hasEquipment(speciesEquipment?.recommendations, latin)
+      ? [{ id: 'equipment', label: t('species.equipment'), content: <SpeciesEquipmentTab speciesEquipment={speciesEquipment} latin={latin} category={species?.profile?.category} /> }]
       : []),
     { id: 'legislation', label: t('species.legal'), content: <SpeciesLegislationTab speciesLegislation={speciesLegislation} latin={latin} euInvasive={species?.euInvasive} /> },
   ];
